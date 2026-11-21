@@ -1,0 +1,248 @@
+{
+  "records_beide_antworten": 192,
+  "dokumente": 45,
+  "verlorene_zellen": 108,
+  "kombinationen_v1_v2_xml_baseline": {
+    "v1=False | v2=True | xml=True | baseline=True": 71,
+    "v1=True | v2=True | xml=True | baseline=True": 26,
+    "v1=False | v2=False | xml=False | baseline=False": 10,
+    "v1=True | v2=True | xml=True | baseline=False": 1
+  },
+  "gefunden": {
+    "v1": 27,
+    "v2": 98,
+    "xml": 98,
+    "baseline_dokument": 97
+  },
+  "v2_hinter_45000_zeichen": 10,
+  "abschnitt_in_v1": {
+    "(fehlt)": 81,
+    "Associations Between Changes in Intuitive Eating With BMI and Psychological Inflexibility": 9,
+    "Results": 5,
+    "Abstract": 3,
+    "": 2,
+    "Plasma glucose": 2,
+    "Statistical analysis": 2,
+    "Discussion": 1,
+    "Efficacy": 1,
+    "Psychological Inflexibility, Quality of Life, and BMI": 1
+  },
+  "felder": {
+    "intervention_standard_deviation": 28,
+    "intervention_mean": 24,
+    "comparator_standard_deviation": 23,
+    "comparator_mean": 19,
+    "intervention_group_size": 6,
+    "comparator_group_size": 4,
+    "intervention_events": 2,
+    "comparator_events": 2
+  },
+  "beispiele": {
+    "im_xml_aber_nicht_v1": [
+      {
+        "record_id": "yun2024:21",
+        "pmc": "PMC2972614",
+        "feld": "intervention_mean",
+        "arm": "intervention",
+        "gold": 3.76,
+        "in_v1": false,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": null,
+        "stelle_v2": {
+          "abschnitt": "Tabellen",
+          "position": 14341,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:21",
+        "pmc": "PMC2972614",
+        "feld": "intervention_standard_deviation",
+        "arm": "intervention",
+        "gold": 1.45,
+        "in_v1": false,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": null,
+        "stelle_v2": {
+          "abschnitt": "Tabellen",
+          "position": 14346,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:21",
+        "pmc": "PMC2972614",
+        "feld": "comparator_mean",
+        "arm": "comparator",
+        "gold": 4.63,
+        "in_v1": false,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": null,
+        "stelle_v2": {
+          "abschnitt": "Tabellen",
+          "position": 14353,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:24",
+        "pmc": "PMC2972614",
+        "feld": "intervention_mean",
+        "arm": "intervention",
+        "gold": 168.0,
+        "in_v1": false,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": null,
+        "stelle_v2": {
+          "abschnitt": "Tabellen",
+          "position": 14518,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:24",
+        "pmc": "PMC2972614",
+        "feld": "intervention_standard_deviation",
+        "arm": "intervention",
+        "gold": 22.65,
+        "in_v1": false,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": null,
+        "stelle_v2": {
+          "abschnitt": "Tabellen",
+          "position": 14522,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      }
+    ],
+    "in_v1_und_trotzdem_verloren": [
+      {
+        "record_id": "yun2024:123",
+        "pmc": "PMC4486927",
+        "feld": "comparator_events",
+        "arm": "comparator",
+        "gold": 75.0,
+        "in_v1": true,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": {
+          "abschnitt": "Abstract",
+          "position": 606,
+          "im_gekuerzten_text": true
+        },
+        "stelle_v2": {
+          "abschnitt": "Abstract",
+          "position": 606,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": [
+          80.6
+        ]
+      },
+      {
+        "record_id": "yun2024:124",
+        "pmc": "PMC4486927",
+        "feld": "intervention_group_size",
+        "arm": "intervention",
+        "gold": 19.0,
+        "in_v1": true,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": {
+          "abschnitt": "Discussion",
+          "position": 8762,
+          "im_gekuerzten_text": true
+        },
+        "stelle_v2": {
+          "abschnitt": "Discussion",
+          "position": 8762,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:124",
+        "pmc": "PMC4486927",
+        "feld": "intervention_events",
+        "arm": "intervention",
+        "gold": 10.0,
+        "in_v1": true,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": {
+          "abschnitt": "Abstract",
+          "position": 1075,
+          "im_gekuerzten_text": true
+        },
+        "stelle_v2": {
+          "abschnitt": "Abstract",
+          "position": 1075,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:124",
+        "pmc": "PMC4486927",
+        "feld": "comparator_group_size",
+        "arm": "comparator",
+        "gold": 12.0,
+        "in_v1": true,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": {
+          "abschnitt": "Abstract",
+          "position": 2553,
+          "im_gekuerzten_text": true
+        },
+        "stelle_v2": {
+          "abschnitt": "Abstract",
+          "position": 2553,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      },
+      {
+        "record_id": "yun2024:124",
+        "pmc": "PMC4486927",
+        "feld": "comparator_events",
+        "arm": "comparator",
+        "gold": 6.0,
+        "in_v1": true,
+        "in_v2": true,
+        "in_xml": true,
+        "im_baseline_dokument": true,
+        "stelle_v1": {
+          "abschnitt": "Efficacy",
+          "position": 4850,
+          "im_gekuerzten_text": true
+        },
+        "stelle_v2": {
+          "abschnitt": "Efficacy",
+          "position": 4850,
+          "im_gekuerzten_text": true
+        },
+        "neue_werte": []
+      }
+    ]
+  }
+}

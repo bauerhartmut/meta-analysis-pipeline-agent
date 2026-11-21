@@ -1,0 +1,180 @@
+{
+  "lauf": "glm_volltext699_20261121",
+  "records_beide_antworten": 177,
+  "verlorene_zellen": 108,
+  "arten": {
+    "keine_zelle": 94,
+    "wert_abweichend": 14
+  },
+  "goldwert_im_volltext": {
+    "nicht_gefunden": 108
+  },
+  "goldwert_hinter_45000_zeichen": 0,
+  "abschnitte_der_gefundenen_werte": {},
+  "wert_aus_anderer_goldzelle": 0,
+  "vorhersagewert_im_volltext": 0,
+  "zellprofil": {
+    "volltext": {
+      "records": 177,
+      "zellen": 592,
+      "zellen_je_record": 3.34,
+      "anteil_mit_zeitpunkt": 0.0,
+      "tokens_je_record": 1817.1,
+      "zeichen_je_record": 251.8
+    },
+    "baseline": {
+      "records": 177,
+      "zellen": 692,
+      "zellen_je_record": 3.91,
+      "anteil_mit_zeitpunkt": 0.705,
+      "tokens_je_record": 1740.6,
+      "zeichen_je_record": 379.4
+    }
+  },
+  "beispiele": [
+    {
+      "record_id": "yun2024:21",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "gold": 3.76,
+      "baseline_wert": 3.76,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:21",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "gold": 1.45,
+      "baseline_wert": 1.45,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:21",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "gold": 4.63,
+      "baseline_wert": 4.63,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:21",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "gold": 2.1,
+      "baseline_wert": 2.1,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:24",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "gold": 168.0,
+      "baseline_wert": 168.0,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:24",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "gold": 22.65,
+      "baseline_wert": 22.65,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:24",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "gold": 174.31,
+      "baseline_wert": 174.31,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:24",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "gold": 14.98,
+      "baseline_wert": 14.98,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:25",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "gold": 42.66,
+      "baseline_wert": 42.66,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:25",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "gold": 3.4,
+      "baseline_wert": 3.4,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:25",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "gold": 42.95,
+      "baseline_wert": 42.95,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    },
+    {
+      "record_id": "yun2024:25",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "gold": 3.98,
+      "baseline_wert": 3.98,
+      "volltext_werte": [],
+      "art": "keine_zelle",
+      "wert_in_anderer_goldzelle": false,
+      "gold_im_volltext": null,
+      "vorhersage_im_volltext": []
+    }
+  ]
+}

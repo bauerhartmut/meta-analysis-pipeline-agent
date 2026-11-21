@@ -9,6 +9,16 @@ strukturierte Abstracts. Fuer einen Lauf mit Volltext braucht es daher
    Abschnitte, Tabellen als Pipe-Tabellen, Abbildungsunterschriften), und
 2. eine Record-Datei, die je Record auf diese Datei zeigt.
 
+Korrektur vom 21.11.2026 (v2)
+-----------------------------
+Die erste Fassung lief nur durch ``body``. In den Yun-XML haengen die
+Tabellen aber in ``floats-group`` (Artikel-Ebene) oder in ``back/sec``; damit
+fehlten 68 von 114 Dokumenten **alle** Tabellen — also genau die Zahlen fuer
+Mittelwerte, Standardabweichungen und Ereigniszaehlungen. Die erste Fassung
+schrieb nach ``markdown/`` und ``records/yun699_volltext.jsonl``; dieser Lauf
+ist bereits gestartet und bleibt unangetastet. Die korrigierte Fassung schreibt
+nach ``markdown_v2/`` und ``records/yun699_volltext_v2.jsonl``.
+
 Beides entsteht hier. Die Markdown-Dateien liegen im gitignorierten
 Volltext-Verzeichnis (43 Artikel sind CC BY-NC); die Record-Datei ist Metadaten
 und wird versioniert.
@@ -29,9 +39,9 @@ HIER = Path(__file__).resolve().parent
 BENCH = HIER.parent.parent
 REPO = HIER.parents[3]
 XML_DIR = REPO / "public_benchmark" / "raw_data" / "yun_volltexte_20261121" / "xml"
-MD_DIR = REPO / "public_benchmark" / "raw_data" / "yun_volltexte_20261121" / "markdown"
+MD_DIR = REPO / "public_benchmark" / "raw_data" / "yun_volltexte_20261121" / "markdown_v2"
 RECORDS = BENCH / "yun_full" / "records" / "yun699.jsonl"
-ZIEL_RECORDS = BENCH / "records" / "yun699_volltext.jsonl"
+ZIEL_RECORDS = BENCH / "records" / "yun699_volltext_v2.jsonl"
 
 
 def lok(tag: str) -> str:
@@ -81,7 +91,7 @@ def abschnitte(el: ET.Element, tiefe: int, aus: list[str]) -> None:
             label = next((text_von(k) for k in kind.iter() if lok(k.tag) == "label"), "Figure")
             caption = next((text_von(k) for k in kind.iter() if lok(k.tag) == "caption"), "")
             aus += [f"[{label}: {caption}]", ""]
-        elif name in ("sec", "abstract", "body"):
+        elif name in ("sec", "abstract", "body", "back", "floats-group", "app", "app-group"):
             eigener_titel = any(lok(k.tag) == "title" for k in kind)
             abschnitte(kind, tiefe + (1 if eigener_titel else 0), aus)
 
@@ -99,6 +109,18 @@ def konvertiere(pfad: Path) -> str:
     body = next((k for k in root.iter() if lok(k.tag) == "body"), None)
     if body is not None:
         abschnitte(body, 2, aus)
+
+    # Tabellen und Nachspann haengen nicht im body: floats-group steht auf
+    # Artikel-Ebene, manche Tabellen liegen in back/sec. Ohne diesen Teil
+    # fehlen die Zahlen, aus denen Mittelwerte und Streuungen stammen.
+    artikel = next((k for k in root.iter() if lok(k.tag) == "article"), root)
+    back = next((k for k in artikel if lok(k.tag) == "back"), None)
+    if back is not None:
+        abschnitte(back, 2, aus)
+    floats = next((k for k in artikel if lok(k.tag) == "floats-group"), None)
+    if floats is not None and any(lok(k.tag) == "table-wrap" for k in floats.iter()):
+        aus += ["## Tabellen", ""]
+        abschnitte(floats, 3, aus)
     text = "\n".join(aus)
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     return text + "\n"
@@ -154,6 +176,7 @@ def main() -> int:
     ueber = sum(1 for v in werte if v > 45000)
     print(f"ueber der 45.000-Zeichen-Grenze des Prompts: {ueber} von {gebaut}")
     print(f"Records geschrieben: {len(aus_records)} -> {ZIEL_RECORDS.relative_to(REPO)}")
+    print(f"Markdown-Verzeichnis: {MD_DIR.relative_to(REPO)}")
     return 0
 
 
