@@ -1,0 +1,41 @@
+{
+  "stand": "2026-11-21",
+  "zweck": "GLM-5.3 auf allen 699 Records, aber mit Volltext statt Abstract",
+  "lauf": "glm_volltext699_20261121",
+  "befehl": [
+    ".venv/bin/python public_benchmark/extended_benchmark/run_extended_extraction.py",
+    "--models glm",
+    "--records public_benchmark/extended_benchmark/records/yun699_volltext.jsonl",
+    "--split \"\"",
+    "--no-target-fallback",
+    "--cache-buster",
+    "--max-tokens 24000",
+    "--run-id glm_volltext699_20261121",
+    "--quelle volltext_v1",
+    "--workers 3"
+  ],
+  "modell": "gwdg/glm-5.3",
+  "prompt_version": "v2_timepoint_cb",
+  "max_tokens": 24000,
+  "workers": 3,
+  "records": 699,
+  "korpus": {
+    "xml": "public_benchmark/raw_data/yun_volltexte_20261121/xml",
+    "markdown": "public_benchmark/raw_data/yun_volltexte_20261121/markdown",
+    "zeichen_median": 27634,
+    "zeichen_gesamt": 3311012,
+    "ueber_45000_zeichen": 8,
+    "hinweis": "Texte liegen gitignoriert; die Record-Datei enthaelt nur Pfade."
+  },
+  "vergleichbarkeit": {
+    "gleich_zur_baseline": "Modell, Prompt-Version (v2_timepoint_cb), Temperatur 0,0, Recordmenge",
+    "anders": "Dokumenttext (Volltext statt Abstract) UND Budget 24.000 statt 8.000 Tokens",
+    "hinweis": "Das Budget ist bewusst hoeher, weil 8.000 im Baseline-Lauf 103 length-Ausfaelle erzeugte; ein Unterschied zu 0,7389 ist daher nicht allein dem Volltext zuzuschreiben."
+  },
+  "pilot": {
+    "run": "glm_volltext_pilot_20261121",
+    "records": ["yun2024:2", "yun2024:30", "yun2024:110"],
+    "ergebnis": "2 ok, 1 length_ohne_ergebnis (yun2024:30, auch bei 24.000 Tokens)",
+    "prompt_version": "v2_timepoint_cb"
+  }
+}
