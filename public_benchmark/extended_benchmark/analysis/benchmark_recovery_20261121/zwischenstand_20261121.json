@@ -1,0 +1,106 @@
+{
+  "lauf": "glm_volltext699_20261121",
+  "stand": "2026-11-21T22:30:51",
+  "records_gesamt": 699,
+  "records_fertig": 208,
+  "records_offen": 491,
+  "technische_ausfaelle": 18,
+  "ausfallklassen": {
+    "length_ohne_ergebnis": 17,
+    "json_kaputt": 1
+  },
+  "teilmenge": {
+    "end_to_end": {
+      "neu": {
+        "tp": 473,
+        "fp": 91,
+        "fn": 357,
+        "fn_ohne_vorhersage": 123,
+        "precision": 0.838652,
+        "recall": 0.56988,
+        "f1": 0.678623,
+        "records_bewertet": 203
+      },
+      "baseline_gleiche_records": {
+        "tp": 496,
+        "fp": 87,
+        "fn": 334,
+        "fn_ohne_vorhersage": 185,
+        "precision": 0.850772,
+        "recall": 0.59759,
+        "f1": 0.702052,
+        "records_bewertet": 203
+      }
+    },
+    "conditional": {
+      "neu": {
+        "tp": 473,
+        "fp": 91,
+        "fn": 234,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.838652,
+        "recall": 0.669024,
+        "f1": 0.744296,
+        "records_bewertet": 175
+      },
+      "baseline_gleiche_records": {
+        "tp": 496,
+        "fp": 87,
+        "fn": 149,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.850772,
+        "recall": 0.768992,
+        "f1": 0.807818,
+        "records_bewertet": 158
+      }
+    }
+  },
+  "zerlegung": {
+    "nur_neu_ausfall": {
+      "records": 14,
+      "goldzellen": 56,
+      "tp_neu": 0,
+      "tp_base": 35
+    },
+    "beide_antworten": {
+      "records": 148,
+      "goldzellen": 589,
+      "tp_neu": 412,
+      "tp_base": 461
+    },
+    "ohne_antwort": {
+      "records": 15,
+      "goldzellen": 67,
+      "tp_neu": 0,
+      "tp_base": 0
+    },
+    "nur_baseline_ausfall": {
+      "records": 31,
+      "goldzellen": 118,
+      "tp_neu": 61,
+      "tp_base": 0
+    }
+  },
+  "baseline_alle_699": {
+    "end_to_end": {
+      "tp": 1844,
+      "fp": 374,
+      "fn": 929,
+      "fn_ohne_vorhersage": 467,
+      "precision": 0.83138,
+      "recall": 0.664984,
+      "f1": 0.73893,
+      "records_bewertet": 668
+    },
+    "conditional": {
+      "tp": 1844,
+      "fp": 374,
+      "fn": 462,
+      "fn_ohne_vorhersage": 0,
+      "precision": 0.83138,
+      "recall": 0.799653,
+      "f1": 0.815208,
+      "records_bewertet": 545
+    }
+  }
+}
