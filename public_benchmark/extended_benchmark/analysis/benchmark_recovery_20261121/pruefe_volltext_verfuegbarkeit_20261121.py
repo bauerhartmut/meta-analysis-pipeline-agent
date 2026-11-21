@@ -36,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import time
 import urllib.error
 import urllib.request
@@ -49,6 +50,32 @@ EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id={i
 AGENT = "meta-analysis-agent/1.0 (Volltext-Verfuegbarkeitspruefung)"
 PAUSE = 0.35
 MAX_BYTES = 2_000_000
+CC = re.compile(rb"creativecommons\.org/(?:licenses/([a-z-]+)/([0-9.]+)|publicdomain/zero/([0-9.]+))", re.I)
+TYP = re.compile(rb'license-type="([^"]+)"', re.I)
+HREF = re.compile(rb'href="([^"]+)"', re.I)
+
+
+def lizenz_aus(inhalt: bytes) -> dict:
+    """Lizenzangabe aus dem JATS-<license>-Element, ohne den Text zu behalten."""
+    start = inhalt.lower().find(b"<license")
+    if start < 0:
+        return {"lizenz": "nicht_angegeben", "lizenz_typ": "", "lizenz_url": ""}
+    fenster = inhalt[start:start + 800]
+    typ = TYP.search(fenster)
+    href = HREF.search(fenster)
+    cc = CC.search(inhalt)
+    if cc:
+        if cc.group(1):
+            lizenz = f"CC {cc.group(1).decode().upper()} {cc.group(2).decode()}"
+        else:
+            lizenz = f"CC0 {cc.group(3).decode()}"
+    else:
+        lizenz = "sonstige"
+    return {
+        "lizenz": lizenz,
+        "lizenz_typ": typ.group(1).decode(errors="replace") if typ else "",
+        "lizenz_url": href.group(1).decode(errors="replace")[:120] if href else "",
+    }
 
 
 def dokumente() -> list[str]:
@@ -87,6 +114,7 @@ def hole(pmc: str, timeout: float) -> dict:
         "bytes": len(inhalt),
         "body": body,
         "tabellen": text.count(b"<table-wrap"),
+        **lizenz_aus(inhalt),
     }
 
 
@@ -118,15 +146,25 @@ def main(argv: list[str] | None = None) -> int:
     for e in ergebnisse:
         zaehler[e["befund"]] = zaehler.get(e["befund"], 0) + 1
     mit_tabellen = sum(1 for e in ergebnisse if e.get("tabellen"))
+    lizenzen: dict[str, int] = {}
+    for e in ergebnisse:
+        lizenzen[e.get("lizenz", "nicht_angegeben")] = lizenzen.get(e.get("lizenz", "nicht_angegeben"), 0) + 1
+    kreuz: dict[str, dict[str, int]] = {}
+    for e in ergebnisse:
+        kreuz.setdefault(e["befund"], {})
+        lizenz = e.get("lizenz", "nicht_angegeben")
+        kreuz[e["befund"]][lizenz] = kreuz[e["befund"]].get(lizenz, 0) + 1
     bericht = {
         "stand": "2026-11-21",
         "frage": "Sind die Volltexte der 120 Yun-Artikel beschaffbar?",
         "endpunkt": EFETCH.format(id="<PMC-Nummer>"),
         "artikel": len(ids),
         "befunde": zaehler,
+        "lizenzen": dict(sorted(lizenzen.items(), key=lambda x: -x[1])),
+        "befund_je_lizenz": kreuz,
         "mit_tabellen": mit_tabellen,
         "bytes_summe": sum(e.get("bytes", 0) for e in ergebnisse),
-        "hinweis": "Es wurden keine Artikeltexte gespeichert, nur Status und Merkmale.",
+        "hinweis": "Es wurden keine Artikeltexte gespeichert, nur Status, Merkmale und Lizenzangabe.",
         "ergebnisse": ergebnisse,
     }
     ZIEL.write_text(json.dumps(bericht, ensure_ascii=False, indent=2) + "\n",
@@ -135,6 +173,9 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nVolltext: {zaehler.get('volltext', 0)} | nur Abstract: "
           f"{zaehler.get('nur_abstract', 0)} | nicht abrufbar: {zaehler.get('nicht_abrufbar', 0)}")
     print(f"davon mit Tabellen: {mit_tabellen}")
+    print("Lizenzen:", ", ".join(f"{k} {v}" for k, v in bericht["lizenzen"].items()))
+    for befund, gruppe in sorted(kreuz.items()):
+        print(f"  {befund}: " + ", ".join(f"{k} {v}" for k, v in gruppe.items()))
     print(f"geschrieben: {ZIEL}")
     return 0
 
