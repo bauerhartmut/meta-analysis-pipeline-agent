@@ -47,9 +47,11 @@ Volltext mehr Reasoning als die Abstract-Baseline bei 8.000 Tokens.
 
 **1.5 Zeitpunktfeld fiel aus.**
 Anteil der Vorhersagezellen mit gefülltem `timepoint`: 70,5 % in der Baseline,
-0 % im Vorlauf. Nicht bewertungsrelevant (der Schlüssel ist Feld und Arm), aber
-ein Signal, dass die Ausgabestruktur bei langem Text weniger diszipliniert
-gefüllt wird.
+0 % im Vorlauf. Nicht bewertungsrelevant (der Schlüssel ist Feld und Arm). Der
+Basis-Prompt fordert dieses Feld auch gar nicht an — er verlangt inhaltlich den
+Post-Test-Zeitpunkt, enthält aber kein `timepoint`-Feld im Schema; die Baseline
+hat es freiwillig gefüllt. Eine spätere Zeitpunktbindung braucht deshalb eine
+der Varianten mit Zeitpunktabfrage, nicht diesen Prompt.
 
 **1.6 Falscher Startkontext (beim ersten Start von v2).**
 `research_agent/config.py` lädt `.env` relativ zum Arbeitsverzeichnis. Ein

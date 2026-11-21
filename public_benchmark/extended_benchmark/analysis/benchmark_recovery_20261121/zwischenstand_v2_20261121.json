@@ -1,0 +1,161 @@
+{
+  "lauf": "glm_volltext699_v2_20261121",
+  "stand": "2026-11-21T23:06:53",
+  "fortschritt": {
+    "fertig": 156,
+    "gesamt": 699,
+    "anteil": 0.2232,
+    "klassen": {
+      "ok": 142,
+      "length_ohne_ergebnis": 14
+    },
+    "zellen": 508,
+    "ausgabe_tokens": 807038,
+    "minuten": 21.7,
+    "records_pro_minute": 7.18,
+    "eta_minuten": 76.0
+  },
+  "vergleich": {
+    "end_to_end": {
+      "v2": {
+        "tp": 439,
+        "fp": 63,
+        "fn": 161,
+        "fn_ohne_vorhersage": 62,
+        "precision": 0.874502,
+        "recall": 0.731667,
+        "f1": 0.796733,
+        "records_bewertet": 151,
+        "zellen_ohne_gold": 6
+      },
+      "v1_vorlauf": {
+        "tp": 369,
+        "fp": 61,
+        "fn": 231,
+        "fn_ohne_vorhersage": 77,
+        "precision": 0.85814,
+        "recall": 0.615,
+        "f1": 0.716505,
+        "records_bewertet": 151,
+        "zellen_ohne_gold": 8
+      },
+      "baseline_gleiche_records": {
+        "tp": 391,
+        "fp": 65,
+        "fn": 209,
+        "fn_ohne_vorhersage": 117,
+        "precision": 0.857456,
+        "recall": 0.651667,
+        "f1": 0.74053,
+        "records_bewertet": 151,
+        "zellen_ohne_gold": 6
+      }
+    },
+    "conditional": {
+      "v2": {
+        "tp": 439,
+        "fp": 63,
+        "fn": 99,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.874502,
+        "recall": 0.815985,
+        "f1": 0.844231,
+        "records_bewertet": 135,
+        "zellen_ohne_gold": 6
+      },
+      "v1_vorlauf": {
+        "tp": 369,
+        "fp": 61,
+        "fn": 154,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.85814,
+        "recall": 0.705545,
+        "f1": 0.774397,
+        "records_bewertet": 132,
+        "zellen_ohne_gold": 8
+      },
+      "baseline_gleiche_records": {
+        "tp": 391,
+        "fp": 65,
+        "fn": 92,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.857456,
+        "recall": 0.809524,
+        "f1": 0.832801,
+        "records_bewertet": 120,
+        "zellen_ohne_gold": 6
+      }
+    }
+  },
+  "zellprofil": {
+    "v2": {
+      "records": 156,
+      "zellen": 508,
+      "zellen_je_record": 3.26,
+      "anteil_mit_zeitpunkt": 0.0,
+      "tokens_je_record": 5173.3,
+      "zeichen_je_record": 244.2
+    },
+    "v1_vorlauf": {
+      "records": 156,
+      "zellen": 438,
+      "zellen_je_record": 2.81,
+      "anteil_mit_zeitpunkt": 0.0,
+      "tokens_je_record": 4401.4,
+      "zeichen_je_record": 210.4
+    },
+    "baseline": {
+      "records": 156,
+      "zellen": 462,
+      "zellen_je_record": 2.96,
+      "anteil_mit_zeitpunkt": 0.602,
+      "tokens_je_record": 2648.2,
+      "zeichen_je_record": 277.6
+    }
+  },
+  "zerlegung": {
+    "nur_v2_ausfall": {
+      "records": 8,
+      "goldzellen": 26,
+      "tp_v2": 0,
+      "tp_baseline": 12
+    },
+    "beide_antworten": {
+      "records": 116,
+      "goldzellen": 457,
+      "tp_v2": 390,
+      "tp_baseline": 379
+    },
+    "ohne_antwort": {
+      "records": 10,
+      "goldzellen": 36,
+      "tp_v2": 0,
+      "tp_baseline": 0
+    },
+    "nur_baseline_ausfall": {
+      "records": 22,
+      "goldzellen": 81,
+      "tp_v2": 49,
+      "tp_baseline": 0
+    }
+  },
+  "felder": {
+    "verloren": {
+      "comparator_group_size": 7,
+      "intervention_group_size": 6,
+      "comparator_mean": 1
+    },
+    "gewonnen": {
+      "comparator_group_size": 24,
+      "intervention_group_size": 22,
+      "intervention_mean": 5,
+      "comparator_mean": 5,
+      "intervention_events": 2,
+      "comparator_events": 2,
+      "intervention_standard_deviation": 1,
+      "comparator_standard_deviation": 1
+    },
+    "verlorene_zellen": 14,
+    "gewonnene_zellen": 62
+  }
+}

@@ -87,10 +87,17 @@ Prompt nicht sichtbar. Zehn Dokumente sind länger als 45.000 Zeichen (maximal
 ## 4. Dritter Faktor: der Zeitpunkt verschwindet aus der Ausgabe
 
 Der Anteil der Vorhersagezellen mit gefülltem `timepoint` liegt in der Baseline
-bei 70,5 %, im Volltextlauf bei **0 %**. Der Zeitpunkt ist nicht Teil des
-Bewertungsschlüssels, kostet also keine Punkte — er zeigt aber, dass das Modell
-bei langem Text die Ausgabestruktur weniger diszipliniert füllt. Für einen
-späteren Lauf mit Zeitpunktbindung ist das ein Warnsignal.
+bei 70,5 %, im Volltextlauf bei **0 %**. Präzisierung nach Prüfung des
+gerenderten Prompts: der Basis-Prompt dieser Konfiguration **fordert kein
+Zeitpunktfeld an** — er verlangt nur inhaltlich „values measured at the end of
+the intervention (post-test)“ und enthält das Wort `timepoint` nicht. Die
+Baseline hat das Feld also freiwillig gefüllt (1.649 von 2.254 Zellen), der
+Volltextlauf nie (0 von 508). Es ist damit kein Hinweis auf undisziplinierte
+Ausgabe, sondern ein Verhaltensunterschied zwischen kurzem Abstract und langem
+Volltext. Der Zeitpunkt ist nicht Teil des Bewertungsschlüssels, kostet also
+keine Punkte. Eine spätere Zeitpunktbindung braucht ohnehin eine der
+Varianten, die den Zeitpunkt abfragen (`--last-timepoint`, `--cell-timepoint`,
+`--target-fallback`), nicht diesen Basis-Prompt.
 
 ## 5. Was das für die Interpretation heißt
 
