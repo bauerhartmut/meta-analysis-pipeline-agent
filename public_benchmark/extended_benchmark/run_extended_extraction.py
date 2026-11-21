@@ -676,6 +676,16 @@ def main() -> int:
     )
     parser.add_argument("--max-tokens", type=int, default=None, help="Tokenbudget fuer alle Modelle ueberschreiben")
     parser.add_argument(
+        "--prompt-limit",
+        type=int,
+        default=45000,
+        help=(
+            "Zeichen des Dokumenttexts im Prompt (Standard 45000). Fuer Volltexte mit Tabellen "
+            "reicht der Standard bei 10 von 120 Yun-Artikeln nicht; siehe "
+            "analysis/benchmark_recovery_20261121/volltext_verlust_20261121.md"
+        ),
+    )
+    parser.add_argument(
         "--retry-strategie",
         choices=("alt", "neu"),
         default="alt",
@@ -855,6 +865,7 @@ def main() -> int:
         prompt = build_prompt(
             record,
             text,
+            limit=args.prompt_limit,
             absolute_counts=args.absolute_counts,
             last_timepoint=args.last_timepoint,
             target_timepoint=target or None,
