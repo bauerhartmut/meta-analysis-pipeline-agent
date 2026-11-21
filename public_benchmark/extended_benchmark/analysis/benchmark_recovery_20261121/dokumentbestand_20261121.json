@@ -1,0 +1,44 @@
+{
+  "stand": "2026-11-21",
+  "frage": "Sind alle Volltexte des Yun-Datensatzes heruntergeladen und lokal verfuegbar?",
+  "antwort": "Alle 120 Dokumente sind lokal vorhanden, aber es sind Abstracts mit Results-Abschnitt, keine Volltexte. Volltexte liegen fuer diese Artikel nirgends im Repo.",
+  "records": 699,
+  "dokumente": 120,
+  "records_je_dokument": 5.83,
+  "dokumentart": [
+    "abstract_results_markdown"
+  ],
+  "split": {
+    "dev": 10,
+    "test": 110
+  },
+  "vorhanden": 120,
+  "fehlend": [],
+  "leer": [],
+  "zeichen": {
+    "summe": 1704448,
+    "min": 2266,
+    "median": 12489,
+    "max": 49917
+  },
+  "abweichung_zu_text_chars": {
+    "dateien_geprueft": 120,
+    "dateien_kuerzer": 120,
+    "dateien_laenger": 0,
+    "median": -208,
+    "min": -1412,
+    "max": -2,
+    "deutung": "systematisch etwas kuerzer, kein Dokument laenger; spricht fuer eine andere Zaehl- oder Formatierungsweise, nicht fuer fehlenden Text"
+  },
+  "volltext": {
+    "xml_dateien": 120,
+    "xml_mit_body": 0,
+    "markdown_dateien": 120,
+    "markdown_mit_tabelle": 0,
+    "markdown_mit_tabellenverweis": 67
+  },
+  "volltext_sonstwo_im_repo": {
+    "geprueft": "dateien unter data/ mit einer der 120 PMCIDs im Namen",
+    "treffer": 0
+  }
+}

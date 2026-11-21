@@ -135,6 +135,10 @@ Aus `P = R = 0,95` folgt `FP ≤ TP/19` und `FN ≤ TP/19`. Bei TP 2.014 sind da
 
 Dazu kommt eine harte Grenze: 164 Goldwerte stehen nach der gemessenen Klassifikation nicht im Dokument. Selbst eine perfekte Pipeline erreicht damit höchstens `1 − 164/2.773 = 0,9409` Recall. **F1 0,95 ist in der heutigen Annotation nicht erreichbar** — unabhängig vom Modell. Entweder werden die 164 Goldwerte geprüft, oder das Ziel wird angepasst. Das ist eine Entscheidung, keine Codeaufgabe.
 
+### Was „Dokument“ hier heißt
+
+Die 699 Records beziehen sich auf **120 Artikel** (5,83 Records je Artikel; 110 Test, 10 Dev). Alle 120 Dokumente liegen lokal, keines fehlt oder ist leer — aber es sind **keine Volltexte**, sondern strukturierte Abstracts mit Results-Abschnitt (`kind: abstract_results_markdown`, 1,7 Mio. Zeichen, Median 12.489). In den 120 XML-Dateien gibt es kein einziges `<body>`-Element; die Markdown-Dateien enthalten keine Tabellen, nur Verweise der Form „Table N“ (67 Dateien). Volltexte derselben Artikel liegen auch sonst nirgends im Repo (0 Treffer bei 1.310 fremden PMC-XML unter `data/`). Die 164 nicht gefundenen Goldwerte sind damit sehr wahrscheinlich Werte aus Volltexttabellen oder Abbildungen, die nie im Korpus waren. Messung: `dokumentbestand_20261121.py` → `dokumentbestand_20261121.json`.
+
 ## 10. Was nicht gemacht wurde
 
 - **Keine Netzläufe.** Phase E (Nachgenerierung der 37 Records, die nie versucht wurden, bzw. vollständiger 699er-Lauf) wurde nicht gestartet; sie braucht eine ausdrückliche Freigabe.
@@ -162,6 +166,7 @@ Risikofrei und sofort machbar sind danach zwei Dinge: die Einheitenprüfung als 
 | `ab_test_20261121.py` · `ab_test_results.json` · `.md` | Phase C, Varianten A/B/C |
 | `fehleranalyse_20261121.py` · `error_analysis.json` · `.md` | Phase D, Fehlerklassen |
 | `einheitenpruefung_20261121.py` · `.json` · `.md` | Einheitenprüfung über 699 Records |
+| `dokumentbestand_20261121.py` · `.json` | Bestand und Art der 120 Yun-Dokumente |
 | `improvement_roadmap.md` | Phase F, Priorisierung nach gemessenem Hebel |
 | `zusammenfassung_20261121.md` | dieses Dokument |
 | `public_benchmark/tests/test_benchmark_recovery_20261121.py` | 10 Tests auf Metriken und Altzahlen |
