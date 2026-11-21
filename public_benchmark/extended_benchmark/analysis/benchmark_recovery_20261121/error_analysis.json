@@ -1,0 +1,943 @@
+{
+  "stand": "2026-11-21",
+  "methode": {
+    "zahlabgleich": "zahlabgleich_20261121.zahl_positionen (exakt, ohne Rundungstoleranz)",
+    "gold_index": "gleiche Publikation, gleiches Feld, gleicher Wert bei anderem Record",
+    "grenze": "Kategorien 2, 3, 4, 5, 6, 7 sind ohne Goldzeile nicht sicher trennbar und stehen zusammengefasst; nicht trennbare Faelle werden nicht geraten."
+  },
+  "mengen": {
+    "yun20": {
+      "predictions": "public_benchmark/extended_benchmark/runs/yun20_8000_glm_cb_20261116/predictions.jsonl",
+      "records": 20,
+      "goldzellen": 78,
+      "vorhersagezellen": 67,
+      "fn": {
+        "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)": 8,
+        "1 Wert im Text, falsche Zelle gelesen": 4,
+        "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)": 3,
+        "10 Wert im Text nicht vorhanden": 2,
+        "9 nur gerundet im Text": 2
+      },
+      "fp": {
+        "2/3 falsche Zeile oder Spalte (nicht trennbar)": 4,
+        "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)": 4
+      },
+      "fn_gesamt": 19,
+      "fp_gesamt": 8,
+      "beispiele": {
+        "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:8",
+            "document": "PMC2363753",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 20.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:8",
+            "document": "PMC2363753",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 20.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:160",
+            "document": "PMC5056957",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 592.0,
+            "modell": null,
+            "fundstelle_zeile": 8,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:160",
+            "document": "PMC5056957",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": 0.61,
+            "modell": null,
+            "fundstelle_zeile": 29,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:160",
+            "document": "PMC5056957",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 1.8,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:160",
+            "document": "PMC5056957",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 459.0,
+            "modell": null,
+            "fundstelle_zeile": 8,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          }
+        ],
+        "10 Wert im Text nicht vorhanden": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:10",
+            "document": "PMC2363753",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 20.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:10",
+            "document": "PMC2363753",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 20.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          }
+        ],
+        "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:10",
+            "document": "PMC2363753",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": 5.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:220",
+            "document": "PMC5459456",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 8.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:220",
+            "document": "PMC5459456",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 8.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          }
+        ],
+        "9 nur gerundet im Text": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:447",
+            "document": "PMC4879328",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 2.29,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:447",
+            "document": "PMC4879328",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 3.84,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          }
+        ],
+        "1 Wert im Text, falsche Zelle gelesen": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": 38.1,
+            "modell": null,
+            "fundstelle_zeile": 40,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 9.5,
+            "modell": null,
+            "fundstelle_zeile": 70,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": 31.5,
+            "modell": null,
+            "fundstelle_zeile": 70,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 7.4,
+            "modell": null,
+            "fundstelle_zeile": 70,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          }
+        ],
+        "2/3 falsche Zeile oder Spalte (nicht trennbar)": [
+          {
+            "seite": "FP",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 7.8,
+            "fundstelle_zeile": 72,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 0.4,
+            "fundstelle_zeile": 72,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 1.7,
+            "fundstelle_zeile": 16,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 0.6,
+            "fundstelle_zeile": 16,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          }
+        ],
+        "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)": [
+          {
+            "seite": "FP",
+            "record_id": "yun2024:678",
+            "document": "PMC5777419",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 1.1,
+            "fundstelle_zeile": 37,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:678",
+            "document": "PMC5777419",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 3.0,
+            "fundstelle_zeile": 1,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:678",
+            "document": "PMC5777419",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 2.9,
+            "fundstelle_zeile": 13,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:678",
+            "document": "PMC5777419",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 25.4,
+            "fundstelle_zeile": 37,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          }
+        ]
+      }
+    },
+    "p5_103": {
+      "predictions": "public_benchmark/extended_benchmark/runs/yun699_p5_24000_20261118/predictions.jsonl",
+      "records": 103,
+      "goldzellen": 423,
+      "vorhersagezellen": 271,
+      "fn": {
+        "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)": 138,
+        "1 Wert im Text, falsche Zelle gelesen": 48,
+        "9 nur gerundet im Text": 26,
+        "10 Wert im Text nicht vorhanden": 22,
+        "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)": 19
+      },
+      "fp": {
+        "2/3 falsche Zeile oder Spalte (nicht trennbar)": 68,
+        "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)": 21,
+        "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation": 9,
+        "8 Zahl im Dokument nicht gefunden": 3
+      },
+      "fn_gesamt": 253,
+      "fp_gesamt": 101,
+      "beispiele": {
+        "9 nur gerundet im Text": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:6",
+            "document": "PMC1574360",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 1.37,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:6",
+            "document": "PMC1574360",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 0.32,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 81.63,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:110",
+            "document": "PMC4319071",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 2.79,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:110",
+            "document": "PMC4319071",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 2.71,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:114",
+            "document": "PMC4319071",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 1.71,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "9 nur gerundet im Text"
+          }
+        ],
+        "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 393.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": 38.1,
+            "modell": null,
+            "fundstelle_zeile": 40,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": 9.5,
+            "modell": null,
+            "fundstelle_zeile": 70,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 199.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": 31.5,
+            "modell": null,
+            "fundstelle_zeile": 70,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:30",
+            "document": "PMC3003523",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 7.4,
+            "modell": null,
+            "fundstelle_zeile": 70,
+            "status": "8 Ausfall/leere Ausgabe (Zeile ohne Zelle)"
+          }
+        ],
+        "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:54",
+            "document": "PMC3195393",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 562.0,
+            "modell": null,
+            "fundstelle_zeile": 111,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:54",
+            "document": "PMC3195393",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 463.0,
+            "modell": null,
+            "fundstelle_zeile": 111,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:114",
+            "document": "PMC4319071",
+            "field": "comparator_standard_deviation",
+            "arm": "comparator",
+            "gold": 1.67,
+            "modell": null,
+            "fundstelle_zeile": 268,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:117",
+            "document": "PMC4323894",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": 15.4,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:178",
+            "document": "PMC5086025",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 26.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:178",
+            "document": "PMC5086025",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": 14.0,
+            "modell": null,
+            "fundstelle_zeile": 114,
+            "status": "1 Wert im Text, Schluessel nicht gefunden (Zeile/Spalte)"
+          }
+        ],
+        "10 Wert im Text nicht vorhanden": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:85",
+            "document": "PMC3687098",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": 6953.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:85",
+            "document": "PMC3687098",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": 6403.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:84",
+            "document": "PMC3687098",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": 178.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:84",
+            "document": "PMC3687098",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": 124.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:86",
+            "document": "PMC3687098",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": 773.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:86",
+            "document": "PMC3687098",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": 689.0,
+            "modell": null,
+            "fundstelle_zeile": null,
+            "status": "10 Wert im Text nicht vorhanden"
+          }
+        ],
+        "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)": [
+          {
+            "seite": "FP",
+            "record_id": "yun2024:85",
+            "document": "PMC3687098",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 0.9,
+            "fundstelle_zeile": 67,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:85",
+            "document": "PMC3687098",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 0.93,
+            "fundstelle_zeile": 67,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:117",
+            "document": "PMC4323894",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 2.0,
+            "fundstelle_zeile": 1,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:154",
+            "document": "PMC5055753",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 2.5,
+            "fundstelle_zeile": 17,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:154",
+            "document": "PMC5055753",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 20.0,
+            "fundstelle_zeile": 17,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:169",
+            "document": "PMC5079604",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 5.0,
+            "fundstelle_zeile": 11,
+            "status": "7 Schluessel nicht im Gold (Feldzuordnung oder Goldluecke)"
+          }
+        ],
+        "2/3 falsche Zeile oder Spalte (nicht trennbar)": [
+          {
+            "seite": "FP",
+            "record_id": "yun2024:84",
+            "document": "PMC3687098",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 2.3,
+            "fundstelle_zeile": 81,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:84",
+            "document": "PMC3687098",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 1.8,
+            "fundstelle_zeile": 91,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:86",
+            "document": "PMC3687098",
+            "field": "intervention_events",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 0.1,
+            "fundstelle_zeile": 40,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:86",
+            "document": "PMC3687098",
+            "field": "comparator_events",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 0.1,
+            "fundstelle_zeile": 40,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 456.0,
+            "fundstelle_zeile": 1,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 170.63,
+            "fundstelle_zeile": 103,
+            "status": "2/3 falsche Zeile oder Spalte (nicht trennbar)"
+          }
+        ],
+        "1 Wert im Text, falsche Zelle gelesen": [
+          {
+            "seite": "FN",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 456.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": 167.61,
+            "modell": null,
+            "fundstelle_zeile": 114,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "comparator_group_size",
+            "arm": "comparator",
+            "gold": 459.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": 173.28,
+            "modell": null,
+            "fundstelle_zeile": 111,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:110",
+            "document": "PMC4319071",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": 459.0,
+            "modell": null,
+            "fundstelle_zeile": 1,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          },
+          {
+            "seite": "FN",
+            "record_id": "yun2024:110",
+            "document": "PMC4319071",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": 2.5,
+            "modell": null,
+            "fundstelle_zeile": 111,
+            "status": "1 Wert im Text, falsche Zelle gelesen"
+          }
+        ],
+        "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation": [
+          {
+            "seite": "FP",
+            "record_id": "yun2024:113",
+            "document": "PMC4319071",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 459.0,
+            "fundstelle_zeile": 1,
+            "status": "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:110",
+            "document": "PMC4319071",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 456.0,
+            "fundstelle_zeile": 1,
+            "status": "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:114",
+            "document": "PMC4319071",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 459.0,
+            "fundstelle_zeile": 1,
+            "status": "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:174",
+            "document": "PMC5079604",
+            "field": "intervention_group_size",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 17.0,
+            "fundstelle_zeile": 1,
+            "status": "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:215",
+            "document": "PMC5459456",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 0.3,
+            "fundstelle_zeile": 33,
+            "status": "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:214",
+            "document": "PMC5459456",
+            "field": "intervention_standard_deviation",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 0.3,
+            "fundstelle_zeile": 33,
+            "status": "4/6/7 Wert gehoert zu anderem Arm/Population/Outcome derselben Publikation"
+          }
+        ],
+        "8 Zahl im Dokument nicht gefunden": [
+          {
+            "seite": "FP",
+            "record_id": "yun2024:151",
+            "document": "PMC4996097",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 11609.0,
+            "fundstelle_zeile": null,
+            "status": "8 Zahl im Dokument nicht gefunden"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:151",
+            "document": "PMC4996097",
+            "field": "intervention_mean",
+            "arm": "intervention",
+            "gold": null,
+            "modell": 17310.0,
+            "fundstelle_zeile": null,
+            "status": "8 Zahl im Dokument nicht gefunden"
+          },
+          {
+            "seite": "FP",
+            "record_id": "yun2024:151",
+            "document": "PMC4996097",
+            "field": "comparator_mean",
+            "arm": "comparator",
+            "gold": null,
+            "modell": 18177.0,
+            "fundstelle_zeile": null,
+            "status": "8 Zahl im Dokument nicht gefunden"
+          }
+        ]
+      }
+    },
+    "hybrid_699": {
+      "quelle": "public_benchmark/extended_benchmark/analysis/f1_offensive_20261121/fehlerursachen_20261121.json",
+      "beschreibung": "GLM auf 596 Records plus P5 auf 102; gemessene Klassifikation uebernommen",
+      "fn": {
+        "10 Information im Dokument nicht vorhanden": 164,
+        "1 Wert im Prompt, nicht ausgegeben": 118,
+        "1 Wert im Text, falsch gebunden (Zeile/Spalte/Arm/Zeitpunkt nicht trennbar)": 295,
+        "0 leere Modellausgabe (kein Lesen, kein Ausfall)": 182
+      },
+      "fp": {
+        "9 Einheit/Skalierung (Faktor oder Rate als Anzahl)": 40,
+        "1 falscher Wert an vorhandenem Schluessel (Bindung)": 270,
+        "7 abweichendes Outcome (Wert eines anderen Records derselben Publikation)": 160,
+        "8 Zahl steht nirgends im Dokument": 10,
+        "8 doppelte Zelle": 4,
+        "5 falscher Zeitpunkt (Baseline- oder Aenderungswert)": 22,
+        "7 falsches Feld": 1
+      },
+      "fn_gesamt": 759,
+      "fp_gesamt": 507
+    }
+  }
+}

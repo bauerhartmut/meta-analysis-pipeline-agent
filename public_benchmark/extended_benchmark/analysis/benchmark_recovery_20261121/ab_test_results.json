@@ -1,0 +1,502 @@
+{
+  "stand": "2026-11-21",
+  "grundlage": {
+    "records": 20,
+    "goldzellen": 78,
+    "predictions": "public_benchmark/extended_benchmark/runs/yun20_8000_glm_cb_20261116/predictions.jsonl",
+    "regelwerk": "analysis/f1_offensive_20261121/zielzeile_alle_20261121.lies",
+    "regelzellen_gesamt": 17,
+    "regelzellen_je_record": {
+      "yun2024:220": 4,
+      "yun2024:410": 2,
+      "yun2024:447": 6,
+      "yun2024:551": 2,
+      "yun2024:160": 1,
+      "yun2024:678": 2
+    }
+  },
+  "varianten": {
+    "A": {
+      "feld_arm_conditional": {
+        "modus": "feld_arm",
+        "umfang": "conditional",
+        "toleranz": 1e-06,
+        "records_gesamt": 20,
+        "records_bewertet": 17,
+        "records_mit_zeile": 20,
+        "records_mit_zellen": 17,
+        "records_vollstaendig": 14,
+        "records_ohne_gold": 1,
+        "records_ohne_vorhersage": 3,
+        "goldzellen": 78,
+        "goldzellen_bewertbar": 70,
+        "goldzellen_ohne_wert": 0,
+        "vergleichbare_zellen": 63,
+        "vorhersagezellen": 67,
+        "dubletten_verworfen": 0,
+        "tp": 59,
+        "fp": 8,
+        "fp_dublette": 0,
+        "fp_wert": 4,
+        "fp_fremdschluessel": 4,
+        "zellen_ohne_gold": 0,
+        "fn": 11,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.880597,
+        "recall": 0.842857,
+        "f1": 0.861314
+      },
+      "feld_arm_end_to_end": {
+        "modus": "feld_arm",
+        "umfang": "end_to_end",
+        "toleranz": 1e-06,
+        "records_gesamt": 20,
+        "records_bewertet": 19,
+        "records_mit_zeile": 20,
+        "records_mit_zellen": 17,
+        "records_vollstaendig": 14,
+        "records_ohne_gold": 1,
+        "records_ohne_vorhersage": 3,
+        "goldzellen": 78,
+        "goldzellen_bewertbar": 78,
+        "goldzellen_ohne_wert": 0,
+        "vergleichbare_zellen": 63,
+        "vorhersagezellen": 67,
+        "dubletten_verworfen": 0,
+        "tp": 59,
+        "fp": 8,
+        "fp_dublette": 0,
+        "fp_wert": 4,
+        "fp_fremdschluessel": 4,
+        "zellen_ohne_gold": 0,
+        "fn": 19,
+        "fn_ohne_vorhersage": 8,
+        "precision": 0.880597,
+        "recall": 0.75641,
+        "f1": 0.813793
+      },
+      "yun_alt": {
+        "logik": "yun_alt (auswerte_yun699.py)",
+        "records": 20,
+        "goldzellen": 78,
+        "richtig": 59,
+        "falsch": 4,
+        "fehlend": 15,
+        "ohne_gold": 4,
+        "precision": 0.936508,
+        "recall": 0.75641,
+        "f1": 0.836879,
+        "precision_inkl_zellen_ohne_gold": 0.880597,
+        "mae": 1.206349,
+        "abweichungen": [
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_mean",
+            "gold": 38.1,
+            "modell": 7.8
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_standard_deviation",
+            "gold": 9.5,
+            "modell": 0.4
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_mean",
+            "gold": 31.5,
+            "modell": 1.7
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_standard_deviation",
+            "gold": 7.4,
+            "modell": 0.6
+          }
+        ]
+      }
+    },
+    "B": {
+      "feld_arm_conditional": {
+        "modus": "feld_arm",
+        "umfang": "conditional",
+        "toleranz": 1e-06,
+        "records_gesamt": 20,
+        "records_bewertet": 18,
+        "records_mit_zeile": 20,
+        "records_mit_zellen": 18,
+        "records_vollstaendig": 15,
+        "records_ohne_gold": 1,
+        "records_ohne_vorhersage": 2,
+        "goldzellen": 78,
+        "goldzellen_bewertbar": 76,
+        "goldzellen_ohne_wert": 0,
+        "vergleichbare_zellen": 66,
+        "vorhersagezellen": 70,
+        "dubletten_verworfen": 0,
+        "tp": 61,
+        "fp": 9,
+        "fp_dublette": 0,
+        "fp_wert": 5,
+        "fp_fremdschluessel": 4,
+        "zellen_ohne_gold": 0,
+        "fn": 15,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.871429,
+        "recall": 0.802632,
+        "f1": 0.835616
+      },
+      "feld_arm_end_to_end": {
+        "modus": "feld_arm",
+        "umfang": "end_to_end",
+        "toleranz": 1e-06,
+        "records_gesamt": 20,
+        "records_bewertet": 19,
+        "records_mit_zeile": 20,
+        "records_mit_zellen": 18,
+        "records_vollstaendig": 15,
+        "records_ohne_gold": 1,
+        "records_ohne_vorhersage": 2,
+        "goldzellen": 78,
+        "goldzellen_bewertbar": 78,
+        "goldzellen_ohne_wert": 0,
+        "vergleichbare_zellen": 66,
+        "vorhersagezellen": 70,
+        "dubletten_verworfen": 0,
+        "tp": 61,
+        "fp": 9,
+        "fp_dublette": 0,
+        "fp_wert": 5,
+        "fp_fremdschluessel": 4,
+        "zellen_ohne_gold": 0,
+        "fn": 17,
+        "fn_ohne_vorhersage": 2,
+        "precision": 0.871429,
+        "recall": 0.782051,
+        "f1": 0.824324
+      },
+      "yun_alt": {
+        "logik": "yun_alt (auswerte_yun699.py)",
+        "records": 20,
+        "goldzellen": 78,
+        "richtig": 61,
+        "falsch": 5,
+        "fehlend": 12,
+        "ohne_gold": 4,
+        "precision": 0.924242,
+        "recall": 0.782051,
+        "f1": 0.847222,
+        "precision_inkl_zellen_ohne_gold": 0.871429,
+        "mae": 9.757576,
+        "abweichungen": [
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_mean",
+            "gold": 38.1,
+            "modell": 7.8
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_standard_deviation",
+            "gold": 9.5,
+            "modell": 0.4
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_mean",
+            "gold": 31.5,
+            "modell": 1.7
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_standard_deviation",
+            "gold": 7.4,
+            "modell": 0.6
+          },
+          {
+            "record_id": "yun2024:160",
+            "field": "intervention_group_size",
+            "gold": 592.0,
+            "modell": 24.0
+          }
+        ]
+      }
+    },
+    "C": {
+      "feld_arm_conditional": {
+        "modus": "feld_arm",
+        "umfang": "conditional",
+        "toleranz": 1e-06,
+        "records_gesamt": 20,
+        "records_bewertet": 18,
+        "records_mit_zeile": 20,
+        "records_mit_zellen": 18,
+        "records_vollstaendig": 15,
+        "records_ohne_gold": 1,
+        "records_ohne_vorhersage": 2,
+        "goldzellen": 78,
+        "goldzellen_bewertbar": 76,
+        "goldzellen_ohne_wert": 0,
+        "vergleichbare_zellen": 66,
+        "vorhersagezellen": 70,
+        "dubletten_verworfen": 0,
+        "tp": 61,
+        "fp": 9,
+        "fp_dublette": 0,
+        "fp_wert": 5,
+        "fp_fremdschluessel": 4,
+        "zellen_ohne_gold": 0,
+        "fn": 15,
+        "fn_ohne_vorhersage": 0,
+        "precision": 0.871429,
+        "recall": 0.802632,
+        "f1": 0.835616
+      },
+      "feld_arm_end_to_end": {
+        "modus": "feld_arm",
+        "umfang": "end_to_end",
+        "toleranz": 1e-06,
+        "records_gesamt": 20,
+        "records_bewertet": 19,
+        "records_mit_zeile": 20,
+        "records_mit_zellen": 18,
+        "records_vollstaendig": 15,
+        "records_ohne_gold": 1,
+        "records_ohne_vorhersage": 2,
+        "goldzellen": 78,
+        "goldzellen_bewertbar": 78,
+        "goldzellen_ohne_wert": 0,
+        "vergleichbare_zellen": 66,
+        "vorhersagezellen": 70,
+        "dubletten_verworfen": 0,
+        "tp": 61,
+        "fp": 9,
+        "fp_dublette": 0,
+        "fp_wert": 5,
+        "fp_fremdschluessel": 4,
+        "zellen_ohne_gold": 0,
+        "fn": 17,
+        "fn_ohne_vorhersage": 2,
+        "precision": 0.871429,
+        "recall": 0.782051,
+        "f1": 0.824324
+      },
+      "yun_alt": {
+        "logik": "yun_alt (auswerte_yun699.py)",
+        "records": 20,
+        "goldzellen": 78,
+        "richtig": 61,
+        "falsch": 5,
+        "fehlend": 12,
+        "ohne_gold": 4,
+        "precision": 0.924242,
+        "recall": 0.782051,
+        "f1": 0.847222,
+        "precision_inkl_zellen_ohne_gold": 0.871429,
+        "mae": 9.757576,
+        "abweichungen": [
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_mean",
+            "gold": 38.1,
+            "modell": 7.8
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_standard_deviation",
+            "gold": 9.5,
+            "modell": 0.4
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_mean",
+            "gold": 31.5,
+            "modell": 1.7
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_standard_deviation",
+            "gold": 7.4,
+            "modell": 0.6
+          },
+          {
+            "record_id": "yun2024:160",
+            "field": "intervention_group_size",
+            "gold": 592.0,
+            "modell": 24.0
+          }
+        ]
+      }
+    }
+  },
+  "uebergaenge": {
+    "A_nach_B": {
+      "beide_richtig": 59,
+      "ueberschrieben_richtig": 0,
+      "neu_richtig": 2,
+      "beide_falsch": 4,
+      "neu_falsch": 1,
+      "bleibt_leer": 12,
+      "regelzelle_auf_bereits_richtigem_schluessel": 0
+    },
+    "A_nach_C": {
+      "beide_richtig": 59,
+      "ueberschrieben_richtig": 0,
+      "neu_richtig": 2,
+      "beide_falsch": 4,
+      "neu_falsch": 1,
+      "bleibt_leer": 12,
+      "regelzelle_auf_bereits_richtigem_schluessel": 0
+    }
+  },
+  "regelzellen": {
+    "yun2024:220": [
+      {
+        "field": "intervention_mean",
+        "arm": "intervention",
+        "value": 4.5,
+        "quelle": "zielzeile",
+        "zeile": 15,
+        "abgeleitet": null
+      },
+      {
+        "field": "intervention_standard_deviation",
+        "arm": "intervention",
+        "value": 2.2,
+        "quelle": "zielzeile",
+        "zeile": 15,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_mean",
+        "arm": "comparator",
+        "value": 3.9,
+        "quelle": "zielzeile",
+        "zeile": 15,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_standard_deviation",
+        "arm": "comparator",
+        "value": 2.3,
+        "quelle": "zielzeile",
+        "zeile": 15,
+        "abgeleitet": null
+      }
+    ],
+    "yun2024:410": [
+      {
+        "field": "comparator_mean",
+        "arm": "comparator",
+        "value": 67.8,
+        "quelle": "zielzeile",
+        "zeile": 68,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_standard_deviation",
+        "arm": "comparator",
+        "value": 10.3,
+        "quelle": "zielzeile",
+        "zeile": 68,
+        "abgeleitet": null
+      }
+    ],
+    "yun2024:447": [
+      {
+        "field": "intervention_mean",
+        "arm": "intervention",
+        "value": -0.55,
+        "quelle": "armzeile",
+        "zeile": 125,
+        "abgeleitet": null
+      },
+      {
+        "field": "intervention_standard_deviation",
+        "arm": "intervention",
+        "value": 2.29,
+        "quelle": "armzeile",
+        "zeile": 125,
+        "abgeleitet": true
+      },
+      {
+        "field": "intervention_group_size",
+        "arm": "intervention",
+        "value": 104.0,
+        "quelle": "unterschrift_n",
+        "zeile": 125,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_mean",
+        "arm": "comparator",
+        "value": 0.31,
+        "quelle": "armzeile",
+        "zeile": 127,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_standard_deviation",
+        "arm": "comparator",
+        "value": 3.84,
+        "quelle": "armzeile",
+        "zeile": 127,
+        "abgeleitet": true
+      },
+      {
+        "field": "comparator_group_size",
+        "arm": "comparator",
+        "value": 114.0,
+        "quelle": "unterschrift_n",
+        "zeile": 125,
+        "abgeleitet": null
+      }
+    ],
+    "yun2024:551": [
+      {
+        "field": "intervention_group_size",
+        "arm": "intervention",
+        "value": 18.0,
+        "quelle": "zeile",
+        "zeile": 6,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_group_size",
+        "arm": "comparator",
+        "value": 19.0,
+        "quelle": "zeile",
+        "zeile": 6,
+        "abgeleitet": null
+      }
+    ],
+    "yun2024:160": [
+      {
+        "field": "intervention_group_size",
+        "arm": "intervention",
+        "value": 24.0,
+        "quelle": "zeile",
+        "zeile": 1,
+        "abgeleitet": null
+      }
+    ],
+    "yun2024:678": [
+      {
+        "field": "intervention_group_size",
+        "arm": "intervention",
+        "value": 16.0,
+        "quelle": "position",
+        "zeile": 8,
+        "abgeleitet": null
+      },
+      {
+        "field": "comparator_group_size",
+        "arm": "comparator",
+        "value": 15.0,
+        "quelle": "position",
+        "zeile": 8,
+        "abgeleitet": null
+      }
+    ]
+  }
+}

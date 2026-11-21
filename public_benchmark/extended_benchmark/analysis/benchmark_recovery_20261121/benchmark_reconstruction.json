@@ -1,0 +1,946 @@
+{
+  "stand": "2026-11-21",
+  "zweck": "Rekonstruktion der Altzahlen und Nachweis der Bewertungsdifferenz",
+  "quellen": {
+    "records": "public_benchmark/extended_benchmark/yun_full/records/yun699.jsonl",
+    "laeufe": {}
+  },
+  "lauf": {
+    "yun20_8000_glm_cb_20261116": {
+      "beschreibung": "20 Records, GLM-5.3, 8.000 Tokens, Prompt v2_timepoint_cb",
+      "predictions": "public_benchmark/extended_benchmark/runs/yun20_8000_glm_cb_20261116/predictions.jsonl",
+      "zeilen": 20,
+      "records": 20,
+      "kopf": "Zeile: Modell gwdg/glm-5.3 | Prompt v2_timepoint_cb | max_tokens 8000 | temperature 0.0",
+      "gold_hash": "30c1d570d0db10d12ea1ce6b412c1853ad4fa2326137b05c09d7502fa534cffe",
+      "goldzellen": 78,
+      "bewertungen": {
+        "yun_alt": {
+          "logik": "yun_alt (auswerte_yun699.py)",
+          "records": 20,
+          "goldzellen": 78,
+          "richtig": 59,
+          "falsch": 4,
+          "fehlend": 15,
+          "ohne_gold": 4,
+          "precision": 0.936508,
+          "recall": 0.75641,
+          "f1": 0.836879,
+          "precision_inkl_zellen_ohne_gold": 0.880597,
+          "mae": 1.206349,
+          "abweichungen": [
+            {
+              "record_id": "yun2024:30",
+              "field": "intervention_mean",
+              "gold": 38.1,
+              "modell": 7.8
+            },
+            {
+              "record_id": "yun2024:30",
+              "field": "intervention_standard_deviation",
+              "gold": 9.5,
+              "modell": 0.4
+            },
+            {
+              "record_id": "yun2024:30",
+              "field": "comparator_mean",
+              "gold": 31.5,
+              "modell": 1.7
+            },
+            {
+              "record_id": "yun2024:30",
+              "field": "comparator_standard_deviation",
+              "gold": 7.4,
+              "modell": 0.6
+            }
+          ]
+        },
+        "feld_arm_end_to_end": {
+          "modus": "feld_arm",
+          "umfang": "end_to_end",
+          "toleranz": 1e-06,
+          "records_gesamt": 20,
+          "records_bewertet": 19,
+          "records_mit_zeile": 20,
+          "records_mit_zellen": 17,
+          "records_vollstaendig": 14,
+          "records_ohne_gold": 1,
+          "records_ohne_vorhersage": 3,
+          "goldzellen": 78,
+          "goldzellen_bewertbar": 78,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 63,
+          "vorhersagezellen": 67,
+          "dubletten_verworfen": 0,
+          "tp": 59,
+          "fp": 8,
+          "fp_dublette": 0,
+          "fp_wert": 4,
+          "fp_fremdschluessel": 4,
+          "zellen_ohne_gold": 0,
+          "fn": 19,
+          "fn_ohne_vorhersage": 8,
+          "precision": 0.880597,
+          "recall": 0.75641,
+          "f1": 0.813793
+        },
+        "feld_arm_conditional": {
+          "modus": "feld_arm",
+          "umfang": "conditional",
+          "toleranz": 1e-06,
+          "records_gesamt": 20,
+          "records_bewertet": 17,
+          "records_mit_zeile": 20,
+          "records_mit_zellen": 17,
+          "records_vollstaendig": 14,
+          "records_ohne_gold": 1,
+          "records_ohne_vorhersage": 3,
+          "goldzellen": 78,
+          "goldzellen_bewertbar": 70,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 63,
+          "vorhersagezellen": 67,
+          "dubletten_verworfen": 0,
+          "tp": 59,
+          "fp": 8,
+          "fp_dublette": 0,
+          "fp_wert": 4,
+          "fp_fremdschluessel": 4,
+          "zellen_ohne_gold": 0,
+          "fn": 11,
+          "fn_ohne_vorhersage": 0,
+          "precision": 0.880597,
+          "recall": 0.842857,
+          "f1": 0.861314
+        },
+        "feld_end_to_end": {
+          "modus": "feld",
+          "umfang": "end_to_end",
+          "toleranz": 1e-06,
+          "records_gesamt": 20,
+          "records_bewertet": 19,
+          "records_mit_zeile": 20,
+          "records_mit_zellen": 17,
+          "records_vollstaendig": 14,
+          "records_ohne_gold": 1,
+          "records_ohne_vorhersage": 3,
+          "goldzellen": 78,
+          "goldzellen_bewertbar": 78,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 63,
+          "vorhersagezellen": 67,
+          "dubletten_verworfen": 0,
+          "tp": 59,
+          "fp": 8,
+          "fp_dublette": 0,
+          "fp_wert": 4,
+          "fp_fremdschluessel": 4,
+          "zellen_ohne_gold": 0,
+          "fn": 19,
+          "fn_ohne_vorhersage": 8,
+          "precision": 0.880597,
+          "recall": 0.75641,
+          "f1": 0.813793
+        },
+        "feld_conditional": {
+          "modus": "feld",
+          "umfang": "conditional",
+          "toleranz": 1e-06,
+          "records_gesamt": 20,
+          "records_bewertet": 17,
+          "records_mit_zeile": 20,
+          "records_mit_zellen": 17,
+          "records_vollstaendig": 14,
+          "records_ohne_gold": 1,
+          "records_ohne_vorhersage": 3,
+          "goldzellen": 78,
+          "goldzellen_bewertbar": 70,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 63,
+          "vorhersagezellen": 67,
+          "dubletten_verworfen": 0,
+          "tp": 59,
+          "fp": 8,
+          "fp_dublette": 0,
+          "fp_wert": 4,
+          "fp_fremdschluessel": 4,
+          "zellen_ohne_gold": 0,
+          "fn": 11,
+          "fn_ohne_vorhersage": 0,
+          "precision": 0.880597,
+          "recall": 0.842857,
+          "f1": 0.861314
+        }
+      },
+      "reproduktion": {
+        "f1_soll": 0.8369,
+        "f1_ist": 0.836879,
+        "f1_abstand": -2.1e-05,
+        "precision_soll": 0.9365,
+        "precision_ist": 0.936508,
+        "precision_abstand": 8e-06,
+        "recall_soll": 0.7564,
+        "recall_ist": 0.75641,
+        "recall_abstand": 1e-05,
+        "exakt": true
+      },
+      "gespeicherte_auswertung": {
+        "run": "yun20_8000_glm_cb_20261116",
+        "records": 20,
+        "tokens": 48516,
+        "zeit_summiert_s": 218.1,
+        "zellen": {
+          "gold": 78,
+          "richtig": 59,
+          "falsch": 4,
+          "fehlend": 15,
+          "ohne_gold": 4
+        },
+        "precision": 0.9365,
+        "precision_inkl_zellen_ohne_gold": 0.8806,
+        "recall": 0.7564,
+        "f1": 0.8369,
+        "abdeckung": 0.7564,
+        "mae": 1.2063,
+        "records_status": {
+          "leere_antwort": 2,
+          "exakt_yun": 13,
+          "exakt_strict": 12,
+          "teilweise": 5,
+          "technischer_ausfall": 1
+        },
+        "technische_ausfaelle": 1,
+        "leere_antworten": 2,
+        "je_feld": {
+          "comparator_events": {
+            "richtig": 4,
+            "fehlend": 1
+          },
+          "comparator_group_size": {
+            "fehlend": 4,
+            "richtig": 13
+          },
+          "comparator_mean": {
+            "richtig": 7,
+            "falsch": 1,
+            "fehlend": 1,
+            "ohne_gold": 1
+          },
+          "comparator_standard_deviation": {
+            "richtig": 5,
+            "fehlend": 2,
+            "falsch": 1,
+            "ohne_gold": 1
+          },
+          "intervention_events": {
+            "richtig": 5
+          },
+          "intervention_group_size": {
+            "fehlend": 4,
+            "richtig": 13
+          },
+          "intervention_mean": {
+            "richtig": 7,
+            "falsch": 1,
+            "fehlend": 1,
+            "ohne_gold": 1
+          },
+          "intervention_standard_deviation": {
+            "richtig": 5,
+            "fehlend": 2,
+            "falsch": 1,
+            "ohne_gold": 1
+          }
+        },
+        "je_arm": {
+          "comparator": {
+            "fehlend": 8,
+            "richtig": 29,
+            "falsch": 2,
+            "ohne_gold": 2
+          },
+          "intervention": {
+            "fehlend": 7,
+            "richtig": 30,
+            "falsch": 2,
+            "ohne_gold": 2
+          }
+        },
+        "je_outcome_typ": {
+          "binary": {
+            "richtig": 17,
+            "fehlend": 3
+          },
+          "continuous": {
+            "fehlend": 12,
+            "richtig": 42,
+            "falsch": 4
+          }
+        },
+        "abweichungen": [
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_mean",
+            "gold": 38.1,
+            "modell": 7.8,
+            "outcome": "Short-Form 36-Items improvement"
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "intervention_standard_deviation",
+            "gold": 9.5,
+            "modell": 0.4,
+            "outcome": "Short-Form 36-Items improvement"
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_mean",
+            "gold": 31.5,
+            "modell": 1.7,
+            "outcome": "Short-Form 36-Items improvement"
+          },
+          {
+            "record_id": "yun2024:30",
+            "field": "comparator_standard_deviation",
+            "gold": 7.4,
+            "modell": 0.6,
+            "outcome": "Short-Form 36-Items improvement"
+          }
+        ]
+      }
+    },
+    "yun699_test60_20261116": {
+      "beschreibung": "60 Records, GLM-5.3, 4.000 Tokens, Prompt v2_timepoint",
+      "predictions": "public_benchmark/extended_benchmark/runs/yun699_test60_20261116/predictions.jsonl",
+      "zeilen": 60,
+      "records": 60,
+      "kopf": "Zeile: Modell gwdg/glm-5.3 | Prompt v2_timepoint | max_tokens 4000 | temperature 0.0",
+      "gold_hash": "eaad2848405757e3506f00330a788d81f43c991bb00d8a1dc15a88b62c37c9f5",
+      "goldzellen": 236,
+      "bewertungen": {
+        "yun_alt": {
+          "logik": "yun_alt (auswerte_yun699.py)",
+          "records": 60,
+          "goldzellen": 236,
+          "richtig": 144,
+          "falsch": 29,
+          "fehlend": 63,
+          "ohne_gold": 7,
+          "precision": 0.83237,
+          "recall": 0.610169,
+          "f1": 0.704156,
+          "precision_inkl_zellen_ohne_gold": 0.8,
+          "mae": 6.205838,
+          "abweichungen": [
+            {
+              "record_id": "yun2024:110",
+              "field": "intervention_group_size",
+              "gold": 459.0,
+              "modell": 456.0
+            },
+            {
+              "record_id": "yun2024:110",
+              "field": "intervention_mean",
+              "gold": 2.5,
+              "modell": 3.3
+            },
+            {
+              "record_id": "yun2024:110",
+              "field": "intervention_standard_deviation",
+              "gold": 2.79,
+              "modell": 2.94
+            },
+            {
+              "record_id": "yun2024:110",
+              "field": "comparator_mean",
+              "gold": 2.84,
+              "modell": 3.19
+            },
+            {
+              "record_id": "yun2024:110",
+              "field": "comparator_standard_deviation",
+              "gold": 2.71,
+              "modell": 2.74
+            },
+            {
+              "record_id": "yun2024:118",
+              "field": "intervention_group_size",
+              "gold": 10.0,
+              "modell": 19.0
+            },
+            {
+              "record_id": "yun2024:246",
+              "field": "intervention_mean",
+              "gold": 0.74,
+              "modell": 74.0
+            },
+            {
+              "record_id": "yun2024:246",
+              "field": "intervention_standard_deviation",
+              "gold": 0.05,
+              "modell": 5.0
+            },
+            {
+              "record_id": "yun2024:246",
+              "field": "comparator_mean",
+              "gold": 0.83,
+              "modell": 83.0
+            },
+            {
+              "record_id": "yun2024:246",
+              "field": "comparator_standard_deviation",
+              "gold": 0.05,
+              "modell": 5.0
+            },
+            {
+              "record_id": "yun2024:335",
+              "field": "intervention_group_size",
+              "gold": 45.0,
+              "modell": 47.0
+            },
+            {
+              "record_id": "yun2024:335",
+              "field": "intervention_mean",
+              "gold": -4.7,
+              "modell": -5.2
+            },
+            {
+              "record_id": "yun2024:335",
+              "field": "comparator_group_size",
+              "gold": 47.0,
+              "modell": 45.0
+            },
+            {
+              "record_id": "yun2024:335",
+              "field": "comparator_mean",
+              "gold": -5.2,
+              "modell": -4.7
+            },
+            {
+              "record_id": "yun2024:359",
+              "field": "intervention_group_size",
+              "gold": 720.0,
+              "modell": 919.0
+            },
+            {
+              "record_id": "yun2024:359",
+              "field": "comparator_group_size",
+              "gold": 682.0,
+              "modell": 922.0
+            },
+            {
+              "record_id": "yun2024:369",
+              "field": "intervention_events",
+              "gold": 51.0,
+              "modell": 86.0
+            },
+            {
+              "record_id": "yun2024:369",
+              "field": "comparator_events",
+              "gold": 57.0,
+              "modell": 89.0
+            },
+            {
+              "record_id": "yun2024:447",
+              "field": "intervention_group_size",
+              "gold": 104.0,
+              "modell": 114.0
+            },
+            {
+              "record_id": "yun2024:524",
+              "field": "intervention_standard_deviation",
+              "gold": 0.46,
+              "modell": 1.09
+            },
+            {
+              "record_id": "yun2024:524",
+              "field": "comparator_standard_deviation",
+              "gold": 0.47,
+              "modell": 2.29
+            },
+            {
+              "record_id": "yun2024:573",
+              "field": "intervention_mean",
+              "gold": -3.7,
+              "modell": -1.4
+            },
+            {
+              "record_id": "yun2024:573",
+              "field": "intervention_standard_deviation",
+              "gold": 3.4,
+              "modell": 5.3
+            },
+            {
+              "record_id": "yun2024:573",
+              "field": "comparator_mean",
+              "gold": -0.8,
+              "modell": -2.7
+            },
+            {
+              "record_id": "yun2024:573",
+              "field": "comparator_standard_deviation",
+              "gold": 3.5,
+              "modell": 4.4
+            },
+            {
+              "record_id": "yun2024:669",
+              "field": "intervention_mean",
+              "gold": 200.1,
+              "modell": 53.3
+            },
+            {
+              "record_id": "yun2024:669",
+              "field": "intervention_standard_deviation",
+              "gold": 55.9,
+              "modell": 36.9
+            },
+            {
+              "record_id": "yun2024:669",
+              "field": "comparator_mean",
+              "gold": 181.8,
+              "modell": 1.1
+            },
+            {
+              "record_id": "yun2024:669",
+              "field": "comparator_standard_deviation",
+              "gold": 61.3,
+              "modell": 43.3
+            }
+          ]
+        },
+        "feld_arm_end_to_end": {
+          "modus": "feld_arm",
+          "umfang": "end_to_end",
+          "toleranz": 1e-06,
+          "records_gesamt": 60,
+          "records_bewertet": 57,
+          "records_mit_zeile": 60,
+          "records_mit_zellen": 49,
+          "records_vollstaendig": 38,
+          "records_ohne_gold": 3,
+          "records_ohne_vorhersage": 11,
+          "goldzellen": 236,
+          "goldzellen_bewertbar": 236,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 173,
+          "vorhersagezellen": 178,
+          "dubletten_verworfen": 0,
+          "tp": 144,
+          "fp": 34,
+          "fp_dublette": 0,
+          "fp_wert": 29,
+          "fp_fremdschluessel": 5,
+          "zellen_ohne_gold": 2,
+          "fn": 92,
+          "fn_ohne_vorhersage": 36,
+          "precision": 0.808989,
+          "recall": 0.610169,
+          "f1": 0.695652
+        },
+        "feld_arm_conditional": {
+          "modus": "feld_arm",
+          "umfang": "conditional",
+          "toleranz": 1e-06,
+          "records_gesamt": 60,
+          "records_bewertet": 48,
+          "records_mit_zeile": 60,
+          "records_mit_zellen": 49,
+          "records_vollstaendig": 38,
+          "records_ohne_gold": 3,
+          "records_ohne_vorhersage": 11,
+          "goldzellen": 236,
+          "goldzellen_bewertbar": 200,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 173,
+          "vorhersagezellen": 178,
+          "dubletten_verworfen": 0,
+          "tp": 144,
+          "fp": 34,
+          "fp_dublette": 0,
+          "fp_wert": 29,
+          "fp_fremdschluessel": 5,
+          "zellen_ohne_gold": 2,
+          "fn": 56,
+          "fn_ohne_vorhersage": 0,
+          "precision": 0.808989,
+          "recall": 0.72,
+          "f1": 0.761905
+        },
+        "feld_end_to_end": {
+          "modus": "feld",
+          "umfang": "end_to_end",
+          "toleranz": 1e-06,
+          "records_gesamt": 60,
+          "records_bewertet": 57,
+          "records_mit_zeile": 60,
+          "records_mit_zellen": 49,
+          "records_vollstaendig": 38,
+          "records_ohne_gold": 3,
+          "records_ohne_vorhersage": 11,
+          "goldzellen": 236,
+          "goldzellen_bewertbar": 236,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 173,
+          "vorhersagezellen": 178,
+          "dubletten_verworfen": 0,
+          "tp": 144,
+          "fp": 34,
+          "fp_dublette": 0,
+          "fp_wert": 29,
+          "fp_fremdschluessel": 5,
+          "zellen_ohne_gold": 2,
+          "fn": 92,
+          "fn_ohne_vorhersage": 36,
+          "precision": 0.808989,
+          "recall": 0.610169,
+          "f1": 0.695652
+        },
+        "feld_conditional": {
+          "modus": "feld",
+          "umfang": "conditional",
+          "toleranz": 1e-06,
+          "records_gesamt": 60,
+          "records_bewertet": 48,
+          "records_mit_zeile": 60,
+          "records_mit_zellen": 49,
+          "records_vollstaendig": 38,
+          "records_ohne_gold": 3,
+          "records_ohne_vorhersage": 11,
+          "goldzellen": 236,
+          "goldzellen_bewertbar": 200,
+          "goldzellen_ohne_wert": 0,
+          "vergleichbare_zellen": 173,
+          "vorhersagezellen": 178,
+          "dubletten_verworfen": 0,
+          "tp": 144,
+          "fp": 34,
+          "fp_dublette": 0,
+          "fp_wert": 29,
+          "fp_fremdschluessel": 5,
+          "zellen_ohne_gold": 2,
+          "fn": 56,
+          "fn_ohne_vorhersage": 0,
+          "precision": 0.808989,
+          "recall": 0.72,
+          "f1": 0.761905
+        }
+      },
+      "reproduktion": {
+        "f1_soll": 0.7042,
+        "f1_ist": 0.704156,
+        "f1_abstand": -4.4e-05,
+        "precision_soll": 0.8324,
+        "precision_ist": 0.83237,
+        "precision_abstand": -3e-05,
+        "recall_soll": 0.6102,
+        "recall_ist": 0.610169,
+        "recall_abstand": -3.1e-05,
+        "exakt": true
+      },
+      "gespeicherte_auswertung": {
+        "run": "yun699_test60_20261116",
+        "records": 60,
+        "tokens": 173178,
+        "zeit_summiert_s": 2031.1,
+        "zellen": {
+          "gold": 236,
+          "richtig": 144,
+          "falsch": 29,
+          "fehlend": 63,
+          "ohne_gold": 7
+        },
+        "precision": 0.8,
+        "recall": 0.6102,
+        "f1": 0.6923,
+        "abdeckung": 0.6102,
+        "mae": 6.2058,
+        "records_status": {
+          "leere_antwort": 5,
+          "teilweise": 20,
+          "technischer_ausfall": 6,
+          "exakt": 27,
+          "ohne_treffer": 2
+        },
+        "technische_ausfaelle": 6,
+        "leere_antworten": 5,
+        "je_feld": {
+          "comparator_events": {
+            "fehlend": 4,
+            "richtig": 9,
+            "falsch": 1
+          },
+          "comparator_group_size": {
+            "fehlend": 13,
+            "richtig": 39,
+            "falsch": 2,
+            "ohne_gold": 1
+          },
+          "comparator_mean": {
+            "richtig": 15,
+            "fehlend": 7,
+            "falsch": 5,
+            "ohne_gold": 2
+          },
+          "comparator_standard_deviation": {
+            "fehlend": 8,
+            "falsch": 5,
+            "richtig": 10
+          },
+          "intervention_events": {
+            "fehlend": 2,
+            "richtig": 10,
+            "falsch": 1
+          },
+          "intervention_group_size": {
+            "fehlend": 13,
+            "richtig": 36,
+            "falsch": 5,
+            "ohne_gold": 1
+          },
+          "intervention_mean": {
+            "richtig": 15,
+            "fehlend": 8,
+            "ohne_gold": 3,
+            "falsch": 5
+          },
+          "intervention_standard_deviation": {
+            "fehlend": 8,
+            "falsch": 5,
+            "richtig": 10
+          }
+        },
+        "je_arm": {
+          "comparator": {
+            "fehlend": 32,
+            "richtig": 73,
+            "falsch": 13,
+            "ohne_gold": 3
+          },
+          "intervention": {
+            "fehlend": 31,
+            "richtig": 71,
+            "ohne_gold": 4,
+            "falsch": 16
+          }
+        },
+        "je_outcome_typ": {
+          "binary": {
+            "richtig": 46,
+            "fehlend": 7,
+            "falsch": 3
+          },
+          "continuous": {
+            "fehlend": 56,
+            "richtig": 98,
+            "falsch": 26
+          }
+        },
+        "abweichungen": [
+          {
+            "record_id": "yun2024:110",
+            "field": "intervention_group_size",
+            "gold": 459.0,
+            "modell": 456.0,
+            "outcome": "High-energy snack intake"
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "intervention_mean",
+            "gold": 2.5,
+            "modell": 3.3,
+            "outcome": "High-energy snack intake"
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "intervention_standard_deviation",
+            "gold": 2.79,
+            "modell": 2.94,
+            "outcome": "High-energy snack intake"
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "gold": 2.84,
+            "modell": 3.19,
+            "outcome": "High-energy snack intake"
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "gold": 2.71,
+            "modell": 2.74,
+            "outcome": "High-energy snack intake"
+          },
+          {
+            "record_id": "yun2024:118",
+            "field": "intervention_group_size",
+            "gold": 10.0,
+            "modell": 19.0,
+            "outcome": "Rate of complications"
+          },
+          {
+            "record_id": "yun2024:246",
+            "field": "intervention_mean",
+            "gold": 0.74,
+            "modell": 74.0,
+            "outcome": "Glycemic level"
+          },
+          {
+            "record_id": "yun2024:246",
+            "field": "intervention_standard_deviation",
+            "gold": 0.05,
+            "modell": 5.0,
+            "outcome": "Glycemic level"
+          },
+          {
+            "record_id": "yun2024:246",
+            "field": "comparator_mean",
+            "gold": 0.83,
+            "modell": 83.0,
+            "outcome": "Glycemic level"
+          },
+          {
+            "record_id": "yun2024:246",
+            "field": "comparator_standard_deviation",
+            "gold": 0.05,
+            "modell": 5.0,
+            "outcome": "Glycemic level"
+          },
+          {
+            "record_id": "yun2024:335",
+            "field": "intervention_group_size",
+            "gold": 45.0,
+            "modell": 47.0,
+            "outcome": "Social withdrawal"
+          },
+          {
+            "record_id": "yun2024:335",
+            "field": "intervention_mean",
+            "gold": -4.7,
+            "modell": -5.2,
+            "outcome": "Social withdrawal"
+          },
+          {
+            "record_id": "yun2024:335",
+            "field": "comparator_group_size",
+            "gold": 47.0,
+            "modell": 45.0,
+            "outcome": "Social withdrawal"
+          },
+          {
+            "record_id": "yun2024:335",
+            "field": "comparator_mean",
+            "gold": -5.2,
+            "modell": -4.7,
+            "outcome": "Social withdrawal"
+          },
+          {
+            "record_id": "yun2024:359",
+            "field": "intervention_group_size",
+            "gold": 720.0,
+            "modell": 919.0,
+            "outcome": "Symbol Digit Modalities Test (SDMT) score at week 96"
+          },
+          {
+            "record_id": "yun2024:359",
+            "field": "comparator_group_size",
+            "gold": 682.0,
+            "modell": 922.0,
+            "outcome": "Symbol Digit Modalities Test (SDMT) score at week 96"
+          },
+          {
+            "record_id": "yun2024:369",
+            "field": "intervention_events",
+            "gold": 51.0,
+            "modell": 86.0,
+            "outcome": "Baseline hypertension"
+          },
+          {
+            "record_id": "yun2024:369",
+            "field": "comparator_events",
+            "gold": 57.0,
+            "modell": 89.0,
+            "outcome": "Baseline hypertension"
+          },
+          {
+            "record_id": "yun2024:447",
+            "field": "intervention_group_size",
+            "gold": 104.0,
+            "modell": 114.0,
+            "outcome": "effects for walking"
+          },
+          {
+            "record_id": "yun2024:524",
+            "field": "intervention_standard_deviation",
+            "gold": 0.46,
+            "modell": 1.09,
+            "outcome": "Second test results"
+          },
+          {
+            "record_id": "yun2024:524",
+            "field": "comparator_standard_deviation",
+            "gold": 0.47,
+            "modell": 2.29,
+            "outcome": "Second test results"
+          },
+          {
+            "record_id": "yun2024:573",
+            "field": "intervention_mean",
+            "gold": -3.7,
+            "modell": -1.4,
+            "outcome": "lateral tibial cartilage volume loss"
+          },
+          {
+            "record_id": "yun2024:573",
+            "field": "intervention_standard_deviation",
+            "gold": 3.4,
+            "modell": 5.3,
+            "outcome": "lateral tibial cartilage volume loss"
+          },
+          {
+            "record_id": "yun2024:573",
+            "field": "comparator_mean",
+            "gold": -0.8,
+            "modell": -2.7,
+            "outcome": "lateral tibial cartilage volume loss"
+          },
+          {
+            "record_id": "yun2024:573",
+            "field": "comparator_standard_deviation",
+            "gold": 3.5,
+            "modell": 4.4,
+            "outcome": "lateral tibial cartilage volume loss"
+          },
+          {
+            "record_id": "yun2024:669",
+            "field": "intervention_mean",
+            "gold": 200.1,
+            "modell": 53.3,
+            "outcome": "triglycerides levels"
+          },
+          {
+            "record_id": "yun2024:669",
+            "field": "intervention_standard_deviation",
+            "gold": 55.9,
+            "modell": 36.9,
+            "outcome": "triglycerides levels"
+          },
+          {
+            "record_id": "yun2024:669",
+            "field": "comparator_mean",
+            "gold": 181.8,
+            "modell": 1.1,
+            "outcome": "triglycerides levels"
+          },
+          {
+            "record_id": "yun2024:669",
+            "field": "comparator_standard_deviation",
+            "gold": 61.3,
+            "modell": 43.3,
+            "outcome": "triglycerides levels"
+          }
+        ]
+      }
+    }
+  }
+}
