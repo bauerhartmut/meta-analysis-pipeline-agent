@@ -1,161 +1,161 @@
 {
   "lauf": "glm_volltext699_v2_20261121",
-  "stand": "2026-11-21T23:06:53",
+  "stand": "2026-11-21T23:12:20",
   "fortschritt": {
-    "fertig": 156,
+    "fertig": 194,
     "gesamt": 699,
-    "anteil": 0.2232,
+    "anteil": 0.2775,
     "klassen": {
-      "ok": 142,
-      "length_ohne_ergebnis": 14
+      "ok": 178,
+      "length_ohne_ergebnis": 16
     },
-    "zellen": 508,
-    "ausgabe_tokens": 807038,
-    "minuten": 21.7,
-    "records_pro_minute": 7.18,
-    "eta_minuten": 76.0
+    "zellen": 637,
+    "ausgabe_tokens": 1025059,
+    "minuten": 27.3,
+    "records_pro_minute": 7.1,
+    "eta_minuten": 71.0
   },
   "vergleich": {
     "end_to_end": {
       "v2": {
-        "tp": 439,
-        "fp": 63,
-        "fn": 161,
-        "fn_ohne_vorhersage": 62,
-        "precision": 0.874502,
-        "recall": 0.731667,
-        "f1": 0.796733,
-        "records_bewertet": 151,
+        "tp": 534,
+        "fp": 97,
+        "fn": 234,
+        "fn_ohne_vorhersage": 74,
+        "precision": 0.846276,
+        "recall": 0.695312,
+        "f1": 0.763402,
+        "records_bewertet": 189,
         "zellen_ohne_gold": 6
       },
       "v1_vorlauf": {
-        "tp": 369,
-        "fp": 61,
-        "fn": 231,
-        "fn_ohne_vorhersage": 77,
-        "precision": 0.85814,
-        "recall": 0.615,
-        "f1": 0.716505,
-        "records_bewertet": 151,
+        "tp": 435,
+        "fp": 89,
+        "fn": 333,
+        "fn_ohne_vorhersage": 117,
+        "precision": 0.830153,
+        "recall": 0.566406,
+        "f1": 0.673375,
+        "records_bewertet": 189,
         "zellen_ohne_gold": 8
       },
       "baseline_gleiche_records": {
-        "tp": 391,
-        "fp": 65,
-        "fn": 209,
-        "fn_ohne_vorhersage": 117,
-        "precision": 0.857456,
-        "recall": 0.651667,
-        "f1": 0.74053,
-        "records_bewertet": 151,
+        "tp": 460,
+        "fp": 87,
+        "fn": 308,
+        "fn_ohne_vorhersage": 173,
+        "precision": 0.840951,
+        "recall": 0.598958,
+        "f1": 0.69962,
+        "records_bewertet": 189,
         "zellen_ohne_gold": 6
       }
     },
     "conditional": {
       "v2": {
-        "tp": 439,
-        "fp": 63,
-        "fn": 99,
+        "tp": 534,
+        "fp": 97,
+        "fn": 160,
         "fn_ohne_vorhersage": 0,
-        "precision": 0.874502,
-        "recall": 0.815985,
-        "f1": 0.844231,
-        "records_bewertet": 135,
+        "precision": 0.846276,
+        "recall": 0.769452,
+        "f1": 0.806038,
+        "records_bewertet": 169,
         "zellen_ohne_gold": 6
       },
       "v1_vorlauf": {
-        "tp": 369,
-        "fp": 61,
-        "fn": 154,
+        "tp": 435,
+        "fp": 89,
+        "fn": 216,
         "fn_ohne_vorhersage": 0,
-        "precision": 0.85814,
-        "recall": 0.705545,
-        "f1": 0.774397,
-        "records_bewertet": 132,
+        "precision": 0.830153,
+        "recall": 0.668203,
+        "f1": 0.740426,
+        "records_bewertet": 162,
         "zellen_ohne_gold": 8
       },
       "baseline_gleiche_records": {
-        "tp": 391,
-        "fp": 65,
-        "fn": 92,
+        "tp": 460,
+        "fp": 87,
+        "fn": 135,
         "fn_ohne_vorhersage": 0,
-        "precision": 0.857456,
-        "recall": 0.809524,
-        "f1": 0.832801,
-        "records_bewertet": 120,
+        "precision": 0.840951,
+        "recall": 0.773109,
+        "f1": 0.805604,
+        "records_bewertet": 146,
         "zellen_ohne_gold": 6
       }
     }
   },
   "zellprofil": {
     "v2": {
-      "records": 156,
-      "zellen": 508,
-      "zellen_je_record": 3.26,
+      "records": 194,
+      "zellen": 637,
+      "zellen_je_record": 3.28,
       "anteil_mit_zeitpunkt": 0.0,
-      "tokens_je_record": 5173.3,
-      "zeichen_je_record": 244.2
+      "tokens_je_record": 5283.8,
+      "zeichen_je_record": 246.6
     },
     "v1_vorlauf": {
-      "records": 156,
-      "zellen": 438,
-      "zellen_je_record": 2.81,
+      "records": 194,
+      "zellen": 532,
+      "zellen_je_record": 2.74,
       "anteil_mit_zeitpunkt": 0.0,
-      "tokens_je_record": 4401.4,
-      "zeichen_je_record": 210.4
+      "tokens_je_record": 4242.2,
+      "zeichen_je_record": 206.3
     },
     "baseline": {
-      "records": 156,
-      "zellen": 462,
-      "zellen_je_record": 2.96,
-      "anteil_mit_zeitpunkt": 0.602,
-      "tokens_je_record": 2648.2,
-      "zeichen_je_record": 277.6
+      "records": 194,
+      "zellen": 553,
+      "zellen_je_record": 2.85,
+      "anteil_mit_zeitpunkt": 0.66,
+      "tokens_je_record": 2836.4,
+      "zeichen_je_record": 271.5
     }
   },
   "zerlegung": {
     "nur_v2_ausfall": {
-      "records": 8,
-      "goldzellen": 26,
+      "records": 10,
+      "goldzellen": 30,
       "tp_v2": 0,
-      "tp_baseline": 12
+      "tp_baseline": 16
     },
     "beide_antworten": {
-      "records": 116,
-      "goldzellen": 457,
-      "tp_v2": 390,
-      "tp_baseline": 379
+      "records": 140,
+      "goldzellen": 565,
+      "tp_v2": 460,
+      "tp_baseline": 444
     },
     "ohne_antwort": {
-      "records": 10,
-      "goldzellen": 36,
+      "records": 12,
+      "goldzellen": 44,
       "tp_v2": 0,
       "tp_baseline": 0
     },
     "nur_baseline_ausfall": {
-      "records": 22,
-      "goldzellen": 81,
-      "tp_v2": 49,
+      "records": 32,
+      "goldzellen": 129,
+      "tp_v2": 74,
       "tp_baseline": 0
     }
   },
   "felder": {
     "verloren": {
-      "comparator_group_size": 7,
-      "intervention_group_size": 6,
+      "comparator_group_size": 9,
+      "intervention_group_size": 8,
       "comparator_mean": 1
     },
     "gewonnen": {
-      "comparator_group_size": 24,
-      "intervention_group_size": 22,
-      "intervention_mean": 5,
-      "comparator_mean": 5,
-      "intervention_events": 2,
+      "comparator_group_size": 36,
+      "intervention_group_size": 31,
+      "intervention_mean": 9,
+      "comparator_mean": 9,
+      "intervention_events": 3,
       "comparator_events": 2,
       "intervention_standard_deviation": 1,
       "comparator_standard_deviation": 1
     },
-    "verlorene_zellen": 14,
-    "gewonnene_zellen": 62
+    "verlorene_zellen": 18,
+    "gewonnene_zellen": 92
   }
 }

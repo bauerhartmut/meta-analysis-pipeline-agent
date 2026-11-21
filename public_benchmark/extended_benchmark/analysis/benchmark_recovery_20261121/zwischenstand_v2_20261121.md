@@ -1,5 +1,10 @@
 # Zwischenstand v2-Volltextlauf
 
+> **Nachtrag bei 194 Records:** conditional ist der Vorsprung verschwunden
+> (0,8060 gegen 0,8056), end_to_end bleibt +0,064 (0,7634 gegen 0,6996). Der
+> Gewinn liegt also in der Abdeckung, nicht in der Genauigkeit pro Record.
+> Aktuelle Zahlen und Fortsetzungsbefehl: `v2_pause_20261121.md`.
+
 Stand 21.11.2026, 156 von 699 Records abgeschlossen (22,3 %) zum Zeitpunkt der
 Messung. Alle Zahlen sind vorläufig: gemessen wird nur auf den fertigen
 Records, und Baseline wie Vorlauf werden auf **genau derselben Teilmenge** neu
