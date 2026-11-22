@@ -1,0 +1,982 @@
+{
+  "stand": "2026-11-22T12:53:19",
+  "geltung": "v2-Lauf glm_volltext699_v2_20261121, reine Konsistenzpruefung, Gold unveraendert, kein Netzaufruf",
+  "selbsttest": {
+    "erwartet": {
+      "end_to_end": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 784
+      },
+      "conditional": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 592
+      }
+    },
+    "nachgerechnet": {
+      "end_to_end": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 784
+      },
+      "conditional": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 592
+      }
+    },
+    "veroeffentlicht": {
+      "end_to_end": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 784
+      },
+      "conditional": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 592
+      }
+    },
+    "ok": true
+  },
+  "regeln": {
+    "events_ueber_gruppe": "Feld *_events, Wert > Gruppengroesse desselben Arms (Gold, sonst Vorhersage)",
+    "iqr_als_sd": "Feld *_standard_deviation, Wert steht als '(Wert)' hinter einer Zahl in einer Zeile mit Median/IQR",
+    "prozent_als_anzahl": "Feld *_mean/*_events, |Wert - 100*events/n| <= 0.6 aus Goldzellen desselben Arms",
+    "anzahl_als_prozent": "Feld *_mean, Wert exakt die Gold-Eventzahl desselben Arms"
+  },
+  "nicht_legitime_zellen": 15,
+  "abgefangen_hart": 4,
+  "abgefangen_weit": 12,
+  "offen": 3,
+  "abfangquote_hart": 0.2667,
+  "abfangquote_weit": 0.8,
+  "anteil_an_allen_fp_15": 0.0306,
+  "zellen_nicht_legitim": [
+    {
+      "record_id": "yun2024:153",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 17.5,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "17.5% ist 7/40 — die Gold-Events als Prozent. Feld-/Einheitenverwechslung, keine Goldluecke.",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "status": "fp",
+      "pmc": "PMC5055753"
+    },
+    {
+      "record_id": "yun2024:153",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 42.5,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "42.5% ist 17/40 — also die Gold-Events als Prozent. Das Gold annotiert die Groesse bereits als events; die Zelle ist eine Feld-/Einheitenverwechslung, keine Goldluecke.",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "status": "fp",
+      "pmc": "PMC5055753"
+    },
+    {
+      "record_id": "yun2024:370",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 52.0,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "52 ist 33/64 = 51,6% (gerundet) — die Gold-Events als Prozent. Feld-/Einheitenverwechslung.",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "status": "fp",
+      "pmc": "PMC1475568"
+    },
+    {
+      "record_id": "yun2024:370",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 59.0,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "59 ist 35/59, also die Gold-Events als Prozent (Tabelle 'Diabetes, % | 52 | 59'). Feld-/Einheitenverwechslung.",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "status": "fp",
+      "pmc": "PMC1475568"
+    },
+    {
+      "record_id": "yun2024:377",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 19.0,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "19 stammt aus derselben Prozentzeile 'Digoxin' und ist zugleich die Gold-Eventzahl. Feldverwechslung, keine Goldluecke.",
+      "regeln": [
+        "anzahl_als_prozent"
+      ],
+      "status": "fp",
+      "pmc": "PMC1475568"
+    },
+    {
+      "record_id": "yun2024:377",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 25.0,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "25 und 19 sind die Prozentwerte der Tabelle 'Medications, %' (Zeile Digoxin) und zugleich exakt die Gold-Events; das Gold selbst trennt Prozent und Anzahl hier nicht sauber. Feldverwechslung, keine Goldluecke.",
+      "regeln": [
+        "anzahl_als_prozent"
+      ],
+      "status": "fp",
+      "pmc": "PMC1475568"
+    },
+    {
+      "record_id": "yun2024:378",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 69.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "69 stammt aus derselben Prozentzeile und ist als Eventzahl groesser als die Gruppengroesse 64 — unmoeglich.",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "status": "fp",
+      "pmc": "PMC1475568"
+    },
+    {
+      "record_id": "yun2024:378",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 78.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "78 stammt aus der Baseline-Tabelle ('ACEI or ARB | 69 | 78', Prozent) und ist als Eventzahl groesser als die Gruppengroesse 59 — unmoeglich.",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "status": "fp",
+      "pmc": "PMC1475568"
+    },
+    {
+      "record_id": "yun2024:389",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 71.0,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "71 ist 175/246 = 71,1% — die Gold-Events als Prozent. Feld-/Einheitenverwechslung.",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "status": "fp",
+      "pmc": "PMC2974815"
+    },
+    {
+      "record_id": "yun2024:389",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 80.0,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "80 ist 86/108 — die Gold-Events als Prozent; der Outcome ist selbst ein Prozentwert (kontrollierter Blutdruck). Feld-/Einheitenverwechslung.",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "status": "fp",
+      "pmc": "PMC2974815"
+    },
+    {
+      "record_id": "yun2024:462",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 14.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "14 ist der Anteil metabolisches Syndrom in Woche 48 ('20 participants (14%)'), nicht der Outcome (Gesamtcholesterin).",
+      "regeln": [],
+      "status": "fp",
+      "pmc": "PMC5726464"
+    },
+    {
+      "record_id": "yun2024:462",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 13.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "13 ist die Zahl der Studienabbrueche im VitD/Cal-Arm ('13 in VitD/Cal and 12 in placebo'), nicht der Outcome (Gesamtcholesterin).",
+      "regeln": [],
+      "status": "fp",
+      "pmc": "PMC5726464"
+    },
+    {
+      "record_id": "yun2024:515",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 41.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "41 ist die regionale Placebo-Teilgruppe 'North America, n = 41'; die Placebo-Gruppe hat n = 117. Falscher Bezug.",
+      "regeln": [],
+      "status": "fp",
+      "pmc": "PMC4033571"
+    },
+    {
+      "record_id": "yun2024:630",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 3.9,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "3.9 ist die Interquartilsbreite aus '3.6 (3.9)' — die Tabelle nennt Median (IQR), keine Standardabweichung.",
+      "regeln": [
+        "iqr_als_sd"
+      ],
+      "status": "fp",
+      "pmc": "PMC3510731"
+    },
+    {
+      "record_id": "yun2024:630",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "wert": 5.4,
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "5.4 ist die Interquartilsbreite aus '3.5 (5.4)' — die Tabelle nennt Median (IQR), keine Standardabweichung.",
+      "regeln": [
+        "iqr_als_sd"
+      ],
+      "status": "fp",
+      "pmc": "PMC3510731"
+    }
+  ],
+  "offene_zellen": [
+    {
+      "record_id": "yun2024:462",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 14.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "14 ist der Anteil metabolisches Syndrom in Woche 48 ('20 participants (14%)'), nicht der Outcome (Gesamtcholesterin).",
+      "regeln": [],
+      "status": "fp",
+      "pmc": "PMC5726464"
+    },
+    {
+      "record_id": "yun2024:462",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 13.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "13 ist die Zahl der Studienabbrueche im VitD/Cal-Arm ('13 in VitD/Cal and 12 in placebo'), nicht der Outcome (Gesamtcholesterin).",
+      "regeln": [],
+      "status": "fp",
+      "pmc": "PMC5726464"
+    },
+    {
+      "record_id": "yun2024:515",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 41.0,
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "41 ist die regionale Placebo-Teilgruppe 'North America, n = 41'; die Placebo-Gruppe hat n = 117. Falscher Bezug.",
+      "regeln": [],
+      "status": "fp",
+      "pmc": "PMC4033571"
+    }
+  ],
+  "scope": {
+    "hart": {
+      "zellen": 17,
+      "status": {
+        "fp": 17
+      },
+      "je_regel": {
+        "events_ueber_gruppe": 15,
+        "iqr_als_sd": 2
+      },
+      "je_feld": {
+        "comparator_events": 9,
+        "intervention_events": 6,
+        "intervention_standard_deviation": 1,
+        "comparator_standard_deviation": 1
+      },
+      "bilanz": {
+        "end_to_end": {
+          "tp": 1989,
+          "fp": 473,
+          "fn": 784,
+          "precision": 0.80788,
+          "recall": 0.717274,
+          "f1": 0.759885
+        },
+        "conditional": {
+          "tp": 1989,
+          "fp": 473,
+          "fn": 592,
+          "precision": 0.80788,
+          "recall": 0.770632,
+          "f1": 0.788816
+        }
+      }
+    },
+    "weit": {
+      "zellen": 45,
+      "status": {
+        "fp": 41,
+        "tp": 4
+      },
+      "je_regel": {
+        "prozent_als_anzahl": 30,
+        "events_ueber_gruppe": 15,
+        "anzahl_als_prozent": 2,
+        "iqr_als_sd": 2
+      },
+      "je_feld": {
+        "comparator_events": 18,
+        "intervention_events": 17,
+        "intervention_mean": 4,
+        "comparator_mean": 4,
+        "intervention_standard_deviation": 1,
+        "comparator_standard_deviation": 1
+      },
+      "bilanz": {
+        "end_to_end": {
+          "tp": 1985,
+          "fp": 449,
+          "fn": 788,
+          "precision": 0.81553,
+          "recall": 0.715831,
+          "f1": 0.762435
+        },
+        "conditional": {
+          "tp": 1985,
+          "fp": 449,
+          "fn": 596,
+          "precision": 0.81553,
+          "recall": 0.769082,
+          "f1": 0.791625
+        }
+      }
+    }
+  },
+  "fehlgriffe_auf_legitime": [],
+  "records_der_einzelpruefung": {
+    "records": 20,
+    "ohne_filter": {
+      "tp": 56,
+      "fp": 42,
+      "fn": 12,
+      "precision": 0.571429,
+      "recall": 0.823529,
+      "f1": 0.674699
+    },
+    "alle_15_korrigiert": {
+      "tp": 56,
+      "fp": 27,
+      "fn": 12,
+      "precision": 0.674699,
+      "recall": 0.823529,
+      "f1": 0.741722
+    },
+    "delta_f1": 0.067023
+  },
+  "ausfaelle": {
+    "records": 38,
+    "goldzellen": 156,
+    "anteil_an_fn_end_to_end": 0.199,
+    "records_ohne_gold": 1,
+    "verteilung": {
+      "6": 14,
+      "4": 13,
+      "2": 10,
+      "0": 1
+    },
+    "obergrenze_end_to_end": {
+      "tp": 2145,
+      "fp": 490,
+      "fn": 628,
+      "precision": 0.814042,
+      "recall": 0.77353,
+      "f1": 0.793269
+    }
+  },
+  "obergrenze_filter_conditional": {
+    "tp": 1989,
+    "fp": 475,
+    "fn": 592,
+    "precision": 0.807224,
+    "recall": 0.770632,
+    "f1": 0.788503
+  },
+  "bilanz_ohne_filter": {
+    "end_to_end": {
+      "tp": 1989,
+      "fp": 490,
+      "fn": 784,
+      "precision": 0.80234,
+      "recall": 0.717274,
+      "f1": 0.757426
+    },
+    "conditional": {
+      "tp": 1989,
+      "fp": 490,
+      "fn": 592,
+      "precision": 0.80234,
+      "recall": 0.770632,
+      "f1": 0.786166
+    }
+  },
+  "basis_veroeffentlicht": {
+    "end_to_end": {
+      "tp": 1989,
+      "fp": 490,
+      "fn": 784
+    },
+    "conditional": {
+      "tp": 1989,
+      "fp": 490,
+      "fn": 592
+    }
+  },
+  "treffer": [
+    {
+      "record_id": "yun2024:10",
+      "pmc": "PMC2363753",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 25.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe",
+        "prozent_als_anzahl"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:14",
+      "pmc": "PMC2667135",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 10.0,
+      "status": "tp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:16",
+      "pmc": "PMC2667135",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 4.0,
+      "status": "tp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:16",
+      "pmc": "PMC2667135",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 18.0,
+      "status": "tp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:128",
+      "pmc": "PMC4493951",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 54.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:139",
+      "pmc": "PMC4830045",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 524.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:139",
+      "pmc": "PMC4830045",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 503.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:153",
+      "pmc": "PMC5055753",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 42.5,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:153",
+      "pmc": "PMC5055753",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 17.5,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:191",
+      "pmc": "PMC5244530",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 48.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:358",
+      "pmc": "PMC5971365",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 65.5,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:358",
+      "pmc": "PMC5971365",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 52.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:361",
+      "pmc": "PMC5971365",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 19.4,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:361",
+      "pmc": "PMC5971365",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 24.8,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:362",
+      "pmc": "PMC5971365",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 60.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:362",
+      "pmc": "PMC5971365",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 54.1,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:369",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 86.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe",
+        "prozent_als_anzahl"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:369",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 89.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe",
+        "prozent_als_anzahl"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:370",
+      "pmc": "PMC1475568",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 59.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:370",
+      "pmc": "PMC1475568",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 52.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:373",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 54.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:373",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 72.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe",
+        "prozent_als_anzahl"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:375",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 39.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:375",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 44.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:376",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 78.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:376",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 69.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:377",
+      "pmc": "PMC1475568",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 25.0,
+      "status": "fp",
+      "regeln": [
+        "anzahl_als_prozent"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:377",
+      "pmc": "PMC1475568",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 19.0,
+      "status": "fp",
+      "regeln": [
+        "anzahl_als_prozent"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:378",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 78.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:378",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 69.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:379",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 68.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:379",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 111.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:381",
+      "pmc": "PMC1475568",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 34.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:381",
+      "pmc": "PMC1475568",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 39.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:382",
+      "pmc": "PMC2974815",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 4.0,
+      "status": "tp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:389",
+      "pmc": "PMC2974815",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 80.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:389",
+      "pmc": "PMC2974815",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 71.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:587",
+      "pmc": "PMC115849",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 12.5,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:587",
+      "pmc": "PMC115849",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 25.2,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:588",
+      "pmc": "PMC115849",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 10.5,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:588",
+      "pmc": "PMC115849",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 25.2,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:630",
+      "pmc": "PMC3510731",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "wert": 5.4,
+      "status": "fp",
+      "regeln": [
+        "iqr_als_sd"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:630",
+      "pmc": "PMC3510731",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 3.9,
+      "status": "fp",
+      "regeln": [
+        "iqr_als_sd"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:676",
+      "pmc": "PMC4550271",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 59.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:676",
+      "pmc": "PMC4550271",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 238.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    }
+  ]
+}
