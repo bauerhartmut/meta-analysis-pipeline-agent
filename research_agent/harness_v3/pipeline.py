@@ -71,12 +71,13 @@ def process_record(
     endpoint_check: bool = True,
     arm_check: bool = True,
     percent_check: bool = True,
+    baseline_check: bool = True,
 ) -> RecordResult:
     """Ein Record durch alle Stufen; gibt ein vollstaendiges Ergebnis.
 
-    ``endpoint_check``, ``arm_check`` und ``percent_check`` sind absichtlich
-    schaltbar: nur so laesst sich messen, was die Pruefungen entfernen und was
-    sie kosten (``model-eval``).
+    ``endpoint_check``, ``arm_check``, ``percent_check`` und
+    ``baseline_check`` sind absichtlich schaltbar: nur so laesst sich messen,
+    was die Pruefungen entfernen und was sie kosten (``model-eval``).
     """
     started = time.monotonic()
     rules = rule_set or RuleSet.inactive()
@@ -111,7 +112,7 @@ def process_record(
     verifications = verify_all(
         [c for c in candidates if c.value is not None], index, context, verifier,
         endpoint_check=endpoint_check, arm_check=arm_check,
-        percent_check=percent_check,
+        percent_check=percent_check, baseline_check=baseline_check,
     )
     resolutions = resolve_all(candidates, verifications, index)
     findings = validate_candidates(candidates, index, rules)
@@ -213,6 +214,7 @@ def run_pipeline(
     endpoint_check: bool = True,
     arm_check: bool = True,
     percent_check: bool = True,
+    baseline_check: bool = True,
 ) -> List[RecordResult]:
     selected = list(records)[:limit] if limit else list(records)
     out: List[RecordResult] = []
@@ -220,7 +222,7 @@ def run_pipeline(
         result = process_record(
             record, repo_root, rule_set=rule_set, extractor=extractor,
             endpoint_check=endpoint_check, arm_check=arm_check,
-            percent_check=percent_check,
+            percent_check=percent_check, baseline_check=baseline_check,
         )
         out.append(result)
         if progress:

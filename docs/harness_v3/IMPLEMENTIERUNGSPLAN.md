@@ -90,8 +90,11 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | `test_harness_v3_evaluation.py` | Zellmetriken-Semantik, falscher Arm, Variante A/B mit Filterkosten, Conditional-Grundmenge, C–E als `requires_run`, Selbsttest-Abbruch, Split/Determinismus/Holdout, Evidenz-/Kosten-/Attributmetriken, **v2-Referenzbilanz** |
 | `test_harness_v3_pipeline.py` | Ende-zu-Ende ohne Modell, Baseline-Zeile nicht als `FOUND`, Regel entfernt Zelle, Graph gültig, Budget, Checkpoint (idempotent + Fingerabdruck), kein Überschreiben, Goldlücken, echter Korpus (3 Records) |
 | `test_harness_v3_endpoints.py` | Endpunktprüfung (falsche Tabelle, passende Tabelle, Richtung, Akronym, Baseline, abschaltbar), Replay-Extraktor, Modellvorrang je Feld, Prosa-Armnachweis, Zellwahl im Prompt, Split-Auswahl |
+| `test_harness_v3_arm_swap.py` | Armplatzprüfung: Prosa-Klammer, Aufzählung, Tabellenkopf, zweiter/dritter Arm, Widerspruch Prosa/Tabelle, fehlende Bindung, abschaltbar, Pipeline |
+| `test_harness_v3_percent_mean.py` | Prozentprüfung: Einzelwert und Aufzählung gebunden, Mittelwertkennzeichnung als Gegenbeleg, Streuung in Klammern, andere Größenart, Verwerfen, echter Mittelwert, abschaltbar, Pipeline |
+| `test_harness_v3_baseline.py` | Baselineprüfung: Alterszeile mit Gruppenschild als `row_label`, Endpunktzeile derselben Tabelle, Baseline-Eigenschaft als Endpunkt, fehlender Endpunkt/Zeilenschild, abschaltbar, Pipeline |
 
-Stand: **88 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
+Stand: **126 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
 darunter die Reproduktion der v2-Bilanz auf den 699 Records.
 
 Zwei Tests kamen aus einem Befund am echten Korpus (`yun2024`): dort hatte ein
@@ -106,7 +109,7 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 |---|---|
 | v2 bleibt unverändert reproduzierbar | **erfüllt** (Selbsttest 2 027/511/746, conditional 630) |
 | v3 ist vollständig ausführbar | **erfüllt** für den Offline-Pfad (`pipeline`, `benchmark`, `rule-sweep`, `audit`, `splits`) |
-| alle Komponenten separat testbar | **erfüllt** (8 Testmodule, je Stufe ein Modul) |
+| alle Komponenten separat testbar | **erfüllt** (9 Testmodule, je Stufe ein Modul) |
 | jede Zelle auf Evidenz zurückführbar oder explizit unzureichend | **erfüllt im v3-Ausgabepfad** (`FOUND` nur mit `evidence_ids`, sonst `INSUFFICIENT_EVIDENCE`/`NOT_FOUND`) |
 | Feld-/Arm-/Zeitpunktzuordnung systematisch geprüft | **erfüllt** deterministisch; der Modellprüfer ist als Protokoll vorgesehen, nicht aufgerufen |
 | Parserkonflikte nachvollziehbar gespeichert | **erfüllt** (`conflicts.py`, Ursachen dokumentiert) |
@@ -114,16 +117,17 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 | Regressionstests bestehen; Benchmarks reproduzierbar | **erfüllt** für die neuen Suiten; ein voller Suite-Lauf steht aus (siehe unten) |
 | Kosten und Laufzeiten dokumentiert | **erfüllt** (3 100 Tokens/Record, 21,78 s/Record im v2-Lauf) |
 | nicht implementierte Anforderungen transparent | **erfüllt** (§4 unten) |
-| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5670 im Modellpfad mit Armplatz- und Prozentprüfung (40 Dev-Records, GLM 5.3; ohne Prozentprüfung 0,5528, ohne Armplatzprüfung 0,5314). |
+| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5789 im Modellpfad mit Armplatz-, Prozent-, Baseline- und Endpunktprüfung (40 Dev-Records, GLM 5.3; ohne Baselineprüfung 0,5670, ohne Prozentprüfung 0,5641, ohne Armplatzprüfung 0,5314). |
 
 ## 4. Offene Punkte und Grenzen
 
 1. **Modelllauf ist erfolgt, aber schmal.** 40 Dev-Records, alle aus
-   `yun2024`, GLM 5.3: F1 0,5670 mit Armplatz- und Prozentprüfung (ohne
-   Prozentprüfung 0,5528, ohne Armplatzprüfung 0,5314; v2 auf denselben
-   Records: 0,6250), Evidenzabdeckung 1,0, 2 422 Tokens und 0,83 s je Record.
-   v3 ist präziser (0,8871 gegen 0,6944), aber unvollständiger (Recall 0,4167
-   gegen 0,5682). Offen bleiben Ablationen, andere Datensätze und der Holdout.
+   `yun2024`, GLM 5.3: F1 0,5789 mit Armplatz-, Prozent-, Baseline- und
+   Endpunktprüfung (ohne Baselineprüfung 0,5670, ohne Prozentprüfung 0,5641,
+   ohne Armplatzprüfung 0,5314; v2 auf denselben Records: 0,6250),
+   Evidenzabdeckung 1,0, 2 422 Tokens und 0,83 s je Record. v3 ist präziser
+   (0,9483 gegen 0,6944), aber unvollständiger (Recall 0,4167 gegen 0,5682).
+   Offen bleiben Ablationen, andere Datensätze und der Holdout.
 2. **PDF-Layout-Parsing fehlt.** Der Korpus liegt als Markdown/JATS vor;
    `pypdf`-Adressierung und Vision-Kontrollpfad sind nicht implementiert
    (keine neuen Abhängigkeiten ohne Freigabe).
@@ -136,7 +140,7 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 5. **`wert_im_volltext` ist eine Obergrenze.** Die Goldlücken-Prüfung sucht die
    Zahlzeichenfolge im Dokument, keine Fundstelle mit Semantik. Kurze
    Ganzzahlen können zufällig treffen.
-6. **Kein voller Suite-Lauf in dieser Sitzung.** Die neuen Suiten (66 Tests)
+6. **Kein voller Suite-Lauf in dieser Sitzung.** Die neuen Suiten (126 Tests)
    und die betroffenen Nachbarpfade wurden ausgeführt; die gesamte Suite des
    Repos (rund 1 900 Tests, ca. 10 Minuten) ist als Regressionslauf vor dem
    nächsten Netzlauf einzuplanen.
@@ -164,3 +168,15 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
     kein TP verloren, F1 0,5528 → 0,5670, Precision 0,8209 → 0,8871.
     Grenze: die Prüfung greift nur bei belegter Prozentbindung; ein Prozentwert
     aus einem Spaltenkopf allein bleibt unbeanstandet.
+11. **Baselineprüfung ist umgesetzt und gemessen.** `baseline_row.py` verwirft
+    einen Mittelwert oder eine Streuung aus einer Zeile, die eine
+    Baseline-Eigenschaft beschreibt (Alter, Geschlecht, BMI usw.), wenn ein
+    anderer Endpunkt gefragt ist. Sie liest das echte Zeilenschild aus der
+    Tabelle — die Zelle selbst trägt oft nur das Gruppenschild. Gemessen
+    offline: 22 Verwerfungen, davon 4 FP (die vier Alterszellen 49,05/10,62 aus
+    `yun2024:113`/`115`), kein TP verloren, F1 0,5670 → 0,5789, Precision
+    0,8871 → 0,9483. Die übrigen 18 Verwerfungen sind Tabellenkandidaten, die
+    ohnehin keinen `FOUND`-Platz gewonnen hätten (Geschlechtszeilen „Men"/
+    „Women" aus PMC4996097, Dubletten aus PMC4319071). Grenze: ist die
+    Baseline-Eigenschaft selbst der gefragte Endpunkt ("Age") oder fehlt der
+    Endpunkt in der Frage, urteilt die Prüfung nicht.

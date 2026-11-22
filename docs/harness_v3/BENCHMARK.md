@@ -290,7 +290,7 @@ Kopfpruefung half dort nicht: die Prosa-Aufzaehlung nennt gar keinen
 Spaltenkopf. Diese 8 sind mit der Armplatzpruefung behoben (§9.7); sechs
 weitere sind Prozentwerte in Mittelfeldern und mit der Prozentpruefung behoben
 (§9.8). Die vier Alterszellen sind ein eigener Fall (Baseline-Eigenschaft als
-Endpunkt).
+Endpunkt) und mit der Baselinepruefung behoben (§9.9).
 
 ### 9.7 Armplatzpruefung fuer Gruppengroessen
 
@@ -352,12 +352,50 @@ Alle 5 Verwerfungen sind FP (`yun2024:127` comparator 54 %, `128` intervention
 24 % und comparator 54 %, `130` intervention 29 und comparator 24), **kein TP
 verloren**. Das sechste Prozent-Kandidat (`yun2024:127` intervention 29 %) war
 schon vorher verworfen. Rechnerisch: FP 12 − 5 = 7 bei unveraendertem TP 55.
+Nach der Messung wurde die Pruefung vereinfacht (ungenutzter Parameter, totes
+Feld, doppelte Zahlenregex) - dieselben 5 Verwerfungen, kein Unterschied.
 
-Damit bleiben 7 FP auf den 40 Dev-Records: 4 Baseline-Alterszellen
+Damit blieben 7 FP auf den 40 Dev-Records: 4 Baseline-Alterszellen
 (`yun2024:113`/`115`, 49,05/10,62), 2 Events 503/524 (`139`), 1 Mean 480
-(`169`).
+(`169`). Von den 7 sind die vier Alterszellen mit der Baselinepruefung behoben
+(§9.9).
 
-### 9.9 Grenzen
+### 9.9 Baseline-Zeile statt Endpunkt
+
+`baseline_row.py` prueft die Zeile, nicht nur die Zelle. Die Endpunktpruefung
+springt Baseline-Zeilen bewusst aus; im Korpusfall `PMC4319071` trug die Zelle
+als `row_label` aber nur das Gruppenschild "Background characteristics", das
+eigentliche Schild "Age (years), mean (SD)" steht in der Tabellenzeile.
+Deshalb blieb 49,05 (10,62) aus Tabelle 1 als `comparator_mean` stehen, obwohl
+gefragt war, wie viel Gemuese gegessen wurde.
+
+Die Pruefung liest das echte Zeilenschild aus der Tabelle (`row_label_for`) und
+verwirft den Wert, wenn die Zeile eine Baseline-Eigenschaft beschreibt und
+diese nicht der gefragte Endpunkt ist. Befund: `baseline_eigenschaft`,
+`endpunktzeile` oder `stumm`. Geschuetzt sind der Fall "Age" als gefragter
+Endpunkt und der Fall ohne Endpunkt in der Frage; ausserdem muss **jede**
+Belegstelle eine Baseline-Zeile sein - eine passende Stelle genuegt.
+
+Gemessen offline ueber dieselben gespeicherten R2-Antworten (kein Netzlauf,
+Gold unveraendert, `data/harness_v3/model_eval_dev40e_20261122/`):
+
+| Variante | TP | FP | FN | Precision | F1 | Conditional F1 | Prozent verworfen | Baseline verworfen |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| E Arm + Prozent + Baseline + Endpunkt | 55 | 3 | 77 | 0,9483 | **0,5789** | **0,7432** | 5 | 22 |
+| E3 ohne Baselinepruefung | 55 | 7 | 77 | 0,8871 | 0,5670 | 0,6707 | 5 | 0 |
+| E2 ohne Prozentpruefung | 55 | 8 | 77 | 0,8730 | 0,5641 | 0,7190 | 0 | 22 |
+| E1 nur Endpunktpruefung | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 | 0 |
+| E0 ohne Pruefungen | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 | 0 |
+
+Die 4 entfernten FP sind genau die Alterszellen (`yun2024:113`/`115`,
+`comparator_mean` 49,05 und `comparator_standard_deviation` 10,62 aus
+`PMC4319071_table_01_cell_02_02`), **kein TP verloren**. Von den 22
+Verwerfungen sind die uebrigen 18 Tabellenkandidaten, die ohnehin keinen
+`FOUND`-Platz gewonnen haetten: Geschlechtszeilen ("Men"/"Women", PMC4996097,
+`yun2024:149`-`151`) und Dubletten aus PMC4319071. Es bleiben 3 FP:
+2 Events 503/524 (`yun2024:139`), 1 Mean 480 (`yun2024:169`).
+
+### 9.10 Grenzen
 
 - **40 von 379 Dev-Records, alle aus `yun2024`.** Keine Aussage ueber andere
   Datensaetze, keine Signifikanzbehauptung, kein Holdout.
@@ -371,5 +409,8 @@ Damit bleiben 7 FP auf den 40 Dev-Records: 4 Baseline-Alterszellen
   Token-Deckel und liefert leeren `content` (gemessen: 1 500 bis 6 000 Tokens
   ohne Antwort). Der v3-Pfad setzt deshalb `low`; die geschuetzte Engine bleibt
   unberuehrt.
+- **Baselinepruefung braucht das Zeilenschild.** Sie liest es aus der
+  Tabellenzeile; steht der Wert nur im Fliessstext, bleibt sie stumm. Ist die
+  Baseline-Eigenschaft selbst der Endpunkt ("Age"), schuetzt sie die Zeile.
 - **Nicht gemessen:** Ablationen (ohne Tabellenlayout, ohne adversarialen
   Pruefer), Zeitpunktgenauigkeit, andere Datensaetze.

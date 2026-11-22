@@ -162,12 +162,13 @@ def test_verification_rejects_wrong_arm_column():
     assert "falscher_arm" in result.checks["arm"]
 
 
-def test_verification_flags_baseline_row_as_insufficient():
+def test_verification_rejects_baseline_row():
     rec, index, candidates, _ = _extract(MAIN_MD)
     age = next(c for c in candidates if c.field == "intervention_mean" and c.value and abs(c.value - 56.2) < 1e-9)
     result = verify(age, index, context=rec["context"])
-    assert result.outcome is VerificationOutcome.INSUFFICIENT_EVIDENCE
-    assert "zeile_beschreibt_nicht_den_endpunkt" in result.reasons
+    assert result.outcome is VerificationOutcome.REJECTED
+    assert "zeile_beschreibt_baseline_eigenschaft" in result.reasons
+    assert result.checks["baseline"] == "baseline_eigenschaft"
 
 
 def test_verification_rejects_statistic_mismatch():

@@ -57,7 +57,7 @@ def _section(index, needle: str) -> str:
 
 def test_einzelner_prozentwert_wird_gebunden():
     judgement = check_percent_mean(
-        54.0, field_kind="mean", statistic="percentage",
+        54.0, field_kind="mean",
         text="PONV occurred in 54 % of the placebo group.",
     )
     assert judgement.state == "prozentwert"
@@ -69,7 +69,7 @@ def test_einzelner_prozentwert_wird_gebunden():
 def test_aufzaehlung_bindet_alle_drei_prozentwerte():
     for value in (29.0, 24.0, 54.0):
         judgement = check_percent_mean(
-            value, field_kind="mean", statistic="percentage", text=PONV_LIST
+            value, field_kind="mean", text=PONV_LIST
         )
         assert judgement.state == "prozentwert", value
         assert judgement.rejected is True

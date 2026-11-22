@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Protocol
 
 from .arm_swap import check_arm_placement
+from .baseline_row import check_baseline_row
 from .endpoints import caption_for, check_endpoint, row_label_for
 from .evidence_index import EvidenceIndex
 from .percent_mean import check_percent_mean
@@ -62,6 +63,7 @@ def verify(
     endpoint_check: bool = True,
     arm_check: bool = True,
     percent_check: bool = True,
+    baseline_check: bool = True,
 ) -> VerificationResult:
     """Deterministische Verifikation eines Kandidaten.
 
@@ -72,7 +74,10 @@ def verify(
     (``arm_swap.py``): sie fragt, ob die Zahl im Dokument beim eigenen oder
     beim anderen Arm steht. ``percent_check`` schaltet die Prozentpruefung fuer
     Mittelfelder (``percent_mean.py``): sie fragt, ob der Beleg einen Anteil
-    nennt, wo das Feld einen Mittelwert verlangt.
+    nennt, wo das Feld einen Mittelwert verlangt. ``baseline_check`` schaltet
+    die Baselinepruefung (``baseline_row.py``): sie fragt, ob die Zeile eine
+    Baseline-Eigenschaft (Alter, Geschlecht, BMI) statt des Endpunkts
+    beschreibt - mit dem echten Zeilenschild aus der Tabelle.
     """
     context = context or {}
     if candidate.value is None:
@@ -168,7 +173,6 @@ def verify(
         judgement = check_percent_mean(
             candidate.value,
             field_kind=FIELD_KIND.get(candidate.field, ""),
-            statistic=candidate.statistic,
             text=" ".join(unit.text for unit in units),
             headers=[unit.header for unit in units],
             labels=[unit.row_label for unit in units],
@@ -184,6 +188,36 @@ def verify(
                 outcome=VerificationOutcome.REJECTED,
                 candidate_id=candidate.candidate_id,
                 reasons=["prozentwert_ist_kein_mittelwert", judgement.reason],
+                evidence_ids=verbatim_ids,
+                checks=checks,
+            )
+
+    if baseline_check:
+        # Die Zelle traegt als ``row_label`` oft nur das Gruppenschild der
+        # Tabelle; das echte Zeilenschild steht in der Tabellenzeile. Deshalb
+        # je Belegstelle pruefen und nur verwerfen, wenn **alle** Belege eine
+        # Baseline-Eigenschaft beschreiben - eine passende Stelle genuegt.
+        verdicts = [
+            check_baseline_row(
+                candidate.value,
+                field_kind=FIELD_KIND.get(candidate.field, ""),
+                outcome=str(context.get("outcome") or ""),
+                label=row_label_for(index, unit),
+            )
+            for unit in units
+        ]
+        rejected = [verdict for verdict in verdicts if verdict.rejected]
+        checks["baseline"] = (
+            "baseline_eigenschaft" if verdicts and len(rejected) == len(verdicts)
+            else "gemischt" if rejected
+            else "endpunktzeile" if verdicts
+            else "stumm"
+        )
+        if verdicts and len(rejected) == len(verdicts):
+            return VerificationResult(
+                outcome=VerificationOutcome.REJECTED,
+                candidate_id=candidate.candidate_id,
+                reasons=["zeile_beschreibt_baseline_eigenschaft", rejected[0].reason],
                 evidence_ids=verbatim_ids,
                 checks=checks,
             )
@@ -266,10 +300,6 @@ def verify(
             checks["zeitpunkt"] = "ok"
             reasons.append("zeitpunkt")
 
-    if candidate.source_type == "table" and is_non_endpoint_row(label_text):
-        checks["endpunkt"] = "zeile_baseline_eigenschaft"
-        reasons.append("zeile_beschreibt_nicht_den_endpunkt")
-
     values = []
     for unit in units:
         from .schema import number_value
@@ -290,8 +320,7 @@ def verify(
         )
     checks["widerspruch"] = "keiner"
 
-    if checks.get("arm") == "nicht_belegt" or checks.get("zeitpunkt") == "nicht_belegt" or \
-            checks.get("endpunkt") == "zeile_baseline_eigenschaft":
+    if checks.get("arm") == "nicht_belegt" or checks.get("zeitpunkt") == "nicht_belegt":
         return VerificationResult(
             outcome=VerificationOutcome.INSUFFICIENT_EVIDENCE,
             candidate_id=candidate.candidate_id,
@@ -328,11 +357,12 @@ class CombinedVerifier:
         endpoint_check: bool = True,
         arm_check: bool = True,
         percent_check: bool = True,
+        baseline_check: bool = True,
     ) -> VerificationResult:
         result = verify(
             candidate, index, context=context,
             endpoint_check=endpoint_check, arm_check=arm_check,
-            percent_check=percent_check,
+            percent_check=percent_check, baseline_check=baseline_check,
         )
         if self.model is None or result.outcome is not VerificationOutcome.VERIFIED:
             result.checks.setdefault("unabhaengigkeit", "kein_modell" if self.model is None else "nicht_geprueft")
@@ -359,13 +389,14 @@ def verify_all(
     endpoint_check: bool = True,
     arm_check: bool = True,
     percent_check: bool = True,
+    baseline_check: bool = True,
 ) -> List[VerificationResult]:
     checker = verifier or CombinedVerifier()
     return [
         checker.verify(
             candidate, index, context=context,
             endpoint_check=endpoint_check, arm_check=arm_check,
-            percent_check=percent_check,
+            percent_check=percent_check, baseline_check=baseline_check,
         )
         for candidate in candidates
         if candidate.value is not None

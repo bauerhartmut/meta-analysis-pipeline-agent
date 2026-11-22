@@ -1,0 +1,4204 @@
+{
+  "generated": "2026-11-22T21:03:51",
+  "records_file": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+  "answers_file": "data/harness_v3/model_run_dev40b_20261122/answers.jsonl",
+  "split": "dev",
+  "records": 40,
+  "ohne_antwort": 339,
+  "variants": [
+    {
+      "label": "E v3-Modellpfad (Arm- + Prozent- + Baseline- + Endpunktpruefung)",
+      "answers_file": "data/harness_v3/model_run_dev40b_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": true,
+      "arm_check": true,
+      "percent_check": true,
+      "baseline_check": true,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 55,
+          "fp": 3,
+          "fn": 77,
+          "precision": 0.948276,
+          "recall": 0.416667,
+          "f1": 0.578947
+        },
+        "conditional": {
+          "tp": 55,
+          "fp": 3,
+          "fn": 35,
+          "precision": 0.948276,
+          "recall": 0.611111,
+          "f1": 0.743243
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 58,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 42,
+        "records_bewertet": 27,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.675,
+          "cell_coverage": 0.439394,
+          "cell_recall": 0.416667
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.439394,
+        "record_coverage": 0.675,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.827586,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 58
+      },
+      "attributes": {
+        "field_accuracy": 1.0,
+        "arm_accuracy": 1.0,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "REJECTED": 438,
+        "VERIFIED": 48,
+        "INSUFFICIENT_EVIDENCE": 14
+      },
+      "verification_by_source": {
+        "model:REJECTED": 24,
+        "model:VERIFIED": 48,
+        "table:REJECTED": 414,
+        "table:INSUFFICIENT_EVIDENCE": 4,
+        "model:INSUFFICIENT_EVIDENCE": 10
+      },
+      "endpoint": {
+        "rejected_cells": 392,
+        "by_source": {
+          "table": 392
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 130.53,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 2.21,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 4.75,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.19,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.16,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_08"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 16.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.07,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02",
+              "PMC4319071_table_04_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 2.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          }
+        ]
+      },
+      "arm": {
+        "rejected_cells": 8,
+        "by_reason": {
+          "dritter_arm": 4,
+          "anderer_arm": 4
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "intervention_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Plus"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:115",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:115",
+            "field": "comparator_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          }
+        ]
+      },
+      "percent": {
+        "rejected_cells": 5,
+        "by_field": {
+          "comparator_mean": 3,
+          "intervention_mean": 2
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:127",
+            "field": "comparator_mean",
+            "value": 54.0,
+            "raw": "54 %",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:128",
+            "field": "intervention_mean",
+            "value": 24.0,
+            "raw": "24 %",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:128",
+            "field": "comparator_mean",
+            "value": 54.0,
+            "raw": "54 %",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:130",
+            "field": "intervention_mean",
+            "value": 29.0,
+            "raw": "29",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:130",
+            "field": "comparator_mean",
+            "value": 24.0,
+            "raw": "24",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "rejected_cells": 22,
+        "by_field": {
+          "comparator_mean": 10,
+          "comparator_standard_deviation": 12
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_mean",
+            "value": 49.05,
+            "raw": "49.05",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_standard_deviation",
+            "value": 10.62,
+            "raw": "10.62",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 92687,
+        "completion_tokens": 4204,
+        "reasoning_tokens": 799,
+        "total_tokens": 96891,
+        "prompt_tokens_per_record": 2317.2,
+        "completion_tokens_per_record": 105.1,
+        "total_tokens_per_record": 2422.3,
+        "seconds": 33.2,
+        "seconds_per_record": 0.83,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1547,
+          "completion_tokens": 96,
+          "seconds": 0.691,
+          "notes": [
+            "tables:6;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2058,
+          "completion_tokens": 262,
+          "seconds": 1.15,
+          "notes": [
+            "tables:6;kandidaten:6;mehrdeutig:0;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2424,
+          "completion_tokens": 101,
+          "seconds": 0.683,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2422,
+          "completion_tokens": 106,
+          "seconds": 0.631,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2375,
+          "completion_tokens": 105,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2382,
+          "completion_tokens": 103,
+          "seconds": 0.673,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2240,
+          "completion_tokens": 82,
+          "seconds": 0.548,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2247,
+          "completion_tokens": 99,
+          "seconds": 0.63,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2430,
+          "completion_tokens": 6,
+          "seconds": 0.28,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 35,
+          "seconds": 0.489,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.061,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 70,
+          "seconds": 0.877,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2633,
+          "completion_tokens": 199,
+          "seconds": 4.545,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2145,
+          "completion_tokens": 178,
+          "seconds": 0.96,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 2,
+          "verified_cells": 0,
+          "prompt_tokens": 1171,
+          "completion_tokens": 82,
+          "seconds": 0.642,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1918,
+          "completion_tokens": 33,
+          "seconds": 0.607,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 98,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.878,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 3038,
+          "completion_tokens": 208,
+          "seconds": 1.162,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 3038,
+          "completion_tokens": 192,
+          "seconds": 2.35,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.75,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 3043,
+          "completion_tokens": 203,
+          "seconds": 1.507,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.057,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2706,
+          "completion_tokens": 154,
+          "seconds": 0.821,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 156,
+          "seconds": 1.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2694,
+          "completion_tokens": 92,
+          "seconds": 0.939,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2615,
+          "completion_tokens": 80,
+          "seconds": 0.562,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 96,
+          "seconds": 0.589,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2680,
+          "completion_tokens": 100,
+          "seconds": 0.667,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 99,
+          "seconds": 0.627,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2578,
+          "completion_tokens": 80,
+          "seconds": 0.479,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2671,
+          "completion_tokens": 95,
+          "seconds": 0.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2676,
+          "completion_tokens": 80,
+          "seconds": 0.494,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 96,
+          "seconds": 0.549,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2179,
+          "completion_tokens": 102,
+          "seconds": 0.577,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2262,
+          "completion_tokens": 189,
+          "seconds": 0.9,
+          "notes": [
+            "tables:5;kandidaten:5;mehrdeutig:1;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2081,
+          "completion_tokens": 104,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.049,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 0.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 0.05,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "E3 ohne Baselinepruefung (Arm + Prozent + Endpunkt)",
+      "answers_file": "data/harness_v3/model_run_dev40b_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": true,
+      "arm_check": true,
+      "percent_check": true,
+      "baseline_check": false,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 55,
+          "fp": 7,
+          "fn": 77,
+          "precision": 0.887097,
+          "recall": 0.416667,
+          "f1": 0.56701
+        },
+        "conditional": {
+          "tp": 55,
+          "fp": 7,
+          "fn": 47,
+          "precision": 0.887097,
+          "recall": 0.539216,
+          "f1": 0.670732
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 62,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 30,
+        "records_bewertet": 29,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.725,
+          "cell_coverage": 0.469697,
+          "cell_recall": 0.416667
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.469697,
+        "record_coverage": 0.725,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.83871,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 62
+      },
+      "attributes": {
+        "field_accuracy": 1.0,
+        "arm_accuracy": 1.0,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "REJECTED": 416,
+        "VERIFIED": 70,
+        "INSUFFICIENT_EVIDENCE": 14
+      },
+      "verification_by_source": {
+        "model:REJECTED": 24,
+        "model:VERIFIED": 48,
+        "table:VERIFIED": 22,
+        "table:REJECTED": 392,
+        "table:INSUFFICIENT_EVIDENCE": 4,
+        "model:INSUFFICIENT_EVIDENCE": 10
+      },
+      "endpoint": {
+        "rejected_cells": 392,
+        "by_source": {
+          "table": 392
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 130.53,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 2.21,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 4.75,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.19,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.16,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_08"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 16.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.07,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02",
+              "PMC4319071_table_04_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 2.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          }
+        ]
+      },
+      "arm": {
+        "rejected_cells": 8,
+        "by_reason": {
+          "dritter_arm": 4,
+          "anderer_arm": 4
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "intervention_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Plus"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:115",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:115",
+            "field": "comparator_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          }
+        ]
+      },
+      "percent": {
+        "rejected_cells": 5,
+        "by_field": {
+          "comparator_mean": 3,
+          "intervention_mean": 2
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:127",
+            "field": "comparator_mean",
+            "value": 54.0,
+            "raw": "54 %",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:128",
+            "field": "intervention_mean",
+            "value": 24.0,
+            "raw": "24 %",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:128",
+            "field": "comparator_mean",
+            "value": 54.0,
+            "raw": "54 %",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:130",
+            "field": "intervention_mean",
+            "value": 29.0,
+            "raw": "29",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          },
+          {
+            "record_id": "yun2024:130",
+            "field": "comparator_mean",
+            "value": 24.0,
+            "raw": "24",
+            "source": "model",
+            "prozent": "prozentwert",
+            "evidence_ids": [
+              "PMC4493951_section_results_028"
+            ],
+            "reasons": [
+              "prozentwert_ist_kein_mittelwert",
+              "prozentwert_ist_ein_anteil_kein_mittelwert"
+            ]
+          }
+        ]
+      },
+      "baseline": {
+        "rejected_cells": 0,
+        "by_field": {},
+        "examples": []
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 92687,
+        "completion_tokens": 4204,
+        "reasoning_tokens": 799,
+        "total_tokens": 96891,
+        "prompt_tokens_per_record": 2317.2,
+        "completion_tokens_per_record": 105.1,
+        "total_tokens_per_record": 2422.3,
+        "seconds": 33.2,
+        "seconds_per_record": 0.83,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1547,
+          "completion_tokens": 96,
+          "seconds": 0.691,
+          "notes": [
+            "tables:6;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2058,
+          "completion_tokens": 262,
+          "seconds": 1.15,
+          "notes": [
+            "tables:6;kandidaten:6;mehrdeutig:0;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2424,
+          "completion_tokens": 101,
+          "seconds": 0.683,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2422,
+          "completion_tokens": 106,
+          "seconds": 0.631,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2375,
+          "completion_tokens": 105,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2382,
+          "completion_tokens": 103,
+          "seconds": 0.673,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2240,
+          "completion_tokens": 82,
+          "seconds": 0.548,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2247,
+          "completion_tokens": 99,
+          "seconds": 0.63,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2430,
+          "completion_tokens": 6,
+          "seconds": 0.28,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 35,
+          "seconds": 0.489,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.061,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 70,
+          "seconds": 0.877,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2633,
+          "completion_tokens": 199,
+          "seconds": 4.545,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2145,
+          "completion_tokens": 178,
+          "seconds": 0.96,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 2,
+          "verified_cells": 0,
+          "prompt_tokens": 1171,
+          "completion_tokens": 82,
+          "seconds": 0.642,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1918,
+          "completion_tokens": 33,
+          "seconds": 0.607,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 98,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.878,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 3038,
+          "completion_tokens": 208,
+          "seconds": 1.162,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 3038,
+          "completion_tokens": 192,
+          "seconds": 2.35,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.75,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 3043,
+          "completion_tokens": 203,
+          "seconds": 1.507,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.057,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2706,
+          "completion_tokens": 154,
+          "seconds": 0.821,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 156,
+          "seconds": 1.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2694,
+          "completion_tokens": 92,
+          "seconds": 0.939,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2615,
+          "completion_tokens": 80,
+          "seconds": 0.562,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 96,
+          "seconds": 0.589,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2680,
+          "completion_tokens": 100,
+          "seconds": 0.667,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 99,
+          "seconds": 0.627,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2578,
+          "completion_tokens": 80,
+          "seconds": 0.479,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2671,
+          "completion_tokens": 95,
+          "seconds": 0.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2676,
+          "completion_tokens": 80,
+          "seconds": 0.494,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 96,
+          "seconds": 0.549,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2179,
+          "completion_tokens": 102,
+          "seconds": 0.577,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2262,
+          "completion_tokens": 189,
+          "seconds": 0.9,
+          "notes": [
+            "tables:5;kandidaten:5;mehrdeutig:1;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2081,
+          "completion_tokens": 104,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.049,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 0.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 0.05,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "E2 ohne Prozentpruefung (Arm + Baseline + Endpunkt)",
+      "answers_file": "data/harness_v3/model_run_dev40b_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": true,
+      "arm_check": true,
+      "percent_check": false,
+      "baseline_check": true,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 55,
+          "fp": 8,
+          "fn": 77,
+          "precision": 0.873016,
+          "recall": 0.416667,
+          "f1": 0.564103
+        },
+        "conditional": {
+          "tp": 55,
+          "fp": 8,
+          "fn": 35,
+          "precision": 0.873016,
+          "recall": 0.611111,
+          "f1": 0.718954
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 63,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 42,
+        "records_bewertet": 27,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.675,
+          "cell_coverage": 0.477273,
+          "cell_recall": 0.416667
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.477273,
+        "record_coverage": 0.675,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.809524,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 63
+      },
+      "attributes": {
+        "field_accuracy": 1.0,
+        "arm_accuracy": 1.0,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "REJECTED": 433,
+        "VERIFIED": 51,
+        "INSUFFICIENT_EVIDENCE": 16
+      },
+      "verification_by_source": {
+        "model:REJECTED": 19,
+        "model:VERIFIED": 51,
+        "table:REJECTED": 414,
+        "table:INSUFFICIENT_EVIDENCE": 4,
+        "model:INSUFFICIENT_EVIDENCE": 12
+      },
+      "endpoint": {
+        "rejected_cells": 392,
+        "by_source": {
+          "table": 392
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 130.53,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 2.21,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 4.75,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.19,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.16,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_08"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 16.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.07,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02",
+              "PMC4319071_table_04_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 2.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          }
+        ]
+      },
+      "arm": {
+        "rejected_cells": 8,
+        "by_reason": {
+          "dritter_arm": 4,
+          "anderer_arm": 4
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "intervention_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Plus"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "dritter_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_gehoert_zu_drittem_arm:Basic"
+            ]
+          },
+          {
+            "record_id": "yun2024:115",
+            "field": "intervention_group_size",
+            "value": 459.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          },
+          {
+            "record_id": "yun2024:115",
+            "field": "comparator_group_size",
+            "value": 456.0,
+            "source": "model",
+            "armplatz": "anderer_arm",
+            "evidence_ids": [
+              "PMC4319071_section_methods_008"
+            ],
+            "reasons": [
+              "gruppengroesse_falscher_arm",
+              "gruppengroesse_steht_beim_anderen_arm"
+            ]
+          }
+        ]
+      },
+      "percent": {
+        "rejected_cells": 0,
+        "by_field": {},
+        "examples": []
+      },
+      "baseline": {
+        "rejected_cells": 22,
+        "by_field": {
+          "comparator_mean": 10,
+          "comparator_standard_deviation": 12
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:111",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:112",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_mean",
+            "value": 49.05,
+            "raw": "49.05",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:113",
+            "field": "comparator_standard_deviation",
+            "value": 10.62,
+            "raw": "10.62",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "raw": "0.12",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          },
+          {
+            "record_id": "yun2024:114",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "raw": "0.03",
+            "source": "table",
+            "baseline": "baseline_eigenschaft",
+            "evidence_ids": [
+              "PMC4319071_table_01_cell_02_02"
+            ],
+            "reasons": [
+              "zeile_beschreibt_baseline_eigenschaft",
+              "zeile_beschreibt_eine_baseline_eigenschaft"
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 92687,
+        "completion_tokens": 4204,
+        "reasoning_tokens": 799,
+        "total_tokens": 96891,
+        "prompt_tokens_per_record": 2317.2,
+        "completion_tokens_per_record": 105.1,
+        "total_tokens_per_record": 2422.3,
+        "seconds": 33.2,
+        "seconds_per_record": 0.83,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1547,
+          "completion_tokens": 96,
+          "seconds": 0.691,
+          "notes": [
+            "tables:6;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2058,
+          "completion_tokens": 262,
+          "seconds": 1.15,
+          "notes": [
+            "tables:6;kandidaten:6;mehrdeutig:0;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2424,
+          "completion_tokens": 101,
+          "seconds": 0.683,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2422,
+          "completion_tokens": 106,
+          "seconds": 0.631,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2375,
+          "completion_tokens": 105,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2382,
+          "completion_tokens": 103,
+          "seconds": 0.673,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2240,
+          "completion_tokens": 82,
+          "seconds": 0.548,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2247,
+          "completion_tokens": 99,
+          "seconds": 0.63,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2430,
+          "completion_tokens": 6,
+          "seconds": 0.28,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 35,
+          "seconds": 0.489,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.061,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 70,
+          "seconds": 0.877,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2633,
+          "completion_tokens": 199,
+          "seconds": 4.545,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2145,
+          "completion_tokens": 178,
+          "seconds": 0.96,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 2,
+          "verified_cells": 0,
+          "prompt_tokens": 1171,
+          "completion_tokens": 82,
+          "seconds": 0.642,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1918,
+          "completion_tokens": 33,
+          "seconds": 0.607,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 98,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.878,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 3038,
+          "completion_tokens": 208,
+          "seconds": 1.162,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 3038,
+          "completion_tokens": 192,
+          "seconds": 2.35,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.75,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 4,
+          "verified_cells": 2,
+          "prompt_tokens": 3043,
+          "completion_tokens": 203,
+          "seconds": 1.507,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.057,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2706,
+          "completion_tokens": 154,
+          "seconds": 0.821,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 156,
+          "seconds": 1.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2694,
+          "completion_tokens": 92,
+          "seconds": 0.939,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2615,
+          "completion_tokens": 80,
+          "seconds": 0.562,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 96,
+          "seconds": 0.589,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2680,
+          "completion_tokens": 100,
+          "seconds": 0.667,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 99,
+          "seconds": 0.627,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2578,
+          "completion_tokens": 80,
+          "seconds": 0.479,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2671,
+          "completion_tokens": 95,
+          "seconds": 0.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2676,
+          "completion_tokens": 80,
+          "seconds": 0.494,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 96,
+          "seconds": 0.549,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2179,
+          "completion_tokens": 102,
+          "seconds": 0.577,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2262,
+          "completion_tokens": 189,
+          "seconds": 0.9,
+          "notes": [
+            "tables:5;kandidaten:5;mehrdeutig:1;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2081,
+          "completion_tokens": 104,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.049,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 0.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 0.05,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "E1 nur Endpunktpruefung",
+      "answers_file": "data/harness_v3/model_run_dev40b_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": true,
+      "arm_check": false,
+      "percent_check": false,
+      "baseline_check": false,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 55,
+          "fp": 20,
+          "fn": 77,
+          "precision": 0.733333,
+          "recall": 0.416667,
+          "f1": 0.531401
+        },
+        "conditional": {
+          "tp": 55,
+          "fp": 20,
+          "fn": 47,
+          "precision": 0.733333,
+          "recall": 0.539216,
+          "f1": 0.621469
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 75,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 30,
+        "records_bewertet": 29,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.725,
+          "cell_coverage": 0.568182,
+          "cell_recall": 0.416667
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.568182,
+        "record_coverage": 0.725,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.84,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 75
+      },
+      "attributes": {
+        "field_accuracy": 0.932203,
+        "arm_accuracy": 0.932203,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "REJECTED": 403,
+        "VERIFIED": 81,
+        "INSUFFICIENT_EVIDENCE": 16
+      },
+      "verification_by_source": {
+        "model:REJECTED": 11,
+        "model:VERIFIED": 59,
+        "table:VERIFIED": 22,
+        "table:REJECTED": 392,
+        "table:INSUFFICIENT_EVIDENCE": 4,
+        "model:INSUFFICIENT_EVIDENCE": 12
+      },
+      "endpoint": {
+        "rejected_cells": 392,
+        "by_source": {
+          "table": 392
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 130.53,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 2.21,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 4.75,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.19,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.16,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_08"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 16.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.07,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02",
+              "PMC4319071_table_04_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 2.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          }
+        ]
+      },
+      "arm": {
+        "rejected_cells": 0,
+        "by_reason": {},
+        "examples": []
+      },
+      "percent": {
+        "rejected_cells": 0,
+        "by_field": {},
+        "examples": []
+      },
+      "baseline": {
+        "rejected_cells": 0,
+        "by_field": {},
+        "examples": []
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 92687,
+        "completion_tokens": 4204,
+        "reasoning_tokens": 799,
+        "total_tokens": 96891,
+        "prompt_tokens_per_record": 2317.2,
+        "completion_tokens_per_record": 105.1,
+        "total_tokens_per_record": 2422.3,
+        "seconds": 33.2,
+        "seconds_per_record": 0.83,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1547,
+          "completion_tokens": 96,
+          "seconds": 0.691,
+          "notes": [
+            "tables:6;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2058,
+          "completion_tokens": 262,
+          "seconds": 1.15,
+          "notes": [
+            "tables:6;kandidaten:6;mehrdeutig:0;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2424,
+          "completion_tokens": 101,
+          "seconds": 0.683,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2422,
+          "completion_tokens": 106,
+          "seconds": 0.631,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2375,
+          "completion_tokens": 105,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2382,
+          "completion_tokens": 103,
+          "seconds": 0.673,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2240,
+          "completion_tokens": 82,
+          "seconds": 0.548,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2247,
+          "completion_tokens": 99,
+          "seconds": 0.63,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2430,
+          "completion_tokens": 6,
+          "seconds": 0.28,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 35,
+          "seconds": 0.489,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.061,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 70,
+          "seconds": 0.877,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2633,
+          "completion_tokens": 199,
+          "seconds": 4.545,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2145,
+          "completion_tokens": 178,
+          "seconds": 0.96,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 2,
+          "verified_cells": 0,
+          "prompt_tokens": 1171,
+          "completion_tokens": 82,
+          "seconds": 0.642,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1918,
+          "completion_tokens": 33,
+          "seconds": 0.607,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 98,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.878,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 3038,
+          "completion_tokens": 208,
+          "seconds": 1.162,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 3038,
+          "completion_tokens": 192,
+          "seconds": 2.35,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.75,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 4,
+          "verified_cells": 2,
+          "prompt_tokens": 3043,
+          "completion_tokens": 203,
+          "seconds": 1.507,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.057,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2706,
+          "completion_tokens": 154,
+          "seconds": 0.821,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 156,
+          "seconds": 1.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2694,
+          "completion_tokens": 92,
+          "seconds": 0.939,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2615,
+          "completion_tokens": 80,
+          "seconds": 0.562,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 96,
+          "seconds": 0.589,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2680,
+          "completion_tokens": 100,
+          "seconds": 0.667,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 99,
+          "seconds": 0.627,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2578,
+          "completion_tokens": 80,
+          "seconds": 0.479,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2671,
+          "completion_tokens": 95,
+          "seconds": 0.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2676,
+          "completion_tokens": 80,
+          "seconds": 0.494,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 96,
+          "seconds": 0.549,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2179,
+          "completion_tokens": 102,
+          "seconds": 0.577,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2262,
+          "completion_tokens": 189,
+          "seconds": 0.9,
+          "notes": [
+            "tables:5;kandidaten:5;mehrdeutig:1;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2081,
+          "completion_tokens": 104,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.049,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 0.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 0.05,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "E0 ohne Pruefungen",
+      "answers_file": "data/harness_v3/model_run_dev40b_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": false,
+      "arm_check": false,
+      "percent_check": false,
+      "baseline_check": false,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 55,
+          "fp": 20,
+          "fn": 77,
+          "precision": 0.733333,
+          "recall": 0.416667,
+          "f1": 0.531401
+        },
+        "conditional": {
+          "tp": 55,
+          "fp": 20,
+          "fn": 47,
+          "precision": 0.733333,
+          "recall": 0.539216,
+          "f1": 0.621469
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 75,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 30,
+        "records_bewertet": 29,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.725,
+          "cell_coverage": 0.568182,
+          "cell_recall": 0.416667
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.568182,
+        "record_coverage": 0.725,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.84,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 75
+      },
+      "attributes": {
+        "field_accuracy": 0.932203,
+        "arm_accuracy": 0.932203,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "REJECTED": 11,
+        "VERIFIED": 89,
+        "INSUFFICIENT_EVIDENCE": 380,
+        "DISPUTED": 20
+      },
+      "verification_by_source": {
+        "model:REJECTED": 11,
+        "model:VERIFIED": 59,
+        "table:VERIFIED": 30,
+        "table:INSUFFICIENT_EVIDENCE": 368,
+        "table:DISPUTED": 20,
+        "model:INSUFFICIENT_EVIDENCE": 12
+      },
+      "endpoint": {
+        "rejected_cells": 0,
+        "by_source": {},
+        "examples": []
+      },
+      "arm": {
+        "rejected_cells": 0,
+        "by_reason": {},
+        "examples": []
+      },
+      "percent": {
+        "rejected_cells": 0,
+        "by_field": {},
+        "examples": []
+      },
+      "baseline": {
+        "rejected_cells": 0,
+        "by_field": {},
+        "examples": []
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 92687,
+        "completion_tokens": 4204,
+        "reasoning_tokens": 799,
+        "total_tokens": 96891,
+        "prompt_tokens_per_record": 2317.2,
+        "completion_tokens_per_record": 105.1,
+        "total_tokens_per_record": 2422.3,
+        "seconds": 33.2,
+        "seconds_per_record": 0.83,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1547,
+          "completion_tokens": 96,
+          "seconds": 0.691,
+          "notes": [
+            "tables:6;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2058,
+          "completion_tokens": 262,
+          "seconds": 1.15,
+          "notes": [
+            "tables:6;kandidaten:6;mehrdeutig:0;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2424,
+          "completion_tokens": 101,
+          "seconds": 0.683,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2422,
+          "completion_tokens": 106,
+          "seconds": 0.631,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2375,
+          "completion_tokens": 105,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2382,
+          "completion_tokens": 103,
+          "seconds": 0.673,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2240,
+          "completion_tokens": 82,
+          "seconds": 0.548,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2247,
+          "completion_tokens": 99,
+          "seconds": 0.63,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2430,
+          "completion_tokens": 6,
+          "seconds": 0.28,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 35,
+          "seconds": 0.489,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.061,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2429,
+          "completion_tokens": 70,
+          "seconds": 0.877,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2633,
+          "completion_tokens": 199,
+          "seconds": 4.545,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2145,
+          "completion_tokens": 178,
+          "seconds": 0.96,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 2,
+          "verified_cells": 0,
+          "prompt_tokens": 1171,
+          "completion_tokens": 82,
+          "seconds": 0.642,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1918,
+          "completion_tokens": 33,
+          "seconds": 0.607,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 98,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.878,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 3038,
+          "completion_tokens": 208,
+          "seconds": 1.162,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 3038,
+          "completion_tokens": 192,
+          "seconds": 2.35,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.75,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 4,
+          "verified_cells": 2,
+          "prompt_tokens": 3043,
+          "completion_tokens": 203,
+          "seconds": 1.507,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.057,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2706,
+          "completion_tokens": 154,
+          "seconds": 0.821,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 156,
+          "seconds": 1.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2694,
+          "completion_tokens": 92,
+          "seconds": 0.939,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2615,
+          "completion_tokens": 80,
+          "seconds": 0.562,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2674,
+          "completion_tokens": 96,
+          "seconds": 0.589,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2680,
+          "completion_tokens": 100,
+          "seconds": 0.667,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2673,
+          "completion_tokens": 99,
+          "seconds": 0.627,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2578,
+          "completion_tokens": 80,
+          "seconds": 0.479,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2671,
+          "completion_tokens": 95,
+          "seconds": 0.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2676,
+          "completion_tokens": 80,
+          "seconds": 0.494,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2622,
+          "completion_tokens": 96,
+          "seconds": 0.549,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2179,
+          "completion_tokens": 102,
+          "seconds": 0.577,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 2262,
+          "completion_tokens": 189,
+          "seconds": 0.9,
+          "notes": [
+            "tables:5;kandidaten:5;mehrdeutig:1;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2081,
+          "completion_tokens": 104,
+          "seconds": 0.639,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.049,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 0.052,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 0.05,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    }
+  ]
+}

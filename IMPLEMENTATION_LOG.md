@@ -2175,3 +2175,78 @@ Gemessen auf denselben 40 Dev-Records wie R2 (kein Holdout). Die Pruefung
 greift nur, wo der Wert im Beleg an ein Prozentzeichen gebunden ist; steht die
 Prozentangabe nur im Spaltenkopf, bleibt sie stumm. Ein Mittelwert von
 Prozentwerten (ausdruecklich als Mittelwert ausgewiesen) wird nicht verworfen.
+
+## 22.11.2026 - Prozentpruefung vereinfacht, Baselinepruefung ergaenzt
+
+### Prozentpruefung mit frischem Blick vereinfacht (ohne Wirkungsaenderung)
+Vier Dinge fielen weg, ohne dass sich ein Urteil aendert:
+`check_percent_mean` nahm einen `statistic`-Parameter, den der Rumpf nie las;
+`PercentMean.snippet` wurde gesetzt, aber nie ausgewertet (auch nicht in
+`to_dict`); der `_window`-Helfer hatte genau einen Aufrufer und ist jetzt
+inline; die Zahlenform stand dreimal in der Regex und ein viertes Mal im
+`findall`, jetzt einmal als `NUMBER`. Der doppelt geparste Zahlenwert faellt
+ebenfalls weg (`float` statt `_number` plus `None`-Pruefung, weil die Regex die
+Form garantiert).
+
+Nachweis: dieselben 5 Prozentverwerfungen vor und nach der Aenderung
+(`model_eval_dev40e`, Variante E3/E), 12 Tests unveraendert gruen.
+
+### Baselinepruefung fuer die vier Alterszellen
+`baseline_row.py` beantwortet: steht der Wert in einer Zeile, die eine
+Baseline-Eigenschaft beschreibt, obwohl ein anderer Endpunkt gefragt ist?
+
+Der Korpusfall: `yun2024:113`/`115` (PMC4319071) fragen "Vegetable intake",
+das Modell liest `49.05 (10.62)` aus Tabelle 1 "Participant characteristics at
+baseline". Die Zelle traegt als `row_label` nur das Gruppenschild
+"Background characteristics"; das echte Schild "Age (years), mean (SD)" steht
+in der Tabellenzeile. Die bestehende Endpunktpruefung springt Baseline-Zeilen
+zwar aus, erkannte diese aber nicht.
+
+Zwei Schutzregeln: ist die Baseline-Eigenschaft selbst der Endpunkt ("Age"),
+urteilt die Pruefung nicht; fehlt der Endpunkt in der Frage, ebenfalls nicht.
+Je Belegstelle geprueft, verworfen nur wenn **alle** Belege eine
+Baseline-Zeile sind. Die fruehere Sonderbehandlung am Ende von
+`verification.verify` (nur `source_type == "table"`, nur `unit.row_label`)
+faellt weg - die neue Pruefung deckt sie mit dem echten Zeilenschild ab.
+Verdrahtet als `checks["baseline"]`, per `baseline_check=` abschaltbar durch
+`pipeline`/`verify_all`/`CombinedVerifier`; `model-eval` faehrt jetzt fuenf
+Varianten (alle, ohne Baseline, ohne Prozent, nur Endpunkt, keine).
+
+### Messung (offline, gespeicherte R2-Antworten, kein Netzlauf)
+`data/harness_v3/model_eval_dev40e_20261122/`
+
+| Variante | TP | FP | FN | Precision | F1 | Conditional F1 | Baseline verworfen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Arm + Prozent + Baseline + Endpunkt | 55 | 3 | 77 | 0,9483 | 0,5789 | 0,7432 | 22 |
+| ohne Baselinepruefung | 55 | 7 | 77 | 0,8871 | 0,5670 | 0,6707 | 0 |
+| ohne Prozentpruefung | 55 | 8 | 77 | 0,8730 | 0,5641 | 0,7190 | 22 |
+| nur Endpunkt | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 |
+
+Die 4 entfernten FP sind genau die Alterszellen: `yun2024:113`/`115`,
+`comparator_mean` 49,05 und `comparator_standard_deviation` 10,62 aus
+`PMC4319071_table_01_cell_02_02`. Kein TP verloren.
+
+Von den 22 Verwerfungen sind 18 Tabellenkandidaten, die ohnehin keinen
+`FOUND`-Platz gewonnen haetten: Geschlechtszeilen "Men"/"Women" aus
+PMC4996097 (`yun2024:149`-`151`, dort stand `18 (60)` als Mean/SD) und
+Dubletten aus PMC4319071. Es bleiben 3 FP: 2 Events 503/524
+(`yun2024:139`), 1 Mean 480 (`yun2024:169`).
+
+### Tests und Artefakte
+126 Tests gruen (`research_agent/tests/test_harness_v3_*.py`). Neu:
+`test_harness_v3_baseline.py` (10 Tests: Baseline-Zeile mit Gruppenschild,
+Endpunktzeile derselben Tabelle, Baseline-Eigenschaft als Endpunkt, fehlender
+Endpunkt/Zeilenschild, Verwerfen, abschaltbar, Pipeline). Angepasst:
+`test_harness_v3_extraction.py` erwartet fuer die Alterszeile jetzt `REJECTED`
+statt `INSUFFICIENT_EVIDENCE`; `test_harness_v3_percent_mean.py` ohne den
+entfernten `statistic`-Parameter. Daten:
+`data/harness_v3/model_eval_dev40e_20261122/{eval.json,eval.md}`.
+Doku: `BENCHMARK.md` §9.6/§9.8/§9.9, `IMPLEMENTIERUNGSPLAN.md` (DoD,
+offene Punkte 1 und 11, 9 Testmodule).
+
+### Grenzen
+Gemessen auf denselben 40 Dev-Records (kein Holdout). Die Pruefung braucht das
+Zeilenschild aus der Tabelle; im Fliessstext bleibt sie stumm. Ob eine
+Baseline-Zeile den Endpunkt traegt, entscheidet die Wortueberlappung mit dem
+gefragten Endpunkt - bei synonymen Formulierungen ("body mass" statt "BMI")
+kann sie stumm bleiben.

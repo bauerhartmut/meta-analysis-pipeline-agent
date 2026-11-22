@@ -1,6 +1,6 @@
 """Stufe 7d: Prozentwert statt Mittelwert (Befund aus der R2-Messung).
 
-Die Verifikation prueft bisher, ob der Wert woertlich dasteht, zum Arm und zum
+Die Verifikation prueft, ob der Wert woertlich dasteht, zum Arm und zum
 Endpunkt passt. Sie prueft nicht, ob die **Groessenart** stimmt: im R2-Lauf
 stehen sechs der FP in Mittelfeldern (``intervention_mean``/
 ``comparator_mean``), obwohl das Dokument einen **Anteil** nennt - "the total
@@ -42,17 +42,17 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass
-from typing import Iterable, Optional, Sequence
+from typing import Iterable, Optional
 
 TOLERANCE = 1e-6
 
-# Zahl (Dezimalkomma oder -punkt) vor "%", auch als Aufzaehlung
-# "29, 24, and 54 %". Die Wiederholung ist begrenzt: eine lange Zahlenreihe
-# ist eine Tabelle, keine Prozentliste.
+# Eine Zahl, Dezimalkomma oder -punkt. Dieselbe Form steht im Prozentlauf und
+# im Vergleich mit dem Kandidatenwert; deshalb einmal definiert.
+NUMBER = r"\d{1,4}(?:[.,]\d{1,4})?"
+# Zahl vor "%", auch als Aufzaehlung "29, 24, and 54 %". Die Wiederholung ist
+# begrenzt: eine lange Zahlenreihe ist eine Tabelle, keine Prozentliste.
 PERCENT_RUN = re.compile(
-    r"(?P<run>\d{1,4}(?:[.,]\d{1,4})?"
-    r"(?:\s*(?:,\s*(?:and\s+)?|\s+and\s+)\d{1,4}(?:[.,]\d{1,4})?){0,5})"
-    r"\s*%"
+    rf"(?P<run>{NUMBER}(?:\s*(?:,\s*(?:and\s+)?|\s+and\s+){NUMBER}){{0,5}})\s*%"
 )
 # Ausdrueckliche Mittelwertkennzeichnung. "(SD)"/"(SE)" und "±" zaehlen mit:
 # "45 (12) %" ist dann als Streuung um einen Mittelwert lesbar.
@@ -79,7 +79,6 @@ class PercentMean:
     state: str = STATE_SILENT
     reason: str = ""
     matched: str = ""
-    snippet: str = ""
     marker: str = ""
 
     @property
@@ -95,35 +94,24 @@ class PercentMean:
         }
 
 
-def _number(token: str) -> Optional[float]:
-    try:
-        return float(token.replace(",", "."))
-    except ValueError:
-        return None
-
-
 def percent_run(value: Optional[float], text: str, tolerance: float = TOLERANCE) -> Optional[re.Match]:
     """Erster Prozentlauf im Text, der diesen Wert enthaelt."""
     if value is None or not text:
         return None
     for match in PERCENT_RUN.finditer(text):
-        numbers = [_number(token) for token in re.findall(r"\d{1,4}(?:[.,]\d{1,4})?", match.group("run"))]
-        if any(number is not None and abs(number - value) <= tolerance for number in numbers):
+        numbers = (
+            float(token.replace(",", "."))
+            for token in re.findall(NUMBER, match.group("run"))
+        )
+        if any(abs(number - value) <= tolerance for number in numbers):
             return match
     return None
-
-
-def _window(text: str, match: re.Match) -> str:
-    start = max(0, match.start() - WINDOW_BEFORE)
-    end = min(len(text), match.end() + WINDOW_AFTER)
-    return " ".join(text[start:end].split())
 
 
 def check_percent_mean(
     value: Optional[float],
     *,
     field_kind: str,
-    statistic: str = "",
     text: str = "",
     headers: Iterable[str] = (),
     labels: Iterable[str] = (),
@@ -140,24 +128,22 @@ def check_percent_mean(
     if match is None:
         return PercentMean(state=STATE_NO_PERCENT, reason="wert_nicht_an_prozentzeichen_gebunden")
 
-    snippet = _window(text, match)
-    haystack = " ".join(
-        [snippet, *[str(part or "") for part in headers],
-         *[str(part or "") for part in labels],
-         *[str(part or "") for part in captions]]
+    window = " ".join(
+        text[max(0, match.start() - WINDOW_BEFORE):match.end() + WINDOW_AFTER].split()
     )
-    marker = MEAN_MARKER.search(haystack)
+    context = " ".join(
+        [window] + [str(part) for part in (*headers, *labels, *captions) if part]
+    )
+    marker = MEAN_MARKER.search(context)
     if marker:
         return PercentMean(
             state=STATE_MEAN_PERCENT,
             reason="prozentwert_ist_als_mittelwert_ausgewiesen",
             matched=match.group("run").strip(),
-            snippet=snippet,
             marker=marker.group(0),
         )
     return PercentMean(
         state=STATE_PERCENT,
         reason="prozentwert_ist_ein_anteil_kein_mittelwert",
         matched=match.group("run").strip(),
-        snippet=snippet,
     )
