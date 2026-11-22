@@ -391,6 +391,32 @@ def _make_candidate(
     )
 
 
+class DuplicateCandidateId(RuntimeError):
+    """Zwei Kandidaten eines Records tragen dieselbe ``candidate_id``.
+
+    Die ID ist der Schluessel in ``pipeline`` (Verifikation je Kandidat) und in
+    ``conflicts`` (Befund je Kandidat). Bei einer doppelten ID ueberschreibt
+    eine Verifikation die andere — das Ergebnis waere still falsch. Deshalb
+    bricht die Extraktion ab, statt weiterzurechnen.
+    """
+
+
+def assert_unique_candidate_ids(
+    candidates: Iterable[Candidate], record_id: str = ""
+) -> None:
+    """Prueft, dass jede ``candidate_id`` im Record genau einmal vorkommt."""
+    seen: Dict[str, str] = {}
+    for candidate in candidates:
+        previous = seen.get(candidate.candidate_id)
+        if previous is not None:
+            raise DuplicateCandidateId(
+                f"{record_id or candidate.record_id or 'record'}: candidate_id "
+                f"{candidate.candidate_id!r} doppelt vergeben ({previous} und "
+                f"{candidate.field}/{candidate.arm})"
+            )
+        seen[candidate.candidate_id] = f"{candidate.field}/{candidate.arm}"
+
+
 def extract_candidates(
     index: EvidenceIndex,
     record: Dict[str, Any],
@@ -479,6 +505,7 @@ def extract_candidates(
                     note="kein Kandidat in den Fundstellen",
                 )
             )
+    assert_unique_candidate_ids(deduped, record_id=record_id)
     return deduped, stats
 
 

@@ -5,8 +5,10 @@ from __future__ import annotations
 import pytest
 
 from research_agent.harness_v3.candidates import (
+    DuplicateCandidateId,
     NullCandidateExtractor,
     arm_from_header,
+    assert_unique_candidate_ids,
     classify_column_kind,
     table_candidates,
     extract_candidates,
@@ -72,6 +74,20 @@ def test_candidate_ids_sind_je_record_eindeutig():
     assert len(ids) == len(set(ids))
     means = [c.candidate_id for c in _find(candidates, "intervention_mean")]
     assert len(means) == len(set(means)) == 2
+
+
+def test_doppelte_candidate_id_bricht_ab():
+    first = Candidate(
+        candidate_id="R:intervention_mean:001", document_id="PMC1",
+        field="intervention_mean", arm="intervention",
+    )
+    second = Candidate(
+        candidate_id="R:intervention_mean:001", document_id="PMC1",
+        field="intervention_mean", arm="comparator",
+    )
+    assert_unique_candidate_ids([first], record_id="R")
+    with pytest.raises(DuplicateCandidateId):
+        assert_unique_candidate_ids([first, second], record_id="R")
 
 
 def test_continuous_table_yields_mean_and_sd_per_arm():
