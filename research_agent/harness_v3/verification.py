@@ -31,6 +31,7 @@ from typing import Any, Dict, Iterable, List, Optional, Protocol
 from .arm_swap import check_arm_placement
 from .endpoints import caption_for, check_endpoint, row_label_for
 from .evidence_index import EvidenceIndex
+from .percent_mean import check_percent_mean
 from .schema import FIELD_KIND, Candidate, VerificationOutcome, VerificationResult
 from .semantic import classify_statistic, is_non_endpoint_row, percent_in_cell
 
@@ -60,6 +61,7 @@ def verify(
     context: Optional[Dict[str, Any]] = None,
     endpoint_check: bool = True,
     arm_check: bool = True,
+    percent_check: bool = True,
 ) -> VerificationResult:
     """Deterministische Verifikation eines Kandidaten.
 
@@ -68,7 +70,9 @@ def verify(
     woertlich belegter Wert aus der falschen Tabelle ist kein ``FOUND``.
     ``arm_check`` schaltet die Armplatzpruefung fuer Gruppengroessen
     (``arm_swap.py``): sie fragt, ob die Zahl im Dokument beim eigenen oder
-    beim anderen Arm steht.
+    beim anderen Arm steht. ``percent_check`` schaltet die Prozentpruefung fuer
+    Mittelfelder (``percent_mean.py``): sie fragt, ob der Beleg einen Anteil
+    nennt, wo das Feld einen Mittelwert verlangt.
     """
     context = context or {}
     if candidate.value is None:
@@ -153,6 +157,33 @@ def verify(
                 outcome=VerificationOutcome.REJECTED,
                 candidate_id=candidate.candidate_id,
                 reasons=["gruppengroesse_falscher_arm", placement.reason],
+                evidence_ids=verbatim_ids,
+                checks=checks,
+            )
+
+    if percent_check and FIELD_KIND.get(candidate.field) == "mean":
+        # Ein Anteil ist kein Mittelwert. Die Pruefung urteilt nur bei einer
+        # belegten Prozentbindung im Zelltext und ohne Mittelwertkennzeichnung
+        # im Umfeld; sonst bleibt sie stumm.
+        judgement = check_percent_mean(
+            candidate.value,
+            field_kind=FIELD_KIND.get(candidate.field, ""),
+            statistic=candidate.statistic,
+            text=" ".join(unit.text for unit in units),
+            headers=[unit.header for unit in units],
+            labels=[unit.row_label for unit in units],
+            captions=[
+                (index.table_objects.get(unit.table_id).caption
+                 if index.table_objects.get(unit.table_id) else "")
+                for unit in units
+            ],
+        )
+        checks["prozent"] = judgement.state
+        if judgement.rejected:
+            return VerificationResult(
+                outcome=VerificationOutcome.REJECTED,
+                candidate_id=candidate.candidate_id,
+                reasons=["prozentwert_ist_kein_mittelwert", judgement.reason],
                 evidence_ids=verbatim_ids,
                 checks=checks,
             )
@@ -296,10 +327,12 @@ class CombinedVerifier:
         context: Optional[Dict[str, Any]] = None,
         endpoint_check: bool = True,
         arm_check: bool = True,
+        percent_check: bool = True,
     ) -> VerificationResult:
         result = verify(
             candidate, index, context=context,
             endpoint_check=endpoint_check, arm_check=arm_check,
+            percent_check=percent_check,
         )
         if self.model is None or result.outcome is not VerificationOutcome.VERIFIED:
             result.checks.setdefault("unabhaengigkeit", "kein_modell" if self.model is None else "nicht_geprueft")
@@ -325,12 +358,14 @@ def verify_all(
     verifier: Optional[CombinedVerifier] = None,
     endpoint_check: bool = True,
     arm_check: bool = True,
+    percent_check: bool = True,
 ) -> List[VerificationResult]:
     checker = verifier or CombinedVerifier()
     return [
         checker.verify(
             candidate, index, context=context,
             endpoint_check=endpoint_check, arm_check=arm_check,
+            percent_check=percent_check,
         )
         for candidate in candidates
         if candidate.value is not None

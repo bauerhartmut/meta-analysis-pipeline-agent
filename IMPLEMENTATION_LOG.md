@@ -2114,3 +2114,64 @@ Gemessen auf denselben 40 Dev-Records wie R2 (kein Holdout). Die Pruefung
 greift nur, wo das Dokument eine Gruppengroesse an einen Arm bindet; die
 Wirksamkeit ist damit dokumentabhaengig. Die vier Alterszellen (49,05/10,62)
 bleiben offen - sie sind eine Baseline-Eigenschaft, kein Armfehler.
+
+## Harness v3 (22.11.2026): Prozentwert ist kein Mittelwert
+
+### Befund
+
+Von den 12 FP, die nach der Armplatzpruefung blieben, stammen 6 aus
+Mittelfeldern, obwohl das Dokument einen **Anteil** nennt: in `PMC4493951`
+steht "the total incidence of PONV within 24 h was lower in groups H1 and H2
+than in group H0 (29, 24, and 54 % in groups H1, H2, and H0)". Das Modell
+macht daraus `intervention_mean`/`comparator_mean`; Gold sind Ereigniszahlen.
+
+### Umsetzung
+
+Neu: `research_agent/harness_v3/percent_mean.py`.
+
+* **Bindung:** der Wert steht im Belegtext unmittelbar vor `%` ("54 %") oder in
+  einer Aufzaehlung, die mit `%` endet ("29, 24, and 54 %"). Eine
+  Prozentangabe im Spaltenkopf allein bindet keinen Wert.
+* **Gegenbeleg:** nennt das Umfeld (Zelle, Spaltenkopf, Zeilenschild, Caption)
+  einen Mittelwert ("mean", "average", `±`, "(SD)", "(SE)"), dann ist ein
+  Mittelwert von Prozentwerten gemeint und die Pruefung urteilt nicht.
+* Eine Zelle "45.2 (12.3) %" bindet nicht, weil die Streuung zwischen Zahl und
+  Prozentzeichen steht.
+
+Befund: `prozentwert` (verwerfen), `mittelwert_prozent`, `kein_prozentwert`,
+`stumm`. In `verification.verify()` als `checks["prozent"]` verdrahtet, per
+`percent_check=` abschaltbar (durch `pipeline.process_record`/`run_pipeline`/
+`verify_all`/`CombinedVerifier` gereicht). `model-eval` faehrt jetzt vier
+Varianten auf denselben Antworten: alle Pruefungen, ohne Prozentpruefung, nur
+Endpunkt, keine.
+
+### Messung (offline, gespeicherte R2-Antworten, kein Netzlauf)
+`data/harness_v3/model_eval_dev40d_20261122/`
+
+| Variante | TP | FP | FN | Precision | F1 | Conditional F1 | Arm verworfen | Prozent verworfen |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Arm + Prozent + Endpunkt | 55 | 7 | 77 | 0,8871 | 0,5670 | 0,6707 | 8 | 5 |
+| Arm + Endpunkt | 55 | 12 | 77 | 0,8209 | 0,5528 | 0,6509 | 8 | 0 |
+| nur Endpunkt | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 | 0 |
+| keine | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 | 0 |
+
+Alle 5 Verwerfungen sind FP (`yun2024:127` comparator 54 %, `128` intervention
+24 % und comparator 54 %, `130` intervention 29 und comparator 24), kein TP
+verloren. Das sechste Prozent-Kandidat (`yun2024:127` intervention 29 %) war
+schon vorher verworfen. Es bleiben 7 FP: 4 Baseline-Alterszellen
+(`yun2024:113`/`115`), 2 Events 503/524 (`139`), 1 Mean 480 (`169`).
+
+### Tests und Artefakte
+116 Tests gruen (`research_agent/tests/test_harness_v3_*.py`). Neu:
+`test_harness_v3_percent_mean.py` (12 Tests: Bindung einzeln und als
+Aufzaehlung, Mittelwertkennzeichnung, Streuung in Klammern, andere
+Groessenart, Verwerfen, echter Mittelwert, Abschaltbarkeit, Pipeline).
+Daten: `data/harness_v3/model_eval_dev40d_20261122/{eval.json,eval.md}`.
+Doku: `docs/harness_v3/BENCHMARK.md` §9.6/§9.8, `IMPLEMENTIERUNGSPLAN.md`
+(DoD, offene Punkte 1 und 10).
+
+### Grenzen
+Gemessen auf denselben 40 Dev-Records wie R2 (kein Holdout). Die Pruefung
+greift nur, wo der Wert im Beleg an ein Prozentzeichen gebunden ist; steht die
+Prozentangabe nur im Spaltenkopf, bleibt sie stumm. Ein Mittelwert von
+Prozentwerten (ausdruecklich als Mittelwert ausgewiesen) wird nicht verworfen.

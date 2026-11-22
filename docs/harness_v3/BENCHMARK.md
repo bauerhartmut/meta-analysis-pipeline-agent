@@ -287,8 +287,10 @@ Fremdendpunkte ausgeben.
 8 der 20 sind vertauschte Gruppengroessen 456/459 (`yun2024:110` bis `115`),
 4 weitere das Baseline-Alter (49,05/10,62) aus derselben Tabelle. Die
 Kopfpruefung half dort nicht: die Prosa-Aufzaehlung nennt gar keinen
-Spaltenkopf. Diese 8 sind mit der Armplatzpruefung behoben (§9.7); die vier
-Alterszellen sind ein eigener Fall (Baseline-Eigenschaft als Endpunkt).
+Spaltenkopf. Diese 8 sind mit der Armplatzpruefung behoben (§9.7); sechs
+weitere sind Prozentwerte in Mittelfeldern und mit der Prozentpruefung behoben
+(§9.8). Die vier Alterszellen sind ein eigener Fall (Baseline-Eigenschaft als
+Endpunkt).
 
 ### 9.7 Armplatzpruefung fuer Gruppengroessen
 
@@ -319,11 +321,48 @@ bestaetigt, 8 verworfen); 31 bleiben `stumm`, weil das Dokument keine
 Gruppengroesse an einen Arm bindet. Die Wirksamkeit haengt damit an der
 Dokumentlage, nicht an einer Regel, die immer greift.
 
-### 9.8 Grenzen
+### 9.8 Prozentwert statt Mittelwert
+
+`percent_mean.py` prueft, was weder Worthuelle noch Arm- noch Endpunktpruefung
+abdecken: die **Groessenart**. Ein Anteil von Patienten mit einem Ereignis ist
+kein arithmetischer Mittelwert. Im Korpusfall `PMC4493951` steht "the total
+incidence of PONV within 24 h was lower in groups H1 and H2 than in group H0
+(29, 24, and 54 % in groups H1, H2, and H0)"; das Modell macht daraus
+`intervention_mean`/`comparator_mean`.
+
+Die Pruefung bindet den Wert an ein Prozentzeichen im Belegtext — unmittelbar
+("54 %") oder als Aufzaehlung, die mit `%` endet ("29, 24, and 54 %") — und
+verwirft ihn fuer ein Mittelfeld, solange die Umgebung (Zelle, Spaltenkopf,
+Zeilenschild, Caption) ihn nicht ausdruecklich als Mittelwert ausweist
+("mean", "average", `±`, "(SD)", "(SE)"). Eine Zelle "45.2 (12.3) %" bindet
+bewusst nicht: die Streuung steht zwischen Zahl und Prozentzeichen. Ohne
+Prozentbindung urteilt die Pruefung nicht.
+
+Gemessen offline ueber dieselben gespeicherten R2-Antworten (kein Netzlauf,
+Gold unveraendert, `data/harness_v3/model_eval_dev40d_20261122/`):
+
+| Variante | TP | FP | FN | Precision | F1 | Conditional F1 | Arm verworfen | Prozent verworfen |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| E Arm + Prozent + Endpunkt | 55 | 7 | 77 | 0,8871 | **0,5670** | **0,6707** | 8 | 5 |
+| E2 Arm + Endpunkt (ohne Prozent) | 55 | 12 | 77 | 0,8209 | 0,5528 | 0,6509 | 8 | 0 |
+| E1 nur Endpunkt | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 | 0 |
+| E0 ohne Pruefungen | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 | 0 |
+
+Alle 5 Verwerfungen sind FP (`yun2024:127` comparator 54 %, `128` intervention
+24 % und comparator 54 %, `130` intervention 29 und comparator 24), **kein TP
+verloren**. Das sechste Prozent-Kandidat (`yun2024:127` intervention 29 %) war
+schon vorher verworfen. Rechnerisch: FP 12 − 5 = 7 bei unveraendertem TP 55.
+
+Damit bleiben 7 FP auf den 40 Dev-Records: 4 Baseline-Alterszellen
+(`yun2024:113`/`115`, 49,05/10,62), 2 Events 503/524 (`139`), 1 Mean 480
+(`169`).
+
+### 9.9 Grenzen
 
 - **40 von 379 Dev-Records, alle aus `yun2024`.** Keine Aussage ueber andere
   Datensaetze, keine Signifikanzbehauptung, kein Holdout.
-- **Zwei Messlaeufe** (R1/R2) auf denselben Records. R2 korrigiert eine
+- **Zwei Messlaeufe** (R1/R2) auf denselben Records; die drei Pruefungen
+  wurden danach additiv auf denselben Antworten gemessen. R2 korrigiert eine
   strukturelle Prompt-Schwaeche; ein Gold-Tuning fand nicht statt, ein
   Overfitting-Risiko auf diesem Slice bleibt aber bestehen.
 - **Yun-Gold ist nicht fehlerfrei.** Ein Teil der FN ist Gold-Rauschen; ohne

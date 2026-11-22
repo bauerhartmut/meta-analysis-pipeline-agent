@@ -693,6 +693,7 @@ def evaluate_answers(
     repo_root: Path | str = ".",
     endpoint_check: bool = True,
     arm_check: bool = True,
+    percent_check: bool = True,
 ) -> Dict[str, Any]:
     """Gespeicherte Antworten durch die volle v3-Pipeline und gegen Gold messen."""
     answers = load_answers(answers_path)
@@ -708,6 +709,7 @@ def evaluate_answers(
     results = run_pipeline(
         usable, repo_root=repo_root, extractor=extractor,
         endpoint_check=endpoint_check, arm_check=arm_check,
+        percent_check=percent_check,
     )
     predictions = predictions_from_results(results)
     metrics = score_cells(usable, predictions)
@@ -718,6 +720,7 @@ def evaluate_answers(
     verification_by_source = Counter()
     endpoint_rejected: List[Dict[str, Any]] = []
     arm_rejected: List[Dict[str, Any]] = []
+    percent_rejected: List[Dict[str, Any]] = []
     for result in results:
         candidates = {c.candidate_id: c for c in result.candidates}
         for item in result.verifications:
@@ -746,6 +749,18 @@ def evaluate_answers(
                     "evidence_ids": list(item.evidence_ids),
                     "reasons": list(item.reasons),
                 })
+            if "prozentwert_ist_kein_mittelwert" in item.reasons:
+                candidate = candidates.get(item.candidate_id)
+                percent_rejected.append({
+                    "record_id": result.record_id,
+                    "field": candidate.field if candidate else "",
+                    "value": candidate.value if candidate else None,
+                    "raw": candidate.raw_value if candidate else "",
+                    "source": candidate.source_type if candidate else "",
+                    "prozent": item.checks.get("prozent", ""),
+                    "evidence_ids": list(item.evidence_ids),
+                    "reasons": list(item.reasons),
+                })
 
     per_record = []
     for result in results:
@@ -768,6 +783,7 @@ def evaluate_answers(
         "model": next((row.get("model") for row in answers.values() if row.get("model")), ""),
         "endpoint_check": endpoint_check,
         "arm_check": arm_check,
+        "percent_check": percent_check,
         "records": len(usable),
         "metrics": metrics,
         "coverage": {
@@ -791,6 +807,11 @@ def evaluate_answers(
             "by_reason": dict(Counter(item["armplatz"] or "unbekannt" for item in arm_rejected)),
             "examples": arm_rejected[:10],
         },
+        "percent": {
+            "rejected_cells": len(percent_rejected),
+            "by_field": dict(Counter(item["field"] for item in percent_rejected)),
+            "examples": percent_rejected[:10],
+        },
         "cost": _cost(answers.values()),
         "per_record": per_record,
     }
@@ -811,6 +832,7 @@ def comparison_row(label: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         "evidence_coverage": payload["coverage"]["evidence_coverage"],
         "endpoint_rejected": payload["endpoint"]["rejected_cells"],
         "arm_rejected": payload.get("arm", {}).get("rejected_cells"),
+        "percent_rejected": payload.get("percent", {}).get("rejected_cells"),
         "tokens_per_record": payload["cost"]["total_tokens_per_record"],
         "seconds_per_record": payload["cost"]["seconds_per_record"],
     }
@@ -829,8 +851,8 @@ def render_markdown(
         f"`{first.get('model') or 'unbekannt'}`"
     )
     lines.append("")
-    lines.append("| Variante | TP | FP | FN | Precision | Recall | F1 | Conditional F1 | Evidenzabdeckung | Arm verworfen | Endpunkt verworfen | Tokens/Record | s/Record |")
-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    lines.append("| Variante | TP | FP | FN | Precision | Recall | F1 | Conditional F1 | Evidenzabdeckung | Arm verworfen | Prozent verworfen | Endpunkt verworfen | Tokens/Record | s/Record |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
     for label, payload in zip(labels, payloads):
         row = comparison_row(label, payload)
         def f(value, digits=4):
@@ -839,7 +861,8 @@ def render_markdown(
             f"| {row['variant']} | {row['tp']} | {row['fp']} | {row['fn']} | "
             f"{f(row['precision'])} | {f(row['recall'])} | {f(row['f1'])} | "
             f"{f(row['conditional_f1'])} | {f(row['evidence_coverage'])} | "
-            f"{row['arm_rejected']} | {row['endpoint_rejected']} | "
+            f"{row['arm_rejected']} | {row['percent_rejected']} | "
+            f"{row['endpoint_rejected']} | "
             f"{row['tokens_per_record']} | "
             f"{row['seconds_per_record']} |"
         )
@@ -858,6 +881,17 @@ def render_markdown(
                 lines.append(
                     f"  - `{example['record_id']}` {example['field']} = "
                     f"{example['value']} ({example['armplatz']})"
+                )
+        percent = payload.get("percent") or {}
+        if percent.get("rejected_cells"):
+            lines.append(
+                f"- Prozentwert verworfen: {percent['rejected_cells']} "
+                f"({percent.get('by_field')})"
+            )
+            for example in (percent.get("examples") or [])[:3]:
+                lines.append(
+                    f"  - `{example['record_id']}` {example['field']} = "
+                    f"{example['raw'] or example['value']}"
                 )
         lines.append(
             f"- Zellen mit Beleg: {payload['coverage']['cells_with_evidence']} · "

@@ -284,22 +284,23 @@ def cmd_model_eval(args: argparse.Namespace) -> int:
         print("keine Antworten zu den Records gefunden", file=sys.stderr)
         return 2
 
-    # Drei Varianten auf denselben Antworten: beide Pruefungen, nur die
-    # Endpunktpruefung, keine. So ist der Beitrag jeder Pruefung messbar, ohne
-    # einen zweiten Netzlauf zu brauchen.
+    # Vier Varianten auf denselben Antworten: alle Pruefungen, alle ohne die
+    # Prozentpruefung, nur die Endpunktpruefung, keine. So ist der Beitrag
+    # jeder Pruefung messbar, ohne einen zweiten Netzlauf zu brauchen.
     variants: List[tuple] = [
-        ("E v3-Modellpfad (Arm- + Endpunktpruefung)", True, True),
+        ("E v3-Modellpfad (Arm- + Prozent- + Endpunktpruefung)", True, True, True),
     ]
     if not args.only_endpoint_check:
-        variants.append(("E1 v3-Modellpfad (nur Endpunktpruefung)", True, False))
-        variants.append(("E0 v3-Modellpfad (ohne Pruefungen)", False, False))
-    labels: List[str] = [label for label, _endpoint, _arm in variants]
+        variants.append(("E2 ohne Prozentpruefung (Arm + Endpunkt)", True, True, False))
+        variants.append(("E1 nur Endpunktpruefung", True, False, False))
+        variants.append(("E0 ohne Pruefungen", False, False, False))
+    labels: List[str] = [variant[0] for variant in variants]
     payloads = [
         evaluate_answers(
             records, args.answers, repo_root=args.repo_root,
-            endpoint_check=endpoint, arm_check=arm,
+            endpoint_check=endpoint, arm_check=arm, percent_check=percent,
         )
-        for _label, endpoint, arm in variants
+        for _label, endpoint, arm, percent in variants
     ]
     out_dir = Path(args.out or f"data/harness_v3/model-eval-{_stamp()}")
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -324,6 +325,7 @@ def cmd_model_eval(args: argparse.Namespace) -> int:
             f"{label}: TP {block['tp']} FP {block['fp']} FN {block['fn']} "
             f"F1 {block['f1']} Evidenz {result['coverage']['evidence_coverage']} "
             f"Arm verworfen {result['arm']['rejected_cells']} "
+            f"Prozent verworfen {result['percent']['rejected_cells']} "
             f"Endpunkt verworfen {result['endpoint']['rejected_cells']}"
         )
     print(f"geschrieben: {json_path}\n            {md_path}")
