@@ -1,0 +1,241 @@
+{
+  "stand": "2026-11-22T15:40:02",
+  "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile",
+  "selbsttest": {
+    "ist": {
+      "end_to_end": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 784,
+        "precision": 0.80234,
+        "recall": 0.717274,
+        "f1": 0.757426,
+        "records_bewertet": 668,
+        "records_mit_zellen": 629
+      },
+      "conditional": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 592,
+        "precision": 0.80234,
+        "recall": 0.770632,
+        "f1": 0.786166,
+        "records_bewertet": 613,
+        "records_mit_zellen": 629
+      },
+      "goldzellen": 2773,
+      "vorhersagezellen": 2479
+    },
+    "abweichungen": [],
+    "ok": true
+  },
+  "nachzug": {
+    "zeilen": 38,
+    "records": 38,
+    "records_mit_zellen": 19,
+    "records_weiter_ohne_zellen": 19,
+    "zellen": 60,
+    "klassen": {
+      "ok": 19,
+      "length_ohne_ergebnis": 9,
+      "json_kaputt": 10
+    },
+    "pfade": {
+      "standard": 21,
+      "repair": 17
+    },
+    "tokens": 230682,
+    "tokens_je_record": 6070.6,
+    "modell_sekunden": 4327.3,
+    "weiter_ausfall": [
+      "yun2024:130",
+      "yun2024:159",
+      "yun2024:209",
+      "yun2024:213",
+      "yun2024:304",
+      "yun2024:525",
+      "yun2024:556",
+      "yun2024:557",
+      "yun2024:558",
+      "yun2024:582",
+      "yun2024:624",
+      "yun2024:63",
+      "yun2024:65",
+      "yun2024:66",
+      "yun2024:662",
+      "yun2024:670",
+      "yun2024:671",
+      "yun2024:672",
+      "yun2024:674"
+    ],
+    "mit_max_tokens": [
+      8000
+    ],
+    "prompt_version": [
+      "v2_timepoint_cb"
+    ]
+  },
+  "veraenderte_records": 19,
+  "ergebnisse": {
+    "alle_699": {
+      "vorher": {
+        "end_to_end": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 784,
+          "precision": 0.80234,
+          "recall": 0.717274,
+          "f1": 0.757426,
+          "records_bewertet": 668,
+          "records_mit_zellen": 629
+        },
+        "conditional": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592,
+          "precision": 0.80234,
+          "recall": 0.770632,
+          "f1": 0.786166,
+          "records_bewertet": 613,
+          "records_mit_zellen": 629
+        },
+        "goldzellen": 2773,
+        "vorhersagezellen": 2479
+      },
+      "nachher": {
+        "end_to_end": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 746,
+          "precision": 0.79866,
+          "recall": 0.730977,
+          "f1": 0.763321,
+          "records_bewertet": 668,
+          "records_mit_zellen": 648
+        },
+        "conditional": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 630,
+          "precision": 0.79866,
+          "recall": 0.76289,
+          "f1": 0.780366,
+          "records_bewertet": 631,
+          "records_mit_zellen": 648
+        },
+        "goldzellen": 2773,
+        "vorhersagezellen": 2538
+      }
+    },
+    "die_38_ausfaelle": {
+      "vorher": {
+        "end_to_end": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 156,
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "records_bewertet": 37,
+          "records_mit_zellen": 0
+        },
+        "conditional": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "records_bewertet": 0,
+          "records_mit_zellen": 0
+        },
+        "goldzellen": 156,
+        "vorhersagezellen": 0
+      },
+      "nachher": {
+        "end_to_end": {
+          "tp": 38,
+          "fp": 21,
+          "fn": 118,
+          "precision": 0.644068,
+          "recall": 0.24359,
+          "f1": 0.353488,
+          "records_bewertet": 37,
+          "records_mit_zellen": 19
+        },
+        "conditional": {
+          "tp": 38,
+          "fp": 21,
+          "fn": 38,
+          "precision": 0.644068,
+          "recall": 0.5,
+          "f1": 0.562963,
+          "records_bewertet": 18,
+          "records_mit_zellen": 19
+        },
+        "goldzellen": 156,
+        "vorhersagezellen": 59
+      }
+    },
+    "conditional_alt_pool": {
+      "vorher": {
+        "end_to_end": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592,
+          "precision": 0.80234,
+          "recall": 0.770632,
+          "f1": 0.786166,
+          "records_bewertet": 613,
+          "records_mit_zellen": 629
+        },
+        "conditional": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592,
+          "precision": 0.80234,
+          "recall": 0.770632,
+          "f1": 0.786166,
+          "records_bewertet": 613,
+          "records_mit_zellen": 629
+        },
+        "goldzellen": 2581,
+        "vorhersagezellen": 2479
+      },
+      "nachher": {
+        "end_to_end": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592,
+          "precision": 0.80234,
+          "recall": 0.770632,
+          "f1": 0.786166,
+          "records_bewertet": 613,
+          "records_mit_zellen": 629
+        },
+        "conditional": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592,
+          "precision": 0.80234,
+          "recall": 0.770632,
+          "f1": 0.786166,
+          "records_bewertet": 613,
+          "records_mit_zellen": 629
+        },
+        "goldzellen": 2581,
+        "vorhersagezellen": 2479
+      }
+    }
+  },
+  "zellrauschen": {
+    "vorher": {
+      "dubletten_verworfen": 0,
+      "zellen_ohne_gold": 42
+    },
+    "nachher": {
+      "dubletten_verworfen": 0,
+      "zellen_ohne_gold": 43
+    }
+  }
+}
