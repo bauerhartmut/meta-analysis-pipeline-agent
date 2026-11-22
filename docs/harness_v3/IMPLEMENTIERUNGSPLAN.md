@@ -38,6 +38,8 @@ Begründung zurück. `RetrievalQuery` weist unbekannte Felder und Arme ab.
 | `candidates.py` | Zellformate (`8 (33)` binär = Ereigniszahl + Prozent, `35.6 (14.5)` = Mean + SD), Arm aus Kopf/Zeile, Größe aus Kopf/Zeile, Original und normalisiert getrennt, Zustände `FOUND/NOT_FOUND/AMBIGUOUS`, `NullCandidateExtractor` als Offline-Standard |
 | `verification.py` | Wörtlichkeit gegen Zelle **und** Dokumentposition, Arm, Statistik, Zeitpunkt (inkl. Caption), Baseline-Zeile, Widerspruch mehrerer Belege; `VERIFIED/REJECTED/DISPUTED/INSUFFICIENT_EVIDENCE` mit Begründung; `CombinedVerifier` verlangt für „unabhängig bestätigt" einen zweiten Prüfpfad |
 | `semantic.py` | Statistiktypen, Design (Crossover/Cluster/Mehrarm/Parallel), Population, Zeitpunkt, Einheiten (nur dokumentierte Skalierung `RULE-SCALE-1000`), 8 semantische Verdachtsregeln |
+| `endpoints.py` | Endpunktprüfung je Belegstelle: Fachbegriffe der Frage gegen Caption/Zeile/Kopf, Richtungskonflikt, Akronym (TNR), `match`/`mismatch`/`silent`; Gruppengrößen sind ausgenommen |
+| `model_run.py` | Modellpfad: Prompt aus Metadaten und Belegstellen (kein Gold), eine Antwort je Record, replaybare `answers.jsonl`, Kosten je Record, Auswertung gegen Gold |
 
 ### Phase 4 — Deterministische Prüfung (Auftrag §11) — erledigt und gemessen
 
@@ -60,7 +62,7 @@ Evidence-IDs).
 | `errors.py` | Fehlerklassen des Auftrags, Prioritätskette, Cluster, Vorschläge mit Status `proposed`, Gold unverändert |
 | `checkpoint.py` | Journal mit Konfigurations-Fingerabdruck, idempotente Wiederaufnahme, `CheckpointMismatch` statt stiller Mischung, kein Überschreiben von Ergebnissen |
 
-### Phase 6 — Benchmark (Auftrag §16, §18) — A/B gemessen, C–E offen
+### Phase 6 — Benchmark (Auftrag §16, §18) — A/B und Modellpfad gemessen
 
 `evaluation.py`: Port der Zellmetriken, Selbsttest gegen 2 027/511/746,
 Varianten A–E, Regel-Sweep, Pflichtmetriken (TP/FP/FN, Precision/Recall/F1,
@@ -71,7 +73,7 @@ Feld-/Armgenauigkeit), dokumentweiser Hash-Split mit Holdout-Wächter.
 |---|---|
 | A v2 | gemessen, reproduziert exakt |
 | B v2 + harter v3-Filter | gemessen: 0,7655 End-to-End, 0,7826 Conditional |
-| C/D/E | **nicht gemessen** — brauchen einen Modellaufruf; keine Schätzung |
+| C/D/E | **E gemessen** auf 40 Dev-Records mit GLM 5.3: 0,5314 End-to-End, 0,6215 Conditional, Evidenzabdeckung 1,0. C und D sind Teilmengen davon und nicht separat ausgewiesen |
 
 ### Phase 7 — Abschluss (Auftrag §23) — erledigt
 
@@ -87,8 +89,9 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | `test_harness_v3_validation.py` | Regelkatalog, Regelsätze, EVT/NEG/IQR/Dublette/Prozent, Konfliktfälle, Graph, Budgets, Fehlerkette, Vorschläge |
 | `test_harness_v3_evaluation.py` | Zellmetriken-Semantik, falscher Arm, Variante A/B mit Filterkosten, Conditional-Grundmenge, C–E als `requires_run`, Selbsttest-Abbruch, Split/Determinismus/Holdout, Evidenz-/Kosten-/Attributmetriken, **v2-Referenzbilanz** |
 | `test_harness_v3_pipeline.py` | Ende-zu-Ende ohne Modell, Baseline-Zeile nicht als `FOUND`, Regel entfernt Zelle, Graph gültig, Budget, Checkpoint (idempotent + Fingerabdruck), kein Überschreiben, Goldlücken, echter Korpus (3 Records) |
+| `test_harness_v3_endpoints.py` | Endpunktprüfung (falsche Tabelle, passende Tabelle, Richtung, Akronym, Baseline, abschaltbar), Replay-Extraktor, Modellvorrang je Feld, Prosa-Armnachweis, Zellwahl im Prompt, Split-Auswahl |
 
-Stand: **68 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
+Stand: **88 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
 darunter die Reproduktion der v2-Bilanz auf den 699 Records.
 
 Zwei Tests kamen aus einem Befund am echten Korpus (`yun2024`): dort hatte ein
@@ -111,15 +114,15 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 | Regressionstests bestehen; Benchmarks reproduzierbar | **erfüllt** für die neuen Suiten; ein voller Suite-Lauf steht aus (siehe unten) |
 | Kosten und Laufzeiten dokumentiert | **erfüllt** (3 100 Tokens/Record, 21,78 s/Record im v2-Lauf) |
 | nicht implementierte Anforderungen transparent | **erfüllt** (§4 unten) |
-| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter. Ein besserer Wert ist ohne Lauf der Varianten C–E nicht belegbar. |
+| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5314 im Modellpfad (40 Dev-Records, GLM 5.3). |
 
 ## 4. Offene Punkte und Grenzen
 
-1. **Ein Modelllauf mit dem v3-Pfad fehlt.** Damit bleiben C/D/E und die
-   Ablationen ungemessen. Der Extraktor ist als Protokoll vorhanden
-   (`CandidateExtractor`), der Aufruf ist eine bewusste Freigabeentscheidung
-   (Kosten, Rate-Limit). Ohne diesen Lauf kann v3 seine Stärke — Evidenzbindung
-   je Zelle — nicht in F1 umsetzen.
+1. **Modelllauf ist erfolgt, aber schmal.** 40 Dev-Records, alle aus
+   `yun2024`, GLM 5.3: F1 0,5314 (v2 auf denselben Records: 0,6250),
+   Evidenzabdeckung 1,0, 2 422 Tokens und 0,83 s je Record. v3 ist präziser
+   (0,7333 gegen 0,6944), aber unvollständiger (Recall 0,4167 gegen 0,5682).
+   Offen bleiben Ablationen, andere Datensätze und der Holdout.
 2. **PDF-Layout-Parsing fehlt.** Der Korpus liegt als Markdown/JATS vor;
    `pypdf`-Adressierung und Vision-Kontrollpfad sind nicht implementiert
    (keine neuen Abhängigkeiten ohne Freigabe).
@@ -138,12 +141,11 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
    nächsten Netzlauf einzuplanen.
 7. **Zeitpunktgenauigkeit bleibt ungemessen**, weil die v2-Zeilen keinen
    Zeitpunkt je Zelle tragen; v3 erhebt ihn, der Vergleich fehlt.
-8. **Die Tabellenextraktion prüft den Endpunkt nicht gegen die Frage.** Ein
-   belegter Wert aus einer Tabelle zum falschen Endpunkt kann bestehen, wenn
-   Arm, Spaltenkopf und Wörtlichkeit stimmen. Beispiel aus dem Smoke-Test:
-   `yun2024:3` (Frage: mittlere Gewichtszunahme) liefert 27,4 als SD aus der
-   Tabelle "Dauer der Diarrhoe" — die Zahl ist dort wörtlich belegt und dem
-   Arm zugeordnet, gehört aber zu einem anderen Endpunkt. Das ist im
-   Fehlerprofil die Klasse `wert_anderer_schluessel` und muss vor einem
-   produktiven Lauf über eine Endpunktprüfung im semantischen Pfad gelöst
-   werden, nicht über eine Tabellenheuristik.
+8. **Endpunktprüfung ist umgesetzt und belegt.** `endpoints.py` prüft je
+   Belegstelle gegen Caption, Zeilenschild und Kopf (Fachbegriffe, Richtung,
+   Akronym). `yun2024:3` liefert ohne Prüfung `comparator_standard_deviation =
+   27.4` aus der Diarrhoe-Tabelle als `FOUND`, mit Prüfung ist der Kandidat
+   `REJECTED`. Auf den 40 Dev-Records ist der F1-Effekt null, weil das Modell
+   dort keine Zelle aus einer falschen Tabelle nannte; der Tabellenpfad
+   verliert 392 Fremdendpunkt-Kandidaten. Offen: Zeitpunktprüfung und
+   Ablationsmessung.

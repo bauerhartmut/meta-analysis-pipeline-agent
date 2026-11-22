@@ -1,0 +1,10 @@
+{
+  "model": "gwdg/glm-5.3",
+  "split": "dev",
+  "records": 40,
+  "neu_geschrieben": 40,
+  "answers": "data/harness_v3/model_run_dev40_20261122/answers.jsonl",
+  "temperature": 0.0,
+  "max_tokens": 2000,
+  "reasoning_effort": "low"
+}

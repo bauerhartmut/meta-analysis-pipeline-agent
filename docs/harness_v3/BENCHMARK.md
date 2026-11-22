@@ -189,5 +189,118 @@ durch zwei Tests abgesichert: `yun2024` meldete einen Wertkonflikt für eine
 Gruppengröße, die es nicht gab (regionales Zeilenschild als Arm, `0 (0)` als
 Gruppengröße). Ebenso belegt: derselbe Lauf fand in `yun2024:3` einen
 wörtlichen SD-Wert aus einer Tabelle zu einem **anderen** Endpunkt — numerisch
-korrekt, semantisch falsch. Die Endpunktprüfung ist offener Punkt 8 im
-Implementierungsplan.
+korrekt, semantisch falsch. Die Endpunktprüfung ist inzwischen umgesetzt und
+gemessen (§9).
+
+## 9. Modelllauf v3 (GLM 5.3, Dev-Slice, 22.11.2026)
+
+Erster Lauf durch den v3-Extraktionspfad. Modell `gwdg/glm-5.3`,
+`reasoning_effort: "low"`, Temperatur 0, eine Anfrage je Record, 40 Records aus
+dem Dev-Split (Holdout unberuehrt, 0 Holdout-Records im Lauf). Die Antworten
+liegen replaybar in `data/harness_v3/model_run_dev40b_20261122/answers.jsonl`;
+die Pipeline laeuft danach deterministisch ueber diese Antworten — gleiche
+Verifikation, gleiche Endpunktpruefung, gleiche Regeln wie im Offline-Pfad.
+
+### 9.1 Aufbau
+
+| Punkt | Regel |
+|---|---|
+| Prompt | Record-Metadaten (Endpunkt, Arme, Zeitpunkt) plus bis zu 4 woertliche Belegstellen je Feld; Zellen vor Zeilen vor Prosa |
+| Gold | nicht im Prompt, nur in der Auswertung |
+| Antwort | `{"cells":[{field, raw_value, evidence_id, statistic, timepoint}]}` |
+| Kandidat | nur mit existierender Beleg-ID; Wert = gelesene Zahl, keine Rechnung |
+| Vorrang | nennt das Modell (Feld, Arm), treten die Heuristik-Kandidaten dieses Schluessels zurueck; ausgelassene Felder bleiben Tabellenpfad |
+
+### 9.2 Zwei Laeufe, ein Befund
+
+R1 nahm die Belegstellen in Rangfolge des Retrievals. Darin waren 214 von 360
+Stellen ganze Prosa-Abschnitte und nur 92 Zellen — bei 420 numerischen Zellen
+im Dokument. R2 ordnet Zellen vor Zeilen vor Prosa; das ist eine strukturelle
+Aenderung am Prompt, kein Gold-Tuning. Beide Laeufe, gleiche 40 Records:
+
+| Lauf | TP | FP | FN | Precision | Recall | F1 | Evidenz | Tokens/Record |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| R1 Prosa-lastiger Prompt | 48 | 19 | 84 | 0,7164 | 0,3636 | 0,4824 | 1,0 | 2 272,5 |
+| **R2 Zellen zuerst** | **55** | **20** | **77** | **0,7333** | **0,4167** | **0,5314** | **1,0** | **2 422,3** |
+
+Conditional (nur Records mit Vorhersagezelle): R2 TP 55 / FP 20 / FN 47,
+Precision 0,7333, Recall 0,5392, F1 0,6215.
+
+### 9.3 Vergleich mit v2 auf denselben 40 Records
+
+| System | TP | FP | FN | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|---:|---:|
+| v2 (`predictions_nachzug_20261122`) | 75 | 33 | 57 | 0,6944 | 0,5682 | **0,6250** |
+| v3 + GLM 5.3 (R2) | 55 | 20 | 77 | 0,7333 | 0,4167 | 0,5314 |
+
+v3 ist **praeziser, aber deutlich unvollstaendiger**. Ursache ist die
+Abdeckung: 75 Antwortzellen fuer 132 Goldzellen (Zell-Coverage 0,568), 30 von
+40 Records mit mindestens einer Zelle. Wo v2 raet oder eine falsche Zeile
+nimmt, schweigt v3 — das kostet Recall.
+
+### 9.4 Evidenz und Kosten
+
+| Kennzahl | Wert |
+|---|---:|
+| Zellen mit Beleg-ID | 75 von 75 (1,0) |
+| verifizierter Anteil | 0,84 |
+| Modell-Verifikation | 59 VERIFIED, 11 REJECTED, 12 INSUFFICIENT_EVIDENCE |
+| Tabellen-Verifikation | 12 VERIFIED, 392 REJECTED (Endpunkt), 14 INSUFFICIENT_EVIDENCE |
+| Tokens gesamt | 96 891 (92 687 Prompt, 4 204 Antwort, davon 799 Reasoning) |
+| Tokens je Record | 2 422,3 |
+| Laufzeit | 33,2 s gesamt, 0,83 s je Record |
+| Feld-/Armgenauigkeit | 0,931 / 0,931 |
+
+Damit ist die DoD-Bedingung „jede Zelle auf Evidenz zurueckfuehrbar" im
+Modellpfad erfuellt: keine ausgegebene Zelle ohne Beleg-ID.
+
+### 9.5 Endpunktpruefung
+
+Die Pruefung sitzt in der Verifikation (Modul `endpoints.py`) und entscheidet
+**je Belegstelle**, nicht ueber die Vereinigung mehrerer Stellen: derselbe Wert
+kann in einer passenden und einer unpassenden Tabelle stehen. Sie verwirft 392
+Kandidaten des Tabellenpfads (alle aus Tabellen zu anderen Endpunkten) und im
+finalen Lauf **keine** Modellzelle.
+
+Beleg am dokumentierten Fall `yun2024:3` (Frage: mittlere Gewichtszunahme):
+
+| Endpunktpruefung | Ausgabe |
+|---|---|
+| aus | `comparator_standard_deviation = 27.4` — Beleg `PMC1216327_table_05_cell_02_02`, woertlich aus der Tabelle zur Diarrhoe-Dauer |
+| an | Kandidat `REJECTED` (`tabelle_beschreibt_anderen_endpunkt`, `zeile_nennt_anderen_endpunkt`), `FOUND` leer |
+
+Vor der Akronymregel kostete die Pruefung einen korrekten Wert
+(`yun2024:150`: „Total nasal resistance" gegen „TNR"); die Initialenregel
+behebt das. Auf den 40 Records ist der F1-Effekt der Pruefung **null** (0,5314
+mit und ohne): das Modell nannte dort keine Zelle aus einer falschen Tabelle.
+Der Nutzen ist strukturell — der Tabellenpfad kann ohne sie weiterhin
+Fremdendpunkte ausgeben.
+
+### 9.6 FP-Profil der 20 Fehlzellen
+
+| Klasse | Anzahl | Anteil |
+|---|---:|---:|
+| `wert_im_dokument` | 8 | 0,40 |
+| `schluessel_ohne_gold` | 8 | 0,40 |
+| `wert_anderer_schluessel` | 4 | 0,20 |
+
+12 der 20 sind derselbe Fehler: die Gruppengroessen 456 und 459 sind zwischen
+den Armen vertauscht (`yun2024:110` bis `115`). Die Armpruefung akzeptiert den
+Spaltenkopf, weil beide Arme in derselben Tabelle stehen. Das ist der naechste
+sinnvolle Hebel — nicht die Endpunktpruefung.
+
+### 9.7 Grenzen
+
+- **40 von 379 Dev-Records, alle aus `yun2024`.** Keine Aussage ueber andere
+  Datensaetze, keine Signifikanzbehauptung, kein Holdout.
+- **Zwei Messlaeufe** (R1/R2) auf denselben Records. R2 korrigiert eine
+  strukturelle Prompt-Schwaeche; ein Gold-Tuning fand nicht statt, ein
+  Overfitting-Risiko auf diesem Slice bleibt aber bestehen.
+- **Yun-Gold ist nicht fehlerfrei.** Ein Teil der FN ist Gold-Rauschen; ohne
+  manuelle Sichtung ist der Anteil nicht bezifferbar.
+- **Reasoning-Kosten.** GLM 5.3 denkt bei `reasoning_effort: "none"` bis zum
+  Token-Deckel und liefert leeren `content` (gemessen: 1 500 bis 6 000 Tokens
+  ohne Antwort). Der v3-Pfad setzt deshalb `low`; die geschuetzte Engine bleibt
+  unberuehrt.
+- **Nicht gemessen:** Ablationen (ohne Tabellenlayout, ohne adversarialen
+  Pruefer), Zeitpunktgenauigkeit, andere Datensaetze.

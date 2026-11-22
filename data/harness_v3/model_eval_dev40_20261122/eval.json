@@ -1,0 +1,1247 @@
+{
+  "generated": "2026-11-22T18:55:40",
+  "records_file": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+  "answers_file": "data/harness_v3/model_run_dev40_20261122/answers.jsonl",
+  "split": "dev",
+  "records": 40,
+  "ohne_antwort": 339,
+  "variants": [
+    {
+      "label": "E v3-Modellpfad (Endpunktpruefung an)",
+      "answers_file": "data/harness_v3/model_run_dev40_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": true,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 48,
+          "fp": 19,
+          "fn": 84,
+          "precision": 0.716418,
+          "recall": 0.363636,
+          "f1": 0.482412
+        },
+        "conditional": {
+          "tp": 48,
+          "fp": 19,
+          "fn": 46,
+          "precision": 0.716418,
+          "recall": 0.510638,
+          "f1": 0.596273
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 67,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 38,
+        "records_bewertet": 26,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.65,
+          "cell_coverage": 0.507576,
+          "cell_recall": 0.363636
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.507576,
+        "record_coverage": 0.65,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.880597,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 67
+      },
+      "attributes": {
+        "field_accuracy": 0.923077,
+        "arm_accuracy": 0.923077,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "VERIFIED": 74,
+        "REJECTED": 400,
+        "INSUFFICIENT_EVIDENCE": 24
+      },
+      "verification_by_source": {
+        "table:VERIFIED": 19,
+        "model:VERIFIED": 55,
+        "table:REJECTED": 392,
+        "table:INSUFFICIENT_EVIDENCE": 16,
+        "model:INSUFFICIENT_EVIDENCE": 8,
+        "model:REJECTED": 8
+      },
+      "endpoint": {
+        "rejected_cells": 392,
+        "by_source": {
+          "table": 392
+        },
+        "examples": [
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.12,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.03,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 130.53,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 2.21,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 4.75,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.19,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_06"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 0.16,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_02_08"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 16.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_standard_deviation",
+            "value": 0.07,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_02",
+              "PMC4319071_table_04_cell_06_02"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          },
+          {
+            "record_id": "yun2024:110",
+            "field": "comparator_mean",
+            "value": 2.0,
+            "source": "table",
+            "evidence_ids": [
+              "PMC4319071_table_02_cell_06_04"
+            ],
+            "reasons": [
+              "tabelle_beschreibt_anderen_endpunkt",
+              "zeile_nennt_anderen_endpunkt"
+            ]
+          }
+        ]
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 86754,
+        "completion_tokens": 4147,
+        "reasoning_tokens": 1005,
+        "total_tokens": 90901,
+        "prompt_tokens_per_record": 2168.8,
+        "completion_tokens_per_record": 103.7,
+        "total_tokens_per_record": 2272.5,
+        "seconds": 38.8,
+        "seconds_per_record": 0.97,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 904,
+          "completion_tokens": 6,
+          "seconds": 0.088,
+          "notes": [
+            "tables:6;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2494,
+          "completion_tokens": 182,
+          "seconds": 0.057,
+          "notes": [
+            "tables:6;kandidaten:11;mehrdeutig:2;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2353,
+          "completion_tokens": 98,
+          "seconds": 0.05,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2351,
+          "completion_tokens": 103,
+          "seconds": 0.654,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2201,
+          "completion_tokens": 100,
+          "seconds": 1.324,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2208,
+          "completion_tokens": 104,
+          "seconds": 0.753,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2334,
+          "completion_tokens": 95,
+          "seconds": 0.692,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2341,
+          "completion_tokens": 117,
+          "seconds": 0.816,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 37,
+          "seconds": 0.539,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2285,
+          "completion_tokens": 29,
+          "seconds": 0.523,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.434,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2285,
+          "completion_tokens": 113,
+          "seconds": 1.538,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2698,
+          "completion_tokens": 199,
+          "seconds": 1.267,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 1147,
+          "completion_tokens": 158,
+          "seconds": 1.008,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1022,
+          "completion_tokens": 31,
+          "seconds": 0.563,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2225,
+          "completion_tokens": 102,
+          "seconds": 0.696,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 111,
+          "seconds": 0.83,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.944,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 3084,
+          "completion_tokens": 331,
+          "seconds": 2.91,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 3084,
+          "completion_tokens": 255,
+          "seconds": 1.946,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.833,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 3089,
+          "completion_tokens": 208,
+          "seconds": 1.348,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.558,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2794,
+          "completion_tokens": 154,
+          "seconds": 1.011,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2735,
+          "completion_tokens": 191,
+          "seconds": 1.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2400,
+          "completion_tokens": 96,
+          "seconds": 0.701,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2131,
+          "completion_tokens": 80,
+          "seconds": 1.178,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2308,
+          "completion_tokens": 80,
+          "seconds": 0.607,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2120,
+          "completion_tokens": 80,
+          "seconds": 0.575,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2163,
+          "completion_tokens": 101,
+          "seconds": 1.081,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2313,
+          "completion_tokens": 80,
+          "seconds": 0.54,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2059,
+          "completion_tokens": 80,
+          "seconds": 0.548,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2124,
+          "completion_tokens": 80,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2158,
+          "completion_tokens": 6,
+          "seconds": 0.354,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1884,
+          "completion_tokens": 105,
+          "seconds": 2.203,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2211,
+          "completion_tokens": 102,
+          "seconds": 0.888,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2029,
+          "completion_tokens": 110,
+          "seconds": 0.909,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.334,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 2.118,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 1.032,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "E0 v3-Modellpfad (Endpunktpruefung aus)",
+      "answers_file": "data/harness_v3/model_run_dev40_20261122/answers.jsonl",
+      "model": "gwdg/glm-5.3",
+      "endpoint_check": false,
+      "records": 40,
+      "metrics": {
+        "end_to_end": {
+          "tp": 48,
+          "fp": 19,
+          "fn": 84,
+          "precision": 0.716418,
+          "recall": 0.363636,
+          "f1": 0.482412
+        },
+        "conditional": {
+          "tp": 48,
+          "fp": 19,
+          "fn": 46,
+          "precision": 0.716418,
+          "recall": 0.510638,
+          "f1": 0.596273
+        },
+        "goldzellen": 132,
+        "vorhersagezellen": 67,
+        "zellen_ohne_gold": 0,
+        "fn_ohne_vorhersage": 38,
+        "records_bewertet": 26,
+        "records": 40,
+        "coverage": {
+          "record_coverage": 0.65,
+          "cell_coverage": 0.507576,
+          "cell_recall": 0.363636
+        }
+      },
+      "coverage": {
+        "cell_coverage": 0.507576,
+        "record_coverage": 0.65,
+        "evidence_coverage": 1.0,
+        "verified_share": 0.880597,
+        "disputed_share": 0.0,
+        "cells_with_evidence": 67
+      },
+      "attributes": {
+        "field_accuracy": 0.923077,
+        "arm_accuracy": 0.923077,
+        "timepoint_accuracy": null,
+        "statistic_accuracy": null,
+        "unit_accuracy": null,
+        "note": "Zeitpunkt/Statistik/Einheit sind in den v2-Zeilen nicht je Zelle erfasst"
+      },
+      "verification": {
+        "VERIFIED": 82,
+        "INSUFFICIENT_EVIDENCE": 388,
+        "DISPUTED": 20,
+        "REJECTED": 8
+      },
+      "verification_by_source": {
+        "table:VERIFIED": 27,
+        "model:VERIFIED": 55,
+        "table:INSUFFICIENT_EVIDENCE": 380,
+        "table:DISPUTED": 20,
+        "model:INSUFFICIENT_EVIDENCE": 8,
+        "model:REJECTED": 8
+      },
+      "endpoint": {
+        "rejected_cells": 0,
+        "by_source": {},
+        "examples": []
+      },
+      "cost": {
+        "records": 40,
+        "records_mit_antwort": 40,
+        "prompt_tokens": 86754,
+        "completion_tokens": 4147,
+        "reasoning_tokens": 1005,
+        "total_tokens": 90901,
+        "prompt_tokens_per_record": 2168.8,
+        "completion_tokens_per_record": 103.7,
+        "total_tokens_per_record": 2272.5,
+        "seconds": 38.8,
+        "seconds_per_record": 0.97,
+        "note": "Usage je Anfrage; eine Anfrage je Record, Wiederholungen bei 429/5xx inklusive"
+      },
+      "per_record": [
+        {
+          "record_id": "yun2024:1",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 904,
+          "completion_tokens": 6,
+          "seconds": 0.088,
+          "notes": [
+            "tables:6;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:100",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2494,
+          "completion_tokens": 182,
+          "seconds": 0.057,
+          "notes": [
+            "tables:6;kandidaten:11;mehrdeutig:2;fehlend:2"
+          ]
+        },
+        {
+          "record_id": "yun2024:110",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2353,
+          "completion_tokens": 98,
+          "seconds": 0.05,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:111",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2351,
+          "completion_tokens": 103,
+          "seconds": 0.654,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:112",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2201,
+          "completion_tokens": 100,
+          "seconds": 1.324,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:113",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2208,
+          "completion_tokens": 104,
+          "seconds": 0.753,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:114",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2334,
+          "completion_tokens": 95,
+          "seconds": 0.692,
+          "notes": [
+            "tables:5;kandidaten:101;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:115",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2341,
+          "completion_tokens": 117,
+          "seconds": 0.816,
+          "notes": [
+            "tables:5;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:116",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 37,
+          "seconds": 0.539,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:117",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2285,
+          "completion_tokens": 29,
+          "seconds": 0.523,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:118",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2224,
+          "completion_tokens": 20,
+          "seconds": 0.434,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:119",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2285,
+          "completion_tokens": 113,
+          "seconds": 1.538,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:121",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 2698,
+          "completion_tokens": 199,
+          "seconds": 1.267,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:122",
+          "found_cells": 4,
+          "verified_cells": 0,
+          "prompt_tokens": 1147,
+          "completion_tokens": 158,
+          "seconds": 1.008,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:123",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1022,
+          "completion_tokens": 31,
+          "seconds": 0.563,
+          "notes": [
+            "tables:4;kandidaten:4;mehrdeutig:1;fehlend:7"
+          ]
+        },
+        {
+          "record_id": "yun2024:124",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2225,
+          "completion_tokens": 102,
+          "seconds": 0.696,
+          "notes": [
+            "tables:4;kandidaten:6;mehrdeutig:1;fehlend:5"
+          ]
+        },
+        {
+          "record_id": "yun2024:125",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2580,
+          "completion_tokens": 111,
+          "seconds": 0.83,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:126",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2585,
+          "completion_tokens": 98,
+          "seconds": 1.944,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:127",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 3084,
+          "completion_tokens": 331,
+          "seconds": 2.91,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:128",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 3084,
+          "completion_tokens": 255,
+          "seconds": 1.946,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:129",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2579,
+          "completion_tokens": 111,
+          "seconds": 0.833,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:130",
+          "found_cells": 1,
+          "verified_cells": 1,
+          "prompt_tokens": 3089,
+          "completion_tokens": 208,
+          "seconds": 1.348,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:137",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2286,
+          "completion_tokens": 24,
+          "seconds": 0.558,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:138",
+          "found_cells": 4,
+          "verified_cells": 4,
+          "prompt_tokens": 2794,
+          "completion_tokens": 154,
+          "seconds": 1.011,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:4;mehrdeutig:0;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:139",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2735,
+          "completion_tokens": 191,
+          "seconds": 1.633,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:140",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2400,
+          "completion_tokens": 96,
+          "seconds": 0.701,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:141",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2131,
+          "completion_tokens": 80,
+          "seconds": 1.178,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:142",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2308,
+          "completion_tokens": 80,
+          "seconds": 0.607,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:143",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2120,
+          "completion_tokens": 80,
+          "seconds": 0.575,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:144",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2163,
+          "completion_tokens": 101,
+          "seconds": 1.081,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:145",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2313,
+          "completion_tokens": 80,
+          "seconds": 0.54,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:146",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2059,
+          "completion_tokens": 80,
+          "seconds": 0.548,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:147",
+          "found_cells": 2,
+          "verified_cells": 2,
+          "prompt_tokens": 2124,
+          "completion_tokens": 80,
+          "seconds": 1.737,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:2;mehrdeutig:0;fehlend:6"
+          ]
+        },
+        {
+          "record_id": "yun2024:148",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2158,
+          "completion_tokens": 6,
+          "seconds": 0.354,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:149",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 1884,
+          "completion_tokens": 105,
+          "seconds": 2.203,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:150",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2211,
+          "completion_tokens": 102,
+          "seconds": 0.888,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:151",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 2029,
+          "completion_tokens": 110,
+          "seconds": 0.909,
+          "notes": [
+            "tables:5;kandidaten:6;mehrdeutig:2;fehlend:4"
+          ]
+        },
+        {
+          "record_id": "yun2024:167",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 892,
+          "completion_tokens": 6,
+          "seconds": 0.334,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:168",
+          "found_cells": 0,
+          "verified_cells": 0,
+          "prompt_tokens": 898,
+          "completion_tokens": 6,
+          "seconds": 2.118,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:0;mehrdeutig:0;fehlend:8"
+          ]
+        },
+        {
+          "record_id": "yun2024:169",
+          "found_cells": 3,
+          "verified_cells": 3,
+          "prompt_tokens": 890,
+          "completion_tokens": 158,
+          "seconds": 1.032,
+          "notes": [
+            "HUMAN_REVIEW_REQUIRED",
+            "tables:0;kandidaten:3;mehrdeutig:0;fehlend:5"
+          ]
+        }
+      ]
+    }
+  ]
+}

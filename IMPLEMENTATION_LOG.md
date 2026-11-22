@@ -2000,3 +2000,59 @@ Suite-Lauf des Repos steht aus.
 
 Artefakte: `docs/harness_v3/{PHASE0_AUDIT,IMPLEMENTIERUNGSPLAN,BENCHMARK}.md`,
 `data/harness_v3/{benchmark_20261122b,rule_sweep_20261122,audit_20261122}`.
+
+## Harness v3 (22.11.2026): Endpunktpruefung und erster Modelllauf (GLM 5.3)
+
+Freigabe: ein Modelllauf durch den v3-Pfad auf einem Dev-Slice, Holdout
+unberuehrt. Vorher sollte die Endpunktpruefung stehen, damit ein woertlich
+belegter Wert aus der falschen Tabelle nicht mehr als `FOUND` durchgeht.
+
+### Endpunktpruefung (`research_agent/harness_v3/endpoints.py`)
+Deterministisch, goldfrei, je **Belegstelle** statt ueber die Vereinigung:
+Fachbegriffe der Frage gegen Caption, Zeilenschild und Spaltenkopf,
+Richtungskonflikt (Zunahme/Abnahme, systolisch/diastolisch), Akronymregel
+(`Total nasal resistance` = `TNR`). Zustaende `match`/`mismatch`/`silent`;
+Schweigen verwirft nichts, Gruppengroessen sind ausgenommen. Eingebunden in
+`verification.verify()`; abschaltbar fuer die Messung. Beleg am dokumentierten
+Fall `yun2024:3`: ohne Pruefung `comparator_standard_deviation = 27.4` aus der
+Diarrhoe-Tabelle als `FOUND`, mit Pruefung `REJECTED`.
+
+Zwei Befunde aus dem Lauf wurden dabei behoben: die Pruefung urteilte zuerst
+ueber die Vereinigung mehrerer Belegstellen (eine passende Tabelle wurde von
+einer unpassenden ueberschrieben), und der Armnachweis las bei Prosa-Belegen
+nur Kopf/Zeile statt den Satz. Ebenfalls korrigiert: `Weight gain` galt durch
+die Baseline-Erkennung als Baseline-Eigenschaft.
+
+### Modellpfad (`research_agent/harness_v3/model_run.py`)
+Eine Anfrage je Record, Antwort replaybar in `answers.jsonl` (Prompt-Hash,
+Beleg-IDs, Tokens, Laufzeit), danach deterministische Pipeline. Modell
+`gwdg/glm-5.3`. GLM 5.3 ist ein Reasoning-Modell: mit `reasoning_effort: none`
+verbrauchte es 1 500 bis 6 000 Tokens im Denken und lieferte leeren `content`;
+mit `low` kommen 0 Reasoning-Tokens und die JSON-Antwort. Der v3-Pfad hat
+dafuer einen eigenen kleinen Client — die geschuetzte `llm/engine.py` bleibt
+unberuehrt.
+
+Zwei Prompt-Fassungen, gleiche 40 Dev-Records:
+- R1 (Belegstellen in Retrieval-Reihenfolge): 214 von 360 Stellen waren Prosa,
+nur 92 Zellen. TP 48 / FP 19 / FN 84, F1 0,4824.
+- R2 (Zellen vor Zeilen vor Prosa): TP 55 / FP 20 / FN 77, F1 0,5314;
+conditional 0,6215; Evidenzabdeckung 1,0; 2 422 Tokens und 0,83 s je Record.
+
+Vergleich auf denselben 40 Records: v2 TP 75 / FP 33 / FN 57, F1 0,6250. v3
+ist praeziser (0,7333 gegen 0,6944), aber unvollstaendiger (Recall 0,4167
+gegen 0,5682): 75 Antwortzellen fuer 132 Goldzellen. Die Endpunktpruefung
+verwirft 392 Tabellenkandidaten und keine Modellzelle; ihr F1-Effekt auf
+diesem Slice ist null. 12 der 20 FP sind vertauschte Gruppengroessen
+(456/459) — der naechste Hebel.
+
+### Tests und Artefakte
+88 Tests gruen. Neu: `test_harness_v3_endpoints.py`.
+Daten: `data/harness_v3/model_run_dev40{,b}_20261122/answers.jsonl`,
+`data/harness_v3/model_eval_dev40{,b}_20261122/{eval.json,eval.md}`.
+Doku: `docs/harness_v3/BENCHMARK.md` §9, `IMPLEMENTIERUNGSPLAN.md` (Phase 3/6,
+DoD, offene Punkte 1 und 8).
+
+### Grenzen
+40 von 379 Dev-Records, alle aus `yun2024`; zwei Messlaeufe auf denselben
+Records (strukturelle Prompt-Korrektur, kein Gold-Tuning); Yun-Gold ist nicht
+fehlerfrei; Ablationen, andere Datensaetze und der Holdout bleiben offen.
