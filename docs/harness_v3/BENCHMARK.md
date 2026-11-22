@@ -454,11 +454,11 @@ Holdout-Lauf jetzt eine ausdrueckliche Freigabe.
   und 107 FP sind Differenzen von wenigen Zellen nicht belastbar. Der Holdout
   wurde nach der Erstmessung einmal gezielt repariert (§9.12); die Zahl 0,5204
   ist deshalb keine unabhaengige Schaetzung mehr.
-- **Doppelte `candidate_id`s.** Auf den 125 Holdout-Records tragen 407
-  Kandidaten eine bereits vergebene ID (Modell- und Tabellenkandidat mit
-  gleichem Zaehler). Die Auswertung ist davon nicht falsch, weil `FOUND` ueber
-  die aufgeloeste Zelle zaehlt, aber Kandidatenlisten und Verwerfungszaehlungen
-  sind dadurch mehrdeutig. Vor der naechsten Messung pruefen.
+- ~~Doppelte `candidate_id`s.~~ Behoben: `table_candidates` zaehlt jetzt ueber
+  alle Tabellen eines Records durch, 3 002 Kandidaten / 0 doppelte IDs auf dem
+  Holdout (vorher 407 doppelte IDs, 646 ueberzaehlige Eintraege). Die frueheren
+  Ablationszahlen waren durch die Kollisionen verzerrt — Details und die
+  korrigierte Reihe in §9.14.
 - **40 von 379 Dev-Records, alle aus `yun2024`.** Keine Aussage ueber andere
   Datensaetze, keine Signifikanzbehauptung.
 - **Zwei Messlaeufe** (R1/R2) auf denselben Records; die drei Pruefungen
@@ -505,11 +505,16 @@ Nachmessung auf denselben 125 Antworten
 | vorher | 19 | 7 | 191 | 99 | 0,5066 |
 | nachher | 12 | 0 | 198 | 99 | 0,5204 |
 
-Die Pruefung kostet jetzt 0 TP und spart 8 FP (vorher −7 TP / −8 FP). Alle 12
-verbleibenden Verwerfungen sind FP aus `PMC3648394` (`yun2024:550`, `553`,
-`554`: Zellwerte 6/5/2/0 einer Baseline-Tabelle als Gruppengroesse); sie
-beruhen auf echten Bindungen und bleiben. Dev ist unveraendert: TP 55 / FP 3 /
-F1 0,5789 (`data/harness_v3/model_eval_dev40g_20261122/`), 133 Tests gruen.
+Die Pruefung kostet jetzt 0 TP (vorher −7 TP). Ihr isolierter FP-Beitrag ist
+0, nicht 8: die 8 FP Unterschied zwischen Endpunkt-Pfad und E stammen aus
+Baseline- und Prozentpruefung (isoliert gemessen in §9.14). Alle 12
+verbleibenden Verwerfungen liegen in `PMC3648394` (`yun2024:550`, `553`,
+`554`: Zellwerte 6/5/2/0 einer Baseline-Tabelle als Gruppengroesse); sie sind
+sachlich falsche Gruppengroessen, aendern aber keine Metrik, weil das Feld
+ohne gueltigen 19er-Kandidaten mehrdeutig bleibt (§9.15). Die Zahlen dieses
+Abschnitts entstanden vor der ID-Bereinigung; die aktuelle Reihe steht in
+§9.14. Dev ist unveraendert: TP 55 / FP 3 / F1 0,5789
+(`data/harness_v3/model_eval_dev40h_20261122/`), 134 Tests gruen.
 
 Grenze: die Reparatur wurde nach der Holdout-Messung aus der Dokumentstruktur
 abgeleitet, nicht aus Goldwerten; Gold diente nur der Diagnose. Der Holdout ist
@@ -527,3 +532,54 @@ Netzwerkzugriff (`evaluation.assert_holdout_clearance`, Tests:
 `test_holdout_lauf_verlangt_freigabe`, `test_cli_verweigert_holdout_ohne_freigabe`).
 Die frueheren Holdout-Messungen liefen vor dem Guard und bleiben als Artefakte
 unveraendert.
+
+### 9.14 Eindeutige `candidate_id`s — und was die Ablationen darueber verraten
+
+`table_candidates` begann je Tabelle bei 001. Auf dem Holdout trugen dadurch
+407 IDs einen Doppelgaenger (646 ueberzaehlige Eintraege auf 17 Records,
+`yun2024:474`-`482`). Das war kein Schoenheitsfehler: `pipeline`
+(`verification_by_candidate`) und `conflicts` (`outcome_by_candidate`) sind
+Dicts ueber die ID, eine Verifikation ueberschrieb also die andere. Eine
+Verwerfung des einen Kandidaten konnte einen anderen durchwinken.
+
+Behoben: `extract_candidates` setzt den Zaehler ueber alle Tabellen eines
+Records fort (`table_candidates(counter_start=...)`). Ergebnis: 3 002
+Kandidaten, **0 doppelte IDs**; Test
+`test_candidate_ids_sind_je_record_eindeutig`. Dev und Holdout bleiben in der
+Vollvariante praktisch unveraendert (Dev 55/3, Holdout 199/101); die
+Ablationen werden ehrlich:
+
+| Pfad | Holdout TP/FP/F1 | Dev TP/FP/F1 |
+|---|---|---|
+| nur Endpunkt | 197/107/0,5130 | 55/28/0,5116 |
+| Endpunkt + Armplatz | 197/107/0,5130 | 55/20/0,5314 |
+| Endpunkt + Baseline | 199/104/0,5189 | 55/16/0,5419 |
+| alle Pruefungen | 199/101/0,5209 | 55/3/0,5789 |
+
+Isoliert: Armplatz 0 TP / 0 FP auf dem Holdout, −8 FP auf Dev; Baseline
++2 TP / −3 FP und Prozent 0 TP / −3 FP auf dem Holdout. Die frueheren
+Ablationszahlen (§9.10) waren durch die Kollisionen verzerrt — auf Dev war E3
+55/7 statt 55/15 und E1 55/20 statt 55/28. Artefakte:
+`model_eval_holdout125c_20261122/`, `model_eval_dev40h_20261122/`.
+
+### 9.15 PMC3648394: die 12 verbleibenden Armplatz-Verwerfungen
+
+Die 12 Verwerfungen (6/5/2/0) sind **richtig**, aber sie retten keine
+Precision. `PMC3648394_table_01` ist eine zusammengefasste Baseline-Tabelle;
+ihr Kopfstring lautet `Control group (n = 19) / 39 ± 13 / ...`, die Koerperzeilen
+sind Berufsgruppen (`• Administrative staff`, `• Technical support`, ...) mit
+Haeufigkeiten je Arm. Weil der Kopf `n = 19` traegt, haelt die Tabellen-
+heuristik jede Zahl dieser Spalte fuer eine Gruppengroesse.
+
+Die Armplatzpruefung verwirft 6/2/0 als `widerspruch` (gebunden: control = 19)
+und 5 als `dritter_arm` (Prosa `hypertension = 5`); die Interventionsseite
+bleibt `stumm`. Messbar aendert das nichts: nur Endpunkt 197/107, Endpunkt +
+Armplatz 197/107. Ohne gueltigen 19er-Kandidaten bleibt das Feld mehrdeutig und
+wird nie `FOUND` — die Stoerzahlen sind auch ohne Armpruefung keine FP.
+
+Der Fehler sitzt eine Stufe frueher: `classify_column_kind` macht aus einer
+Berufszeile eine Gruppengroessen-Zeile, sobald der (zusammengefasste) Kopf
+`n =` nennt. Sauber waere, `group_size` nur bei einer N-Zeile oder einer Zelle,
+die die Groesse selbst traegt, zuzulassen. **Nicht umgesetzt** (Verhaltens-
+aenderung der Heuristik, keine Metrikwirkung versprochen); Rohdaten:
+`data/harness_v3/arm_pmc3648394_analyse_20261122/`.

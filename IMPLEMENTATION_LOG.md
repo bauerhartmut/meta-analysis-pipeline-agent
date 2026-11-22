@@ -2354,3 +2354,37 @@ Grenze: die Reparatur entstand nach der Holdout-Messung aus der
 Dokumentstruktur, nicht aus Goldwerten; der Holdout ist fuer diese Regel
 trotzdem verbraucht. Rohdaten:
 `data/harness_v3/arm_holdout_analyse_20261122/`.
+
+## Eindeutige candidate_ids und PMC3648394 (Nachtrag)
+
+### Doppelte Kandidaten-IDs behoben
+`table_candidates` begann je Tabelle bei 001; auf dem Holdout trugen dadurch
+407 IDs einen Doppelgaenger (646 ueberzaehlige Eintraege, 17 Records,
+`yun2024:474`-`482`). Weil `pipeline` und `conflicts` Dicts ueber die ID
+fuehren, ueberschrieb eine Verifikation die andere. Jetzt zaehlt
+`extract_candidates` ueber alle Tabellen eines Records durch
+(`table_candidates(counter_start=...)`): 3 002 Kandidaten, 0 doppelte IDs,
+Test `test_candidate_ids_sind_je_record_eindeutig`, 134 Tests gruen.
+
+### Korrigierte Ablationen (`model_eval_holdout125c_20261122`, `model_eval_dev40h_20261122`)
+| Pfad | Holdout TP/FP/F1 | Dev TP/FP/F1 |
+|---|---|---|
+| nur Endpunkt | 197/107/0,5130 | 55/28/0,5116 |
+| Endpunkt + Armplatz | 197/107/0,5130 | 55/20/0,5314 |
+| Endpunkt + Baseline | 199/104/0,5189 | 55/16/0,5419 |
+| alle Pruefungen | 199/101/0,5209 | 55/3/0,5789 |
+
+Isoliert: Armplatz 0 TP / 0 FP (Holdout), −8 FP (Dev); Baseline +2 TP / −3 FP,
+Prozent 0 TP / −3 FP (Holdout). Die frueheren Ablationszahlen waren durch die
+ID-Kollisionen verzerrt (Dev E3 55/7 statt 55/15, E1 55/20 statt 55/28).
+
+### PMC3648394 (12 Verwerfungen 6/5/2/0)
+Die Tabelle ist eine zusammengefasste Baseline-Tabelle; der Kopfstring
+`Control group (n = 19) / 39 ± 13 / ...` traegt das `n =`, die Koerperzeilen
+sind Berufsgruppen (`• Administrative staff` usw.). Die Tabellenheuristik
+macht daraus Gruppengroessen. Die Armplatzpruefung verwirft 6/2/0 als
+`widerspruch` und 5 als `dritter_arm` — sachlich richtig, aber ohne
+Metrikwirkung (197/107 mit und ohne Armplatzpruefung), weil das Feld ohne
+gueltigen 19er-Kandidaten mehrdeutig bleibt. Der eigentliche Fehler liegt in
+`classify_column_kind` (nicht umgesetzt). Rohdaten:
+`data/harness_v3/arm_pmc3648394_analyse_20261122/`.

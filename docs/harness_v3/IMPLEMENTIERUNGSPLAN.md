@@ -85,7 +85,7 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | Testmodul | Inhalt |
 |---|---|
 | `test_harness_v3_parsing.py` | Ingestion/Hash/Identität, zweizeilige Köpfe, Fußnoten, `row_group`, Fortsetzungstabellen, Prosa-Referenz ≠ Tabelle, JATS, Evidenz-IDs/Positionen/Hashes, lexikalische Determinismus |
-| `test_harness_v3_extraction.py` | Mean/SD je Arm, Gruppengröße, binär = Ereigniszahl, `NOT_FOUND` statt `null`, Statistik-Erkennung, Einheitenregel, Goldfreiheit der Anfragen, Verifikation (wörtlich, falscher Arm, Baseline-Zeile, SD/SE-Widerspruch), Crossover, Mehrarm, `NullCandidateExtractor` |
+| `test_harness_v3_extraction.py` | Mean/SD je Arm, Gruppengröße, binär = Ereigniszahl, `NOT_FOUND` statt `null`, Statistik-Erkennung, Einheitenregel, Goldfreiheit der Anfragen, eindeutige `candidate_id`s über Tabellengrenzen, Verifikation (wörtlich, falscher Arm, Baseline-Zeile, SD/SE-Widerspruch), Crossover, Mehrarm, `NullCandidateExtractor` |
 | `test_harness_v3_validation.py` | Regelkatalog, Regelsätze, EVT/NEG/IQR/Dublette/Prozent, Konfliktfälle, Graph, Budgets, Fehlerkette, Vorschläge |
 | `test_harness_v3_evaluation.py` | Zellmetriken-Semantik, falscher Arm, Variante A/B mit Filterkosten, Conditional-Grundmenge, C–E als `requires_run`, Selbsttest-Abbruch, Split/Determinismus/Holdout, Evidenz-/Kosten-/Attributmetriken, **v2-Referenzbilanz** |
 | `test_harness_v3_pipeline.py` | Ende-zu-Ende ohne Modell, Baseline-Zeile nicht als `FOUND`, Regel entfernt Zelle, Graph gültig, Budget, Checkpoint (idempotent + Fingerabdruck), kein Überschreiben, Goldlücken, echter Korpus (3 Records) |
@@ -94,7 +94,7 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | `test_harness_v3_percent_mean.py` | Prozentprüfung: Einzelwert und Aufzählung gebunden, Mittelwertkennzeichnung als Gegenbeleg, Streuung in Klammern, andere Größenart, Verwerfen, echter Mittelwert, abschaltbar, Pipeline |
 | `test_harness_v3_baseline.py` | Baselineprüfung: Alterszeile mit Gruppenschild als `row_label`, Endpunktzeile derselben Tabelle, Baseline-Eigenschaft als Endpunkt, fehlender Endpunkt/Zeilenschild, abschaltbar, Pipeline |
 
-Stand: **133 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
+Stand: **134 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
 darunter die Reproduktion der v2-Bilanz auf den 699 Records.
 
 Zwei Tests kamen aus einem Befund am echten Korpus (`yun2024`): dort hatte ein
