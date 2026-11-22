@@ -376,6 +376,11 @@ diese nicht der gefragte Endpunkt ist. Befund: `baseline_eigenschaft`,
 Endpunkt und der Fall ohne Endpunkt in der Frage; ausserdem muss **jede**
 Belegstelle eine Baseline-Zeile sein - eine passende Stelle genuegt.
 
+Geschuetzt sind auch Synonyme: "BMI" und "Body mass index" gelten als
+dieselbe Eigenschaft, ebenso "Sex" und "Gender" (`EQUIVALENT` in
+`baseline_row.py`). Ohne diese Zusammenfuehrung haette eine richtige BMI-Zeile
+als fremde Baseline gegolten und der Wert waere verworfen worden.
+
 Gemessen offline ueber dieselben gespeicherten R2-Antworten (kein Netzlauf,
 Gold unveraendert, `data/harness_v3/model_eval_dev40e_20261122/`):
 
@@ -395,10 +400,62 @@ Verwerfungen sind die uebrigen 18 Tabellenkandidaten, die ohnehin keinen
 `yun2024:149`-`151`) und Dubletten aus PMC4319071. Es bleiben 3 FP:
 2 Events 503/524 (`yun2024:139`), 1 Mean 480 (`yun2024:169`).
 
-### 9.10 Grenzen
+### 9.10 Holdout (125 Records, einmalig gemessen)
 
+Nach den Dev-Ergebnissen wurde der Holdout erstmals gemessen: 125 Records aus
+dem dokumentbasierten Split (kein Dokument aus Dev oder Validation), GLM 5.3,
+`reasoning_effort low`, ein Lauf.
+
+Lauf: 125/125 Antworten mit Status `ok`, 295 767 Prompt- und 21 527
+Antwort-Tokens (2 538 Tokens/Record), 154 s (1,23 s/Record). Der erste
+Versuch traf HTTP 503 ("No instance available for service 'glm-5.3'"); die
+eine betroffene Zeile liegt als `versuche/fehlversuch_2118_503.jsonl` im
+Artefaktordner, nach 150 s Wartezeit lief der Proberecord durch.
+
+Gemessen offline (`data/harness_v3/model_eval_holdout125_20261122/`):
+
+| Variante | TP | FP | FN | Precision | Recall | F1 | Conditional F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E Arm + Prozent + Baseline + Endpunkt | 191 | 99 | 273 | 0,6586 | 0,4116 | 0,5066 | 0,5457 |
+| E3 ohne Baselinepruefung | 190 | 104 | 274 | 0,6463 | 0,4095 | 0,5013 | 0,5352 |
+| E2 ohne Prozentpruefung | 191 | 102 | 273 | 0,6519 | 0,4116 | 0,5046 | 0,5434 |
+| E1 nur Endpunktpruefung | 197 | 107 | 267 | 0,6480 | 0,4246 | 0,5130 | 0,5472 |
+| E0 ohne Pruefungen | 197 | 107 | 267 | 0,6480 | 0,4246 | 0,5130 | 0,5503 |
+
+Isoliert je Pruefung (jeweils nur Endpunktpruefung plus diese eine):
+
+| Zusatz | TP | FP | F1 | Wirkung |
+|---|---:|---:|---:|---|
+| Armplatz | 190 | 107 | 0,4993 | −7 TP, ±0 FP |
+| Prozent | 197 | 104 | 0,5150 | ±0 TP, −3 FP |
+| Baseline | 198 | 102 | 0,5183 | **+1 TP, −5 FP** |
+
+Auf dem Holdout ist die Baselinepruefung die einzige Pruefung, die TP gewinnt
+und FP spart. Ein Zellmengen-Vergleich E gegen E3 zeigt: **kein Goldwert geht
+durch sie verloren** (E3-TP ⊂ E-TP; der einzige Unterschied ist
+`yun2024:257` `intervention_events` 1). Die Prozentpruefung kostet keinen TP,
+verwirft aber auch nur 3 Zellen. Die Armplatzpruefung kostet 7 TP (6 Records
+mit `comparator_group_size` 459/425/25, `yun2024:158`-`163` und `366`) und
+spart keinen FP - der groesste Hebel fuer die naechste Runde.
+
+Insgesamt sinkt F1 gegenueber "nur Endpunktpruefung" leicht (0,5130 → 0,5066):
++8 entfernte FP wiegen −6 TP nicht auf. Der Holdout ist damit keine Bestaetigung
+der Dev-Reihenfolge (dort kostete die Kette keinen TP), sondern zeigt, wo die
+Pruefungen zu scharf sind. Nach dieser Messung wurde nichts nachjustiert; der
+Holdout bleibt fuer weitere Tuning-Runden gesperrt.
+
+### 9.11 Grenzen
+
+- **Ein Holdout-Lauf, 125 Records.** Keine Signifikanzbehauptung: bei 197 TP
+  und 107 FP sind Differenzen von wenigen Zellen nicht belastbar. Der Holdout
+  wurde nach der Messung nicht nachjustiert.
+- **Doppelte `candidate_id`s.** Auf den 125 Holdout-Records tragen 407
+  Kandidaten eine bereits vergebene ID (Modell- und Tabellenkandidat mit
+  gleichem Zaehler). Die Auswertung ist davon nicht falsch, weil `FOUND` ueber
+  die aufgeloeste Zelle zaehlt, aber Kandidatenlisten und Verwerfungszaehlungen
+  sind dadurch mehrdeutig. Vor der naechsten Messung pruefen.
 - **40 von 379 Dev-Records, alle aus `yun2024`.** Keine Aussage ueber andere
-  Datensaetze, keine Signifikanzbehauptung, kein Holdout.
+  Datensaetze, keine Signifikanzbehauptung.
 - **Zwei Messlaeufe** (R1/R2) auf denselben Records; die drei Pruefungen
   wurden danach additiv auf denselben Antworten gemessen. R2 korrigiert eine
   strukturelle Prompt-Schwaeche; ein Gold-Tuning fand nicht statt, ein

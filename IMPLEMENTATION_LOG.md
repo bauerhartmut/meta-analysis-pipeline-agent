@@ -2250,3 +2250,64 @@ Zeilenschild aus der Tabelle; im Fliessstext bleibt sie stumm. Ob eine
 Baseline-Zeile den Endpunkt traegt, entscheidet die Wortueberlappung mit dem
 gefragten Endpunkt - bei synonymen Formulierungen ("body mass" statt "BMI")
 kann sie stumm bleiben.
+
+## 22.11.2026 - Baseline-Synonyme abgesichert, Holdout einmalig gemessen
+
+### Baseline-Pruefung gegen Synonyme
+`baseline_row.py` verglich nur gemeinsame Fachwoerter. "BMI" und "Body mass
+index" teilen keines, eine richtige BMI-Zeile galt damit als fremde
+Baseline-Eigenschaft und der Wert waere verworfen worden. `EQUIVALENT` bringt
+drei Schreibweisen auf einen Nenner: "Body mass index" -> `bmi`, "BMI" -> `bmi`,
+"Gender" -> `sex`. Die Verwerfung bleibt scharf: eine BMI-Zeile bei gefragtem
+"Vegetable intake" wird weiter verworfen (Test).
+
+Drei neue Tests (BMI in beide Richtungen, Sex/Gender, Verwerfung bleibt). Dev
+mit der Aenderung unveraendert: TP 55, FP 3, F1 0,5789
+(`model_eval_dev40f_20261122`). Im Korpus kam die Synonymlage in den 40
+Dev-Records nicht vor; der Schutz ist trotzdem noetig, weil ein falsch
+verworfener richtiger Wert teurer ist als eine unterbliebene Verwerfung.
+
+### Holdout-Lauf (einmalig, freigegeben durch den Auftrag)
+`data/harness_v3/model_run_holdout125_20261122/`, 125 Records aus dem
+dokumentbasierten Split (kein Dokument aus Dev/Validation), GLM 5.3,
+`reasoning_effort low`.
+
+- Erster Versuch: HTTP 503 "No instance available for service 'glm-5.3'" beim
+  ersten Record. Lauf gestoppt (sonst haetten 125 leere Antworten als erledigt
+  im Resume-Log gestanden), Fehlzeile archiviert
+  (`versuche/fehlversuch_2118_503.jsonl`).
+- Nach 150 s Wartezeit: Proberecord `ok` (2 248 Prompt-Tokens). Restlauf
+  uebernommen.
+- Ergebnis: 125/125 `ok`, 295 767 Prompt- + 21 527 Antwort-Tokens,
+  154 s, 2 538 Tokens und 1,23 s je Record.
+
+### Messung (`data/harness_v3/model_eval_holdout125_20261122/`)
+
+| Variante | TP | FP | FN | Precision | Recall | F1 | Conditional F1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E Arm + Prozent + Baseline + Endpunkt | 191 | 99 | 273 | 0,6586 | 0,4116 | 0,5066 | 0,5457 |
+| ohne Baselinepruefung | 190 | 104 | 274 | 0,6463 | 0,4095 | 0,5013 | 0,5352 |
+| ohne Prozentpruefung | 191 | 102 | 273 | 0,6519 | 0,4116 | 0,5046 | 0,5434 |
+| nur Endpunkt | 197 | 107 | 267 | 0,6480 | 0,4246 | 0,5130 | 0,5472 |
+| keine | 197 | 107 | 267 | 0,6480 | 0,4246 | 0,5130 | 0,5503 |
+
+Isoliert je Pruefung (nur Endpunkt plus diese eine):
+Armplatz 190/107 (F1 0,4993, −7 TP, ±0 FP), Prozent 197/104 (F1 0,5150,
+±0 TP, −3 FP), Baseline 198/102 (F1 0,5183, **+1 TP, −5 FP**).
+
+Befunde:
+- Die Baselinepruefung ist die einzige Pruefung, die auf dem Holdout TP gewinnt
+  und FP spart. Zellmengen-Vergleich E gegen E3: kein Goldwert verloren
+  (E3-TP ist Teilmenge von E-TP).
+- Die Armplatzpruefung kostet 7 TP (6 Records mit `comparator_group_size`
+  459/425/25: `yun2024:158`-`163`, `366`) und spart keinen FP. Das sind
+  Goldtreffer, die sie verwirft - der naechste Untersuchungspunkt.
+- Insgesamt sinkt F1 gegenueber "nur Endpunkt" leicht (0,5130 -> 0,5066):
+  +8 FP weniger, aber −6 TP.
+
+### Grenzen
+Ein Lauf, 125 Records; bei 191 TP und 99 FP ist eine Differenz von wenigen
+Zellen nicht belastbar. Der Holdout wurde nach der Messung nicht nachjustiert.
+Aufgefallen, aber nicht behoben: 407 doppelte `candidate_id`s auf den 125
+Records (Modell- und Tabellenkandidat mit gleichem Zaehler). `FOUND` bleibt
+davon korrekt, Kandidaten- und Verwerfungszaehlungen sind aber mehrdeutig.

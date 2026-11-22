@@ -390,7 +390,9 @@ def build_parser() -> argparse.ArgumentParser:
     model_run.add_argument("--records", required=True)
     model_run.add_argument("--out", required=True)
     model_run.add_argument("--model", default=DEFAULT_MODEL)
-    model_run.add_argument("--split", choices=("dev", "validation", "all"), default="dev")
+    model_run.add_argument(
+        "--split", choices=("dev", "validation", "holdout", "all"), default="dev"
+    )
     model_run.add_argument("--limit", type=int, default=40)
     model_run.add_argument("--temperature", type=float, default=0.0)
     model_run.add_argument("--max-tokens", type=int, default=MAX_ANSWER_TOKENS)
@@ -406,7 +408,9 @@ def build_parser() -> argparse.ArgumentParser:
     model_eval.add_argument("--records", required=True)
     model_eval.add_argument("--answers", required=True)
     model_eval.add_argument("--out", default=None)
-    model_eval.add_argument("--split", choices=("dev", "validation", "all"), default="dev")
+    model_eval.add_argument(
+        "--split", choices=("dev", "validation", "holdout", "all"), default="dev"
+    )
     model_eval.add_argument("--only-endpoint-check", action="store_true")
     model_eval.set_defaults(func=cmd_model_eval)
 

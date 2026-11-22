@@ -100,6 +100,37 @@ def test_ohne_endpunkt_in_der_frage_urteilt_die_pruefung_nicht():
     assert judgement.reason == "kein_endpunkt_in_der_frage"
 
 
+def test_bmi_und_body_mass_index_gelten_als_derselbe_endpunkt():
+    """Richtige BMI-Zeile darf nicht an der Schreibweise scheitern."""
+    for outcome, label in (
+        ("BMI", "Body mass index (kg/m2), mean (SD)"),
+        ("Body mass index", "BMI, mean (SD)"),
+    ):
+        judgement = check_baseline_row(
+            26.4, field_kind="mean", outcome=outcome, label=label
+        )
+        assert judgement.state == "endpunktzeile", (outcome, label)
+        assert judgement.shared == ["bmi"]
+
+
+def test_gender_und_sex_gelten_als_derselbe_endpunkt():
+    judgement = check_baseline_row(
+        12.0, field_kind="mean", outcome="Sex", label="Gender, n (%)"
+    )
+    assert judgement.state == "endpunktzeile"
+    assert judgement.rejected is False
+
+
+def test_bmi_zeile_bleibt_fuer_andere_endpunkte_baseline():
+    """Die Kanonisierung darf die Verwerfung nicht abschalten."""
+    judgement = check_baseline_row(
+        26.4, field_kind="mean", outcome="Vegetable intake",
+        label="Body mass index (kg/m2), mean (SD)",
+    )
+    assert judgement.state == "baseline_eigenschaft"
+    assert judgement.rejected is True
+
+
 def test_endpunktzeile_bleibt_unbeanstandet():
     judgement = check_baseline_row(
         173.28, field_kind="mean", outcome="Vegetable intake",

@@ -526,7 +526,11 @@ def select_records(
     split: str = "dev",
     limit: Optional[int] = None,
 ) -> List[Dict[str, Any]]:
-    """Records eines Splits, deterministisch sortiert. Holdout bleibt aussen vor."""
+    """Records eines Splits, deterministisch sortiert.
+
+    Der Split wird nur ueber seinen Namen gewaehlt; der Holdout ist der
+    Messsplit und bleibt Entwicklungssache (``assert_development``).
+    """
     if split == "all":
         chosen = list(records)
     else:

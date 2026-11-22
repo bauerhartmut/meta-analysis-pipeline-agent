@@ -31,11 +31,28 @@ ein falscher Verwerfungsgrund.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field as dcfield
 from typing import List, Optional
 
 from .endpoints import terms_of
 from .semantic import is_non_endpoint_row
+
+# Dieselbe Baseline-Eigenschaft, zwei Schreibweisen. Ohne diese
+# Zusammenfuehrung gilt eine richtige BMI-Zeile als fremde Baseline-Eigenschaft,
+# weil "BMI" und "body mass index" keine gemeinsamen Fachwoerter haben.
+EQUIVALENT = (
+    (r"\bbody[\s-]*mass[\s-]*(?:index|indices)\b", "bmi"),
+    (r"\bbmi\b", "bmi"),
+    (r"\bgender\b", "sex"),
+)
+
+
+def _canonical(text: str) -> str:
+    """Schreibweisen einer Baseline-Eigenschaft auf einen Nenner bringen."""
+    for pattern, token in EQUIVALENT:
+        text = re.sub(pattern, token, text or "", flags=re.I)
+    return text
 
 STATE_BASELINE = "baseline_eigenschaft"
 STATE_ENDPOINT = "endpunktzeile"
@@ -87,9 +104,10 @@ def check_baseline_row(
 
     # Ohne Endpunkt in der Frage gibt es nichts zu vergleichen. "Age" als
     # gefragter Endpunkt schuetzt die Alterszeile: dieselbe Zeile ist dann
-    # keine Baseline-Eigenschaft, sondern der Endpunkt.
-    requested = terms_of(outcome)
-    shared = sorted(terms_of(label) & requested) if requested else []
+    # keine Baseline-Eigenschaft, sondern der Endpunkt. Dasselbe gilt fuer
+    # Synonyme ("BMI" gegen "Body mass index").
+    requested = terms_of(_canonical(outcome))
+    shared = sorted(terms_of(_canonical(label)) & requested) if requested else []
     if not requested:
         return BaselineRow(
             state=STATE_SILENT, reason="kein_endpunkt_in_der_frage", label=label

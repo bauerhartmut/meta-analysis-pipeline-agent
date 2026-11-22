@@ -94,7 +94,7 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | `test_harness_v3_percent_mean.py` | Prozentprüfung: Einzelwert und Aufzählung gebunden, Mittelwertkennzeichnung als Gegenbeleg, Streuung in Klammern, andere Größenart, Verwerfen, echter Mittelwert, abschaltbar, Pipeline |
 | `test_harness_v3_baseline.py` | Baselineprüfung: Alterszeile mit Gruppenschild als `row_label`, Endpunktzeile derselben Tabelle, Baseline-Eigenschaft als Endpunkt, fehlender Endpunkt/Zeilenschild, abschaltbar, Pipeline |
 
-Stand: **126 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
+Stand: **129 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
 darunter die Reproduktion der v2-Bilanz auf den 699 Records.
 
 Zwei Tests kamen aus einem Befund am echten Korpus (`yun2024`): dort hatte ein
@@ -117,7 +117,7 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 | Regressionstests bestehen; Benchmarks reproduzierbar | **erfüllt** für die neuen Suiten; ein voller Suite-Lauf steht aus (siehe unten) |
 | Kosten und Laufzeiten dokumentiert | **erfüllt** (3 100 Tokens/Record, 21,78 s/Record im v2-Lauf) |
 | nicht implementierte Anforderungen transparent | **erfüllt** (§4 unten) |
-| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5789 im Modellpfad mit Armplatz-, Prozent-, Baseline- und Endpunktprüfung (40 Dev-Records, GLM 5.3; ohne Baselineprüfung 0,5670, ohne Prozentprüfung 0,5641, ohne Armplatzprüfung 0,5314). |
+| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5789 im Modellpfad mit Armplatz-, Prozent-, Baseline- und Endpunktprüfung (40 Dev-Records, GLM 5.3; ohne Baselineprüfung 0,5670, ohne Prozentprüfung 0,5641, ohne Armplatzprüfung 0,5314). Holdout (125 Records, einmalig): 0,5066 mit allen Prüfungen, 0,5130 ohne Prüfungen. |
 
 ## 4. Offene Punkte und Grenzen
 
@@ -127,7 +127,8 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
    ohne Armplatzprüfung 0,5314; v2 auf denselben Records: 0,6250),
    Evidenzabdeckung 1,0, 2 422 Tokens und 0,83 s je Record. v3 ist präziser
    (0,9483 gegen 0,6944), aber unvollständiger (Recall 0,4167 gegen 0,5682).
-   Offen bleiben Ablationen, andere Datensätze und der Holdout.
+   Der Holdout ist inzwischen einmalig gemessen (Punkt 12); offen bleiben
+   Ablationen und andere Datensätze.
 2. **PDF-Layout-Parsing fehlt.** Der Korpus liegt als Markdown/JATS vor;
    `pypdf`-Adressierung und Vision-Kontrollpfad sind nicht implementiert
    (keine neuen Abhängigkeiten ohne Freigabe).
@@ -179,4 +180,20 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
     ohnehin keinen `FOUND`-Platz gewonnen hätten (Geschlechtszeilen „Men"/
     „Women" aus PMC4996097, Dubletten aus PMC4319071). Grenze: ist die
     Baseline-Eigenschaft selbst der gefragte Endpunkt ("Age") oder fehlt der
-    Endpunkt in der Frage, urteilt die Prüfung nicht.
+    Endpunkt in der Frage, urteilt die Prüfung nicht. Synonyme Schreibweisen
+    gelten als derselbe Endpunkt ("BMI" ↔ "Body mass index", "Sex" ↔
+    "Gender"). Auf dem Holdout: +1 TP, −5 FP, kein Goldwert verloren
+    (Zellmengenvergleich E gegen E3).
+12. **Holdout ist einmalig gemessen.** 125 Records (dokumentbasierter Split,
+    kein Dokument aus Dev/Validation), GLM 5.3, `low`, 125/125 `ok`, 295 767
+    Prompt- und 21 527 Antwort-Tokens, 154 s. F1 0,5066 mit allen Prüfungen,
+    0,5130 ohne Prüfungen. Der erste Versuch traf HTTP 503 (Modellgruppe nicht
+    verfügbar); nach 150 s lief ein Proberecord, der Rest folgte. Die
+    Prüfkette spart 8 FP und kostet 6 TP; isoliert kostet die Armplatzprüfung
+    7 TP (6 Records, `comparator_group_size` 459/425/25) und spart keinen FP —
+    größter Hebel für die nächste Runde. Nach der Messung wurde nichts
+    nachjustiert.
+13. **Doppelte `candidate_id`s sind ungeklärt.** Auf 125 Holdout-Records
+    tragen 407 Kandidaten eine bereits vergebene ID; `FOUND` bleibt korrekt,
+    aber Kandidaten- und Verwerfungszählungen sind mehrdeutig. Vor der
+    nächsten Messung prüfen.
