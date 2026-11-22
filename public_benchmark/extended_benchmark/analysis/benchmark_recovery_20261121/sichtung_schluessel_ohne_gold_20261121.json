@@ -1,0 +1,2334 @@
+{
+  "stand": "2026-11-22T12:10:49",
+  "geltung": "v2-Lauf glm_volltext699_v2_20261121, Gruppe gemeinsam, Ursache schluessel_ohne_gold; Gold unveraendert, kein Netzaufruf",
+  "zellen": 38,
+  "je_record": 20,
+  "je_feld": {
+    "comparator_group_size": 10,
+    "intervention_group_size": 9,
+    "comparator_mean": 8,
+    "intervention_mean": 7,
+    "intervention_events": 1,
+    "comparator_events": 1,
+    "intervention_standard_deviation": 1,
+    "comparator_standard_deviation": 1
+  },
+  "je_arm": {
+    "comparator": 20,
+    "intervention": 18
+  },
+  "je_merkmal": {
+    "feld_fehlt_im_gold": 38,
+    "quantitaet_steht_schon_im_gold": 8,
+    "wert_eines_anderen_feldes": 3
+  },
+  "je_verdict": {
+    "legitim_goldluecke": 23,
+    "zahl_richtig_feld_falsch": 10,
+    "zahl_falsch_fremd": 5
+  },
+  "legitim": 23,
+  "nicht_legitim": 15,
+  "anteil_legitim": 0.6053,
+  "anteil_an_allen_fp": 0.0776,
+  "conditional_basis": {
+    "tp": 1989,
+    "fp": 490,
+    "fn": 592,
+    "precision": 0.80234,
+    "recall": 0.770632,
+    "f1": 0.786166,
+    "records_bewertet": 613
+  },
+  "conditional_varianten": {
+    "status_quo": {
+      "tp": 1989,
+      "fp": 490,
+      "fn": 592,
+      "precision": 0.80234,
+      "recall": 0.770632,
+      "f1": 0.786166
+    },
+    "ohne_die_legitimen_zellen": {
+      "tp": 1989,
+      "fp": 467,
+      "fn": 592,
+      "precision": 0.809853,
+      "recall": 0.770632,
+      "f1": 0.789756
+    },
+    "legitime_zellen_als_gold_und_tp": {
+      "tp": 2012,
+      "fp": 467,
+      "fn": 592,
+      "precision": 0.811618,
+      "recall": 0.772657,
+      "f1": 0.791658
+    }
+  },
+  "eintraege": [
+    {
+      "record_id": "yun2024:153",
+      "pmc": "PMC5055753",
+      "kontext": {
+        "intervention": "0.2 mg oral clonidine",
+        "comparator": "2 mg oral midazolam",
+        "outcome": "The percentages of patients in the sedated scale",
+        "outcome_type": "binary"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 42.5,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 40.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 17.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 40.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 7.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "17/40 = Gold-Events als Prozent",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 2,
+      "schnipsel": [
+        {
+          "stelle": 1314,
+          "punkte": 0,
+          "text": "trance to recovery up to 2 hours. #### Results The percentages of patients in the calm and sedated scale were significantly higher in clonidine group (35 and 42.5%, respectively), compared to the midazolam group (17.5 and 17.5%, respectively) (P = 0.042, 0.029; respectively). Those administered fentanyl in the clonidine"
+        },
+        {
+          "stelle": 11345,
+          "punkte": 0,
+          "text": "sedation scale ratings than the other group. The percentages of patients in the calm and sedated scale were significantly higher in the clonidine group (35 and 42.5%, respectively), compared to the midazolam group (17.5 and 17.5%, respectively) (P = 0.042, 0.029; respectively). In addition, the percentages of patients in t"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "42.5% ist 17/40 — also die Gold-Events als Prozent. Das Gold annotiert die Groesse bereits als events; die Zelle ist eine Feld-/Einheitenverwechslung, keine Goldluecke."
+    },
+    {
+      "record_id": "yun2024:153",
+      "pmc": "PMC5055753",
+      "kontext": {
+        "intervention": "0.2 mg oral clonidine",
+        "comparator": "2 mg oral midazolam",
+        "outcome": "The percentages of patients in the sedated scale",
+        "outcome_type": "binary"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 17.5,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 40.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 17.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 40.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 7.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "7/40 = Gold-Events als Prozent",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 6,
+      "schnipsel": [
+        {
+          "stelle": 1714,
+          "punkte": 1,
+          "text": "65 ± 34.5 (P = 0.0018). The percentages of patients in the calm scale were significantly higher in the clonidine group (52.5), compared to the midazolam group (17.5) (P = 0.001) in the post-operative period. VAS scores were significantly lower at one (P = 0.01) and two hours (P = 0.001) after operation in the clonidine gro"
+        },
+        {
+          "stelle": 1369,
+          "punkte": 0,
+          "text": "rcentages of patients in the calm and sedated scale were significantly higher in clonidine group (35 and 42.5%, respectively), compared to the midazolam group (17.5 and 17.5%, respectively) (P = 0.042, 0.029; respectively). Those administered fentanyl in the clonidine group 105 ± 30.8 was significantly lower than that for"
+        },
+        {
+          "stelle": 1378,
+          "punkte": 0,
+          "text": "of patients in the calm and sedated scale were significantly higher in clonidine group (35 and 42.5%, respectively), compared to the midazolam group (17.5 and 17.5%, respectively) (P = 0.042, 0.029; respectively). Those administered fentanyl in the clonidine group 105 ± 30.8 was significantly lower than that for the midaz"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "17.5% ist 7/40 — die Gold-Events als Prozent. Feld-/Einheitenverwechslung, keine Goldluecke."
+    },
+    {
+      "record_id": "yun2024:370",
+      "pmc": "PMC1475568",
+      "kontext": {
+        "intervention": "Follow-up and thorough education on self-care",
+        "comparator": "Standard information about self-care",
+        "outcome": "Baseline diabetes",
+        "outcome_type": "binary"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 59.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 35.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 64.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 33.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        }
+      ],
+      "gold_deckt_quantitaet": "35/59 = Gold-Events als Prozent",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 3,
+      "schnipsel": [
+        {
+          "stelle": 28532,
+          "punkte": 4,
+          "text": "and enrollment results.] [Figure 3: Patient flow during the study.] **Table 1** Baseline characteristics. | Variable | Control (n = 64) | Intervention (n = 59) | P value | |---|---|---|---| | Mean Age, years (SD) | 62 (11) | 63 (9) | 0.37 | | African American, % | 55 | 54 | 0.96 | | Male, % | 41 | 58 | 0.059 | | Educ"
+        },
+        {
+          "stelle": 1154,
+          "punkte": 2,
+          "text": "re and usual care. Primary outcomes were combined hospitalization or death, and heart failure-related quality of life. #### Results 123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention group had a lower rate of hospitalization or death (crude incidence rate"
+        },
+        {
+          "stelle": 18859,
+          "punkte": 1,
+          "text": "ignificant (3.5 points, 95% CI 11, -4, p = 0.36). After adjusting for baseline differences between the groups, the difference was 2 points (95% CI 9, -5, p = 0.59) suggesting no effect on heart failure-related quality of life. #### Other outcomes ##### Knowledge Heart failure related knowledge improved more in the int"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold",
+        "wert_eines_anderen_feldes"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "59 ist 35/59, also die Gold-Events als Prozent (Tabelle 'Diabetes, % | 52 | 59'). Feld-/Einheitenverwechslung."
+    },
+    {
+      "record_id": "yun2024:370",
+      "pmc": "PMC1475568",
+      "kontext": {
+        "intervention": "Follow-up and thorough education on self-care",
+        "comparator": "Standard information about self-care",
+        "outcome": "Baseline diabetes",
+        "outcome_type": "binary"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 52.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 35.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 64.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 33.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "33/64 = Gold-Events als Prozent",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 28950,
+          "punkte": 1,
+          "text": "edicaid, % | 33 | 34 | 0.90 | | Medicare, % | 72 | 71 | 0.61 | | Inadequate Literacy, % | 39 | 42 | 0.43 | | Hypertension, % | 89 | 86 | 0.66 | | Diabetes, % | 52 | 59 | 0.39 | | Creatinine, mg/dl | 1.3 | 1.2 | 0.19 | | Time with heart failure, mean years (SD) | 7 (8) | 6 (9) | 0.75 | | NYHA class, % | | | 0.66 | | II"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "52 ist 33/64 = 51,6% (gerundet) — die Gold-Events als Prozent. Feld-/Einheitenverwechslung."
+    },
+    {
+      "record_id": "yun2024:377",
+      "pmc": "PMC1475568",
+      "kontext": {
+        "intervention": "Follow-up and thorough education on self-care",
+        "comparator": "Standard information about self-care",
+        "outcome": "Baseline digoxin intake",
+        "outcome_type": "binary"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 25.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 64.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 19.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 25.0
+        }
+      ],
+      "gold_deckt_quantitaet": "gleich der Gold-Eventzahl 25",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 29267,
+          "punkte": 2,
+          "text": "| II | 47 | 53 | | | III | 51 | 40 | | | IV | 2 | 7 | | | Systolic dysfunction, % | 44 | 39 | 0.73 | | Medications, % | | | | | ACEI or ARB | 69 | 78 | 0.25 | | β-blocker | 72 | 54 | 0.04 | | Digoxin | 19 | 25 | 0.39 | | Knowledge, mean percent | 57 | 55 | 0.67 | | Self-efficacy, mean score | 22 | 22 | 0.64 | | Dai"
+        },
+        {
+          "stelle": 29320,
+          "punkte": 2,
+          "text": "| | | Systolic dysfunction, % | 44 | 39 | 0.73 | | Medications, % | | | | | ACEI or ARB | 69 | 78 | 0.25 | | β-blocker | 72 | 54 | 0.04 | | Digoxin | 19 | 25 | 0.39 | | Knowledge, mean percent | 57 | 55 | 0.67 | | Self-efficacy, mean score | 22 | 22 | 0.64 | | Daily weight measurement, % | 15 | 13 | 0.64 | | HFQOL s"
+        },
+        {
+          "stelle": 15048,
+          "punkte": 0,
+          "text": "of β-blockers, angiotensin converting enzyme (ACE) inhibitors or angiotensin receptor blockers (ARBs), use of digoxin, and presence of systolic dysfunction [7,25]. Variables were not included in the model if the relationship between the variable and the study group or outcome had a p value greater than 0.3. We started w"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold",
+        "wert_eines_anderen_feldes"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "25 und 19 sind die Prozentwerte der Tabelle 'Medications, %' (Zeile Digoxin) und zugleich exakt die Gold-Events; das Gold selbst trennt Prozent und Anzahl hier nicht sauber. Feldverwechslung, keine Goldluecke."
+    },
+    {
+      "record_id": "yun2024:377",
+      "pmc": "PMC1475568",
+      "kontext": {
+        "intervention": "Follow-up and thorough education on self-care",
+        "comparator": "Standard information about self-care",
+        "outcome": "Baseline digoxin intake",
+        "outcome_type": "binary"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 19.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 25.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 64.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 19.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 19.0
+        }
+      ],
+      "gold_deckt_quantitaet": "gleich der Gold-Eventzahl 19",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 2,
+      "schnipsel": [
+        {
+          "stelle": 17778,
+          "punkte": 3,
+          "text": "111 (107 hospitalizations, 4 deaths) in the control group. The crude all-cause hospital admission or death incidence rate ratio (IRR) was 0.69 (95% CI 0.40, 1.19). After adjusting for age, gender, use of ACE inhibitor or ARB, use of a β-blocker, presence of hypertension, and baseline MLHF, intervention patients were les"
+        },
+        {
+          "stelle": 11174,
+          "punkte": 2,
+          "text": "ing with Heart Failure Questionnaire (MLHF). The MLHF is a 21 question instrument with a 6-point Likert scale response option and scores ranging from 0 to 105 [19]. In pilot testing of the MLHF, we found that low literacy patients had trouble answering questions with the standard 6-point Likert scale [15], so we changed"
+        },
+        {
+          "stelle": 29315,
+          "punkte": 2,
+          "text": "2 | 7 | | | Systolic dysfunction, % | 44 | 39 | 0.73 | | Medications, % | | | | | ACEI or ARB | 69 | 78 | 0.25 | | β-blocker | 72 | 54 | 0.04 | | Digoxin | 19 | 25 | 0.39 | | Knowledge, mean percent | 57 | 55 | 0.67 | | Self-efficacy, mean score | 22 | 22 | 0.64 | | Daily weight measurement, % | 15 | 13 | 0.64 | | HF"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold",
+        "wert_eines_anderen_feldes"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "19 stammt aus derselben Prozentzeile 'Digoxin' und ist zugleich die Gold-Eventzahl. Feldverwechslung, keine Goldluecke."
+    },
+    {
+      "record_id": "yun2024:378",
+      "pmc": "PMC1475568",
+      "kontext": {
+        "intervention": "Follow-up and thorough education on self-care",
+        "comparator": "Standard information about self-care",
+        "outcome": "Baseline angiotensin-converting enzyme (ACE) inhibitors intake",
+        "outcome_type": "binary"
+      },
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 78.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 64.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 29260,
+          "punkte": 0,
+          "text": "0.66 | | II | 47 | 53 | | | III | 51 | 40 | | | IV | 2 | 7 | | | Systolic dysfunction, % | 44 | 39 | 0.73 | | Medications, % | | | | | ACEI or ARB | 69 | 78 | 0.25 | | β-blocker | 72 | 54 | 0.04 | | Digoxin | 19 | 25 | 0.39 | | Knowledge, mean percent | 57 | 55 | 0.67 | | Self-efficacy, mean score | 22 | 22 | 0.64"
+        },
+        {
+          "stelle": 30555,
+          "punkte": 0,
+          "text": "0.14 | | b-blocker, % | 71 | 42 | 0.04 | | Digoxin, % | 17 | 21 | 0.39 | | Knowledge, mean percent | 46 | 49 | 0.40 | | Self-efficacy, mean score | 21 | 21 | 0.78 | | Daily weight measurement, % | 17 | 4 | 0.16 | | HFQOL score, mean score (range 0–105) | 51.9 | 42 | 0.11 |"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "78 stammt aus der Baseline-Tabelle ('ACEI or ARB | 69 | 78', Prozent) und ist als Eventzahl groesser als die Gruppengroesse 59 — unmoeglich."
+    },
+    {
+      "record_id": "yun2024:378",
+      "pmc": "PMC1475568",
+      "kontext": {
+        "intervention": "Follow-up and thorough education on self-care",
+        "comparator": "Standard information about self-care",
+        "outcome": "Baseline angiotensin-converting enzyme (ACE) inhibitors intake",
+        "outcome_type": "binary"
+      },
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 69.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 59.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 64.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 2,
+      "schnipsel": [
+        {
+          "stelle": 17759,
+          "punkte": 4,
+          "text": "ervention group and 111 (107 hospitalizations, 4 deaths) in the control group. The crude all-cause hospital admission or death incidence rate ratio (IRR) was 0.69 (95% CI 0.40, 1.19). After adjusting for age, gender, use of ACE inhibitor or ARB, use of a β-blocker, presence of hypertension, and baseline MLHF, interventio"
+        },
+        {
+          "stelle": 1332,
+          "punkte": 1,
+          "text": "articipated; 41% had inadequate literacy. Patients in the intervention group had a lower rate of hospitalization or death (crude incidence rate ratio (IRR) = 0.69; CI 0.4, 1.2; adjusted IRR = 0.53; CI 0.32, 0.89). This difference was larger for patients with low literacy (IRR = 0.39; CI 0.16, 0.91) than for higher litera"
+        },
+        {
+          "stelle": 28775,
+          "punkte": 0,
+          "text": "| | African American, % | 55 | 54 | 0.96 | | Male, % | 41 | 58 | 0.059 | | Education, years (SD) | 9.9 (2.6) | 9.1 (3.2) | 0.17 | | Income <15,000/yr, % | 67 | 69 | 0.60 | | Medicaid, % | 33 | 34 | 0.90 | | Medicare, % | 72 | 71 | 0.61 | | Inadequate Literacy, % | 39 | 42 | 0.43 | | Hypertension, % | 89 | 86 | 0.66 | | D"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "69 stammt aus derselben Prozentzeile und ist als Eventzahl groesser als die Gruppengroesse 64 — unmoeglich."
+    },
+    {
+      "record_id": "yun2024:389",
+      "pmc": "PMC2974815",
+      "kontext": {
+        "intervention": "phone calls\" group",
+        "comparator": "no phone calls\" group",
+        "outcome": "percentage of patients with controlled blood pressure",
+        "outcome_type": "binary"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 80.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 108.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 86.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 246.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 175.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "86/108 = Gold-Events als Prozent",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 13,
+      "schnipsel": [
+        {
+          "stelle": 1652,
+          "punkte": 4,
+          "text": "ional” and “current” groups. The percentage of patients with controlled blood pressure (<140/90 mmHg) was increased at the end of the treatment (74%), reaching 80% in the “uncomplicated” group and 67% in the “complicated” group (p<0.000001). #### CONCLUSION: Guidance to patients via active telephone calls is an efficie"
+        },
+        {
+          "stelle": 14713,
+          "punkte": 2,
+          "text": "ed blood pressure (<140/90 mmHg) was also high at the end of treatment (74%). On the other hand, the percentage of patients with blood pressure reduced to <120/80 mmHg was only 29%. There was no difference in the percentage of patients with controlled blood pressure between the “phone calls” and “no phone calls” groups o"
+        },
+        {
+          "stelle": 15070,
+          "punkte": 2,
+          "text": "e and the percentage of patients with controlled blood pressure among the “traditional” and “current” treatments. However, patients in the “phone calls” group (80%) had better blood pressure control than those in the “no phone calls” group (71%), though the difference was not statistically significant. The “uncomplicated"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "80 ist 86/108 — die Gold-Events als Prozent; der Outcome ist selbst ein Prozentwert (kontrollierter Blutdruck). Feld-/Einheitenverwechslung."
+    },
+    {
+      "record_id": "yun2024:389",
+      "pmc": "PMC2974815",
+      "kontext": {
+        "intervention": "phone calls\" group",
+        "comparator": "no phone calls\" group",
+        "outcome": "percentage of patients with controlled blood pressure",
+        "outcome_type": "binary"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 71.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 108.0
+        },
+        {
+          "feld": "intervention_events",
+          "arm": "intervention",
+          "wert": 86.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 246.0
+        },
+        {
+          "feld": "comparator_events",
+          "arm": "comparator",
+          "wert": 175.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "175/246 = Gold-Events als Prozent",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 2019,
+          "punkte": 2,
+          "text": "n of antihypertensive treatment. ### INTRODUCTION Most patients with hypertension do not benefit from treatment.1 Data from NHANES/NCHS 1999–2004 showed that 71.8% of individuals were aware of their condition, 61.4% were under current treatment and 35.1% had it under control.2 Although the percentage of individuals wit"
+        },
+        {
+          "stelle": 15151,
+          "punkte": 2,
+          "text": "ional” and “current” treatments. However, patients in the “phone calls” group (80%) had better blood pressure control than those in the “no phone calls” group (71%), though the difference was not statistically significant. The “uncomplicated” and “complicated” groups had statistically significant differences in the perce"
+        },
+        {
+          "stelle": 28312,
+          "punkte": 2,
+          "text": "al” Treatment | 8/3 | 75/32 | 73/31 | | “Current” Treatment | 11/3 | 81/30 | 74/27 | | “Phone Calls” | 8/3 | 84/32 | 80/33 | | “No Phone Calls” | 8/3 | 75/30 | 71/27 | | Total | 8/3 | 78/31 | 74/29 | **Table 4** Number of antihypertensive medications in use at the end of the study in patients who achieved control (<140/"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold",
+        "quantitaet_steht_schon_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "71 ist 175/246 = 71,1% — die Gold-Events als Prozent. Feld-/Einheitenverwechslung."
+    },
+    {
+      "record_id": "yun2024:403",
+      "pmc": "PMC5781260",
+      "kontext": {
+        "intervention": "lemon verbena extract",
+        "comparator": "placebo",
+        "outcome": "exercise-related loss of muscle strength",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 11.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 20.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 20.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 20701,
+          "punkte": 2,
+          "text": "ocol: missing data, adverse events or concomitant medication interfering with study results, extreme outliers, and major protocol violation (compliance <85%, > 115%, drop outs / withdrawals, major deviation of study performance). ### Results #### Group characteristics Out of 44 subjects allocated to intervention, 40 s"
+        },
+        {
+          "stelle": 24197,
+          "punkte": 2,
+          "text": "s strength was still reduced at that time point in the placebo group.Fig. 2Maximal voluntary contraction. Delta MVC [N] (Mean ± 95% CI; product effect: p = 0.0311) * indicating significance against baseline; & indicating significant group differenecesTable 3Statistical results within (one way-ANOVA) and between groups (L"
+        },
+        {
+          "stelle": 21964,
+          "punkte": 1,
+          "text": "ubject characteristics are summarized in Table 2. The nutrition frequency questionnaire scores were 45.35 ± 10.51 points in the lemon verbena group and 42.65 ± 11.33 points in the placebo group (p = 0.4597). Most subjects consumed between two and four portions fruits plus vegetables per day (lemon verbena: 82%, placebo:"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "'MVC in the lemon verbena group was reduced by 11%' ist der Outcome (Muskelkraftverlust) als Prozentwert; das Gold annotiert nur die Gruppengroessen 20/20."
+    },
+    {
+      "record_id": "yun2024:403",
+      "pmc": "PMC5781260",
+      "kontext": {
+        "intervention": "lemon verbena extract",
+        "comparator": "placebo",
+        "outcome": "exercise-related loss of muscle strength",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 21.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 20.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 20.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 3,
+      "schnipsel": [
+        {
+          "stelle": 22961,
+          "punkte": 3,
+          "text": "and jump protocol was comparable between groups, so a comparable stress could be expected.Table 2Subject characteristics at screening for FAS (N = 40, 19 men, 21 women)Parameter[unit]Lemon verbena(N = 20 59% men, 41% women)Placebo(N = 20 40% men, 60% women)Inclusion criteria/Reference rangeAge[years]Mean31.730.622–50Sd8"
+        },
+        {
+          "stelle": 27800,
+          "punkte": 2,
+          "text": "ng muscle damage [1]. Therefore, our preliminary findings suggest that lemon verbena may reduce exercise-induced muscle damage. Muscle strength was reduced by 21% in placebo group, which is within the expected range of 20–50% and recovery was not completed until two days post exercise. It is generally accepted that two"
+        },
+        {
+          "stelle": 23211,
+          "punkte": 1,
+          "text": "% women)Inclusion criteria/Reference rangeAge[years]Mean31.730.622–50Sd8.89.3BMI[kg/m2]Mean22.6723.019–30Sd2.32.5Activity[MET min/week]Mean32092470.0–Sd3957.02521CHOL[mg/dL]Mean172.5180.0100–200Sd23.031.85TG[mg/dL]Mean89.6882.14<160Sd43.5324.71HDL[mg/dL]Mean58.9158.95>40Sd6.48714.24LDL[mg/dL]Mean93.86109.5<150Sd16.3228.7"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "'Muscle strength was reduced by 21% in placebo group' ist derselbe Outcome fuer den Placebo-Arm; das Gold annotiert nur die Gruppengroessen 20/20."
+    },
+    {
+      "record_id": "yun2024:462",
+      "pmc": "PMC5726464",
+      "kontext": {
+        "intervention": "Vitamin D plus calcium supplementation",
+        "comparator": "Placebo",
+        "outcome": "Lipid profile: total cholesterol",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 13.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 79.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 86.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 3,
+      "schnipsel": [
+        {
+          "stelle": 7818,
+          "punkte": 3,
+          "text": "the VitD/Cal arm, 86 in the placebo arm), 148 (90%) completed 48 weeks of study treatment. Twenty-five (15%) participants discontinued EFV/FTC/TDF prematurely (13 in VitD/Cal and 12 in placebo). #### Baseline Demographics Baseline characteristics are shown in Table 1. For the overall study population at baseline, the m"
+        },
+        {
+          "stelle": 3547,
+          "punkte": 0,
+          "text": "s that vitamin D serves some regulatory function beyond calcium homeostasis. Potential noncalcitropic functions include lipid regulation or glucose metabolism [13]. Vitamin D supplementation trials examining glucose and lipid outcomes have had mixed results in the general population [12, 14–17], and data from HIV-infecte"
+        },
+        {
+          "stelle": 6656,
+          "punkte": 0,
+          "text": "le, ≥88 cm if female; 2) triglyceride concentration: ≥150 mg/dL;3) HDL-c concentration <40 mg/dL if male, <50 mg/dL if female; 4) systolic blood pressure (BP) ≥130 mmHg or diastolic BP ≥85 mmHg; 5) fasting glucose: ≥110 mg/dL [24]. #### Statistical Analysis All analyses were limited to participants with available data"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "13 ist die Zahl der Studienabbrueche im VitD/Cal-Arm ('13 in VitD/Cal and 12 in placebo'), nicht der Outcome (Gesamtcholesterin)."
+    },
+    {
+      "record_id": "yun2024:462",
+      "pmc": "PMC5726464",
+      "kontext": {
+        "intervention": "Vitamin D plus calcium supplementation",
+        "comparator": "Placebo",
+        "outcome": "Lipid profile: total cholesterol",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 14.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 79.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 86.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 15,
+      "schnipsel": [
+        {
+          "stelle": 9743,
+          "punkte": 4,
+          "text": ")D levels were observed in the VitD/Cal arm at 24 and 48 weeks: median concentrations increased 27.5 ng/mL (q1, Q3 = 15.0, 38.0 ng/mL) and 24.2 ng/mL (q1, Q3 = 14.6, 37.8 ng/mL) from baseline to weeks 24 and 48, respectively (P < .001 for both) in the VitD/Cal arm. No significant changes in the placebo arm were detected"
+        },
+        {
+          "stelle": 1692,
+          "punkte": 3,
+          "text": "est increases in waist circumference were observed in the placebo arm. Metabolic syndrome was present in 19 participants (12%) at baseline and 20 participants (14%) at week 48, without differences between arms. #### Conclusions Vit D/Cal supplementation over 48 weeks did not alter the lipid profile or glucose metabolis"
+        },
+        {
+          "stelle": 7700,
+          "punkte": 2,
+          "text": "study population have been previously described [20]. Of the 165 eligible participants included this analysis (79 in the VitD/Cal arm, 86 in the placebo arm), 148 (90%) completed 48 weeks of study treatment. Twenty-five (15%) participants discontinued EFV/FTC/TDF prematurely (13 in VitD/Cal and 12 in placebo). #### Bas"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "14 ist der Anteil metabolisches Syndrom in Woche 48 ('20 participants (14%)'), nicht der Outcome (Gesamtcholesterin)."
+    },
+    {
+      "record_id": "yun2024:468",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "memory score",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 9.44
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 5.48
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 8.0
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 4.16
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 385,
+          "punkte": 5,
+          "text": "In the present study, we tested the hypothesis that a demanding balance training program improves memory and spatial cognition. Forty healthy participants aged 19–65 years were randomly assigned to either a balance or relaxation training intervention. Each group exercised twice a week for a total of 12 weeks. Pre- and po"
+        },
+        {
+          "stelle": 6782,
+          "punkte": 2,
+          "text": "g the training (see Table 1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male"
+        },
+        {
+          "stelle": 4084,
+          "punkte": 0,
+          "text": "l and spatial memory18 and Galvanic vestibular stimulation modulated mental rotation and perspective taking abilities, depending on the threshold of the current19, 20. It has been speculated that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:468",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "memory score",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 9.44
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 5.48
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 8.0
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 4.16
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6807,
+          "punkte": 2,
+          "text": "1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male)12/714/70.92b 16/90.93b"
+        },
+        {
+          "stelle": 4272,
+          "punkte": 0,
+          "text": "ted that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise and cognitive functioning21. Accordingly, animal studies have shown that improved balance performance resulted in higher survival rates of neurons22 and increased volume of the hippocampu"
+        },
+        {
+          "stelle": 7105,
+          "punkte": 0,
+          "text": "12/714/70.92b 16/90.93b GSI0.59 (0.44)0.49 (0.31)0.39c 0.54 (0.41)0.65a Vocabulary score30.26 (4.51)30.76 (3.85)0.71c 29.19 (4.00)0.56a Body mass index23.91 (2.21)23.69 (3.80)0.82c 24.62 (4.38)0.71a Self-reported physical activity (hours/week)8.03 (7.18)7.25 (3.73)0.67c 6.20 (4.44)0.56a Self-reported physical activity (M"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:469",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "dynamic balance performance on the stability platform",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 7.54
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 2.57
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 6.29
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 1.84
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 385,
+          "punkte": 5,
+          "text": "In the present study, we tested the hypothesis that a demanding balance training program improves memory and spatial cognition. Forty healthy participants aged 19–65 years were randomly assigned to either a balance or relaxation training intervention. Each group exercised twice a week for a total of 12 weeks. Pre- and po"
+        },
+        {
+          "stelle": 6782,
+          "punkte": 2,
+          "text": "g the training (see Table 1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male"
+        },
+        {
+          "stelle": 4084,
+          "punkte": 0,
+          "text": "l and spatial memory18 and Galvanic vestibular stimulation modulated mental rotation and perspective taking abilities, depending on the threshold of the current19, 20. It has been speculated that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:469",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "dynamic balance performance on the stability platform",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 7.54
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 2.57
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 6.29
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 1.84
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6807,
+          "punkte": 2,
+          "text": "1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male)12/714/70.92b 16/90.93b"
+        },
+        {
+          "stelle": 4272,
+          "punkte": 0,
+          "text": "ted that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise and cognitive functioning21. Accordingly, animal studies have shown that improved balance performance resulted in higher survival rates of neurons22 and increased volume of the hippocampu"
+        },
+        {
+          "stelle": 7105,
+          "punkte": 0,
+          "text": "12/714/70.92b 16/90.93b GSI0.59 (0.44)0.49 (0.31)0.39c 0.54 (0.41)0.65a Vocabulary score30.26 (4.51)30.76 (3.85)0.71c 29.19 (4.00)0.56a Body mass index23.91 (2.21)23.69 (3.80)0.82c 24.62 (4.38)0.71a Self-reported physical activity (hours/week)8.03 (7.18)7.25 (3.73)0.67c 6.20 (4.44)0.56a Self-reported physical activity (M"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:470",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "center of pressure (CoP) sway velocity",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 0.63
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 0.11
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 0.67
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 0.18
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 385,
+          "punkte": 5,
+          "text": "In the present study, we tested the hypothesis that a demanding balance training program improves memory and spatial cognition. Forty healthy participants aged 19–65 years were randomly assigned to either a balance or relaxation training intervention. Each group exercised twice a week for a total of 12 weeks. Pre- and po"
+        },
+        {
+          "stelle": 6782,
+          "punkte": 2,
+          "text": "g the training (see Table 1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male"
+        },
+        {
+          "stelle": 4084,
+          "punkte": 0,
+          "text": "l and spatial memory18 and Galvanic vestibular stimulation modulated mental rotation and perspective taking abilities, depending on the threshold of the current19, 20. It has been speculated that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:470",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "center of pressure (CoP) sway velocity",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 0.63
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 0.11
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 0.67
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 0.18
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6807,
+          "punkte": 2,
+          "text": "1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male)12/714/70.92b 16/90.93b"
+        },
+        {
+          "stelle": 4272,
+          "punkte": 0,
+          "text": "ted that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise and cognitive functioning21. Accordingly, animal studies have shown that improved balance performance resulted in higher survival rates of neurons22 and increased volume of the hippocampu"
+        },
+        {
+          "stelle": 7105,
+          "punkte": 0,
+          "text": "12/714/70.92b 16/90.93b GSI0.59 (0.44)0.49 (0.31)0.39c 0.54 (0.41)0.65a Vocabulary score30.26 (4.51)30.76 (3.85)0.71c 29.19 (4.00)0.56a Body mass index23.91 (2.21)23.69 (3.80)0.82c 24.62 (4.38)0.71a Self-reported physical activity (hours/week)8.03 (7.18)7.25 (3.73)0.67c 6.20 (4.44)0.56a Self-reported physical activity (M"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:471",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "spatial score",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 0.443
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 0.75
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 0.04
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 0.91
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 385,
+          "punkte": 5,
+          "text": "In the present study, we tested the hypothesis that a demanding balance training program improves memory and spatial cognition. Forty healthy participants aged 19–65 years were randomly assigned to either a balance or relaxation training intervention. Each group exercised twice a week for a total of 12 weeks. Pre- and po"
+        },
+        {
+          "stelle": 6782,
+          "punkte": 2,
+          "text": "g the training (see Table 1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male"
+        },
+        {
+          "stelle": 4084,
+          "punkte": 0,
+          "text": "l and spatial memory18 and Galvanic vestibular stimulation modulated mental rotation and perspective taking abilities, depending on the threshold of the current19, 20. It has been speculated that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:471",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "spatial score",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 0.443
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 0.75
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 0.04
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 0.91
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6807,
+          "punkte": 2,
+          "text": "1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male)12/714/70.92b 16/90.93b"
+        },
+        {
+          "stelle": 4272,
+          "punkte": 0,
+          "text": "ted that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise and cognitive functioning21. Accordingly, animal studies have shown that improved balance performance resulted in higher survival rates of neurons22 and increased volume of the hippocampu"
+        },
+        {
+          "stelle": 7105,
+          "punkte": 0,
+          "text": "12/714/70.92b 16/90.93b GSI0.59 (0.44)0.49 (0.31)0.39c 0.54 (0.41)0.65a Vocabulary score30.26 (4.51)30.76 (3.85)0.71c 29.19 (4.00)0.56a Body mass index23.91 (2.21)23.69 (3.80)0.82c 24.62 (4.38)0.71a Self-reported physical activity (hours/week)8.03 (7.18)7.25 (3.73)0.67c 6.20 (4.44)0.56a Self-reported physical activity (M"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:480",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "VO2peak",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 32.07
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 6.52
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 31.947
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 7.89
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 385,
+          "punkte": 5,
+          "text": "In the present study, we tested the hypothesis that a demanding balance training program improves memory and spatial cognition. Forty healthy participants aged 19–65 years were randomly assigned to either a balance or relaxation training intervention. Each group exercised twice a week for a total of 12 weeks. Pre- and po"
+        },
+        {
+          "stelle": 6782,
+          "punkte": 2,
+          "text": "g the training (see Table 1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male"
+        },
+        {
+          "stelle": 4084,
+          "punkte": 0,
+          "text": "l and spatial memory18 and Galvanic vestibular stimulation modulated mental rotation and perspective taking abilities, depending on the threshold of the current19, 20. It has been speculated that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:480",
+      "pmc": "PMC5515881",
+      "kontext": {
+        "intervention": "demanding balance training program",
+        "comparator": "relaxation group",
+        "outcome": "VO2peak",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 32.07
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 6.52
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 31.947
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 7.89
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6807,
+          "punkte": 2,
+          "text": "1).Figure 1CONSORT diagram with participant flow. Table 1Participants characteristics at pretest (Mean, SD).MeasureBalance group (n = 19)Relaxation group (n = 21)Balance vs. Relaxation pDropout (n = 23)Training vs. Dropout* pAge43.9 (14.92)46.6 (15.18)0.59c 45.24 (15.02)0.93a Gender (female/male)12/714/70.92b 16/90.93b"
+        },
+        {
+          "stelle": 4272,
+          "punkte": 0,
+          "text": "ted that an increased stimulation of the vestibular system during self-motion might be an essential mediator between physical exercise and cognitive functioning21. Accordingly, animal studies have shown that improved balance performance resulted in higher survival rates of neurons22 and increased volume of the hippocampu"
+        },
+        {
+          "stelle": 7105,
+          "punkte": 0,
+          "text": "12/714/70.92b 16/90.93b GSI0.59 (0.44)0.49 (0.31)0.39c 0.54 (0.41)0.65a Vocabulary score30.26 (4.51)30.76 (3.85)0.71c 29.19 (4.00)0.56a Body mass index23.91 (2.21)23.69 (3.80)0.82c 24.62 (4.38)0.71a Self-reported physical activity (hours/week)8.03 (7.18)7.25 (3.73)0.67c 6.20 (4.44)0.56a Self-reported physical activity (M"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Table 1 nennt 'Balance group (n = 19)' und 'Relaxation group (n = 21)'; das Gold annotiert fuer diesen Record nur Mittelwert und SD, keine Gruppengroessen."
+    },
+    {
+      "record_id": "yun2024:515",
+      "pmc": "PMC4033571",
+      "kontext": {
+        "intervention": "Extended-release oxcarbazepine 2400 mg",
+        "comparator": "Control",
+        "outcome": "Seizure median percent improvement in North America",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 41.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": -52.7
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": -13.3
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 3,
+      "schnipsel": [
+        {
+          "stelle": 31568,
+          "punkte": 4,
+          "text": "agnosis at 6–20 years of age. Although the relatively small number of patients receiving placebo in the two regional clusters in this study (North America, n = 41; Eastern Europe/Russia, n = 80) precluded meaningful comparisons of patient subsets according to the predictive factors identified by Schmidt et al., the place"
+        },
+        {
+          "stelle": 27317,
+          "punkte": 3,
+          "text": "izure frequency reduction was significantly greater in the subgroup with Cmin ≥10 μg/ml MHD (n = 125, −50%, P = 0.02) compared with the <10 μg/ml subgroup (n = 41, −35.2%) or the placebo group (n = 117, −28.7%, P = 0.0004); the difference in median percent change for <10 μg/ml subgroup vs placebo was not significant (P ="
+        },
+        {
+          "stelle": 21767,
+          "punkte": 2,
+          "text": "the Eastern Europe/Russia study site cluster (Fig. 3), neither SPN-804 dosage group was significantly superior to placebo (1200 mg: −38.4%, P = 0.60; 2400 mg: −41.2%, P = 0.13) in this subset. [Figure 3: Oxtellar XR (SPN-804) vs placebo: Median percent reduction from baseline 28-day seizure frequency in the North Americ"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_falsch_fremd",
+      "begruendung": "41 ist die regionale Placebo-Teilgruppe 'North America, n = 41'; die Placebo-Gruppe hat n = 117. Falscher Bezug."
+    },
+    {
+      "record_id": "yun2024:530",
+      "pmc": "PMC4411165",
+      "kontext": {
+        "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+        "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+        "outcome": "Tskin of the head",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": -7.6,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 10.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 10.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 3,
+      "schnipsel": [
+        {
+          "stelle": 24850,
+          "punkte": 2,
+          "text": "mulation session (-8.3±0.7°C and -8.6°C±1.3°C for PBC and WBC, respectively) was very likely larger than that recorded after the fifth cryostimulation session (-7.6±0.8°C and -7.7±0.9°C for PBC and WBC, respectively). [Fig 2: Changes in the mean skin temperature of the whole body (except the head) and the head alone.Value"
+        },
+        {
+          "stelle": 32521,
+          "punkte": 0,
+          "text": "(i.e. -26.1%) and 8.6°C (i.e. -26.9%) for WBC after the first cryostimulation session, and was very likely larger than after the fifth cryostimulation session (-7.6°C and -7.7°C for PBC and WBC, respectively). This study is one of the first to report the evolution of skin temperature after several consecutive cryostimulati"
+        },
+        {
+          "stelle": 32849,
+          "punkte": 0,
+          "text": "essions [34]. In both modalities, a very likely large reduction in Tskin of the head region was recorded after the sessions and in larger proportion after WBC (-7.6°C) than PBC (-1.5°C), which persisted up to 5min after the exposure. This large decrease in head temperature after WBC sessions was associated with a large dec"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Der Outcome selbst: 'WBC (-7.6 C)' ist die Tskin-Aenderung der Ganzkoerper-Gruppe; das Gold annotiert nur die Gruppengroessen 10/10."
+    },
+    {
+      "record_id": "yun2024:530",
+      "pmc": "PMC4411165",
+      "kontext": {
+        "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+        "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+        "outcome": "Tskin of the head",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": -1.5,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 10.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 10.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 32867,
+          "punkte": 0,
+          "text": "oth modalities, a very likely large reduction in Tskin of the head region was recorded after the sessions and in larger proportion after WBC (-7.6°C) than PBC (-1.5°C), which persisted up to 5min after the exposure. This large decrease in head temperature after WBC sessions was associated with a large decrease in Ttymp (-0"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Der Outcome selbst: 'PBC (-1.5 C)' ist die Tskin-Aenderung der Teilkoerper-Gruppe; das Gold annotiert nur die Gruppengroessen 10/10."
+    },
+    {
+      "record_id": "yun2024:560",
+      "pmc": "PMC3496170",
+      "kontext": {
+        "intervention": "Biperiden",
+        "comparator": "Placebo",
+        "outcome": "Learned irrelevance index",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 0.2,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 15.0
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 15.0
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 26060,
+          "punkte": 2,
+          "text": "facilitating effect of stimulus predictability on RT (Barcelo & Knight, 2007; Fogelson et al. 2008; Suwazono et al. 2000). The LIrr index in our experiment was 0.2 after placebo, which is well over zero and therefore indicative of a robust LIrr effect of our task. In comparison, the LIrr index reported by Gal et al. (2005"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "'The LIrr index in our experiment was 0.2 after placebo' ist der Outcome-Wert (Learned irrelevance index); das Gold annotiert nur die Gruppengroessen 15/15."
+    },
+    {
+      "record_id": "yun2024:630",
+      "pmc": "PMC3510731",
+      "kontext": {
+        "intervention": "received the debriefing information in the body of an email with links to protocol and results pages;",
+        "comparator": "received these links after clicking on an initial link in the body of the email to view the debriefing information on a website.",
+        "outcome": "Median time in seconds (interquartile range) - Protocol link",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "wert": 5.4,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 6051.0
+        },
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 3.5
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 5892.0
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 3.6
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 8800,
+          "punkte": 0,
+          "text": "ile range) | 25.0 (37.2)b | 25.3 (35.8)b | | Clicked on Protocol link | | 202 (3.3%)a | 362 (6.1%)a | | | Median time in seconds (interquartile range) | 3.5 (5.4)c | 3.6 (3.9)c | | Visited Debrief page | | d | 1427 (24.2%) | | | Median time in seconds (interquartile range) | d | 36.1 (49.2) | [Figure 1: CONSORT flowc"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "5.4 ist die Interquartilsbreite aus '3.5 (5.4)' — die Tabelle nennt Median (IQR), keine Standardabweichung."
+    },
+    {
+      "record_id": "yun2024:630",
+      "pmc": "PMC3510731",
+      "kontext": {
+        "intervention": "received the debriefing information in the body of an email with links to protocol and results pages;",
+        "comparator": "received these links after clicking on an initial link in the body of the email to view the debriefing information on a website.",
+        "outcome": "Median time in seconds (interquartile range) - Protocol link",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 3.9,
+      "gold_roh": [
+        {
+          "feld": "intervention_group_size",
+          "arm": "intervention",
+          "wert": 6051.0
+        },
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 3.5
+        },
+        {
+          "feld": "comparator_group_size",
+          "arm": "comparator",
+          "wert": 5892.0
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 3.6
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 1,
+      "schnipsel": [
+        {
+          "stelle": 8813,
+          "punkte": 0,
+          "text": "25.0 (37.2)b | 25.3 (35.8)b | | Clicked on Protocol link | | 202 (3.3%)a | 362 (6.1%)a | | | Median time in seconds (interquartile range) | 3.5 (5.4)c | 3.6 (3.9)c | | Visited Debrief page | | d | 1427 (24.2%) | | | Median time in seconds (interquartile range) | d | 36.1 (49.2) | [Figure 1: CONSORT flowchart.] ### D"
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "zahl_richtig_feld_falsch",
+      "begruendung": "3.9 ist die Interquartilsbreite aus '3.6 (3.9)' — die Tabelle nennt Median (IQR), keine Standardabweichung."
+    },
+    {
+      "record_id": "yun2024:655",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "mean volume of both the solutions used",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 4.15
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 0.52
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 4.12
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 0.6
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 5,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 23747,
+          "punkte": 2,
+          "text": "inflammation and pain. The synthesis of prostaglandin is suppressed by a number of anti-inflammatory agents including the nonsteroidal anti-inflammatory drugs.[2526] In the present study, the mean dose of postoperative analgesic medication tablet ketorol DT 10 mg (ketorolac 10 mg Dr. Reddy's) in bupivacaine group ([1.64"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:655",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "mean volume of both the solutions used",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 4.15
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 0.52
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 4.12
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 0.6
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 3,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        },
+        {
+          "stelle": 24044,
+          "punkte": 1,
+          "text": "bupivacaine group ([1.64 ± 0.99 tablets] 16.4 ± 9.9 mg) was higher than buprenorphine combination group ([0.80 ± 1.08 tablets] 8 ± 10.8 mg). Trieger and Gillen[25] reported that patients receiving 0.5% bupivacaine with epinephrine 1:200000 required only 2.3 doses of codeine phosphate (30 mg) as postoperative analgesics."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:656",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "subjective onset of action",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 3.0
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 1.08
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 2.92
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 1.03
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 5,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 23747,
+          "punkte": 2,
+          "text": "inflammation and pain. The synthesis of prostaglandin is suppressed by a number of anti-inflammatory agents including the nonsteroidal anti-inflammatory drugs.[2526] In the present study, the mean dose of postoperative analgesic medication tablet ketorol DT 10 mg (ketorolac 10 mg Dr. Reddy's) in bupivacaine group ([1.64"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:656",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "subjective onset of action",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 3.0
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 1.08
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 2.92
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 1.03
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 3,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        },
+        {
+          "stelle": 24044,
+          "punkte": 1,
+          "text": "bupivacaine group ([1.64 ± 0.99 tablets] 16.4 ± 9.9 mg) was higher than buprenorphine combination group ([0.80 ± 1.08 tablets] 8 ± 10.8 mg). Trieger and Gillen[25] reported that patients receiving 0.5% bupivacaine with epinephrine 1:200000 required only 2.3 doses of codeine phosphate (30 mg) as postoperative analgesics."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:657",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "objective onset of action",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 7.4
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 1.93
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 7.28
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 1.59
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 5,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 23747,
+          "punkte": 2,
+          "text": "inflammation and pain. The synthesis of prostaglandin is suppressed by a number of anti-inflammatory agents including the nonsteroidal anti-inflammatory drugs.[2526] In the present study, the mean dose of postoperative analgesic medication tablet ketorol DT 10 mg (ketorolac 10 mg Dr. Reddy's) in bupivacaine group ([1.64"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:657",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "objective onset of action",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 7.4
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 1.93
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 7.28
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 1.59
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 3,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        },
+        {
+          "stelle": 24044,
+          "punkte": 1,
+          "text": "bupivacaine group ([1.64 ± 0.99 tablets] 16.4 ± 9.9 mg) was higher than buprenorphine combination group ([0.80 ± 1.08 tablets] 8 ± 10.8 mg). Trieger and Gillen[25] reported that patients receiving 0.5% bupivacaine with epinephrine 1:200000 required only 2.3 doses of codeine phosphate (30 mg) as postoperative analgesics."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:659",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "the mean duration of postoperative analgesia",
+        "outcome_type": "continuous"
+      },
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 508.92
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 63.3
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 1840.84
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 819.51
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 5,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 23747,
+          "punkte": 2,
+          "text": "inflammation and pain. The synthesis of prostaglandin is suppressed by a number of anti-inflammatory agents including the nonsteroidal anti-inflammatory drugs.[2526] In the present study, the mean dose of postoperative analgesic medication tablet ketorol DT 10 mg (ketorolac 10 mg Dr. Reddy's) in bupivacaine group ([1.64"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    },
+    {
+      "record_id": "yun2024:659",
+      "pmc": "PMC5773985",
+      "kontext": {
+        "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+        "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+        "outcome": "the mean duration of postoperative analgesia",
+        "outcome_type": "continuous"
+      },
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "gold_roh": [
+        {
+          "feld": "intervention_mean",
+          "arm": "intervention",
+          "wert": 508.92
+        },
+        {
+          "feld": "intervention_standard_deviation",
+          "arm": "intervention",
+          "wert": 63.3
+        },
+        {
+          "feld": "comparator_mean",
+          "arm": "comparator",
+          "wert": 1840.84
+        },
+        {
+          "feld": "comparator_standard_deviation",
+          "arm": "comparator",
+          "wert": 819.51
+        }
+      ],
+      "gold_gleiches_feld": [],
+      "gold_anderer_arm": [],
+      "gold_anderes_feld_gleicher_wert": [],
+      "gold_deckt_quantitaet": "",
+      "zahl_im_text": true,
+      "treffer_wortgrenze": 4,
+      "schnipsel": [
+        {
+          "stelle": 6176,
+          "punkte": 3,
+          "text": "ttee. #### Treatment groups Patients were assigned to one of the two equal groups by randomization method using table of random numbers. Patients in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) re"
+        },
+        {
+          "stelle": 6323,
+          "punkte": 1,
+          "text": "in Group I (25 patients) received various intraoral nerve blocks as indicated using 0.5% bupivacaine with 1:200,000 epinephrine, whereas patients in Group II (25 patients) received the same blocks using the mixture of 39 ml of 0.5% bupivacaine with 1:200,000 epinephrine and 1 ml of 300 microgram buprenorphine (3 μg/kg)."
+        },
+        {
+          "stelle": 24044,
+          "punkte": 1,
+          "text": "bupivacaine group ([1.64 ± 0.99 tablets] 16.4 ± 9.9 mg) was higher than buprenorphine combination group ([0.80 ± 1.08 tablets] 8 ± 10.8 mg). Trieger and Gillen[25] reported that patients receiving 0.5% bupivacaine with epinephrine 1:200000 required only 2.3 doses of codeine phosphate (30 mg) as postoperative analgesics."
+        }
+      ],
+      "merkmale": [
+        "feld_fehlt_im_gold"
+      ],
+      "verdict": "legitim_goldluecke",
+      "begruendung": "Text nennt 'Group I (25 patients)' und 'Group II (25 patients)'; das Gold annotiert nur Mittelwerte und SD."
+    }
+  ]
+}
