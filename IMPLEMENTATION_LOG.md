@@ -2388,3 +2388,21 @@ Metrikwirkung (197/107 mit und ohne Armplatzpruefung), weil das Feld ohne
 gueltigen 19er-Kandidaten mehrdeutig bleibt. Der eigentliche Fehler liegt in
 `classify_column_kind` (nicht umgesetzt). Rohdaten:
 `data/harness_v3/arm_pmc3648394_analyse_20261122/`.
+
+## Validierungs-Endzahl und Vergleich mit v2 (Nachtrag)
+Der einmalige Lauf ueber 195 nie gemessene Validation-Records ist abgeschlossen
+(195/195 `ok`, 475 269 Prompt- und 32 045 Antwort-Tokens, 2 437 je Record).
+
+| System | TP | FP | FN | P | R | F1 |
+|---|---:|---:|---:|---|---|---|
+| Baseline (v1) | 527 | 101 | 311 | 0,8392 | 0,6289 | 0,7190 |
+| v2 (699-Nachzug) | 587 | 154 | 251 | 0,7922 | 0,7005 | 0,7435 |
+| v3 (E) | 238 | 145 | 600 | 0,6214 | 0,2840 | **0,3898** |
+
+Die Pruefungen kosten auf diesem Split netto F1 (E0 257/170 F1 0,4063):
+Baseline −6 FP, Prozent −8 TP/−15 FP, Armplatz −2 TP, Endpunkt −9 TP/−4 FP.
+Das Modell liefert in 35 von 195 Antworten null Zellen und im Schnitt 2,92 —
+die Abstinenz ist der Hauptgrund fuer den Recall-Einbruch (Holdout 0,429, hier
+0,284). Ab jetzt eingefroren, kein Nachjustieren. Details und der
+Zell-fuer-Zell-Vergleich mit v2: `data/harness_v3/model_eval_validation195_20261122/ERGEBNIS.md`
+und `docs/harness_v3/ANALYSE_V3_VS_V2.md`.

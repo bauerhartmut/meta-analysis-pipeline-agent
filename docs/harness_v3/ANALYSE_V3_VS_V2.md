@@ -24,6 +24,9 @@ eine Folge einzelner Fehlprüfungen.
 | Dev 40 | Baseline (v1) | 62 | 24 | 70 | 0,7209 | 0,4697 | **0,5688** | 0,7168 |
 | Dev 40 | v2 (699-Nachzug) | 75 | 33 | 57 | 0,6944 | 0,5682 | **0,6250** | 0,6522 |
 | Dev 40 | **v3 (E)** | 55 | 3 | 77 | 0,9483 | 0,4167 | **0,5789** | 0,7432 |
+| Validation 195 | Baseline (v1) | 527 | 101 | 311 | 0,8392 | 0,6289 | **0,7190** | 0,8046 |
+| Validation 195 | v2 (699-Nachzug) | 587 | 154 | 251 | 0,7922 | 0,7005 | **0,7435** | 0,7511 |
+| Validation 195 | **v3 (E)** | 238 | 145 | 600 | 0,6214 | 0,2840 | **0,3898** | 0,4862 |
 
 Zwei Dinge fallen auf:
 
@@ -34,6 +37,12 @@ Zwei Dinge fallen auf:
 2. **v3 hat die beste Precision auf Dev (0,9483) und die schlechteste auf dem
    Holdout (0,6633).** Das Problem ist also nicht eine generell zu scharfe
    Prüfung, sondern die Trefferquote der Zellen, die v3 überhaupt ausgibt.
+3. **Auf dem unabhängigen Validation-Split wächst der Abstand** (einmalig
+   gemessen, `data/harness_v3/model_eval_validation195_20261122/ERGEBNIS.md`):
+   v3 0,3898 gegen v2 0,7435 und Baseline 0,7190. Baseline und v2 liegen dort
+   nur ~0,02 unter ihren 699er-Werten, der Split ist also nicht generell
+   schwerer — v3 bricht ein, weil das Modell in 35 von 195 Antworten **keine**
+   Zelle liefert. Dieselbe Ursache wie unten, nur stärker.
 
 ## 2. Wohin die 464 Holdout-Goldzellen gehen
 

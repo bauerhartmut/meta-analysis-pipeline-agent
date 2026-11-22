@@ -1,5 +1,10 @@
 # Validierungslauf 195 Records — Zwischenstand (blockiert durch Endpunkt-Latenz)
 
+> **Abgeschlossen am 22.11.2026: 195/195 Antworten.** Der Endpunkt erholte sich
+> nach ~50 Records auf 1–4 s/Record. Die einmalige Auswertung steht in
+> `../model_eval_validation195_20261122/ERGEBNIS.md` (F1 0,3898). Der Rest
+> dieses Dokuments ist der Zwischenstand vom Zeitpunkt des Latenzblockers.
+
 Zweck: einmalige, unabhängige Endzahl auf dem nie gemessenen `validation`-Split
 (195 Records, dokumentdisjunkt zu Dev und Holdout), GLM 5.3,
 `reasoning_effort low`, gleiche Einstellungen wie der Holdout-Lauf.

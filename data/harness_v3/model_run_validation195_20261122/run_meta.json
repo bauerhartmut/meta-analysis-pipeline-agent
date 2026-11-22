@@ -1,0 +1,11 @@
+{
+  "model": "gwdg/glm-5.3",
+  "split": "validation",
+  "records": 195,
+  "neu_geschrieben": 192,
+  "answers": "data/harness_v3/model_run_validation195_20261122/answers.jsonl",
+  "temperature": 0.0,
+  "max_tokens": 2000,
+  "reasoning_effort": "low",
+  "holdout_freigabe": false
+}

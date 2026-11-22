@@ -117,27 +117,26 @@ Metrikwirkung versprochen; auf dem verbrauchten Holdout nicht mehr prüfbar).
 
 **135 Tests grün** (`pytest research_agent/tests/test_harness_v3_*.py -q`).
 
-## 8. Validierungslauf (unabhängige Endzahl)
+## 8. Validierungslauf (unabhängige Endzahl) — abgeschlossen
 
-Ziel: 195 nie gemessene Validation-Records, einmalig, danach kein
-Nachjustieren. Der Lauf ist gestartet, aber der Endpunkt antwortet derzeit mit
-**95–209 s pro Record** statt 1,2 s wie beim Holdout:
+195 nie gemessene Validation-Records, einmalig, danach kein Nachjustieren.
+195/195 Antworten `ok`, `finish_reason stop`; 475 269 Prompt- und 32 045
+Antwort-Tokens; 2 437 Prompt-Tokens je Record.
 
-- Stand: **12 / 195** Antworten, alle `ok`
-- 28 521 Prompt- und 1 560 Antwort-Tokens, 1 185 s reine Request-Zeit
-- Hochrechnung: **~5–6 Stunden** für die restlichen 183 (Schätzung aus der
-  gemessenen Rate, keine Metrik)
-- Antworten sind resumierbar (`answers.jsonl`, vorhandene Records werden
-  übersprungen)
+| Variante | TP | FP | FN | Precision | Recall | F1 |
+|---|---:|---:|---:|---|---|---|
+| **E alle Prüfungen** | **238** | **145** | **600** | **0,6214** | **0,2840** | **0,3898** |
+| E3 ohne Baseline | 238 | 151 | 600 | 0,6118 | 0,2840 | 0,3879 |
+| E2 ohne Prozent | 246 | 160 | 592 | 0,6059 | 0,2936 | 0,3955 |
+| E1 nur Endpunkt | 248 | 166 | 590 | 0,5990 | 0,2959 | 0,3962 |
+| E0 ohne Prüfungen | 257 | 170 | 581 | 0,6019 | 0,3067 | 0,4063 |
 
-**Es gibt daher keine Validierungs-Endzahl.** Sobald 195/195 vorliegen:
+Auf denselben Records: Baseline 527/101 F1 **0,7190**, v2 587/154 F1 **0,7435**.
+Die Prüfungen kosten hier netto F1 (−0,0165): Baselineprüfung −6 FP, Prozent
+−8 TP/−15 FP, Armplatz −2 TP. Details:
+`data/harness_v3/model_eval_validation195_20261122/ERGEBNIS.md`.
 
-```
-python -m research_agent.harness_v3.cli model-eval \
-  --records public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl \
-  --answers data/harness_v3/model_run_validation195_20261122/answers.jsonl \
-  --out data/harness_v3/model_eval_validation195_20261122 --split validation
-```
+**Das ist die unabhängige Endzahl und bleibt eingefroren.**
 
 ## 9. Kosten
 
@@ -155,8 +154,10 @@ Netzaufrufe.
 - **Holdout ist verbraucht:** die Arm-Reparatur entstand nach seiner Messung
   (aus der Dokumentstruktur, nicht aus Goldwerten). 0,5209 ist keine
   unabhängige Schätzung.
-- **Validierung offen:** ohne abgeschlossenen Lauf gibt es keine unabhängige
-  Endzahl; jede Zahl dafür wäre erfunden.
+- **Validierung ist jetzt verbraucht:** die einmalige Endzahl (0,3898) wurde
+  gemessen; jede weitere Anpassung, die sie kennt, macht sie als unabhängige
+  Zahl unbrauchbar. Der Abstand zu v2 (0,7435) ist auf diesem Split größer als
+  auf dem Holdout.
 - **Dev ist ein 40-Record-Slice** aller Dev-Records, alle aus `yun2024`; keine
   Signifikanzaussage.
 - **Yun-Gold ist nicht fehlerfrei**; ein Teil der FN ist Gold-Rauschen, der
@@ -183,11 +184,11 @@ Armplatz-Reparatur, `e7d3543` eindeutige IDs, `17ea370` ID-Abbruch,
 
 ## 12. Empfehlung
 
-1. Validierungslauf **abbrechen und bei normaler Latenz neu starten**
-   (Freigabe nötig): identische Kosten, ~6 Stunden weniger Wartezeit. Der Lauf
-   resumiert die 12 vorhandenen Records.
-2. Nach 195/195 genau **eine** Auswertung fahren und einfrieren — danach ist
-   auch Validation verbraucht.
-3. Erst danach an der Tabellenheuristik aus §6 arbeiten; sie ist der nächste
-   inhaltliche Hebel, aber jede Änderung danach braucht neue Dokumente für
-   eine unabhängige Zahl.
+1. **Evidenz-Reparatur** bauen (31 von 172 verlorenen Zellen, reine Regel,
+   offline auf den vorhandenen Antworten messbar, kein Netzaufruf) und danach
+   den Kopfzeilen-Parser aus §6. Das adressiert zusammen 48 der 172 Zellen.
+2. Erst dann über den Modellpfad reden: 81 der 90 falschen Zellen mit
+   Goldschlüssel stammen aus Modellkandidaten (falsche Zeile/Zeitpunkt). Ein
+   neuer Prompt-Lauf braucht neue Dokumente, weil Holdout und Validation
+   verbraucht sind.
+3. Kein weiteres Tuning auf Validation: die Endzahl 0,3898 ist eingefroren.
