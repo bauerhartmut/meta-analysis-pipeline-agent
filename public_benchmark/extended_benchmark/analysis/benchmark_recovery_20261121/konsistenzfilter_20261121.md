@@ -1,6 +1,6 @@
 # Reine Konsistenzpruefung auf den 15 nicht legitimen Zellen
 
-Stand: 2026-11-22T12:53:19 · v2-Lauf glm_volltext699_v2_20261121, reine Konsistenzpruefung, Gold unveraendert, kein Netzaufruf
+Stand: 2026-11-22T16:17:40 · v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten Zeilenmenge (699 Zeilen, eine je Record), reine Konsistenzpruefung, Gold unveraendert, kein Netzaufruf
 
 Quelle: `konsistenzfilter_20261121.json`; dieses Skript erzeugt beide Dateien. Die Verdicts der Einzelpruefung werden importiert, nicht neu gesetzt; die Regeln sehen den gesuchten Goldwert nie.
 
@@ -13,7 +13,7 @@ Quelle: `konsistenzfilter_20261121.json`; dieses Skript erzeugt beide Dateien. D
 | `prozent_als_anzahl` | Feld *_mean/*_events, |Wert - 100*events/n| <= 0.6 aus Goldzellen desselben Arms | weit |
 | `anzahl_als_prozent` | Feld *_mean, Wert exakt die Gold-Eventzahl desselben Arms | weit |
 
-Selbsttest vor der Messung: die ungefilterte Nachrechnung trifft die veroeffentlichte Zellbilanz (conditional TP 1989, FP 490, FN 592; E2E FN 784). Sonst haette der Filter auf einer falschen Datenbasis gemessen und das Skript waere abgebrochen.
+Selbsttest vor der Messung: die ungefilterte Nachrechnung trifft die veroeffentlichte Zellbilanz (conditional TP 2027, FP 511, FN 630; E2E FN 746). Sonst haette der Filter auf einer falschen Datenbasis gemessen und das Skript waere abgebrochen.
 
 ## 2. Abfangquote auf den 15 Zellen
 
@@ -47,49 +47,49 @@ Diese drei Zellen sind in sich plausibel: die Zahl steht im Dokument, liegt im W
 
 ## 3. Was der Filter im Gesamtlauf kostet
 
-Ein Filter, der nur FP trifft, ist gratis. Ein Filter, der auch TP trifft, verschiebt TP nach FN und kostet Recall. Deshalb beide Scopes auf allen 45 Trefferzellen des Laufs:
+Ein Filter, der nur FP trifft, ist gratis. Ein Filter, der auch TP trifft, verschiebt TP nach FN und kostet Recall. Deshalb beide Scopes auf allen 50 Trefferzellen des Laufs:
 
 | Scope | Trefferzellen | davon FP | davon TP | je Regel |
 |---|---:|---:|---:|---|
-| hart | 17 | 17 | 0 | `events_ueber_gruppe` 15, `iqr_als_sd` 2 |
-| weit | 45 | 41 | 4 | `prozent_als_anzahl` 30, `events_ueber_gruppe` 15, `anzahl_als_prozent` 2, `iqr_als_sd` 2 |
+| hart | 20 | 20 | 0 | `events_ueber_gruppe` 18, `iqr_als_sd` 2 |
+| weit | 50 | 46 | 4 | `prozent_als_anzahl` 34, `events_ueber_gruppe` 18, `anzahl_als_prozent` 2, `iqr_als_sd` 2 |
 
 | Variante | TP | FP | FN | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| ohne Filter (Status quo) | 1989 | 490 | 592 | 0.8023 | 0.7706 | 0.7862 |
-| hart gefiltert | 1989 | 473 | 592 | 0.8079 | 0.7706 | 0.7888 |
-| weit gefiltert | 1985 | 449 | 596 | 0.8155 | 0.7691 | 0.7916 |
+| ohne Filter (Status quo) | 2027 | 511 | 630 | 0.7987 | 0.7629 | 0.7804 |
+| hart gefiltert | 2027 | 491 | 630 | 0.8050 | 0.7629 | 0.7834 |
+| weit gefiltert | 2023 | 465 | 634 | 0.8131 | 0.7614 | 0.7864 |
 
-Conditional-Kennzahl (Grundgesamtheit bleibt die des ungefilterten Laufs, damit der Filter nicht durch Auswahl von Records wirkt): hart +0.0026 F1, weit +0.0055 F1.
+Conditional-Kennzahl (Grundgesamtheit bleibt die des ungefilterten Laufs, damit der Filter nicht durch Auswahl von Records wirkt): hart +0.0030 F1, weit +0.0060 F1.
 
-End-to-End zur Vollstaendigkeit: ohne Filter 0.7574, hart 0.7599, weit 0.7624.
+End-to-End zur Vollstaendigkeit: ohne Filter 0.7633, hart 0.7662, weit 0.7691.
 
 ## 4. Fehlgriffe in die andere Richtung
 
 Der Filter trifft 0 Zellen, die die Einzelpruefung als legitime Goldluecke bewertet hat — keine. Er entfernt also keine Zelle, deren Wert am Feld korrekt ist.
 
-Von den getroffenen FP-Zellen sind 12 durch die Einzelpruefung als falsch belegt; die uebrigen Treffer sind nicht einzeln gesichtet und duerfen nicht als bestaetigte FP gelesen werden.
+Von den 50 Trefferzellen sind 12 durch die Einzelpruefung als falsch belegt; die uebrigen Treffer sind nicht einzeln gesichtet und duerfen nicht als bestaetigte FP gelesen werden.
 
 ## 5. Was ein Prompt-A/B auf den 20 Records ueberhaupt zeigen kann
 
 Die 20 Records der Einzelpruefung tragen 56 TP, 42 FP und 12 FN (conditional F1 0.6747). Korrigiert man dort **alle 15** falschen Zellen, steht die Kennzahl bei 0.7417 (+0.0670).
 
-Das ist die Obergrenze dessen, was ein A/B auf dieser Teilmenge messen kann: 15 Zellen von 98 bewerteten Zellen auf 20 Records. Der Ausschlag ist gross genug, um in einem gepaarten Vorher/Nachher-Vergleich sichtbar zu sein. Er beantwortet aber nur die Mechanismusfrage — reagiert das Modell auf Einheitendisziplin im Prompt? —, nicht die Kennzahlenfrage: dieselben 15 Zellen sind im Gesamtlauf 3.1% der FP und heben die conditional-Kennzahl um hoechstens +0.0023.
+Das ist die Obergrenze dessen, was ein A/B auf dieser Teilmenge messen kann: 15 Zellen von 98 bewerteten Zellen auf 20 Records. Der Ausschlag ist gross genug, um in einem gepaarten Vorher/Nachher-Vergleich sichtbar zu sein. Er beantwortet aber nur die Mechanismusfrage — reagiert das Modell auf Einheitendisziplin im Prompt? —, nicht die Kennzahlenfrage: dieselben 15 Zellen sind im Gesamtlauf 2.9% der FP und heben die conditional-Kennzahl um hoechstens +0.0023.
 
 Fuer die Uebertragbarkeit ist die Teilmenge zusaetzlich untypisch: es sind genau die Records, deren Gold nur die halbe Zellmenge traegt. Ein dort gewonnener Prompt-Effekt laesst sich nicht ohne Weiteres auf die 661 Records mit regulaerem Gold uebertragen.
 
-## 6. Was der Nachzug der 38 Ausfaelle bringt
+## 6. Der Nachzug der 38 Ausfaelle (gemessen)
 
-Die 38 Records ohne Ergebnis tragen 156 numerische Goldzellen (19.9% aller 784 FN des Laufs); 1 dieser Records hat gar kein Gold. Heute ist jede dieser Zellen ein FN, weil der Lauf dort nichts ausgegeben hat.
+Die 38 Records ohne Ergebnis im Hauptlauf tragen 156 numerische Goldzellen; 1 dieser Records hat gar kein Gold. Der Nachzug wiederholt genau diese Records in derselben Datei mit derselben `--run-id`, aber 8.000 statt 32.000 Antwort-Tokens und dem gedeckelten Reparaturaufruf; die Abrechnung steht in `nachzug_bilanz_20261122.md`.
 
-Obergrenze, wenn der Nachzug jede dieser Zellen trifft (Modellrechnung, keine Messung):
+**19 von 38 Records liefern jetzt Zellen, 19 bleiben ohne** (9 Antwortschleifen, 10 Timeouts). Auf den 38 Records: TP 38, FP 21, FN 118 → E2E-F1 0.3535. Vorher war dort jede Zelle FN; FN kann durch den Nachzug nicht steigen.
 
-| Variante | TP | FP | FN | Precision | Recall | F1 |
-|---|---:|---:|---:|---:|---:|---:|
-| E2E heute | 1989 | 490 | 784 | 0.8023 | 0.7173 | 0.7574 |
-| E2E, alle 156 Zellen getroffen | 2145 | 490 | 628 | 0.8140 | 0.7735 | 0.7933 |
+| Umfang | vor dem Nachzug | nach dem Nachzug |
+|---|---:|---:|
+| E2E, alle 699 | 0.7574 | **0.7633** |
+| Conditional, alle 699 | 0.7862 | 0.7804 |
 
-Zum Vergleich die Obergrenze des Filters, wenn alle 15 falschen Zellen verschwinden: conditional F1 0.7885 (heute 0.7862), also +0.0023. Beide Zahlen sind F1 auf 699 Records, aber auf verschiedenen Umfaengen (End-to-End gegen conditional) und daher nur als Groessenordnung vergleichbar: der Nachzug kann bis zu +0.0358 im End-to-End-Mass einbringen, die perfekte Reparatur der 15 Zellen +0,0026 bis +0,0055 im conditional-Mass.
+Die conditional-Zahl sinkt, weil die neu beantworteten Records neu in die Grundgesamtheit kommen und dort mit Precision 0.6441 schlechter treffen als der Hauptlauf (0.7987). Auf der unveraenderten Grundmenge der schon beantworteten Records bewegt sich nichts; die Gegenprobe steht in `nachzug_bilanz_20261122.md`.
 
 ## 7. Grenzen
 
@@ -97,16 +97,14 @@ Zum Vergleich die Obergrenze des Filters, wenn alle 15 falschen Zellen verschwin
 * `prozent_als_anzahl` trifft auch dann, wenn ein binaerer Outcome zulaessigerweise als Prozentwert im Mittelwertfeld steht. Bei solchen Records ist die Regel ein Verdacht, keine Widerlegung — deshalb ist sie im Scope `weit` und nicht im harten Scope.
 * `iqr_als_sd` haengt an der Zeilenbeschriftung im Markdown. Fehlt sie oder ist die Tabelle anders formatiert, faengt die Regel nichts.
 * Der Filter ersetzt keine Prompt-Aenderung: er repariert die Ausgabe nachtraeglich und kann die Information nicht zurueckholen, die eine falsche Zelle belegt.
-* Die Obergrenzen in Abschnitt 6 sind Rechenexempel mit den heutigen TP/FP/FN und den Goldzellen der Ausfaelle. Sie sagen nichts ueber die Qualitaet eines Nachzuglaufs; sie begrenzen nur, was er hoechstens einbringen kann.
+* Die Zahlen in Abschnitt 6 sind gemessen, nicht hochgerechnet: der Nachzug hatte ein anderes Antwortbudget als der Hauptlauf und belegt nur, dass diese Records ueberhaupt extrahierbar sind. Er ist kein Beleg dafuer, dass der Hauptlauf mit 32.000 Tokens dasselbe geliefert haette.
 
 ## 8. Empfehlung
 
-**Zuerst der Nachzug der 38 Ausfaelle, danach die Prompt-Frage.**
+**Auf der zusammengefuehrten Basis: harten Filter als Nachtrag messen, danach Prompt-A/B.**
 
-Begruendung aus den Zahlen dieses Berichts:
+1. **Filter.** Der harte Scope trifft 20 Zellen, davon 20 FP und 0 TP, und verschiebt conditional um +0.0030 F1; von den 15 gesichteten Zellen faengt er 4. Ein Filter ohne TP-Verlust ist der einzige, der als Nachtrag vertretbar ist.
+2. **Prompt.** Die 15 gesichteten Zellen sind im Gesamtlauf 2.9% der FP; ein A/B auf den 20 Records kann dort hoechstens +0.0670 F1 zeigen.
+3. **Reihenfolge.** Der 699er-Lauf ist mit dem Nachzug die feste Referenz (2538 bewertete Zellen, E2E-F1 0.7633). Ein A/B gegen den Stand davor wuerde gegen eine bewegliche Basis messen.
 
-1. **Hebel.** Der Nachzug adressiert 156 heute sichere FN; die perfekte Reparatur der 15 Zellen hebt die conditional-Kennzahl um hoechstens +0.0023.
-2. **Messbarkeit.** Auf den 20 Records betraegt der maximale Effekt +0.0670 F1 auf 98 Zellen — sichtbar, aber nicht uebertragbar; im Gesamtlauf sind dieselben Zellen 3.1% der FP.
-3. **Uebertragbarkeit.** Nach dem Nachzug liegt ein vollstaendiger 699er-Lauf vor, der als Referenz fuer jede Prompt-Variante taugt. Ein A/B gegen einen Lauf mit 38 Luecken vergleicht gegen eine bewegliche Basis.
-
-Die Einheitenfehler selbst verschwinden durch den Nachzug nicht. Sie sind aber erst sinnvoll adressierbar, wenn die Referenz vollstaendig ist — und die Messung hier zeigt, dass ein nachtraeglicher Filter sie nur zum Teil faengt: 4 von 15 hart, 8 weitere nur mit Einheitenverdacht, 3 gar nicht.
+Kosten: der Filter kostet keinen Nettoaufruf, das A/B einen Lauf auf 20 Records. Risiko des Filters: er entfernt Zellen, die im Einzelfall korrekt sein koennen — gemessen 0 Fehlgriffe auf legitimen Goldluecken.

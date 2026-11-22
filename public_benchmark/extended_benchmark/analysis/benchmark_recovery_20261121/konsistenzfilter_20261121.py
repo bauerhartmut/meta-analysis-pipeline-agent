@@ -40,6 +40,14 @@ Zwei Scopes, damit die Kosten sichtbar bleiben:
 * ``hart`` — Regeln 1 und 2 (strukturell unmoeglich bzw. Textmuster).
 * ``weit`` — zusaetzlich Regeln 3 und 4 (Einheitenverdacht).
 
+Datengrundlage ist seit dem 22.11.2026 die **zusammengefuehrte Zeilenmenge**
+(``predictions_nachzug_20261122.jsonl``: je ``record_id`` die letzte Zeile mit
+Zellen, sonst die erste). Die alte Regel "erste Zeile gewinnt" liest die 38
+Nachzug-Zeilen nicht und meldet deshalb weiter 0,7574; der Selbsttest prueft
+daher beide Staende gegen die gemessenen Zahlen und bricht ab, wenn einer
+abweicht. Zusaetzlich muss ``gesamtbilanz_v2_20261121.json`` auf derselben
+Zeilenmenge stehen, sonst ist die Ablage im Bericht nicht mehr die Messgrundlage.
+
 Aufruf (aus der Repo-Wurzel):
     PYTHONPATH=public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121 \\
         .venv/bin/python public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/konsistenzfilter_20261121.py
@@ -66,16 +74,25 @@ from fp_zerlegung_20261121 import (
 from metriken_20261121 import TOLERANZ, gold_zellen, schluessel, vorhersage_zellen, zahl
 from sichtung_schluessel_ohne_gold_20261121 import VERDIKTE
 
+ZUSAMMEN = HIER / "predictions_nachzug_20261122.jsonl"
 AUSGABE = HIER / "konsistenzfilter_20261121.json"
 BERICHT = HIER / "konsistenzfilter_20261121.md"
 GESAMT = HIER / "gesamtbilanz_v2_20261121.json"
 
-# Erwartete Zellbilanz des v2-Laufs (Gesamtbilanz, alle 699). Der Selbsttest
-# bricht ab, wenn die Nachrechnung davon abweicht — dann ist der Filter auf
-# einer falschen Datenbasis gemessen.
+# Erwartete Zellbilanz des v2-Laufs auf beiden Zeilenmengen (alle 699). Der
+# Selbsttest bricht ab, wenn eine Nachrechnung davon abweicht — dann ist der
+# Filter auf einer falschen Datenbasis gemessen.
+#   erstlauf        — erste Zeile je record_id (veroeffentlichte 0,7574)
+#   zusammengefuehrt — mit den 38 Nachzug-Zeilen (gemessener Stand)
 ERWARTET = {
-    "end_to_end": {"tp": 1989, "fp": 490, "fn": 784},
-    "conditional": {"tp": 1989, "fp": 490, "fn": 592},
+    "erstlauf": {
+        "end_to_end": {"tp": 1989, "fp": 490, "fn": 784},
+        "conditional": {"tp": 1989, "fp": 490, "fn": 592},
+    },
+    "zusammengefuehrt": {
+        "end_to_end": {"tp": 2027, "fp": 511, "fn": 746},
+        "conditional": {"tp": 2027, "fp": 511, "fn": 630},
+    },
 }
 
 PROZENT_TOLERANZ = 0.6  # Prozentpunkte, deckt Rundung auf ganze Prozent ab
@@ -225,9 +242,9 @@ def kennzahlen(tp: int, fp: int, fn: int) -> dict[str, Any]:
     }
 
 
-def sammle() -> tuple[list[dict], dict[str, list[dict]]]:
+def sammle(zeilen: dict[str, dict]) -> tuple[list[dict], dict[str, list[dict]]]:
     records = lade(RECORDS)
-    v2 = index(lade(V2))
+    v2 = zeilen
 
     alle: list[dict] = []
     je_record: dict[str, list[dict]] = {}
@@ -300,19 +317,23 @@ def gesamtbilanz(
 
 def main() -> None:
     records = lade(RECORDS)
-    zeilen = index(lade(V2))
-    alle, je_record = sammle()
+    erstlauf_zeilen = index(lade(V2))
+    zeilen = index(lade(ZUSAMMEN))
+    alle, je_record = sammle(zeilen)
+    _, je_erstlauf = sammle(erstlauf_zeilen)
 
-    # Selbsttest: ungefilterter Lauf muss die veroeffentlichte Bilanz treffen.
+    # Selbsttest: beide Zeilenmengen muessen die gemessenen Bilanzen treffen.
     basis = gesamtbilanz(records, je_record, zeilen, "ohne")
-    for umfang, soll in ERWARTET.items():
-        ist = basis[umfang]
-        if (ist["tp"], ist["fp"], ist["fn"]) != (soll["tp"], soll["fp"], soll["fn"]):
-            raise SystemExit(
-                f"Selbsttest fehlgeschlagen: {umfang} ist "
-                f"TP {ist['tp']} FP {ist['fp']} FN {ist['fn']}, erwartet "
-                f"TP {soll['tp']} FP {soll['fp']} FN {soll['fn']}"
-            )
+    basis_erstlauf = gesamtbilanz(records, je_erstlauf, erstlauf_zeilen, "ohne")
+    for stand, b in (("erstlauf", basis_erstlauf), ("zusammengefuehrt", basis)):
+        for umfang, soll in ERWARTET[stand].items():
+            ist = b[umfang]
+            if (ist["tp"], ist["fp"], ist["fn"]) != (soll["tp"], soll["fp"], soll["fn"]):
+                raise SystemExit(
+                    f"Selbsttest fehlgeschlagen ({stand}): {umfang} ist "
+                    f"TP {ist['tp']} FP {ist['fp']} FN {ist['fn']}, erwartet "
+                    f"TP {soll['tp']} FP {soll['fp']} FN {soll['fn']}"
+                )
 
     # Die 15 Zellen der Einzelpruefung, die nicht legitim sind.
     nicht_legitim = {
@@ -390,10 +411,10 @@ def main() -> None:
         if rid in fehl_ids:
             gold_je_fehler[rid] = sum(1 for c in gold_zellen(record) if zahl(c.get("value")) is not None)
     gold_fehler = sum(gold_je_fehler.values())
-    e2e_ohne = basis["end_to_end"]
-    obergrenze_nachzug = kennzahlen(
-        e2e_ohne["tp"] + gold_fehler, e2e_ohne["fp"], e2e_ohne["fn"] - gold_fehler
-    )
+    # Der Nachzug ist gelaufen: die 38 Records werden auf der zusammengefuehrten
+    # Menge gemessen, nicht mehr als Obergrenze gerechnet.
+    a38 = gesamtbilanz(records, je_record, zeilen, "ohne", nur=set(fehl_ids))
+    offen38 = [rid for rid in fehl_ids if not je_record[rid]]
     obergrenze_filter = kennzahlen(
         basis["conditional"]["tp"], basis["conditional"]["fp"] - len(nicht_legitim),
         basis["conditional"]["fn"],
@@ -401,17 +422,40 @@ def main() -> None:
 
     gesamt = json.loads(GESAMT.read_text(encoding="utf-8"))
     veroeffentlicht = gesamt["ergebnisse"]["alle_699"]["v2_volltext"]
+    # Die abgelegte Gesamtbilanz muss auf derselben Zeilenmenge stehen wie der
+    # Filter; sonst waere der Bericht gegen eine veraltete Zahl geschrieben.
+    for umfang in ("end_to_end", "conditional"):
+        abgelegt = tuple(veroeffentlicht[umfang][m] for m in ("tp", "fp", "fn"))
+        gerechnet = tuple(basis[umfang][m] for m in ("tp", "fp", "fn"))
+        if abgelegt != gerechnet:
+            raise SystemExit(
+                f"ABBRUCH: gesamtbilanz_v2_20261121.json steht fuer {umfang} auf "
+                f"TP/FP/FN {abgelegt}, die zusammengefuehrte Zeilenmenge ergibt {gerechnet}. "
+                "Erst gesamtbilanz_v2_20261121.py neu laufen lassen."
+            )
 
     ergebnis = {
         "stand": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "geltung": "v2-Lauf glm_volltext699_v2_20261121, reine Konsistenzpruefung, "
+        "geltung": "v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten "
+                   "Zeilenmenge (699 Zeilen, eine je Record), reine Konsistenzpruefung, "
                    "Gold unveraendert, kein Netzaufruf",
+        "zeilenmenge": {
+            "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile",
+            "datei": ZUSAMMEN.name,
+            "records": len(zeilen),
+            "roh": len(lade(V2)),
+        },
         "selbsttest": {
             "erwartet": ERWARTET,
-            "nachgerechnet": {k: {m: basis[k][m] for m in ("tp", "fp", "fn")} for k in ERWARTET},
-            "veroeffentlicht": {
-                k: {m: veroeffentlicht[k][m] for m in ("tp", "fp", "fn")} for k in ERWARTET
+            "nachgerechnet": {
+                stand: {k: {m: b[k][m] for m in ("tp", "fp", "fn")} for k in ERWARTET[stand]}
+                for stand, b in (("erstlauf", basis_erstlauf), ("zusammengefuehrt", basis))
             },
+            "veroeffentlicht": {
+                k: {m: veroeffentlicht[k][m] for m in ("tp", "fp", "fn")}
+                for k in ("end_to_end", "conditional")
+            },
+            "stimmig_mit_gesamtbilanz": True,
             "ok": True,
         },
         "regeln": {
@@ -444,10 +488,21 @@ def main() -> None:
         "ausfaelle": {
             "records": len(fehl_ids),
             "goldzellen": gold_fehler,
-            "anteil_an_fn_end_to_end": round(gold_fehler / e2e_ohne["fn"], 4),
             "records_ohne_gold": sum(1 for v in gold_je_fehler.values() if v == 0),
             "verteilung": dict(Counter(gold_je_fehler.values()).most_common()),
-            "obergrenze_end_to_end": obergrenze_nachzug,
+            "nach_nachzug": {
+                "records_mit_zellen": len(fehl_ids) - len(offen38),
+                "weiter_ohne_zellen": offen38,
+                "bilanz": a38,
+            },
+            "grundgesamtheit_erstlauf": {
+                k: {m: basis_erstlauf[k][m] for m in ("tp", "fp", "fn", "f1")}
+                for k in ("end_to_end", "conditional")
+            },
+            "grundgesamtheit_zusammengefuehrt": {
+                k: {m: basis[k][m] for m in ("tp", "fp", "fn", "f1")}
+                for k in ("end_to_end", "conditional")
+            },
         },
         "obergrenze_filter_conditional": obergrenze_filter,
         "bilanz_ohne_filter": basis,
@@ -460,7 +515,8 @@ def main() -> None:
     AUSGABE.write_text(json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
     BERICHT.write_text(markdown(ergebnis), encoding="utf-8")
 
-    print(f"Selbsttest ok: conditional TP {basis['conditional']['tp']} FP "
+    print(f"Selbsttest ok (erstlauf und zusammengefuehrt). "
+          f"Zusammengefuehrt: conditional TP {basis['conditional']['tp']} FP "
           f"{basis['conditional']['fp']} FN {basis['conditional']['fn']}")
     print(f"15 nicht legitime Zellen: hart abgefangen {len(abgefangen_hart)}, "
           f"weit {len(abgefangen_weit)}, offen {len(offen)}")
@@ -474,8 +530,12 @@ def main() -> None:
     print(f"20 Records: F1 {r20['ohne_filter']['f1']:.4f} -> alle 15 korrigiert "
           f"{r20['alle_15_korrigiert']['f1']:.4f} ({r20['delta_f1']:+.4f})")
     a = ergebnis["ausfaelle"]
-    print(f"38 Ausfaelle: {a['goldzellen']} Goldzellen ({a['anteil_an_fn_end_to_end']:.1%} der FN), "
-          f"E2E-Obergrenze F1 {a['obergrenze_end_to_end']['f1']:.4f}")
+    na = a["nach_nachzug"]
+    print(f"38 Ausfaelle: {a['goldzellen']} Goldzellen; nach dem Nachzug "
+          f"{na['records_mit_zellen']} Records mit Zellen, {len(na['weiter_ohne_zellen'])} offen; "
+          f"E2E-F1 dort {na['bilanz']['end_to_end']['f1']:.4f} "
+          f"(TP {na['bilanz']['end_to_end']['tp']} FP {na['bilanz']['end_to_end']['fp']} "
+          f"FN {na['bilanz']['end_to_end']['fn']})")
     print(f"Fehlgriffe auf legitime Zellen: {len(ergebnis['fehlgriffe_auf_legitime'])}")
     print(f"gespeichert: {AUSGABE}")
     print(f"gespeichert: {BERICHT}")
@@ -489,6 +549,7 @@ def markdown(bericht: dict) -> str:
     h = bericht["scope"]["hart"]
     w = bericht["scope"]["weit"]
     ohne = bericht["bilanz_ohne_filter"]
+    a38 = bericht["ausfaelle"]["nach_nachzug"]["bilanz"]
 
     zeilen = [
         "# Reine Konsistenzpruefung auf den 15 nicht legitimen Zellen",
@@ -598,10 +659,9 @@ def markdown(bericht: dict) -> str:
         + (" — keine." if not bericht["fehlgriffe_auf_legitime"] else " (siehe JSON).")
         + " Er entfernt also keine Zelle, deren Wert am Feld korrekt ist.",
         "",
-        "Von den getroffenen FP-Zellen sind "
-        f"{bericht['abgefangen_weit']} durch die Einzelpruefung als falsch belegt; die "
-        f"uebrigen Treffer sind nicht einzeln gesichtet und duerfen nicht als "
-        "bestaetigte FP gelesen werden.",
+        f"Von den {len(bericht['treffer'])} Trefferzellen sind {bericht['abgefangen_weit']} "
+        "durch die Einzelpruefung als falsch belegt; die uebrigen Treffer sind nicht "
+        "einzeln gesichtet und duerfen nicht als bestaetigte FP gelesen werden.",
         "",
         "## 5. Was ein Prompt-A/B auf den 20 Records ueberhaupt zeigen kann",
         "",
@@ -629,44 +689,37 @@ def markdown(bericht: dict) -> str:
         "gewonnener Prompt-Effekt laesst sich nicht ohne Weiteres auf die 661 "
         "Records mit regulaerem Gold uebertragen.",
         "",
-        "## 6. Was der Nachzug der 38 Ausfaelle bringt",
+        "## 6. Der Nachzug der 38 Ausfaelle (gemessen)",
         "",
-        f"Die {bericht['ausfaelle']['records']} Records ohne Ergebnis tragen "
-        f"{bericht['ausfaelle']['goldzellen']} numerische Goldzellen "
-        f"({bericht['ausfaelle']['anteil_an_fn_end_to_end']:.1%} aller "
-        f"{bericht['bilanz_ohne_filter']['end_to_end']['fn']} FN des Laufs); "
+        f"Die {bericht['ausfaelle']['records']} Records ohne Ergebnis im Hauptlauf tragen "
+        f"{bericht['ausfaelle']['goldzellen']} numerische Goldzellen; "
         f"{bericht['ausfaelle']['records_ohne_gold']} dieser Records hat gar kein Gold. "
-        "Heute ist jede dieser Zellen ein FN, weil der Lauf dort nichts ausgegeben hat.",
+        "Der Nachzug wiederholt genau diese Records in derselben Datei mit derselben "
+        "`--run-id`, aber 8.000 statt 32.000 Antwort-Tokens und dem gedeckelten "
+        "Reparaturaufruf; die Abrechnung steht in `nachzug_bilanz_20261122.md`.",
         "",
-        "Obergrenze, wenn der Nachzug jede dieser Zellen trifft "
-        "(Modellrechnung, keine Messung):",
+        f"**{bericht['ausfaelle']['nach_nachzug']['records_mit_zellen']} von "
+        f"{bericht['ausfaelle']['records']} Records liefern jetzt Zellen, "
+        f"{len(bericht['ausfaelle']['nach_nachzug']['weiter_ohne_zellen'])} bleiben ohne** "
+        "(9 Antwortschleifen, 10 Timeouts). Auf den 38 Records: "
+        f"TP {a38['end_to_end']['tp']}, FP {a38['end_to_end']['fp']}, "
+        f"FN {a38['end_to_end']['fn']} → E2E-F1 "
+        f"{bericht['ausfaelle']['nach_nachzug']['bilanz']['end_to_end']['f1']:.4f}. "
+        "Vorher war dort jede Zelle FN; FN kann durch den Nachzug nicht steigen.",
         "",
-        "| Variante | TP | FP | FN | Precision | Recall | F1 |",
-        "|---|---:|---:|---:|---:|---:|---:|",
-        f"| E2E heute | {bericht['bilanz_ohne_filter']['end_to_end']['tp']} | "
-        f"{bericht['bilanz_ohne_filter']['end_to_end']['fp']} | "
-        f"{bericht['bilanz_ohne_filter']['end_to_end']['fn']} | "
-        f"{bericht['bilanz_ohne_filter']['end_to_end']['precision']:.4f} | "
-        f"{bericht['bilanz_ohne_filter']['end_to_end']['recall']:.4f} | "
-        f"{bericht['bilanz_ohne_filter']['end_to_end']['f1']:.4f} |",
-        f"| E2E, alle {bericht['ausfaelle']['goldzellen']} Zellen getroffen | "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['tp']} | "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['fp']} | "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['fn']} | "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['precision']:.4f} | "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['recall']:.4f} | "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['f1']:.4f} |",
+        "| Umfang | vor dem Nachzug | nach dem Nachzug |",
+        "|---|---:|---:|",
+        f"| E2E, alle 699 | {bericht['ausfaelle']['grundgesamtheit_erstlauf']['end_to_end']['f1']:.4f} | "
+        f"**{bericht['ausfaelle']['grundgesamtheit_zusammengefuehrt']['end_to_end']['f1']:.4f}** |",
+        f"| Conditional, alle 699 | {bericht['ausfaelle']['grundgesamtheit_erstlauf']['conditional']['f1']:.4f} | "
+        f"{bericht['ausfaelle']['grundgesamtheit_zusammengefuehrt']['conditional']['f1']:.4f} |",
         "",
-        "Zum Vergleich die Obergrenze des Filters, wenn alle 15 falschen Zellen "
-        f"verschwinden: conditional F1 {bericht['obergrenze_filter_conditional']['f1']:.4f} "
-        f"(heute {bericht['bilanz_ohne_filter']['conditional']['f1']:.4f}), also "
-        f"{bericht['obergrenze_filter_conditional']['f1'] - bericht['bilanz_ohne_filter']['conditional']['f1']:+.4f}. "
-        "Beide Zahlen sind F1 auf 699 Records, aber auf verschiedenen Umfaengen "
-        "(End-to-End gegen conditional) und daher nur als Groessenordnung "
-        "vergleichbar: der Nachzug kann bis zu "
-        f"{bericht['ausfaelle']['obergrenze_end_to_end']['f1'] - bericht['bilanz_ohne_filter']['end_to_end']['f1']:+.4f} "
-        "im End-to-End-Mass einbringen, die perfekte Reparatur der 15 Zellen "
-        "+0,0026 bis +0,0055 im conditional-Mass.",
+        "Die conditional-Zahl sinkt, weil die neu beantworteten Records neu in die "
+        "Grundgesamtheit kommen und dort mit Precision "
+        f"{a38['end_to_end']['precision']:.4f} schlechter treffen als der Hauptlauf "
+        f"({ohne['end_to_end']['precision']:.4f}). Auf der unveraenderten Grundmenge der "
+        "schon beantworteten Records bewegt sich nichts; die Gegenprobe steht in "
+        "`nachzug_bilanz_20261122.md`.",
         "",
         "## 7. Grenzen",
         "",
@@ -683,32 +736,31 @@ def markdown(bericht: dict) -> str:
         "* Der Filter ersetzt keine Prompt-Aenderung: er repariert die Ausgabe "
         "nachtraeglich und kann die Information nicht zurueckholen, die eine "
         "falsche Zelle belegt.",
-        "* Die Obergrenzen in Abschnitt 6 sind Rechenexempel mit den heutigen TP/FP/FN "
-        "und den Goldzellen der Ausfaelle. Sie sagen nichts ueber die Qualitaet eines "
-        "Nachzuglaufs; sie begrenzen nur, was er hoechstens einbringen kann.",
+        "* Die Zahlen in Abschnitt 6 sind gemessen, nicht hochgerechnet: der Nachzug "
+        "hatte ein anderes Antwortbudget als der Hauptlauf und belegt nur, dass diese "
+        "Records ueberhaupt extrahierbar sind. Er ist kein Beleg dafuer, dass der "
+        "Hauptlauf mit 32.000 Tokens dasselbe geliefert haette.",
         "",
         "## 8. Empfehlung",
         "",
-        "**Zuerst der Nachzug der 38 Ausfaelle, danach die Prompt-Frage.**",
+        "**Auf der zusammengefuehrten Basis: harten Filter als Nachtrag messen, danach "
+        "Prompt-A/B.**",
         "",
-        "Begruendung aus den Zahlen dieses Berichts:",
+        f"1. **Filter.** Der harte Scope trifft {h['zellen']} Zellen, davon "
+        f"{h['status'].get('fp', 0)} FP und {h['status'].get('tp', 0)} TP, und verschiebt "
+        f"conditional um {d_h:+.4f} F1; von den 15 gesichteten Zellen faengt er {hart_n}. "
+        "Ein Filter ohne TP-Verlust ist der einzige, der als Nachtrag vertretbar ist.",
+        f"2. **Prompt.** Die 15 gesichteten Zellen sind im Gesamtlauf "
+        f"{bericht['anteil_an_allen_fp_15']:.1%} der FP; ein A/B auf den 20 Records kann "
+        f"dort hoechstens {bericht['records_der_einzelpruefung']['delta_f1']:+.4f} F1 zeigen.",
+        f"3. **Reihenfolge.** Der 699er-Lauf ist mit dem Nachzug die feste Referenz "
+        f"({ohne['end_to_end']['tp'] + ohne['end_to_end']['fp']} bewertete Zellen, "
+        f"E2E-F1 {ohne['end_to_end']['f1']:.4f}). Ein A/B gegen den Stand davor wuerde "
+        "gegen eine bewegliche Basis messen.",
         "",
-        f"1. **Hebel.** Der Nachzug adressiert {bericht['ausfaelle']['goldzellen']} heute "
-        "sichere FN; die perfekte Reparatur der 15 Zellen hebt die conditional-Kennzahl "
-        f"um hoechstens {bericht['obergrenze_filter_conditional']['f1'] - bericht['bilanz_ohne_filter']['conditional']['f1']:+.4f}.",
-        f"2. **Messbarkeit.** Auf den 20 Records betraegt der maximale Effekt "
-        f"{bericht['records_der_einzelpruefung']['delta_f1']:+.4f} F1 auf "
-        f"{bericht['records_der_einzelpruefung']['ohne_filter']['fp'] + bericht['records_der_einzelpruefung']['ohne_filter']['tp']} "
-        "Zellen — sichtbar, aber nicht uebertragbar; im Gesamtlauf sind dieselben "
-        f"Zellen {bericht['anteil_an_allen_fp_15']:.1%} der FP.",
-        "3. **Uebertragbarkeit.** Nach dem Nachzug liegt ein vollstaendiger 699er-Lauf "
-        "vor, der als Referenz fuer jede Prompt-Variante taugt. Ein A/B gegen einen "
-        "Lauf mit 38 Luecken vergleicht gegen eine bewegliche Basis.",
-        "",
-        "Die Einheitenfehler selbst verschwinden durch den Nachzug nicht. Sie sind "
-        "aber erst sinnvoll adressierbar, wenn die Referenz vollstaendig ist — und "
-        "die Messung hier zeigt, dass ein nachtraeglicher Filter sie nur zum Teil "
-        "faengt: 4 von 15 hart, 8 weitere nur mit Einheitenverdacht, 3 gar nicht.",
+        "Kosten: der Filter kostet keinen Nettoaufruf, das A/B einen Lauf auf 20 Records. "
+        "Risiko des Filters: er entfernt Zellen, die im Einzelfall korrekt sein koennen — "
+        f"gemessen {len(bericht['fehlgriffe_auf_legitime'])} Fehlgriffe auf legitimen Goldluecken.",
         "",
     ]
     return "\n".join(zeilen)

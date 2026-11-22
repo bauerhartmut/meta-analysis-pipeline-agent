@@ -1,10 +1,50 @@
 {
-  "stand": "2026-11-22T11:35:58",
+  "stand": "2026-11-22T16:17:39",
   "gold": {
     "hash_v2_korpus": "e46fb5a1c59e2748d8ce4566001dbb4d4350733f26a1cc62d97cb943db84c67b",
     "hash_original": "e46fb5a1c59e2748d8ce4566001dbb4d4350733f26a1cc62d97cb943db84c67b",
     "identisch": true,
     "records_ohne_original": []
+  },
+  "zeilenmenge": {
+    "roh": 737,
+    "zusammengefuehrt": 699,
+    "records": 699,
+    "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile",
+    "datei": "predictions_nachzug_20261122.jsonl"
+  },
+  "pruefung": {
+    "ok": true,
+    "erwartet": {
+      "end_to_end": {
+        "tp": 2027,
+        "fp": 511,
+        "fn": 746,
+        "f1": 0.7633
+      },
+      "conditional": {
+        "tp": 2027,
+        "fp": 511,
+        "fn": 630,
+        "f1": 0.7804,
+        "records_bewertet": 631
+      }
+    },
+    "ist": {
+      "end_to_end": {
+        "tp": 2027,
+        "fp": 511,
+        "fn": 746,
+        "f1": 0.763321
+      },
+      "conditional": {
+        "tp": 2027,
+        "fp": 511,
+        "fn": 630,
+        "f1": 0.780366
+      }
+    },
+    "abweichungen": []
   },
   "laufstatus_v2": {
     "fertig": 699,
@@ -17,7 +57,22 @@
     "ausgabe_tokens": 2663786,
     "modell_sekunden": 17097.6,
     "sekunden_je_record": 24.46,
-    "stunden_je_thread": 4.75
+    "stunden_je_thread": 4.75,
+    "hinweis": "Hauptlauf aus den ersten Zeilen; der Nachzug ist als eigener Block ausgewiesen und in nachzug_bilanz_20261122.md abgerechnet."
+  },
+  "nachzug": {
+    "zeilen": 38,
+    "records": 38,
+    "records_mit_zellen": 19,
+    "records_weiter_ohne_zellen": 19,
+    "zellen": 60,
+    "tokens": 230682,
+    "modell_sekunden": 4327.3
+  },
+  "conditional_fixpool": {
+    "records": 629,
+    "erstlauf_f1": 0.786166,
+    "zusammengefuehrt_f1": 0.786166
   },
   "mengen": {
     "alle_699": 699,
@@ -27,6 +82,41 @@
   "ergebnisse": {
     "alle_699": {
       "v2_volltext": {
+        "end_to_end": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 746,
+          "fn_ohne_vorhersage": 116,
+          "precision": 0.79866,
+          "recall": 0.730977,
+          "f1": 0.763321
+        },
+        "conditional": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 630,
+          "precision": 0.79866,
+          "recall": 0.76289,
+          "f1": 0.780366,
+          "records_bewertet": 631
+        },
+        "yun_alt": {
+          "richtig": 2025,
+          "falsch": 359,
+          "fehlend": 389,
+          "precision": 0.849413,
+          "recall": 0.730256,
+          "f1": 0.78534
+        },
+        "deckung": {
+          "records": 699,
+          "records_mit_zellen": 648,
+          "goldzellen_bewertbar": 2773,
+          "zellen": 2538,
+          "zellen_ohne_gold": 43
+        }
+      },
+      "v2_erstlauf": {
         "end_to_end": {
           "tp": 1989,
           "fp": 490,
@@ -133,73 +223,73 @@
       },
       "hybrid_v2_p5": {
         "end_to_end": {
-          "tp": 2016,
-          "fp": 506,
-          "fn": 757,
-          "fn_ohne_vorhersage": 150,
-          "precision": 0.799366,
-          "recall": 0.72701,
-          "f1": 0.761473
+          "tp": 2041,
+          "fp": 522,
+          "fn": 732,
+          "fn_ohne_vorhersage": 90,
+          "precision": 0.796332,
+          "recall": 0.736026,
+          "f1": 0.764993
         },
         "conditional": {
-          "tp": 2016,
-          "fp": 506,
-          "fn": 607,
-          "precision": 0.799366,
-          "recall": 0.768586,
-          "f1": 0.783673,
-          "records_bewertet": 624
+          "tp": 2041,
+          "fp": 522,
+          "fn": 642,
+          "precision": 0.796332,
+          "recall": 0.760716,
+          "f1": 0.778117,
+          "records_bewertet": 637
         },
         "yun_alt": {
-          "richtig": 2014,
-          "falsch": 354,
-          "fehlend": 405,
-          "precision": 0.850507,
-          "recall": 0.726289,
-          "f1": 0.783505
+          "richtig": 2039,
+          "falsch": 369,
+          "fehlend": 365,
+          "precision": 0.846761,
+          "recall": 0.735305,
+          "f1": 0.787107
         },
         "deckung": {
           "records": 699,
-          "records_mit_zellen": 640,
+          "records_mit_zellen": 654,
           "goldzellen_bewertbar": 2773,
-          "zellen": 2522,
-          "zellen_ohne_gold": 42
+          "zellen": 2563,
+          "zellen_ohne_gold": 43
         }
       }
     },
     "referenz_20": {
       "v2_volltext": {
         "end_to_end": {
-          "tp": 61,
-          "fp": 4,
-          "fn": 17,
-          "fn_ohne_vorhersage": 8,
-          "precision": 0.938462,
-          "recall": 0.782051,
-          "f1": 0.853147
+          "tp": 63,
+          "fp": 6,
+          "fn": 15,
+          "fn_ohne_vorhersage": 2,
+          "precision": 0.913043,
+          "recall": 0.807692,
+          "f1": 0.857143
         },
         "conditional": {
-          "tp": 61,
-          "fp": 4,
-          "fn": 9,
-          "precision": 0.938462,
-          "recall": 0.871429,
-          "f1": 0.903704,
-          "records_bewertet": 17
+          "tp": 63,
+          "fp": 6,
+          "fn": 13,
+          "precision": 0.913043,
+          "recall": 0.828947,
+          "f1": 0.868966,
+          "records_bewertet": 18
         },
         "yun_alt": {
-          "richtig": 61,
-          "falsch": 1,
-          "fehlend": 16,
-          "precision": 0.983871,
-          "recall": 0.782051,
-          "f1": 0.871429
+          "richtig": 63,
+          "falsch": 3,
+          "fehlend": 12,
+          "precision": 0.954545,
+          "recall": 0.807692,
+          "f1": 0.875
         },
         "deckung": {
           "records": 20,
-          "records_mit_zellen": 17,
+          "records_mit_zellen": 18,
           "goldzellen_bewertbar": 78,
-          "zellen": 65,
+          "zellen": 69,
           "zellen_ohne_gold": 0
         }
       },
@@ -277,36 +367,36 @@
     "p5_103": {
       "v2_volltext": {
         "end_to_end": {
-          "tp": 168,
-          "fp": 98,
-          "fn": 255,
-          "fn_ohne_vorhersage": 114,
-          "precision": 0.631579,
-          "recall": 0.397163,
-          "f1": 0.487663
+          "tp": 188,
+          "fp": 111,
+          "fn": 235,
+          "fn_ohne_vorhersage": 70,
+          "precision": 0.628763,
+          "recall": 0.444444,
+          "f1": 0.520776
         },
         "conditional": {
-          "tp": 168,
-          "fp": 98,
-          "fn": 141,
-          "precision": 0.631579,
-          "recall": 0.543689,
-          "f1": 0.584348,
-          "records_bewertet": 71
+          "tp": 188,
+          "fp": 111,
+          "fn": 165,
+          "precision": 0.628763,
+          "recall": 0.532578,
+          "f1": 0.576687,
+          "records_bewertet": 83
         },
         "yun_alt": {
-          "richtig": 166,
-          "falsch": 69,
-          "fehlend": 188,
-          "precision": 0.706383,
-          "recall": 0.392435,
-          "f1": 0.504559
+          "richtig": 186,
+          "falsch": 79,
+          "fehlend": 158,
+          "precision": 0.701887,
+          "recall": 0.439716,
+          "f1": 0.540698
         },
         "deckung": {
           "records": 103,
-          "records_mit_zellen": 72,
+          "records_mit_zellen": 84,
           "goldzellen_bewertbar": 423,
-          "zellen": 266,
+          "zellen": 299,
           "zellen_ohne_gold": 2
         }
       },

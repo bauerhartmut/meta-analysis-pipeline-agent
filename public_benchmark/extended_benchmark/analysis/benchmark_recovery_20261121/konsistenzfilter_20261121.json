@@ -1,43 +1,78 @@
 {
-  "stand": "2026-11-22T12:53:19",
-  "geltung": "v2-Lauf glm_volltext699_v2_20261121, reine Konsistenzpruefung, Gold unveraendert, kein Netzaufruf",
+  "stand": "2026-11-22T16:17:40",
+  "geltung": "v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten Zeilenmenge (699 Zeilen, eine je Record), reine Konsistenzpruefung, Gold unveraendert, kein Netzaufruf",
+  "zeilenmenge": {
+    "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile",
+    "datei": "predictions_nachzug_20261122.jsonl",
+    "records": 699,
+    "roh": 737
+  },
   "selbsttest": {
     "erwartet": {
-      "end_to_end": {
-        "tp": 1989,
-        "fp": 490,
-        "fn": 784
+      "erstlauf": {
+        "end_to_end": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 784
+        },
+        "conditional": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592
+        }
       },
-      "conditional": {
-        "tp": 1989,
-        "fp": 490,
-        "fn": 592
+      "zusammengefuehrt": {
+        "end_to_end": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 746
+        },
+        "conditional": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 630
+        }
       }
     },
     "nachgerechnet": {
-      "end_to_end": {
-        "tp": 1989,
-        "fp": 490,
-        "fn": 784
+      "erstlauf": {
+        "end_to_end": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 784
+        },
+        "conditional": {
+          "tp": 1989,
+          "fp": 490,
+          "fn": 592
+        }
       },
-      "conditional": {
-        "tp": 1989,
-        "fp": 490,
-        "fn": 592
+      "zusammengefuehrt": {
+        "end_to_end": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 746
+        },
+        "conditional": {
+          "tp": 2027,
+          "fp": 511,
+          "fn": 630
+        }
       }
     },
     "veroeffentlicht": {
       "end_to_end": {
-        "tp": 1989,
-        "fp": 490,
-        "fn": 784
+        "tp": 2027,
+        "fp": 511,
+        "fn": 746
       },
       "conditional": {
-        "tp": 1989,
-        "fp": 490,
-        "fn": 592
+        "tp": 2027,
+        "fp": 511,
+        "fn": 630
       }
     },
+    "stimmig_mit_gesamtbilanz": true,
     "ok": true
   },
   "regeln": {
@@ -52,7 +87,7 @@
   "offen": 3,
   "abfangquote_hart": 0.2667,
   "abfangquote_weit": 0.8,
-  "anteil_an_allen_fp_15": 0.0306,
+  "anteil_an_allen_fp_15": 0.0294,
   "zellen_nicht_legitim": [
     {
       "record_id": "yun2024:153",
@@ -281,54 +316,54 @@
   ],
   "scope": {
     "hart": {
-      "zellen": 17,
+      "zellen": 20,
       "status": {
-        "fp": 17
+        "fp": 20
       },
       "je_regel": {
-        "events_ueber_gruppe": 15,
+        "events_ueber_gruppe": 18,
         "iqr_als_sd": 2
       },
       "je_feld": {
-        "comparator_events": 9,
-        "intervention_events": 6,
+        "comparator_events": 11,
+        "intervention_events": 7,
         "intervention_standard_deviation": 1,
         "comparator_standard_deviation": 1
       },
       "bilanz": {
         "end_to_end": {
-          "tp": 1989,
-          "fp": 473,
-          "fn": 784,
-          "precision": 0.80788,
-          "recall": 0.717274,
-          "f1": 0.759885
+          "tp": 2027,
+          "fp": 491,
+          "fn": 746,
+          "precision": 0.805004,
+          "recall": 0.730977,
+          "f1": 0.766207
         },
         "conditional": {
-          "tp": 1989,
-          "fp": 473,
-          "fn": 592,
-          "precision": 0.80788,
-          "recall": 0.770632,
-          "f1": 0.788816
+          "tp": 2027,
+          "fp": 491,
+          "fn": 630,
+          "precision": 0.805004,
+          "recall": 0.76289,
+          "f1": 0.783382
         }
       }
     },
     "weit": {
-      "zellen": 45,
+      "zellen": 50,
       "status": {
-        "fp": 41,
+        "fp": 46,
         "tp": 4
       },
       "je_regel": {
-        "prozent_als_anzahl": 30,
-        "events_ueber_gruppe": 15,
+        "prozent_als_anzahl": 34,
+        "events_ueber_gruppe": 18,
         "anzahl_als_prozent": 2,
         "iqr_als_sd": 2
       },
       "je_feld": {
-        "comparator_events": 18,
-        "intervention_events": 17,
+        "comparator_events": 21,
+        "intervention_events": 19,
         "intervention_mean": 4,
         "comparator_mean": 4,
         "intervention_standard_deviation": 1,
@@ -336,20 +371,20 @@
       },
       "bilanz": {
         "end_to_end": {
-          "tp": 1985,
-          "fp": 449,
-          "fn": 788,
-          "precision": 0.81553,
-          "recall": 0.715831,
-          "f1": 0.762435
+          "tp": 2023,
+          "fp": 465,
+          "fn": 750,
+          "precision": 0.813103,
+          "recall": 0.729535,
+          "f1": 0.769055
         },
         "conditional": {
-          "tp": 1985,
-          "fp": 449,
-          "fn": 596,
-          "precision": 0.81553,
-          "recall": 0.769082,
-          "f1": 0.791625
+          "tp": 2023,
+          "fp": 465,
+          "fn": 634,
+          "precision": 0.813103,
+          "recall": 0.761385,
+          "f1": 0.786395
         }
       }
     }
@@ -378,7 +413,6 @@
   "ausfaelle": {
     "records": 38,
     "goldzellen": 156,
-    "anteil_an_fn_end_to_end": 0.199,
     "records_ohne_gold": 1,
     "verteilung": {
       "6": 14,
@@ -386,51 +420,113 @@
       "2": 10,
       "0": 1
     },
-    "obergrenze_end_to_end": {
-      "tp": 2145,
-      "fp": 490,
-      "fn": 628,
-      "precision": 0.814042,
-      "recall": 0.77353,
-      "f1": 0.793269
+    "nach_nachzug": {
+      "records_mit_zellen": 19,
+      "weiter_ohne_zellen": [
+        "yun2024:130",
+        "yun2024:159",
+        "yun2024:209",
+        "yun2024:213",
+        "yun2024:304",
+        "yun2024:525",
+        "yun2024:556",
+        "yun2024:557",
+        "yun2024:558",
+        "yun2024:582",
+        "yun2024:624",
+        "yun2024:63",
+        "yun2024:65",
+        "yun2024:66",
+        "yun2024:662",
+        "yun2024:670",
+        "yun2024:671",
+        "yun2024:672",
+        "yun2024:674"
+      ],
+      "bilanz": {
+        "end_to_end": {
+          "tp": 38,
+          "fp": 21,
+          "fn": 118,
+          "precision": 0.644068,
+          "recall": 0.24359,
+          "f1": 0.353488
+        },
+        "conditional": {
+          "tp": 38,
+          "fp": 21,
+          "fn": 38,
+          "precision": 0.644068,
+          "recall": 0.5,
+          "f1": 0.562963
+        }
+      }
+    },
+    "grundgesamtheit_erstlauf": {
+      "end_to_end": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 784,
+        "f1": 0.757426
+      },
+      "conditional": {
+        "tp": 1989,
+        "fp": 490,
+        "fn": 592,
+        "f1": 0.786166
+      }
+    },
+    "grundgesamtheit_zusammengefuehrt": {
+      "end_to_end": {
+        "tp": 2027,
+        "fp": 511,
+        "fn": 746,
+        "f1": 0.763321
+      },
+      "conditional": {
+        "tp": 2027,
+        "fp": 511,
+        "fn": 630,
+        "f1": 0.780366
+      }
     }
   },
   "obergrenze_filter_conditional": {
-    "tp": 1989,
-    "fp": 475,
-    "fn": 592,
-    "precision": 0.807224,
-    "recall": 0.770632,
-    "f1": 0.788503
+    "tp": 2027,
+    "fp": 496,
+    "fn": 630,
+    "precision": 0.803409,
+    "recall": 0.76289,
+    "f1": 0.782625
   },
   "bilanz_ohne_filter": {
     "end_to_end": {
-      "tp": 1989,
-      "fp": 490,
-      "fn": 784,
-      "precision": 0.80234,
-      "recall": 0.717274,
-      "f1": 0.757426
+      "tp": 2027,
+      "fp": 511,
+      "fn": 746,
+      "precision": 0.79866,
+      "recall": 0.730977,
+      "f1": 0.763321
     },
     "conditional": {
-      "tp": 1989,
-      "fp": 490,
-      "fn": 592,
-      "precision": 0.80234,
-      "recall": 0.770632,
-      "f1": 0.786166
+      "tp": 2027,
+      "fp": 511,
+      "fn": 630,
+      "precision": 0.79866,
+      "recall": 0.76289,
+      "f1": 0.780366
     }
   },
   "basis_veroeffentlicht": {
     "end_to_end": {
-      "tp": 1989,
-      "fp": 490,
-      "fn": 784
+      "tp": 2027,
+      "fp": 511,
+      "fn": 746
     },
     "conditional": {
-      "tp": 1989,
-      "fp": 490,
-      "fn": 592
+      "tp": 2027,
+      "fp": 511,
+      "fn": 630
     }
   },
   "treffer": [
@@ -484,6 +580,44 @@
       "hart": false
     },
     {
+      "record_id": "yun2024:61",
+      "pmc": "PMC3309311",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 87.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe",
+        "prozent_als_anzahl"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:61",
+      "pmc": "PMC3309311",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 31.6,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe",
+        "prozent_als_anzahl"
+      ],
+      "hart": true
+    },
+    {
+      "record_id": "yun2024:127",
+      "pmc": "PMC4493951",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 54.0,
+      "status": "fp",
+      "regeln": [
+        "events_ueber_gruppe"
+      ],
+      "hart": true
+    },
+    {
       "record_id": "yun2024:128",
       "pmc": "PMC4493951",
       "feld": "comparator_events",
@@ -518,6 +652,30 @@
         "events_ueber_gruppe"
       ],
       "hart": true
+    },
+    {
+      "record_id": "yun2024:152",
+      "pmc": "PMC5055753",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 35.0,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
+    },
+    {
+      "record_id": "yun2024:152",
+      "pmc": "PMC5055753",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 17.5,
+      "status": "fp",
+      "regeln": [
+        "prozent_als_anzahl"
+      ],
+      "hart": false
     },
     {
       "record_id": "yun2024:153",
