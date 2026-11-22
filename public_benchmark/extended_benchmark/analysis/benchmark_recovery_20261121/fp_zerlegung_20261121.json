@@ -1,0 +1,435 @@
+{
+  "stand": "2026-11-22T11:35:58",
+  "geltung": "v2-Lauf glm_volltext699_v2_20261121 gegen Baseline glm_auswertung_20261117, Gold unveraendert, kein Netzaufruf",
+  "gruppen": {
+    "gemeinsam": {
+      "records": 539,
+      "tp_v2": 1805,
+      "tp_baseline": 1800,
+      "fp_v2": 377,
+      "fp_baseline": 364,
+      "zusatz_fp": 62,
+      "baseline_fp_ohne_gegenstueck": 364,
+      "je_feld": {
+        "comparator_group_size": 14,
+        "intervention_group_size": 13,
+        "comparator_mean": 11,
+        "intervention_mean": 11,
+        "comparator_events": 4,
+        "intervention_standard_deviation": 4,
+        "comparator_standard_deviation": 3,
+        "intervention_events": 2
+      },
+      "je_arm": {
+        "comparator": 32,
+        "intervention": 30
+      },
+      "je_ursache": {
+        "schluessel_ohne_gold": 38,
+        "wert_im_dokument": 17,
+        "skalierung": 4,
+        "wert_nicht_im_dokument": 2,
+        "wert_anderer_record": 1
+      },
+      "je_feld_ursache": {
+        "comparator_group_size|schluessel_ohne_gold": 10,
+        "intervention_group_size|schluessel_ohne_gold": 9,
+        "comparator_mean|schluessel_ohne_gold": 8,
+        "intervention_mean|schluessel_ohne_gold": 7,
+        "comparator_group_size|wert_im_dokument": 4,
+        "intervention_group_size|wert_im_dokument": 4,
+        "comparator_events|wert_im_dokument": 2,
+        "intervention_mean|wert_im_dokument": 2,
+        "intervention_standard_deviation|wert_im_dokument": 2,
+        "comparator_mean|wert_nicht_im_dokument": 1,
+        "intervention_mean|skalierung": 1,
+        "intervention_standard_deviation|skalierung": 1,
+        "comparator_mean|skalierung": 1,
+        "comparator_standard_deviation|skalierung": 1,
+        "comparator_mean|wert_im_dokument": 1,
+        "comparator_standard_deviation|wert_im_dokument": 1,
+        "intervention_events|schluessel_ohne_gold": 1,
+        "comparator_events|schluessel_ohne_gold": 1,
+        "intervention_events|wert_im_dokument": 1,
+        "comparator_events|wert_anderer_record": 1,
+        "intervention_mean|wert_nicht_im_dokument": 1,
+        "intervention_standard_deviation|schluessel_ohne_gold": 1,
+        "comparator_standard_deviation|schluessel_ohne_gold": 1
+      },
+      "je_feld_arm": {
+        "comparator_group_size|comparator": 14,
+        "intervention_group_size|intervention": 13,
+        "comparator_mean|comparator": 11,
+        "intervention_mean|intervention": 11,
+        "comparator_events|comparator": 4,
+        "intervention_standard_deviation|intervention": 4,
+        "comparator_standard_deviation|comparator": 3,
+        "intervention_events|intervention": 2
+      }
+    },
+    "nur_v2": {
+      "records": 90,
+      "tp_v2": 184,
+      "tp_baseline": 0,
+      "fp_v2": 113,
+      "fp_baseline": 0,
+      "zusatz_fp": 113,
+      "baseline_fp_ohne_gegenstueck": null,
+      "je_feld": {
+        "intervention_group_size": 30,
+        "comparator_group_size": 20,
+        "intervention_mean": 17,
+        "comparator_mean": 16,
+        "intervention_standard_deviation": 10,
+        "comparator_standard_deviation": 9,
+        "comparator_events": 6,
+        "intervention_events": 5
+      },
+      "je_arm": {
+        "intervention": 62,
+        "comparator": 51
+      },
+      "je_ursache": {
+        "wert_im_dokument": 54,
+        "schluessel_ohne_gold": 39,
+        "wert_anderer_record": 10,
+        "wert_anderer_schluessel": 6,
+        "dublette": 3,
+        "wert_nicht_im_dokument": 1
+      },
+      "je_feld_ursache": {
+        "intervention_group_size|wert_im_dokument": 10,
+        "comparator_group_size|wert_im_dokument": 10,
+        "intervention_mean|wert_im_dokument": 8,
+        "intervention_group_size|schluessel_ohne_gold": 8,
+        "comparator_group_size|schluessel_ohne_gold": 8,
+        "intervention_mean|schluessel_ohne_gold": 7,
+        "comparator_mean|schluessel_ohne_gold": 7,
+        "comparator_mean|wert_im_dokument": 7,
+        "intervention_standard_deviation|wert_im_dokument": 7,
+        "intervention_group_size|wert_anderer_record": 6,
+        "comparator_standard_deviation|wert_im_dokument": 6,
+        "intervention_group_size|wert_anderer_schluessel": 3,
+        "comparator_events|schluessel_ohne_gold": 3,
+        "intervention_events|wert_im_dokument": 3,
+        "comparator_events|wert_im_dokument": 3,
+        "intervention_group_size|dublette": 3,
+        "intervention_events|schluessel_ohne_gold": 2,
+        "comparator_mean|wert_anderer_record": 2,
+        "intervention_standard_deviation|schluessel_ohne_gold": 2,
+        "comparator_standard_deviation|schluessel_ohne_gold": 2,
+        "comparator_group_size|wert_anderer_schluessel": 1,
+        "intervention_mean|wert_nicht_im_dokument": 1,
+        "intervention_standard_deviation|wert_anderer_schluessel": 1,
+        "comparator_standard_deviation|wert_anderer_schluessel": 1,
+        "comparator_group_size|wert_anderer_record": 1,
+        "intervention_mean|wert_anderer_record": 1
+      },
+      "je_feld_arm": {
+        "intervention_group_size|intervention": 30,
+        "comparator_group_size|comparator": 20,
+        "intervention_mean|intervention": 17,
+        "comparator_mean|comparator": 16,
+        "intervention_standard_deviation|intervention": 10,
+        "comparator_standard_deviation|comparator": 9,
+        "comparator_events|comparator": 6,
+        "intervention_events|intervention": 5
+      }
+    },
+    "nur_baseline": {
+      "records": 20,
+      "tp_v2": 0,
+      "tp_baseline": 44,
+      "fp_v2": 0,
+      "fp_baseline": 10,
+      "zusatz_fp": 0,
+      "baseline_fp_ohne_gegenstueck": null,
+      "je_feld": {},
+      "je_arm": {},
+      "je_ursache": {},
+      "je_feld_ursache": {},
+      "je_feld_arm": {}
+    }
+  },
+  "summen": {
+    "fp_v2": 490,
+    "fp_baseline": 374,
+    "tp_v2": 1989,
+    "tp_baseline": 1844,
+    "fp_differenz": 116,
+    "zusatz_fp_gesamt": 175,
+    "baseline_tp_ohne_v2_tp_gemeinsam": 28
+  },
+  "beispiele": [
+    {
+      "record_id": "yun2024:378",
+      "pmc": "PMC1475568",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 69.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:468",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:469",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:470",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:471",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:480",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 21.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:515",
+      "pmc": "PMC4033571",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 41.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:655",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:656",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:657",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:659",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:153",
+      "pmc": "PMC5055753",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 17.5,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:370",
+      "pmc": "PMC1475568",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 52.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:377",
+      "pmc": "PMC1475568",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 19.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:389",
+      "pmc": "PMC2974815",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 71.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:403",
+      "pmc": "PMC5781260",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 21.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:462",
+      "pmc": "PMC5726464",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 14.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:530",
+      "pmc": "PMC4411165",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": -1.5,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:560",
+      "pmc": "PMC3496170",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 0.2,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:630",
+      "pmc": "PMC3510731",
+      "gruppe": "gemeinsam",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 3.9,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:378",
+      "pmc": "PMC1475568",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 78.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:468",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:469",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:470",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:471",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:480",
+      "pmc": "PMC5515881",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 19.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:655",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:656",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:657",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    },
+    {
+      "record_id": "yun2024:659",
+      "pmc": "PMC5773985",
+      "gruppe": "gemeinsam",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 25.0,
+      "ursache": "schluessel_ohne_gold"
+    }
+  ]
+}
