@@ -178,9 +178,15 @@ def cell_statistic(text: str, kind: str, outcome_type: str = "") -> Tuple[str, s
 
 # Administrative Zeilen, die nie den gesuchten Endpunkt tragen. Bewusst eine
 # kurze, belegbare Liste — keine Heuristik ueber "unwahrscheinliche" Zahlen.
+# "Weight" und "BMI" sind nur dann Baseline-Eigenschaften, wenn die Zeile
+# keine Veraenderung nennt: "Weight gain" ist der Endpunkt, "Weight (kg)" in
+# der Baseline-Tabelle nicht. Ohne diese Unterscheidung wuerde die
+# Endpunktpruefung genau die Zeile ueberspringen, die sie pruefen soll.
 NON_ENDPOINT_LABELS = re.compile(
-    r"^\s*(?:age|ages|sex|gender|male|female|men|women|bmi|body mass index|"
-    r"weight|height|race|ethnicity|smoking|smokers|education|income|"
+    r"^\s*(?:age|ages|sex|gender|male|female|men|women|"
+    r"bmi(?!\s*(?:change|gain|loss|increase|decrease|reduction))|"
+    r"body mass index|weight(?!\s*(?:change|gain|loss|increase|decrease|reduction))|"
+    r"height|race|ethnicity|smoking|smokers|education|income|"
     r"duration of (?:surgery|anaesthesia|anesthesia|operation)|"
     r"p[\s-]*value|baseline characteristics|demographic[s]?)\b",
     re.I,

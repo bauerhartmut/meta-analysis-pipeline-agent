@@ -23,6 +23,12 @@ Aufbau der Extraktion:
 Die modellgestuetzte Extraktion ist ein Protokoll (``CandidateExtractor``).
 Der Offline-Standard (``NullCandidateExtractor``) ruft kein Modell: nichts
 kostet Guthaben, und der deterministische Pfad bleibt messbar.
+
+Vorrang im Modellpfad: nennt das Modell fuer **(Feld, Arm)** eine belegte
+Zelle, treten die Heuristik-Kandidaten dieses Schluessels zurueck. Ohne diese
+Regel ueberflutet die Tabellenheuristik das Feld mit Werten aus allen Tabellen
+und erzeugt einen Scheinkonflikt, obwohl eine Zelle belegt ist. Fuer Felder,
+die das Modell auslaesst, bleibt die Heuristik der Rueckfall.
 """
 
 from __future__ import annotations
@@ -414,11 +420,25 @@ def extract_candidates(
     )
 
     if extractor is not None and hit_ids_by_field:
+        model_candidates: List[Candidate] = []
         for field_name, hit_ids in hit_ids_by_field.items():
             for candidate in extractor.extract(record, field_name, list(hit_ids), index):
                 candidate.record_id = candidate.record_id or record_id
                 candidate.source_type = candidate.source_type or "model"
-                candidates.append(candidate)
+                model_candidates.append(candidate)
+        if model_candidates:
+            # Vorrang fuer das Modell: nennt es fuer (Feld, Arm) eine belegte
+            # Zelle, treten die Heuristik-Kandidaten dieses Schluessels
+            # zurueck. Sonst ueberflutet die Tabellenheuristik das Feld mit
+            # Werten aus allen Tabellen und erzeugt einen Scheinkonflikt,
+            # obwohl genau eine Zelle belegt ist. Fuer Felder, die das Modell
+            # auslaesst, bleibt der Tabellenpfad der Rueckfall.
+            model_keys = {(c.field, c.arm) for c in model_candidates}
+            candidates = [
+                c for c in candidates
+                if c.source_type == "model" or (c.field, c.arm) not in model_keys
+            ]
+        candidates.extend(model_candidates)
 
     deduped = _dedupe(candidates)
     stats.candidates = len(deduped)
@@ -452,12 +472,24 @@ def extract_candidates(
 
 
 def _dedupe(candidates: Iterable[Candidate]) -> List[Candidate]:
-    """Gleiche Zelle, gleicher Wert: ein Kandidat mit beiden Beleg-IDs."""
+    """Gleiche Zelle, gleicher Wert: ein Kandidat mit beiden Beleg-IDs.
+
+    Nennt das Modell eine Zelle und findet die Tabellenheuristik denselben Wert
+    woanders, bleibt der **Modellkandidat** der Traeger: er zeigt auf die exakte
+    Zelle, die Heuristik nur auf eine Zeile oder Tabelle mit derselben Zahl.
+    Die uebrigen Beleg-IDs bleiben erhalten und werden mitgeprueft.
+    """
     out: Dict[Tuple[str, str, str, Optional[float]], Candidate] = {}
     for candidate in candidates:
         key = (candidate.field, candidate.arm, candidate.raw_value, candidate.value)
         existing = out.get(key)
         if existing is None:
+            out[key] = candidate
+            continue
+        if candidate.source_type == "model" and existing.source_type != "model":
+            for evidence_id in existing.evidence_ids:
+                if evidence_id not in candidate.evidence_ids:
+                    candidate.evidence_ids.append(evidence_id)
             out[key] = candidate
             continue
         for evidence_id in candidate.evidence_ids:

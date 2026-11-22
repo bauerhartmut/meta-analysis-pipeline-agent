@@ -68,8 +68,13 @@ def process_record(
     extractor: Optional[Any] = None,
     verifier: Optional[CombinedVerifier] = None,
     text_override: Optional[str] = None,
+    endpoint_check: bool = True,
 ) -> RecordResult:
-    """Ein Record durch alle Stufen; gibt ein vollstaendiges Ergebnis."""
+    """Ein Record durch alle Stufen; gibt ein vollstaendiges Ergebnis.
+
+    ``endpoint_check`` ist absichtlich schaltbar: nur so laesst sich messen,
+    was die Endpunktpruefung entfernt und was sie kostet (``model-eval``).
+    """
     started = time.monotonic()
     rules = rule_set or RuleSet.inactive()
     text, document_key = text_override if text_override is not None else load_document(record, repo_root)
@@ -101,7 +106,8 @@ def process_record(
         hit_ids_by_field=hit_ids,
     )
     verifications = verify_all(
-        [c for c in candidates if c.value is not None], index, context, verifier
+        [c for c in candidates if c.value is not None], index, context, verifier,
+        endpoint_check=endpoint_check,
     )
     resolutions = resolve_all(candidates, verifications, index)
     findings = validate_candidates(candidates, index, rules)
@@ -200,11 +206,15 @@ def run_pipeline(
     extractor: Optional[Any] = None,
     limit: Optional[int] = None,
     progress: Optional[Callable[[RecordResult], None]] = None,
+    endpoint_check: bool = True,
 ) -> List[RecordResult]:
     selected = list(records)[:limit] if limit else list(records)
     out: List[RecordResult] = []
     for record in selected:
-        result = process_record(record, repo_root, rule_set=rule_set, extractor=extractor)
+        result = process_record(
+            record, repo_root, rule_set=rule_set, extractor=extractor,
+            endpoint_check=endpoint_check,
+        )
         out.append(result)
         if progress:
             progress(result)

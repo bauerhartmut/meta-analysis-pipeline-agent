@@ -7,9 +7,14 @@
         [--limit N] [--rules off|hard|all] [--out DIR] [--checkpoint FILE]
     python -m research_agent.harness_v3.cli splits  --records <jsonl>
     python -m research_agent.harness_v3.cli rules
+    python -m research_agent.harness_v3.cli model-run  --records <jsonl> \\
+        --out DIR [--model gwdg/glm-5.3] [--split dev] [--limit 40]
+    python -m research_agent.harness_v3.cli model-eval --records <jsonl> \\
+        --answers DIR/answers.jsonl --out DIR [--split dev]
 
-Kein Unterkommando startet einen Netzlauf. ``benchmark`` und ``pipeline``
-arbeiten auf vorhandenen Dateien; ``pipeline`` ruft kein Modell, solange kein
+``model-run`` ist der **einzige** Pfad mit Netz- und Modellaufruf; er ist eine
+explizite Freigabeentscheidung (Kosten, Rate-Limit). Alle anderen Unterkommandos
+arbeiten auf vorhandenen Dateien. ``pipeline`` ruft kein Modell, solange kein
 Extraktor uebergeben wird (in dieser CLI keiner).
 """
 
@@ -35,6 +40,16 @@ from .evaluation import (
 )
 from .goldgaps import classify_missing
 from .ingestion import duplicate_report, ingest
+from .model_run import (
+    DEFAULT_MODEL,
+    DEFAULT_REASONING_EFFORT,
+    MAX_ANSWER_TOKENS,
+    evaluate_answers,
+    load_answers,
+    render_markdown,
+    run_answers,
+    select_records,
+)
 from .pipeline import pipeline_summary, run_pipeline
 from .rules import RuleSet, rule_catalog
 
@@ -214,6 +229,98 @@ def cmd_rule_sweep(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_model_run(args: argparse.Namespace) -> int:
+    records = load_jsonl(args.records)
+    chosen = select_records(records, split=args.split, limit=args.limit)
+    if not chosen:
+        print(f"keine Records im Split {args.split!r}", file=sys.stderr)
+        return 2
+    out_dir = Path(args.out)
+    answers_path = out_dir / "answers.jsonl"
+
+    def progress(position: int, total: int, row: Dict[str, Any], cells: int) -> None:
+        print(
+            f"[{position}/{total}] {row['record_id']}: {row['status']} "
+            f"zellen={cells} tokens={row['prompt_tokens']}+{row['completion_tokens']} "
+            f"{row['elapsed_s']}s",
+            flush=True,
+        )
+
+    written = run_answers(
+        chosen, answers_path,
+        repo_root=args.repo_root, model=args.model,
+        temperature=args.temperature, max_tokens=args.max_tokens,
+        reasoning_effort=args.reasoning_effort,
+        resume=not args.fresh, progress=progress,
+    )
+    meta = {
+        "model": args.model,
+        "split": args.split,
+        "records": len(chosen),
+        "neu_geschrieben": len(written),
+        "answers": str(answers_path),
+        "temperature": args.temperature,
+        "max_tokens": args.max_tokens,
+        "reasoning_effort": args.reasoning_effort,
+    }
+    meta_path = _write_json(out_dir / "run_meta.json", meta)
+    print(json.dumps(meta, ensure_ascii=False, indent=2))
+    print(f"geschrieben: {answers_path}\n            {meta_path}")
+    return 0
+
+
+def cmd_model_eval(args: argparse.Namespace) -> int:
+    records = load_jsonl(args.records)
+    if args.split != "all":
+        mapping = document_split(records)
+        records = [
+            record for record in records
+            if mapping.get(str((record.get("document") or {}).get("id") or "")) == args.split
+        ]
+    answers = load_answers(args.answers)
+    missing = [r for r in records if str(r.get("record_id") or "") not in answers]
+    records = [r for r in records if str(r.get("record_id") or "") in answers]
+    if not records:
+        print("keine Antworten zu den Records gefunden", file=sys.stderr)
+        return 2
+
+    labels: List[str] = ["E v3-Modellpfad (Endpunktpruefung an)"]
+    flags: List[bool] = [True]
+    if not args.only_endpoint_check:
+        labels.append("E0 v3-Modellpfad (Endpunktpruefung aus)")
+        flags.append(False)
+    payloads = [
+        evaluate_answers(records, args.answers, repo_root=args.repo_root, endpoint_check=flag)
+        for flag in flags
+    ]
+    out_dir = Path(args.out or f"data/harness_v3/model-eval-{_stamp()}")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "records_file": str(args.records),
+        "answers_file": str(args.answers),
+        "split": args.split,
+        "records": len(records),
+        "ohne_antwort": len(missing),
+        "variants": [
+            {"label": label, **payload}
+            for label, payload in zip(labels, payloads)
+        ],
+    }
+    json_path = _write_json(out_dir / "eval.json", payload)
+    md_path = out_dir / "eval.md"
+    md_path.write_text(render_markdown(labels, payloads, split=args.split), encoding="utf-8")
+    for label, result in zip(labels, payloads):
+        block = result["metrics"]["end_to_end"]
+        print(
+            f"{label}: TP {block['tp']} FP {block['fp']} FN {block['fn']} "
+            f"F1 {block['f1']} Evidenz {result['coverage']['evidence_coverage']} "
+            f"Endpunkt verworfen {result['endpoint']['rejected_cells']}"
+        )
+    print(f"geschrieben: {json_path}\n            {md_path}")
+    return 0
+
+
 def cmd_splits(args: argparse.Namespace) -> int:
     records = load_jsonl(args.records)
     split = document_split(records)
@@ -261,6 +368,30 @@ def build_parser() -> argparse.ArgumentParser:
     sweep.add_argument("--predictions", required=True)
     sweep.add_argument("--out", default=None)
     sweep.set_defaults(func=cmd_rule_sweep)
+
+    model_run = sub.add_parser("model-run", help="Modelllauf je Record (Netz, Kosten)")
+    model_run.add_argument("--records", required=True)
+    model_run.add_argument("--out", required=True)
+    model_run.add_argument("--model", default=DEFAULT_MODEL)
+    model_run.add_argument("--split", choices=("dev", "validation", "all"), default="dev")
+    model_run.add_argument("--limit", type=int, default=40)
+    model_run.add_argument("--temperature", type=float, default=0.0)
+    model_run.add_argument("--max-tokens", type=int, default=MAX_ANSWER_TOKENS)
+    model_run.add_argument(
+        "--reasoning-effort", default=DEFAULT_REASONING_EFFORT,
+        choices=("low", "medium", "high", "none"),
+        help="GLM 5.3 denkt bei 'none' weiter, bis der Deckel erreicht ist (gemessen)",
+    )
+    model_run.add_argument("--fresh", action="store_true", help="vorhandene Antworten ignorieren")
+    model_run.set_defaults(func=cmd_model_run)
+
+    model_eval = sub.add_parser("model-eval", help="gespeicherte Antworten durch v3 messen")
+    model_eval.add_argument("--records", required=True)
+    model_eval.add_argument("--answers", required=True)
+    model_eval.add_argument("--out", default=None)
+    model_eval.add_argument("--split", choices=("dev", "validation", "all"), default="dev")
+    model_eval.add_argument("--only-endpoint-check", action="store_true")
+    model_eval.set_defaults(func=cmd_model_eval)
 
     splits = sub.add_parser("splits", help="Dev/Validation/Holdout auf Dokumentebene")
     splits.add_argument("--records", required=True)

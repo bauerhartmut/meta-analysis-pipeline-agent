@@ -28,8 +28,9 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Protocol
 
+from .endpoints import caption_for, check_endpoint, row_label_for
 from .evidence_index import EvidenceIndex
-from .schema import Candidate, VerificationOutcome, VerificationResult
+from .schema import FIELD_KIND, Candidate, VerificationOutcome, VerificationResult
 from .semantic import classify_statistic, is_non_endpoint_row, percent_in_cell
 
 
@@ -56,8 +57,14 @@ def verify(
     index: EvidenceIndex,
     *,
     context: Optional[Dict[str, Any]] = None,
+    endpoint_check: bool = True,
 ) -> VerificationResult:
-    """Deterministische Verifikation eines Kandidaten."""
+    """Deterministische Verifikation eines Kandidaten.
+
+    ``endpoint_check`` schaltet die Endpunktpruefung (``endpoints.py``). Sie
+    ist Teil der Verifikation, weil sie eine harte Entscheidung trifft: ein
+    woertlich belegter Wert aus der falschen Tabelle ist kein ``FOUND``.
+    """
     context = context or {}
     if candidate.value is None:
         return VerificationResult(
@@ -103,6 +110,12 @@ def verify(
     other_name = str(context.get(other_arm) or "").strip()
 
     arm_text = f"{header_text} {label_text}".strip()
+    if not arm_text:
+        # Beleg aus Prosa (Methods/Results): dort steht der Arm im Satz, nicht
+        # in einem Spaltenkopf. Ohne diesen Fall waere jede Gruppengroesse aus
+        # "456 participants were randomised to the intervention group"
+        # arm-nicht-belegt.
+        arm_text = " ".join(unit.text for unit in units)
     own_match = _name_in(arm_text, own_name) or _generic_arm(arm_text, candidate.arm)
     other_match = _name_in(arm_text, other_name) or _generic_arm(arm_text, other_arm)
     if other_match and not own_match:
@@ -143,6 +156,45 @@ def verify(
         )
     checks["statistik"] = "ok"
     reasons.append("statistik")
+
+    if endpoint_check:
+        # Urteil **je Belegstelle**, nicht ueber die Vereinigung: derselbe Wert
+        # kann in einer passenden und einer unpassenden Tabelle stehen. Eine
+        # Vereinigung wuerde die passende Stelle von der unpassenden
+        # ueberschreiben lassen (im Pilot gemessen).
+        verdicts = []
+        for unit in units:
+            label = row_label_for(index, unit)
+            if is_non_endpoint_row(label):
+                # Baseline-Zeile: eigene Fehlerklasse, unten als
+                # INSUFFICIENT_EVIDENCE gefuehrt.
+                continue
+            verdicts.append(
+                check_endpoint(
+                    str(context.get("outcome") or ""),
+                    caption=caption_for(index, unit),
+                    row_label=label,
+                    header=unit.header,
+                    arm_names=(str(context.get("intervention") or ""),
+                               str(context.get("comparator") or "")),
+                    field_kind=FIELD_KIND.get(candidate.field, ""),
+                )
+            )
+        if any(verdict.state == "match" for verdict in verdicts):
+            checks["endpunkt"] = "match"
+            reasons.append("endpunkt_belegt")
+        elif any(verdict.state == "mismatch" for verdict in verdicts):
+            verdict = next(v for v in verdicts if v.state == "mismatch")
+            checks["endpunkt"] = "anderer_endpunkt"
+            return VerificationResult(
+                outcome=VerificationOutcome.REJECTED,
+                candidate_id=candidate.candidate_id,
+                reasons=["tabelle_beschreibt_anderen_endpunkt", verdict.reason],
+                evidence_ids=verbatim_ids,
+                checks=checks,
+            )
+        else:
+            checks["endpunkt"] = "silent"
 
     if candidate.timepoint:
         haystack = " ".join(
@@ -218,8 +270,9 @@ class CombinedVerifier:
         candidate: Candidate,
         index: EvidenceIndex,
         context: Optional[Dict[str, Any]] = None,
+        endpoint_check: bool = True,
     ) -> VerificationResult:
-        result = verify(candidate, index, context=context)
+        result = verify(candidate, index, context=context, endpoint_check=endpoint_check)
         if self.model is None or result.outcome is not VerificationOutcome.VERIFIED:
             result.checks.setdefault("unabhaengigkeit", "kein_modell" if self.model is None else "nicht_geprueft")
             return result
@@ -242,10 +295,11 @@ def verify_all(
     index: EvidenceIndex,
     context: Optional[Dict[str, Any]] = None,
     verifier: Optional[CombinedVerifier] = None,
+    endpoint_check: bool = True,
 ) -> List[VerificationResult]:
     checker = verifier or CombinedVerifier()
     return [
-        checker.verify(candidate, index, context=context)
+        checker.verify(candidate, index, context=context, endpoint_check=endpoint_check)
         for candidate in candidates
         if candidate.value is not None
     ]
