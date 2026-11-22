@@ -14,6 +14,7 @@ from research_agent.harness_v3.evaluation import (
     VARIANTS,
     aggregate_metrics,
     assert_development,
+    assert_holdout_clearance,
     attribute_accuracy,
     cost_metrics,
     document_split,
@@ -167,6 +168,36 @@ def test_holdout_guard_raises():
     with pytest.raises(HoldoutViolation):
         assert_development(["PMC1"], split)
     assert_development(["PMC99"], split)
+
+
+def test_holdout_lauf_verlangt_freigabe():
+    assert_holdout_clearance("dev", False)
+    assert_holdout_clearance("validation", False)
+    with pytest.raises(HoldoutViolation):
+        assert_holdout_clearance("holdout", False)
+    with pytest.raises(HoldoutViolation):
+        assert_holdout_clearance("all", False)
+    assert_holdout_clearance("holdout", True)
+    assert_holdout_clearance("all", True)
+
+
+def test_cli_verweigert_holdout_ohne_freigabe(tmp_path, capsys):
+    from research_agent.harness_v3.cli import main as cli_main
+
+    records = tmp_path / "records.jsonl"
+    records.write_text("", encoding="utf-8")
+    code = cli_main([
+        "model-run", "--records", str(records), "--out", str(tmp_path / "run"),
+        "--split", "holdout",
+    ])
+    assert code == 2
+    assert "Holdout-Sperre" in capsys.readouterr().err
+    code = cli_main([
+        "model-eval", "--records", str(records),
+        "--answers", str(tmp_path / "answers.jsonl"), "--split", "all",
+    ])
+    assert code == 2
+    assert "Holdout-Sperre" in capsys.readouterr().err
 
 
 def test_evidence_and_cost_metrics_do_not_invent_values():

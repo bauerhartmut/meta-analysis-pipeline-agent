@@ -807,3 +807,22 @@ def assert_development(document_ids: Iterable[str], split: Dict[str, str]) -> No
             f"Holdout-Dokumente in der Entwicklung: {sorted(bad)[:5]} — "
             "Prompt-/Regelentwicklung nur auf dev/validation"
         )
+
+
+HOLDOUT_SPLITS: Tuple[str, ...] = ("holdout", "all")
+
+
+def assert_holdout_clearance(split: str, approved: bool) -> None:
+    """Guard: ein Lauf auf dem Holdout braucht eine ausdrueckliche Freigabe.
+
+    Der Holdout ist der Messsplit. Wer dort laeuft, um Regeln zu verbessern,
+    optimiert gegen die Messung — genau das soll nicht versehentlich passieren.
+    Deshalb verlangt jeder Lauf, der Holdout-Records liest (``holdout`` und
+    ``all``), ``--holdout-freigabe``. ``dev`` und ``validation`` bleiben frei.
+    """
+    if split in HOLDOUT_SPLITS and not approved:
+        raise HoldoutViolation(
+            f"Split {split!r} enthaelt Holdout-Records — Lauf nur mit "
+            "ausdruecklicher Freigabe (--holdout-freigabe); Entwicklung auf "
+            "dev/validation"
+        )

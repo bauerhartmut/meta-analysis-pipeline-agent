@@ -16,6 +16,10 @@
 explizite Freigabeentscheidung (Kosten, Rate-Limit). Alle anderen Unterkommandos
 arbeiten auf vorhandenen Dateien. ``pipeline`` ruft kein Modell, solange kein
 Extraktor uebergeben wird (in dieser CLI keiner).
+
+Der Holdout ist der Messsplit: ``--split holdout`` (und ``all``, das ihn
+enthaelt) verlangt ``--holdout-freigabe``. Ohne diese Freigabe bricht der Lauf
+mit ``Holdout-Sperre`` ab, statt versehentlich gegen die Messung zu entwickeln.
 """
 
 from __future__ import annotations
@@ -29,8 +33,10 @@ from typing import Any, Dict, List, Sequence
 
 from .checkpoint import Checkpoint, write_results
 from .evaluation import (
+    HoldoutViolation,
     SelftestFailure,
     aggregate_metrics,
+    assert_holdout_clearance,
     document_split,
     load_jsonl,
     merge_predictions,
@@ -229,7 +235,19 @@ def cmd_rule_sweep(args: argparse.Namespace) -> int:
     return 0
 
 
+def _note_holdout(split: str) -> None:
+    """Freigabe ist erteilt; der Lauf bleibt eine Messung."""
+    if split in ("holdout", "all"):
+        print(
+            f"Holdout-Freigabe gesetzt: Split {split!r} ist eine Messung, "
+            "keine Entwicklungsgrundlage.",
+            file=sys.stderr,
+        )
+
+
 def cmd_model_run(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    _note_holdout(args.split)
     records = load_jsonl(args.records)
     chosen = select_records(records, split=args.split, limit=args.limit)
     if not chosen:
@@ -262,6 +280,7 @@ def cmd_model_run(args: argparse.Namespace) -> int:
         "temperature": args.temperature,
         "max_tokens": args.max_tokens,
         "reasoning_effort": args.reasoning_effort,
+        "holdout_freigabe": bool(args.holdout_freigabe),
     }
     meta_path = _write_json(out_dir / "run_meta.json", meta)
     print(json.dumps(meta, ensure_ascii=False, indent=2))
@@ -270,6 +289,8 @@ def cmd_model_run(args: argparse.Namespace) -> int:
 
 
 def cmd_model_eval(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    _note_holdout(args.split)
     records = load_jsonl(args.records)
     if args.split != "all":
         mapping = document_split(records)
@@ -314,6 +335,7 @@ def cmd_model_eval(args: argparse.Namespace) -> int:
         "records_file": str(args.records),
         "answers_file": str(args.answers),
         "split": args.split,
+        "holdout_freigabe": bool(args.holdout_freigabe),
         "records": len(records),
         "ohne_antwort": len(missing),
         "variants": [
@@ -393,6 +415,10 @@ def build_parser() -> argparse.ArgumentParser:
     model_run.add_argument(
         "--split", choices=("dev", "validation", "holdout", "all"), default="dev"
     )
+    model_run.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit, keine Entwicklungsgrundlage)",
+    )
     model_run.add_argument("--limit", type=int, default=40)
     model_run.add_argument("--temperature", type=float, default=0.0)
     model_run.add_argument("--max-tokens", type=int, default=MAX_ANSWER_TOKENS)
@@ -411,6 +437,10 @@ def build_parser() -> argparse.ArgumentParser:
     model_eval.add_argument(
         "--split", choices=("dev", "validation", "holdout", "all"), default="dev"
     )
+    model_eval.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit, keine Entwicklungsgrundlage)",
+    )
     model_eval.add_argument("--only-endpoint-check", action="store_true")
     model_eval.set_defaults(func=cmd_model_eval)
 
@@ -426,7 +456,11 @@ def build_parser() -> argparse.ArgumentParser:
 def main(argv: Sequence[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except HoldoutViolation as exc:
+        print(f"Holdout-Sperre: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
