@@ -43,6 +43,7 @@ LAEUFE = {
     "yun20_historic": BENCH / "runs" / "yun20_8000_glm_cb_20261116",
 }
 AUSGABE = HIER / "gesamtbilanz_v2_20261121.json"
+BERICHT = HIER / "gesamtbilanz_v2_20261121.md"
 
 
 def lade(pfad: Path) -> list[dict]:
@@ -104,6 +105,110 @@ def hybrid(teil: list[dict], haupt: dict[str, dict], ersatz: dict[str, dict]) ->
         if not hat and rid in ersatz:
             aus[rid] = ersatz[rid]
     return aus
+
+
+def markdown(bericht: dict) -> str:
+    """Berichtstext aus denselben Zahlen, die im JSON stehen."""
+    def f(wert) -> str:
+        return "n. d." if wert is None else f"{wert:.4f}"
+
+    status = bericht["laufstatus_v2"]
+    gold = bericht["gold"]
+    zeilen = [
+        "# Gesamtbilanz des v2-Volltextlaufs",
+        "",
+        f"Stand: {bericht['stand']} · Lauf `glm_volltext699_v2_20261121` · "
+        "Quelle: `gesamtbilanz_v2_20261121.json` (dieses Skript erzeugt beide Dateien).",
+        "",
+        "## 0. Prüfpunkte vor der Lesart",
+        "",
+        "| Prüfpunkt | Wert |",
+        "|---|---|",
+        f"| Gold zwischen v2-Korpus und Original identisch | **{gold['identisch']}** |",
+        f"| Gold-Hash v2-Korpus | `{gold['hash_v2_korpus'][:16]}…` |",
+        f"| Gold-Hash Original | `{gold['hash_original'][:16]}…` |",
+        f"| Records ohne Original-Gegenstück | {len(gold['records_ohne_original'])} |",
+        f"| v2 abgeschlossen | {status['fertig']}/{status['gesamt']} |",
+        f"| Fehlerklassen | {status['klassen']} |",
+        f"| Ausgabe-Tokens | {status['ausgabe_tokens']:,} |",
+        f"| Modellzeit je Record | {status['sekunden_je_record']} s |",
+        "",
+        "Kein Goldwert wurde verändert, keine Matchingregel gelockert. Beide "
+        "Umfänge sind getrennt ausgewiesen: **End-to-End** zählt alle Goldzellen, "
+        "**Conditional** nur Records mit Vorhersagezellen.",
+        "",
+        "## Kurzbefund",
+        "",
+    ]
+
+    gesamt = bericht["ergebnisse"]["alle_699"]
+    ref = bericht["ergebnisse"]["referenz_20"]
+    e_v2, e_alt = gesamt["v2_volltext"]["end_to_end"], gesamt["baseline"]["end_to_end"]
+    c_v2, c_alt = gesamt["v2_volltext"]["conditional"], gesamt["baseline"]["conditional"]
+    r_v2, r_alt = ref["v2_volltext"], ref["baseline"]
+    zeilen += [
+        f"- Auf allen 699 Records liegt v2 **End-to-End** bei {f(e_v2['f1'])} gegen "
+        f"{f(e_alt['f1'])} für die Baseline ({e_v2['f1'] - e_alt['f1']:+.4f}). Der Gewinn ist Abdeckung: v2 beantwortet "
+        f"{gesamt['v2_volltext']['deckung']['records_mit_zellen']} Records, die Baseline "
+        f"{gesamt['baseline']['deckung']['records_mit_zellen']}.",
+        f"- **Conditional** liegt v2 zurück: {f(c_v2['f1'])} gegen {f(c_alt['f1'])} "
+        f"({c_v2['f1'] - c_alt['f1']:+.4f}). Auf den Records, die beide beantworten, "
+        "extrahiert v2 also nicht besser, sondern erzeugt mehr FP.",
+        f"- Auf den 20 Referenz-Records liegt v2 in der alten Logik bei "
+        f"{f(r_v2['yun_alt']['f1'])} gegen {f(r_alt['yun_alt']['f1'])} für die Baseline; die "
+        f"berichtete 0,8369 stammt aus einem Lauf auf genau diesen 20 Records.",
+        "- Auf den 103 P5-Records ist v2 praktisch gleichauf mit dem P5-Lauf "
+        f"({f(bericht['ergebnisse']['p5_103']['v2_volltext']['end_to_end']['f1'])} gegen "
+        f"{f(bericht['ergebnisse']['p5_103']['p5_24000']['end_to_end']['f1'])}); beide "
+        "scheitern an denselben Records.",
+        "",
+    ]
+
+    titel = {
+        "alle_699": "1. Alle 699 Records (Grundgesamtheit)",
+        "referenz_20": "2. Die 20 Referenz-Records (78 Goldzellen)",
+        "p5_103": "3. Die 103 P5-Records (Budget-Ausfälle der Baseline)",
+    }
+    hinweise = {
+        "alle_699": "Die Zeile `hybrid_v2_p5` ersetzt v2-Zeilen ohne Zellen durch die "
+        "P5-Zeile; sie ist der Anschluss an die früher berichtete 0,7661 und keine "
+        "eigene Messung. `v1_vorlauf` ist der abgebrochene Lauf und deckt nur seine "
+        "eigenen Records ab.",
+        "referenz_20": "`yun20_historic` ist der Lauf hinter der berichteten 0,8369. "
+        "Der Abstand zu 0,8369 ist reine Rundung; die Zahl entsteht in der alten "
+        "`yun_alt`-Logik, die Dubletten und Fremdschlüssel nicht als FP führt.",
+        "p5_103": "`p5_24000` ist derselbe Prompt mit 24.000 Tokens auf genau diesen "
+        "103 Records. Ein Vergleich mit P5 über alle 699 wäre ein Deckungsartefakt "
+        "(596 Records ohne Zeile).",
+    }
+
+    for name, teil in bericht["ergebnisse"].items():
+        zeilen += [f"## {titel[name]}", "", hinweise[name], "",
+                   "| Quelle | Records mit Zellen | TP | FP | FN | P | R | F1 E2E | F1 Conditional | F1 `yun_alt` |",
+                   "|---|---:|---:|---:|---:|---|---|---|---|---|"]
+        for quelle, k in teil.items():
+            e, c, a, d = k["end_to_end"], k["conditional"], k["yun_alt"], k["deckung"]
+            zeilen.append(
+                f"| {quelle} | {d['records_mit_zellen']}/{d['records']} | {e['tp']} | {e['fp']} | {e['fn']} | "
+                f"{f(e['precision'])} | {f(e['recall'])} | **{f(e['f1'])}** | {f(c['f1'])} | {f(a['f1'])} |"
+            )
+        zeilen.append("")
+
+    zeilen += [
+        "## 4. Lesart und Grenzen",
+        "",
+        "- Die 20 Referenz-Records sind eine geschichtete Stichprobe, kein unabhängiger "
+        "Holdout; bei 78 Goldzellen sind Abstände unter etwa 0,05 nicht belastbar.",
+        "- Der v2-Korpus enthält Tabellen aus `<back>`/`<floats-group>`, der Baseline-Korpus "
+        "nicht. Der Unterschied zwischen den Quellen ist deshalb **Textzugang plus "
+        "Prompt-Länge**, nicht das Modell.",
+        "- End-to-End ist die Vergleichsbasis, weil sich die Deckung zwischen den Quellen "
+        "ändert. Conditional-Zahlen ohne Deckungsangabe sind nicht vergleichbar.",
+        "- Modell, Temperatur und Prompt-Fassung sind in allen Läufen identisch "
+        "(`gwdg/glm-5.3`, Temperatur 0,0, `v2_timepoint_cb`).",
+        "",
+    ]
+    return "\n".join(zeilen)
 
 
 def main() -> None:
@@ -177,6 +282,7 @@ def main() -> None:
             bericht["ergebnisse"][name][quelle] = kennzahlen(teil, zeilen)
 
     AUSGABE.write_text(json.dumps(bericht, ensure_ascii=False, indent=2), encoding="utf-8")
+    BERICHT.write_text(markdown(bericht), encoding="utf-8")
 
     def fmt(wert) -> str:
         return "n. d." if wert is None else f"{wert:.4f}"

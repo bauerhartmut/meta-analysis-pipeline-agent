@@ -1,5 +1,12 @@
 # Zwischenstand v2-Volltextlauf
 
+> **Endstand: 699/699, abgeschlossen am 22.11.2026.** Die belastbaren Zahlen
+> stehen in `gesamtbilanz_v2_20261121.md`: v2 erreicht End-to-End **0,7574**
+> gegen 0,7389 der Baseline (+0,0185), conditional **0,7862** gegen 0,8152
+> (−0,0290). Auf den 20 Referenz-Records steht v2 in der alten Logik bei
+> 0,8714 (Baseline 0,7907, historischer Lauf 0,8369). Die Datei unten bleibt
+> als Verlaufsprotokoll der Zwischenstände stehen.
+
 > **Nachtrag bei 656 von 699 Records (93,8 %) — die Lage hat sich gedreht.**
 > End-to-End liegt v2 nur noch mit +0,0188 vorn (0,7704 gegen 0,7516),
 > **conditional liegt v2 jetzt zurück** (0,7988 gegen 0,8265, −0,0277).
