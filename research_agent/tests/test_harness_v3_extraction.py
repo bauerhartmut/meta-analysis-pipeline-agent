@@ -50,6 +50,30 @@ def _find(candidates, field_name):
     return [c for c in candidates if c.field == field_name]
 
 
+TWO_TABLES_MD = """
+## Table 1
+
+| Outcome | Intervention | Control |
+|---|---|---|
+| Weight | 1.0 (0.5) | 2.0 (0.6) |
+
+## Table 2
+
+| Outcome | Intervention | Control |
+|---|---|---|
+| Weight | 3.0 (0.7) | 4.0 (0.8) |
+"""
+
+
+def test_candidate_ids_sind_je_record_eindeutig():
+    """Zwei Tabellen desselben Records duerfen keine ID doppelt vergeben."""
+    _, _, candidates, _ = _extract(TWO_TABLES_MD)
+    ids = [c.candidate_id for c in candidates]
+    assert len(ids) == len(set(ids))
+    means = [c.candidate_id for c in _find(candidates, "intervention_mean")]
+    assert len(means) == len(set(means)) == 2
+
+
 def test_continuous_table_yields_mean_and_sd_per_arm():
     _, _, candidates, stats = _extract(MAIN_MD)
     means = _find(candidates, "intervention_mean")

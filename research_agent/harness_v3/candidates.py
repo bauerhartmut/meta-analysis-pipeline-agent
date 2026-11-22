@@ -233,12 +233,20 @@ def table_candidates(
     record_id: str = "",
     context: Optional[Dict[str, Any]] = None,
     stats: Optional[ExtractionStats] = None,
+    counter_start: int = 0,
 ) -> List[Candidate]:
-    """Alle Kandidaten einer Tabelle, deterministisch und ohne Gold."""
+    """Alle Kandidaten einer Tabelle, deterministisch und ohne Gold.
+
+    ``counter_start`` setzt den Zaehler der ``candidate_id`` fort. Ohne das
+    begann jede Tabelle bei 001, sodass derselbe Record fuer dasselbe Feld
+    mehrere Kandidaten mit identischer ID bekam (auf dem Holdout 407 IDs,
+    ``yun2024:474``-``482``). ``extract_candidates`` zaehlt deshalb ueber alle
+    Tabellen eines Records durch.
+    """
     context = context or {}
     outcome_type = str(context.get("outcome_type") or "").lower()
     out: List[Candidate] = []
-    counter = 0
+    counter = counter_start
     for row_index, row in enumerate(table.rows):
         if not row:
             continue
@@ -401,20 +409,23 @@ def extract_candidates(
     context = record.get("context") or {}
     record_id = str(record.get("record_id") or "")
     candidates: List[Candidate] = []
+    table_counter = 0  # eine ID je (Record, Feld) - auch ueber Tabellengrenzen
     for unit in index.tables():
         table = index.table_objects.get(unit.table_id)
         if table is None:
             continue
         stats.tables_seen += 1
-        candidates.extend(
-            table_candidates(
-                table,
-                document_id=document_id or index.document_id,
-                record_id=record_id,
-                context=context,
-                stats=stats,
-            )
+        produced = table_candidates(
+            table,
+            document_id=document_id or index.document_id,
+            record_id=record_id,
+            context=context,
+            stats=stats,
+            counter_start=table_counter,
         )
+        # Jeder Kandidat erhoeht den Zaehler genau einmal.
+        table_counter += len(produced)
+        candidates.extend(produced)
     stats.non_endpoint_rows = sum(
         1 for c in candidates if "zeile_baseline_eigenschaft" in c.note
     )
