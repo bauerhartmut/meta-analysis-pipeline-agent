@@ -1,8 +1,10 @@
 # Einzelpruefung der 38 Zellen mit Ursache `schluessel_ohne_gold`
 
-Stand: 2026-11-22T12:10:49 · v2-Lauf glm_volltext699_v2_20261121, Gruppe gemeinsam, Ursache schluessel_ohne_gold; Gold unveraendert, kein Netzaufruf
+Stand: 2026-11-22T17:26:08 · v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten Zeilenmenge, Gruppe gemeinsam, Ursache schluessel_ohne_gold; Gold unveraendert, kein Netzaufruf
 
 Quelle: `sichtung_schluessel_ohne_gold_20261121.json`; dieses Skript erzeugt beide Dateien. Die Zellbilanz und die Ursachen-Heuristik sind unveraendert aus `fp_zerlegung_20261121.py` importiert; das Gold wurde nicht angefasst.
+
+Datengrundlage: 737 rohe Predictions-Zeilen -> 699 zusammengefuehrte Zeilen (je `record_id` die letzte Zeile mit Zellen, sonst die erste). Der alte Stand „erste Zeile gewinnt“ liest die Nachzug-Zeilen nicht; der Selbsttest bindet die Sensitivitaet an `gesamtbilanz_v2_20261121.json` (conditional TP 2027, FP 511, FN 630).
 
 ## 1. Umfang
 
@@ -26,15 +28,16 @@ Quelle: `sichtung_schluessel_ohne_gold_20261121.json`; dieses Skript erzeugt bei
 
 ## 2. Befund
 
-**23 der 38 Zellen (60.5%) sind legitime Werte, die das Gold nicht annotiert. 15 sind es nicht.**
+**23 der 38 Zellen (60.5%) sind legitime Werte, die das Gold nicht annotiert. 15 sind es nicht.
 
-Das Muster ist nicht zufaellig: In **allen** 38 Faellen fehlt das Feld im Gold vollstaendig, und in **allen** 38 Faellen steht die Zahl mit Wortgrenzen im Dokument. Die 20 betroffenen Records haben gemeinsam, dass das Gold nur einen Teil der moeglichen Zellen traegt — bei kontinuierlichen Outcomes die Mittelwerte und SD ohne Gruppengroessen, bei binaeren Outcomes Gruppengroessen und Events ohne Mittelwerte. v2 fuellt diese Luecken, weil der Volltextprompt alle Zellen abfragt.
+Das Muster ist nicht zufaellig: In **38 der 38 Faelle fehlt das Feld im Gold vollstaendig**; in **38 der 38 Faelle steht die Zahl mit Wortgrenzen im Dokument**. Die 20 betroffenen Records haben gemeinsam, dass das Gold nur einen Teil der moeglichen Zellen traegt — bei kontinuierlichen Outcomes die Mittelwerte und SD ohne Gruppengroessen, bei binaeren Outcomes Gruppengroessen und Events ohne Mittelwerte. v2 fuellt diese Luecken, weil der Volltextprompt alle Zellen abfragt.
 
 | Verdict | Zellen | Bedeutung |
 |---|---:|---|
 | `legitim_goldluecke` | 23 | Wert gehoert an diese Zelle, Gold annotiert sie nicht |
 | `zahl_richtig_feld_falsch` | 10 | Zahl steht im Dokument, aber am falschen Feld (Prozent statt Anzahl, IQR statt SD) |
 | `zahl_falsch_fremd` | 5 | Zahl gehoert zu einer anderen Kennzahl oder Gruppe |
+| `offen` | 0 | noch nicht gesichtet, zaehlt weder als legitim noch als nicht legitim |
 
 ## 3. Zellen im Einzelnen
 
@@ -128,26 +131,26 @@ Das Muster ist nicht zufaellig: In **allen** 38 Faellen fehlt das Feld im Gold v
 * **yun2024:462** `comparator_mean`/comparator = 14 — 14 ist der Anteil metabolisches Syndrom in Woche 48 ('20 participants (14%)'), nicht der Outcome (Gesamtcholesterin).
 * **yun2024:515** `comparator_group_size`/comparator = 41 — 41 ist die regionale Placebo-Teilgruppe 'North America, n = 41'; die Placebo-Gruppe hat n = 117. Falscher Bezug.
 
-## 5. Was das fuer die 0,7862 conditional bedeutet
+## 5. Was das fuer die 0.7804 conditional bedeutet
 
-Die 38 Zellen sind 7.8% der 490 FP des v2-Laufs und rund 1,5 % seiner Vorhersagezellen. Die Sensitivitaet ist deshalb klein, aber nicht null. Drei Rechnungen auf denselben TP/FP/FN der Gesamtbilanz (keine Neubewertung, keine Goldaenderung):
+Die 38 Zellen sind 7.4% der 511 FP des v2-Laufs und 1.5% seiner 2538 Vorhersagezellen. Die Sensitivitaet ist deshalb klein, aber nicht null. Drei Rechnungen auf denselben TP/FP/FN der Gesamtbilanz (keine Neubewertung, keine Goldaenderung):
 
 | Variante | TP | FP | FN | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|---:|---:|
-| Status quo | 1989 | 490 | 592 | 0.8023 | 0.7706 | 0.7862 |
-| 23 legitime Zellen nicht gewertet | 1989 | 467 | 592 | 0.8099 | 0.7706 | 0.7898 |
-| 23 Zellen als Gold + TP | 2012 | 467 | 592 | 0.8116 | 0.7727 | 0.7917 |
+| Status quo | 2027 | 511 | 630 | 0.7987 | 0.7629 | 0.7804 |
+| 23 legitime Zellen nicht gewertet | 2027 | 488 | 630 | 0.8060 | 0.7629 | 0.7838 |
+| 23 Zellen als Gold + TP | 2050 | 488 | 630 | 0.8077 | 0.7649 | 0.7857 |
 
-Die grosszuegigste Variante hebt die conditional-Kennzahl um +0.0055 F1 und +0.0093 Precision. **Die 0,7862 ist damit eine leicht zu strenge, aber keine falsche Zahl.** Sie ist eine untere Grenze der Trennschaerfe gegen dieses Gold, weil das Gold auf einem Teil der Records nur eine halbe Zellmenge traegt und eine vollstaendige Antwort dort zwangslaeufig FP erzeugt.
+Die grosszuegigste Variante hebt die conditional-Kennzahl um +0.0054 F1 und +0.0091 Precision. **Die 0.7804 ist damit eine leicht zu strenge, aber keine falsche Zahl.** Sie ist eine untere Grenze der Trennschaerfe gegen dieses Gold, weil das Gold auf einem Teil der Records nur eine halbe Zellmenge traegt und eine vollstaendige Antwort dort zwangslaeufig FP erzeugt.
 
 Drei Einschraenkungen gehoeren dazu:
 
-1. **Der Abstand zur Baseline (0,8152 conditional) erklaert sich daraus nicht.** Selbst mit allen 23 Zellen als TP bleibt v2 unter der Baseline. Die Baseline bewertet nur 545 Records, v2 dagegen 613 — sie hat den Vorteil der kleineren, leichteren Auswahl. Der Vergleich ist ein Abdeckungsvergleich, kein Qualitaetsvergleich.
-2. **Die Metrik ist an der Record-Ebene bereits grosszuegig, an der Zellebene nicht.** Records ganz ohne Goldzellen zaehlen ihre Vorhersagezellen nicht als FP (`zellen_ohne_gold`, 42 Zellen). Derselbe Sachverhalt — Gold unvollstaendig — wird eine Ebene tiefer als FP gezaehlt. Das ist eine Definitionsentscheidung, keine Modellleistung.
+1. **Der Abstand zur Baseline (0.8152 conditional) erklaert sich daraus nicht.** Selbst mit allen 23 Zellen als TP bleibt v2 unter der Baseline. Die Baseline bewertet nur 545 Records, v2 dagegen 631 — sie hat den Vorteil der kleineren, leichteren Auswahl. Der Vergleich ist ein Abdeckungsvergleich, kein Qualitaetsvergleich.
+2. **Die Metrik ist an der Record-Ebene bereits grosszuegig, an der Zellebene nicht.** Records ganz ohne Goldzellen zaehlen ihre Vorhersagezellen nicht als FP (`zellen_ohne_gold`, 43 Zellen). Derselbe Sachverhalt — Gold unvollstaendig — wird eine Ebene tiefer als FP gezaehlt. Das ist eine Definitionsentscheidung, keine Modellleistung.
 3. **Die 15 nicht legitimen Zellen sind der eigentliche Befund.** Sie zeigen drei konkrete Fehlerklassen: Prozentwert als Anzahl oder Mittelwert (10 Zellen), IQR als Standardabweichung (2), fremde Kennzahl oder Teilgruppe (3). Das ist die Rechnung fuer eine vollstaendige Acht-Zellen-Antwort und ohne Goldaenderung adressierbar.
 
 ## 6. Grenzen der Pruefung
 
 * Die Auswahl der 38 Zellen stammt aus der Heuristik, nicht aus einer Goldentscheidung; die Heuristik prueft `schluessel_ohne_gold` zuerst und ueberdeckt damit andere Merkmale (etwa Skalierung).
-* Die Textsuche der Heuristik arbeitet mit Teilstrings und findet bei ganzen Zahlen auch `11` in `115 %`. Fuer alle 38 Zellen wurde deshalb zusaetzlich mit Wortgrenzen geprueft: In 38 von 38 Faellen steht die Zahl als eigene Zahl im Text. Die Fundstelle allein sagt aber nichts ueber die Semantik — genau dafuer gibt es die manuelle Sichtung.
+* Die Textsuche der Heuristik arbeitet mit Teilstrings und findet bei ganzen Zahlen auch `11` in `115 %`. Fuer alle Zellen wurde deshalb zusaetzlich mit Wortgrenzen geprueft: In 38 von 38 Faellen steht die Zahl als eigene Zahl im Text. Die Fundstelle allein sagt aber nichts ueber die Semantik — genau dafuer gibt es die manuelle Sichtung.
 * Die Verdicts sind am Dokumenttext begruendet und im Skript hinterlegt. Wer sie aendert, muss die Begruendung mit aendern; der Bericht druckt sie.

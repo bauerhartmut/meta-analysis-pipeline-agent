@@ -8,7 +8,10 @@ Vorgehen, offline und ohne Goldaenderung:
 
 1. Dieselbe Zellbilanz und dieselbe Ursachen-Heuristik wie in
    ``fp_zerlegung_20261121.py`` (Import, keine Kopie). Die Heuristik wird
-   **nicht** nachjustiert; sie liefert weiterhin 38 Zellen.
+   **nicht** nachjustiert. Gelesen wird die **zusammengefuehrte Zeilenmenge**
+   (``index_zusammengefuehrt``: je ``record_id`` die letzte Zeile mit Zellen,
+   sonst die erste); der alte Stand "erste Zeile gewinnt" liest die 38
+   Nachzug-Zeilen nicht und liefert eine andere Zellmenge.
 2. Fuer jede Zelle werden Rohgold, der Goldwert des anderen Arms, die
    Prozent-Entsprechung zu den Gold-Events und bis zu drei Textstellen
    gesammelt. Zusaetzlich wird geprueft, ob die Zahl mit Wortgrenzen im Text
@@ -35,12 +38,14 @@ from typing import Any
 
 from fp_zerlegung_20261121 import (
     BASELINE,
+    ERWARTET,
     HIER,
     RECORDS,
     V2,
     dokumenttext,
     gruppen_von,
     index,
+    index_zusammengefuehrt,
     klassifiziere,
     lade,
     zellbilanz,
@@ -310,7 +315,7 @@ def kennzahlen(tp: int, fp: int, fn: int) -> dict[str, Any]:
 
 def sammle() -> list[dict[str, Any]]:
     records = lade(RECORDS)
-    v2 = index(lade(V2))
+    v2 = index_zusammengefuehrt(lade(V2))
     alt = index(lade(BASELINE))
 
     gold_je_record: dict[str, dict[tuple[str, ...], float]] = {}
@@ -435,6 +440,25 @@ def main() -> None:
     je_verdict = Counter(z["verdict"] for z in zellen)
     gesamt = json.loads(GESAMT.read_text(encoding="utf-8"))
     basis = gesamt["ergebnisse"]["alle_699"]["v2_volltext"]["conditional"]
+    # Selbsttest: die Sensitivitaet wird auf die veroeffentlichte Bilanz gerechnet.
+    # Steht die nicht auf dem zusammengefuehrten Stand, waere sie gegen eine
+    # veraltete Zahl geschrieben.
+    if (basis["tp"], basis["fp"]) != (ERWARTET["tp"], ERWARTET["fp"]):
+        raise SystemExit(
+            f"ABBRUCH: gesamtbilanz_v2_20261121.json steht auf TP {basis['tp']} "
+            f"FP {basis['fp']}, erwartet TP {ERWARTET['tp']} FP {ERWARTET['fp']}. "
+            "Erst gesamtbilanz_v2_20261121.py neu laufen lassen."
+        )
+    alle = gesamt["ergebnisse"]["alle_699"]
+    baseline_cond = alle["baseline"]["conditional"]
+    deckung_v2 = alle["v2_volltext"]["deckung"]
+    vergleich = {
+        "baseline_conditional_f1": baseline_cond["f1"],
+        "baseline_records_bewertet": baseline_cond["records_bewertet"],
+        "v2_records_bewertet": basis["records_bewertet"],
+        "v2_zellen": deckung_v2["zellen"],
+        "v2_zellen_ohne_gold": deckung_v2["zellen_ohne_gold"],
+    }
     legitim = je_verdict.get("legitim_goldluecke", 0)
     nicht_legitim = len(zellen) - legitim - je_verdict.get("offen", 0)
     tp, fp, fn = basis["tp"], basis["fp"], basis["fn"]
@@ -446,8 +470,20 @@ def main() -> None:
 
     ergebnis = {
         "stand": time.strftime("%Y-%m-%dT%H:%M:%S"),
-        "geltung": "v2-Lauf glm_volltext699_v2_20261121, Gruppe gemeinsam, "
-                   "Ursache schluessel_ohne_gold; Gold unveraendert, kein Netzaufruf",
+        "geltung": "v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten "
+                   "Zeilenmenge, Gruppe gemeinsam, Ursache schluessel_ohne_gold; "
+                   "Gold unveraendert, kein Netzaufruf",
+        "zeilenmenge": {
+            "roh": len(lade(V2)),
+            "zusammengefuehrt": len(index_zusammengefuehrt(lade(V2))),
+            "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile",
+        },
+        "selbsttest": {
+            "ok": True,
+            "erwartet": ERWARTET,
+            "ist": {"tp": basis["tp"], "fp": basis["fp"], "fn": basis["fn"]},
+        },
+        "vergleich": vergleich,
         "zellen": len(zellen),
         "je_record": len({z["record_id"] for z in zellen}),
         "je_feld": dict(Counter(z["feld"] for z in zellen).most_common()),
@@ -458,6 +494,7 @@ def main() -> None:
         "nicht_legitim": nicht_legitim,
         "anteil_legitim": round(legitim / len(zellen), 4),
         "anteil_an_allen_fp": round(len(zellen) / fp, 4),
+        "anteil_an_vorhersagezellen": round(len(zellen) / vergleich["v2_zellen"], 4),
         "conditional_basis": basis,
         "conditional_varianten": varianten,
         "eintraege": zellen,
@@ -484,8 +521,12 @@ def markdown(bericht: dict) -> str:
     nicht = bericht["nicht_legitim"]
     var = bericht["conditional_varianten"]
     basis = bericht["conditional_basis"]
+    merkmal = bericht["je_merkmal"]
+    feld_fehlt = merkmal.get("feld_fehlt_im_gold", 0)
+    mit_wg = z - merkmal.get("keine_zahl_mit_wortgrenze", 0)
+    offen = bericht["je_verdict"].get("offen", 0)
     zeilen = [
-        "# Einzelpruefung der 38 Zellen mit Ursache `schluessel_ohne_gold`",
+        f"# Einzelpruefung der {z} Zellen mit Ursache `schluessel_ohne_gold`",
         "",
         f"Stand: {bericht['stand']} · {bericht['geltung']}",
         "",
@@ -493,6 +534,13 @@ def markdown(bericht: dict) -> str:
         "erzeugt beide Dateien. Die Zellbilanz und die Ursachen-Heuristik sind "
         "unveraendert aus `fp_zerlegung_20261121.py` importiert; das Gold wurde "
         "nicht angefasst.",
+        "",
+        f"Datengrundlage: {bericht['zeilenmenge']['roh']} rohe Predictions-Zeilen -> "
+        f"{bericht['zeilenmenge']['zusammengefuehrt']} zusammengefuehrte Zeilen "
+        "(je `record_id` die letzte Zeile mit Zellen, sonst die erste). Der alte "
+        "Stand „erste Zeile gewinnt“ liest die Nachzug-Zeilen nicht; der Selbsttest "
+        "bindet die Sensitivitaet an `gesamtbilanz_v2_20261121.json` "
+        f"(conditional TP {basis['tp']}, FP {basis['fp']}, FN {basis['fn']}).",
         "",
         "## 1. Umfang",
         "",
@@ -513,11 +561,18 @@ def markdown(bericht: dict) -> str:
         "## 2. Befund",
         "",
         f"**{legitim} der {z} Zellen ({bericht['anteil_legitim']:.1%}) sind legitime "
-        f"Werte, die das Gold nicht annotiert. {nicht} sind es nicht.**",
+        f"Werte, die das Gold nicht annotiert. {nicht} sind es nicht"
+        + (f"; {offen} sind noch nicht gesichtet (Verdict `offen`)." if offen else "."),
         "",
-        "Das Muster ist nicht zufaellig: In **allen** 38 Faellen fehlt das Feld im "
-        "Gold vollstaendig, und in **allen** 38 Faellen steht die Zahl mit "
-        "Wortgrenzen im Dokument. Die 20 betroffenen Records haben gemeinsam, dass "
+        "Das Muster ist nicht zufaellig: In "
+        f"**{feld_fehlt} der {z} Faelle fehlt das Feld im Gold vollstaendig**"
+        + (
+            f", in {z - feld_fehlt} ist es nur am anderen Arm oder nicht numerisch annotiert"
+            if feld_fehlt != z
+            else ""
+        )
+        + f"; in **{mit_wg} der {z} Faelle steht die Zahl mit Wortgrenzen im Dokument**. "
+        f"Die {bericht['je_record']} betroffenen Records haben gemeinsam, dass "
         "das Gold nur einen Teil der moeglichen Zellen traegt — bei kontinuierlichen "
         "Outcomes die Mittelwerte und SD ohne Gruppengroessen, bei binaeren Outcomes "
         "Gruppengroessen und Events ohne Mittelwerte. v2 fuellt diese Luecken, weil "
@@ -528,6 +583,7 @@ def markdown(bericht: dict) -> str:
         f"| `legitim_goldluecke` | {legitim} | Wert gehoert an diese Zelle, Gold annotiert sie nicht |",
         f"| `zahl_richtig_feld_falsch` | {bericht['je_verdict'].get('zahl_richtig_feld_falsch', 0)} | Zahl steht im Dokument, aber am falschen Feld (Prozent statt Anzahl, IQR statt SD) |",
         f"| `zahl_falsch_fremd` | {bericht['je_verdict'].get('zahl_falsch_fremd', 0)} | Zahl gehoert zu einer anderen Kennzahl oder Gruppe |",
+        f"| `offen` | {offen} | noch nicht gesichtet, zaehlt weder als legitim noch als nicht legitim |",
         "",
         "## 3. Zellen im Einzelnen",
         "",
@@ -576,10 +632,11 @@ def markdown(bericht: dict) -> str:
         )
     zeilen += [
         "",
-        "## 5. Was das fuer die 0,7862 conditional bedeutet",
+        f"## 5. Was das fuer die {basis['f1']:.4f} conditional bedeutet",
         "",
-        f"Die 38 Zellen sind {bericht['anteil_an_allen_fp']:.1%} der {basis['fp']} FP des "
-        "v2-Laufs und rund 1,5 % seiner Vorhersagezellen. Die Sensitivitaet ist "
+        f"Die {z} Zellen sind {bericht['anteil_an_allen_fp']:.1%} der {basis['fp']} FP des "
+        f"v2-Laufs und {bericht['anteil_an_vorhersagezellen']:.1%} seiner "
+        f"{bericht['vergleich']['v2_zellen']} Vorhersagezellen. Die Sensitivitaet ist "
         "deshalb klein, aber nicht null. Drei Rechnungen auf denselben TP/FP/FN "
         "der Gesamtbilanz (keine Neubewertung, keine Goldaenderung):",
         "",
@@ -601,7 +658,7 @@ def markdown(bericht: dict) -> str:
     zeilen += [
         "",
         f"Die grosszuegigste Variante hebt die conditional-Kennzahl um "
-        f"{d_f1:+.4f} F1 und {d_p:+.4f} Precision. **Die 0,7862 ist damit eine "
+        f"{d_f1:+.4f} F1 und {d_p:+.4f} Precision. **Die {basis['f1']:.4f} ist damit eine "
         "leicht zu strenge, aber keine falsche Zahl.** Sie ist eine untere Grenze "
         "der Trennschaerfe gegen dieses Gold, weil das Gold auf einem Teil der "
         "Records nur eine halbe Zellmenge traegt und eine vollstaendige Antwort "
@@ -609,14 +666,17 @@ def markdown(bericht: dict) -> str:
         "",
         "Drei Einschraenkungen gehoeren dazu:",
         "",
-        "1. **Der Abstand zur Baseline (0,8152 conditional) erklaert sich daraus "
-        f"nicht.** Selbst mit allen {legitim} Zellen als TP bleibt v2 unter der Baseline. "
-        "Die Baseline bewertet nur 545 Records, v2 dagegen 613 — sie hat den "
+        f"1. **Der Abstand zur Baseline ({bericht['vergleich']['baseline_conditional_f1']:.4f} "
+        "conditional) erklaert sich daraus nicht.** Selbst mit allen "
+        f"{legitim} Zellen als TP bleibt v2 unter der Baseline. Die Baseline bewertet nur "
+        f"{bericht['vergleich']['baseline_records_bewertet']} Records, v2 dagegen "
+        f"{bericht['vergleich']['v2_records_bewertet']} — sie hat den "
         "Vorteil der kleineren, leichteren Auswahl. Der Vergleich ist ein "
         "Abdeckungsvergleich, kein Qualitaetsvergleich.",
         "2. **Die Metrik ist an der Record-Ebene bereits grosszuegig, an der "
         "Zellebene nicht.** Records ganz ohne Goldzellen zaehlen ihre "
-        "Vorhersagezellen nicht als FP (`zellen_ohne_gold`, 42 Zellen). Derselbe "
+        "Vorhersagezellen nicht als FP (`zellen_ohne_gold`, "
+        f"{bericht['vergleich']['v2_zellen_ohne_gold']} Zellen). Derselbe "
         "Sachverhalt — Gold unvollstaendig — wird eine Ebene tiefer als FP "
         "gezaehlt. Das ist eine Definitionsentscheidung, keine Modellleistung.",
         f"3. **Die {nicht} nicht legitimen Zellen sind der eigentliche Befund.** Sie "
@@ -631,8 +691,8 @@ def markdown(bericht: dict) -> str:
         "Goldentscheidung; die Heuristik prueft `schluessel_ohne_gold` zuerst und "
         "ueberdeckt damit andere Merkmale (etwa Skalierung).",
         "* Die Textsuche der Heuristik arbeitet mit Teilstrings und findet bei "
-        "ganzen Zahlen auch `11` in `115 %`. Fuer alle 38 Zellen wurde deshalb "
-        "zusaetzlich mit Wortgrenzen geprueft: In 38 von 38 Faellen steht die Zahl "
+        "ganzen Zahlen auch `11` in `115 %`. Fuer alle Zellen wurde deshalb "
+        f"zusaetzlich mit Wortgrenzen geprueft: In {mit_wg} von {z} Faellen steht die Zahl "
         "als eigene Zahl im Text. Die Fundstelle allein sagt aber nichts ueber die "
         "Semantik — genau dafuer gibt es die manuelle Sichtung.",
         "* Die Verdicts sind am Dokumenttext begruendet und im Skript hinterlegt. "

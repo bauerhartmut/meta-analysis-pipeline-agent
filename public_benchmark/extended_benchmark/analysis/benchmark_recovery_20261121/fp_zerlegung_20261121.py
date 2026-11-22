@@ -32,6 +32,13 @@ Jede zusaetzliche Zelle bekommt genau eine Ursache, in fester Reihenfolge:
 Die Reihenfolge ist eine Heuristik: Eine Zelle kann mehrere Merkmale tragen,
 gezaehlt wird das erste zutreffende. Das steht so auch im Bericht.
 
+Datengrundlage ist die **zusammengefuehrte Zeilenmenge** des Laufs
+(``index_zusammengefuehrt``: je ``record_id`` die letzte Zeile mit Zellen, sonst
+die erste). Die alte Regel "erste Zeile gewinnt" liest die 38 Nachzug-Zeilen
+nicht und rechnet deshalb mit weniger FP; sie wird als ``vergleich_erstlauf``
+mitgefuehrt, damit der Unterschied sichtbar bleibt. Ein Selbsttest bricht ab,
+wenn TP/FP nicht den Stand von ``gesamtbilanz_v2_20261121.json`` treffen.
+
 Aufruf:
     ../../.venv/bin/python fp_zerlegung_20261121.py
 """
@@ -52,8 +59,15 @@ REPO = BENCH.parents[1]
 RECORDS = BENCH / "records" / "yun699_volltext_v2.jsonl"
 V2 = BENCH / "runs" / "glm_volltext699_v2_20261121" / "predictions.jsonl"
 BASELINE = BENCH / "runs" / "glm_auswertung_20261117" / "predictions.jsonl"
+ZUSAMMEN = HIER / "predictions_nachzug_20261122.jsonl"
 AUSGABE = HIER / "fp_zerlegung_20261121.json"
 BERICHT = HIER / "fp_zerlegung_20261121.md"
+GESAMT = HIER / "gesamtbilanz_v2_20261121.json"
+
+# Gemessener Stand der zusammengefuehrten 699er-Bilanz (conditional; wie hier
+# zaehlen Records ohne numerisches Gold keine FP). Weicht er ab, ist die
+# Predictionsdatei nicht mehr die, ueber die berichtet wurde.
+ERWARTET = {"tp": 2027, "fp": 511}
 
 TEXT: dict[str, str] = {}
 
@@ -63,11 +77,32 @@ def lade(pfad: Path) -> list[dict]:
 
 
 def index(zeilen: list[dict]) -> dict[str, dict]:
+    """Erste Zeile je record_id gewinnt (Erstlauf-Stand, fuer den Vergleich)."""
     aus: dict[str, dict] = {}
     for zeile in zeilen:
         rid = str(zeile.get("record_id") or "")
         if rid and rid not in aus:
             aus[rid] = zeile
+    return aus
+
+
+def index_zusammengefuehrt(zeilen: list[dict]) -> dict[str, dict]:
+    """Letzte Zeile mit Zellen je record_id, sonst die erste Zeile.
+
+    Dieselbe Regel wie ``index_zusammengefuehrt`` in
+    ``gesamtbilanz_v2_20261121.py`` und ``zusammenfuehren`` in
+    ``nachzug_bilanz_20261122.py``. ``index()`` liest die 38 Nachzug-Zeilen nie,
+    weil sie hinter den Ausfallzeilen stehen.
+    """
+    gruppen: dict[str, list[dict]] = {}
+    for zeile in zeilen:
+        rid = str(zeile.get("record_id") or "")
+        if rid:
+            gruppen.setdefault(rid, []).append(zeile)
+    aus: dict[str, dict] = {}
+    for rid, reihe in gruppen.items():
+        mit_zellen = [z for z in reihe if ((z.get("predicted") or {}).get("cells"))]
+        aus[rid] = mit_zellen[-1] if mit_zellen else reihe[0]
     return aus
 
 
@@ -179,9 +214,13 @@ def gruppen_von(record: dict, zeile: dict | None) -> dict[str, float]:
     return aus
 
 
-def main() -> None:
+def zerlege(v2: dict[str, dict]) -> dict[str, Any]:
+    """Vollstaendige Zerlegung fuer genau eine v2-Zeilenmenge.
+
+    Laedt Records, Baseline und Gold selbst, damit derselbe Code sowohl auf der
+    zusammengefuehrten Zeilenmenge als auch auf dem Erstlauf laufen kann.
+    """
     records = lade(RECORDS)
-    v2 = index(lade(V2))
     alt = index(lade(BASELINE))
 
     gold_je_record: dict[str, dict[tuple[str, ...], float]] = {}
@@ -307,11 +346,80 @@ def main() -> None:
         "baseline_tp_ohne_v2_tp_gemeinsam": baseline_tp_ohne_v2,
     }
     ergebnis["beispiele"] = sorted(alle_zusatz, key=lambda e: (e["gruppe"], e["ursache"], e["feld"]))[:30]
+    return ergebnis
+
+
+def main() -> None:
+    records = lade(RECORDS)
+    roh = lade(V2)
+    erstlauf = index(roh)
+    zusammengefuehrt = index_zusammengefuehrt(roh)
+    if len(zusammengefuehrt) != len(records):
+        raise SystemExit(
+            f"ABBRUCH: {len(zusammengefuehrt)} statt {len(records)} Records nach der Zusammenfuehrung"
+        )
+
+    jetzt = zerlege(zusammengefuehrt)
+    vorher = zerlege(erstlauf)
+
+    # Selbsttest: die zusammengefuehrte Zerlegung muss den gemessenen Stand der
+    # Gesamtbilanz treffen. Sonst ist die Predictionsdatei nicht mehr die, ueber
+    # die berichtet wurde, und dieses Skript gibt keine Zahlen aus.
+    gesamt = json.loads(GESAMT.read_text(encoding="utf-8"))
+    veroeffentlicht = gesamt["ergebnisse"]["alle_699"]["v2_volltext"]["conditional"]
+    def ist_summe(feld: str) -> int:
+        return jetzt["summen"]["tp_v2" if feld == "tp" else "fp_v2"]
+
+    abweichungen: list[str] = []
+    for feld, soll in ERWARTET.items():
+        habe = ist_summe(feld)
+        if habe != soll:
+            abweichungen.append(f"{feld}: erwartet {soll}, gerechnet {habe}")
+    for feld in ("tp", "fp"):
+        if ist_summe(feld) != veroeffentlicht[feld]:
+            abweichungen.append(
+                f"{feld}: gesamtbilanz_v2_20261121.json sagt {veroeffentlicht[feld]}, "
+                f"diese Zerlegung rechnet {ist_summe(feld)}"
+            )
+    if abweichungen:
+        raise SystemExit(
+            "ABBRUCH: die Zerlegung trifft nicht den gemessenen Stand der "
+            "zusammengefuehrten 699er-Bilanz:\n  " + "\n  ".join(abweichungen)
+        )
+
+    ergebnis: dict[str, Any] = {
+        "stand": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        "geltung": "v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten "
+                   "Zeilenmenge gegen Baseline glm_auswertung_20261117, Gold "
+                   "unveraendert, kein Netzaufruf",
+        "zeilenmenge": {
+            "roh": len(roh),
+            "zusammengefuehrt": len(zusammengefuehrt),
+            "records": len(records),
+            "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile",
+            "datei": ZUSAMMEN.name,
+        },
+        "pruefung": {
+            "ok": True,
+            "erwartet": ERWARTET,
+            "ist": {"tp": jetzt["summen"]["tp_v2"], "fp": jetzt["summen"]["fp_v2"]},
+            "stimmig_mit_gesamtbilanz": True,
+        },
+        "gruppen": jetzt["gruppen"],
+        "summen": jetzt["summen"],
+        "beispiele": jetzt["beispiele"],
+        "vergleich_erstlauf": vorher,
+    }
 
     AUSGABE.write_text(json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
     BERICHT.write_text(markdown(ergebnis), encoding="utf-8")
 
     s = ergebnis["summen"]
+    gemeinsam = ergebnis["gruppen"]["gemeinsam"]
+    print(f"Zeilenmenge v2: {len(roh)} roh -> {len(zusammengefuehrt)} zusammengefuehrt "
+          f"({len(records)} Records), Selbsttest ok: TP {s['tp_v2']} FP {s['fp_v2']}")
+    print(f"Erstlauf (erste Zeile): TP {vorher['summen']['tp_v2']} "
+          f"FP {vorher['summen']['fp_v2']}")
     print(f"Records-Gruppen: gemeinsam {gemeinsam['records']}, "
           f"nur v2 {ergebnis['gruppen']['nur_v2']['records']}, "
           f"nur Baseline {ergebnis['gruppen']['nur_baseline']['records']}")
@@ -331,6 +439,8 @@ def markdown(bericht: dict) -> str:
     s = bericht["summen"]
     g = bericht["gruppen"]
     gemeinsam, nur_v2 = g["gemeinsam"], g["nur_v2"]
+    zm = bericht["zeilenmenge"]
+    vor = bericht["vergleich_erstlauf"]
 
     zeilen = [
         "# Zusaetzliche FP des v2-Laufs: Zerlegung nach Feld, Arm und Ursache",
@@ -338,6 +448,35 @@ def markdown(bericht: dict) -> str:
         f"Stand: {bericht['stand']} · {bericht['geltung']}",
         "",
         "Quelle: `fp_zerlegung_20261121.json`; dieses Skript erzeugt beide Dateien.",
+        "",
+        "## 0. Zeilenmenge und Selbsttest",
+        "",
+        "| Prüfpunkt | Wert |",
+        "|---|---|",
+        f"| Zeilenmenge v2 | {zm['roh']} roh -> **{zm['zusammengefuehrt']} zusammengefuehrt** |",
+        f"| Regel | {zm['regel']} |",
+        f"| Selbsttest | **{bericht['pruefung']['ok']}** — TP {bericht['pruefung']['ist']['tp']}, "
+        f"FP {bericht['pruefung']['ist']['fp']}, deckungsgleich mit `gesamtbilanz_v2_20261121.json` |",
+        "",
+        "Alle Zahlen unten stehen auf der zusammengefuehrten Zeilenmenge. Der alte "
+        "Stand („erste Zeile je record_id“) ist zum Abgleich mitgefuehrt, weil er die "
+        "19 vom Nachzug geretteten Records nicht liest:",
+        "",
+        "| Groesse | Erstlauf (erste Zeile) | zusammengefuehrt | Differenz |",
+        "|---|---:|---:|---:|",
+        f"| FP v2 | {vor['summen']['fp_v2']} | **{s['fp_v2']}** | "
+        f"{s['fp_v2'] - vor['summen']['fp_v2']:+d} |",
+        f"| TP v2 | {vor['summen']['tp_v2']} | **{s['tp_v2']}** | "
+        f"{s['tp_v2'] - vor['summen']['tp_v2']:+d} |",
+        f"| Records in `gemeinsam` | {vor['gruppen']['gemeinsam']['records']} | "
+        f"{gemeinsam['records']} | "
+        f"{gemeinsam['records'] - vor['gruppen']['gemeinsam']['records']:+d} |",
+        f"| Records in `nur_v2` | {vor['gruppen']['nur_v2']['records']} | "
+        f"{nur_v2['records']} | "
+        f"{nur_v2['records'] - vor['gruppen']['nur_v2']['records']:+d} |",
+        f"| Zusaetzliche FP gesamt | {vor['summen']['zusatz_fp_gesamt']} | "
+        f"{s['zusatz_fp_gesamt']} | "
+        f"{s['zusatz_fp_gesamt'] - vor['summen']['zusatz_fp_gesamt']:+d} |",
         "",
         "## 1. Wo die FP-Differenz entsteht",
         "",

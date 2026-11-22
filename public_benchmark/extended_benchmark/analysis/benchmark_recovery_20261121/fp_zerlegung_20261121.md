@@ -1,62 +1,80 @@
 # Zusaetzliche FP des v2-Laufs: Zerlegung nach Feld, Arm und Ursache
 
-Stand: 2026-11-22T11:35:58 · v2-Lauf glm_volltext699_v2_20261121 gegen Baseline glm_auswertung_20261117, Gold unveraendert, kein Netzaufruf
+Stand: 2026-11-22T17:25:05 · v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten Zeilenmenge gegen Baseline glm_auswertung_20261117, Gold unveraendert, kein Netzaufruf
 
 Quelle: `fp_zerlegung_20261121.json`; dieses Skript erzeugt beide Dateien.
+
+## 0. Zeilenmenge und Selbsttest
+
+| Prüfpunkt | Wert |
+|---|---|
+| Zeilenmenge v2 | 737 roh -> **699 zusammengefuehrt** |
+| Regel | je record_id die letzte Zeile mit Zellen, sonst die erste Zeile |
+| Selbsttest | **True** — TP 2027, FP 511, deckungsgleich mit `gesamtbilanz_v2_20261121.json` |
+
+Alle Zahlen unten stehen auf der zusammengefuehrten Zeilenmenge. Der alte Stand („erste Zeile je record_id“) ist zum Abgleich mitgefuehrt, weil er die 19 vom Nachzug geretteten Records nicht liest:
+
+| Groesse | Erstlauf (erste Zeile) | zusammengefuehrt | Differenz |
+|---|---:|---:|---:|
+| FP v2 | 490 | **511** | +21 |
+| TP v2 | 1989 | **2027** | +38 |
+| Records in `gemeinsam` | 539 | 546 | +7 |
+| Records in `nur_v2` | 90 | 102 | +12 |
+| Zusaetzliche FP gesamt | 175 | 194 | +19 |
 
 ## 1. Wo die FP-Differenz entsteht
 
 | Groesse | Wert |
 |---|---:|
-| FP v2 (alle 699) | 490 |
+| FP v2 (alle 699) | 511 |
 | FP Baseline (alle 699) | 374 |
-| Differenz | **+116** |
-| davon auf gemeinsam beantworteten Records | 62 |
-| davon auf Records, die nur v2 beantwortet hat | 113 |
+| Differenz | **+137** |
+| davon auf gemeinsam beantworteten Records | 68 |
+| davon auf Records, die nur v2 beantwortet hat | 126 |
 
-**Die Praemisse stimmt so nicht.** Die FP-Differenz von +116 Zellen entsteht nicht auf den gemeinsam beantworteten Records, sondern ueberwiegend auf den Records, die die Baseline gar nicht bearbeitet hat: dort hat die Baseline null FP, jede v2-Zelle ist automatisch zusaetzlich. Auf den gemeinsam beantworteten Records stehen 62 v2-Zellen ohne Gegenstueck in der Baseline und 364 Baseline-Zellen ohne Gegenstueck in v2; netto also +13 FP.
+**Die Praemisse stimmt so nicht.** Die FP-Differenz von +137 Zellen entsteht nicht auf den gemeinsam beantworteten Records, sondern ueberwiegend auf den Records, die die Baseline gar nicht bearbeitet hat: dort hat die Baseline null FP, jede v2-Zelle ist automatisch zusaetzlich. Auf den gemeinsam beantworteten Records stehen 68 v2-Zellen ohne Gegenstueck in der Baseline und 368 Baseline-Zellen ohne Gegenstueck in v2; netto also +17 FP.
 
 | Gruppe | Records | TP v2 | TP Baseline | FP v2 | FP Baseline |
 |---|---:|---:|---:|---:|---:|
-| beide antworten | 539 | 1805 | 1800 | 377 | 364 |
-| nur v2 antwortet | 90 | 184 | 0 | 113 | 0 |
-| nur Baseline antwortet | 20 | 0 | 44 | 0 | 10 |
+| beide antworten | 546 | 1823 | 1818 | 385 | 368 |
+| nur v2 antwortet | 102 | 204 | 0 | 126 | 0 |
+| nur Baseline antwortet | 13 | 0 | 26 | 0 | 6 |
 
 Baseline-TP auf gemeinsam beantworteten Records, fuer die v2 am selben Schluessel keinen TP hat: **28**.
 
 ## 2. Zusaetzliche FP auf gemeinsam beantworteten Records
 
-Grundgesamtheit: 539 Records, 62 Zellen ohne Gegenstueck in der Baseline.
+Grundgesamtheit: 546 Records, 68 Zellen ohne Gegenstueck in der Baseline.
 
 ### 2.1 Nach Feld
 
 | Feld | Zellen |
 |---|---:|
-| `comparator_group_size` | 14 |
-| `intervention_group_size` | 13 |
+| `comparator_group_size` | 15 |
+| `intervention_group_size` | 14 |
 | `comparator_mean` | 11 |
 | `intervention_mean` | 11 |
-| `comparator_events` | 4 |
+| `comparator_events` | 6 |
+| `intervention_events` | 4 |
 | `intervention_standard_deviation` | 4 |
 | `comparator_standard_deviation` | 3 |
-| `intervention_events` | 2 |
 
 ### 2.2 Nach Arm
 
 | Arm | Zellen |
 |---|---:|
-| comparator | 32 |
-| intervention | 30 |
+| comparator | 35 |
+| intervention | 33 |
 
 ### 2.3 Nach Ursache
 
 | Ursache | Zellen | Anteil |
 |---|---:|---:|
-| `schluessel_ohne_gold` | 38 | 61.3% |
-| `wert_im_dokument` | 17 | 27.4% |
-| `skalierung` | 4 | 6.5% |
-| `wert_nicht_im_dokument` | 2 | 3.2% |
-| `wert_anderer_record` | 1 | 1.6% |
+| `schluessel_ohne_gold` | 38 | 55.9% |
+| `wert_im_dokument` | 23 | 33.8% |
+| `skalierung` | 4 | 5.9% |
+| `wert_nicht_im_dokument` | 2 | 2.9% |
+| `wert_anderer_record` | 1 | 1.5% |
 
 ### 2.4 Feld mal Ursache
 
@@ -66,9 +84,10 @@ Grundgesamtheit: 539 Records, 62 Zellen ohne Gegenstueck in der Baseline.
 | `intervention_group_size` | `schluessel_ohne_gold` | 9 |
 | `comparator_mean` | `schluessel_ohne_gold` | 8 |
 | `intervention_mean` | `schluessel_ohne_gold` | 7 |
-| `comparator_group_size` | `wert_im_dokument` | 4 |
-| `intervention_group_size` | `wert_im_dokument` | 4 |
-| `comparator_events` | `wert_im_dokument` | 2 |
+| `comparator_group_size` | `wert_im_dokument` | 5 |
+| `intervention_group_size` | `wert_im_dokument` | 5 |
+| `comparator_events` | `wert_im_dokument` | 4 |
+| `intervention_events` | `wert_im_dokument` | 3 |
 | `intervention_mean` | `wert_im_dokument` | 2 |
 | `intervention_standard_deviation` | `wert_im_dokument` | 2 |
 | `comparator_mean` | `wert_nicht_im_dokument` | 1 |
@@ -80,7 +99,6 @@ Grundgesamtheit: 539 Records, 62 Zellen ohne Gegenstueck in der Baseline.
 | `comparator_standard_deviation` | `wert_im_dokument` | 1 |
 | `intervention_events` | `schluessel_ohne_gold` | 1 |
 | `comparator_events` | `schluessel_ohne_gold` | 1 |
-| `intervention_events` | `wert_im_dokument` | 1 |
 | `comparator_events` | `wert_anderer_record` | 1 |
 | `intervention_mean` | `wert_nicht_im_dokument` | 1 |
 | `intervention_standard_deviation` | `schluessel_ohne_gold` | 1 |
@@ -90,43 +108,43 @@ Grundgesamtheit: 539 Records, 62 Zellen ohne Gegenstueck in der Baseline.
 
 | Feld | Arm | Zellen |
 |---|---|---:|
-| `comparator_group_size` | comparator | 14 |
-| `intervention_group_size` | intervention | 13 |
+| `comparator_group_size` | comparator | 15 |
+| `intervention_group_size` | intervention | 14 |
 | `comparator_mean` | comparator | 11 |
 | `intervention_mean` | intervention | 11 |
-| `comparator_events` | comparator | 4 |
+| `comparator_events` | comparator | 6 |
+| `intervention_events` | intervention | 4 |
 | `intervention_standard_deviation` | intervention | 4 |
 | `comparator_standard_deviation` | comparator | 3 |
-| `intervention_events` | intervention | 2 |
 
 ## 3. Zusaetzliche FP auf Records, die nur v2 beantwortet hat
 
-90 Records, 113 Zellen. Die Baseline hat an diesen Records nichts ausgegeben, jede FP ist deshalb zusaetzlich — hier zahlt v2 den Preis fuer die zusaetzliche Abdeckung.
+102 Records, 126 Zellen. Die Baseline hat an diesen Records nichts ausgegeben, jede FP ist deshalb zusaetzlich — hier zahlt v2 den Preis fuer die zusaetzliche Abdeckung.
 
 | Feld | Zellen |
 |---|---:|
-| `intervention_group_size` | 30 |
-| `comparator_group_size` | 20 |
-| `intervention_mean` | 17 |
-| `comparator_mean` | 16 |
+| `intervention_group_size` | 33 |
+| `comparator_group_size` | 23 |
+| `intervention_mean` | 19 |
+| `comparator_mean` | 18 |
 | `intervention_standard_deviation` | 10 |
 | `comparator_standard_deviation` | 9 |
-| `comparator_events` | 6 |
-| `intervention_events` | 5 |
+| `comparator_events` | 8 |
+| `intervention_events` | 6 |
 
 | Arm | Zellen |
 |---|---:|
-| intervention | 62 |
-| comparator | 51 |
+| intervention | 68 |
+| comparator | 58 |
 
 | Ursache | Zellen | Anteil |
 |---|---:|---:|
-| `wert_im_dokument` | 54 | 47.8% |
-| `schluessel_ohne_gold` | 39 | 34.5% |
-| `wert_anderer_record` | 10 | 8.8% |
-| `wert_anderer_schluessel` | 6 | 5.3% |
-| `dublette` | 3 | 2.7% |
-| `wert_nicht_im_dokument` | 1 | 0.9% |
+| `wert_im_dokument` | 62 | 49.2% |
+| `schluessel_ohne_gold` | 42 | 33.3% |
+| `wert_anderer_record` | 12 | 9.5% |
+| `wert_anderer_schluessel` | 6 | 4.8% |
+| `dublette` | 3 | 2.4% |
+| `wert_nicht_im_dokument` | 1 | 0.8% |
 
 ## 4. Wie die Ursachen bestimmt werden
 

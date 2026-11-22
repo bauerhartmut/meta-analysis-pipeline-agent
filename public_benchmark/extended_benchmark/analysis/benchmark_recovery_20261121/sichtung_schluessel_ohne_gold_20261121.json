@@ -1,6 +1,30 @@
 {
-  "stand": "2026-11-22T12:10:49",
-  "geltung": "v2-Lauf glm_volltext699_v2_20261121, Gruppe gemeinsam, Ursache schluessel_ohne_gold; Gold unveraendert, kein Netzaufruf",
+  "stand": "2026-11-22T17:26:08",
+  "geltung": "v2-Lauf glm_volltext699_v2_20261121 auf der zusammengefuehrten Zeilenmenge, Gruppe gemeinsam, Ursache schluessel_ohne_gold; Gold unveraendert, kein Netzaufruf",
+  "zeilenmenge": {
+    "roh": 737,
+    "zusammengefuehrt": 699,
+    "regel": "je record_id die letzte Zeile mit Zellen, sonst die erste Zeile"
+  },
+  "selbsttest": {
+    "ok": true,
+    "erwartet": {
+      "tp": 2027,
+      "fp": 511
+    },
+    "ist": {
+      "tp": 2027,
+      "fp": 511,
+      "fn": 630
+    }
+  },
+  "vergleich": {
+    "baseline_conditional_f1": 0.815208,
+    "baseline_records_bewertet": 545,
+    "v2_records_bewertet": 631,
+    "v2_zellen": 2538,
+    "v2_zellen_ohne_gold": 43
+  },
   "zellen": 38,
   "je_record": 20,
   "je_feld": {
@@ -30,40 +54,41 @@
   "legitim": 23,
   "nicht_legitim": 15,
   "anteil_legitim": 0.6053,
-  "anteil_an_allen_fp": 0.0776,
+  "anteil_an_allen_fp": 0.0744,
+  "anteil_an_vorhersagezellen": 0.015,
   "conditional_basis": {
-    "tp": 1989,
-    "fp": 490,
-    "fn": 592,
-    "precision": 0.80234,
-    "recall": 0.770632,
-    "f1": 0.786166,
-    "records_bewertet": 613
+    "tp": 2027,
+    "fp": 511,
+    "fn": 630,
+    "precision": 0.79866,
+    "recall": 0.76289,
+    "f1": 0.780366,
+    "records_bewertet": 631
   },
   "conditional_varianten": {
     "status_quo": {
-      "tp": 1989,
-      "fp": 490,
-      "fn": 592,
-      "precision": 0.80234,
-      "recall": 0.770632,
-      "f1": 0.786166
+      "tp": 2027,
+      "fp": 511,
+      "fn": 630,
+      "precision": 0.79866,
+      "recall": 0.76289,
+      "f1": 0.780366
     },
     "ohne_die_legitimen_zellen": {
-      "tp": 1989,
-      "fp": 467,
-      "fn": 592,
-      "precision": 0.809853,
-      "recall": 0.770632,
-      "f1": 0.789756
+      "tp": 2027,
+      "fp": 488,
+      "fn": 630,
+      "precision": 0.805964,
+      "recall": 0.76289,
+      "f1": 0.783836
     },
     "legitime_zellen_als_gold_und_tp": {
-      "tp": 2012,
-      "fp": 467,
-      "fn": 592,
-      "precision": 0.811618,
-      "recall": 0.772657,
-      "f1": 0.791658
+      "tp": 2050,
+      "fp": 488,
+      "fn": 630,
+      "precision": 0.807723,
+      "recall": 0.764925,
+      "f1": 0.785742
     }
   },
   "eintraege": [
