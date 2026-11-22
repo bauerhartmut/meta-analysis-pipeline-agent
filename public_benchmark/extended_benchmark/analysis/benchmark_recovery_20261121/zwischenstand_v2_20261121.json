@@ -1,161 +1,166 @@
 {
   "lauf": "glm_volltext699_v2_20261121",
-  "stand": "2026-11-21T23:12:20",
+  "stand": "2026-11-22T10:50:46",
   "fortschritt": {
-    "fertig": 194,
+    "fertig": 656,
     "gesamt": 699,
-    "anteil": 0.2775,
+    "anteil": 0.9385,
     "klassen": {
-      "ok": 178,
-      "length_ohne_ergebnis": 16
+      "ok": 623,
+      "length_ohne_ergebnis": 33
     },
-    "zellen": 637,
-    "ausgabe_tokens": 1025059,
-    "minuten": 27.3,
-    "records_pro_minute": 7.1,
-    "eta_minuten": 71.0
+    "zellen": 2360,
+    "ausgabe_tokens": 2563569,
+    "minuten": 726.4,
+    "records_pro_minute": 0.9,
+    "eta_minuten": 48.0
   },
   "vergleich": {
     "end_to_end": {
       "v2": {
-        "tp": 534,
-        "fp": 97,
-        "fn": 234,
-        "fn_ohne_vorhersage": 74,
-        "precision": 0.846276,
-        "recall": 0.695312,
-        "f1": 0.763402,
-        "records_bewertet": 189,
-        "zellen_ohne_gold": 6
+        "tp": 1904,
+        "fp": 424,
+        "fn": 711,
+        "fn_ohne_vorhersage": 176,
+        "precision": 0.817869,
+        "recall": 0.728107,
+        "f1": 0.770382,
+        "records_bewertet": 628,
+        "zellen_ohne_gold": 32
       },
       "v1_vorlauf": {
-        "tp": 435,
-        "fp": 89,
-        "fn": 333,
-        "fn_ohne_vorhersage": 117,
-        "precision": 0.830153,
-        "recall": 0.566406,
-        "f1": 0.673375,
-        "records_bewertet": 189,
+        "tp": 782,
+        "fp": 154,
+        "fn": 1833,
+        "fn_ohne_vorhersage": 1391,
+        "precision": 0.83547,
+        "recall": 0.299044,
+        "f1": 0.440439,
+        "records_bewertet": 628,
         "zellen_ohne_gold": 8
       },
       "baseline_gleiche_records": {
-        "tp": 460,
-        "fp": 87,
-        "fn": 308,
-        "fn_ohne_vorhersage": 173,
-        "precision": 0.840951,
-        "recall": 0.598958,
-        "f1": 0.69962,
-        "records_bewertet": 189,
-        "zellen_ohne_gold": 6
+        "tp": 1772,
+        "fp": 328,
+        "fn": 843,
+        "fn_ohne_vorhersage": 427,
+        "precision": 0.84381,
+        "recall": 0.677629,
+        "f1": 0.751644,
+        "records_bewertet": 628,
+        "zellen_ohne_gold": 28
       }
     },
     "conditional": {
       "v2": {
-        "tp": 534,
-        "fp": 97,
-        "fn": 160,
+        "tp": 1904,
+        "fp": 424,
+        "fn": 535,
         "fn_ohne_vorhersage": 0,
-        "precision": 0.846276,
-        "recall": 0.769452,
-        "f1": 0.806038,
-        "records_bewertet": 169,
-        "zellen_ohne_gold": 6
+        "precision": 0.817869,
+        "recall": 0.780648,
+        "f1": 0.798825,
+        "records_bewertet": 579,
+        "zellen_ohne_gold": 32
       },
       "v1_vorlauf": {
-        "tp": 435,
-        "fp": 89,
-        "fn": 216,
+        "tp": 782,
+        "fp": 154,
+        "fn": 442,
         "fn_ohne_vorhersage": 0,
-        "precision": 0.830153,
-        "recall": 0.668203,
-        "f1": 0.740426,
-        "records_bewertet": 162,
+        "precision": 0.83547,
+        "recall": 0.638889,
+        "f1": 0.724074,
+        "records_bewertet": 282,
         "zellen_ohne_gold": 8
       },
       "baseline_gleiche_records": {
-        "tp": 460,
-        "fp": 87,
-        "fn": 135,
+        "tp": 1772,
+        "fp": 328,
+        "fn": 416,
         "fn_ohne_vorhersage": 0,
-        "precision": 0.840951,
-        "recall": 0.773109,
-        "f1": 0.805604,
-        "records_bewertet": 146,
-        "zellen_ohne_gold": 6
+        "precision": 0.84381,
+        "recall": 0.809872,
+        "f1": 0.826493,
+        "records_bewertet": 519,
+        "zellen_ohne_gold": 28
       }
     }
   },
   "zellprofil": {
     "v2": {
-      "records": 194,
-      "zellen": 637,
-      "zellen_je_record": 3.28,
+      "records": 656,
+      "zellen": 2360,
+      "zellen_je_record": 3.6,
       "anteil_mit_zeitpunkt": 0.0,
-      "tokens_je_record": 5283.8,
-      "zeichen_je_record": 246.6
+      "tokens_je_record": 3907.9,
+      "zeichen_je_record": 270.6
     },
     "v1_vorlauf": {
-      "records": 194,
-      "zellen": 532,
-      "zellen_je_record": 2.74,
+      "records": 335,
+      "zellen": 944,
+      "zellen_je_record": 2.82,
       "anteil_mit_zeitpunkt": 0.0,
-      "tokens_je_record": 4242.2,
-      "zeichen_je_record": 206.3
+      "tokens_je_record": 3793.2,
+      "zeichen_je_record": 212.5
     },
     "baseline": {
-      "records": 194,
-      "zellen": 553,
-      "zellen_je_record": 2.85,
-      "anteil_mit_zeitpunkt": 0.66,
-      "tokens_je_record": 2836.4,
-      "zeichen_je_record": 271.5
+      "records": 656,
+      "zellen": 2128,
+      "zellen_je_record": 3.24,
+      "anteil_mit_zeitpunkt": 0.736,
+      "tokens_je_record": 2708.6,
+      "zeichen_je_record": 318.0
     }
   },
   "zerlegung": {
     "nur_v2_ausfall": {
-      "records": 10,
-      "goldzellen": 30,
+      "records": 20,
+      "goldzellen": 66,
       "tp_v2": 0,
-      "tp_baseline": 16
+      "tp_baseline": 44
     },
     "beide_antworten": {
-      "records": 140,
-      "goldzellen": 565,
-      "tp_v2": 460,
-      "tp_baseline": 444
+      "records": 511,
+      "goldzellen": 2122,
+      "tp_v2": 1733,
+      "tp_baseline": 1728
     },
     "ohne_antwort": {
-      "records": 12,
-      "goldzellen": 44,
+      "records": 44,
+      "goldzellen": 110,
       "tp_v2": 0,
       "tp_baseline": 0
     },
     "nur_baseline_ausfall": {
-      "records": 32,
-      "goldzellen": 129,
-      "tp_v2": 74,
+      "records": 81,
+      "goldzellen": 317,
+      "tp_v2": 171,
       "tp_baseline": 0
     }
   },
   "felder": {
     "verloren": {
-      "comparator_group_size": 9,
-      "intervention_group_size": 8,
-      "comparator_mean": 1
+      "intervention_group_size": 23,
+      "comparator_group_size": 23,
+      "comparator_mean": 7,
+      "intervention_mean": 7,
+      "intervention_standard_deviation": 5,
+      "comparator_standard_deviation": 5,
+      "intervention_events": 1,
+      "comparator_events": 1
     },
     "gewonnen": {
-      "comparator_group_size": 36,
-      "intervention_group_size": 31,
-      "intervention_mean": 9,
-      "comparator_mean": 9,
-      "intervention_events": 3,
-      "comparator_events": 2,
-      "intervention_standard_deviation": 1,
-      "comparator_standard_deviation": 1
+      "comparator_group_size": 67,
+      "intervention_group_size": 60,
+      "intervention_mean": 25,
+      "comparator_mean": 24,
+      "intervention_standard_deviation": 9,
+      "comparator_standard_deviation": 9,
+      "intervention_events": 6,
+      "comparator_events": 4
     },
-    "verlorene_zellen": 18,
-    "gewonnene_zellen": 92
+    "verlorene_zellen": 72,
+    "gewonnene_zellen": 204
   }
 }

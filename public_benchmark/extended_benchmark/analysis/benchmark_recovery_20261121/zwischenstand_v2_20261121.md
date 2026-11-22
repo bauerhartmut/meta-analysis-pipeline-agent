@@ -1,5 +1,15 @@
 # Zwischenstand v2-Volltextlauf
 
+> **Nachtrag bei 656 von 699 Records (93,8 %) — die Lage hat sich gedreht.**
+> End-to-End liegt v2 nur noch mit +0,0188 vorn (0,7704 gegen 0,7516),
+> **conditional liegt v2 jetzt zurück** (0,7988 gegen 0,8265, −0,0277).
+> Auf gemeinsam beantworteten Records ist es ein Gleichstand (+5 TP bei
+> 2.122 Goldzellen), aber v2 setzt 96 FP mehr. Der gesamte Vorsprung stammt
+> aus 81 Records, die die Baseline nicht beantwortet hat (+171 TP), dem stehen
+> 20 neue v2-Ausfälle mit 44 verlorenen Baseline-TP gegenüber.
+> Die Zahlen unten (156 Records) sind damit überholt und nur noch als Verlauf
+> zu lesen. Fortsetzungsbefehl: `v2_pause_20261121.md`.
+
 > **Nachtrag bei 194 Records:** conditional ist der Vorsprung verschwunden
 > (0,8060 gegen 0,8056), end_to_end bleibt +0,064 (0,7634 gegen 0,6996). Der
 > Gewinn liegt also in der Abdeckung, nicht in der Genauigkeit pro Record.
