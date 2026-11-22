@@ -182,4 +182,12 @@ Nichtmessung.
 Was gemessen wurde, ist der komplette Offline-Pfad: Ingestion (120 Dokumente,
 0 Identitätskonflikte), Parsing/Index auf dem echten Korpus, Kandidaten und
 Verifikation auf drei echten Records (`test_pipeline_runs_on_real_corpus`),
-66 Tests, Varianten A und B sowie der Regel-Sweep.
+68 Tests, Varianten A und B sowie der Regel-Sweep.
+
+Ein Befund aus dem ersten Lauf auf echten Records ist inzwischen behoben und
+durch zwei Tests abgesichert: `yun2024` meldete einen Wertkonflikt für eine
+Gruppengröße, die es nicht gab (regionales Zeilenschild als Arm, `0 (0)` als
+Gruppengröße). Ebenso belegt: derselbe Lauf fand in `yun2024:3` einen
+wörtlichen SD-Wert aus einer Tabelle zu einem **anderen** Endpunkt — numerisch
+korrekt, semantisch falsch. Die Endpunktprüfung ist offener Punkt 8 im
+Implementierungsplan.

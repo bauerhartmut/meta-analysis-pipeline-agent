@@ -8,6 +8,7 @@ from research_agent.harness_v3.candidates import (
     NullCandidateExtractor,
     arm_from_header,
     classify_column_kind,
+    table_candidates,
     extract_candidates,
 )
 from research_agent.harness_v3.evidence_index import EvidenceIndex
@@ -235,3 +236,51 @@ def test_null_extractor_returns_nothing():
     rec = record()
     index = index_for(MAIN_MD)
     assert NullCandidateExtractor().extract(rec, "intervention_mean", [], index) == []
+
+
+REGION_MD = """
+**Table 1.** Myocardial infarctions by region.
+
+| Clinical scenario | Eastern Europe / (n = 24) | Latin America / (n = 8) |
+| --- | --- | --- |
+| Percutaneous coronary intervention related | 0 (0) | 1 (12.5) |
+| Peri-death infarction | 6 (25) | 2 (25) |
+"""
+
+
+def test_regionstabelle_liefert_weder_arm_noch_gruppengroesse():
+    """Regionale Untergruppen sind keine Studienarme (Befund aus yun2024).
+
+    Der Kopf nennt ``n =`` je Region, das Zeilenschild enthaelt das Wort
+    "intervention" als Teil des Eingriffsnamens. Beides darf keine Zelle des
+    Interventionsarms erzeugen - der Arm steht in dieser Tabelle nirgends.
+    """
+    doc = parse_markdown(REGION_MD, document_id="PMC57750")
+    context = {"intervention": "eptifibatide", "comparator": "placebo",
+               "outcome_type": "binary"}
+    assert arm_from_header("Eastern Europe / (n = 24)",
+                           "Percutaneous coronary intervention related",
+                           context) == ""
+    assert table_candidates(doc.tables[0], document_id="PMC57750",
+                            record_id="yun2024:1", context=context) == []
+
+
+def test_paarwert_ist_keine_gruppengroesse():
+    md = """
+**Table 2.** Events per arm.
+
+| Event | Eptifibatide (n = 40) | Placebo (n = 41) |
+| --- | --- | --- |
+| Death or MI | 0 (0) | 6 (14.6) |
+"""
+    doc = parse_markdown(md, document_id="PMC2")
+    context = {"intervention": "eptifibatide", "comparator": "placebo",
+               "outcome_type": "binary"}
+    candidates = table_candidates(doc.tables[0], document_id="PMC2",
+                                  record_id="r2", context=context)
+    pairs = {(c.field, c.value) for c in candidates}
+    assert ("intervention_events", 0.0) in pairs
+    assert ("comparator_events", 6.0) in pairs
+    # "0 (0)" und "6 (14.6)" sind Ereigniszahl plus Prozent, keine Groesse.
+    assert not [c for c in candidates
+                if c.field.endswith("group_size") and c.value in (0.0, 6.0)]

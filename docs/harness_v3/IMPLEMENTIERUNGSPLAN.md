@@ -88,8 +88,14 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | `test_harness_v3_evaluation.py` | Zellmetriken-Semantik, falscher Arm, Variante A/B mit Filterkosten, Conditional-Grundmenge, C–E als `requires_run`, Selbsttest-Abbruch, Split/Determinismus/Holdout, Evidenz-/Kosten-/Attributmetriken, **v2-Referenzbilanz** |
 | `test_harness_v3_pipeline.py` | Ende-zu-Ende ohne Modell, Baseline-Zeile nicht als `FOUND`, Regel entfernt Zelle, Graph gültig, Budget, Checkpoint (idempotent + Fingerabdruck), kein Überschreiben, Goldlücken, echter Korpus (3 Records) |
 
-Stand: **66 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
+Stand: **68 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
 darunter die Reproduktion der v2-Bilanz auf den 699 Records.
+
+Zwei Tests kamen aus einem Befund am echten Korpus (`yun2024`): dort hatte ein
+regionales Untergruppen-Zeilenschild ("Percutaneous coronary intervention
+related") den Interventionsarm gesetzt und eine Zelle `0 (0)` war als
+Gruppengröße gelesen worden. Beides ist behoben — Zeilenschilder vergeben
+keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 
 ## 3. Definition of Done (Auftrag §23)
 
@@ -132,3 +138,12 @@ darunter die Reproduktion der v2-Bilanz auf den 699 Records.
    nächsten Netzlauf einzuplanen.
 7. **Zeitpunktgenauigkeit bleibt ungemessen**, weil die v2-Zeilen keinen
    Zeitpunkt je Zelle tragen; v3 erhebt ihn, der Vergleich fehlt.
+8. **Die Tabellenextraktion prüft den Endpunkt nicht gegen die Frage.** Ein
+   belegter Wert aus einer Tabelle zum falschen Endpunkt kann bestehen, wenn
+   Arm, Spaltenkopf und Wörtlichkeit stimmen. Beispiel aus dem Smoke-Test:
+   `yun2024:3` (Frage: mittlere Gewichtszunahme) liefert 27,4 als SD aus der
+   Tabelle "Dauer der Diarrhoe" — die Zahl ist dort wörtlich belegt und dem
+   Arm zugeordnet, gehört aber zu einem anderen Endpunkt. Das ist im
+   Fehlerprofil die Klasse `wert_anderer_schluessel` und muss vor einem
+   produktiven Lauf über eine Endpunktprüfung im semantischen Pfad gelöst
+   werden, nicht über eine Tabellenheuristik.

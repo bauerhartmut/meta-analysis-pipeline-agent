@@ -153,12 +153,16 @@ def arm_from_header(header: str, row_label: str, context: Dict[str, Any]) -> str
             return "comparator"
         if intervention and _name_in(candidate_text, intervention):
             return "intervention"
-        lowered = candidate_text.lower()
-        if re.search(r"\b(control|placebo|usual care|sham|untreated|comparator)\b", lowered):
-            return "comparator"
-        if re.search(r"\b(intervention|treatment|treated|experimental|active)\b", lowered):
-            if not re.search(r"\b(control|placebo)\b", lowered):
-                return "intervention"
+    # Generische Begriffe zaehlen nur im Spaltenkopf. Zeilenschilder tragen
+    # sie oft als Teil eines Eingriffs- oder Endpunktnamens ("Percutaneous
+    # coronary intervention related") und wuerden die Zelle sonst dem
+    # Interventionsarm zuschlagen.
+    lowered = (header or "").lower()
+    if re.search(r"\b(control|placebo|usual care|sham|untreated|comparator)\b", lowered):
+        return "comparator"
+    if re.search(r"\b(intervention|treatment|treated|experimental|active)\b", lowered):
+        if not re.search(r"\b(control|placebo)\b", lowered):
+            return "intervention"
     return ""
 
 
@@ -250,14 +254,19 @@ def table_candidates(
             if arm not in ARMS:
                 continue
             kind = classify_column_kind(header, row_label)
-            fallback = False
+            suffix = ""
             if not kind:
                 # Weiter Tabellenform: der Kopf nennt nur den Arm. Dann
                 # entscheidet die Zellform und der Endpunkttyp, nicht die
                 # Kopfzeile. Das ist im Bericht als Merkmal markiert.
                 kind = "events" if outcome_type == "binary" else "mean"
-                fallback = True
-            suffix = "_spaltenkopf_ohne_groesse" if fallback else ""
+                suffix = "_spaltenkopf_ohne_groesse"
+            elif kind == "group_size" and PAIR_RE.search(cell.text):
+                # "0 (0)" ist Ereignis plus Prozent bzw. Wert plus Streuung,
+                # niemals eine Gruppengroesse; die ist eine einzelne Zahl.
+                # Der Kopf nennt zwar n =, die Zelle traegt aber ein Paar.
+                kind = "events" if outcome_type == "binary" else "mean"
+                suffix = "_paarwert_statt_gruppengroesse"
             evidence_id = f"{table.table_id}_cell_{row_index:02d}_{col_index:02d}"
             unit_text = f"{header} {cell.text}"
             unit_normalized, factor, rule = normalize_unit(unit_text)
