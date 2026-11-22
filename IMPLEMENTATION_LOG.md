@@ -1946,3 +1946,57 @@ Predictions-Dateien, zwei Berichte), `zweistufig_trocken_20261120.{py,json,md}`,
 Rein lesend bzw. zwei freigegebene Aufrufe; Gold und bestehende Predictions
 unveraendert. Naechster Hebel ist Massnahme 4 (Zweistufigkeit) auf einem Record
 mit vorhandenem Tabellentext, nicht der Anker.
+
+## Harness v3 (22.11.2026): Phase 0, Offline-Pfad und gemessene Variante B
+
+Auftrag "Harness v3" (Punkt 22-24): zuerst Audit, dann schrittweise Umsetzung.
+v2, Goldstandard und Matchingregeln bleiben unveraendert; v3 ist rein additiv
+unter `research_agent/harness_v3/`. Keine geschuetzte Datei wurde angefasst,
+daher kein Eintrag in `patches/`.
+
+### Phase 0 (Audit, `docs/harness_v3/PHASE0_AUDIT.md`)
+Datenfluss des 699er-Laufs, verbindliche Bewertungsdefinition
+(`metriken_20261121`), wiederverwendbare Bausteine und die Luecken je
+Auftragsparagraph dokumentiert. Kernbefund: 120 Dokumente, 0
+Identitaetskonflikte, aber keine einzige Zelle mit Evidence-ID.
+
+### Umgesetzt (Stufen §4-§15, je ein Modul)
+`ingestion`, `parsing` (Markdown + JATS, mehrzeilige Koepfe, row_group,
+Fortsetzungstabellen, Fussnoten), `evidence_index` (IDs, Positionen, Hashes,
+lexikalisch + strukturell), `retrieval` (goldfrei), `candidates`
+(Zellformate, Arme, Groessen, Zustaende), `verification` (Woertlichkeit, Arm,
+Statistik, Zeitpunkt, Baseline-Zeile, Widerspruch), `semantic`, `rules`
+(10 Regeln mit ID/Schweregrad/Begruendung), `conflicts`, `graph`, `budgets`,
+`errors`, `checkpoint`, `pipeline`, `evaluation`, `goldgaps`, `cli`.
+
+### Tests
+66/66 gruen (`pytest research_agent/tests/test_harness_v3_*.py`), darunter die
+Reproduktion der v2-Bilanz auf den 699 Records und ein Pipeline-Lauf auf drei
+echten Records.
+
+### Messung (identische Records, identisches Gold)
+- Selbsttest A: TP 2027 / FP 511 / FN 746, E2E-F1 0,763321; conditional FN 630,
+  F1 0,780366 - bitgenau die veroeffentlichte v2-Bilanz.
+- Variante B (goldfreie Regeln H3-EVT-001 + H3-SD-002): TP 2027 / FP 496 /
+  FN 746, E2E 0,765483; conditional 0,782625. Filter trifft 15 FP, 0 TP.
+- Regel-Sweep: jede Regel einzeln gemessen. H3-NEG-003 traf in der ersten
+  Fassung **45 korrekte Goldzellen** (Change-Werte) und gilt jetzt nur fuer
+  Gruppe/Ereignisse/Streuung. H3-PRV-004 entfernt offline alles (keine
+  Evidence-IDs in v2) und bleibt ausserhalb von B.
+- FP-Profil ohne Evidenzpruefung: wert_im_dokument 303, schluessel_ohne_gold
+  190, wert_anderer_schluessel 25, falscher_arm 12, skalierung 12, unbekannt 9,
+  dublette 3.
+- Goldluecken (746): 632 woertlich im Volltext, 92 indirekt, 22 unklar, 0
+  Dokumente fehlen. Gold unveraendert. Einschraenkung: Obergrenze der
+  Verfuegbarkeit, kein Lagebeweis.
+- Splits (Hash je Dokument): dev 67 Dokumente/379 Records, validation 30/195,
+  holdout 23/125; Holdout nicht benutzt.
+- Kosten v2: 2 167 249 Antwort-Tokens, 3 100,5 je Record, 21,78 s je Record.
+
+### Nicht gemacht (transparent)
+Varianten C/D/E und Ablationen brauchen einen Modellaufruf und sind **nicht**
+geschaetzt. PDF-Layout-Parsing fehlt (Korpus ist Markdown/JATS). Ein voller
+Suite-Lauf des Repos steht aus.
+
+Artefakte: `docs/harness_v3/{PHASE0_AUDIT,IMPLEMENTIERUNGSPLAN,BENCHMARK}.md`,
+`data/harness_v3/{benchmark_20261122b,rule_sweep_20261122,audit_20261122}`.

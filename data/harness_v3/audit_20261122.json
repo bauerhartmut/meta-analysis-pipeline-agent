@@ -1,0 +1,134 @@
+{
+  "records": 699,
+  "documents": {
+    "documents": 120,
+    "records": 699,
+    "unique_ids": 120,
+    "unique_hashes": 120,
+    "shared_hashes": 0,
+    "unresolved": [],
+    "unresolved_reasons": {},
+    "with_supplements": 0
+  },
+  "notes": [],
+  "splits": {
+    "rule": "sha256('{seed}:{document_id}') in [0,0.6) dev, [0.6,0.8) validation, [0.8,1) holdout",
+    "documents": {
+      "dev": {
+        "count": 67,
+        "records": 379,
+        "hashes": [
+          "051d19197c6e",
+          "07b4243ce6d9",
+          "0a55855f76ae",
+          "0cbbbf15eaa6",
+          "0d1278114161"
+        ]
+      },
+      "validation": {
+        "count": 30,
+        "records": 195,
+        "hashes": [
+          "03b2dbb62101",
+          "0ffb81087cf5",
+          "17fd6971190f",
+          "1a0ef0473629",
+          "25e1ae41ba43"
+        ]
+      },
+      "holdout": {
+        "count": 23,
+        "records": 125,
+        "hashes": [
+          "0091345ce28e",
+          "048198a36af8",
+          "07e361d6ffad",
+          "0a60bd892973",
+          "12ecd2b2e879"
+        ]
+      }
+    }
+  },
+  "rules": [
+    {
+      "rule_id": "H3-EVT-001",
+      "severity": "HARD_ERROR",
+      "description": "Ereigniszahl groesser als die Gruppengroesse desselben Arms",
+      "inputs": "events, group_size",
+      "decision": "Zelle als HARD_ERROR verwerfen",
+      "rationale": "Ereignisse koennen eine Gruppe nicht uebersteigen. Die Regel feuert nur, wenn beide Werte aus demselben Record belegt sind; fehlt die Gruppengroesse, bleibt sie still."
+    },
+    {
+      "rule_id": "H3-SD-002",
+      "severity": "HARD_ERROR",
+      "description": "Wert steht als Klammer hinter Median/IQR und wird als SD gefuehrt",
+      "inputs": "sd, dokumenttext",
+      "decision": "Zelle als HARD_ERROR verwerfen",
+      "rationale": "IQR ist keine Standardabweichung. Der Nachweis ist rein strukturell: die Zahl steht in Klammern hinter 'median'/'IQR' in derselben Tabellenzeile."
+    },
+    {
+      "rule_id": "H3-NEG-003",
+      "severity": "HARD_ERROR",
+      "description": "Negative Streuung, negative Ereigniszahl oder negative Gruppengroesse",
+      "inputs": "value, field",
+      "decision": "Zelle als HARD_ERROR verwerfen",
+      "rationale": "Nur diese drei Groessen sind nichtnegativ. Ein Mittelwert DARF negativ sein (Change from baseline); gemessen am v2-Lauf haette eine Regel ueber alle Felder 45 korrekte Goldzellen entfernt."
+    },
+    {
+      "rule_id": "H3-PRV-004",
+      "severity": "HARD_ERROR",
+      "description": "Zelle ohne Belegstelle",
+      "inputs": "evidence_ids",
+      "decision": "Zelle nicht ausgeben (INSUFFICIENT_EVIDENCE)",
+      "rationale": "Ohne Beleg ist die Zelle nicht nachpruefbar (Auftrag §9)."
+    },
+    {
+      "rule_id": "H3-DUP-005",
+      "severity": "WARNING",
+      "description": "Mehrere Zellen mit demselben Feld und Arm im selben Record",
+      "inputs": "field, arm",
+      "decision": "Warnung; Auswahl bleibt Konfliktaufloesung",
+      "rationale": "Eine Dublette ist entweder ein zweiter Armwert oder ein Fehler."
+    },
+    {
+      "rule_id": "H3-PCT-006",
+      "severity": "REVIEW",
+      "description": "Mittelwert entspricht 100*Ereignisse/Gruppengroesse (Prozent als Anzahl)",
+      "inputs": "mean, events, group_size",
+      "decision": "Verdacht, Zelle bleibt im Pool nur nach Sichtung",
+      "rationale": "Ein Prozentwert im Mittelwertfeld ist bei binaeren Endpunkten zulaessig; deshalb Verdacht, keine Widerlegung."
+    },
+    {
+      "rule_id": "H3-CNT-007",
+      "severity": "REVIEW",
+      "description": "Mittelwert entspricht exakt der Ereigniszahl desselben Arms",
+      "inputs": "mean, events",
+      "decision": "Verdacht, Zelle bleibt im Pool nur nach Sichtung",
+      "rationale": "Eine Zahl als Mittelwert statt als Anzahl ist ein Zuordnungsfehler."
+    },
+    {
+      "rule_id": "H3-COPY-008",
+      "severity": "REVIEW",
+      "description": "Streuung ist exakt gleich dem Mittelwert desselben Arms",
+      "inputs": "mean, sd",
+      "decision": "Verdacht auf Zellkopie, Sichtung",
+      "rationale": "Mean und SD koennen gleich sein; in der Praxis ist es meist eine Kopie."
+    },
+    {
+      "rule_id": "H3-ROW-009",
+      "severity": "REVIEW",
+      "description": "Zeile beschreibt eine Baseline-Eigenschaft (Alter, Geschlecht, BMI)",
+      "inputs": "row_label, endpoint",
+      "decision": "Sichtung; Zelle bleibt als Kandidat",
+      "rationale": "Demografie ist nicht der Endpunkt, kann aber ein Subgruppenwert sein."
+    },
+    {
+      "rule_id": "H3-TP-010",
+      "severity": "REVIEW",
+      "description": "Behaupteter Zeitpunkt steht nicht in Kopf, Zeile oder Caption",
+      "inputs": "timepoint, header",
+      "decision": "Sichtung",
+      "rationale": "Ein Zeitpunkt ohne Belegstelle ist eine Annahme, keine Extraktion."
+    }
+  ]
+}
