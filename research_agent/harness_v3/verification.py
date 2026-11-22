@@ -28,6 +28,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Protocol
 
+from .arm_swap import check_arm_placement
 from .endpoints import caption_for, check_endpoint, row_label_for
 from .evidence_index import EvidenceIndex
 from .schema import FIELD_KIND, Candidate, VerificationOutcome, VerificationResult
@@ -58,12 +59,16 @@ def verify(
     *,
     context: Optional[Dict[str, Any]] = None,
     endpoint_check: bool = True,
+    arm_check: bool = True,
 ) -> VerificationResult:
     """Deterministische Verifikation eines Kandidaten.
 
     ``endpoint_check`` schaltet die Endpunktpruefung (``endpoints.py``). Sie
     ist Teil der Verifikation, weil sie eine harte Entscheidung trifft: ein
     woertlich belegter Wert aus der falschen Tabelle ist kein ``FOUND``.
+    ``arm_check`` schaltet die Armplatzpruefung fuer Gruppengroessen
+    (``arm_swap.py``): sie fragt, ob die Zahl im Dokument beim eigenen oder
+    beim anderen Arm steht.
     """
     context = context or {}
     if candidate.value is None:
@@ -132,6 +137,25 @@ def verify(
     else:
         checks["arm"] = "ok"
         reasons.append("arm")
+
+    if arm_check and FIELD_KIND.get(candidate.field) == "group_size":
+        # Der Spaltenkopf belegt den Arm nur, wenn es einen gibt. Stehen die
+        # Gruppengroessen in der Prosa oder in einer Aufzaehlung, entscheidet
+        # die Bindung im Dokument - und zwar gegen den eigenen Arm, wenn die
+        # Zahl dort beim anderen (oder einem dritten) Arm steht.
+        placement = check_arm_placement(
+            candidate.value, candidate.arm, context, index,
+            field_kind=FIELD_KIND.get(candidate.field, ""),
+        )
+        checks["armplatz"] = placement.state
+        if placement.rejected:
+            return VerificationResult(
+                outcome=VerificationOutcome.REJECTED,
+                candidate_id=candidate.candidate_id,
+                reasons=["gruppengroesse_falscher_arm", placement.reason],
+                evidence_ids=verbatim_ids,
+                checks=checks,
+            )
 
     header_stat = classify_statistic(header_text)
     if candidate.statistic == "standard_deviation" and header_stat in (
@@ -271,8 +295,12 @@ class CombinedVerifier:
         index: EvidenceIndex,
         context: Optional[Dict[str, Any]] = None,
         endpoint_check: bool = True,
+        arm_check: bool = True,
     ) -> VerificationResult:
-        result = verify(candidate, index, context=context, endpoint_check=endpoint_check)
+        result = verify(
+            candidate, index, context=context,
+            endpoint_check=endpoint_check, arm_check=arm_check,
+        )
         if self.model is None or result.outcome is not VerificationOutcome.VERIFIED:
             result.checks.setdefault("unabhaengigkeit", "kein_modell" if self.model is None else "nicht_geprueft")
             return result
@@ -296,10 +324,14 @@ def verify_all(
     context: Optional[Dict[str, Any]] = None,
     verifier: Optional[CombinedVerifier] = None,
     endpoint_check: bool = True,
+    arm_check: bool = True,
 ) -> List[VerificationResult]:
     checker = verifier or CombinedVerifier()
     return [
-        checker.verify(candidate, index, context=context, endpoint_check=endpoint_check)
+        checker.verify(
+            candidate, index, context=context,
+            endpoint_check=endpoint_check, arm_check=arm_check,
+        )
         for candidate in candidates
         if candidate.value is not None
     ]

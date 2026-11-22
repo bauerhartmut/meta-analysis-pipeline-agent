@@ -69,11 +69,13 @@ def process_record(
     verifier: Optional[CombinedVerifier] = None,
     text_override: Optional[str] = None,
     endpoint_check: bool = True,
+    arm_check: bool = True,
 ) -> RecordResult:
     """Ein Record durch alle Stufen; gibt ein vollstaendiges Ergebnis.
 
-    ``endpoint_check`` ist absichtlich schaltbar: nur so laesst sich messen,
-    was die Endpunktpruefung entfernt und was sie kostet (``model-eval``).
+    ``endpoint_check`` und ``arm_check`` sind absichtlich schaltbar: nur so
+    laesst sich messen, was die Pruefungen entfernen und was sie kosten
+    (``model-eval``).
     """
     started = time.monotonic()
     rules = rule_set or RuleSet.inactive()
@@ -107,7 +109,7 @@ def process_record(
     )
     verifications = verify_all(
         [c for c in candidates if c.value is not None], index, context, verifier,
-        endpoint_check=endpoint_check,
+        endpoint_check=endpoint_check, arm_check=arm_check,
     )
     resolutions = resolve_all(candidates, verifications, index)
     findings = validate_candidates(candidates, index, rules)
@@ -207,13 +209,14 @@ def run_pipeline(
     limit: Optional[int] = None,
     progress: Optional[Callable[[RecordResult], None]] = None,
     endpoint_check: bool = True,
+    arm_check: bool = True,
 ) -> List[RecordResult]:
     selected = list(records)[:limit] if limit else list(records)
     out: List[RecordResult] = []
     for record in selected:
         result = process_record(
             record, repo_root, rule_set=rule_set, extractor=extractor,
-            endpoint_check=endpoint_check,
+            endpoint_check=endpoint_check, arm_check=arm_check,
         )
         out.append(result)
         if progress:

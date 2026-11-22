@@ -244,7 +244,7 @@ nimmt, schweigt v3 — das kostet Recall.
 |---|---:|
 | Zellen mit Beleg-ID | 75 von 75 (1,0) |
 | verifizierter Anteil | 0,84 |
-| Modell-Verifikation | 59 VERIFIED, 11 REJECTED, 12 INSUFFICIENT_EVIDENCE |
+| Modell-Verifikation | 59 VERIFIED, 11 REJECTED, 12 INSUFFICIENT_EVIDENCE (ohne Armplatzpruefung, §9.7) |
 | Tabellen-Verifikation | 12 VERIFIED, 392 REJECTED (Endpunkt), 14 INSUFFICIENT_EVIDENCE |
 | Tokens gesamt | 96 891 (92 687 Prompt, 4 204 Antwort, davon 799 Reasoning) |
 | Tokens je Record | 2 422,3 |
@@ -284,12 +284,42 @@ Fremdendpunkte ausgeben.
 | `schluessel_ohne_gold` | 8 | 0,40 |
 | `wert_anderer_schluessel` | 4 | 0,20 |
 
-12 der 20 sind derselbe Fehler: die Gruppengroessen 456 und 459 sind zwischen
-den Armen vertauscht (`yun2024:110` bis `115`). Die Armpruefung akzeptiert den
-Spaltenkopf, weil beide Arme in derselben Tabelle stehen. Das ist der naechste
-sinnvolle Hebel — nicht die Endpunktpruefung.
+8 der 20 sind vertauschte Gruppengroessen 456/459 (`yun2024:110` bis `115`),
+4 weitere das Baseline-Alter (49,05/10,62) aus derselben Tabelle. Die
+Kopfpruefung half dort nicht: die Prosa-Aufzaehlung nennt gar keinen
+Spaltenkopf. Diese 8 sind mit der Armplatzpruefung behoben (§9.7); die vier
+Alterszellen sind ein eigener Fall (Baseline-Eigenschaft als Endpunkt).
 
-### 9.7 Grenzen
+### 9.7 Armplatzpruefung fuer Gruppengroessen
+
+`arm_swap.py` beantwortet die Frage, die der Spaltenkopf offenlaesst: steht
+diese Zahl im Dokument beim eigenen Arm oder beim anderen? Drei Quellen, in
+dieser Rangfolge: Tabellenkopf ("Control n=434"), Prosa-Klammer
+("plus (...; n=459)"), Aufzaehlung ("50, 49, and 50 patients in groups H0,
+H1, and H2"). Befund: `eigener_arm`, `anderer_arm`, `dritter_arm`,
+`widerspruch` oder `stumm` — ohne Bindung urteilt die Pruefung nicht.
+
+Korpusfall `PMC4319071`: die Prosa nennt basic=456 / plus=459, Tabelle 1 aber
+"Basic n=459" / "Plus n=456". Bei Widerspruch gilt die Tabelle (der Standardort
+fuer "n"), der Konflikt steht als `conflict` im Befund.
+
+Gemessen offline ueber die gespeicherten R2-Antworten (kein Netzlauf, Gold
+unveraendert, `data/harness_v3/model_eval_dev40c_20261122/`):
+
+| Variante | TP | FP | FN | Precision | F1 | Conditional F1 | Arm verworfen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| E Arm- + Endpunktpruefung | 55 | 12 | 77 | 0,8209 | **0,5528** | **0,6509** | 8 |
+| E1 nur Endpunktpruefung | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 |
+| E0 ohne Pruefungen | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 |
+
+Alle 8 Verwerfungen sind FP (4 `anderer_arm`, 4 `dritter_arm`), **kein TP
+verloren**. Feld- und Armgenauigkeit steigen von 0,931 auf 1,0. Von 52
+Gruppengroessen-Zellen urteilt die Pruefung bei 21 (13 eigener Arm
+bestaetigt, 8 verworfen); 31 bleiben `stumm`, weil das Dokument keine
+Gruppengroesse an einen Arm bindet. Die Wirksamkeit haengt damit an der
+Dokumentlage, nicht an einer Regel, die immer greift.
+
+### 9.8 Grenzen
 
 - **40 von 379 Dev-Records, alle aus `yun2024`.** Keine Aussage ueber andere
   Datensaetze, keine Signifikanzbehauptung, kein Holdout.

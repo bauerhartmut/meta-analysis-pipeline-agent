@@ -1,0 +1,46 @@
+# Harness v3 - Modelllauf (gemessen)
+
+Split: **dev** · Records: 40 · Modell: `gwdg/glm-5.3`
+
+| Variante | TP | FP | FN | Precision | Recall | F1 | Conditional F1 | Evidenzabdeckung | Arm verworfen | Endpunkt verworfen | Tokens/Record | s/Record |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| E v3-Modellpfad (Arm- + Endpunktpruefung) | 55 | 12 | 77 | 0.8209 | 0.4167 | 0.5528 | 0.6509 | 1.0000 | 8 | 392 | 2422.3 | 0.83 |
+| E1 v3-Modellpfad (nur Endpunktpruefung) | 55 | 20 | 77 | 0.7333 | 0.4167 | 0.5314 | 0.6215 | 1.0000 | 0 | 392 | 2422.3 | 0.83 |
+| E0 v3-Modellpfad (ohne Pruefungen) | 55 | 20 | 77 | 0.7333 | 0.4167 | 0.5314 | 0.6215 | 1.0000 | 0 | 0 | 2422.3 | 0.83 |
+
+## E v3-Modellpfad (Arm- + Endpunktpruefung)
+
+- Verifikation: {'REJECTED': 411, 'VERIFIED': 63, 'INSUFFICIENT_EVIDENCE': 26}
+- Armplatz verworfen: 8 ({'dritter_arm': 4, 'anderer_arm': 4})
+  - `yun2024:110` intervention_group_size = 456.0 (dritter_arm)
+  - `yun2024:111` intervention_group_size = 459.0 (dritter_arm)
+  - `yun2024:112` intervention_group_size = 459.0 (dritter_arm)
+- Zellen mit Beleg: 67 · Evidenzabdeckung 1.0
+- Kosten: 96891 Tokens gesamt (92687 Prompt, 4204 Antwort, davon 799 Reasoning), 33.2 s Laufzeit
+- Feldgenauigkeit 1.0 · Armgenauigkeit 1.0
+- Beispiele der Endpunktpruefung:
+  - `yun2024:110` comparator_mean = 0.12 (Beleg ['PMC4319071_table_02_cell_02_02'])
+  - `yun2024:110` comparator_standard_deviation = 0.03 (Beleg ['PMC4319071_table_02_cell_02_02'])
+  - `yun2024:110` comparator_mean = 130.53 (Beleg ['PMC4319071_table_02_cell_02_04'])
+  - `yun2024:110` comparator_standard_deviation = 2.21 (Beleg ['PMC4319071_table_02_cell_02_04'])
+  - `yun2024:110` comparator_mean = 4.75 (Beleg ['PMC4319071_table_02_cell_02_06'])
+
+## E1 v3-Modellpfad (nur Endpunktpruefung)
+
+- Verifikation: {'REJECTED': 403, 'VERIFIED': 71, 'INSUFFICIENT_EVIDENCE': 26}
+- Zellen mit Beleg: 75 · Evidenzabdeckung 1.0
+- Kosten: 96891 Tokens gesamt (92687 Prompt, 4204 Antwort, davon 799 Reasoning), 33.2 s Laufzeit
+- Feldgenauigkeit 0.932203 · Armgenauigkeit 0.932203
+- Beispiele der Endpunktpruefung:
+  - `yun2024:110` comparator_mean = 0.12 (Beleg ['PMC4319071_table_02_cell_02_02'])
+  - `yun2024:110` comparator_standard_deviation = 0.03 (Beleg ['PMC4319071_table_02_cell_02_02'])
+  - `yun2024:110` comparator_mean = 130.53 (Beleg ['PMC4319071_table_02_cell_02_04'])
+  - `yun2024:110` comparator_standard_deviation = 2.21 (Beleg ['PMC4319071_table_02_cell_02_04'])
+  - `yun2024:110` comparator_mean = 4.75 (Beleg ['PMC4319071_table_02_cell_02_06'])
+
+## E0 v3-Modellpfad (ohne Pruefungen)
+
+- Verifikation: {'REJECTED': 11, 'VERIFIED': 79, 'INSUFFICIENT_EVIDENCE': 390, 'DISPUTED': 20}
+- Zellen mit Beleg: 75 · Evidenzabdeckung 1.0
+- Kosten: 96891 Tokens gesamt (92687 Prompt, 4204 Antwort, davon 799 Reasoning), 33.2 s Laufzeit
+- Feldgenauigkeit 0.932203 · Armgenauigkeit 0.932203

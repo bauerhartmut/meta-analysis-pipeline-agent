@@ -106,7 +106,7 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 |---|---|
 | v2 bleibt unverändert reproduzierbar | **erfüllt** (Selbsttest 2 027/511/746, conditional 630) |
 | v3 ist vollständig ausführbar | **erfüllt** für den Offline-Pfad (`pipeline`, `benchmark`, `rule-sweep`, `audit`, `splits`) |
-| alle Komponenten separat testbar | **erfüllt** (5 Testmodule, je Stufe ein Modul) |
+| alle Komponenten separat testbar | **erfüllt** (7 Testmodule, je Stufe ein Modul) |
 | jede Zelle auf Evidenz zurückführbar oder explizit unzureichend | **erfüllt im v3-Ausgabepfad** (`FOUND` nur mit `evidence_ids`, sonst `INSUFFICIENT_EVIDENCE`/`NOT_FOUND`) |
 | Feld-/Arm-/Zeitpunktzuordnung systematisch geprüft | **erfüllt** deterministisch; der Modellprüfer ist als Protokoll vorgesehen, nicht aufgerufen |
 | Parserkonflikte nachvollziehbar gespeichert | **erfüllt** (`conflicts.py`, Ursachen dokumentiert) |
@@ -114,15 +114,16 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
 | Regressionstests bestehen; Benchmarks reproduzierbar | **erfüllt** für die neuen Suiten; ein voller Suite-Lauf steht aus (siehe unten) |
 | Kosten und Laufzeiten dokumentiert | **erfüllt** (3 100 Tokens/Record, 21,78 s/Record im v2-Lauf) |
 | nicht implementierte Anforderungen transparent | **erfüllt** (§4 unten) |
-| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5314 im Modellpfad (40 Dev-Records, GLM 5.3). |
+| **F1 > 0,90** | **nicht erreicht und nicht behauptet.** Gemessen: 0,7655 mit dem harten Filter (699 Records), 0,5528 im Modellpfad mit Armplatzprüfung (40 Dev-Records, GLM 5.3; ohne sie 0,5314). |
 
 ## 4. Offene Punkte und Grenzen
 
 1. **Modelllauf ist erfolgt, aber schmal.** 40 Dev-Records, alle aus
-   `yun2024`, GLM 5.3: F1 0,5314 (v2 auf denselben Records: 0,6250),
-   Evidenzabdeckung 1,0, 2 422 Tokens und 0,83 s je Record. v3 ist präziser
-   (0,7333 gegen 0,6944), aber unvollständiger (Recall 0,4167 gegen 0,5682).
-   Offen bleiben Ablationen, andere Datensätze und der Holdout.
+   `yun2024`, GLM 5.3: F1 0,5528 mit Armplatzprüfung (ohne sie 0,5314; v2 auf
+   denselben Records: 0,6250), Evidenzabdeckung 1,0, 2 422 Tokens und 0,83 s
+   je Record. v3 ist präziser (0,8209 gegen 0,6944), aber unvollständiger
+   (Recall 0,4167 gegen 0,5682). Offen bleiben Ablationen, andere Datensätze
+   und der Holdout.
 2. **PDF-Layout-Parsing fehlt.** Der Korpus liegt als Markdown/JATS vor;
    `pypdf`-Adressierung und Vision-Kontrollpfad sind nicht implementiert
    (keine neuen Abhängigkeiten ohne Freigabe).
@@ -149,3 +150,10 @@ keinen generischen Arm mehr, und ein Paarwert ist nie eine Gruppengröße.
    dort keine Zelle aus einer falschen Tabelle nannte; der Tabellenpfad
    verliert 392 Fremdendpunkt-Kandidaten. Offen: Zeitpunktprüfung und
    Ablationsmessung.
+9. **Armplatzprüfung ist umgesetzt und gemessen.** `arm_swap.py` bindet jede
+   Gruppengröße im Dokument an einen Arm (Tabellenkopf, Prosa-Klammer,
+   Aufzählung) und verwirft eine Zahl, die beim anderen oder einem dritten Arm
+   steht. Gemessen offline über die gespeicherten R2-Antworten: 8 Verwerfungen,
+   alle FP, kein TP verloren, F1 0,5314 → 0,5528. Grenze: bei 31 von 52
+   Gruppengrößen-Zellen bindet das Dokument keinen Arm — dort urteilt die
+   Prüfung nicht (bewusst stumm statt falsch verwerfen).

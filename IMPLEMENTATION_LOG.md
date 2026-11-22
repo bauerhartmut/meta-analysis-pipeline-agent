@@ -2056,3 +2056,61 @@ DoD, offene Punkte 1 und 8).
 40 von 379 Dev-Records, alle aus `yun2024`; zwei Messlaeufe auf denselben
 Records (strukturelle Prompt-Korrektur, kein Gold-Tuning); Yun-Gold ist nicht
 fehlerfrei; Ablationen, andere Datensaetze und der Holdout bleiben offen.
+
+## Harness v3 (22.11.2026): Armplatzpruefung fuer Gruppengroessen
+
+### Befund
+Der R2-Lauf verlor 8 der 20 FP an vertauschte Gruppengroessen 456/459
+(`yun2024:110` bis `115`). Die Kopfpruefung half nicht: die Zahlen stehen in
+einer Prosa-Aufzaehlung ("basic (...; n=456), plus (...; n=459), and control
+(...; n=434)"), in der kein Spaltenkopf den Arm nennt. Beim Nachsehen fiel der
+eigentliche Grund auf: dieselbe Publikation nennt in Tabelle 1 "Basic n=459"
+und "Plus n=456" - Prosa und Tabelle widersprechen sich, und das Yun-Gold
+folgt der Tabelle.
+
+### Pruefung (`research_agent/harness_v3/arm_swap.py`)
+Deterministisch, goldfrei, ohne Modell. Drei Bindungsquellen, in dieser
+Rangfolge:
+- Tabellenkopf "Arm n=Zahl" oder Zeile "N" mit Zahlen je Spalte (Standardort
+  fuer "n", wie in `endpoints.check_endpoint`),
+- Prosa-Klammer "NAME (...; n = 17)",
+- Aufzaehlung "50, 49, and 50 patients in groups H0, H1, and H2" (nur bei
+  gleicher Anzahl von Zahlen und Schildern).
+
+Der eigene und der andere Arm werden ueber die Beschreibung der Bindung
+zugeordnet (Wortueberlappung, dann Gleichheit des Kurzschilds). Befund:
+`eigener_arm`, `anderer_arm`, `dritter_arm`, `widerspruch` oder `stumm`.
+Widersprechen sich Tabelle und Prosa, gilt die Tabelle; der Konflikt steht als
+`conflict` im Befund. Ohne Bindung urteilt die Pruefung nicht.
+
+In `verification.verify()` als `checks["armplatz"]` verdrahtet, per
+`arm_check=` abschaltbar (durch `pipeline.process_record`/`run_pipeline`/
+`verify_all`/`CombinedVerifier` gereicht). `model-eval` faehrt jetzt drei
+Varianten auf denselben Antworten: Arm + Endpunkt, nur Endpunkt, keine.
+
+### Messung (offline, gespeicherte R2-Antworten, kein Netzlauf)
+`data/harness_v3/model_eval_dev40c_20261122/`
+
+| Variante | TP | FP | FN | Precision | F1 | Conditional F1 | Arm verworfen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Arm + Endpunkt | 55 | 12 | 77 | 0,8209 | 0,5528 | 0,6509 | 8 |
+| nur Endpunkt | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 |
+| keine | 55 | 20 | 77 | 0,7333 | 0,5314 | 0,6215 | 0 |
+
+Alle 8 Verwerfungen sind FP (4 `anderer_arm`, 4 `dritter_arm`), kein TP
+verloren; Feld- und Armgenauigkeit 0,931 -> 1,0. Von 52 Gruppengroessen-Zellen
+urteilt die Pruefung bei 21 (13 bestaetigt, 8 verworfen), 31 bleiben `stumm`.
+
+### Tests und Artefakte
+104 Tests gruen (`research_agent/tests/test_harness_v3_*.py`). Neu:
+`test_harness_v3_arm_swap.py` (16 Tests: Bindungen, Armzuordnung, Verwerfen,
+Gegenrichtung, Abschaltbarkeit, Pipeline).
+Daten: `data/harness_v3/model_eval_dev40c_20261122/{eval.json,eval.md}`.
+Doku: `docs/harness_v3/BENCHMARK.md` §9.6/§9.7, `IMPLEMENTIERUNGSPLAN.md`
+(DoD, offene Punkte 1 und 9).
+
+### Grenzen
+Gemessen auf denselben 40 Dev-Records wie R2 (kein Holdout). Die Pruefung
+greift nur, wo das Dokument eine Gruppengroesse an einen Arm bindet; die
+Wirksamkeit ist damit dokumentabhaengig. Die vier Alterszellen (49,05/10,62)
+bleiben offen - sie sind eine Baseline-Eigenschaft, kein Armfehler.
