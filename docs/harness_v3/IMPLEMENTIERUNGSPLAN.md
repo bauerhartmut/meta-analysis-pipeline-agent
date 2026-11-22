@@ -90,11 +90,11 @@ Eintrag in `IMPLEMENTATION_LOG.md`. Grenzen und offene Punkte stehen unten.
 | `test_harness_v3_evaluation.py` | Zellmetriken-Semantik, falscher Arm, Variante A/B mit Filterkosten, Conditional-Grundmenge, C–E als `requires_run`, Selbsttest-Abbruch, Split/Determinismus/Holdout, Evidenz-/Kosten-/Attributmetriken, **v2-Referenzbilanz** |
 | `test_harness_v3_pipeline.py` | Ende-zu-Ende ohne Modell, Baseline-Zeile nicht als `FOUND`, Regel entfernt Zelle, Graph gültig, Budget, Checkpoint (idempotent + Fingerabdruck), kein Überschreiben, Goldlücken, echter Korpus (3 Records) |
 | `test_harness_v3_endpoints.py` | Endpunktprüfung (falsche Tabelle, passende Tabelle, Richtung, Akronym, Baseline, abschaltbar), Replay-Extraktor, Modellvorrang je Feld, Prosa-Armnachweis, Zellwahl im Prompt, Split-Auswahl |
-| `test_harness_v3_arm_swap.py` | Armplatzprüfung: Prosa-Klammer, Aufzählung, Tabellenkopf, zweiter/dritter Arm, Widerspruch Prosa/Tabelle, fehlende Bindung, abschaltbar, Pipeline |
+| `test_harness_v3_arm_swap.py` | Armplatzprüfung: Prosa-Klammer, Aufzählung, Tabellenkopf, zweiter/dritter Arm, Widerspruch Prosa/Tabelle, fehlende Bindung, kurzes Kürzel bindet nicht, gleiches Schild für beide Arme, abschaltbar, Pipeline |
 | `test_harness_v3_percent_mean.py` | Prozentprüfung: Einzelwert und Aufzählung gebunden, Mittelwertkennzeichnung als Gegenbeleg, Streuung in Klammern, andere Größenart, Verwerfen, echter Mittelwert, abschaltbar, Pipeline |
 | `test_harness_v3_baseline.py` | Baselineprüfung: Alterszeile mit Gruppenschild als `row_label`, Endpunktzeile derselben Tabelle, Baseline-Eigenschaft als Endpunkt, fehlender Endpunkt/Zeilenschild, abschaltbar, Pipeline |
 
-Stand: **129 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
+Stand: **133 Tests grün** (`python -m pytest research_agent/tests/test_harness_v3_*.py -q`),
 darunter die Reproduktion der v2-Bilanz auf den 699 Records.
 
 Zwei Tests kamen aus einem Befund am echten Korpus (`yun2024`): dort hatte ein

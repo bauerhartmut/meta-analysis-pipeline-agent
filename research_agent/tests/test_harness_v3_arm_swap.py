@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from research_agent.harness_v3.arm_swap import (
     check_arm_placement,
+    collect_bindings,
     list_bindings,
     prose_bindings,
     resolve_label,
@@ -134,6 +135,41 @@ def test_ohne_bindung_urteilt_die_pruefung_nicht():
     )
     assert placement.state == "stumm"
     assert placement.rejected is False
+
+
+# Holdout-Befund PMC5056957 (yun2024:158-163): ein Methodenfragment bindet
+# "n=35", und der Vergleichsarm "Usual PE and sport programmes" traf es ueber
+# das Kuerzel "PE". Die echten 459/425 galten dann als Widerspruch.
+PE_FRAGMENT_MD = """
+## Results
+
+Intervention strategies were delivered as planned. The majority of intervention
+group PE teachers completed the programme (n=35 schools).
+"""
+
+
+def test_kurzes_kuerzel_bindet_keinen_arm():
+    assert prose_bindings(PE_FRAGMENT_MD), "Fixture muss eine Prosa-Bindung haben"
+    index = index_for(PE_FRAGMENT_MD, "PMCX")
+    context = {
+        "intervention": "Multi-component physical activity",
+        "comparator": "Usual PE and sport programmes",
+    }
+    assert resolve_label(context["comparator"], collect_bindings(index)) == ""
+    placement = check_arm_placement(459.0, "comparator", context, index)
+    assert placement.state == "stumm"
+    assert placement.rejected is False
+
+
+def test_gleiches_schild_fuer_beide_arme_urteilt_nicht():
+    """PMC5976949: beide Arme loesten auf 'GDM1' auf, Control 25 galt als dritter Arm."""
+    index = index_for(TRIAL_MD, "PMCT")
+    context = {"intervention": "Plus", "comparator": "plus group"}
+    bindings = collect_bindings(index)
+    assert resolve_label(context["comparator"], bindings) == "plus"
+    placement = check_arm_placement(434.0, "comparator", context, index)
+    assert placement.state == "stumm"
+    assert placement.reason == "arme_im_dokument_nicht_unterscheidbar"
 
 
 def test_andere_groessenart_wird_nicht_geprueft():

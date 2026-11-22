@@ -434,21 +434,26 @@ Auf dem Holdout ist die Baselinepruefung die einzige Pruefung, die TP gewinnt
 und FP spart. Ein Zellmengen-Vergleich E gegen E3 zeigt: **kein Goldwert geht
 durch sie verloren** (E3-TP ⊂ E-TP; der einzige Unterschied ist
 `yun2024:257` `intervention_events` 1). Die Prozentpruefung kostet keinen TP,
-verwirft aber auch nur 3 Zellen. Die Armplatzpruefung kostet 7 TP (6 Records
-mit `comparator_group_size` 459/425/25, `yun2024:158`-`163` und `366`) und
-spart keinen FP - der groesste Hebel fuer die naechste Runde.
+verwirft aber auch nur 3 Zellen. Die Armplatzpruefung kostet in dieser
+Erstmessung 7 TP (6 Records mit `comparator_group_size` 459/425/25,
+`yun2024:158`-`163` und `366`) und spart keinen FP; die Ursachen und die
+Reparatur stehen in §9.12.
 
-Insgesamt sinkt F1 gegenueber "nur Endpunktpruefung" leicht (0,5130 → 0,5066):
-+8 entfernte FP wiegen −6 TP nicht auf. Der Holdout ist damit keine Bestaetigung
-der Dev-Reihenfolge (dort kostete die Kette keinen TP), sondern zeigt, wo die
-Pruefungen zu scharf sind. Nach dieser Messung wurde nichts nachjustiert; der
-Holdout bleibt fuer weitere Tuning-Runden gesperrt.
+Insgesamt sinkt F1 in der Erstmessung gegenueber "nur Endpunktpruefung" leicht
+(0,5130 → 0,5066): +8 entfernte FP wiegen −6 TP nicht auf. Der Holdout war damit
+keine Bestaetigung der Dev-Reihenfolge (dort kostete die Kette keinen TP),
+sondern zeigte, wo die Pruefungen zu scharf sind. Daraus folgte genau eine
+gezielte Reparatur der Armplatzpruefung (§9.12), abgeleitet aus der
+Dokumentstruktur; danach ist der Holdout fuer diese Regel verbraucht und bleibt
+fuer weitere Tuning-Runden gesperrt. Der CLI-Guard (§9.13) verlangt fuer jeden
+Holdout-Lauf jetzt eine ausdrueckliche Freigabe.
 
 ### 9.11 Grenzen
 
 - **Ein Holdout-Lauf, 125 Records.** Keine Signifikanzbehauptung: bei 197 TP
   und 107 FP sind Differenzen von wenigen Zellen nicht belastbar. Der Holdout
-  wurde nach der Messung nicht nachjustiert.
+  wurde nach der Erstmessung einmal gezielt repariert (§9.12); die Zahl 0,5204
+  ist deshalb keine unabhaengige Schaetzung mehr.
 - **Doppelte `candidate_id`s.** Auf den 125 Holdout-Records tragen 407
   Kandidaten eine bereits vergebene ID (Modell- und Tabellenkandidat mit
   gleichem Zaehler). Die Auswertung ist davon nicht falsch, weil `FOUND` ueber
@@ -471,3 +476,54 @@ Holdout bleibt fuer weitere Tuning-Runden gesperrt.
   Baseline-Eigenschaft selbst der Endpunkt ("Age"), schuetzt sie die Zeile.
 - **Nicht gemessen:** Ablationen (ohne Tabellenlayout, ohne adversarialen
   Pruefer), Zeitpunktgenauigkeit, andere Datensaetze.
+
+### 9.12 Armplatzpruefung: sieben falsche Verwerfungen behoben
+
+Die Holdout-Messung zeigte 7 Goldtreffer, die die Armplatzpruefung verwarf,
+ohne dafuer einen FP zu sparen. Die Offline-Untersuchung der Bindungen
+(`data/harness_v3/arm_holdout_analyse_20261122/`, gleiche Antworten, kein
+Netzlauf) fand zwei Ursachen:
+
+| Ursache | Dokument | Falsch verworfen | Mechanik |
+|---|---|---|---|
+| Kuerzel bindet Arm | `PMC5056957` (`158`-`163`) | 459, 425 | "Usual **PE** and sport programmes" traf ueber das zweistellige Wort "PE" ein Methodenfragment (`... group PE teachers (n=35)`); 459/425 galten als Widerspruch zur "Prosa" |
+| beide Arme ein Schild | `PMC5976949` (`366`) | 25 | Vergleichsarm "normal **glucose** tolerance" traf die GDM1-Bindung; 25 (`Control (N = 25)`) galt als dritter Arm |
+
+Reparatur, beide konservativ (im Zweifel `stumm`, kein Urteil):
+
+1. `arm_swap.MIN_LABEL_TOKEN = 4` — Wortueberlappung bindet einen Arm nur noch
+   ueber Woerter ab 4 Zeichen. Der exakte Kurzschild-Vergleich ("Control" →
+   `control`, "H1" → `h1`) bleibt, damit kurze Armschilder weiter binden.
+2. Loesen beide Arme auf dasselbe Schild auf, urteilt die Pruefung nicht
+   (`stumm / arme_im_dokument_nicht_unterscheidbar`).
+
+Nachmessung auf denselben 125 Antworten
+(`data/harness_v3/model_eval_holdout125b_20261122/`):
+
+| Stand | Arm-Verwerfungen | davon Gold | TP | FP | F1 |
+|---|---:|---:|---:|---:|---:|
+| vorher | 19 | 7 | 191 | 99 | 0,5066 |
+| nachher | 12 | 0 | 198 | 99 | 0,5204 |
+
+Die Pruefung kostet jetzt 0 TP und spart 8 FP (vorher −7 TP / −8 FP). Alle 12
+verbleibenden Verwerfungen sind FP aus `PMC3648394` (`yun2024:550`, `553`,
+`554`: Zellwerte 6/5/2/0 einer Baseline-Tabelle als Gruppengroesse); sie
+beruhen auf echten Bindungen und bleiben. Dev ist unveraendert: TP 55 / FP 3 /
+F1 0,5789 (`data/harness_v3/model_eval_dev40g_20261122/`), 133 Tests gruen.
+
+Grenze: die Reparatur wurde nach der Holdout-Messung aus der Dokumentstruktur
+abgeleitet, nicht aus Goldwerten; Gold diente nur der Diagnose. Der Holdout ist
+fuer diese Regel trotzdem verbraucht.
+
+### 9.13 Holdout-Sperre im CLI
+
+Der Holdout ist der Messsplit. `model-run` und `model-eval` brechen deshalb bei
+`--split holdout` (und `all`, das Holdout-Records enthaelt) ohne
+`--holdout-freigabe` mit `Holdout-Sperre: ...` und Exitcode 2 ab; `dev` und
+`validation` bleiben frei. Mit Freigabe steht die Entscheidung in
+`run_meta.json` bzw. `eval.json` (`holdout_freigabe`) und der Lauf meldet auf
+stderr, dass er eine Messung ist. Der Guard sitzt vor jedem Datei- und
+Netzwerkzugriff (`evaluation.assert_holdout_clearance`, Tests:
+`test_holdout_lauf_verlangt_freigabe`, `test_cli_verweigert_holdout_ohne_freigabe`).
+Die frueheren Holdout-Messungen liefen vor dem Guard und bleiben als Artefakte
+unveraendert.

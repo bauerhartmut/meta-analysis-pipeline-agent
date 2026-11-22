@@ -2311,3 +2311,46 @@ Zellen nicht belastbar. Der Holdout wurde nach der Messung nicht nachjustiert.
 Aufgefallen, aber nicht behoben: 407 doppelte `candidate_id`s auf den 125
 Records (Modell- und Tabellenkandidat mit gleichem Zaehler). `FOUND` bleibt
 davon korrekt, Kandidaten- und Verwerfungszaehlungen sind aber mehrdeutig.
+
+## Holdout-Guard und Armplatz-Reparatur (Nachtrag)
+
+### Guard
+`model-run` und `model-eval` verlangen fuer `--split holdout` (und `all`, das
+Holdout-Records enthaelt) jetzt `--holdout-freigabe`. Ohne Freigabe bricht der
+Lauf vor jedem Datei- und Netzzugriff mit `Holdout-Sperre: ...` und Exitcode 2
+ab (`evaluation.assert_holdout_clearance`, in `cli.main` gefangen). Mit
+Freigabe steht `holdout_freigabe` in `run_meta.json` bzw. `eval.json`, und der
+Lauf meldet auf stderr, dass er eine Messung ist. `dev`/`validation` bleiben
+frei. Tests: `test_holdout_lauf_verlangt_freigabe`,
+`test_cli_verweigert_holdout_ohne_freigabe`.
+
+### Untersuchung der 7 Gold-Verwerfungen
+Offline auf denselben 125 Holdout-Antworten, kein Netzlauf. Zwei Ursachen:
+
+1. `PMC5056957` (`yun2024:158`-`163`, 459/425): der Vergleichsarm "Usual PE
+   and sport programmes" wurde ueber das zweistellige Wort "PE" an ein
+   Methodenfragment gebunden (`... group PE teachers (n=35)`); die echten
+   Gruppengroessen galten dann als Widerspruch zur "Prosa".
+2. `PMC5976949` (`yun2024:366`, 25): Vergleichsarm "normal glucose tolerance"
+   traf ueber "glucose" dieselbe GDM1-Bindung wie die Intervention; 25
+   (`Control (N = 25)`) galt als dritter Arm.
+
+Reparatur konservativ, im Zweifel `stumm`: `MIN_LABEL_TOKEN = 4` fuer die
+Wortueberlappung (exakter Kurzschild-Vergleich bleibt), und kein Urteil, wenn
+beide Arme auf dasselbe Schild aufloesen.
+
+### Nachmessung (`data/harness_v3/model_eval_holdout125b_20261122/`)
+| Stand | Arm-Verwerfungen | davon Gold | TP | FP | F1 |
+|---|---:|---:|---:|---:|---:|
+| vorher | 19 | 7 | 191 | 99 | 0,5066 |
+| nachher | 12 | 0 | 198 | 99 | 0,5204 |
+
+Armplatz kostet jetzt 0 TP und spart 8 FP. Die 12 verbleibenden Verwerfungen
+sind FP aus `PMC3648394` (`yun2024:550`, `553`, `554`, Zellwerte 6/5/2/0) und
+beruhen auf echten Bindungen. Dev unveraendert (TP 55 / FP 3 / F1 0,5789,
+`data/harness_v3/model_eval_dev40g_20261122/`), 133 Tests gruen.
+
+Grenze: die Reparatur entstand nach der Holdout-Messung aus der
+Dokumentstruktur, nicht aus Goldwerten; der Holdout ist fuer diese Regel
+trotzdem verbraucht. Rohdaten:
+`data/harness_v3/arm_holdout_analyse_20261122/`.

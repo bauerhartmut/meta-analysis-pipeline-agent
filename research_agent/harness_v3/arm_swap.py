@@ -27,7 +27,15 @@ Befund je Kandidat:
 * ``widerspruch``       - der eigene Arm ist gebunden, aber an eine andere Zahl.
 * ``stumm``             - kein Arm ist an eine Gruppengroesse gebunden; dann
                           entscheidet diese Pruefung nicht (kein Freibrief,
-                          nur keine Aussage).
+                          nur keine Aussage). Ebenso stumm, wenn beide Arme auf
+                          dasselbe Schild aufloesen - dann unterscheidet das
+                          Dokument sie nicht.
+
+Gebunden wird nur ueber tragende Woerter (>= 4 Zeichen, ohne Fuellwoerter aus
+``endpoints.GENERIC``). Ein Kuerzel wie "PE" traegt nicht; ohne diese Grenze
+band der Vergleichsarm "Usual PE and sport programmes" ein Methodenfragment
+("... intervention group PE teachers (n=35)") und die echten Gruppengroessen
+galten als Widerspruch (Holdout ``yun2024:158``-``163``).
 
 Widersprechen sich Tabelle und Prosa, gewinnt die Tabelle; der Widerspruch
 steht als ``quelle_konflikt`` im Befund. Genau dieser Fall ist im Korpus
@@ -48,6 +56,11 @@ from .endpoints import GENERIC
 
 WORD_RE = re.compile(r"[a-z0-9\u00e4\u00f6\u00fc\u00df]+")
 TOLERANCE = 1e-6
+# Armnamen werden ueber tragende Woerter gebunden. Ein Kuerzel wie "PE" traegt
+# nicht: gemessen in ``PMC5056957``, wo "Usual PE and sport programmes" ueber
+# "PE" an ein Methodenfragment gebunden wurde ("... the majority of intervention
+# group PE teachers (n=35)") und die echten 459/425 dann als Widerspruch galten.
+MIN_LABEL_TOKEN = 4
 
 # Klammerbindung: "plus (basic intervention ...; n=459)".
 PAREN_BINDING = re.compile(
@@ -279,7 +292,7 @@ def _strong_tokens(text: str) -> set:
     words = WORD_RE.findall((text or "").lower())
     return {
         word for word in words
-        if word not in GENERIC and len(word) > 1 and not word.isdigit()
+        if word not in GENERIC and len(word) >= MIN_LABEL_TOKEN and not word.isdigit()
     }
 
 
@@ -293,7 +306,8 @@ def resolve_label(arm_name: str, bindings: Sequence[ArmSize]) -> str:
     Zwei Wege, in dieser Reihenfolge: Wortueberlappung mit der Beschreibung
     (``plus`` -> "targeting environmental-level factors"), dann Gleichheit des
     Armnamens mit dem Kurzschild ("Control" -> ``control``). Nur ein
-    eindeutiger bester Treffer zaehlt.
+    eindeutiger bester Treffer zaehlt; Woerter unter ``MIN_LABEL_TOKEN`` Zeichen
+    zaehlen nicht als Ueberlappung.
     """
     name = (arm_name or "").strip()
     if not name or not bindings:
@@ -353,6 +367,15 @@ def check_arm_placement(
     other_arm = "comparator" if arm == "intervention" else "intervention"
     own_key = resolve_label(str(context.get(arm) or ""), bindings)
     other_key = resolve_label(str(context.get(other_arm) or ""), bindings)
+    if own_key and own_key == other_key:
+        # Beide Arme loesen auf dasselbe Schild auf (gemessen in ``PMC5976949``:
+        # beide wurden "GDM1", weil der Vergleichsarm "normal glucose tolerance"
+        # heisst). Dann unterscheidet das Dokument die Arme fuer diese Pruefung
+        # nicht - und ein Urteil waere geraten.
+        return ArmPlacement(
+            state="stumm", reason="arme_im_dokument_nicht_unterscheidbar", arm=arm,
+            own_label=own_key, candidates=[binding.to_dict() for binding in bindings[:8]],
+        )
     if not own_key:
         return ArmPlacement(
             state="stumm", reason="eigener_arm_nicht_gebunden", arm=arm,

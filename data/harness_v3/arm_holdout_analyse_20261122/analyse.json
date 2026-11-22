@@ -1,0 +1,280 @@
+{
+  "records": 125,
+  "rejected_cells": 12,
+  "gold_rejected": 0,
+  "rejections": [
+    {
+      "record_id": "yun2024:550",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 6.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_01_03",
+        "PMC3648394_table_01_cell_02_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:550",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 5.0,
+      "armplatz": "dritter_arm",
+      "reason": "gruppengroesse_gehoert_zu_drittem_arm:hypertension",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_03_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:550",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 2.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_04_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:550",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 0.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_05_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:553",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 6.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_01_03",
+        "PMC3648394_table_01_cell_02_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:553",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 5.0,
+      "armplatz": "dritter_arm",
+      "reason": "gruppengroesse_gehoert_zu_drittem_arm:hypertension",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_03_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:553",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 2.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_04_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:553",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 0.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_05_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:554",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 6.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_01_03",
+        "PMC3648394_table_01_cell_02_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:554",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 5.0,
+      "armplatz": "dritter_arm",
+      "reason": "gruppengroesse_gehoert_zu_drittem_arm:hypertension",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_03_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:554",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 2.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_04_03"
+      ]
+    },
+    {
+      "record_id": "yun2024:554",
+      "document": "PMC3648394",
+      "field": "comparator_group_size",
+      "value": 0.0,
+      "armplatz": "widerspruch",
+      "reason": "gruppengroesse_widerspricht_der_prosa",
+      "gold": false,
+      "evidence_ids": [
+        "PMC3648394_table_01_cell_05_03"
+      ]
+    }
+  ],
+  "restored_cases": [
+    {
+      "record_id": "yun2024:158",
+      "document": "PMC5056957",
+      "value": 459.0,
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "own_key": "",
+      "other_key": "",
+      "bindings": 1,
+      "binding_arms": [
+        "prosa:tion strategies were delivered as planned. The majority of intervention group PE teachers=35.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "eigener_arm_nicht_gebunden"
+      }
+    },
+    {
+      "record_id": "yun2024:159",
+      "document": "PMC5056957",
+      "value": 459.0,
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "own_key": "",
+      "other_key": "",
+      "bindings": 1,
+      "binding_arms": [
+        "prosa:tion strategies were delivered as planned. The majority of intervention group PE teachers=35.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "eigener_arm_nicht_gebunden"
+      }
+    },
+    {
+      "record_id": "yun2024:160",
+      "document": "PMC5056957",
+      "value": 459.0,
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "own_key": "",
+      "other_key": "",
+      "bindings": 1,
+      "binding_arms": [
+        "prosa:tion strategies were delivered as planned. The majority of intervention group PE teachers=35.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "eigener_arm_nicht_gebunden"
+      }
+    },
+    {
+      "record_id": "yun2024:161",
+      "document": "PMC5056957",
+      "value": 425.0,
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "own_key": "",
+      "other_key": "",
+      "bindings": 1,
+      "binding_arms": [
+        "prosa:tion strategies were delivered as planned. The majority of intervention group PE teachers=35.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "eigener_arm_nicht_gebunden"
+      }
+    },
+    {
+      "record_id": "yun2024:162",
+      "document": "PMC5056957",
+      "value": 425.0,
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "own_key": "",
+      "other_key": "",
+      "bindings": 1,
+      "binding_arms": [
+        "prosa:tion strategies were delivered as planned. The majority of intervention group PE teachers=35.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "eigener_arm_nicht_gebunden"
+      }
+    },
+    {
+      "record_id": "yun2024:163",
+      "document": "PMC5056957",
+      "value": 425.0,
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "own_key": "",
+      "other_key": "",
+      "bindings": 1,
+      "binding_arms": [
+        "prosa:tion strategies were delivered as planned. The majority of intervention group PE teachers=35.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "eigener_arm_nicht_gebunden"
+      }
+    },
+    {
+      "record_id": "yun2024:366",
+      "document": "PMC5976949",
+      "value": 25.0,
+      "intervention": "GDM1 (tight glycaemic targets, fasting blood glucose < 5.1 mmol/L and <7.0 mmol/L postprandial)",
+      "comparator": "control group- normal glucose tolerance",
+      "own_key": "gdm1",
+      "other_key": "gdm1",
+      "bindings": 11,
+      "binding_arms": [
+        "tabelle:GDM 1( )=20.0",
+        "tabelle:GDM2( )=21.0",
+        "tabelle:Control ( )=25.0",
+        "tabelle:GDM 1( )=20.0",
+        "tabelle:GDM2( )=21.0",
+        "tabelle:Control( )=25.0"
+      ],
+      "now": {
+        "state": "stumm",
+        "reason": "arme_im_dokument_nicht_unterscheidbar"
+      }
+    }
+  ]
+}
