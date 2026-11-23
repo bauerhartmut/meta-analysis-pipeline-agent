@@ -24,7 +24,7 @@ DOCUMENT = build_document("# Results\n\nText.\n", "PMC_TEST")
 
 
 def make(value, *, header="", row_label="", sentence="", section="", caption="", unit="",
-         cell_number="", hypotheses=None):
+         cell_number="", hypotheses=None, table_id=""):
     return Candidate(
         candidate_id=f"PMC_TEST|table|{abs(hash((value, header, sentence, section))):08d}",
         document_id="PMC_TEST",
@@ -42,6 +42,7 @@ def make(value, *, header="", row_label="", sentence="", section="", caption="",
             "section": section,
             "caption": caption,
             "cell_number": cell_number,
+            "table_id": table_id,
         },
         hypotheses=hypotheses or [],
     )
@@ -66,6 +67,43 @@ def test_zwei_arme_im_kopf_bleiben_ambig():
     assert assignment.field == ""
     assert set(assignment.alternatives) == {"intervention_mean", "comparator_mean"}
     assert assignment.reason == "mehrere_arme_im_kopf"
+
+
+def test_endpunkt_kommt_aus_zeile_und_caption_nicht_aus_der_sektion():
+    row_hit = bind(make(
+        12.4, header="Mean", row_label="Body mass index", table_id="PMC_TEST#table:01",
+        section="Other outcome",
+    ))
+    assert row_hit.endpoint_match is True
+    assert row_hit.outcome_overlap >= 1
+    row_overrides_section = bind(make(
+        12.4, header="Mean", row_label="Waist circumference",
+        table_id="PMC_TEST#table:01", section="Body mass index",
+    ))
+    assert row_overrides_section.endpoint_match is False
+    assert row_overrides_section.outcome_overlap == 0
+    # Ohne lokale Zeile ist die Abschnittsueberschrift die einzige Stelle.
+    section_fallback = bind(make(
+        12.4, header="Mean", row_label="", table_id="PMC_TEST#table:01",
+        section="Body mass index",
+    ))
+    assert section_fallback.endpoint_match is True
+    caption_hit = bind(make(
+        12.4, header="Mean", row_label="", table_id="PMC_TEST#table:01",
+        caption="Body mass index at week 12",
+    ))
+    assert caption_hit.endpoint_match is True
+
+
+def test_prosa_endpunkt_nur_im_satz_nicht_in_der_sektion():
+    sentence_hit = bind(make(
+        12.4, sentence="Body mass index rose.", section="Other",
+    ))
+    assert sentence_hit.endpoint_match is True
+    section_only = bind(make(
+        12.4, sentence="It rose.", section="Body mass index",
+    ))
+    assert section_only.endpoint_match is False
 
 
 def test_baseline_und_follow_up_werden_getrennt():

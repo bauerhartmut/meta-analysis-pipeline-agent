@@ -246,18 +246,55 @@ class Binder:
         match = UNIT_RE.search(str(candidate.context.get("sentence") or ""))
         return match.group(1).lower() if match else ""
 
+    def _endpoint_texts(self, candidate: Candidate) -> List[Tuple[str, str]]:
+        """Lokale Endpunktstellen - Zeile vor Kopf, keine globale Sektion.
+
+        Fuer Tabellen zaehlt die Zeile selbst (inklusive eingerueckter
+        Unterzeilen), die Caption und der spaltenspezifische Kopfpfad. Die
+        Abschnittsueberschrift ist keine lokale Aussage und darf eine
+        Zeilenbezeichnung nicht ueberschreiben.
+        """
+        context = candidate.context
+        row = str(context.get("row_label") or "")
+        if context.get("table_id"):
+            texts = [
+                ("zeile", row),
+                ("bildunterschrift", str(context.get("caption") or "")),
+                ("kopf", str(context.get("header") or "")),
+            ]
+            if not row.strip():
+                # Ohne lokale Zeilenbezeichnung ist die Abschnittsueberschrift
+                # die einzige Stelle; sie darf aber keine Zeile ueberschreiben.
+                texts.append(("abschnitt", str(context.get("section") or "")))
+        else:
+            texts = [(label, text) for label, text in self._texts(candidate)
+                     if label in ("satz", "zeile", "bildunterschrift")]
+            if not any(text.strip() for _, text in texts):
+                texts.append(("abschnitt", str(context.get("section") or "")))
+        return [(label, text) for label, text in texts if text]
+
+    def _terms_in(self, text: str) -> Set[str]:
+        return self.outcome_terms & {token.lower() for token in tokens(text)}
+
     def _endpoint_match(self, candidate: Candidate) -> bool:
         if not self.outcome_terms:
             return False
-        joined = " ".join(text for _, text in self._texts(candidate))
-        return bool(self.outcome_terms & {token.lower() for token in tokens(joined)})
+        return any(self._terms_in(text) for _, text in self._endpoint_texts(candidate))
 
     def _outcome_overlap(self, candidate: Candidate) -> int:
-        """Wie viele Endpunktbegriffe stehen in der Zeile selbst?"""
-        if not self.outcome_terms:
+        """Wie viele Endpunktbegriffe stehen in der lokalen Tabellenzeile?
+
+        Nur Tabellenkandidaten zaehlen: Die Belegschwelle der Aufloesung stuetzt
+        sich auf Zeile plus Caption plus spaltenspezifischen Kopfpfad. Fuer
+        Prosa bleibt der satzinterne Nachweis die Evidenz, nicht der
+        Abschnittskontext.
+        """
+        if not self.outcome_terms or not candidate.context.get("table_id"):
             return 0
-        row = str(candidate.context.get("row_label") or "")
-        return len(self.outcome_terms & {token.lower() for token in tokens(row)})
+        found: Set[str] = set()
+        for _, text in self._endpoint_texts(candidate):
+            found |= self._terms_in(text)
+        return len(found)
 
     # --------------------------------------------------------------- binden
     def bind(self, candidate: Candidate) -> Assignment:
