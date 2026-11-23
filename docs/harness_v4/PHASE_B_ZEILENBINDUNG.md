@@ -148,13 +148,14 @@ sind und dadurch mehr Fälle messbar werden. B3b und B4 verändern sie nicht.
 
 | Fehlerklasse | vor Phase B | nach Phase B |
 |---|---:|---:|
-| `unzureichende_bindung` | 533 | 525 |
-| `konflikt` | 349 | 336 |
-| `falsche_statistik` | 184 | 184 |
-| `fehlender_kandidat` | 135 | 135 |
+| `unzureichende_bindung` | 533 | 552 |
+| `konflikt` | 349 | 339 |
+| `falsche_statistik` | 184 | 160 |
+| `fehlender_kandidat` | 135 | 136 |
 | `falscher_arm` | 110 | 117 |
 | `falscher_zeitpunkt` | 18 | 18 |
-| `falscher_wert` | 5 | 11 |
+| `falscher_wert` | 5 | 7 |
+| `falscher_endpunkt` | 0 | 1 |
 
 Die 8 zusätzlichen Zellen kommen gegen 6 zusätzliche falsche Werte und 7
 zusätzliche Armfehler: Der Alias-Mechanismus hilft, ist aber nicht präzise
@@ -163,11 +164,11 @@ Recall-Steigerung und bleibt als offene Baustelle dokumentiert.
 
 ## 4. Grenzen
 
-- **Ziel 0,20 Zell-Recall nicht erreicht** (0,0986). B1–B4 adressieren die
+- **Ziel 0,20 Zell-Recall nicht erreicht** (0,0999). B1–B5b adressieren die
   Bindung, nicht die 339 verbleibenden Konflikte und 552 Bindungsfälle.
-- **Zeilenbindung nicht verbessert** (0,5977 statt 0,6000). Der Hebel liegt
-  in der Entscheidung zwischen mehreren Zeilen/Zeitpunkten, nicht in der
-  Zeilenidentität allein.
+- **Zeilenbindung verbessert** (0,6474 statt 0,6000), vor allem durch die
+  typisierten Ereigniszeilen. Der nächste Hebel sind Arm- und Satzpaarung,
+  nicht die Zeilenidentität allein.
 - **Zeitpunkt ohne Goldannotation.** B4 trennt Baseline, Follow-up und Change
   und weist die Art aus, kann die Auswahl aber nicht belegbar verbessern; 18
   Zeitpunktfehler bleiben.
@@ -210,19 +211,17 @@ PYTHONIOENCODING=utf-8 .venv/bin/python -m pytest \
 
 ## 6. Empfehlung
 
-Weiter mit **B4 (Zeitpunkt)** und danach **B5 (Ereignisformate)**, beide ohne
-Netzlauf:
+Weiter mit der **Satz- und Arm-Paarung** in Prosa, ohne Netzlauf:
 
-1. B4 trennt Baseline, Follow-up und Change-from-baseline als eigene
-   Kandidatenmerkmale und lässt mehrere Zeitpunkte offen, statt einen
-   stillschweigend zu wählen. Das adressiert 18 Zeitpunktfehler und Teile der
-   336 Konflikte.
-2. B5 typisiert `count`, `percentage`, `n/N` und leitet Zähler nur mit
-   sicherem Nenner ab. Das ist der einzige Weg zu den 142 Ereignisfeldern.
-3. Erst danach die Arm-Aliase nachschärfen (Präzision 0,4623): Aliasse nur
-   bei eindeutiger Kopf-/Zeilenbeschriftung, sonst offen lassen.
+1. **Mehrere Arme im selben Satz:** Jede Zahl bekommt den Arm, der direkt vor
+   ihr steht (Fenster 40–60 Zeichen), nicht irgendeinen Arm des Satzes. Das
+   adressiert die 278 Gruppengrößen-Konflikte und einen Teil der 117 Armfehler.
+2. **Arm aus Caption und separater Kopfzeile:** Bei n/N-Tabellen steht der Arm
+   oft nur dort; er muss als lokale, aber dokumentierte Quelle gelten. Das ist
+   der einzige Weg zu den 140 offenen Ereignisfeldern.
+3. **Studienspezifische Labels** (`C/LP/DP`) nur über eine belegte
+   Caption-/Kopfzeilen-Zuordnung, nie über geratene Abkürzungen.
 
-Risiko: B5 kann die Cell-Precision senken, wenn abgeleitete Zähler falsch
-gerundet werden; deshalb nur mit Rohwert, Nenner und Rechenweg als
-`derived candidate`. Die Leitplanken (Key ≥ 0,3460, Cell-Precision ≥ 0,4613)
-gelten weiter.
+Risiko: Eine Arm-Paarung kann bei mehreren Zahlen im Satz falsch greifen;
+deshalb bleibt sie offen, wenn zwei Arme gleich nah stehen. Die Leitplanken
+(Key ≥ 0,3460, Cell-Precision ≥ 0,4613) gelten weiter.
