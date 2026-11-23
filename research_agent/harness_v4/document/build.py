@@ -399,6 +399,23 @@ def build_document(
             text=" | ".join(" / ".join(path) for path in paths),
             parser_version=version,
         ))
+        # Jede Kopfzelle bekommt eine eigene, aufloesbare Source-ID. Sie traegt
+        # Angaben wie "Intervention (N = 40)", die in keiner Datenzelle stehen.
+        for header_row_index, header_row in enumerate(entry["header_rows"], start=1):
+            for header_col_index, header_text in enumerate(header_row, start=1):
+                if not str(header_text).strip():
+                    continue
+                _register(document, SourceRef(
+                    source_id=(
+                        f"{table_id}/header:r{header_row_index:02d}"
+                        f"c{header_col_index:02d}"
+                    ),
+                    document_id=document_id,
+                    kind=SourceKind.TABLE_HEADER,
+                    locator=f"header:r{header_row_index}c{header_col_index}",
+                    text=str(header_text),
+                    parser_version=version,
+                ))
 
         footnotes: List[FootnoteModel] = []
         for note_number, note in enumerate(entry["footnotes"], start=1):

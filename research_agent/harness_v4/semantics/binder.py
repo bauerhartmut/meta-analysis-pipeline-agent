@@ -131,6 +131,10 @@ class Binder:
 
     # ----------------------------------------------------------- Statistik
     def _statistic(self, candidate: Candidate) -> Tuple[str, str, List[str]]:
+        declared = str(candidate.context.get("declared") or "")
+        if declared == "group_size":
+            # Aus dem Tabellenkopf ausgewiesene Gruppengroesse ("N = 40").
+            return "group_size", "kopfangabe_gruppengroesse", []
         header = str(candidate.context.get("header") or "")
         if re.search(r"\bp\s*[-\u2010\u2011 ]?value\b|\bp\s*[=<>]", header, re.I):
             # p-Werte sind keine Zielgroesse, auch wenn "value" im Kopf steht.
@@ -274,6 +278,7 @@ class Binder:
             endpoint_match=endpoint_match,
             outcome_overlap=self._outcome_overlap(candidate),
             outcome_terms_count=len(self.outcome_terms),
+            declared=str(candidate.context.get("declared") or ""),
             timepoint=timepoint,
             population=population,
             statistic=statistic,

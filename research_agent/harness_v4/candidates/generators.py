@@ -29,6 +29,7 @@ from ..retrieval.index import ARM_TERMS, _without_tables
 from .models import Candidate, CandidateFactory, SemanticHypothesis
 
 NUMBER_RE = re.compile(r"-?\d+(?:[.,]\d+)?")
+HEADER_N_RE = re.compile(r"\b[nN]\s*[=:]\s*(\d{1,6})\b")
 
 GROUP_TOKENS = {"n", "no", "number", "patients", "participants", "subjects",
                 "randomised", "randomized", "enrolled"}
@@ -195,20 +196,60 @@ def generate_table(
                         source_refs=source_refs, timepoint=timepoint,
                     )
                     out.append(factory.make(
+                    "table",
+                    value_raw=raw,
+                    value=value,
+                    source_refs=source_refs,
+                    context={
+                        "header": header,
+                        "row_label": row_label,
+                        "caption": label,
+                        "table_id": table.table_id,
+                        "cell_number": f"{index + 1}/{len(numbers)}",
+                    },
+                    hypotheses=hypotheses,
+                    status="unresolved" if any(h.field for h in hypotheses) else "ambiguous",
+                    note="" if hypotheses else "kopf_nennt_art_oder_arm_nicht",
+                ))
+
+        # Gruppengroessen stehen oft nur im Kopf: "Intervention (N = 40)".
+        # Sie sind keine Datenzelle, aber eine belegbare Aussage mit eigener
+        # Source-ID der Kopfzelle.
+        seen_header: Set[Tuple[str, float]] = set()
+        for row_index, header_row in enumerate(table.header_rows, start=1):
+            for col_index, header_text in enumerate(header_row, start=1):
+                header_text = str(header_text or "")
+                for match in HEADER_N_RE.finditer(header_text):
+                    value = float(match.group(1))
+                    key = (header_text.strip(), value)
+                    if key in seen_header:
+                        continue
+                    seen_header.add(key)
+                    source_id = (
+                        f"{table.table_id}/header:r{row_index:02d}c{col_index:02d}"
+                    )
+                    source_refs = [source_id, table.source_id]
+                    arms = arms_of(header_text, "", context)
+                    hypotheses = _hypotheses(
+                        {"group_size"}, arms,
+                        rule="kopfangabe_gruppengroesse", source_refs=source_refs,
+                    )
+                    out.append(factory.make(
                         "table",
-                        value_raw=raw,
+                        value_raw=match.group(1),
                         value=value,
                         source_refs=source_refs,
                         context={
-                            "header": header,
-                            "row_label": row_label,
+                            "header": header_text.strip(),
+                            "row_label": "",
                             "caption": label,
                             "table_id": table.table_id,
-                            "cell_number": f"{index + 1}/{len(numbers)}",
+                            "declared": "group_size",
+                            "header_position": f"r{row_index}/c{col_index}",
                         },
                         hypotheses=hypotheses,
                         status="unresolved" if any(h.field for h in hypotheses) else "ambiguous",
-                        note="" if hypotheses else "kopf_nennt_art_oder_arm_nicht",
+                        note="kopfangabe_gruppengroesse",
                     ))
     return out
 

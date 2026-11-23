@@ -25,6 +25,7 @@ class Assignment:
     endpoint_match: bool = False
     outcome_overlap: int = 0
     outcome_terms_count: int = 0
+    declared: str = ""
     timepoint: str = ""
     population: str = ""
     statistic: str = ""

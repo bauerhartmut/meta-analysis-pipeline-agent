@@ -75,6 +75,30 @@ def test_tabellenpfad_zaehlt_jede_numerische_zelle_auf():
     assert all(c.source_refs for c in merged.candidates)
 
 
+def test_kopfangabe_wird_eigener_kandidat_mit_kopf_source_id():
+    document = build_document(
+        """# Results
+
+Table 1. Groups.
+
+| Group | Intervention (N = 40) | Control (N = 37) |
+|---|---|---|
+| Mean | 12.4 | 8.2 |
+""",
+        "PMC_HEADER",
+    )
+    factory = CandidateFactory(document.document_id, RECORD["record_id"])
+    candidates = generate_table(document, RECORD, factory)
+    declared = [c for c in candidates if c.context.get("declared") == "group_size"]
+    assert {c.value_normalized for c in declared} == {40.0, 37.0}
+    assert {h.field for c in declared for h in c.hypotheses} == {
+        "intervention_group_size", "comparator_group_size",
+    }
+    header_ids = {c.source_refs[0] for c in declared}
+    assert all("/header:r01c" in source_id for source_id in header_ids)
+    assert all(source_id in document.sources for source_id in header_ids)
+
+
 def test_prosapfad_liest_zahl_und_streuung_aus_dem_satz():
     _, paths, _ = _run()
     prose = paths["prose"]

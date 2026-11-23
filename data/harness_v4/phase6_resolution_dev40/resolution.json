@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23T11:23:52",
+  "generated": "2026-11-23T11:28:59",
   "records_file": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
   "split": "dev",
   "records": 40,
@@ -8,29 +8,29 @@
   "metrics": {
     "gold_cells": 132,
     "recall": {
-      "hits": 4,
-      "share": 0.030303
+      "hits": 10,
+      "share": 0.075758
     },
     "precision": {
-      "hits": 4,
-      "total": 9,
-      "share": 0.444444
+      "hits": 10,
+      "total": 17,
+      "share": 0.588235
     },
     "cells": {
-      "resolved": 9,
-      "conflicting": 130,
+      "resolved": 17,
+      "conflicting": 122,
       "not_found": 181
     },
     "conflicts": {
-      "aufgeloest": 9,
-      "offen": 130
+      "aufgeloest": 17,
+      "offen": 122
     },
     "per_field": {
       "intervention_group_size": {
         "gold": 39,
-        "recall": 0,
-        "resolved": 0,
-        "correct": 0
+        "recall": 1,
+        "resolved": 1,
+        "correct": 1
       },
       "intervention_mean": {
         "gold": 11,
@@ -46,9 +46,9 @@
       },
       "comparator_group_size": {
         "gold": 39,
-        "recall": 0,
-        "resolved": 0,
-        "correct": 0
+        "recall": 5,
+        "resolved": 7,
+        "correct": 5
       },
       "comparator_mean": {
         "gold": 13,
@@ -77,7 +77,7 @@
     }
   },
   "timing": {
-    "seconds": 6.12
+    "seconds": 6.11
   },
   "runs": [
     {
@@ -305,7 +305,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_0",
           "source_refs": [
             "PMC57750#table:01/row:03/col:01",
             "PMC57750#table:01/header",
@@ -381,23 +381,18 @@
         "intervention_group_size": {
           "record_id": "yun2024:100",
           "field": "intervention_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 40.0,
+          "candidate_id": "PMC4183415|table|00290",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
-            "PMC4183415#table:01/row:02/col:02",
-            "PMC4183415#table:01/header",
-            "PMC4183415#table:01/row:02"
+            "PMC4183415#table:04/header:r01c03",
+            "PMC4183415#table:04"
           ],
-          "alternatives": [
-            1.0,
-            19.0,
-            59.0
-          ]
+          "alternatives": []
         },
         "intervention_events": {
           "record_id": "yun2024:100",
@@ -407,7 +402,7 @@
           "candidate_id": "PMC4183415|table|00275",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4183415#table:04/row:07/col:02",
@@ -421,10 +416,10 @@
           "field": "intervention_mean",
           "status": "resolved",
           "value": 68.3,
-          "candidate_id": "PMC4183415|table|00364",
+          "candidate_id": "PMC4183415|table|00368",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4183415#table:06/row:00/col:02",
@@ -438,10 +433,10 @@
           "field": "intervention_standard_deviation",
           "status": "resolved",
           "value": 23.4,
-          "candidate_id": "PMC4183415|table|00365",
+          "candidate_id": "PMC4183415|table|00369",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4183415#table:06/row:00/col:02",
@@ -453,23 +448,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:100",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 37.0,
+          "candidate_id": "PMC4183415|table|00289",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
-            "PMC4183415#table:01/row:02/col:01",
-            "PMC4183415#table:01/header",
-            "PMC4183415#table:01/row:02"
+            "PMC4183415#table:04/header:r01c02",
+            "PMC4183415#table:04"
           ],
-          "alternatives": [
-            1.0,
-            13.0,
-            53.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:100",
@@ -489,10 +479,10 @@
           "field": "comparator_mean",
           "status": "resolved",
           "value": 69.8,
-          "candidate_id": "PMC4183415|table|00362",
+          "candidate_id": "PMC4183415|table|00366",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4183415#table:06/row:00/col:01",
@@ -506,10 +496,10 @@
           "field": "comparator_standard_deviation",
           "status": "resolved",
           "value": 20.9,
-          "candidate_id": "PMC4183415|table|00363",
+          "candidate_id": "PMC4183415|table|00367",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_2_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4183415#table:06/row:00/col:01",
@@ -521,102 +511,9 @@
       },
       "conflicts": {
         "total": 7,
-        "open": 2
+        "open": 0
       },
-      "samples": [
-        {
-          "conflict_id": "yun2024:100|intervention_group_size",
-          "record_id": "yun2024:100",
-          "field": "intervention_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4183415|table|00010",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4183415#table:01/row:02/col:02",
-                "PMC4183415#table:01/header",
-                "PMC4183415#table:01/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4183415|table|00029",
-              "value": 19.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4183415#table:01/row:06/col:02",
-                "PMC4183415#table:01/header",
-                "PMC4183415#table:01/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4183415|table|00041",
-              "value": 59.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4183415#table:02/row:00/col:02",
-                "PMC4183415#table:02/header",
-                "PMC4183415#table:02/row:00"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
-          "source_refs": [
-            "PMC4183415#table:01/row:02/col:02",
-            "PMC4183415#table:01/header",
-            "PMC4183415#table:01/row:02"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:100|comparator_group_size",
-          "record_id": "yun2024:100",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4183415|table|00007",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4183415#table:01/row:02/col:01",
-                "PMC4183415#table:01/header",
-                "PMC4183415#table:01/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4183415|table|00026",
-              "value": 13.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4183415#table:01/row:06/col:01",
-                "PMC4183415#table:01/header",
-                "PMC4183415#table:01/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4183415|table|00040",
-              "value": 53.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4183415#table:02/row:00/col:01",
-                "PMC4183415#table:02/header",
-                "PMC4183415#table:02/row:00"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
-          "source_refs": [
-            "PMC4183415#table:01/row:02/col:01",
-            "PMC4183415#table:01/header",
-            "PMC4183415#table:01/row:02"
-          ]
-        }
-      ]
+      "samples": []
     },
     {
       "record_id": "yun2024:110",
@@ -683,23 +580,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:110",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 434.0,
+          "candidate_id": "PMC4319071|table|00284",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
-          "timepoint": "",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "timepoint": "baseline",
           "source_refs": [
-            "PMC4319071#table:05/row:29/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:29"
+            "PMC4319071#table:01/header:r01c03",
+            "PMC4319071#table:01"
           ],
-          "alternatives": [
-            1.0,
-            2.0,
-            8.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:110",
@@ -837,55 +729,9 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4319071#section:methods/005"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:110|comparator_group_size",
-          "record_id": "yun2024:110",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4319071|table|00781",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:29/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00798",
-              "value": 2.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:33/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:33"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00803",
-              "value": 8.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:34/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:34"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_4",
-          "source_refs": [
-            "PMC4319071#table:05/row:29/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:29"
           ]
         },
         {
@@ -1097,7 +943,223 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
+          "source_refs": [
+            "PMC4319071#table:01/row:19/col:05",
+            "PMC4319071#table:01/header",
+            "PMC4319071#table:01/row:19"
+          ]
+        },
+        {
+          "conflict_id": "yun2024:110|comparator_standard_deviation",
+          "record_id": "yun2024:110",
+          "field": "comparator_standard_deviation",
+          "cause": "gleichstand_gleicher_evidenz",
+          "competing": [
+            {
+              "candidate_id": "PMC4319071|table|00187",
+              "value": 72.76,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00189",
+              "value": 69.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00191",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00194",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00197",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00212",
+              "value": 1.36,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00214",
+              "value": 1.27,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00216",
+              "value": 0.97,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00219",
+              "value": 0.92,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00222",
+              "value": 0.85,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00237",
+              "value": 2.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00239",
+              "value": 3.24,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00241",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00244",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00247",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00263",
+              "value": 6.09,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00265",
+              "value": 6.05,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00267",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00270",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00273",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            }
+          ],
+          "resolved": false,
+          "chosen_candidate_id": "",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
           "source_refs": [
             "PMC4319071#table:01/row:19/col:05",
             "PMC4319071#table:01/header",
@@ -1171,23 +1233,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:111",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 434.0,
+          "candidate_id": "PMC4319071|table|00284",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
-          "timepoint": "",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "timepoint": "baseline",
           "source_refs": [
-            "PMC4319071#table:05/row:29/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:29"
+            "PMC4319071#table:01/header:r01c03",
+            "PMC4319071#table:01"
           ],
-          "alternatives": [
-            1.0,
-            2.0,
-            8.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:111",
@@ -1325,55 +1382,9 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4319071#section:methods/005"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:111|comparator_group_size",
-          "record_id": "yun2024:111",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4319071|table|00781",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:29/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00798",
-              "value": 2.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:33/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:33"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00803",
-              "value": 8.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:34/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:34"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_4",
-          "source_refs": [
-            "PMC4319071#table:05/row:29/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:29"
           ]
         },
         {
@@ -1585,7 +1596,223 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
+          "source_refs": [
+            "PMC4319071#table:01/row:19/col:05",
+            "PMC4319071#table:01/header",
+            "PMC4319071#table:01/row:19"
+          ]
+        },
+        {
+          "conflict_id": "yun2024:111|comparator_standard_deviation",
+          "record_id": "yun2024:111",
+          "field": "comparator_standard_deviation",
+          "cause": "gleichstand_gleicher_evidenz",
+          "competing": [
+            {
+              "candidate_id": "PMC4319071|table|00187",
+              "value": 72.76,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00189",
+              "value": 69.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00191",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00194",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00197",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00212",
+              "value": 1.36,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00214",
+              "value": 1.27,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00216",
+              "value": 0.97,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00219",
+              "value": 0.92,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00222",
+              "value": 0.85,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00237",
+              "value": 2.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00239",
+              "value": 3.24,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00241",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00244",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00247",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00263",
+              "value": 6.09,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00265",
+              "value": 6.05,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00267",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00270",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00273",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            }
+          ],
+          "resolved": false,
+          "chosen_candidate_id": "",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
           "source_refs": [
             "PMC4319071#table:01/row:19/col:05",
             "PMC4319071#table:01/header",
@@ -1659,37 +1886,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:112",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 434.0,
+          "candidate_id": "PMC4319071|table|00284",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
-          "timepoint": "",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "timepoint": "baseline",
           "source_refs": [
-            "PMC4319071#table:01/row:20/col:05",
-            "PMC4319071#table:01/header",
-            "PMC4319071#table:01/row:20"
+            "PMC4319071#table:01/header:r01c03",
+            "PMC4319071#table:01"
           ],
-          "alternatives": [
-            1.0,
-            2.0,
-            6.0,
-            8.0,
-            14.0,
-            16.0,
-            25.0,
-            72.0,
-            203.0,
-            227.0,
-            263.0,
-            275.0,
-            279.0,
-            282.0,
-            338.0,
-            346.0,
-            1348.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:112",
@@ -1827,235 +2035,9 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4319071#section:methods/005"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:112|comparator_group_size",
-          "record_id": "yun2024:112",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4319071|table|00203",
-              "value": 338.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:20/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:20"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00205",
-              "value": 346.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:20/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:20"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00228",
-              "value": 263.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:23/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:23"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00230",
-              "value": 279.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:23/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:23"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00253",
-              "value": 275.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:26/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:26"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00255",
-              "value": 282.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:26/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:26"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00257",
-              "value": 1348.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:27/col:01",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:27"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00279",
-              "value": 203.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:29/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00281",
-              "value": 227.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:29/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00717",
-              "value": 25.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:05/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:05"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00722",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:06/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00734",
-              "value": 16.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:09/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:09"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00739",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:10/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:10"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00781",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:29/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00786",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:30/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:30"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00798",
-              "value": 2.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:33/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:33"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00803",
-              "value": 8.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:34/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:34"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00828",
-              "value": 6.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:41/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:41"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00833",
-              "value": 72.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:42/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:42"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00845",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:45/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:45"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00850",
-              "value": 14.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:46/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:46"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
-          "source_refs": [
-            "PMC4319071#table:01/row:20/col:05",
-            "PMC4319071#table:01/header",
-            "PMC4319071#table:01/row:20"
           ]
         },
         {
@@ -2267,7 +2249,223 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
+          "source_refs": [
+            "PMC4319071#table:01/row:19/col:05",
+            "PMC4319071#table:01/header",
+            "PMC4319071#table:01/row:19"
+          ]
+        },
+        {
+          "conflict_id": "yun2024:112|comparator_standard_deviation",
+          "record_id": "yun2024:112",
+          "field": "comparator_standard_deviation",
+          "cause": "gleichstand_gleicher_evidenz",
+          "competing": [
+            {
+              "candidate_id": "PMC4319071|table|00187",
+              "value": 72.76,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00189",
+              "value": 69.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00191",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00194",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00197",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00212",
+              "value": 1.36,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00214",
+              "value": 1.27,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00216",
+              "value": 0.97,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00219",
+              "value": 0.92,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00222",
+              "value": 0.85,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00237",
+              "value": 2.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00239",
+              "value": 3.24,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00241",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00244",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00247",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00263",
+              "value": 6.09,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00265",
+              "value": 6.05,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00267",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00270",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00273",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            }
+          ],
+          "resolved": false,
+          "chosen_candidate_id": "",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
           "source_refs": [
             "PMC4319071#table:01/row:19/col:05",
             "PMC4319071#table:01/header",
@@ -2341,37 +2539,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:113",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 434.0,
+          "candidate_id": "PMC4319071|table|00284",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
-          "timepoint": "",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "timepoint": "baseline",
           "source_refs": [
-            "PMC4319071#table:01/row:20/col:05",
-            "PMC4319071#table:01/header",
-            "PMC4319071#table:01/row:20"
+            "PMC4319071#table:01/header:r01c03",
+            "PMC4319071#table:01"
           ],
-          "alternatives": [
-            1.0,
-            2.0,
-            6.0,
-            8.0,
-            14.0,
-            16.0,
-            25.0,
-            72.0,
-            203.0,
-            227.0,
-            263.0,
-            275.0,
-            279.0,
-            282.0,
-            338.0,
-            346.0,
-            1348.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:113",
@@ -2509,235 +2688,9 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4319071#section:methods/005"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:113|comparator_group_size",
-          "record_id": "yun2024:113",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4319071|table|00203",
-              "value": 338.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:20/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:20"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00205",
-              "value": 346.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:20/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:20"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00228",
-              "value": 263.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:23/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:23"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00230",
-              "value": 279.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:23/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:23"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00253",
-              "value": 275.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:26/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:26"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00255",
-              "value": 282.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:26/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:26"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00257",
-              "value": 1348.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:27/col:01",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:27"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00279",
-              "value": 203.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:29/col:05",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00281",
-              "value": 227.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:01/row:29/col:06",
-                "PMC4319071#table:01/header",
-                "PMC4319071#table:01/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00717",
-              "value": 25.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:05/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:05"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00722",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:06/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00734",
-              "value": 16.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:09/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:09"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00739",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:10/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:10"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00781",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:29/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:29"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00786",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:30/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:30"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00798",
-              "value": 2.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:33/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:33"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00803",
-              "value": 8.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:34/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:34"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00828",
-              "value": 6.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:41/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:41"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00833",
-              "value": 72.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:42/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:42"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00845",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:45/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:45"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00850",
-              "value": 14.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:46/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:46"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
-          "source_refs": [
-            "PMC4319071#table:01/row:20/col:05",
-            "PMC4319071#table:01/header",
-            "PMC4319071#table:01/row:20"
           ]
         },
         {
@@ -2949,7 +2902,223 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
+          "source_refs": [
+            "PMC4319071#table:01/row:19/col:05",
+            "PMC4319071#table:01/header",
+            "PMC4319071#table:01/row:19"
+          ]
+        },
+        {
+          "conflict_id": "yun2024:113|comparator_standard_deviation",
+          "record_id": "yun2024:113",
+          "field": "comparator_standard_deviation",
+          "cause": "gleichstand_gleicher_evidenz",
+          "competing": [
+            {
+              "candidate_id": "PMC4319071|table|00187",
+              "value": 72.76,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00189",
+              "value": 69.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00191",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00194",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00197",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00212",
+              "value": 1.36,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00214",
+              "value": 1.27,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00216",
+              "value": 0.97,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00219",
+              "value": 0.92,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00222",
+              "value": 0.85,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00237",
+              "value": 2.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00239",
+              "value": 3.24,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00241",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00244",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00247",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00263",
+              "value": 6.09,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00265",
+              "value": 6.05,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00267",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00270",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00273",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            }
+          ],
+          "resolved": false,
+          "chosen_candidate_id": "",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
           "source_refs": [
             "PMC4319071#table:01/row:19/col:05",
             "PMC4319071#table:01/header",
@@ -3023,23 +3192,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:114",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 434.0,
+          "candidate_id": "PMC4319071|table|00284",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
-          "timepoint": "",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "timepoint": "baseline",
           "source_refs": [
-            "PMC4319071#table:05/row:05/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:05"
+            "PMC4319071#table:01/header:r01c03",
+            "PMC4319071#table:01"
           ],
-          "alternatives": [
-            1.0,
-            16.0,
-            25.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:114",
@@ -3177,65 +3341,9 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4319071#section:methods/005"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:114|comparator_group_size",
-          "record_id": "yun2024:114",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4319071|table|00717",
-              "value": 25.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:05/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:05"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00722",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:06/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00734",
-              "value": 16.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:09/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:09"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00739",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:10/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:10"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_2",
-          "source_refs": [
-            "PMC4319071#table:05/row:05/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:05"
           ]
         },
         {
@@ -3447,7 +3555,223 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
+          "source_refs": [
+            "PMC4319071#table:01/row:19/col:05",
+            "PMC4319071#table:01/header",
+            "PMC4319071#table:01/row:19"
+          ]
+        },
+        {
+          "conflict_id": "yun2024:114|comparator_standard_deviation",
+          "record_id": "yun2024:114",
+          "field": "comparator_standard_deviation",
+          "cause": "gleichstand_gleicher_evidenz",
+          "competing": [
+            {
+              "candidate_id": "PMC4319071|table|00187",
+              "value": 72.76,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00189",
+              "value": 69.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00191",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00194",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00197",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00212",
+              "value": 1.36,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00214",
+              "value": 1.27,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00216",
+              "value": 0.97,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00219",
+              "value": 0.92,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00222",
+              "value": 0.85,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00237",
+              "value": 2.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00239",
+              "value": 3.24,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00241",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00244",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00247",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00263",
+              "value": 6.09,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00265",
+              "value": 6.05,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00267",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00270",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00273",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            }
+          ],
+          "resolved": false,
+          "chosen_candidate_id": "",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
           "source_refs": [
             "PMC4319071#table:01/row:19/col:05",
             "PMC4319071#table:01/header",
@@ -3521,23 +3845,18 @@
         "comparator_group_size": {
           "record_id": "yun2024:115",
           "field": "comparator_group_size",
-          "status": "conflicting",
-          "value": null,
-          "candidate_id": "",
+          "status": "resolved",
+          "value": 434.0,
+          "candidate_id": "PMC4319071|table|00284",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "gleichstand_gleicher_evidenz",
-          "timepoint": "",
+          "reason": "evidenz_E1_kopf_1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "timepoint": "baseline",
           "source_refs": [
-            "PMC4319071#table:05/row:05/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:05"
+            "PMC4319071#table:01/header:r01c03",
+            "PMC4319071#table:01"
           ],
-          "alternatives": [
-            1.0,
-            16.0,
-            25.0
-          ]
+          "alternatives": []
         },
         "comparator_events": {
           "record_id": "yun2024:115",
@@ -3675,65 +3994,9 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4319071#section:methods/005"
-          ]
-        },
-        {
-          "conflict_id": "yun2024:115|comparator_group_size",
-          "record_id": "yun2024:115",
-          "field": "comparator_group_size",
-          "cause": "gleichstand_gleicher_evidenz",
-          "competing": [
-            {
-              "candidate_id": "PMC4319071|table|00717",
-              "value": 25.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:05/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:05"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00722",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:06/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00734",
-              "value": 16.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:09/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:09"
-              ]
-            },
-            {
-              "candidate_id": "PMC4319071|table|00739",
-              "value": 1.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4319071#table:05/row:10/col:05",
-                "PMC4319071#table:05/header",
-                "PMC4319071#table:05/row:10"
-              ]
-            }
-          ],
-          "resolved": false,
-          "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_2",
-          "source_refs": [
-            "PMC4319071#table:05/row:05/col:05",
-            "PMC4319071#table:05/header",
-            "PMC4319071#table:05/row:05"
           ]
         },
         {
@@ -3945,7 +4208,223 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
+          "source_refs": [
+            "PMC4319071#table:01/row:19/col:05",
+            "PMC4319071#table:01/header",
+            "PMC4319071#table:01/row:19"
+          ]
+        },
+        {
+          "conflict_id": "yun2024:115|comparator_standard_deviation",
+          "record_id": "yun2024:115",
+          "field": "comparator_standard_deviation",
+          "cause": "gleichstand_gleicher_evidenz",
+          "competing": [
+            {
+              "candidate_id": "PMC4319071|table|00187",
+              "value": 72.76,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00189",
+              "value": 69.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00191",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00194",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00197",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:19/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:19"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00212",
+              "value": 1.36,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00214",
+              "value": 1.27,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00216",
+              "value": 0.97,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00219",
+              "value": 0.92,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00222",
+              "value": 0.85,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:22/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:22"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00237",
+              "value": 2.94,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00239",
+              "value": 3.24,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00241",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00244",
+              "value": 0.99,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00247",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:25/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:25"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00263",
+              "value": 6.09,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:05",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00265",
+              "value": 6.05,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:06",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00267",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:07",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00270",
+              "value": 0.96,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:08",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            },
+            {
+              "candidate_id": "PMC4319071|table|00273",
+              "value": 0.98,
+              "evidence_class": "E1",
+              "source_refs": [
+                "PMC4319071#table:01/row:28/col:09",
+                "PMC4319071#table:01/header",
+                "PMC4319071#table:01/row:28"
+              ]
+            }
+          ],
+          "resolved": false,
+          "chosen_candidate_id": "",
+          "reason": "gleichstand_auf_stufe_3_zeile_1_kopf_0",
           "source_refs": [
             "PMC4319071#table:01/row:19/col:05",
             "PMC4319071#table:01/header",
@@ -4126,7 +4605,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:results/005"
           ]
@@ -4194,7 +4673,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:monitored_and_studied_parameters_and_bra/025"
           ]
@@ -4373,7 +4852,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:results/005"
           ]
@@ -4441,7 +4920,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:monitored_and_studied_parameters_and_bra/025"
           ]
@@ -4628,7 +5107,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:results/005"
           ]
@@ -4720,7 +5199,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:effect_of_regional_brain_cooling_on_tren/017"
           ]
@@ -4899,7 +5378,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:results/005"
           ]
@@ -4967,7 +5446,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4323894#section:monitored_and_studied_parameters_and_bra/025"
           ]
@@ -4989,15 +5468,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4486927#table:02/row:04/col:01",
-            "PMC4486927#table:02/header",
-            "PMC4486927#table:02/row:04"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ],
           "alternatives": [
-            28.0,
-            43.0,
-            50.0,
-            66.0
+            93.0,
+            94.0
           ]
         },
         "intervention_events": {
@@ -5005,10 +5481,10 @@
           "field": "intervention_events",
           "status": "resolved",
           "value": 0.0,
-          "candidate_id": "PMC4486927|table|00413",
+          "candidate_id": "PMC4486927|table|00415",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_0_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_0_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4486927#table:04/row:02/col:01",
@@ -5108,53 +5584,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4486927|table|00156",
-              "value": 66.0,
+              "candidate_id": "PMC4486927|table|00574",
+              "value": 94.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:02/row:04/col:01",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:04"
+                "PMC4486927#table:04/header:r01c02",
+                "PMC4486927#table:04"
               ]
             },
             {
-              "candidate_id": "PMC4486927|table|00159",
-              "value": 43.0,
+              "candidate_id": "PMC4486927|table|00575",
+              "value": 93.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:02/row:04/col:02",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:04"
-              ]
-            },
-            {
-              "candidate_id": "PMC4486927|table|00166",
-              "value": 28.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4486927#table:02/row:05/col:01",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:05"
-              ]
-            },
-            {
-              "candidate_id": "PMC4486927|table|00169",
-              "value": 50.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4486927#table:02/row:05/col:02",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:05"
+                "PMC4486927#table:04/header:r01c03",
+                "PMC4486927#table:04"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4486927#table:02/row:04/col:01",
-            "PMC4486927#table:02/header",
-            "PMC4486927#table:02/row:04"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ]
         }
       ]
@@ -5174,15 +5627,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4486927#table:02/row:01/col:01",
-            "PMC4486927#table:02/header",
-            "PMC4486927#table:02/row:01"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ],
           "alternatives": [
-            9.0,
-            12.0,
-            82.0,
-            86.0
+            93.0,
+            94.0
           ]
         },
         "intervention_events": {
@@ -5190,10 +5640,10 @@
           "field": "intervention_events",
           "status": "resolved",
           "value": 0.0,
-          "candidate_id": "PMC4486927|table|00413",
+          "candidate_id": "PMC4486927|table|00415",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_0_endpunkt_0_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4486927#table:04/row:02/col:01",
@@ -5293,53 +5743,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4486927|table|00136",
-              "value": 86.0,
+              "candidate_id": "PMC4486927|table|00574",
+              "value": 94.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:02/row:01/col:01",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:01"
+                "PMC4486927#table:04/header:r01c02",
+                "PMC4486927#table:04"
               ]
             },
             {
-              "candidate_id": "PMC4486927|table|00139",
-              "value": 82.0,
+              "candidate_id": "PMC4486927|table|00575",
+              "value": 93.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:02/row:01/col:02",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4486927|table|00178",
-              "value": 9.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4486927#table:02/row:07/col:01",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4486927|table|00181",
-              "value": 12.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4486927#table:02/row:07/col:02",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:07"
+                "PMC4486927#table:04/header:r01c03",
+                "PMC4486927#table:04"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4486927#table:02/row:01/col:01",
-            "PMC4486927#table:02/header",
-            "PMC4486927#table:02/row:01"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ]
         }
       ]
@@ -5359,13 +5786,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4486927#table:04/row:26/col:01",
-            "PMC4486927#table:04/header",
-            "PMC4486927#table:04/row:26"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ],
           "alternatives": [
-            32.0,
-            42.0
+            93.0,
+            94.0
           ]
         },
         "intervention_events": {
@@ -5373,10 +5799,10 @@
           "field": "intervention_events",
           "status": "resolved",
           "value": 0.0,
-          "candidate_id": "PMC4486927|table|00413",
+          "candidate_id": "PMC4486927|table|00415",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_0_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_0_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4486927#table:04/row:02/col:01",
@@ -5476,33 +5902,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4486927|table|00503",
-              "value": 42.0,
+              "candidate_id": "PMC4486927|table|00574",
+              "value": 94.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:04/row:26/col:01",
-                "PMC4486927#table:04/header",
-                "PMC4486927#table:04/row:26"
+                "PMC4486927#table:04/header:r01c02",
+                "PMC4486927#table:04"
               ]
             },
             {
-              "candidate_id": "PMC4486927|table|00505",
-              "value": 32.0,
+              "candidate_id": "PMC4486927|table|00575",
+              "value": 93.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:04/row:26/col:02",
-                "PMC4486927#table:04/header",
-                "PMC4486927#table:04/row:26"
+                "PMC4486927#table:04/header:r01c03",
+                "PMC4486927#table:04"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_2",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4486927#table:04/row:26/col:01",
-            "PMC4486927#table:04/header",
-            "PMC4486927#table:04/row:26"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ]
         }
       ]
@@ -5522,15 +5945,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4486927#table:02/row:04/col:01",
-            "PMC4486927#table:02/header",
-            "PMC4486927#table:02/row:04"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ],
           "alternatives": [
-            28.0,
-            43.0,
-            50.0,
-            66.0
+            93.0,
+            94.0
           ]
         },
         "intervention_events": {
@@ -5538,10 +5958,10 @@
           "field": "intervention_events",
           "status": "resolved",
           "value": 0.0,
-          "candidate_id": "PMC4486927|table|00413",
+          "candidate_id": "PMC4486927|table|00415",
           "evidence_class": "E1",
           "support": 3,
-          "reason": "evidenz_E1_zeile_0_endpunkt_1_tabelle_1_unterstuetzung_3",
+          "reason": "evidenz_E1_kopf_0_zeile_0_endpunkt_1_tabelle_1_unterstuetzung_3",
           "timepoint": "",
           "source_refs": [
             "PMC4486927#table:04/row:02/col:01",
@@ -5641,53 +6061,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4486927|table|00156",
-              "value": 66.0,
+              "candidate_id": "PMC4486927|table|00574",
+              "value": 94.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:02/row:04/col:01",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:04"
+                "PMC4486927#table:04/header:r01c02",
+                "PMC4486927#table:04"
               ]
             },
             {
-              "candidate_id": "PMC4486927|table|00159",
-              "value": 43.0,
+              "candidate_id": "PMC4486927|table|00575",
+              "value": 93.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4486927#table:02/row:04/col:02",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:04"
-              ]
-            },
-            {
-              "candidate_id": "PMC4486927|table|00166",
-              "value": 28.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4486927#table:02/row:05/col:01",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:05"
-              ]
-            },
-            {
-              "candidate_id": "PMC4486927|table|00169",
-              "value": 50.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4486927#table:02/row:05/col:02",
-                "PMC4486927#table:02/header",
-                "PMC4486927#table:02/row:05"
+                "PMC4486927#table:04/header:r01c03",
+                "PMC4486927#table:04"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_1",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4486927#table:02/row:04/col:01",
-            "PMC4486927#table:02/header",
-            "PMC4486927#table:02/row:04"
+            "PMC4486927#table:04/header:r01c02",
+            "PMC4486927#table:04"
           ]
         }
       ]
@@ -5904,7 +6301,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:methods/004"
           ]
@@ -5988,7 +6385,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/011"
           ]
@@ -6213,7 +6610,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:methods/004"
           ]
@@ -6243,7 +6640,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/005"
           ]
@@ -6305,7 +6702,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/011"
           ]
@@ -6637,7 +7034,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:methods/009"
           ]
@@ -6721,7 +7118,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/011"
           ]
@@ -7093,7 +7490,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:methods/009"
           ]
@@ -7241,7 +7638,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/011"
           ]
@@ -7448,7 +7845,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/005"
           ]
@@ -7478,7 +7875,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/005"
           ]
@@ -7540,7 +7937,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/011"
           ]
@@ -7865,7 +8262,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:methods/009"
           ]
@@ -7927,7 +8324,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/011"
           ]
@@ -8045,7 +8442,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4493951#section:results/005"
           ]
@@ -8258,7 +8655,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4709985#section:understanding_of_the_patient_information/010"
           ]
@@ -8312,7 +8709,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4709985#section:methods/008"
           ]
@@ -8481,7 +8878,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4830045#section:results/018"
           ]
@@ -8650,7 +9047,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4830045#section:results/018"
           ]
@@ -8817,7 +9214,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:methods/007"
           ]
@@ -9093,7 +9490,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:methods/007"
           ]
@@ -9145,7 +9542,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:discussion/009"
           ]
@@ -9312,7 +9709,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:methods/007"
           ]
@@ -10161,7 +10558,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:methods/007"
           ]
@@ -10437,7 +10834,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:methods/007"
           ]
@@ -10489,7 +10886,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:discussion/009"
           ]
@@ -10939,7 +11336,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4880652#section:methods/007"
           ]
@@ -11141,21 +11538,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4996097#table:03/row:01/col:01",
-            "PMC4996097#table:03/header",
-            "PMC4996097#table:03/row:01"
+            "PMC4996097#table:03/header:r01c02",
+            "PMC4996097#table:03"
           ],
           "alternatives": [
-            113.0,
-            117.0,
-            124.0,
-            125.0,
-            138.0,
-            145.0,
-            154.0,
-            207.0,
-            220.0,
-            225.0
+            30.0,
+            33.0
           ]
         },
         "comparator_events": {
@@ -11295,7 +11683,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4996097#section:introduction/007"
           ]
@@ -11307,123 +11695,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4996097|table|00028",
-              "value": 138.0,
+              "candidate_id": "PMC4996097|table|00105",
+              "value": 33.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4996097#table:03/row:01/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:01"
+                "PMC4996097#table:03/header:r01c02",
+                "PMC4996097#table:03"
               ]
             },
             {
-              "candidate_id": "PMC4996097|table|00029",
-              "value": 125.0,
+              "candidate_id": "PMC4996097|table|00106",
+              "value": 30.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4996097#table:03/row:01/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00030",
-              "value": 225.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:01/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00031",
-              "value": 154.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:01/col:02",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00032",
-              "value": 124.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:01/col:02",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00033",
-              "value": 207.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:01/col:02",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00036",
-              "value": 145.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:02/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00037",
-              "value": 113.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:02/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00038",
-              "value": 220.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:02/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00042",
-              "value": 117.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:03/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00043",
-              "value": 220.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:03/row:03/col:01",
-                "PMC4996097#table:03/header",
-                "PMC4996097#table:03/row:03"
+                "PMC4996097#table:03/header:r01c03",
+                "PMC4996097#table:03"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4996097#table:03/row:01/col:01",
-            "PMC4996097#table:03/header",
-            "PMC4996097#table:03/row:01"
+            "PMC4996097#table:03/header:r01c02",
+            "PMC4996097#table:03"
           ]
         },
         {
@@ -11495,7 +11790,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_0",
           "source_refs": [
             "PMC4996097#table:01/row:00/col:01",
             "PMC4996097#table:01/header",
@@ -11583,35 +11878,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4996097#table:04/row:01/col:01",
-            "PMC4996097#table:04/header",
-            "PMC4996097#table:04/row:01"
+            "PMC4996097#table:04/header:r01c02",
+            "PMC4996097#table:04"
           ],
           "alternatives": [
-            9381.0,
-            9869.0,
-            10022.0,
-            11188.0,
-            11609.0,
-            11897.0,
-            12202.0,
-            13193.0,
-            13229.0,
-            13467.0,
-            13489.0,
-            14145.0,
-            15586.0,
-            15657.0,
-            16020.0,
-            17178.0,
-            17310.0,
-            17465.0,
-            17617.0,
-            18177.0,
-            18311.0,
-            18349.0,
-            18613.0,
-            18698.0
+            30.0,
+            33.0
           ]
         },
         "comparator_events": {
@@ -11751,7 +12023,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4996097#section:introduction/007"
           ]
@@ -11763,253 +12035,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4996097|table|00102",
-              "value": 12202.0,
+              "candidate_id": "PMC4996097|table|00147",
+              "value": 33.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4996097#table:04/row:01/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
+                "PMC4996097#table:04/header:r01c02",
+                "PMC4996097#table:04"
               ]
             },
             {
-              "candidate_id": "PMC4996097|table|00103",
-              "value": 10022.0,
+              "candidate_id": "PMC4996097|table|00148",
+              "value": 30.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4996097#table:04/row:01/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00104",
-              "value": 13489.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00105",
-              "value": 13229.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00106",
-              "value": 11188.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00107",
-              "value": 14145.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00110",
-              "value": 11609.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:02/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00111",
-              "value": 9381.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:02/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00112",
-              "value": 13467.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:02/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00115",
-              "value": 11897.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:03/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00116",
-              "value": 9869.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:03/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00117",
-              "value": 13193.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:03/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00122",
-              "value": 17617.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00123",
-              "value": 15657.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00124",
-              "value": 18613.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00125",
-              "value": 18177.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00126",
-              "value": 17178.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00127",
-              "value": 18698.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00130",
-              "value": 17310.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:07/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00131",
-              "value": 15586.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:07/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00132",
-              "value": 18349.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:07/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00135",
-              "value": 17465.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:08/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:08"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00136",
-              "value": 16020.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:08/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:08"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00137",
-              "value": 18311.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:08/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:08"
+                "PMC4996097#table:04/header:r01c03",
+                "PMC4996097#table:04"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4996097#table:04/row:01/col:01",
-            "PMC4996097#table:04/header",
-            "PMC4996097#table:04/row:01"
+            "PMC4996097#table:04/header:r01c02",
+            "PMC4996097#table:04"
           ]
         },
         {
@@ -12081,7 +12130,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_0",
           "source_refs": [
             "PMC4996097#table:01/row:00/col:01",
             "PMC4996097#table:01/header",
@@ -12169,35 +12218,12 @@
           "reason": "gleichstand_gleicher_evidenz",
           "timepoint": "",
           "source_refs": [
-            "PMC4996097#table:04/row:01/col:01",
-            "PMC4996097#table:04/header",
-            "PMC4996097#table:04/row:01"
+            "PMC4996097#table:04/header:r01c02",
+            "PMC4996097#table:04"
           ],
           "alternatives": [
-            9381.0,
-            9869.0,
-            10022.0,
-            11188.0,
-            11609.0,
-            11897.0,
-            12202.0,
-            13193.0,
-            13229.0,
-            13467.0,
-            13489.0,
-            14145.0,
-            15586.0,
-            15657.0,
-            16020.0,
-            17178.0,
-            17310.0,
-            17465.0,
-            17617.0,
-            18177.0,
-            18311.0,
-            18349.0,
-            18613.0,
-            18698.0
+            30.0,
+            33.0
           ]
         },
         "comparator_events": {
@@ -12337,7 +12363,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC4996097#section:introduction/007"
           ]
@@ -12349,253 +12375,30 @@
           "cause": "gleichstand_gleicher_evidenz",
           "competing": [
             {
-              "candidate_id": "PMC4996097|table|00102",
-              "value": 12202.0,
+              "candidate_id": "PMC4996097|table|00147",
+              "value": 33.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4996097#table:04/row:01/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
+                "PMC4996097#table:04/header:r01c02",
+                "PMC4996097#table:04"
               ]
             },
             {
-              "candidate_id": "PMC4996097|table|00103",
-              "value": 10022.0,
+              "candidate_id": "PMC4996097|table|00148",
+              "value": 30.0,
               "evidence_class": "E1",
               "source_refs": [
-                "PMC4996097#table:04/row:01/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00104",
-              "value": 13489.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00105",
-              "value": 13229.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00106",
-              "value": 11188.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00107",
-              "value": 14145.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:01/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:01"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00110",
-              "value": 11609.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:02/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00111",
-              "value": 9381.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:02/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00112",
-              "value": 13467.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:02/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:02"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00115",
-              "value": 11897.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:03/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00116",
-              "value": 9869.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:03/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00117",
-              "value": 13193.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:03/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:03"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00122",
-              "value": 17617.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00123",
-              "value": 15657.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00124",
-              "value": 18613.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00125",
-              "value": 18177.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00126",
-              "value": 17178.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00127",
-              "value": 18698.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:06/col:02",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:06"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00130",
-              "value": 17310.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:07/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00131",
-              "value": 15586.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:07/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00132",
-              "value": 18349.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:07/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:07"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00135",
-              "value": 17465.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:08/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:08"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00136",
-              "value": 16020.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:08/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:08"
-              ]
-            },
-            {
-              "candidate_id": "PMC4996097|table|00137",
-              "value": 18311.0,
-              "evidence_class": "E1",
-              "source_refs": [
-                "PMC4996097#table:04/row:08/col:01",
-                "PMC4996097#table:04/header",
-                "PMC4996097#table:04/row:08"
+                "PMC4996097#table:04/header:r01c03",
+                "PMC4996097#table:04"
               ]
             }
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_1",
           "source_refs": [
-            "PMC4996097#table:04/row:01/col:01",
-            "PMC4996097#table:04/header",
-            "PMC4996097#table:04/row:01"
+            "PMC4996097#table:04/header:r01c02",
+            "PMC4996097#table:04"
           ]
         },
         {
@@ -12667,7 +12470,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_3_zeile_0",
+          "reason": "gleichstand_auf_stufe_3_zeile_0_kopf_0",
           "source_refs": [
             "PMC4996097#table:01/row:00/col:01",
             "PMC4996097#table:01/header",
@@ -12833,7 +12636,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:research_design_and_methods/004"
           ]
@@ -12887,7 +12690,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:research_design_and_methods/004"
           ]
@@ -12917,7 +12720,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:results/005"
           ]
@@ -13081,7 +12884,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:research_design_and_methods/004"
           ]
@@ -13135,7 +12938,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:research_design_and_methods/004"
           ]
@@ -13165,7 +12968,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_1_zeile_0",
+          "reason": "gleichstand_auf_stufe_1_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:results/005"
           ]
@@ -13408,7 +13211,7 @@
           ],
           "resolved": false,
           "chosen_candidate_id": "",
-          "reason": "gleichstand_auf_stufe_2_zeile_0",
+          "reason": "gleichstand_auf_stufe_2_zeile_0_kopf_0",
           "source_refs": [
             "PMC5079604#section:research_design_and_methods/004"
           ]

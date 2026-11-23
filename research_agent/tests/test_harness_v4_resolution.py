@@ -18,12 +18,13 @@ RECORD = {
 }
 
 
-def assignment(cid, field, value, refs, *, timepoint=""):
+def assignment(cid, field, value, refs, *, timepoint="", declared=""):
     return Assignment(
         candidate_id=cid, document_id="PMC_R", record_id="test:6",
         value=value, field=field, arm=field.split("_")[0],
         status="resolved", timepoint=timepoint, source_refs=list(refs),
         endpoint_match=True, outcome_overlap=1, outcome_terms_count=1,
+        declared=declared,
     )
 
 
@@ -84,6 +85,37 @@ def test_mehrere_quellen_stuetzen_denselben_wert():
     assert cell.value == 9.9
     assert cell.support == 2
     assert conflicts[0].reason.startswith("evidenz_E3")
+
+
+def test_kopfangabe_schlaegt_datenzelle():
+    cells, conflicts = resolve_record(
+        RECORD,
+        [
+            assignment("kopf", "intervention_group_size", 40.0, ["table/header:r01c02"],
+                       declared="group_size"),
+            assignment("zelle", "intervention_group_size", 5.0, ["table/row:03"]),
+        ],
+        [verdict("kopf", "E1"), verdict("zelle", "E1")],
+    )
+    cell = next(item for item in cells if item.field == "intervention_group_size")
+    assert cell.status == "resolved"
+    assert cell.value == 40.0
+    assert cell.candidate_id == "kopf"
+    assert "kopf_1" in cell.reason
+
+
+def test_kopfangabe_ohne_endpunktzeile_bleibt_entschieden():
+    header_only = assignment(
+        "kopf", "intervention_group_size", 40.0, ["table/header:r01c02"],
+        declared="group_size",
+    )
+    header_only.outcome_overlap = 0
+    cells, _ = resolve_record(
+        RECORD, [header_only], [verdict("kopf", "E1")],
+    )
+    cell = next(item for item in cells if item.field == "intervention_group_size")
+    assert cell.status == "resolved"
+    assert cell.value == 40.0
 
 
 def test_unplausible_gruppengroesse_wird_ausgeschlossen():
