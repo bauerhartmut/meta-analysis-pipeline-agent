@@ -1,9 +1,15 @@
-"""Kommandozeile fuer Harness v4 (Phase 1).
+"""Kommandozeile fuer Harness v4.
 
     python -m research_agent.harness_v4.cli inspect --document <pfad> --id PMC123
+    python -m research_agent.harness_v4.cli retrieve --records <jsonl> \
+        --split dev --limit 40 --out data/harness_v4/phase2_retrieval_dev40
 
-Schreibt das Dokumentmodell als JSON und zeigt die Strukturpruefung. Kein
-Modellaufruf, kein Goldzugriff.
+``inspect`` baut das Dokumentmodell (Phase 1). ``retrieve`` faehrt die fuenf
+Kanaele und misst Retrieval Recall gegen Gold - nur Diagnose, kein
+Produktivpfad. Kein Modellaufruf in beiden Befehlen.
+
+Der Holdout ist auch hier Messsplit: ``--split holdout`` und ``all`` verlangen
+``--holdout-freigabe``.
 """
 
 from __future__ import annotations
@@ -11,10 +17,38 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import time
+from datetime import datetime
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Dict, List, Sequence
 
+from ..harness_v3.evaluation import (
+    HoldoutViolation,
+    assert_holdout_clearance,
+    document_split,
+    load_jsonl,
+)
 from .document import build_document
+from .retrieval import (
+    CHANNELS,
+    DocumentRetrievalIndex,
+    LEXICON_VERSION,
+    retrieve_record,
+    retrieval_metrics,
+)
+
+
+def _select(records: Sequence[Dict[str, Any]], split: str, limit: int | None) -> List[Dict[str, Any]]:
+    if split == "all":
+        chosen = list(records)
+    else:
+        mapping = document_split(records)
+        chosen = [
+            record for record in records
+            if mapping.get(str((record.get("document") or {}).get("id") or "")) == split
+        ]
+    chosen.sort(key=lambda record: str(record.get("record_id") or ""))
+    return chosen[:limit] if limit else chosen
 
 
 def cmd_inspect(args: argparse.Namespace) -> int:
@@ -43,21 +77,192 @@ def cmd_inspect(args: argparse.Namespace) -> int:
     return 0 if report["verify"]["ok"] else 1
 
 
+def _markdown(payload: Dict[str, Any]) -> str:
+    metrics = payload["metrics"]
+    lines = [
+        "# v4 Phase 2 - Multi-Channel-Retrieval",
+        "",
+        f"Erzeugt: {payload['generated']} · Split **{payload['split']}** · "
+        f"{payload['records']} Records · Lexikon `{LEXICON_VERSION}`",
+        "",
+        "## Retrieval Recall",
+        "",
+        "| Umfang | im Kanal | zurueck | Wert-Recall | Kontext-Treffer | Kontext-Recall |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+
+    def f(value):
+        return "—" if value is None else f"{value:.4f}"
+
+    block = metrics["value_recall"]
+    context = metrics["context_recall"]
+    lines.append(
+        f"| alle Kanaele | — | {block['hits']} / {metrics['gold_cells']} | "
+        f"{f(block['share'])} | {context['hits']} / {metrics['gold_cells']} | "
+        f"{f(context['share'])} |"
+    )
+    for channel in CHANNELS:
+        row = metrics["per_channel"][channel]
+        lines.append(
+            f"| Kanal {channel} | {row['available_hits']} | {row['value_hits']} | "
+            f"{f(row['value_share'])} | {row['context_hits']} | {f(row['context_share'])} |"
+        )
+    lines += ["", "## Treffer und Verfuegbarkeit", ""]
+    lines.append(f"- Treffer gesamt: {metrics['hits']['total']} "
+                 f"({metrics['hits']['per_channel']})")
+    lines.append(f"- nicht verfuegbare Kanaele je Goldzelle: "
+                 f"{metrics['unavailable_cells'] or 'keine'}")
+    lines += ["", "## Audit: Goldzellen ohne Wert-Treffer (erste 30)", ""]
+    misses = metrics["audit_misses"]
+    if misses:
+        lines.append("| Record | Feld | Arm | Wert |")
+        lines.append("|---|---|---|---:|")
+        for miss in misses:
+            lines.append(
+                f"| `{miss['record_id']}` | {miss['field']} | {miss['arm']} | "
+                f"{miss['value']:g} |"
+            )
+    else:
+        lines.append("keine")
+    lines += ["", "## Dokumente", ""]
+    for entry in payload["documents"]:
+        lines.append(
+            f"- `{entry['document_id']}`: {entry['cells']} Zellen, "
+            f"{entry['availability']}"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def cmd_retrieve(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    if args.split in ("holdout", "all"):
+        print(
+            f"Holdout-Freigabe gesetzt: Split {args.split!r} ist eine Messung.",
+            file=sys.stderr,
+        )
+    records = load_jsonl(args.records)
+    chosen = _select(records, args.split, args.limit)
+    if not chosen:
+        print(f"keine Records im Split {args.split!r}", file=sys.stderr)
+        return 2
+
+    started = time.monotonic()
+    cache: Dict[str, Dict[str, Any]] = {}
+    reports: Dict[str, Any] = {}
+    indexes: Dict[str, Any] = {}
+    serialized: List[Dict[str, Any]] = []
+    for record in chosen:
+        document_meta = record.get("document") or {}
+        document_id = str(document_meta.get("id") or "")
+        relative = str(document_meta.get("path") or "")
+        if document_id not in cache:
+            path = Path(relative)
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+            document = build_document(text, document_id, path=relative)
+            index = DocumentRetrievalIndex.from_document(document)
+            cache[document_id] = {
+                "index": index,
+                "cells": document.structure_report()["cells"],
+                "availability": {
+                    channel: state[0]
+                    for channel, state in index.availability.items()
+                },
+            }
+        index = cache[document_id]["index"]
+        report = retrieve_record(index, record, limit=args.per_channel)
+        record_id = str(record.get("record_id") or "")
+        reports[record_id] = report
+        indexes[record_id] = index
+        serialized.append({
+            "record_id": record_id,
+            "document_id": document_id,
+            "fields": {
+                field: {channel: result.to_dict() for channel, result in channels.items()}
+                for field, channels in report.items()
+            },
+        })
+
+    metrics = retrieval_metrics(chosen, reports, indexes)
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "records_file": str(args.records),
+        "split": args.split,
+        "holdout_freigabe": bool(args.holdout_freigabe),
+        "records": len(chosen),
+        "documents": [
+            {
+                "document_id": document_id,
+                "cells": entry["cells"],
+                "availability": entry["availability"],
+            }
+            for document_id, entry in sorted(cache.items())
+        ],
+        "config": {
+            "lexicon_version": LEXICON_VERSION,
+            "per_channel": args.per_channel,
+            "channels": list(CHANNELS),
+        },
+        "metrics": metrics,
+        "timing": {"seconds": round(time.monotonic() - started, 2)},
+        "runs": serialized,
+    }
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "retrieval.json"
+    md_path = out_dir / "retrieval.md"
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(_markdown(payload), encoding="utf-8")
+    print(json.dumps({
+        "records": len(chosen),
+        "gold_cells": metrics["gold_cells"],
+        "value_recall": metrics["value_recall"],
+        "context_recall": metrics["context_recall"],
+        "per_channel": {
+            channel: {
+                "value_share": metrics["per_channel"][channel]["value_share"],
+                "context_share": metrics["per_channel"][channel]["context_share"],
+            }
+            for channel in CHANNELS
+        },
+        "hits": metrics["hits"]["total"],
+        "seconds": payload["timing"]["seconds"],
+    }, ensure_ascii=False, indent=2))
+    print(f"geschrieben: {json_path}\n            {md_path}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Harness v4 (Struktur und Provenienz)")
+    parser = argparse.ArgumentParser(description="Harness v4 (Struktur und Retrieval)")
     sub = parser.add_subparsers(dest="command", required=True)
+
     inspect = sub.add_parser("inspect", help="Dokumentmodell bauen und pruefen")
     inspect.add_argument("--document", required=True)
     inspect.add_argument("--id", default="")
     inspect.add_argument("--parser", choices=("markdown", "jats"), default="markdown")
     inspect.add_argument("--out", default=None)
     inspect.set_defaults(func=cmd_inspect)
+
+    retrieve = sub.add_parser("retrieve", help="fuenf Kanaele plus Recall-Audit")
+    retrieve.add_argument("--records", required=True)
+    retrieve.add_argument("--split", choices=("dev", "validation", "holdout", "all"), default="dev")
+    retrieve.add_argument("--limit", type=int, default=40)
+    retrieve.add_argument("--per-channel", type=int, default=30)
+    retrieve.add_argument("--out", required=True)
+    retrieve.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit)",
+    )
+    retrieve.set_defaults(func=cmd_retrieve)
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    return int(args.func(args))
+    try:
+        return int(args.func(args))
+    except HoldoutViolation as exc:
+        print(f"Holdout-Sperre: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
