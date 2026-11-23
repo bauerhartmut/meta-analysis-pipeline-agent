@@ -1,0 +1,924 @@
+{
+  "generated": "2026-11-23T14:40:16",
+  "records": 379,
+  "documents": 67,
+  "gold_cells": 1471,
+  "candidates_total": 205831,
+  "bindung": {
+    "total": 819,
+    "by_cause": {
+      "semantik_ohne_hypothese": 363,
+      "goldarm_nicht_erkannt": 111,
+      "goldstatistik_nicht_erkannt": 158,
+      "hypothese_ohne_goldbezug": 30,
+      "arm_statistik_getrennt": 19,
+      "bindung_mehrdeutig_arm": 39,
+      "bindung_mehrdeutig_statistik": 47,
+      "feld_anders_gebunden": 52
+    },
+    "by_cause_path": {
+      "semantik_ohne_hypothese": {
+        "table": 135,
+        "prose": 182,
+        "endpoint": 0,
+        "mixed": 46,
+        "unbekannt": 0
+      },
+      "goldarm_nicht_erkannt": {
+        "table": 17,
+        "prose": 64,
+        "endpoint": 0,
+        "mixed": 30,
+        "unbekannt": 0
+      },
+      "goldstatistik_nicht_erkannt": {
+        "table": 1,
+        "prose": 41,
+        "endpoint": 0,
+        "mixed": 116,
+        "unbekannt": 0
+      },
+      "hypothese_ohne_goldbezug": {
+        "table": 0,
+        "prose": 14,
+        "endpoint": 0,
+        "mixed": 16,
+        "unbekannt": 0
+      },
+      "arm_statistik_getrennt": {
+        "table": 0,
+        "prose": 0,
+        "endpoint": 0,
+        "mixed": 19,
+        "unbekannt": 0
+      },
+      "bindung_mehrdeutig_arm": {
+        "table": 0,
+        "prose": 13,
+        "endpoint": 0,
+        "mixed": 26,
+        "unbekannt": 0
+      },
+      "bindung_mehrdeutig_statistik": {
+        "table": 0,
+        "prose": 41,
+        "endpoint": 0,
+        "mixed": 6,
+        "unbekannt": 0
+      },
+      "feld_anders_gebunden": {
+        "table": 0,
+        "prose": 19,
+        "endpoint": 0,
+        "mixed": 33,
+        "unbekannt": 0
+      }
+    },
+    "by_field": {
+      "comparator_events": {
+        "total": 50,
+        "causes": {
+          "bindung_mehrdeutig_arm": 3,
+          "feld_anders_gebunden": 5,
+          "semantik_ohne_hypothese": 17,
+          "goldstatistik_nicht_erkannt": 13,
+          "arm_statistik_getrennt": 1,
+          "hypothese_ohne_goldbezug": 10,
+          "goldarm_nicht_erkannt": 1
+        }
+      },
+      "comparator_group_size": {
+        "total": 129,
+        "causes": {
+          "goldarm_nicht_erkannt": 26,
+          "feld_anders_gebunden": 9,
+          "bindung_mehrdeutig_arm": 10,
+          "semantik_ohne_hypothese": 67,
+          "bindung_mehrdeutig_statistik": 17
+        }
+      },
+      "comparator_mean": {
+        "total": 120,
+        "causes": {
+          "bindung_mehrdeutig_arm": 3,
+          "semantik_ohne_hypothese": 32,
+          "goldstatistik_nicht_erkannt": 50,
+          "goldarm_nicht_erkannt": 13,
+          "hypothese_ohne_goldbezug": 1,
+          "feld_anders_gebunden": 17,
+          "bindung_mehrdeutig_statistik": 4
+        }
+      },
+      "comparator_standard_deviation": {
+        "total": 108,
+        "causes": {
+          "goldstatistik_nicht_erkannt": 11,
+          "semantik_ohne_hypothese": 70,
+          "goldarm_nicht_erkannt": 17,
+          "hypothese_ohne_goldbezug": 2,
+          "arm_statistik_getrennt": 4,
+          "bindung_mehrdeutig_statistik": 4
+        }
+      },
+      "intervention_events": {
+        "total": 54,
+        "causes": {
+          "bindung_mehrdeutig_arm": 3,
+          "semantik_ohne_hypothese": 17,
+          "goldstatistik_nicht_erkannt": 25,
+          "feld_anders_gebunden": 2,
+          "hypothese_ohne_goldbezug": 3,
+          "bindung_mehrdeutig_statistik": 2,
+          "arm_statistik_getrennt": 2
+        }
+      },
+      "intervention_group_size": {
+        "total": 153,
+        "causes": {
+          "feld_anders_gebunden": 17,
+          "goldarm_nicht_erkannt": 33,
+          "bindung_mehrdeutig_arm": 11,
+          "semantik_ohne_hypothese": 69,
+          "goldstatistik_nicht_erkannt": 10,
+          "bindung_mehrdeutig_statistik": 10,
+          "arm_statistik_getrennt": 3
+        }
+      },
+      "intervention_mean": {
+        "total": 112,
+        "causes": {
+          "bindung_mehrdeutig_arm": 9,
+          "semantik_ohne_hypothese": 24,
+          "goldstatistik_nicht_erkannt": 41,
+          "arm_statistik_getrennt": 6,
+          "goldarm_nicht_erkannt": 16,
+          "hypothese_ohne_goldbezug": 7,
+          "bindung_mehrdeutig_statistik": 7,
+          "feld_anders_gebunden": 2
+        }
+      },
+      "intervention_standard_deviation": {
+        "total": 93,
+        "causes": {
+          "semantik_ohne_hypothese": 67,
+          "goldstatistik_nicht_erkannt": 8,
+          "hypothese_ohne_goldbezug": 7,
+          "goldarm_nicht_erkannt": 5,
+          "bindung_mehrdeutig_statistik": 3,
+          "arm_statistik_getrennt": 3
+        }
+      }
+    },
+    "ohne_textbeleg": 3,
+    "mehrdeutig_und_gebunden": 20
+  },
+  "vergleich": {
+    "records": 40,
+    "goldzellen": 132,
+    "kennzahlen": {
+      "v2": {
+        "tp": 75,
+        "fp": 33,
+        "fn": 57,
+        "precision": 0.694444,
+        "recall": 0.568182,
+        "f1": 0.625
+      },
+      "v3": {
+        "tp": 55,
+        "fp": 3,
+        "fn": 77,
+        "precision": 0.948276,
+        "recall": 0.416667,
+        "f1": 0.578947
+      },
+      "b6": {
+        "tp": 10,
+        "fp": 6,
+        "fn": 122,
+        "precision": 0.625,
+        "recall": 0.075758,
+        "f1": 0.135135
+      }
+    },
+    "je_system": {
+      "v2": {
+        "richtig": 75,
+        "falsche_zelle": 29,
+        "keine_zelle": 28
+      },
+      "v3": {
+        "richtig": 55,
+        "falsche_zelle": 0,
+        "keine_zelle": 77
+      },
+      "b6": {
+        "richtig": 10,
+        "falsche_zelle": 6,
+        "keine_zelle": 116
+      }
+    },
+    "kombinationen": [
+      {
+        "v2": false,
+        "v3": false,
+        "b6": false,
+        "zellen": 55
+      },
+      {
+        "v2": true,
+        "v3": true,
+        "b6": false,
+        "zellen": 45
+      },
+      {
+        "v2": true,
+        "v3": false,
+        "b6": false,
+        "zellen": 20
+      },
+      {
+        "v2": true,
+        "v3": true,
+        "b6": true,
+        "zellen": 8
+      },
+      {
+        "v2": false,
+        "v3": true,
+        "b6": false,
+        "zellen": 2
+      },
+      {
+        "v2": true,
+        "v3": false,
+        "b6": true,
+        "zellen": 2
+      }
+    ],
+    "bindung_im_set": 72,
+    "bindung_im_set_je_ursache": {
+      "feld_anders_gebunden": {
+        "zellen": 7,
+        "v2_richtig": 6,
+        "v3_richtig": 2
+      },
+      "bindung_mehrdeutig_arm": {
+        "zellen": 19,
+        "v2_richtig": 9,
+        "v3_richtig": 6
+      },
+      "goldstatistik_nicht_erkannt": {
+        "zellen": 6,
+        "v2_richtig": 3,
+        "v3_richtig": 3
+      },
+      "goldarm_nicht_erkannt": {
+        "zellen": 10,
+        "v2_richtig": 9,
+        "v3_richtig": 6
+      },
+      "semantik_ohne_hypothese": {
+        "zellen": 29,
+        "v2_richtig": 18,
+        "v3_richtig": 18
+      },
+      "arm_statistik_getrennt": {
+        "zellen": 1,
+        "v2_richtig": 0,
+        "v3_richtig": 0
+      }
+    },
+    "vorhersagezellen": {
+      "v2": 108,
+      "v3": 58,
+      "b6": 16
+    }
+  },
+  "beispiele": [
+    {
+      "record_id": "yun2024:116",
+      "document_id": "PMC4323894",
+      "field": "comparator_mean",
+      "arm": "comparator",
+      "statistic": "mean",
+      "gold_value": 70.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 3,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "semantik_ohne_hypothese",
+      "cause_detail": {
+        "statistiken_erkannt": [],
+        "arme_erkannt": [],
+        "begruendung": "keine_hypothese"
+      }
+    },
+    {
+      "record_id": "yun2024:117",
+      "document_id": "PMC4323894",
+      "field": "comparator_mean",
+      "arm": "comparator",
+      "statistic": "mean",
+      "gold_value": 15.4,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 2,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "semantik_ohne_hypothese",
+      "cause_detail": {
+        "statistiken_erkannt": [],
+        "arme_erkannt": [],
+        "begruendung": "keine_hypothese"
+      }
+    },
+    {
+      "record_id": "yun2024:116",
+      "document_id": "PMC4323894",
+      "field": "comparator_group_size",
+      "arm": "comparator",
+      "statistic": "group_size",
+      "gold_value": 10.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 1,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "goldarm_nicht_erkannt",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size"
+        ],
+        "arme_erkannt": [],
+        "begruendung": "goldarm_fehlt"
+      }
+    },
+    {
+      "record_id": "yun2024:122",
+      "document_id": "PMC4486927",
+      "field": "comparator_group_size",
+      "arm": "comparator",
+      "statistic": "group_size",
+      "gold_value": 93.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 4,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose",
+        "table"
+      ],
+      "cause": "goldarm_nicht_erkannt",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size"
+        ],
+        "arme_erkannt": [
+          "intervention"
+        ],
+        "begruendung": "goldarm_fehlt"
+      }
+    },
+    {
+      "record_id": "yun2024:114",
+      "document_id": "PMC4319071",
+      "field": "comparator_standard_deviation",
+      "arm": "comparator",
+      "statistic": "standard_deviation",
+      "gold_value": 1.67,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 5,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "endpoint",
+        "table"
+      ],
+      "cause": "goldstatistik_nicht_erkannt",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size",
+          "mean"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "begruendung": "goldstatistik_fehlt"
+      }
+    },
+    {
+      "record_id": "yun2024:138",
+      "document_id": "PMC4830045",
+      "field": "intervention_events",
+      "arm": "intervention",
+      "statistic": "events",
+      "gold_value": 32.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 2,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "goldstatistik_nicht_erkannt",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "mean"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "begruendung": "goldstatistik_fehlt"
+      }
+    },
+    {
+      "record_id": "yun2024:267",
+      "document_id": "PMC2596788",
+      "field": "comparator_mean",
+      "arm": "comparator",
+      "statistic": "mean",
+      "gold_value": 14.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 8,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "endpoint",
+        "prose",
+        "table"
+      ],
+      "cause": "hypothese_ohne_goldbezug",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "events",
+          "group_size"
+        ],
+        "arme_erkannt": [
+          "intervention"
+        ],
+        "begruendung": "weder_goldarm_noch_goldstatistik"
+      }
+    },
+    {
+      "record_id": "yun2024:275",
+      "document_id": "PMC3654355",
+      "field": "comparator_standard_deviation",
+      "arm": "comparator",
+      "statistic": "standard_deviation",
+      "gold_value": 5.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 12,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose",
+        "table"
+      ],
+      "cause": "hypothese_ohne_goldbezug",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "mean"
+        ],
+        "arme_erkannt": [
+          "intervention"
+        ],
+        "begruendung": "weder_goldarm_noch_goldstatistik"
+      }
+    },
+    {
+      "record_id": "yun2024:150",
+      "document_id": "PMC4996097",
+      "field": "intervention_mean",
+      "arm": "intervention",
+      "statistic": "mean",
+      "gold_value": 0.25,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 4,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "endpoint",
+        "prose",
+        "table"
+      ],
+      "cause": "arm_statistik_getrennt",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size",
+          "mean"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "begruendung": "hypothesen_getrennt"
+      }
+    },
+    {
+      "record_id": "yun2024:263",
+      "document_id": "PMC5771543",
+      "field": "comparator_events",
+      "arm": "comparator",
+      "statistic": "events",
+      "gold_value": 79.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 4,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "endpoint",
+        "prose",
+        "table"
+      ],
+      "cause": "arm_statistik_getrennt",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "events",
+          "group_size"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "begruendung": "hypothesen_getrennt"
+      }
+    },
+    {
+      "record_id": "yun2024:110",
+      "document_id": "PMC4319071",
+      "field": "intervention_mean",
+      "arm": "intervention",
+      "statistic": "mean",
+      "gold_value": 2.5,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 6,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "endpoint",
+        "table"
+      ],
+      "cause": "bindung_mehrdeutig_arm",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "mean"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "gemeinsame_kandidaten": [
+          {
+            "candidate_id": "PMC4319071|endpoint|00140",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|endpoint|00141",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|endpoint|00365",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|endpoint|00366",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          }
+        ],
+        "mehrdeutig_und_gebunden": false,
+        "statusverteilung": {
+          "ambiguous": 4
+        },
+        "begruendung": "mehrere_arme_in_hypothesen"
+      }
+    },
+    {
+      "record_id": "yun2024:111",
+      "document_id": "PMC4319071",
+      "field": "intervention_mean",
+      "arm": "intervention",
+      "statistic": "mean",
+      "gold_value": 2.5,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 6,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "endpoint",
+        "table"
+      ],
+      "cause": "bindung_mehrdeutig_arm",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "mean"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "gemeinsame_kandidaten": [
+          {
+            "candidate_id": "PMC4319071|endpoint|00140",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|endpoint|00141",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|endpoint|00365",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|endpoint|00366",
+            "status": "ambiguous",
+            "reason": "mehrere_arme_in_hypothesen",
+            "field": "",
+            "paths": [
+              "endpoint"
+            ]
+          }
+        ],
+        "mehrdeutig_und_gebunden": false,
+        "statusverteilung": {
+          "ambiguous": 4
+        },
+        "begruendung": "mehrere_arme_in_hypothesen"
+      }
+    },
+    {
+      "record_id": "yun2024:358",
+      "document_id": "PMC5971365",
+      "field": "intervention_group_size",
+      "arm": "intervention",
+      "statistic": "group_size",
+      "gold_value": 287.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 1,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "bindung_mehrdeutig_statistik",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size"
+        ],
+        "arme_erkannt": [
+          "intervention"
+        ],
+        "gemeinsame_kandidaten": [
+          {
+            "candidate_id": "PMC5971365|prose|00201",
+            "status": "ambiguous",
+            "reason": "mehrere_arten_im_satz",
+            "field": "",
+            "paths": [
+              "prose"
+            ]
+          }
+        ],
+        "mehrdeutig_und_gebunden": false,
+        "statusverteilung": {
+          "ambiguous": 1
+        },
+        "begruendung": "mehrere_arten_im_satz"
+      }
+    },
+    {
+      "record_id": "yun2024:359",
+      "document_id": "PMC5971365",
+      "field": "intervention_mean",
+      "arm": "intervention",
+      "statistic": "mean",
+      "gold_value": 4.1,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 2,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "bindung_mehrdeutig_statistik",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "mean"
+        ],
+        "arme_erkannt": [
+          "intervention"
+        ],
+        "gemeinsame_kandidaten": [
+          {
+            "candidate_id": "PMC5971365|prose|00090",
+            "status": "resolved",
+            "reason": "",
+            "field": "intervention_group_size",
+            "paths": [
+              "prose"
+            ]
+          },
+          {
+            "candidate_id": "PMC5971365|prose|00187",
+            "status": "ambiguous",
+            "reason": "mehrere_arten_im_satz",
+            "field": "",
+            "paths": [
+              "prose"
+            ]
+          }
+        ],
+        "mehrdeutig_und_gebunden": true,
+        "statusverteilung": {
+          "ambiguous": 1,
+          "resolved": 1
+        },
+        "begruendung": "mehrere_arten_im_satz"
+      }
+    },
+    {
+      "record_id": "yun2024:110",
+      "document_id": "PMC4319071",
+      "field": "intervention_group_size",
+      "arm": "intervention",
+      "statistic": "group_size",
+      "gold_value": 459.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 4,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose",
+        "table"
+      ],
+      "cause": "feld_anders_gebunden",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size"
+        ],
+        "arme_erkannt": [
+          "comparator",
+          "intervention"
+        ],
+        "gemeinsame_kandidaten": [
+          {
+            "candidate_id": "PMC4319071|prose|00002",
+            "status": "resolved",
+            "reason": "arm_satzintern_paartner",
+            "field": "comparator_group_size",
+            "paths": [
+              "prose"
+            ]
+          },
+          {
+            "candidate_id": "PMC4319071|prose|00098",
+            "status": "resolved",
+            "reason": "arm_satzintern_paartner",
+            "field": "comparator_group_size",
+            "paths": [
+              "prose"
+            ]
+          }
+        ],
+        "mehrdeutig_und_gebunden": false,
+        "statusverteilung": {
+          "resolved": 2
+        },
+        "begruendung": "feld_anders_gebunden",
+        "gebundenes_feld": "comparator_group_size"
+      }
+    },
+    {
+      "record_id": "yun2024:117",
+      "document_id": "PMC4323894",
+      "field": "comparator_group_size",
+      "arm": "comparator",
+      "statistic": "group_size",
+      "gold_value": 13.0,
+      "gold_in_text": true,
+      "correct": false,
+      "value_candidates_total": 2,
+      "key_candidates_total": 0,
+      "generation_paths": [
+        "prose"
+      ],
+      "cause": "feld_anders_gebunden",
+      "cause_detail": {
+        "statistiken_erkannt": [
+          "group_size"
+        ],
+        "arme_erkannt": [
+          "comparator"
+        ],
+        "gemeinsame_kandidaten": [
+          {
+            "candidate_id": "PMC4323894|prose|00086",
+            "status": "resolved",
+            "reason": "endpunkt_unbekannt,zeitpunkt_unbekannt",
+            "field": "intervention_group_size",
+            "paths": [
+              "prose"
+            ]
+          }
+        ],
+        "mehrdeutig_und_gebunden": false,
+        "statusverteilung": {
+          "resolved": 1
+        },
+        "begruendung": "feld_anders_gebunden",
+        "gebundenes_feld": "intervention_group_size"
+      }
+    }
+  ],
+  "causes": [
+    {
+      "name": "semantik_ohne_hypothese",
+      "label": "Goldwertkandidat traegt keine Arm-/Statistikhypothese"
+    },
+    {
+      "name": "goldarm_nicht_erkannt",
+      "label": "Goldstatistik erkannt, Goldarm in keiner Hypothese"
+    },
+    {
+      "name": "goldstatistik_nicht_erkannt",
+      "label": "Goldarm erkannt, Goldstatistik in keiner Hypothese"
+    },
+    {
+      "name": "hypothese_ohne_goldbezug",
+      "label": "Hypothesen vorhanden, aber weder Goldarm noch Goldstatistik"
+    },
+    {
+      "name": "arm_statistik_getrennt",
+      "label": "Goldarm und Goldstatistik erkannt, aber nicht an derselben Hypothese"
+    },
+    {
+      "name": "bindung_mehrdeutig_arm",
+      "label": "Goldarm und Goldstatistik vorhanden, Arm mehrdeutig"
+    },
+    {
+      "name": "bindung_mehrdeutig_statistik",
+      "label": "Goldarm und Goldstatistik vorhanden, Statistikart mehrdeutig"
+    },
+    {
+      "name": "bindung_mehrdeutig_ereignis",
+      "label": "Goldarm und Goldstatistik vorhanden, Ereignis ohne binaeren Endpunkt"
+    },
+    {
+      "name": "bindung_mehrdeutig_sonstig",
+      "label": "Goldarm und Goldstatistik vorhanden, andere Mehrdeutigkeit"
+    },
+    {
+      "name": "feld_anders_gebunden",
+      "label": "Kandidat mit Goldarm und Goldstatistik auf anderes Feld gebunden"
+    },
+    {
+      "name": "bindung_ungebunden",
+      "label": "Kandidat mit Goldarm und Goldstatistik bleibt ohne entschiedene Zuordnung"
+    }
+  ]
+}
