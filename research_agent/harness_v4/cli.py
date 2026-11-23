@@ -40,6 +40,7 @@ from .candidates import (
 )
 from .candidates.union import PATHS
 from .document import build_document
+from .semantics import bind_candidates, semantic_metrics
 from .retrieval import (
     CHANNELS,
     DocumentRetrievalIndex,
@@ -236,6 +237,149 @@ def cmd_retrieve(args: argparse.Namespace) -> int:
             for channel in CHANNELS
         },
         "hits": metrics["hits"]["total"],
+        "seconds": payload["timing"]["seconds"],
+    }, ensure_ascii=False, indent=2))
+    print(f"geschrieben: {json_path}\n            {md_path}")
+    return 0
+
+
+def _candidates_for(document: Any, record: Dict[str, Any], document_id: str) -> Any:
+    record_id = str(record.get("record_id") or "")
+    factory = CandidateFactory(document_id, record_id)
+    return merge_paths({
+        "table": generate_table(document, record, factory),
+        "prose": generate_prose(document, record, factory),
+        "endpoint": generate_endpoint(document, record, factory),
+    })
+
+
+def _semantics_markdown(payload: Dict[str, Any]) -> str:
+    def f(value: Any) -> str:
+        return "—" if value is None else f"{value:.4f}".replace(".", ",")
+
+    metrics = payload["metrics"]
+    counts = metrics["assignments"]
+    lines = [
+        "# Semantische Rekonstruktion (Phase 4)",
+        "",
+        f"Records: {payload['records']} · Dokumente: {payload['documents']} · "
+        f"Zuordnungen: {sum(counts.values())} · Laufzeit: {payload['timing']['seconds']} s",
+        "",
+        "## Bindung",
+        "",
+        "| Groesse | Wert |",
+        "|---|---:|",
+        f"| Goldzellen | {metrics['gold_cells']} |",
+        f"| Key-Recall (entschieden) | {f(metrics['key_recall']['share'])} "
+        f"({metrics['key_recall']['hits']}/{metrics['gold_cells']}) |",
+        f"| Key-Recall (inkl. mehrdeutig) | {f(metrics['key_recall_ambiguous']['share'])} "
+        f"({metrics['key_recall_ambiguous']['hits']}/{metrics['gold_cells']}) |",
+        f"| Precision (entschieden, werttreffend) | {f(metrics['precision']['share'])} "
+        f"({metrics['precision']['hits']}/{metrics['precision']['total']}) |",
+        f"| entschieden | {counts.get('resolved', 0)} |",
+        f"| mehrdeutig | {counts.get('ambiguous', 0)} |",
+        f"| ungeloest | {counts.get('unresolved', 0)} |",
+        f"| Endpunkt im Kontext (entschieden) | {f(metrics['resolved_endpoint_match_share'])} |",
+        f"| Zeitpunkt bekannt (entschieden) | {f(metrics['resolved_timepoint_share'])} |",
+        f"| Population bekannt (entschieden) | {f(metrics['resolved_population_share'])} |",
+        "",
+        "Nicht messbar in yun699: " + ", ".join(metrics["not_measurable"]) + ".",
+        "",
+        "## Je Feld",
+        "",
+        "| Feld | Gold | entschieden | mehrdeutig |",
+        "|---|---:|---:|---:|",
+    ]
+    for field_name, row in metrics["per_field"].items():
+        lines.append(
+            f"| {field_name} | {row['gold']} | {row['resolved']} | {row['ambiguous']} |"
+        )
+    lines += ["", "## Gruende", "", "| Grund | Anzahl |", "|---|---:|"]
+    for reason, count in list(metrics["reasons"].items())[:15]:
+        lines.append(f"| {reason} | {count} |")
+    return "\n".join(lines) + "\n"
+
+
+def cmd_semantics(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    records = load_jsonl(args.records)
+    chosen = _select(records, args.split, args.limit)
+    if not chosen:
+        print(f"keine Records im Split {args.split!r}", file=sys.stderr)
+        return 2
+
+    started = time.monotonic()
+    documents: Dict[str, Any] = {}
+    assignments_by_record: Dict[str, Any] = {}
+    serialized: List[Dict[str, Any]] = []
+    for record in chosen:
+        document_meta = record.get("document") or {}
+        document_id = str(document_meta.get("id") or "")
+        relative = str(document_meta.get("path") or "")
+        if document_id not in documents:
+            path = Path(relative)
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+            documents[document_id] = build_document(text, document_id, path=relative)
+        document = documents[document_id]
+        record_id = str(record.get("record_id") or "")
+        merged = _candidates_for(document, record, document_id)
+        assignments = bind_candidates(document, record, merged.candidates)
+        assignments_by_record[record_id] = assignments
+
+        counts: Dict[str, int] = {}
+        for assignment in assignments:
+            counts[assignment.status] = counts.get(assignment.status, 0) + 1
+        samples: List[Dict[str, Any]] = []
+        for status in ("resolved", "ambiguous"):
+            taken = 0
+            for assignment in assignments:
+                if assignment.status != status:
+                    continue
+                samples.append(assignment.to_dict())
+                taken += 1
+                if taken >= args.samples:
+                    break
+        entry: Dict[str, Any] = {
+            "record_id": record_id,
+            "document_id": document_id,
+            "counts": {
+                "candidates": len(merged.candidates),
+                "merged_duplicates": merged.merged,
+                **counts,
+            },
+        }
+        if args.dump == "full":
+            entry["assignments"] = [a.to_dict() for a in assignments]
+        else:
+            entry["samples"] = samples
+        serialized.append(entry)
+
+    metrics = semantic_metrics(chosen, assignments_by_record)
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "records_file": str(args.records),
+        "split": args.split,
+        "records": len(chosen),
+        "documents": len(documents),
+        "schema": "v4-semantics/1",
+        "config": {"dump": args.dump, "samples": args.samples},
+        "metrics": metrics,
+        "timing": {"seconds": round(time.monotonic() - started, 2)},
+        "runs": serialized,
+    }
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "semantics.json"
+    md_path = out_dir / "semantics.md"
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(_semantics_markdown(payload), encoding="utf-8")
+    print(json.dumps({
+        "records": len(chosen),
+        "gold_cells": metrics["gold_cells"],
+        "key_recall": metrics["key_recall"],
+        "key_recall_ambiguous": metrics["key_recall_ambiguous"],
+        "precision": metrics["precision"],
+        "assignments": metrics["assignments"],
         "seconds": payload["timing"]["seconds"],
     }, ensure_ascii=False, indent=2))
     print(f"geschrieben: {json_path}\n            {md_path}")
@@ -445,6 +589,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Holdout ausdruecklich freigeben (Messsplit)",
     )
     candidates.set_defaults(func=cmd_candidates)
+
+    semantics = sub.add_parser("semantics", help="Kandidaten semantisch binden")
+    semantics.add_argument("--records", required=True)
+    semantics.add_argument("--split", choices=("dev", "validation", "holdout", "all"), default="dev")
+    semantics.add_argument("--limit", type=int, default=40)
+    semantics.add_argument("--out", required=True)
+    semantics.add_argument("--dump", choices=("summary", "full"), default="summary")
+    semantics.add_argument("--samples", type=int, default=3)
+    semantics.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit)",
+    )
+    semantics.set_defaults(func=cmd_semantics)
     return parser
 
 
