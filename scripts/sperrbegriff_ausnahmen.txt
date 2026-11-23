@@ -29,33 +29,7 @@ data/golden_effects/blind_b_20261110/manifest.json | Datenbestand der frueheren 
 data/golden_effects/documents.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 9890df454eabc5a6
 data/golden_effects/duplikate.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | c491fe83b203e3f3
 data/golden_effects/goldstandard_B.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 9890df454eabc5a6
-data/golden_effects/studienzugang_20261117.json | Zugangsliste der frueheren Reihe; nennt Studien der alten Domaene, bleibt privat und wird nie exportiert | 5b1509860ebbed93
 data/golden_effects/vollannotation_arbeitsblaetter.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | c491fe83b203e3f3
-data/harness_v3/benchmark_20261122b/benchmark.json | Harness-Benchmark-Bestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b3cfe471c0165faf
-data/harness_v4/modellversuch_records_25.jsonl | Harness-Modellversuch-Bestand der aktuellen Reihe; bleibt privat und wird nie exportiert | 7ee1f85c16d607eb
-data/harness_v4/phase2_retrieval_dev379/retrieval.json | Harness-Retrieval-Bestand der aktuellen Reihe; bleibt privat und wird nie exportiert | f5d9a5e0586184fe
-data/harness_v4/phase2_retrieval_dev40/retrieval.json | Harness-Retrieval-Bestand der aktuellen Reihe; bleibt privat und wird nie exportiert | f5d9a5e0586184fe
-data/harness_v4/phaseA_diagnose/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b3b/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b4/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b5/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b5b/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b5b/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6b/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6b/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6c/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6c/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6d/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6d/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6e/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6e/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6f/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6f/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_b6g/bericht.md | Harness-Diagnosebericht der aktuellen Reihe; bleibt privat | 43868dd15ecc9fe0
-data/harness_v4/phaseA_diagnose_b6g/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
-data/harness_v4/phaseA_diagnose_nach_phaseB/fehlermatrix.jsonl | Harness-Diagnosebestand der aktuellen Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
 data/simulation_result.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 83ad2e522b53c30a
 data/simulations/060eb5fa0a42_smoke/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | fee31c83d6ce92cf
 data/simulations/37568919077f_smoke/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 7427df7e3f42f02b
@@ -126,7 +100,6 @@ scripts/build_notebook.py | Mess- oder Pruefskript der frueheren Reihe; privat |
 scripts/build_notebook2.py | Mess- oder Pruefskript der frueheren Reihe; privat | d28d376caf15ed84
 scripts/build_notebook_final.py | Mess- oder Pruefskript der frueheren Reihe; privat | 4af9e277da90679d
 scripts/deploy_kaggle.py | Mess- oder Pruefskript der frueheren Reihe; privat | 0883102524d4ad4e
-scripts/erzeuge_modell_annotation.py | Hilfsskript der frueheren Reihe; arbeitet auf den alten Annotationsdaten, bleibt privat und wird nie exportiert | 3dbf86c47af55b18
 scripts/kaggle_gpu_server.py | Mess- oder Pruefskript der frueheren Reihe; privat | bb27d73bb30dda44
 scripts/measure_search_quality.py | Mess- oder Pruefskript der frueheren Reihe; privat | d47f1fcda2bf4c5a
 scripts/messe_se_ki_konsistenz_20261110.py | Mess- oder Pruefskript der frueheren Reihe; privat | 805e8aad52a4df9c
@@ -137,3 +110,5 @@ scripts/start_all.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 1e2
 scripts/start_pc_server.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 12fe7bc43da0f6b6
 scripts/start_supervised.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 1527b2d047b534c0
 scripts/start_tunnel.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 056eed522989d7d0
+data/golden_effects/studienzugang_20261117.json | Zugangsliste der frueheren Reihe; nennt Studien der alten Domaene, bleibt privat und wird nie exportiert | 5b1509860ebbed93
+scripts/erzeuge_modell_annotation.py | Hilfsskript der frueheren Reihe; arbeitet auf den alten Annotationsdaten, bleibt privat und wird nie exportiert | 3dbf86c47af55b18
