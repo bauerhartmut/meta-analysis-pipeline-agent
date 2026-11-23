@@ -41,6 +41,7 @@ from .candidates import (
 from .candidates.union import PATHS
 from .document import build_document
 from .evidence import evidence_metrics, repair
+from .resolution import resolution_metrics, resolve_record
 from .semantics import bind_candidates, semantic_metrics
 from .retrieval import (
     CHANNELS,
@@ -536,6 +537,123 @@ def cmd_evidence(args: argparse.Namespace) -> int:
     return 0
 
 
+def _resolution_markdown(payload: Dict[str, Any]) -> str:
+    def f(value: Any) -> str:
+        return "—" if value is None else f"{value:.4f}".replace(".", ",")
+
+    metrics = payload["metrics"]
+    lines = [
+        "# Konfliktaufloesung (Stufe 6)",
+        "",
+        f"Records: {payload['records']} · Dokumente: {payload['documents']} · "
+        f"Laufzeit: {payload['timing']['seconds']} s",
+        "",
+        "## Zellmetrik",
+        "",
+        "| Groesse | Wert |",
+        "|---|---:|",
+        f"| Goldzellen | {metrics['gold_cells']} |",
+        f"| Recall | {f(metrics['recall']['share'])} "
+        f"({metrics['recall']['hits']}/{metrics['gold_cells']}) |",
+        f"| Precision | {f(metrics['precision']['share'])} "
+        f"({metrics['precision']['hits']}/{metrics['precision']['total']}) |",
+        f"| entschieden | {metrics['cells'].get('resolved', 0)} |",
+        f"| offen (conflicting) | {metrics['cells'].get('conflicting', 0)} |",
+        f"| nicht gefunden | {metrics['cells'].get('not_found', 0)} |",
+        f"| Konflikte aufgeloest | {metrics['conflicts']['aufgeloest']} |",
+        f"| Konflikte offen | {metrics['conflicts']['offen']} |",
+        "",
+        "## Je Feld",
+        "",
+        "| Feld | Gold | Recall | entschieden | korrekt |",
+        "|---|---:|---:|---:|---:|",
+    ]
+    for field_name, row in metrics["per_field"].items():
+        lines.append(
+            f"| {field_name} | {row['gold']} | {row['recall']} | {row['resolved']} | {row['correct']} |"
+        )
+    lines += [
+        "",
+        "Regeln: Evidenzklasse vor Unterstuetzung vor Plausibilitaet; "
+        "Gleichstand bleibt offen.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def cmd_resolve(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    records = load_jsonl(args.records)
+    chosen = _select(records, args.split, args.limit)
+    if not chosen:
+        print(f"keine Records im Split {args.split!r}", file=sys.stderr)
+        return 2
+
+    started = time.monotonic()
+    documents: Dict[str, Any] = {}
+    cells_by_record: Dict[str, Any] = {}
+    conflicts_by_record: Dict[str, Any] = {}
+    serialized: List[Dict[str, Any]] = []
+    for record in chosen:
+        document_meta = record.get("document") or {}
+        document_id = str(document_meta.get("id") or "")
+        relative = str(document_meta.get("path") or "")
+        if document_id not in documents:
+            path = Path(relative)
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+            documents[document_id] = build_document(text, document_id, path=relative)
+        document = documents[document_id]
+        record_id = str(record.get("record_id") or "")
+        merged = _candidates_for(document, record, document_id)
+        assignments = bind_candidates(document, record, merged.candidates)
+        repaired, verdicts = repair(document, record, merged.candidates, assignments)
+        cells, conflicts = resolve_record(record, repaired, verdicts)
+        cells_by_record[record_id] = cells
+        conflicts_by_record[record_id] = conflicts
+
+        samples = [
+            conflict.to_dict() for conflict in conflicts if not conflict.resolved
+        ][:args.samples]
+        entry: Dict[str, Any] = {
+            "record_id": record_id,
+            "document_id": document_id,
+            "cells": {cell.field: cell.to_dict() for cell in cells},
+            "conflicts": {"total": len(conflicts), "open": len(samples)},
+            "samples": samples,
+        }
+        serialized.append(entry)
+
+    metrics = resolution_metrics(chosen, cells_by_record, conflicts_by_record)
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "records_file": str(args.records),
+        "split": args.split,
+        "records": len(chosen),
+        "documents": len(documents),
+        "schema": "v4-resolution/1",
+        "metrics": metrics,
+        "timing": {"seconds": round(time.monotonic() - started, 2)},
+        "runs": serialized,
+    }
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "resolution.json"
+    md_path = out_dir / "resolution.md"
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(_resolution_markdown(payload), encoding="utf-8")
+    print(json.dumps({
+        "records": len(chosen),
+        "gold_cells": metrics["gold_cells"],
+        "recall": metrics["recall"],
+        "precision": metrics["precision"],
+        "cells": metrics["cells"],
+        "conflicts": metrics["conflicts"],
+        "seconds": payload["timing"]["seconds"],
+    }, ensure_ascii=False, indent=2))
+    print(f"geschrieben: {json_path}\n            {md_path}")
+    return 0
+
+
 def cmd_candidates(args: argparse.Namespace) -> int:
     assert_holdout_clearance(args.split, args.holdout_freigabe)
     records = load_jsonl(args.records)
@@ -765,6 +883,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Holdout ausdruecklich freigeben (Messsplit)",
     )
     evidence.set_defaults(func=cmd_evidence)
+
+    resolve = sub.add_parser("resolve", help="Konflikte belegen und eine Zelle je Feld waehlen")
+    resolve.add_argument("--records", required=True)
+    resolve.add_argument("--split", choices=("dev", "validation", "holdout", "all"), default="dev")
+    resolve.add_argument("--limit", type=int, default=40)
+    resolve.add_argument("--out", required=True)
+    resolve.add_argument("--samples", type=int, default=3)
+    resolve.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit)",
+    )
+    resolve.set_defaults(func=cmd_resolve)
     return parser
 
 

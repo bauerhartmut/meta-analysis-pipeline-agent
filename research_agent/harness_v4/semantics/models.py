@@ -23,6 +23,8 @@ class Assignment:
     arm: str = ""
     endpoint: str = ""
     endpoint_match: bool = False
+    outcome_overlap: int = 0
+    outcome_terms_count: int = 0
     timepoint: str = ""
     population: str = ""
     statistic: str = ""

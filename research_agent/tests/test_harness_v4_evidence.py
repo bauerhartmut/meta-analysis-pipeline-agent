@@ -90,6 +90,26 @@ def test_tabellenunterschrift_liefert_arm_als_e3():
     assert any(action.step == 5 for action in verdict.repair_actions)
 
 
+def test_unterschrift_gilt_nur_ohne_eigenen_arm_im_kopf():
+    doc = document(tables=[TableModel(
+        table_id="PMC_E#table:1", source_id="PMC_E#table:1",
+        caption="Group A received cooling (intervention).",
+    )])
+    # Kopf nennt beide Arme: die Unterschrift darf nicht uebernehmen.
+    cand = candidate(
+        12.4, header="Intervention vs Control / Mean",
+        caption="Group A received cooling (intervention).",
+    )
+    assignment, verdict = bind_and_repair(doc, cand)
+    assert assignment.status == "ambiguous"
+    assert assignment.field == ""
+    assert verdict.status == "ambiguous"
+    assert any(
+        action.reason == "kopf_nennt_eigenen_arm"
+        for action in verdict.repair_actions
+    )
+
+
 def test_methodenabschnitt_liefert_arm():
     doc = document(sections=[SectionSpan(
         section_id="PMC_E#section:participants/para:001", heading="Participants",

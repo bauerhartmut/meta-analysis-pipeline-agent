@@ -291,6 +291,22 @@ def repair(
             str(candidate.context.get("caption") or ""),
         ])
         mention = index.arm_for(context_text)
+        if (
+            mention and mention.kind == "bildunterschrift"
+            and _header_names_arm(
+                str(candidate.context.get("header") or ""),
+                str(candidate.context.get("row_label") or ""),
+                record,
+            )
+        ):
+            # Eine Unterschrift definiert nur Zellen, deren Kopf keinen eigenen
+            # Arm nennt - sonst ueberschriebe sie die Tabellenstruktur.
+            actions.append(RepairAction(
+                step=5, query="armdefinition_bildunterschrift", found=False,
+                reason="kopf_nennt_eigenen_arm", semantic_ok=False,
+                source_refs=list(candidate.source_refs) + [mention.source_id],
+            ))
+            mention = None
         if mention and assignment.statistic:
             field = f"{mention.arm}_{statistic_text(assignment.statistic)}"
             step = 3 if mention.kind == "fussnote" else 5
@@ -333,6 +349,21 @@ def repair(
         repaired.append(assignment)
 
     return repaired, verdicts
+
+
+def _header_names_arm(header: str, row_label: str, record: Dict[str, Any]) -> bool:
+    """Nennt der Kopf (oder die Zeile) selbst einen Arm?"""
+    text = f"{header} {row_label}".lower()
+    for terms in WELL_KNOWN_ARMS.values():
+        if any(re.search(rf"\b{re.escape(term)}\b", text) for term in terms):
+            return True
+    context = record.get("context") or {}
+    for key in ("intervention", "comparator"):
+        name = str(context.get(key) or "").lower().split()
+        first = name[0] if name else ""
+        if len(first) > 3 and re.search(rf"\b{re.escape(first)}\b", text):
+            return True
+    return False
 
 
 def statistic_text(statistic: str) -> str:

@@ -132,6 +132,9 @@ class Binder:
     # ----------------------------------------------------------- Statistik
     def _statistic(self, candidate: Candidate) -> Tuple[str, str, List[str]]:
         header = str(candidate.context.get("header") or "")
+        if re.search(r"\bp\s*[-\u2010\u2011 ]?value\b|\bp\s*[=<>]", header, re.I):
+            # p-Werte sind keine Zielgroesse, auch wenn "value" im Kopf steht.
+            return "p_value", "kopf_nennt_p_wert", []
         row_label = str(candidate.context.get("row_label") or "")
         sentence = str(candidate.context.get("sentence") or "")
         role = str(candidate.context.get("cell_number") or "")
@@ -245,6 +248,13 @@ class Binder:
         joined = " ".join(text for _, text in self._texts(candidate))
         return bool(self.outcome_terms & {token.lower() for token in tokens(joined)})
 
+    def _outcome_overlap(self, candidate: Candidate) -> int:
+        """Wie viele Endpunktbegriffe stehen in der Zeile selbst?"""
+        if not self.outcome_terms:
+            return 0
+        row = str(candidate.context.get("row_label") or "")
+        return len(self.outcome_terms & {token.lower() for token in tokens(row)})
+
     # --------------------------------------------------------------- binden
     def bind(self, candidate: Candidate) -> Assignment:
         arm, arm_rule, arm_alternatives = self._arm(candidate)
@@ -262,6 +272,8 @@ class Binder:
             arm=arm,
             endpoint=self.outcome if endpoint_match else "",
             endpoint_match=endpoint_match,
+            outcome_overlap=self._outcome_overlap(candidate),
+            outcome_terms_count=len(self.outcome_terms),
             timepoint=timepoint,
             population=population,
             statistic=statistic,
@@ -270,9 +282,12 @@ class Binder:
             generation_paths=list(candidate.generation_paths or [candidate.generation_path]),
         )
 
-        if statistic == "percentage":
+        if statistic in ("percentage", "p_value"):
             assignment.status = "unresolved"
-            assignment.reason = "prozent_ist_keine_zielgroesse"
+            assignment.reason = (
+                "prozent_ist_keine_zielgroesse"
+                if statistic == "percentage" else "p_wert_ist_keine_zielgroesse"
+            )
             assignment.rule = stat_rule
             return assignment
         if not statistic:

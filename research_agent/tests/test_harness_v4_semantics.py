@@ -95,6 +95,13 @@ def test_prozent_ist_keine_zielgroesse():
     assert assignment.reason == "prozent_ist_keine_zielgroesse"
 
 
+def test_p_wert_ist_keine_zielgroesse():
+    assignment = bind(make(0.5, header="Adjusted P value"))
+    assert assignment.statistic == "p_value"
+    assert assignment.status == "unresolved"
+    assert assignment.reason == "p_wert_ist_keine_zielgroesse"
+
+
 def test_arm_aus_abschnitt_wenn_der_satz_ihn_nicht_nennt():
     assignment = bind(make(
         12.4, sentence="The mean score was 12.4.", section="Intervention group",

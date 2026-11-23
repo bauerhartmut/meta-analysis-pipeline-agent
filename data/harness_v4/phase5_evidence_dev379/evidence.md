@@ -1,6 +1,6 @@
 # Evidenz und Reparatur (Phase 5)
 
-Records: 379 · Dokumente: 67 · Laufzeit: 55.28 s
+Records: 379 · Dokumente: 67 · Laufzeit: 56.51 s
 
 ## Wirkung der Reparatur
 
@@ -8,20 +8,20 @@ Records: 379 · Dokumente: 67 · Laufzeit: 55.28 s
 |---|---:|
 | Key-Recall (entschieden) | 0,3046 (448/1471) |
 | Key-Recall inkl. mehrdeutig | 0,4949 |
-| Precision (entschieden, werttreffend) | 0,4037 (838/2076) |
-| entschieden | 67979 |
-| mehrdeutig | 38473 |
-| ungeloest | 99186 |
+| Precision (entschieden, werttreffend) | 0,4108 (838/2040) |
+| entschieden | 65107 |
+| mehrdeutig | 34540 |
+| ungeloest | 105991 |
 
 ## Evidenz
 
 | Groesse | Wert |
 |---|---:|
-| akzeptiert | 67979 |
-| Evidence Accuracy (Feld und Wert) | 0,4037 (838/2076) |
-| E1 Zelle | 25608 |
+| akzeptiert | 65107 |
+| Evidence Accuracy (Feld und Wert) | 0,4108 (838/2040) |
+| E1 Zelle | 25211 |
 | E2 Satz | 1122 |
-| E3 zusammengesetzt | 41249 |
+| E3 zusammengesetzt | 38774 |
 | Reparaturerfolg | 5328/5328 (1,0000) |
 
 | Stufe | Versuche | Erfolge |
