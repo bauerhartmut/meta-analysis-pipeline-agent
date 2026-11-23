@@ -85,17 +85,58 @@ class Binder:
             "intervention": str(context.get("intervention") or "").lower(),
             "comparator": str(context.get("comparator") or "").lower(),
         }
+        self.arm_aliases = self._build_arm_aliases()
+
+    # ------------------------------------------------------------- Aliasse
+    _GENERIC_ARM_WORDS = {
+        "intervention", "interventions", "comparator", "comparison", "control",
+        "treatment", "treated", "therapy", "group", "groups", "patients",
+        "participants", "subjects", "study", "trial", "randomised",
+        "randomized", "versus", "against", "plus", "with", "without",
+        "targeting", "factors", "processes", "level", "levels", "care",
+        "standard", "usual", "dose", "daily", "placebo", "sham",
+    }
+
+    def _build_arm_aliases(self) -> Dict[str, Set[str]]:
+        """Unterscheidende Woerter aus den Armnamen des Records.
+
+        Nur Begriffe, die im Namen eines Arms vorkommen und im anderen nicht.
+        Generische Woerter (``intervention``, ``control``, ``group`` ...) sind
+        ausgeschlossen, damit "intervention group" keinen Arm vergibt. Volle
+        Namen mit Sonderzeichen werden nicht woertlich gematcht, nur ihre
+        unterscheidenden Bestandteile.
+        """
+        aliases: Dict[str, Set[str]] = {"intervention": set(), "comparator": set()}
+        for arm, name in self.arm_names.items():
+            if not name:
+                continue
+            tokens = re.findall(r"[a-z][a-z\-]{3,}", name)
+            aliases[arm] |= {
+                token for token in tokens
+                if token not in self._GENERIC_ARM_WORDS
+            }
+        shared = aliases["intervention"] & aliases["comparator"]
+        aliases["intervention"] -= shared
+        aliases["comparator"] -= shared
+        return aliases
 
     # -------------------------------------------------------------- Quellen
-    def _arms_in(self, text: str) -> Set[str]:
+    def _arms_in(self, text: str, use_alias: bool = False) -> Set[str]:
         lowered = (text or "").lower()
+        # Ein unterscheidender Record-Alias schlaegt das allgemeine Lexikon:
+        # "Mild-cooling" ist der Comparator, auch wenn "cooling" allein im
+        # Lexikon als Intervention steht. Aliasse gelten nur fuer Kopf und
+        # Zeile, nicht fuer Fliesstext: Beschreibungen nennen mehrere Gruppen.
+        if use_alias:
+            aliased: Set[str] = set()
+            for arm, aliases in self.arm_aliases.items():
+                if any(re.search(rf"\b{re.escape(alias)}\b", lowered) for alias in aliases):
+                    aliased.add(arm)
+            if aliased:
+                return aliased
         found: Set[str] = set()
         for arm, terms in BINDER_ARM_TERMS.items():
             if any(re.search(rf"\b{re.escape(term)}\b", lowered) for term in terms):
-                found.add(arm)
-            own = self.arm_names.get(arm, "")
-            first = own.split()[0] if own else ""
-            if len(first) > 3 and re.search(rf"\b{re.escape(first)}\b", lowered):
                 found.add(arm)
         return found
 
@@ -115,7 +156,7 @@ class Binder:
     def _arm(self, candidate: Candidate) -> Tuple[str, str, List[str]]:
         """(Arm, Regel, Alternativen)."""
         for label, text in self._texts(candidate):
-            arms = self._arms_in(text)
+            arms = self._arms_in(text, use_alias=label in ("kopf", "zeile"))
             if len(arms) == 1:
                 return next(iter(arms)), f"arm_aus_{label}", []
             if len(arms) > 1:

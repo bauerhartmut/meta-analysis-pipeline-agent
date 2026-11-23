@@ -106,6 +106,38 @@ def test_prosa_endpunkt_nur_im_satz_nicht_in_der_sektion():
     assert section_only.endpoint_match is False
 
 
+COOLING_RECORD = {
+    "record_id": "test:2",
+    "context": {
+        "outcome": "Glasgow outcome score",
+        "outcome_type": "continuous",
+        "intervention": "Deep-cooling",
+        "comparator": "Mild-cooling",
+    },
+    "gold": {"cells": []},
+}
+
+
+def test_arm_alias_aus_record_kontext_schlaegt_lexikon():
+    deep = bind(
+        make(9.0, header="Deep-cooling / n"), record=COOLING_RECORD,
+    )
+    assert deep.arm == "intervention"
+    mild = bind(
+        make(10.0, header="Mild-cooling / n"), record=COOLING_RECORD,
+    )
+    assert mild.arm == "comparator"
+
+
+def test_arm_alias_beide_arme_bleiben_ambig():
+    both = bind(
+        make(9.0, header="Deep-cooling vs Mild-cooling / Mean"),
+        record=COOLING_RECORD,
+    )
+    assert both.status == "ambiguous"
+    assert both.arm == ""
+
+
 def test_baseline_und_follow_up_werden_getrennt():
     baseline = bind(make(10.0, header="Intervention / Mean", row_label="Baseline"))
     follow_up = bind(make(12.4, header="Intervention / Mean", row_label="Week 12"))
