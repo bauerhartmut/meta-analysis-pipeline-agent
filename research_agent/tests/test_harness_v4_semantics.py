@@ -159,6 +159,33 @@ def test_arm_alias_beide_arme_bleiben_ambig():
     assert both.arm == ""
 
 
+def test_ereignis_werttyp_wird_nicht_als_prozent_ausgegeben():
+    counter = Candidate(
+        candidate_id="PMC_TEST|table|counter", document_id="PMC_TEST",
+        record_id="test:1", value_raw="17", value_normalized=17.0,
+        generation_path="table", generation_paths=["table"],
+        source_refs=["PMC_TEST#cell"],
+        context={"header": "Intervention / n/N (%)", "value_type": "n_over_N"},
+    )
+    binary_record = {**RECORD, "context": {**RECORD["context"], "outcome_type": "binary"}}
+    assignment = bind(counter, record=binary_record)
+    assert assignment.statistic == "events"
+    assert assignment.field == "intervention_events"
+    continuous = bind(counter)
+    assert continuous.status == "ambiguous"
+    assert continuous.reason == "ereignis_ohne_binaeren_endpunkt"
+    percentage = Candidate(
+        candidate_id="PMC_TEST|table|percent", document_id="PMC_TEST",
+        record_id="test:1", value_raw="73.9", value_normalized=73.9,
+        generation_path="table", generation_paths=["table"],
+        source_refs=["PMC_TEST#cell"],
+        context={"header": "Intervention / n/N (%)", "value_type": "percentage"},
+    )
+    assignment = bind(percentage)
+    assert assignment.status == "unresolved"
+    assert assignment.reason == "prozent_ist_keine_zielgroesse"
+
+
 def test_zeitpunkt_arten_getrennt():
     baseline = bind(make(10.0, header="Intervention / Mean", row_label="Baseline"))
     follow = bind(make(12.4, header="Intervention / Mean", row_label="Week 12"))

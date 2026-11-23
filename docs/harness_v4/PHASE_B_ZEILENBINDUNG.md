@@ -18,6 +18,8 @@ Messung auf Dev; Leitplanken: Key-Recall ≥ 0,3460, Cell-Precision ≥ 0,4613.
 | **B3** Arm-Aliase | **0,3467** (510) | 0,4623 | **0,0986** (145) | **0,5216** (145/278) | 278 / 1 258 / 1 496 |
 | **B3b** Aliasse nur bei klarer Beschriftung | 0,3467 (510) | 0,4623 | 0,0986 (145) | **0,5273** (145/275) | 275 / 1 261 / 1 496 |
 | **B4** Zeitpunkt/Baseline | 0,3467 (510) | 0,4623 | 0,0986 (145) | **0,5273** (145/275) | 275 / 1 261 / 1 496 |
+| **B5** Ereignisformate (binär begrenzt) | **0,3521** (518) | 0,4406 | **0,0999** (147) | **0,5385** (147/273) | 273 / 1 178 / 1 581 |
+| **B5b** Prosa-Gruppengröße nur an der Zahl | 0,3481 (512) | 0,4407 | 0,0999 (147) | **0,5385** (147/273) | 273 / 1 161 / 1 598 |
 
 Beide Leitplanken sind nach jedem Schritt eingehalten: Key-Recall sinkt nie
 unter 0,3460, Cell-Precision nie unter 0,4613. Die Cell-Precision steigt über
@@ -90,6 +92,37 @@ Zeitpunktart aus, verändert die Auswahl aber nicht (Begründung in §4).
 - Tests: `test_arm_alias_aus_record_kontext_schlaegt_lexikon`,
   `test_arm_alias_beide_arme_bleiben_ambig`.
 
+### B5 — Ereignisse und Prozentwerte
+
+- `candidates/generators.py`: `n/N` wird als Zähler-Kandidat typisiert
+  (`value_type=n_over_N`, Nenner und Rechenweg im Kontext), der Prozentwert in
+  Klammern separat als `percentage` — nie als Zähler. Prozentwert allein mit
+  sicherem Nenner aus dem Spaltenkopf ergibt einen `derived_count` mit Rohwert,
+  Nenner und Rechnung; ohne Nenner bleibt der Zähler offen.
+- `semantics/binder.py`: `value_type` entscheidet vor der Kopfheuristik;
+  `percentage` bleibt `unresolved` (`prozent_ist_keine_zielgroesse`).
+- **Binär-Grenze:** Ereignisse werden nur bei `outcome_type=binary` gelöst.
+  Ohne diese Grenze stieg die Zell-Precision nicht, sondern fiel auf 0,4565
+  (322 entschiedene Zellen, viele Prozentwerte aus kontinuierlichen Studien).
+- Ereignisstände (142 Goldfelder): 125 mit Goldwert als Kandidat, 20 mit
+  entschiedenem Goldkandidaten, **2 final korrekt** (vorher 0). 33 Kandidaten
+  sind `n_over_N`, 4 `percentage`, 0 abgeleitete Zähler in den Goldfällen;
+  10 Ereignisfelder entschieden, 67 offen, 65 nicht gefunden.
+- Warum nur 2: Die meisten n/N-Tabellen nennen den Arm nur in der Caption oder
+  in einer separaten Kopfzeile, nicht im spaltenspezifischen Kopfpfad. Ohne
+  Arm bleibt das Feld offen.
+
+### B5b — Erster Konflikt-Schritt
+
+- `candidates/generators.py`: Eine Prosa-Zahl ist nur dann Gruppengröße, wenn
+  sie selbst als solche dasteht (`n=456`, `456 participants`), nicht weil
+  irgendwo im Satz ein `n` vorkommt. Studientotalen (`total`, `overall`) sind
+  ausgeschlossen.
+- Wirkung: Konflikte 345 → 339, Bindungsfälle 528 → 552, Key-Recall 518 → 512
+  (0,3481, weiter über der Leitplanke), Zellmetriken unverändert. Die
+  verbleibenden Gruppengrößen-Konflikte (278) entstehen durch mehrere Arme im
+  selben Satz und studienspezifische Labels, nicht durch Satzstreuung.
+
 ### B4 — Zeitpunkt, Baseline und Change
 
 - `semantics/binder.py`: `timepoint_kind` trennt `baseline`, `follow_up` und
@@ -108,7 +141,7 @@ Zeitpunktart aus, verändert die Auswahl aber nicht (Begründung in §4).
 
 ## 3. Zeilenbindung und Fehlerbild nach Phase B
 
-Row-binding accuracy (Definition unverändert): **0,5977** (104/174) gegenüber
+Row-binding accuracy (Definition unverändert): **0,6474** (112/173) gegenüber
 0,6000 (96/160) vor Phase B. Die absolute Zahl richtiger Zeilenbindungen
 steigt um 8, der Anteil bleibt praktisch gleich, weil mehr Fälle entschieden
 sind und dadurch mehr Fälle messbar werden. B3b und B4 verändern sie nicht.
@@ -131,7 +164,7 @@ Recall-Steigerung und bleibt als offene Baustelle dokumentiert.
 ## 4. Grenzen
 
 - **Ziel 0,20 Zell-Recall nicht erreicht** (0,0986). B1–B4 adressieren die
-  Bindung, nicht die 336 verbleibenden Konflikte und 525 Bindungsfälle.
+  Bindung, nicht die 339 verbleibenden Konflikte und 552 Bindungsfälle.
 - **Zeilenbindung nicht verbessert** (0,5977 statt 0,6000). Der Hebel liegt
   in der Entscheidung zwischen mehreren Zeilen/Zeitpunkten, nicht in der
   Zeilenidentität allein.
@@ -143,8 +176,8 @@ Recall-Steigerung und bleibt als offene Baustelle dokumentiert.
   Record-Kontext diese Labels nicht wörtlich nennt.
 - **97 Goldwerte stehen nicht im Text** (Dach 0,9341); 38 weitere stehen im
   Text, werden aber nicht als Kandidat erzeugt.
-- **B5 (Ereignisformate) ist nicht umgesetzt.** 142 Ereignisfelder bleiben
-  unverändert.
+- **Ereignisse bleiben schwach:** 2 von 142 korrekt; Arm nur in Caption oder
+  separater Kopfzeile. 339 Konflikte und 552 Bindungsfälle bleiben offen.
 
 ## 5. Geänderte Dateien, Tests, Reproduktion
 
@@ -155,8 +188,8 @@ Geändert: `research_agent/harness_v4/models.py`,
 `data/harness_v4/phaseB_b1_dev379`, `phaseB_b2_dev379`, `phaseB_b3_dev379`,
 `phaseA_diagnose_nach_phaseB`; Dokumentmodell neu erzeugt.
 
-Tests: **199 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
-B3 `a152a4f`, B3b/B4 siehe `git log`.
+Tests: **203 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
+B3 `a152a4f`, B3b/B4 `d848e8b`, B5/B5b siehe `git log`.
 
 ```bash
 PYTHONIOENCODING=utf-8 .venv/bin/python -m research_agent.harness_v4.cli evidence \

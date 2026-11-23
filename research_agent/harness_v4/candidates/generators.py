@@ -30,6 +30,9 @@ from .models import Candidate, CandidateFactory, SemanticHypothesis
 
 NUMBER_RE = re.compile(r"-?\d+(?:[.,]\d+)?")
 HEADER_N_RE = re.compile(r"\b[nN]\s*[=:]\s*(\d{1,6})\b")
+N_OVER_N_RE = re.compile(r"(\d[\d,]*)\s*/\s*(\d[\d,]*)")
+PERCENT_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*%")
+TRAILING_PAREN_RE = re.compile(r"^\s*\(\s*(\d+(?:[.,]\d+)?)\s*\)")
 
 GROUP_TOKENS = {"n", "no", "number", "patients", "participants", "subjects",
                 "randomised", "randomized", "enrolled"}
@@ -153,6 +156,20 @@ def cell_numbers(text: str) -> List[Tuple[str, float]]:
     return out
 
 
+def _header_denominator(table: TableModel, cell: Any) -> Optional[float]:
+    """Nenner aus dem spaltenspezifischen Kopf ("N = 94"), sonst None."""
+    header_text = " ".join(cell.header_path or [])
+    match = HEADER_N_RE.search(header_text)
+    if match:
+        return float(match.group(1))
+    for row in table.header_rows[:1]:
+        if cell.col < len(row):
+            match = HEADER_N_RE.search(str(row[cell.col]))
+            if match:
+                return float(match.group(1))
+    return None
+
+
 def _timepoint_hint(text: str) -> str:
     match = re.search(
         r"\b(week|weeks|month|months|day|days|year|years|hour|hours|"
@@ -172,7 +189,13 @@ def generate_table(
         label = f"{table.label} {table.caption}".strip()
         for row in table.rows:
             for cell in row:
-                numbers = cell_numbers(cell.text)
+                text_cell = cell.text or ""
+                number_matches = list(NUMBER_RE.finditer(text_cell))
+                numbers = [
+                    (match.group(0), _number(match.group(0)))
+                    for match in number_matches
+                ]
+                numbers = [(raw, value) for raw, value in numbers if value is not None]
                 if not numbers:
                     continue
                 header = " / ".join(cell.header_path)
@@ -183,7 +206,129 @@ def generate_table(
                 source_refs = [cell.source_id, f"{table.table_id}/header"]
                 source_refs += [f"{table.table_id}/row:{cell.row:02d}"]
                 source_refs += list(cell.footnote_ids)
+                base_context = {
+                    "header": header,
+                    "row_label": row_label,
+                    "caption": label,
+                    "table_id": table.table_id,
+                    "row_id": cell.row_id,
+                    "segment_id": cell.segment_id,
+                }
+                consumed: Set[int] = set()
+
+                # "17/23 (73.9)": 17 ist der Zaehler, 23 der Nenner, 73.9 der
+                # Prozentwert. Der Zaehler ist ein Ereignis-Kandidat; der
+                # Prozentwert ist nie ein Zaehler.
+                for match in N_OVER_N_RE.finditer(text_cell):
+                    numerator = _number(match.group(1))
+                    denominator = _number(match.group(2))
+                    for index, number in enumerate(number_matches):
+                        if number.start() >= match.start() and number.end() <= match.end():
+                            consumed.add(index)
+                    if numerator is None or denominator is None:
+                        continue
+                    hypotheses = _hypotheses(
+                        {"events"}, arms, rule="tabelle_n_ueber_N",
+                        source_refs=source_refs, timepoint=timepoint,
+                    )
+                    out.append(factory.make(
+                        "table",
+                        value_raw=match.group(1),
+                        value=numerator,
+                        source_refs=source_refs,
+                        context={
+                            **base_context,
+                            "value_type": "n_over_N",
+                            "denominator": match.group(2),
+                            "calculation": match.group(0),
+                        },
+                        hypotheses=hypotheses,
+                        status="unresolved" if any(h.field for h in hypotheses) else "ambiguous",
+                        note="zaehler_aus_n_ueber_N",
+                    ))
+                    trailing = TRAILING_PAREN_RE.match(text_cell[match.end():])
+                    if trailing:
+                        offset = match.end()
+                        for index, number in enumerate(number_matches):
+                            if number.start() >= offset and number.end() <= offset + trailing.end():
+                                consumed.add(index)
+                        trailing_value = _number(trailing.group(1))
+                        if trailing_value is not None:
+                            out.append(factory.make(
+                                "table",
+                                value_raw=trailing.group(1),
+                                value=trailing_value,
+                                source_refs=source_refs,
+                                context={
+                                    **base_context,
+                                    "value_type": "percentage",
+                                    "denominator": match.group(2),
+                                },
+                                hypotheses=[],
+                                status="ambiguous",
+                                note="prozentwert_ist_kein_zaehler",
+                            ))
+
+                # Prozentwert allein: mit sicherem Nenner als abgeleiteter
+                # Zaehler, sonst bleibt der Zaehler offen.
+                denominator = _header_denominator(table, cell)
+                for match in PERCENT_RE.finditer(text_cell):
+                    if any(
+                        number.start() >= match.start() and number.end() <= match.end()
+                        for number in number_matches
+                    ):
+                        for index, number in enumerate(number_matches):
+                            if number.start() >= match.start() and number.end() <= match.end():
+                                consumed.add(index)
+                    percentage = _number(match.group(1))
+                    if percentage is None:
+                        continue
+                    out.append(factory.make(
+                        "table",
+                        value_raw=match.group(1),
+                        value=percentage,
+                        source_refs=source_refs,
+                        context={
+                            **base_context,
+                            "value_type": "percentage",
+                            "denominator": "" if denominator is None else str(denominator),
+                        },
+                        hypotheses=[],
+                        status="ambiguous",
+                        note="prozentwert_ist_kein_zaehler",
+                    ))
+                    if denominator is None or percentage > 100:
+                        continue
+                    exact = percentage * denominator / 100.0
+                    rounded = round(exact)
+                    if abs(exact - rounded) > 0.5 or rounded < 0:
+                        continue
+                    hypotheses = _hypotheses(
+                        {"events"}, arms, rule="tabelle_abgeleiteter_zaehler",
+                        source_refs=source_refs, timepoint=timepoint,
+                    )
+                    out.append(factory.make(
+                        "table",
+                        value_raw=f"{match.group(1)}% von {int(denominator)}",
+                        value=float(rounded),
+                        source_refs=source_refs,
+                        context={
+                            **base_context,
+                            "value_type": "derived_count",
+                            "denominator": str(int(denominator)),
+                            "calculation": (
+                                f"{match.group(1)}% * {int(denominator)} / 100 "
+                                f"= {exact:.3f} -> {rounded}"
+                            ),
+                        },
+                        hypotheses=hypotheses,
+                        status="unresolved" if any(h.field for h in hypotheses) else "ambiguous",
+                        note="abgeleiteter_zaehler_mit_nenner",
+                    ))
+
                 for index, (raw, value) in enumerate(numbers):
+                    if index in consumed:
+                        continue
                     # "68.3 (23.4)": erste Zahl Mittelwert, zweite Streuung.
                     if index == 0:
                         number_kinds = kinds
@@ -196,23 +341,18 @@ def generate_table(
                         source_refs=source_refs, timepoint=timepoint,
                     )
                     out.append(factory.make(
-                    "table",
-                    value_raw=raw,
-                    value=value,
-                    source_refs=source_refs,
-                    context={
-                        "header": header,
-                        "row_label": row_label,
-                        "caption": label,
-                        "table_id": table.table_id,
-                        "row_id": cell.row_id,
-                        "segment_id": cell.segment_id,
-                        "cell_number": f"{index + 1}/{len(numbers)}",
-                    },
-                    hypotheses=hypotheses,
-                    status="unresolved" if any(h.field for h in hypotheses) else "ambiguous",
-                    note="" if hypotheses else "kopf_nennt_art_oder_arm_nicht",
-                ))
+                        "table",
+                        value_raw=raw,
+                        value=value,
+                        source_refs=source_refs,
+                        context={
+                            **base_context,
+                            "cell_number": f"{index + 1}/{len(numbers)}",
+                        },
+                        hypotheses=hypotheses,
+                        status="unresolved" if any(h.field for h in hypotheses) else "ambiguous",
+                        note="" if hypotheses else "kopf_nennt_art_oder_arm_nicht",
+                    ))
 
         # Gruppengroessen stehen oft nur im Kopf: "Intervention (N = 40)".
         # Sie sind keine Datenzelle, aber eine belegbare Aussage mit eigener
@@ -267,6 +407,23 @@ def _prose_units(document: DocumentModel) -> Iterable[Tuple[str, str, str]]:
         yield section.source_id, section.heading or "", prose
 
 
+def _number_is_group_size(number_text: str, sentence: str, position: int) -> bool:
+    """Nur eine Zahl, die selbst als Gruppengroesse dasteht.
+
+    "n=456" oder "456 participants" direkt an der Zahl. Ein "5" oder "1400"
+    irgendwo im Satz ist keine Gruppengroesse, auch wenn der Satz ein "n"
+    enthaelt; solche Zahlen erzeugten bisher Scheinkonflikte.
+    """
+    before = sentence[max(0, position - 14):position].lower()
+    after = sentence[position + len(number_text):position + len(number_text) + 18].lower()
+    if re.search(r"\bn\s*[=:]?\s*$", before):
+        return True
+    if re.match(r"^\s*(participants|patients|subjects|women|men)\b", after):
+        if not re.search(r"\b(total|overall|study|entire|whole)\b", before):
+            return True
+    return False
+
+
 def _prose_statistic(number_text: str, sentence: str, position: int) -> Tuple[str, str]:
     """Groessenart aus dem Satz um die Zahl - nur belegbare Naehe."""
     before = sentence[max(0, position - 45):position].lower()
@@ -317,6 +474,10 @@ def generate_prose(
                 if 1900 <= value <= 2100 and "." not in raw and "," not in raw:
                     continue
                 kind, statistic = _prose_statistic(raw, sentence, match.start())
+                if kind == "group_size" and not _number_is_group_size(
+                    raw, sentence, match.start()
+                ):
+                    kind, statistic = "", ""
                 kinds = {kind} if kind else set()
                 hypotheses = _hypotheses(
                     kinds, arms, rule="prosa_satz",

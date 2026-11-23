@@ -220,6 +220,13 @@ class Binder:
         if declared == "group_size":
             # Aus dem Tabellenkopf ausgewiesene Gruppengroesse ("N = 40").
             return "group_size", "kopfangabe_gruppengroesse", []
+        value_type = str(candidate.context.get("value_type") or "")
+        if value_type in ("n_over_N", "count"):
+            return "events", "werttyp_zaehler", []
+        if value_type == "derived_count":
+            return "events", "werttyp_abgeleiteter_zaehler", []
+        if value_type in ("percentage", "proportion", "rate"):
+            return "percentage", "werttyp_prozent", []
         header = str(candidate.context.get("header") or "")
         if re.search(r"\bp\s*[-\u2010\u2011 ]?value\b|\bp\s*[=<>]", header, re.I):
             # p-Werte sind keine Zielgroesse, auch wenn "value" im Kopf steht.
@@ -424,6 +431,14 @@ class Binder:
             generation_paths=list(candidate.generation_paths or [candidate.generation_path]),
         )
 
+        if statistic == "events" and self.outcome_type and self.outcome_type != "binary":
+            # Ein Zaehler ist nur bei einem binären Endpunkt eine Zielgroesse.
+            # Sonst wuerde jeder Prozentwert einer kontinuierlichen Studie als
+            # Ereignis ausgegeben.
+            assignment.status = "ambiguous"
+            assignment.reason = "ereignis_ohne_binaeren_endpunkt"
+            assignment.rule = stat_rule
+            return assignment
         if statistic in ("percentage", "p_value"):
             assignment.status = "unresolved"
             assignment.reason = (

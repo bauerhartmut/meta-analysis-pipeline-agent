@@ -91,6 +91,84 @@ def test_tabellenkandidat_traegt_zeilen_und_segment_id():
     assert candidate.context["segment_id"] in document.sources
 
 
+def test_ereignis_n_ueber_n_wird_zaehler_und_prozent_getrennt():
+    document = build_document(
+        """# Results
+
+Table 1. Response.
+
+| Group | Intervention (N = 23) n/N (%) | P value |
+|---|---|---|
+| Response | 17/23 (73.9) | 0.03 |
+| No response | 6/23 (26.1) | 0.04 |
+""",
+        "PMC_EVENT",
+    )
+    factory = CandidateFactory(document.document_id, RECORD["record_id"])
+    candidates = generate_table(document, RECORD, factory)
+    numerator = next(c for c in candidates if c.value_normalized == 17.0)
+    assert numerator.context["value_type"] == "n_over_N"
+    assert numerator.context["denominator"] == "23"
+    assert numerator.context["calculation"] == "17/23"
+    assert {h.field for h in numerator.hypotheses} == {"intervention_events"}
+    percentage = next(c for c in candidates if c.value_normalized == 73.9)
+    assert percentage.context["value_type"] == "percentage"
+    assert not any(h.statistic == "events" for h in percentage.hypotheses)
+
+
+def test_abgeleiteter_zaehler_nur_mit_nenner():
+    with_denominator = build_document(
+        """# Results
+
+| Group | Intervention (N = 40) % | P value |
+|---|---|---|
+| Response | 25.0% | 0.03 |
+| No response | 75.0% | 0.04 |
+""",
+        "PMC_DERIVED",
+    )
+    factory = CandidateFactory(with_denominator.document_id, RECORD["record_id"])
+    candidates = generate_table(with_denominator, RECORD, factory)
+    derived = next(c for c in candidates if c.context.get("value_type") == "derived_count")
+    assert derived.value_normalized == 10.0
+    assert derived.context["denominator"] == "40"
+    assert "25.0% * 40 / 100" in derived.context["calculation"]
+    assert {h.field for h in derived.hypotheses} == {"intervention_events"}
+
+    without = build_document(
+        """# Results
+
+| Group | Intervention % | P value |
+|---|---|---|
+| Response | 25.0% | 0.03 |
+| No response | 75.0% | 0.04 |
+""",
+        "PMC_NODENOM",
+    )
+    factory = CandidateFactory(without.document_id, RECORD["record_id"])
+    plain = generate_table(without, RECORD, factory)
+    assert not any(
+        c.context.get("value_type") == "derived_count" for c in plain
+    )
+    assert not any(h.statistic == "events" for c in plain for h in c.hypotheses)
+
+
+def test_prosa_gruppengroesse_nur_an_der_zahl_selbst():
+    document = build_document(
+        """# Methods
+
+In total 1400 participants were randomized into 5 groups; the treatment arm had n=456 participants.
+""",
+        "PMC_PROSE_N",
+    )
+    factory = CandidateFactory(document.document_id, RECORD["record_id"])
+    candidates = generate_prose(document, RECORD, factory)
+    by_value = {c.value_normalized: c for c in candidates}
+    assert any(h.statistic == "group_size" for h in by_value[456.0].hypotheses)
+    assert not any(h.statistic == "group_size" for h in by_value[1400.0].hypotheses)
+    assert not any(h.statistic == "group_size" for h in by_value[5.0].hypotheses)
+
+
 def test_kopfangabe_wird_eigener_kandidat_mit_kopf_source_id():
     document = build_document(
         """# Results
