@@ -61,4 +61,10 @@ PYTHONIOENCODING=utf-8 python scripts/v4_phaseB_erstursache_vergleich.py
 
 Artefakte nach Lauf: Laufmanifest, `answers.jsonl`, `eval.json`, Auswertung mit Kennzahlen und gepaarter Bilanz, Commit-ID. Bis dahin bleibt diese Vorlage der einzige neue Artefakt.
 
-Bekannte Lücken: exakte Gateway-Modellversionskennung fehlt noch (nur `gwdg/glm-5.3` belegt); Beispiel-`prompt_sha` sind noch zu berechnen und einzufrieren; Eingabe-Text-Hashes der vier Dokumente sind noch zu erzeugen. Kein Code geändert, keine Secrets verwendet.
+## 9. Nachtrag: offline gepinnte Werte (23.11.2026, kein Lauf)
+
+- `SYSTEM_PROMPT`-SHA256: `e6e3242bf7be6d4d5c8f885a48a2a242b2910c7ed8dd382af56da78419d45461` (aus `research_agent/harness_v3/model_run.py`).
+- Antwortschema-SHA256: `c99738b97c343272d74700c1d36865b155ce99e567b3e40879c5d82c4718e972`.
+- Dokument-Hashes (`markdown_v2`): PMC4486927 `3da0dd46...ec9d8f` (25.885 Bytes), PMC4493951 `4f512441...6b8f6b1` (21.927), PMC4183415 `bfa5bf23...631f37` (37.693), PMC4319071 `77ed2e10...beda302` (68.997).
+- Manifest-Entwurf: `docs/harness_v4/modellversuch_manifest_entwurf_v1.json` (Status ENTWURF).
+- Offen: exakte Gateway-Modellversionskennung und je-Record `prompt_sha` (werden erst im freigegebenen Lauf aus den gefrorenen `messages` erzeugt). Kein Code geändert, keine Secrets verwendet.
