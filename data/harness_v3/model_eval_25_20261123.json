@@ -1,0 +1,62 @@
+{
+  "neu": {
+    "tp": 49,
+    "fp": 4,
+    "fn": 27,
+    "precision": 0.924528,
+    "recall": 0.644737,
+    "f1": 0.75969
+  },
+  "vs_v2": {
+    "gewinne": 2,
+    "verluste": 8,
+    "netto": -6
+  },
+  "vs_v3": {
+    "gewinne": 0,
+    "verluste": 0,
+    "netto": 0
+  },
+  "verlorene_v2_treffer": [
+    [
+      "yun2024:100",
+      "intervention_group_size",
+      40.0
+    ],
+    [
+      "yun2024:100",
+      "comparator_group_size",
+      37.0
+    ],
+    [
+      "yun2024:123",
+      "intervention_events",
+      83.0
+    ],
+    [
+      "yun2024:123",
+      "comparator_events",
+      75.0
+    ],
+    [
+      "yun2024:124",
+      "intervention_group_size",
+      19.0
+    ],
+    [
+      "yun2024:124",
+      "intervention_events",
+      10.0
+    ],
+    [
+      "yun2024:124",
+      "comparator_group_size",
+      12.0
+    ],
+    [
+      "yun2024:124",
+      "comparator_events",
+      6.0
+    ]
+  ]
+}

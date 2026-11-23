@@ -1,0 +1,16 @@
+{
+  "model": "gwdg/glm-5.3",
+  "split": "bereinigt-25 (stufe0-v1)",
+  "records": 25,
+  "neu_geschrieben": 25,
+  "answers": "data/harness_v3/model_run_25_20261123/answers.jsonl",
+  "temperature": 0.0,
+  "max_tokens": 2000,
+  "reasoning_effort": "low",
+  "prompt": "unveraendert (SYSTEM_PROMPT + build_messages, prompt_sha je Record)",
+  "prompt_sha_beispiele": {
+    "yun2024:1": "d8c237f5c737cfb2ae9a020d895c7924acf55874a8fc150b7716e193f69bde2c",
+    "yun2024:100": "56b5e119225ba3ec106230924cfab108370f2870a9116ccf8adcde634c7e210b",
+    "yun2024:112": "ad3b9ac675f6a7c564f5ee57d0e2cf42b6b694fff7dedba2ded41030fe460351"
+  }
+}
