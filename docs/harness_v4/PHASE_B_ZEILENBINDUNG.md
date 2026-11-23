@@ -155,7 +155,7 @@ Geändert: `research_agent/harness_v4/models.py`,
 `data/harness_v4/phaseB_b1_dev379`, `phaseB_b2_dev379`, `phaseB_b3_dev379`,
 `phaseA_diagnose_nach_phaseB`; Dokumentmodell neu erzeugt.
 
-Tests: **196 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
+Tests: **199 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
 B3 `a152a4f`, B3b/B4 siehe `git log`.
 
 ```bash
