@@ -1,6 +1,6 @@
 # Harness v4 — Projektstand und Ergebnisse
 
-Stand: 23.11.2026 · HEAD: `c5c8f96` · Dev-Split: 379 Records, 67 Dokumente, 1 471 Goldzellen.
+Stand: 23.11.2026 · HEAD: `db69784` · Dev-Split: 379 Records, 67 Dokumente, 1 471 Goldzellen.
 
 Dieser Stand dokumentiert den aktuellen Entwicklungs- und Messzustand von Harness v4.
 Es gab keinen Modellaufruf und keinen Netzzugang. Goldwerte, Matchingregeln,
@@ -75,7 +75,61 @@ werden aber nicht als Kandidat erzeugt.
 
 Quelle: `data/harness_v4/phaseB_b6g_dev379/resolution.json`.
 
-## 5. Wichtige belegte Entscheidungen
+## 5. Fehlerketten der 958 Zellen ohne Schlüssel
+
+Von 1 471 Goldzellen haben 958 keinen entschiedenen Kandidaten mit Goldfeld.
+Sie zerfallen offline belegbar in drei Stufen:
+
+| Stufe | Definition | Anzahl |
+|---|---|---:|
+| Quellenverlust | Goldwert steht nicht im Dokumenttext | 100 |
+| Kandidatenverlust | Goldwert steht im Text, kein Kandidat mit Goldwert | 39 |
+| Bindungsverlust | Wertkandidaten vorhanden, keiner trägt das Goldfeld | 819 |
+| **Summe** | | **958** |
+
+Die 819 Bindungsverluste tragen je Goldzelle genau eine erste Ursache in
+Kettenreihenfolge (Wert → Statistik/Arm → gemeinsame Hypothese →
+Bindungsentscheidung):
+
+| Erste Ursache | Zellen | Anteil |
+|---|---:|---:|
+| `semantik_ohne_hypothese` | 363 | 44,32 % |
+| `goldstatistik_nicht_erkannt` | 158 | 19,29 % |
+| `goldarm_nicht_erkannt` | 111 | 13,55 % |
+| `feld_anders_gebunden` | 52 | 6,35 % |
+| `bindung_mehrdeutig_statistik` | 47 | 5,74 % |
+| `bindung_mehrdeutig_arm` | 39 | 4,76 % |
+| `hypothese_ohne_goldbezug` | 30 | 3,66 % |
+| `arm_statistik_getrennt` | 19 | 2,32 % |
+
+Kontrollen: Summe 819; Zellmenge identisch mit der Fehlermatrix; die
+Sortierung verfeinert die Fehlerklassen der 819 (`unzureichende_bindung` 550,
+`falsche_statistik` 158, `falscher_arm` 111), die drei Zellen ohne Textbeleg
+fehlen dort. Muster: 157 von 158 fehlenden Statistiken stehen in Prosa oder
+gemischt, 94 von 111 fehlenden Armen ebenso; nur 138 Zellen erreichen
+überhaupt die Bindungsentscheidung.
+
+Quellen: `FEHLERKETTENANALYSE.md`, `ERSTURSACHE_UND_SYSTEMVERGLEICH.md`,
+`data/harness_v4/phaseB_erstursache_vergleich/`.
+
+## 6. Systemvergleich V2, V3 und B6 auf identischen Records
+
+Schnittmenge: 40 Dev-Records (alle `yun2024`), für die V2-Vorhersage,
+V3-Antwort und B6-Zellen vorliegen; 132 Goldzellen. Alle drei Systeme mit
+derselben Zellregel (Feld inklusive Arm plus Wert, Toleranz 1e-6):
+
+| System | TP | FP | FN | Precision | Recall | F1 | Zellen |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V2 (699-Nachzug) | 75 | 33 | 57 | 0,6944 | 0,5682 | 0,6250 | 108 |
+| V3 (dev40b, alle Prüfungen) | 55 | 3 | 77 | 0,9483 | 0,4167 | 0,5789 | 58 |
+| B6 (v4) | 10 | 6 | 122 | 0,6250 | 0,0758 | 0,1351 | 16 |
+
+V2 und V3 reproduzieren die dokumentierte Dev-40-Bilanz exakt. Alle 10
+B6-Treffer hat auch V2; 20 Zellen trifft nur V2, 2 nur V3, keine Zelle nur B6.
+Im Set liegen 72 der 819 Bindungsverluste; in der Gruppe
+`semantik_ohne_hypothese` treffen V2 und V3 je 18 von 29 Zellen.
+
+## 7. Wichtige belegte Entscheidungen
 
 - Arm-Aliase stammen nur aus Kopf oder Zeile, nur bei kurzen benennenden
   Beschriftungen und höchstens ein Alias-Arm; der Alias schlägt das Lexikon.
@@ -91,13 +145,15 @@ Quelle: `data/harness_v4/phaseB_b6g_dev379/resolution.json`.
   verworfen: Sie senkte die Konflikte, drückte den Key-Recall aber auf 0,2828
   und verletzte damit die Leitplanke von 0,3460.
 
-## 6. Tests, Artefakte und Reproduktion
+## 8. Tests, Artefakte und Reproduktion
 
 - Tests: 205 bestanden für Harness v4 und v3.
 - Wichtige Berichte: `V4_ENTWICKLUNGSBERICHT.md`, `PHASE_A_DIAGNOSE.md`,
-  `PHASE_B_ZEILENBINDUNG.md`.
+  `PHASE_B_ZEILENBINDUNG.md`, `PHASE_A_BESTANDSAUFNAHME.md`,
+  `FEHLERKETTENANALYSE.md`, `ERSTURSACHE_UND_SYSTEMVERGLEICH.md`.
 - Wichtige Messartefakte: `data/harness_v4/phaseB_b6g_dev379`,
-  `data/harness_v4/phaseA_diagnose_b6g`.
+  `data/harness_v4/phaseA_diagnose_b6g`,
+  `data/harness_v4/phaseB_erstursache_vergleich`.
 - Reproduktion auf Dev 379:
 
 ```bash
@@ -110,11 +166,17 @@ PYTHONIOENCODING=utf-8 .venv/bin/python -m research_agent.harness_v4.cli resolve
   --split dev --limit 0 --out data/harness_v4/phaseB_b6g_dev379
 ```
 
-## 7. Offene Punkte
+## 9. Offene Punkte
 
 - Das Ziel von 0,20 Zell-Recall ist mit 0,0999 nicht erreicht.
-- 340 Konflikte und 551 Bindungsfälle bleiben offen.
+- 340 Konflikte und 819 Bindungsverluste bleiben offen; 363 davon scheitern
+  bereits an fehlender Semantik, bevor die Bindung beginnt.
 - Ereignisse sind mit 2 von 142 korrekten Zellen weiterhin schwach.
 - Zeitpunktkodierte Spalten wie `SD48W` oder `SD24W` bleiben offen, weil die
   Dauer dort kein Lexikon-Arm ist.
+- V2- und V3-Läufe existieren nur für 40 Dev-Records, nicht für Dev 379; der
+  Systemvergleich ist deshalb eine Stichprobe, keine Dev-Messung.
+- Das Repository ist divergiert: `origin/master` enthält `83fbfe1`, der lokal
+  nicht in der Historie liegt (lokal 876 Commits voraus). Ein Push wäre
+  non-fast-forward und wurde nicht ausgeführt; Force-Push ist ausgeschlossen.
 - Kernbausteine, v3, Gold, Matching, Splits und Metriken blieben unangetastet.
