@@ -40,6 +40,7 @@ from .candidates import (
 )
 from .candidates.union import PATHS
 from .document import build_document
+from .evidence import evidence_metrics, repair
 from .semantics import bind_candidates, semantic_metrics
 from .retrieval import (
     CHANNELS,
@@ -386,6 +387,155 @@ def cmd_semantics(args: argparse.Namespace) -> int:
     return 0
 
 
+def _evidence_markdown(payload: Dict[str, Any]) -> str:
+    def f(value: Any) -> str:
+        return "—" if value is None else f"{value:.4f}".replace(".", ",")
+
+    sem = payload["metrics"]["semantics"]
+    ev = payload["metrics"]["evidence"]
+    lines = [
+        "# Evidenz und Reparatur (Phase 5)",
+        "",
+        f"Records: {payload['records']} · Dokumente: {payload['documents']} · "
+        f"Laufzeit: {payload['timing']['seconds']} s",
+        "",
+        "## Wirkung der Reparatur",
+        "",
+        "| Groesse | Wert |",
+        "|---|---:|",
+        f"| Key-Recall (entschieden) | {f(sem['key_recall']['share'])} "
+        f"({sem['key_recall']['hits']}/{sem['gold_cells']}) |",
+        f"| Key-Recall inkl. mehrdeutig | {f(sem['key_recall_ambiguous']['share'])} |",
+        f"| Precision (entschieden, werttreffend) | {f(sem['precision']['share'])} "
+        f"({sem['precision']['hits']}/{sem['precision']['total']}) |",
+        f"| entschieden | {sem['assignments'].get('resolved', 0)} |",
+        f"| mehrdeutig | {sem['assignments'].get('ambiguous', 0)} |",
+        f"| ungeloest | {sem['assignments'].get('unresolved', 0)} |",
+        "",
+        "## Evidenz",
+        "",
+        "| Groesse | Wert |",
+        "|---|---:|",
+        f"| akzeptiert | {ev['accepted']} |",
+        f"| Evidence Accuracy (Feld und Wert) | {f(ev['evidence_accuracy']['share'])} "
+        f"({ev['evidence_accuracy']['hits']}/{ev['evidence_accuracy']['total']}) |",
+        f"| E1 Zelle | {ev['by_class'].get('E1', 0)} |",
+        f"| E2 Satz | {ev['by_class'].get('E2', 0)} |",
+        f"| E3 zusammengesetzt | {ev['by_class'].get('E3', 0)} |",
+        f"| Reparaturerfolg | {ev['repair_success']['hits']}/{ev['repair_success']['total']} "
+        f"({f(ev['repair_success']['share'])}) |",
+        "",
+        "| Stufe | Versuche | Erfolge |",
+        "|---|---:|---:|",
+    ]
+    for step, row in ev["repair_steps"].items():
+        lines.append(f"| {step} | {row['versuche']} | {row['erfolge']} |")
+    lines += [
+        "",
+        "Stufe 3 Fussnote, Stufe 5 Methoden/Unterschrift, Stufe 7 satzinterne Paarung.",
+        "",
+        ev["note"],
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def cmd_evidence(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    records = load_jsonl(args.records)
+    chosen = _select(records, args.split, args.limit)
+    if not chosen:
+        print(f"keine Records im Split {args.split!r}", file=sys.stderr)
+        return 2
+
+    started = time.monotonic()
+    documents: Dict[str, Any] = {}
+    assignments_by_record: Dict[str, Any] = {}
+    verdicts_by_record: Dict[str, Any] = {}
+    serialized: List[Dict[str, Any]] = []
+
+    for record in chosen:
+        document_meta = record.get("document") or {}
+        document_id = str(document_meta.get("id") or "")
+        relative = str(document_meta.get("path") or "")
+        if document_id not in documents:
+            path = Path(relative)
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+            documents[document_id] = build_document(text, document_id, path=relative)
+        document = documents[document_id]
+        record_id = str(record.get("record_id") or "")
+        merged = _candidates_for(document, record, document_id)
+        assignments = bind_candidates(document, record, merged.candidates)
+        repaired, verdicts = repair(document, record, merged.candidates, assignments)
+        assignments_by_record[record_id] = repaired
+        verdicts_by_record[record_id] = verdicts
+
+        counts: Dict[str, int] = {}
+        for assignment in repaired:
+            counts[assignment.status] = counts.get(assignment.status, 0) + 1
+        repaired_count = sum(
+            1 for before, after in zip(assignments, repaired)
+            if before.status != "resolved" and after.status == "resolved"
+        )
+        samples: List[Dict[str, Any]] = []
+        for before, after, verdict in zip(assignments, repaired, verdicts):
+            if before.status == "resolved" or after.status != "resolved":
+                continue
+            samples.append({
+                "assignment": after.to_dict(),
+                "verdict": verdict.to_dict(),
+            })
+            if len(samples) >= args.samples:
+                break
+        entry: Dict[str, Any] = {
+            "record_id": record_id,
+            "document_id": document_id,
+            "counts": {**counts, "repariert": repaired_count},
+            "samples": samples,
+        }
+        if args.dump == "full":
+            entry["assignments"] = [item.to_dict() for item in repaired]
+            entry["verdicts"] = [item.to_dict() for item in verdicts]
+        serialized.append(entry)
+
+    metrics = {
+        "semantics": semantic_metrics(chosen, assignments_by_record),
+        "evidence": evidence_metrics(chosen, assignments_by_record, verdicts_by_record),
+    }
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "records_file": str(args.records),
+        "split": args.split,
+        "records": len(chosen),
+        "documents": len(documents),
+        "schema": "v4-evidence/1",
+        "config": {"dump": args.dump, "samples": args.samples},
+        "metrics": metrics,
+        "timing": {"seconds": round(time.monotonic() - started, 2)},
+        "runs": serialized,
+    }
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "evidence.json"
+    md_path = out_dir / "evidence.md"
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(_evidence_markdown(payload), encoding="utf-8")
+    print(json.dumps({
+        "records": len(chosen),
+        "gold_cells": metrics["semantics"]["gold_cells"],
+        "key_recall": metrics["semantics"]["key_recall"],
+        "key_recall_ambiguous": metrics["semantics"]["key_recall_ambiguous"],
+        "precision": metrics["semantics"]["precision"],
+        "evidence_accuracy": metrics["evidence"]["evidence_accuracy"],
+        "by_class": metrics["evidence"]["by_class"],
+        "repair_success": metrics["evidence"]["repair_success"],
+        "repair_steps": metrics["evidence"]["repair_steps"],
+        "seconds": payload["timing"]["seconds"],
+    }, ensure_ascii=False, indent=2))
+    print(f"geschrieben: {json_path}\n            {md_path}")
+    return 0
+
+
 def cmd_candidates(args: argparse.Namespace) -> int:
     assert_holdout_clearance(args.split, args.holdout_freigabe)
     records = load_jsonl(args.records)
@@ -602,6 +752,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Holdout ausdruecklich freigeben (Messsplit)",
     )
     semantics.set_defaults(func=cmd_semantics)
+
+    evidence = sub.add_parser("evidence", help="Arm-Evidenz reparieren und belegen")
+    evidence.add_argument("--records", required=True)
+    evidence.add_argument("--split", choices=("dev", "validation", "holdout", "all"), default="dev")
+    evidence.add_argument("--limit", type=int, default=40)
+    evidence.add_argument("--out", required=True)
+    evidence.add_argument("--dump", choices=("summary", "full"), default="summary")
+    evidence.add_argument("--samples", type=int, default=3)
+    evidence.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit)",
+    )
+    evidence.set_defaults(func=cmd_evidence)
     return parser
 
 
