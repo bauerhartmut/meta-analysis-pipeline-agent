@@ -1,0 +1,47 @@
+record_id;in_dev40;in_yun_test186;in_25er;split_yun699;document_id
+yun2024:1;1;0;1;dev;PMC57750
+yun2024:100;1;0;1;test;PMC4183415
+yun2024:110;1;1;0;test;PMC4996097
+yun2024:111;1;1;0;test;PMC5079604
+yun2024:112;1;0;1;test;PMC4319071
+yun2024:113;1;0;1;test;PMC4319071
+yun2024:114;1;1;0;test;PMC4323894
+yun2024:115;1;1;0;test;PMC4323894
+yun2024:116;1;1;0;test;PMC4323894
+yun2024:117;1;1;0;test;PMC4323894
+yun2024:118;1;1;0;test;PMC4323894
+yun2024:119;1;1;0;test;PMC4323894
+yun2024:121;1;0;1;test;PMC4486927
+yun2024:122;1;0;1;test;PMC4486927
+yun2024:123;1;0;1;test;PMC4486927
+yun2024:124;1;0;1;test;PMC4486927
+yun2024:125;1;0;1;test;PMC4493951
+yun2024:126;1;0;1;test;PMC4493951
+yun2024:127;1;0;1;test;PMC4493951
+yun2024:128;1;0;1;test;PMC4493951
+yun2024:129;1;0;1;test;PMC4493951
+yun2024:130;1;0;1;test;PMC4493951
+yun2024:137;1;1;0;test;PMC4709985
+yun2024:138;1;0;1;test;PMC4830045
+yun2024:139;1;0;1;test;PMC4830045
+yun2024:140;1;0;1;test;PMC4880652
+yun2024:141;1;0;1;test;PMC4880652
+yun2024:142;1;0;1;test;PMC4880652
+yun2024:143;1;0;1;test;PMC4880652
+yun2024:144;1;0;1;test;PMC4880652
+yun2024:145;1;0;1;test;PMC4880652
+yun2024:146;1;0;1;test;PMC4880652
+yun2024:147;1;0;1;test;PMC4880652
+yun2024:148;1;0;1;test;PMC4880652
+yun2024:149;1;1;0;test;PMC4709985
+yun2024:150;1;1;0;test;PMC4709985
+yun2024:151;1;1;0;test;PMC4709985
+yun2024:167;1;1;0;test;PMC5079604
+yun2024:168;1;1;0;test;PMC4996097
+yun2024:169;1;1;0;test;PMC4996097
+# Zusammenfassung (offline geprueft 23.11.2026):
+# Dev40: 40 Records (39 test + 1 dev), 11 Dokumente.
+# yun_test186: 186 Records (alle test), 51 Dokumente (Schnittmenge-Dateien geprueft).
+# 25er: 25 Records (24 test + 1 dev), 7 Dokumente (PMC4880652x9, PMC4493951x6, PMC4486927x4, PMC4319071x2, PMC4830045x2, PMC57750x1, PMC4183415x1).
+# Ueberschneidung Dev40∩yun_test186: 15 Records (oben markiert); Dev40∩25er: 25; 25er∩yun_test186: 0.
+# Quellen: public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl, yun_test186.jsonl, data/harness_v3/model_run_dev40b_20261122/answers.jsonl, data/harness_v4/modellversuch_records_25.jsonl.

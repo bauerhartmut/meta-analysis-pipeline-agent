@@ -1,0 +1,8 @@
+system;records;gold_cells;TP;FP;FN;precision;recall;F1;quelle;einschraenkung
+V2_Nachzug;25;76;55;15;21;0.785714;0.723684;0.753425;predictions_nachzug_20261122.jsonl + score_cells TOL=1e-6;offline nachgerechnet BESTAETIGT
+V3_dev40b_replay_gefiltert;25;76;49;2;27;0.960784;0.644737;0.771717;STUFE1_DIAGNOSE_DEV40.md / MODELLVERSUCH_AUSWERTUNG_25.md;nur berichtet NICHT unabhaengig nachgerechnet (4 Pruefungen Skript fehlt)
+NEU_25_gefiltert;25;76;49;4;27;0.924528;0.644737;0.759690;model_eval_25_20261123.json;Konsistenz 49+27=76 BESTAETIGT Filterpipeline NICHT unabhaengig nachgerechnet
+V3_dev40b_roh_ohne_checks;25;76;49;7;27;0.875000;0.644737;0.742424;eigene score_cells-Rohrechnung answers->predicted;zeigt Filterwirkung NICHT als Ersatzwert verwenden
+NEU_25_roh_ohne_checks;25;76;51;7;25;0.879310;0.671053;0.761194;eigene score_cells-Rohrechnung answers->predicted;zeigt Filterwirkung NICHT als Ersatzwert verwenden
+# Paarvergleich berichtet (Auswertung dc24b09): neu vs V2 +2/-8 Netto -6; neu vs V3 0/0 Netto 0. Verlorene V2-Treffer (8): yun2024:100 intervention_group_size 40.0 + comparator_group_size 37.0; yun2024:123 intervention_events 83.0 + comparator_events 75.0; yun2024:124 alle vier 19.0/10.0/12.0/6.0. Gewinne (+2) und FP-Details in Artefakten NICHT einzeln belegt -> OPEN_ISSUES O-C1.
+# Rohantwort-Drift: V3 dev40b vs NEU unterscheiden sich in 6/25 Records (yun2024:1 122 127 130 138 139: timepoint/evidenz/raw_value) trotz Prompt unveraendert -> Seed nicht gepinnt Wirkung belegt.
