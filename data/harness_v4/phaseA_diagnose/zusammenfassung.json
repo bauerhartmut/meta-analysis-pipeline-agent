@@ -1,0 +1,168 @@
+{
+  "records": 379,
+  "documents": 67,
+  "gold_cells": 1471,
+  "candidates_total": 206984,
+  "baseline": {
+    "key_recall": {
+      "hits": 509,
+      "share": 0.346023
+    },
+    "key_recall_ambiguous": {
+      "hits": 799,
+      "share": 0.543168
+    },
+    "candidate_precision": {
+      "hits": 1163,
+      "total": 2396,
+      "share": 0.485392
+    },
+    "cell_recall": {
+      "hits": 137,
+      "share": 0.093134
+    },
+    "cell_precision": {
+      "hits": 137,
+      "total": 297,
+      "share": 0.461279
+    },
+    "cells": {
+      "resolved": 297,
+      "conflicting": 1290,
+      "not_found": 1445
+    },
+    "split": "dev"
+  },
+  "gap": {
+    "correct": 137,
+    "key_hit_open": 349,
+    "key_hit_wrong_value": 23,
+    "no_key_assignment": 962
+  },
+  "missing_candidate_detail": {
+    "gold_in_text": 38,
+    "gold_not_in_text": 97
+  },
+  "error_classes": {
+    "falscher_arm": 110,
+    "falscher_zeitpunkt": 18,
+    "falsche_statistik": 184,
+    "falscher_wert": 5,
+    "konflikt": 349,
+    "unzureichende_bindung": 533,
+    "fehlender_kandidat": 135
+  },
+  "error_labels": {
+    "falsche_zeile": "richtiger Kandidat vorhanden, aber andere Tabellenzeile gewaehlt",
+    "falscher_arm": "Wert dem falschen Arm zugeordnet",
+    "falscher_endpunkt": "Wert ohne bzw. mit falschem Endpunktbezug gewaehlt",
+    "falscher_zeitpunkt": "Wert dem falschen Zeitpunkt zugeordnet",
+    "falsche_statistik": "Statistikart verwechselt (Mean/SD/SE/CI/p/N)",
+    "falscher_wert": "anderer Zahlenwert gewaehlt",
+    "konflikt": "Goldkandidat vorhanden, Feld blieb offen (conflicting)",
+    "unzureichende_evidenz": "Goldkandidat vorhanden, Feld nicht entschieden",
+    "unzureichende_bindung": "Wert vorhanden, aber kein Kandidat mit Goldfeld",
+    "fehlender_kandidat": "Goldwert in keinem Kandidaten enthalten"
+  },
+  "per_field": {
+    "comparator_events": {
+      "gold": 71,
+      "correct": 0,
+      "classes": {
+        "unzureichende_bindung": 31,
+        "falsche_statistik": 26,
+        "fehlender_kandidat": 9,
+        "konflikt": 4,
+        "falscher_arm": 1
+      }
+    },
+    "comparator_group_size": {
+      "gold": 364,
+      "correct": 71,
+      "classes": {
+        "falscher_zeitpunkt": 10,
+        "falscher_arm": 30,
+        "unzureichende_bindung": 111,
+        "konflikt": 134,
+        "fehlender_kandidat": 5,
+        "falscher_wert": 3
+      }
+    },
+    "comparator_mean": {
+      "gold": 164,
+      "correct": 3,
+      "classes": {
+        "konflikt": 9,
+        "unzureichende_bindung": 56,
+        "falsche_statistik": 53,
+        "falscher_arm": 13,
+        "fehlender_kandidat": 30
+      }
+    },
+    "comparator_standard_deviation": {
+      "gold": 137,
+      "correct": 3,
+      "classes": {
+        "fehlender_kandidat": 16,
+        "falsche_statistik": 11,
+        "unzureichende_bindung": 76,
+        "falscher_arm": 17,
+        "konflikt": 14
+      }
+    },
+    "intervention_events": {
+      "gold": 71,
+      "correct": 0,
+      "classes": {
+        "unzureichende_bindung": 29,
+        "falsche_statistik": 34,
+        "fehlender_kandidat": 8
+      }
+    },
+    "intervention_group_size": {
+      "gold": 364,
+      "correct": 53,
+      "classes": {
+        "unzureichende_bindung": 95,
+        "konflikt": 158,
+        "falscher_arm": 28,
+        "fehlender_kandidat": 11,
+        "falscher_wert": 1,
+        "falsche_statistik": 10,
+        "falscher_zeitpunkt": 8
+      }
+    },
+    "intervention_mean": {
+      "gold": 163,
+      "correct": 4,
+      "classes": {
+        "unzureichende_bindung": 55,
+        "falsche_statistik": 42,
+        "konflikt": 13,
+        "fehlender_kandidat": 33,
+        "falscher_arm": 16
+      }
+    },
+    "intervention_standard_deviation": {
+      "gold": 137,
+      "correct": 3,
+      "classes": {
+        "fehlender_kandidat": 23,
+        "unzureichende_bindung": 80,
+        "konflikt": 17,
+        "falsche_statistik": 8,
+        "falscher_arm": 5,
+        "falscher_wert": 1
+      }
+    }
+  },
+  "row_binding": {
+    "measurable": 160,
+    "correct": 96,
+    "share": 0.6,
+    "definition": "Anteil der Faelle mit entschiedenem Goldkandidaten, in denen die ausgegebene Zelle dieselbe Tabelle und Zeile bindet"
+  },
+  "generated": "2026-11-23T11:51:48",
+  "seconds": 59.56,
+  "records_file": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl"
+}
