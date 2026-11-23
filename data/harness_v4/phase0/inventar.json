@@ -1,0 +1,134 @@
+{
+  "generated": "2026-11-23T10:07:26",
+  "git": {
+    "branch": "master",
+    "head": "058c131099f0fa0cd6da670e357674d00e8b1458",
+    "head_subject": "Tagesbericht 22.11.2026 mit Umsetzung, Fehlern und Ergebnissen festhalten",
+    "tracking": "854\t1",
+    "status_entries": 41,
+    "status": [
+      "M data/bench/sol/search_crossref.json",
+      " M data/bench/sol/search_europepmc.json",
+      " M public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/konsistenzfilter_20261121.json",
+      " M public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/konsistenzfilter_20261121.md",
+      " M public_benchmark/extended_benchmark/iterativ/ergebnisse/p5_positivkontrolle_20261118.json",
+      " M public_benchmark/extended_benchmark/iterativ/ergebnisse/p5_positivkontrolle_20261118.md",
+      " M public_benchmark/extended_benchmark/iterativ/ergebnisse/sprint48_bewertungsvalidierung_20261118.md",
+      "?? data/bench/fixt/",
+      "?? data/reviews/does-acute-caffeine-versus-placebo-affec/",
+      "?? data/reviews/does-caffeine-intake-affect-short-term-m/",
+      "?? data/reviews/does-melatonin-improve-sleep-onset-laten/",
+      "?? data/reviews/melatonin-and-sleep-onset-latency-in-adu/",
+      "?? data/test_runs/",
+      "?? export_clean_20261117_dateien.txt",
+      "?? export_clean_20261117_review/bereinige_alt_thema.py",
+      "?? export_clean_20261117_review/branch_protection_20261117.json",
+      "?? export_clean_20261117_review/build_review.py",
+      "?? export_clean_20261117_review/dateien_bewertet.md",
+      "?? export_clean_20261117_review/export_master_20261117.bundle",
+      "?? export_clean_20261117_review/fix_texte.py",
+      "?? export_clean_20261117_review/fix_texte2.py",
+      "?? export_clean_20261117_review/fix_texte_privat.py",
+      "?? export_clean_20261117_review/gegentest.txt",
+      "?? export_clean_20261117_review/golden_answers_alt_20260831.json",
+      "?? export_clean_20261117_review/golden_answers_alt_20260831_orig.json",
+      "?? export_clean_20261117_review/golden_pruef.txt",
+      "?? export_clean_20261117_review/history_secret_scan.md",
+      "?? export_clean_20261117_review/import_scan.py",
+      "?? export_clean_20261117_review/importe.md",
+      "?? export_clean_20261117_review/patch_check_export.py",
+      "?? export_clean_20261117_review/patch_check_export2.py",
+      "?? export_clean_20261117_review/repo_einstellungen_20261117.json",
+      "?? export_clean_20261117_review/scan_privat.txt",
+      "?? export_clean_20261117_review/verweise.md",
+      "?? public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/abschluss_status.txt",
+      "?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/dev_outcome_matching_20261118.json",
+      "?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/dev_outcome_matching_auswahl_20261118.json",
+      "?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/dev_pruefung_20261118.md",
+      "?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/offline_dev_fokus_20261118/",
+      "?? scripts/v4_phase0_diagnose.py",
+      "?? scripts/v4_phase0_inventar.py"
+    ]
+  },
+  "files": [
+    {
+      "path": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+      "bytes": 1168008,
+      "sha256": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce59061a3d00c59d",
+      "gitignored": true
+    },
+    {
+      "path": "public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/predictions_nachzug_20261122.jsonl",
+      "bytes": 1307356,
+      "sha256": "86fa4eb0ce36050aec5ef3713f1a4d440fea5f280ad93fb7e097a5ced5caff6c",
+      "gitignored": false
+    },
+    {
+      "path": "data/harness_v3/model_run_holdout125_20261122/answers.jsonl",
+      "bytes": 180028,
+      "sha256": "cc88c371b3c403faa5792f8ac14c000f6bb99a74200acb7ab3271f97c397e405",
+      "gitignored": false
+    },
+    {
+      "path": "data/harness_v3/model_run_validation195_20261122/answers.jsonl",
+      "bytes": 263190,
+      "sha256": "e6d42e37d1d92e80451d83d7a68884c7086b9e07c0b6dc76a910a9cd0da5dacf",
+      "gitignored": false
+    },
+    {
+      "path": "data/harness_v3/model_eval_holdout125c_20261122/eval.json",
+      "bytes": 268236,
+      "sha256": "057371e666e1c4d6e6843780fa1e3be04503b30cca7528bf51c2a43baf51fa90",
+      "gitignored": false
+    },
+    {
+      "path": "data/harness_v3/model_eval_validation195_20261122/eval.json",
+      "bytes": 391996,
+      "sha256": "2451b1ed47494e6b884971fbf40e51a0409771fbdca7e3052e89bad3359ccba4",
+      "gitignored": false
+    },
+    {
+      "path": "data/harness_v3/model_eval_dev40h_20261122/eval.json",
+      "bytes": 126725,
+      "sha256": "4a686acecae33b3768a83b8a8f08308211fbcf5c0425f37cc340878bcfdc39ee",
+      "gitignored": false
+    },
+    {
+      "path": "research_agent/orchestrator.py",
+      "bytes": 245128,
+      "sha256": "60174efb38a4c139dafa52ce7a82fc26d5d10da6ecf12ab5fd4fa3b02ede53fe",
+      "gitignored": true
+    },
+    {
+      "path": "research_agent/config.py",
+      "bytes": 23530,
+      "sha256": "3ae68ec8dc527fed63bf8426025d88550e343e1f3cc743f3634a110753bb0dbb",
+      "gitignored": true
+    },
+    {
+      "path": "research_agent/report.py",
+      "bytes": 99043,
+      "sha256": "ff81e7b0121249a391192ae0fe1b39f9a63532c6c6551ca5e891757146ea0e1e",
+      "gitignored": true
+    },
+    {
+      "path": "research_agent/meta/pooling.py",
+      "bytes": 54420,
+      "sha256": "5d2ace1c18d8e0868b98963b1692a195034bea9367d3c830cac91729e2e558d8",
+      "gitignored": true
+    },
+    {
+      "path": "research_agent/research/table_extractor.py",
+      "bytes": 26307,
+      "sha256": "7a4138b74dc5106e71a116c0f3bbed7ec5a8e11dc23dfb5f9ec2effa55c051fb",
+      "gitignored": true
+    },
+    {
+      "path": "research_agent/llm/engine.py",
+      "bytes": 47825,
+      "sha256": "6223488402da18ad1e815dbaec3b35b466608d47511813997c3fd64bf6b89693",
+      "gitignored": true
+    }
+  ],
+  "missing": []
+}
