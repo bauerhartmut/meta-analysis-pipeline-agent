@@ -5,8 +5,9 @@
         --split dev --limit 40 --out data/harness_v4/phase2_retrieval_dev40
 
 ``inspect`` baut das Dokumentmodell (Phase 1). ``retrieve`` faehrt die fuenf
-Kanaele und misst Retrieval Recall gegen Gold - nur Diagnose, kein
-Produktivpfad. Kein Modellaufruf in beiden Befehlen.
+Kanaele und misst Retrieval Recall gegen Gold. ``candidates`` faehrt die vier
+Pfade der Phase 3, vereinigt sie und misst Candidate Recall - nur Diagnose,
+kein Produktivpfad. Kein Modellaufruf in allen Befehlen.
 
 Der Holdout ist auch hier Messsplit: ``--split holdout`` und ``all`` verlangen
 ``--holdout-freigabe``.
@@ -28,6 +29,16 @@ from ..harness_v3.evaluation import (
     document_split,
     load_jsonl,
 )
+from .candidates import (
+    CandidateFactory,
+    audit,
+    candidate_recall,
+    generate_endpoint,
+    generate_prose,
+    generate_table,
+    merge_paths,
+)
+from .candidates.union import PATHS
 from .document import build_document
 from .retrieval import (
     CHANNELS,
@@ -231,6 +242,174 @@ def cmd_retrieve(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_candidates(args: argparse.Namespace) -> int:
+    assert_holdout_clearance(args.split, args.holdout_freigabe)
+    records = load_jsonl(args.records)
+    chosen = _select(records, args.split, args.limit)
+    if not chosen:
+        print(f"keine Records im Split {args.split!r}", file=sys.stderr)
+        return 2
+
+    started = time.monotonic()
+    documents: Dict[str, Any] = {}
+    candidates_by_record: Dict[str, Any] = {}
+    serialized: List[Dict[str, Any]] = []
+    totals = {"candidates": 0, "merged": 0, "ambiguous": 0, "cells": 0, "covered_cells": 0,
+              "prose": 0, "covered_prose": 0, "endpoints": 0}
+
+    for record in chosen:
+        document_meta = record.get("document") or {}
+        document_id = str(document_meta.get("id") or "")
+        relative = str(document_meta.get("path") or "")
+        if document_id not in documents:
+            path = Path(relative)
+            text = path.read_text(encoding="utf-8", errors="replace") if path.exists() else ""
+            documents[document_id] = build_document(text, document_id, path=relative)
+        document = documents[document_id]
+        record_id = str(record.get("record_id") or "")
+        factory = CandidateFactory(document_id, record_id)
+        paths = {
+            "table": generate_table(document, record, factory),
+            "prose": generate_prose(document, record, factory),
+            "endpoint": generate_endpoint(document, record, factory),
+        }
+        merged = merge_paths(paths)
+        report = audit(document, merged.candidates)
+        candidates_by_record[record_id] = merged.candidates
+
+        totals["candidates"] += len(merged.candidates)
+        totals["merged"] += merged.merged
+        totals["ambiguous"] += merged.ambiguous_sources
+        audit_data = report.to_dict()
+        totals["cells"] += report.numeric_cells
+        totals["covered_cells"] += report.covered_cells
+        totals["prose"] += report.numeric_prose_sections
+        totals["covered_prose"] += report.covered_prose_sections
+        totals["endpoints"] += sum(report.endpoint_coverage.values())
+
+        entry: Dict[str, Any] = {
+            "record_id": record_id,
+            "document_id": document_id,
+            "counts": merged.to_dict(),
+            "audit": audit_data,
+        }
+        if args.dump == "full":
+            entry["candidates"] = [candidate.to_dict() for candidate in merged.candidates]
+        else:
+            samples: List[Dict[str, Any]] = []
+            for path in PATHS:
+                taken = 0
+                for candidate in merged.candidates:
+                    if candidate.generation_path != path:
+                        continue
+                    samples.append(candidate.to_dict())
+                    taken += 1
+                    if taken >= args.samples:
+                        break
+            entry["samples"] = samples
+        serialized.append(entry)
+
+    metrics = candidate_recall(chosen, candidates_by_record)
+    payload = {
+        "generated": datetime.now().isoformat(timespec="seconds"),
+        "records_file": str(args.records),
+        "split": args.split,
+        "records": len(chosen),
+        "documents": len(documents),
+        "config": {"paths": list(PATHS), "dump": args.dump, "samples": args.samples},
+        "paths": metrics["per_path"],
+        "metrics": metrics,
+        "volume": {
+            **totals,
+            "cell_coverage": round(totals["covered_cells"] / totals["cells"], 4)
+            if totals["cells"] else None,
+            "prose_coverage": round(totals["covered_prose"] / totals["prose"], 4)
+            if totals["prose"] else None,
+            "endpoint_slots": totals["endpoints"],
+        },
+        "timing": {"seconds": round(time.monotonic() - started, 2)},
+        "runs": serialized,
+    }
+    out_dir = Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    json_path = out_dir / "candidates.json"
+    md_path = out_dir / "candidates.md"
+    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_path.write_text(_candidates_markdown(payload), encoding="utf-8")
+    print(json.dumps({
+        "records": len(chosen),
+        "candidates": totals["candidates"],
+        "value_recall": metrics["value_recall"],
+        "kind_recall": metrics["kind_recall"],
+        "key_recall": metrics["key_recall"],
+        "per_path": {
+            path: row["key_recall"] for path, row in metrics["per_path"].items()
+        },
+        "seconds": payload["timing"]["seconds"],
+    }, ensure_ascii=False, indent=2))
+    print(f"geschrieben: {json_path}\n            {md_path}")
+    return 0
+
+
+def _candidates_markdown(payload: Dict[str, Any]) -> str:
+    def f(value: Any) -> str:
+        return "—" if value is None else f"{value:.4f}".replace(".", ",")
+
+    metrics = payload["metrics"]
+    volume = payload["volume"]
+    lines = [
+        "# Kandidaten (Phase 3)",
+        "",
+        f"Records: {payload['records']} · Dokumente: {payload['documents']} · "
+        f"Kandidaten: {volume['candidates']} · Laufzeit: {payload['timing']['seconds']} s",
+        "",
+        "## Candidate Recall",
+        "",
+        "| Umfang | Wert-Recall | Arten-Recall | Key-Recall |",
+        "|---|---:|---:|---:|",
+        f"| Vereinigung | {f(metrics['value_recall']['share'])} "
+        f"({metrics['value_recall']['hits']}/{metrics['value_recall']['gold']}) | "
+        f"{f(metrics['kind_recall']['share'])} | {f(metrics['key_recall']['share'])} "
+        f"({metrics['key_recall']['hits']}/{metrics['key_recall']['gold']}) |",
+    ]
+    for path in PATHS:
+        row = metrics["per_path"][path]
+        lines.append(
+            f"| {path} allein | {f(row['value_recall']['share'])} | "
+            f"{f(row['kind_recall']['share'])} | {f(row['key_recall']['share'])} |"
+        )
+    lines += [
+        "",
+        f"Nur von genau einem Pfad gedeckt: {metrics['covered_by_exactly_one_path']} · "
+        f"von keinem Pfad gedeckt: {metrics['covered_by_no_path']}",
+        "",
+        "## Abdeckung und Vereinigung",
+        "",
+        "| Groesse | Wert |",
+        "|---|---:|",
+        f"| numerische Zellen | {volume['cells']} |",
+        f"| davon mit Kandidat | {volume['covered_cells']} ({f(volume['cell_coverage'])}) |",
+        f"| numerische Prosaabschnitte | {volume['prose']} |",
+        f"| davon mit Kandidat | {volume['covered_prose']} ({f(volume['prose_coverage'])}) |",
+        f"| Feld-Slots mit Hypothese | {volume['endpoint_slots']} von {payload['records'] * 8} |",
+        f"| exakte Dubletten zusammengefuehrt | {volume['merged']} |",
+        f"| Stellen mit mehreren Kandidaten | {volume['ambiguous']} |",
+        "",
+        "## Pfade",
+        "",
+        "- `table`: jede numerische Zelle strukturell, mit Kopfpfad, Zeilenschild, Fussnoten.",
+        "- `prose`: Zahlen aus Prosa (Tabellenblock maskiert), satzweise typisiert.",
+        "- `endpoint`: je Zielfeld passende Spalten vollstaendig, kein Top-k.",
+        "- `audit`: keine Kandidaten; zaehlt numerische Stellen ohne Abdeckung.",
+        "",
+        "Wert-Recall: Kandidat mit dem Goldwert. Arten-Recall: zusaetzlich passt die",
+        "Groessenart. Key-Recall: zusaetzlich Feld und Arm - das ist die Bindungsarbeit",
+        "der Phase 4, nicht der Phase 3.",
+        "",
+    ]
+    return "\n".join(lines)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Harness v4 (Struktur und Retrieval)")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -253,6 +432,19 @@ def build_parser() -> argparse.ArgumentParser:
         help="Holdout ausdruecklich freigeben (Messsplit)",
     )
     retrieve.set_defaults(func=cmd_retrieve)
+
+    candidates = sub.add_parser("candidates", help="vier Pfade, Vereinigung, Candidate Recall")
+    candidates.add_argument("--records", required=True)
+    candidates.add_argument("--split", choices=("dev", "validation", "holdout", "all"), default="dev")
+    candidates.add_argument("--limit", type=int, default=40)
+    candidates.add_argument("--out", required=True)
+    candidates.add_argument("--dump", choices=("summary", "full"), default="summary")
+    candidates.add_argument("--samples", type=int, default=3)
+    candidates.add_argument(
+        "--holdout-freigabe", action="store_true",
+        help="Holdout ausdruecklich freigeben (Messsplit)",
+    )
+    candidates.set_defaults(func=cmd_candidates)
     return parser
 
 
