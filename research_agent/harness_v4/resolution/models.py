@@ -23,6 +23,7 @@ class ResolvedCell:
     support: int = 0
     reason: str = ""
     timepoint: str = ""
+    timepoint_kind: str = ""
     source_refs: List[str] = dcfield(default_factory=list)
     alternatives: List[float] = dcfield(default_factory=list)
 

@@ -18,11 +18,12 @@ RECORD = {
 }
 
 
-def assignment(cid, field, value, refs, *, timepoint="", declared=""):
+def assignment(cid, field, value, refs, *, timepoint="", timepoint_kind="", declared=""):
     return Assignment(
         candidate_id=cid, document_id="PMC_R", record_id="test:6",
         value=value, field=field, arm=field.split("_")[0],
-        status="resolved", timepoint=timepoint, source_refs=list(refs),
+        status="resolved", timepoint=timepoint, timepoint_kind=timepoint_kind,
+        source_refs=list(refs),
         endpoint_match=True, outcome_overlap=1, outcome_terms_count=1,
         declared=declared,
     )
@@ -85,6 +86,69 @@ def test_mehrere_quellen_stuetzen_denselben_wert():
     assert cell.value == 9.9
     assert cell.support == 2
     assert conflicts[0].reason.startswith("evidenz_E3")
+
+
+def test_baseline_und_follow_up_bleiben_offen():
+    cells, conflicts = resolve_record(
+        RECORD,
+        [
+            assignment("base", "intervention_mean", 10.0, ["row/1"],
+                       timepoint="baseline", timepoint_kind="baseline"),
+            assignment("follow", "intervention_mean", 12.4, ["row/2"],
+                       timepoint="week 12", timepoint_kind="follow_up"),
+        ],
+        [verdict("base", "E1"), verdict("follow", "E1")],
+    )
+    cell = next(item for item in cells if item.field == "intervention_mean")
+    assert cell.status == "conflicting"
+    assert cell.alternatives == [10.0, 12.4]
+    assert any(conflict.cause == "gleichstand_gleicher_evidenz" for conflict in conflicts)
+
+
+def test_zeitpunktart_wird_an_der_zelle_ausgewiesen():
+    cells, _ = resolve_record(
+        RECORD,
+        [assignment("follow", "intervention_mean", 12.4, ["row/2"],
+                    timepoint="week 12", timepoint_kind="follow_up")],
+        [verdict("follow", "E1")],
+    )
+    cell = next(item for item in cells if item.field == "intervention_mean")
+    assert cell.status == "resolved"
+    assert cell.timepoint == "week 12"
+    assert cell.timepoint_kind == "follow_up"
+    assert "zeitpunkt_follow_up" in cell.reason
+
+
+def test_baseline_und_change_bleiben_getrennt():
+    cells, conflicts = resolve_record(
+        RECORD,
+        [
+            assignment("base", "intervention_mean", 10.0, ["row/1"],
+                       timepoint="baseline", timepoint_kind="baseline"),
+            assignment("change", "intervention_mean", 2.4, ["row/2"],
+                       timepoint="mean change", timepoint_kind="change"),
+        ],
+        [verdict("base", "E1"), verdict("change", "E1")],
+    )
+    cell = next(item for item in cells if item.field == "intervention_mean")
+    assert cell.status == "conflicting"
+    assert any(conflict.cause == "gleichstand_gleicher_evidenz" for conflict in conflicts)
+
+
+def test_gleicher_wert_ueber_zeitpunkte_bleibt_entschieden():
+    cells, _ = resolve_record(
+        RECORD,
+        [
+            assignment("base", "intervention_mean", 12.4, ["row/1"],
+                       timepoint="baseline", timepoint_kind="baseline"),
+            assignment("follow", "intervention_mean", 12.4, ["row/2"],
+                       timepoint="week 12", timepoint_kind="follow_up"),
+        ],
+        [verdict("base", "E1"), verdict("follow", "E1")],
+    )
+    cell = next(item for item in cells if item.field == "intervention_mean")
+    assert cell.status == "resolved"
+    assert cell.value == 12.4
 
 
 def test_kopfangabe_schlaegt_datenzelle():

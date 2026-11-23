@@ -27,6 +27,7 @@ class Assignment:
     outcome_terms_count: int = 0
     declared: str = ""
     timepoint: str = ""
+    timepoint_kind: str = ""
     population: str = ""
     statistic: str = ""
     unit: str = ""

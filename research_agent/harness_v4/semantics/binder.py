@@ -59,6 +59,23 @@ TIMEPOINT_RE = re.compile(
     r"(?:week|weeks|month|months|day|days|year|years|hour|hours)\s*\d+)\b",
     re.I,
 )
+TIMEPOINT_KIND_RE = {
+    "change": re.compile(
+        r"\b(change|changes|changed|difference|delta|mean change|"
+        r"change from baseline)\b",
+        re.I,
+    ),
+    "baseline": re.compile(
+        r"\b(baseline|pre-?treatment|before treatment|week\s*0|day\s*0|"
+        r"at entry|initial)\b",
+        re.I,
+    ),
+    "follow_up": re.compile(
+        r"\b(follow-?up|post-?treatment|after treatment|end\s+of\s+treatment|"
+        r"(?:week|weeks|month|months|day|days|year|years|hour|hours)\s*\d+)\b",
+        re.I,
+    ),
+}
 POPULATION_RE = re.compile(
     r"\b(adults?|children|infants?|adolescents?|elderly|patients?|participants?|"
     r"women|men|subjects?)\b",
@@ -121,13 +138,40 @@ class Binder:
         return aliases
 
     # -------------------------------------------------------------- Quellen
+    _LABEL_STOPWORDS = {
+        "mean", "median", "sd", "se", "ci", "value", "values", "score",
+        "scores", "change", "baseline", "follow", "up", "week", "weeks",
+        "month", "months", "day", "days", "year", "years", "total", "n",
+        "no", "not", "and", "or", "of", "the", "in", "at", "to", "for",
+        "with", "without", "per", "group", "groups", "patients", "participants",
+    }
+
+    def _is_arm_label(self, text: str) -> bool:
+        """Kurze, benennende Beschriftung - keine Beschreibung.
+
+        Aliasse duerfen nur greifen, wenn der Kopf/die Zeile wie eine
+        Armbezeichnung aussieht: hoechstens sechs Inhaltswoerter, keine
+        Satzzeichen-Kette und keine Zahlen. Fliesstext und lange
+        Beschreibungen bleiben beim allgemeinen Lexikon.
+        """
+        lowered = (text or "").lower()
+        if not lowered.strip() or len(lowered) > 80:
+            return False
+        if re.search(r"[.;:!?]", lowered):
+            return False
+        words = [
+            word for word in re.findall(r"[a-z][a-z\-]*", lowered)
+            if word not in self._LABEL_STOPWORDS and len(word) > 2
+        ]
+        return 0 < len(words) <= 6
+
     def _arms_in(self, text: str, use_alias: bool = False) -> Set[str]:
         lowered = (text or "").lower()
         # Ein unterscheidender Record-Alias schlaegt das allgemeine Lexikon:
         # "Mild-cooling" ist der Comparator, auch wenn "cooling" allein im
-        # Lexikon als Intervention steht. Aliasse gelten nur fuer Kopf und
-        # Zeile, nicht fuer Fliesstext: Beschreibungen nennen mehrere Gruppen.
-        if use_alias:
+        # Lexikon als Intervention steht. Aliasse gelten nur fuer kurze,
+        # benennende Kopf-/Zeilenbeschriftungen, nicht fuer Beschreibungen.
+        if use_alias and self._is_arm_label(text):
             aliased: Set[str] = set()
             for arm, aliases in self.arm_aliases.items():
                 if any(re.search(rf"\b{re.escape(alias)}\b", lowered) for alias in aliases):
@@ -271,6 +315,20 @@ class Binder:
         match = TIMEPOINT_RE.search(joined)
         return match.group(1).lower().replace("-", " ") if match else ""
 
+    def _timepoint_kind(self, candidate: Candidate) -> str:
+        """Baseline, Follow-up und Change getrennt - nie zusammengefasst."""
+        parts = [
+            str(candidate.context.get("row_label") or ""),
+            str(candidate.context.get("header") or ""),
+            str(candidate.context.get("caption") or ""),
+            str(candidate.context.get("sentence") or ""),
+        ]
+        joined = " ".join(part for part in parts if part)
+        for kind in ("change", "baseline", "follow_up"):
+            if TIMEPOINT_KIND_RE[kind].search(joined):
+                return kind
+        return ""
+
     def _population(self, candidate: Candidate) -> str:
         joined = " ".join(text for _, text in self._texts(candidate))
         match = POPULATION_RE.search(joined)
@@ -358,6 +416,7 @@ class Binder:
             outcome_terms_count=len(self.outcome_terms),
             declared=str(candidate.context.get("declared") or ""),
             timepoint=timepoint,
+            timepoint_kind=self._timepoint_kind(candidate),
             population=population,
             statistic=statistic,
             unit=unit,

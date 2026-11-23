@@ -16,6 +16,8 @@ Messung auf Dev; Leitplanken: Key-Recall ≥ 0,3460, Cell-Precision ≥ 0,4613.
 | **B1** Zeilen-/Segment-IDs | 0,3460 (509) | 0,4854 | 0,0931 (137) | 0,4613 (137/297) | 297 / 1 290 / 1 445 |
 | **B2** Endpunkt lokal | 0,3460 (509) | 0,4854 | 0,0931 (137) | **0,5093** (137/269) | 269 / 1 318 / 1 445 |
 | **B3** Arm-Aliase | **0,3467** (510) | 0,4623 | **0,0986** (145) | **0,5216** (145/278) | 278 / 1 258 / 1 496 |
+| **B3b** Aliasse nur bei klarer Beschriftung | 0,3467 (510) | 0,4623 | 0,0986 (145) | **0,5273** (145/275) | 275 / 1 261 / 1 496 |
+| **B4** Zeitpunkt/Baseline | 0,3467 (510) | 0,4623 | 0,0986 (145) | **0,5273** (145/275) | 275 / 1 261 / 1 496 |
 
 Beide Leitplanken sind nach jedem Schritt eingehalten: Key-Recall sinkt nie
 unter 0,3460, Cell-Precision nie unter 0,4613. Die Cell-Precision steigt über
@@ -27,7 +29,10 @@ entscheiden aber nichts. **B2** senkt die Zahl falscher Entscheidungen um 28
 (297 → 269) bei gleichem Recall — die Precision steigt dadurch auf 0,5093.
 **B3** gewinnt 8 korrekte Zellen (137 → 145), verliert aber Kandidaten-
 Precision (0,4854 → 0,4623), weil mehr Kandidaten einen Arm bekommen und
-dadurch auch falsch gebunden werden können.
+dadurch auch falsch gebunden werden können. **B3b** schärft die Aliasse auf
+kurze, benennende Kopf-/Zeilenbeschriftungen und senkt die falschen
+Entscheidungen um drei (278 → 275), ohne Recall zu kosten. **B4** weist die
+Zeitpunktart aus, verändert die Auswahl aber nicht (Begründung in §4).
 
 ## 2. Was umgesetzt wurde
 
@@ -57,6 +62,21 @@ dadurch auch falsch gebunden werden können.
 - Tests: `test_endpunkt_kommt_aus_zeile_und_caption_nicht_aus_der_sektion`,
   `test_prosa_endpunkt_nur_im_satz_nicht_in_der_sektion`.
 
+### B3b — Aliasse nur bei eindeutiger Beschriftung
+
+- `semantics/binder.py`: `_is_arm_label` akzeptiert nur kurze Beschriftungen
+  (höchstens sechs Inhaltswörter, höchstens 80 Zeichen, keine Satzzeichen).
+  Aliasse greifen ausschließlich in Kopf und Zeile und nur, wenn die
+  Beschriftung wie eine Armbezeichnung aussieht; lange Beschreibungen bleiben
+  beim allgemeinen Lexikon.
+- Wirkung: Zell-Precision 0,5216 → **0,5273** (drei falsche Entscheidungen
+  weniger), Recall und Key unverändert.
+- **Armfehler sinken nicht:** 117 vor und nach der Schärfung. Die acht neuen
+  Armfehler gegenüber dem Stand ohne Aliasse stammen aus studienspezifischen
+  Labels (`C group`, `LP group`, `DP group`), die der Record-Kontext nicht
+  nennt, sowie aus identischen Gruppengrößen, bei denen Gold den Arm nicht
+  eindeutig macht. Ein Alias kann das ohne Goldwissen nicht lösen.
+
 ### B3 — Arm-Aliase aus dem Record-Kontext
 
 - `semantics/binder.py`: `_build_arm_aliases` leitet aus
@@ -70,12 +90,28 @@ dadurch auch falsch gebunden werden können.
 - Tests: `test_arm_alias_aus_record_kontext_schlaegt_lexikon`,
   `test_arm_alias_beide_arme_bleiben_ambig`.
 
+### B4 — Zeitpunkt, Baseline und Change
+
+- `semantics/binder.py`: `timepoint_kind` trennt `baseline`, `follow_up` und
+  `change` aus Zeile, Kopf, Caption und Satz; `Assignment` und `ResolvedCell`
+  tragen die Art, der Ausgabegrund nennt sie (`zeitpunkt_follow_up`).
+- `resolution/resolve.py`: Bei gleicher Evidenz und unterschiedlichen Werten
+  bleiben Baseline und Follow-up offen (Gleichstand); es gibt **keine**
+  stille Umschreibung von Baseline zu Follow-up.
+- Zwei verworfene Varianten, beide gemessen: (a) pauschaler Konflikt bei
+  mehreren Zeitpunkten kostete 44 Zellen (145 → 101); (b) eine Präferenz
+  Follow-up vor Baseline ließ den Zell-Recall unverändert und senkte die
+  Zeilenbindung von 0,5977 auf 0,4943. Beide sind nicht übernommen.
+- Ergebnis: Metriken unverändert gegenüber B3b. Ohne Zeitpunktannotation im
+  Gold ist eine Rangfolge nicht belegbar; deshalb nur getrennte Ausweisung,
+  keine erfundene Priorität.
+
 ## 3. Zeilenbindung und Fehlerbild nach Phase B
 
 Row-binding accuracy (Definition unverändert): **0,5977** (104/174) gegenüber
 0,6000 (96/160) vor Phase B. Die absolute Zahl richtiger Zeilenbindungen
 steigt um 8, der Anteil bleibt praktisch gleich, weil mehr Fälle entschieden
-sind und dadurch mehr Fälle messbar werden.
+sind und dadurch mehr Fälle messbar werden. B3b und B4 verändern sie nicht.
 
 | Fehlerklasse | vor Phase B | nach Phase B |
 |---|---:|---:|
@@ -94,18 +130,21 @@ Recall-Steigerung und bleibt als offene Baustelle dokumentiert.
 
 ## 4. Grenzen
 
-- **Ziel 0,20 Zell-Recall nicht erreicht** (0,0986). B1–B3 adressieren die
+- **Ziel 0,20 Zell-Recall nicht erreicht** (0,0986). B1–B4 adressieren die
   Bindung, nicht die 336 verbleibenden Konflikte und 525 Bindungsfälle.
 - **Zeilenbindung nicht verbessert** (0,5977 statt 0,6000). Der Hebel liegt
   in der Entscheidung zwischen mehreren Zeilen/Zeitpunkten, nicht in der
   Zeilenidentität allein.
+- **Zeitpunkt ohne Goldannotation.** B4 trennt Baseline, Follow-up und Change
+  und weist die Art aus, kann die Auswahl aber nicht belegbar verbessern; 18
+  Zeitpunktfehler bleiben.
 - **Aliasse nur aus Kopf/Zeile.** Für Arme, die nur im Fließtext beschrieben
   sind (`Basic`, `Plus`), bleibt die Zuordnung offen — bewusst, weil der
   Record-Kontext diese Labels nicht wörtlich nennt.
 - **97 Goldwerte stehen nicht im Text** (Dach 0,9341); 38 weitere stehen im
   Text, werden aber nicht als Kandidat erzeugt.
-- **B4 (Zeitpunkt) und B5 (Ereignisformate) sind nicht umgesetzt.** 18
-  Zeitpunkt- und 142 Ereignisfelder bleiben unverändert.
+- **B5 (Ereignisformate) ist nicht umgesetzt.** 142 Ereignisfelder bleiben
+  unverändert.
 
 ## 5. Geänderte Dateien, Tests, Reproduktion
 
@@ -116,8 +155,8 @@ Geändert: `research_agent/harness_v4/models.py`,
 `data/harness_v4/phaseB_b1_dev379`, `phaseB_b2_dev379`, `phaseB_b3_dev379`,
 `phaseA_diagnose_nach_phaseB`; Dokumentmodell neu erzeugt.
 
-Tests: **193 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
-B3 und Integration siehe `git log`.
+Tests: **196 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
+B3 `a152a4f`, B3b/B4 siehe `git log`.
 
 ```bash
 PYTHONIOENCODING=utf-8 .venv/bin/python -m research_agent.harness_v4.cli evidence \

@@ -186,9 +186,13 @@ def resolve_record(
             continue
 
         assignment = top["assignment"]
+        timepoint_kind = str(
+            getattr(top["assignment"], "timepoint_kind", "") or ""
+        )
         reason = (
             f"evidenz_{top['evidence_class']}_kopf_{top['declared']}"
-            f"_zeile_{top['row']}_endpunkt_{top['endpoint']}"
+            f"_zeile_{top['row']}_zeitpunkt_{timepoint_kind or 'unbekannt'}"
+            f"_endpunkt_{top['endpoint']}"
             f"_tabelle_{top['table']}_unterstuetzung_{top['support']}"
         )
         cells.append(ResolvedCell(
@@ -201,6 +205,7 @@ def resolve_record(
             support=top["support"],
             reason=reason,
             timepoint=assignment.timepoint,
+            timepoint_kind=timepoint_kind,
             source_refs=list(assignment.source_refs),
         ))
         if len(group) > 1:

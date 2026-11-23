@@ -129,6 +129,27 @@ def test_arm_alias_aus_record_kontext_schlaegt_lexikon():
     assert mild.arm == "comparator"
 
 
+ENV_RECORD = {
+    "record_id": "test:3",
+    "context": {
+        "outcome": "Body mass index",
+        "outcome_type": "continuous",
+        "intervention": "Intervention + targeting environmental-level factors",
+        "comparator": "Control",
+    },
+    "gold": {"cells": []},
+}
+
+
+def test_arm_alias_greift_nicht_in_langer_beschreibung():
+    assignment = bind(make(
+        12.4, header="Mean",
+        row_label="Basic additionally targeting environmental level factors processes",
+    ), record=ENV_RECORD)
+    assert assignment.arm == ""
+    assert assignment.status == "unresolved"
+
+
 def test_arm_alias_beide_arme_bleiben_ambig():
     both = bind(
         make(9.0, header="Deep-cooling vs Mild-cooling / Mean"),
@@ -136,6 +157,15 @@ def test_arm_alias_beide_arme_bleiben_ambig():
     )
     assert both.status == "ambiguous"
     assert both.arm == ""
+
+
+def test_zeitpunkt_arten_getrennt():
+    baseline = bind(make(10.0, header="Intervention / Mean", row_label="Baseline"))
+    follow = bind(make(12.4, header="Intervention / Mean", row_label="Week 12"))
+    change = bind(make(2.4, header="Intervention / Mean change"))
+    assert baseline.timepoint_kind == "baseline"
+    assert follow.timepoint_kind == "follow_up"
+    assert change.timepoint_kind == "change"
 
 
 def test_baseline_und_follow_up_werden_getrennt():
