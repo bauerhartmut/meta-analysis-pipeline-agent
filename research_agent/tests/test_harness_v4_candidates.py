@@ -75,6 +75,22 @@ def test_tabellenpfad_zaehlt_jede_numerische_zelle_auf():
     assert all(c.source_refs for c in merged.candidates)
 
 
+def test_tabellenkandidat_traegt_zeilen_und_segment_id():
+    document = _document()
+    factory = CandidateFactory(document.document_id, RECORD["record_id"])
+    candidates = generate_table(document, RECORD, factory)
+    table = document.tables[0]
+    cell = table.rows[0][2]
+    candidate = next(
+        item for item in candidates
+        if cell.cell_id in item.source_refs and item.value_normalized == 12.4
+    )
+    assert candidate.context["row_id"] == cell.row_id
+    assert candidate.context["segment_id"] == cell.segment_id
+    assert candidate.context["row_id"] == f"{table.table_id}/row:00"
+    assert candidate.context["segment_id"] in document.sources
+
+
 def test_kopfangabe_wird_eigener_kandidat_mit_kopf_source_id():
     document = build_document(
         """# Results

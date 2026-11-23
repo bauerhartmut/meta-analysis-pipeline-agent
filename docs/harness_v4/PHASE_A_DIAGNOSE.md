@@ -135,7 +135,20 @@ Konvertierungsverlust). Nur 38 Werte stehen im Text und wurden nicht als
 Kandidat erzeugt — überwiegend Mittelwerte/Streuungen in Fließtext oder
 Tabellenzellen mit Sonderformat.
 
-### 5.6 Falscher Wert (5)
+### 5.6 Erreichbares Recall-Dach
+
+Von den 1 471 Goldzellen stehen **97 Goldwerte nicht im Dokumenttext**
+(Gold-/Konvertierungsgrenze). Damit liegt das maximale Zell-Recall-Dach bei
+**1 374/1 471 = 0,9341**. Die 38 Goldwerte, die im Text stehen und trotzdem
+nicht als Kandidat erzeugt wurden, sind in diesem Dach enthalten.
+
+Das Dach ist eine **Textpräsenz-Obergrenze**, keine Machbarkeitsaussage: Es
+setzt voraus, dass jeder vorhandene Wert auch korrekt gebunden wird. Blieben
+die 38 Extraktionslücken bestehen, läge der erreichbare Wert bei
+1 336/1 471 = 0,9082. Für die Phase-B-Abnahme zählt deshalb zuerst die
+Bindung, nicht die Kandidatengenerierung.
+
+### 5.7 Falscher Wert (5)
 
 Vier der fünf Fälle sind Analyse- vs. randomisierte Gruppengröße
 (`393` statt `388`, `398` statt `394`, `389` statt `382`, `121` statt `122`);

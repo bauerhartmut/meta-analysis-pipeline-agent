@@ -92,6 +92,24 @@ def test_fortsetzung_bleibt_verknuepft():
     assert table.header_paths[1] == ["n"]
 
 
+def test_zeilen_und_segmente_haben_eigene_source_ids():
+    document = build_document(CONTINUED, "PMC_SEG")
+    table = document.tables[0]
+    first, second = table.rows[0][0], table.rows[1][0]
+    assert first.row_id == f"{table.table_id}/row:00"
+    assert second.row_id == f"{table.table_id}/row:01"
+    assert first.row_id in document.sources
+    assert second.row_id in document.sources
+    # Die Fortsetzung beginnt ein neues Segment; beide Zellen verweisen darauf.
+    assert first.segment_id != second.segment_id
+    assert first.segment_id in document.sources
+    assert second.segment_id in document.sources
+    assert second.segment_id == table.segments[0]["segment_id"]
+    segment_ref = document.sources[second.segment_id]
+    assert segment_ref.kind.value == "table_segment"
+    assert segment_ref.locator == "rows:1-2"
+
+
 def test_fussnote_wird_an_zelle_gebunden():
     document = build_document(FOOTNOTE, "PMC_NOTE")
     table = document.tables[0]

@@ -439,6 +439,60 @@ def build_document(
                 char_end=note.end,
             ))
 
+        # Segmentgrenzen bekommen eine eigene, aufloesbare Source-ID. Die
+        # Zeilenzuordnung bleibt darueber stabil, auch wenn ein Segment durch
+        # eine Fortsetzung oder einen wiederholten Kopf beginnt.
+        segment_sources: List[Tuple[int, int, str]] = []
+        explicit_segments = [
+            item for item in entry.get("segments", []) if "row_start" in item
+        ]
+        coverage: List[Tuple[int, int, str]] = []
+        cursor = 0
+        for segment in sorted(
+            explicit_segments, key=lambda item: int(item.get("row_start") or 0),
+        ):
+            start = int(segment.get("row_start") or 0)
+            if start > cursor:
+                coverage.append((cursor, start - cursor, "table"))
+            coverage.append((start, int(segment.get("rows") or 0), "continuation"))
+            cursor = start + int(segment.get("rows") or 0)
+        if cursor < len(entry["rows"]):
+            coverage.append((cursor, len(entry["rows"]) - cursor, "table"))
+        if not coverage:
+            coverage = [(0, len(entry["rows"]), "table")]
+
+        for segment_index, (start, count, segment_kind) in enumerate(coverage, start=1):
+            segment_id = f"{table_id}/segment:{segment_index:02d}"
+            segment_text = " || ".join(
+                " | ".join(cell.text for cell in row)
+                for row in entry["rows"][start:start + count]
+            )
+            _register(document, SourceRef(
+                source_id=segment_id,
+                document_id=document_id,
+                kind=SourceKind.TABLE_SEGMENT,
+                locator=f"rows:{start}-{start + count}",
+                text=segment_text,
+                char_start=-1,
+                char_end=-1,
+                parser_version=version,
+            ))
+            segment_sources.append((start, count, segment_id))
+            for segment in explicit_segments:
+                if (
+                    int(segment.get("row_start") or 0) == start
+                    and int(segment.get("rows") or 0) == count
+                    and not segment.get("segment_id")
+                ):
+                    segment["segment_id"] = segment_id
+                    segment["source_id"] = segment_id
+
+        def segment_for(row_index: int) -> str:
+            for start, count, segment_id in segment_sources:
+                if start <= row_index < start + count:
+                    return segment_id
+            return ""
+
         cells: List[List[CellModel]] = []
         row_sources: List[SourceRef] = []
         for row_index, row in enumerate(entry["rows"]):
@@ -487,6 +541,8 @@ def build_document(
                     text=text_cell,
                     row=row_index,
                     col=col_index,
+                    row_id=row_source,
+                    segment_id=segment_for(row_index),
                     header_path=paths[col_index] if col_index < len(paths) else [],
                     row_path=_row_path(row),
                     footnote_ids=linked,

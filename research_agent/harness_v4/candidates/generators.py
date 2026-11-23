@@ -205,6 +205,8 @@ def generate_table(
                         "row_label": row_label,
                         "caption": label,
                         "table_id": table.table_id,
+                        "row_id": cell.row_id,
+                        "segment_id": cell.segment_id,
                         "cell_number": f"{index + 1}/{len(numbers)}",
                     },
                     hypotheses=hypotheses,

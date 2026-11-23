@@ -27,6 +27,7 @@ class SourceKind(str, Enum):
     TABLE = "table"
     TABLE_HEADER = "table_header"
     TABLE_ROW = "table_row"
+    TABLE_SEGMENT = "table_segment"
     TABLE_CELL = "table_cell"
     FOOTNOTE = "footnote"
 
@@ -94,6 +95,8 @@ class CellModel:
     text: str
     row: int
     col: int
+    row_id: str = ""
+    segment_id: str = ""
     header_path: List[str] = dcfield(default_factory=list)
     row_path: List[str] = dcfield(default_factory=list)
     footnote_ids: List[str] = dcfield(default_factory=list)
