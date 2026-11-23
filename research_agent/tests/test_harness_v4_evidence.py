@@ -143,14 +143,28 @@ def test_satz_mit_zwei_armen_wird_satzintern_gepaart():
     )
 
 
-def test_paarung_nutzt_nur_den_vorangehenden_arm():
-    sentence = "The mean score was 12.4 in the intervention group, control 8.2."
+def test_paarung_nimmt_naechsten_arm_in_beide_richtungen():
+    sentence = "12.4 in the intervention group and 8.2 in the control group."
     first = pair_arm_in_sentence(sentence, "12.4", RECORD)
     second = pair_arm_in_sentence(sentence, "8.2", RECORD)
     assert first is not None and first[0] == "intervention"
     assert second is not None and second[0] == "comparator"
     # Ohne Armnamen in Reichweite: keine Zuordnung.
     assert pair_arm_in_sentence("12.4 was observed.", "12.4", RECORD) is None
+    # Vorwaertsregel: nur Arme vor der Zahl, hoechstens 60 Zeichen.
+    assert pair_arm_in_sentence(
+        sentence, "12.4", RECORD, window=60, preceding_only=True
+    ) is None
+    before = "Intervention 12.4, control 8.2."
+    assert pair_arm_in_sentence(
+        before, "12.4", RECORD, window=60, preceding_only=True
+    )[0] == "intervention"
+    assert pair_arm_in_sentence(
+        before, "8.2", RECORD, window=60, preceding_only=True
+    )[0] == "comparator"
+    # Weiter als 120 Zeichen entfernt: keine Zuordnung.
+    far = "Intervention " + "x" * 130 + " 12.4"
+    assert pair_arm_in_sentence(far, "12.4", RECORD) is None
 
 
 def test_ohne_armevidenz_wird_nicht_geraten():

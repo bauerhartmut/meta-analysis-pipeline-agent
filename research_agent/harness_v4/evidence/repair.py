@@ -157,9 +157,18 @@ def _arm_positions(text: str, record: Dict[str, Any]) -> List[Tuple[int, str]]:
 
 
 def pair_arm_in_sentence(
-    sentence: str, value_raw: str, record: Dict[str, Any], window: int = 120
+    sentence: str,
+    value_raw: str,
+    record: Dict[str, Any],
+    window: int = 120,
+    preceding_only: bool = False,
 ) -> Optional[Tuple[str, int]]:
-    """Ordnet eine Zahl dem naechsten vorangehenden Armnamen zu."""
+    """Ordnet eine Zahl dem naechsten Armnamen zu (vor oder nach der Zahl).
+
+    Die reine Vorwaertsregel (nur Arme vor der Zahl, 60 Zeichen) senkte den
+    Key-Recall auf 0,2828 und ist deshalb verworfen; die gemessene Fassung
+    nimmt den naechsten Arm in beide Richtungen.
+    """
     if not sentence or not value_raw:
         return None
     pattern = re.compile(
@@ -172,11 +181,18 @@ def pair_arm_in_sentence(
     if not positions:
         return None
     for occurrence in occurrences:
-        nearby = [
-            (abs(position - occurrence), position, arm)
-            for position, arm in positions
-            if abs(position - occurrence) <= window
-        ]
+        if preceding_only:
+            nearby = [
+                (occurrence - position, position, arm)
+                for position, arm in positions
+                if 0 <= occurrence - position <= window
+            ]
+        else:
+            nearby = [
+                (abs(position - occurrence), position, arm)
+                for position, arm in positions
+                if abs(position - occurrence) <= window
+            ]
         if not nearby:
             continue
         nearby.sort()

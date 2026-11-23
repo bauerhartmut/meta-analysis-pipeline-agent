@@ -20,6 +20,7 @@ Messung auf Dev; Leitplanken: Key-Recall ≥ 0,3460, Cell-Precision ≥ 0,4613.
 | **B4** Zeitpunkt/Baseline | 0,3467 (510) | 0,4623 | 0,0986 (145) | **0,5273** (145/275) | 275 / 1 261 / 1 496 |
 | **B5** Ereignisformate (binär begrenzt) | **0,3521** (518) | 0,4406 | **0,0999** (147) | **0,5385** (147/273) | 273 / 1 178 / 1 581 |
 | **B5b** Prosa-Gruppengröße nur an der Zahl | 0,3481 (512) | 0,4407 | 0,0999 (147) | **0,5385** (147/273) | 273 / 1 161 / 1 598 |
+| **B6** n/N-Arm aus Caption/Kopfzeile | 0,3487 (513) | 0,4409 | 0,0999 (147) | **0,5385** (147/273) | 273 / 1 161 / 1 598 |
 
 Beide Leitplanken sind nach jedem Schritt eingehalten: Key-Recall sinkt nie
 unter 0,3460, Cell-Precision nie unter 0,4613. Die Cell-Precision steigt über
@@ -123,6 +124,41 @@ Zeitpunktart aus, verändert die Auswahl aber nicht (Begründung in §4).
   verbleibenden Gruppengrößen-Konflikte (278) entstehen durch mehrere Arme im
   selben Satz und studienspezifische Labels, nicht durch Satzstreuung.
 
+### B6 — Satz- und Arm-Paarung: gemessen, Vorwärtsregel verworfen
+
+- `evidence/repair.py`: `pair_arm_in_sentence` kann optional nur Arme **vor**
+  der Zahl im 60-Zeichen-Fenster nehmen (`preceding_only`). Aktiv bleibt die
+  beidseitige Nähepaarung; die Vorwärtsregel ist als Option getestet, aber
+  nicht im Lauf.
+- `semantics/binder.py`: Bei `n/N`-Kandidaten ohne Arm im spaltenspezifischen
+  Kopfpfad werden Caption und alle Kopfzeilen geprüft. Nennt genau eine Quelle
+  einen Arm, gilt er als lokale Armquelle (`arm_aus_tabellenkontext`); nennen
+  sie beide Arme, bleibt das Feld offen.
+
+Gemessene Varianten auf Dev 379 (Ziel: Konflikte und Armfehler senken, Key
+≥ 0,3460, Cell-Precision ≥ 0,4613):
+
+| Variante | Key-Recall | Konflikte | Armfehler | Zell-Precision |
+|---|---:|---:|---:|---:|
+| Vorwärtsregel für alle Statistiken | 0,2828 (416) | **258** | 111 | 0,5401 |
+| + Einzelarm-Rückfall (folgender Arm) | 0,2828 (416) | 258 | 111 | 0,5401 |
+| + folgender Arm bis 120 Zeichen | 0,3052 (449) | 290 | 111 | 0,5385 |
+| Vorangehenden Arm bevorzugen, sonst Nähe | 0,3216 (473) | 308 | 111 | 0,5385 |
+| Vorwärtsregel nur für Gruppengrößen | 0,2842 (418) | 260 | 111 | 0,5401 |
+| **Nur n/N-Armquelle (aktiv)** | **0,3487** (513) | 340 | **111** | **0,5385** |
+
+- Die Vorwärtsregel senkt die Konflikte stark (339 → 258), aber sie zerstört
+  Key-Recall: Zahlen wie „12.4 in the intervention group“ haben den Arm nach
+  der Zahl, und bei mehreren Zahlen im Satz bleibt die zweite Zahl ohne
+  vorangehenden Arm. Das ist keine Präzisions-, sondern eine Bindungsfrage:
+  647 statt 551 Fälle bleiben unzureichend gebunden. Die Leitplanke Key
+  ≥ 0,3460 ist damit verletzt; **die Regel ist verworfen**, nicht nur
+  abgeschwächt.
+- Der n/N-Hebel hält beide Leitplanken: Key 0,3487, Cell-Precision 0,5385,
+  Armfehler 117 → 111, Zell-Recall 147. Die Konflikte steigen um 1 auf 340,
+  weil eine zusätzliche Armzuordnung einen Gleichstand erzeugt. Das ist ein
+  kleiner, belegter Netto-Gewinn bei den Armfehlern, kein Konfliktgewinn.
+
 ### B4 — Zeitpunkt, Baseline und Change
 
 - `semantics/binder.py`: `timepoint_kind` trennt `baseline`, `follow_up` und
@@ -164,8 +200,11 @@ Recall-Steigerung und bleibt als offene Baustelle dokumentiert.
 
 ## 4. Grenzen
 
-- **Ziel 0,20 Zell-Recall nicht erreicht** (0,0999). B1–B5b adressieren die
-  Bindung, nicht die 339 verbleibenden Konflikte und 552 Bindungsfälle.
+- **Ziel 0,20 Zell-Recall nicht erreicht** (0,0999). B1–B6 adressieren die
+  Bindung, nicht die 340 verbleibenden Konflikte und 551 Bindungsfälle.
+- **Vorwärtsregel verworfen:** Nur Arme vor der Zahl zu paaren kostet 96
+  Key-Treffer (0,2828). Die beidseitige Nähepaarung bleibt aktiv; sie ist
+  semantisch schwächer, aber recall-erhaltend.
 - **Zeilenbindung verbessert** (0,6474 statt 0,6000), vor allem durch die
   typisierten Ereigniszeilen. Der nächste Hebel sind Arm- und Satzpaarung,
   nicht die Zeilenidentität allein.
@@ -178,7 +217,10 @@ Recall-Steigerung und bleibt als offene Baustelle dokumentiert.
 - **97 Goldwerte stehen nicht im Text** (Dach 0,9341); 38 weitere stehen im
   Text, werden aber nicht als Kandidat erzeugt.
 - **Ereignisse bleiben schwach:** 2 von 142 korrekt; Arm nur in Caption oder
-  separater Kopfzeile. 339 Konflikte und 552 Bindungsfälle bleiben offen.
+  separater Kopfzeile. 340 Konflikte und 551 Bindungsfälle bleiben offen.
+- **n/N-Armquelle greift selten:** Sie hilft nur, wenn Caption oder Kopfzeile
+  genau einen Arm nennen. Zeitpunktkodierte Spalten wie `SD48W`/`SD24W`
+  bleiben offen, weil die Dauer kein Lexikon-Arm ist.
 
 ## 5. Geänderte Dateien, Tests, Reproduktion
 
@@ -189,7 +231,7 @@ Geändert: `research_agent/harness_v4/models.py`,
 `data/harness_v4/phaseB_b1_dev379`, `phaseB_b2_dev379`, `phaseB_b3_dev379`,
 `phaseA_diagnose_nach_phaseB`; Dokumentmodell neu erzeugt.
 
-Tests: **203 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
+Tests: **205 passed** (v4 und v3). Commits: B1 `30f7003`, B2 `b4bc4dc`,
 B3 `a152a4f`, B3b/B4 `d848e8b`, B5/B5b siehe `git log`.
 
 ```bash

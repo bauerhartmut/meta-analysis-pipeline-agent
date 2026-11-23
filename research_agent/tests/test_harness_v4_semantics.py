@@ -186,6 +186,69 @@ def test_ereignis_werttyp_wird_nicht_als_prozent_ausgegeben():
     assert assignment.reason == "prozent_ist_keine_zielgroesse"
 
 
+def test_n_ueber_n_arm_aus_caption():
+    doc = build_document(
+        """# Results
+
+Table 1. Intervention group response.
+
+| Group | n/N (%) |
+|---|---|
+| Response | 5/10 (50.0) |
+| No response | 5/10 (50.0) |
+""",
+        "PMC_NCAP",
+    )
+    binary = {**RECORD, "context": {**RECORD["context"], "outcome_type": "binary"}}
+    table = doc.tables[0]
+    candidate = Candidate(
+        candidate_id="PMC_NCAP|table|1", document_id="PMC_NCAP",
+        record_id="test:1", value_raw="5", value_normalized=5.0,
+        generation_path="table", generation_paths=["table"],
+        source_refs=["PMC_NCAP#cell"],
+        context={
+            "header": "n/N (%)", "value_type": "n_over_N",
+            "table_id": table.table_id, "caption": "1 Intervention group response.",
+        },
+    )
+    assignment = Binder(doc, binary).bind(candidate)
+    assert assignment.arm == "intervention"
+    assert assignment.field == "intervention_events"
+    assert "bildunterschrift" in assignment.rule or "tabellenkontext" in assignment.rule
+
+
+def test_n_ueber_n_arm_aus_beiden_captions_bleibt_offen():
+    doc = build_document(
+        """# Results
+
+Table 1. Intervention group versus control group response.
+
+| Group | n/N (%) |
+|---|---|
+| Response | 5/10 (50.0) |
+| No response | 5/10 (50.0) |
+""",
+        "PMC_NCAP2",
+    )
+    binary = {**RECORD, "context": {**RECORD["context"], "outcome_type": "binary"}}
+    table = doc.tables[0]
+    candidate = Candidate(
+        candidate_id="PMC_NCAP2|table|1", document_id="PMC_NCAP2",
+        record_id="test:1", value_raw="5", value_normalized=5.0,
+        generation_path="table", generation_paths=["table"],
+        source_refs=["PMC_NCAP2#cell"],
+        context={
+            "header": "n/N (%)", "value_type": "n_over_N",
+            "table_id": table.table_id,
+            "caption": "1 Intervention group versus control group response.",
+        },
+    )
+    assignment = Binder(doc, binary).bind(candidate)
+    assert assignment.arm == ""
+    assert assignment.status == "ambiguous"
+    assert "mehrere_arme" in assignment.reason
+
+
 def test_zeitpunkt_arten_getrennt():
     baseline = bind(make(10.0, header="Intervention / Mean", row_label="Baseline"))
     follow = bind(make(12.4, header="Intervention / Mean", row_label="Week 12"))

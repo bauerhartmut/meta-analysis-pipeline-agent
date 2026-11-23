@@ -205,6 +205,9 @@ class Binder:
                 return next(iter(arms)), f"arm_aus_{label}", []
             if len(arms) > 1:
                 return "", f"mehrere_arme_im_{label}", sorted(arms)
+        table_arm = self._n_over_n_arm(candidate)
+        if table_arm:
+            return table_arm, "arm_aus_tabellenkontext", []
         hypothesis_arms = {
             hypothesis.arm for hypothesis in candidate.hypotheses if hypothesis.arm
         }
@@ -215,6 +218,33 @@ class Binder:
         return "", "arm_fehlt", []
 
     # ----------------------------------------------------------- Statistik
+    def _n_over_n_arm(self, candidate: Candidate) -> str:
+        """Arm aus Caption oder einer separaten Kopfzeile bei n/N-Tabellen.
+
+        Der spaltenspezifische Kopfpfad enthaelt oft nur Zeitpunkt und
+        Groessenart ("SD48W, n/N (%)"). Nennt die Caption oder eine andere
+        Kopfzeile genau einen Arm, ist das eine lokale, belegte Quelle; nennt
+        sie beide, bleibt die Zuordnung offen.
+        """
+        header = str(candidate.context.get("header") or "")
+        is_n_over_n = (
+            str(candidate.context.get("value_type") or "") == "n_over_N"
+            or "n/n" in header.lower()
+        )
+        if not is_n_over_n:
+            return ""
+        table_id = str(candidate.context.get("table_id") or "")
+        table = self.document.table(table_id) if table_id else None
+        if table is None:
+            return ""
+        texts = [str(candidate.context.get("caption") or ""), table.caption]
+        texts += [" | ".join(str(cell) for cell in row) for row in table.header_rows]
+        found: Set[str] = set()
+        for text in texts:
+            if text.strip():
+                found |= self._arms_in(text, use_alias=True)
+        return next(iter(found)) if len(found) == 1 else ""
+
     def _statistic(self, candidate: Candidate) -> Tuple[str, str, List[str]]:
         declared = str(candidate.context.get("declared") or "")
         if declared == "group_size":
