@@ -1,0 +1,64 @@
+{
+  "champion": {
+    "end_to_end": {
+      "tp": 941,
+      "fp": 250,
+      "fn": 361,
+      "precision": 0.790092,
+      "recall": 0.722734,
+      "f1": 0.754914
+    },
+    "conditional": {
+      "tp": 941,
+      "fp": 250,
+      "fn": 339,
+      "precision": 0.790092,
+      "recall": 0.735156,
+      "f1": 0.761635
+    },
+    "goldzellen": 1302,
+    "vorhersagezellen": 1191,
+    "zellen_ohne_gold": 36,
+    "fn_ohne_vorhersage": 22,
+    "records_bewertet": 285,
+    "records": 320,
+    "coverage": {
+      "record_coverage": 0.890625,
+      "cell_coverage": 0.914747,
+      "cell_recall": 0.722734
+    }
+  },
+  "challenger": {
+    "end_to_end": {
+      "tp": 941,
+      "fp": 224,
+      "fn": 361,
+      "precision": 0.807725,
+      "recall": 0.722734,
+      "f1": 0.76287
+    },
+    "conditional": {
+      "tp": 941,
+      "fp": 224,
+      "fn": 339,
+      "precision": 0.807725,
+      "recall": 0.735156,
+      "f1": 0.769734
+    },
+    "goldzellen": 1302,
+    "vorhersagezellen": 1165,
+    "zellen_ohne_gold": 36,
+    "fn_ohne_vorhersage": 22,
+    "records_bewertet": 285,
+    "records": 320,
+    "coverage": {
+      "record_coverage": 0.890625,
+      "cell_coverage": 0.894777,
+      "cell_recall": 0.722734
+    }
+  },
+  "diff_tp": 0,
+  "diff_fp": -26,
+  "diff_fn": 0,
+  "n": 320
+}

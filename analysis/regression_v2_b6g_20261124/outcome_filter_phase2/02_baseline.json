@@ -1,0 +1,76 @@
+{
+  "head": "158a4c8",
+  "branch": "master",
+  "v2_datei": "D:/daswu/AIResearch/public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/predictions_nachzug_20261122.jsonl",
+  "v2_sha256": "86fa4eb0ce36050aec5ef3713f1a4d440fea5f280ad93fb7e097a5ced5caff6c",
+  "gold_datei": "D:/daswu/AIResearch/public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+  "gold_sha256": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce59061a3d00c59d",
+  "b6_datei": "D:/daswu/AIResearch/data/harness_v4/phaseB_b6g_dev379/resolution.json",
+  "b6_sha256": "2f5de32bd616ccf5a4b17ac2070dac178dc056980ae3a50d02bb89141130002b",
+  "scorer_datei": "D:/daswu/AIResearch/research_agent/harness_v3/evaluation.py",
+  "scorer_sha256": "8cb03aff52964694256f90fb2a1cb497361e13739351136d6676b2c3db83f217",
+  "toleranz": 1e-06,
+  "matching": "Feld+Arm",
+  "prompt": "v2_timepoint_cb (kanonisch v2_timepoint)",
+  "modell": "gwdg/glm-5.3",
+  "dev_ids_n": 379,
+  "disjunkt_n": 320,
+  "champion_dev": {
+    "end_to_end": {
+      "tp": 1086,
+      "fp": 261,
+      "fn": 385,
+      "precision": 0.806236,
+      "recall": 0.738273,
+      "f1": 0.770759
+    },
+    "conditional": {
+      "tp": 1086,
+      "fp": 261,
+      "fn": 291,
+      "precision": 0.806236,
+      "recall": 0.788671,
+      "f1": 0.797357
+    },
+    "goldzellen": 1471,
+    "vorhersagezellen": 1347,
+    "zellen_ohne_gold": 7,
+    "fn_ohne_vorhersage": 94,
+    "records_bewertet": 346,
+    "records": 379,
+    "coverage": {
+      "record_coverage": 0.912929,
+      "cell_coverage": 0.915704,
+      "cell_recall": 0.738273
+    }
+  },
+  "champion_disjunkt": {
+    "end_to_end": {
+      "tp": 941,
+      "fp": 250,
+      "fn": 361,
+      "precision": 0.790092,
+      "recall": 0.722734,
+      "f1": 0.754914
+    },
+    "conditional": {
+      "tp": 941,
+      "fp": 250,
+      "fn": 339,
+      "precision": 0.790092,
+      "recall": 0.735156,
+      "f1": 0.761635
+    },
+    "goldzellen": 1302,
+    "vorhersagezellen": 1191,
+    "zellen_ohne_gold": 36,
+    "fn_ohne_vorhersage": 22,
+    "records_bewertet": 285,
+    "records": 320,
+    "coverage": {
+      "record_coverage": 0.890625,
+      "cell_coverage": 0.914747,
+      "cell_recall": 0.722734
+    }
+  }
+}
