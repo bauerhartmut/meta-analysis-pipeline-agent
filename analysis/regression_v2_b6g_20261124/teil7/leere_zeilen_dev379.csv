@@ -1,0 +1,30 @@
+record_id,finish_reason,parse_error,error,failed,fehlerklasse,prompt_version,max_tokens
+yun2024:1,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:130,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:137,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:167,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:168,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:209,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:213,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:216,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:268,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:269,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:270,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:271,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:273,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:304,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:402,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:404,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:406,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:407,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:525,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:556,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:557,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:558,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:63,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:65,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:66,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:671,,kein_json,TimeoutError: The read operation timed out,True,json_kaputt,v2_timepoint_cb,32000
+yun2024:672,,kein_json,TimeoutError: The read operation timed out,True,json_kaputt,v2_timepoint_cb,32000
+yun2024:674,,kein_json,TimeoutError: The read operation timed out,True,json_kaputt,v2_timepoint_cb,32000
+yun2024:688,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000

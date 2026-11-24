@@ -1,0 +1,23 @@
+record_id,finish_reason,parse_error,error,failed,fehlerklasse,prompt_version,max_tokens
+yun2024:159,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:247,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:319,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:320,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:321,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:322,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:323,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:324,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:387,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:388,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:392,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:393,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:394,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:395,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:473,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:527,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:582,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:624,length,kein_json,,True,length_ohne_ergebnis,v2_timepoint_cb,32000
+yun2024:662,,kein_json,TimeoutError: The read operation timed out,True,json_kaputt,v2_timepoint_cb,32000
+yun2024:670,,kein_json,TimeoutError: The read operation timed out,True,json_kaputt,v2_timepoint_cb,32000
+yun2024:8,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000
+yun2024:9,stop,keine_verwertbaren_zellen,,False,,v2_timepoint_cb,32000

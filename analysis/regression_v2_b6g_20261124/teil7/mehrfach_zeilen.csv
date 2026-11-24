@@ -1,0 +1,6 @@
+record_id,zeilen_gesamt,prompt_version,max_tokens
+yun2024:1,4,v2_timepoint_cb,32000
+yun2024:130,4,v2_timepoint_cb,32000
+yun2024:137,3,v2_timepoint_cb,32000
+yun2024:167,3,v2_timepoint_cb,32000
+yun2024:168,3,v2_timepoint_cb,32000
