@@ -1,0 +1,194 @@
+{
+  "felder": {
+    "intervention_group_size": {
+      "gold": 364,
+      "v2_tp": 281,
+      "v2_fp": 47,
+      "v2_fn": 83,
+      "b6_tp": 58,
+      "b6_fp": 20,
+      "b6_fn": 306,
+      "b6_resolved": 78
+    },
+    "intervention_events": {
+      "gold": 71,
+      "v2_tp": 47,
+      "v2_fp": 14,
+      "v2_fn": 24,
+      "b6_tp": 1,
+      "b6_fp": 6,
+      "b6_fn": 70,
+      "b6_resolved": 7
+    },
+    "intervention_mean": {
+      "gold": 163,
+      "v2_tp": 119,
+      "v2_fp": 54,
+      "v2_fn": 44,
+      "b6_tp": 3,
+      "b6_fp": 23,
+      "b6_fn": 160,
+      "b6_resolved": 26
+    },
+    "intervention_standard_deviation": {
+      "gold": 137,
+      "v2_tp": 102,
+      "v2_fp": 18,
+      "v2_fn": 35,
+      "b6_tp": 3,
+      "b6_fp": 13,
+      "b6_fn": 134,
+      "b6_resolved": 16
+    },
+    "comparator_group_size": {
+      "gold": 364,
+      "v2_tp": 284,
+      "v2_fp": 41,
+      "v2_fn": 80,
+      "b6_tp": 74,
+      "b6_fp": 21,
+      "b6_fn": 290,
+      "b6_resolved": 95
+    },
+    "comparator_events": {
+      "gold": 71,
+      "v2_tp": 47,
+      "v2_fp": 16,
+      "v2_fn": 24,
+      "b6_tp": 1,
+      "b6_fp": 2,
+      "b6_fn": 70,
+      "b6_resolved": 3
+    },
+    "comparator_mean": {
+      "gold": 164,
+      "v2_tp": 110,
+      "v2_fp": 56,
+      "v2_fn": 54,
+      "b6_tp": 4,
+      "b6_fp": 25,
+      "b6_fn": 160,
+      "b6_resolved": 29
+    },
+    "comparator_standard_deviation": {
+      "gold": 137,
+      "v2_tp": 96,
+      "v2_fp": 22,
+      "v2_fn": 41,
+      "b6_tp": 3,
+      "b6_fp": 16,
+      "b6_fn": 134,
+      "b6_resolved": 19
+    }
+  },
+  "trace_seed_verwendet": 20261124,
+  "trace_gold_unter_kandidaten": 15,
+  "trace_n": 15,
+  "trace_docs": 14,
+  "b6_resolved_total": 273,
+  "b6_resolved_ohne_goldfeld": 54,
+  "b6_resolved_ohne_goldfeld_nach_feld": {
+    "intervention_mean": 14,
+    "comparator_mean": 14,
+    "comparator_standard_deviation": 11,
+    "comparator_group_size": 4,
+    "intervention_standard_deviation": 9,
+    "intervention_group_size": 2
+  },
+  "b6_fp_ohne_goldfeld": 54,
+  "b6_fp_total": 126,
+  "nur_v2_dev": 948,
+  "nur_b6_dev": 9,
+  "beide_dev": 138,
+  "keiner_dev": 376,
+  "top11_docs": [
+    {
+      "document_id": "PMC3475525",
+      "records": 24,
+      "gold": 144
+    },
+    {
+      "document_id": "PMC5459456",
+      "records": 16,
+      "gold": 92
+    },
+    {
+      "document_id": "PMC115849",
+      "records": 29,
+      "gold": 62
+    },
+    {
+      "document_id": "PMC3654355",
+      "records": 10,
+      "gold": 60
+    },
+    {
+      "document_id": "PMC3169777",
+      "records": 15,
+      "gold": 58
+    },
+    {
+      "document_id": "PMC2972614",
+      "records": 10,
+      "gold": 54
+    },
+    {
+      "document_id": "PMC4215531",
+      "records": 9,
+      "gold": 46
+    },
+    {
+      "document_id": "PMC5777419",
+      "records": 8,
+      "gold": 40
+    },
+    {
+      "document_id": "PMC4319071",
+      "records": 6,
+      "gold": 36
+    },
+    {
+      "document_id": "PMC5874317",
+      "records": 6,
+      "gold": 36
+    },
+    {
+      "document_id": "PMC5154016",
+      "records": 6,
+      "gold": 36
+    }
+  ],
+  "docs_mit_dup_groupsize": 57,
+  "recs_mit_dup_groupsize": 349,
+  "fn_rest_n": 502,
+  "fn_rest_klassen": {
+    "fehlender_kandidat": 136,
+    "konflikt": 340,
+    "falscher_zeitpunkt": 18,
+    "falscher_endpunkt": 1,
+    "falscher_wert": 7
+  },
+  "fn_rest_v2_tp": 366,
+  "v2_fp_nach_feld": {
+    "intervention_group_size": 47,
+    "intervention_mean": 54,
+    "comparator_mean": 56,
+    "comparator_group_size": 41,
+    "comparator_events": 16,
+    "intervention_events": 14,
+    "intervention_standard_deviation": 18,
+    "comparator_standard_deviation": 22
+  },
+  "v2_fn_nach_feld": {
+    "intervention_group_size": 83,
+    "intervention_mean": 44,
+    "intervention_standard_deviation": 35,
+    "comparator_mean": 54,
+    "comparator_standard_deviation": 41,
+    "comparator_group_size": 80,
+    "intervention_events": 24,
+    "comparator_events": 24
+  },
+  "v2_fp_summe": 268,
+  "v2_fn_summe": 385
+}
