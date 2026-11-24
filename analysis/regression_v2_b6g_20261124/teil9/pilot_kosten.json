@@ -1,0 +1,10 @@
+{
+  "aufrufe": 38,
+  "records": 19,
+  "prompt_tokens": 10073,
+  "completion_tokens": 5248,
+  "dauer_s": 45.5,
+  "http429": 2,
+  "versuch2_noetig": 19,
+  "tokens_gesamt": 15321
+}

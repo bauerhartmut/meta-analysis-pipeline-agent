@@ -1,0 +1,9 @@
+feld,vorher_tp,vorher_fp,vorher_fn,nachher_tp,nachher_fp,nachher_fn
+comparator_events,47,16,24,47,16,24
+comparator_group_size,284,41,80,284,41,80
+comparator_mean,110,56,54,110,56,54
+comparator_standard_deviation,96,22,41,96,22,41
+intervention_events,47,14,24,47,14,24
+intervention_group_size,281,47,83,281,47,83
+intervention_mean,119,54,44,119,54,44
+intervention_standard_deviation,102,18,35,102,18,35
