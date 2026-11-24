@@ -513,7 +513,7 @@ def test_neue_strategie_nutzt_den_retry_manager(monkeypatch) -> None:
     ]
     gesehen: list[float] = []
 
-    def fake_once(model, prompt, key, base, timeout=300.0):
+    def fake_once(model, prompt, key, base, timeout=300.0, reasoning_effort=None):
         gesehen.append(timeout)
         return dict(antworten[min(len(gesehen) - 1, len(antworten) - 1)])
 
@@ -530,7 +530,7 @@ def test_neue_strategie_nutzt_den_retry_manager(monkeypatch) -> None:
 def test_standardstrategie_behaelt_den_alten_aufrufpfad(monkeypatch) -> None:
     gesehen: list[float] = []
 
-    def fake_once(model, prompt, key, base, timeout=300.0):
+    def fake_once(model, prompt, key, base, timeout=300.0, reasoning_effort=None):
         gesehen.append(timeout)
         return {"http_status": 200, "content": '{"cells": []}', "finish_reason": "stop",
                 "completion_tokens": 1, "elapsed_s": 1.0, "error": ""}

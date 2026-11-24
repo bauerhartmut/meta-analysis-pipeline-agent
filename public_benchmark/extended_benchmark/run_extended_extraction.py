@@ -78,6 +78,10 @@ RETRY_MAX_TOKENS = 32000
 # Zellen. Ein erneuter Loop kostet damit hoechstens REPAIR_MAX_TOKENS.
 REPAIR_MAX_TOKENS = 6000
 REPAIR_TEXT_LIMIT = 15000
+# Das Reasoning-Budget ist opt-in (V2.2-C): ohne Flag wird kein
+# reasoning_effort-Feld gesendet, der Payload bleibt byte-identisch zu bisher.
+# Mit Flag genau ein Zusatzfeld, der Prompt bleibt unveraendert.
+REASONING_EFFORT_MODI = ("low", "medium", "high")
 # Die Gruppengroessen-Zeile ist opt-in: in der Fassung ``lang`` verdreifachte sie
 # im 12-Record-Pilot die Primaerausfaelle (6 statt 2), in ``kurz`` ist sie eine
 # reine Feldvorgabe. Standard ist keine Zeile (``aus``).
@@ -491,6 +495,7 @@ def call(
     attempts: int = 4,
     *,
     strategie: str = "alt",
+    reasoning_effort: str | None = None,
 ) -> dict[str, Any]:
     if strategie == "neu":
         # Gedeckelt auf die Standardgrenze; `attempts` bleibt in der Signatur,
@@ -499,7 +504,9 @@ def call(
             max_versuche=max(1, min(attempts, retry_manager.STANDARD.max_versuche))
         )
         antwort, versuche = retry_manager.fuehre_aus(
-            lambda timeout: _call_once(model, prompt, key, base, timeout=timeout),
+            lambda timeout: _call_once(
+                model, prompt, key, base, timeout=timeout, reasoning_effort=reasoning_effort
+            ),
             policy,
             melde=lambda klasse, nummer, warte: print(
                 f"  {model['id']} {klasse}, warte {warte:.1f}s (Versuch {nummer})", flush=True
@@ -509,7 +516,7 @@ def call(
         return antwort
     last: dict[str, Any] | None = None
     for attempt in range(1, attempts + 1):
-        last = _call_once(model, prompt, key, base)
+        last = _call_once(model, prompt, key, base, reasoning_effort=reasoning_effort)
         status = last.get("http_status")
         if status == 200 and last.get("content"):
             return last
@@ -522,10 +529,15 @@ def call(
     return last or {"http_status": 0, "error": "kein Versuch", "content": ""}
 
 
-def _call_once(
-    model: dict[str, Any], prompt: str, key: str, base: str, timeout: float = 300.0
+def baue_payload(
+    model: dict[str, Any], prompt: str, reasoning_effort: str | None = None
 ) -> dict[str, Any]:
-    payload = {
+    """Request-Payload fuer /chat/completions.
+
+    Ohne Flag (None) kein reasoning_effort-Feld: byte-identisch zum bisherigen
+    V2-Payload. Mit Flag genau ein Zusatzfeld, der Prompt bleibt unveraendert.
+    """
+    payload: dict[str, Any] = {
         "model": model["id"],
         "messages": [
             {"role": "system", "content": SYSTEM + (f"\nSession tag: {SESSION_TAG}" if SESSION_TAG else "")},
@@ -534,6 +546,20 @@ def _call_once(
         "temperature": 0.0,
         "max_tokens": model["max_tokens"],
     }
+    if reasoning_effort is not None:
+        payload["reasoning_effort"] = reasoning_effort
+    return payload
+
+
+def _call_once(
+    model: dict[str, Any],
+    prompt: str,
+    key: str,
+    base: str,
+    timeout: float = 300.0,
+    reasoning_effort: str | None = None,
+) -> dict[str, Any]:
+    payload = baue_payload(model, prompt, reasoning_effort)
     request = urllib.request.Request(
         f"{base}/chat/completions",
         data=json.dumps(payload).encode("utf-8"),
@@ -569,6 +595,8 @@ def _call_once(
     try:
         data = json.loads(body)
         choice = (data.get("choices") or [{}])[0]
+        usage = data.get("usage") or {}
+        details = usage.get("completion_tokens_details") or {}
         content = (choice.get("message") or {}).get("content") or ""
         # Alle Aufrufe laufen hier durch, auch Retry und Reparatur; damit ist das
         # der einzige Ort, an dem Input- und Output-Tokens vollstaendig anfallen.
@@ -585,8 +613,9 @@ def _call_once(
             "error": "",
             "content": content,
             "finish_reason": choice.get("finish_reason", ""),
-            "completion_tokens": (data.get("usage") or {}).get("completion_tokens"),
+            "completion_tokens": usage.get("completion_tokens"),
             "reasoning_chars": len((choice.get("message") or {}).get("reasoning_content") or ""),
+            "reasoning_tokens": usage.get("reasoning_tokens", details.get("reasoning_tokens")),
             "retry_after": retry_after,
         }
     except json.JSONDecodeError:
@@ -750,6 +779,12 @@ def main() -> int:
         help="v8: v7 plus erzwungene Quellenangabe (row_label, Spaltenkoepfe) vor den Zellen",
     )
     parser.add_argument(
+        "--reasoning-effort",
+        choices=REASONING_EFFORT_MODI,
+        default=None,
+        help="reasoning_effort an das Gateway senden (low/medium/high); ohne Flag bleibt der Payload unveraendert",
+    )
+    parser.add_argument(
         "--last-timepoint",
         action="store_true",
         help="letzten berichteten Messzeitpunkt verlangen und Zeitpunkte mitliefern (v4_last_timepoint)",
@@ -885,7 +920,10 @@ def main() -> int:
         )
         if args.quellenzeile:
             prompt_version = VERSION_QUELLENZEILE
-        response = call(models[model], prompt, key, base, strategie=args.retry_strategie)
+        response = call(
+            models[model], prompt, key, base,
+            strategie=args.retry_strategie, reasoning_effort=args.reasoning_effort,
+        )
         primaer = response
         # Vor dem Retry festhalten: `response` zeigt danach auf die Wiederholung,
         # und die erste Antwort waere sonst verloren.
@@ -917,7 +955,10 @@ def main() -> int:
         # nicht wiederholt, sie kosten nur Tokens ohne Ergebnis.
         if diagnose == "json_kaputt":
             retry_grund = "json"
-            retry = call(models[model], prompt, key, base, strategie=args.retry_strategie)
+            retry = call(
+                models[model], prompt, key, base,
+                strategie=args.retry_strategie, reasoning_effort=args.reasoning_effort,
+            )
             r_cells, r_parse = parse_cells(retry.get("content") or "")
             if neu:
                 versuche.append(
@@ -948,7 +989,8 @@ def main() -> int:
             budget = dict(models[model])
             budget["max_tokens"] = min(REPAIR_MAX_TOKENS, int(budget.get("max_tokens") or REPAIR_MAX_TOKENS))
             repair = call(
-                budget, _prompt_repair(record, text, target), key, base, strategie=args.retry_strategie
+                budget, _prompt_repair(record, text, target), key, base,
+                strategie=args.retry_strategie, reasoning_effort=args.reasoning_effort,
             )
             pfad = "repair"
             inhalt_repair = repair.get("content") or ""
@@ -985,6 +1027,7 @@ def main() -> int:
             "finish_reason": response.get("finish_reason", ""),
             "completion_tokens": response.get("completion_tokens"),
             "reasoning_chars": response.get("reasoning_chars", 0),
+            "reasoning_tokens": response.get("reasoning_tokens"),
             "suspected_cache": (response.get("elapsed_s") or 0) < 1.0,
             "retried": retry is not None,
             "retry_grund": retry_grund,
@@ -1012,7 +1055,11 @@ def main() -> int:
             "repair_tokens": repair.get("completion_tokens") if repair else None,
             "repair_finish_reason": repair.get("finish_reason", "") if repair else "",
             "repair_fehlerklasse": repair_fehlerklasse,
-            "gateway_params": {"max_tokens": models[model]["max_tokens"], "temperature": 0.0},
+            "gateway_params": {
+                "max_tokens": models[model]["max_tokens"],
+                "temperature": 0.0,
+                "reasoning_effort": args.reasoning_effort,
+            },
             "prompt_version": prompt_version,
             "predicted": {"cells": cells},
             "rows": cells,
