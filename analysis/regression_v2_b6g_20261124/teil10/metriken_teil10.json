@@ -1,0 +1,211 @@
+{
+  "inputs": {
+    "records": "D:/daswu/AIResearch/public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+    "records_sha256": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce59061a3d00c59d",
+    "v2": "D:/daswu/AIResearch/public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/predictions_nachzug_20261122.jsonl",
+    "v2_sha256": "86fa4eb0ce36050aec5ef3713f1a4d440fea5f280ad93fb7e097a5ced5caff6c",
+    "b6": "D:/daswu/AIResearch/data/harness_v4/phaseB_b6g_dev379/resolution.json",
+    "b6_sha256": "2f5de32bd616ccf5a4b17ac2070dac178dc056980ae3a50d02bb89141130002b"
+  },
+  "scorer": {
+    "modul": "research_agent/harness_v3/evaluation.py",
+    "toleranz": 1e-06,
+    "schluessel": "Feld+Arm",
+    "formel": "F1 = 2*TP/(2*TP+FP+FN)"
+  },
+  "vergleichsmenge": {
+    "dev_ids": 379,
+    "common_dev": 379,
+    "missing_v2": 0,
+    "missing_rec": 0,
+    "gold_ohne_wert_records": 5,
+    "dup_records": 0,
+    "dup_runs": 0,
+    "goldzellen": 1471,
+    "extra_v2_ohne_goldkey": 83,
+    "extra_b6_ohne_goldkey": 54
+  },
+  "basis": {
+    "v2": {
+      "tp": 1086,
+      "fp": 261,
+      "fn": 385,
+      "precision": 0.806236,
+      "recall": 0.738273,
+      "f1": 0.770759
+    },
+    "b6": {
+      "tp": 147,
+      "fp": 126,
+      "fn": 1324,
+      "precision": 0.538462,
+      "recall": 0.099932,
+      "f1": 0.168578
+    }
+  },
+  "kategorien": {
+    "A": {
+      "n": 141,
+      "v2_tp": 138,
+      "b6_tp": 138,
+      "v2_fp_anteil": "n/a (goldbasiert)",
+      "b6_fp_anteil": "n/a (goldbasiert)"
+    },
+    "B": {
+      "n": 1051,
+      "v2_tp": 891,
+      "b6_tp": 0,
+      "v2_fp_anteil": "n/a (goldbasiert)",
+      "b6_fp_anteil": "n/a (goldbasiert)"
+    },
+    "C": {
+      "n": 5,
+      "v2_tp": 0,
+      "b6_tp": 3,
+      "v2_fp_anteil": "n/a (goldbasiert)",
+      "b6_fp_anteil": "n/a (goldbasiert)"
+    },
+    "D": {
+      "n": 73,
+      "v2_tp": 57,
+      "b6_tp": 6,
+      "v2_fp_anteil": "n/a (goldbasiert)",
+      "b6_fp_anteil": "n/a (goldbasiert)"
+    },
+    "E": {
+      "n": 201,
+      "v2_tp": 0,
+      "b6_tp": 0,
+      "v2_fp_anteil": "n/a (goldbasiert)",
+      "b6_fp_anteil": "n/a (goldbasiert)"
+    }
+  },
+  "feld": {
+    "events": {
+      "n": 142,
+      "v2_tp": 94,
+      "b6_tp": 2
+    },
+    "group_size": {
+      "n": 728,
+      "v2_tp": 565,
+      "b6_tp": 132
+    },
+    "mean": {
+      "n": 327,
+      "v2_tp": 229,
+      "b6_tp": 7
+    },
+    "standard_deviation": {
+      "n": 274,
+      "v2_tp": 198,
+      "b6_tp": 6
+    }
+  },
+  "arm": {
+    "comparator": {
+      "n": 736,
+      "v2_tp": 537,
+      "b6_tp": 82
+    },
+    "intervention": {
+      "n": 735,
+      "v2_tp": 549,
+      "b6_tp": 65
+    }
+  },
+  "konflikte": {
+    "D_gesamt": 73,
+    "b6_korrigiert_v2_fehler": 6,
+    "b6_verschlechtert_v2_treffer": 57,
+    "beide_falsch": 10,
+    "beide_richtig": 0
+  },
+  "ergaenzung": {
+    "C_gesamt": 5,
+    "C_b6_richtig_max": 3,
+    "C_b6_falsch_drohend": 2
+  },
+  "hybride": {
+    "V2_Basis": {
+      "tp": 1086,
+      "fp": 261,
+      "fn": 385,
+      "precision": 0.806236,
+      "recall": 0.738273,
+      "f1": 0.770759,
+      "f1_diff_vs_V2": 0.0
+    },
+    "B6_Basis": {
+      "tp": 147,
+      "fp": 126,
+      "fn": 1324,
+      "precision": 0.538462,
+      "recall": 0.099932,
+      "f1": 0.168578,
+      "f1_diff_vs_V2": -0.602181
+    },
+    "A1_B6_ergaenzt_fehlend": {
+      "tp": 1089,
+      "fp": 309,
+      "fn": 382,
+      "precision": 0.77897,
+      "recall": 0.740313,
+      "f1": 0.75915,
+      "f1_diff_vs_V2": -0.011609
+    },
+    "A2_Oracle_Ergaenzung": {
+      "tp": 1089,
+      "fp": 261,
+      "fn": 382,
+      "precision": 0.806667,
+      "recall": 0.740313,
+      "f1": 0.772067,
+      "f1_diff_vs_V2": 0.001308
+    },
+    "B1_B6_Vorrang_Konflikt": {
+      "tp": 1035,
+      "fp": 312,
+      "fn": 436,
+      "precision": 0.768374,
+      "recall": 0.703603,
+      "f1": 0.734564,
+      "f1_diff_vs_V2": -0.036195
+    },
+    "B2_Oracle_Konflikt": {
+      "tp": 1092,
+      "fp": 255,
+      "fn": 379,
+      "precision": 0.81069,
+      "recall": 0.742352,
+      "f1": 0.775018,
+      "f1_diff_vs_V2": 0.004259
+    },
+    "KOMBI_Oracle_A2_B2": {
+      "tp": 1095,
+      "fp": 255,
+      "fn": 376,
+      "precision": 0.811111,
+      "recall": 0.744392,
+      "f1": 0.77632,
+      "f1_diff_vs_V2": 0.005561
+    }
+  },
+  "robustheit_records": {
+    "mit_mind_1_B6_Mehrtreffer_C": 3,
+    "mit_mind_1_A1_Risiko": 2,
+    "mit_mind_1_B1_Risiko": 35,
+    "records_gesamt": 379
+  },
+  "qs": {
+    "identitaet_ok": true,
+    "leer_b6_ok": true,
+    "kombi_ohne_doppelzaehlung_ok": true,
+    "oracle_nicht_als_vorhersage_gespeichert": true
+  },
+  "deltas": {
+    "dA2_tp": 3,
+    "dB2_tp": 6,
+    "dK_tp": 9
+  }
+}
