@@ -1,0 +1,81 @@
+{
+  "git_head": "6045c4fe86de6bc6f65a3127c61ba5b03fea8e5b",
+  "mengenabgleich": {
+    "teil5_fn385_records": 149,
+    "teil5_keine_ausgabe_records": 87,
+    "teil6_ii_zeile_ohne_zellen_records": 28,
+    "teil6_iii_feld_fehlt_records": 59,
+    "teil6_ii_plus_iii": 87,
+    "teil7_fehlende_felder_zeilen": 389,
+    "teil7_records": 168,
+    "leere_zeilen_records": 51,
+    "leere_dev": 29,
+    "leere_disjunkt": 22,
+    "schnitt_teil5keine_teil6_ii": [
+      "yun2024:130",
+      "yun2024:137",
+      "yun2024:167",
+      "yun2024:168",
+      "yun2024:209",
+      "yun2024:213",
+      "yun2024:216",
+      "yun2024:268",
+      "yun2024:269",
+      "yun2024:270",
+      "yun2024:271",
+      "yun2024:273",
+      "yun2024:304",
+      "yun2024:402",
+      "yun2024:404",
+      "yun2024:406",
+      "yun2024:407",
+      "yun2024:525",
+      "yun2024:556",
+      "yun2024:557",
+      "yun2024:558",
+      "yun2024:63",
+      "yun2024:65",
+      "yun2024:66",
+      "yun2024:671",
+      "yun2024:672",
+      "yun2024:674",
+      "yun2024:688"
+    ],
+    "hinweis": "Teil6 ii(94 FN/28 Rec)+iii(112 FN/59 Rec)=206 Dev; disjunkt ii 22 + iii 161 = 183; Summe 389 = Teil7-Zeilen."
+  },
+  "upper_bound": {
+    "dev379": {
+      "n": 206,
+      "gold_im_text": 139,
+      "trunkationsbedingt_sicher": 1,
+      "im_prompt_trotzdem_fn": 138,
+      "kein_text_kein_volltext": 67
+    },
+    "disjunkt320": {
+      "n": 183,
+      "gold_im_text": 112,
+      "trunkationsbedingt_sicher": 10,
+      "im_prompt_trotzdem_fn": 102,
+      "kein_text_kein_volltext": 71
+    },
+    "trunkiert_nach_feld_arm": {
+      "events": {
+        "intervention": 1
+      },
+      "mean": {
+        "comparator": 5
+      },
+      "standard_deviation": {
+        "comparator": 5
+      }
+    }
+  },
+  "dokumente_ueber_limit": {
+    "n_records_mit_volltext_länger_45000": 64
+  },
+  "limit_logik": "build_prompt(): 'Publication excerpt:\\n' + text[:45000] (Head-Truncation, keine Priorisierung).",
+  "phase0_tests": {
+    "test_outcome_filter_flag + test_yun_metriken": "11 passed",
+    "pruefe_report_patch": "wirksam"
+  }
+}
