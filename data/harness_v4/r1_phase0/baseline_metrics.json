@@ -1,0 +1,24 @@
+{
+  "neuberechnung": {
+    "tp": 147,
+    "fp": 126,
+    "fn": 1324,
+    "precision": 0.538462,
+    "recall": 0.099932,
+    "f1": 0.168578
+  },
+  "gespeichert": {
+    "tp": 147,
+    "fp": 126,
+    "fn": 1324,
+    "precision": 0.538462,
+    "recall": 0.099932,
+    "f1": 0.168578
+  },
+  "abweichung": null,
+  "reproduzierbar": true,
+  "f1_ziel_plus_0_02": 0.188578,
+  "bedarf_tp_bei_konstantem_fp": 22,
+  "hinweis_auftrag_schaetzung_19": "Auftrag nennt ~19; exakt sind 22 bei FP=126 (F1 ist nichtlinear).",
+  "wert_0_4613": "Historische B1/Phase-A-Zell-Precision (137/297), absolute Untergrenze, kein primaeres Ziel. Primaer: marginale Precision >= Referenz-Precision 0,5385."
+}

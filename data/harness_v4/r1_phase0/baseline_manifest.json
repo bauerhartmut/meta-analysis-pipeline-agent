@@ -1,0 +1,26 @@
+{
+  "seed": 20261124,
+  "head": "54fddfdb5e9b3b2949f0ad663c17084677d5f1e6",
+  "arbeitsbaum_sauber": false,
+  "git_status_kurz": "M data/bench/sol/search_crossref.json\n M data/bench/sol/search_europepmc.json\n M public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/konsistenzfilter_20261121.json\n M public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/konsistenzfilter_20261121.md\n M public_benchmark/extended_benchmark/iterativ/ergebnisse/p5_positivkontrolle_20261118.json\n M public_benchmark/extended_benchmark/iterativ/ergebnisse/p5_positivkontrolle_20261118.md\n M public_benchmark/extended_benchmark/iterativ/ergebnisse/sprint48_bewertungsvalidierung_20261118.md\n?? data/bench/fixt/\n?? data/harness_v4/r1_phase0/\n?? data/harness_v4/r1_phase1/\n?? data/reviews/does-acute-caffeine-versus-placebo-affec/\n?? data/reviews/does-caffeine-intake-affect-short-term-m/\n?? data/reviews/does-melatonin-improve-sleep-onset-laten/\n?? data/reviews/melatonin-and-sleep-onset-latency-in-adu/\n?? data/test_runs/\n?? docs/harness_v4/AKTUELLER_STAND_20261123.md\n?? docs/harness_v4/GESAMTARBEIT_STAND_ERGEBNISSE.md\n?? export_clean_20261117_dateien.txt\n?? export_clean_20261117_review/bereinige_alt_thema.py\n?? export_clean_20261117_review/branch_protection_20261117.json\n?? export_clean_20261117_review/build_review.py\n?? export_clean_20261117_review/dateien_bewertet.md\n?? export_clean_20261117_review/export_master_20261117.bundle\n?? export_clean_20261117_review/fix_texte.py\n?? export_clean_20261117_review/fix_texte2.py\n?? export_clean_20261117_review/fix_texte_privat.py\n?? export_clean_20261117_review/gegentest.txt\n?? export_clean_20261117_review/golden_answers_alt_20260831.json\n?? export_clean_20261117_review/golden_answers_alt_20260831_orig.json\n?? export_clean_20261117_review/golden_pruef.txt\n?? export_clean_20261117_review/history_secret_scan.md\n?? export_clean_20261117_review/import_scan.py\n?? export_clean_20261117_review/importe.md\n?? export_clean_20261117_review/patch_check_export.py\n?? export_clean_20261117_review/patch_check_export2.py\n?? export_clean_20261117_review/repo_einstellungen_20261117.json\n?? export_clean_20261117_review/scan_privat.txt\n?? export_clean_20261117_review/verweise.md\n?? public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/abschluss_status.txt\n?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/dev_outcome_matching_20261118.json\n?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/dev_outcome_matching_auswahl_20261118.json\n?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/dev_pruefung_20261118.md\n?? public_benchmark/extended_benchmark/analysis/table_decomposition_20261118/offline_dev_fokus_20261118/\n?? scripts/r1_phase0_phase1_upperbound.py",
+  "eingaben": {
+    "records": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+    "resolution": "data/harness_v4/phaseB_b6g_dev379/resolution.json",
+    "dokumentreferenz": "data/harness_v4/phaseB_b6g_dokreferenz/dokumentreferenz.json",
+    "erstursachen": "data/harness_v4/phaseB_erstursache_vergleich/erstursachen.jsonl",
+    "evaluation": "research_agent/harness_v3/evaluation.py",
+    "binder": "research_agent/harness_v4/semantics/binder.py",
+    "resolution_code": "research_agent/harness_v4/resolution/resolve.py"
+  },
+  "hashes": {
+    "records": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce59061a3d00c59d",
+    "resolution": "2f5de32bd616ccf5a4b17ac2070dac178dc056980ae3a50d02bb89141130002b",
+    "dokumentreferenz": "30dd137c91250a7daa4ff3924841db752649a758a6b7d0142ade985feb72d74c",
+    "erstursachen": "e54b1cb8165b566e35631c8afafd13893e95478423588b7e1f6ce0245b4e2751",
+    "evaluation": "8cb03aff52964694256f90fb2a1cb497361e13739351136d6676b2c3db83f217",
+    "binder": "806a79db8b405a3749b9d084a977dff69fcca9d7651f6dce80acbb6c7dd26bcf",
+    "resolution_code": "7ee5c5a5fc326726cd08c96a30f578475b0d49f46f90add45dff221b91e35c03"
+  },
+  "tolerance": 1e-06,
+  "satz": "Feld inklusive Arm plus Wert, Toleranz 1e-6, unveraendert"
+}
