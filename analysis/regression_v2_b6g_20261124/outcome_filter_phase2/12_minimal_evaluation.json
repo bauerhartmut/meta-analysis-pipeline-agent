@@ -1,0 +1,42 @@
+{
+  "minimal_entfernt_gesamt": 36,
+  "minimal_entfernt_dev": 10,
+  "minimal_entfernt_disjunkt": 26,
+  "dev_champion": {
+    "tp": 1086,
+    "fp": 261,
+    "fn": 385,
+    "precision": 0.806236,
+    "recall": 0.738273,
+    "f1": 0.770759
+  },
+  "dev_challenger_minimal": {
+    "tp": 1086,
+    "fp": 253,
+    "fn": 385,
+    "precision": 0.811053,
+    "recall": 0.738273,
+    "f1": 0.772954
+  },
+  "disjunkt_champion": {
+    "tp": 941,
+    "fp": 250,
+    "fn": 361,
+    "precision": 0.790092,
+    "recall": 0.722734,
+    "f1": 0.754914
+  },
+  "disjunkt_challenger_minimal": {
+    "tp": 941,
+    "fp": 224,
+    "fn": 361,
+    "precision": 0.807725,
+    "recall": 0.722734,
+    "f1": 0.76287
+  },
+  "diff_dev_tp": 0,
+  "diff_dev_fp": -8,
+  "diff_disj_tp": 0,
+  "diff_disj_fp": -26,
+  "tor": "PASS"
+}

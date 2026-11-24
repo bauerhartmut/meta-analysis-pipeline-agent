@@ -42,6 +42,31 @@ FELDER = {
 }
 
 
+def outcome_kind(feld: str) -> str:
+    """Feldart nach erstem Unterstrich (group_size, events, mean, standard_deviation)."""
+    return feld.split("_", 1)[1] if "_" in feld else feld
+
+
+def outcome_filter_minimal(record: dict, zellen: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Minimalvariante Phase 2: nur mean-bei-binary streichen, events immer behalten.
+
+    Fail-closed: bei unbekanntem outcome_type wird nichts entfernt.
+    Rueckgabe (behalten, entfernt). Veraendert keine Werte oder Arme.
+    """
+    typ = str(((record.get("context") or {}).get("outcome_type")) or "")
+    if typ != "binary":
+        return list(zellen), []
+    behalten: list[dict] = []
+    entfernt: list[dict] = []
+    for zelle in zellen:
+        feld = str(zelle.get("field") or "")
+        if outcome_kind(feld) == "mean":
+            entfernt.append(dict(zelle))
+        else:
+            behalten.append(dict(zelle))
+    return behalten, entfernt
+
+
 def lies(pfad: Path) -> list[dict]:
     return [json.loads(z) for z in pfad.read_text(encoding="utf-8").splitlines() if z.strip()]
 
