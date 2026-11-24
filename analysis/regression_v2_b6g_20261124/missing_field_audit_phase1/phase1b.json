@@ -1,0 +1,122 @@
+{
+  "check_a_length": {
+    "length_dev_records": 11,
+    "length_disjunkt_records": 3,
+    "length_dev_ids": [
+      "yun2024:130",
+      "yun2024:209",
+      "yun2024:213",
+      "yun2024:304",
+      "yun2024:525",
+      "yun2024:556",
+      "yun2024:557",
+      "yun2024:558",
+      "yun2024:63",
+      "yun2024:65",
+      "yun2024:66"
+    ],
+    "length_disjunkt_ids": [
+      "yun2024:159",
+      "yun2024:582",
+      "yun2024:624"
+    ],
+    "length_dev_goldzellen": 56,
+    "length_disjunkt_goldzellen": 10
+  },
+  "check_b_verteilung": {
+    "n_gesamt": 240,
+    "n_dev": 138,
+    "n_disjunkt": 102,
+    "nach_feld_gesamt": {
+      "standard_deviation": 40,
+      "mean": 36,
+      "events": 39,
+      "group_size": 125
+    },
+    "nach_feld_dev": {
+      "standard_deviation": 9,
+      "mean": 23,
+      "events": 18,
+      "group_size": 88
+    },
+    "nach_feld_disjunkt": {
+      "group_size": 37,
+      "events": 21,
+      "mean": 13,
+      "standard_deviation": 31
+    },
+    "nach_arm_gesamt": {
+      "comparator": 130,
+      "intervention": 110
+    },
+    "nach_fundstelle_gesamt": {
+      "Tabelle": 62,
+      "Prosa": 171,
+      "Abstract": 7
+    },
+    "nach_fundstelle_dev": {
+      "Tabelle": 20,
+      "Prosa": 111,
+      "Abstract": 7
+    },
+    "nach_fundstelle_disjunkt": {
+      "Prosa": 60,
+      "Tabelle": 42
+    }
+  },
+  "check_c_teilauslassung": {
+    "iii_records": 59,
+    "iii_fn_gesamt": 112,
+    "iii_fn_nach_audit_status": {
+      "gold_nicht_im_volltext": 50,
+      "im_prompt_trotzdem_fn": 61,
+      "abgeschnitten": 1
+    },
+    "iii_fn_im_prompt": 61,
+    "sd_fehlt_aber_mean_extrahiert_records": 1,
+    "mean_fehlt_aber_sd_extrahiert_records": 0,
+    "group_size_fehlt_aber_rest_extrahiert_records": 17,
+    "top_muster": [
+      [
+        "fn=[]|pred=['group_size', 'mean']",
+        16
+      ],
+      [
+        "fn=['group_size']|pred=['mean', 'standard_deviation']",
+        16
+      ],
+      [
+        "fn=['mean']|pred=['group_size']",
+        9
+      ],
+      [
+        "fn=[]|pred=['group_size']",
+        7
+      ],
+      [
+        "fn=['events']|pred=['group_size']",
+        3
+      ],
+      [
+        "fn=['group_size']|pred=['group_size']",
+        3
+      ],
+      [
+        "fn=['mean']|pred=['events', 'group_size']",
+        2
+      ],
+      [
+        "fn=['standard_deviation']|pred=['group_size', 'mean']",
+        1
+      ],
+      [
+        "fn=['events']|pred=['group_size', 'mean']",
+        1
+      ],
+      [
+        "fn=['group_size']|pred=['mean']",
+        1
+      ]
+    ]
+  }
+}
