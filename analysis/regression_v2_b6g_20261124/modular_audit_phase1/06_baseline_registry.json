@@ -1,0 +1,47 @@
+{
+  "head_bei_analyse": "2cdb39b (Nachfolger von 92d9816)",
+  "scorer": {"modul": "research_agent/harness_v3/evaluation.py", "toleranz": 1e-06, "schluessel": "Feld+Arm", "formel": "F1 = 2*TP/(2*TP+FP+FN)"},
+  "gold_dev379": {"datei": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl", "records": 379, "goldzellen": 1471, "sha256": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce590a3d00c59d (aus Teil10 metrik)"},
+  "v2_referenz": {
+    "label": "V2 v2_timepoint_cb Nachzug",
+    "datei": "public_benchmark/extended_benchmark/analysis/benchmark_recovery_20261121/predictions_nachzug_20261122.jsonl",
+    "sha256": "86fa4eb0ce36050aec5ef3713f1a4d440fea5f280ad93fb7e097a5ced5caff6c (aus Teil10)",
+    "records": 699,
+    "modell": "gwdg/glm-5.3",
+    "prompt": "v2_timepoint_cb (kanonisch v2_timepoint)",
+    "max_tokens": 32000,
+    "temperatur": 0.0,
+    "dev379": {"tp": 1086, "fp": 261, "fn": 385, "f1": 0.770759, "quelle": "Hauptteil metriken.json score_cells"},
+    "hinweis": "Teil6/Teil8 nutzen Basis 1086/268/385 F1 0.7688 (inkl. 7 Zellen ohne Gold). Fuer Vergleiche Hauptteil-Basis 261 verwenden und Grundgesamtheit nennen."
+  },
+  "v2_disjunkt": {
+    "yun699_minus_dev_320": {"tp": 941, "fp": 286, "fn": 361, "f1": 0.7442},
+    "test186_minus_dev_58": {"tp": 158, "fp": 41, "fn": 62, "f1": 0.7542},
+    "kandidaten_minus_dev_94": {"tp": 243, "fp": 79, "fn": 97, "f1": 0.7341},
+    "test76_minus_dev_36": {"tp": 87, "fp": 36, "fn": 33, "f1": 0.716},
+    "quelle": "teil5 v2_disjunkt_mengen.csv"
+  },
+  "v6_standard": {
+    "label": "V6 v6_target_fallback Lauf yun_test186",
+    "datei": "public_benchmark/extended_benchmark/runs/yun_test186_v6_20261115/predictions.jsonl",
+    "records": 186,
+    "modell": "gwdg/glm-5.3",
+    "prompt": "v6_target_fallback",
+    "temperatur": "nicht gespeichert (nicht geprueft)",
+    "max_tokens": "nicht gespeichert (nicht geprueft)",
+    "schnittmenge_125": {"v2": "335/70/58 F1 0.8396", "v6": "338/153/55 F1 0.7647", "quelle": "teil8"}
+  },
+  "b6g_referenz": {
+    "datei": "data/harness_v4/phaseB_b6g_dev379/resolution.json",
+    "sha256": "2f5de32bd616cc5f4a17ac2070dac178dc056980ae3a50d02bb89141130002b (aus Teil10)",
+    "dev379": {"tp": 147, "fp": 126, "fn": 1324, "f1": 0.168578}
+  },
+  "teil10_oracle": {
+    "A1": "1089/309/382 F1 0.75915",
+    "A2_oracle": "1089/261/382 F1 0.772067",
+    "B1": "1035/312/436 F1 0.734564",
+    "B2_oracle": "1092/255/379 F1 0.775018",
+    "KOMBI_oracle": "1095/255/376 F1 0.77632"
+  },
+  "trennung": "v2_timepoint (Regression Dev379) nicht mit v6_target_fallback (Standard seit 15.11.2026) vermischen. Dev379 ist keine Generalisierung."
+}

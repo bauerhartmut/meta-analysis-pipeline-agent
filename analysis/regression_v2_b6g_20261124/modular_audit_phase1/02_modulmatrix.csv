@@ -1,0 +1,19 @@
+Modul,Funktion,Eingang,Ausgang,Abhaengigkeiten,Fehlerpotenzial,Beobachtbarkeit,OfflineTest,Aenderungsrisiko
+adapters/yun.py,Adapter Yun,annotated_rct_dataset.json,Records yun2024,common.py,Split-Leck C1-249; Metadaten-Drift,manifest.json,ja,hoch
+adapters/common.py,"to_float, cell, digest",Rohwerte,normalisierte Zellen/Hashes,keine,Komma-/Tausender-Parsing,Unit-Tests,ja,niedrig
+build_extended_benchmark.py,Build,Adapter-Records,"records/*.jsonl + manifest.json",adapters,REQUIRED-Verletzung; ID-Duplikat,Dateigroesse/Hash,ja,hoch
+download_pmc_oa.py,Downloader,"PMCID, S3 pmc-oa-opendata",Text+Tabellen JSON,S3/NXML;Lizenzfilter,Lizenz-Skip; Tabelle ohne Pipe,state.jsonl,ja (Cache),mittel
+run_extended_extraction.py::load_records+waehle_records,Auswahl,"records, --split/--ids/--limit",Auftragsliste,jobs-Protokoll,Split-Mix; Limit-Cut,--dry-run,ja,niedrig
+run_extended_extraction.py::build_prompt+_kopf+bestimme_version,Prompt,Record+Text+target,Prompt-String+Version,versions.py; annotate_timepoints,Zeitpunktzweig falsch; Arm unklar, prompt_version/prompt-limit,nein (Lesung ja),hoch
+run_extended_extraction.py::call/_call_once,Modellaufruf,Prompt+Modell+Key,content+finish+Tokens,Gateway; retry_manager; wiederaufnahme; fehlerklassen; token_zaehler,length; kein_json; Timeout; Cache; 429/503,fehlerklasse/retry_grund/versuche.jsonl,nein,hoch
+run_extended_extraction.py::parse_cells+_load_payload,Parsing,content,cells Feld/Arm/Value,FIELDS-Tupel,Codefence; Feld-Armdrop; Kommaform,parse_error,ja falls content da,mittel
+yun_full/validator.py + validate_predictions.py,Validierung,cells,Warnungen; validation.json korrigiert:false,optional Gold,Ueberwarnung; Regeldrift,validation.json,ja,niedrig solange Warnung
+run_extended_extraction.py::done_keys+Speicherung,Speicherung,cells+Meta,runs/predictions.jsonl,run_dir/jobs.jsonl,Duplikat; Versionslabel falsch,Steckbrief+Hash,ja,mittel
+evaluate_extended.py + harness_v3/evaluation.py,Evaluation,Records+Predictions,"TP/FP/FN; F1; MAE",TOL 1e-6 Feld+Arm,Matching-Artefakt; goldlose Records,metriken.json,ja,hoch
+analyze_errors.py + yun_metriken.py,Diagnose,EVAL+Texte,Klassen; Queues; Reports,evaluate_numeric,Musterprioritaet; Positionsnaehe,error_cases.csv; teil5-CSV,ja,niedrig
+yun_full/jobs.py + retry_manager.py + wiederaufnahme.py + fehlerklassen.py,Robustheit,Auftrag+HTTP,Retry/Wiederaufnahme/Journal,call,Endlosschleife; Sperrleck,jobs.jsonl; harness.lock,ja (Unit),mittel
+yun_full/laufzeit_telemetrie.py + lauf_status.py,Telemetrie,Logs,Kosten/Latenz/Status,call-Logs,Cache-Fehldeutung,pilot_kosten.json,ja,niedrig
+candidate_split.py + annotate_timepoints.py + check_timepoints.py + evaluate_fallback.py,Zeitpunkt/Beleg,Record+Text,Belegfenster; target; Fallback-Metrik,Artikeltext,Abstandsgrenze; Baseline-Drift,zeitpunkt_121.csv; fallback_eval.json,ja,mittel
+precheck_gold.py + precheck_stufen.py,Gold-QC,Gold+Text,Verdachtsliste (kein Eingriff),Textvergleich,Ankerwort-Koinzidenz,report.md,ja,niedrig
+versions.py,Versionierung,Rohlabel,kanonische Version,keine,Alias-Mix; _cb-Missdeutung,normalisiere_version,ja,niedrig
+stage_extraction.py + run_stage_extraction.py,Prototyp Events,Basiszellen+Locator,gemergte Predictions,Basislauf,Zeilenverwechslung; kein Gewinn,stage_eval,nein (braucht Lauf),hoch-verworfen
