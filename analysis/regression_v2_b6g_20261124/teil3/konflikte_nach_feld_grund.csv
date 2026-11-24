@@ -1,0 +1,11 @@
+gruppe,schluessel,n,mit_gold,top1,top2,spaeter
+feld,intervention_group_size,226,81,2,39,40
+feld,intervention_events,37,4,0,1,3
+feld,intervention_mean,86,13,2,1,10
+feld,intervention_standard_deviation,59,12,2,1,9
+feld,comparator_group_size,221,95,11,9,75
+feld,comparator_events,30,8,1,4,3
+feld,comparator_mean,75,3,0,0,3
+feld,comparator_standard_deviation,52,9,1,4,4
+grund,gleichstand_gleicher_evidenz,628,160,19,56,85
+grund,zu_schwach_belegt,158,65,0,3,62

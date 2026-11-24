@@ -1,0 +1,42 @@
+record_id,document_id,field,b6_value,gold_gleiches_feld,muster,fundstelle
+yun2024:581,PMC115849,intervention_group_size,0.0,353.0,"Wert 0,0",PMC115849#table:04/row:11/col:02;PMC115849#table:04/header
+yun2024:589,PMC115849,comparator_group_size,83.0,357.0,sonst,PMC115849#table:01/row:10/col:01;PMC115849#table:01/header
+yun2024:589,PMC115849,intervention_group_size,83.0,353.0,sonst,PMC115849#table:01/row:10/col:02;PMC115849#table:01/header
+yun2024:590,PMC115849,comparator_group_size,83.0,357.0,sonst,PMC115849#table:01/row:10/col:01;PMC115849#table:01/header
+yun2024:590,PMC115849,intervention_group_size,83.0,353.0,sonst,PMC115849#table:01/row:10/col:02;PMC115849#table:01/header
+yun2024:597,PMC115849,comparator_group_size,0.0,357.0,"Wert 0,0",PMC115849#table:04/row:11/col:01;PMC115849#table:04/header
+yun2024:597,PMC115849,intervention_group_size,0.0,353.0,"Wert 0,0",PMC115849#table:04/row:11/col:02;PMC115849#table:04/header
+yun2024:598,PMC115849,comparator_group_size,83.0,357.0,sonst,PMC115849#table:01/row:10/col:01;PMC115849#table:01/header
+yun2024:598,PMC115849,intervention_group_size,81.0,181.0,sonst,PMC115849#table:01/row:10/col:03;PMC115849#table:01/header
+yun2024:599,PMC115849,comparator_group_size,83.0,357.0,sonst,PMC115849#table:01/row:10/col:01;PMC115849#table:01/header
+yun2024:599,PMC115849,intervention_group_size,81.0,181.0,sonst,PMC115849#table:01/row:10/col:03;PMC115849#table:01/header
+yun2024:606,PMC115849,comparator_group_size,0.0,357.0,"Wert 0,0",PMC115849#table:04/row:11/col:01;PMC115849#table:04/header
+yun2024:607,PMC115849,intervention_group_size,83.0,353.0,sonst,PMC115849#table:01/row:10/col:02;PMC115849#table:01/header
+yun2024:608,PMC115849,intervention_group_size,83.0,353.0,sonst,PMC115849#table:01/row:10/col:02;PMC115849#table:01/header
+yun2024:382,PMC2974815,intervention_group_size,90.0,108.0,sonst,PMC2974815#table:02/header:r03c01;PMC2974815#table:02
+yun2024:384,PMC2974815,intervention_group_size,90.0,108.0,sonst,PMC2974815#table:02/header:r03c01;PMC2974815#table:02
+yun2024:389,PMC2974815,intervention_group_size,90.0,108.0,sonst,PMC2974815#table:02/header:r03c01;PMC2974815#table:02
+yun2024:83,PMC3580751,intervention_group_size,35.0,940.0,sonst,PMC3580751#table:01/row:17/col:01;PMC3580751#table:01/header
+yun2024:511,PMC4033571,comparator_group_size,121.0,117.0,andere N im Dokument,PMC4033571#table:01/header:r01c02;PMC4033571#table:01
+yun2024:512,PMC4033571,comparator_group_size,121.0,122.0,andere N im Dokument,PMC4033571#table:02/header:r01c02;PMC4033571#table:02
+yun2024:513,PMC4033571,comparator_group_size,121.0,117.0,andere N im Dokument,PMC4033571#table:01/header:r01c02;PMC4033571#table:01
+yun2024:514,PMC4033571,comparator_group_size,121.0,,andere N im Dokument,PMC4033571#table:01/header:r01c02;PMC4033571#table:01
+yun2024:515,PMC4033571,comparator_group_size,121.0,,andere N im Dokument,PMC4033571#table:01/header:r01c02;PMC4033571#table:01
+yun2024:113,PMC4319071,comparator_group_size,434.0,459.0,andere N im Dokument,PMC4319071#table:01/header:r01c03;PMC4319071#table:01
+yun2024:115,PMC4319071,comparator_group_size,434.0,459.0,andere N im Dokument,PMC4319071#table:01/header:r01c03;PMC4319071#table:01
+yun2024:250,PMC5614421,comparator_group_size,389.0,388.0,sonst,PMC5614421#table:01/header:r01c03;PMC5614421#table:01
+yun2024:250,PMC5614421,intervention_group_size,398.0,402.0,sonst,PMC5614421#table:01/header:r01c02;PMC5614421#table:01
+yun2024:251,PMC5614421,comparator_group_size,393.0,388.0,andere N im Dokument,PMC5614421#table:02/header:r01c03;PMC5614421#table:02
+yun2024:251,PMC5614421,intervention_group_size,406.0,402.0,andere N im Dokument,PMC5614421#table:02/header:r01c02;PMC5614421#table:02
+yun2024:252,PMC5614421,comparator_group_size,389.0,388.0,sonst,PMC5614421#table:01/header:r01c03;PMC5614421#table:01
+yun2024:252,PMC5614421,intervention_group_size,398.0,402.0,sonst,PMC5614421#table:01/header:r01c02;PMC5614421#table:01
+yun2024:253,PMC5614421,comparator_group_size,389.0,393.0,sonst,PMC5614421#table:03/header:r01c03;PMC5614421#table:03
+yun2024:253,PMC5614421,intervention_group_size,398.0,406.0,sonst,PMC5614421#table:03/header:r01c02;PMC5614421#table:03
+yun2024:254,PMC5614421,comparator_group_size,389.0,382.0,sonst,PMC5614421#table:03/header:r01c03;PMC5614421#table:03
+yun2024:254,PMC5614421,intervention_group_size,398.0,394.0,sonst,PMC5614421#table:03/header:r01c02;PMC5614421#table:03
+yun2024:467,PMC5726464,comparator_group_size,86.0,75.0,andere N im Dokument,PMC5726464#table:01/header:r01c03;PMC5726464#table:01
+yun2024:467,PMC5726464,intervention_group_size,79.0,66.0,andere N im Dokument,PMC5726464#table:01/header:r01c02;PMC5726464#table:01
+yun2024:635,PMC5777645,comparator_group_size,70.0,,andere N im Dokument,PMC5777645#table:02/header:r01c03;PMC5777645#table:02
+yun2024:635,PMC5777645,intervention_group_size,70.0,,andere N im Dokument,PMC5777645#table:02/header:r01c02;PMC5777645#table:02
+yun2024:636,PMC5777645,comparator_group_size,70.0,,andere N im Dokument,PMC5777645#table:02/header:r01c03;PMC5777645#table:02
+yun2024:636,PMC5777645,intervention_group_size,70.0,,andere N im Dokument,PMC5777645#table:02/header:r01c02;PMC5777645#table:02

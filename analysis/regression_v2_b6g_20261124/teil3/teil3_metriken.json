@@ -1,0 +1,140 @@
+{
+  "scope_n": 786,
+  "units_n": 128,
+  "units80_n": 99,
+  "docs80both_n": 49,
+  "docs_mit_tp_groupsize": 15,
+  "ub_tp": 14,
+  "ub_fp": 9,
+  "fp_muster": {
+    "Wert 0,0": 4,
+    "sonst": 22,
+    "andere N im Dokument": 15
+  },
+  "fp_n": 41,
+  "beispiele10": [
+    {
+      "record_id": "yun2024:581",
+      "document_id": "PMC115849",
+      "field": "intervention_group_size",
+      "b6_value": 0.0,
+      "gold_gleiches_feld": 353.0,
+      "muster": "Wert 0,0",
+      "fundstelle": "PMC115849#table:04/row:11/col:02;PMC115849#table:04/header"
+    },
+    {
+      "record_id": "yun2024:589",
+      "document_id": "PMC115849",
+      "field": "intervention_group_size",
+      "b6_value": 83.0,
+      "gold_gleiches_feld": 353.0,
+      "muster": "sonst",
+      "fundstelle": "PMC115849#table:01/row:10/col:02;PMC115849#table:01/header"
+    },
+    {
+      "record_id": "yun2024:598",
+      "document_id": "PMC115849",
+      "field": "intervention_group_size",
+      "b6_value": 81.0,
+      "gold_gleiches_feld": 181.0,
+      "muster": "sonst",
+      "fundstelle": "PMC115849#table:01/row:10/col:03;PMC115849#table:01/header"
+    },
+    {
+      "record_id": "yun2024:599",
+      "document_id": "PMC115849",
+      "field": "intervention_group_size",
+      "b6_value": 81.0,
+      "gold_gleiches_feld": 181.0,
+      "muster": "sonst",
+      "fundstelle": "PMC115849#table:01/row:10/col:03;PMC115849#table:01/header"
+    },
+    {
+      "record_id": "yun2024:606",
+      "document_id": "PMC115849",
+      "field": "comparator_group_size",
+      "b6_value": 0.0,
+      "gold_gleiches_feld": 357.0,
+      "muster": "Wert 0,0",
+      "fundstelle": "PMC115849#table:04/row:11/col:01;PMC115849#table:04/header"
+    },
+    {
+      "record_id": "yun2024:384",
+      "document_id": "PMC2974815",
+      "field": "intervention_group_size",
+      "b6_value": 90.0,
+      "gold_gleiches_feld": 108.0,
+      "muster": "sonst",
+      "fundstelle": "PMC2974815#table:02/header:r03c01;PMC2974815#table:02"
+    },
+    {
+      "record_id": "yun2024:251",
+      "document_id": "PMC5614421",
+      "field": "comparator_group_size",
+      "b6_value": 393.0,
+      "gold_gleiches_feld": 388.0,
+      "muster": "andere N im Dokument",
+      "fundstelle": "PMC5614421#table:02/header:r01c03;PMC5614421#table:02"
+    },
+    {
+      "record_id": "yun2024:251",
+      "document_id": "PMC5614421",
+      "field": "intervention_group_size",
+      "b6_value": 406.0,
+      "gold_gleiches_feld": 402.0,
+      "muster": "andere N im Dokument",
+      "fundstelle": "PMC5614421#table:02/header:r01c02;PMC5614421#table:02"
+    },
+    {
+      "record_id": "yun2024:252",
+      "document_id": "PMC5614421",
+      "field": "comparator_group_size",
+      "b6_value": 389.0,
+      "gold_gleiches_feld": 388.0,
+      "muster": "sonst",
+      "fundstelle": "PMC5614421#table:01/header:r01c03;PMC5614421#table:01"
+    },
+    {
+      "record_id": "yun2024:253",
+      "document_id": "PMC5614421",
+      "field": "comparator_group_size",
+      "b6_value": 389.0,
+      "gold_gleiches_feld": 393.0,
+      "muster": "sonst",
+      "fundstelle": "PMC5614421#table:03/header:r01c03;PMC5614421#table:03"
+    }
+  ],
+  "sim": {
+    "R-a": {
+      "tp": 166,
+      "fp": 893,
+      "fn": 1305,
+      "p": 0.15675165250236073,
+      "r": 0.11284840244731476,
+      "f1": 0.13122529644268774,
+      "add_tp": 19,
+      "add_fp": 767
+    },
+    "R-b": {
+      "tp": 166,
+      "fp": 735,
+      "fn": 1305,
+      "p": 0.18423973362930077,
+      "r": 0.11284840244731476,
+      "f1": 0.1399662731871838,
+      "add_tp": 19,
+      "add_fp": 609
+    },
+    "R-c": {
+      "tp": 161,
+      "fp": 453,
+      "fn": 1310,
+      "p": 0.26221498371335505,
+      "r": 0.10944935418082936,
+      "f1": 0.15443645083932853,
+      "add_tp": 14,
+      "add_fp": 327
+    }
+  },
+  "nur_b6_n": 9
+}

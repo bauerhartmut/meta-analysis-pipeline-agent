@@ -1,0 +1,10 @@
+record_id,field,gold_value,b6_value,b6_grund,b6_evidenz,v2_grund
+yun2024:346,comparator_group_size,22.0,22.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_unbekannt_endpunkt_0_tabelle_1_unterstuetzung_3,E1,V2-Wert abweichend (5.0)
+yun2024:346,intervention_group_size,22.0,22.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_unbekannt_endpunkt_0_tabelle_1_unterstuetzung_3,E1,V2-Wert abweichend (5.0)
+yun2024:347,comparator_group_size,22.0,22.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_unbekannt_endpunkt_0_tabelle_1_unterstuetzung_3,E1,V2-Wert abweichend (5.0)
+yun2024:347,intervention_group_size,22.0,22.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_unbekannt_endpunkt_0_tabelle_1_unterstuetzung_3,E1,V2-Wert abweichend (5.0)
+yun2024:487,intervention_group_size,44.0,44.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_unbekannt_endpunkt_0_tabelle_1_unterstuetzung_2,E1,keine V2-Ausgabe im Feld
+yun2024:489,intervention_group_size,44.0,44.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_unbekannt_endpunkt_0_tabelle_1_unterstuetzung_2,E1,keine V2-Ausgabe im Feld
+yun2024:638,comparator_group_size,15.0,15.0,evidenz_E1_kopf_1_zeile_0_zeitpunkt_baseline_endpunkt_0_tabelle_1_unterstuetzung_3,E1,keine V2-Ausgabe im Feld
+yun2024:99,comparator_group_size,37.0,37.0,evidenz_E1_kopf_1_zeile_2_zeitpunkt_unbekannt_endpunkt_1_tabelle_1_unterstuetzung_3,E1,V2-Wert abweichend (451.0)
+yun2024:99,intervention_group_size,40.0,40.0,evidenz_E1_kopf_1_zeile_2_zeitpunkt_unbekannt_endpunkt_1_tabelle_1_unterstuetzung_3,E1,V2-Wert abweichend (453.0)
