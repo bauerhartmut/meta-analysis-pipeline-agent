@@ -1,0 +1,60 @@
+{
+  "gold_verletzungen_n": 6,
+  "simulation": [
+    {
+      "menge": "dev379",
+      "n": 379,
+      "base_tp": 1086,
+      "base_fp": 268,
+      "base_fn": 385,
+      "base_f1": 0.7688495575221239,
+      "entf_tp": 0,
+      "entf_fp": 20,
+      "neu_tp": 1086,
+      "neu_fp": 248,
+      "neu_fn": 385,
+      "neu_f1": 0.774331550802139
+    },
+    {
+      "menge": "disjunkt320",
+      "n": 320,
+      "base_tp": 941,
+      "base_fp": 286,
+      "base_fn": 361,
+      "base_f1": 0.7441676551996836,
+      "entf_tp": 0,
+      "entf_fp": 26,
+      "neu_tp": 941,
+      "neu_fp": 260,
+      "neu_fn": 361,
+      "neu_f1": 0.7518977227327208
+    }
+  ],
+  "fp_nicht_gefragt_n": 76,
+  "fp_nicht_gefragt_erfasst": 18,
+  "fp_nicht_gefragt_erfasst_groupsize": 0,
+  "fehlend_n": 206,
+  "fehlend_klassen_fn": {
+    "iii_feld_fehlt": 112,
+    "ii_zeile_ohne_zellen": 94
+  },
+  "fehlend_klassen_records": {
+    "iii_feld_fehlt": 59,
+    "ii_zeile_ohne_zellen": 28
+  },
+  "rohfelder_i_ii": {
+    "('length', 'kein_json', '', 'True', 'length_ohne_ergebnis')": 56,
+    "('stop', 'keine_verwertbaren_zellen', '', 'False', '')": 28,
+    "('', 'kein_json', 'TimeoutError: The read operation timed out', 'True', 'json_kaputt')": 10
+  },
+  "disj_fn_n": 361,
+  "disj_fehlend_klassen": {
+    "iii_feld_fehlt": 161,
+    "ii_zeile_ohne_zellen": 22
+  },
+  "zeit_121_v2_mit_zeitpunkt": 0,
+  "tolerant_neu_gefunden": 19,
+  "tolerant_n": 96,
+  "prosa_tab_getrennt": 0,
+  "prosa_n": 210
+}
