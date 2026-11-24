@@ -1,0 +1,160 @@
+{
+  "fn_n": 385,
+  "fp_n": 261,
+  "fn_muster": {
+    "andere N im Dokument": 6,
+    "anderer Zeitpunkt": 81,
+    "keine V2-Ausgabe im Feld": 206,
+    "sonst": 41,
+    "Arm vertauscht": 11,
+    "Aenderungswert statt Endwert": 40
+  },
+  "fp_muster": {
+    "sonst (Gold im Feld mit anderem Wert)": 173,
+    "Arm vertauscht": 12,
+    "Feld nicht gefragt": 76
+  },
+  "fn_fundstelle": {
+    "Prosa": 210,
+    "(leer)": 96,
+    "Tabelle": 66,
+    "Abstract": 13
+  },
+  "fn_gold_im_text": 289,
+  "fn_top11_anteil": [
+    133,
+    385
+  ],
+  "fp_top11_anteil": [
+    97,
+    261
+  ],
+  "top11": [
+    {
+      "document_id": "PMC3475525",
+      "gold": 144
+    },
+    {
+      "document_id": "PMC5459456",
+      "gold": 92
+    },
+    {
+      "document_id": "PMC115849",
+      "gold": 62
+    },
+    {
+      "document_id": "PMC3654355",
+      "gold": 60
+    },
+    {
+      "document_id": "PMC3169777",
+      "gold": 58
+    },
+    {
+      "document_id": "PMC2972614",
+      "gold": 54
+    },
+    {
+      "document_id": "PMC4215531",
+      "gold": 46
+    },
+    {
+      "document_id": "PMC5777419",
+      "gold": 40
+    },
+    {
+      "document_id": "PMC4319071",
+      "gold": 36
+    },
+    {
+      "document_id": "PMC5874317",
+      "gold": 36
+    },
+    {
+      "document_id": "PMC5154016",
+      "gold": 36
+    }
+  ],
+  "fn_outcome_type": {
+    "continuous": 300,
+    "binary": 85
+  },
+  "fp_outcome_type": {
+    "continuous": 210,
+    "binary": 51
+  },
+  "v2_summen": [
+    {
+      "menge": "yun699_minus_dev",
+      "n": 320,
+      "v2_abdeckung": 320,
+      "ohne_v2": 0,
+      "tp": 941,
+      "fp": 286,
+      "fn": 361,
+      "precision": 0.7669111654441728,
+      "recall": 0.7227342549923195,
+      "f1": 0.7441676551996836
+    },
+    {
+      "menge": "test186_minus_dev",
+      "n": 58,
+      "v2_abdeckung": 58,
+      "ohne_v2": 0,
+      "tp": 158,
+      "fp": 41,
+      "fn": 62,
+      "precision": 0.7939698492462312,
+      "recall": 0.7181818181818181,
+      "f1": 0.7541766109785203
+    },
+    {
+      "menge": "kandidaten_minus_dev",
+      "n": 94,
+      "v2_abdeckung": 94,
+      "ohne_v2": 0,
+      "tp": 243,
+      "fp": 79,
+      "fn": 97,
+      "precision": 0.7546583850931677,
+      "recall": 0.7147058823529412,
+      "f1": 0.7341389728096678
+    },
+    {
+      "menge": "test76_minus_dev",
+      "n": 36,
+      "v2_abdeckung": 36,
+      "ohne_v2": 0,
+      "tp": 87,
+      "fp": 36,
+      "fn": 33,
+      "precision": 0.7073170731707317,
+      "recall": 0.725,
+      "f1": 0.7160493827160495
+    },
+    {
+      "menge": "yun_dev43_minus_dev",
+      "n": 23,
+      "v2_abdeckung": 23,
+      "ohne_v2": 0,
+      "tp": 90,
+      "fp": 6,
+      "fn": 24,
+      "precision": 0.9375,
+      "recall": 0.7894736842105263,
+      "f1": 0.8571428571428572
+    },
+    {
+      "menge": "yun450_minus_dev",
+      "n": 205,
+      "v2_abdeckung": 205,
+      "ohne_v2": 0,
+      "tp": 458,
+      "fp": 197,
+      "fn": 243,
+      "precision": 0.6992366412213741,
+      "recall": 0.6533523537803139,
+      "f1": 0.6755162241887905
+    }
+  ]
+}
