@@ -128,6 +128,16 @@ def pruefe(record: dict, zellen: list[dict]) -> list[dict]:
     return warnungen
 
 
+def wende_outcome_filter_an(record: dict, zellen: list[dict], aktiv: bool = False) -> tuple[list[dict], list[dict]]:
+    """Explizites Opt-in: nur bei aktiv=True wird outcome_filter_minimal angewendet.
+
+    Default False = keine Aenderung (alle Zellen behalten, keine entfernt).
+    """
+    if not aktiv:
+        return list(zellen), []
+    return outcome_filter_minimal(record, zellen)
+
+
 HART = {
     "events_ueber_n",
     "doppelte_zelle",
@@ -143,6 +153,7 @@ def main() -> int:
     parser.add_argument("--run", required=True)
     parser.add_argument("--records", type=Path, default=RECORDS)
     parser.add_argument("--gegen-gold", action="store_true")
+    parser.add_argument("--filter-outcome-minimal", action="store_true", help="Opt-in: mean-bei-binary vor der Pruefung entfernen (events bleiben).")
     parser.add_argument("--out", type=Path, default=None)
     args = parser.parse_args()
 
@@ -150,15 +161,18 @@ def main() -> int:
     recs = {r["record_id"]: r for r in lies(args.records)}
     je_regel: Counter = Counter()
     warnungen_gesamt: list[dict] = []
+    entfernt_gesamt = 0
     for row in rows:
         record = recs[row["record_id"]]
-        for w in pruefe(record, row.get("rows") or []):
+        zellen, entfernt = wende_outcome_filter_an(record, row.get("rows") or [], aktiv=args.filter_outcome_minimal)
+        entfernt_gesamt += len(entfernt)
+        for w in pruefe(record, zellen):
             je_regel[w["regel"]] += 1
             warnungen_gesamt.append({**w, "record_id": row["record_id"]})
     harte = [w for w in warnungen_gesamt if w["regel"] in HART]
     weiche = [w for w in warnungen_gesamt if w["regel"] not in HART]
 
-    print(f"{args.run}: {len(rows)} Records, {len(harte)} harte Warnungen, {len(weiche)} weiche Hinweise")
+    print(f"{args.run}: {len(rows)} Records, {len(harte)} harte Warnungen, {len(weiche)} weiche Hinweise" + (f", {entfernt_gesamt} mean-bei-binary entfernt" if args.filter_outcome_minimal else ""))
     for regel, anzahl in je_regel.most_common():
         print(f"  {regel:<28} {anzahl}")
 
@@ -171,9 +185,10 @@ def main() -> int:
             record = recs[row["record_id"]]
             gold = {c["field"]: c["value"] for c in record["gold"]["cells"]}
             modell: dict[str, float] = {}
-            for zelle in row.get("rows") or []:
+            zellen_gg, _ = wende_outcome_filter_an(record, row.get("rows") or [], aktiv=args.filter_outcome_minimal)
+            for zelle in zellen_gg:
                 modell.setdefault(zelle["field"], zelle["value"])
-            warnungen = [w for w in pruefe(record, row.get("rows") or []) if w["regel"] in HART]
+            warnungen = [w for w in pruefe(record, zellen_gg) if w["regel"] in HART]
             markiert = {w["feld"] for w in warnungen if w["feld"]}
             for feld, wert in gold.items():
                 m = modell.get(feld)
