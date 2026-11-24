@@ -1,0 +1,9 @@
+field,v2_tp,v2_fp,v2_fn,v6_tp,v6_fp,v6_fn
+comparator_events,7,6,2,7,6,2
+comparator_group_size,111,7,8,109,4,10
+comparator_mean,29,17,9,32,37,6
+comparator_standard_deviation,21,2,10,22,26,9
+intervention_events,7,6,2,7,6,2
+intervention_group_size,109,12,10,107,9,12
+intervention_mean,29,18,8,32,38,5
+intervention_standard_deviation,22,2,9,22,27,9

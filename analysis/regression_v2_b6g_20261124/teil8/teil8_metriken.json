@@ -1,0 +1,43 @@
+{
+  "klassen_n": {
+    "dev379/B": 15,
+    "disjunkt320/B": 17
+  },
+  "klassen_gold": {
+    "('dev379', 'B')": 28,
+    "('disjunkt320', 'B')": 8
+  },
+  "simulation": [
+    {
+      "menge": "dev379",
+      "n": 379,
+      "basis_tp": 1086,
+      "basis_fp": 268,
+      "basis_fn": 385,
+      "basis_f1": 0.7688495575221239,
+      "extra_zellen": 0,
+      "neu_tp": 1086,
+      "neu_fp": 268,
+      "neu_fn": 385,
+      "neu_f1": 0.7688495575221239
+    },
+    {
+      "menge": "disjunkt320",
+      "n": 320,
+      "basis_tp": 941,
+      "basis_fp": 286,
+      "basis_fn": 361,
+      "basis_f1": 0.7441676551996836,
+      "extra_zellen": 0,
+      "neu_tp": 941,
+      "neu_fp": 286,
+      "neu_fn": 361,
+      "neu_f1": 0.7441676551996836
+    }
+  ],
+  "schnittmenge_n": 125,
+  "v6_leer_anteil": 0.2956989247311828,
+  "zeit_in_schnitt": 10,
+  "zeit_v6_hit": 0,
+  "v2_lost": 0
+}
