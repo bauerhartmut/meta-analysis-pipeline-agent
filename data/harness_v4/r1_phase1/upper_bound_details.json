@@ -1,0 +1,9058 @@
+{
+ "l4_keys": [
+  [
+   "yun2024:345",
+   "comparator_mean",
+   3.9
+  ],
+  [
+   "yun2024:359",
+   "intervention_mean",
+   4.1
+  ],
+  [
+   "yun2024:408",
+   "intervention_mean",
+   73.3
+  ],
+  [
+   "yun2024:409",
+   "intervention_mean",
+   73.3
+  ],
+  [
+   "yun2024:469",
+   "comparator_mean",
+   6.29
+  ],
+  [
+   "yun2024:471",
+   "comparator_mean",
+   0.04
+  ],
+  [
+   "yun2024:488",
+   "comparator_mean",
+   153.43
+  ],
+  [
+   "yun2024:489",
+   "comparator_mean",
+   57.82
+  ],
+  [
+   "yun2024:490",
+   "comparator_mean",
+   2.64
+  ],
+  [
+   "yun2024:545",
+   "comparator_standard_deviation",
+   0.6
+  ],
+  [
+   "yun2024:545",
+   "intervention_standard_deviation",
+   0.6
+  ],
+  [
+   "yun2024:693",
+   "comparator_mean",
+   3.0
+  ],
+  [
+   "yun2024:693",
+   "intervention_mean",
+   2.0
+  ],
+  [
+   "yun2024:694",
+   "comparator_mean",
+   3.0
+  ],
+  [
+   "yun2024:88",
+   "comparator_mean",
+   158.52
+  ]
+ ],
+ "per_cell": {
+  "yun2024:110|intervention_mean|2.5": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:111|intervention_mean|2.5": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:112|intervention_mean|167.61": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:113|comparator_mean|173.28": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:113|intervention_mean|167.61": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:114|comparator_standard_deviation|1.67": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:114|intervention_mean|2.17": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:115|comparator_mean|2.14": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:115|intervention_mean|2.17": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:116|comparator_mean|70.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:117|comparator_mean|15.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:119|comparator_mean|15.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:119|intervention_mean|70.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:149|comparator_mean|154.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:149|intervention_mean|138.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:150|comparator_mean|0.27": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:150|intervention_mean|0.25": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:171|comparator_mean|305.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:171|intervention_mean|480.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:208|comparator_mean|6.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:208|comparator_standard_deviation|0.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:208|intervention_mean|6.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:208|intervention_standard_deviation|1.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:209|comparator_mean|4.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 14,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:209|comparator_standard_deviation|0.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 10,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:209|intervention_mean|4.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 14,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:209|intervention_standard_deviation|0.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 19,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:21|comparator_mean|4.63": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:21|comparator_standard_deviation|2.1": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:210|comparator_mean|1.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:210|comparator_standard_deviation|0.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 15,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:210|intervention_mean|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:210|intervention_standard_deviation|0.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 19,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:211|comparator_mean|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:211|comparator_standard_deviation|0.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 15,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:211|intervention_mean|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:211|intervention_standard_deviation|0.1": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:212|comparator_mean|9.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:212|comparator_standard_deviation|1.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:212|intervention_mean|9.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:212|intervention_standard_deviation|0.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:213|comparator_mean|5.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:213|comparator_standard_deviation|0.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:213|intervention_mean|5.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:213|intervention_standard_deviation|0.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 12,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:214|comparator_mean|1.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:214|comparator_standard_deviation|0.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 15,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:214|intervention_mean|2.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 14,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:214|intervention_standard_deviation|0.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:215|comparator_mean|2.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 14,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:215|comparator_standard_deviation|0.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 19,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:215|intervention_mean|2.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:215|intervention_standard_deviation|0.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:217|comparator_standard_deviation|13.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:217|intervention_standard_deviation|16.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:218|comparator_standard_deviation|20.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:218|intervention_standard_deviation|19.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:219|comparator_mean|3.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:219|comparator_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:219|intervention_standard_deviation|2.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 14,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:22|comparator_mean|40.99": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:22|comparator_standard_deviation|20.98": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:220|comparator_mean|3.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:220|comparator_standard_deviation|2.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:220|intervention_standard_deviation|2.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:221|comparator_mean|7.47": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:221|comparator_standard_deviation|1.45": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:221|intervention_mean|0.34": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:221|intervention_standard_deviation|0.12": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:222|comparator_mean|2.67": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:222|comparator_standard_deviation|0.68": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:222|intervention_mean|0.05": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:222|intervention_standard_deviation|0.02": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:223|comparator_mean|1.62": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:223|comparator_standard_deviation|0.47": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:223|intervention_mean|0.02": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:223|intervention_standard_deviation|0.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:24|comparator_mean|174.31": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:24|comparator_standard_deviation|14.98": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:25|comparator_mean|42.95": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:25|comparator_standard_deviation|3.98": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:26|comparator_mean|172.72": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:26|comparator_standard_deviation|16.67": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:267|comparator_mean|14.0": {
+   "kinds": [
+    "baseline",
+    "follow_up",
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "events",
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:267|intervention_mean|17.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:27|comparator_mean|42.04": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:27|comparator_standard_deviation|5.26": {
+   "kinds": [
+    "baseline",
+    "follow_up"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:274|comparator_standard_deviation|2.8": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 10,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:274|intervention_standard_deviation|6.1": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:275|comparator_standard_deviation|5.0": {
+   "kinds": [
+    "baseline",
+    "change",
+    "follow_up",
+    "unknown"
+   ],
+   "n_val": 12,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:275|intervention_standard_deviation|5.3": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:276|comparator_mean|4.3": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:276|comparator_standard_deviation|22.7": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:276|intervention_standard_deviation|31.6": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:277|comparator_mean|172.3": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:277|comparator_standard_deviation|10.4": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "percentage"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:277|intervention_mean|173.2": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:277|intervention_standard_deviation|8.6": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:278|comparator_mean|42.8": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:278|comparator_standard_deviation|6.3": {
+   "kinds": [
+    "baseline",
+    "change"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "mean",
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:278|intervention_mean|42.8": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:278|intervention_standard_deviation|4.6": {
+   "kinds": [
+    "baseline",
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:279|comparator_mean|127.1": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:279|comparator_standard_deviation|21.6": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "percentage"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:279|intervention_mean|128.9": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:279|intervention_standard_deviation|19.4": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:28|comparator_mean|49.77": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:28|comparator_standard_deviation|4.49": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:280|comparator_mean|60.4": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:280|comparator_standard_deviation|13.5": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:280|intervention_mean|60.5": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:280|intervention_standard_deviation|11.0": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:281|comparator_mean|67.1": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:281|comparator_standard_deviation|12.8": {
+   "kinds": [
+    "baseline",
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:281|intervention_mean|68.3": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:281|intervention_standard_deviation|13.2": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:282|comparator_mean|37.9": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:282|comparator_standard_deviation|7.4": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "percentage"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:282|intervention_mean|38.4": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:282|intervention_standard_deviation|7.9": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:283|comparator_mean|245.6": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:283|comparator_standard_deviation|66.3": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "percentage"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:283|intervention_mean|255.7": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:283|intervention_standard_deviation|64.7": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:286|intervention_mean|20.0": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:289|comparator_mean|48.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:289|comparator_standard_deviation|12.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:289|intervention_mean|44.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:29|comparator_mean|44.09": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:29|comparator_standard_deviation|1.97": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:290|comparator_mean|41.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:290|comparator_standard_deviation|10.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:290|intervention_mean|38.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:290|intervention_standard_deviation|11.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:291|comparator_mean|46.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:291|comparator_standard_deviation|9.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:291|intervention_mean|49.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:291|intervention_standard_deviation|12.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:292|comparator_mean|50.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:292|comparator_standard_deviation|12.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:292|intervention_mean|48.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:292|intervention_standard_deviation|9.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:293|comparator_mean|47.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:293|comparator_standard_deviation|10.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:293|intervention_mean|47.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:293|intervention_standard_deviation|10.0": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:294|comparator_mean|46.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:294|comparator_standard_deviation|9.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:294|intervention_mean|47.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:294|intervention_standard_deviation|8.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:295|comparator_mean|42.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:295|comparator_standard_deviation|11.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:295|intervention_mean|39.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:295|intervention_standard_deviation|11.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:3|intervention_mean|50.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:303|intervention_mean|1.0": {
+   "kinds": [
+    "follow_up",
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:345|comparator_mean|3.9": {
+   "kinds": [
+    "follow_up",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:345|intervention_mean|2.3": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:350|comparator_mean|182.4": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:350|comparator_standard_deviation|8.4": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:350|intervention_mean|237.2": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:350|intervention_standard_deviation|51.0": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:351|comparator_mean|86.8": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:351|comparator_standard_deviation|2.9": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:351|intervention_mean|99.8": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:351|intervention_standard_deviation|10.2": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:352|comparator_mean|5.67": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:352|comparator_standard_deviation|0.16": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:352|intervention_mean|5.46": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:352|intervention_standard_deviation|0.2": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:353|comparator_mean|0.34": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:353|comparator_standard_deviation|0.04": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:353|intervention_mean|0.37": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:353|intervention_standard_deviation|0.04": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:354|comparator_mean|2.21": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:354|comparator_standard_deviation|0.15": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:354|intervention_mean|2.34": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:354|intervention_standard_deviation|0.07": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:355|comparator_mean|5.7": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:355|comparator_standard_deviation|0.45": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:355|intervention_mean|5.71": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:355|intervention_standard_deviation|0.71": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:359|comparator_mean|2.9": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:359|comparator_standard_deviation|12.7": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:359|intervention_mean|4.1": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:359|intervention_standard_deviation|12.4": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:360|comparator_mean|3.1": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:360|comparator_standard_deviation|13.2": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:360|intervention_mean|6.3": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:360|intervention_standard_deviation|12.6": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:383|intervention_mean|0.98": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:390|intervention_standard_deviation|0.37": {
+   "kinds": [
+    "follow_up"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:398|comparator_mean|6.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:398|intervention_mean|6.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:399|comparator_mean|13.0": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 17,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:399|intervention_mean|8.0": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 13,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage",
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:401|comparator_mean|17.68": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:401|comparator_standard_deviation|5.859": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:401|intervention_mean|21.036": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:401|intervention_standard_deviation|6.327": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:408|comparator_mean|67.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:408|comparator_standard_deviation|10.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:408|intervention_mean|73.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:408|intervention_standard_deviation|6.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:409|comparator_mean|65.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:409|comparator_standard_deviation|7.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:409|intervention_mean|73.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:409|intervention_standard_deviation|6.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:410|comparator_mean|67.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:410|comparator_standard_deviation|10.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:410|intervention_mean|72.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:410|intervention_standard_deviation|13.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:411|comparator_mean|65.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:411|comparator_standard_deviation|7.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:411|intervention_mean|72.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:411|intervention_standard_deviation|13.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:412|comparator_mean|5.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:412|comparator_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:412|intervention_mean|5.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:412|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:413|comparator_mean|5.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:413|comparator_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:413|intervention_mean|5.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:413|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:414|comparator_mean|5.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:414|comparator_standard_deviation|1.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:414|intervention_mean|5.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:414|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:415|comparator_mean|5.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:415|comparator_standard_deviation|1.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:415|intervention_mean|5.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:415|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:416|comparator_mean|4.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:416|comparator_standard_deviation|1.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:416|intervention_mean|3.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:416|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:417|comparator_mean|4.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:417|comparator_standard_deviation|1.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:417|intervention_mean|3.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:417|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:418|comparator_mean|4.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:418|comparator_standard_deviation|1.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:418|intervention_mean|3.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:418|intervention_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:419|comparator_mean|4.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:419|comparator_standard_deviation|1.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:419|intervention_mean|3.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:419|intervention_standard_deviation|1.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:428|comparator_mean|33.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:428|comparator_standard_deviation|16.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:428|intervention_mean|90.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:428|intervention_standard_deviation|20.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:429|comparator_mean|33.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:429|comparator_standard_deviation|16.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:429|intervention_mean|92.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:429|intervention_standard_deviation|15.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:430|comparator_mean|35.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:430|comparator_standard_deviation|15.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:430|intervention_mean|90.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:430|intervention_standard_deviation|20.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:431|comparator_mean|35.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:431|comparator_standard_deviation|15.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:431|intervention_mean|92.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:431|intervention_standard_deviation|15.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:432|comparator_mean|47.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:432|comparator_standard_deviation|19.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:432|intervention_mean|90.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 17,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:432|intervention_standard_deviation|20.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:433|comparator_mean|47.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:433|comparator_standard_deviation|19.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:433|intervention_mean|92.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:433|intervention_standard_deviation|15.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:434|comparator_mean|41.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:434|comparator_standard_deviation|19.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:434|intervention_mean|90.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 17,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:434|intervention_standard_deviation|20.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:435|comparator_mean|41.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:435|comparator_standard_deviation|19.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:435|intervention_mean|92.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:435|intervention_standard_deviation|15.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:436|comparator_mean|42.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:436|comparator_standard_deviation|20.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:436|intervention_mean|93.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:436|intervention_standard_deviation|16.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:437|comparator_mean|42.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:437|comparator_standard_deviation|20.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:437|intervention_mean|94.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:437|intervention_standard_deviation|15.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:438|comparator_mean|47.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:438|comparator_standard_deviation|21.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:438|intervention_mean|93.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:438|intervention_standard_deviation|16.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:439|comparator_mean|47.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:439|comparator_standard_deviation|21.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:439|intervention_mean|94.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:439|intervention_standard_deviation|15.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:468|comparator_mean|8.0": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:468|comparator_standard_deviation|4.16": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:468|intervention_mean|9.44": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:468|intervention_standard_deviation|5.48": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:469|comparator_mean|6.29": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:469|comparator_standard_deviation|1.84": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:469|intervention_mean|7.54": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:469|intervention_standard_deviation|2.57": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:470|comparator_mean|0.67": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:470|comparator_standard_deviation|0.18": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:470|intervention_mean|0.63": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:470|intervention_standard_deviation|0.11": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:471|comparator_mean|0.04": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:471|comparator_standard_deviation|0.91": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:471|intervention_mean|0.443": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:471|intervention_standard_deviation|0.75": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:480|comparator_mean|31.947": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:480|comparator_standard_deviation|7.89": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:480|intervention_mean|32.07": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:480|intervention_standard_deviation|6.52": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:486|comparator_mean|9.9": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "percentage",
+    "sd"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:486|comparator_standard_deviation|14.5": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "p_value",
+    "percentage"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:486|intervention_mean|35.2": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 11,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "percentage",
+    "sd"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:486|intervention_standard_deviation|21.7": {
+   "kinds": [
+    "change",
+    "follow_up"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "p_value",
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:487|comparator_mean|13.0": {
+   "kinds": [
+    "baseline",
+    "follow_up",
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "events",
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:487|comparator_standard_deviation|6.94": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "p_value"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:487|intervention_mean|13.11": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:487|intervention_standard_deviation|7.02": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:488|comparator_mean|153.43": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:488|comparator_standard_deviation|5.88": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "p_value"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:488|intervention_mean|154.86": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:488|intervention_standard_deviation|5.45": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:489|comparator_mean|57.82": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:489|comparator_standard_deviation|8.24": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "p_value"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:489|intervention_mean|56.16": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:489|intervention_standard_deviation|8.1": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:490|comparator_mean|2.64": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:490|comparator_standard_deviation|1.79": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "p_value"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:490|intervention_mean|2.14": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:490|intervention_standard_deviation|1.76": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:5|comparator_mean|2.19": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:5|comparator_standard_deviation|1.63": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:511|comparator_mean|-28.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:513|comparator_mean|-28.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:517|comparator_standard_deviation|75.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:517|intervention_mean|187.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:518|comparator_standard_deviation|14.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:518|intervention_mean|53.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:519|comparator_standard_deviation|14.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:520|comparator_standard_deviation|75.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:521|comparator_standard_deviation|26.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:521|intervention_mean|231.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:522|comparator_standard_deviation|26.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:523|comparator_mean|9.73": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:523|comparator_standard_deviation|0.77": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:523|intervention_mean|10.24": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:523|intervention_standard_deviation|0.77": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:524|comparator_mean|12.13": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:524|comparator_standard_deviation|0.47": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:524|intervention_mean|17.73": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:524|intervention_standard_deviation|0.46": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:525|comparator_mean|18.99": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:525|comparator_standard_deviation|0.22": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:525|intervention_mean|18.53": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:525|intervention_standard_deviation|0.22": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": false
+  },
+  "yun2024:545|comparator_standard_deviation|0.6": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:545|intervention_standard_deviation|0.6": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:567|comparator_mean|1.0": {
+   "kinds": [
+    "baseline",
+    "follow_up",
+    "unknown"
+   ],
+   "n_val": 11,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:567|comparator_standard_deviation|1.1": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:567|intervention_standard_deviation|1.5": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:572|comparator_standard_deviation|5.3": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:572|intervention_standard_deviation|4.2": {
+   "kinds": [
+    "baseline",
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:573|comparator_standard_deviation|3.5": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:573|intervention_standard_deviation|3.4": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:615|comparator_mean|0.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:616|comparator_mean|0.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:617|comparator_mean|0.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:618|intervention_mean|10.7": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:634|comparator_mean|0.15": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:634|intervention_mean|1.05": {
+   "kinds": [
+    "baseline"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:635|comparator_mean|0.05": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:635|comparator_standard_deviation|3.2": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:635|intervention_mean|-1.65": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:635|intervention_standard_deviation|2.5": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:636|comparator_mean|2.65": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:636|comparator_standard_deviation|10.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:636|intervention_mean|-3.34": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:636|intervention_standard_deviation|9.3": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "percentage"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:661|intervention_mean|17.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:673|comparator_mean|22.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "mean",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:673|intervention_mean|36.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:674|comparator_mean|22.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "mean",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:674|intervention_mean|23.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:675|comparator_mean|64.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:675|intervention_mean|56.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 10,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:676|comparator_mean|64.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:676|intervention_mean|56.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "percentage"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:676|intervention_standard_deviation|33.0": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 17,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "events",
+    "group_size",
+    "mean",
+    "percentage",
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:679|comparator_mean|4.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:679|comparator_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:679|intervention_mean|3.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:679|intervention_standard_deviation|0.6": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:680|comparator_mean|2.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:680|comparator_standard_deviation|0.6": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:680|intervention_mean|2.2": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:680|intervention_standard_deviation|0.3": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:681|comparator_mean|27.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:681|comparator_standard_deviation|13.0": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "events",
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:681|intervention_mean|28.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:681|intervention_standard_deviation|14.6": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:682|comparator_mean|4.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:682|comparator_standard_deviation|1.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:682|intervention_mean|4.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:683|comparator_mean|2.5": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:683|comparator_standard_deviation|0.6": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:683|intervention_mean|2.3": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 9,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:683|intervention_standard_deviation|0.3": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 7,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:684|comparator_mean|27.4": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:684|comparator_standard_deviation|13.0": {
+   "kinds": [
+    "baseline",
+    "change",
+    "unknown"
+   ],
+   "n_val": 8,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [
+    "comparator",
+    "intervention"
+   ],
+   "statistics": [
+    "events",
+    "group_size",
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:684|intervention_mean|31.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:684|intervention_standard_deviation|14.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:693|comparator_mean|3.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:693|intervention_mean|2.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 10,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous",
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:694|comparator_mean|3.0": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 6,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:694|intervention_mean|3.5": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "group_size"
+   ],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:7|comparator_mean|0.62": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": false,
+   "arm_single": false,
+   "stat_single": false,
+   "arms": [],
+   "statistics": [],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:71|comparator_mean|23.4": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:71|comparator_standard_deviation|8.9": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:71|intervention_mean|6.6": {
+   "kinds": [
+    "change"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous"
+   ],
+   "block_hint": true
+  },
+  "yun2024:71|intervention_standard_deviation|4.4": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:83|comparator_mean|9.1": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 1,
+   "n_fieldval": 0,
+   "arm_ok": false,
+   "stat_ok": true,
+   "arm_single": false,
+   "stat_single": true,
+   "arms": [],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:83|intervention_mean|9.9": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "resolved",
+    "unresolved"
+   ],
+   "block_hint": false
+  },
+  "yun2024:83|intervention_standard_deviation|14.8": {
+   "kinds": [
+    "unknown"
+   ],
+   "n_val": 3,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "group_size",
+    "sd"
+   ],
+   "statuses": [
+    "resolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:88|comparator_mean|158.52": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 5,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:88|comparator_standard_deviation|23.19": {
+   "kinds": [
+    "change",
+    "unknown"
+   ],
+   "n_val": 4,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "sd"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:88|intervention_mean|117.63": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": true,
+   "arm_single": true,
+   "stat_single": true,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [
+    "mean"
+   ],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  },
+  "yun2024:88|intervention_standard_deviation|19.01": {
+   "kinds": [
+    "baseline",
+    "unknown"
+   ],
+   "n_val": 2,
+   "n_fieldval": 0,
+   "arm_ok": true,
+   "stat_ok": false,
+   "arm_single": true,
+   "stat_single": false,
+   "arms": [
+    "comparator"
+   ],
+   "statistics": [],
+   "statuses": [
+    "ambiguous",
+    "unresolved"
+   ],
+   "block_hint": true
+  }
+ }
+}
