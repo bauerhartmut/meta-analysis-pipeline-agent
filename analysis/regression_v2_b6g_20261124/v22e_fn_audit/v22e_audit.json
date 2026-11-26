@@ -1,0 +1,696 @@
+{
+  "a_fallback_fn": {
+    "n_fn": 28,
+    "nach_feldart": {
+      "events": 10,
+      "standard_deviation": 10,
+      "mean": 4,
+      "group_size": 4
+    },
+    "group_size_fn": 4,
+    "nach_arm": {
+      "intervention": 14,
+      "comparator": 14
+    },
+    "im_volltext": {
+      "ja": 16,
+      "nein": 12
+    },
+    "im_volltext_je_feldart": {
+      "events": {
+        "ja": 8,
+        "nein": 2
+      },
+      "group_size": {
+        "ja": 4
+      },
+      "mean": {
+        "ja": 2,
+        "nein": 2
+      },
+      "standard_deviation": {
+        "nein": 8,
+        "ja": 2
+      }
+    },
+    "fundstelle_art": {
+      "Prosa": 12,
+      "Abstract": 1,
+      "Tabelle": 3
+    },
+    "zeilen": [
+      {
+        "record_id": "yun2024:65",
+        "split": "dev379",
+        "field": "intervention_events",
+        "feldart": "events",
+        "arm": "intervention",
+        "gold": 14.0,
+        "volltext_zeichen": 15807,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:65",
+        "split": "dev379",
+        "field": "comparator_events",
+        "feldart": "events",
+        "arm": "comparator",
+        "gold": 3.0,
+        "volltext_zeichen": 15807,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Abstract"
+      },
+      {
+        "record_id": "yun2024:66",
+        "split": "dev379",
+        "field": "intervention_events",
+        "feldart": "events",
+        "arm": "intervention",
+        "gold": 14.0,
+        "volltext_zeichen": 15807,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:66",
+        "split": "dev379",
+        "field": "comparator_events",
+        "feldart": "events",
+        "arm": "comparator",
+        "gold": 4.0,
+        "volltext_zeichen": 15807,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:130",
+        "split": "dev379",
+        "field": "intervention_events",
+        "feldart": "events",
+        "arm": "intervention",
+        "gold": 11.0,
+        "volltext_zeichen": 21830,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:130",
+        "split": "dev379",
+        "field": "comparator_events",
+        "feldart": "events",
+        "arm": "comparator",
+        "gold": 10.0,
+        "volltext_zeichen": 21830,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:159",
+        "split": "disjunkt320",
+        "field": "intervention_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "intervention",
+        "gold": 6.39,
+        "volltext_zeichen": 37655,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:159",
+        "split": "disjunkt320",
+        "field": "comparator_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "comparator",
+        "gold": 5.9,
+        "volltext_zeichen": 37655,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:213",
+        "split": "dev379",
+        "field": "intervention_mean",
+        "feldart": "mean",
+        "arm": "intervention",
+        "gold": 5.8,
+        "volltext_zeichen": 47414,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Tabelle"
+      },
+      {
+        "record_id": "yun2024:213",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "intervention",
+        "gold": 0.5,
+        "volltext_zeichen": 47414,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:213",
+        "split": "dev379",
+        "field": "comparator_mean",
+        "feldart": "mean",
+        "arm": "comparator",
+        "gold": 5.9,
+        "volltext_zeichen": 47414,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Tabelle"
+      },
+      {
+        "record_id": "yun2024:213",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "comparator",
+        "gold": 0.7,
+        "volltext_zeichen": 47414,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Tabelle"
+      },
+      {
+        "record_id": "yun2024:304",
+        "split": "dev379",
+        "field": "intervention_events",
+        "feldart": "events",
+        "arm": "intervention",
+        "gold": 14.0,
+        "volltext_zeichen": 18592,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:304",
+        "split": "dev379",
+        "field": "comparator_events",
+        "feldart": "events",
+        "arm": "comparator",
+        "gold": 10.0,
+        "volltext_zeichen": 18592,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:556",
+        "split": "dev379",
+        "field": "intervention_mean",
+        "feldart": "mean",
+        "arm": "intervention",
+        "gold": -17.1,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:556",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "intervention",
+        "gold": 68.08,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:556",
+        "split": "dev379",
+        "field": "comparator_mean",
+        "feldart": "mean",
+        "arm": "comparator",
+        "gold": -19.57,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:556",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "comparator",
+        "gold": 93.53,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:557",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "intervention",
+        "gold": 68.08,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:557",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "comparator",
+        "gold": 93.53,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:558",
+        "split": "dev379",
+        "field": "intervention_group_size",
+        "feldart": "group_size",
+        "arm": "intervention",
+        "gold": 12.0,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:558",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "intervention",
+        "gold": 12.35,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:558",
+        "split": "dev379",
+        "field": "comparator_group_size",
+        "feldart": "group_size",
+        "arm": "comparator",
+        "gold": 16.0,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:558",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "feldart": "standard_deviation",
+        "arm": "comparator",
+        "gold": 65.41,
+        "volltext_zeichen": 21688,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:582",
+        "split": "disjunkt320",
+        "field": "intervention_group_size",
+        "feldart": "group_size",
+        "arm": "intervention",
+        "gold": 16.0,
+        "volltext_zeichen": 32167,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:582",
+        "split": "disjunkt320",
+        "field": "comparator_group_size",
+        "feldart": "group_size",
+        "arm": "comparator",
+        "gold": 16.0,
+        "volltext_zeichen": 32167,
+        "gold_im_volltext": "ja",
+        "fundstelle_art": "Prosa"
+      },
+      {
+        "record_id": "yun2024:624",
+        "split": "disjunkt320",
+        "field": "intervention_events",
+        "feldart": "events",
+        "arm": "intervention",
+        "gold": 74.0,
+        "volltext_zeichen": 19546,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      },
+      {
+        "record_id": "yun2024:624",
+        "split": "disjunkt320",
+        "field": "comparator_events",
+        "feldart": "events",
+        "arm": "comparator",
+        "gold": 74.0,
+        "volltext_zeichen": 19546,
+        "gold_im_volltext": "nein",
+        "fundstelle_art": ""
+      }
+    ]
+  },
+  "b_group_size_fn": {
+    "im_prompt_fn_gesamt": 240,
+    "group_size_fn_gesamt": 125,
+    "group_size_nach_fundstelle": {
+      "Prosa": 100,
+      "Abstract": 5,
+      "Tabelle": 20
+    },
+    "group_size_nach_fundstelle_dev": {
+      "Prosa": 77,
+      "Abstract": 5,
+      "Tabelle": 6
+    },
+    "group_size_nach_fundstelle_disjunkt": {
+      "Prosa": 23,
+      "Tabelle": 14
+    },
+    "group_size_nach_arm": {
+      "comparator": 68,
+      "intervention": 57
+    },
+    "group_size_gold_im_volltext": {
+      "ja": 125
+    },
+    "prosa_anteil": 0.8,
+    "tabelle_anteil": 0.16
+  },
+  "c_auswahl": {
+    "kandidaten_n": 17,
+    "kandidaten": [
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:208",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:210",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:211",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:212",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:214",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:215",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 459,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:217",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 453,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:218",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 303,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:219",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:220",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 307,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:221",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 311,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:222",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 311,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:223",
+        "goldzellen": 6,
+        "dokument_text_chars": 47414,
+        "finish_reason": "stop",
+        "content_chars": 311,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:487",
+        "goldzellen": 6,
+        "dokument_text_chars": 31597,
+        "finish_reason": "stop",
+        "content_chars": 313,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:489",
+        "goldzellen": 6,
+        "dokument_text_chars": 31597,
+        "finish_reason": "stop",
+        "content_chars": 313,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:638",
+        "goldzellen": 2,
+        "dokument_text_chars": 32145,
+        "finish_reason": "stop",
+        "content_chars": 145,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kandidat",
+        "record_id": "yun2024:83",
+        "goldzellen": 6,
+        "dokument_text_chars": 29438,
+        "finish_reason": "stop",
+        "content_chars": 308,
+        "outcome_type": "continuous"
+      }
+    ],
+    "kontrolle_n": 17,
+    "kontrolle_pool_n": 293,
+    "kontrolle_auswahl": "sortiert nach record_id, jeder 17. Eintrag, erste 17",
+    "kontrolle": [
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:100",
+        "goldzellen": 6,
+        "dokument_text_chars": 37528,
+        "finish_reason": "stop",
+        "content_chars": 455,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:129",
+        "goldzellen": 2,
+        "dokument_text_chars": 21830,
+        "finish_reason": "stop",
+        "content_chars": 155,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:172",
+        "goldzellen": 2,
+        "dokument_text_chars": 2025,
+        "finish_reason": "stop",
+        "content_chars": 215,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:263",
+        "goldzellen": 4,
+        "dokument_text_chars": 45483,
+        "finish_reason": "stop",
+        "content_chars": 293,
+        "outcome_type": "binary"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:283",
+        "goldzellen": 6,
+        "dokument_text_chars": 35681,
+        "finish_reason": "stop",
+        "content_chars": 457,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:299",
+        "goldzellen": 4,
+        "dokument_text_chars": 31783,
+        "finish_reason": "stop",
+        "content_chars": 288,
+        "outcome_type": "binary"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:341",
+        "goldzellen": 2,
+        "dokument_text_chars": 32709,
+        "finish_reason": "stop",
+        "content_chars": 158,
+        "outcome_type": "binary"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:38",
+        "goldzellen": 4,
+        "dokument_text_chars": 28521,
+        "finish_reason": "stop",
+        "content_chars": 288,
+        "outcome_type": "binary"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:408",
+        "goldzellen": 6,
+        "dokument_text_chars": 28506,
+        "finish_reason": "stop",
+        "content_chars": 454,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:430",
+        "goldzellen": 6,
+        "dokument_text_chars": 28506,
+        "finish_reason": "stop",
+        "content_chars": 455,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:463",
+        "goldzellen": 2,
+        "dokument_text_chars": 18911,
+        "finish_reason": "stop",
+        "content_chars": 155,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:518",
+        "goldzellen": 6,
+        "dokument_text_chars": 14136,
+        "finish_reason": "stop",
+        "content_chars": 454,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:570",
+        "goldzellen": 2,
+        "dokument_text_chars": 42822,
+        "finish_reason": "stop",
+        "content_chars": 154,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:591",
+        "goldzellen": 2,
+        "dokument_text_chars": 29181,
+        "finish_reason": "stop",
+        "content_chars": 157,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:606",
+        "goldzellen": 2,
+        "dokument_text_chars": 29181,
+        "finish_reason": "stop",
+        "content_chars": 293,
+        "outcome_type": "continuous"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:642",
+        "goldzellen": 4,
+        "dokument_text_chars": 39624,
+        "finish_reason": "stop",
+        "content_chars": 291,
+        "outcome_type": "binary"
+      },
+      {
+        "gruppe": "kontrolle",
+        "record_id": "yun2024:691",
+        "goldzellen": 4,
+        "dokument_text_chars": 33205,
+        "finish_reason": "stop",
+        "content_chars": 294,
+        "outcome_type": "binary"
+      }
+    ],
+    "kandidaten_mit_fallback": []
+  }
+}
