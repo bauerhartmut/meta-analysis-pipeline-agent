@@ -1,0 +1,871 @@
+{
+  "dokumente_verarbeitet": 120,
+  "dokumente_mit_warnung": 0,
+  "tabellen_erkannt": 334,
+  "tabellen_ok": 325,
+  "tabellen_warnung": 9,
+  "tabellen_defekt": 0,
+  "tabellen_ohne_header": 6,
+  "tabellen_mit_spanne": 194,
+  "tabellen_nur_grafik": 59,
+  "rasterzellen": 30271,
+  "kandidaten": 28977,
+  "kandidaten_mit_headerkette": 28147,
+  "kandidaten_mit_statistik_label": 19966,
+  "header_accuracy": 0.9714,
+  "strukturelle_integritaet": 0.9731,
+  "parsing_fehlerrate_dokumente": 0.0,
+  "parsing_fehlerrate_tabellen": 0.0,
+  "warnungen": {
+    "ohne Kopfzeile": 6,
+    "N Rasterluecken": 4
+  },
+  "kandidaten_je_tabelle": 86.8,
+  "vollstaendige_datei": "public_benchmark/extended_benchmark/runs/v22p_01_kandidaten.jsonl",
+  "status_je_tabelle": {
+    "ok": 325,
+    "warnung": 9
+  },
+  "je_dokument": [
+    {
+      "dokument": "PMC115849",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 239
+    },
+    {
+      "dokument": "PMC1216327",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 195
+    },
+    {
+      "dokument": "PMC1475568",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 152
+    },
+    {
+      "dokument": "PMC1574360",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC1863515",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC2363753",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC2430617",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 266
+    },
+    {
+      "dokument": "PMC2596788",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 138
+    },
+    {
+      "dokument": "PMC2667135",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 383
+    },
+    {
+      "dokument": "PMC2681019",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC2836833",
+      "status": "ok",
+      "tabellen": 7,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 489
+    },
+    {
+      "dokument": "PMC2952311",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 68
+    },
+    {
+      "dokument": "PMC2972614",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 153
+    },
+    {
+      "dokument": "PMC2974815",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 364
+    },
+    {
+      "dokument": "PMC3003523",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 632
+    },
+    {
+      "dokument": "PMC3136370",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 120
+    },
+    {
+      "dokument": "PMC3169777",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 266
+    },
+    {
+      "dokument": "PMC3195393",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 445
+    },
+    {
+      "dokument": "PMC3214395",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3263860",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3276927",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 4,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3278655",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 170
+    },
+    {
+      "dokument": "PMC3309311",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3321528",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 242
+    },
+    {
+      "dokument": "PMC3343759",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 252
+    },
+    {
+      "dokument": "PMC3475525",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 453
+    },
+    {
+      "dokument": "PMC3493722",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3496170",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 1,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3504298",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 88
+    },
+    {
+      "dokument": "PMC3508963",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 88
+    },
+    {
+      "dokument": "PMC3510731",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 20
+    },
+    {
+      "dokument": "PMC3546023",
+      "status": "ok",
+      "tabellen": 9,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 1480
+    },
+    {
+      "dokument": "PMC3577738",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 14
+    },
+    {
+      "dokument": "PMC3580751",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 175
+    },
+    {
+      "dokument": "PMC3648394",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 250
+    },
+    {
+      "dokument": "PMC3654355",
+      "status": "ok",
+      "tabellen": 8,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 686
+    },
+    {
+      "dokument": "PMC3687098",
+      "status": "ok",
+      "tabellen": 9,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 1125
+    },
+    {
+      "dokument": "PMC3751573",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 230
+    },
+    {
+      "dokument": "PMC3786549",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 216
+    },
+    {
+      "dokument": "PMC3877023",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 451
+    },
+    {
+      "dokument": "PMC3912320",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 9
+    },
+    {
+      "dokument": "PMC3929816",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC3936115",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 89
+    },
+    {
+      "dokument": "PMC4033571",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 175
+    },
+    {
+      "dokument": "PMC4132222",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 107
+    },
+    {
+      "dokument": "PMC4140238",
+      "status": "ok",
+      "tabellen": 7,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 424
+    },
+    {
+      "dokument": "PMC4144850",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 891
+    },
+    {
+      "dokument": "PMC4173437",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 2,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4183415",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 465
+    },
+    {
+      "dokument": "PMC4188762",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 2,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4210722",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 420
+    },
+    {
+      "dokument": "PMC4215531",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 242
+    },
+    {
+      "dokument": "PMC4230312",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 168
+    },
+    {
+      "dokument": "PMC4319071",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 802
+    },
+    {
+      "dokument": "PMC4323894",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 6,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4355974",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 266
+    },
+    {
+      "dokument": "PMC4357072",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4411165",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 34
+    },
+    {
+      "dokument": "PMC4450164",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 100
+    },
+    {
+      "dokument": "PMC4458006",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 16
+    },
+    {
+      "dokument": "PMC4467620",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 112
+    },
+    {
+      "dokument": "PMC4483334",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 1,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4486927",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 571
+    },
+    {
+      "dokument": "PMC4493951",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 164
+    },
+    {
+      "dokument": "PMC4511433",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 136
+    },
+    {
+      "dokument": "PMC4541185",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 1,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4550271",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 1140
+    },
+    {
+      "dokument": "PMC4574984",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 345
+    },
+    {
+      "dokument": "PMC4675066",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 296
+    },
+    {
+      "dokument": "PMC4678179",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 200
+    },
+    {
+      "dokument": "PMC4709985",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 93
+    },
+    {
+      "dokument": "PMC4830045",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 102
+    },
+    {
+      "dokument": "PMC4879328",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 273
+    },
+    {
+      "dokument": "PMC4880652",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 2,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC4928400",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 76
+    },
+    {
+      "dokument": "PMC4987981",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 510
+    },
+    {
+      "dokument": "PMC4996097",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 226
+    },
+    {
+      "dokument": "PMC5055753",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 35
+    },
+    {
+      "dokument": "PMC5056957",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 342
+    },
+    {
+      "dokument": "PMC5062234",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 3,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5079604",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5086025",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 356
+    },
+    {
+      "dokument": "PMC5122613",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 143
+    },
+    {
+      "dokument": "PMC5154016",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 106
+    },
+    {
+      "dokument": "PMC5244530",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 275
+    },
+    {
+      "dokument": "PMC5268424",
+      "status": "ok",
+      "tabellen": 10,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 613
+    },
+    {
+      "dokument": "PMC5325897",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 180
+    },
+    {
+      "dokument": "PMC5360580",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 715
+    },
+    {
+      "dokument": "PMC5380284",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 5,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5380326",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 351
+    },
+    {
+      "dokument": "PMC5419060",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 318
+    },
+    {
+      "dokument": "PMC5459456",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 316
+    },
+    {
+      "dokument": "PMC547916",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 55
+    },
+    {
+      "dokument": "PMC5498715",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 425
+    },
+    {
+      "dokument": "PMC5515881",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 192
+    },
+    {
+      "dokument": "PMC5534041",
+      "status": "ok",
+      "tabellen": 1,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 180
+    },
+    {
+      "dokument": "PMC5539943",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 203
+    },
+    {
+      "dokument": "PMC5541727",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 292
+    },
+    {
+      "dokument": "PMC5559992",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 2,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5571493",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5614421",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 921
+    },
+    {
+      "dokument": "PMC5617873",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 251
+    },
+    {
+      "dokument": "PMC5655920",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 212
+    },
+    {
+      "dokument": "PMC5686687",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 124
+    },
+    {
+      "dokument": "PMC5711682",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 277
+    },
+    {
+      "dokument": "PMC5712123",
+      "status": "ok",
+      "tabellen": 5,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 336
+    },
+    {
+      "dokument": "PMC5726464",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 276
+    },
+    {
+      "dokument": "PMC5771543",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 660
+    },
+    {
+      "dokument": "PMC5773985",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 5,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC57750",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 265
+    },
+    {
+      "dokument": "PMC5777419",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 262
+    },
+    {
+      "dokument": "PMC5777645",
+      "status": "ok",
+      "tabellen": 4,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 321
+    },
+    {
+      "dokument": "PMC5781260",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 91
+    },
+    {
+      "dokument": "PMC5800236",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 44
+    },
+    {
+      "dokument": "PMC5830087",
+      "status": "ok",
+      "tabellen": 6,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 519
+    },
+    {
+      "dokument": "PMC5874317",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 543
+    },
+    {
+      "dokument": "PMC5884950",
+      "status": "ok",
+      "tabellen": 2,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 233
+    },
+    {
+      "dokument": "PMC5971365",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5976307",
+      "status": "ok",
+      "tabellen": 0,
+      "tabellen_nur_grafik": 4,
+      "kandidaten": 0
+    },
+    {
+      "dokument": "PMC5976949",
+      "status": "ok",
+      "tabellen": 3,
+      "tabellen_nur_grafik": 0,
+      "kandidaten": 243
+    }
+  ]
+}

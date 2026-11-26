@@ -1,0 +1,466 @@
+{
+  "zweck": "P1-Strukturmetriken; liest Referenzwerte nur hier, nie in der Extraktion",
+  "kandidaten_gesamt": 28977,
+  "dokumente_mit_kandidaten": 94,
+  "pruefset_46": {
+    "zellen": 46,
+    "messbar": 46,
+    "im_xml_als_kandidat": 1,
+    "recall": 0.0217,
+    "davon_mit_headerkette": 1,
+    "davon_mit_statistik_label": 1,
+    "dokumente": 5
+  },
+  "p0_anker_20": {
+    "zellen": 20,
+    "messbar": 20,
+    "im_xml_als_kandidat": 0,
+    "recall": 0.0,
+    "davon_mit_headerkette": 0,
+    "davon_mit_statistik_label": 0,
+    "dokumente": 2
+  },
+  "uebrige_130": {
+    "zellen": 130,
+    "messbar": 130,
+    "im_xml_als_kandidat": 14,
+    "recall": 0.1077,
+    "davon_mit_headerkette": 14,
+    "davon_mit_statistik_label": 14,
+    "dokumente": 24
+  },
+  "alle_196": {
+    "zellen": 196,
+    "messbar": 196,
+    "im_xml_als_kandidat": 15,
+    "recall": 0.0765,
+    "davon_mit_headerkette": 15,
+    "davon_mit_statistik_label": 15,
+    "dokumente": 28
+  },
+  "je_feld": {
+    "comparator_events": {
+      "zellen": 11,
+      "messbar": 11,
+      "im_xml_als_kandidat": 0,
+      "recall": 0.0,
+      "davon_mit_headerkette": 0,
+      "davon_mit_statistik_label": 0,
+      "dokumente": 4
+    },
+    "comparator_group_size": {
+      "zellen": 30,
+      "messbar": 30,
+      "im_xml_als_kandidat": 1,
+      "recall": 0.0333,
+      "davon_mit_headerkette": 1,
+      "davon_mit_statistik_label": 1,
+      "dokumente": 7
+    },
+    "comparator_mean": {
+      "zellen": 13,
+      "messbar": 13,
+      "im_xml_als_kandidat": 6,
+      "recall": 0.4615,
+      "davon_mit_headerkette": 6,
+      "davon_mit_statistik_label": 6,
+      "dokumente": 4
+    },
+    "comparator_standard_deviation": {
+      "zellen": 44,
+      "messbar": 44,
+      "im_xml_als_kandidat": 5,
+      "recall": 0.1136,
+      "davon_mit_headerkette": 5,
+      "davon_mit_statistik_label": 5,
+      "dokumente": 14
+    },
+    "intervention_events": {
+      "zellen": 13,
+      "messbar": 13,
+      "im_xml_als_kandidat": 1,
+      "recall": 0.0769,
+      "davon_mit_headerkette": 1,
+      "davon_mit_statistik_label": 1,
+      "dokumente": 5
+    },
+    "intervention_group_size": {
+      "zellen": 33,
+      "messbar": 33,
+      "im_xml_als_kandidat": 1,
+      "recall": 0.0303,
+      "davon_mit_headerkette": 1,
+      "davon_mit_statistik_label": 1,
+      "dokumente": 7
+    },
+    "intervention_mean": {
+      "zellen": 11,
+      "messbar": 11,
+      "im_xml_als_kandidat": 1,
+      "recall": 0.0909,
+      "davon_mit_headerkette": 1,
+      "davon_mit_statistik_label": 1,
+      "dokumente": 4
+    },
+    "intervention_standard_deviation": {
+      "zellen": 41,
+      "messbar": 41,
+      "im_xml_als_kandidat": 0,
+      "recall": 0.0,
+      "davon_mit_headerkette": 0,
+      "davon_mit_statistik_label": 0,
+      "dokumente": 14
+    }
+  },
+  "p0_eingaben_se": {
+    "zellen": 20,
+    "als_kandidat_mit_se_label": 20,
+    "zeilen": [
+      {
+        "record_id": "yun2024:110",
+        "se": 0.13,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "header_kette": [
+            "High-energy snacks (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:110",
+        "se": 0.13,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "header_kette": [
+            "High-energy snacks (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:111",
+        "se": 0.13,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "header_kette": [
+            "High-energy snacks (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:111",
+        "se": 0.13,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "header_kette": [
+            "High-energy snacks (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:112",
+        "se": 3.76,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 4,
+          "header_kette": [
+            "Vegetables (grams)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:112",
+        "se": 3.92,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "header_kette": [
+            "Vegetables (grams)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:113",
+        "se": 3.81,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 4,
+          "header_kette": [
+            "Vegetables (grams)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:113",
+        "se": 3.92,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "header_kette": [
+            "Vegetables (grams)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:114",
+        "se": 0.08,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 2,
+          "header_kette": [
+            "Fruit (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:115",
+        "se": 0.08,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 2,
+          "header_kette": [
+            "Fruit (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:115",
+        "se": 0.08,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 2,
+          "header_kette": [
+            "Fruit (pieces)",
+            "Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:202",
+        "se": 87.12,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 2,
+          "header_kette": [
+            "Placebo (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:202",
+        "se": 70.91,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 5,
+          "header_kette": [
+            "Vitamin D (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:203",
+        "se": 0.84,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 2,
+          "header_kette": [
+            "Placebo (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:203",
+        "se": 2.43,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 5,
+          "header_kette": [
+            "Vitamin D (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:205",
+        "se": 16.29,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 2,
+          "header_kette": [
+            "Placebo (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:205",
+        "se": 2.11,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 5,
+          "header_kette": [
+            "Vitamin D (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:206",
+        "se": 288.11,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 4,
+          "spalte": 2,
+          "header_kette": [
+            "Placebo (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:207",
+        "se": 191.46,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 2,
+          "header_kette": [
+            "Placebo (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      },
+      {
+        "record_id": "yun2024:207",
+        "se": 298.86,
+        "gefunden": true,
+        "kandidat": {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 5,
+          "header_kette": [
+            "Vitamin D (40)",
+            "Post: Mean (SE)"
+          ]
+        }
+      }
+    ]
+  },
+  "beispiele_pruefset": [
+    {
+      "zelle_id": "yun2024:135/comparator_group_size",
+      "gold": "231",
+      "gefunden": true,
+      "mit_headerkette": true,
+      "mit_statistik_label": true,
+      "anzahl_treffer": 2,
+      "beispiel": {
+        "tabelle": "pone.0137824.t001",
+        "zeile": 3,
+        "spalte": 2,
+        "header_kette": [
+          "No Intervention",
+          "N = 326"
+        ],
+        "zelltext": "231 (70.9%)"
+      }
+    },
+    {
+      "zelle_id": "yun2024:137/comparator_group_size",
+      "gold": "89",
+      "gefunden": false,
+      "mit_headerkette": false,
+      "mit_statistik_label": false,
+      "anzahl_treffer": 0,
+      "beispiel": null
+    },
+    {
+      "zelle_id": "yun2024:208/comparator_group_size",
+      "gold": "8",
+      "gefunden": false,
+      "mit_headerkette": false,
+      "mit_statistik_label": false,
+      "anzahl_treffer": 0,
+      "beispiel": null
+    },
+    {
+      "zelle_id": "yun2024:208/intervention_group_size",
+      "gold": "8",
+      "gefunden": false,
+      "mit_headerkette": false,
+      "mit_statistik_label": false,
+      "anzahl_treffer": 0,
+      "beispiel": null
+    },
+    {
+      "zelle_id": "yun2024:209/comparator_group_size",
+      "gold": "8",
+      "gefunden": false,
+      "mit_headerkette": false,
+      "mit_statistik_label": false,
+      "anzahl_treffer": 0,
+      "beispiel": null
+    },
+    {
+      "zelle_id": "yun2024:209/intervention_group_size",
+      "gold": "8",
+      "gefunden": false,
+      "mit_headerkette": false,
+      "mit_statistik_label": false,
+      "anzahl_treffer": 0,
+      "beispiel": null
+    }
+  ]
+}
