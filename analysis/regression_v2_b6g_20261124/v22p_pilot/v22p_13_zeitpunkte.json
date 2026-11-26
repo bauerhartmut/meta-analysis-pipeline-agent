@@ -1,0 +1,358 @@
+{
+  "zweck": "Zeitpunktherkun der 20 Anker, read-only",
+  "hinweis": "keine Zuordnung, kein Schemaeingriff, kein Modellaufruf",
+  "faelle": 20,
+  "record_mit_zielzeitpunkt": 0,
+  "gold_mit_zeitpunkt": 0,
+  "mehrere_follow_ups": 19,
+  "ohne_tabellenzeitpunkt": 1,
+  "davon_caption_mit_zeit": 1,
+  "eindeutig_zuordenbar": 0,
+  "einzelfaelle": [
+    {
+      "record_id": "yun2024:110",
+      "arm": "comparator",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:110",
+      "arm": "intervention",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "comparator",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "intervention",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "comparator",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "intervention",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "comparator",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "intervention",
+      "tabelle": "table2",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Baseline",
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349).a",
+      "anzahl_tabellenzeitpunkte": 3,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:114",
+      "arm": "intervention",
+      "tabelle": "table5",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Differences in change over time after 1 month (T1)",
+        "Differences in change over time after 4 months (T2)"
+      ],
+      "zeitpunkt_in_caption": false,
+      "caption": "Results of linear mixed model analyses for the risk groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "comparator",
+      "tabelle": "table5",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Differences in change over time after 1 month (T1)",
+        "Differences in change over time after 4 months (T2)"
+      ],
+      "zeitpunkt_in_caption": false,
+      "caption": "Results of linear mixed model analyses for the risk groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "intervention",
+      "tabelle": "table5",
+      "dokument": "PMC4319071",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Differences in change over time after 1 month (T1)",
+        "Differences in change over time after 4 months (T2)"
+      ],
+      "zeitpunkt_in_caption": false,
+      "caption": "Results of linear mixed model analyses for the risk groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "comparator",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "intervention",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "comparator",
+      "tabelle": "pone.0174608.t001",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [],
+      "zeitpunkt_in_caption": true,
+      "caption": "Baseline characteristics of CHC patients in the placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 0,
+      "mehrere_follow_ups": false,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "intervention",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "comparator",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "intervention",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:206",
+      "arm": "comparator",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "comparator",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "intervention",
+      "tabelle": "pone.0174608.t002",
+      "dokument": "PMC5380326",
+      "zielzeitpunkt_record": null,
+      "zielzeitpunkt_gold": null,
+      "zeitpunkte_tabelle": [
+        "Pre: Mean (SE)",
+        "Post: Mean (SE)"
+      ],
+      "zeitpunkt_in_caption": true,
+      "caption": "Comparing mean serum levels of each parameter between pre-and post-supplements in placebo and vitamin D groups.",
+      "anzahl_tabellenzeitpunkte": 2,
+      "mehrere_follow_ups": true,
+      "eindeutig_zuordenbar": "nein"
+    }
+  ]
+}
