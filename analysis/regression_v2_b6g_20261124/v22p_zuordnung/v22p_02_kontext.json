@@ -1,0 +1,4929 @@
+{
+  "zweck": "P2-Kontext je Record; nur context-Felder, keine Referenzwerte",
+  "records": 699,
+  "dokumente_mit_zellen": [
+    "PMC1475568",
+    "PMC1574360",
+    "PMC1863515",
+    "PMC2363753",
+    "PMC3136370",
+    "PMC3214395",
+    "PMC3278655",
+    "PMC3493722",
+    "PMC3580751",
+    "PMC3687098",
+    "PMC4144850",
+    "PMC4230312",
+    "PMC4319071",
+    "PMC4357072",
+    "PMC4574984",
+    "PMC4678179",
+    "PMC4709985",
+    "PMC4879328",
+    "PMC4987981",
+    "PMC5056957",
+    "PMC5079604",
+    "PMC5086025",
+    "PMC5360580",
+    "PMC5380326",
+    "PMC5419060",
+    "PMC5459456",
+    "PMC5498715",
+    "PMC5686687"
+  ],
+  "kontext": [
+    {
+      "record_id": "yun2024:1",
+      "dokument": "PMC57750",
+      "intervention": "eptifibatide",
+      "comparator": "placebo",
+      "outcome": "Death or myocardial infarction"
+    },
+    {
+      "record_id": "yun2024:2",
+      "dokument": "PMC57750",
+      "intervention": "eptifibatide",
+      "comparator": "placebo",
+      "outcome": "Myocardial infarction"
+    },
+    {
+      "record_id": "yun2024:3",
+      "dokument": "PMC1216327",
+      "intervention": "White Grape Juice (WGJ)",
+      "comparator": "colored and flavored water (WA)",
+      "outcome": "The mean body weight gain"
+    },
+    {
+      "record_id": "yun2024:4",
+      "dokument": "PMC1216327",
+      "intervention": "White Grape Juice (WGJ)",
+      "comparator": "colored and flavored water (WA)",
+      "outcome": "The duration of the illness"
+    },
+    {
+      "record_id": "yun2024:5",
+      "dokument": "PMC1216327",
+      "intervention": "White Grape Juice (WGJ)",
+      "comparator": "colored and flavored water (WA)",
+      "outcome": "The fecal losses"
+    },
+    {
+      "record_id": "yun2024:6",
+      "dokument": "PMC1574360",
+      "intervention": "fully automated advice that recommended specific switches from selected products higher in saturated fat to alternate similar products lower in saturated fat",
+      "comparator": "control received general non-specific advice about how to eat a diet lower in saturated fat",
+      "outcome": "The amount of saturated fat in the foods purchased"
+    },
+    {
+      "record_id": "yun2024:7",
+      "dokument": "PMC1574360",
+      "intervention": "fully automated advice that recommended specific switches from selected products higher in saturated fat to alternate similar products lower in saturated fat",
+      "comparator": "control received general non-specific advice about how to eat a diet lower in saturated fat",
+      "outcome": "the average cost of the food"
+    },
+    {
+      "record_id": "yun2024:8",
+      "dokument": "PMC2363753",
+      "intervention": "Amifostine",
+      "comparator": "Control",
+      "outcome": "Days with fever"
+    },
+    {
+      "record_id": "yun2024:9",
+      "dokument": "PMC2363753",
+      "intervention": "Amifostine",
+      "comparator": "Control",
+      "outcome": "Hospital stay"
+    },
+    {
+      "record_id": "yun2024:10",
+      "dokument": "PMC2363753",
+      "intervention": "Amifostine",
+      "comparator": "Control",
+      "outcome": "Grade III/IV stomatitis"
+    },
+    {
+      "record_id": "yun2024:11",
+      "dokument": "PMC2363753",
+      "intervention": "Amifostine",
+      "comparator": "Control",
+      "outcome": "Glomerular filtration rate fall"
+    },
+    {
+      "record_id": "yun2024:12",
+      "dokument": "PMC2667135",
+      "intervention": "some portion of therapy outside of the hospital (CoPAT)",
+      "comparator": "full course of therapy in the hospital setting",
+      "outcome": "number of days with received courses of antibiotics"
+    },
+    {
+      "record_id": "yun2024:13",
+      "dokument": "PMC2667135",
+      "intervention": "some portion of therapy outside of the hospital (CoPAT)",
+      "comparator": "full course of therapy in the hospital setting",
+      "outcome": "proportion of patients completed therapy"
+    },
+    {
+      "record_id": "yun2024:14",
+      "dokument": "PMC2667135",
+      "intervention": "some portion of therapy outside of the hospital (CoPAT)",
+      "comparator": "full course of therapy in the hospital setting",
+      "outcome": "early discontinuations"
+    },
+    {
+      "record_id": "yun2024:15",
+      "dokument": "PMC2667135",
+      "intervention": "some portion of therapy outside of the hospital (CoPAT)",
+      "comparator": "full course of therapy in the hospital setting",
+      "outcome": "rate of clinical success at the test-of-cure visit"
+    },
+    {
+      "record_id": "yun2024:16",
+      "dokument": "PMC2667135",
+      "intervention": "some portion of therapy outside of the hospital (CoPAT)",
+      "comparator": "full course of therapy in the hospital setting",
+      "outcome": "deaths"
+    },
+    {
+      "record_id": "yun2024:17",
+      "dokument": "PMC2681019",
+      "intervention": "Red wine",
+      "comparator": "Control",
+      "outcome": "Adiponectin in women"
+    },
+    {
+      "record_id": "yun2024:18",
+      "dokument": "PMC2681019",
+      "intervention": "Ethanol solution",
+      "comparator": "Control",
+      "outcome": "Adiponectin in men"
+    },
+    {
+      "record_id": "yun2024:19",
+      "dokument": "PMC2681019",
+      "intervention": "Beer",
+      "comparator": "Control",
+      "outcome": "Adiponectin in men"
+    },
+    {
+      "record_id": "yun2024:20",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Adverse effects"
+    },
+    {
+      "record_id": "yun2024:21",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Severity of pain"
+    },
+    {
+      "record_id": "yun2024:22",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Shoulder Pain and Disability Index score"
+    },
+    {
+      "record_id": "yun2024:23",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Laboratory parameters"
+    },
+    {
+      "record_id": "yun2024:24",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Motion range - Shoulder flexion"
+    },
+    {
+      "record_id": "yun2024:25",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Motion range - Shoulder extension"
+    },
+    {
+      "record_id": "yun2024:26",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Motion range - Shoulder abduction"
+    },
+    {
+      "record_id": "yun2024:27",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Motion range - Shoulder adduction"
+    },
+    {
+      "record_id": "yun2024:28",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Motion range - Shoulder internal rotation"
+    },
+    {
+      "record_id": "yun2024:29",
+      "dokument": "PMC2972614",
+      "intervention": "Laser therapy (Group I)",
+      "comparator": "Placebo laser therapy (Group II)",
+      "outcome": "Motion range - Shoulder external rotation"
+    },
+    {
+      "record_id": "yun2024:30",
+      "dokument": "PMC3003523",
+      "intervention": "Certolizumab 200 mg",
+      "comparator": "Control",
+      "outcome": "Short-Form 36-Items improvement"
+    },
+    {
+      "record_id": "yun2024:31",
+      "dokument": "PMC3003523",
+      "intervention": "Certolizumab 400 mg",
+      "comparator": "Control",
+      "outcome": "Short-Form 36-Items improvement"
+    },
+    {
+      "record_id": "yun2024:32",
+      "dokument": "PMC3003523",
+      "intervention": "Certolizumab 400 mg",
+      "comparator": "Control",
+      "outcome": "Pain"
+    },
+    {
+      "record_id": "yun2024:33",
+      "dokument": "PMC3003523",
+      "intervention": "Certolizumab 200 mg",
+      "comparator": "Control",
+      "outcome": "Health-related quality of life improvement - Short-Form 36-Items improvement"
+    },
+    {
+      "record_id": "yun2024:34",
+      "dokument": "PMC3003523",
+      "intervention": "Certolizumab 400 mg",
+      "comparator": "Control",
+      "outcome": "Mental Component Summary improvement"
+    },
+    {
+      "record_id": "yun2024:35",
+      "dokument": "PMC3003523",
+      "intervention": "Certolizumab 200 mg",
+      "comparator": "Control",
+      "outcome": "Fatigue Assessment Scale improvement"
+    },
+    {
+      "record_id": "yun2024:36",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan dose of 600 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:37",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 0.2 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:38",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 1 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:39",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 5 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:40",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 25 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:41",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 100 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:42",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 300 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:43",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 600 mg",
+      "comparator": "placebo",
+      "outcome": "unexpected adverse events"
+    },
+    {
+      "record_id": "yun2024:44",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan dose of 600 mg",
+      "comparator": "placebo",
+      "outcome": "Plasma endothelin-1 concentrations"
+    },
+    {
+      "record_id": "yun2024:45",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 0.2 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:46",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 1 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:47",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 5 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:48",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 25 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:49",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 100 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:50",
+      "dokument": "PMC3169777",
+      "intervention": "macitentan doses of 300 mg",
+      "comparator": "placebo",
+      "outcome": "adverse event profile - headache"
+    },
+    {
+      "record_id": "yun2024:51",
+      "dokument": "PMC3195393",
+      "intervention": "After restraint reduction program",
+      "comparator": "Before restraint reduction program",
+      "outcome": "Continuous restraint"
+    },
+    {
+      "record_id": "yun2024:52",
+      "dokument": "PMC3195393",
+      "intervention": "After restraint reduction program",
+      "comparator": "Before restraint reduction program",
+      "outcome": "Restraint frecuency"
+    },
+    {
+      "record_id": "yun2024:53",
+      "dokument": "PMC3195393",
+      "intervention": "After restraint reduction program",
+      "comparator": "Before restraint reduction program",
+      "outcome": "Intermittent restraint"
+    },
+    {
+      "record_id": "yun2024:54",
+      "dokument": "PMC3195393",
+      "intervention": "After restraint reduction program",
+      "comparator": "Before restraint reduction program",
+      "outcome": "Restraint knowledge"
+    },
+    {
+      "record_id": "yun2024:55",
+      "dokument": "PMC3276927",
+      "intervention": "post-Yoga",
+      "comparator": "pre-Yoga",
+      "outcome": "relieving factors in reversible inguinal hernia"
+    },
+    {
+      "record_id": "yun2024:56",
+      "dokument": "PMC3276927",
+      "intervention": "post-Yoga",
+      "comparator": "pre-Yoga",
+      "outcome": "effective in the treatment of reversible inguinal hernia"
+    },
+    {
+      "record_id": "yun2024:57",
+      "dokument": "PMC3276927",
+      "intervention": "post-Yoga",
+      "comparator": "pre-Yoga",
+      "outcome": "frequency of occurrence in reversible inguinal hernia"
+    },
+    {
+      "record_id": "yun2024:58",
+      "dokument": "PMC3276927",
+      "intervention": "post-Yoga",
+      "comparator": "pre-Yoga",
+      "outcome": "symptoms of hernia such as heaviness, fullness and pain"
+    },
+    {
+      "record_id": "yun2024:59",
+      "dokument": "PMC3276927",
+      "intervention": "post-Yoga",
+      "comparator": "pre-Yoga",
+      "outcome": "pain in reversible inguinal hernia"
+    },
+    {
+      "record_id": "yun2024:60",
+      "dokument": "PMC3276927",
+      "intervention": "post-Yoga",
+      "comparator": "pre-Yoga",
+      "outcome": "aggravating factors in reversible inguinal hernia"
+    },
+    {
+      "record_id": "yun2024:61",
+      "dokument": "PMC3309311",
+      "intervention": "adults with acute axial severe LBP who could not sit up or stand up for several days, but had not experienced previous back-related diseases or trauma (group A)",
+      "comparator": "adults who had been involved in a minor traffic accident, and had mild symptoms but not limited mobility (group B)",
+      "outcome": "differences in the disc herniation"
+    },
+    {
+      "record_id": "yun2024:62",
+      "dokument": "PMC3309311",
+      "intervention": "adults with acute axial severe LBP who could not sit up or stand up for several days, but had not experienced previous back-related diseases or trauma (group A)",
+      "comparator": "adults who had been involved in a minor traffic accident, and had mild symptoms but not limited mobility (group B)",
+      "outcome": "differences in the LDD"
+    },
+    {
+      "record_id": "yun2024:63",
+      "dokument": "PMC3309311",
+      "intervention": "adults with acute axial severe LBP who could not sit up or stand up for several days, but had not experienced previous back-related diseases or trauma (group A)",
+      "comparator": "adults who had been involved in a minor traffic accident, and had mild symptoms but not limited mobility (group B)",
+      "outcome": "differences in the annulus tear"
+    },
+    {
+      "record_id": "yun2024:64",
+      "dokument": "PMC3309311",
+      "intervention": "adults with acute axial severe LBP who could not sit up or stand up for several days, but had not experienced previous back-related diseases or trauma (group A)",
+      "comparator": "adults who had been involved in a minor traffic accident, and had mild symptoms but not limited mobility (group B)",
+      "outcome": "differences in the HIZ"
+    },
+    {
+      "record_id": "yun2024:65",
+      "dokument": "PMC3309311",
+      "intervention": "adults with acute axial severe LBP who could not sit up or stand up for several days, but had not experienced previous back-related diseases or trauma (group A)",
+      "comparator": "adults with LBP with radicular pain (group C)",
+      "outcome": "The proportion of HIZ incidence"
+    },
+    {
+      "record_id": "yun2024:66",
+      "dokument": "PMC3309311",
+      "intervention": "adults with acute axial severe LBP who could not sit up or stand up for several days, but had not experienced previous back-related diseases or trauma (group A)",
+      "comparator": "adults who had been involved in a minor traffic accident, and had mild symptoms but not limited mobility (group B)",
+      "outcome": "The proportion of HIZ incidence"
+    },
+    {
+      "record_id": "yun2024:67",
+      "dokument": "PMC3321528",
+      "intervention": "electrical muscle stimulation (EMS)",
+      "comparator": "control",
+      "outcome": "wrist flexion"
+    },
+    {
+      "record_id": "yun2024:68",
+      "dokument": "PMC3321528",
+      "intervention": "electrical muscle stimulation (EMS)",
+      "comparator": "control",
+      "outcome": "hip flexion"
+    },
+    {
+      "record_id": "yun2024:69",
+      "dokument": "PMC3321528",
+      "intervention": "electrical muscle stimulation (EMS)",
+      "comparator": "control",
+      "outcome": "knee extension"
+    },
+    {
+      "record_id": "yun2024:70",
+      "dokument": "PMC3321528",
+      "intervention": "electrical muscle stimulation (EMS)",
+      "comparator": "control",
+      "outcome": "ankle dorsiflexion"
+    },
+    {
+      "record_id": "yun2024:71",
+      "dokument": "PMC3321528",
+      "intervention": "Intensive Care Unit acquired weakness (ICU-AW)",
+      "comparator": "without an ICU-AW diagnosis",
+      "outcome": "handgrip strength"
+    },
+    {
+      "record_id": "yun2024:72",
+      "dokument": "PMC3321528",
+      "intervention": "electrical muscle stimulation (EMS)",
+      "comparator": "control",
+      "outcome": "the total MRC score of the legs"
+    },
+    {
+      "record_id": "yun2024:73",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "200 mg/day palmvitee nonsmokers",
+      "outcome": "Urine cotinine levels"
+    },
+    {
+      "record_id": "yun2024:74",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "200 mg/day palmvitee nonsmokers",
+      "outcome": "serum α1-antitrypsin"
+    },
+    {
+      "record_id": "yun2024:75",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee nonsmokers",
+      "comparator": "baseline",
+      "outcome": "The percentage of B cells"
+    },
+    {
+      "record_id": "yun2024:76",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "baseline",
+      "outcome": "The percentage of B cells"
+    },
+    {
+      "record_id": "yun2024:77",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "200 mg/day palmvitee nonsmokers",
+      "outcome": "The percentage of NK cells"
+    },
+    {
+      "record_id": "yun2024:78",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "baseline",
+      "outcome": "tocopherol levels"
+    },
+    {
+      "record_id": "yun2024:79",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "baseline",
+      "outcome": "tocotrienol levels"
+    },
+    {
+      "record_id": "yun2024:80",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee nonsmokers",
+      "comparator": "baseline",
+      "outcome": "tocopherol levels"
+    },
+    {
+      "record_id": "yun2024:81",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee nonsmokers",
+      "comparator": "baseline",
+      "outcome": "tocotrienol levels"
+    },
+    {
+      "record_id": "yun2024:82",
+      "dokument": "PMC3546023",
+      "intervention": "200 mg/day palmvitee smokers",
+      "comparator": "200 mg/day palmvitee nonsmokers",
+      "outcome": "CD4+/CD8+ ratio"
+    },
+    {
+      "record_id": "yun2024:83",
+      "dokument": "PMC3580751",
+      "intervention": "Interrupted surveillance unit A",
+      "comparator": "Continuous surveillance, unit B",
+      "outcome": "mean ± SD length of hospital stay between periods 1 and 2 in patients who did not suffer from VAP"
+    },
+    {
+      "record_id": "yun2024:84",
+      "dokument": "PMC3687098",
+      "intervention": "sitagliptin 100 mg/day",
+      "comparator": "comparator agent",
+      "outcome": "adverse event of constipation"
+    },
+    {
+      "record_id": "yun2024:85",
+      "dokument": "PMC3687098",
+      "intervention": "sitagliptin 100 mg/day",
+      "comparator": "comparator agent",
+      "outcome": "The incidence rates of malignancy"
+    },
+    {
+      "record_id": "yun2024:86",
+      "dokument": "PMC3687098",
+      "intervention": "sitagliptin 100 mg/day",
+      "comparator": "comparator agent",
+      "outcome": "The incidence rates of pancreatitis"
+    },
+    {
+      "record_id": "yun2024:87",
+      "dokument": "PMC3687098",
+      "intervention": "sitagliptin 100 mg/day",
+      "comparator": "comparator agent",
+      "outcome": "The incidence of the composite endpoint of rash"
+    },
+    {
+      "record_id": "yun2024:88",
+      "dokument": "PMC3751573",
+      "intervention": "phase I externship program",
+      "comparator": "phase II corporate-academic cooperation program",
+      "outcome": "improvement in nursing"
+    },
+    {
+      "record_id": "yun2024:89",
+      "dokument": "PMC3912320",
+      "intervention": "Occupational noise",
+      "comparator": "Control",
+      "outcome": "Correct response rate for 500 Hz frequency"
+    },
+    {
+      "record_id": "yun2024:90",
+      "dokument": "PMC3912320",
+      "intervention": "Occupational noise",
+      "comparator": "Control",
+      "outcome": "Correct response rate for 4,000 Hz frequency"
+    },
+    {
+      "record_id": "yun2024:91",
+      "dokument": "PMC3912320",
+      "intervention": "Occupational noise",
+      "comparator": "Control",
+      "outcome": "Correct response rate for 2,000 Hz frequency"
+    },
+    {
+      "record_id": "yun2024:92",
+      "dokument": "PMC4173437",
+      "intervention": "Tranexamic acid",
+      "comparator": "Control",
+      "outcome": "Postoperatively hematocrit"
+    },
+    {
+      "record_id": "yun2024:93",
+      "dokument": "PMC4173437",
+      "intervention": "Tranexamic acid",
+      "comparator": "Control",
+      "outcome": "Complications"
+    },
+    {
+      "record_id": "yun2024:94",
+      "dokument": "PMC4173437",
+      "intervention": "Tranexamic acid",
+      "comparator": "Control",
+      "outcome": "Adverse effects"
+    },
+    {
+      "record_id": "yun2024:95",
+      "dokument": "PMC4173437",
+      "intervention": "Tranexamic acid",
+      "comparator": "Control",
+      "outcome": "Total blood loss"
+    },
+    {
+      "record_id": "yun2024:96",
+      "dokument": "PMC4173437",
+      "intervention": "Tranexamic acid",
+      "comparator": "Control",
+      "outcome": "Coagulation profile"
+    },
+    {
+      "record_id": "yun2024:97",
+      "dokument": "PMC4173437",
+      "intervention": "Tranexamic acid",
+      "comparator": "Control",
+      "outcome": "Crystalloid solution needed"
+    },
+    {
+      "record_id": "yun2024:98",
+      "dokument": "PMC4183415",
+      "intervention": "receive text message reminders about what advice to provide when dispensing artemether-lumefantrine (AL).",
+      "comparator": "no text message",
+      "outcome": "completion of each dose at the correct time"
+    },
+    {
+      "record_id": "yun2024:99",
+      "dokument": "PMC4183415",
+      "intervention": "receive text message reminders about what advice to provide when dispensing artemether-lumefantrine (AL).",
+      "comparator": "no text message",
+      "outcome": "patient adherence"
+    },
+    {
+      "record_id": "yun2024:100",
+      "dokument": "PMC4183415",
+      "intervention": "receive text message reminders about what advice to provide when dispensing artemether-lumefantrine (AL).",
+      "comparator": "no text message",
+      "outcome": "Completed treatment"
+    },
+    {
+      "record_id": "yun2024:101",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "normal saline",
+      "outcome": "heart rate"
+    },
+    {
+      "record_id": "yun2024:102",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "lidocaine",
+      "outcome": "heart rate"
+    },
+    {
+      "record_id": "yun2024:103",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "ketamine",
+      "outcome": "heart rate"
+    },
+    {
+      "record_id": "yun2024:104",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "normal saline",
+      "outcome": "mean blood pressure"
+    },
+    {
+      "record_id": "yun2024:105",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "lidocaine",
+      "outcome": "mean blood pressure"
+    },
+    {
+      "record_id": "yun2024:106",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "normal saline, lidocaine, or ketamine",
+      "outcome": "mean blood pressure"
+    },
+    {
+      "record_id": "yun2024:107",
+      "dokument": "PMC4188762",
+      "intervention": "lidocaine",
+      "comparator": "normal saline",
+      "outcome": "withdrawal response of rocuronium"
+    },
+    {
+      "record_id": "yun2024:108",
+      "dokument": "PMC4188762",
+      "intervention": "ketamine",
+      "comparator": "normal saline",
+      "outcome": "withdrawal response of rocuronium"
+    },
+    {
+      "record_id": "yun2024:109",
+      "dokument": "PMC4188762",
+      "intervention": "remifentanil",
+      "comparator": "normal saline",
+      "outcome": "withdrawal response of rocuronium"
+    },
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "intervention": "Individual cognition and self-regulation processes intervention",
+      "comparator": "Control",
+      "outcome": "High-energy snack intake"
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "intervention": "Intervention + targeting environmental-level factors",
+      "comparator": "Control",
+      "outcome": "High-energy snack intake"
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "intervention": "Intervention + targeting environmental-level factors",
+      "comparator": "Control",
+      "outcome": "Vegetable intake"
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "intervention": "Intervention + targeting environmental-level factors",
+      "comparator": "Individual cognition and self-regulation processes intervention",
+      "outcome": "Vegetable intake"
+    },
+    {
+      "record_id": "yun2024:114",
+      "dokument": "PMC4319071",
+      "intervention": "Intervention + targeting environmental-level factors",
+      "comparator": "Control",
+      "outcome": "Fruit intake"
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "intervention": "Intervention + targeting environmental-level factors",
+      "comparator": "Individual cognition and self-regulation processes intervention",
+      "outcome": "Fruit intake"
+    },
+    {
+      "record_id": "yun2024:116",
+      "dokument": "PMC4323894",
+      "intervention": "Deep-cooling",
+      "comparator": "Mild-cooling",
+      "outcome": "Improvement in Glasgow outcome score at 6 months post-trauma"
+    },
+    {
+      "record_id": "yun2024:117",
+      "dokument": "PMC4323894",
+      "intervention": "Deep-cooling",
+      "comparator": "No cooling",
+      "outcome": "Improvement in Glasgow outcome score at 6 months post-trauma"
+    },
+    {
+      "record_id": "yun2024:118",
+      "dokument": "PMC4323894",
+      "intervention": "Mild-cooling or deep-cooling",
+      "comparator": "No cooling",
+      "outcome": "Rate of complications"
+    },
+    {
+      "record_id": "yun2024:119",
+      "dokument": "PMC4323894",
+      "intervention": "Mild-cooling",
+      "comparator": "No cooling",
+      "outcome": "Improvement in Glasgow outcome score at 6 months post-trauma"
+    },
+    {
+      "record_id": "yun2024:120",
+      "dokument": "PMC4450164",
+      "intervention": "internal drainage group",
+      "comparator": "stentless cases",
+      "outcome": "ureteropelvic junction obstruction"
+    },
+    {
+      "record_id": "yun2024:121",
+      "dokument": "PMC4486927",
+      "intervention": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 48 weeks",
+      "comparator": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 24 weeks",
+      "outcome": "The SVR rates if the patients had IL-28B rs8099917 TT genotype, and GT/GG genotype"
+    },
+    {
+      "record_id": "yun2024:122",
+      "dokument": "PMC4486927",
+      "intervention": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 48 weeks",
+      "comparator": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 24 weeks",
+      "outcome": "The early virologic response (EVR)"
+    },
+    {
+      "record_id": "yun2024:123",
+      "dokument": "PMC4486927",
+      "intervention": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 48 weeks",
+      "comparator": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 24 weeks",
+      "outcome": "the end-of-treatment virologic response"
+    },
+    {
+      "record_id": "yun2024:124",
+      "dokument": "PMC4486927",
+      "intervention": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 48 weeks",
+      "comparator": "peginterferon (Peg-IFN) plus ribavirin (RBV) for 24 weeks",
+      "outcome": "The SVR rates when the patients had BMI >30 kg/m2"
+    },
+    {
+      "record_id": "yun2024:125",
+      "dokument": "PMC4493951",
+      "intervention": "and H2 (haloperidol 2 mg)",
+      "comparator": "H0 (saline)",
+      "outcome": "The sedation score recorded in the postanesthesia care unit (PACU) over the 2-h observation period"
+    },
+    {
+      "record_id": "yun2024:126",
+      "dokument": "PMC4493951",
+      "intervention": "and H2 (haloperidol 2 mg)",
+      "comparator": "H1(haloperidol 1 mg)",
+      "outcome": "The sedation score recorded in the postanesthesia care unit (PACU) over the 2-h observation period"
+    },
+    {
+      "record_id": "yun2024:127",
+      "dokument": "PMC4493951",
+      "intervention": "H1(haloperidol 1 mg)",
+      "comparator": "H0 (saline)",
+      "outcome": "the incidence of postoperative nausea and vomiting (PONV)"
+    },
+    {
+      "record_id": "yun2024:128",
+      "dokument": "PMC4493951",
+      "intervention": "H2 (haloperidol 2 mg)",
+      "comparator": "H0 (saline)",
+      "outcome": "the incidence of postoperative nausea and vomiting (PONV)"
+    },
+    {
+      "record_id": "yun2024:129",
+      "dokument": "PMC4493951",
+      "intervention": "H0 (saline)",
+      "comparator": "H1(haloperidol 1 mg),",
+      "outcome": "The sedation score recorded in the postanesthesia care unit (PACU) over the 2-h observation period"
+    },
+    {
+      "record_id": "yun2024:130",
+      "dokument": "PMC4493951",
+      "intervention": "H1(haloperidol 1 mg)",
+      "comparator": "H2 (haloperidol 2 mg)",
+      "outcome": "the incidence of postoperative nausea and vomiting (PONV)"
+    },
+    {
+      "record_id": "yun2024:131",
+      "dokument": "PMC4574984",
+      "intervention": "intervention group, i.e. patient empowerment through information booklet and diary keeping",
+      "comparator": "control group, which received standard care",
+      "outcome": "numbers overall complications"
+    },
+    {
+      "record_id": "yun2024:132",
+      "dokument": "PMC4574984",
+      "intervention": "intervention group, i.e. patient empowerment through information booklet and diary keeping",
+      "comparator": "control group, which received standard care",
+      "outcome": "level of postoperative pain"
+    },
+    {
+      "record_id": "yun2024:133",
+      "dokument": "PMC4574984",
+      "intervention": "intervention group, i.e. patient empowerment through information booklet and diary keeping",
+      "comparator": "control group, which received standard care",
+      "outcome": "overall mortality"
+    },
+    {
+      "record_id": "yun2024:134",
+      "dokument": "PMC4574984",
+      "intervention": "intervention group, i.e. patient empowerment through information booklet and diary keeping - females",
+      "comparator": "control group, which received standard care - females",
+      "outcome": "Health-Related Quality of Life at 12 month - females"
+    },
+    {
+      "record_id": "yun2024:135",
+      "dokument": "PMC4574984",
+      "intervention": "intervention group, i.e. patient empowerment through information booklet and diary keeping - males",
+      "comparator": "control group, which received standard care - males",
+      "outcome": "Health-Related Quality of Life at 12 month - males"
+    },
+    {
+      "record_id": "yun2024:136",
+      "dokument": "PMC4574984",
+      "intervention": "intervention group, i.e. patient empowerment through information booklet and diary keeping",
+      "comparator": "control group, which received standard care",
+      "outcome": "postoperative in-hospital stay"
+    },
+    {
+      "record_id": "yun2024:137",
+      "dokument": "PMC4709985",
+      "intervention": "tertiary education",
+      "comparator": "other educations",
+      "outcome": "would have liked more information on acupuncture"
+    },
+    {
+      "record_id": "yun2024:138",
+      "dokument": "PMC4830045",
+      "intervention": "Patients in the 3h group",
+      "comparator": "Patients in the 20h group",
+      "outcome": "Birth status"
+    },
+    {
+      "record_id": "yun2024:139",
+      "dokument": "PMC4830045",
+      "intervention": "Patients in the 3h group",
+      "comparator": "Patients in the 20h group",
+      "outcome": "Embryo quality"
+    },
+    {
+      "record_id": "yun2024:140",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "SpO2 at 5 minutes"
+    },
+    {
+      "record_id": "yun2024:141",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "the modified Aldrete scores at 60 minutes"
+    },
+    {
+      "record_id": "yun2024:142",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "systolic pressures at 0 minutes"
+    },
+    {
+      "record_id": "yun2024:143",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "oxygen saturation at 10, 15, 20 minutes"
+    },
+    {
+      "record_id": "yun2024:144",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "diastolic blood pressure at 10, 15, 20 minutes"
+    },
+    {
+      "record_id": "yun2024:145",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "heart rates"
+    },
+    {
+      "record_id": "yun2024:146",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "visual analogue scores"
+    },
+    {
+      "record_id": "yun2024:147",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "systolic blood pressures at 5, 10, 15, and 20 minutes"
+    },
+    {
+      "record_id": "yun2024:148",
+      "dokument": "PMC4880652",
+      "intervention": "fentanyl (1 µg/kg) and propofol",
+      "comparator": "paracetamol (20 mg/kg) and propofol",
+      "outcome": "Diastolic blood pressures at 5 minutes"
+    },
+    {
+      "record_id": "yun2024:149",
+      "dokument": "PMC4996097",
+      "intervention": "Septoplasty",
+      "comparator": "Control",
+      "outcome": "a\" vowel improvement"
+    },
+    {
+      "record_id": "yun2024:150",
+      "dokument": "PMC4996097",
+      "intervention": "Septoplasty",
+      "comparator": "Control",
+      "outcome": "Total nasal resistance"
+    },
+    {
+      "record_id": "yun2024:151",
+      "dokument": "PMC4996097",
+      "intervention": "Septoplasty",
+      "comparator": "Control",
+      "outcome": "n\" consonant improvement"
+    },
+    {
+      "record_id": "yun2024:152",
+      "dokument": "PMC5055753",
+      "intervention": "0.2 mg oral clonidine",
+      "comparator": "2 mg oral midazolam",
+      "outcome": "The percentages of patients in the calm"
+    },
+    {
+      "record_id": "yun2024:153",
+      "dokument": "PMC5055753",
+      "intervention": "0.2 mg oral clonidine",
+      "comparator": "2 mg oral midazolam",
+      "outcome": "The percentages of patients in the sedated scale"
+    },
+    {
+      "record_id": "yun2024:154",
+      "dokument": "PMC5055753",
+      "intervention": "0.2 mg oral clonidine",
+      "comparator": "2 mg oral midazolam",
+      "outcome": "the percentages of patients in the agitated sedation scale"
+    },
+    {
+      "record_id": "yun2024:155",
+      "dokument": "PMC5055753",
+      "intervention": "0.2 mg oral clonidine",
+      "comparator": "2 mg oral midazolam",
+      "outcome": "the percentages of patients in the heavily sedated"
+    },
+    {
+      "record_id": "yun2024:156",
+      "dokument": "PMC5055753",
+      "intervention": "0.2 mg oral clonidine",
+      "comparator": "2 mg oral midazolam",
+      "outcome": "The mean ¬± SD of intraoperatively administered fentany"
+    },
+    {
+      "record_id": "yun2024:157",
+      "dokument": "PMC5055753",
+      "intervention": "0.2 mg oral clonidine",
+      "comparator": "2 mg oral midazolam",
+      "outcome": "Mean ± SD of heart rate"
+    },
+    {
+      "record_id": "yun2024:158",
+      "dokument": "PMC5056957",
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "outcome": "Weight reduction at 12 months"
+    },
+    {
+      "record_id": "yun2024:159",
+      "dokument": "PMC5056957",
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "outcome": "BMI reduction at 12 months"
+    },
+    {
+      "record_id": "yun2024:160",
+      "dokument": "PMC5056957",
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "outcome": "BMI z-score at 12months"
+    },
+    {
+      "record_id": "yun2024:161",
+      "dokument": "PMC5056957",
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "outcome": "Weight reduction at 24 months"
+    },
+    {
+      "record_id": "yun2024:162",
+      "dokument": "PMC5056957",
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "outcome": "BMI reduction at 24 months"
+    },
+    {
+      "record_id": "yun2024:163",
+      "dokument": "PMC5056957",
+      "intervention": "Multi-component physical activity",
+      "comparator": "Usual PE and sport programmes",
+      "outcome": "BMI z-score at 24 months"
+    },
+    {
+      "record_id": "yun2024:164",
+      "dokument": "PMC5062234",
+      "intervention": "Transversus abdominis plane block with 0.375% ropivacaine",
+      "comparator": "local anesthetic infiltration of the port site.",
+      "outcome": "The visual analog scale scores at rest and on coughing"
+    },
+    {
+      "record_id": "yun2024:165",
+      "dokument": "PMC5062234",
+      "intervention": "Transversus abdominis plane block with 0.375% ropivacaine",
+      "comparator": "local anesthetic infiltration of the port site.",
+      "outcome": "The 24 h morphine requirement"
+    },
+    {
+      "record_id": "yun2024:166",
+      "dokument": "PMC5062234",
+      "intervention": "Transversus abdominis plane block with 0.375% ropivacaine",
+      "comparator": "local anesthetic infiltration of the port site.",
+      "outcome": "intraoperative supplemental fentanyl"
+    },
+    {
+      "record_id": "yun2024:167",
+      "dokument": "PMC5079604",
+      "intervention": "subjects who remained in remission",
+      "comparator": "patients with hyperglycemia relapse without significant changes in insulin sensitivity (Si)",
+      "outcome": "Disposition index (DI)"
+    },
+    {
+      "record_id": "yun2024:168",
+      "dokument": "PMC5079604",
+      "intervention": "subjects who remained in remission",
+      "comparator": "patients with hyperglycemia relapse without significant changes in insulin sensitivity (Si)",
+      "outcome": "incremental area under the curve for insulin (AUCi)"
+    },
+    {
+      "record_id": "yun2024:169",
+      "dokument": "PMC5079604",
+      "intervention": "metformin 1,000 mg daily",
+      "comparator": "sitagliptin 100 mg daily",
+      "outcome": "hyperglycemia relapse-free survival"
+    },
+    {
+      "record_id": "yun2024:170",
+      "dokument": "PMC5079604",
+      "intervention": "metformin 1,000 mg daily",
+      "comparator": "sitagliptin 100 mg daily",
+      "outcome": "Cox proportional hazards of failure-free survival"
+    },
+    {
+      "record_id": "yun2024:171",
+      "dokument": "PMC5079604",
+      "intervention": "metformin 1,000 mg daily, sitagliptin 100 mg daily",
+      "comparator": "placebo",
+      "outcome": "The restricted mean time to hyperglycemia relapse"
+    },
+    {
+      "record_id": "yun2024:172",
+      "dokument": "PMC5079604",
+      "intervention": "metformin 1,000 mg daily, sitagliptin 100 mg daily",
+      "comparator": "placebo",
+      "outcome": "Hyperglycemia relapse-free survival"
+    },
+    {
+      "record_id": "yun2024:173",
+      "dokument": "PMC5079604",
+      "intervention": "metformin 1,000 mg daily, sitagliptin 100 mg daily",
+      "comparator": "placebo",
+      "outcome": "The 2-year failure rate"
+    },
+    {
+      "record_id": "yun2024:174",
+      "dokument": "PMC5079604",
+      "intervention": "metformin 1,000 mg daily, sitagliptin 100 mg daily",
+      "comparator": "placebo",
+      "outcome": "The probability of relapse"
+    },
+    {
+      "record_id": "yun2024:175",
+      "dokument": "PMC5086025",
+      "intervention": "Intuitive Eating and Acceptance and Commitment Therapy",
+      "comparator": "Control",
+      "outcome": "Intuitive eating total score"
+    },
+    {
+      "record_id": "yun2024:176",
+      "dokument": "PMC5086025",
+      "intervention": "Intuitive Eating and Acceptance and Commitment Therapy",
+      "comparator": "Control",
+      "outcome": "Psychological flexibility"
+    },
+    {
+      "record_id": "yun2024:177",
+      "dokument": "PMC5086025",
+      "intervention": "Intuitive Eating and Acceptance and Commitment Therapy",
+      "comparator": "Control",
+      "outcome": "General mental health"
+    },
+    {
+      "record_id": "yun2024:178",
+      "dokument": "PMC5086025",
+      "intervention": "Intuitive Eating and Acceptance and Commitment Therapy",
+      "comparator": "Control",
+      "outcome": "Binge eating"
+    },
+    {
+      "record_id": "yun2024:179",
+      "dokument": "PMC5086025",
+      "intervention": "Intuitive Eating and Acceptance and Commitment Therapy",
+      "comparator": "Control",
+      "outcome": "BMI"
+    },
+    {
+      "record_id": "yun2024:180",
+      "dokument": "PMC5086025",
+      "intervention": "Intuitive Eating and Acceptance and Commitment Therapy",
+      "comparator": "Control",
+      "outcome": "General physical health"
+    },
+    {
+      "record_id": "yun2024:181",
+      "dokument": "PMC5122613",
+      "intervention": "Digestion-resistant maltodextrin",
+      "comparator": "Placebo",
+      "outcome": "Left SCTT"
+    },
+    {
+      "record_id": "yun2024:182",
+      "dokument": "PMC5122613",
+      "intervention": "Digestion-resistant maltodextrin",
+      "comparator": "Placebo",
+      "outcome": "Adverse events"
+    },
+    {
+      "record_id": "yun2024:183",
+      "dokument": "PMC5122613",
+      "intervention": "Digestion-resistant maltodextrin",
+      "comparator": "Placebo",
+      "outcome": "Baseline characteristics and diet"
+    },
+    {
+      "record_id": "yun2024:184",
+      "dokument": "PMC5122613",
+      "intervention": "Digestion-resistant maltodextrin",
+      "comparator": "Placebo",
+      "outcome": "Improvement in faeces consistency"
+    },
+    {
+      "record_id": "yun2024:185",
+      "dokument": "PMC5122613",
+      "intervention": "Digestion-resistant maltodextrin",
+      "comparator": "Placebo",
+      "outcome": "Colonic transit time"
+    },
+    {
+      "record_id": "yun2024:186",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "depression severity reduction"
+    },
+    {
+      "record_id": "yun2024:187",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "remission rate"
+    },
+    {
+      "record_id": "yun2024:188",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "change in quality of life"
+    },
+    {
+      "record_id": "yun2024:189",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "psychological well-being"
+    },
+    {
+      "record_id": "yun2024:190",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "sedative prescriptions"
+    },
+    {
+      "record_id": "yun2024:191",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "sick leave"
+    },
+    {
+      "record_id": "yun2024:192",
+      "dokument": "PMC5244530",
+      "intervention": "person-centred general practitioners (GP) consultations",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "continued antidepressants until the 6-month"
+    },
+    {
+      "record_id": "yun2024:193",
+      "dokument": "PMC5360580",
+      "intervention": "1 mg/day of Pls purified from scallop",
+      "comparator": "placebo",
+      "outcome": "Plasma PlsPE"
+    },
+    {
+      "record_id": "yun2024:194",
+      "dokument": "PMC5360580",
+      "intervention": "1 mg/day of Pls purified from scallop",
+      "comparator": "placebo",
+      "outcome": "occurrence of adverse events"
+    },
+    {
+      "record_id": "yun2024:195",
+      "dokument": "PMC5360580",
+      "intervention": "1 mg/day of Pls purified from scallop",
+      "comparator": "placebo",
+      "outcome": "WMS-R (30 min) In the patients aged 77 years or younger,"
+    },
+    {
+      "record_id": "yun2024:196",
+      "dokument": "PMC5360580",
+      "intervention": "1 mg/day of Pls purified from scallop",
+      "comparator": "placebo",
+      "outcome": "WMS-R (0 min)"
+    },
+    {
+      "record_id": "yun2024:197",
+      "dokument": "PMC5380284",
+      "intervention": "Gum-chewing group",
+      "comparator": "No gum group",
+      "outcome": "Pain scores 48 hours after the surgery"
+    },
+    {
+      "record_id": "yun2024:198",
+      "dokument": "PMC5380284",
+      "intervention": "Gum-chewing group",
+      "comparator": "No gum group",
+      "outcome": "Surgery duration"
+    },
+    {
+      "record_id": "yun2024:199",
+      "dokument": "PMC5380284",
+      "intervention": "Gum-chewing group",
+      "comparator": "No gum group",
+      "outcome": "Rates of POI"
+    },
+    {
+      "record_id": "yun2024:200",
+      "dokument": "PMC5380284",
+      "intervention": "Gum-chewing group",
+      "comparator": "No gum group",
+      "outcome": "Consumption of fentanyl"
+    },
+    {
+      "record_id": "yun2024:201",
+      "dokument": "PMC5380284",
+      "intervention": "Gum-chewing group",
+      "comparator": "No gum group",
+      "outcome": "Pain scores 24 hours and 72 hours after the surgery"
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "intervention": "Vitamin D supplementation",
+      "comparator": "Control",
+      "outcome": "Interferon gamma-induced protein 10"
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "intervention": "Vitamin D supplementation",
+      "comparator": "Control",
+      "outcome": "Vitamin D levels"
+    },
+    {
+      "record_id": "yun2024:204",
+      "dokument": "PMC5380326",
+      "intervention": "Vitamin D supplementation",
+      "comparator": "Control",
+      "outcome": "Th1/Th2 cytokines"
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "intervention": "Vitamin D supplementation",
+      "comparator": "Control",
+      "outcome": "Interleukin 2"
+    },
+    {
+      "record_id": "yun2024:206",
+      "dokument": "PMC5380326",
+      "intervention": "Vitamin D supplementation",
+      "comparator": "Control",
+      "outcome": "Dipeptidyl peptidase-4"
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "intervention": "Vitamin D supplementation",
+      "comparator": "Control",
+      "outcome": "Tumor necrosis factor alpha"
+    },
+    {
+      "record_id": "yun2024:208",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "inflexion-extension for the C2-C6 segments"
+    },
+    {
+      "record_id": "yun2024:209",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "inflexion-extension for the C2-C4 segments"
+    },
+    {
+      "record_id": "yun2024:210",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "inflexion-extension for the C4-C5 segments"
+    },
+    {
+      "record_id": "yun2024:211",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "inflexion-extension for the C5-C6 segments"
+    },
+    {
+      "record_id": "yun2024:212",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "lateral bending for the C2-C6 segments"
+    },
+    {
+      "record_id": "yun2024:213",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "lateral bending for the C2-C4 segments"
+    },
+    {
+      "record_id": "yun2024:214",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "lateral bending for the C4-C5 segments"
+    },
+    {
+      "record_id": "yun2024:215",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "control",
+      "outcome": "lateral bending for the C5-C6 segments"
+    },
+    {
+      "record_id": "yun2024:216",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating",
+      "comparator": "ACVC",
+      "outcome": "new bone formation around the screws and bone-implant contact (BIC) in both sections"
+    },
+    {
+      "record_id": "yun2024:217",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "surgery time"
+    },
+    {
+      "record_id": "yun2024:218",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "blood loss"
+    },
+    {
+      "record_id": "yun2024:219",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "recovery time"
+    },
+    {
+      "record_id": "yun2024:220",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "time before eating"
+    },
+    {
+      "record_id": "yun2024:221",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "Flexion-Extension stiffness of C2-4"
+    },
+    {
+      "record_id": "yun2024:222",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "Lateral bending stiffness of C2-4"
+    },
+    {
+      "record_id": "yun2024:223",
+      "dokument": "PMC5459456",
+      "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+      "comparator": "anterior cervical corpectomy and fusion (ACCF)",
+      "outcome": "Rotation stiffness of C2-4"
+    },
+    {
+      "record_id": "yun2024:224",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of external regulation"
+    },
+    {
+      "record_id": "yun2024:225",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of amotivation"
+    },
+    {
+      "record_id": "yun2024:226",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Body mass index"
+    },
+    {
+      "record_id": "yun2024:227",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Sedentary behavior"
+    },
+    {
+      "record_id": "yun2024:228",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "agility test"
+    },
+    {
+      "record_id": "yun2024:229",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Physical activity"
+    },
+    {
+      "record_id": "yun2024:230",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "physical fitness - flexibility"
+    },
+    {
+      "record_id": "yun2024:231",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "physical fitness - muscular endurance"
+    },
+    {
+      "record_id": "yun2024:232",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "physical fitness - agility"
+    },
+    {
+      "record_id": "yun2024:233",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "physical fitness - cardiorespiratory endurance"
+    },
+    {
+      "record_id": "yun2024:234",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of intrinsic motivation"
+    },
+    {
+      "record_id": "yun2024:235",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of perception of competence"
+    },
+    {
+      "record_id": "yun2024:236",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of perception of autonomy"
+    },
+    {
+      "record_id": "yun2024:237",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of enjoyment"
+    },
+    {
+      "record_id": "yun2024:238",
+      "dokument": "PMC5498715",
+      "intervention": "Motivational interviewing through self-determination theory sessions",
+      "comparator": "Standard education session",
+      "outcome": "Scores of health care climate"
+    },
+    {
+      "record_id": "yun2024:239",
+      "dokument": "PMC5534041",
+      "intervention": "right dorsolateral prefrontal cortex (DLPFC) anodal transcranial direct current stimulation (tDCS)",
+      "comparator": "sham stimulation",
+      "outcome": "composite z-scores in autism spectrum disorder (ASD)"
+    },
+    {
+      "record_id": "yun2024:240",
+      "dokument": "PMC5534041",
+      "intervention": "right dorsolateral prefrontal cortex (DLPFC) anodal transcranial direct current stimulation (tDCS)",
+      "comparator": "sham stimulation",
+      "outcome": "overall working memory (WM) performance in autism spectrum disorder (ASD)"
+    },
+    {
+      "record_id": "yun2024:241",
+      "dokument": "PMC5534041",
+      "intervention": "right dorsolateral prefrontal cortex (DLPFC) anodal transcranial direct current stimulation (tDCS)",
+      "comparator": "left dorsolateral prefrontal cortex (DLPFC) anodal transcranial direct current stimulation (tDCS)",
+      "outcome": "overall working memory (WM) performance in autism spectrum disorder (ASD)"
+    },
+    {
+      "record_id": "yun2024:242",
+      "dokument": "PMC5534041",
+      "intervention": "left dorsolateral prefrontal cortex (DLPFC) anodal transcranial direct current stimulation (tDCS)",
+      "comparator": "sham stimulation",
+      "outcome": "overall working memory (WM) performance in autism spectrum disorder (ASD)"
+    },
+    {
+      "record_id": "yun2024:243",
+      "dokument": "PMC5534041",
+      "intervention": "left dorsolateral prefrontal cortex (DLPFC) anodal transcranial direct current stimulation (tDCS)",
+      "comparator": "sham stimulation",
+      "outcome": "composite z-scores in autism spectrum disorder (ASD)"
+    },
+    {
+      "record_id": "yun2024:244",
+      "dokument": "PMC5571493",
+      "intervention": "Dw 5% with Quinine infusion",
+      "comparator": "Dw 5% without Quinine infusion",
+      "outcome": "Glycemic level"
+    },
+    {
+      "record_id": "yun2024:245",
+      "dokument": "PMC5571493",
+      "intervention": "Saline + Quinine infusion",
+      "comparator": "Dw 5% + Quinine infusion",
+      "outcome": "Glycemic level"
+    },
+    {
+      "record_id": "yun2024:246",
+      "dokument": "PMC5571493",
+      "intervention": "Saline + Quinine infusion",
+      "comparator": "Saline without Quinine infusion",
+      "outcome": "Glycemic level"
+    },
+    {
+      "record_id": "yun2024:247",
+      "dokument": "PMC5571493",
+      "intervention": "Saline + Quinine infusion",
+      "comparator": "Saline without Quinine infusion",
+      "outcome": "QT interval"
+    },
+    {
+      "record_id": "yun2024:248",
+      "dokument": "PMC5571493",
+      "intervention": "Dw 5%+ Quinine infusion",
+      "comparator": "Dw 5% without Quinine infusion",
+      "outcome": "QT interval"
+    },
+    {
+      "record_id": "yun2024:249",
+      "dokument": "PMC5571493",
+      "intervention": "Saline + Quinine infusion",
+      "comparator": "Saline without Quinine infusion",
+      "outcome": "Hypoglycemia"
+    },
+    {
+      "record_id": "yun2024:250",
+      "dokument": "PMC5614421",
+      "intervention": "vaginal progesterone pessaries (equivalent to 100 mg vaginal progesterone)",
+      "comparator": "placebo",
+      "outcome": "The incidence of respiratory distress syndrome"
+    },
+    {
+      "record_id": "yun2024:251",
+      "dokument": "PMC5614421",
+      "intervention": "vaginal progesterone pessaries (equivalent to 100 mg vaginal progesterone)",
+      "comparator": "placebo",
+      "outcome": "severity of any neonatal respiratory disease"
+    },
+    {
+      "record_id": "yun2024:252",
+      "dokument": "PMC5614421",
+      "intervention": "vaginal progesterone pessaries (equivalent to 100 mg vaginal progesterone)",
+      "comparator": "placebo",
+      "outcome": "other respiratory morbidities"
+    },
+    {
+      "record_id": "yun2024:253",
+      "dokument": "PMC5614421",
+      "intervention": "vaginal progesterone pessaries (equivalent to 100 mg vaginal progesterone)",
+      "comparator": "placebo",
+      "outcome": "adverse infant outcomes, including serious infant composite outcome"
+    },
+    {
+      "record_id": "yun2024:254",
+      "dokument": "PMC5614421",
+      "intervention": "vaginal progesterone pessaries (equivalent to 100 mg vaginal progesterone)",
+      "comparator": "placebo",
+      "outcome": "side effects"
+    },
+    {
+      "record_id": "yun2024:255",
+      "dokument": "PMC5711682",
+      "intervention": "Genoss drug-eluting stent (DES)",
+      "comparator": "Promus Element",
+      "outcome": "In-stent late lumen loss at 9 months"
+    },
+    {
+      "record_id": "yun2024:256",
+      "dokument": "PMC5711682",
+      "intervention": "Genoss drug-eluting stent (DES)",
+      "comparator": "Promus Element",
+      "outcome": "myocardial infarction (MI)"
+    },
+    {
+      "record_id": "yun2024:257",
+      "dokument": "PMC5711682",
+      "intervention": "Genoss drug-eluting stent (DES)",
+      "comparator": "Promus Element",
+      "outcome": "target lesion revascularization (TLR)"
+    },
+    {
+      "record_id": "yun2024:258",
+      "dokument": "PMC5711682",
+      "intervention": "Genoss drug-eluting stent (DES)",
+      "comparator": "Promus Element",
+      "outcome": "stent thrombosis"
+    },
+    {
+      "record_id": "yun2024:259",
+      "dokument": "PMC5711682",
+      "intervention": "Genoss drug-eluting stent (DES)",
+      "comparator": "Promus Element",
+      "outcome": "rates of death"
+    },
+    {
+      "record_id": "yun2024:260",
+      "dokument": "PMC5771543",
+      "intervention": "fluoxetine",
+      "comparator": "placebo",
+      "outcome": "CGI-I response rate"
+    },
+    {
+      "record_id": "yun2024:261",
+      "dokument": "PMC5771543",
+      "intervention": "desvenlafaxine",
+      "comparator": "placebo",
+      "outcome": "CGI-I response rate"
+    },
+    {
+      "record_id": "yun2024:262",
+      "dokument": "PMC5771543",
+      "intervention": "desvenlafaxine",
+      "comparator": "placebo",
+      "outcome": "Treatment-emergent adverse events (TEAEs)"
+    },
+    {
+      "record_id": "yun2024:263",
+      "dokument": "PMC5771543",
+      "intervention": "fluoxetine",
+      "comparator": "placebo",
+      "outcome": "Treatment-emergent adverse events (TEAEs)"
+    },
+    {
+      "record_id": "yun2024:264",
+      "dokument": "PMC2430617",
+      "intervention": "60 µg of immune complexes (YIC)",
+      "comparator": "placebo",
+      "outcome": "HBeAg sero-conversion rate"
+    },
+    {
+      "record_id": "yun2024:265",
+      "dokument": "PMC2430617",
+      "intervention": "30 µg YIC",
+      "comparator": "placebo",
+      "outcome": "adverse events"
+    },
+    {
+      "record_id": "yun2024:266",
+      "dokument": "PMC2430617",
+      "intervention": "60 µg of YIC",
+      "comparator": "placebo",
+      "outcome": "adverse events"
+    },
+    {
+      "record_id": "yun2024:267",
+      "dokument": "PMC2596788",
+      "intervention": "education",
+      "comparator": "control",
+      "outcome": "GERD-knowledge"
+    },
+    {
+      "record_id": "yun2024:268",
+      "dokument": "PMC3214395",
+      "intervention": "group 1 included bispectral index (BIS) of 60, group 2 covered bispectral index (BIS) of 45",
+      "comparator": "group 3 involved bispectral index (BIS) of 35",
+      "outcome": "laryngoscopy duration"
+    },
+    {
+      "record_id": "yun2024:269",
+      "dokument": "PMC3214395",
+      "intervention": "group 1 included bispectral index (BIS) of 60, group 2 covered bispectral index (BIS) of 46",
+      "comparator": "group 3 involved bispectral index (BIS) of 36",
+      "outcome": "laryngospasm"
+    },
+    {
+      "record_id": "yun2024:270",
+      "dokument": "PMC3214395",
+      "intervention": "group 1 included bispectral index (BIS) of 60, group 2 covered bispectral index (BIS) of 47",
+      "comparator": "group 3 involved bispectral index (BIS) of 37",
+      "outcome": "bronchospasm"
+    },
+    {
+      "record_id": "yun2024:271",
+      "dokument": "PMC3214395",
+      "intervention": "group 1 included bispectral index (BIS) of 60, group 2 covered bispectral index (BIS) of 48",
+      "comparator": "group 3 involved bispectral index (BIS) of 38",
+      "outcome": "laryngoscopy failure"
+    },
+    {
+      "record_id": "yun2024:272",
+      "dokument": "PMC3214395",
+      "intervention": "group 1 included bispectral index (BIS) of 60, group 2 covered bispectral index (BIS) of 49",
+      "comparator": "group 3 involved bispectral index (BIS) of 39",
+      "outcome": "extremity movement"
+    },
+    {
+      "record_id": "yun2024:273",
+      "dokument": "PMC3214395",
+      "intervention": "group 1 included bispectral index (BIS) of 60, group 2 covered bispectral index (BIS) of 50",
+      "comparator": "group 3 involved bispectral index (BIS) of 40",
+      "outcome": "awakening"
+    },
+    {
+      "record_id": "yun2024:274",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "Body weight"
+    },
+    {
+      "record_id": "yun2024:275",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "Fat mass"
+    },
+    {
+      "record_id": "yun2024:276",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "Visceral fat"
+    },
+    {
+      "record_id": "yun2024:277",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "Baseline Height"
+    },
+    {
+      "record_id": "yun2024:278",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "Baseline body mass index"
+    },
+    {
+      "record_id": "yun2024:279",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "baseline body weight"
+    },
+    {
+      "record_id": "yun2024:280",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "baseline fat mass"
+    },
+    {
+      "record_id": "yun2024:281",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "baseline fat-free mass"
+    },
+    {
+      "record_id": "yun2024:282",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "baseline skeletal muscle mass"
+    },
+    {
+      "record_id": "yun2024:283",
+      "dokument": "PMC3654355",
+      "intervention": "Intensive lifestyle intervention (ILI) group",
+      "comparator": "Waiting list control",
+      "outcome": "baseline visceral fat area"
+    },
+    {
+      "record_id": "yun2024:284",
+      "dokument": "PMC3929816",
+      "intervention": "Intraabdominal pressure 20 mm Hg",
+      "comparator": "Intraabdominal pressure 12 mm Hg",
+      "outcome": "Baseline characteristics and general anesthesia procedure"
+    },
+    {
+      "record_id": "yun2024:285",
+      "dokument": "PMC3929816",
+      "intervention": "Intraabdominal pressure 20 mm Hg",
+      "comparator": "Intraabdominal pressure 12 mm Hg",
+      "outcome": "Pathologic changes in the liver"
+    },
+    {
+      "record_id": "yun2024:286",
+      "dokument": "PMC3929816",
+      "intervention": "Intraabdominal pressure 20 mm Hg",
+      "comparator": "Intraabdominal pressure 12 mm Hg",
+      "outcome": "Pathologic changes in the kidneys"
+    },
+    {
+      "record_id": "yun2024:287",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "alpha power"
+    },
+    {
+      "record_id": "yun2024:288",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "treatment as usual (TAU)",
+      "outcome": "alpha power"
+    },
+    {
+      "record_id": "yun2024:289",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Processing Speed"
+    },
+    {
+      "record_id": "yun2024:290",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Attentional Vigilance"
+    },
+    {
+      "record_id": "yun2024:291",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Visual Learning"
+    },
+    {
+      "record_id": "yun2024:292",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Working Memory"
+    },
+    {
+      "record_id": "yun2024:293",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Verbal Learning"
+    },
+    {
+      "record_id": "yun2024:294",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Reasoning"
+    },
+    {
+      "record_id": "yun2024:295",
+      "dokument": "PMC4215531",
+      "intervention": "facial affect training (FAT) in 20 daily 1-hour sessions",
+      "comparator": "baseline",
+      "outcome": "MCCB performance : Social Cognition"
+    },
+    {
+      "record_id": "yun2024:296",
+      "dokument": "PMC4355974",
+      "intervention": "BostonBreathes system",
+      "comparator": "Control",
+      "outcome": "Days of wheeze"
+    },
+    {
+      "record_id": "yun2024:297",
+      "dokument": "PMC4355974",
+      "intervention": "BostonBreathes system",
+      "comparator": "Control",
+      "outcome": "ER visits"
+    },
+    {
+      "record_id": "yun2024:298",
+      "dokument": "PMC4355974",
+      "intervention": "BostonBreathes system",
+      "comparator": "Control",
+      "outcome": "Days limited activity from asthma"
+    },
+    {
+      "record_id": "yun2024:299",
+      "dokument": "PMC4355974",
+      "intervention": "BostonBreathes system",
+      "comparator": "Control",
+      "outcome": "Knowledge"
+    },
+    {
+      "record_id": "yun2024:300",
+      "dokument": "PMC4355974",
+      "intervention": "BostonBreathes system",
+      "comparator": "Control",
+      "outcome": "School days missed for asthma"
+    },
+    {
+      "record_id": "yun2024:301",
+      "dokument": "PMC4355974",
+      "intervention": "BostonBreathes system",
+      "comparator": "Control",
+      "outcome": "Days patient had to slow down"
+    },
+    {
+      "record_id": "yun2024:302",
+      "dokument": "PMC4357072",
+      "intervention": "topical pimecrolimus cream 1%",
+      "comparator": "triamcinolone acetonide oral paste 0.1%",
+      "outcome": "improvement in symptom scores"
+    },
+    {
+      "record_id": "yun2024:303",
+      "dokument": "PMC4357072",
+      "intervention": "topical pimecrolimus cream 1%",
+      "comparator": "triamcinolone acetonide oral paste 0.1%",
+      "outcome": "reduction in burning sensation"
+    },
+    {
+      "record_id": "yun2024:304",
+      "dokument": "PMC4357072",
+      "intervention": "topical pimecrolimus cream 1%",
+      "comparator": "triamcinolone acetonide oral paste 0.1%",
+      "outcome": "reduction in erythematous area"
+    },
+    {
+      "record_id": "yun2024:305",
+      "dokument": "PMC4357072",
+      "intervention": "pimecrolimus",
+      "comparator": "triamcinolone acetate",
+      "outcome": "reappearance of erythematous areas after 2 months posttreatment"
+    },
+    {
+      "record_id": "yun2024:306",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "duration of sensory block"
+    },
+    {
+      "record_id": "yun2024:307",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "duration of motor block"
+    },
+    {
+      "record_id": "yun2024:308",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "duration of analgesia"
+    },
+    {
+      "record_id": "yun2024:309",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "onset of sensory block"
+    },
+    {
+      "record_id": "yun2024:310",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "onset of motor block"
+    },
+    {
+      "record_id": "yun2024:311",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "drop in heart rate"
+    },
+    {
+      "record_id": "yun2024:312",
+      "dokument": "PMC4541185",
+      "intervention": "ropivacaine + diluted clonidine with saline",
+      "comparator": "ropivacaine + saline",
+      "outcome": "drop in mean arterial pressure"
+    },
+    {
+      "record_id": "yun2024:313",
+      "dokument": "PMC4928400",
+      "intervention": "Transperitoneal laparoscopic ureterolithotomy",
+      "comparator": "Flexible ureteroscopy",
+      "outcome": "Stone-free rate"
+    },
+    {
+      "record_id": "yun2024:314",
+      "dokument": "PMC4928400",
+      "intervention": "Transperitoneal laparoscopic ureterolithotomy",
+      "comparator": "Flexible ureteroscopy",
+      "outcome": "Operative time"
+    },
+    {
+      "record_id": "yun2024:315",
+      "dokument": "PMC4928400",
+      "intervention": "Transperitoneal laparoscopic ureterolithotomy",
+      "comparator": "Flexible ureteroscopy",
+      "outcome": "Complication"
+    },
+    {
+      "record_id": "yun2024:316",
+      "dokument": "PMC4928400",
+      "intervention": "Transperitoneal laparoscopic ureterolithotomy",
+      "comparator": "Flexible ureteroscopy",
+      "outcome": "Postoperative pain"
+    },
+    {
+      "record_id": "yun2024:317",
+      "dokument": "PMC4928400",
+      "intervention": "Transperitoneal laparoscopic ureterolithotomy",
+      "comparator": "Flexible ureteroscopy",
+      "outcome": "Hospital stay"
+    },
+    {
+      "record_id": "yun2024:318",
+      "dokument": "PMC4928400",
+      "intervention": "Transperitoneal laparoscopic ureterolithotomy",
+      "comparator": "Flexible ureteroscopy",
+      "outcome": "Time for return to daily activities"
+    },
+    {
+      "record_id": "yun2024:319",
+      "dokument": "PMC5539943",
+      "intervention": "Language Enhanced Attention and Focus MI training condition (MI-LEAF)",
+      "comparator": "MI training (MI-AU)",
+      "outcome": "reflections of sustain talk"
+    },
+    {
+      "record_id": "yun2024:320",
+      "dokument": "PMC5539943",
+      "intervention": "Language Enhanced Attention and Focus MI training condition (MI-LEAF)",
+      "comparator": "baseline",
+      "outcome": "sustain talk\" (ST)"
+    },
+    {
+      "record_id": "yun2024:321",
+      "dokument": "PMC5539943",
+      "intervention": "Language Enhanced Attention and Focus MI training condition (MI-LEAF)",
+      "comparator": "MI training (MI-AU)",
+      "outcome": "Frequency of client \"change talk\" (CT)"
+    },
+    {
+      "record_id": "yun2024:322",
+      "dokument": "PMC5539943",
+      "intervention": "Language Enhanced Attention and Focus MI training condition (MI-LEAF)",
+      "comparator": "baseline",
+      "outcome": "Motivational Interviewing (MI) knowledge"
+    },
+    {
+      "record_id": "yun2024:323",
+      "dokument": "PMC5539943",
+      "intervention": "MI training (MI-AU)",
+      "comparator": "baseline",
+      "outcome": "Motivational Interviewing (MI) knowledge"
+    },
+    {
+      "record_id": "yun2024:324",
+      "dokument": "PMC5539943",
+      "intervention": "Language Enhanced Attention and Focus MI training condition (MI-LEAF)",
+      "comparator": "MI training (MI-AU)",
+      "outcome": "Motivational Interviewing (MI) knowledge"
+    },
+    {
+      "record_id": "yun2024:325",
+      "dokument": "PMC5559992",
+      "intervention": "Buprenophine 32 mg",
+      "comparator": "No treatment",
+      "outcome": "Anxiety"
+    },
+    {
+      "record_id": "yun2024:326",
+      "dokument": "PMC5559992",
+      "intervention": "Buprenophine 64 mg",
+      "comparator": "No treatment",
+      "outcome": "Anxiety"
+    },
+    {
+      "record_id": "yun2024:327",
+      "dokument": "PMC5559992",
+      "intervention": "Buprenophine 96 mg",
+      "comparator": "No treatment",
+      "outcome": "Anxiety"
+    },
+    {
+      "record_id": "yun2024:328",
+      "dokument": "PMC5559992",
+      "intervention": "Buprenophine 32 mg",
+      "comparator": "Buprenophine 64 mg",
+      "outcome": "Anxiety"
+    },
+    {
+      "record_id": "yun2024:329",
+      "dokument": "PMC5559992",
+      "intervention": "Buprenophine 32 mg",
+      "comparator": "Buprenophine 96 mg",
+      "outcome": "Anxiety"
+    },
+    {
+      "record_id": "yun2024:330",
+      "dokument": "PMC5559992",
+      "intervention": "Buprenophine 64 mg",
+      "comparator": "Buprenophine 96 mg",
+      "outcome": "Anxiety"
+    },
+    {
+      "record_id": "yun2024:331",
+      "dokument": "PMC5617873",
+      "intervention": "Aripiprazole",
+      "comparator": "Placbeo",
+      "outcome": "Parent-rated Aberrant Behavior Checklis improvement"
+    },
+    {
+      "record_id": "yun2024:332",
+      "dokument": "PMC5617873",
+      "intervention": "Aripiprazole",
+      "comparator": "Placbeo",
+      "outcome": "Clinician-rated Clinical Global Impression-Improvement scores"
+    },
+    {
+      "record_id": "yun2024:333",
+      "dokument": "PMC5617873",
+      "intervention": "Aripiprazole",
+      "comparator": "Placbeo",
+      "outcome": "Serious adverse effects"
+    },
+    {
+      "record_id": "yun2024:334",
+      "dokument": "PMC5617873",
+      "intervention": "Aripiprazole",
+      "comparator": "Placbeo",
+      "outcome": "Inappropriate speech"
+    },
+    {
+      "record_id": "yun2024:335",
+      "dokument": "PMC5617873",
+      "intervention": "Aripiprazole",
+      "comparator": "Placbeo",
+      "outcome": "Social withdrawal"
+    },
+    {
+      "record_id": "yun2024:336",
+      "dokument": "PMC5617873",
+      "intervention": "Aripiprazole",
+      "comparator": "Placbeo",
+      "outcome": "Compulsion scale"
+    },
+    {
+      "record_id": "yun2024:337",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with normal renal function",
+      "comparator": "Lixisenatide with mild impairment",
+      "outcome": "Nausea"
+    },
+    {
+      "record_id": "yun2024:338",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with normal renal function",
+      "comparator": "Lixisenatide with mild impairment",
+      "outcome": "vomiting"
+    },
+    {
+      "record_id": "yun2024:339",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with moderate impairment",
+      "comparator": "Lixisenatide with mild impairment",
+      "outcome": "Nausea"
+    },
+    {
+      "record_id": "yun2024:340",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with moderate impairment",
+      "comparator": "Lixisenatide with mild impairment",
+      "outcome": "vomiting"
+    },
+    {
+      "record_id": "yun2024:341",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with moderate impairment",
+      "comparator": "Lixisenatide with normal renal function",
+      "outcome": "Nausea"
+    },
+    {
+      "record_id": "yun2024:342",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with moderate impairment",
+      "comparator": "Lixisenatide with normal renal function",
+      "outcome": "vomiting"
+    },
+    {
+      "record_id": "yun2024:343",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with normal renal function",
+      "comparator": "Lixisenatide with mild impairment",
+      "outcome": "Hypoglycaemia"
+    },
+    {
+      "record_id": "yun2024:344",
+      "dokument": "PMC5655920",
+      "intervention": "Lixisenatide with moderate impairment",
+      "comparator": "Lixisenatide with mild impairment",
+      "outcome": "Hypoglycaemia"
+    },
+    {
+      "record_id": "yun2024:345",
+      "dokument": "PMC5686687",
+      "intervention": "Resveratrol",
+      "comparator": "Placebo",
+      "outcome": "Pain"
+    },
+    {
+      "record_id": "yun2024:346",
+      "dokument": "PMC5686687",
+      "intervention": "Resveratrol",
+      "comparator": "Placebo",
+      "outcome": "Need for dipyrone"
+    },
+    {
+      "record_id": "yun2024:347",
+      "dokument": "PMC5686687",
+      "intervention": "Resveratrol",
+      "comparator": "Placebo",
+      "outcome": "Need for Ibuprofen"
+    },
+    {
+      "record_id": "yun2024:348",
+      "dokument": "PMC5686687",
+      "intervention": "Resveratrol",
+      "comparator": "Placebo",
+      "outcome": "Prolactin levels"
+    },
+    {
+      "record_id": "yun2024:349",
+      "dokument": "PMC5686687",
+      "intervention": "Resveratrol",
+      "comparator": "Placebo",
+      "outcome": "CA-125 levels"
+    },
+    {
+      "record_id": "yun2024:350",
+      "dokument": "PMC5874317",
+      "intervention": "Bilateral training",
+      "comparator": "Unilateral training",
+      "outcome": "Knee extension (1-rep Max)"
+    },
+    {
+      "record_id": "yun2024:351",
+      "dokument": "PMC5874317",
+      "intervention": "Bilateral training",
+      "comparator": "Unilateral training",
+      "outcome": "Knee flexion (1-rep Max)"
+    },
+    {
+      "record_id": "yun2024:352",
+      "dokument": "PMC5874317",
+      "intervention": "Bilateral training",
+      "comparator": "Unilateral training",
+      "outcome": "Change of direction improvement"
+    },
+    {
+      "record_id": "yun2024:353",
+      "dokument": "PMC5874317",
+      "intervention": "Bilateral training",
+      "comparator": "Unilateral training",
+      "outcome": "Squat jump"
+    },
+    {
+      "record_id": "yun2024:354",
+      "dokument": "PMC5874317",
+      "intervention": "Bilateral training",
+      "comparator": "Unilateral training",
+      "outcome": "Horizontal countermovement jump"
+    },
+    {
+      "record_id": "yun2024:355",
+      "dokument": "PMC5874317",
+      "intervention": "Bilateral training",
+      "comparator": "Unilateral training",
+      "outcome": "Horizontal triple jump (non-dominant leg)"
+    },
+    {
+      "record_id": "yun2024:356",
+      "dokument": "PMC5884950",
+      "intervention": "extensively hydrolyzed whey-based formula with short-chain galacto-oligosaccharides/long-chain fructo-oligosaccharides (9:1) and Bifidobacterium breve M-16V (active).",
+      "comparator": "extensively hydrolyzed whey-based formula without (control) short-chain galacto-oligosaccharides/long-chain fructo-oligosaccharides (9:1) and Bifidobacterium breve M-16V (active).",
+      "outcome": "objective-SCORAD score"
+    },
+    {
+      "record_id": "yun2024:357",
+      "dokument": "PMC5884950",
+      "intervention": "extensively hydrolyzed whey-based formula with short-chain galacto-oligosaccharides/long-chain fructo-oligosaccharides (9:1) and Bifidobacterium breve M-16V (active).",
+      "comparator": "extensively hydrolyzed whey-based formula without (control) short-chain galacto-oligosaccharides/long-chain fructo-oligosaccharides (9:1) and Bifidobacterium breve M-16V (active).",
+      "outcome": "chemokines CXCL9"
+    },
+    {
+      "record_id": "yun2024:358",
+      "dokument": "PMC5971365",
+      "intervention": "daclizumab beta",
+      "comparator": "intramuscular (IM) interferon (IFN) beta-1a",
+      "outcome": "clinically meaningful improvement at week 144 (⩾3-point increase on the SDMT)"
+    },
+    {
+      "record_id": "yun2024:359",
+      "dokument": "PMC5971365",
+      "intervention": "daclizumab beta",
+      "comparator": "intramuscular (IM) interferon (IFN) beta-1a",
+      "outcome": "Symbol Digit Modalities Test (SDMT) score at week 96"
+    },
+    {
+      "record_id": "yun2024:360",
+      "dokument": "PMC5971365",
+      "intervention": "daclizumab beta",
+      "comparator": "intramuscular (IM) interferon (IFN) beta-1a",
+      "outcome": "Symbol Digit Modalities Test (SDMT) score at week 144 in limited patients"
+    },
+    {
+      "record_id": "yun2024:361",
+      "dokument": "PMC5971365",
+      "intervention": "daclizumab beta",
+      "comparator": "intramuscular (IM) interferon (IFN) beta-1a",
+      "outcome": "clinically meaningful worsening at week 96 (⩾3-point decrease on the SDMT)"
+    },
+    {
+      "record_id": "yun2024:362",
+      "dokument": "PMC5971365",
+      "intervention": "daclizumab beta",
+      "comparator": "intramuscular (IM) interferon (IFN) beta-1a",
+      "outcome": "clinically meaningful improvement at week 96 (⩾3-point increase on the SDMT)"
+    },
+    {
+      "record_id": "yun2024:363",
+      "dokument": "PMC5976949",
+      "intervention": "GDM1 (tight glycaemic targets, fasting blood glucose < 5.1 mmol/L and <7.0 mmol/L postprandial)",
+      "comparator": "control group- normal glucose tolerance",
+      "outcome": "ANGPTL4 expression"
+    },
+    {
+      "record_id": "yun2024:364",
+      "dokument": "PMC5976949",
+      "intervention": "GDM1 (tight glycaemic targets, fasting blood glucose < 5.1 mmol/L and <7.0 mmol/L postprandial)",
+      "comparator": "GDM2 (less tight glycaemic targets, <5.3_mmol/L and <_7.8_mmol/L)",
+      "outcome": "ANGPTL4 expression"
+    },
+    {
+      "record_id": "yun2024:365",
+      "dokument": "PMC5976949",
+      "intervention": "GDM2 (less tight glycaemic targets, <5.3 mmol/L and < 7.8 mmol/L)",
+      "comparator": "GDM1 (tight glycaemic targets, fasting blood glucose_<_5.1_mmol/L and <7.0_mmol/L postprandial) postprandial,), control group- normal glucose tolerance",
+      "outcome": "leptin/adiponectin ratio (LAR)"
+    },
+    {
+      "record_id": "yun2024:366",
+      "dokument": "PMC5976949",
+      "intervention": "GDM1 (tight glycaemic targets, fasting blood glucose < 5.1 mmol/L and <7.0 mmol/L postprandial)",
+      "comparator": "control group- normal glucose tolerance",
+      "outcome": "leptin/adiponectin ratio (LAR)"
+    },
+    {
+      "record_id": "yun2024:367",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Minnesota living with heart failure (MLHF) questionnaire baseline scores"
+    },
+    {
+      "record_id": "yun2024:368",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Heart failure-related quality of life at the end of treatment"
+    },
+    {
+      "record_id": "yun2024:369",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline hypertension"
+    },
+    {
+      "record_id": "yun2024:370",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline diabetes"
+    },
+    {
+      "record_id": "yun2024:371",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline life-quality score"
+    },
+    {
+      "record_id": "yun2024:372",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Knowledge about heart failure"
+    },
+    {
+      "record_id": "yun2024:373",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline beta-blockers intake"
+    },
+    {
+      "record_id": "yun2024:374",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Self-efficacy"
+    },
+    {
+      "record_id": "yun2024:375",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline systolic dysfunction"
+    },
+    {
+      "record_id": "yun2024:376",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline angiotensin II receptor blockers (ARBs) intake"
+    },
+    {
+      "record_id": "yun2024:377",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline digoxin intake"
+    },
+    {
+      "record_id": "yun2024:378",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Baseline angiotensin-converting enzyme (ACE) inhibitors intake"
+    },
+    {
+      "record_id": "yun2024:379",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Hospitalization or death"
+    },
+    {
+      "record_id": "yun2024:380",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Daily weight monitoring at the end of treatment"
+    },
+    {
+      "record_id": "yun2024:381",
+      "dokument": "PMC1475568",
+      "intervention": "Follow-up and thorough education on self-care",
+      "comparator": "Standard information about self-care",
+      "outcome": "Cardiac-related hospitalization"
+    },
+    {
+      "record_id": "yun2024:382",
+      "dokument": "PMC2974815",
+      "intervention": "phone calls\" group",
+      "comparator": "no phone calls\" group",
+      "outcome": "discontinued treatment"
+    },
+    {
+      "record_id": "yun2024:383",
+      "dokument": "PMC3278655",
+      "intervention": "The trabecular metal tibial monoblock component (TM)",
+      "comparator": "cemented component.",
+      "outcome": "maximum total point motion (MTPM)"
+    },
+    {
+      "record_id": "yun2024:384",
+      "dokument": "PMC2974815",
+      "intervention": "phone calls\" group",
+      "comparator": "no phone calls\" group",
+      "outcome": "The percentage of patients with controlled blood pressure (<140/90 mmHg)"
+    },
+    {
+      "record_id": "yun2024:385",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "website use in terms of the number of pages visited"
+    },
+    {
+      "record_id": "yun2024:386",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "website use in terms of time on the website"
+    },
+    {
+      "record_id": "yun2024:387",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "focused on the social presence elements in terms of frequency"
+    },
+    {
+      "record_id": "yun2024:388",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "focused on the social presence elements in terms of duration"
+    },
+    {
+      "record_id": "yun2024:389",
+      "dokument": "PMC2974815",
+      "intervention": "phone calls\" group",
+      "comparator": "no phone calls\" group",
+      "outcome": "percentage of patients with controlled blood pressure"
+    },
+    {
+      "record_id": "yun2024:390",
+      "dokument": "PMC3278655",
+      "intervention": "The trabecular metal tibial monoblock component (TM)",
+      "comparator": "cemented component.",
+      "outcome": "subsidence"
+    },
+    {
+      "record_id": "yun2024:391",
+      "dokument": "PMC3278655",
+      "intervention": "The trabecular metal tibial monoblock component (TM)",
+      "comparator": "cemented component.",
+      "outcome": "The proportion of \"at risk\" components at 5 years"
+    },
+    {
+      "record_id": "yun2024:392",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "efficiency"
+    },
+    {
+      "record_id": "yun2024:393",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "effectiveness"
+    },
+    {
+      "record_id": "yun2024:394",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "enjoyment"
+    },
+    {
+      "record_id": "yun2024:395",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "active trust"
+    },
+    {
+      "record_id": "yun2024:396",
+      "dokument": "PMC3577738",
+      "intervention": "website with social presence elements.",
+      "comparator": "website without social presence elements.",
+      "outcome": "interest"
+    },
+    {
+      "record_id": "yun2024:397",
+      "dokument": "PMC4678179",
+      "intervention": "vismodegib plus gemcitabine (GV)",
+      "comparator": "gemcitabine plus placebo (GP)",
+      "outcome": "progression-free-survival (PFS)"
+    },
+    {
+      "record_id": "yun2024:398",
+      "dokument": "PMC4678179",
+      "intervention": "vismodegib plus gemcitabine (GV)",
+      "comparator": "gemcitabine plus placebo (GP)",
+      "outcome": "Median overall survival (OS)"
+    },
+    {
+      "record_id": "yun2024:399",
+      "dokument": "PMC4678179",
+      "intervention": "vismodegib plus gemcitabine (GV)",
+      "comparator": "gemcitabine plus placebo (GP)",
+      "outcome": "Response rates"
+    },
+    {
+      "record_id": "yun2024:400",
+      "dokument": "PMC4678179",
+      "intervention": "vismodegib plus gemcitabine (GV)",
+      "comparator": "gemcitabine plus placebo (GP)",
+      "outcome": "rate of adverse events"
+    },
+    {
+      "record_id": "yun2024:401",
+      "dokument": "PMC5268424",
+      "intervention": "view a video featuring individuals that live in extreme poverty",
+      "comparator": "control",
+      "outcome": "score on the general dimension scale of negative affects (referred to as NA from here onward)"
+    },
+    {
+      "record_id": "yun2024:402",
+      "dokument": "PMC5781260",
+      "intervention": "lemon verbena extract",
+      "comparator": "placebo",
+      "outcome": "Exercise-induced Creatine kinase (CK)"
+    },
+    {
+      "record_id": "yun2024:403",
+      "dokument": "PMC5781260",
+      "intervention": "lemon verbena extract",
+      "comparator": "placebo",
+      "outcome": "exercise-related loss of muscle strength"
+    },
+    {
+      "record_id": "yun2024:404",
+      "dokument": "PMC5781260",
+      "intervention": "lemon verbena extract",
+      "comparator": "placebo",
+      "outcome": "Glutathione peroxidase (GPxP)"
+    },
+    {
+      "record_id": "yun2024:405",
+      "dokument": "PMC5781260",
+      "intervention": "lemon verbena extract",
+      "comparator": "placebo",
+      "outcome": "adverse events"
+    },
+    {
+      "record_id": "yun2024:406",
+      "dokument": "PMC5781260",
+      "intervention": "lemon verbena extract",
+      "comparator": "placebo",
+      "outcome": "Movement induced pain (VAS)"
+    },
+    {
+      "record_id": "yun2024:407",
+      "dokument": "PMC5781260",
+      "intervention": "lemon verbena extract",
+      "comparator": "placebo",
+      "outcome": "Interleukin 6"
+    },
+    {
+      "record_id": "yun2024:408",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "No label group",
+      "outcome": "Correct selection of the healthier product"
+    },
+    {
+      "record_id": "yun2024:409",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "TL+SNL group",
+      "outcome": "Correct selection of the healthier product"
+    },
+    {
+      "record_id": "yun2024:410",
+      "dokument": "PMC3475525",
+      "intervention": "choices group",
+      "comparator": "No label group",
+      "outcome": "Correct selection of the healthier product"
+    },
+    {
+      "record_id": "yun2024:411",
+      "dokument": "PMC3475525",
+      "intervention": "choices group",
+      "comparator": "TL+SNL group",
+      "outcome": "Correct selection of the healthier product"
+    },
+    {
+      "record_id": "yun2024:412",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "No label group",
+      "outcome": "Taste perception"
+    },
+    {
+      "record_id": "yun2024:413",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "No label group",
+      "outcome": "Taste perception"
+    },
+    {
+      "record_id": "yun2024:414",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "choices group",
+      "outcome": "Taste perception"
+    },
+    {
+      "record_id": "yun2024:415",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "choices group",
+      "outcome": "Taste perception"
+    },
+    {
+      "record_id": "yun2024:416",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "No label group",
+      "outcome": "intent of purchase"
+    },
+    {
+      "record_id": "yun2024:417",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "No label group",
+      "outcome": "intent of purchase"
+    },
+    {
+      "record_id": "yun2024:418",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "choices group",
+      "outcome": "intent of purchase"
+    },
+    {
+      "record_id": "yun2024:419",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "choices group",
+      "outcome": "intent of purchase"
+    },
+    {
+      "record_id": "yun2024:420",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "quantitative contour sharpness of the Cervicothoracic Spine"
+    },
+    {
+      "record_id": "yun2024:421",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "quantitative contour sharpness of the thoracolumbar spine"
+    },
+    {
+      "record_id": "yun2024:422",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "contrast-to-noise ratios (CNR) of Cervicothoracic Spine - T2w sagittal Cerebrospinal fluid – Spinal cord"
+    },
+    {
+      "record_id": "yun2024:423",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "contrast-to-noise ratios (CNR) of Thoracolumbar Spine - T2w sagittal Cerebrospinal fluid – Spinal cord"
+    },
+    {
+      "record_id": "yun2024:424",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "contrast-to-noise ratios (CNR) of Cervicothoracic Spine - T2w sagittal Cerebrospinal fluid – Vertebral bone"
+    },
+    {
+      "record_id": "yun2024:425",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "contrast-to-noise ratios (CNR) of Thoracolumbar Spine - T2w sagittal Cerebrospinal fluid – Vertebral bone"
+    },
+    {
+      "record_id": "yun2024:426",
+      "dokument": "PMC3877023",
+      "intervention": "high-field horizontal open MR scanner",
+      "comparator": "short-bore MR scanner",
+      "outcome": "Scanning times"
+    },
+    {
+      "record_id": "yun2024:427",
+      "dokument": "PMC3877023",
+      "intervention": "short-bore MR scanner",
+      "comparator": "high-field horizontal open MR scanner",
+      "outcome": "The mean signal-to-noise (SNR) values"
+    },
+    {
+      "record_id": "yun2024:428",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "No label group",
+      "outcome": "Scores on the saturated fat quiz"
+    },
+    {
+      "record_id": "yun2024:429",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "No label group",
+      "outcome": "Scores on the saturated fat quiz"
+    },
+    {
+      "record_id": "yun2024:430",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "choices group",
+      "outcome": "Scores on the saturated fat quiz"
+    },
+    {
+      "record_id": "yun2024:431",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "choices group",
+      "outcome": "Scores on the saturated fat quiz"
+    },
+    {
+      "record_id": "yun2024:432",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "No label group",
+      "outcome": "Scores on sugar quiz"
+    },
+    {
+      "record_id": "yun2024:433",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "No label group",
+      "outcome": "Scores on sugar quiz"
+    },
+    {
+      "record_id": "yun2024:434",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "choices group",
+      "outcome": "Scores on sugar quiz"
+    },
+    {
+      "record_id": "yun2024:435",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "choices group",
+      "outcome": "Scores on sugar quiz"
+    },
+    {
+      "record_id": "yun2024:436",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "No label group",
+      "outcome": "Scores on sodium quiz"
+    },
+    {
+      "record_id": "yun2024:437",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "No label group",
+      "outcome": "Scores on sodium quiz"
+    },
+    {
+      "record_id": "yun2024:438",
+      "dokument": "PMC3475525",
+      "intervention": "MTL group",
+      "comparator": "choices group",
+      "outcome": "Scores on sodium quiz"
+    },
+    {
+      "record_id": "yun2024:439",
+      "dokument": "PMC3475525",
+      "intervention": "MTL+caloric intake group",
+      "comparator": "choices group",
+      "outcome": "Scores on sodium quiz"
+    },
+    {
+      "record_id": "yun2024:440",
+      "dokument": "PMC4467620",
+      "intervention": "Hot + Cooling conditions",
+      "comparator": "Hot conditions",
+      "outcome": "decrease in exercise intensity as time elapsed (at time 10)"
+    },
+    {
+      "record_id": "yun2024:441",
+      "dokument": "PMC4467620",
+      "intervention": "Hot + Cooling conditions",
+      "comparator": "Hot conditions",
+      "outcome": "weight reduction"
+    },
+    {
+      "record_id": "yun2024:442",
+      "dokument": "PMC4467620",
+      "intervention": "Exercise - Hot + Cooling conditions",
+      "comparator": "At rest - Hot + Cooling conditions",
+      "outcome": "accuracy of the cognitive tasks"
+    },
+    {
+      "record_id": "yun2024:443",
+      "dokument": "PMC4467620",
+      "intervention": "Exercise - Hot condition",
+      "comparator": "At rest - Hot condition",
+      "outcome": "accuracy of the cognitive tasks"
+    },
+    {
+      "record_id": "yun2024:444",
+      "dokument": "PMC4467620",
+      "intervention": "Hot + Cooling conditions",
+      "comparator": "Hot conditions",
+      "outcome": "differences in the accuracy"
+    },
+    {
+      "record_id": "yun2024:445",
+      "dokument": "PMC4140238",
+      "intervention": "bepotastine besilate ophthalmic solution (BBOS) 1.5%",
+      "comparator": "placebo",
+      "outcome": "ocular itching for visit 3B at 7 min"
+    },
+    {
+      "record_id": "yun2024:446",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "waist circumference"
+    },
+    {
+      "record_id": "yun2024:447",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "effects for walking"
+    },
+    {
+      "record_id": "yun2024:448",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "effects for vigorous activity"
+    },
+    {
+      "record_id": "yun2024:449",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "FFBQ Total Index Score"
+    },
+    {
+      "record_id": "yun2024:450",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "weekly moderate physical activity sessions"
+    },
+    {
+      "record_id": "yun2024:451",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "accelerometer-assessed moderate to vigorous physical activity (MVPA)"
+    },
+    {
+      "record_id": "yun2024:452",
+      "dokument": "PMC4879328",
+      "intervention": "Get Healthy, Stay Healthy' (GHSH)",
+      "comparator": "no continued contact",
+      "outcome": "weight loss"
+    },
+    {
+      "record_id": "yun2024:453",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Glucose"
+    },
+    {
+      "record_id": "yun2024:454",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "insulin"
+    },
+    {
+      "record_id": "yun2024:455",
+      "dokument": "PMC4483334",
+      "intervention": "CPP-ACP plus laser (group D)",
+      "comparator": "Distilled and deionized water (group A)",
+      "outcome": "Amount of calcium and phosphate on enamel surface"
+    },
+    {
+      "record_id": "yun2024:456",
+      "dokument": "PMC4483334",
+      "intervention": "CPP-ACP plus laser (group D)",
+      "comparator": "Nd:YAG laser (group B)",
+      "outcome": "Total weight percentage of calcium"
+    },
+    {
+      "record_id": "yun2024:457",
+      "dokument": "PMC4483334",
+      "intervention": "CPP-ACP plus laser (group D)",
+      "comparator": "CPP-ACP crème (group C)",
+      "outcome": "Total weight percentage of calcium"
+    },
+    {
+      "record_id": "yun2024:458",
+      "dokument": "PMC4483334",
+      "intervention": "CPP-ACP plus laser (group D)",
+      "comparator": "Distilled and deionized water (group A)",
+      "outcome": "Total weight percentage of phosphate"
+    },
+    {
+      "record_id": "yun2024:459",
+      "dokument": "PMC4483334",
+      "intervention": "CPP-ACP plus laser (group D)",
+      "comparator": "Nd:YAG laser (group B)",
+      "outcome": "Total weight percentage of phosphate"
+    },
+    {
+      "record_id": "yun2024:460",
+      "dokument": "PMC4483334",
+      "intervention": "CPP-ACP plus laser (group D)",
+      "comparator": "CPP-ACP crème (group C)",
+      "outcome": "Total weight percentage of phosphate"
+    },
+    {
+      "record_id": "yun2024:461",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "25(OH)D levels"
+    },
+    {
+      "record_id": "yun2024:462",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Lipid profile: total cholesterol"
+    },
+    {
+      "record_id": "yun2024:463",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Lipid profile: HDL-c"
+    },
+    {
+      "record_id": "yun2024:464",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Lipid profile: LDL-c"
+    },
+    {
+      "record_id": "yun2024:465",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Lipid profile: Triglycerides"
+    },
+    {
+      "record_id": "yun2024:466",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Changes in body mass index"
+    },
+    {
+      "record_id": "yun2024:467",
+      "dokument": "PMC5726464",
+      "intervention": "Vitamin D plus calcium supplementation",
+      "comparator": "Placebo",
+      "outcome": "Metabolic syndrome"
+    },
+    {
+      "record_id": "yun2024:468",
+      "dokument": "PMC5515881",
+      "intervention": "demanding balance training program",
+      "comparator": "relaxation group",
+      "outcome": "memory score"
+    },
+    {
+      "record_id": "yun2024:469",
+      "dokument": "PMC5515881",
+      "intervention": "demanding balance training program",
+      "comparator": "relaxation group",
+      "outcome": "dynamic balance performance on the stability platform"
+    },
+    {
+      "record_id": "yun2024:470",
+      "dokument": "PMC5515881",
+      "intervention": "demanding balance training program",
+      "comparator": "relaxation group",
+      "outcome": "center of pressure (CoP) sway velocity"
+    },
+    {
+      "record_id": "yun2024:471",
+      "dokument": "PMC5515881",
+      "intervention": "demanding balance training program",
+      "comparator": "relaxation group",
+      "outcome": "spatial score"
+    },
+    {
+      "record_id": "yun2024:472",
+      "dokument": "PMC3343759",
+      "intervention": "higher level of education (>12 years)",
+      "comparator": "<12 years of education",
+      "outcome": "improvment in ANELT by day 21"
+    },
+    {
+      "record_id": "yun2024:473",
+      "dokument": "PMC3343759",
+      "intervention": "very early speech and language therapy (SLT)",
+      "comparator": "control",
+      "outcome": "aphasia types"
+    },
+    {
+      "record_id": "yun2024:474",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Independent household latrines number"
+    },
+    {
+      "record_id": "yun2024:475",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Open defecation - adult men"
+    },
+    {
+      "record_id": "yun2024:476",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Open defecation - adult women"
+    },
+    {
+      "record_id": "yun2024:477",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Open defecation - children"
+    },
+    {
+      "record_id": "yun2024:478",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Helminth infections"
+    },
+    {
+      "record_id": "yun2024:479",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Anemia"
+    },
+    {
+      "record_id": "yun2024:480",
+      "dokument": "PMC5515881",
+      "intervention": "demanding balance training program",
+      "comparator": "relaxation group",
+      "outcome": "VO2peak"
+    },
+    {
+      "record_id": "yun2024:481",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "Sanitation facility improvement"
+    },
+    {
+      "record_id": "yun2024:482",
+      "dokument": "PMC4144850",
+      "intervention": "Total Sanitation Campaign",
+      "comparator": "Control",
+      "outcome": "E. coli contaminated water"
+    },
+    {
+      "record_id": "yun2024:483",
+      "dokument": "PMC3343759",
+      "intervention": "very early speech and language therapy (SLT)",
+      "comparator": "control",
+      "outcome": "Amsterdam-Nijmegen everyday language test (ANELT)"
+    },
+    {
+      "record_id": "yun2024:484",
+      "dokument": "PMC3343759",
+      "intervention": "very early speech and language therapy (SLT)",
+      "comparator": "control",
+      "outcome": "history of myocardial infarction"
+    },
+    {
+      "record_id": "yun2024:485",
+      "dokument": "PMC3343759",
+      "intervention": "very early speech and language therapy (SLT)",
+      "comparator": "control",
+      "outcome": "communication ability"
+    },
+    {
+      "record_id": "yun2024:486",
+      "dokument": "PMC3786549",
+      "intervention": "Vaginal estriol plus viable Lactobacillus acidophilus KS400",
+      "comparator": "Placebo",
+      "outcome": "Improvement in Vaginal Maturation Index"
+    },
+    {
+      "record_id": "yun2024:487",
+      "dokument": "PMC3786549",
+      "intervention": "Vaginal estriol plus viable Lactobacillus acidophilus KS400",
+      "comparator": "Placebo",
+      "outcome": "Baseline characteristics: menopause"
+    },
+    {
+      "record_id": "yun2024:488",
+      "dokument": "PMC3786549",
+      "intervention": "Vaginal estriol plus viable Lactobacillus acidophilus KS400",
+      "comparator": "Placebo",
+      "outcome": "Baseline characteristics: height"
+    },
+    {
+      "record_id": "yun2024:489",
+      "dokument": "PMC3786549",
+      "intervention": "Vaginal estriol plus viable Lactobacillus acidophilus KS400",
+      "comparator": "Placebo",
+      "outcome": "Baseline characteristics: weight"
+    },
+    {
+      "record_id": "yun2024:490",
+      "dokument": "PMC3786549",
+      "intervention": "Vaginal estriol plus viable Lactobacillus acidophilus KS400",
+      "comparator": "Placebo",
+      "outcome": "Baseline characteristics: deliveries"
+    },
+    {
+      "record_id": "yun2024:491",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Sample rejection rate: CHC A"
+    },
+    {
+      "record_id": "yun2024:492",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Sample rejection rate: CHC B"
+    },
+    {
+      "record_id": "yun2024:493",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Sample rejection rate: CDC C"
+    },
+    {
+      "record_id": "yun2024:494",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Sample rejection rate: CDC D"
+    },
+    {
+      "record_id": "yun2024:495",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Request-form errors: CHC A"
+    },
+    {
+      "record_id": "yun2024:496",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Request-form errors: CHC B"
+    },
+    {
+      "record_id": "yun2024:497",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Request-form errors: CDC C"
+    },
+    {
+      "record_id": "yun2024:498",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Request-form errors: CDC D"
+    },
+    {
+      "record_id": "yun2024:499",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Preanalytical errors: CHC A"
+    },
+    {
+      "record_id": "yun2024:500",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Preanalytical errors: CHC B"
+    },
+    {
+      "record_id": "yun2024:501",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Preanalytical errors: CDC C"
+    },
+    {
+      "record_id": "yun2024:502",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Preanalytical errors: CDC D"
+    },
+    {
+      "record_id": "yun2024:503",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Phlebotomy questionnaire score: CHC A"
+    },
+    {
+      "record_id": "yun2024:504",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Phlebotomy questionnaire score: CHC B"
+    },
+    {
+      "record_id": "yun2024:505",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Phlebotomy questionnaire score: CDC C"
+    },
+    {
+      "record_id": "yun2024:506",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Phlebotomy questionnaire score: CDC D"
+    },
+    {
+      "record_id": "yun2024:507",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Techinque related rejections: CHC A"
+    },
+    {
+      "record_id": "yun2024:508",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Techinque related rejections: CHC B"
+    },
+    {
+      "record_id": "yun2024:509",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Techinque related rejections: CDC C"
+    },
+    {
+      "record_id": "yun2024:510",
+      "dokument": "PMC5419060",
+      "intervention": "Phlebotomy training programme",
+      "comparator": "Control",
+      "outcome": "Techinque related rejections: CDC D"
+    },
+    {
+      "record_id": "yun2024:511",
+      "dokument": "PMC4033571",
+      "intervention": "Extended-release oxcarbazepine 2400 mg",
+      "comparator": "Control",
+      "outcome": "Overall seizure median percent improvement"
+    },
+    {
+      "record_id": "yun2024:512",
+      "dokument": "PMC4033571",
+      "intervention": "Extended-release oxcarbazepine 1200 mg",
+      "comparator": "Control",
+      "outcome": "Adverse effects"
+    },
+    {
+      "record_id": "yun2024:513",
+      "dokument": "PMC4033571",
+      "intervention": "Extended-release oxcarbazepine 1200 mg",
+      "comparator": "Control",
+      "outcome": "Overall seizure median percent reduction"
+    },
+    {
+      "record_id": "yun2024:514",
+      "dokument": "PMC4033571",
+      "intervention": "Extended-release oxcarbazepine 1200 mg",
+      "comparator": "Control",
+      "outcome": "Seizure median percent improvement in North America"
+    },
+    {
+      "record_id": "yun2024:515",
+      "dokument": "PMC4033571",
+      "intervention": "Extended-release oxcarbazepine 2400 mg",
+      "comparator": "Control",
+      "outcome": "Seizure median percent improvement in North America"
+    },
+    {
+      "record_id": "yun2024:516",
+      "dokument": "PMC4033571",
+      "intervention": "Extended-release oxcarbazepine 2400 mg",
+      "comparator": "Control",
+      "outcome": "Adverse effects"
+    },
+    {
+      "record_id": "yun2024:517",
+      "dokument": "PMC5154016",
+      "intervention": "Stypro hemostatic sponge",
+      "comparator": "Gelatin sponge",
+      "outcome": "24 h drainage volume"
+    },
+    {
+      "record_id": "yun2024:518",
+      "dokument": "PMC5154016",
+      "intervention": "Stypro hemostatic sponge",
+      "comparator": "Gelatin sponge",
+      "outcome": "Second 24 h drainage volume"
+    },
+    {
+      "record_id": "yun2024:519",
+      "dokument": "PMC5154016",
+      "intervention": "Collagen hemostatic sponge",
+      "comparator": "Gelatin sponge",
+      "outcome": "Second 24 h drainage volume"
+    },
+    {
+      "record_id": "yun2024:520",
+      "dokument": "PMC5154016",
+      "intervention": "Collagen hemostatic sponge",
+      "comparator": "Gelatin sponge",
+      "outcome": "24 h drainage volume"
+    },
+    {
+      "record_id": "yun2024:521",
+      "dokument": "PMC5154016",
+      "intervention": "Stypro hemostatic sponge",
+      "comparator": "Gelatin sponge",
+      "outcome": "Total drainage volume"
+    },
+    {
+      "record_id": "yun2024:522",
+      "dokument": "PMC5154016",
+      "intervention": "Collagen hemostatic sponge",
+      "comparator": "Gelatin sponge",
+      "outcome": "Total drainage volume"
+    },
+    {
+      "record_id": "yun2024:523",
+      "dokument": "PMC5325897",
+      "intervention": "Evaluation with feedback",
+      "comparator": "Evaluation without feedback",
+      "outcome": "First test results"
+    },
+    {
+      "record_id": "yun2024:524",
+      "dokument": "PMC5325897",
+      "intervention": "Evaluation with feedback",
+      "comparator": "Evaluation without feedback",
+      "outcome": "Second test results"
+    },
+    {
+      "record_id": "yun2024:525",
+      "dokument": "PMC5325897",
+      "intervention": "Evaluation with feedback",
+      "comparator": "Evaluation without feedback",
+      "outcome": "Final test results"
+    },
+    {
+      "record_id": "yun2024:526",
+      "dokument": "PMC4411165",
+      "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+      "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+      "outcome": "tympanic temperature from Pre to P20 (-0.28 ±0.11°C)"
+    },
+    {
+      "record_id": "yun2024:527",
+      "dokument": "PMC4411165",
+      "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+      "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+      "outcome": "systolic BP"
+    },
+    {
+      "record_id": "yun2024:528",
+      "dokument": "PMC4411165",
+      "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+      "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+      "outcome": "diastolic BP"
+    },
+    {
+      "record_id": "yun2024:529",
+      "dokument": "PMC4411165",
+      "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+      "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+      "outcome": "effects of cryostimulation on the ANS - heart rate"
+    },
+    {
+      "record_id": "yun2024:530",
+      "dokument": "PMC4411165",
+      "intervention": "whole-body to cold (whole-body cryostimulation, WBC)",
+      "comparator": "whole-body except the head (partial-body cryostimulation, PBC)",
+      "outcome": "Tskin of the head"
+    },
+    {
+      "record_id": "yun2024:531",
+      "dokument": "PMC4230312",
+      "intervention": "quetiapine 600 mg/day",
+      "comparator": "placebo",
+      "outcome": "improvement of disorder"
+    },
+    {
+      "record_id": "yun2024:532",
+      "dokument": "PMC4230312",
+      "intervention": "quetiapine 300 mg/day",
+      "comparator": "placebo",
+      "outcome": "improvement of disorder"
+    },
+    {
+      "record_id": "yun2024:533",
+      "dokument": "PMC5800236",
+      "intervention": "Nacadia® nature-based therapy",
+      "comparator": "Cognitive behavioral therapy",
+      "outcome": "Months of sick leave"
+    },
+    {
+      "record_id": "yun2024:534",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Pain relief"
+    },
+    {
+      "record_id": "yun2024:535",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Response to treatment"
+    },
+    {
+      "record_id": "yun2024:536",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - age"
+    },
+    {
+      "record_id": "yun2024:537",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - hydronephrosis in left kidney"
+    },
+    {
+      "record_id": "yun2024:538",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - hydronephrosis in right kidney"
+    },
+    {
+      "record_id": "yun2024:539",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - did not have hydronephrosis"
+    },
+    {
+      "record_id": "yun2024:540",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - history of reurrent stone"
+    },
+    {
+      "record_id": "yun2024:541",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - history of first stone"
+    },
+    {
+      "record_id": "yun2024:542",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - right kidney stone"
+    },
+    {
+      "record_id": "yun2024:543",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Baseline characteristics - left kidney stone"
+    },
+    {
+      "record_id": "yun2024:544",
+      "dokument": "PMC3508963",
+      "intervention": "Intravenous lidocaine",
+      "comparator": "Intravenous morphine",
+      "outcome": "Pain score after 5 minutes"
+    },
+    {
+      "record_id": "yun2024:545",
+      "dokument": "PMC3263860",
+      "intervention": "Real-Time Continuous Glucose Monitoring",
+      "comparator": "Control",
+      "outcome": "HbA1c reduction"
+    },
+    {
+      "record_id": "yun2024:546",
+      "dokument": "PMC3263860",
+      "intervention": "Real-Time Continuous Glucose Monitoring",
+      "comparator": "Control",
+      "outcome": "Severe hypoglycemia"
+    },
+    {
+      "record_id": "yun2024:547",
+      "dokument": "PMC3263860",
+      "intervention": "Real-Time Continuous Glucose Monitoring",
+      "comparator": "Control",
+      "outcome": "Serious skin reactions"
+    },
+    {
+      "record_id": "yun2024:548",
+      "dokument": "PMC3263860",
+      "intervention": "Real-Time Continuous Glucose Monitoring",
+      "comparator": "Control",
+      "outcome": "Diabetic ketoacidosis"
+    },
+    {
+      "record_id": "yun2024:549",
+      "dokument": "PMC3263860",
+      "intervention": "Real-Time Continuous Glucose Monitoring",
+      "comparator": "Control",
+      "outcome": "PAID questionnaire fear of hypoglycemia"
+    },
+    {
+      "record_id": "yun2024:550",
+      "dokument": "PMC3648394",
+      "intervention": "10-week yoga program",
+      "comparator": "Control",
+      "outcome": "LF:HF component of HRV"
+    },
+    {
+      "record_id": "yun2024:551",
+      "dokument": "PMC3648394",
+      "intervention": "10-week yoga program",
+      "comparator": "Control",
+      "outcome": "Push-up test"
+    },
+    {
+      "record_id": "yun2024:552",
+      "dokument": "PMC3648394",
+      "intervention": "10-week yoga program",
+      "comparator": "Control",
+      "outcome": "Quality of life - PCS (SF36)"
+    },
+    {
+      "record_id": "yun2024:553",
+      "dokument": "PMC3648394",
+      "intervention": "10-week yoga program",
+      "comparator": "Control",
+      "outcome": "Quality of life - MCS (SF36)"
+    },
+    {
+      "record_id": "yun2024:554",
+      "dokument": "PMC3648394",
+      "intervention": "10-week yoga program",
+      "comparator": "Control",
+      "outcome": "pNN50"
+    },
+    {
+      "record_id": "yun2024:555",
+      "dokument": "PMC3648394",
+      "intervention": "10-week yoga program",
+      "comparator": "Control",
+      "outcome": "Flexibility"
+    },
+    {
+      "record_id": "yun2024:556",
+      "dokument": "PMC3136370",
+      "intervention": "Soy shake",
+      "comparator": "Control",
+      "outcome": "Fibromyalgia Impact Questionnaire scores"
+    },
+    {
+      "record_id": "yun2024:557",
+      "dokument": "PMC3136370",
+      "intervention": "Soy shake",
+      "comparator": "Casein shake (Placebo)",
+      "outcome": "Fibromyalgia Impact Questionnaire scores"
+    },
+    {
+      "record_id": "yun2024:558",
+      "dokument": "PMC3136370",
+      "intervention": "Soy shake",
+      "comparator": "Control",
+      "outcome": "Center for Epidemiologic Studies Depression Scale score"
+    },
+    {
+      "record_id": "yun2024:559",
+      "dokument": "PMC3136370",
+      "intervention": "Soy shake",
+      "comparator": "Casein shake (Placebo)",
+      "outcome": "Center for Epidemiologic Studies Depression Scale score"
+    },
+    {
+      "record_id": "yun2024:560",
+      "dokument": "PMC3496170",
+      "intervention": "Biperiden",
+      "comparator": "Placebo",
+      "outcome": "Learned irrelevance index"
+    },
+    {
+      "record_id": "yun2024:561",
+      "dokument": "PMC3496170",
+      "intervention": "Biperiden",
+      "comparator": "Placebo",
+      "outcome": "P3a amplitude"
+    },
+    {
+      "record_id": "yun2024:562",
+      "dokument": "PMC3496170",
+      "intervention": "Biperiden",
+      "comparator": "Placebo",
+      "outcome": "P3a latency"
+    },
+    {
+      "record_id": "yun2024:563",
+      "dokument": "PMC3496170",
+      "intervention": "Biperiden",
+      "comparator": "Placebo",
+      "outcome": "Self-report questionnaire"
+    },
+    {
+      "record_id": "yun2024:564",
+      "dokument": "PMC3496170",
+      "intervention": "Biperiden",
+      "comparator": "Placebo",
+      "outcome": "N1 latency"
+    },
+    {
+      "record_id": "yun2024:565",
+      "dokument": "PMC3496170",
+      "intervention": "Biperiden",
+      "comparator": "Placebo",
+      "outcome": "N1 amplitude"
+    },
+    {
+      "record_id": "yun2024:566",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "Knee Injury and Osteoarthritis Outcome Score improvement"
+    },
+    {
+      "record_id": "yun2024:567",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "Tibial bone expansion"
+    },
+    {
+      "record_id": "yun2024:568",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "Treatment-related serious adverse events"
+    },
+    {
+      "record_id": "yun2024:569",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "Activities of daily living"
+    },
+    {
+      "record_id": "yun2024:570",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "Symptom improvement"
+    },
+    {
+      "record_id": "yun2024:571",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "SF-36 bodily pain score improvement"
+    },
+    {
+      "record_id": "yun2024:572",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "medial tibial cartilage volume loss"
+    },
+    {
+      "record_id": "yun2024:573",
+      "dokument": "PMC5541727",
+      "intervention": "Allogeneic mesenchymal precursor cells",
+      "comparator": "Control",
+      "outcome": "lateral tibial cartilage volume loss"
+    },
+    {
+      "record_id": "yun2024:574",
+      "dokument": "PMC2952311",
+      "intervention": "Acupressure at distal points",
+      "comparator": "Control",
+      "outcome": "Verbal rating scale pain intensity"
+    },
+    {
+      "record_id": "yun2024:575",
+      "dokument": "PMC2952311",
+      "intervention": "Acupressure at local points",
+      "comparator": "Control",
+      "outcome": "Verbal rating scale pain intensity"
+    },
+    {
+      "record_id": "yun2024:576",
+      "dokument": "PMC2952311",
+      "intervention": "Acupressure at local points",
+      "comparator": "Control",
+      "outcome": "State-Trait Anxiety Inventory-I"
+    },
+    {
+      "record_id": "yun2024:577",
+      "dokument": "PMC2952311",
+      "intervention": "Acupressure at distal points",
+      "comparator": "Acupressure at local points",
+      "outcome": "Salivary alpha-amylase"
+    },
+    {
+      "record_id": "yun2024:578",
+      "dokument": "PMC2952311",
+      "intervention": "Acupressure at local points",
+      "comparator": "Control",
+      "outcome": "Muscle hardness"
+    },
+    {
+      "record_id": "yun2024:579",
+      "dokument": "PMC2952311",
+      "intervention": "Acupressure at distal points",
+      "comparator": "Control",
+      "outcome": "State-Trait Anxiety Inventory-I"
+    },
+    {
+      "record_id": "yun2024:580",
+      "dokument": "PMC3504298",
+      "intervention": "Face-based attentional bias modification",
+      "comparator": "Placebo",
+      "outcome": "Anxious symptoms"
+    },
+    {
+      "record_id": "yun2024:581",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Discontinuation due to lack of efficacy"
+    },
+    {
+      "record_id": "yun2024:582",
+      "dokument": "PMC3504298",
+      "intervention": "Word-based attentional bias modification",
+      "comparator": "Face-based attentional bias modification",
+      "outcome": "Attentional Function"
+    },
+    {
+      "record_id": "yun2024:583",
+      "dokument": "PMC3504298",
+      "intervention": "Word-based attentional bias modification",
+      "comparator": "Placebo",
+      "outcome": "Difference of cortisol on waking and the highest level of following samples"
+    },
+    {
+      "record_id": "yun2024:584",
+      "dokument": "PMC3504298",
+      "intervention": "Face-based attentional bias modification",
+      "comparator": "Placebo",
+      "outcome": "Depressive symptoms"
+    },
+    {
+      "record_id": "yun2024:585",
+      "dokument": "PMC3504298",
+      "intervention": "Word-based attentional bias modification",
+      "comparator": "Placebo",
+      "outcome": "Depressive symptoms"
+    },
+    {
+      "record_id": "yun2024:586",
+      "dokument": "PMC547916",
+      "intervention": "doxycycline (100 mg)",
+      "comparator": "placebo",
+      "outcome": "matrix metalloproteinase-9 (MMP-9)"
+    },
+    {
+      "record_id": "yun2024:587",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "patients discontinued due to lack of efficacy"
+    },
+    {
+      "record_id": "yun2024:588",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "patients discontinued due to lack of efficacy"
+    },
+    {
+      "record_id": "yun2024:589",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Patient global assessment of disease activity"
+    },
+    {
+      "record_id": "yun2024:590",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "investigator global assessment of disease activity"
+    },
+    {
+      "record_id": "yun2024:591",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Tender joint count"
+    },
+    {
+      "record_id": "yun2024:592",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Swollen joint count"
+    },
+    {
+      "record_id": "yun2024:593",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Patient global assessment of pain"
+    },
+    {
+      "record_id": "yun2024:594",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Health Assessment Questionnaire disability"
+    },
+    {
+      "record_id": "yun2024:595",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Serum C-reactive protein"
+    },
+    {
+      "record_id": "yun2024:596",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "ACR20 responder criteria"
+    },
+    {
+      "record_id": "yun2024:597",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "placebo",
+      "outcome": "Discontinuation due to lack of efficacy"
+    },
+    {
+      "record_id": "yun2024:598",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Patient global assessment of disease activity"
+    },
+    {
+      "record_id": "yun2024:599",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "investigator global assessment of disease activity"
+    },
+    {
+      "record_id": "yun2024:600",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Tender joint count"
+    },
+    {
+      "record_id": "yun2024:601",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Swollen joint count"
+    },
+    {
+      "record_id": "yun2024:602",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Patient global assessment of pain"
+    },
+    {
+      "record_id": "yun2024:603",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Health Assessment Questionnaire disability"
+    },
+    {
+      "record_id": "yun2024:604",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Serum C-reactive protein"
+    },
+    {
+      "record_id": "yun2024:605",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "ACR20 responder criteria"
+    },
+    {
+      "record_id": "yun2024:606",
+      "dokument": "PMC115849",
+      "intervention": "naproxen 500 mg twice daily",
+      "comparator": "placebo",
+      "outcome": "Discontinuation due to lack of efficacy"
+    },
+    {
+      "record_id": "yun2024:607",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Patient global assessment of disease activity"
+    },
+    {
+      "record_id": "yun2024:608",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "investigator global assessment of disease activity"
+    },
+    {
+      "record_id": "yun2024:609",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Tender joint count"
+    },
+    {
+      "record_id": "yun2024:610",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Swollen joint count"
+    },
+    {
+      "record_id": "yun2024:611",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Patient global assessment of pain"
+    },
+    {
+      "record_id": "yun2024:612",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Health Assessment Questionnaire disability"
+    },
+    {
+      "record_id": "yun2024:613",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "Serum C-reactive protein"
+    },
+    {
+      "record_id": "yun2024:614",
+      "dokument": "PMC115849",
+      "intervention": "etoricoxib 90 mg once daily",
+      "comparator": "naproxen 500 mg twice daily",
+      "outcome": "ACR20 responder criteria"
+    },
+    {
+      "record_id": "yun2024:615",
+      "dokument": "PMC1863515",
+      "intervention": "Zidovudine prophylaxis initiation",
+      "comparator": "placebo",
+      "outcome": "haemoglobin level between 26 and 35 wk"
+    },
+    {
+      "record_id": "yun2024:616",
+      "dokument": "PMC1863515",
+      "intervention": "Zidovudine prophylaxis initiation",
+      "comparator": "placebo",
+      "outcome": "leucocyte count between 26 and 35 wk"
+    },
+    {
+      "record_id": "yun2024:617",
+      "dokument": "PMC1863515",
+      "intervention": "Zidovudine prophylaxis initiation",
+      "comparator": "placebo",
+      "outcome": "absolute neutrophil count between 26 and 35 wk"
+    },
+    {
+      "record_id": "yun2024:618",
+      "dokument": "PMC1863515",
+      "intervention": "Zidovudine prophylaxis initiation",
+      "comparator": "placebo",
+      "outcome": "haemoglobin level at 35 wk gestation"
+    },
+    {
+      "record_id": "yun2024:619",
+      "dokument": "PMC1863515",
+      "intervention": "Zidovudine prophylaxis initiation",
+      "comparator": "placebo",
+      "outcome": "leucocyte count at 35 wk gestation"
+    },
+    {
+      "record_id": "yun2024:620",
+      "dokument": "PMC1863515",
+      "intervention": "Zidovudine prophylaxis initiation",
+      "comparator": "placebo",
+      "outcome": "absolute neutrophil count at 35 wk gestation"
+    },
+    {
+      "record_id": "yun2024:621",
+      "dokument": "PMC3493722",
+      "intervention": "1-week quadruple rescue therapy",
+      "comparator": "2-week quadruple rescue therapy",
+      "outcome": "eradication rate of H. pylori in ITT"
+    },
+    {
+      "record_id": "yun2024:622",
+      "dokument": "PMC3493722",
+      "intervention": "1-week quadruple rescue therapy",
+      "comparator": "2-week quadruple rescue therapy",
+      "outcome": "eradication rate of H. pylori in PP"
+    },
+    {
+      "record_id": "yun2024:623",
+      "dokument": "PMC3493722",
+      "intervention": "1-week quadruple rescue therapy",
+      "comparator": "2-week quadruple rescue therapy",
+      "outcome": "side effects"
+    },
+    {
+      "record_id": "yun2024:624",
+      "dokument": "PMC3493722",
+      "intervention": "1-week quadruple rescue therapy",
+      "comparator": "2-week quadruple rescue therapy",
+      "outcome": "good compliance rates"
+    },
+    {
+      "record_id": "yun2024:625",
+      "dokument": "PMC3493722",
+      "intervention": "1-week quadruple rescue therapy",
+      "comparator": "2-week quadruple rescue therapy",
+      "outcome": "well compliance rates"
+    },
+    {
+      "record_id": "yun2024:626",
+      "dokument": "PMC3493722",
+      "intervention": "1-week quadruple rescue therapy",
+      "comparator": "2-week quadruple rescue therapy",
+      "outcome": "poor compliance rates"
+    },
+    {
+      "record_id": "yun2024:627",
+      "dokument": "PMC3510731",
+      "intervention": "received the debriefing information in the body of an email with links to protocol and results pages;",
+      "comparator": "received these links after clicking on an initial link in the body of the email to view the debriefing information on a website.",
+      "outcome": "Clicked on Results link"
+    },
+    {
+      "record_id": "yun2024:628",
+      "dokument": "PMC3510731",
+      "intervention": "received the debriefing information in the body of an email with links to protocol and results pages;",
+      "comparator": "received these links after clicking on an initial link in the body of the email to view the debriefing information on a website.",
+      "outcome": "Clicked on Protocol link"
+    },
+    {
+      "record_id": "yun2024:629",
+      "dokument": "PMC3510731",
+      "intervention": "received the debriefing information in the body of an email with links to protocol and results pages;",
+      "comparator": "received these links after clicking on an initial link in the body of the email to view the debriefing information on a website.",
+      "outcome": "Median time in seconds (interquartile range) - Results link"
+    },
+    {
+      "record_id": "yun2024:630",
+      "dokument": "PMC3510731",
+      "intervention": "received the debriefing information in the body of an email with links to protocol and results pages;",
+      "comparator": "received these links after clicking on an initial link in the body of the email to view the debriefing information on a website.",
+      "outcome": "Median time in seconds (interquartile range) - Protocol link"
+    },
+    {
+      "record_id": "yun2024:631",
+      "dokument": "PMC3936115",
+      "intervention": "Microencapsulated sodium butyrate (MSB) 300 mg daily",
+      "comparator": "control group was administered placebo",
+      "outcome": "The number of diverticulitis clinical symptom occurrences during 12months"
+    },
+    {
+      "record_id": "yun2024:632",
+      "dokument": "PMC3936115",
+      "intervention": "Microencapsulated sodium butyrate (MSB) 300 mg daily",
+      "comparator": "control group was administered placebo",
+      "outcome": "the number of abdominal ultrasound examinations performed for suspected diverticulitis and subsequent number of diverticulitis diagnosed based on abdominal US"
+    },
+    {
+      "record_id": "yun2024:633",
+      "dokument": "PMC3936115",
+      "intervention": "Microencapsulated sodium butyrate (MSB) 300 mg daily",
+      "comparator": "control group was administered placebo",
+      "outcome": "Subjective improvement in observed symptoms based on a single closed-end question (yes or no answer): \"Did you observe adequate relief of diverticulosis related to abdominal pain or discomfort within the past 12 months?"
+    },
+    {
+      "record_id": "yun2024:634",
+      "dokument": "PMC5777645",
+      "intervention": "to peer-led structured patient education",
+      "comparator": "conventional care alone",
+      "outcome": "HbA1c levels"
+    },
+    {
+      "record_id": "yun2024:635",
+      "dokument": "PMC5777645",
+      "intervention": "to peer-led structured patient education",
+      "comparator": "conventional care alone",
+      "outcome": "Mean BMI change"
+    },
+    {
+      "record_id": "yun2024:636",
+      "dokument": "PMC5777645",
+      "intervention": "to peer-led structured patient education",
+      "comparator": "conventional care alone",
+      "outcome": "Mean waist circumference"
+    },
+    {
+      "record_id": "yun2024:637",
+      "dokument": "PMC4132222",
+      "intervention": "application of a canola phenolic acid-based cream (CPA)",
+      "comparator": "placebo",
+      "outcome": "decrease in average lesion"
+    },
+    {
+      "record_id": "yun2024:638",
+      "dokument": "PMC4132222",
+      "intervention": "application of a canola phenolic acid-based cream (CPA)",
+      "comparator": "placebo",
+      "outcome": "higher prevalence of lesion scabbing, a sign of healing"
+    },
+    {
+      "record_id": "yun2024:639",
+      "dokument": "PMC4511433",
+      "intervention": "5 mg elobixibat",
+      "comparator": "placebo",
+      "outcome": "LDL cholesterol"
+    },
+    {
+      "record_id": "yun2024:640",
+      "dokument": "PMC4511433",
+      "intervention": "2.5 mg",
+      "comparator": "placebo",
+      "outcome": "LDL cholesterol"
+    },
+    {
+      "record_id": "yun2024:641",
+      "dokument": "PMC5830087",
+      "intervention": "BTH1677 arm ( intravenous [IV] BTH1677, 4 mg/kg, weekly; IV bevacizumab, 15 mg/kg, once each 3-week cycle [Q3W]; IV carboplatin, 6 mg/mL/min Calvert formula area-under-the-curve, Q3W; and IV paclitaxel, 200 mg/m2, Q3W)",
+      "comparator": "Control arm ( bevacizumab/carboplatin/paclitaxel as above)",
+      "outcome": "objective response rate (ORR)"
+    },
+    {
+      "record_id": "yun2024:642",
+      "dokument": "PMC5830087",
+      "intervention": "BTH1677 arm ( intravenous [IV] BTH1677, 4 mg/kg, weekly; IV bevacizumab, 15 mg/kg, once each 3-week cycle [Q3W]; IV carboplatin, 6 mg/mL/min Calvert formula area-under-the-curve, Q3W; and IV paclitaxel, 200 mg/m2, Q3W)",
+      "comparator": "Control arm ( bevacizumab/carboplatin/paclitaxel as above)",
+      "outcome": "disease control rate"
+    },
+    {
+      "record_id": "yun2024:643",
+      "dokument": "PMC5830087",
+      "intervention": "BTH1677 arm ( intravenous [IV] BTH1677, 4 mg/kg, weekly; IV bevacizumab, 15 mg/kg, once each 3-week cycle [Q3W]; IV carboplatin, 6 mg/mL/min Calvert formula area-under-the-curve, Q3W; and IV paclitaxel, 200 mg/m2, Q3W)",
+      "comparator": "Control arm ( bevacizumab/carboplatin/paclitaxel as above)",
+      "outcome": "duration of objective response"
+    },
+    {
+      "record_id": "yun2024:644",
+      "dokument": "PMC5830087",
+      "intervention": "BTH1677 arm ( intravenous [IV] BTH1677, 4 mg/kg, weekly; IV bevacizumab, 15 mg/kg, once each 3-week cycle [Q3W]; IV carboplatin, 6 mg/mL/min Calvert formula area-under-the-curve, Q3W; and IV paclitaxel, 200 mg/m2, Q3W)",
+      "comparator": "Control arm ( bevacizumab/carboplatin/paclitaxel as above)",
+      "outcome": "progression-free survival"
+    },
+    {
+      "record_id": "yun2024:645",
+      "dokument": "PMC4675066",
+      "intervention": "iodine (150 μg/d)",
+      "comparator": "placebo",
+      "outcome": "The mean cognitive score on the Bayley-III"
+    },
+    {
+      "record_id": "yun2024:646",
+      "dokument": "PMC4675066",
+      "intervention": "iodine (150 μg/d)",
+      "comparator": "placebo",
+      "outcome": "The mean language score on the Bayley-III"
+    },
+    {
+      "record_id": "yun2024:647",
+      "dokument": "PMC4675066",
+      "intervention": "iodine (150 μg/d)",
+      "comparator": "placebo",
+      "outcome": "The mean motor score on the Bayley-III"
+    },
+    {
+      "record_id": "yun2024:648",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "induction time"
+    },
+    {
+      "record_id": "yun2024:649",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "total procedure time"
+    },
+    {
+      "record_id": "yun2024:650",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "awake time"
+    },
+    {
+      "record_id": "yun2024:651",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "The incidence rate of all cardiopulmonary adverse events"
+    },
+    {
+      "record_id": "yun2024:652",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "The incidence rate of vital sign fluctuation (VSF)"
+    },
+    {
+      "record_id": "yun2024:653",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "the incidence rate of adverse events disturbing the procedure"
+    },
+    {
+      "record_id": "yun2024:654",
+      "dokument": "PMC5976307",
+      "intervention": "etomidate",
+      "comparator": "propofol based on midazolam",
+      "outcome": "The incidence rate of myoclonus"
+    },
+    {
+      "record_id": "yun2024:655",
+      "dokument": "PMC5773985",
+      "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+      "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+      "outcome": "mean volume of both the solutions used"
+    },
+    {
+      "record_id": "yun2024:656",
+      "dokument": "PMC5773985",
+      "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+      "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+      "outcome": "subjective onset of action"
+    },
+    {
+      "record_id": "yun2024:657",
+      "dokument": "PMC5773985",
+      "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+      "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+      "outcome": "objective onset of action"
+    },
+    {
+      "record_id": "yun2024:658",
+      "dokument": "PMC5773985",
+      "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+      "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+      "outcome": "duration of surgical procedure"
+    },
+    {
+      "record_id": "yun2024:659",
+      "dokument": "PMC5773985",
+      "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+      "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+      "outcome": "the mean duration of postoperative analgesia"
+    },
+    {
+      "record_id": "yun2024:660",
+      "dokument": "PMC5773985",
+      "intervention": "0.5% bupivacaine with 1:200000 epinephrine in group I",
+      "comparator": "mixture of 39 ml of 0.5% bupivacaine with epinephrine 1:200000 and 1 ml of 300 _g buprenorphine (3 _g/kg)in group II",
+      "outcome": "number of analgesic tablets"
+    },
+    {
+      "record_id": "yun2024:661",
+      "dokument": "PMC4458006",
+      "intervention": "facial nerve transection and subsequent repair either at the main trunk of the nerve (group 1)",
+      "comparator": "2 cm distally, at the main bifurcation (group 2)",
+      "outcome": "amplitude of whisking"
+    },
+    {
+      "record_id": "yun2024:662",
+      "dokument": "PMC4987981",
+      "intervention": "metformin or pioglitazone",
+      "comparator": "placebo",
+      "outcome": "Psoriasis Area and Severity Index (PASI), Erythema, Scaling and Induration (ESI) and Physician global assessment (PGA) scores"
+    },
+    {
+      "record_id": "yun2024:663",
+      "dokument": "PMC4987981",
+      "intervention": "metformin or pioglitazone",
+      "comparator": "placebo",
+      "outcome": "percentage of patients achieving 75 % reduction in PASI and ESI scores"
+    },
+    {
+      "record_id": "yun2024:664",
+      "dokument": "PMC4987981",
+      "intervention": "metformin",
+      "comparator": "placebo",
+      "outcome": "FPG"
+    },
+    {
+      "record_id": "yun2024:665",
+      "dokument": "PMC4987981",
+      "intervention": "pioglitazone",
+      "comparator": "placebo",
+      "outcome": "FPG"
+    },
+    {
+      "record_id": "yun2024:666",
+      "dokument": "PMC4987981",
+      "intervention": "metformin",
+      "comparator": "placebo",
+      "outcome": "total cholesterol"
+    },
+    {
+      "record_id": "yun2024:667",
+      "dokument": "PMC4987981",
+      "intervention": "pioglitazone",
+      "comparator": "placebo",
+      "outcome": "total cholesterol"
+    },
+    {
+      "record_id": "yun2024:668",
+      "dokument": "PMC4987981",
+      "intervention": "metformin",
+      "comparator": "placebo",
+      "outcome": "triglycerides levels"
+    },
+    {
+      "record_id": "yun2024:669",
+      "dokument": "PMC4987981",
+      "intervention": "pioglitazone",
+      "comparator": "placebo",
+      "outcome": "triglycerides levels"
+    },
+    {
+      "record_id": "yun2024:670",
+      "dokument": "PMC4987981",
+      "intervention": "metformin or pioglitazone",
+      "comparator": "placebo",
+      "outcome": "IL-6 and TNF-α levels"
+    },
+    {
+      "record_id": "yun2024:671",
+      "dokument": "PMC4550271",
+      "intervention": "provider",
+      "comparator": "control",
+      "outcome": "Community knowledge"
+    },
+    {
+      "record_id": "yun2024:672",
+      "dokument": "PMC4550271",
+      "intervention": "provider-school intervention",
+      "comparator": "control",
+      "outcome": "Community knowledge"
+    },
+    {
+      "record_id": "yun2024:673",
+      "dokument": "PMC4550271",
+      "intervention": "provider",
+      "comparator": "control",
+      "outcome": "treatment according to guidelines"
+    },
+    {
+      "record_id": "yun2024:674",
+      "dokument": "PMC4550271",
+      "intervention": "provider-school intervention",
+      "comparator": "control",
+      "outcome": "treatment according to guidelines"
+    },
+    {
+      "record_id": "yun2024:675",
+      "dokument": "PMC4550271",
+      "intervention": "provider",
+      "comparator": "control",
+      "outcome": "the proportion of patients who tested positive and received (or were prescribed) an ACT"
+    },
+    {
+      "record_id": "yun2024:676",
+      "dokument": "PMC4550271",
+      "intervention": "provider-school intervention",
+      "comparator": "control",
+      "outcome": "the proportion of patients who tested positive and received (or were prescribed) an ACT"
+    },
+    {
+      "record_id": "yun2024:677",
+      "dokument": "PMC5777419",
+      "intervention": "probiotic",
+      "comparator": "placebo",
+      "outcome": "the total cultivable microbiota"
+    },
+    {
+      "record_id": "yun2024:678",
+      "dokument": "PMC5777419",
+      "intervention": "antibiotic",
+      "comparator": "placebo",
+      "outcome": "the total cultivable microbiota"
+    },
+    {
+      "record_id": "yun2024:679",
+      "dokument": "PMC5777419",
+      "intervention": "probiotic",
+      "comparator": "placebo",
+      "outcome": "attachment gain"
+    },
+    {
+      "record_id": "yun2024:680",
+      "dokument": "PMC5777419",
+      "intervention": "probiotic",
+      "comparator": "placebo",
+      "outcome": "reduction of PPD"
+    },
+    {
+      "record_id": "yun2024:681",
+      "dokument": "PMC5777419",
+      "intervention": "probiotic",
+      "comparator": "placebo",
+      "outcome": "reduction of plaque"
+    },
+    {
+      "record_id": "yun2024:682",
+      "dokument": "PMC5777419",
+      "intervention": "antibiotic",
+      "comparator": "placebo",
+      "outcome": "attachment gain"
+    },
+    {
+      "record_id": "yun2024:683",
+      "dokument": "PMC5777419",
+      "intervention": "antibiotic",
+      "comparator": "placebo",
+      "outcome": "reduction of PPD"
+    },
+    {
+      "record_id": "yun2024:684",
+      "dokument": "PMC5777419",
+      "intervention": "antibiotic",
+      "comparator": "placebo",
+      "outcome": "reduction of plaque"
+    },
+    {
+      "record_id": "yun2024:685",
+      "dokument": "PMC2836833",
+      "intervention": "1500 mg calcium",
+      "comparator": "500 mg calcium",
+      "outcome": "Fecal fat loss"
+    },
+    {
+      "record_id": "yun2024:686",
+      "dokument": "PMC2836833",
+      "intervention": "1500 mg calcium",
+      "comparator": "500 mg calcium",
+      "outcome": "Urinary calcium excretion"
+    },
+    {
+      "record_id": "yun2024:687",
+      "dokument": "PMC2836833",
+      "intervention": "1500 mg calcium",
+      "comparator": "500 mg calcium",
+      "outcome": "weight loss"
+    },
+    {
+      "record_id": "yun2024:688",
+      "dokument": "PMC2836833",
+      "intervention": "1500 mg calcium",
+      "comparator": "500 mg calcium",
+      "outcome": "systolic or diastolic blood pressure"
+    },
+    {
+      "record_id": "yun2024:689",
+      "dokument": "PMC4210722",
+      "intervention": "a separate reminder card 4 days before the appointment (IG3)",
+      "comparator": "no further reminder (IG1)",
+      "outcome": "vaccination certificates were submitted"
+    },
+    {
+      "record_id": "yun2024:690",
+      "dokument": "PMC4210722",
+      "intervention": "a separate reminder card 4 days before the appointment (IG3)",
+      "comparator": "reminder card together with the appointment letter (IG2)",
+      "outcome": "vaccination certificates were submitted"
+    },
+    {
+      "record_id": "yun2024:691",
+      "dokument": "PMC4210722",
+      "intervention": "a separate reminder card 4 days before the appointment (IG3); reminder card together with the appointment letter (IG2);",
+      "comparator": "no further reminder (IG1)",
+      "outcome": "use of a reminder card"
+    },
+    {
+      "record_id": "yun2024:692",
+      "dokument": "PMC5712123",
+      "intervention": "duloxetine 60 and etoricoxib 120mg (group D/E)",
+      "comparator": "Duloxetine (D)",
+      "outcome": "time to first rescue analgesic"
+    },
+    {
+      "record_id": "yun2024:693",
+      "dokument": "PMC5712123",
+      "intervention": "duloxetine 60 and etoricoxib 120mg (group D/E)",
+      "comparator": "placebo",
+      "outcome": "postoperative pain at rest"
+    },
+    {
+      "record_id": "yun2024:694",
+      "dokument": "PMC5712123",
+      "intervention": "duloxetine 60 and etoricoxib 120mg (group D/E)",
+      "comparator": "placebo",
+      "outcome": "postoperative pain on movement"
+    },
+    {
+      "record_id": "yun2024:695",
+      "dokument": "PMC5712123",
+      "intervention": "E group",
+      "comparator": "P group",
+      "outcome": "morphine requirements"
+    },
+    {
+      "record_id": "yun2024:696",
+      "dokument": "PMC5712123",
+      "intervention": "D group",
+      "comparator": "P group",
+      "outcome": "morphine requirements"
+    },
+    {
+      "record_id": "yun2024:697",
+      "dokument": "PMC5712123",
+      "intervention": "D/E group",
+      "comparator": "P group",
+      "outcome": "morphine requirements"
+    },
+    {
+      "record_id": "yun2024:698",
+      "dokument": "PMC5712123",
+      "intervention": "duloxetine 60 and etoricoxib 120mg (group D/E)",
+      "comparator": "Placebo group (P)",
+      "outcome": "time to first rescue analgesic"
+    },
+    {
+      "record_id": "yun2024:699",
+      "dokument": "PMC5712123",
+      "intervention": "duloxetine 60 and etoricoxib 120mg (group D/E)",
+      "comparator": "etoricoxib (E)",
+      "outcome": "time to first rescue analgesic"
+    }
+  ]
+}

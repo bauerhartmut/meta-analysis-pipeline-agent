@@ -1,0 +1,88 @@
+{
+  "zuordnungen": 57250,
+  "status": {
+    "unbound": 56710,
+    "ambiguous": 511,
+    "bound": 29
+  },
+  "abdeckung": 0.0005,
+  "mehrdeutigkeitsanteil": 0.0089,
+  "ohne_zuordnung": 0.9906,
+  "invalid_anteil": 0.0,
+  "orientierung": {
+    "unklar": 35673,
+    "arme_in_spalten": 19445,
+    "arme_in_zeilen": 2132
+  },
+  "arm": {
+    "unbekannt": 49667,
+    "comparator": 6223,
+    "intervention": 1360
+  },
+  "arm_status": {
+    "unbound": 49667,
+    "bound": 7583
+  },
+  "outcome_status": {
+    "unbound": 45769,
+    "bound": 7026,
+    "ambiguous": 4455
+  },
+  "zeitpunkt": {
+    "baseline": 24103,
+    "offen": 22453,
+    "follow_up": 5004,
+    "endpunkt": 5690
+  },
+  "zeitpunkt_status": {
+    "bound": 34797,
+    "unbound": 16077,
+    "ambiguous": 6376
+  },
+  "statistik": {
+    "mean": 10199,
+    "sd": 6229,
+    "unbekannt": 28342,
+    "percent": 8862,
+    "ci_unten": 1577,
+    "ci_oben": 1261,
+    "se": 780
+  },
+  "zeitpunkt_offen_anteil": 0.3922,
+  "signaturen": 22,
+  "signaturen_eindeutig": 22,
+  "unikat_quote": 1.0,
+  "begruendungen": {
+    "Kennzahl der Zahl nicht bestimmbar": 28342,
+    "Arm: Orientierung nicht bestimmbar": 14888,
+    "mindestens ein Teil mehrdeutig": 5487,
+    "Outcome: kein Outcome im Kontext": 525,
+    "Arm: Spalte 4 traegt keinen Armnamen (Kopf: 'Intervention Groupa | Mea": 508,
+    "Arm: Spalte 2 traegt keinen Armnamen (Kopf: 'Metformin (n = 21)')": 468,
+    "Arm: Spalte 3 traegt keinen Armnamen (Kopf: 'Pioglitazone (n = 16)')": 468,
+    "Arm: Spalte 4 traegt keinen Armnamen (Kopf: 'Group D (ACCF group)')": 460,
+    "Arm: Spalte 2 traegt keinen Armnamen (Kopf: 'Group B (ACVC group)')": 400,
+    "Arm: Spalte 3 traegt keinen Armnamen (Kopf: 'Group C (ACVC-HA group)')": 400,
+    "Outcome: nur 1 Token-Treffer in caption": 373,
+    "Outcome: nur 1 Token-Treffer in abschnitt": 324,
+    "Outcome: kein Outcome-Token aus ['cholesterol'] in Label, Kopf, Captio": 312,
+    "Outcome: kein Outcome-Token aus ['triglycerides'] in Label, Kopf, Capt": 312,
+    "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen": 264,
+    "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen": 264,
+    "Arm: Spalte 2 traegt keinen Armnamen (Kopf: 'Intervention (I) | Mean o": 232,
+    "Arm: Spalte 9 traegt keinen Armnamen (Kopf: 'Group comparison, OR (95%": 160,
+    "Arm: Spalte 3 traegt keinen Armnamen (Kopf: 'Pls group | Mean')": 160,
+    "Outcome: nur 1 Token-Treffer in gruppenzeile": 156
+  },
+  "belege_je_zuordnung": 1.32,
+  "records": 148,
+  "dokumente": 21,
+  "belegarten": {
+    "caption": 32670,
+    "zeilenlabel": 7296,
+    "kopf": 25409,
+    "abschnitt": 4325,
+    "gruppenzeile": 5600
+  },
+  "ausgabe": "public_benchmark/extended_benchmark/runs/v22p_02_zuordnung.jsonl"
+}
