@@ -20,7 +20,9 @@ from dataclasses import asdict, dataclass, field
 from ..xmlkandidaten.kandidaten import Kandidat
 from .evidence_graph import Beleg, Graph, rolle_an_position
 from .orientation import Orientierung, bestimme_orientierung
+from .spaltenfilter import ist_p_wert
 from .arm_binding import ArmBindung, binde_arm
+from .armzahl import pruefe_armzahl
 from .outcome_binding import OutcomeBindung, binde_outcome
 from .timepoint_binding import ZeitpunktBindung, binde_zeitpunkt
 
@@ -67,6 +69,8 @@ def validiere(
     arm: ArmBindung,
     outcome: OutcomeBindung,
     zeitpunkt: ZeitpunktBindung,
+    sperre: str = "",
+    armzahl: object | None = None,
 ) -> Zuordnung:
     zahl_text, statistik = rolle_an_position(kandidat.zelltext, kandidat.header_kette,
                                              kandidat.position, kandidat.zeilenlabel)
@@ -96,6 +100,15 @@ def validiere(
         status = UNBOUND
         gruende.append(f"Outcome: {outcome.begruendung}")
 
+    # P5b: abweichende Armzahl derselben Kopfstufe. Kein neuer Arm, kein
+    # Rateversuch: die Bindung wird fail-closed zurueckgenommen. Die Pruefung
+    # haengt am Armbeleg, nicht am Gesamtstatus, damit sie nicht von der
+    # Zeilenidentitaet ueberstimmt wird.
+    if (armzahl is not None and getattr(armzahl, "abweichung", False)
+            and arm.status == "bound" and status != INVALID):
+        status = UNBOUND
+        gruende.append(getattr(armzahl, "begruendung", "Armzahl-Abweichung"))
+
     # Zeilenidentitaet: bei Arme-in-Spalten muss die Zeile selbst etwas
     # unterscheiden (Outcome oder Zeitpunkt im Label). Steht das Outcome nur in
     # Caption/Abschnitt, sind alle Zeilen der Tabelle gleich plausibel.
@@ -106,6 +119,12 @@ def validiere(
             and not (outcome_zellnah or zeitpunkt_zellnah)):
         status = AMBIGUOUS
         gruende.append("Zeile nicht identifiziert: Outcome und Zeitpunkt nur dokumentweit belegt")
+
+    # P5a: p-Wert-Vergleichsspalte. Sie traegt keinen Arm- und keinen Kennzahlwert;
+    # die Sperre gilt unabhaengig davon, was die Teile gebunden haetten.
+    if sperre:
+        status = UNBOUND
+        gruende.insert(0, sperre)
 
     zeitpunkt_offen = zeitpunkt.zeitpunkt == "offen"
     if zeitpunkt.status == "unbound" and status == BOUND:
@@ -186,10 +205,28 @@ def ordne(
     arm_namen: list[str],
     rollen: dict[str, str],
     outcome_text: str,
+    registerarme: int | None = None,
+    sperren: bool = True,
 ) -> Zuordnung:
-    """Kompletter Durchlauf fuer einen Kandidaten."""
+    """Kompletter Durchlauf fuer einen Kandidaten.
+
+    ``registerarme`` ist die Zahl der im Register genannten Arme (Standard: die
+    uebergebenen Armnamen). Sie steuert nur die P5b-Armzahlpruefung.
+    ``sperren=False`` schaltet die P5a-Sperre ab und dient ausschliesslich dem
+    Vorher-nachher-Vergleich; der Standard ist die sichere Variante.
+    """
     orientierung = bestimme_orientierung(graph, arm_namen)
     arm = binde_arm(graph, kandidat.zeile, kandidat.spalte, orientierung, rollen)
     outcome = binde_outcome(graph, kandidat.zeile, kandidat.spalte, outcome_text)
     zeitpunkt = binde_zeitpunkt(graph, kandidat.zeile, kandidat.spalte)
-    return validiere(kandidat, graph, orientierung, arm, outcome, zeitpunkt)
+
+    sperre = ""
+    if sperren and any(ist_p_wert(text) for text in (kandidat.header_kette or ())):
+        sperre = "Vergleichsspalte (p-Wert): keine Arm- oder Kennzahlbindung"
+
+    armzahl = None
+    if (not sperre and registerarme and arm.status == BOUND and arm.quelle_name
+            and orientierung.art == "arme_in_spalten"):
+        armzahl = pruefe_armzahl(graph, kandidat.spalte, arm.quelle_name, registerarme)
+    return validiere(kandidat, graph, orientierung, arm, outcome, zeitpunkt,
+                     sperre=sperre, armzahl=armzahl)

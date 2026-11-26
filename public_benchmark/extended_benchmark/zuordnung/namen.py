@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from typing import Iterable
 
 from .evidence_graph import Graph
+from .spaltenfilter import ist_p_wert
 
 # Woher ein Name stammt. `register` ist der Kontext des Records, alles andere
 # kommt aus der Tabelle.
@@ -111,6 +112,9 @@ def _kopfzellen(graph: Graph) -> list[Namenskandidat]:
         for tiefe, text in enumerate(kette):
             sauber = _bereinige(text)
             if not _ist_name(sauber):
+                continue
+            # P5a: p-Wert-Spalten sind Vergleichsspalten, keine Namen.
+            if ist_p_wert(sauber):
                 continue
             if (sauber.lower(), spalte) in gesehen:
                 continue

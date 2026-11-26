@@ -22,6 +22,7 @@ class ArmBindung:
     status: str  # bound | ambiguous | unbound
     belege: list[Beleg] = field(default_factory=list)
     begruendung: str = ""
+    quelle_name: str = ""  # Name, der im Kopf oder Label stand (fuer die Armzahl)
 
 
 def _rolle(name: str, rollen: dict[str, str]) -> str:
@@ -57,6 +58,7 @@ def binde_arm(
                 return ArmBindung(
                     _rolle(name, rollen), "bound", [beleg],
                     f"Armname {name!r} im Spaltenkopf{zusatz}",
+                    quelle_name=name,
                 )
         return ArmBindung(
             UNBEKANNT, "unbound", [],
