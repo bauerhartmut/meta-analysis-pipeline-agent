@@ -1,0 +1,1364 @@
+{
+  "zweck": "Pilot B: Tabelle/Zeile verifizieren, Zahl und Arm deterministisch",
+  "freigabe": {
+    "dokumente": [
+      "PMC4319071",
+      "PMC5380326"
+    ],
+    "modell": "qwen3.5:35b",
+    "temperatur": 0.0,
+    "seed": 42,
+    "denken": false,
+    "konfidenz_schwelle": 0.6,
+    "prompt_ohne": [
+      "Pruefwert",
+      "Ankerarm",
+      "Ankerzeitpunkt"
+    ]
+  },
+  "aufrufe": 8,
+  "laeufe": [
+    {
+      "dokument": "PMC4319071",
+      "tabelle": "table1",
+      "prompt_sha": "07c69596731b532d26feff4b4765475748fec69abff910886e6555b757f6ef6f",
+      "dauer_s": 68.67,
+      "cache_hit": true,
+      "outcomes_im_prompt": 3,
+      "treffer": 3,
+      "nicht_enthalten": 0
+    },
+    {
+      "dokument": "PMC4319071",
+      "tabelle": "table2",
+      "prompt_sha": "1882b645bf82b1fc1005b270efda2194f21ee4921b538545f2358357d18d8c1c",
+      "dauer_s": 8.3,
+      "cache_hit": true,
+      "outcomes_im_prompt": 3,
+      "treffer": 3,
+      "nicht_enthalten": 0
+    },
+    {
+      "dokument": "PMC4319071",
+      "tabelle": "table3",
+      "prompt_sha": "47f5fd2d2a776f600dad7c48f312a8cd9864889b8401ab8df92d705f52445a62",
+      "dauer_s": 9.07,
+      "cache_hit": true,
+      "outcomes_im_prompt": 3,
+      "treffer": 3,
+      "nicht_enthalten": 0
+    },
+    {
+      "dokument": "PMC4319071",
+      "tabelle": "table4",
+      "prompt_sha": "0dfd308ec35dcaae6fbee7d99dd2f21d8760d48b2a4efdc081ef3aee8d20e775",
+      "dauer_s": 17.32,
+      "cache_hit": true,
+      "outcomes_im_prompt": 3,
+      "treffer": 6,
+      "nicht_enthalten": 0
+    },
+    {
+      "dokument": "PMC4319071",
+      "tabelle": "table5",
+      "prompt_sha": "4d97106dac184da341ae87ed02887e5c2bfd6e5e69df450552e8b993cfa9b32e",
+      "dauer_s": 10.25,
+      "cache_hit": true,
+      "outcomes_im_prompt": 3,
+      "treffer": 3,
+      "nicht_enthalten": 0
+    },
+    {
+      "dokument": "PMC5380326",
+      "tabelle": "pone.0174608.t001",
+      "prompt_sha": "16f36b2a58e99231762a3f12e2d3efdc4346a2068a2d87874a6df45f25925a48",
+      "dauer_s": 15.57,
+      "cache_hit": true,
+      "outcomes_im_prompt": 6,
+      "treffer": 6,
+      "nicht_enthalten": 0
+    },
+    {
+      "dokument": "PMC5380326",
+      "tabelle": "pone.0174608.t002",
+      "prompt_sha": "aad4c0451b35e366ade7de0ef6163f5fcd053f1ccff0d3e6e6a35627b4118275",
+      "dauer_s": 17.79,
+      "cache_hit": true,
+      "outcomes_im_prompt": 6,
+      "treffer": 6,
+      "nicht_enthalten": 1
+    },
+    {
+      "dokument": "PMC5380326",
+      "tabelle": "pone.0174608.t003",
+      "prompt_sha": "b33d5a8e83a016b7c50a15f345259ac2f09281fdd41a0682eae6b52ba43ae80a",
+      "dauer_s": 11.58,
+      "cache_hit": true,
+      "outcomes_im_prompt": 6,
+      "treffer": 4,
+      "nicht_enthalten": 2
+    }
+  ],
+  "anker": 20,
+  "ergebnis": {
+    "korrekt": 0,
+    "falsch": 0,
+    "mehrdeutig": 20,
+    "abgelehnt": 0,
+    "nicht_beantwortet": 0
+  },
+  "treffer_je_dimension": {
+    "zahl": 0,
+    "arm": 0,
+    "outcome": 58,
+    "zeitpunkt": 0
+  },
+  "vorher": {
+    "regelbasiert_p6": {
+      "korrekt": 0,
+      "falsch": 0,
+      "mehrdeutig": 20,
+      "abgelehnt": 0,
+      "nicht_beantwortet": 0
+    },
+    "pilot_a_offen": {
+      "korrekt": 0,
+      "falsch": 10,
+      "mehrdeutig": 10,
+      "abgelehnt": 0,
+      "nicht_beantwortet": 0
+    }
+  },
+  "faelle": [
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S6: High-energy snacks (pieces) (n=808) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S7: High-energy snacks (pieces) (n=808) | Mean change (95% CI)b,c"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e (n=808)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S6: High-energy snacks (pieces) (n=808) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S7: High-energy snacks (pieces) (n=808) | Mean change (95% CI)b,c"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e (n=808)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S6: High-energy snacks (pieces) (n=808) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S7: High-energy snacks (pieces) (n=808) | Mean change (95% CI)b,c"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e (n=808)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S6: High-energy snacks (pieces) (n=808) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S7: High-energy snacks (pieces) (n=808) | Mean change (95% CI)b,c"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 25,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "High-energy snack intake e (n=808)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 3.76,
+      "erwartetes_outcome": "Vegetable intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Vegetables (grams) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S4: Vegetables (grams) (n=1014) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S5: Vegetables (grams) (n=1014) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake (n=1014)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 3.92,
+      "erwartetes_outcome": "Vegetable intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Vegetables (grams) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S4: Vegetables (grams) (n=1014) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S5: Vegetables (grams) (n=1014) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake (n=1014)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 3.81,
+      "erwartetes_outcome": "Vegetable intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Vegetables (grams) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S4: Vegetables (grams) (n=1014) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S5: Vegetables (grams) (n=1014) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake (n=1014)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 3.92,
+      "erwartetes_outcome": "Vegetable intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Vegetables (grams) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S4: Vegetables (grams) (n=1014) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S5: Vegetables (grams) (n=1014) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Vegetable intake (n=1014)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:114",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.08,
+      "erwartetes_outcome": "Fruit intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 24,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Fruit (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Fruit intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S2: Fruit (pieces) (n=803) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S3: Fruit (pieces) (n=803) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Fruit intake (n=803)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.08,
+      "erwartetes_outcome": "Fruit intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 24,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Fruit (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Fruit intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S2: Fruit (pieces) (n=803) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S3: Fruit (pieces) (n=803) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Fruit intake (n=803)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.08,
+      "erwartetes_outcome": "Fruit intake",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "table1",
+          "zeile": 24,
+          "spalte": null,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Mean (SD)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table2",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "Fruit (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table3",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Fruit intake",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S2: Fruit (pieces) (n=803) | Mean (SE)"
+        },
+        {
+          "tabelle": "table4",
+          "abgelehnt": true,
+          "begruendung": "keine Zeile genannt",
+          "beleg": "S3: Fruit (pieces) (n=803) | Mean change (95% CI)b"
+        },
+        {
+          "tabelle": "table5",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "Fruit intake (n=803)",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 87.12,
+      "erwartetes_outcome": "Interferon gamma-induced protein 10",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 20,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• IP-10",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "IP-10",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 2,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "IP-10",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 70.91,
+      "erwartetes_outcome": "Interferon gamma-induced protein 10",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 20,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• IP-10",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "IP-10",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 2,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "IP-10",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.84,
+      "erwartetes_outcome": "Vitamin D levels",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 19,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• 25(OH)D**",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "25(OH)D*",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "25(OH)D*",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 2.43,
+      "erwartetes_outcome": "Vitamin D levels",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 19,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• 25(OH)D**",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "25(OH)D*",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 1,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "25(OH)D*",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 16.29,
+      "erwartetes_outcome": "Interleukin 2",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 22,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• IL-2",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "IL-2",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 2.11,
+      "erwartetes_outcome": "Interleukin 2",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 22,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• IL-2",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "IL-2",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:206",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 288.11,
+      "erwartetes_outcome": "Dipeptidyl peptidase-4",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 21,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• DPP IV**",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 4,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "DPP IV*",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 3,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "DPP IV*",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 191.46,
+      "erwartetes_outcome": "Tumor necrosis factor alpha",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 29,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• TNF-α",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "TNF-α",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 11,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "TNF-α",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 298.86,
+      "erwartetes_outcome": "Tumor necrosis factor alpha",
+      "ergebnis": "mehrdeutig",
+      "bewertungen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 29,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "• TNF-α",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "TNF-α",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 11,
+          "spalte": 0,
+          "abgelehnt": false,
+          "konfidenz": 1.0,
+          "beleg": "TNF-α",
+          "zahl_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "arm_gelesen": "",
+          "zeitpunkt_gelesen": "",
+          "vollstaendig": false
+        }
+      ]
+    }
+  ]
+}

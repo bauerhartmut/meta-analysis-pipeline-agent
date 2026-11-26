@@ -1,0 +1,694 @@
+{
+  "zweck": "Nachauswertung Pilot B: Adresse aus Modellbeleg + Record-Arm",
+  "hinweis": "kein neuer Modellaufruf, Cache-Antworten aus Pilot B",
+  "anker": 20,
+  "ergebnis": {
+    "adresse_ohne_wert": 17,
+    "kein_modelltreffer": 0,
+    "vollstaendig": 3
+  },
+  "zelle_mit_wert": 3,
+  "vollstaendig_mit_zeitpunktpruefung": 3,
+  "vollstaendig": 3,
+  "faelle": [
+    {
+      "record_id": "yun2024:110",
+      "arm": "comparator",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "vollstaendig",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "zahl": 0.13,
+          "wert_ok": true,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "1-month follow-up",
+          "label": "Control"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 6,
+          "zahl": 0.13,
+          "wert_ok": true,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "4-month follow-up",
+          "label": "Control"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 4,
+          "zahl": 3.19,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 4,
+          "zahl": 2.74,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 7,
+          "zahl": 1.04,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 7,
+          "zahl": 0.98,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:110",
+      "arm": "intervention",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "erwarteter_arm_name": "Individual cognition and self-regulation processes intervention",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 25,
+          "spalte": 0,
+          "zahl": 808.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "High-energy snack intake e (n=808)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "comparator",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "vollstaendig",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "zahl": 0.13,
+          "wert_ok": true,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "1-month follow-up",
+          "label": "Control"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 6,
+          "zahl": 0.13,
+          "wert_ok": true,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "4-month follow-up",
+          "label": "Control"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 4,
+          "zahl": 3.19,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 4,
+          "zahl": 2.74,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 7,
+          "zahl": 1.04,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 27,
+          "spalte": 7,
+          "zahl": 0.98,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "High-energy snack intake (pieces)",
+          "label": "Mean (SD)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "intervention",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "erwarteter_arm_name": "Intervention + targeting environmental-level factors",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 25,
+          "spalte": 0,
+          "zahl": 808.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "High-energy snack intake e (n=808)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "comparator",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.76,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "vollstaendig",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 4,
+          "zahl": 3.76,
+          "wert_ok": true,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "4-month follow-up",
+          "label": "Control"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": 4,
+          "zahl": 157.73,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "Vegetable intake (grams)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": 4,
+          "zahl": 64.54,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "Vegetable intake (grams)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": 7,
+          "zahl": 1.0,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "Vegetable intake (grams)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": 7,
+          "zahl": 0.99,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "Vegetable intake (grams)",
+          "label": "Mean (SD)"
+        },
+        {
+          "tabelle": "table1",
+          "zeile": 21,
+          "spalte": 7,
+          "zahl": 1.0,
+          "wert_ok": false,
+          "arm_ok": true,
+          "zeitpunkt_ok": true,
+          "gruppe": "Vegetable intake (grams)",
+          "label": "Mean (SD)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "intervention",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.92,
+      "erwarteter_arm_name": "Intervention + targeting environmental-level factors",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "zahl": 1014.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "Vegetable intake (n=1014)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "comparator",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.81,
+      "erwarteter_arm_name": "Individual cognition and self-regulation processes intervention",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "zahl": 1014.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "Vegetable intake (n=1014)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "intervention",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.92,
+      "erwarteter_arm_name": "Intervention + targeting environmental-level factors",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 13,
+          "spalte": 0,
+          "zahl": 1014.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "Vegetable intake (n=1014)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:114",
+      "arm": "intervention",
+      "outcome": "Fruit intake",
+      "pruefwert": 0.08,
+      "erwarteter_arm_name": "Intervention + targeting environmental-level factors",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 1,
+          "spalte": 0,
+          "zahl": 803.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "Fruit intake (n=803)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "comparator",
+      "outcome": "Fruit intake",
+      "pruefwert": 0.08,
+      "erwarteter_arm_name": "Individual cognition and self-regulation processes intervention",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 1,
+          "spalte": 0,
+          "zahl": 803.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "Fruit intake (n=803)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "intervention",
+      "outcome": "Fruit intake",
+      "pruefwert": 0.08,
+      "erwarteter_arm_name": "Intervention + targeting environmental-level factors",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 6,
+      "zellen": [
+        {
+          "tabelle": "table5",
+          "zeile": 1,
+          "spalte": 0,
+          "zahl": 803.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "Fruit intake (n=803)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "comparator",
+      "outcome": "Interferon gamma-induced protein 10",
+      "pruefwert": 87.12,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 20,
+          "spalte": 0,
+          "zahl": -10.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": true,
+          "gruppe": "Mean serum levels* of",
+          "label": "• IP-10"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 0,
+          "zahl": -10.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "IP-10"
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 2,
+          "spalte": 0,
+          "zahl": -10.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "IP-10"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "intervention",
+      "outcome": "Interferon gamma-induced protein 10",
+      "pruefwert": 70.91,
+      "erwarteter_arm_name": "Vitamin D supplementation",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 20,
+          "spalte": 0,
+          "zahl": -10.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": true,
+          "gruppe": "Mean serum levels* of",
+          "label": "• IP-10"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 0,
+          "zahl": -10.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "IP-10"
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 2,
+          "spalte": 0,
+          "zahl": -10.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "IP-10"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "comparator",
+      "outcome": "Vitamin D levels",
+      "pruefwert": 0.84,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 19,
+          "spalte": 0,
+          "zahl": 25.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": true,
+          "gruppe": "Mean serum levels* of",
+          "label": "• 25(OH)D**"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 0,
+          "zahl": 25.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "25(OH)D*"
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 1,
+          "spalte": 0,
+          "zahl": 25.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "25(OH)D*"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "intervention",
+      "outcome": "Vitamin D levels",
+      "pruefwert": 2.43,
+      "erwarteter_arm_name": "Vitamin D supplementation",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 19,
+          "spalte": 0,
+          "zahl": 25.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": true,
+          "gruppe": "Mean serum levels* of",
+          "label": "• 25(OH)D**"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 0,
+          "zahl": 25.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "25(OH)D*"
+        },
+        {
+          "tabelle": "pone.0174608.t003",
+          "zeile": 1,
+          "spalte": 0,
+          "zahl": 25.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "25(OH)D*"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "comparator",
+      "outcome": "Interleukin 2",
+      "pruefwert": 16.29,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 2,
+      "zellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 22,
+          "spalte": 0,
+          "zahl": -2.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": true,
+          "gruppe": "Mean serum levels* of",
+          "label": "• IL-2"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 0,
+          "zahl": -2.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "IL-2"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "intervention",
+      "outcome": "Interleukin 2",
+      "pruefwert": 2.11,
+      "erwarteter_arm_name": "Vitamin D supplementation",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 2,
+      "zellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 22,
+          "spalte": 0,
+          "zahl": -2.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": true,
+          "gruppe": "Mean serum levels* of",
+          "label": "• IL-2"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 0,
+          "zahl": -2.0,
+          "wert_ok": false,
+          "arm_ok": false,
+          "zeitpunkt_ok": false,
+          "gruppe": "",
+          "label": "IL-2"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:206",
+      "arm": "comparator",
+      "outcome": "Dipeptidyl peptidase-4",
+      "pruefwert": 288.11,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": []
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "comparator",
+      "outcome": "Tumor necrosis factor alpha",
+      "pruefwert": 191.46,
+      "erwarteter_arm_name": "Control",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": []
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "intervention",
+      "outcome": "Tumor necrosis factor alpha",
+      "pruefwert": 298.86,
+      "erwarteter_arm_name": "Vitamin D supplementation",
+      "ergebnis": "adresse_ohne_wert",
+      "modelltreffer": 3,
+      "zellen": []
+    }
+  ]
+}
