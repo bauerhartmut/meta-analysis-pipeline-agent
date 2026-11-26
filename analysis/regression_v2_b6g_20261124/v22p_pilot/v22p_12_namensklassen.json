@@ -1,0 +1,343 @@
+{
+  "zweck": "Namensklassen der Record-Armbezeichnungen, reine Diagnose",
+  "hinweis": "keine Zuordnung, keine Synonyme, keine Modellaufrufe",
+  "faelle": 20,
+  "kreuztabelle_orientierung_x_woertlich": {
+    "korrekt": {
+      "ja": 3,
+      "nein": 4
+    },
+    "falsch": {
+      "ja": 0,
+      "nein": 0
+    },
+    "unbekannt": {
+      "ja": 1,
+      "nein": 12
+    }
+  },
+  "namensklassen": {
+    "generisch": 8,
+    "arm_spezifisch": 4,
+    "komponente": 8,
+    "mehrdeutig": 0
+  },
+  "anteil_generisch": 0.4,
+  "einzelfaelle": [
+    {
+      "record_id": "yun2024:110",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [
+        "Z3: Control",
+        "Z7: Control",
+        "Z11: Control"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "zeile",
+      "woertlich": true,
+      "aehnlichster": "Control",
+      "aehnlichkeit": 1.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "kein_fehler"
+    },
+    {
+      "record_id": "yun2024:110",
+      "arm": "intervention",
+      "record_arm": "Individual cognition and self-regulation processes intervention",
+      "tabellenarme": [
+        "Z3: Control",
+        "Z7: Control",
+        "Z11: Control"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: processes, self-regulation, cognition",
+      "fehlerklasse": "namens_mapping"
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [
+        "Z3: Control",
+        "Z7: Control",
+        "Z11: Control"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "zeile",
+      "woertlich": true,
+      "aehnlichster": "Control",
+      "aehnlichkeit": 1.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "kein_fehler"
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "intervention",
+      "record_arm": "Intervention + targeting environmental-level factors",
+      "tabellenarme": [
+        "Z3: Control",
+        "Z7: Control",
+        "Z11: Control"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: targeting, environmental",
+      "fehlerklasse": "namens_mapping"
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [
+        "Z3: Control",
+        "Z7: Control",
+        "Z11: Control"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "zeile",
+      "woertlich": true,
+      "aehnlichster": "Control",
+      "aehnlichkeit": 1.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "kein_fehler"
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "intervention",
+      "record_arm": "Intervention + targeting environmental-level factors",
+      "tabellenarme": [
+        "Z3: Control",
+        "Z7: Control",
+        "Z11: Control"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: targeting, environmental",
+      "fehlerklasse": "namens_mapping"
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "comparator",
+      "record_arm": "Individual cognition and self-regulation processes intervention",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: processes, self-regulation, cognition",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "intervention",
+      "record_arm": "Intervention + targeting environmental-level factors",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: targeting, environmental",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:114",
+      "arm": "intervention",
+      "record_arm": "Intervention + targeting environmental-level factors",
+      "tabellenarme": [
+        "Z6: Basic vs controlc",
+        "Z7: Plus vs controlc",
+        "Z10: Basic vs controlc",
+        "Z11: Plus vs controlc"
+      ],
+      "orientierung": "arme_in_zeilen",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: targeting, environmental",
+      "fehlerklasse": "namens_mapping"
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "comparator",
+      "record_arm": "Individual cognition and self-regulation processes intervention",
+      "tabellenarme": [
+        "S5: P",
+        "S6: ES"
+      ],
+      "orientierung": "unklar",
+      "achse": "spalte",
+      "woertlich": true,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: processes, self-regulation, cognition",
+      "fehlerklasse": "orientierung_unbekannt"
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "intervention",
+      "record_arm": "Intervention + targeting environmental-level factors",
+      "tabellenarme": [
+        "S5: P",
+        "S6: ES"
+      ],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "komponente",
+      "klassenbegruendung": "Komponentensprache: targeting, environmental",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "intervention",
+      "record_arm": "Vitamin D supplementation",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "Vitamin D (40) | P-value",
+      "aehnlichkeit": 0.33,
+      "klasse": "arm_spezifisch",
+      "klassenbegruendung": "Armmuster '\\\\b(vitamin|dose|dosage|high[- ]dose|low[- ]dose|supplementation)\\\\b'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "intervention",
+      "record_arm": "Vitamin D supplementation",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "Vitamin D (40) | P-value",
+      "aehnlichkeit": 0.33,
+      "klasse": "arm_spezifisch",
+      "klassenbegruendung": "Armmuster '\\\\b(vitamin|dose|dosage|high[- ]dose|low[- ]dose|supplementation)\\\\b'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "intervention",
+      "record_arm": "Vitamin D supplementation",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "Vitamin D (40) | P-value",
+      "aehnlichkeit": 0.33,
+      "klasse": "arm_spezifisch",
+      "klassenbegruendung": "Armmuster '\\\\b(vitamin|dose|dosage|high[- ]dose|low[- ]dose|supplementation)\\\\b'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:206",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "comparator",
+      "record_arm": "Control",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "",
+      "aehnlichkeit": 0.0,
+      "klasse": "generisch",
+      "klassenbegruendung": "enthaelt generische Rollenbezeichnung 'control'",
+      "fehlerklasse": "beide"
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "intervention",
+      "record_arm": "Vitamin D supplementation",
+      "tabellenarme": [],
+      "orientierung": "unklar",
+      "achse": "keine",
+      "woertlich": false,
+      "aehnlichster": "Vitamin D (40) | P-value",
+      "aehnlichkeit": 0.33,
+      "klasse": "arm_spezifisch",
+      "klassenbegruendung": "Armmuster '\\\\b(vitamin|dose|dosage|high[- ]dose|low[- ]dose|supplementation)\\\\b'",
+      "fehlerklasse": "beide"
+    }
+  ]
+}
