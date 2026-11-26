@@ -682,6 +682,33 @@ def waehle_records(records: list[dict[str, Any]], ids: str | None) -> list[dict[
     return [record for record in records if record["record_id"] in wanted]
 
 
+def length_zeilen(path: Path) -> list[str]:
+    """record_ids fuer --fallback-length-low.
+
+    Je Record zaehlt die letzte Zeile der Datei. Ausgewaehlt wird nur, wenn
+    diese Zeile die Fehlerklasse ``length_ohne_ergebnis`` traegt **und** keine
+    Zellen enthaelt; eine Zeile mit Zellen wird nie ersetzt.
+    """
+    if not path.exists():
+        return []
+    letzte: dict[str, dict[str, Any]] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if row.get("record_id"):
+            letzte[str(row["record_id"])] = row
+    return [
+        rid
+        for rid, row in letzte.items()
+        if row.get("fehlerklasse") == "length_ohne_ergebnis"
+        and not ((row.get("predicted") or {}).get("cells") or [])
+    ]
+
+
 def done_keys(path: Path, *, retry_failed: bool = False) -> set[tuple[str, str]]:
     """Schon erledigte (record_id, model)-Paare.
 
@@ -811,6 +838,24 @@ def main() -> int:
         help="v8: v7 plus erzwungene Quellenangabe (row_label, Spaltenkoepfe) vor den Zellen",
     )
     parser.add_argument(
+        "--fallback-length-low",
+        action="store_true",
+        help=(
+            "nur Zeilen mit fehlerklasse length_ohne_ergebnis aus --length-quelle erneut "
+            "aufrufen, mit reasoning_effort low und unveraendertem Prompt"
+        ),
+    )
+    parser.add_argument(
+        "--length-quelle",
+        default="",
+        help="predictions.jsonl, aus dem --fallback-length-low die Length-Zeilen liest",
+    )
+    parser.add_argument(
+        "--session-tag",
+        default="",
+        help="fester Session-Tag fuer --cache-buster (Standard: zufaellig je Lauf)",
+    )
+    parser.add_argument(
         "--abbruch-nach-fehler",
         type=int,
         default=0,
@@ -874,7 +919,30 @@ def main() -> int:
         else PROMPT_VERSION
     )
     if args.cache_buster:
-        SESSION_TAG = uuid.uuid4().hex[:12]
+        SESSION_TAG = args.session_tag or uuid.uuid4().hex[:12]
+
+    if args.fallback_length_low:
+        # Auswahl ausschliesslich aus der Quelldatei: Length-Zeile ohne Zellen.
+        if not args.length_quelle:
+            print("FEHLER: --fallback-length-low braucht --length-quelle", flush=True)
+            return 2
+        ids_length = length_zeilen(Path(args.length_quelle))
+        if args.ids:
+            gewuenscht = {wert.strip() for wert in args.ids.split(",") if wert.strip()}
+            ids_length = [rid for rid in ids_length if rid in gewuenscht]
+        if not ids_length:
+            print("FEHLER: keine Length-Zeile ohne Zellen in --length-quelle", flush=True)
+            return 2
+        args.ids = ",".join(ids_length)
+        if not args.reasoning_effort:
+            args.reasoning_effort = "low"
+        if not args.quelle:
+            args.quelle = "fallback_length_low"
+        print(
+            f"FALLBACK-LENGTH-LOW: {len(ids_length)} Zeilen, "
+            f"reasoning_effort={args.reasoning_effort}",
+            flush=True,
+        )
 
     records = waehle_records(load_records(args.split, args.limit, path=records_datei), args.ids)
     run_dir = HERE / "runs" / args.run_id
@@ -1139,6 +1207,15 @@ def main() -> int:
             # Eigenes Feld statt `reasoning_content`, damit die Zeile nicht mit
             # dem Gateway-Schema verwechselt wird; ohne Flag fehlt der Schluessel.
             row["reasoning_text"] = response.get("reasoning_text") or ""
+        if args.fallback_length_low:
+            # Herkunft der Zeile: aus welcher Datei, mit welcher Auswahl und mit
+            # welchem Budget der Nachzug lief.
+            row["provenienz"] = {
+                "length_quelle": args.length_quelle,
+                "auswahl": "fehlerklasse=length_ohne_ergebnis und keine Zellen",
+                "reasoning_effort": args.reasoning_effort,
+                "quelle": args.quelle,
+            }
         if neu:
             row["attempts"] = versuche
             row["job_status"] = "failed" if fehlerklasse else "completed"
