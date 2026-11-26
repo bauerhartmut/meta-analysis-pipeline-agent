@@ -1,0 +1,1062 @@
+{
+  "a_reasoning": {
+    "felder_mit_reasoning": [
+      "finish_reason",
+      "reasoning_chars",
+      "repair_finish_reason",
+      "retry_finish_reason"
+    ],
+    "reasoning_text_gespeichert": false,
+    "beleg": "run_extended_extraction.py:617 speichert nur len(reasoning_content) als reasoning_chars; Zeile 1029/1030 schreibt reasoning_chars und reasoning_tokens in die Zeile.",
+    "je_record": [
+      {
+        "record_id": "yun2024:83",
+        "reasoning_chars": 2447,
+        "reasoning_tokens": null,
+        "content_chars": 308
+      },
+      {
+        "record_id": "yun2024:208",
+        "reasoning_chars": 20213,
+        "reasoning_tokens": null,
+        "content_chars": 307
+      },
+      {
+        "record_id": "yun2024:487",
+        "reasoning_chars": 3806,
+        "reasoning_tokens": null,
+        "content_chars": 313
+      },
+      {
+        "record_id": "yun2024:638",
+        "reasoning_chars": 5059,
+        "reasoning_tokens": null,
+        "content_chars": 145
+      }
+    ],
+    "raw_dumps_v2_lauf": "keine (runs/glm_volltext699_v2_20261121/ enthaelt nur predictions.jsonl; Log ohne reasoning_content)"
+  },
+  "b_gold": [
+    {
+      "record_id": "yun2024:208",
+      "dokument": "PMC5459456",
+      "text_chars": 47414,
+      "context": {
+        "intervention": "ACVC-HA - artificial cervical vertebra and intervertebral complex (ACVC) with an HA biocoating or ACVC",
+        "comparator": "control",
+        "outcome": "inflexion-extension for the C2-C6 segments",
+        "outcome_type": "continuous"
+      },
+      "timepoint": {
+        "target": "primary time point of the trial (if not stated: the last reported time point)",
+        "status": "Regel (Yun kennt kein Zeitpunktfeld)",
+        "evidence": "Paper: primaerer Zeitpunkt des RCT, sonst der zuletzt berichtete",
+        "quelle": "regel",
+        "unsicher": false
+      },
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 8.0,
+          "timepoint": null
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": 6.3,
+          "timepoint": null
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 1.1,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 8.0,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 6.5,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 0.9,
+          "timepoint": null
+        }
+      ],
+      "group_size_fundstellen": [
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 5974,
+          "im_prompt_45000": true,
+          "abschnitt": "Introduction",
+          "in_tabelle": false,
+          "zeile": "Artificial cervical disc replacement (ACDR) has developed and is now increasingly used as an alternative to ACCF. The first clinical trial involving spinal arthroplasty occurred between 1962 and 1970 ",
+          "umfeld": "ation. Arthroplasty seems to be as safe as ACCF and is becoming a substitute for fusion. Cepoiu-Martin et al.[8] performed a systematic review and reported that ACDR appeared to be at least as effective as ACDF in the sho",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 13818,
+          "im_prompt_45000": true,
+          "abschnitt": "Artificial cervical joint implantations and postoperative observations",
+          "in_tabelle": false,
+          "zeile": "The surgical procedures and postoperative animal care have been well documented in our previous study[11]. Briefly, all the animals were given 0.04 mg/kg of atropine subcutaneously, followed by 10 mg/",
+          "umfeld": "travenously after 10 minutes. General anesthesia was maintained with approximately 1% halothane in O2 through 8-mm diameter endotracheal tube. Then the surgeries were performed in supine position by a transverse skin inci",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 21720,
+          "im_prompt_45000": true,
+          "abschnitt": "Design of different artificial cervical joints",
+          "in_tabelle": false,
+          "zeile": "Fig 1 shows photographs of the ACVC (Fig 1B), the ACVC-HA (Fig 1C), and the titanium cage and the anterior plate (Fig 1D) implants. The ball-in-trough structure (Fig 1A-7 and 1A-8) is the most importa",
+          "umfeld": "and the titanium cage and the anterior plate (Fig 1D) implants. The ball-in-trough structure (Fig 1A-7 and 1A-8) is the most important part of this unconstrained metal-on-metal ACVC joint. In theory, the ball-in-trough ar",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 22215,
+          "im_prompt_45000": true,
+          "abschnitt": "Design of different artificial cervical joints",
+          "in_tabelle": false,
+          "zeile": "Fig 1 shows photographs of the ACVC (Fig 1B), the ACVC-HA (Fig 1C), and the titanium cage and the anterior plate (Fig 1D) implants. The ball-in-trough structure (Fig 1A-7 and 1A-8) is the most importa",
+          "umfeld": "cage and the anterior plate were used for goat anterior cervical discectomy and fusion. The titanium cage was 8 mm wide and could be cut to a suitable length. Because the vertebral bodies of goats are much longer than tho",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 23857,
+          "im_prompt_45000": true,
+          "abschnitt": "Clinical and radiological assessments of the different prosthesis implantations in goats",
+          "in_tabelle": false,
+          "zeile": "The goats tolerated the artificial joints very well during the experiment. All goats survived until 24 weeks after surgery. No abnormal neurological reflexes or neurological complications were found. ",
+          "umfeld": "mplications were found. One goat in the ACVC group and two goats in the ACCF group developed wound infections 8 to 12 days after surgery. These wound infections were cured by applying antibiotics and changing bandages dai",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 32561,
+          "im_prompt_45000": true,
+          "abschnitt": "Histology",
+          "in_tabelle": false,
+          "zeile": "In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the",
+          "umfeld": "d the self-drilling fixation screws.  In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 32568,
+          "im_prompt_45000": true,
+          "abschnitt": "Histology",
+          "in_tabelle": false,
+          "zeile": "In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the",
+          "umfeld": "elf-drilling fixation screws.  In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) th",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 32673,
+          "im_prompt_45000": true,
+          "abschnitt": "Histology",
+          "in_tabelle": false,
+          "zeile": "In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the",
+          "umfeld": " and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the ACVC-HA group (Fig 8C). In the sections located at the self-drilling fixation screw level (Fig",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 5974,
+          "im_prompt_45000": true,
+          "abschnitt": "Introduction",
+          "in_tabelle": false,
+          "zeile": "Artificial cervical disc replacement (ACDR) has developed and is now increasingly used as an alternative to ACCF. The first clinical trial involving spinal arthroplasty occurred between 1962 and 1970 ",
+          "umfeld": "ation. Arthroplasty seems to be as safe as ACCF and is becoming a substitute for fusion. Cepoiu-Martin et al.[8] performed a systematic review and reported that ACDR appeared to be at least as effective as ACDF in the sho",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 13818,
+          "im_prompt_45000": true,
+          "abschnitt": "Artificial cervical joint implantations and postoperative observations",
+          "in_tabelle": false,
+          "zeile": "The surgical procedures and postoperative animal care have been well documented in our previous study[11]. Briefly, all the animals were given 0.04 mg/kg of atropine subcutaneously, followed by 10 mg/",
+          "umfeld": "travenously after 10 minutes. General anesthesia was maintained with approximately 1% halothane in O2 through 8-mm diameter endotracheal tube. Then the surgeries were performed in supine position by a transverse skin inci",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 21720,
+          "im_prompt_45000": true,
+          "abschnitt": "Design of different artificial cervical joints",
+          "in_tabelle": false,
+          "zeile": "Fig 1 shows photographs of the ACVC (Fig 1B), the ACVC-HA (Fig 1C), and the titanium cage and the anterior plate (Fig 1D) implants. The ball-in-trough structure (Fig 1A-7 and 1A-8) is the most importa",
+          "umfeld": "and the titanium cage and the anterior plate (Fig 1D) implants. The ball-in-trough structure (Fig 1A-7 and 1A-8) is the most important part of this unconstrained metal-on-metal ACVC joint. In theory, the ball-in-trough ar",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 22215,
+          "im_prompt_45000": true,
+          "abschnitt": "Design of different artificial cervical joints",
+          "in_tabelle": false,
+          "zeile": "Fig 1 shows photographs of the ACVC (Fig 1B), the ACVC-HA (Fig 1C), and the titanium cage and the anterior plate (Fig 1D) implants. The ball-in-trough structure (Fig 1A-7 and 1A-8) is the most importa",
+          "umfeld": "cage and the anterior plate were used for goat anterior cervical discectomy and fusion. The titanium cage was 8 mm wide and could be cut to a suitable length. Because the vertebral bodies of goats are much longer than tho",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 23857,
+          "im_prompt_45000": true,
+          "abschnitt": "Clinical and radiological assessments of the different prosthesis implantations in goats",
+          "in_tabelle": false,
+          "zeile": "The goats tolerated the artificial joints very well during the experiment. All goats survived until 24 weeks after surgery. No abnormal neurological reflexes or neurological complications were found. ",
+          "umfeld": "mplications were found. One goat in the ACVC group and two goats in the ACCF group developed wound infections 8 to 12 days after surgery. These wound infections were cured by applying antibiotics and changing bandages dai",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 32561,
+          "im_prompt_45000": true,
+          "abschnitt": "Histology",
+          "in_tabelle": false,
+          "zeile": "In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the",
+          "umfeld": "d the self-drilling fixation screws.  In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 32568,
+          "im_prompt_45000": true,
+          "abschnitt": "Histology",
+          "in_tabelle": false,
+          "zeile": "In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the",
+          "umfeld": "elf-drilling fixation screws.  In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) th",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 8.0,
+          "variante": "8",
+          "pos": 32673,
+          "im_prompt_45000": true,
+          "abschnitt": "Histology",
+          "in_tabelle": false,
+          "zeile": "In the sections located at the ACVC vertebral body component level (Fig 8A and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the",
+          "umfeld": " and 8C), we found less new bone formation and more fibrous tissue around the implant for the ACVC group (Fig 8A) than for the ACVC-HA group (Fig 8C). In the sections located at the self-drilling fixation screw level (Fig",
+          "schluesselwoerter": []
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:487",
+      "dokument": "PMC3786549",
+      "text_chars": 31597,
+      "context": {
+        "intervention": "Vaginal estriol plus viable Lactobacillus acidophilus KS400",
+        "comparator": "Placebo",
+        "outcome": "Baseline characteristics: menopause",
+        "outcome_type": "continuous"
+      },
+      "timepoint": {
+        "target": "primary time point of the trial (if not stated: the last reported time point)",
+        "status": "Regel (Yun kennt kein Zeitpunktfeld)",
+        "evidence": "Paper: primaerer Zeitpunkt des RCT, sonst der zuletzt berichtete",
+        "quelle": "regel",
+        "unsicher": false
+      },
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 44.0,
+          "timepoint": null
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": 13.11,
+          "timepoint": null
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 7.02,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 44.0,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 13.0,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 6.94,
+          "timepoint": null
+        }
+      ],
+      "group_size_fundstellen": [
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 13524,
+          "im_prompt_45000": true,
+          "abschnitt": "Statistics",
+          "in_tabelle": false,
+          "zeile": "The sample size calculation was based on the primary efficacy variable (change of VMI), a 5% level of significance (two-sided) and a power of 90%. In order to be able to demonstrate the clinically rel",
+          "umfeld": " sample size of 35 women per group was required. Considering a 20% drop-out rate, it was necessary to recruit 44 women per group.  ### Results  An overview of subject disposition is given in Figure 2. A total of 87 women c",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 16086,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 |",
+          "umfeld": "-|---|---|---|---| | n | Mean | SD | p Value |  | | Intention-to-treat |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | | Placebo | 44 | 9.9% | 14.5% |  | | Per-protocol set |  |  |  |  | | Estriol–lac",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 16129,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Placebo | 44 | 9.9% | 14.5% |  |",
+          "umfeld": "e |  | | Intention-to-treat |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | | Placebo | 44 | 9.9% | 14.5% |  | | Per-protocol set |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | ",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 16210,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 |",
+          "umfeld": "1.7% | < 0.001 | | Placebo | 44 | 9.9% | 14.5% |  | | Per-protocol set |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | | Placebo | 43 | 10.2% | 14.6% |  |  At C1, after half of the treatment period, t",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19364,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": "given as mean or %  |  | Entry | C1 | C2 |  |  |  | |---|---|---|---|---|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Plac",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19383,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": " |  | Entry | C1 | C2 |  |  |  | |---|---|---|---|---|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  | |",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19415,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": " |---|---|---|---|---|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  | | Total symptoms score | 4.9 | 5.",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19434,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": "--|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  | | Total symptoms score | 4.9 | 5.1 | 2.6 | 2.7 | 1.8",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 13524,
+          "im_prompt_45000": true,
+          "abschnitt": "Statistics",
+          "in_tabelle": false,
+          "zeile": "The sample size calculation was based on the primary efficacy variable (change of VMI), a 5% level of significance (two-sided) and a power of 90%. In order to be able to demonstrate the clinically rel",
+          "umfeld": " sample size of 35 women per group was required. Considering a 20% drop-out rate, it was necessary to recruit 44 women per group.  ### Results  An overview of subject disposition is given in Figure 2. A total of 87 women c",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 16086,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 |",
+          "umfeld": "-|---|---|---|---| | n | Mean | SD | p Value |  | | Intention-to-treat |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | | Placebo | 44 | 9.9% | 14.5% |  | | Per-protocol set |  |  |  |  | | Estriol–lac",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 16129,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Placebo | 44 | 9.9% | 14.5% |  |",
+          "umfeld": "e |  | | Intention-to-treat |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | | Placebo | 44 | 9.9% | 14.5% |  | | Per-protocol set |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | ",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 16210,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 |",
+          "umfeld": "1.7% | < 0.001 | | Placebo | 44 | 9.9% | 14.5% |  | | Per-protocol set |  |  |  |  | | Estriol–lactobacilli | 44 | 35.2% | 21.7% | < 0.001 | | Placebo | 43 | 10.2% | 14.6% |  |  At C1, after half of the treatment period, t",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19364,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": "given as mean or %  |  | Entry | C1 | C2 |  |  |  | |---|---|---|---|---|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Plac",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19383,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": " |  | Entry | C1 | C2 |  |  |  | |---|---|---|---|---|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  | |",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19415,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": " |---|---|---|---|---|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  | | Total symptoms score | 4.9 | 5.",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 44.0,
+          "variante": "44",
+          "pos": 19434,
+          "im_prompt_45000": true,
+          "abschnitt": "Controlled phase",
+          "in_tabelle": true,
+          "zeile": "| Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  |",
+          "umfeld": "--|---|---| | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 44) | Estriol–lactobacilli (n = 44) | Placebo (n = 43) |  | | Total symptoms score | 4.9 | 5.1 | 2.6 | 2.7 | 1.8",
+          "schluesselwoerter": []
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:83",
+      "dokument": "PMC3580751",
+      "text_chars": 29438,
+      "context": {
+        "intervention": "Interrupted surveillance unit A",
+        "comparator": "Continuous surveillance, unit B",
+        "outcome": "mean ± SD length of hospital stay between periods 1 and 2 in patients who did not suffer from VAP",
+        "outcome_type": "continuous"
+      },
+      "timepoint": {
+        "target": "primary time point of the trial (if not stated: the last reported time point)",
+        "status": "Regel (Yun kennt kein Zeitpunktfeld)",
+        "evidence": "Paper: primaerer Zeitpunkt des RCT, sonst der zuletzt berichtete",
+        "quelle": "regel",
+        "unsicher": false
+      },
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 940.0,
+          "timepoint": null
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": 9.9,
+          "timepoint": null
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 14.8,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 1831.0,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 9.1,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 9.9,
+          "timepoint": null
+        }
+      ],
+      "group_size_fundstellen": [
+        {
+          "field": "intervention_group_size",
+          "value": 940.0,
+          "variante": "940",
+          "pos": 10794,
+          "im_prompt_45000": true,
+          "abschnitt": "Study participants",
+          "in_tabelle": false,
+          "zeile": "Totally, 2,771 patients, accounting for 37,330 hospitalisation days, 26,768 intubation-days and 19,848 intubation-days at risk, were analysed. Among them, 940 (34%) were hospitalised in unit A, and 1,",
+          "umfeld": "0 hospitalisation days, 26,768 intubation-days and 19,848 intubation-days at risk, were analysed. Among them, 940 (34%) were hospitalised in unit A, and 1,831 (66%) in unit B. Overall, 62% (n = 1,724) were men, and mean ± S",
+          "schluesselwoerter": [
+            "analys"
+          ]
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:638",
+      "dokument": "PMC4132222",
+      "text_chars": 32145,
+      "context": {
+        "intervention": "application of a canola phenolic acid-based cream (CPA)",
+        "comparator": "placebo",
+        "outcome": "higher prevalence of lesion scabbing, a sign of healing",
+        "outcome_type": "continuous"
+      },
+      "timepoint": {
+        "target": "primary time point of the trial (if not stated: the last reported time point)",
+        "status": "Regel (Yun kennt kein Zeitpunktfeld)",
+        "evidence": "Paper: primaerer Zeitpunkt des RCT, sonst der zuletzt berichtete",
+        "quelle": "regel",
+        "unsicher": false
+      },
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 30.0,
+          "timepoint": null
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 15.0,
+          "timepoint": null
+        }
+      ],
+      "group_size_fundstellen": [
+        {
+          "field": "intervention_group_size",
+          "value": 30.0,
+          "variante": "30",
+          "pos": 653,
+          "im_prompt_45000": true,
+          "abschnitt": "Patients and methods",
+          "in_tabelle": false,
+          "zeile": "This was a randomized, double-blind, placebo-controlled, 12 week clinical study conducted at a single-center in Santo Domingo, Dominican Republic. Forty-five subjects (30 CPA and 15 placebo), aged 45–",
+          "umfeld": "2 week clinical study conducted at a single-center in Santo Domingo, Dominican Republic. Forty-five subjects (30 CPA and 15 placebo), aged 45–85 years with 3–10 AKs within a 20 cm2 treatment area (scalp, forehead, dorsal f",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 30.0,
+          "variante": "30",
+          "pos": 9535,
+          "im_prompt_45000": true,
+          "abschnitt": "Investigational product",
+          "in_tabelle": false,
+          "zeile": "The investigational product, Dermytol® (KGK Synergize Inc., London, ON, Canada) (CPA) is a phytonutrient extract rich in phenolic acids isolated from defatted canola meal (a residual fraction obtained",
+          "umfeld": "he powder was mixed into a hydrophilic cream base producing a 7.8% cream for dermatological use. CPA contains 30% maltodextrin which acts as an inert excipient during the manufacturing process. The placebo cream was made u",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 30.0,
+          "variante": "30",
+          "pos": 19542,
+          "im_prompt_45000": true,
+          "abschnitt": "Safety analysis",
+          "in_tabelle": false,
+          "zeile": "One serious adverse event, a parasitic amoeba infection was reported during this study in a participant receiving placebo. A total of 56 AEs (45 CPA, eleven placebo) were reported in 30 (20 CPA, ten p",
+          "umfeld": "ng this study in a participant receiving placebo. A total of 56 AEs (45 CPA, eleven placebo) were reported in 30 (20 CPA, ten placebo) out of the 45 participants in the safety population (30 CPA, 15 placebo). There were te",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 30.0,
+          "variante": "30",
+          "pos": 19620,
+          "im_prompt_45000": true,
+          "abschnitt": "Safety analysis",
+          "in_tabelle": false,
+          "zeile": "One serious adverse event, a parasitic amoeba infection was reported during this study in a participant receiving placebo. A total of 56 AEs (45 CPA, eleven placebo) were reported in 30 (20 CPA, ten p",
+          "umfeld": "leven placebo) were reported in 30 (20 CPA, ten placebo) out of the 45 participants in the safety population (30 CPA, 15 placebo). There were ten events (nine CPA, one placebo) among four participants (three CPA, one place",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 30.0,
+          "variante": "30",
+          "pos": 31219,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| Characteristic | Placebo (N=15) | CPA (N=30) | P-value |",
+          "umfeld": " group.]  **Table 1** Baseline demographics of study participants  | Characteristic | Placebo (N=15) | CPA (N=30) | P-value | |---|---|---|---| | Age (years) | 55.7±9.1 | 60.0±10.8 | 0.21 | | 52 (45–79) | 58 (48–82) |  |  ",
+          "schluesselwoerter": [
+            "baseline"
+          ]
+        },
+        {
+          "field": "intervention_group_size",
+          "value": 30.0,
+          "variante": "30",
+          "pos": 31558,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| Hispanic | 15 (100%) | 30 (100%) |  |",
+          "umfeld": " 0 (0%) | 1 (3%) | 1.00 | | White | 15 (100%) | 29 (97%) |  | | Ethnicity |  |  |  | | Hispanic | 15 (100%) | 30 (100%) |  | | Height (cm) | 158.4±5.9 | 156.7±5.9 | 0.43 | | 157 (151–172) | 156 (141–174) |  |  | | Weight (",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 664,
+          "im_prompt_45000": true,
+          "abschnitt": "Patients and methods",
+          "in_tabelle": false,
+          "zeile": "This was a randomized, double-blind, placebo-controlled, 12 week clinical study conducted at a single-center in Santo Domingo, Dominican Republic. Forty-five subjects (30 CPA and 15 placebo), aged 45–",
+          "umfeld": "ical study conducted at a single-center in Santo Domingo, Dominican Republic. Forty-five subjects (30 CPA and 15 placebo), aged 45–85 years with 3–10 AKs within a 20 cm2 treatment area (scalp, forehead, dorsal forearm, nec",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 19628,
+          "im_prompt_45000": true,
+          "abschnitt": "Safety analysis",
+          "in_tabelle": false,
+          "zeile": "One serious adverse event, a parasitic amoeba infection was reported during this study in a participant receiving placebo. A total of 56 AEs (45 CPA, eleven placebo) were reported in 30 (20 CPA, ten p",
+          "umfeld": "acebo) were reported in 30 (20 CPA, ten placebo) out of the 45 participants in the safety population (30 CPA, 15 placebo). There were ten events (nine CPA, one placebo) among four participants (three CPA, one placebo) that",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 31206,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| Characteristic | Placebo (N=15) | CPA (N=30) | P-value |",
+          "umfeld": "o the placebo group.]  **Table 1** Baseline demographics of study participants  | Characteristic | Placebo (N=15) | CPA (N=30) | P-value | |---|---|---|---| | Age (years) | 55.7±9.1 | 60.0±10.8 | 0.21 | | 52 (45–79) | 58 (",
+          "schluesselwoerter": [
+            "baseline"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 31484,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| White | 15 (100%) | 29 (97%) |  |",
+          "umfeld": " (90%) | 1.00 | | Male | 1 (7%) | 3 (10%) |  | | Race |  |  |  | | Asian | 0 (0%) | 1 (3%) | 1.00 | | White | 15 (100%) | 29 (97%) |  | | Ethnicity |  |  |  | | Hispanic | 15 (100%) | 30 (100%) |  | | Height (cm) | 158.4±5",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 31546,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| Hispanic | 15 (100%) | 30 (100%) |  |",
+          "umfeld": " | | Asian | 0 (0%) | 1 (3%) | 1.00 | | White | 15 (100%) | 29 (97%) |  | | Ethnicity |  |  |  | | Hispanic | 15 (100%) | 30 (100%) |  | | Height (cm) | 158.4±5.9 | 156.7±5.9 | 0.43 | | 157 (151–172) | 156 (141–174) |  |  ",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 31873,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| Total lesion area (mm2) | N=15 | N=27 | 0.42 |",
+          "umfeld": "2) | 26.5±3.1 | 27.3±3.4 | 0.44 | | 26.9 (20.4–32.5) | 27.1 (19.6–34.5) |  |  | | Total lesion area (mm2) | N=15 | N=27 | 0.42 | | 119±85 | 121±162 |  |  | | 108 (14–302) | 64 (13–840) |  |  | | 95% CI: 72–166 | 95% CI: 72",
+          "schluesselwoerter": []
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 15.0,
+          "variante": "15",
+          "pos": 32030,
+          "im_prompt_45000": true,
+          "abschnitt": "Tabellen",
+          "in_tabelle": true,
+          "zeile": "| Average lesion area (mm2) | N=15 | N=27 | 0.64 |",
+          "umfeld": " 108 (14–302) | 64 (13–840) |  |  | | 95% CI: 72–166 | 95% CI: 72–166 |  |  | | Average lesion area (mm2) | N=15 | N=27 | 0.64 | | 27±24 | 21±19 |  |  | | 11 (3–280) | 17 (4–75) |  |  | | 95% CI: 6–48 | 95% CI: 11–31 |  | ",
+          "schluesselwoerter": []
+        }
+      ]
+    }
+  ],
+  "c_pools": {
+    "fn_pool": {
+      "dev379": {
+        "records": 46,
+        "dokumente": 15,
+        "records_je_dokument_top5": [
+          {
+            "dokument": "PMC5459456",
+            "records": 16,
+            "ids": [
+              "yun2024:208",
+              "yun2024:209",
+              "yun2024:210",
+              "yun2024:211",
+              "yun2024:212",
+              "yun2024:213"
+            ]
+          },
+          {
+            "dokument": "PMC3214395",
+            "records": 5,
+            "ids": [
+              "yun2024:268",
+              "yun2024:269",
+              "yun2024:270",
+              "yun2024:271",
+              "yun2024:273"
+            ]
+          },
+          {
+            "dokument": "PMC5781260",
+            "records": 4,
+            "ids": [
+              "yun2024:402",
+              "yun2024:404",
+              "yun2024:406",
+              "yun2024:407"
+            ]
+          },
+          {
+            "dokument": "PMC3136370",
+            "records": 3,
+            "ids": [
+              "yun2024:556",
+              "yun2024:557",
+              "yun2024:558"
+            ]
+          },
+          {
+            "dokument": "PMC3309311",
+            "records": 3,
+            "ids": [
+              "yun2024:63",
+              "yun2024:65",
+              "yun2024:66"
+            ]
+          }
+        ],
+        "median_records_je_dokument": 2
+      },
+      "disjunkt320": {
+        "records": 22,
+        "dokumente": 10,
+        "records_je_dokument_top5": [
+          {
+            "dokument": "PMC5086025",
+            "records": 6,
+            "ids": [
+              "yun2024:175",
+              "yun2024:176",
+              "yun2024:177",
+              "yun2024:178",
+              "yun2024:179",
+              "yun2024:180"
+            ]
+          },
+          {
+            "dokument": "PMC5498715",
+            "records": 6,
+            "ids": [
+              "yun2024:227",
+              "yun2024:230",
+              "yun2024:235",
+              "yun2024:236",
+              "yun2024:237",
+              "yun2024:238"
+            ]
+          },
+          {
+            "dokument": "PMC4574984",
+            "records": 2,
+            "ids": [
+              "yun2024:134",
+              "yun2024:135"
+            ]
+          },
+          {
+            "dokument": "PMC4987981",
+            "records": 2,
+            "ids": [
+              "yun2024:662",
+              "yun2024:670"
+            ]
+          },
+          {
+            "dokument": "PMC3195393",
+            "records": 1,
+            "ids": [
+              "yun2024:54"
+            ]
+          }
+        ],
+        "median_records_je_dokument": 1
+      }
+    },
+    "kontroll_pool": {
+      "dev379": {
+        "records": 293,
+        "dokumente": 59,
+        "records_je_dokument_top5": [
+          {
+            "dokument": "PMC115849",
+            "records": 29,
+            "ids": [
+              "yun2024:581",
+              "yun2024:587",
+              "yun2024:588",
+              "yun2024:589",
+              "yun2024:590",
+              "yun2024:591"
+            ]
+          },
+          {
+            "dokument": "PMC3475525",
+            "records": 24,
+            "ids": [
+              "yun2024:408",
+              "yun2024:409",
+              "yun2024:410",
+              "yun2024:411",
+              "yun2024:412",
+              "yun2024:413"
+            ]
+          },
+          {
+            "dokument": "PMC3169777",
+            "records": 15,
+            "ids": [
+              "yun2024:36",
+              "yun2024:37",
+              "yun2024:38",
+              "yun2024:39",
+              "yun2024:40",
+              "yun2024:41"
+            ]
+          },
+          {
+            "dokument": "PMC2972614",
+            "records": 10,
+            "ids": [
+              "yun2024:20",
+              "yun2024:21",
+              "yun2024:22",
+              "yun2024:23",
+              "yun2024:24",
+              "yun2024:25"
+            ]
+          },
+          {
+            "dokument": "PMC3654355",
+            "records": 10,
+            "ids": [
+              "yun2024:274",
+              "yun2024:275",
+              "yun2024:276",
+              "yun2024:277",
+              "yun2024:278",
+              "yun2024:279"
+            ]
+          }
+        ],
+        "median_records_je_dokument": 3
+      },
+      "disjunkt320": {
+        "records": 242,
+        "dokumente": 44,
+        "records_je_dokument_top5": [
+          {
+            "dokument": "PMC5419060",
+            "records": 16,
+            "ids": [
+              "yun2024:491",
+              "yun2024:492",
+              "yun2024:493",
+              "yun2024:494",
+              "yun2024:495",
+              "yun2024:496"
+            ]
+          },
+          {
+            "dokument": "PMC1475568",
+            "records": 15,
+            "ids": [
+              "yun2024:367",
+              "yun2024:368",
+              "yun2024:369",
+              "yun2024:370",
+              "yun2024:371",
+              "yun2024:372"
+            ]
+          },
+          {
+            "dokument": "PMC3508963",
+            "records": 11,
+            "ids": [
+              "yun2024:534",
+              "yun2024:535",
+              "yun2024:536",
+              "yun2024:537",
+              "yun2024:538",
+              "yun2024:539"
+            ]
+          },
+          {
+            "dokument": "PMC3546023",
+            "records": 10,
+            "ids": [
+              "yun2024:73",
+              "yun2024:74",
+              "yun2024:75",
+              "yun2024:76",
+              "yun2024:77",
+              "yun2024:78"
+            ]
+          },
+          {
+            "dokument": "PMC4188762",
+            "records": 9,
+            "ids": [
+              "yun2024:101",
+              "yun2024:102",
+              "yun2024:103",
+              "yun2024:104",
+              "yun2024:105",
+              "yun2024:106"
+            ]
+          }
+        ],
+        "median_records_je_dokument": 5
+      }
+    },
+    "fn_records_gesamt": 68,
+    "tp_records_gesamt": 535,
+    "tp_records_dev_gesamt": 293
+  }
+}
