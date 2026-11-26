@@ -323,6 +323,17 @@ def _baue_tabelle(wrap: Knoten, tabelle: Knoten, dokument_id: str, pfad: str) ->
     if luecken:
         warnungen.append(f"{luecken} Rasterluecken")
         status = "warnung" if status == "ok" else status
+    # Deckt die Kopfzeile alle Datenspalten ab? Sonst ist die Kopfzuordnung
+    # spaltenverschoben (haeufig bei konvertierten JATS-Tabellen).
+    breite = max((len(zeile) for zeile in raster), default=0)
+    for index in header:
+        if index >= len(kopf_roh):
+            continue
+        deckung = sum(max(1, (z.colspan if z else 1)) for zeile in [raster[index]] for z in zeile if z)
+        if breite and deckung < breite:
+            warnungen.append(f"Kopf deckt {deckung} von {breite} Spalten")
+            status = "warnung" if status == "ok" else status
+            break
     return Tabelle(
         dokument=dokument_id,
         tabelle_id=(wrap.attrib.get("id") or tabelle.attrib.get("id") or f"tabelle{len(dokument_id)}"),
