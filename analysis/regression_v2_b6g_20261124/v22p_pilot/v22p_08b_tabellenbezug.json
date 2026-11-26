@@ -1,0 +1,325 @@
+{
+  "zweck": "Anker: Tabelle mit passendem Outcome und vorhandenem Wert",
+  "anker": 20,
+  "mit_passender_tabelle": 13,
+  "davon_wert_vorhanden": 13,
+  "ohne_passende_tabelle": [
+    "yun2024:202",
+    "yun2024:202",
+    "yun2024:205",
+    "yun2024:205",
+    "yun2024:206",
+    "yun2024:207",
+    "yun2024:207"
+  ],
+  "grenze": "Wortvergleich ab vier Zeichen; Abkuerzungen (IFN-g, IL-2, DPP IV, TNF-a) werden nicht erkannt",
+  "faelle": [
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.13,
+      "outcome": "High-energy snack intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.13,
+      "outcome": "High-energy snack intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.13,
+      "outcome": "High-energy snack intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.13,
+      "outcome": "High-energy snack intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 3.76,
+      "outcome": "Vegetable intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 3.92,
+      "outcome": "Vegetable intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 3.81,
+      "outcome": "Vegetable intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 3.92,
+      "outcome": "Vegetable intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2"
+      ]
+    },
+    {
+      "record_id": "yun2024:114",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.08,
+      "outcome": "Fruit intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2",
+        "table4",
+        "table5"
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.08,
+      "outcome": "Fruit intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2",
+        "table4",
+        "table5"
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.08,
+      "outcome": "Fruit intake",
+      "passende_tabellen": [
+        "table1",
+        "table2",
+        "table3",
+        "table4",
+        "table5"
+      ],
+      "mit_wert": [
+        "table2",
+        "table4",
+        "table5"
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 87.12,
+      "outcome": "Interferon gamma-induced protein 10",
+      "passende_tabellen": [],
+      "mit_wert": []
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 70.91,
+      "outcome": "Interferon gamma-induced protein 10",
+      "passende_tabellen": [],
+      "mit_wert": []
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.84,
+      "outcome": "Vitamin D levels",
+      "passende_tabellen": [
+        "pone.0174608.t001",
+        "pone.0174608.t002",
+        "pone.0174608.t003"
+      ],
+      "mit_wert": [
+        "pone.0174608.t001",
+        "pone.0174608.t002"
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 2.43,
+      "outcome": "Vitamin D levels",
+      "passende_tabellen": [
+        "pone.0174608.t001",
+        "pone.0174608.t002",
+        "pone.0174608.t003"
+      ],
+      "mit_wert": [
+        "pone.0174608.t002"
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 16.29,
+      "outcome": "Interleukin 2",
+      "passende_tabellen": [],
+      "mit_wert": []
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 2.11,
+      "outcome": "Interleukin 2",
+      "passende_tabellen": [],
+      "mit_wert": []
+    },
+    {
+      "record_id": "yun2024:206",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 288.11,
+      "outcome": "Dipeptidyl peptidase-4",
+      "passende_tabellen": [],
+      "mit_wert": []
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 191.46,
+      "outcome": "Tumor necrosis factor alpha",
+      "passende_tabellen": [],
+      "mit_wert": []
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 298.86,
+      "outcome": "Tumor necrosis factor alpha",
+      "passende_tabellen": [],
+      "mit_wert": []
+    }
+  ]
+}
