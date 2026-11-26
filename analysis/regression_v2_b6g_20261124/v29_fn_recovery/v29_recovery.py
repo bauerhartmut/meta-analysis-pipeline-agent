@@ -129,12 +129,13 @@ def zeitpunkt_tage(text: str) -> Optional[int]:
 def tabellen_aus_v4(document: Any) -> List[Dict[str, Any]]:
     """Normierte Tabellen aus dem v4-Dokumentmodell (Markdown)."""
     aus: List[Dict[str, Any]] = []
-    for tabelle in getattr(document, "tables", []):
+    for index, tabelle in enumerate(getattr(document, "tables", [])):
         pfade = q.pfade_fuer_tabelle(tabelle)
         breite = max([len(r) for r in tabelle.rows] + [0])
         if not pfade or len(pfade) != breite:
             continue  # Spaltenzuordnung nicht vertrauenswuerdig
         aus.append({
+            "index": index,
             "id": getattr(tabelle, "label", "") or "",
             "caption": tabelle.caption or "",
             "pfade": [" / ".join(dict.fromkeys(p)) for p in pfade],
@@ -146,11 +147,12 @@ def tabellen_aus_v4(document: Any) -> List[Dict[str, Any]]:
 def tabellen_aus_xml(tabellen: List[v25.XmlTabelle]) -> List[Dict[str, Any]]:
     """Normierte Tabellen aus den JATS-XML-Tabellen (exakte Spans)."""
     aus: List[Dict[str, Any]] = []
-    for tabelle in tabellen:
+    for index, tabelle in enumerate(tabellen, 1):
         if not tabelle.kopf or not tabelle.koerper:
             continue
         breite = max(len(z) for z in tabelle.koerper)
         aus.append({
+            "index": index,
             "id": tabelle.label or "",
             "caption": tabelle.caption or "",
             "pfade": [tabelle.kopfpfad(s) for s in range(breite)],
@@ -186,7 +188,7 @@ def binde(record: Dict[str, Any], tabellen: List[Dict[str, Any]], field: str,
         letzter = max(bekannt) if bekannt else None
         mehrere = len(set(bekannt)) > 1
 
-        for zeile in tabelle["zeilen"]:
+        for zeilen_nr, zeile in enumerate(tabelle["zeilen"]):
             for spalte in range(min(len(pfade), len(zeile))):
                 kopf = pfade[spalte]
                 if not kopf or AENDERUNG.search(kopf) or KEINE_MESSGROESSE.search(kopf):
@@ -217,6 +219,9 @@ def binde(record: Dict[str, Any], tabellen: List[Dict[str, Any]], field: str,
                 if wert is None:
                     continue
                 kandidaten.append({
+                    "tabelle_index": tabelle["index"],
+                    "zeile_index": zeilen_nr,
+                    "spalte_index": spalte,
                     "tabelle": f"{tabelle['id']} {caption}".strip()[:200],
                     "zeilen_label": label[:160],
                     "spalten_kopf": kopf[:160],

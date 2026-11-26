@@ -1,0 +1,358 @@
+{
+ "freeze_sha256": "6c498a7e37642b3fd48d41c753f4f459580236aba65d4502a47ff177e8230b21",
+ "kandidaten": 30,
+ "antworten": 30,
+ "zaehler": {
+  "korrekt": 0,
+  "falsch": 13,
+  "behalten": 11,
+  "unentscheidbar": 5,
+  "fremdwert": 0,
+  "keine_antwort": 1
+ },
+ "vorher": {
+  "tp": 1127,
+  "fp": 273,
+  "fn": 344,
+  "f1": 0.785092
+ },
+ "nachher": {
+  "tp": 1117,
+  "fp": 283,
+  "fn": 354,
+  "f1": 0.778126
+ },
+ "f1_gewinn": -0.006966,
+ "detail": [
+  {
+   "record_id": "yun2024:251",
+   "field": "comparator_group_size",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": 388.0,
+   "zellwert": 393.0,
+   "gold": 388.0,
+   "bisher_korrekt": true,
+   "begruendung": "Der Spaltenkopf 'Placebo n = 393' in Table 2 gibt die Gruppengroesse des Komparator-Arms eindeutig mit 393 an. Der bisherige Wert 388 entspricht nur der Anzahl ausgewerteter Teilnehmer (z.B. 327/388),"
+  },
+  {
+   "record_id": "yun2024:252",
+   "field": "comparator_group_size",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": 389.0,
+   "zellwert": 393.0,
+   "gold": 388.0,
+   "bisher_korrekt": false,
+   "begruendung": "Der Spaltenkopf der Tabelle 2 weist für den Placebo-Arm (Komparator) eine Gruppengrösse von n = 393 aus. Arm (Komparator/Placebo), Endpunkt (Other Respiratory Measures als Teil der neonatalen respirat"
+  },
+  {
+   "record_id": "yun2024:254",
+   "field": "comparator_group_size",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": 382.0,
+   "zellwert": 389.0,
+   "gold": 382.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die Tabelle weist der Placebo-Gruppe eindeutig n = 389 zu (Spaltenkopf 'Placebo (n = 389)'), was dem Comparator-Arm entspricht. Der bisherige Wert 382.0 widerspricht dem belegten Zellwert 389.0."
+  },
+  {
+   "record_id": "yun2024:296",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -4.2,
+   "zellwert": 5.1,
+   "gold": -4.2,
+   "bisher_korrekt": true,
+   "begruendung": "Arm (Control/Comparator), Endpunkt (Days of wheeze), Groessenart (Mittelwert) und Zeitpunkt (Baseline) der Zelle passen eindeutig zur Anfrage; der bisherige Wert -4.2 entspricht stattdessen der mittle"
+  },
+  {
+   "record_id": "yun2024:296",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -1.4,
+   "zellwert": 2.9,
+   "gold": -1.4,
+   "bisher_korrekt": true,
+   "begruendung": "Die Zelle passt eindeutig: Arm Intervention, Endpunkt Days of wheeze, Mittelwert (Mean at baseline) = 2.9. Der bisherige Wert -1.4 entspricht stattdessen der 'Mean change at 6 months' und ist somit fü"
+  },
+  {
+   "record_id": "yun2024:298",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -1.8,
+   "zellwert": 2.0,
+   "gold": -1.8,
+   "bisher_korrekt": true,
+   "begruendung": "Die Zelle passt eindeutig: Arm Control (Comparator), Endpunkt 'Days limited activity from asthma', Groessenart Mittelwert (Mean at baseline). Der bisherige Wert -1.8 entspricht in der Tabelle der 'Mea"
+  },
+  {
+   "record_id": "yun2024:298",
+   "field": "intervention_mean",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": -0.2,
+   "zellwert": 0.6,
+   "gold": -0.2,
+   "bisher_korrekt": true,
+   "begruendung": "Der bisherige Wert -0.2 entspricht dem 'Mean change at 6 months' der Interventionsgruppe, nicht dem Baseline-Mittelwert. Die zitierte Zelle (Mean at baseline = 0.6) passt zeitlich nicht zum zu pruefen"
+  },
+  {
+   "record_id": "yun2024:299",
+   "field": "comparator_group_size",
+   "entscheidung": "unentscheidbar",
+   "art": "unentscheidbar",
+   "bisher": 8.0,
+   "zellwert": 14.0,
+   "gold": 8.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die genannte Zelle ist eine Zwischenüberschriftenzeile ('Baseline N(%)') innerhalb der Asthma-Knowledge-Sektion und enthält selbst keinen Gruppengrössenwert. Der Wert 14.0 stammt nur aus dem allgemein"
+  },
+  {
+   "record_id": "yun2024:299",
+   "field": "intervention_group_size",
+   "entscheidung": "unentscheidbar",
+   "art": "unentscheidbar",
+   "bisher": 12.0,
+   "zellwert": 28.0,
+   "gold": 12.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die gepruefte Zelle ist eine Zwischenkopfzeile ('Baseline N(%)') innerhalb der Asthma-Knowledge-Sektion, kein tatsaechlicher Datenwert fuer die Gruppengroesse. Der Wert 28.0 stammt nur indirekt aus de"
+  },
+  {
+   "record_id": "yun2024:300",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -0.4,
+   "zellwert": 0.4,
+   "gold": -0.4,
+   "bisher_korrekt": true,
+   "begruendung": "Die Zelle passt eindeutig: Arm Control (Comparator), Endpunkt 'Days missed school for asthma', Zeitpunkt 'Mean at baseline', Groessenart Mittelwert. Der Zellwert betraegt 0.4, der bisherige Wert -0.4 "
+  },
+  {
+   "record_id": "yun2024:300",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -0.2,
+   "zellwert": 0.2,
+   "gold": -0.2,
+   "bisher_korrekt": true,
+   "begruendung": "Die Zelle passt eindeutig: Arm Intervention, Endpunkt 'Days missed school for asthma', Zeitpunkt Baseline, Groessenart Mittelwert. Der Zellwert 0.2 widerspricht dem bisherigen Wert -0.2."
+  },
+  {
+   "record_id": "yun2024:301",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -0.4,
+   "zellwert": 1.1,
+   "gold": -0.4,
+   "bisher_korrekt": true,
+   "begruendung": "Arm (Control), Endpunkt (Days had to slow down), Zeitpunkt (Mean at baseline) und Groessenart (Mittelwert) passen eindeutig zur Anfrage. Der bisherige Wert -0.4 entspricht stattdessen der 'Mean change"
+  },
+  {
+   "record_id": "yun2024:301",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": -1.4,
+   "zellwert": 2.5,
+   "gold": -1.4,
+   "bisher_korrekt": true,
+   "begruendung": "Die Zelle passt eindeutig: Arm Intervention, Endpunkt 'Days had to slow down', Groessenart Mittelwert (Mean at baseline). Der bisherige Wert -1.4 entspricht der Mean change at 6 months, nicht dem Base"
+  },
+  {
+   "record_id": "yun2024:346",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 5.0,
+   "zellwert": 22.0,
+   "gold": 22.0,
+   "bisher_korrekt": false,
+   "begruendung": "Die belegte Zelle gehört zum Resveratrol-Arm, das zu prüfende Feld betrifft jedoch den Comparator (Placebo). Arm und Zellinhalt (Dipyrone-Menge) passen nicht zur Anfrage (Gruppengröße), daher kein Ers"
+  },
+  {
+   "record_id": "yun2024:347",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 5.0,
+   "zellwert": 22.0,
+   "gold": 22.0,
+   "bisher_korrekt": false,
+   "begruendung": "Die geprüfte Zelle gehört zum Resveratrol-Arm, das Feld betrifft jedoch den Comparator (Placebo). Zudem ist der Zellwert 22.0 die Spaltenkopf-Angabe zur Gruppengröße, nicht der eigentliche Zellinhalt "
+  },
+  {
+   "record_id": "yun2024:409",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 95.0,
+   "zellwert": 99.0,
+   "gold": 95.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die belegte Zelle gehört zur Kontrollgruppe 'No Label, Control Group (n = 99)', nicht zum Comparator-Arm TL+SNL. Für TL+SNL zeigt die Tabelle n = 95, was dem bisherigen Wert 95.0 entspricht."
+  },
+  {
+   "record_id": "yun2024:411",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 95.0,
+   "zellwert": 99.0,
+   "gold": 95.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die belegte Zelle betrifft die No Label Control Group (n = 99), nicht den Comparator TL+SNL. Fuer den TL+SNL-Arm zeigt die Tabelle n = 95, was dem bisherigen Wert 95.0 entspricht."
+  },
+  {
+   "record_id": "yun2024:467",
+   "field": "comparator_group_size",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": 75.0,
+   "zellwert": 86.0,
+   "gold": 75.0,
+   "bisher_korrekt": true,
+   "begruendung": "Der Spaltenkopf 'Placebo (n = 86)' in Table 1 gibt die Gruppengroesse des Komparator-Arms eindeutig mit 86 an, was dem zu pruefenden Feld comparator_group_size entspricht und dem bisherigen Wert 75.0 "
+  },
+  {
+   "record_id": "yun2024:581",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 181.0,
+   "zellwert": 357.0,
+   "gold": 181.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die genannte Zelle passt nicht eindeutig zur Anfrage: Sie liegt in der Placebo-Spalte (nicht im Comparator-Arm Naproxen) und die Zeile 'Discontinuations due to LEE' betrifft das Absetzen wegen periphe"
+  },
+  {
+   "record_id": "yun2024:587",
+   "field": "comparator_events",
+   "entscheidung": "unentscheidbar",
+   "art": "unentscheidbar",
+   "bisher": 25.2,
+   "zellwert": 6.0,
+   "gold": 90.0,
+   "bisher_korrekt": false,
+   "begruendung": "Die gepruefte Zelle betrifft 'Discontinued due to clinical adverse event', waehrend der zu pruefende Endpunkt 'patients discontinued due to lack of efficacy' ist. Endpunkt passt nicht eindeutig zur An"
+  },
+  {
+   "record_id": "yun2024:588",
+   "field": "comparator_events",
+   "entscheidung": "unentscheidbar",
+   "art": "unentscheidbar",
+   "bisher": 25.2,
+   "zellwert": 6.0,
+   "gold": 90.0,
+   "bisher_korrekt": false,
+   "begruendung": "Die gepruefte Zelle betrifft 'Discontinued due to clinical adverse event', nicht den geforderten Endpunkt 'discontinued due to lack of efficacy'. Endpunkt passt nicht eindeutig, daher kein Ersatz."
+  },
+  {
+   "record_id": "yun2024:607",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 181.0,
+   "zellwert": 357.0,
+   "gold": 181.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die zitierte Zelle gehört zur Placebo-Spalte (N = 357) und zur Zeile 'Mean patient global assessment of disease activity', nicht zur Gruppengröße des Komparator-Arms (Naproxen, N = 181). Arm, Endpunkt"
+  },
+  {
+   "record_id": "yun2024:608",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 181.0,
+   "zellwert": 357.0,
+   "gold": 181.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die zitierte Zelle gehört zum Placebo-Arm und betrifft zudem einen anderen Endpunkt (patient global assessment statt investigator global assessment) sowie eine andere Größenart (Mittelwert mit SD stat"
+  },
+  {
+   "record_id": "yun2024:609",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 181.0,
+   "zellwert": 357.0,
+   "gold": 181.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die genannte Zelle gehört zur Placebo-Gruppe (N = 357), nicht zum Comparator-Arm (Naproxen, N = 181). Zudem ist der Zellinhalt '29 (15)' der Mittelwert der Tender Joints, nicht die Gruppengröße. Der b"
+  },
+  {
+   "record_id": "yun2024:610",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 181.0,
+   "zellwert": 357.0,
+   "gold": 181.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die zitierte Zelle (Placebo-Spalte, Zeile 'Mean number of swollen joints') passt weder zum Arm (comparator/naproxen) noch zur Groessenart (Gruppengroesse). Der Wert 181.0 fuer die Naproxen-Gruppe wird"
+  },
+  {
+   "record_id": "yun2024:611",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "art": "behalten",
+   "bisher": 181.0,
+   "zellwert": 357.0,
+   "gold": 181.0,
+   "bisher_korrekt": true,
+   "begruendung": "Die zitierte Zelle gehört zur Placebo-Gruppe (N = 357), nicht zum Comparator-Arm (Naproxen, N = 181). Zudem betrifft sie den Endpunkt 'patient global assessment of disease activity', nicht die Gruppen"
+  },
+  {
+   "record_id": "yun2024:635",
+   "field": "comparator_group_size",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": 70.0,
+   "zellwert": 75.0,
+   "gold": null,
+   "bisher_korrekt": false,
+   "begruendung": "Der Comparator-Arm (Control) umfasst laut Spaltenkopf 'Control (n = 75)' eindeutig 75 Teilnehmer. Arm (comparator) und Groessenart (Gruppengroesse) passen zur Anfrage, sodass der bisherige Wert 70.0 d"
+  },
+  {
+   "record_id": "yun2024:635",
+   "field": "intervention_group_size",
+   "entscheidung": "ersetzen",
+   "art": "falsch",
+   "bisher": 70.0,
+   "zellwert": 76.0,
+   "gold": null,
+   "bisher_korrekt": false,
+   "begruendung": "Der Spaltenkopf 'Intervention (n = 76)' der Tabelle 1 gibt die Gruppengroesse des Interventionsarms eindeutig mit 76 an, was dem zu pruefenden Feld intervention_group_size (Arm: intervention) entspric"
+  },
+  {
+   "record_id": "yun2024:636",
+   "field": "intervention_group_size",
+   "entscheidung": null,
+   "art": "keine_antwort",
+   "bisher": 70.0,
+   "zellwert": 76.0,
+   "gold": null,
+   "bisher_korrekt": false,
+   "begruendung": ""
+  },
+  {
+   "record_id": "yun2024:99",
+   "field": "comparator_group_size",
+   "entscheidung": "unentscheidbar",
+   "art": "unentscheidbar",
+   "bisher": 451.0,
+   "zellwert": 37.0,
+   "gold": 37.0,
+   "bisher_korrekt": false,
+   "begruendung": "Die Tabelle 5 bezieht sich auf 'Patient report of advice received from dispenser' (cluster summaries), nicht auf den Endpunkt 'patient adherence'. Das N = 37 bezeichnet zudem die Anzahl Cluster (z.B. "
+  }
+ ]
+}
