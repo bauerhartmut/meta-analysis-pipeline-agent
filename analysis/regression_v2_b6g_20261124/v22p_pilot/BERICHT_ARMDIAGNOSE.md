@@ -31,7 +31,7 @@ Reproduzierbarkeit: zwei Läufe, identischer SHA-256 des Artefakts
 | yun2024:113 | comparator | table2 | unklar | keine | nein | – 0.00 | beide |
 | yun2024:113 | intervention | table2 | unklar | keine | nein | – 0.00 | beide |
 | yun2024:114 | intervention | table5 | Arme in Zeilen | keine | nein | – 0.00 | Namens-Mapping |
-| yun2024:115 | comparator | table5 | unklar | Spalte | nein | – 0.00 | Orientierung unbekannt |
+| yun2024:115 | comparator | table5 | unklar | Spalte | ja | – 0.00 | Orientierung unbekannt |
 | yun2024:115 | intervention | table5 | unklar | keine | nein | – 0.00 | beide |
 | yun2024:202 | comparator | t002 | unklar | keine | nein | – 0.00 | beide |
 | yun2024:202 | intervention | t002 | unklar | keine | nein | Vitamin D (40) 0.33 | beide |
@@ -115,6 +115,11 @@ Trennung der beiden Ursachen vollständig und belegt ist.
 2. Zwei Dokumente, 20 Anker, ein Modell.
 3. `orientierung.hinweis` ist für „Arme in Zeilen" leer; der Beleg läuft über
    `treffer_zeile`/`treffer_kopf` und die gelisteten Labels im JSON.
+5. **Korrektur zu `v22p_10_adressbildung.json`:** Dort wurde eine unbekannte
+   Orientierung wie „Arme in Zeilen" behandelt und der Arm deshalb nur in den
+   Zeilenlabels gesucht. Ein Fall (yun2024:115 comparator) hat den Armnamen
+   wörtlich in einer Kopfkette; die Ursache „Arm" in P10 ist damit um diesen
+   Fall zu hoch. Die Diagnose hier zählt ihn als „Orientierung unbekannt".
 4. Die Ähnlichkeitswerte stammen aus P3 (`aehnlichkeit.signale`) und sind
    Diagnose, keine Zuordnung.
 
