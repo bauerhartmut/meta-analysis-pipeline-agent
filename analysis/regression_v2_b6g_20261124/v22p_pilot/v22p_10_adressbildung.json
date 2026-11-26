@@ -1,0 +1,375 @@
+{
+  "zweck": "Deterministische Adressbildung fuer Pilot B",
+  "hinweis": "kein Modellaufruf; Cache-Antworten aus Pilot B",
+  "anker": 20,
+  "ergebnis": {
+    "korrekt": 1,
+    "mehrdeutig": 2,
+    "falsch": 0,
+    "abgelehnt": 17,
+    "fehlender_wert": 0
+  },
+  "ursachen": {
+    "outcome": 0,
+    "adressbildung": 0,
+    "arm": 17,
+    "zeitpunkt": 2
+  },
+  "vorher": {
+    "p6_regelbasiert": {
+      "korrekt": 0,
+      "mehrdeutig": 20,
+      "falsch": 0,
+      "abgelehnt": 0,
+      "fehlender_wert": 0
+    },
+    "pilot_a": {
+      "korrekt": 0,
+      "mehrdeutig": 10,
+      "falsch": 10,
+      "abgelehnt": 0,
+      "fehlender_wert": 0
+    },
+    "pilot_b_roh": {
+      "korrekt": 0,
+      "mehrdeutig": 20,
+      "falsch": 0,
+      "abgelehnt": 0,
+      "fehlender_wert": 0
+    }
+  },
+  "zeitpunktregel": "Zeitpunkt aus Gruppenzeile/Kopfkette; genau einer unter den werttragenden Zellen, sonst mehrdeutig. Der Anker nennt keinen Zeitpunkt.",
+  "faelle": [
+    {
+      "record_id": "yun2024:110",
+      "arm": "comparator",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "ergebnis": "mehrdeutig",
+      "ursache": "zeitpunkt",
+      "modelltreffer_outcome": 6,
+      "adressen": 89,
+      "adressen_mit_wert": 2,
+      "zeitpunkte": [
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "beispiele": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "wert": true,
+          "arm": "comparator",
+          "arm_status": "bound",
+          "arm_ok": true,
+          "zeitpunkt": "1-month follow-up",
+          "quelle_zeitpunkt": "gruppenzeile",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 6,
+          "wert": true,
+          "arm": "comparator",
+          "arm_status": "bound",
+          "arm_ok": true,
+          "zeitpunkt": "4-month follow-up",
+          "quelle_zeitpunkt": "gruppenzeile",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:110",
+      "arm": "intervention",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "comparator",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "ergebnis": "mehrdeutig",
+      "ursache": "zeitpunkt",
+      "modelltreffer_outcome": 6,
+      "adressen": 89,
+      "adressen_mit_wert": 2,
+      "zeitpunkte": [
+        "1-month follow-up",
+        "4-month follow-up"
+      ],
+      "beispiele": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "wert": true,
+          "arm": "comparator",
+          "arm_status": "bound",
+          "arm_ok": true,
+          "zeitpunkt": "1-month follow-up",
+          "quelle_zeitpunkt": "gruppenzeile",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 6,
+          "wert": true,
+          "arm": "comparator",
+          "arm_status": "bound",
+          "arm_ok": true,
+          "zeitpunkt": "4-month follow-up",
+          "quelle_zeitpunkt": "gruppenzeile",
+          "beleg": "High-energy snacks (pieces) | Mean (SE)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "arm": "intervention",
+      "outcome": "High-energy snack intake",
+      "pruefwert": 0.13,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "comparator",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.76,
+      "ergebnis": "korrekt",
+      "ursache": "",
+      "modelltreffer_outcome": 6,
+      "adressen": 86,
+      "adressen_mit_wert": 1,
+      "zeitpunkte": [
+        "4-month follow-up"
+      ],
+      "beispiele": [
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 4,
+          "wert": true,
+          "arm": "comparator",
+          "arm_status": "bound",
+          "arm_ok": true,
+          "zeitpunkt": "4-month follow-up",
+          "quelle_zeitpunkt": "gruppenzeile",
+          "beleg": "Vegetables (grams) | Mean (SE)"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "arm": "intervention",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.92,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "comparator",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.81,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:113",
+      "arm": "intervention",
+      "outcome": "Vegetable intake",
+      "pruefwert": 3.92,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:114",
+      "arm": "intervention",
+      "outcome": "Fruit intake",
+      "pruefwert": 0.08,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "comparator",
+      "outcome": "Fruit intake",
+      "pruefwert": 0.08,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:115",
+      "arm": "intervention",
+      "outcome": "Fruit intake",
+      "pruefwert": 0.08,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 6,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "comparator",
+      "outcome": "Interferon gamma-induced protein 10",
+      "pruefwert": 87.12,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:202",
+      "arm": "intervention",
+      "outcome": "Interferon gamma-induced protein 10",
+      "pruefwert": 70.91,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "comparator",
+      "outcome": "Vitamin D levels",
+      "pruefwert": 0.84,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:203",
+      "arm": "intervention",
+      "outcome": "Vitamin D levels",
+      "pruefwert": 2.43,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "comparator",
+      "outcome": "Interleukin 2",
+      "pruefwert": 16.29,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 2,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:205",
+      "arm": "intervention",
+      "outcome": "Interleukin 2",
+      "pruefwert": 2.11,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 2,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:206",
+      "arm": "comparator",
+      "outcome": "Dipeptidyl peptidase-4",
+      "pruefwert": 288.11,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "comparator",
+      "outcome": "Tumor necrosis factor alpha",
+      "pruefwert": 191.46,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    },
+    {
+      "record_id": "yun2024:207",
+      "arm": "intervention",
+      "outcome": "Tumor necrosis factor alpha",
+      "pruefwert": 298.86,
+      "ergebnis": "abgelehnt",
+      "ursache": "arm",
+      "modelltreffer_outcome": 3,
+      "adressen": 0,
+      "adressen_mit_wert": 0,
+      "zeitpunkte": [],
+      "beispiele": []
+    }
+  ]
+}
