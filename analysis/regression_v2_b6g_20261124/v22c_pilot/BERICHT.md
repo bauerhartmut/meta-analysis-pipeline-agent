@@ -44,6 +44,10 @@ mit `finish_reason length` und 0 Zeichen abbrach, liefert jetzt regulaeres JSON.
 - 1x HTTP 429 mit Wartezeit 23.8 s, anschliessend erfolgreich; kein Abbruch noetig
 - keine Wiederaufnahmen, 0 Retry-Zeilen mit `retried=true`
 
+Der fruehere Fehlversuch liegt weiter in `runs/v22c_canary/` (1 Zeile,
+`http_status 0`, WinError 10061). Er wird in keiner Auswertung verwendet; die
+Bewertung liest nur `v22c_canary2/` und `v22c_pilot/`.
+
 ## 4. Auswertung der 14 Records (`eval_pilot14.json`)
 
 Scorer `harness_v3/evaluation.py`, TOL 1e-6, Feld + Arm; Basis
@@ -77,6 +81,9 @@ ohne V2.1-Minimalfilter.
   Records unter `reasoning_effort low`, Kostenwirkung im Gesamtlauf.
 - `yun2024:582` und `yun2024:624` liefern unter `low` weiter 0 TP (582: 0 Zellen,
   624: 4 FP) - der Flag ist kein Allheilmittel fuer alle Length-Faelle.
-- Die 57 tuning-gesperrten Records wurden nicht beruehrt; eine Ueberschneidung mit
-  den 14 IDs wurde nicht geprueft.
+- 57er-Sperrliste: beruehrt wurden ausschliesslich die 14 Length-IDs. Eine
+  explizite 57er-Recordliste existiert im Repo nicht (belegt in
+  `analysis/regression_v2_b6g_20261124/teil10/00_DATENINTEGRITAET.md`, Abschnitt
+  "Gesperrte 57 Records": die Zahl steht fuer `keiner`-Zellen auf dem 40er-Slice,
+  nicht fuer eine Recordliste). Ein Abgleich mit einer Liste ist daher nicht moeglich.
 - Keine Entscheidung getroffen: Rollout auf Dev379/disjunkt320 offen.
