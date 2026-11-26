@@ -1,0 +1,471 @@
+{
+  "summen": {
+    "off_stored": {
+      "tp": 102,
+      "fp": 29
+    },
+    "off_wdh": {
+      "tp": 102,
+      "fp": 28
+    },
+    "on": {
+      "tp": 104,
+      "fp": 35
+    }
+  },
+  "je_gruppe": {
+    "kandidaten": {
+      "off_stored": {
+        "tp": 30,
+        "fp": 2
+      },
+      "off_wdh": {
+        "tp": 30,
+        "fp": 4
+      },
+      "on": {
+        "tp": 40,
+        "fp": 8
+      }
+    },
+    "k1": {
+      "off_stored": {
+        "tp": 40,
+        "fp": 8
+      },
+      "off_wdh": {
+        "tp": 40,
+        "fp": 6
+      },
+      "on": {
+        "tp": 32,
+        "fp": 6
+      }
+    },
+    "k2": {
+      "off_stored": {
+        "tp": 32,
+        "fp": 19
+      },
+      "off_wdh": {
+        "tp": 32,
+        "fp": 18
+      },
+      "on": {
+        "tp": 32,
+        "fp": 21
+      }
+    }
+  },
+  "je_split": {
+    "dev379": {
+      "kandidaten": {
+        "off_stored": {
+          "tp": 12,
+          "fp": 2,
+          "records": 4
+        },
+        "off_wdh": {
+          "tp": 14,
+          "fp": 2,
+          "records": 4
+        },
+        "on": {
+          "tp": 18,
+          "fp": 4,
+          "records": 4
+        },
+        "dtp": 4,
+        "dfp": 2
+      },
+      "k1": {
+        "off_stored": {
+          "tp": 30,
+          "fp": 8,
+          "records": 9
+        },
+        "off_wdh": {
+          "tp": 30,
+          "fp": 6,
+          "records": 9
+        },
+        "on": {
+          "tp": 22,
+          "fp": 6,
+          "records": 9
+        },
+        "dtp": -8,
+        "dfp": 0
+      },
+      "k2": {
+        "off_stored": {
+          "tp": 16,
+          "fp": 7,
+          "records": 5
+        },
+        "off_wdh": {
+          "tp": 16,
+          "fp": 8,
+          "records": 5
+        },
+        "on": {
+          "tp": 16,
+          "fp": 9,
+          "records": 5
+        },
+        "dtp": 0,
+        "dfp": 2
+      },
+      "gesamt": {
+        "off_stored": {
+          "tp": 58,
+          "fp": 17,
+          "records": 18
+        },
+        "off_wdh": {
+          "tp": 60,
+          "fp": 16,
+          "records": 18
+        },
+        "on": {
+          "tp": 56,
+          "fp": 19,
+          "records": 18
+        },
+        "dtp": -4,
+        "dfp": 3
+      }
+    },
+    "disjunkt320": {
+      "kandidaten": {
+        "off_stored": {
+          "tp": 18,
+          "fp": 0,
+          "records": 6
+        },
+        "off_wdh": {
+          "tp": 16,
+          "fp": 2,
+          "records": 6
+        },
+        "on": {
+          "tp": 22,
+          "fp": 4,
+          "records": 6
+        },
+        "dtp": 4,
+        "dfp": 4
+      },
+      "k1": {
+        "off_stored": {
+          "tp": 10,
+          "fp": 0,
+          "records": 3
+        },
+        "off_wdh": {
+          "tp": 10,
+          "fp": 0,
+          "records": 3
+        },
+        "on": {
+          "tp": 10,
+          "fp": 0,
+          "records": 3
+        },
+        "dtp": 0,
+        "dfp": 0
+      },
+      "k2": {
+        "off_stored": {
+          "tp": 16,
+          "fp": 12,
+          "records": 7
+        },
+        "off_wdh": {
+          "tp": 16,
+          "fp": 10,
+          "records": 7
+        },
+        "on": {
+          "tp": 16,
+          "fp": 12,
+          "records": 7
+        },
+        "dtp": 0,
+        "dfp": 2
+      },
+      "gesamt": {
+        "off_stored": {
+          "tp": 44,
+          "fp": 12,
+          "records": 16
+        },
+        "off_wdh": {
+          "tp": 42,
+          "fp": 12,
+          "records": 16
+        },
+        "on": {
+          "tp": 48,
+          "fp": 16,
+          "records": 16
+        },
+        "dtp": 4,
+        "dfp": 4
+      }
+    }
+  },
+  "delta": {
+    "kandidaten": {
+      "dtp": 10,
+      "dfp": 6,
+      "praezision": 0.625
+    },
+    "k1": {
+      "dtp": -8,
+      "dfp": 0,
+      "praezision": null
+    },
+    "k2": {
+      "dtp": 0,
+      "dfp": 3,
+      "praezision": 0.0
+    },
+    "gesamt": {
+      "dtp": 2,
+      "dfp": 7,
+      "praezision": 0.2222222222222222
+    }
+  },
+  "k1_verlust": [
+    {
+      "record_id": "yun2024:100",
+      "split": "dev379",
+      "tp_stored": 6,
+      "tp_wdh": 6,
+      "tp_on": 0,
+      "gold": 6,
+      "on_finish": "length",
+      "on_zellen": 0
+    },
+    {
+      "record_id": "yun2024:358",
+      "split": "dev379",
+      "tp_stored": 2,
+      "tp_wdh": 2,
+      "tp_on": 0,
+      "gold": 4,
+      "on_finish": "stop",
+      "on_zellen": 2
+    }
+  ],
+  "kandidaten_zellen_nur_on": [
+    {
+      "record_id": "yun2024:134",
+      "dokument": "PMC4574984",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 326.0,
+      "status": "fp",
+      "gold": [
+        110.0
+      ]
+    },
+    {
+      "record_id": "yun2024:134",
+      "dokument": "PMC4574984",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 326.0,
+      "status": "fp",
+      "gold": [
+        95.0
+      ]
+    },
+    {
+      "record_id": "yun2024:227",
+      "dokument": "PMC5498715",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 35.0,
+      "status": "tp",
+      "gold": [
+        35.0
+      ]
+    },
+    {
+      "record_id": "yun2024:227",
+      "dokument": "PMC5498715",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 35.0,
+      "status": "tp",
+      "gold": [
+        35.0
+      ]
+    },
+    {
+      "record_id": "yun2024:230",
+      "dokument": "PMC5498715",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 35.0,
+      "status": "tp",
+      "gold": [
+        35.0
+      ]
+    },
+    {
+      "record_id": "yun2024:230",
+      "dokument": "PMC5498715",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 35.0,
+      "status": "tp",
+      "gold": [
+        35.0
+      ]
+    },
+    {
+      "record_id": "yun2024:487",
+      "dokument": "PMC3786549",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 44.0,
+      "status": "tp",
+      "gold": [
+        44.0
+      ]
+    },
+    {
+      "record_id": "yun2024:487",
+      "dokument": "PMC3786549",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 44.0,
+      "status": "tp",
+      "gold": [
+        44.0
+      ]
+    },
+    {
+      "record_id": "yun2024:54",
+      "dokument": "PMC3195393",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 89.0,
+      "status": "fp",
+      "gold": [
+        562.0
+      ]
+    },
+    {
+      "record_id": "yun2024:54",
+      "dokument": "PMC3195393",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 97.0,
+      "status": "fp",
+      "gold": [
+        463.0
+      ]
+    },
+    {
+      "record_id": "yun2024:638",
+      "dokument": "PMC4132222",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 30.0,
+      "status": "tp",
+      "gold": [
+        30.0
+      ]
+    },
+    {
+      "record_id": "yun2024:638",
+      "dokument": "PMC4132222",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 15.0,
+      "status": "tp",
+      "gold": [
+        15.0
+      ]
+    },
+    {
+      "record_id": "yun2024:83",
+      "dokument": "PMC3580751",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 492.0,
+      "status": "fp",
+      "gold": [
+        940.0
+      ]
+    },
+    {
+      "record_id": "yun2024:83",
+      "dokument": "PMC3580751",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 881.0,
+      "status": "fp",
+      "gold": [
+        1831.0
+      ]
+    }
+  ],
+  "dokumente_mit_tp_gewinn": [
+    "PMC3786549",
+    "PMC4132222",
+    "PMC5498715"
+  ],
+  "tor": {
+    "1_dtp_positiv_dokumente": 3,
+    "2_praezision_gesamt": 0.2222222222222222,
+    "3_k1_tp_on": 32,
+    "3_k1_off_min": 40,
+    "4_neue_length": [
+      "yun2024:100"
+    ],
+    "4_neue_leerzeilen": [
+      "yun2024:100"
+    ]
+  },
+  "streuung": {
+    "records_unterschiedliche_zellmenge": [
+      "yun2024:135",
+      "yun2024:230",
+      "yun2024:427",
+      "yun2024:489",
+      "yun2024:461",
+      "yun2024:626",
+      "yun2024:514"
+    ],
+    "anzahl": 7
+  },
+  "kandidaten_offen": [],
+  "versionen": {
+    "off_stored": {
+      "v2_timepoint_cb": 34
+    },
+    "off_wdh": {
+      "v2_timepoint_cb": 34
+    },
+    "on": {
+      "v2_timepoint_nx_cb": 34
+    }
+  },
+  "fehlerklassen": {
+    "off_stored": {
+      "ok": 34
+    },
+    "off_wdh": {
+      "ok": 34
+    },
+    "on": {
+      "ok": 33,
+      "length_ohne_ergebnis": 1
+    }
+  }
+}
