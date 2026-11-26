@@ -73,6 +73,15 @@ VERSION_TARGET_TIMEPOINT = "v5_target_timepoint"
 VERSION_TARGET_FALLBACK = "v6_target_fallback"
 VERSION_CELL_TIMEPOINT = "v7_zellzeitpunkt"
 VERSION_QUELLENZEILE = "v8_quellenzeile"
+# N_EXPLICIT (V2.2-J): eigener Zusatz am Prompt-Ende, eigener Versionsname.
+VERSION_N_EXPLIZIT = "v2_timepoint_nx"
+N_EXPLIZIT_SATZ = (
+    "If the paper states the number of participants per arm (e.g. 'n = 44', "
+    "'N=15', '30 CPA and 15 placebo', a table header), report it as group_size "
+    "for that arm. Use the number allocated or enrolled per arm, not a smaller "
+    "number analysed for one outcome. Do not derive or estimate a group size "
+    "that the paper does not state."
+)
 RETRY_MAX_TOKENS = 32000
 # Reparaturaufruf nach einem Length-Ausfall: kleines Budget, kurzer Text, wenige
 # Zellen. Ein erneuter Loop kostet damit hoechstens REPAIR_MAX_TOKENS.
@@ -123,6 +132,7 @@ def bestimme_version(
     fallback: bool = False,
     cell_timepoint: bool = False,
     cache_buster: bool = False,
+    n_explizit: bool = False,
 ) -> str:
     """Versionslabel fuer eine Antwort.
 
@@ -143,6 +153,10 @@ def bestimme_version(
         version = VERSION_TARGET_FALLBACK
     else:
         version = PROMPT_VERSION
+    if n_explizit:
+        # N_EXPLICIT liegt auf der jeweiligen Basis; auf v2 heisst das
+        # v2_timepoint_nx, auf v6 entsprechend v6_target_fallback_nx.
+        version = VERSION_N_EXPLIZIT if version == PROMPT_VERSION else f"{version}_nx"
     return f"{version}_cb" if cache_buster else version
 
 
@@ -287,11 +301,12 @@ def build_prompt(
     cell_timepoint: bool = False,
     group_size_mode: str = "aus",
     quellenzeile: bool = False,
+    n_explizit: bool = False,
 ) -> str:
     if cell_timepoint and target_timepoint:
         if quellenzeile:
-            return _prompt_v8(record, text, limit, target_timepoint, group_size_mode)
-        return _prompt_v7(record, text, limit, target_timepoint, group_size_mode)
+            return _mit_n_explizit(_prompt_v8(record, text, limit, target_timepoint, group_size_mode), n_explizit)
+        return _mit_n_explizit(_prompt_v7(record, text, limit, target_timepoint, group_size_mode), n_explizit)
     context = record["context"]
     fields = ", ".join(f'"{name}"' for name in FIELDS)
     berichtet = bool(last_timepoint or target_timepoint)
@@ -343,7 +358,7 @@ def build_prompt(
             "Use the values measured at the end of the intervention (post-test), not baseline values "
             "and not follow-up values from a later measurement point. "
         )
-    return (
+    prompt = (
         f"Publication excerpt:\n{text[:limit]}\n\n"
         f"Intervention: {context.get('intervention') or 'not stated'}\n"
         f"Comparator: {context.get('comparator') or 'not stated'}\n"
@@ -365,6 +380,12 @@ def build_prompt(
         "Omit a cell the paper does not report. "
         "Do not add commentary, markdown or code fences."
     )
+    return _mit_n_explizit(prompt, n_explizit)
+
+
+def _mit_n_explizit(prompt: str, n_explizit: bool) -> str:
+    """Haengt den N_EXPLICIT-Satz ans Prompt-Ende; ohne Flag byte-identisch."""
+    return f"{prompt} {N_EXPLIZIT_SATZ}" if n_explizit else prompt
 
 
 def _load_payload(content: str) -> tuple[dict[str, Any] | None, str]:
@@ -790,6 +811,11 @@ def main() -> int:
         help="v8: v7 plus erzwungene Quellenangabe (row_label, Spaltenkoepfe) vor den Zellen",
     )
     parser.add_argument(
+        "--n-explizit",
+        action="store_true",
+        help="N_EXPLICIT-Satz ans Prompt-Ende anhaengen (v2_timepoint_nx)",
+    )
+    parser.add_argument(
         "--speichere-reasoning",
         action="store_true",
         help="Denktext aus message.reasoning_content als reasoning_text in die Zeile schreiben (Request unveraendert)",
@@ -924,6 +950,7 @@ def main() -> int:
             cell_timepoint=args.cell_timepoint,
             group_size_mode=args.group_size_mode,
             quellenzeile=args.quellenzeile,
+            n_explizit=args.n_explizit,
         )
         prompt_version = bestimme_version(
             absolute_counts=args.absolute_counts,
@@ -933,6 +960,7 @@ def main() -> int:
             fallback=args.target_fallback,
             cell_timepoint=args.cell_timepoint,
             cache_buster=args.cache_buster,
+            n_explizit=args.n_explizit,
         )
         if args.quellenzeile:
             prompt_version = VERSION_QUELLENZEILE

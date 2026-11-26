@@ -22,6 +22,8 @@ ALIASE = {
     "v4_last_timepoint": "v4_last_timepoint",
     "v5_target_timepoint": "v5_target_timepoint",
     "v6_target_fallback": "v6_target_fallback",
+    # N_EXPLICIT (V2.2-J): v2-Prompt plus Zusatzsatz am Ende, eigener Name.
+    "v2_timepoint_nx": "v2_timepoint_nx",
 }
 
 KANONISCH = (
@@ -31,6 +33,7 @@ KANONISCH = (
     "v4_last_timepoint",
     "v5_target_timepoint",
     "v6_target_fallback",
+    "v2_timepoint_nx",
 )
 
 BESCHREIBUNG = {
@@ -40,6 +43,7 @@ BESCHREIBUNG = {
     "v4_last_timepoint": "letzter berichteter Messzeitpunkt, Zeitpunkte mitgeliefert",
     "v5_target_timepoint": "Zielzeitpunkt je Record als Vorgabe",
     "v6_target_fallback": "Zielzeitpunkt mit Rueckfall auf naechsten berichteten Zeitpunkt",
+    "v2_timepoint_nx": "v2-Prompt plus N_EXPLICIT-Satz zur Gruppengroesse am Prompt-Ende",
 }
 
 # Rolle einer Version in der Auswertung. "verworfen" heisst: im Dev-Lauf
@@ -55,6 +59,8 @@ STATUS = {
     "v4_last_timepoint": "verworfen",
     "v5_target_timepoint": "verworfen",
     "v6_target_fallback": "referenz",
+    # Noch kein Lauf ausgewertet; nur als eigene Bedingung vorgemerkt.
+    "v2_timepoint_nx": "experimentell",
 }
 
 
