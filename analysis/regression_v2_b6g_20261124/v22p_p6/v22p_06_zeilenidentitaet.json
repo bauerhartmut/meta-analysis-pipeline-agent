@@ -1,0 +1,52 @@
+{
+  "zweck": "P6: Zeilenidentitaet in der P2-Signatur",
+  "staende": {
+    "A_p2_referenz": {
+      "unbound": 56710,
+      "ambiguous": 511,
+      "bound": 29
+    },
+    "B_p5": {
+      "unbound": 56928,
+      "ambiguous": 293,
+      "bound": 29
+    },
+    "C_p6": {
+      "unbound": 56928,
+      "ambiguous": 290,
+      "bound": 32
+    }
+  },
+  "referenz_reproduziert": true,
+  "p6": {
+    "gewonnen": 3,
+    "verloren": 0,
+    "gewinn_gruende": {
+      "Arm, Outcome und Kennzahl belegt": 3
+    },
+    "verlust_gruende": {},
+    "gewinn_beispiele": [
+      "yun2024:114|PMC4319071|table2|11|3|12",
+      "yun2024:114|PMC4319071|table2|11|3|6",
+      "yun2024:481|PMC4144850|pmed-1001709-t002|22|4|0"
+    ],
+    "verlust_beispiele": []
+  },
+  "p6c_konkurrenztest": {
+    "bindungen_gesamt": 32,
+    "allein_gebunden": 32,
+    "nur_mit_konkurrenz_gebunden": [],
+    "bindungen_ohne_zeilenbeleg": 0
+  },
+  "zeilenidentitaet": {
+    "zuordnungen": 57250,
+    "mit_belegter_zeile": 57250,
+    "anteil": 1.0,
+    "mit_gruppenzeile": 26991
+  },
+  "reproduzierbarkeit": {
+    "hash_lauf_1": "a2fdea8399de5e23",
+    "hash_lauf_2": "a2fdea8399de5e23",
+    "identisch": true
+  }
+}
