@@ -1,0 +1,47 @@
+{
+ "quelle": "xml",
+ "zaehler": {
+  "fehlt": 705,
+  "keine_eindeutige_zelle": 693,
+  "hat_wert": 1387,
+  "konflikt": 30,
+  "fuellbar": 12
+ },
+ "mehrdeutige_felder": {
+  "comparator_group_size": 12,
+  "intervention_group_size": 2
+ },
+ "vorher": {
+  "tp": 1127,
+  "fp": 273,
+  "fn": 344,
+  "f1": 0.785092
+ },
+ "modi": {
+  "fehlend": {
+   "aenderungen": 12,
+   "richtig": 0,
+   "falsch": 12,
+   "precision": 0.0,
+   "nachher": {
+    "tp": 1127,
+    "fp": 285,
+    "fn": 344,
+    "f1": 0.781824
+   }
+  },
+  "konflikt": {
+   "aenderungen": 30,
+   "richtig": 3,
+   "falsch": 27,
+   "precision": 0.1,
+   "nachher": {
+    "tp": 1109,
+    "fp": 291,
+    "fn": 362,
+    "f1": 0.772553
+   }
+  }
+ },
+ "modus": "konflikt"
+}
