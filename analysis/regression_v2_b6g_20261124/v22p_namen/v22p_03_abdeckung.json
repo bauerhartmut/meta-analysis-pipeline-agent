@@ -1,0 +1,54 @@
+{
+  "zweck": "P2 vs P3: gleiche Regeln, P3 mit aufgeloesten Namen als Alias",
+  "p2": {
+    "status": {
+      "unbound": 56710,
+      "ambiguous": 511,
+      "bound": 29
+    },
+    "abdeckung": 0.0005,
+    "mehrdeutigkeitsanteil": 0.0089,
+    "ohne_zuordnung": 0.9906,
+    "signaturen": 22,
+    "signaturen_eindeutig": 22
+  },
+  "p3": {
+    "status": {
+      "unbound": 56503,
+      "ambiguous": 721,
+      "bound": 26
+    },
+    "abdeckung": 0.0005,
+    "mehrdeutigkeitsanteil": 0.0126,
+    "ohne_zuordnung": 0.987,
+    "signaturen": 20,
+    "signaturen_eindeutig": 20
+  },
+  "delta": {
+    "gebunden": -3,
+    "abdeckung": 0.0,
+    "unbound": -207
+  },
+  "arm_verteilung_p3": {
+    "unbekannt": 48508,
+    "comparator": 6583,
+    "intervention": 2159
+  },
+  "arm_status_p3": {
+    "unbound": 48496,
+    "bound": 8742,
+    "ambiguous": 12
+  },
+  "begruendungen_p3": {
+    "Kennzahl der Zahl nicht bestimmbar": 28342,
+    "Arm: Orientierung nicht bestimmbar": 13757,
+    "mindestens ein Teil mehrdeutig": 5355,
+    "Arm: Spalte 3 traegt keinen Armnamen (Kopf: 'Incidence rate per 100 pa": 710,
+    "Outcome: kein Outcome im Kontext": 573,
+    "Arm: Spalte 4 traegt keinen Armnamen (Kopf: 'Intervention Groupa | Mea": 510,
+    "Arm: Spalte 2 traegt keinen Armnamen (Kopf: 'Metformin (n = 21)')": 468,
+    "Arm: Spalte 3 traegt keinen Armnamen (Kopf: 'Pioglitazone (n = 16)')": 468,
+    "Arm: Spalte 4 traegt keinen Armnamen (Kopf: 'Group D (ACCF group)')": 460,
+    "Arm: Spalte 2 traegt keinen Armnamen (Kopf: 'Group B (ACVC group)')": 400
+  }
+}

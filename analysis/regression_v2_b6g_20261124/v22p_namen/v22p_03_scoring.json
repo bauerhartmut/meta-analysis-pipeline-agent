@@ -1,0 +1,828 @@
+{
+  "zweck": "P3-Scoring mit aufgeloesten Namen; Referenzwerte nur hier",
+  "zuordnungen": 185367,
+  "anker_20": {
+    "zellen": 20,
+    "wert_als_kandidat": 20,
+    "davon_gebunden": 4,
+    "arm_korrekt": 2,
+    "kennzahl_korrekt": 2,
+    "abdeckung_der_zellen": 0.1,
+    "fehlgriffquote": 0.5,
+    "zeilen": [
+      {
+        "record_id": "yun2024:110",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.13,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 36,
+        "gebunden": 4,
+        "arm_korrekt": true,
+        "kennzahl_korrekt": true,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "bound"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:110",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.13,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 36,
+        "gebunden": 4,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "bound"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:111",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.13,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 36,
+        "gebunden": 4,
+        "arm_korrekt": true,
+        "kennzahl_korrekt": true,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "bound"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:111",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.13,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 36,
+        "gebunden": 4,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "bound"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:112",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 3.76,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 12,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:112",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 3.92,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:113",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 3.81,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 12,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:113",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 3.92,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:114",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.08,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 42,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "ci_unten",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "ci_unten",
+            "unbound"
+          ],
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "ci_unten",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:115",
+        "split": "dev379",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.08,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 42,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "ci_unten",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "ci_unten",
+            "unbound"
+          ],
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "ci_unten",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:115",
+        "split": "dev379",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC4319071",
+        "gold": 0.08,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 42,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "ci_unten",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "ci_unten",
+            "unbound"
+          ],
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "ci_unten",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:202",
+        "split": "disjunkt320",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 87.12,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:202",
+        "split": "disjunkt320",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 70.91,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:203",
+        "split": "disjunkt320",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 0.84,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 12,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "sd",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:203",
+        "split": "disjunkt320",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 2.43,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:205",
+        "split": "disjunkt320",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 16.29,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:205",
+        "split": "disjunkt320",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 2.11,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:206",
+        "split": "disjunkt320",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 288.11,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:207",
+        "split": "disjunkt320",
+        "field": "comparator_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 191.46,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "comparator",
+            "se",
+            "ambiguous"
+          ],
+          [
+            "comparator",
+            "se",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:207",
+        "split": "disjunkt320",
+        "field": "intervention_standard_deviation",
+        "dokument": "PMC5380326",
+        "gold": 298.86,
+        "erwartete_kennzahl": "se",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 6,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "se",
+            "unbound"
+          ]
+        ]
+      }
+    ]
+  },
+  "treffer_15": {
+    "zellen": 15,
+    "wert_als_kandidat": 2,
+    "davon_gebunden": 0,
+    "arm_korrekt": 0,
+    "kennzahl_korrekt": 0,
+    "abdeckung_der_zellen": 0.0,
+    "fehlgriffquote": null,
+    "zeilen": [
+      {
+        "record_id": "yun2024:10",
+        "split": "disjunkt320",
+        "field": "comparator_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:10",
+        "split": "disjunkt320",
+        "field": "intervention_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:11",
+        "split": "disjunkt320",
+        "field": "comparator_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:11",
+        "split": "disjunkt320",
+        "field": "intervention_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:135",
+        "split": "disjunkt320",
+        "field": "comparator_group_size",
+        "dokument": "PMC4574984",
+        "gold": 231.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 12,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "percent",
+            "unbound"
+          ],
+          [
+            "unbekannt",
+            "unbekannt",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:137",
+        "split": "dev379",
+        "field": "intervention_group_size",
+        "dokument": "PMC4709985",
+        "gold": 121.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 1,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": [
+          [
+            "unbekannt",
+            "unbekannt",
+            "unbound"
+          ]
+        ]
+      },
+      {
+        "record_id": "yun2024:173",
+        "split": "dev379",
+        "field": "comparator_events",
+        "dokument": "PMC5079604",
+        "gold": 12.0,
+        "erwartete_kennzahl": "events",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:173",
+        "split": "dev379",
+        "field": "intervention_events",
+        "dokument": "PMC5079604",
+        "gold": 13.0,
+        "erwartete_kennzahl": "events",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:174",
+        "split": "dev379",
+        "field": "comparator_events",
+        "dokument": "PMC5079604",
+        "gold": 11.0,
+        "erwartete_kennzahl": "events",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:174",
+        "split": "dev379",
+        "field": "intervention_events",
+        "dokument": "PMC5079604",
+        "gold": 9.0,
+        "erwartete_kennzahl": "events",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:8",
+        "split": "disjunkt320",
+        "field": "comparator_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:8",
+        "split": "disjunkt320",
+        "field": "intervention_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:85",
+        "split": "dev379",
+        "field": "intervention_events",
+        "dokument": "PMC3687098",
+        "gold": 6953.0,
+        "erwartete_kennzahl": "events",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:9",
+        "split": "disjunkt320",
+        "field": "comparator_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "comparator",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      },
+      {
+        "record_id": "yun2024:9",
+        "split": "disjunkt320",
+        "field": "intervention_group_size",
+        "dokument": "PMC2363753",
+        "gold": 20.0,
+        "erwartete_kennzahl": "n",
+        "erwarteter_arm": "intervention",
+        "kandidaten": 0,
+        "gebunden": 0,
+        "arm_korrekt": false,
+        "kennzahl_korrekt": false,
+        "gefundene_signaturen": []
+      }
+    ]
+  }
+}
