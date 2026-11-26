@@ -1,0 +1,974 @@
+{
+  "zweck": "Quellenuebergreifende Extraktion mit Modellzuordnung (Experiment 8)",
+  "hinweis": "Kandidaten stammen ausschliesslich aus den Quelldokumenten; V2 ist nur Vergleichsmassstab. Gold, Matching, Scorer und Test-Split unveraendert. Die Modellantwort nennt nur Kandidaten-IDs; freie Zahlen werden verworfen.",
+  "selbsttest_faelle": 4,
+  "records": 40,
+  "dokumente": 40,
+  "trocken": false,
+  "modell": "gwdg/glm-5.3",
+  "bilanz_v2_teilmenge": {
+    "tp": 114,
+    "fp": 25,
+    "fn": 41,
+    "precision": 0.820144,
+    "recall": 0.735484,
+    "f1": 0.77551
+  },
+  "bilanz_v22r": {
+    "tp": 56,
+    "fp": 28,
+    "fn": 99,
+    "precision": 0.666667,
+    "recall": 0.36129,
+    "f1": 0.468619
+  },
+  "stufen": {
+    "gold_cells": 155,
+    "pool_recall": {
+      "hits": 130,
+      "gold": 155,
+      "share": 0.83871
+    },
+    "prompt_recall": {
+      "hits": 95,
+      "gold": 155,
+      "share": 0.612903
+    },
+    "key_recall": {
+      "hits": 56,
+      "gold": 155,
+      "share": 0.36129
+    }
+  },
+  "felder": {
+    "intervention_group_size": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 20,
+      "precision": 0.8261,
+      "recall": 0.4872,
+      "f1": 0.6129
+    },
+    "intervention_events": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.6667,
+      "recall": 0.25,
+      "f1": 0.3636
+    },
+    "intervention_mean": {
+      "tp": 4,
+      "fp": 9,
+      "fn": 14,
+      "precision": 0.3077,
+      "recall": 0.2222,
+      "f1": 0.2581
+    },
+    "intervention_standard_deviation": {
+      "tp": 4,
+      "fp": 3,
+      "fn": 8,
+      "precision": 0.5714,
+      "recall": 0.3333,
+      "f1": 0.4211
+    },
+    "comparator_group_size": {
+      "tp": 18,
+      "fp": 4,
+      "fn": 21,
+      "precision": 0.8182,
+      "recall": 0.4615,
+      "f1": 0.5902
+    },
+    "comparator_events": {
+      "tp": 2,
+      "fp": 1,
+      "fn": 6,
+      "precision": 0.6667,
+      "recall": 0.25,
+      "f1": 0.3636
+    },
+    "comparator_mean": {
+      "tp": 3,
+      "fp": 6,
+      "fn": 16,
+      "precision": 0.3333,
+      "recall": 0.1579,
+      "f1": 0.2143
+    },
+    "comparator_standard_deviation": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 8,
+      "precision": 1.0,
+      "recall": 0.3333,
+      "f1": 0.5
+    }
+  },
+  "vergleich_zu_v2": {
+    "gewinne": 2,
+    "verluste": 60,
+    "netto": -58,
+    "beispiele": [
+      {
+        "record_id": "yun2024:3",
+        "feld": "intervention_mean",
+        "wert": 50.6,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:6",
+        "feld": "comparator_group_size",
+        "wert": 246.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:6",
+        "feld": "comparator_mean",
+        "wert": 0.04,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:264",
+        "feld": "comparator_events",
+        "wert": 7.0,
+        "art": "gewinn"
+      },
+      {
+        "record_id": "yun2024:264",
+        "feld": "intervention_events",
+        "wert": 17.0,
+        "art": "gewinn"
+      },
+      {
+        "record_id": "yun2024:574",
+        "feld": "comparator_group_size",
+        "wert": 11.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:574",
+        "feld": "intervention_group_size",
+        "wert": 11.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:20",
+        "feld": "comparator_events",
+        "wert": 0.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:20",
+        "feld": "intervention_events",
+        "wert": 0.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:36",
+        "feld": "comparator_events",
+        "wert": 3.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:36",
+        "feld": "comparator_group_size",
+        "wert": 14.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:545",
+        "feld": "comparator_mean",
+        "wert": -0.1,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:545",
+        "feld": "intervention_mean",
+        "wert": -0.1,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:383",
+        "feld": "comparator_mean",
+        "wert": 0.79,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:383",
+        "feld": "intervention_mean",
+        "wert": 0.98,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:408",
+        "feld": "comparator_group_size",
+        "wert": 99.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:408",
+        "feld": "intervention_group_size",
+        "wert": 90.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:83",
+        "feld": "comparator_mean",
+        "wert": 9.1,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:83",
+        "feld": "comparator_standard_deviation",
+        "wert": 9.9,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:274",
+        "feld": "comparator_group_size",
+        "wert": 33.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:274",
+        "feld": "comparator_mean",
+        "wert": -0.5,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:84",
+        "feld": "comparator_group_size",
+        "wert": 6885.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:84",
+        "feld": "intervention_group_size",
+        "wert": 7726.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:88",
+        "feld": "comparator_group_size",
+        "wert": 23.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:486",
+        "feld": "comparator_group_size",
+        "wert": 44.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:486",
+        "feld": "comparator_mean",
+        "wert": 9.9,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:511",
+        "feld": "comparator_group_size",
+        "wert": 117.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:511",
+        "feld": "comparator_mean",
+        "wert": -28.7,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:637",
+        "feld": "comparator_group_size",
+        "wert": 15.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:100",
+        "feld": "comparator_group_size",
+        "wert": 37.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:100",
+        "feld": "intervention_group_size",
+        "wert": 40.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:689",
+        "feld": "comparator_events",
+        "wert": 84.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:689",
+        "feld": "comparator_group_size",
+        "wert": 104.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:287",
+        "feld": "comparator_group_size",
+        "wert": 19.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:287",
+        "feld": "intervention_group_size",
+        "wert": 19.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:110",
+        "feld": "comparator_group_size",
+        "wert": 434.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:296",
+        "feld": "comparator_mean",
+        "wert": -4.2,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:296",
+        "feld": "intervention_mean",
+        "wert": -1.4,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:121",
+        "feld": "comparator_events",
+        "wert": 2.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:121",
+        "feld": "comparator_group_size",
+        "wert": 24.0,
+        "art": "verlust"
+      }
+    ]
+  },
+  "quelle": {
+    "pool": 13688,
+    "prompt": 6564,
+    "je_record_pool": 342.2,
+    "je_record_prompt": 164.1
+  },
+  "kosten": {
+    "modellaufrufe": 40,
+    "prompt_tokens": 522245,
+    "completion_tokens": 5420,
+    "reasoning_tokens": 3955,
+    "tokens_je_record": 13056.1,
+    "sekunden": 190.22,
+    "sekunden_je_record": 4.76
+  },
+  "protokoll": [
+    {
+      "record_id": "yun2024:581",
+      "status": "ok",
+      "tabellen_zeilen": 53,
+      "tabelle": 225,
+      "prosa": 214,
+      "pool": 366,
+      "prompt_kandidaten": 213,
+      "prompt_tokens": 15565,
+      "completion_tokens": 176,
+      "reasoning_tokens": 116,
+      "elapsed_s": 1.91,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:3",
+      "status": "ok",
+      "tabellen_zeilen": 35,
+      "tabelle": 195,
+      "prosa": 210,
+      "pool": 337,
+      "prompt_kandidaten": 265,
+      "prompt_tokens": 16395,
+      "completion_tokens": 192,
+      "reasoning_tokens": 158,
+      "elapsed_s": 1.72,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:6",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 119,
+      "pool": 106,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 7232,
+      "completion_tokens": 76,
+      "reasoning_tokens": 40,
+      "elapsed_s": 0.78,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:615",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 281,
+      "pool": 227,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 8773,
+      "completion_tokens": 45,
+      "reasoning_tokens": 38,
+      "elapsed_s": 9.73,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:264",
+      "status": "ok",
+      "tabellen_zeilen": 33,
+      "tabelle": 251,
+      "prosa": 214,
+      "pool": 417,
+      "prompt_kandidaten": 243,
+      "prompt_tokens": 19195,
+      "completion_tokens": 258,
+      "reasoning_tokens": 198,
+      "elapsed_s": 1.98,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:267",
+      "status": "ok",
+      "tabellen_zeilen": 22,
+      "tabelle": 134,
+      "prosa": 118,
+      "pool": 227,
+      "prompt_kandidaten": 120,
+      "prompt_tokens": 7842,
+      "completion_tokens": 109,
+      "reasoning_tokens": 47,
+      "elapsed_s": 0.78,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:17",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 64,
+      "pool": 58,
+      "prompt_kandidaten": 58,
+      "prompt_tokens": 4848,
+      "completion_tokens": 95,
+      "reasoning_tokens": 88,
+      "elapsed_s": 0.77,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:685",
+      "status": "ok",
+      "tabellen_zeilen": 31,
+      "tabelle": 475,
+      "prosa": 330,
+      "pool": 749,
+      "prompt_kandidaten": 300,
+      "prompt_tokens": 21987,
+      "completion_tokens": 172,
+      "reasoning_tokens": 95,
+      "elapsed_s": 1.91,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:574",
+      "status": "ok",
+      "tabellen_zeilen": 11,
+      "tabelle": 77,
+      "prosa": 152,
+      "pool": 171,
+      "prompt_kandidaten": 152,
+      "prompt_tokens": 12265,
+      "completion_tokens": 123,
+      "reasoning_tokens": 116,
+      "elapsed_s": 1.28,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:20",
+      "status": "ok",
+      "tabellen_zeilen": 49,
+      "tabelle": 153,
+      "prosa": 105,
+      "pool": 240,
+      "prompt_kandidaten": 219,
+      "prompt_tokens": 15686,
+      "completion_tokens": 64,
+      "reasoning_tokens": 30,
+      "elapsed_s": 0.95,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:382",
+      "status": "ok",
+      "tabellen_zeilen": 39,
+      "tabelle": 212,
+      "prosa": 218,
+      "pool": 397,
+      "prompt_kandidaten": 277,
+      "prompt_tokens": 18995,
+      "completion_tokens": 87,
+      "reasoning_tokens": 25,
+      "elapsed_s": 1.45,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:556",
+      "status": "ok",
+      "tabellen_zeilen": 14,
+      "tabelle": 108,
+      "prosa": 193,
+      "pool": 257,
+      "prompt_kandidaten": 110,
+      "prompt_tokens": 8424,
+      "completion_tokens": 35,
+      "reasoning_tokens": 28,
+      "elapsed_s": 3.95,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:36",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 436,
+      "pool": 325,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 10564,
+      "completion_tokens": 370,
+      "reasoning_tokens": 349,
+      "elapsed_s": 2.11,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:268",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 140,
+      "pool": 89,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 7513,
+      "completion_tokens": 24,
+      "reasoning_tokens": 17,
+      "elapsed_s": 0.56,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:545",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 297,
+      "pool": 194,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 7459,
+      "completion_tokens": 382,
+      "reasoning_tokens": 258,
+      "elapsed_s": 3.3,
+      "zugeordnet": 8,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:55",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 69,
+      "pool": 59,
+      "prompt_kandidaten": 59,
+      "prompt_tokens": 4191,
+      "completion_tokens": 98,
+      "reasoning_tokens": 62,
+      "elapsed_s": 0.67,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:383",
+      "status": "ok",
+      "tabellen_zeilen": 14,
+      "tabelle": 162,
+      "prosa": 182,
+      "pool": 269,
+      "prompt_kandidaten": 208,
+      "prompt_tokens": 15508,
+      "completion_tokens": 170,
+      "reasoning_tokens": 108,
+      "elapsed_s": 1.36,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:61",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 140,
+      "pool": 119,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 7851,
+      "completion_tokens": 96,
+      "reasoning_tokens": 60,
+      "elapsed_s": 0.77,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:67",
+      "status": "ok",
+      "tabellen_zeilen": 47,
+      "tabelle": 242,
+      "prosa": 203,
+      "pool": 394,
+      "prompt_kandidaten": 206,
+      "prompt_tokens": 15835,
+      "completion_tokens": 86,
+      "reasoning_tokens": 52,
+      "elapsed_s": 1.06,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:408",
+      "status": "ok",
+      "tabellen_zeilen": 75,
+      "tabelle": 440,
+      "prosa": 158,
+      "pool": 556,
+      "prompt_kandidaten": 300,
+      "prompt_tokens": 23084,
+      "completion_tokens": 153,
+      "reasoning_tokens": 90,
+      "elapsed_s": 1.95,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:83",
+      "status": "ok",
+      "tabellen_zeilen": 30,
+      "tabelle": 174,
+      "prosa": 283,
+      "pool": 386,
+      "prompt_kandidaten": 232,
+      "prompt_tokens": 20717,
+      "completion_tokens": 155,
+      "reasoning_tokens": 121,
+      "elapsed_s": 1.59,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:274",
+      "status": "ok",
+      "tabellen_zeilen": 75,
+      "tabelle": 609,
+      "prosa": 320,
+      "pool": 835,
+      "prompt_kandidaten": 275,
+      "prompt_tokens": 25192,
+      "completion_tokens": 156,
+      "reasoning_tokens": 149,
+      "elapsed_s": 2.3,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:84",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 888,
+      "pool": 679,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 9317,
+      "completion_tokens": 60,
+      "reasoning_tokens": 53,
+      "elapsed_s": 0.81,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:88",
+      "status": "ok",
+      "tabellen_zeilen": 31,
+      "tabelle": 230,
+      "prosa": 241,
+      "pool": 415,
+      "prompt_kandidaten": 287,
+      "prompt_tokens": 18319,
+      "completion_tokens": 164,
+      "reasoning_tokens": 74,
+      "elapsed_s": 1.39,
+      "zugeordnet": 6,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:486",
+      "status": "ok",
+      "tabellen_zeilen": 62,
+      "tabelle": 206,
+      "prosa": 256,
+      "pool": 354,
+      "prompt_kandidaten": 110,
+      "prompt_tokens": 8551,
+      "completion_tokens": 105,
+      "reasoning_tokens": 84,
+      "elapsed_s": 0.95,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:89",
+      "status": "ok",
+      "tabellen_zeilen": 3,
+      "tabelle": 3,
+      "prosa": 106,
+      "pool": 97,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 5723,
+      "completion_tokens": 152,
+      "reasoning_tokens": 102,
+      "elapsed_s": 81.36,
+      "zugeordnet": 3,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:284",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 72,
+      "pool": 52,
+      "prompt_kandidaten": 52,
+      "prompt_tokens": 3642,
+      "completion_tokens": 106,
+      "reasoning_tokens": 70,
+      "elapsed_s": 0.75,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:511",
+      "status": "ok",
+      "tabellen_zeilen": 32,
+      "tabelle": 171,
+      "prosa": 507,
+      "pool": 491,
+      "prompt_kandidaten": 245,
+      "prompt_tokens": 17973,
+      "completion_tokens": 117,
+      "reasoning_tokens": 85,
+      "elapsed_s": 1.44,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:637",
+      "status": "ok",
+      "tabellen_zeilen": 24,
+      "tabelle": 76,
+      "prosa": 280,
+      "pool": 292,
+      "prompt_kandidaten": 147,
+      "prompt_tokens": 10966,
+      "completion_tokens": 194,
+      "reasoning_tokens": 187,
+      "elapsed_s": 1.91,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:100",
+      "status": "ok",
+      "tabellen_zeilen": 82,
+      "tabelle": 403,
+      "prosa": 231,
+      "pool": 592,
+      "prompt_kandidaten": 300,
+      "prompt_tokens": 18610,
+      "completion_tokens": 143,
+      "reasoning_tokens": 51,
+      "elapsed_s": 1.45,
+      "zugeordnet": 6,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:689",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 441,
+      "pool": 366,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 14139,
+      "completion_tokens": 100,
+      "reasoning_tokens": 93,
+      "elapsed_s": 16.58,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:287",
+      "status": "ok",
+      "tabellen_zeilen": 17,
+      "tabelle": 211,
+      "prosa": 350,
+      "pool": 446,
+      "prompt_kandidaten": 296,
+      "prompt_tokens": 25745,
+      "completion_tokens": 132,
+      "reasoning_tokens": 125,
+      "elapsed_s": 29.89,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:110",
+      "status": "ok",
+      "tabellen_zeilen": 150,
+      "tabelle": 848,
+      "prosa": 501,
+      "pool": 1229,
+      "prompt_kandidaten": 300,
+      "prompt_tokens": 22604,
+      "completion_tokens": 304,
+      "reasoning_tokens": 297,
+      "elapsed_s": 2.67,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:116",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 248,
+      "pool": 192,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 6741,
+      "completion_tokens": 92,
+      "reasoning_tokens": 56,
+      "elapsed_s": 0.84,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:296",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 307,
+      "pool": 269,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 10072,
+      "completion_tokens": 119,
+      "reasoning_tokens": 71,
+      "elapsed_s": 1.01,
+      "zugeordnet": 3,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:302",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 141,
+      "pool": 87,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 8002,
+      "completion_tokens": 64,
+      "reasoning_tokens": 28,
+      "elapsed_s": 0.7,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:661",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 147,
+      "pool": 105,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 5946,
+      "completion_tokens": 108,
+      "reasoning_tokens": 44,
+      "elapsed_s": 0.8,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:121",
+      "status": "ok",
+      "tabellen_zeilen": 112,
+      "tabelle": 500,
+      "prosa": 378,
+      "pool": 750,
+      "prompt_kandidaten": 300,
+      "prompt_tokens": 21674,
+      "completion_tokens": 159,
+      "reasoning_tokens": 152,
+      "elapsed_s": 1.8,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:125",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 370,
+      "pool": 212,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 5959,
+      "completion_tokens": 32,
+      "reasoning_tokens": 25,
+      "elapsed_s": 0.64,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:639",
+      "status": "ok",
+      "tabellen_zeilen": 0,
+      "tabelle": 0,
+      "prosa": 345,
+      "pool": 282,
+      "prompt_kandidaten": 86,
+      "prompt_tokens": 13141,
+      "completion_tokens": 147,
+      "reasoning_tokens": 113,
+      "elapsed_s": 1.38,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    }
+  ],
+  "predictions_sha256": "98f87a3e7e6b3ca4b25611b2d2e854dbae7be1496d156d32103093022b40befe"
+}
