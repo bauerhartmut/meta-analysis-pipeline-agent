@@ -121,7 +121,11 @@ wertgleich mit Gold - dort ist es eine Rundungs-, keine Ableitungsfrage).
 
 ## Teil c: die 123 nicht ableitbaren Zellen
 
-`v22o_c_rest.py`, regelbasiert (Spur, kein Beweis):
+`v22o_c_rest.py`, regelbasiert. Nach der Stichprobenpruefung
+(`STICHPROBEN_PRUEFUNG.md`) gilt: **die Einordnung ist dokumentweit, nicht
+zellgebunden** - sie sagt, warum eine Zahl fehlen koennte, nicht wo sie steht.
+Von 54 als "nur in einer Abbildung" gefuehrten Zellen hat genau 1 einen
+Zahlentreffer im Text, von 17 "supplement"-Zellen keine.
 
 | Einordnung | Zellen |
 |---|---|
@@ -132,25 +136,43 @@ wertgleich mit Gold - dort ist es eine Rundungs-, keine Ableitungsfrage).
 
 ## Teil d: beide F1-Zahlen und die Obergrenzen
 
-`v22o_d_obergrenzen.py`. TP und FP bleiben wie in V2.0; gekuerzt wird nur der
-Gold-Nenner, und zwar um Zellen, die im Audit als FN belegt sind.
+`v22o_d_obergrenzen.py`. **Drei Groessen, die nicht vermischt werden duerfen:**
+
+1. **Realisierter Gewinn: 0.** Es gab keinen Modelllauf. Keine Zahl in diesem
+   Abschnitt ist eine gemessene Modellleistung.
+2. **Nenner-Korrektur** (Zeilen 2 und 3 der Tabelle): dieselben TP/FP, nur der
+   Gold-Nenner ohne Zellen, deren Goldwert nicht woertlich im Text steht. Das
+   aendert die Metrik, nicht das Koennen des Modells.
+3. **Obergrenzen** (Zeilen 4 und 5): hypothetisch - jede gerettete Zelle wird
+   als TP angenommen, ohne neue FP. Sie zeigen die Grenze des Verfahrens, nicht
+   ein Ergebnis.
+
+TP und FP bleiben wie in V2.0; gekuerzt wird nur der Gold-Nenner, und zwar um
+Zellen, die im Audit als FN belegt sind.
 
 | Variante | Dev TP/FP/FN | Dev F1 | disjunkt TP/FP/FN | disjunkt F1 |
 |---|---|---|---|---|
 | gesamt (V2.0) | 1086/261/385 | **0,7708** | 941/250/361 | **0,7549** |
 | nur woertlich belegte Zellen (-149) | 1086/261/317 | **0,7898** | 941/250/280 | **0,7803** |
 | woertlich + v22g (-196) | 1086/261/273 | 0,8027 | 941/250/277 | 0,7812 |
-| Obergrenze streng (+35: 15 nur-XML + 20 abgeleitet) | 1103/261/368 | 0,7781 | 959/250/343 | 0,7638 |
-| Obergrenze weit (+81: zusaetzlich 46 Ziffernfunde) | 1190/261/281 | 0,8145 | 964/250/338 | 0,7663 |
+| Obergrenze streng, hypothetisch (+35: 15 nur-XML + 20 abgeleitet) | 1103/261/368 | 0,7781 | 959/250/343 | 0,7638 |
+| Obergrenze weit, hypothetisch (+81: zusaetzlich 46 Ziffernfunde) | 1190/261/281 | 0,8145 | 964/250/338 | 0,7663 |
 
 Die beiden geforderten Zahlen: **F1 gesamt 0,7708 / 0,7549**, **F1 nur
 woertlich belegte Zellen 0,7898 / 0,7803** (Dev/disjunkt).
 
-Die Obergrenze "streng" ist die belastbare: selbst wenn alle 15 XML-only-Zellen
-und alle 20 abgeleiteten SD-Zellen zu TP wuerden, steigt Dev-F1 um **0,007**
-auf 0,7781 und disjunkt um 0,009 auf 0,7638. Die weite Variante enthaelt 46
-Ziffernfunde ohne Armbezug und ist als Obergrenze anzusehen, nicht als Plan
-(Dev 0,8145).
+Belastbarer, aber noch nicht realisierter Gewinn gegenueber V2.0: Dev **+0,007**
+(0,7708 -> 0,7781), disjunkt **+0,009** (0,7549 -> 0,7638). Wer den Gewinn als
++0,000 fuer disjunkt notiert, verwechselt ihn mit dem Nenner-Effekt der
+Zeilen 2/3.
+
+Die strenge Obergrenze setzt voraus, dass alle 15 XML-only-Zellen und alle 20
+abgeleiteten SD-Zellen fehlerfrei zu TP werden - ohne einen einzigen neuen FP.
+Sie ist damit eine Grenze des Verfahrens, kein Plan. Die weite Variante
+enthaelt zusaetzlich 46 blosse Ziffernfunde ohne Arm-, Outcome- oder
+Zeitpunktbezug; nach der Stichprobenpruefung (`STICHPROBEN_PRUEFUNG.md`) sind
+davon mehrere nachweislich falsch gebunden. Sie ist nur als Decke zu lesen
+(Dev 0,8145) und darf nicht als Modellleistung zitiert werden.
 
 ## Teil e: Stichprobe
 
@@ -159,6 +181,11 @@ Kontextauszug und Fundstelle (`v22o_e_stichprobe.json`). Klassen:
 `derived` 20, `sd_woertlich_gerundet` 7, `vorhanden_im_text` 46,
 `nur_abbildung` 54, `keine_spur` 46, `supplement` 17,
 `andere_formatierung` 6.
+
+Die Stichprobe wurde am 26.11. nachtraeglich geprueft; Ergebnis und konkrete
+Fehlbindungen in `STICHPROBEN_PRUEFUNG.md`. Kurzfassung: `derived` haelt
+(20/20), `sd_woertlich_gerundet` haelt 5/7, die uebrigen Klassen sind
+Dokument-Spuren und als Zellbeleg unbrauchbar.
 
 ## Grenzen
 
