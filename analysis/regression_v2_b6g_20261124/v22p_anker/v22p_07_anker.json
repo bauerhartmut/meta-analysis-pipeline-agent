@@ -1,0 +1,999 @@
+{
+  "zweck": "20 SE-Anker vierdimensional: Zahl, Arm, Outcome, Zeitpunkt",
+  "anker": 20,
+  "eindeutige_ankerzellen": 0,
+  "zahl_als_kandidat": 20,
+  "treffer_je_dimension": {
+    "zahl": 0,
+    "arm": 0,
+    "outcome": 0,
+    "zeitpunkt": 0
+  },
+  "vollstaendig": 0,
+  "falsch_gebunden": 0,
+  "mehrdeutig": 20,
+  "nicht_gebunden": 0,
+  "zeitpunkt_dimension": "strukturell belegt, nicht referenzgeprueft",
+  "einzelfaelle": [
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "kandidaten": 36,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "ambiguous",
+          "begruendung": "Zelle auf 2 Outcomes gebunden; keine davon strukturell bevor"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:110",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "kandidaten": 36,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "ambiguous",
+          "begruendung": "Zelle auf 2 Outcomes gebunden; keine davon strukturell bevor"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "kandidaten": 36,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "ambiguous",
+          "begruendung": "Zelle auf 2 Outcomes gebunden; keine davon strukturell bevor"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:111",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.13,
+      "erwartetes_outcome": "High-energy snack intake",
+      "kandidaten": 36,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 7,
+          "spalte": 6,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "ambiguous",
+          "begruendung": "Zelle auf 2 Outcomes gebunden; keine davon strukturell bevor"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 3.76,
+      "erwartetes_outcome": "Vegetable intake",
+      "kandidaten": 12,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen; Outcome: nu"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 4,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Outcome: nur 1 Token-Treffer in abschnitt; zu schwach fuer e"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 8,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen; Outcome: nu"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:112",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 3.92,
+      "erwartetes_outcome": "Vegetable intake",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "Vegetable intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "mindestens ein Teil mehrdeutig; Arm: Zeilenlabel 'Plus' trae"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 3.81,
+      "erwartetes_outcome": "Vegetable intake",
+      "kandidaten": 12,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 12,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen; Outcome: nu"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 9,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 3.92,
+      "erwartetes_outcome": "Vegetable intake",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 4,
+          "arm": "unbekannt",
+          "outcome": "Vegetable intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "mindestens ein Teil mehrdeutig; Arm: Zeilenlabel 'Plus' trae"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:114",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.08,
+      "erwartetes_outcome": "Fruit intake",
+      "kandidaten": 42,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 2,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Outcome: nur 1 Token-Treffer in abschnitt; zu schwach fuer e"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 12,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen; Outcome: nu"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.08,
+      "erwartetes_outcome": "Fruit intake",
+      "kandidaten": 42,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 2,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Outcome: nur 1 Token-Treffer in abschnitt; zu schwach fuer e"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 12,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen; Outcome: nu"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 0.08,
+      "erwartetes_outcome": "Fruit intake",
+      "kandidaten": 42,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "table2",
+          "zeile": 11,
+          "spalte": 2,
+          "arm": "comparator",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Outcome: nur 1 Token-Treffer in abschnitt; zu schwach fuer e"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 12,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Basic' traegt keinen Armnamen; Outcome: nu"
+        },
+        {
+          "tabelle": "table2",
+          "zeile": 13,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "High-energy snack intake",
+          "zeitpunkt": "follow_up",
+          "status": "unbound",
+          "begruendung": "Arm: Zeilenlabel 'Plus' traegt keinen Armnamen; Outcome: nur"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 87.12,
+      "erwartetes_outcome": "Interferon gamma-induced protein 10",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:202",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 70.91,
+      "erwartetes_outcome": "Interferon gamma-induced protein 10",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "mindestens ein Teil mehrdeutig; Arm: Orientierung nicht best"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 3,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 0.84,
+      "erwartetes_outcome": "Vitamin D levels",
+      "kandidaten": 18,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t001",
+          "zeile": 10,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "baseline",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 10,
+          "spalte": 6,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "offen",
+          "status": "unbound",
+          "begruendung": "Vergleichsspalte (p-Wert): keine Arm- oder Kennzahlbindung; "
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:203",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 2.43,
+      "erwartetes_outcome": "Vitamin D levels",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "mindestens ein Teil mehrdeutig; Arm: Orientierung nicht best"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 2,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 16.29,
+      "erwartetes_outcome": "Interleukin 2",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:205",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 2.11,
+      "erwartetes_outcome": "Interleukin 2",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "mindestens ein Teil mehrdeutig; Arm: Orientierung nicht best"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 5,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:206",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 288.11,
+      "erwartetes_outcome": "Dipeptidyl peptidase-4",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 4,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 4,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 4,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "arm": "comparator",
+      "field": "comparator_standard_deviation",
+      "pruefwert": 191.46,
+      "erwartetes_outcome": "Tumor necrosis factor alpha",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 2,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:207",
+      "dokument": "PMC5380326",
+      "arm": "intervention",
+      "field": "intervention_standard_deviation",
+      "pruefwert": 298.86,
+      "erwartetes_outcome": "Tumor necrosis factor alpha",
+      "kandidaten": 6,
+      "gebunden": 0,
+      "zahl_als_kandidat": true,
+      "zahl": false,
+      "arm_ok": false,
+      "outcome_ok": false,
+      "zeitpunkt_ok": false,
+      "zeitpunkt_referenz": null,
+      "vollstaendig": false,
+      "fundstellen": [
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "Vitamin D levels",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "mindestens ein Teil mehrdeutig; Arm: Orientierung nicht best"
+        },
+        {
+          "tabelle": "pone.0174608.t002",
+          "zeile": 12,
+          "spalte": 5,
+          "arm": "unbekannt",
+          "outcome": "",
+          "zeitpunkt": "endpunkt",
+          "status": "unbound",
+          "begruendung": "Arm: Orientierung nicht bestimmbar; Outcome: kein Outcome-To"
+        }
+      ]
+    }
+  ]
+}
