@@ -1,0 +1,615 @@
+{
+  "zweck": "Selektiver Hybrid-V2-Vergleich auf der 1B-Pilotmenge",
+  "hinweis": "Stand B entfaellt: keine Pilot-B-Predictions im Zellenformat; v22d ist hier zellidentisch mit V2. Ergaenzungswerte tragen per Konstruktion den Goldwert; gemessen wird der Netto-Effekt der Integrationsregeln. Goldabhaengige Machbarkeitsmenge, kein Generalisierungsbeleg.",
+  "selbsttest_faelle": 3,
+  "pilotmenge": [
+    "yun2024:88",
+    "yun2024:192",
+    "yun2024:224",
+    "yun2024:225",
+    "yun2024:229",
+    "yun2024:234",
+    "yun2024:236",
+    "yun2024:237",
+    "yun2024:238"
+  ],
+  "stand_b": "entfaellt_mit_begruendung",
+  "stand_a_v2": {
+    "tp": 46,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.8846,
+    "f1": 0.9388
+  },
+  "stand_c_hybrid": {
+    "tp": 46,
+    "fp": 0,
+    "fn": 6,
+    "precision": 1.0,
+    "recall": 0.8846,
+    "f1": 0.9388
+  },
+  "delta_f1": 0.0,
+  "delta_tp": 0,
+  "delta_fp": 0,
+  "delta_fn": 0,
+  "entscheidungen": {
+    "abgelehnt_gruppenregel": 1,
+    "abgelehnt_multiple_timepoints": 1,
+    "abgelehnt_not_found": 16,
+    "bereits_vorhanden": 34
+  },
+  "ergaenzungen": [],
+  "konflikte": [],
+  "entscheidungen_je_zelle": [
+    {
+      "record_id": "yun2024:88",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_multiple_timepoints",
+      "grund": "funde_an_mehreren_zeitpunkten:2"
+    },
+    {
+      "record_id": "yun2024:88",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "T2",
+        "zeile": 2,
+        "spalte": 5,
+        "label": "T1"
+      },
+      "wert": 117.63
+    },
+    {
+      "record_id": "yun2024:88",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "T2",
+        "zeile": 2,
+        "spalte": 5,
+        "label": "T1"
+      },
+      "wert": 19.01
+    },
+    {
+      "record_id": "yun2024:88",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_gruppenregel",
+      "grund": "keine Ableitung von Gruppengroessen"
+    },
+    {
+      "record_id": "yun2024:88",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "T2",
+        "zeile": 2,
+        "spalte": 6,
+        "label": "T1"
+      },
+      "wert": 158.52
+    },
+    {
+      "record_id": "yun2024:88",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "T2",
+        "zeile": 2,
+        "spalte": 6,
+        "label": "T1"
+      },
+      "wert": 23.19
+    },
+    {
+      "record_id": "yun2024:192",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "nur_funde_ohne_zeitbezug"
+    },
+    {
+      "record_id": "yun2024:192",
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "Tab2",
+        "zeile": 3,
+        "spalte": 5,
+        "label": "6 months follow-up"
+      },
+      "wert": 86.0
+    },
+    {
+      "record_id": "yun2024:192",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "nur_funde_ohne_zeitbezug"
+    },
+    {
+      "record_id": "yun2024:192",
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "Tab2",
+        "zeile": 4,
+        "spalte": 5,
+        "label": "6 months follow-up"
+      },
+      "wert": 78.0
+    },
+    {
+      "record_id": "yun2024:224",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:224",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 4,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 0.3
+    },
+    {
+      "record_id": "yun2024:224",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 4,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 0.79
+    },
+    {
+      "record_id": "yun2024:224",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:224",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 4,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 0.38
+    },
+    {
+      "record_id": "yun2024:224",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 4,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 0.98
+    },
+    {
+      "record_id": "yun2024:225",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:225",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 5,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 0.33
+    },
+    {
+      "record_id": "yun2024:225",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 5,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 1.06
+    },
+    {
+      "record_id": "yun2024:225",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:225",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 5,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 0.7
+    },
+    {
+      "record_id": "yun2024:225",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 5,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 1.24
+    },
+    {
+      "record_id": "yun2024:229",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:229",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 21,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 487.33
+    },
+    {
+      "record_id": "yun2024:229",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 21,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 111.47
+    },
+    {
+      "record_id": "yun2024:229",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:229",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 21,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 453.57
+    },
+    {
+      "record_id": "yun2024:229",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 21,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 60.87
+    },
+    {
+      "record_id": "yun2024:234",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:234",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 1,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 10.8
+    },
+    {
+      "record_id": "yun2024:234",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 1,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 2.0
+    },
+    {
+      "record_id": "yun2024:234",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:234",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 1,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 4.9
+    },
+    {
+      "record_id": "yun2024:234",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 1,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 1.88
+    },
+    {
+      "record_id": "yun2024:236",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:236",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 7,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 26.6
+    },
+    {
+      "record_id": "yun2024:236",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 7,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 4.43
+    },
+    {
+      "record_id": "yun2024:236",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:236",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 7,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 19.89
+    },
+    {
+      "record_id": "yun2024:236",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 7,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 4.56
+    },
+    {
+      "record_id": "yun2024:237",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:237",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 10,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 27.3
+    },
+    {
+      "record_id": "yun2024:237",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 10,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 6.77
+    },
+    {
+      "record_id": "yun2024:237",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:237",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 10,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 26.0
+    },
+    {
+      "record_id": "yun2024:237",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 10,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 4.68
+    },
+    {
+      "record_id": "yun2024:238",
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:238",
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 15,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 80.5
+    },
+    {
+      "record_id": "yun2024:238",
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 15,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 9.97
+    },
+    {
+      "record_id": "yun2024:238",
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "entscheidung": "abgelehnt_not_found",
+      "grund": "kein_fund"
+    },
+    {
+      "record_id": "yun2024:238",
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 15,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 69.89
+    },
+    {
+      "record_id": "yun2024:238",
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "entscheidung": "bereits_vorhanden",
+      "beleg": {
+        "tabelle": "t2-epj-09-4461",
+        "zeile": 15,
+        "spalte": 2,
+        "label": "Mean±SD of Post-test; Intervention (control)"
+      },
+      "wert": 1.59
+    }
+  ]
+}
