@@ -811,6 +811,12 @@ def main() -> int:
         help="v8: v7 plus erzwungene Quellenangabe (row_label, Spaltenkoepfe) vor den Zellen",
     )
     parser.add_argument(
+        "--abbruch-nach-fehler",
+        type=int,
+        default=0,
+        help="Lauf nach N aufeinanderfolgenden 429/Verbindungsfehlern abbrechen (0 = aus)",
+    )
+    parser.add_argument(
         "--n-explizit",
         action="store_true",
         help="N_EXPLICIT-Satz ans Prompt-Ende anhaengen (v2_timepoint_nx)",
@@ -924,8 +930,15 @@ def main() -> int:
     # ein temporaerer Ausfall erneut versucht wird oder endgueltig ist.
     laufstart = time.monotonic()
     wiederaufnahmen: dict[tuple[str, str], int] = {}
+    # Only opt-in (--abbruch-nach-fehler): a run aborts after N consecutive
+    # transient failures (429 or no connection) instead of burning the budget.
+    abbruch = threading.Event()
+    fehlerserie = [0]
 
     def work(record: dict[str, Any], model: str) -> dict[str, Any]:
+        if abbruch.is_set():
+            # Kein weiterer Aufruf: der Auftrag bleibt ungeschrieben.
+            return {"record_id": record["record_id"], "model": model, "abgebrochen": True}
         if journal is not None:
             journal.schreibe(record["record_id"], model, "running")
         path = record["document"].get("path") or ""
@@ -969,6 +982,19 @@ def main() -> int:
             strategie=args.retry_strategie, reasoning_effort=args.reasoning_effort,
             speichere_reasoning=args.speichere_reasoning,
         )
+        if args.abbruch_nach_fehler:
+            with LOCK:
+                if response.get("http_status") in (0, 429):
+                    fehlerserie[0] += 1
+                    if fehlerserie[0] >= args.abbruch_nach_fehler and not abbruch.is_set():
+                        abbruch.set()
+                        print(
+                            f"ABBRUCH: {fehlerserie[0]} Fehlversuche in Folge "
+                            f"({response.get('http_status')}), keine weiteren Aufrufe",
+                            flush=True,
+                        )
+                elif response.get("http_status") == 200:
+                    fehlerserie[0] = 0
         primaer = response
         # Vor dem Retry festhalten: `response` zeigt danach auf die Wiederholung,
         # und die erste Antwort waere sonst verloren.
@@ -1181,6 +1207,9 @@ def main() -> int:
             sperre.freigeben()
 
     print(f"fertig: {completed} Auftraege, {erneut} Wiederaufnahmen, Ausgabe {out_path}", flush=True)
+    if abbruch.is_set():
+        print("Lauf wegen Fehlerserie abgebrochen", flush=True)
+        return 3
     return 0
 
 
