@@ -5,6 +5,7 @@ Unikat-Pruefung). ``scoring`` liest Referenzwerte und darf nur getrennt laufen.
 """
 
 from .gold_independent import metriken
+from .namensaufloesung import kennzahlen
 from .scoring import fremdzahl_kontrolle, treffermenge
 
-__all__ = ["metriken", "treffermenge", "fremdzahl_kontrolle"]
+__all__ = ["metriken", "kennzahlen", "treffermenge", "fremdzahl_kontrolle"]
