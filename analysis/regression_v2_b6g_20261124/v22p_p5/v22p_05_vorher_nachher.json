@@ -1,0 +1,101 @@
+{
+  "zweck": "P5: p-Wert-Sperre und Armzahlpruefung, Vorher/Nachher",
+  "p2": {
+    "vorher": {
+      "status": {
+        "unbound": 56710,
+        "ambiguous": 511,
+        "bound": 29
+      },
+      "abdeckung": 0.0005,
+      "mehrdeutigkeitsanteil": 0.0089
+    },
+    "nachher": {
+      "status": {
+        "unbound": 56928,
+        "ambiguous": 293,
+        "bound": 29
+      },
+      "abdeckung": 0.0005,
+      "mehrdeutigkeitsanteil": 0.0051
+    },
+    "verlorene_bindungen": 4,
+    "gewonnene_bindungen": 4,
+    "verlustgruende": {
+      "Armzahl-Abweichung: 3 Tabellenarme in Kopfstufe 1 gegen 2 Registerarme": 4
+    },
+    "bindungen_an_p_spalten_vorher": 0,
+    "bindungen_an_p_spalten_nachher": 0
+  },
+  "p3": {
+    "vorher": {
+      "status": {
+        "bound": 181,
+        "ambiguous": 430,
+        "unbound": 266,
+        "invalid": 50
+      },
+      "arm_anchor_coverage": 0.1558,
+      "outcome_anchor_coverage": 0.2195,
+      "ambiguity_rate": 0.6505
+    },
+    "nachher": {
+      "status": {
+        "bound": 181,
+        "ambiguous": 430,
+        "unbound": 266,
+        "invalid": 50
+      },
+      "arm_anchor_coverage": 0.1558,
+      "outcome_anchor_coverage": 0.2195,
+      "ambiguity_rate": 0.6505
+    },
+    "kandidaten_p_spalten_entfernt": "p-Wert-Kopfzellen sind keine Namenskandidaten mehr",
+    "verlorene_bindungen": 0,
+    "davon_an_p_muster": 0,
+    "verlorene_beispiele": []
+  },
+  "diagnostik": {
+    "spalten_vorher": {
+      "p_wert": 44,
+      "konfidenzintervall": 44
+    },
+    "spalten_nachher": {
+      "p_wert": 44,
+      "konfidenzintervall": 44
+    },
+    "beispiele_p_wert": [
+      "PMC1475568/T1/S3: P value",
+      "PMC1475568/T2/S3: P value",
+      "PMC3278655/T1/S3: p-value | (ANOVA)",
+      "PMC3278655/T2/S9: p-valuea",
+      "PMC3580751/T1/S3: Intervention group: Interrupted surveillance, unit",
+      "PMC3580751/T1/S6: Control group: Continuous surveillance, unit B | P",
+      "PMC3580751/T2/S2: Intervention group: Interrupted surveillance, unit",
+      "PMC3580751/T2/S4: Control group: Continuous surveillance, unit B | P",
+      "PMC4230312/Tab2/S6: p value",
+      "PMC4319071/table3/S5: P"
+    ],
+    "beispiele_armzahl": [
+      "PMC4144850/pmed-1001709-t004 Z14 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z15 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z16 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z17 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z18 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z19 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z20 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z21 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t004 Z22 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme",
+      "PMC4144850/pmed-1001709-t003 Z20 S2: Armzahl-Abweichung: 4 Tabellenarme in Kopfstufe 0 gegen 2 Registerarme"
+    ],
+    "tabellen_mit_armzahl_abweichung": 7,
+    "zuordnungen_mit_armzahl_abweichung": 120
+  },
+  "erfolgskriterien": {
+    "bindung_an_p_wert_spalte": 0,
+    "stille_ueberschreibung": 0,
+    "verlorene_bindungen_dokumentiert": 4,
+    "ci_spalten_irrtuemlich_gesperrt": 0,
+    "armzahl_differenzen_protokolliert": true
+  }
+}
