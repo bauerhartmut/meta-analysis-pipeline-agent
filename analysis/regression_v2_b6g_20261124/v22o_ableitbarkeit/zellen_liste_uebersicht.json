@@ -1,0 +1,28 @@
+{
+  "zellen": 196,
+  "aus_audit": 149,
+  "aus_v22g_neu": 47,
+  "darunter_v22g_klasse": {
+    "D": 10,
+    "C": 37
+  },
+  "je_split": {
+    "disjunkt320": 84,
+    "dev379": 112
+  },
+  "je_herkunft": {
+    "audit": 149,
+    "v22g": 47
+  },
+  "je_feld": {
+    "comparator_group_size": 30,
+    "intervention_group_size": 33,
+    "comparator_standard_deviation": 44,
+    "intervention_standard_deviation": 41,
+    "comparator_events": 11,
+    "intervention_events": 13,
+    "comparator_mean": 13,
+    "intervention_mean": 11
+  },
+  "sha256": "2e44a6b03968a1ef17d74d50a7679909eee3403cc7869d49fbcaee2a5b206eb0"
+}
