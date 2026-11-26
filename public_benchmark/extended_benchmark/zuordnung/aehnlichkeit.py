@@ -106,6 +106,11 @@ def _ist_reine_rolle(text: str) -> str:
     return ""
 
 
+def rolle_aus_name(text: str) -> str:
+    """Oeffentliche Abfrage: Rolle, wenn der ganze Name nur eine Rollenbezeichnung ist."""
+    return _ist_reine_rolle(text)
+
+
 def _jaccard(a: set[str], b: set[str]) -> float:
     if not a or not b:
         return 0.0
