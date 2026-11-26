@@ -496,6 +496,7 @@ def call(
     *,
     strategie: str = "alt",
     reasoning_effort: str | None = None,
+    speichere_reasoning: bool = False,
 ) -> dict[str, Any]:
     if strategie == "neu":
         # Gedeckelt auf die Standardgrenze; `attempts` bleibt in der Signatur,
@@ -505,7 +506,8 @@ def call(
         )
         antwort, versuche = retry_manager.fuehre_aus(
             lambda timeout: _call_once(
-                model, prompt, key, base, timeout=timeout, reasoning_effort=reasoning_effort
+                model, prompt, key, base, timeout=timeout, reasoning_effort=reasoning_effort,
+                speichere_reasoning=speichere_reasoning,
             ),
             policy,
             melde=lambda klasse, nummer, warte: print(
@@ -516,7 +518,10 @@ def call(
         return antwort
     last: dict[str, Any] | None = None
     for attempt in range(1, attempts + 1):
-        last = _call_once(model, prompt, key, base, reasoning_effort=reasoning_effort)
+        last = _call_once(
+            model, prompt, key, base, reasoning_effort=reasoning_effort,
+            speichere_reasoning=speichere_reasoning,
+        )
         status = last.get("http_status")
         if status == 200 and last.get("content"):
             return last
@@ -558,6 +563,7 @@ def _call_once(
     base: str,
     timeout: float = 300.0,
     reasoning_effort: str | None = None,
+    speichere_reasoning: bool = False,
 ) -> dict[str, Any]:
     payload = baue_payload(model, prompt, reasoning_effort)
     request = urllib.request.Request(
@@ -607,7 +613,7 @@ def _call_once(
             (data.get("usage") or {}).get("completion_tokens"),
             quelle="extended_extraction",
         )
-        return {
+        antwort = {
             "http_status": status,
             "elapsed_s": round(time.monotonic() - started, 2),
             "error": "",
@@ -618,6 +624,11 @@ def _call_once(
             "reasoning_tokens": usage.get("reasoning_tokens", details.get("reasoning_tokens")),
             "retry_after": retry_after,
         }
+        # Opt-in: der Denktext wird nur mit Flag mitgefuehrt. Ohne Flag ist das
+        # Ergebnis dict unveraendert, der Request-Payload ohnehin.
+        if speichere_reasoning:
+            antwort["reasoning_text"] = (choice.get("message") or {}).get("reasoning_content") or ""
+        return antwort
     except json.JSONDecodeError:
         return {
             "http_status": status,
@@ -779,6 +790,11 @@ def main() -> int:
         help="v8: v7 plus erzwungene Quellenangabe (row_label, Spaltenkoepfe) vor den Zellen",
     )
     parser.add_argument(
+        "--speichere-reasoning",
+        action="store_true",
+        help="Denktext aus message.reasoning_content als reasoning_text in die Zeile schreiben (Request unveraendert)",
+    )
+    parser.add_argument(
         "--reasoning-effort",
         choices=REASONING_EFFORT_MODI,
         default=None,
@@ -923,6 +939,7 @@ def main() -> int:
         response = call(
             models[model], prompt, key, base,
             strategie=args.retry_strategie, reasoning_effort=args.reasoning_effort,
+            speichere_reasoning=args.speichere_reasoning,
         )
         primaer = response
         # Vor dem Retry festhalten: `response` zeigt danach auf die Wiederholung,
@@ -1064,6 +1081,10 @@ def main() -> int:
             "predicted": {"cells": cells},
             "rows": cells,
         }
+        if args.speichere_reasoning:
+            # Eigenes Feld statt `reasoning_content`, damit die Zeile nicht mit
+            # dem Gateway-Schema verwechselt wird; ohne Flag fehlt der Schluessel.
+            row["reasoning_text"] = response.get("reasoning_text") or ""
         if neu:
             row["attempts"] = versuche
             row["job_status"] = "failed" if fehlerklasse else "completed"
