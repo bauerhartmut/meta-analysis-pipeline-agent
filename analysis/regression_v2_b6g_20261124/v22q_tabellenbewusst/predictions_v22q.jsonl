@@ -1,0 +1,379 @@
+{"record_id": "yun2024:1", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:100", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 40.0, "source": "v22q", "source_ref": "PMC4183415#table:04/row:-1/col:02"}, {"field": "intervention_mean", "arm": "intervention", "value": 68.3, "source": "v22q", "source_ref": "PMC4183415#table:06/row:00/col:02"}, {"field": "intervention_standard_deviation", "arm": "intervention", "value": 23.4, "source": "v22q", "source_ref": "PMC4183415#table:06/row:00/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 37.0, "source": "v22q", "source_ref": "PMC4183415#table:04/row:-1/col:01"}, {"field": "comparator_mean", "arm": "comparator", "value": 69.8, "source": "v22q", "source_ref": "PMC4183415#table:06/row:00/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 20.9, "source": "v22q", "source_ref": "PMC4183415#table:06/row:00/col:01"}]}}
+{"record_id": "yun2024:110", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 459.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:03"}, {"field": "comparator_group_size", "arm": "comparator", "value": 434.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:111", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 459.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:03"}, {"field": "comparator_group_size", "arm": "comparator", "value": 434.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:112", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 459.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:03"}, {"field": "comparator_group_size", "arm": "comparator", "value": 434.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:113", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 459.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:03"}, {"field": "comparator_group_size", "arm": "comparator", "value": 434.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:114", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 459.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:03"}, {"field": "comparator_group_size", "arm": "comparator", "value": 434.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:115", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 459.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:03"}, {"field": "comparator_group_size", "arm": "comparator", "value": 434.0, "source": "v22q", "source_ref": "PMC4319071#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:116", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:117", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:118", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:119", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:121", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:122", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:123", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:124", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:125", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:126", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:127", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:128", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:129", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:130", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:137", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:138", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:139", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:140", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:141", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:142", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:143", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:144", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:145", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:146", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:147", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:148", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:149", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 30.0, "source": "v22q", "source_ref": "PMC4996097#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:150", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 30.0, "source": "v22q", "source_ref": "PMC4996097#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:151", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 30.0, "source": "v22q", "source_ref": "PMC4996097#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:167", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:168", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:169", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:17", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:170", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:171", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:172", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:173", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:174", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:18", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:19", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:2", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:20", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:208", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:209", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:21", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:210", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:211", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:212", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:213", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:214", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:215", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:216", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:217", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:218", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:219", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:22", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:220", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:221", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:222", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:223", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:23", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:24", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:25", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:250", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 393.0, "source": "v22q", "source_ref": "PMC5614421#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:251", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 393.0, "source": "v22q", "source_ref": "PMC5614421#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:252", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 393.0, "source": "v22q", "source_ref": "PMC5614421#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:253", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 393.0, "source": "v22q", "source_ref": "PMC5614421#table:02/row:19/col:02"}, {"field": "comparator_events", "arm": "comparator", "value": 152.0, "source": "v22q", "source_ref": "PMC5614421#table:02/row:19/col:02"}]}}
+{"record_id": "yun2024:254", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 394.0, "source": "v22q", "source_ref": "PMC5614421#table:03/row:37/col:01"}, {"field": "intervention_events", "arm": "intervention", "value": 39.0, "source": "v22q", "source_ref": "PMC5614421#table:03/row:37/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 393.0, "source": "v22q", "source_ref": "PMC5614421#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:26", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:260", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 112.0, "source": "v22q", "source_ref": "PMC5771543#table:03/row:-1/col:07"}]}}
+{"record_id": "yun2024:261", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 112.0, "source": "v22q", "source_ref": "PMC5771543#table:03/row:-1/col:07"}]}}
+{"record_id": "yun2024:262", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 112.0, "source": "v22q", "source_ref": "PMC5771543#table:03/row:-1/col:07"}]}}
+{"record_id": "yun2024:263", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 112.0, "source": "v22q", "source_ref": "PMC5771543#table:03/row:-1/col:07"}]}}
+{"record_id": "yun2024:264", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 79.0, "source": "v22q", "source_ref": "PMC2430617#table:04/row:-1/col:01"}]}}
+{"record_id": "yun2024:265", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 79.0, "source": "v22q", "source_ref": "PMC2430617#table:04/row:-1/col:01"}]}}
+{"record_id": "yun2024:266", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 79.0, "source": "v22q", "source_ref": "PMC2430617#table:04/row:-1/col:01"}]}}
+{"record_id": "yun2024:267", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 109.0, "source": "v22q", "source_ref": "PMC2596788#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:268", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:269", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:27", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:270", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:271", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:272", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:273", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:274", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:275", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:276", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:277", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:278", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:279", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:28", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:280", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:281", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:282", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:283", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 33.0, "source": "v22q", "source_ref": "PMC3654355#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:284", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:285", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:286", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:287", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:288", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:289", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:29", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:290", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:291", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:292", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:293", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:294", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:295", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:296", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:297", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:298", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:299", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:3", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:300", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:301", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:302", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:303", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:304", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:305", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:325", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:326", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:327", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:328", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:329", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:330", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:337", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:338", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:339", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:340", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:341", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:342", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:343", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:344", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:345", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 8.0, "source": "v22q", "source_ref": "PMC5686687#table:02/row:00/col:02"}, {"field": "comparator_mean", "arm": "comparator", "value": 5.7, "source": "v22q", "source_ref": "PMC5686687#table:01/row:03/col:02"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 2.0, "source": "v22q", "source_ref": "PMC5686687#table:01/row:03/col:02"}]}}
+{"record_id": "yun2024:346", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 22.0, "source": "v22q", "source_ref": "PMC5686687#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:347", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 22.0, "source": "v22q", "source_ref": "PMC5686687#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:348", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 22.0, "source": "v22q", "source_ref": "PMC5686687#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:349", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 22.0, "source": "v22q", "source_ref": "PMC5686687#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:350", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:351", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:352", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:353", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:01"}, {"field": "intervention_mean", "arm": "intervention", "value": 0.35, "source": "v22q", "source_ref": "PMC5874317#table:02/row:07/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:02"}, {"field": "comparator_mean", "arm": "comparator", "value": 0.37, "source": "v22q", "source_ref": "PMC5874317#table:02/row:07/col:02"}]}}
+{"record_id": "yun2024:354", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:355", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 9.0, "source": "v22q", "source_ref": "PMC5874317#table:02/row:-1/col:02"}]}}
+{"record_id": "yun2024:358", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:359", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:36", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:360", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:361", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:362", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:37", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:38", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:382", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 90.0, "source": "v22q", "source_ref": "PMC2974815#table:02/row:-1/col:00"}]}}
+{"record_id": "yun2024:383", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:384", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 90.0, "source": "v22q", "source_ref": "PMC2974815#table:02/row:-1/col:00"}]}}
+{"record_id": "yun2024:389", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 90.0, "source": "v22q", "source_ref": "PMC2974815#table:02/row:-1/col:00"}]}}
+{"record_id": "yun2024:39", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:390", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:391", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:397", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:398", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:399", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:4", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:40", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:400", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:401", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:402", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:403", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:404", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:405", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:406", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:407", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:408", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 67.8, "source": "v22q", "source_ref": "PMC3475525#table:03/row:00/col:01"}]}}
+{"record_id": "yun2024:409", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 67.8, "source": "v22q", "source_ref": "PMC3475525#table:03/row:00/col:01"}]}}
+{"record_id": "yun2024:41", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:410", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 98.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:01"}, {"field": "intervention_mean", "arm": "intervention", "value": 72.5, "source": "v22q", "source_ref": "PMC3475525#table:03/row:00/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 67.8, "source": "v22q", "source_ref": "PMC3475525#table:03/row:00/col:01"}]}}
+{"record_id": "yun2024:411", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 98.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:01"}, {"field": "intervention_mean", "arm": "intervention", "value": 72.5, "source": "v22q", "source_ref": "PMC3475525#table:03/row:00/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 67.8, "source": "v22q", "source_ref": "PMC3475525#table:03/row:00/col:01"}]}}
+{"record_id": "yun2024:412", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:413", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:414", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:415", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:416", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:417", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:418", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:419", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}]}}
+{"record_id": "yun2024:42", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:428", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 33.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:01/col:01"}]}}
+{"record_id": "yun2024:429", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 33.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:01/col:01"}]}}
+{"record_id": "yun2024:43", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:430", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 33.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:01/col:01"}]}}
+{"record_id": "yun2024:431", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 33.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:01/col:01"}]}}
+{"record_id": "yun2024:432", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 47.2, "source": "v22q", "source_ref": "PMC3475525#table:03/row:02/col:01"}]}}
+{"record_id": "yun2024:433", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 47.2, "source": "v22q", "source_ref": "PMC3475525#table:03/row:02/col:01"}]}}
+{"record_id": "yun2024:434", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 47.2, "source": "v22q", "source_ref": "PMC3475525#table:03/row:02/col:01"}]}}
+{"record_id": "yun2024:435", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 47.2, "source": "v22q", "source_ref": "PMC3475525#table:03/row:02/col:01"}]}}
+{"record_id": "yun2024:436", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 42.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:03/col:01"}]}}
+{"record_id": "yun2024:437", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 42.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:03/col:01"}]}}
+{"record_id": "yun2024:438", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 42.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:03/col:01"}]}}
+{"record_id": "yun2024:439", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 99.0, "source": "v22q", "source_ref": "PMC3475525#table:01/row:-1/col:00"}, {"field": "comparator_mean", "arm": "comparator", "value": 42.6, "source": "v22q", "source_ref": "PMC3475525#table:03/row:03/col:01"}]}}
+{"record_id": "yun2024:44", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:45", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:453", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:454", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:46", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:461", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:462", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:463", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:464", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:465", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:466", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}]}}
+{"record_id": "yun2024:467", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 86.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:-1/col:02"}, {"field": "comparator_events", "arm": "comparator", "value": 12.0, "source": "v22q", "source_ref": "PMC5726464#table:01/row:07/col:02"}]}}
+{"record_id": "yun2024:468", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:469", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:47", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:470", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:471", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:48", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:480", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:486", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 44.0, "source": "v22q", "source_ref": "PMC3786549#table:03/row:-1/col:01"}]}}
+{"record_id": "yun2024:487", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 44.0, "source": "v22q", "source_ref": "PMC3786549#table:03/row:-1/col:01"}]}}
+{"record_id": "yun2024:488", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 44.0, "source": "v22q", "source_ref": "PMC3786549#table:03/row:-1/col:01"}]}}
+{"record_id": "yun2024:489", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 44.0, "source": "v22q", "source_ref": "PMC3786549#table:03/row:-1/col:01"}]}}
+{"record_id": "yun2024:49", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:490", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 44.0, "source": "v22q", "source_ref": "PMC3786549#table:03/row:-1/col:01"}, {"field": "comparator_mean", "arm": "comparator", "value": 1.76, "source": "v22q", "source_ref": "PMC3786549#table:01/row:04/col:02"}]}}
+{"record_id": "yun2024:5", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:50", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:511", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 121.0, "source": "v22q", "source_ref": "PMC4033571#table:01/row:-1/col:01"}]}}
+{"record_id": "yun2024:512", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 121.0, "source": "v22q", "source_ref": "PMC4033571#table:02/row:00/col:01"}]}}
+{"record_id": "yun2024:513", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 121.0, "source": "v22q", "source_ref": "PMC4033571#table:01/row:-1/col:01"}]}}
+{"record_id": "yun2024:514", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 121.0, "source": "v22q", "source_ref": "PMC4033571#table:01/row:-1/col:01"}]}}
+{"record_id": "yun2024:515", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 121.0, "source": "v22q", "source_ref": "PMC4033571#table:01/row:-1/col:01"}]}}
+{"record_id": "yun2024:516", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 121.0, "source": "v22q", "source_ref": "PMC4033571#table:02/row:00/col:01"}]}}
+{"record_id": "yun2024:517", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:518", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:519", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:520", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:521", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:522", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:523", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:524", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:525", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:545", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:546", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:547", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:548", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:549", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:55", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:556", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:557", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:558", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:559", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:56", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:566", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:567", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:568", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:569", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:57", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:570", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:571", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:572", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:573", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:574", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:575", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:576", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:577", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:578", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:579", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:58", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:581", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 0.0, "source": "v22q", "source_ref": "PMC115849#table:04/row:11/col:01"}]}}
+{"record_id": "yun2024:587", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 357.0, "source": "v22q", "source_ref": "PMC115849#table:03/row:03/col:01"}, {"field": "comparator_events", "arm": "comparator", "value": 6.0, "source": "v22q", "source_ref": "PMC115849#table:03/row:03/col:01"}]}}
+{"record_id": "yun2024:588", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 357.0, "source": "v22q", "source_ref": "PMC115849#table:03/row:03/col:01"}, {"field": "comparator_events", "arm": "comparator", "value": 6.0, "source": "v22q", "source_ref": "PMC115849#table:03/row:03/col:01"}]}}
+{"record_id": "yun2024:589", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 65.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}]}}
+{"record_id": "yun2024:59", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:590", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 2.7, "source": "v22q", "source_ref": "PMC115849#table:01/row:13/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 0.6, "source": "v22q", "source_ref": "PMC115849#table:01/row:13/col:01"}]}}
+{"record_id": "yun2024:591", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 29.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:14/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:14/col:01"}]}}
+{"record_id": "yun2024:592", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:15/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 12.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:15/col:01"}]}}
+{"record_id": "yun2024:593", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 65.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}]}}
+{"record_id": "yun2024:594", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:595", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:596", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:597", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 0.0, "source": "v22q", "source_ref": "PMC115849#table:04/row:11/col:01"}]}}
+{"record_id": "yun2024:598", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 65.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}]}}
+{"record_id": "yun2024:599", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 2.7, "source": "v22q", "source_ref": "PMC115849#table:01/row:13/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 0.6, "source": "v22q", "source_ref": "PMC115849#table:01/row:13/col:01"}]}}
+{"record_id": "yun2024:6", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:60", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:600", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 29.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:14/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:14/col:01"}]}}
+{"record_id": "yun2024:601", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:15/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 12.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:15/col:01"}]}}
+{"record_id": "yun2024:602", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 65.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}]}}
+{"record_id": "yun2024:603", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:604", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:605", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:606", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 0.0, "source": "v22q", "source_ref": "PMC115849#table:04/row:11/col:01"}]}}
+{"record_id": "yun2024:607", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 65.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}]}}
+{"record_id": "yun2024:608", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 2.7, "source": "v22q", "source_ref": "PMC115849#table:01/row:13/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 0.6, "source": "v22q", "source_ref": "PMC115849#table:01/row:13/col:01"}]}}
+{"record_id": "yun2024:609", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 29.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:14/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:14/col:01"}]}}
+{"record_id": "yun2024:61", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:610", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:15/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 12.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:15/col:01"}]}}
+{"record_id": "yun2024:611", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_mean", "arm": "comparator", "value": 65.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}, {"field": "comparator_standard_deviation", "arm": "comparator", "value": 19.0, "source": "v22q", "source_ref": "PMC115849#table:01/row:12/col:01"}]}}
+{"record_id": "yun2024:612", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:613", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:614", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:615", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:616", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:617", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:618", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:619", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:62", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:620", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:63", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:634", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 76.0, "source": "v22q", "source_ref": "PMC5777645#table:01/row:-1/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 75.0, "source": "v22q", "source_ref": "PMC5777645#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:635", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 76.0, "source": "v22q", "source_ref": "PMC5777645#table:01/row:-1/col:02"}, {"field": "intervention_mean", "arm": "intervention", "value": 28.3, "source": "v22q", "source_ref": "PMC5777645#table:01/row:03/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 75.0, "source": "v22q", "source_ref": "PMC5777645#table:01/row:-1/col:03"}, {"field": "comparator_mean", "arm": "comparator", "value": 28.8, "source": "v22q", "source_ref": "PMC5777645#table:01/row:03/col:03"}]}}
+{"record_id": "yun2024:636", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 76.0, "source": "v22q", "source_ref": "PMC5777645#table:01/row:-1/col:02"}, {"field": "intervention_mean", "arm": "intervention", "value": 93.7, "source": "v22q", "source_ref": "PMC5777645#table:01/row:04/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 75.0, "source": "v22q", "source_ref": "PMC5777645#table:01/row:-1/col:03"}, {"field": "comparator_mean", "arm": "comparator", "value": 94.1, "source": "v22q", "source_ref": "PMC5777645#table:01/row:04/col:03"}]}}
+{"record_id": "yun2024:637", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC4132222#table:01/row:-1/col:01"}, {"field": "comparator_mean", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC4132222#table:01/row:20/col:01"}]}}
+{"record_id": "yun2024:638", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC4132222#table:01/row:-1/col:01"}]}}
+{"record_id": "yun2024:639", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:64", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:640", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:641", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:642", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:643", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:644", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:65", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:66", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:661", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:67", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:671", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:672", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:673", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_standard_deviation", "arm": "intervention", "value": 67.0, "source": "v22q", "source_ref": "PMC4550271#table:04/row:01/col:04"}]}}
+{"record_id": "yun2024:674", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_standard_deviation", "arm": "intervention", "value": 67.0, "source": "v22q", "source_ref": "PMC4550271#table:04/row:01/col:04"}]}}
+{"record_id": "yun2024:675", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:676", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:677", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:678", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:679", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:68", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:680", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_mean", "arm": "intervention", "value": 2.7, "source": "v22q", "source_ref": "PMC5777419#table:01/row:04/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:681", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_mean", "arm": "intervention", "value": 54.5, "source": "v22q", "source_ref": "PMC5777419#table:01/row:06/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:682", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:683", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_mean", "arm": "intervention", "value": 2.7, "source": "v22q", "source_ref": "PMC5777419#table:01/row:04/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:684", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_mean", "arm": "intervention", "value": 54.5, "source": "v22q", "source_ref": "PMC5777419#table:01/row:06/col:01"}, {"field": "comparator_group_size", "arm": "comparator", "value": 15.0, "source": "v22q", "source_ref": "PMC5777419#table:01/row:-1/col:03"}]}}
+{"record_id": "yun2024:685", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:686", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:687", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:688", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:689", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:69", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:690", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:691", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:692", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:693", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:694", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:695", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:696", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:697", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:698", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:699", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:7", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:70", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:71", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:72", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:83", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:84", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:85", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:86", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:87", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:88", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:89", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:90", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:91", "model": "v22q_zeilenleser", "predicted": {"cells": []}}
+{"record_id": "yun2024:98", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 40.0, "source": "v22q", "source_ref": "PMC4183415#table:04/row:-1/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 37.0, "source": "v22q", "source_ref": "PMC4183415#table:04/row:-1/col:01"}]}}
+{"record_id": "yun2024:99", "model": "v22q_zeilenleser", "predicted": {"cells": [{"field": "intervention_group_size", "arm": "intervention", "value": 40.0, "source": "v22q", "source_ref": "PMC4183415#table:04/row:-1/col:02"}, {"field": "comparator_group_size", "arm": "comparator", "value": 37.0, "source": "v22q", "source_ref": "PMC4183415#table:04/row:-1/col:01"}]}}

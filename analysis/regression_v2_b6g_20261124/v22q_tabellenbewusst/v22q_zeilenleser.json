@@ -1,0 +1,2303 @@
+{
+  "zweck": "Tabellenbewusste Kandidatenextraktion auf Dev379 (Experiment 7)",
+  "hinweis": "Read-only: Gold, Matching, Scorer, Splits und V2 unveraendert. Keine Modellaufrufe. Zwei strukturelle Leser (Zeile/Spalte) erzeugen Kandidaten, die Bindung ist deterministisch aus Kopf, Zeile, Caption und einem belegten Armlexikon; Gleichstand bleibt offen. Der Prototyp ersetzt V2 nicht, er wird gegen V2 gemessen.",
+  "selbsttest_faelle": 5,
+  "dev379_records": 379,
+  "dokumente": 67,
+  "kandidaten": 2707,
+  "kandidaten_je_reader": {
+    "spalte": 156,
+    "zeile": 2551
+  },
+  "armlexikon": {
+    "comparator:direkt": 25,
+    "comparator:generisch": 17,
+    "comparator:kein_beleg": 202,
+    "comparator:mehrdeutig": 132,
+    "comparator:satz": 3,
+    "intervention:direkt": 19,
+    "intervention:generisch": 4,
+    "intervention:kein_beleg": 203,
+    "intervention:mehrdeutig": 142,
+    "intervention:satz": 11
+  },
+  "v2_bilanz": {
+    "tp": 1086,
+    "fp": 261,
+    "fn": 385,
+    "precision": 0.806236,
+    "recall": 0.738273,
+    "f1": 0.770759
+  },
+  "bilanz_v22q": {
+    "tp": 102,
+    "fp": 103,
+    "fn": 1369,
+    "precision": 0.497561,
+    "recall": 0.069341,
+    "f1": 0.121718,
+    "records_bewertet": 374,
+    "records_mit_zellen": 128
+  },
+  "zellstatus": {
+    "resolved": 205,
+    "not_found": 2777,
+    "gleichstand": 50,
+    "records_mit_zelle": 128
+  },
+  "quellen_deckung": {
+    "gold_cells": 1471,
+    "wert_in_tabelle": {
+      "hits": 646,
+      "share": 0.439157
+    },
+    "wert_im_dokument": {
+      "hits": 1342,
+      "share": 0.912305
+    },
+    "per_field": {
+      "intervention_group_size": {
+        "gold": 364,
+        "tabelle": 112
+      },
+      "intervention_events": {
+        "gold": 71,
+        "tabelle": 23
+      },
+      "intervention_mean": {
+        "gold": 163,
+        "tabelle": 103
+      },
+      "intervention_standard_deviation": {
+        "gold": 137,
+        "tabelle": 96
+      },
+      "comparator_group_size": {
+        "gold": 364,
+        "tabelle": 91
+      },
+      "comparator_events": {
+        "gold": 71,
+        "tabelle": 20
+      },
+      "comparator_mean": {
+        "gold": 164,
+        "tabelle": 107
+      },
+      "comparator_standard_deviation": {
+        "gold": 137,
+        "tabelle": 94
+      }
+    }
+  },
+  "stufen": {
+    "gold_cells": 1471,
+    "wert_recall": {
+      "hits": 396,
+      "gold": 1471,
+      "share": 0.269205
+    },
+    "zeilen_recall": {
+      "hits": 201,
+      "gold": 1471,
+      "share": 0.136642
+    },
+    "key_recall": {
+      "hits": 160,
+      "gold": 1471,
+      "share": 0.10877
+    },
+    "per_field": {
+      "intervention_group_size": {
+        "gold": 364,
+        "value": 143,
+        "zeile": 36,
+        "key": 19
+      },
+      "intervention_events": {
+        "gold": 71,
+        "value": 6,
+        "zeile": 1,
+        "key": 0
+      },
+      "intervention_mean": {
+        "gold": 163,
+        "value": 41,
+        "zeile": 21,
+        "key": 9
+      },
+      "intervention_standard_deviation": {
+        "gold": 137,
+        "value": 6,
+        "zeile": 4,
+        "key": 1
+      },
+      "comparator_group_size": {
+        "gold": 364,
+        "value": 145,
+        "zeile": 91,
+        "key": 89
+      },
+      "comparator_events": {
+        "gold": 71,
+        "value": 6,
+        "zeile": 5,
+        "key": 5
+      },
+      "comparator_mean": {
+        "gold": 164,
+        "value": 43,
+        "zeile": 38,
+        "key": 34
+      },
+      "comparator_standard_deviation": {
+        "gold": 137,
+        "value": 6,
+        "zeile": 5,
+        "key": 3
+      }
+    }
+  },
+  "felder_v22q": {
+    "intervention_group_size": {
+      "tp": 13,
+      "fp": 11,
+      "fn": 351,
+      "precision": 0.5417,
+      "recall": 0.0357,
+      "f1": 0.067
+    },
+    "intervention_events": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 71,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null
+    },
+    "intervention_mean": {
+      "tp": 3,
+      "fp": 7,
+      "fn": 160,
+      "precision": 0.3,
+      "recall": 0.0184,
+      "f1": 0.0347
+    },
+    "intervention_standard_deviation": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 136,
+      "precision": 0.3333,
+      "recall": 0.0073,
+      "f1": 0.0143
+    },
+    "comparator_group_size": {
+      "tp": 74,
+      "fp": 31,
+      "fn": 290,
+      "precision": 0.7048,
+      "recall": 0.2033,
+      "f1": 0.3156
+    },
+    "comparator_events": {
+      "tp": 1,
+      "fp": 3,
+      "fn": 70,
+      "precision": 0.25,
+      "recall": 0.0141,
+      "f1": 0.0267
+    },
+    "comparator_mean": {
+      "tp": 9,
+      "fp": 32,
+      "fn": 155,
+      "precision": 0.2195,
+      "recall": 0.0549,
+      "f1": 0.0878
+    },
+    "comparator_standard_deviation": {
+      "tp": 1,
+      "fp": 16,
+      "fn": 136,
+      "precision": 0.0588,
+      "recall": 0.0073,
+      "f1": 0.013
+    }
+  },
+  "felder_v2": {
+    "intervention_group_size": {
+      "tp": 281,
+      "fp": 47,
+      "fn": 83,
+      "precision": 0.8567,
+      "recall": 0.772,
+      "f1": 0.8121
+    },
+    "intervention_events": {
+      "tp": 47,
+      "fp": 14,
+      "fn": 24,
+      "precision": 0.7705,
+      "recall": 0.662,
+      "f1": 0.7121
+    },
+    "intervention_mean": {
+      "tp": 119,
+      "fp": 54,
+      "fn": 44,
+      "precision": 0.6879,
+      "recall": 0.7301,
+      "f1": 0.7083
+    },
+    "intervention_standard_deviation": {
+      "tp": 102,
+      "fp": 18,
+      "fn": 35,
+      "precision": 0.85,
+      "recall": 0.7445,
+      "f1": 0.7938
+    },
+    "comparator_group_size": {
+      "tp": 284,
+      "fp": 41,
+      "fn": 80,
+      "precision": 0.8738,
+      "recall": 0.7802,
+      "f1": 0.8244
+    },
+    "comparator_events": {
+      "tp": 47,
+      "fp": 16,
+      "fn": 24,
+      "precision": 0.746,
+      "recall": 0.662,
+      "f1": 0.7015
+    },
+    "comparator_mean": {
+      "tp": 110,
+      "fp": 56,
+      "fn": 54,
+      "precision": 0.6627,
+      "recall": 0.6707,
+      "f1": 0.6667
+    },
+    "comparator_standard_deviation": {
+      "tp": 96,
+      "fp": 22,
+      "fn": 41,
+      "precision": 0.8136,
+      "recall": 0.7007,
+      "f1": 0.7529
+    }
+  },
+  "vergleich_zu_v2": {
+    "gewinne": 8,
+    "verluste": 992,
+    "netto": -984,
+    "beispiele": [
+      {
+        "record_id": "yun2024:110",
+        "feld": "intervention_group_size",
+        "wert": 459.0,
+        "art": "gewinn"
+      },
+      {
+        "record_id": "yun2024:116",
+        "feld": "comparator_group_size",
+        "wert": 10.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:116",
+        "feld": "intervention_group_size",
+        "wert": 9.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:117",
+        "feld": "comparator_group_size",
+        "wert": 13.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:117",
+        "feld": "intervention_group_size",
+        "wert": 9.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:118",
+        "feld": "comparator_group_size",
+        "wert": 13.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:119",
+        "feld": "comparator_group_size",
+        "wert": 13.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:119",
+        "feld": "intervention_group_size",
+        "wert": 10.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:121",
+        "feld": "comparator_events",
+        "wert": 2.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:121",
+        "feld": "comparator_group_size",
+        "wert": 24.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:122",
+        "feld": "comparator_events",
+        "wert": 82.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:122",
+        "feld": "comparator_group_size",
+        "wert": 93.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:123",
+        "feld": "comparator_events",
+        "wert": 75.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:123",
+        "feld": "comparator_group_size",
+        "wert": 93.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:124",
+        "feld": "comparator_events",
+        "wert": 6.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:124",
+        "feld": "comparator_group_size",
+        "wert": 12.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:125",
+        "feld": "comparator_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:125",
+        "feld": "intervention_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:126",
+        "feld": "comparator_group_size",
+        "wert": 49.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:126",
+        "feld": "intervention_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:127",
+        "feld": "comparator_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:127",
+        "feld": "intervention_group_size",
+        "wert": 49.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:128",
+        "feld": "comparator_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:128",
+        "feld": "intervention_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:129",
+        "feld": "comparator_group_size",
+        "wert": 49.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:129",
+        "feld": "intervention_group_size",
+        "wert": 50.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:138",
+        "feld": "comparator_events",
+        "wert": 22.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:138",
+        "feld": "comparator_group_size",
+        "wert": 60.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:140",
+        "feld": "comparator_group_size",
+        "wert": 70.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:140",
+        "feld": "intervention_group_size",
+        "wert": 76.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:141",
+        "feld": "comparator_group_size",
+        "wert": 70.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:141",
+        "feld": "intervention_group_size",
+        "wert": 76.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:142",
+        "feld": "comparator_group_size",
+        "wert": 70.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:142",
+        "feld": "intervention_group_size",
+        "wert": 76.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:143",
+        "feld": "comparator_group_size",
+        "wert": 70.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:143",
+        "feld": "intervention_group_size",
+        "wert": 76.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:144",
+        "feld": "comparator_group_size",
+        "wert": 70.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:144",
+        "feld": "intervention_group_size",
+        "wert": 76.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:145",
+        "feld": "comparator_group_size",
+        "wert": 70.0,
+        "art": "verlust"
+      },
+      {
+        "record_id": "yun2024:145",
+        "feld": "intervention_group_size",
+        "wert": 76.0,
+        "art": "verlust"
+      }
+    ]
+  },
+  "konflikte": {
+    "yun2024:110": [
+      {
+        "record_id": "yun2024:110",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          2.42,
+          2.5,
+          2.66,
+          3.26,
+          3.28,
+          3.29,
+          3.32,
+          3.41,
+          3.5,
+          4.77,
+          5.03,
+          8.66,
+          10.03,
+          11.66,
+          17.1,
+          20.76,
+          24.21,
+          25.45,
+          28.79
+        ],
+        "rang": [
+          0,
+          2,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -6
+        ],
+        "reader": "spalte"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.27,
+          2.84,
+          3.06,
+          3.21,
+          3.8,
+          4.1,
+          4.75,
+          5.37,
+          12.72,
+          16.08
+        ],
+        "rang": [
+          0,
+          2,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "spalte"
+      }
+    ],
+    "yun2024:111": [
+      {
+        "record_id": "yun2024:111",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          2.42,
+          2.5,
+          2.66,
+          3.26,
+          3.28,
+          3.29,
+          3.32,
+          3.41,
+          3.5,
+          4.77,
+          5.03,
+          8.66,
+          10.03,
+          11.66,
+          17.1,
+          20.76,
+          24.21,
+          25.45,
+          28.79
+        ],
+        "rang": [
+          0,
+          2,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -6
+        ],
+        "reader": "spalte"
+      },
+      {
+        "record_id": "yun2024:111",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.27,
+          2.84,
+          3.06,
+          3.21,
+          3.8,
+          4.1,
+          4.75,
+          5.37,
+          12.72,
+          16.08
+        ],
+        "rang": [
+          0,
+          2,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "spalte"
+      }
+    ],
+    "yun2024:112": [
+      {
+        "record_id": "yun2024:112",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.32,
+          0.35,
+          0.39,
+          0.53,
+          0.64,
+          0.77,
+          0.78,
+          1.8,
+          1.85,
+          3.19,
+          3.34,
+          17.91,
+          17.99,
+          127.27,
+          128.99,
+          148.03,
+          152.72,
+          153.2,
+          157.73,
+          157.78,
+          158.96,
+          159.12,
+          163.24,
+          167.61,
+          170.63,
+          173.28,
+          180.34,
+          197.0,
+          251.0,
+          261.0,
+          330.0,
+          627.0,
+          803.0,
+          808.0,
+          1014.0
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:112",
+        "field": "intervention_standard_deviation",
+        "cause": "gleichstand",
+        "values": [
+          1.23,
+          1.29,
+          2.74,
+          2.98,
+          6.07,
+          64.54,
+          69.24
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:112",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.19,
+          0.24,
+          0.37,
+          0.52,
+          1.92,
+          3.3,
+          17.6,
+          130.53,
+          143.25,
+          146.11,
+          158.67,
+          158.93,
+          162.68,
+          164.3,
+          203.0,
+          263.0,
+          275.0,
+          338.0
+        ],
+        "rang": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "spalte"
+      }
+    ],
+    "yun2024:113": [
+      {
+        "record_id": "yun2024:113",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.32,
+          0.35,
+          0.39,
+          0.53,
+          0.64,
+          0.77,
+          0.78,
+          1.8,
+          1.85,
+          3.19,
+          3.34,
+          17.91,
+          17.99,
+          127.27,
+          128.99,
+          148.03,
+          152.72,
+          153.2,
+          157.73,
+          157.78,
+          158.96,
+          159.12,
+          163.24,
+          167.61,
+          170.63,
+          173.28,
+          180.34,
+          197.0,
+          251.0,
+          261.0,
+          330.0,
+          627.0,
+          803.0,
+          808.0,
+          1014.0
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:113",
+        "field": "intervention_standard_deviation",
+        "cause": "gleichstand",
+        "values": [
+          1.23,
+          1.29,
+          2.74,
+          2.98,
+          6.07,
+          64.54,
+          69.24
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:113",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.19,
+          0.24,
+          0.37,
+          0.52,
+          1.92,
+          3.3,
+          17.6,
+          130.53,
+          143.25,
+          146.11,
+          158.67,
+          158.93,
+          162.68,
+          164.3,
+          203.0,
+          263.0,
+          275.0,
+          338.0
+        ],
+        "rang": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "spalte"
+      }
+    ],
+    "yun2024:114": [
+      {
+        "record_id": "yun2024:114",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          1.03,
+          1.04,
+          1.56,
+          1.67,
+          1.8,
+          1.83,
+          1.85,
+          1.94,
+          2.14,
+          2.17,
+          2.22,
+          2.25,
+          3.19,
+          3.34,
+          17.91,
+          17.99,
+          157.73,
+          159.12,
+          197.0,
+          251.0,
+          261.0,
+          330.0,
+          627.0,
+          803.0,
+          808.0,
+          1014.0
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:114",
+        "field": "intervention_standard_deviation",
+        "cause": "gleichstand",
+        "values": [
+          1.23,
+          1.29,
+          2.74,
+          2.98,
+          6.07,
+          64.54,
+          69.24
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:114",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          1.04,
+          1.41,
+          1.56,
+          1.81,
+          1.92,
+          2.0,
+          2.05,
+          3.3,
+          17.6,
+          162.68,
+          203.0,
+          263.0,
+          275.0,
+          338.0
+        ],
+        "rang": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "spalte"
+      }
+    ],
+    "yun2024:115": [
+      {
+        "record_id": "yun2024:115",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          1.03,
+          1.04,
+          1.56,
+          1.67,
+          1.8,
+          1.83,
+          1.85,
+          1.94,
+          2.14,
+          2.17,
+          2.22,
+          2.25,
+          3.19,
+          3.34,
+          17.91,
+          17.99,
+          157.73,
+          159.12,
+          197.0,
+          251.0,
+          261.0,
+          330.0,
+          627.0,
+          803.0,
+          808.0,
+          1014.0
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:115",
+        "field": "intervention_standard_deviation",
+        "cause": "gleichstand",
+        "values": [
+          1.23,
+          1.29,
+          2.74,
+          2.98,
+          6.07,
+          64.54,
+          69.24
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -19
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:115",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          1.04,
+          1.41,
+          1.56,
+          1.81,
+          1.92,
+          2.0,
+          2.05,
+          3.3,
+          17.6,
+          162.68,
+          203.0,
+          263.0,
+          275.0,
+          338.0
+        ],
+        "rang": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "spalte"
+      }
+    ],
+    "yun2024:212": [
+      {
+        "record_id": "yun2024:212",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.13,
+          0.15,
+          1.1,
+          1.2,
+          1.8,
+          2.0,
+          5.9,
+          9.6,
+          10.1,
+          10.5
+        ],
+        "rang": [
+          0,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:213": [
+      {
+        "record_id": "yun2024:213",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.13,
+          0.15,
+          1.1,
+          1.2,
+          1.8,
+          2.0,
+          5.9,
+          9.6,
+          10.1,
+          10.5
+        ],
+        "rang": [
+          0,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:214": [
+      {
+        "record_id": "yun2024:214",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.13,
+          0.15,
+          1.1,
+          1.2,
+          1.8,
+          2.0,
+          5.9,
+          9.6,
+          10.1,
+          10.5
+        ],
+        "rang": [
+          0,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:215": [
+      {
+        "record_id": "yun2024:215",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.13,
+          0.15,
+          1.1,
+          1.2,
+          1.8,
+          2.0,
+          5.9,
+          9.6,
+          10.1,
+          10.5
+        ],
+        "rang": [
+          0,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:222": [
+      {
+        "record_id": "yun2024:222",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.13,
+          0.15,
+          1.1,
+          1.2,
+          1.8,
+          2.0,
+          5.9,
+          9.6,
+          10.1,
+          10.5
+        ],
+        "rang": [
+          0,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:254": [
+      {
+        "record_id": "yun2024:254",
+        "field": "comparator_events",
+        "cause": "gleichstand",
+        "values": [
+          28.0,
+          118.0
+        ],
+        "rang": [
+          0,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -3,
+          -29
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:274": [
+      {
+        "record_id": "yun2024:274",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.5,
+          42.8,
+          127.1,
+          128.9
+        ],
+        "rang": [
+          1,
+          2,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -1
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:275": [
+      {
+        "record_id": "yun2024:275",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.4,
+          0.5,
+          4.3,
+          37.9,
+          38.4,
+          42.8,
+          60.4,
+          60.5,
+          67.1,
+          68.3,
+          245.6,
+          255.7
+        ],
+        "rang": [
+          1,
+          2,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:276": [
+      {
+        "record_id": "yun2024:276",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.4,
+          4.3,
+          60.4,
+          60.5,
+          245.6,
+          255.7
+        ],
+        "rang": [
+          1,
+          2,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:277": [
+      {
+        "record_id": "yun2024:277",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          172.3,
+          173.2
+        ],
+        "rang": [
+          1,
+          1,
+          0,
+          4,
+          3,
+          1,
+          -1,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:278": [
+      {
+        "record_id": "yun2024:278",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          42.8
+        ],
+        "rang": [
+          1,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          0
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:279": [
+      {
+        "record_id": "yun2024:279",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.5,
+          42.8,
+          127.1,
+          128.9
+        ],
+        "rang": [
+          1,
+          2,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -1
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:280": [
+      {
+        "record_id": "yun2024:280",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.4,
+          0.5,
+          4.3,
+          37.9,
+          38.4,
+          42.8,
+          60.4,
+          60.5,
+          67.1,
+          68.3,
+          245.6,
+          255.7
+        ],
+        "rang": [
+          1,
+          2,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:281": [
+      {
+        "record_id": "yun2024:281",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          0.4,
+          0.5,
+          37.9,
+          38.4,
+          42.8,
+          60.4,
+          60.5,
+          67.1,
+          68.3
+        ],
+        "rang": [
+          1,
+          2,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -3
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:282": [
+      {
+        "record_id": "yun2024:282",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.2,
+          37.9,
+          38.4
+        ],
+        "rang": [
+          1,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -4
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:283": [
+      {
+        "record_id": "yun2024:283",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          4.3,
+          245.6,
+          255.7
+        ],
+        "rang": [
+          1,
+          3,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -5
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:346": [
+      {
+        "record_id": "yun2024:346",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          625.0,
+          1944.0
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -1
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:346",
+        "field": "comparator_standard_deviation",
+        "cause": "gleichstand",
+        "values": [
+          250.0,
+          1793.0
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -1
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:347": [
+      {
+        "record_id": "yun2024:347",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          1200.0,
+          5640.0
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:347",
+        "field": "comparator_standard_deviation",
+        "cause": "gleichstand",
+        "values": [
+          328.0,
+          848.0
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:382": [
+      {
+        "record_id": "yun2024:382",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          73.0,
+          74.0
+        ],
+        "rang": [
+          0,
+          1,
+          1,
+          3,
+          3,
+          1,
+          -5,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:383": [
+      {
+        "record_id": "yun2024:383",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          0.54,
+          0.57,
+          0.65,
+          0.79
+        ],
+        "rang": [
+          0,
+          3,
+          2,
+          4,
+          3,
+          1,
+          -2,
+          0
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:512": [
+      {
+        "record_id": "yun2024:512",
+        "field": "comparator_events",
+        "cause": "gleichstand",
+        "values": [
+          7.0,
+          10.0,
+          67.0
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          0
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:516": [
+      {
+        "record_id": "yun2024:516",
+        "field": "comparator_events",
+        "cause": "gleichstand",
+        "values": [
+          7.0,
+          10.0,
+          67.0
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          0
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:673": [
+      {
+        "record_id": "yun2024:673",
+        "field": "intervention_group_size",
+        "cause": "gleichstand",
+        "values": [
+          74.0,
+          229.0,
+          1307.0,
+          1536.0
+        ],
+        "rang": [
+          0,
+          5,
+          1,
+          3,
+          3,
+          1,
+          -2,
+          -27
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:673",
+        "field": "intervention_events",
+        "cause": "gleichstand",
+        "values": [
+          40.0,
+          79.0,
+          220.0,
+          299.0
+        ],
+        "rang": [
+          0,
+          5,
+          1,
+          3,
+          3,
+          1,
+          -2,
+          -27
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:673",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          11.8,
+          22.6,
+          33.3
+        ],
+        "rang": [
+          0,
+          5,
+          1,
+          3,
+          3,
+          1,
+          -2,
+          -27
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:674": [
+      {
+        "record_id": "yun2024:674",
+        "field": "intervention_group_size",
+        "cause": "gleichstand",
+        "values": [
+          74.0,
+          229.0,
+          1307.0,
+          1536.0
+        ],
+        "rang": [
+          0,
+          5,
+          1,
+          3,
+          3,
+          1,
+          -2,
+          -27
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:674",
+        "field": "intervention_events",
+        "cause": "gleichstand",
+        "values": [
+          40.0,
+          79.0,
+          220.0,
+          299.0
+        ],
+        "rang": [
+          0,
+          5,
+          1,
+          3,
+          3,
+          1,
+          -2,
+          -27
+        ],
+        "reader": "zeile"
+      },
+      {
+        "record_id": "yun2024:674",
+        "field": "intervention_mean",
+        "cause": "gleichstand",
+        "values": [
+          11.8,
+          22.6,
+          33.3
+        ],
+        "rang": [
+          0,
+          5,
+          1,
+          3,
+          3,
+          1,
+          -2,
+          -27
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:680": [
+      {
+        "record_id": "yun2024:680",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          2.3,
+          3.1
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:681": [
+      {
+        "record_id": "yun2024:681",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          32.6,
+          56.1
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -4
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:683": [
+      {
+        "record_id": "yun2024:683",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          2.3,
+          3.1
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -2
+        ],
+        "reader": "zeile"
+      }
+    ],
+    "yun2024:684": [
+      {
+        "record_id": "yun2024:684",
+        "field": "comparator_mean",
+        "cause": "gleichstand",
+        "values": [
+          32.6,
+          56.1
+        ],
+        "rang": [
+          1,
+          1,
+          1,
+          4,
+          3,
+          1,
+          -2,
+          -4
+        ],
+        "reader": "zeile"
+      }
+    ]
+  },
+  "kosten": {
+    "modellaufrufe": 0,
+    "sekunden": 7.52,
+    "sekunden_je_record": 0.02
+  },
+  "predictions_sha256": "b35e24b4fa02cec62dc536fac83637f3df6aa6fc678aabf1fe7e4377f53370dc",
+  "beispiele": {
+    "kandidaten": [
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 1349.0,
+        "value_raw": "1349",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:01",
+        "table_index": 1,
+        "row": -1,
+        "col": 1,
+        "row_label": "",
+        "header": "Total n=1349",
+        "caption": "1 Participant characteristics at baseline.",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:01/row:-1/col:01"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "comparator_group_size",
+        "arm": "comparator",
+        "statistic": "group_size",
+        "value": 434.0,
+        "value_raw": "434",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:01",
+        "table_index": 1,
+        "row": -1,
+        "col": 2,
+        "row_label": "",
+        "header": "Control n=434",
+        "caption": "1 Participant characteristics at baseline.",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "kopf",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:01/row:-1/col:02"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "intervention_group_size",
+        "arm": "intervention",
+        "statistic": "group_size",
+        "value": 459.0,
+        "value_raw": "459",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:01",
+        "table_index": 1,
+        "row": -1,
+        "col": 3,
+        "row_label": "",
+        "header": "Basic n=459",
+        "caption": "1 Participant characteristics at baseline.",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "kopf",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:01/row:-1/col:03"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "intervention_group_size",
+        "arm": "intervention",
+        "statistic": "group_size",
+        "value": 456.0,
+        "value_raw": "456",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:01",
+        "table_index": 1,
+        "row": -1,
+        "col": 4,
+        "row_label": "",
+        "header": "Plus n=456",
+        "caption": "1 Participant characteristics at baseline.",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "kopf",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:01/row:-1/col:04"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 803.0,
+        "value_raw": "803",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:04",
+        "table_index": 4,
+        "row": -1,
+        "col": 1,
+        "row_label": "",
+        "header": "Fruit (pieces) (n=803)",
+        "caption": "4 Estimated marginal means at baseline and at 1- and 4-month follow-ups and changes over time for the risk groups.a",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:04/row:-1/col:01"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 1014.0,
+        "value_raw": "1014",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:04",
+        "table_index": 4,
+        "row": -1,
+        "col": 2,
+        "row_label": "",
+        "header": "Vegetables (grams) (n=1014)",
+        "caption": "4 Estimated marginal means at baseline and at 1- and 4-month follow-ups and changes over time for the risk groups.a",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:04/row:-1/col:02"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 808.0,
+        "value_raw": "808",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:04",
+        "table_index": 4,
+        "row": -1,
+        "col": 3,
+        "row_label": "",
+        "header": "High-energy snacks (pieces) (n=808)",
+        "caption": "4 Estimated marginal means at baseline and at 1- and 4-month follow-ups and changes over time for the risk groups.a",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:04/row:-1/col:03"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 627.0,
+        "value_raw": "627",
+        "value_type": "header_n",
+        "table_id": "PMC4319071#table:04",
+        "table_index": 4,
+        "row": -1,
+        "col": 4,
+        "row_label": "",
+        "header": "Saturated fat (fat points) (n=627)",
+        "caption": "4 Estimated marginal means at baseline and at 1- and 4-month follow-ups and changes over time for the risk groups.a",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 0,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopfangabe",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:04/row:-1/col:04"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 51.0,
+        "value_raw": "051",
+        "value_type": "group_size",
+        "table_id": "PMC4319071#table:05",
+        "table_index": 5,
+        "row": 25,
+        "col": 4,
+        "row_label": "High-energy snack intake e (n=808) / Group x time x educationb",
+        "header": "ES",
+        "caption": "5 Results of linear mixed model analyses for the risk groups.",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 3,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopf_zeile",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:05/row:25/col:04"
+      },
+      {
+        "record_id": "yun2024:110",
+        "field": "",
+        "arm": "",
+        "statistic": "group_size",
+        "value": 2.0,
+        "value_raw": "002",
+        "value_type": "group_size",
+        "table_id": "PMC4319071#table:05",
+        "table_index": 5,
+        "row": 26,
+        "col": 4,
+        "row_label": "High-energy snack intake e (n=808) / Group x timec",
+        "header": "ES",
+        "caption": "5 Results of linear mixed model analyses for the risk groups.",
+        "timepoint": "",
+        "timepoint_kind": "",
+        "row_overlap": 3,
+        "outcome_terms": 3,
+        "arm_source": "",
+        "stat_source": "kopf_zeile",
+        "reader": "zeile",
+        "derived": false,
+        "source_ref": "PMC4319071#table:05/row:26/col:04"
+      }
+    ],
+    "zellen": {
+      "intervention_group_size": {
+        "field": "intervention_group_size",
+        "status": "resolved",
+        "value": 459.0,
+        "arm": "intervention",
+        "reason": "reader_zeile_overlap_0_tp_unbekannt_ohne_arm_kopf_stat_kopfangabe",
+        "source_ref": "PMC4319071#table:01/row:-1/col:03",
+        "timepoint": "",
+        "reader": "zeile",
+        "value_raw": "459",
+        "derived": false
+      },
+      "intervention_events": {
+        "field": "intervention_events",
+        "status": "not_found",
+        "value": null,
+        "reason": "keine_outcome_stelle"
+      },
+      "intervention_mean": {
+        "field": "intervention_mean",
+        "status": "conflicting",
+        "value": null,
+        "reason": "gleichstand_gleicher_outcome_rang",
+        "alternatives": [
+          2.42,
+          2.5,
+          2.66,
+          3.26,
+          3.28,
+          3.29,
+          3.32,
+          3.41,
+          3.5,
+          4.77,
+          5.03,
+          8.66,
+          10.03,
+          11.66,
+          17.1,
+          20.76,
+          24.21,
+          25.45,
+          28.79
+        ]
+      },
+      "intervention_standard_deviation": {
+        "field": "intervention_standard_deviation",
+        "status": "not_found",
+        "value": null,
+        "reason": "keine_outcome_stelle"
+      },
+      "comparator_group_size": {
+        "field": "comparator_group_size",
+        "status": "resolved",
+        "value": 434.0,
+        "arm": "comparator",
+        "reason": "reader_zeile_overlap_0_tp_unbekannt_ohne_arm_kopf_stat_kopfangabe",
+        "source_ref": "PMC4319071#table:01/row:-1/col:02",
+        "timepoint": "",
+        "reader": "zeile",
+        "value_raw": "434",
+        "derived": false
+      },
+      "comparator_events": {
+        "field": "comparator_events",
+        "status": "not_found",
+        "value": null,
+        "reason": "keine_outcome_stelle"
+      },
+      "comparator_mean": {
+        "field": "comparator_mean",
+        "status": "conflicting",
+        "value": null,
+        "reason": "gleichstand_gleicher_outcome_rang",
+        "alternatives": [
+          0.27,
+          2.84,
+          3.06,
+          3.21,
+          3.8,
+          4.1,
+          4.75,
+          5.37,
+          12.72,
+          16.08
+        ]
+      },
+      "comparator_standard_deviation": {
+        "field": "comparator_standard_deviation",
+        "status": "not_found",
+        "value": null,
+        "reason": "keine_outcome_stelle"
+      }
+    }
+  }
+}
