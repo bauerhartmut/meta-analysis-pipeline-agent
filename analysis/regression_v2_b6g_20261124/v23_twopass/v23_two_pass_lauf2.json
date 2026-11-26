@@ -1,0 +1,6646 @@
+{
+  "zweck": "Adaptive Two-Pass Extraction (Experiment 9)",
+  "hinweis": "Pass 1 ist die unveraenderte V2-Prediction. Pass 2 extrahiert nur fehlende bzw. deterministisch unplausible Felder mit Dokumentkontext; keine Kandidatenliste, keine Evidence-Vetos. Gold, Matching, Scorer und Test-Split unveraendert.",
+  "selbsttest_faelle": 5,
+  "records": 379,
+  "dokumente": 67,
+  "trocken": false,
+  "lauf": 2,
+  "temperatur": 0.7,
+  "modell": "gwdg/glm-5.3",
+  "bilanz_v2_teilmenge": {
+    "tp": 1084,
+    "fp": 257,
+    "fn": 387,
+    "precision": 0.808352,
+    "recall": 0.736914,
+    "f1": 0.770982
+  },
+  "varianten": {
+    "A": {
+      "bilanz": {
+        "tp": 1127,
+        "fp": 288,
+        "fn": 344,
+        "precision": 0.796466,
+        "recall": 0.766145,
+        "f1": 0.781012
+      },
+      "felder": {
+        "intervention_group_size": {
+          "tp": 296,
+          "fp": 50,
+          "fn": 68,
+          "precision": 0.8555,
+          "recall": 0.8132,
+          "f1": 0.8338
+        },
+        "intervention_events": {
+          "tp": 48,
+          "fp": 16,
+          "fn": 23,
+          "precision": 0.75,
+          "recall": 0.6761,
+          "f1": 0.7111
+        },
+        "intervention_mean": {
+          "tp": 121,
+          "fp": 59,
+          "fn": 42,
+          "precision": 0.6722,
+          "recall": 0.7423,
+          "f1": 0.7055
+        },
+        "intervention_standard_deviation": {
+          "tp": 104,
+          "fp": 20,
+          "fn": 33,
+          "precision": 0.8387,
+          "recall": 0.7591,
+          "f1": 0.7969
+        },
+        "comparator_group_size": {
+          "tp": 298,
+          "fp": 49,
+          "fn": 66,
+          "precision": 0.8588,
+          "recall": 0.8187,
+          "f1": 0.8383
+        },
+        "comparator_events": {
+          "tp": 48,
+          "fp": 18,
+          "fn": 23,
+          "precision": 0.7273,
+          "recall": 0.6761,
+          "f1": 0.7007
+        },
+        "comparator_mean": {
+          "tp": 113,
+          "fp": 61,
+          "fn": 51,
+          "precision": 0.6494,
+          "recall": 0.689,
+          "f1": 0.6686
+        },
+        "comparator_standard_deviation": {
+          "tp": 99,
+          "fp": 25,
+          "fn": 38,
+          "precision": 0.7984,
+          "recall": 0.7226,
+          "f1": 0.7586
+        }
+      },
+      "gepaart_zu_v2": {
+        "gewinne": 43,
+        "verluste": 0,
+        "netto": 43,
+        "beispiele": [
+          {
+            "record_id": "yun2024:130",
+            "feld": "comparator_group_size",
+            "wert": 50.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:130",
+            "feld": "intervention_group_size",
+            "wert": 49.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:208",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:208",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:209",
+            "feld": "comparator_mean",
+            "wert": 4.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:209",
+            "feld": "comparator_standard_deviation",
+            "wert": 0.6,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:211",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:211",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:212",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:212",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:213",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:213",
+            "feld": "comparator_mean",
+            "wert": 5.9,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:222",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:222",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:304",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:304",
+            "feld": "intervention_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:487",
+            "feld": "comparator_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:487",
+            "feld": "intervention_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:489",
+            "feld": "comparator_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:489",
+            "feld": "intervention_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:525",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:525",
+            "feld": "comparator_mean",
+            "wert": 18.99,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:63",
+            "feld": "comparator_group_size",
+            "wert": 19.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:63",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:638",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:638",
+            "feld": "intervention_group_size",
+            "wert": 30.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:64",
+            "feld": "comparator_events",
+            "wert": 4.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:64",
+            "feld": "intervention_events",
+            "wert": 14.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:65",
+            "feld": "comparator_group_size",
+            "wert": 18.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:65",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:66",
+            "feld": "comparator_group_size",
+            "wert": 19.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:66",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:83",
+            "feld": "intervention_group_size",
+            "wert": 940.0,
+            "art": "gewinn"
+          }
+        ]
+      },
+      "predictions_sha256": "58a9f2aeeec475e045fce4558e870d61324d4a783a8e16aba03cb24386387c7a",
+      "bilanz_teilmenge": {
+        "tp": 1127,
+        "fp": 288,
+        "fn": 344,
+        "precision": 0.796466,
+        "recall": 0.766145,
+        "f1": 0.781012
+      }
+    },
+    "B": {
+      "bilanz": {
+        "tp": 1127,
+        "fp": 288,
+        "fn": 344,
+        "precision": 0.796466,
+        "recall": 0.766145,
+        "f1": 0.781012
+      },
+      "felder": {
+        "intervention_group_size": {
+          "tp": 296,
+          "fp": 50,
+          "fn": 68,
+          "precision": 0.8555,
+          "recall": 0.8132,
+          "f1": 0.8338
+        },
+        "intervention_events": {
+          "tp": 48,
+          "fp": 16,
+          "fn": 23,
+          "precision": 0.75,
+          "recall": 0.6761,
+          "f1": 0.7111
+        },
+        "intervention_mean": {
+          "tp": 121,
+          "fp": 59,
+          "fn": 42,
+          "precision": 0.6722,
+          "recall": 0.7423,
+          "f1": 0.7055
+        },
+        "intervention_standard_deviation": {
+          "tp": 104,
+          "fp": 20,
+          "fn": 33,
+          "precision": 0.8387,
+          "recall": 0.7591,
+          "f1": 0.7969
+        },
+        "comparator_group_size": {
+          "tp": 298,
+          "fp": 49,
+          "fn": 66,
+          "precision": 0.8588,
+          "recall": 0.8187,
+          "f1": 0.8383
+        },
+        "comparator_events": {
+          "tp": 48,
+          "fp": 18,
+          "fn": 23,
+          "precision": 0.7273,
+          "recall": 0.6761,
+          "f1": 0.7007
+        },
+        "comparator_mean": {
+          "tp": 113,
+          "fp": 61,
+          "fn": 51,
+          "precision": 0.6494,
+          "recall": 0.689,
+          "f1": 0.6686
+        },
+        "comparator_standard_deviation": {
+          "tp": 99,
+          "fp": 25,
+          "fn": 38,
+          "precision": 0.7984,
+          "recall": 0.7226,
+          "f1": 0.7586
+        }
+      },
+      "gepaart_zu_v2": {
+        "gewinne": 43,
+        "verluste": 0,
+        "netto": 43,
+        "beispiele": [
+          {
+            "record_id": "yun2024:130",
+            "feld": "comparator_group_size",
+            "wert": 50.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:130",
+            "feld": "intervention_group_size",
+            "wert": 49.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:208",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:208",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:209",
+            "feld": "comparator_mean",
+            "wert": 4.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:209",
+            "feld": "comparator_standard_deviation",
+            "wert": 0.6,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:211",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:211",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:212",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:212",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:213",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:213",
+            "feld": "comparator_mean",
+            "wert": 5.9,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:222",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:222",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:304",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:304",
+            "feld": "intervention_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:487",
+            "feld": "comparator_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:487",
+            "feld": "intervention_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:489",
+            "feld": "comparator_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:489",
+            "feld": "intervention_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:525",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:525",
+            "feld": "comparator_mean",
+            "wert": 18.99,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:63",
+            "feld": "comparator_group_size",
+            "wert": 19.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:63",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:638",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:638",
+            "feld": "intervention_group_size",
+            "wert": 30.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:64",
+            "feld": "comparator_events",
+            "wert": 4.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:64",
+            "feld": "intervention_events",
+            "wert": 14.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:65",
+            "feld": "comparator_group_size",
+            "wert": 18.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:65",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:66",
+            "feld": "comparator_group_size",
+            "wert": 19.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:66",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:83",
+            "feld": "intervention_group_size",
+            "wert": 940.0,
+            "art": "gewinn"
+          }
+        ]
+      },
+      "predictions_sha256": "fbd1f9f1bf88a21bda8cf941d63e5f6ea2c0b424b561d18d5a2c27e1976cf2fe",
+      "bilanz_teilmenge": {
+        "tp": 1127,
+        "fp": 288,
+        "fn": 344,
+        "precision": 0.796466,
+        "recall": 0.766145,
+        "f1": 0.781012
+      }
+    },
+    "C": {
+      "bilanz": {
+        "tp": 1127,
+        "fp": 288,
+        "fn": 344,
+        "precision": 0.796466,
+        "recall": 0.766145,
+        "f1": 0.781012
+      },
+      "felder": {
+        "intervention_group_size": {
+          "tp": 296,
+          "fp": 50,
+          "fn": 68,
+          "precision": 0.8555,
+          "recall": 0.8132,
+          "f1": 0.8338
+        },
+        "intervention_events": {
+          "tp": 48,
+          "fp": 16,
+          "fn": 23,
+          "precision": 0.75,
+          "recall": 0.6761,
+          "f1": 0.7111
+        },
+        "intervention_mean": {
+          "tp": 121,
+          "fp": 59,
+          "fn": 42,
+          "precision": 0.6722,
+          "recall": 0.7423,
+          "f1": 0.7055
+        },
+        "intervention_standard_deviation": {
+          "tp": 104,
+          "fp": 20,
+          "fn": 33,
+          "precision": 0.8387,
+          "recall": 0.7591,
+          "f1": 0.7969
+        },
+        "comparator_group_size": {
+          "tp": 298,
+          "fp": 49,
+          "fn": 66,
+          "precision": 0.8588,
+          "recall": 0.8187,
+          "f1": 0.8383
+        },
+        "comparator_events": {
+          "tp": 48,
+          "fp": 18,
+          "fn": 23,
+          "precision": 0.7273,
+          "recall": 0.6761,
+          "f1": 0.7007
+        },
+        "comparator_mean": {
+          "tp": 113,
+          "fp": 61,
+          "fn": 51,
+          "precision": 0.6494,
+          "recall": 0.689,
+          "f1": 0.6686
+        },
+        "comparator_standard_deviation": {
+          "tp": 99,
+          "fp": 25,
+          "fn": 38,
+          "precision": 0.7984,
+          "recall": 0.7226,
+          "f1": 0.7586
+        }
+      },
+      "gepaart_zu_v2": {
+        "gewinne": 43,
+        "verluste": 0,
+        "netto": 43,
+        "beispiele": [
+          {
+            "record_id": "yun2024:130",
+            "feld": "comparator_group_size",
+            "wert": 50.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:130",
+            "feld": "intervention_group_size",
+            "wert": 49.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:208",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:208",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:209",
+            "feld": "comparator_mean",
+            "wert": 4.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:209",
+            "feld": "comparator_standard_deviation",
+            "wert": 0.6,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:211",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:211",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:212",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:212",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:213",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:213",
+            "feld": "comparator_mean",
+            "wert": 5.9,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:222",
+            "feld": "comparator_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:222",
+            "feld": "intervention_group_size",
+            "wert": 8.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:304",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:304",
+            "feld": "intervention_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:487",
+            "feld": "comparator_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:487",
+            "feld": "intervention_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:489",
+            "feld": "comparator_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:489",
+            "feld": "intervention_group_size",
+            "wert": 44.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:525",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:525",
+            "feld": "comparator_mean",
+            "wert": 18.99,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:63",
+            "feld": "comparator_group_size",
+            "wert": 19.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:63",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:638",
+            "feld": "comparator_group_size",
+            "wert": 15.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:638",
+            "feld": "intervention_group_size",
+            "wert": 30.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:64",
+            "feld": "comparator_events",
+            "wert": 4.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:64",
+            "feld": "intervention_events",
+            "wert": 14.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:65",
+            "feld": "comparator_group_size",
+            "wert": 18.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:65",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:66",
+            "feld": "comparator_group_size",
+            "wert": 19.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:66",
+            "feld": "intervention_group_size",
+            "wert": 23.0,
+            "art": "gewinn"
+          },
+          {
+            "record_id": "yun2024:83",
+            "feld": "intervention_group_size",
+            "wert": 940.0,
+            "art": "gewinn"
+          }
+        ]
+      },
+      "predictions_sha256": "0a9dcc4c3791895ab12a53591e4ce855aea019e111cd47ed8f23173cad28cb30"
+    }
+  },
+  "kosten": {
+    "modellaufrufe": 229,
+    "prompt_tokens": 1044797,
+    "completion_tokens": 10517,
+    "reasoning_tokens": 5364,
+    "sekunden": 482.14,
+    "sekunden_je_record": 1.27,
+    "prompt_zeichen_je_record": 17406.5
+  },
+  "protokoll": [
+    {
+      "record_id": "yun2024:1",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 33,
+      "gewaehlt": 19,
+      "zeichen": 17796,
+      "prompt_zeichen": 17796,
+      "prompt_tokens": 4624,
+      "completion_tokens": 46,
+      "reasoning_tokens": 39,
+      "elapsed_s": 0.75,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:100",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:110",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 38,
+      "gewaehlt": 11,
+      "zeichen": 17976,
+      "prompt_zeichen": 17976,
+      "prompt_tokens": 6434,
+      "completion_tokens": 12,
+      "reasoning_tokens": 5,
+      "elapsed_s": 77.95,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:111",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 38,
+      "gewaehlt": 8,
+      "zeichen": 17977,
+      "prompt_zeichen": 17977,
+      "prompt_tokens": 6293,
+      "completion_tokens": 12,
+      "reasoning_tokens": 5,
+      "elapsed_s": 0.26,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:112",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 38,
+      "gewaehlt": 11,
+      "zeichen": 17990,
+      "prompt_zeichen": 17990,
+      "prompt_tokens": 6152,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 76.58,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:113",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 38,
+      "gewaehlt": 10,
+      "zeichen": 17951,
+      "prompt_zeichen": 17951,
+      "prompt_tokens": 6177,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.25,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:114",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 38,
+      "gewaehlt": 9,
+      "zeichen": 17995,
+      "prompt_zeichen": 17995,
+      "prompt_tokens": 6224,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.22,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:115",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 38,
+      "gewaehlt": 10,
+      "zeichen": 17990,
+      "prompt_zeichen": 17990,
+      "prompt_tokens": 6254,
+      "completion_tokens": 12,
+      "reasoning_tokens": 5,
+      "elapsed_s": 0.23,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:116",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 23,
+      "gewaehlt": 14,
+      "zeichen": 17849,
+      "prompt_zeichen": 17849,
+      "prompt_tokens": 4114,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.19,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:117",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 23,
+      "gewaehlt": 14,
+      "zeichen": 17849,
+      "prompt_zeichen": 17849,
+      "prompt_tokens": 4113,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.2,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:118",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 23,
+      "gewaehlt": 12,
+      "zeichen": 17847,
+      "prompt_zeichen": 17847,
+      "prompt_tokens": 4056,
+      "completion_tokens": 32,
+      "reasoning_tokens": 25,
+      "elapsed_s": 0.33,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:119",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 23,
+      "gewaehlt": 14,
+      "zeichen": 17849,
+      "prompt_zeichen": 17849,
+      "prompt_tokens": 4113,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.47,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:121",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:122",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:123",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:124",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:125",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 17584,
+      "prompt_zeichen": 17584,
+      "prompt_tokens": 4990,
+      "completion_tokens": 26,
+      "reasoning_tokens": 19,
+      "elapsed_s": 0.28,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:126",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 17584,
+      "prompt_zeichen": 17584,
+      "prompt_tokens": 4995,
+      "completion_tokens": 19,
+      "reasoning_tokens": 12,
+      "elapsed_s": 1.84,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:127",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "comparator_events": 54.0
+      },
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 17584,
+      "prompt_zeichen": 17584,
+      "prompt_tokens": 4931,
+      "completion_tokens": 68,
+      "reasoning_tokens": 14,
+      "elapsed_s": 0.42,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:128",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "comparator_events": 54.0
+      },
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 17584,
+      "prompt_zeichen": 17584,
+      "prompt_tokens": 4931,
+      "completion_tokens": 91,
+      "reasoning_tokens": 35,
+      "elapsed_s": 2.3,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:129",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 17584,
+      "prompt_zeichen": 17584,
+      "prompt_tokens": 4989,
+      "completion_tokens": 19,
+      "reasoning_tokens": 12,
+      "elapsed_s": 1.91,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:130",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 17584,
+      "prompt_zeichen": 17584,
+      "prompt_tokens": 4972,
+      "completion_tokens": 274,
+      "reasoning_tokens": 197,
+      "elapsed_s": 3.06,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:137",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 11,
+      "gewaehlt": 7,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 3777,
+      "completion_tokens": 28,
+      "reasoning_tokens": 21,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:138",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:139",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:140",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3443,
+      "completion_tokens": 26,
+      "reasoning_tokens": 19,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:141",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3445,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.2,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:142",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3443,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:143",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3448,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.22,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:144",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3451,
+      "completion_tokens": 20,
+      "reasoning_tokens": 13,
+      "elapsed_s": 1.83,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:145",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3438,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.27,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:146",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3439,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.0,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:147",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3454,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.94,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:148",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 13462,
+      "prompt_zeichen": 13462,
+      "prompt_tokens": 3445,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.2,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:149",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 18,
+      "gewaehlt": 17,
+      "zeichen": 16701,
+      "prompt_zeichen": 16701,
+      "prompt_tokens": 5288,
+      "completion_tokens": 47,
+      "reasoning_tokens": 40,
+      "elapsed_s": 1.89,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:150",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 18,
+      "gewaehlt": 16,
+      "zeichen": 17491,
+      "prompt_zeichen": 17491,
+      "prompt_tokens": 4909,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.62,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:151",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 18,
+      "gewaehlt": 15,
+      "zeichen": 17855,
+      "prompt_zeichen": 17855,
+      "prompt_tokens": 5462,
+      "completion_tokens": 22,
+      "reasoning_tokens": 15,
+      "elapsed_s": 0.33,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:167",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 1037,
+      "completion_tokens": 3,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.97,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:168",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 1043,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.22,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:169",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 1002,
+      "completion_tokens": 47,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.52,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:17",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 8703,
+      "prompt_zeichen": 8703,
+      "prompt_tokens": 2191,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.31,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:170",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 1001,
+      "completion_tokens": 49,
+      "reasoning_tokens": 42,
+      "elapsed_s": 2.06,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:171",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 985,
+      "completion_tokens": 131,
+      "reasoning_tokens": 90,
+      "elapsed_s": 3.33,
+      "zugeordnet": 0,
+      "abgelehnt": [
+        {
+          "feld": "intervention_mean",
+          "grund": "feld_nicht_beauftragt"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:172",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 982,
+      "completion_tokens": 93,
+      "reasoning_tokens": 86,
+      "elapsed_s": 2.17,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:173",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 959,
+      "completion_tokens": 28,
+      "reasoning_tokens": 21,
+      "elapsed_s": 1.81,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:174",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 5,
+      "gewaehlt": 5,
+      "zeichen": 2233,
+      "prompt_zeichen": 2233,
+      "prompt_tokens": 958,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.94,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:18",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 8703,
+      "prompt_zeichen": 8703,
+      "prompt_tokens": 2205,
+      "completion_tokens": 149,
+      "reasoning_tokens": 68,
+      "elapsed_s": 0.73,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:19",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 8703,
+      "prompt_zeichen": 8703,
+      "prompt_tokens": 2186,
+      "completion_tokens": 105,
+      "reasoning_tokens": 62,
+      "elapsed_s": 1.97,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:2",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 33,
+      "gewaehlt": 17,
+      "zeichen": 18023,
+      "prompt_zeichen": 18023,
+      "prompt_tokens": 4547,
+      "completion_tokens": 18,
+      "reasoning_tokens": 11,
+      "elapsed_s": 2.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:20",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:208",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 10,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5161,
+      "completion_tokens": 84,
+      "reasoning_tokens": 11,
+      "elapsed_s": 0.45,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:209",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 10,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5239,
+      "completion_tokens": 171,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.64,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:21",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:210",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 10,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5161,
+      "completion_tokens": 79,
+      "reasoning_tokens": 72,
+      "elapsed_s": 2.03,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:211",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 10,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5161,
+      "completion_tokens": 86,
+      "reasoning_tokens": 11,
+      "elapsed_s": 0.47,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:212",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 5281,
+      "completion_tokens": 86,
+      "reasoning_tokens": 15,
+      "elapsed_s": 2.01,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:213",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 5359,
+      "completion_tokens": 307,
+      "reasoning_tokens": 62,
+      "elapsed_s": 1.02,
+      "zugeordnet": 6,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:214",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 5281,
+      "completion_tokens": 87,
+      "reasoning_tokens": 80,
+      "elapsed_s": 2.17,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:215",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 5281,
+      "completion_tokens": 67,
+      "reasoning_tokens": 60,
+      "elapsed_s": 2.25,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:216",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 10,
+      "zeichen": 17783,
+      "prompt_zeichen": 17783,
+      "prompt_tokens": 4247,
+      "completion_tokens": 116,
+      "reasoning_tokens": 109,
+      "elapsed_s": 0.8,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:217",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 7,
+      "zeichen": 17954,
+      "prompt_zeichen": 17954,
+      "prompt_tokens": 3828,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.11,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:218",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 7,
+      "zeichen": 17605,
+      "prompt_zeichen": 17605,
+      "prompt_tokens": 3665,
+      "completion_tokens": 38,
+      "reasoning_tokens": 31,
+      "elapsed_s": 1.72,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:219",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17798,
+      "prompt_zeichen": 17798,
+      "prompt_tokens": 4644,
+      "completion_tokens": 133,
+      "reasoning_tokens": 126,
+      "elapsed_s": 2.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:22",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:220",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17614,
+      "prompt_zeichen": 17614,
+      "prompt_tokens": 4869,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.25,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:221",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17689,
+      "prompt_zeichen": 17689,
+      "prompt_tokens": 4983,
+      "completion_tokens": 32,
+      "reasoning_tokens": 25,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:222",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 5290,
+      "completion_tokens": 112,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.39,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:223",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 9,
+      "zeichen": 17689,
+      "prompt_zeichen": 17689,
+      "prompt_tokens": 4980,
+      "completion_tokens": 81,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.92,
+      "zugeordnet": 0,
+      "abgelehnt": [
+        {
+          "feld": "intervention_mean",
+          "grund": "feld_nicht_beauftragt"
+        },
+        {
+          "feld": "comparator_mean",
+          "grund": "feld_nicht_beauftragt"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:23",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 16,
+      "zeichen": 17079,
+      "prompt_zeichen": 17079,
+      "prompt_tokens": 4716,
+      "completion_tokens": 23,
+      "reasoning_tokens": 16,
+      "elapsed_s": 0.47,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:24",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:25",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:250",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:251",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 34,
+      "gewaehlt": 9,
+      "zeichen": 17991,
+      "prompt_zeichen": 17991,
+      "prompt_tokens": 6222,
+      "completion_tokens": 147,
+      "reasoning_tokens": 50,
+      "elapsed_s": 11.11,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:252",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 34,
+      "gewaehlt": 13,
+      "zeichen": 17979,
+      "prompt_zeichen": 17979,
+      "prompt_tokens": 4884,
+      "completion_tokens": 30,
+      "reasoning_tokens": 23,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:253",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:254",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:26",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:260",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:261",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:262",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:263",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:264",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:265",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:266",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:267",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 12,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 4407,
+      "completion_tokens": 15,
+      "reasoning_tokens": 8,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:268",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 15094,
+      "prompt_zeichen": 15094,
+      "prompt_tokens": 3895,
+      "completion_tokens": 27,
+      "reasoning_tokens": 20,
+      "elapsed_s": 0.44,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:269",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 15094,
+      "prompt_zeichen": 15094,
+      "prompt_tokens": 3851,
+      "completion_tokens": 68,
+      "reasoning_tokens": 61,
+      "elapsed_s": 0.61,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:27",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:270",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 15094,
+      "prompt_zeichen": 15094,
+      "prompt_tokens": 3850,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:271",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 15094,
+      "prompt_zeichen": 15094,
+      "prompt_tokens": 3895,
+      "completion_tokens": 27,
+      "reasoning_tokens": 20,
+      "elapsed_s": 0.47,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:272",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 15094,
+      "prompt_zeichen": 15094,
+      "prompt_tokens": 3816,
+      "completion_tokens": 20,
+      "reasoning_tokens": 13,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:273",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 9,
+      "gewaehlt": 9,
+      "zeichen": 15094,
+      "prompt_zeichen": 15094,
+      "prompt_tokens": 3890,
+      "completion_tokens": 18,
+      "reasoning_tokens": 11,
+      "elapsed_s": 1.69,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:274",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:275",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:276",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:277",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:278",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:279",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:28",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:280",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:281",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:282",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:283",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:284",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 11,
+      "gewaehlt": 11,
+      "zeichen": 11052,
+      "prompt_zeichen": 11052,
+      "prompt_tokens": 2797,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.3,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:285",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 11,
+      "gewaehlt": 11,
+      "zeichen": 11052,
+      "prompt_zeichen": 11052,
+      "prompt_tokens": 2796,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.86,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:286",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 11,
+      "gewaehlt": 11,
+      "zeichen": 11052,
+      "prompt_zeichen": 11052,
+      "prompt_tokens": 2796,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.5,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:287",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 22,
+      "gewaehlt": 9,
+      "zeichen": 17888,
+      "prompt_zeichen": 17888,
+      "prompt_tokens": 4249,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:288",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 22,
+      "gewaehlt": 11,
+      "zeichen": 17680,
+      "prompt_zeichen": 17680,
+      "prompt_tokens": 4122,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:289",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:29",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:290",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:291",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:292",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:293",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:294",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:295",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:296",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 12,
+      "zeichen": 17861,
+      "prompt_zeichen": 17861,
+      "prompt_tokens": 4408,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.77,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:297",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:298",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17984,
+      "prompt_zeichen": 17984,
+      "prompt_tokens": 4368,
+      "completion_tokens": 23,
+      "reasoning_tokens": 16,
+      "elapsed_s": 0.27,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:299",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:3",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 13,
+      "gewaehlt": 6,
+      "zeichen": 17759,
+      "prompt_zeichen": 17759,
+      "prompt_tokens": 3666,
+      "completion_tokens": 15,
+      "reasoning_tokens": 8,
+      "elapsed_s": 3.25,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:300",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 12,
+      "zeichen": 17850,
+      "prompt_zeichen": 17850,
+      "prompt_tokens": 4409,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:301",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 9,
+      "zeichen": 17993,
+      "prompt_zeichen": 17993,
+      "prompt_tokens": 4469,
+      "completion_tokens": 19,
+      "reasoning_tokens": 12,
+      "elapsed_s": 1.55,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:302",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 10,
+      "zeichen": 16562,
+      "prompt_zeichen": 16562,
+      "prompt_tokens": 4096,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.38,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:303",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 10,
+      "zeichen": 16562,
+      "prompt_zeichen": 16562,
+      "prompt_tokens": 4096,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.0,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:304",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 10,
+      "zeichen": 16562,
+      "prompt_zeichen": 16562,
+      "prompt_tokens": 4128,
+      "completion_tokens": 227,
+      "reasoning_tokens": 37,
+      "elapsed_s": 1.06,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:305",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:325",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 17,
+      "zeichen": 11315,
+      "prompt_zeichen": 11315,
+      "prompt_tokens": 2783,
+      "completion_tokens": 35,
+      "reasoning_tokens": 28,
+      "elapsed_s": 1.16,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:326",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 17,
+      "zeichen": 11315,
+      "prompt_zeichen": 11315,
+      "prompt_tokens": 2783,
+      "completion_tokens": 20,
+      "reasoning_tokens": 13,
+      "elapsed_s": 2.11,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:327",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 17,
+      "zeichen": 11315,
+      "prompt_zeichen": 11315,
+      "prompt_tokens": 2783,
+      "completion_tokens": 32,
+      "reasoning_tokens": 25,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:328",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 17,
+      "zeichen": 11315,
+      "prompt_zeichen": 11315,
+      "prompt_tokens": 2773,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.42,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:329",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 17,
+      "zeichen": 11315,
+      "prompt_zeichen": 11315,
+      "prompt_tokens": 2773,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.28,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:330",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 17,
+      "zeichen": 11315,
+      "prompt_zeichen": 11315,
+      "prompt_tokens": 2773,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.84,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:337",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17927,
+      "prompt_zeichen": 17927,
+      "prompt_tokens": 5049,
+      "completion_tokens": 25,
+      "reasoning_tokens": 18,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:338",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17927,
+      "prompt_zeichen": 17927,
+      "prompt_tokens": 5047,
+      "completion_tokens": 22,
+      "reasoning_tokens": 15,
+      "elapsed_s": 1.77,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:339",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17927,
+      "prompt_zeichen": 17927,
+      "prompt_tokens": 5048,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.83,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:340",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17927,
+      "prompt_zeichen": 17927,
+      "prompt_tokens": 5046,
+      "completion_tokens": 22,
+      "reasoning_tokens": 15,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:341",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17927,
+      "prompt_zeichen": 17927,
+      "prompt_tokens": 5049,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.03,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:342",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17927,
+      "prompt_zeichen": 17927,
+      "prompt_tokens": 5047,
+      "completion_tokens": 24,
+      "reasoning_tokens": 17,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:343",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 9,
+      "zeichen": 18013,
+      "prompt_zeichen": 18013,
+      "prompt_tokens": 4375,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.25,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:344",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 9,
+      "zeichen": 18013,
+      "prompt_zeichen": 18013,
+      "prompt_tokens": 4374,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.66,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:345",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 27,
+      "gewaehlt": 17,
+      "zeichen": 17998,
+      "prompt_zeichen": 17998,
+      "prompt_tokens": 5034,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.38,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:346",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:347",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:348",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 27,
+      "gewaehlt": 12,
+      "zeichen": 17991,
+      "prompt_zeichen": 17991,
+      "prompt_tokens": 5010,
+      "completion_tokens": 99,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.61,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:349",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 27,
+      "gewaehlt": 12,
+      "zeichen": 17991,
+      "prompt_zeichen": 17991,
+      "prompt_tokens": 4970,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:350",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:351",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:352",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:353",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:354",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:355",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:358",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "intervention_events": 65.5
+      },
+      "bloecke": 15,
+      "gewaehlt": 11,
+      "zeichen": 17885,
+      "prompt_zeichen": 17885,
+      "prompt_tokens": 4832,
+      "completion_tokens": 42,
+      "reasoning_tokens": 35,
+      "elapsed_s": 2.24,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:359",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:36",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:360",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:361",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "intervention_events": 19.4,
+        "comparator_events": 24.8
+      },
+      "bloecke": 15,
+      "gewaehlt": 11,
+      "zeichen": 17885,
+      "prompt_zeichen": 17885,
+      "prompt_tokens": 4866,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.59,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:362",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "comparator_events": 54.1
+      },
+      "bloecke": 15,
+      "gewaehlt": 11,
+      "zeichen": 17885,
+      "prompt_zeichen": 17885,
+      "prompt_tokens": 4831,
+      "completion_tokens": 44,
+      "reasoning_tokens": 37,
+      "elapsed_s": 1.94,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:37",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:38",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:382",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:383",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 13,
+      "gewaehlt": 9,
+      "zeichen": 17728,
+      "prompt_zeichen": 17728,
+      "prompt_tokens": 5077,
+      "completion_tokens": 23,
+      "reasoning_tokens": 16,
+      "elapsed_s": 0.41,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:384",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 27,
+      "gewaehlt": 11,
+      "zeichen": 17894,
+      "prompt_zeichen": 17894,
+      "prompt_tokens": 4839,
+      "completion_tokens": 32,
+      "reasoning_tokens": 25,
+      "elapsed_s": 2.01,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:389",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 27,
+      "gewaehlt": 15,
+      "zeichen": 17862,
+      "prompt_zeichen": 17862,
+      "prompt_tokens": 4955,
+      "completion_tokens": 40,
+      "reasoning_tokens": 33,
+      "elapsed_s": 0.47,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:39",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:390",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:391",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:397",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 49,
+      "gewaehlt": 14,
+      "zeichen": 18021,
+      "prompt_zeichen": 18021,
+      "prompt_tokens": 5635,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.23,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:398",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 49,
+      "gewaehlt": 14,
+      "zeichen": 17994,
+      "prompt_zeichen": 17994,
+      "prompt_tokens": 5820,
+      "completion_tokens": 18,
+      "reasoning_tokens": 11,
+      "elapsed_s": 3.05,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:399",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 49,
+      "gewaehlt": 12,
+      "zeichen": 17977,
+      "prompt_zeichen": 17977,
+      "prompt_tokens": 4724,
+      "completion_tokens": 15,
+      "reasoning_tokens": 8,
+      "elapsed_s": 1.84,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:4",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:40",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:400",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 49,
+      "gewaehlt": 12,
+      "zeichen": 17987,
+      "prompt_zeichen": 17987,
+      "prompt_tokens": 5064,
+      "completion_tokens": 48,
+      "reasoning_tokens": 41,
+      "elapsed_s": 2.0,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:401",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:402",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 30,
+      "gewaehlt": 15,
+      "zeichen": 17943,
+      "prompt_zeichen": 17943,
+      "prompt_tokens": 4371,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.59,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:403",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 30,
+      "gewaehlt": 16,
+      "zeichen": 17986,
+      "prompt_zeichen": 17986,
+      "prompt_tokens": 4147,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:404",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 30,
+      "gewaehlt": 15,
+      "zeichen": 17989,
+      "prompt_zeichen": 17989,
+      "prompt_tokens": 4358,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:405",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 30,
+      "gewaehlt": 19,
+      "zeichen": 18031,
+      "prompt_zeichen": 18031,
+      "prompt_tokens": 4479,
+      "completion_tokens": 19,
+      "reasoning_tokens": 12,
+      "elapsed_s": 1.58,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:406",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 30,
+      "gewaehlt": 13,
+      "zeichen": 17937,
+      "prompt_zeichen": 17937,
+      "prompt_tokens": 4299,
+      "completion_tokens": 21,
+      "reasoning_tokens": 14,
+      "elapsed_s": 1.66,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:407",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 30,
+      "gewaehlt": 20,
+      "zeichen": 17973,
+      "prompt_zeichen": 17973,
+      "prompt_tokens": 4548,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:408",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:409",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:41",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:410",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:411",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:412",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:413",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:414",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:415",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:416",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:417",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:418",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:419",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:42",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:428",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:429",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:43",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:430",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:431",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:432",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:433",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:434",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:435",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:436",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:437",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:438",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:439",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:44",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 11,
+      "zeichen": 17959,
+      "prompt_zeichen": 17959,
+      "prompt_tokens": 5102,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.59,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:45",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:453",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 8,
+      "zeichen": 17943,
+      "prompt_zeichen": 17943,
+      "prompt_tokens": 5849,
+      "completion_tokens": 23,
+      "reasoning_tokens": 16,
+      "elapsed_s": 0.47,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:454",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 8,
+      "zeichen": 17943,
+      "prompt_zeichen": 17943,
+      "prompt_tokens": 5848,
+      "completion_tokens": 29,
+      "reasoning_tokens": 22,
+      "elapsed_s": 0.3,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:46",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:461",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 13,
+      "zeichen": 17827,
+      "prompt_zeichen": 17827,
+      "prompt_tokens": 5901,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.76,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:462",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 15,
+      "zeichen": 17236,
+      "prompt_zeichen": 17236,
+      "prompt_tokens": 4900,
+      "completion_tokens": 20,
+      "reasoning_tokens": 13,
+      "elapsed_s": 0.31,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:463",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 9,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5836,
+      "completion_tokens": 26,
+      "reasoning_tokens": 19,
+      "elapsed_s": 1.88,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:464",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 9,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5835,
+      "completion_tokens": 47,
+      "reasoning_tokens": 40,
+      "elapsed_s": 0.92,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:465",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 9,
+      "zeichen": 17940,
+      "prompt_zeichen": 17940,
+      "prompt_tokens": 5837,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.12,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:466",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 9,
+      "zeichen": 17860,
+      "prompt_zeichen": 17860,
+      "prompt_tokens": 5828,
+      "completion_tokens": 33,
+      "reasoning_tokens": 26,
+      "elapsed_s": 1.61,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:467",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:468",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:469",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:47",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:470",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:471",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:48",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:480",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:486",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:487",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 12,
+      "zeichen": 17985,
+      "prompt_zeichen": 17985,
+      "prompt_tokens": 5179,
+      "completion_tokens": 228,
+      "reasoning_tokens": 150,
+      "elapsed_s": 2.11,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:488",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:489",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 11,
+      "zeichen": 17005,
+      "prompt_zeichen": 17005,
+      "prompt_tokens": 6998,
+      "completion_tokens": 86,
+      "reasoning_tokens": 0,
+      "elapsed_s": 3.72,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:49",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:490",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:5",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:50",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:511",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 26,
+      "gewaehlt": 14,
+      "zeichen": 17968,
+      "prompt_zeichen": 17968,
+      "prompt_tokens": 5451,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.41,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:512",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:513",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 26,
+      "gewaehlt": 13,
+      "zeichen": 17964,
+      "prompt_zeichen": 17964,
+      "prompt_tokens": 5353,
+      "completion_tokens": 16,
+      "reasoning_tokens": 9,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:514",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 26,
+      "gewaehlt": 11,
+      "zeichen": 17968,
+      "prompt_zeichen": 17968,
+      "prompt_tokens": 5316,
+      "completion_tokens": 105,
+      "reasoning_tokens": 64,
+      "elapsed_s": 1.83,
+      "zugeordnet": 1,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:515",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 26,
+      "gewaehlt": 11,
+      "zeichen": 17968,
+      "prompt_zeichen": 17968,
+      "prompt_tokens": 5300,
+      "completion_tokens": 103,
+      "reasoning_tokens": 48,
+      "elapsed_s": 0.84,
+      "zugeordnet": 0,
+      "abgelehnt": [
+        {
+          "feld": "intervention_mean",
+          "grund": "feld_nicht_beauftragt"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:516",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:517",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:518",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:519",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:520",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:521",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:522",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:523",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:524",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:525",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 16,
+      "zeichen": 16442,
+      "prompt_zeichen": 16442,
+      "prompt_tokens": 4468,
+      "completion_tokens": 402,
+      "reasoning_tokens": 141,
+      "elapsed_s": 1.67,
+      "zugeordnet": 6,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:545",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:546",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:547",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:548",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:549",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 14,
+      "gewaehlt": 11,
+      "zeichen": 17574,
+      "prompt_zeichen": 17574,
+      "prompt_tokens": 4559,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.38,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:55",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 24,
+      "zeichen": 16840,
+      "prompt_zeichen": 16840,
+      "prompt_tokens": 3827,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.84,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:556",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 10,
+      "zeichen": 17925,
+      "prompt_zeichen": 17925,
+      "prompt_tokens": 4879,
+      "completion_tokens": 51,
+      "reasoning_tokens": 44,
+      "elapsed_s": 0.67,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:557",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 10,
+      "zeichen": 17925,
+      "prompt_zeichen": 17925,
+      "prompt_tokens": 4884,
+      "completion_tokens": 57,
+      "reasoning_tokens": 50,
+      "elapsed_s": 3.98,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:558",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 11,
+      "zeichen": 17904,
+      "prompt_zeichen": 17904,
+      "prompt_tokens": 5070,
+      "completion_tokens": 37,
+      "reasoning_tokens": 30,
+      "elapsed_s": 1.53,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:559",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 17,
+      "gewaehlt": 11,
+      "zeichen": 17904,
+      "prompt_zeichen": 17904,
+      "prompt_tokens": 5042,
+      "completion_tokens": 22,
+      "reasoning_tokens": 15,
+      "elapsed_s": 0.44,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:56",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 24,
+      "zeichen": 16840,
+      "prompt_zeichen": 16840,
+      "prompt_tokens": 3785,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.77,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:566",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 9,
+      "zeichen": 17945,
+      "prompt_zeichen": 17945,
+      "prompt_tokens": 4562,
+      "completion_tokens": 30,
+      "reasoning_tokens": 23,
+      "elapsed_s": 1.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:567",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:568",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:569",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 10,
+      "zeichen": 18013,
+      "prompt_zeichen": 18013,
+      "prompt_tokens": 4781,
+      "completion_tokens": 163,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.62,
+      "zugeordnet": 4,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:57",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 24,
+      "zeichen": 16840,
+      "prompt_zeichen": 16840,
+      "prompt_tokens": 3827,
+      "completion_tokens": 18,
+      "reasoning_tokens": 11,
+      "elapsed_s": 1.66,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:570",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 15,
+      "zeichen": 17920,
+      "prompt_zeichen": 17920,
+      "prompt_tokens": 4425,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:571",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 12,
+      "zeichen": 17970,
+      "prompt_zeichen": 17970,
+      "prompt_tokens": 4656,
+      "completion_tokens": 67,
+      "reasoning_tokens": 60,
+      "elapsed_s": 1.91,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:572",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:573",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:574",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 7,
+      "zeichen": 17867,
+      "prompt_zeichen": 17867,
+      "prompt_tokens": 4596,
+      "completion_tokens": 21,
+      "reasoning_tokens": 14,
+      "elapsed_s": 0.5,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:575",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 7,
+      "zeichen": 17867,
+      "prompt_zeichen": 17867,
+      "prompt_tokens": 4595,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:576",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 9,
+      "zeichen": 16290,
+      "prompt_zeichen": 16290,
+      "prompt_tokens": 4723,
+      "completion_tokens": 33,
+      "reasoning_tokens": 26,
+      "elapsed_s": 1.59,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:577",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 9,
+      "zeichen": 16295,
+      "prompt_zeichen": 16295,
+      "prompt_tokens": 4560,
+      "completion_tokens": 145,
+      "reasoning_tokens": 138,
+      "elapsed_s": 1.03,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:578",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 9,
+      "zeichen": 16835,
+      "prompt_zeichen": 16835,
+      "prompt_tokens": 4760,
+      "completion_tokens": 34,
+      "reasoning_tokens": 27,
+      "elapsed_s": 0.5,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:579",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 10,
+      "gewaehlt": 9,
+      "zeichen": 16290,
+      "prompt_zeichen": 16290,
+      "prompt_tokens": 4724,
+      "completion_tokens": 142,
+      "reasoning_tokens": 135,
+      "elapsed_s": 2.78,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:58",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 24,
+      "zeichen": 16840,
+      "prompt_zeichen": 16840,
+      "prompt_tokens": 3830,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.31,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:581",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 7,
+      "zeichen": 18000,
+      "prompt_zeichen": 18000,
+      "prompt_tokens": 5326,
+      "completion_tokens": 26,
+      "reasoning_tokens": 19,
+      "elapsed_s": 0.34,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:587",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "intervention_events": 12.5,
+        "comparator_events": 25.2
+      },
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17965,
+      "prompt_zeichen": 17965,
+      "prompt_tokens": 4902,
+      "completion_tokens": 29,
+      "reasoning_tokens": 22,
+      "elapsed_s": 1.67,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:588",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "intervention_events": 10.5,
+        "comparator_events": 25.2
+      },
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17965,
+      "prompt_zeichen": 17965,
+      "prompt_tokens": 4900,
+      "completion_tokens": 39,
+      "reasoning_tokens": 32,
+      "elapsed_s": 2.2,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:589",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 18012,
+      "prompt_zeichen": 18012,
+      "prompt_tokens": 5217,
+      "completion_tokens": 55,
+      "reasoning_tokens": 48,
+      "elapsed_s": 0.64,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:59",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 24,
+      "zeichen": 16840,
+      "prompt_zeichen": 16840,
+      "prompt_tokens": 3825,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.01,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:590",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 18012,
+      "prompt_zeichen": 18012,
+      "prompt_tokens": 5217,
+      "completion_tokens": 53,
+      "reasoning_tokens": 46,
+      "elapsed_s": 2.44,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:591",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17872,
+      "prompt_zeichen": 17872,
+      "prompt_tokens": 6023,
+      "completion_tokens": 43,
+      "reasoning_tokens": 36,
+      "elapsed_s": 2.05,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:592",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17872,
+      "prompt_zeichen": 17872,
+      "prompt_tokens": 6024,
+      "completion_tokens": 40,
+      "reasoning_tokens": 33,
+      "elapsed_s": 3.36,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:593",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17923,
+      "prompt_zeichen": 17923,
+      "prompt_tokens": 5214,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.59,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:594",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17878,
+      "prompt_zeichen": 17878,
+      "prompt_tokens": 5363,
+      "completion_tokens": 25,
+      "reasoning_tokens": 18,
+      "elapsed_s": 0.48,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:595",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17950,
+      "prompt_zeichen": 17950,
+      "prompt_tokens": 5185,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.08,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:596",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17970,
+      "prompt_zeichen": 17970,
+      "prompt_tokens": 4865,
+      "completion_tokens": 16,
+      "reasoning_tokens": 9,
+      "elapsed_s": 2.2,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:597",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 7,
+      "zeichen": 18000,
+      "prompt_zeichen": 18000,
+      "prompt_tokens": 5319,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.45,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:598",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17996,
+      "prompt_zeichen": 17996,
+      "prompt_tokens": 5206,
+      "completion_tokens": 25,
+      "reasoning_tokens": 18,
+      "elapsed_s": 0.3,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:599",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17996,
+      "prompt_zeichen": 17996,
+      "prompt_tokens": 5206,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.64,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:6",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 26,
+      "gewaehlt": 21,
+      "zeichen": 17953,
+      "prompt_zeichen": 17953,
+      "prompt_tokens": 3875,
+      "completion_tokens": 12,
+      "reasoning_tokens": 5,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:60",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 24,
+      "zeichen": 16840,
+      "prompt_zeichen": 16840,
+      "prompt_tokens": 3827,
+      "completion_tokens": 39,
+      "reasoning_tokens": 32,
+      "elapsed_s": 1.89,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:600",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 12,
+      "zeichen": 17932,
+      "prompt_zeichen": 17932,
+      "prompt_tokens": 6025,
+      "completion_tokens": 29,
+      "reasoning_tokens": 22,
+      "elapsed_s": 0.51,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:601",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 12,
+      "zeichen": 17932,
+      "prompt_zeichen": 17932,
+      "prompt_tokens": 6026,
+      "completion_tokens": 51,
+      "reasoning_tokens": 44,
+      "elapsed_s": 1.74,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:602",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17934,
+      "prompt_zeichen": 17934,
+      "prompt_tokens": 5212,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.38,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:603",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17878,
+      "prompt_zeichen": 17878,
+      "prompt_tokens": 5361,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:604",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17961,
+      "prompt_zeichen": 17961,
+      "prompt_tokens": 5183,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.08,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:605",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17970,
+      "prompt_zeichen": 17970,
+      "prompt_tokens": 4863,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.83,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:606",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 7,
+      "zeichen": 18000,
+      "prompt_zeichen": 18000,
+      "prompt_tokens": 5317,
+      "completion_tokens": 21,
+      "reasoning_tokens": 14,
+      "elapsed_s": 3.12,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:607",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 18012,
+      "prompt_zeichen": 18012,
+      "prompt_tokens": 5224,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.97,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:608",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 18012,
+      "prompt_zeichen": 18012,
+      "prompt_tokens": 5224,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:609",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17872,
+      "prompt_zeichen": 17872,
+      "prompt_tokens": 6030,
+      "completion_tokens": 53,
+      "reasoning_tokens": 46,
+      "elapsed_s": 2.09,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:61",
+      "status": "ok",
+      "fehlend": [],
+      "unplausibel": {
+        "comparator_events": 31.6,
+        "intervention_events": 87.0
+      },
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 15208,
+      "prompt_zeichen": 15208,
+      "prompt_tokens": 3820,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.33,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:610",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17872,
+      "prompt_zeichen": 17872,
+      "prompt_tokens": 6031,
+      "completion_tokens": 28,
+      "reasoning_tokens": 21,
+      "elapsed_s": 2.23,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:611",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 10,
+      "zeichen": 17923,
+      "prompt_zeichen": 17923,
+      "prompt_tokens": 5221,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.94,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:612",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17878,
+      "prompt_zeichen": 17878,
+      "prompt_tokens": 5370,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.42,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:613",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17950,
+      "prompt_zeichen": 17950,
+      "prompt_tokens": 5192,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.72,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:614",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17970,
+      "prompt_zeichen": 17970,
+      "prompt_tokens": 4872,
+      "completion_tokens": 23,
+      "reasoning_tokens": 16,
+      "elapsed_s": 1.75,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:615",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 16,
+      "zeichen": 17994,
+      "prompt_zeichen": 17994,
+      "prompt_tokens": 4732,
+      "completion_tokens": 27,
+      "reasoning_tokens": 20,
+      "elapsed_s": 0.5,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:616",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 15,
+      "zeichen": 18016,
+      "prompt_zeichen": 18016,
+      "prompt_tokens": 4681,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.73,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:617",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 16,
+      "zeichen": 18001,
+      "prompt_zeichen": 18001,
+      "prompt_tokens": 4697,
+      "completion_tokens": 33,
+      "reasoning_tokens": 26,
+      "elapsed_s": 0.48,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:618",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 14,
+      "zeichen": 18012,
+      "prompt_zeichen": 18012,
+      "prompt_tokens": 4721,
+      "completion_tokens": 29,
+      "reasoning_tokens": 22,
+      "elapsed_s": 0.52,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:619",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 14,
+      "zeichen": 18015,
+      "prompt_zeichen": 18015,
+      "prompt_tokens": 4722,
+      "completion_tokens": 27,
+      "reasoning_tokens": 20,
+      "elapsed_s": 2.08,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:62",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:620",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 14,
+      "zeichen": 18012,
+      "prompt_zeichen": 18012,
+      "prompt_tokens": 4722,
+      "completion_tokens": 53,
+      "reasoning_tokens": 46,
+      "elapsed_s": 0.67,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:63",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 15208,
+      "prompt_zeichen": 15208,
+      "prompt_tokens": 3821,
+      "completion_tokens": 165,
+      "reasoning_tokens": 88,
+      "elapsed_s": 1.01,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:634",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:635",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:636",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:637",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 9,
+      "zeichen": 17982,
+      "prompt_zeichen": 17982,
+      "prompt_tokens": 4759,
+      "completion_tokens": 36,
+      "reasoning_tokens": 29,
+      "elapsed_s": 0.55,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:638",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 12,
+      "zeichen": 17821,
+      "prompt_zeichen": 17821,
+      "prompt_tokens": 4656,
+      "completion_tokens": 191,
+      "reasoning_tokens": 31,
+      "elapsed_s": 2.45,
+      "zugeordnet": 2,
+      "abgelehnt": [
+        {
+          "feld": "intervention_mean",
+          "grund": "feld_nicht_beauftragt"
+        },
+        {
+          "feld": "comparator_mean",
+          "grund": "feld_nicht_beauftragt"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:639",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 23,
+      "gewaehlt": 17,
+      "zeichen": 17983,
+      "prompt_zeichen": 17983,
+      "prompt_tokens": 4851,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:64",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 15208,
+      "prompt_zeichen": 15208,
+      "prompt_tokens": 3787,
+      "completion_tokens": 83,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.34,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:640",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 23,
+      "gewaehlt": 19,
+      "zeichen": 17473,
+      "prompt_zeichen": 17473,
+      "prompt_tokens": 4712,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:641",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:642",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:643",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 20,
+      "gewaehlt": 10,
+      "zeichen": 18014,
+      "prompt_zeichen": 18014,
+      "prompt_tokens": 4884,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 2.22,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:644",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 20,
+      "gewaehlt": 14,
+      "zeichen": 17837,
+      "prompt_zeichen": 17837,
+      "prompt_tokens": 5065,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.72,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:65",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 15208,
+      "prompt_zeichen": 15208,
+      "prompt_tokens": 3810,
+      "completion_tokens": 162,
+      "reasoning_tokens": 80,
+      "elapsed_s": 2.64,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:66",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_events",
+        "comparator_group_size",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 12,
+      "gewaehlt": 12,
+      "zeichen": 15208,
+      "prompt_zeichen": 15208,
+      "prompt_tokens": 3821,
+      "completion_tokens": 160,
+      "reasoning_tokens": 91,
+      "elapsed_s": 1.05,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:661",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 20,
+      "gewaehlt": 14,
+      "zeichen": 17867,
+      "prompt_zeichen": 17867,
+      "prompt_tokens": 4084,
+      "completion_tokens": 12,
+      "reasoning_tokens": 5,
+      "elapsed_s": 1.73,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:67",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17845,
+      "prompt_zeichen": 17845,
+      "prompt_tokens": 4994,
+      "completion_tokens": 40,
+      "reasoning_tokens": 33,
+      "elapsed_s": 0.52,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:671",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 7,
+      "zeichen": 18011,
+      "prompt_zeichen": 18011,
+      "prompt_tokens": 4775,
+      "completion_tokens": 405,
+      "reasoning_tokens": 124,
+      "elapsed_s": 1.99,
+      "zugeordnet": 6,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:672",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 9,
+      "zeichen": 17893,
+      "prompt_zeichen": 17893,
+      "prompt_tokens": 4828,
+      "completion_tokens": 379,
+      "reasoning_tokens": 143,
+      "elapsed_s": 1.92,
+      "zugeordnet": 6,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:673",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:674",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 28,
+      "gewaehlt": 5,
+      "zeichen": 17962,
+      "prompt_zeichen": 17962,
+      "prompt_tokens": 5152,
+      "completion_tokens": 372,
+      "reasoning_tokens": 269,
+      "elapsed_s": 2.52,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:675",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:676",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:677",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 13,
+      "zeichen": 17844,
+      "prompt_zeichen": 17844,
+      "prompt_tokens": 5963,
+      "completion_tokens": 91,
+      "reasoning_tokens": 84,
+      "elapsed_s": 1.22,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:678",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 21,
+      "gewaehlt": 15,
+      "zeichen": 18002,
+      "prompt_zeichen": 18002,
+      "prompt_tokens": 5383,
+      "completion_tokens": 60,
+      "reasoning_tokens": 53,
+      "elapsed_s": 0.74,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:679",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:68",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17992,
+      "prompt_zeichen": 17992,
+      "prompt_tokens": 5039,
+      "completion_tokens": 29,
+      "reasoning_tokens": 22,
+      "elapsed_s": 2.25,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:680",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:681",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:682",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:683",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:684",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:685",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:686",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:687",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 36,
+      "gewaehlt": 16,
+      "zeichen": 17936,
+      "prompt_zeichen": 17936,
+      "prompt_tokens": 5972,
+      "completion_tokens": 48,
+      "reasoning_tokens": 41,
+      "elapsed_s": 0.59,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:688",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_group_size",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 36,
+      "gewaehlt": 21,
+      "zeichen": 18024,
+      "prompt_zeichen": 18024,
+      "prompt_tokens": 6481,
+      "completion_tokens": 41,
+      "reasoning_tokens": 34,
+      "elapsed_s": 0.56,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:689",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:69",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 11,
+      "zeichen": 17830,
+      "prompt_zeichen": 17830,
+      "prompt_tokens": 4963,
+      "completion_tokens": 35,
+      "reasoning_tokens": 28,
+      "elapsed_s": 2.95,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:690",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:691",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:692",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 11,
+      "zeichen": 18011,
+      "prompt_zeichen": 18011,
+      "prompt_tokens": 4669,
+      "completion_tokens": 26,
+      "reasoning_tokens": 19,
+      "elapsed_s": 1.56,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:693",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 11,
+      "zeichen": 18008,
+      "prompt_zeichen": 18008,
+      "prompt_tokens": 5139,
+      "completion_tokens": 27,
+      "reasoning_tokens": 20,
+      "elapsed_s": 2.14,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:694",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 11,
+      "zeichen": 18008,
+      "prompt_zeichen": 18008,
+      "prompt_tokens": 5139,
+      "completion_tokens": 32,
+      "reasoning_tokens": 25,
+      "elapsed_s": 0.53,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:695",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 12,
+      "zeichen": 17999,
+      "prompt_zeichen": 17999,
+      "prompt_tokens": 4641,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.38,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:696",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 12,
+      "zeichen": 17999,
+      "prompt_zeichen": 17999,
+      "prompt_tokens": 4641,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.55,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:697",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 12,
+      "zeichen": 17999,
+      "prompt_zeichen": 17999,
+      "prompt_tokens": 4642,
+      "completion_tokens": 22,
+      "reasoning_tokens": 15,
+      "elapsed_s": 0.48,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:698",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 11,
+      "zeichen": 18011,
+      "prompt_zeichen": 18011,
+      "prompt_tokens": 4670,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.61,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:699",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 16,
+      "gewaehlt": 11,
+      "zeichen": 18011,
+      "prompt_zeichen": 18011,
+      "prompt_tokens": 4672,
+      "completion_tokens": 28,
+      "reasoning_tokens": 21,
+      "elapsed_s": 0.47,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:7",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 26,
+      "gewaehlt": 19,
+      "zeichen": 18002,
+      "prompt_zeichen": 18002,
+      "prompt_tokens": 3880,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 22.81,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:70",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 10,
+      "zeichen": 17992,
+      "prompt_zeichen": 17992,
+      "prompt_tokens": 5041,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.39,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:71",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 11,
+      "zeichen": 17876,
+      "prompt_zeichen": 17876,
+      "prompt_tokens": 4268,
+      "completion_tokens": 109,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.83,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:72",
+      "status": "ok",
+      "fehlend": [
+        "intervention_mean",
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 19,
+      "gewaehlt": 12,
+      "zeichen": 17849,
+      "prompt_zeichen": 17849,
+      "prompt_tokens": 4684,
+      "completion_tokens": 175,
+      "reasoning_tokens": 32,
+      "elapsed_s": 0.98,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:83",
+      "status": "ok",
+      "fehlend": [
+        "intervention_group_size",
+        "comparator_group_size"
+      ],
+      "unplausibel": {},
+      "bloecke": 24,
+      "gewaehlt": 7,
+      "zeichen": 17931,
+      "prompt_zeichen": 17931,
+      "prompt_tokens": 5596,
+      "completion_tokens": 196,
+      "reasoning_tokens": 92,
+      "elapsed_s": 1.2,
+      "zugeordnet": 2,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:84",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 31,
+      "gewaehlt": 12,
+      "zeichen": 17944,
+      "prompt_zeichen": 17944,
+      "prompt_tokens": 5439,
+      "completion_tokens": 24,
+      "reasoning_tokens": 17,
+      "elapsed_s": 0.56,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:85",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 31,
+      "gewaehlt": 11,
+      "zeichen": 18011,
+      "prompt_zeichen": 18011,
+      "prompt_tokens": 4959,
+      "completion_tokens": 28,
+      "reasoning_tokens": 21,
+      "elapsed_s": 0.52,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:86",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 31,
+      "gewaehlt": 11,
+      "zeichen": 18011,
+      "prompt_zeichen": 18011,
+      "prompt_tokens": 4959,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.42,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:87",
+      "status": "ok",
+      "fehlend": [
+        "intervention_events",
+        "comparator_events"
+      ],
+      "unplausibel": {},
+      "bloecke": 31,
+      "gewaehlt": 9,
+      "zeichen": 17971,
+      "prompt_zeichen": 17971,
+      "prompt_tokens": 5401,
+      "completion_tokens": 7,
+      "reasoning_tokens": 0,
+      "elapsed_s": 0.44,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:88",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:89",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 13,
+      "gewaehlt": 13,
+      "zeichen": 12872,
+      "prompt_zeichen": 12872,
+      "prompt_tokens": 3003,
+      "completion_tokens": 50,
+      "reasoning_tokens": 43,
+      "elapsed_s": 0.61,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:90",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 13,
+      "gewaehlt": 13,
+      "zeichen": 12872,
+      "prompt_zeichen": 12872,
+      "prompt_tokens": 3005,
+      "completion_tokens": 59,
+      "reasoning_tokens": 52,
+      "elapsed_s": 4.89,
+      "zugeordnet": 0,
+      "abgelehnt": []
+    },
+    {
+      "record_id": "yun2024:91",
+      "status": "ok",
+      "fehlend": [
+        "intervention_standard_deviation",
+        "comparator_mean",
+        "comparator_standard_deviation"
+      ],
+      "unplausibel": {},
+      "bloecke": 13,
+      "gewaehlt": 13,
+      "zeichen": 12872,
+      "prompt_zeichen": 12872,
+      "prompt_tokens": 3005,
+      "completion_tokens": 55,
+      "reasoning_tokens": 0,
+      "elapsed_s": 1.78,
+      "zugeordnet": 0,
+      "abgelehnt": [
+        {
+          "feld": "intervention_mean",
+          "grund": "feld_nicht_beauftragt"
+        }
+      ]
+    },
+    {
+      "record_id": "yun2024:98",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    },
+    {
+      "record_id": "yun2024:99",
+      "status": "nichts_zu_tun",
+      "fehlend": [],
+      "unplausibel": {},
+      "zugeordnet": 0
+    }
+  ]
+}
