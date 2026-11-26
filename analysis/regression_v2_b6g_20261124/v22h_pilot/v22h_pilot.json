@@ -1,0 +1,554 @@
+{
+  "a_kandidaten": {
+    "info": {
+      "schrittweite": 1,
+      "pool": 24,
+      "gewaehlt": 12
+    },
+    "pool_records": 24,
+    "liste": [
+      {
+        "record_id": "yun2024:130",
+        "dokument": "PMC4493951",
+        "klassen": [
+          "A"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 4,
+        "text_chars": 21830,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 0,
+        "v2_completion_tokens": 32000
+      },
+      {
+        "record_id": "yun2024:304",
+        "dokument": "PMC4357072",
+        "klassen": [
+          "B"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 4,
+        "text_chars": 18592,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 0,
+        "v2_completion_tokens": 32000
+      },
+      {
+        "record_id": "yun2024:325",
+        "dokument": "PMC5559992",
+        "klassen": [
+          "B"
+        ],
+        "arme": [
+          "comparator"
+        ],
+        "goldzellen": 2,
+        "text_chars": 10963,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 84,
+        "v2_completion_tokens": 637
+      },
+      {
+        "record_id": "yun2024:326",
+        "dokument": "PMC5559992",
+        "klassen": [
+          "B"
+        ],
+        "arme": [
+          "comparator"
+        ],
+        "goldzellen": 2,
+        "text_chars": 10963,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 84,
+        "v2_completion_tokens": 843
+      },
+      {
+        "record_id": "yun2024:402",
+        "dokument": "PMC5781260",
+        "klassen": [
+          "A"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 2,
+        "text_chars": 33506,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 13,
+        "v2_completion_tokens": 591
+      },
+      {
+        "record_id": "yun2024:404",
+        "dokument": "PMC5781260",
+        "klassen": [
+          "A"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 2,
+        "text_chars": 33506,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 13,
+        "v2_completion_tokens": 1219
+      },
+      {
+        "record_id": "yun2024:487",
+        "dokument": "PMC3786549",
+        "klassen": [
+          "A"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 6,
+        "text_chars": 31597,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 313,
+        "v2_completion_tokens": 1055
+      },
+      {
+        "record_id": "yun2024:489",
+        "dokument": "PMC3786549",
+        "klassen": [
+          "A"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 6,
+        "text_chars": 31597,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 313,
+        "v2_completion_tokens": 910
+      },
+      {
+        "record_id": "yun2024:525",
+        "dokument": "PMC5325897",
+        "klassen": [
+          "B"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 6,
+        "text_chars": 17928,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 0,
+        "v2_completion_tokens": 32000
+      },
+      {
+        "record_id": "yun2024:556",
+        "dokument": "PMC3136370",
+        "klassen": [
+          "B"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 6,
+        "text_chars": 21688,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 0,
+        "v2_completion_tokens": 32000
+      },
+      {
+        "record_id": "yun2024:557",
+        "dokument": "PMC3136370",
+        "klassen": [
+          "B"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 6,
+        "text_chars": 21688,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 0,
+        "v2_completion_tokens": 32000
+      },
+      {
+        "record_id": "yun2024:63",
+        "dokument": "PMC3309311",
+        "klassen": [
+          "A",
+          "B"
+        ],
+        "arme": [
+          "comparator",
+          "intervention"
+        ],
+        "goldzellen": 4,
+        "text_chars": 15807,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 0,
+        "v2_completion_tokens": 32000
+      }
+    ]
+  },
+  "b_k1": {
+    "info": {
+      "schrittweite": 24,
+      "pool": 291,
+      "gewaehlt": 12
+    },
+    "pool_tp_records": 293,
+    "pool_offen": 291,
+    "liste": [
+      {
+        "record_id": "yun2024:100",
+        "dokument": "PMC4183415",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 6,
+        "text_chars": 37528,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 455,
+        "v2_completion_tokens": 782
+      },
+      {
+        "record_id": "yun2024:145",
+        "dokument": "PMC4880652",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 14688,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 155,
+        "v2_completion_tokens": 350
+      },
+      {
+        "record_id": "yun2024:260",
+        "dokument": "PMC5771543",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 45483,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 292,
+        "v2_completion_tokens": 352
+      },
+      {
+        "record_id": "yun2024:287",
+        "dokument": "PMC4215531",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 47716,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 155,
+        "v2_completion_tokens": 1976
+      },
+      {
+        "record_id": "yun2024:337",
+        "dokument": "PMC5655920",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 32709,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 158,
+        "v2_completion_tokens": 720
+      },
+      {
+        "record_id": "yun2024:384",
+        "dokument": "PMC2974815",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 30359,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 289,
+        "v2_completion_tokens": 1608
+      },
+      {
+        "record_id": "yun2024:417",
+        "dokument": "PMC3475525",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 6,
+        "text_chars": 28506,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 451,
+        "v2_completion_tokens": 912
+      },
+      {
+        "record_id": "yun2024:463",
+        "dokument": "PMC5726464",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 18911,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 155,
+        "v2_completion_tokens": 1147
+      },
+      {
+        "record_id": "yun2024:545",
+        "dokument": "PMC3263860",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 6,
+        "text_chars": 22987,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 453,
+        "v2_completion_tokens": 4333
+      },
+      {
+        "record_id": "yun2024:589",
+        "dokument": "PMC115849",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 29181,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 157,
+        "v2_completion_tokens": 1298
+      },
+      {
+        "record_id": "yun2024:61",
+        "dokument": "PMC3309311",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 15807,
+        "v2_finish_reason": "length",
+        "v2_content_chars": 310,
+        "v2_completion_tokens": 8000
+      },
+      {
+        "record_id": "yun2024:682",
+        "dokument": "PMC5777419",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 6,
+        "text_chars": 30720,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 451,
+        "v2_completion_tokens": 6138
+      }
+    ]
+  },
+  "c_k2": {
+    "info": {
+      "schrittweite": 1,
+      "pool": 15,
+      "gewaehlt": 11
+    },
+    "pool_records": 15,
+    "pool_offen": 15,
+    "dokumente": 6,
+    "mit_group_size_fp": 10,
+    "liste": [
+      {
+        "record_id": "yun2024:1",
+        "dokument": "PMC57750",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 0,
+        "text_chars": 28464,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 13,
+        "v2_completion_tokens": 17946
+      },
+      {
+        "record_id": "yun2024:17",
+        "dokument": "PMC2681019",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 0,
+        "text_chars": 8504,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 155,
+        "v2_completion_tokens": 29563
+      },
+      {
+        "record_id": "yun2024:18",
+        "dokument": "PMC2681019",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 0,
+        "text_chars": 8504,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 81,
+        "v2_completion_tokens": 3373
+      },
+      {
+        "record_id": "yun2024:2",
+        "dokument": "PMC57750",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 0,
+        "text_chars": 28464,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 147,
+        "v2_completion_tokens": 3032
+      },
+      {
+        "record_id": "yun2024:468",
+        "dokument": "PMC5515881",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 36508,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 455,
+        "v2_completion_tokens": 1254
+      },
+      {
+        "record_id": "yun2024:469",
+        "dokument": "PMC5515881",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 36508,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 455,
+        "v2_completion_tokens": 472
+      },
+      {
+        "record_id": "yun2024:514",
+        "dokument": "PMC4033571",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 41885,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 149,
+        "v2_completion_tokens": 2417
+      },
+      {
+        "record_id": "yun2024:515",
+        "dokument": "PMC4033571",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 2,
+        "text_chars": 41885,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 219,
+        "v2_completion_tokens": 3688
+      },
+      {
+        "record_id": "yun2024:635",
+        "dokument": "PMC5777645",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 32804,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 454,
+        "v2_completion_tokens": 814
+      },
+      {
+        "record_id": "yun2024:636",
+        "dokument": "PMC5777645",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 32804,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 455,
+        "v2_completion_tokens": 1222
+      },
+      {
+        "record_id": "yun2024:71",
+        "dokument": "PMC3321528",
+        "klassen": [],
+        "arme": [],
+        "goldzellen": 4,
+        "text_chars": 24893,
+        "v2_finish_reason": "stop",
+        "v2_content_chars": 308,
+        "v2_completion_tokens": 595
+      }
+    ]
+  },
+  "d_kosten": {
+    "kandidaten": {
+      "records": 12,
+      "completion_tokens_summe": 197255,
+      "completion_tokens_schnitt": 16437.9,
+      "text_chars_summe": 269665,
+      "text_chars_schnitt": 22472.1,
+      "text_chars_ueber_45000": 0
+    },
+    "k1": {
+      "records": 12,
+      "completion_tokens_summe": 27616,
+      "completion_tokens_schnitt": 2301.3,
+      "text_chars_summe": 354595,
+      "text_chars_schnitt": 29549.6,
+      "text_chars_ueber_45000": 2
+    },
+    "k2": {
+      "records": 11,
+      "completion_tokens_summe": 64376,
+      "completion_tokens_schnitt": 5852.4,
+      "text_chars_summe": 321223,
+      "text_chars_schnitt": 29202.1,
+      "text_chars_ueber_45000": 0
+    },
+    "gesamt_72_aufrufe": {
+      "records": 35,
+      "completion_tokens_summe": 289247,
+      "text_chars_summe": 945483,
+      "hinweis": "completion_tokens aus V2-Zeilen; text_chars aus den Records (nicht aus den V2-Zeilen), Prompt-Zeichen sind in den V2-Zeilen nicht gespeichert"
+    }
+  },
+  "e_length_leer": {
+    "kandidaten": {
+      "finish_reason_length": [
+        "yun2024:130",
+        "yun2024:304",
+        "yun2024:525",
+        "yun2024:556",
+        "yun2024:557",
+        "yun2024:63"
+      ],
+      "leere_antwort": [
+        "yun2024:130",
+        "yun2024:304",
+        "yun2024:525",
+        "yun2024:556",
+        "yun2024:557",
+        "yun2024:63"
+      ],
+      "betroffen": [
+        "yun2024:130",
+        "yun2024:304",
+        "yun2024:525",
+        "yun2024:556",
+        "yun2024:557",
+        "yun2024:63"
+      ]
+    },
+    "k1": {
+      "finish_reason_length": [
+        "yun2024:61"
+      ],
+      "leere_antwort": [],
+      "betroffen": [
+        "yun2024:61"
+      ]
+    },
+    "k2": {
+      "finish_reason_length": [],
+      "leere_antwort": [],
+      "betroffen": []
+    }
+  }
+}
