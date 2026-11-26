@@ -25,6 +25,7 @@ from .arm_binding import ArmBindung, binde_arm
 from .armzahl import pruefe_armzahl
 from .outcome_binding import OutcomeBindung, binde_outcome
 from .timepoint_binding import ZeitpunktBindung, binde_zeitpunkt
+from .zeilenidentitaet import ZeilenKontext, zeilenkontext
 
 BOUND, AMBIGUOUS, UNBOUND, INVALID = "bound", "ambiguous", "unbound", "invalid"
 
@@ -54,6 +55,10 @@ class Zuordnung:
     belege: list[Beleg] = field(default_factory=list)
     zeitpunkt_offen: bool = False
     xml_pfad: str = ""
+    zeilenidentitaet: str = ""
+    gruppe: str = ""
+    zeile_belegt: bool = True
+    record_id: str = ""
 
     def als_dict(self) -> dict:
         daten = asdict(self)
@@ -71,6 +76,8 @@ def validiere(
     zeitpunkt: ZeitpunktBindung,
     sperre: str = "",
     armzahl: object | None = None,
+    zeilenkontext: ZeilenKontext | None = None,
+    record_id: str = "",
 ) -> Zuordnung:
     zahl_text, statistik = rolle_an_position(kandidat.zelltext, kandidat.header_kette,
                                              kandidat.position, kandidat.zeilenlabel)
@@ -154,15 +161,32 @@ def validiere(
         belege=belege,
         zeitpunkt_offen=zeitpunkt_offen,
         xml_pfad=kandidat.xml_pfad,
+        zeilenidentitaet=(zeilenkontext.identitaet if zeilenkontext else ""),
+        gruppe=(zeilenkontext.gruppe if zeilenkontext else ""),
+        zeile_belegt=(zeilenkontext.belegt if zeilenkontext else True),
+        record_id=record_id,
     )
 
 
-def entdopple(zuordnungen: list[Zuordnung]) -> list[Zuordnung]:
-    """Konkurrierende Werte derselben Signatur als mehrdeutig markieren.
+def _signatur(z: Zuordnung, zeilenidentitaet: bool) -> tuple:
+    basis = (z.dokument, z.tabelle_id, z.arm, z.outcome, z.zeitpunkt, z.statistik)
+    if not zeilenidentitaet:
+        return basis
+    # Ohne belegte Zeile bleibt es beim alten, groeberen Schluessel: fail-closed.
+    if not z.zeile_belegt or not z.zeilenidentitaet:
+        return basis
+    return (*basis, z.zeilenidentitaet)
 
-    Signatur = Dokument, Tabelle, Arm, Outcome, Zeitpunkt, Kennzahl. Stehen
-    darunter mehrere verschiedene Zahlen, kann die Struktur allein nicht
-    entscheiden, welche gilt - dann wird nichts als gebunden ausgegeben.
+
+def entdopple(zuordnungen: list[Zuordnung],
+              zeilenidentitaet: bool = True) -> list[Zuordnung]:
+    """Konkurrierende Werte derselben Zeile als mehrdeutig markieren.
+
+    Signatur = Dokument, Tabelle, Arm, Outcome, Zeitpunkt, Kennzahl und - seit
+    P6b - die Zeilenidentitaet. Zwei verschiedene Zeilen duerfen nicht allein
+    wegen gleicher Merkmale kollidieren; konkurrierende Werte *derselben* Zeile
+    bleiben mehrdeutig. ``zeilenidentitaet=False`` stellt den P2-Stand wieder
+    her und dient nur dem Vorher-nachher-Vergleich.
     """
     gruppen: dict[tuple, set[float]] = {}
     zell_outcomes: dict[tuple, set[str]] = {}
@@ -170,7 +194,7 @@ def entdopple(zuordnungen: list[Zuordnung]) -> list[Zuordnung]:
     for z in zuordnungen:
         if z.status != BOUND:
             continue
-        schluessel = (z.dokument, z.tabelle_id, z.arm, z.outcome, z.zeitpunkt, z.statistik)
+        schluessel = _signatur(z, zeilenidentitaet)
         gruppen.setdefault(schluessel, set()).add(round(z.zahl, 9))
         zelle = (z.dokument, z.tabelle_id, z.zeile, z.spalte, z.position)
         zell_outcomes.setdefault(zelle, set()).add(z.outcome)
@@ -178,7 +202,7 @@ def entdopple(zuordnungen: list[Zuordnung]) -> list[Zuordnung]:
     for z in zuordnungen:
         if z.status != BOUND:
             continue
-        schluessel = (z.dokument, z.tabelle_id, z.arm, z.outcome, z.zeitpunkt, z.statistik)
+        schluessel = _signatur(z, zeilenidentitaet)
         werte = gruppen.get(schluessel, set())
         if len(werte) > 1:
             z.status = AMBIGUOUS
@@ -207,6 +231,7 @@ def ordne(
     outcome_text: str,
     registerarme: int | None = None,
     sperren: bool = True,
+    record_id: str = "",
 ) -> Zuordnung:
     """Kompletter Durchlauf fuer einen Kandidaten.
 
@@ -219,6 +244,7 @@ def ordne(
     arm = binde_arm(graph, kandidat.zeile, kandidat.spalte, orientierung, rollen)
     outcome = binde_outcome(graph, kandidat.zeile, kandidat.spalte, outcome_text)
     zeitpunkt = binde_zeitpunkt(graph, kandidat.zeile, kandidat.spalte)
+    kontext = zeilenkontext(kandidat, graph)
 
     sperre = ""
     if sperren and any(ist_p_wert(text) for text in (kandidat.header_kette or ())):
@@ -229,4 +255,5 @@ def ordne(
             and orientierung.art == "arme_in_spalten"):
         armzahl = pruefe_armzahl(graph, kandidat.spalte, arm.quelle_name, registerarme)
     return validiere(kandidat, graph, orientierung, arm, outcome, zeitpunkt,
-                     sperre=sperre, armzahl=armzahl)
+                     sperre=sperre, armzahl=armzahl, zeilenkontext=kontext,
+                     record_id=record_id)

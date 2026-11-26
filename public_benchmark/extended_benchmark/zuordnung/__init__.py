@@ -17,6 +17,7 @@ from .namen import Namenskandidat, registerkandidaten, sammle, tabellenkandidate
 from .namensaufloesung import Namenszuordnung, loese_auf, loese_dokument_auf, pruefe_konflikte
 from .orientation import Orientierung, bestimme_orientierung
 from .spaltenfilter import ist_konfidenzintervall, ist_p_wert, spaltenart
+from .zeilenidentitaet import ZeilenKontext, zeilenkontext
 from .outcome_binding import OutcomeBindung, binde_outcome
 from .timepoint_binding import ZeitpunktBindung, binde_zeitpunkt
 from .validator import BOUND, AMBIGUOUS, UNBOUND, INVALID, Zuordnung, entdopple, ordne, validiere
@@ -32,4 +33,5 @@ __all__ = [
     "rolle_aus_name", "AuditBefund", "Dimension", "erfasse_register", "erfasse_tabelle",
     "inventar", "klassifiziere", "ArmzahlBefund", "pruefe_armzahl",
     "ist_p_wert", "ist_konfidenzintervall", "spaltenart",
+    "ZeilenKontext", "zeilenkontext",
 ]
