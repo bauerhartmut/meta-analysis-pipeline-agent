@@ -1,0 +1,811 @@
+{
+  "varianten": {
+    "V2.0": {
+      "dev379": {
+        "tp": 1086,
+        "fp": 261,
+        "fn": 385,
+        "precision": 0.806236,
+        "recall": 0.738273,
+        "f1": 0.770759
+      },
+      "disjunkt320": {
+        "tp": 941,
+        "fp": 250,
+        "fn": 361,
+        "precision": 0.790092,
+        "recall": 0.722734,
+        "f1": 0.754914
+      }
+    },
+    "V2.1": {
+      "dev379": {
+        "tp": 1086,
+        "fp": 253,
+        "fn": 385,
+        "precision": 0.811053,
+        "recall": 0.738273,
+        "f1": 0.772954
+      },
+      "disjunkt320": {
+        "tp": 941,
+        "fp": 224,
+        "fn": 361,
+        "precision": 0.807725,
+        "recall": 0.722734,
+        "f1": 0.76287
+      }
+    },
+    "V2.0+Fallback_Lauf2": {
+      "dev379": {
+        "tp": 1118,
+        "fp": 273,
+        "fn": 353,
+        "precision": 0.803738,
+        "recall": 0.760027,
+        "f1": 0.781272
+      },
+      "disjunkt320": {
+        "tp": 945,
+        "fp": 252,
+        "fn": 357,
+        "precision": 0.789474,
+        "recall": 0.725806,
+        "f1": 0.756303
+      }
+    },
+    "V2.1+Fallback_Lauf2": {
+      "dev379": {
+        "tp": 1118,
+        "fp": 265,
+        "fn": 353,
+        "precision": 0.808388,
+        "recall": 0.760027,
+        "f1": 0.783462
+      },
+      "disjunkt320": {
+        "tp": 945,
+        "fp": 226,
+        "fn": 357,
+        "precision": 0.807003,
+        "recall": 0.725806,
+        "f1": 0.764254
+      }
+    },
+    "V2.0+Fallback_Lauf1": {
+      "dev379": {
+        "tp": 1120,
+        "fp": 269,
+        "fn": 351,
+        "precision": 0.806335,
+        "recall": 0.761387,
+        "f1": 0.783217
+      },
+      "disjunkt320": {
+        "tp": 945,
+        "fp": 254,
+        "fn": 357,
+        "precision": 0.788157,
+        "recall": 0.725806,
+        "f1": 0.755698
+      }
+    },
+    "V2.1+Fallback_Lauf1": {
+      "dev379": {
+        "tp": 1120,
+        "fp": 261,
+        "fn": 351,
+        "precision": 0.811007,
+        "recall": 0.761387,
+        "f1": 0.785414
+      },
+      "disjunkt320": {
+        "tp": 945,
+        "fp": 226,
+        "fn": 357,
+        "precision": 0.807003,
+        "recall": 0.725806,
+        "f1": 0.764254
+      }
+    }
+  },
+  "abweichung_bekannter_zahlen": {
+    "V2.0_dev379": {
+      "gleich": true,
+      "ist": [
+        1086,
+        261,
+        385,
+        0.770759
+      ],
+      "soll": [
+        1086,
+        261,
+        385,
+        0.770759
+      ]
+    },
+    "V2.0_disjunkt320": {
+      "gleich": true,
+      "ist": [
+        941,
+        250,
+        361,
+        0.754914
+      ],
+      "soll": [
+        941,
+        250,
+        361,
+        0.754914
+      ]
+    },
+    "V2.1_dev379": {
+      "gleich": true,
+      "ist": [
+        1086,
+        253,
+        385,
+        0.772954
+      ],
+      "soll": [
+        1086,
+        253,
+        385,
+        0.772954
+      ]
+    },
+    "V2.1_disjunkt320": {
+      "gleich": true,
+      "ist": [
+        941,
+        224,
+        361,
+        0.76287
+      ],
+      "soll": [
+        941,
+        224,
+        361,
+        0.76287
+      ]
+    }
+  },
+  "pro_record": [
+    {
+      "record_id": "yun2024:130",
+      "split": "dev379",
+      "goldzellen": 4,
+      "lauf1_tp": 2,
+      "lauf1_fp": 0,
+      "lauf1_fn": 2,
+      "lauf2_tp": 2,
+      "lauf2_fp": 0,
+      "lauf2_fn": 2,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 2,
+      "lauf2_zellen": 2,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 197,
+      "lauf2_content_chars": 155,
+      "lauf2_rchars": 328
+    },
+    {
+      "record_id": "yun2024:159",
+      "split": "disjunkt320",
+      "goldzellen": 6,
+      "lauf1_tp": 4,
+      "lauf1_fp": 0,
+      "lauf1_fn": 2,
+      "lauf2_tp": 4,
+      "lauf2_fp": 0,
+      "lauf2_fn": 2,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 4,
+      "lauf2_zellen": 4,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 379,
+      "lauf2_content_chars": 295,
+      "lauf2_rchars": 184
+    },
+    {
+      "record_id": "yun2024:209",
+      "split": "dev379",
+      "goldzellen": 6,
+      "lauf1_tp": 6,
+      "lauf1_fp": 0,
+      "lauf1_fn": 0,
+      "lauf2_tp": 2,
+      "lauf2_fp": 4,
+      "lauf2_fn": 4,
+      "menge_gleich": true,
+      "werte_gleich": false,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 6,
+      "lauf2_zellen": 6,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 659,
+      "lauf2_content_chars": 449,
+      "lauf2_rchars": 130
+    },
+    {
+      "record_id": "yun2024:213",
+      "split": "dev379",
+      "goldzellen": 6,
+      "lauf1_tp": 2,
+      "lauf1_fp": 4,
+      "lauf1_fn": 4,
+      "lauf2_tp": 2,
+      "lauf2_fp": 4,
+      "lauf2_fn": 4,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 6,
+      "lauf2_zellen": 6,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 600,
+      "lauf2_content_chars": 450,
+      "lauf2_rchars": 119
+    },
+    {
+      "record_id": "yun2024:304",
+      "split": "dev379",
+      "goldzellen": 4,
+      "lauf1_tp": 2,
+      "lauf1_fp": 2,
+      "lauf1_fn": 2,
+      "lauf2_tp": 2,
+      "lauf2_fp": 2,
+      "lauf2_fn": 2,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 4,
+      "lauf2_zellen": 4,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 437,
+      "lauf2_content_chars": 289,
+      "lauf2_rchars": 118
+    },
+    {
+      "record_id": "yun2024:525",
+      "split": "dev379",
+      "goldzellen": 6,
+      "lauf1_tp": 6,
+      "lauf1_fp": 0,
+      "lauf1_fn": 0,
+      "lauf2_tp": 6,
+      "lauf2_fp": 0,
+      "lauf2_fn": 0,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 6,
+      "lauf2_zellen": 6,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 589,
+      "lauf2_content_chars": 457,
+      "lauf2_rchars": 361
+    },
+    {
+      "record_id": "yun2024:556",
+      "split": "dev379",
+      "goldzellen": 6,
+      "lauf1_tp": 2,
+      "lauf1_fp": 0,
+      "lauf1_fn": 4,
+      "lauf2_tp": 2,
+      "lauf2_fp": 0,
+      "lauf2_fn": 4,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 2,
+      "lauf2_zellen": 2,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 203,
+      "lauf2_content_chars": 155,
+      "lauf2_rchars": 338
+    },
+    {
+      "record_id": "yun2024:557",
+      "split": "dev379",
+      "goldzellen": 6,
+      "lauf1_tp": 4,
+      "lauf1_fp": 0,
+      "lauf1_fn": 2,
+      "lauf2_tp": 4,
+      "lauf2_fp": 0,
+      "lauf2_fn": 2,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 4,
+      "lauf2_zellen": 4,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 449,
+      "lauf2_content_chars": 295,
+      "lauf2_rchars": 592
+    },
+    {
+      "record_id": "yun2024:558",
+      "split": "dev379",
+      "goldzellen": 6,
+      "lauf1_tp": 2,
+      "lauf1_fp": 2,
+      "lauf1_fn": 4,
+      "lauf2_tp": 2,
+      "lauf2_fp": 2,
+      "lauf2_fn": 4,
+      "menge_gleich": false,
+      "werte_gleich": false,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 4,
+      "lauf2_zellen": 4,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 541,
+      "lauf2_content_chars": 293,
+      "lauf2_rchars": 640
+    },
+    {
+      "record_id": "yun2024:582",
+      "split": "disjunkt320",
+      "goldzellen": 2,
+      "lauf1_tp": 0,
+      "lauf1_fp": 0,
+      "lauf1_fn": 2,
+      "lauf2_tp": 0,
+      "lauf2_fp": 0,
+      "lauf2_fn": 2,
+      "menge_gleich": true,
+      "werte_gleich": true,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 0,
+      "lauf2_zellen": 0,
+      "lauf1_leer": true,
+      "lauf2_leer": true,
+      "lauf1_content_chars": 13,
+      "lauf2_content_chars": 13,
+      "lauf2_rchars": 427
+    },
+    {
+      "record_id": "yun2024:624",
+      "split": "disjunkt320",
+      "goldzellen": 2,
+      "lauf1_tp": 0,
+      "lauf1_fp": 4,
+      "lauf1_fn": 2,
+      "lauf2_tp": 0,
+      "lauf2_fp": 2,
+      "lauf2_fn": 2,
+      "menge_gleich": false,
+      "werte_gleich": false,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 4,
+      "lauf2_zellen": 2,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 423,
+      "lauf2_content_chars": 155,
+      "lauf2_rchars": 324
+    },
+    {
+      "record_id": "yun2024:63",
+      "split": "dev379",
+      "goldzellen": 4,
+      "lauf1_tp": 4,
+      "lauf1_fp": 0,
+      "lauf1_fn": 0,
+      "lauf2_tp": 2,
+      "lauf2_fp": 0,
+      "lauf2_fn": 2,
+      "menge_gleich": false,
+      "werte_gleich": false,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 4,
+      "lauf2_zellen": 2,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 406,
+      "lauf2_content_chars": 155,
+      "lauf2_rchars": 321
+    },
+    {
+      "record_id": "yun2024:65",
+      "split": "dev379",
+      "goldzellen": 4,
+      "lauf1_tp": 2,
+      "lauf1_fp": 0,
+      "lauf1_fn": 2,
+      "lauf2_tp": 4,
+      "lauf2_fp": 0,
+      "lauf2_fn": 0,
+      "menge_gleich": false,
+      "werte_gleich": false,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 2,
+      "lauf2_zellen": 4,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 189,
+      "lauf2_content_chars": 290,
+      "lauf2_rchars": 0
+    },
+    {
+      "record_id": "yun2024:66",
+      "split": "dev379",
+      "goldzellen": 4,
+      "lauf1_tp": 2,
+      "lauf1_fp": 0,
+      "lauf1_fn": 2,
+      "lauf2_tp": 4,
+      "lauf2_fp": 0,
+      "lauf2_fn": 0,
+      "menge_gleich": false,
+      "werte_gleich": false,
+      "lauf1_finish": "stop",
+      "lauf2_finish": "stop",
+      "lauf1_zellen": 2,
+      "lauf2_zellen": 4,
+      "lauf1_leer": false,
+      "lauf2_leer": false,
+      "lauf1_content_chars": 155,
+      "lauf2_content_chars": 290,
+      "lauf2_rchars": 0
+    }
+  ],
+  "summe14": {
+    "lauf1": {
+      "tp": 38,
+      "fp": 12,
+      "fn": 28
+    },
+    "lauf2": {
+      "tp": 36,
+      "fp": 14,
+      "fn": 30
+    },
+    "goldzellen": 66,
+    "menge_gleich": 9,
+    "werte_gleich": 8,
+    "lauf1_leer": [
+      "yun2024:582"
+    ],
+    "lauf2_leer": [
+      "yun2024:582"
+    ],
+    "lauf1_length": [],
+    "lauf2_length": []
+  },
+  "fp_vergleich": {
+    "lauf1_anzahl": 12,
+    "lauf2_anzahl": 14,
+    "auch_in_lauf2_schluessel": 10,
+    "auch_in_lauf2_wert_gleich": 10,
+    "nur_lauf1_schluessel": [
+      [
+        "yun2024:624",
+        "comparator_mean",
+        "comparator"
+      ],
+      [
+        "yun2024:624",
+        "intervention_mean",
+        "intervention"
+      ]
+    ],
+    "neu_in_lauf2": [
+      [
+        "yun2024:209",
+        "comparator_mean",
+        "comparator"
+      ],
+      [
+        "yun2024:209",
+        "comparator_standard_deviation",
+        "comparator"
+      ],
+      [
+        "yun2024:209",
+        "intervention_mean",
+        "intervention"
+      ],
+      [
+        "yun2024:209",
+        "intervention_standard_deviation",
+        "intervention"
+      ]
+    ]
+  },
+  "fp_lauf1": [
+    {
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 10.1,
+      "key": [
+        "comparator_mean",
+        "comparator"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 1.2,
+      "key": [
+        "comparator_standard_deviation",
+        "comparator"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 9.8,
+      "key": [
+        "intervention_mean",
+        "intervention"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "wert": 1.2,
+      "key": [
+        "intervention_standard_deviation",
+        "intervention"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 0.0,
+      "key": [
+        "comparator_events",
+        "comparator"
+      ],
+      "record_id": "yun2024:304"
+    },
+    {
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 0.0,
+      "key": [
+        "intervention_events",
+        "intervention"
+      ],
+      "record_id": "yun2024:304"
+    },
+    {
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": -5.12,
+      "key": [
+        "comparator_mean",
+        "comparator"
+      ],
+      "record_id": "yun2024:558"
+    },
+    {
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": -1.92,
+      "key": [
+        "intervention_mean",
+        "intervention"
+      ],
+      "record_id": "yun2024:558"
+    },
+    {
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 84.0,
+      "key": [
+        "comparator_group_size",
+        "comparator"
+      ],
+      "record_id": "yun2024:624"
+    },
+    {
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 91.4,
+      "key": [
+        "comparator_mean",
+        "comparator"
+      ],
+      "record_id": "yun2024:624"
+    },
+    {
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 85.0,
+      "key": [
+        "intervention_group_size",
+        "intervention"
+      ],
+      "record_id": "yun2024:624"
+    },
+    {
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 91.4,
+      "key": [
+        "intervention_mean",
+        "intervention"
+      ],
+      "record_id": "yun2024:624"
+    }
+  ],
+  "fp_lauf2": [
+    {
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 6.7,
+      "key": [
+        "comparator_mean",
+        "comparator"
+      ],
+      "record_id": "yun2024:209"
+    },
+    {
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 1.1,
+      "key": [
+        "comparator_standard_deviation",
+        "comparator"
+      ],
+      "record_id": "yun2024:209"
+    },
+    {
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 6.6,
+      "key": [
+        "intervention_mean",
+        "intervention"
+      ],
+      "record_id": "yun2024:209"
+    },
+    {
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "wert": 0.9,
+      "key": [
+        "intervention_standard_deviation",
+        "intervention"
+      ],
+      "record_id": "yun2024:209"
+    },
+    {
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": 10.1,
+      "key": [
+        "comparator_mean",
+        "comparator"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "comparator_standard_deviation",
+      "arm": "comparator",
+      "wert": 1.2,
+      "key": [
+        "comparator_standard_deviation",
+        "comparator"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": 9.8,
+      "key": [
+        "intervention_mean",
+        "intervention"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "intervention_standard_deviation",
+      "arm": "intervention",
+      "wert": 1.2,
+      "key": [
+        "intervention_standard_deviation",
+        "intervention"
+      ],
+      "record_id": "yun2024:213"
+    },
+    {
+      "feld": "comparator_events",
+      "arm": "comparator",
+      "wert": 0.0,
+      "key": [
+        "comparator_events",
+        "comparator"
+      ],
+      "record_id": "yun2024:304"
+    },
+    {
+      "feld": "intervention_events",
+      "arm": "intervention",
+      "wert": 0.0,
+      "key": [
+        "intervention_events",
+        "intervention"
+      ],
+      "record_id": "yun2024:304"
+    },
+    {
+      "feld": "comparator_mean",
+      "arm": "comparator",
+      "wert": -5.12,
+      "key": [
+        "comparator_mean",
+        "comparator"
+      ],
+      "record_id": "yun2024:558"
+    },
+    {
+      "feld": "intervention_mean",
+      "arm": "intervention",
+      "wert": -1.92,
+      "key": [
+        "intervention_mean",
+        "intervention"
+      ],
+      "record_id": "yun2024:558"
+    },
+    {
+      "feld": "comparator_group_size",
+      "arm": "comparator",
+      "wert": 84.0,
+      "key": [
+        "comparator_group_size",
+        "comparator"
+      ],
+      "record_id": "yun2024:624"
+    },
+    {
+      "feld": "intervention_group_size",
+      "arm": "intervention",
+      "wert": 85.0,
+      "key": [
+        "intervention_group_size",
+        "intervention"
+      ],
+      "record_id": "yun2024:624"
+    }
+  ]
+}

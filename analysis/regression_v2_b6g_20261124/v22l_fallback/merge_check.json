@@ -1,0 +1,31 @@
+{
+  "basis_zeilen": 699,
+  "ausgabe_zeilen": 699,
+  "ids_doppelt": 0,
+  "ziel_ids": 14,
+  "ersetzt": 14,
+  "ersetzte_ids": [
+    "yun2024:130",
+    "yun2024:159",
+    "yun2024:209",
+    "yun2024:213",
+    "yun2024:304",
+    "yun2024:525",
+    "yun2024:556",
+    "yun2024:557",
+    "yun2024:558",
+    "yun2024:582",
+    "yun2024:624",
+    "yun2024:63",
+    "yun2024:65",
+    "yun2024:66"
+  ],
+  "ziel_ids_ohne_neue_zeile": [],
+  "neue_ids_ohne_basiszeile": [],
+  "nicht_ersetzte_zeilen_unveraendert": 685,
+  "nicht_ersetzte_zeilen_erwartet": 685,
+  "provenienz_je_quelle": {
+    "v2_nachzug_20261122": 685,
+    "v22l_fallback": 14
+  }
+}
