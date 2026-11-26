@@ -1,0 +1,32 @@
+Record:
+- Intervention: Individual cognition and self-regulation processes intervention
+- Comparator: Control
+- Outcome: High-energy snack intake
+- Outcome-Typ: continuous
+- Zeitpunkt-Ziel: 4-month follow-up
+
+Zu pruefendes Feld:
+- intervention_mean: Mittelwert des Endpunkts im Interventionsarm
+- Arm laut Record: intervention (im Papier: Basic)
+- Bisheriger Wert: 2.42
+
+Tabellenauszug aus dem Dokument:
+<<<
+### Table 2 Estimated marginal means at baseline and 1- and 4-month follow-ups and changes over time for the total sample (N=1349). a
+Time point=Baseline | Time point=Baseline
+Time point=Control | Fruit (pieces) / Mean (SE)=1.81 (0.06) | Fruit (pieces) / Mean change (95% CI) b=NA | Vegetables (grams) / Mean (SE)=158.93 (3.31) | Vegetables (grams) / Mean change (95% CI) b=NA | High-energy snacks (pieces) / Mean (SE)=3.21 (0.14) | High-energy snacks (pieces) / Mean change (95% CI) b,c=NA | Saturated fat (fat points) / Mean (SE)=17.96 0.29) | Saturated fat (fat points) / Mean change (95% CI) b=NA
+Time point=Basic | Fruit (pieces) / Mean (SE)=1.94 (0.06) | Fruit (pieces) / Mean change (95% CI) b=NA | Vegetables (grams) / Mean (SE)=163.24 (3.22) | Vegetables (grams) / Mean change (95% CI) b=NA | High-energy snacks (pieces) / Mean (SE)=3.29 (0.14) | High-energy snacks (pieces) / Mean change (95% CI) b,c=NA | Saturated fat (fat points) / Mean (SE)=17.60 (0.29) | Saturated fat (fat points) / Mean change (95% CI) b=NA
+Time point=Plus | Fruit (pieces) / Mean (SE)=1.83 (0.06) | Fruit (pieces) / Mean change (95% CI) b=NA | Vegetables (grams) / Mean (SE)=158.96 (3.23) | Vegetables (grams) / Mean change (95% CI) b=NA | High-energy snacks (pieces) / Mean (SE)=3.50 (0.14) | High-energy snacks (pieces) / Mean change (95% CI) b,c=NA | Saturated fat (fat points) / Mean (SE)=18.09 (0.29) | Saturated fat (fat points) / Mean change (95% CI) b=NA
+Time point=1-month follow-up | Time point=1-month follow-up | Fruit (pieces) / Mean (SE)=1-month follow-up | Fruit (pieces) / Mean change (95% CI) b=1-month follow-up
+Time point=Control | Fruit (pieces) / Mean (SE)=2.05 (0.07) | Fruit (pieces) / Mean change (95% CI) b=0.24 (0.12, 0.36) | Vegetables (grams) / Mean (SE)=164.30 (3.71) | Vegetables (grams) / Mean change (95% CI) b=5.37 (–1.12, 11.86) | High-energy snacks (pieces) / Mean (SE)=3.06 (0.13) | High-energy snacks (pieces) / Mean change (95% CI) b,c=–0.15 (–0.39, 0.09) | Saturated fat (fat points) / Mean (SE)=17.62 (0.31) | Saturated fat (fat points) / Mean change (95% CI) b=–0.33 (–0.80, 0.14)
+Time point=Basic | Fruit (pieces) / Mean (SE)=2.25 (0.07) | Fruit (pieces) / Mean change (95% CI) b=0.32 (0.19, 0.44) | Vegetables (grams) / Mean (SE)=180.34 (3.76) | Vegetables (grams) / Mean change (95% CI) b=17.10 (10.44, 23.67) | High-energy snacks (pieces) / Mean (SE)=2.42 (0.13) | High-energy snacks (pieces) / Mean change (95% CI) b,c=–0.86 (–1.11, –0.62) | Saturated fat (fat points) / Mean (SE)=16.17 (0.31) | Saturated fat (fat points) / Mean change (95% CI) b=–1.43 (–1.91, –0.95)
+Time point=Plus | Fruit (pieces) / Mean (SE)=2.22 (0.07) | Fruit (pieces) / Mean change (95% CI) b=0.39 (0.27, 0.52) | Vegetables (grams) / Mean (SE)=170.63 (3.81) | Vegetables (grams) / Mean change (95% CI) b=11.66 (4.92, 18.43) | High-energy snacks (pieces) / Mean (SE)=2.66 (0.13) | High-energy snacks (pieces) / Mean change (95% CI) b,c=–0.84 (–1.08, –0.59) | Saturated fat (fat points) / Mean (SE)=17.36 (0.31) | Saturated fat (fat points) / Mean change (95% CI) b=–0.73 (–1.21, –0.25)
+Time point=4-month follow-up | Time point=4-month follow-up | Fruit (pieces) / Mean (SE)=4-month follow-up | Fruit (pieces) / Mean change (95% CI) b=4-month follow-up
+Time point=Control | Fruit (pieces) / Mean (SE)=2.00 (0.08) | Fruit (pieces) / Mean change (95% CI) b=0.19 (0.04, 0.33) | Vegetables (grams) / Mean (SE)=158.67 (3.76) | Vegetables (grams) / Mean change (95% CI) b=–0.27 (–6.94, 6.41) | High-energy snacks (pieces) / Mean (SE)=2.84 (0.13) | High-energy snacks (pieces) / Mean change (95% CI) b,c=–0.37 (–0.62, –0.12) | Saturated fat (fat points) / Mean (SE)=17.13 (0.30) | Saturated fat (fat points) / Mean change (95% CI) b=–0.83 (–1.33, –0.33)
+Time point=Basic | Fruit (pieces) / Mean (SE)=2.14 (0.08) | Fruit (pieces) / Mean change (95% CI) b=0.20 (0.05, 0.34) | Vegetables (grams) / Mean (SE)=173.28 (3.81) | Vegetables (grams) / Mean change (95% CI) b=10.03 (3.18, 16.89) | High-energy snacks (pieces) / Mean (SE)=2.50 (0.13) | High-energy snacks (pieces) / Mean change (95% CI) b,c=–0.79 (–1.04, –0.53) | Saturated fat (fat points) / Mean (SE)=15.84 (0.31) | Saturated fat (fat points) / Mean change (95% CI) b=–1.77 (–2.82, –1.25)
+Time point=Plus | Fruit (pieces) / Mean (SE)=2.17 (0.08) | Fruit (pieces) / Mean change (95% CI) b=0.35 (0.20, 0.50) | Vegetables (grams) / Mean (SE)=167.61 (3.92) | Vegetables (grams) / Mean change (95% CI) b=8.66 (1.60, 15.72) | High-energy snacks (pieces) / Mean (SE)=2.50 (0.13) | High-energy snacks (pieces) / Mean change (95% CI) b,c=–1.00 (–1.26, –0.74) | Saturated fat (fat points) / Mean (SE)=16.67 (0.31) | Saturated fat (fat points) / Mean change (95% CI) b=–1.42 (–1.95, –0.89)
+>>>
+
+Antworte mit genau einem dieser beiden JSON-Objekte:
+{"entscheidung": "behalten"}
+{"entscheidung": "ersetzen", "wert": 12.3, "zelle": "Spalte/Zeile", "begruendung": "..."}

@@ -1,0 +1,203 @@
+{
+ "zweck": "Ergebnis des 18-Zellen-Piloten mit Zellennachweis",
+ "kandidaten": 18,
+ "sha256_kandidaten": "be4afb54ec1a3e9d397d7d9ae10d3b472eba567010047c01ed07f0b5a69309be",
+ "entscheidungen": [
+  {
+   "record_id": "yun2024:110",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.5,
+   "gold": 2.5,
+   "korrekt": true,
+   "zelle": "High-energy snacks (pieces) / Mean (SE), Basic, 4-month follow-up",
+   "begruendung": "Der Record verlangt den Mittelwert für High-energy snack intake im Interventionsarm (Basic) zum 4-Monats-Follow-up. Die Tabelle zeigt für Basic bei 4-month follow-up einen Mean von 2.50 (0.13). Der bisherige Wert 2.42 entspricht dem 1-Monats-Follow-up und ist daher zu ersetzen."
+  },
+  {
+   "record_id": "yun2024:110",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.84,
+   "gold": 2.84,
+   "korrekt": true,
+   "zelle": "4-month follow-up / Control / High-energy snacks (pieces) Mean (SE)",
+   "begruendung": "Tabelle zeigt eindeutig den Mittelwert für High-energy snacks im Control-Arm zum 4-Monats-Follow-up: 2.84 (0.13)."
+  },
+  {
+   "record_id": "yun2024:111",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.5,
+   "gold": 2.5,
+   "korrekt": true,
+   "zelle": "4-month follow-up / Plus / High-energy snacks (pieces) / Mean (SE)",
+   "begruendung": "Der Tabellenwert für den Plus-Arm (Interventionsarm), Endpunkt High-energy snacks, Zeitpunkt 4-month follow-up, Mittelwert beträgt 2.50 (0.13) und passt eindeutig zur Anfrage."
+  },
+  {
+   "record_id": "yun2024:111",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.84,
+   "gold": 2.84,
+   "korrekt": true,
+   "zelle": "4-month follow-up / Control / High-energy snacks (pieces) / Mean (SE)",
+   "begruendung": "Der Tabellenwert für den Vergleichsarm (Control), Endpunkt High-energy snacks, Zeitpunkt 4-month follow-up, Mittelwert beträgt 2.84 und passt eindeutig zur Anfrage."
+  },
+  {
+   "record_id": "yun2024:112",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "wert": 167.61,
+   "gold": 167.61,
+   "korrekt": true,
+   "zelle": "Vegetables (grams) / Mean (SE), Plus, 4-month follow-up",
+   "begruendung": "Der Tabellenwert für den Plus-Arm (Interventionsarm), Endpunkt Vegetables (grams), Zeitpunkt 4-month follow-up lautet 167.61 und ersetzt den bisherigen Wert 170.63, der dem 1-Monats-Wert entspricht."
+  },
+  {
+   "record_id": "yun2024:112",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 158.67,
+   "gold": 158.67,
+   "korrekt": true,
+   "zelle": "Vegetables (grams) / Mean (SE), Control, 4-month follow-up",
+   "begruendung": "Der bisherige Wert 164.3 entspricht dem Control-Arm beim 1-Monats-Follow-up. Gesucht ist der Mittelwert des Gemüsekonsums im Control-Arm zum 4-Monats-Follow-up, der in der Tabelle mit 158.67 (3.76) angegeben ist."
+  },
+  {
+   "record_id": "yun2024:113",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "wert": 167.61,
+   "gold": 167.61,
+   "korrekt": true,
+   "zelle": "Vegetables (grams) / Mean (SE) / 4-month follow-up / Plus",
+   "begruendung": "Der Tabellenwert für den Plus-Arm (Interventionsarm), Endpunkt Vegetable intake (Vegetables, grams), Mittelwert, 4-Monats-Follow-up beträgt 167.61 und passt eindeutig zur Anfrage."
+  },
+  {
+   "record_id": "yun2024:114",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.17,
+   "gold": 2.17,
+   "korrekt": true,
+   "zelle": "Fruit (pieces) / Mean (SE), Time point=Plus, 4-month follow-up",
+   "begruendung": "Der Tabellenwert für den Plus-Arm (Interventionsarm), Endpunkt Fruit intake (pieces), Zeitpunkt 4-month follow-up, Mittelwert, beträgt 2.17 (0.08) und passt eindeutig zur Anfrage."
+  },
+  {
+   "record_id": "yun2024:114",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.0,
+   "gold": 2.0,
+   "korrekt": true,
+   "zelle": "Fruit (pieces) / Mean (SE), Control, 4-month follow-up",
+   "begruendung": "Tabelle zeigt eindeutig den Mittelwert für Fruit (pieces) im Control-Arm zum 4-Monats-Follow-up: 2.00 (0.08)."
+  },
+  {
+   "record_id": "yun2024:115",
+   "field": "intervention_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.17,
+   "gold": 2.17,
+   "korrekt": true,
+   "zelle": "Fruit (pieces) / Mean (SE), Plus, 4-month follow-up",
+   "begruendung": "Der Tabellenwert für den Plus-Arm (Interventionsarm), Endpunkt Fruit intake, Zeitpunkt 4-month follow-up, Mittelwert, lautet 2.17 (0.08) und passt eindeutig zur Anfrage."
+  },
+  {
+   "record_id": "yun2024:680",
+   "field": "comparator_mean",
+   "entscheidung": "behalten",
+   "wert": null,
+   "gold": 2.5,
+   "korrekt": false,
+   "zelle": "",
+   "begruendung": ""
+  },
+  {
+   "record_id": "yun2024:680",
+   "field": "comparator_standard_deviation",
+   "entscheidung": "behalten",
+   "wert": null,
+   "gold": 0.6,
+   "korrekt": false,
+   "zelle": "",
+   "begruendung": ""
+  },
+  {
+   "record_id": "yun2024:681",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 27.4,
+   "gold": 27.4,
+   "korrekt": true,
+   "zelle": "Plaque accumulation (%), Placebo group, 9 months",
+   "begruendung": "Plaque accumulation bei 9 Monaten im Placebo-Arm betraegt 27.4 ± 13.0."
+  },
+  {
+   "record_id": "yun2024:683",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 2.5,
+   "gold": 2.5,
+   "korrekt": true,
+   "zelle": "PPD (mm), Placebo group, 9 months",
+   "begruendung": "Tabelle zeigt PPD-Mittelwert der Placebo-Gruppe bei 9 Monaten als 2.5 ± 0.6, passend zu Arm, Endpunkt, Zeitpunkt und Groessenart."
+  },
+  {
+   "record_id": "yun2024:683",
+   "field": "comparator_standard_deviation",
+   "entscheidung": "behalten",
+   "wert": null,
+   "gold": 0.6,
+   "korrekt": false,
+   "zelle": "",
+   "begruendung": ""
+  },
+  {
+   "record_id": "yun2024:684",
+   "field": "comparator_mean",
+   "entscheidung": "ersetzen",
+   "wert": 27.4,
+   "gold": 27.4,
+   "korrekt": true,
+   "zelle": "Plaque accumulation (%), Placebo group, 9 months",
+   "begruendung": "Plaque-Endpunkt, Placebo-Arm, 9 Monate, Mittelwert passt eindeutig zur Anfrage."
+  },
+  {
+   "record_id": "yun2024:99",
+   "field": "intervention_group_size",
+   "entscheidung": "behalten",
+   "wert": null,
+   "gold": 40.0,
+   "korrekt": false,
+   "zelle": "",
+   "begruendung": ""
+  },
+  {
+   "record_id": "yun2024:99",
+   "field": "comparator_group_size",
+   "entscheidung": "behalten",
+   "wert": null,
+   "gold": 37.0,
+   "korrekt": false,
+   "zelle": "",
+   "begruendung": ""
+  }
+ ],
+ "ersetzt": 13,
+ "behalten": 5,
+ "korrekt": 13,
+ "falsch_ersetzt": 0,
+ "vorher": {
+  "tp": 1127,
+  "fp": 273,
+  "fn": 344,
+  "f1": 0.785092
+ },
+ "nachher": {
+  "tp": 1140,
+  "fp": 260,
+  "fn": 331,
+  "f1": 0.794148
+ }
+}
