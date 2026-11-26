@@ -1,0 +1,127 @@
+{
+  "zweck": "P4d: Anteile, Vertauschungen, Wirkung auf P2/P3",
+  "auditmenge": {
+    "records": 188,
+    "records_in_p2": 148,
+    "dokumente": 29
+  },
+  "anteile": {
+    "consistent": 0.0053,
+    "naming_difference": 0.0106,
+    "structural_difference": 0.2553,
+    "conflicting": 0.0,
+    "insufficient_evidence": 0.7287
+  },
+  "status": {
+    "structural_difference": 48,
+    "insufficient_evidence": 137,
+    "naming_difference": 2,
+    "consistent": 1
+  },
+  "status_p2_menge": {
+    "structural_difference": 47,
+    "insufficient_evidence": 98,
+    "naming_difference": 2,
+    "consistent": 1
+  },
+  "dimension_arm": {
+    "structural_difference": 48,
+    "insufficient_evidence": 137,
+    "naming_difference": 2,
+    "consistent": 1
+  },
+  "dimension_outcome": {
+    "consistent": 23,
+    "naming_difference": 37,
+    "insufficient_evidence": 128
+  },
+  "vertauschungen": {},
+  "register_ohne_kontrollarm": 59,
+  "register_ohne_kontrollarm_beispiele": [
+    {
+      "record_id": "yun2024:113",
+      "dokument": "PMC4319071",
+      "comparator": "Individual cognition and self-regulation processes intervention"
+    },
+    {
+      "record_id": "yun2024:115",
+      "dokument": "PMC4319071",
+      "comparator": "Individual cognition and self-regulation processes intervention"
+    },
+    {
+      "record_id": "yun2024:364",
+      "dokument": "PMC5976949",
+      "comparator": "GDM2 (less tight glycaemic targets, <5.3_mmol/L and <_7.8_mmol/L)"
+    },
+    {
+      "record_id": "yun2024:137",
+      "dokument": "PMC4709985",
+      "comparator": "other educations"
+    },
+    {
+      "record_id": "yun2024:158",
+      "dokument": "PMC5056957",
+      "comparator": "Usual PE and sport programmes"
+    },
+    {
+      "record_id": "yun2024:159",
+      "dokument": "PMC5056957",
+      "comparator": "Usual PE and sport programmes"
+    },
+    {
+      "record_id": "yun2024:160",
+      "dokument": "PMC5056957",
+      "comparator": "Usual PE and sport programmes"
+    },
+    {
+      "record_id": "yun2024:161",
+      "dokument": "PMC5056957",
+      "comparator": "Usual PE and sport programmes"
+    },
+    {
+      "record_id": "yun2024:162",
+      "dokument": "PMC5056957",
+      "comparator": "Usual PE and sport programmes"
+    },
+    {
+      "record_id": "yun2024:163",
+      "dokument": "PMC5056957",
+      "comparator": "Usual PE and sport programmes"
+    }
+  ],
+  "records_mit_weitere_arme": 9,
+  "records_mit_beiden_armen_belegt": 12,
+  "p2_bindungen_je_audit_status": {
+    "structural_difference": 11,
+    "insufficient_evidence": 18
+  },
+  "p2_bindungen_gesamt": 29,
+  "p3_namensbindungen": {
+    "gesamt": 181,
+    "dokumente": 68,
+    "in_auditmenge": 46,
+    "lage": {
+      "dokument_konsistent_oder_namensabweichung": 24,
+      "dokument_mit_strukturunterschied": 21,
+      "dokument_ohne_p2_record": 1
+    },
+    "zellbindungen_status": {
+      "unbound": 56503,
+      "ambiguous": 721,
+      "bound": 26
+    }
+  },
+  "anker_20_audit_status": {
+    "yun2024:110": "structural_difference",
+    "yun2024:111": "structural_difference",
+    "yun2024:112": "structural_difference",
+    "yun2024:113": "insufficient_evidence",
+    "yun2024:114": "structural_difference",
+    "yun2024:115": "insufficient_evidence",
+    "yun2024:202": "structural_difference",
+    "yun2024:203": "structural_difference",
+    "yun2024:205": "structural_difference",
+    "yun2024:206": "structural_difference",
+    "yun2024:207": "structural_difference"
+  }
+}
