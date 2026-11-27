@@ -1,0 +1,10 @@
+{
+ "pruefungen": {
+  "alle_zellen": true,
+  "jede_kategorie": true,
+  "jede_begruendung": true,
+  "summen_stimmen": true,
+  "keine_cjk": true
+ },
+ "bestanden": true
+}

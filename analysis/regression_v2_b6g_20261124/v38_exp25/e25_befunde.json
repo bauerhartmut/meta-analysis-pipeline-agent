@@ -1,0 +1,216 @@
+{
+ "wp1": {
+  "kategorien": {
+   "A": 165,
+   "B": 83,
+   "C": 40,
+   "D": 510,
+   "E": 93,
+   "F": 1,
+   "G": 579
+  },
+  "anteile": {
+   "A": 0.1122,
+   "B": 0.0564,
+   "C": 0.0272,
+   "D": 0.3467,
+   "E": 0.0632,
+   "F": 0.0007,
+   "G": 0.3936
+  },
+  "zellen": 1471,
+  "xml_abdeckung": 1.0,
+  "quellen": {
+   "": 134,
+   "markdown_tabelle": 693,
+   "xml_tabelle": 244,
+   "xml_text": 400
+  },
+  "kategorie_je_feld": {
+   "mean": {
+    "A": 13,
+    "B": 16,
+    "C": 9,
+    "D": 149,
+    "E": 48,
+    "G": 92
+   },
+   "sd": {
+    "A": 8,
+    "B": 18,
+    "C": 14,
+    "D": 143,
+    "E": 22,
+    "F": 1,
+    "G": 68
+   },
+   "group_size": {
+    "A": 141,
+    "B": 31,
+    "C": 9,
+    "D": 168,
+    "E": 20,
+    "G": 359
+   },
+   "events": {
+    "A": 3,
+    "B": 18,
+    "C": 8,
+    "D": 50,
+    "E": 3,
+    "G": 60
+   }
+  },
+  "kategorie_je_arm": {
+   "intervention": {
+    "A": 63,
+    "B": 50,
+    "C": 22,
+    "D": 253,
+    "E": 51,
+    "F": 1,
+    "G": 295
+   },
+   "comparator": {
+    "A": 102,
+    "B": 33,
+    "C": 18,
+    "D": 257,
+    "E": 42,
+    "G": 284
+   }
+  }
+ },
+ "wp3": {
+  "streng": {
+   "erreichbar": 165,
+   "nicht_erreichbar": 1306,
+   "max_recall": 0.1122,
+   "max_precision": 1.0,
+   "max_f1": 0.2017,
+   "mit_fp_sockel_262": {
+    "erreichbar": 165,
+    "nicht_erreichbar": 1306,
+    "max_recall": 0.1122,
+    "max_precision": 0.3864,
+    "max_f1": 0.1739
+   }
+  },
+  "realistisch": {
+   "erreichbar": 248,
+   "nicht_erreichbar": 1223,
+   "max_recall": 0.1686,
+   "max_precision": 1.0,
+   "max_f1": 0.2885,
+   "mit_fp_sockel_262": {
+    "erreichbar": 248,
+    "nicht_erreichbar": 1223,
+    "max_recall": 0.1686,
+    "max_precision": 0.4863,
+    "max_f1": 0.2504
+   }
+  },
+  "erweitert": {
+   "erreichbar": 288,
+   "nicht_erreichbar": 1183,
+   "max_recall": 0.1958,
+   "max_precision": 1.0,
+   "max_f1": 0.3275,
+   "mit_fp_sockel_262": {
+    "erreichbar": 288,
+    "nicht_erreichbar": 1183,
+    "max_recall": 0.1958,
+    "max_precision": 0.5236,
+    "max_f1": 0.285
+   }
+  },
+  "hinweis": "Obergrenze mit Precision 1 setzt voraus, dass keine nicht erreichbare Zelle vorhergesagt wird; der FP-Sockel ist die Variante mit den heutigen 262 Fehlgriffen."
+ },
+ "wp4": {
+  "fn_nach_kategorie": {
+   "A": 22,
+   "B": 17,
+   "C": 31,
+   "D": 48,
+   "E": 55,
+   "G": 168
+  },
+  "tp_nach_kategorie": {
+   "A": 143,
+   "B": 66,
+   "C": 9,
+   "D": 462,
+   "E": 38,
+   "F": 1,
+   "G": 411
+  },
+  "kreuz": {
+   "fn|A": 22,
+   "fn|B": 17,
+   "fn|C": 31,
+   "fn|D": 48,
+   "fn|E": 55,
+   "fn|G": 168,
+   "tp|A": 143,
+   "tp|B": 66,
+   "tp|C": 9,
+   "tp|D": 462,
+   "tp|E": 38,
+   "tp|F": 1,
+   "tp|G": 411
+  }
+ },
+ "abgleich": {
+  "e24_fn_nicht_im_dokument": 78,
+  "davon_E_oder_G": 53,
+  "e23_D": 158,
+  "e23_D_davon_E_G": 103,
+  "e23_D_mit_A_B_C": 38,
+  "kat_je_e23": {
+   "A_vollkette_am_wert": {
+    "A": 129,
+    "B": 15,
+    "C": 4,
+    "D": 98,
+    "G": 131
+   },
+   "B_vollkette_verteilt": {
+    "A": 11,
+    "D": 9,
+    "E": 5,
+    "G": 34
+   },
+   "C_arm_fehlt": {
+    "A": 5,
+    "B": 34,
+    "C": 1,
+    "D": 170,
+    "E": 4,
+    "G": 325
+   },
+   "D_wert_fehlt": {
+    "B": 4,
+    "C": 34,
+    "D": 17,
+    "E": 79,
+    "G": 24
+   },
+   "E_zeitpunkt_fehlt": {
+    "A": 1,
+    "B": 2,
+    "D": 44,
+    "G": 14
+   },
+   "E_zeitpunkt_nicht_im_dokument": {
+    "A": 19,
+    "B": 28,
+    "C": 1,
+    "D": 172,
+    "E": 5,
+    "F": 1,
+    "G": 51
+   }
+  }
+ },
+ "sha256": "45631e5ebae70755a7077d1f00a05c76c407b850cfbcdc624e67fd6ddaf04868"
+}
