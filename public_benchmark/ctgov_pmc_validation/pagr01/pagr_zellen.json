@@ -1,0 +1,960 @@
+{
+  "_meta": {
+    "version": "PAGR-01",
+    "erstellt": "2026-11-27",
+    "pruefer": "codebuff-agent (Einzelpruefung, Reviewer 1)",
+    "grundsatz": "Numerisches Gold ausschliesslich aus dem lokalen Volltext der Publikation. CT.gov liefert nur Studie, Arme, Outcome und Zielzeitpunkt. Keine Zelle ohne belegte Textstelle als R1/R2.",
+    "register_gold": "../solvability_audit.csv (unveraendert, nur Referenz fuer den Vergleich)",
+    "status_code": {
+      "R1": "Wert in der Publikation direkt und armzuordenbar gedruckt",
+      "R2": "Wert gedruckt, aber nur durch Kombination zweier Stellen armzuordbar",
+      "U1": "mehrdeutig: mehrere Populationen/Zeitpunkte, Zielzelle nicht eindeutig",
+      "U2": "Quellenkonflikt: Publikation und Register drucken unvereinbare Werte",
+      "U3": "nicht bestimmbar: Wert nicht druckbar vorhanden (fehlt, nur Abbildung, andere Statistik, falsche Quelle)"
+    },
+    "keine_zweite_pruefung": "Alle Zellen sind einfach geprueft (Reviewer 1). reviewer_2 und adjudication bleiben im Audit leer."
+  },
+  "NCT00139997": {
+    "pmcid": "PMC1971065",
+    "befund": "Vierwoechige Studie; der Ergebnissatz nennt die ITT-LOCF-Werte, die Week-4-Tabellenzeile dagegen die OC-Werte. Die Populationsangabe im Satz loest die Mehrdeutigkeit auf.",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 15,
+        "printed": "15",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "randomisiert (15 aktiv, 11 Kontrolle); ITT-LOCF-Analyse berichtet",
+        "timepoint": "Week 4",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zum Teilnehmerfluss",
+        "beleg": "Twenty six participants were randomized into the study, 15 in the active treatment group and 11 in the control treatment group",
+        "zuordnung": "15 = active/LED (Register: LED Phototherapy), 11 = control (Inactive Intervention); Satz nennt beide Zahlen in Armreihenfolge.",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 11,
+        "printed": "11",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "randomisiert (15 aktiv, 11 Kontrolle); ITT-LOCF-Analyse berichtet",
+        "timepoint": "Week 4",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zum Teilnehmerfluss",
+        "beleg": "Twenty six participants were randomized into the study, 15 in the active treatment group and 11 in the control treatment group",
+        "zuordnung": "11 = control (Inactive Intervention); Gegenstueck zu 15 aktiv.",
+        "relation": "identisch"
+      },
+      "intervention_mean": {
+        "status": "R1",
+        "paper_value": 34.5,
+        "printed": "34.5",
+        "decimals": 1,
+        "unit": "Prozent des SIGH-SAD-Ausgangswerts",
+        "population": "ITT-LOCF (intent-to-treat, last observation carried forward)",
+        "timepoint": "Week 4 (trial end)",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur primaeren Analyse (ITT-LOCF)",
+        "beleg": "in both the intent-to-treat LOCF analysis, 34.5% ± 30.47% versus 60.4% ± 23.61%, p = 0.028",
+        "zuordnung": "erster Wert = active/LED. Der Satz nennt ausdruecklich ITT-LOCF, also die Registerpopulation; die Week-4-Zeile der Tabelle zeigt 29.9 ± 25.4 (OC-Analyse) und ist dadurch ausgeschlossen.",
+        "relation": "identisch"
+      },
+      "intervention_standard_deviation": {
+        "status": "R1",
+        "paper_value": 30.47,
+        "printed": "30.47",
+        "decimals": 2,
+        "unit": "Prozentpunkte",
+        "population": "ITT-LOCF",
+        "timepoint": "Week 4 (trial end)",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur primaeren Analyse (ITT-LOCF)",
+        "beleg": "34.5% ± 30.47% versus 60.4% ± 23.61%, p = 0.028",
+        "zuordnung": "SD steht im selben Satz unmittelbar hinter dem Mittelwert der active-Gruppe.",
+        "relation": "identisch"
+      },
+      "comparator_mean": {
+        "status": "R1",
+        "paper_value": 60.4,
+        "printed": "60.4",
+        "decimals": 1,
+        "unit": "Prozent des SIGH-SAD-Ausgangswerts",
+        "population": "ITT-LOCF",
+        "timepoint": "Week 4 (trial end)",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur primaeren Analyse (ITT-LOCF)",
+        "beleg": "34.5% ± 30.47% versus 60.4% ± 23.61%, p = 0.028",
+        "zuordnung": "zweiter Wert nach 'versus' = control (Inactive Intervention).",
+        "relation": "identisch"
+      },
+      "comparator_standard_deviation": {
+        "status": "R1",
+        "paper_value": 23.61,
+        "printed": "23.61",
+        "decimals": 2,
+        "unit": "Prozentpunkte",
+        "population": "ITT-LOCF",
+        "timepoint": "Week 4 (trial end)",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur primaeren Analyse (ITT-LOCF)",
+        "beleg": "34.5% ± 30.47% versus 60.4% ± 23.61%, p = 0.028",
+        "zuordnung": "SD der control-Gruppe im selben Satz.",
+        "relation": "identisch"
+      }
+    }
+  },
+  "NCT00982228": {
+    "pmcid": "PMC3752969",
+    "befund": "Gepoolte Metaanalyse ueber sieben Studien. Fuer Trial 3583 sind Armgroessen gedruckt, die HbA1c-Aenderung nicht als Zahl.",
+    "default": {
+      "status": "U3",
+      "grund": "HbA1c-Aenderung fuer Trial 3583 nicht als Zahl gedruckt; auch nicht in anderer Stellenzahl gefunden."
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 472,
+        "printed": "472",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "randomisiert, Trial 3583 (T1DM)",
+        "timepoint": "52 Wochen",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 'No. of subjects', Trial 3583, Spalte IDeg",
+        "beleg": "|No. of subjects|773|257|228|229|289|146|228|230|744|248|472|157|165|164|",
+        "zuordnung": "Spaltenpaar 11/12 gehoert zu Trial 3583 (Kopfzeile 'Treatment *|IDeg|IGlar|...'); Text: 'IDeg: 472 IGlar: 157'.",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 157,
+        "printed": "157",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "randomisiert, Trial 3583 (T1DM)",
+        "timepoint": "52 Wochen",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 'No. of subjects', Trial 3583, Spalte IGlar",
+        "beleg": "|No. of subjects|773|257|228|229|289|146|228|230|744|248|472|157|165|164|",
+        "zuordnung": "zweite Spalte des Paares = IGlar (Comparator); Text: 'IDeg: 472 IGlar: 157'.",
+        "relation": "identisch"
+      }
+    }
+  },
+  "NCT01532986": {
+    "pmcid": "PMC4681014",
+    "befund": "Der verknuepfte Volltext beschreibt Design und Messung, druckt aber keine Ergebnisse zum Anteil einge haltener Qualitaetsmassnahmen.",
+    "default": {
+      "status": "U3",
+      "grund": "Volltext ist die Protokollpublikation; 0,58/0,77 und die Armgroessen 162/166 sind nicht als Ergebnis gedruckt.",
+      "beleg": "The proportion of applicable recommendations followed for each Veteran will be computed"
+    },
+    "zellen": {}
+  },
+  "NCT01617434": {
+    "pmcid": "PMC5054929",
+    "befund": "Mittelwerte der HbA1c-Aenderung im Fliesstext mit einer Dezimalstelle; Armgroessen nur als randomisierte n = 225/225, SD nur als SE in Abbildung 1.",
+    "default": {
+      "status": "U3",
+      "grund": "SD der Aenderung nicht gedruckt (Abbildung 1 zeigt SE)."
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt nur randomisierte n = 225/225 (Baseline-Tabelle); die Registerpopulation FAS mit 215/217 ist nicht gedruckt. Populationen duerfen nicht zusammengefuehrt werden.",
+        "beleg": "|(n = 225)|(n = 225)|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Kopfzeile"
+      },
+      "comparator_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt nur randomisierte n = 225/225; FAS 215/217 nicht gedruckt.",
+        "beleg": "|(n = 225)|(n = 225)|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Kopfzeile"
+      },
+      "intervention_mean": {
+        "status": "R1",
+        "paper_value": -1.3,
+        "printed": "-1.3",
+        "decimals": 1,
+        "unit": "Prozentpunkte HbA1c",
+        "population": "wie im Ergebnissatz berichtet (FAS, 26 Wochen Behandlung)",
+        "timepoint": "Week 26",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur HbA1c-Aenderung nach 26 Wochen",
+        "beleg": "After 26 weeks of treatment, HbA1c was reduced more with liraglutide than with placebo added to a basal insulin analogue ± metformin [−1.3% (−14.2 mmol/mol) vs −0.1% (−1.2 mmol/mol)]",
+        "zuordnung": "erster Wert in Klammern = Liraglutide (Intervention), zweiter = Placebo; Zeitpunkt 26 Wochen entspricht CT.gov.",
+        "relation": "identisch"
+      },
+      "comparator_mean": {
+        "status": "R1",
+        "paper_value": -0.1,
+        "printed": "-0.1",
+        "decimals": 1,
+        "unit": "Prozentpunkte HbA1c",
+        "population": "wie im Ergebnissatz berichtet (FAS, 26 Wochen Behandlung)",
+        "timepoint": "Week 26",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur HbA1c-Aenderung nach 26 Wochen",
+        "beleg": "[−1.3% (−14.2 mmol/mol) vs −0.1% (−1.2 mmol/mol)]",
+        "zuordnung": "zweiter Wert = Placebo. Register druckt −0,11; die Publikation weist eine Dezimalstelle aus, daher −0,1.",
+        "relation": "korrigiert"
+      }
+    }
+  },
+  "NCT01816061": {
+    "pmcid": "PMC4675019",
+    "befund": "Der verknuepfte Volltext ist eine Uebersichtsarbeit zur Exekutivfunktion bei TBI, keine Ergebnisse der Interventionsstudie.",
+    "default": {
+      "status": "U3",
+      "grund": "Keine Ergebniswerte zur Community Reintegration (40,22/5,56 vs 37,79/6,04) im Volltext."
+    },
+    "zellen": {}
+  },
+  "NCT02145949": {
+    "pmcid": "PMC6145559",
+    "befund": "Tabelle 3 druckt die Quadrizeps-Werte beider Arme zu beiden Zeitpunkten. Die Register-SD stammen aus einer anderen Tabellenzeile.",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 19,
+        "printed": "19",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "analysierte Teilnehmer (EAA 19, Placebo 20)",
+        "timepoint": "6 Wochen postoperativ",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Kopfzeile 'EAA Group (N = 19)'",
+        "beleg": "| |Placebo Group * (N = 20)|EAA Group * (N = 19)|",
+        "zuordnung": "EAA = Intervention (19), Placebo = Comparator (20).",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 20,
+        "printed": "20",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "analysierte Teilnehmer (EAA 19, Placebo 20)",
+        "timepoint": "6 Wochen postoperativ",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Kopfzeile 'Placebo Group (N = 20)'",
+        "beleg": "| |Placebo Group * (N = 20)|EAA Group * (N = 19)|",
+        "zuordnung": "Placebo = Comparator.",
+        "relation": "identisch"
+      },
+      "intervention_mean": {
+        "status": "R1",
+        "paper_value": 43.87,
+        "printed": "43.87",
+        "decimals": 2,
+        "unit": "AU (MRI)",
+        "population": "analysierte Teilnehmer, EAA-Gruppe",
+        "timepoint": "6 Wochen postoperativ",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'Involved leg', Spalte '6 Weeks Postop.' der EAA-Gruppe",
+        "beleg": "|Involved leg|44.81 ± 3.09|38.31 ± 2.39|48.66 ± 3.45|43.87 ± 2.93|0.03 (0.04)|",
+        "zuordnung": "Spaltenfolge: Placebo Baseline, Placebo 6 Wochen, EAA Baseline, EAA 6 Wochen. Zielzeitpunkt 6 Wochen -> 43,87 (EAA) und 38,31 (Placebo); die Baseline-Werte 48,66/44,81 sind nicht der Zielwert.",
+        "relation": "identisch"
+      },
+      "intervention_standard_deviation": {
+        "status": "R1",
+        "paper_value": 2.93,
+        "printed": "2.93",
+        "decimals": 2,
+        "unit": "AU (MRI)",
+        "population": "analysierte Teilnehmer, EAA-Gruppe",
+        "timepoint": "6 Wochen postoperativ",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'Involved leg', EAA 6 Wochen",
+        "beleg": "|Involved leg|44.81 ± 3.09|38.31 ± 2.39|48.66 ± 3.45|43.87 ± 2.93|0.03 (0.04)|",
+        "zuordnung": "SD steht hinter dem Mittelwert 43,87 in derselben Zelle. Register 12,08 stammt aus der Zeile 'Contralateral leg' (Placebo Baseline 108,29 ± 12,08) und gehoert nicht zu 'Involved leg'.",
+        "relation": "korrigiert"
+      },
+      "comparator_mean": {
+        "status": "R1",
+        "paper_value": 38.31,
+        "printed": "38.31",
+        "decimals": 2,
+        "unit": "AU (MRI)",
+        "population": "analysierte Teilnehmer, Placebo-Gruppe",
+        "timepoint": "6 Wochen postoperativ",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'Involved leg', Placebo 6 Wochen",
+        "beleg": "|Involved leg|44.81 ± 3.09|38.31 ± 2.39|48.66 ± 3.45|43.87 ± 2.93|0.03 (0.04)|",
+        "zuordnung": "zweite Spalte = Placebo 6 Wochen (Comparator).",
+        "relation": "identisch"
+      },
+      "comparator_standard_deviation": {
+        "status": "R1",
+        "paper_value": 2.39,
+        "printed": "2.39",
+        "decimals": 2,
+        "unit": "AU (MRI)",
+        "population": "analysierte Teilnehmer, Placebo-Gruppe",
+        "timepoint": "6 Wochen postoperativ",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'Involved leg', Placebo 6 Wochen",
+        "beleg": "|Involved leg|44.81 ± 3.09|38.31 ± 2.39|48.66 ± 3.45|43.87 ± 2.93|0.03 (0.04)|",
+        "zuordnung": "SD hinter 38,31. Register 10,69 findet sich in dieser Zeile nicht und ist damit nicht belegt.",
+        "relation": "korrigiert"
+      }
+    }
+  },
+  "NCT02207946": {
+    "pmcid": "PMC7766785",
+    "befund": "Winkelamplituden nur als Abbildung 3; der Text nennt ausschliesslich die LS-Mean-Differenz.",
+    "default": {
+      "status": "U3",
+      "grund": "Aenderung der Winkelamplitude nur in Abbildung 3 (mean change, FAS, observed cases); Text nennt nur LS-Mean-Differenz −0,66 m/s2 (log-transformiert).",
+      "beleg": "Figure 3 Kinematic tremor analysis. ( A ) Maximum angular tremor amplitude at the wrist (injected limb), mean change from baseline (FAS, observed cases, (deg))"
+    },
+    "zellen": {}
+  },
+  "NCT02384993": {
+    "pmcid": "PMC6971821",
+    "befund": "Die Publikation berichtet analysierte Gruppengroessen (12 Usual PA, 11 Enhanced PA) und keine Abschlussquote je Arm.",
+    "default": {
+      "status": "U3",
+      "grund": "Abschluss-/Retentionszahlen je Arm nicht gedruckt; die Registerwerte 11/12 sind nicht belegbar."
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt analysierte n = 12 (Usual PA) / 11 (Enhanced PA); Register 12/12 = randomisiert. Die Populationen unterscheiden sich, eine Zusammenfuehrung ist unzulaessig.",
+        "beleg": "|Variable|Usual PA, n = 12|Enhanced PA, n = 11|p",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Kopfzeile"
+      },
+      "comparator_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt 12 (Usual PA) / 11 (Enhanced PA); Register 12/12 randomisiert.",
+        "beleg": "|Variable|Usual PA, n = 12|Enhanced PA, n = 11|p",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Kopfzeile"
+      }
+    }
+  },
+  "NCT02963935": {
+    "pmcid": "PMC7065111",
+    "befund": "Armgroessen gedruckt; die Gewichtsveraenderung nur fuer Teilnehmer, die unter Therapie blieben, ohne SD.",
+    "default": {
+      "status": "U3",
+      "grund": "SD nicht gedruckt (Abbildung 3)."
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 142,
+        "printed": "142",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "randomisiert (FAS)",
+        "timepoint": "56 Wochen",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Zeile 'Number of participants, n (N)', Spalte Liraglutide-IBT",
+        "beleg": "|Number of participants, n ( N )|142 (142)|140 (140)|",
+        "zuordnung": "Liraglutide-IBT = Intervention; Text: '142 assigned to liraglutide 3.0 mg combined with IBT'.",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 140,
+        "printed": "140",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "randomisiert (FAS)",
+        "timepoint": "56 Wochen",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Zeile 'Number of participants, n (N)', Spalte Placebo-IBT",
+        "beleg": "|Number of participants, n ( N )|142 (142)|140 (140)|",
+        "zuordnung": "Placebo-IBT = Comparator; Text: 'and 140 to placebo combined with IBT'.",
+        "relation": "identisch"
+      },
+      "intervention_mean": {
+        "status": "U1",
+        "grund": "Paper druckt −9,1 % nur fuer Teilnehmer, die unter Therapie blieben (n = 114); Registerpopulation ist FAS (142). Keine Zusammenfuehrung unterschiedlicher Populationen.",
+        "beleg": "Weight change in individuals who remained on the trial product at 56 weeks was −9.1% ( n = 114) and −4.8% ( n = 103), respectively (Figure 3 ).",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur Gewichtsveraenderung"
+      },
+      "comparator_mean": {
+        "status": "U1",
+        "grund": "Paper druckt −4,8 % nur fuer Completer (n = 103); Registerpopulation FAS (140).",
+        "beleg": "Weight change in individuals who remained on the trial product at 56 weeks was −9.1% ( n = 114) and −4.8% ( n = 103), respectively (Figure 3 ).",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur Gewichtsveraenderung"
+      }
+    }
+  },
+  "NCT03028896": {
+    "pmcid": "PMC6555754",
+    "befund": "Erster Intubationsversuch als Anzahl und Prozent je Arm; Papierspalten stehen in umgekehrter Reihenfolge zum Register.",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 66,
+        "printed": "66",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "analysierte Patienten",
+        "timepoint": "bei Induktion",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Kopfzeile 'Rotation ( n = 66)'",
+        "beleg": "| |Standard ( n = 63)|Rotation ( n = 66)|p- value",
+        "zuordnung": "Rotation = Intervention (66); Standard = Comparator (63). Die Papierspalten nennen Standard zuerst.",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 63,
+        "printed": "63",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "analysierte Patienten",
+        "timepoint": "bei Induktion",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Kopfzeile 'Standard ( n = 63)'",
+        "beleg": "| |Standard ( n = 63)|Rotation ( n = 66)|p- value",
+        "zuordnung": "Standard = Comparator (63).",
+        "relation": "identisch"
+      },
+      "intervention_events": {
+        "status": "R1",
+        "paper_value": 65,
+        "printed": "65",
+        "decimals": 0,
+        "unit": "Teilnehmer mit Erfolg im ersten Versuch",
+        "population": "analysierte Patienten",
+        "timepoint": "bei Induktion",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'First attempt', Spalte Rotation",
+        "beleg": "|First attempt|59 (93.7)|65 (98.5)|0.2",
+        "zuordnung": "65 von 66 in der Rotation-Spalte (Intervention); Text: '(59/63, 93.7% vs 65/66, 98.5%, P = 0.20)'.",
+        "relation": "identisch"
+      },
+      "comparator_events": {
+        "status": "R1",
+        "paper_value": 59,
+        "printed": "59",
+        "decimals": 0,
+        "unit": "Teilnehmer mit Erfolg im ersten Versuch",
+        "population": "analysierte Patienten",
+        "timepoint": "bei Induktion",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'First attempt', Spalte Standard",
+        "beleg": "|First attempt|59 (93.7)|65 (98.5)|0.2",
+        "zuordnung": "59 von 63 in der Standard-Spalte (Comparator).",
+        "relation": "identisch"
+      }
+    }
+  },
+  "NCT03047629": {
+    "pmcid": "PMC8288812",
+    "befund": "Unerwuenschte Ereignisse nur nach Studienstage aggregiert, nicht nach Behandlungsarm.",
+    "default": {
+      "status": "U3",
+      "grund": "UE nur nach Stage aggregiert (Stage 2: 34 dosierte Patienten); die Registerarme 24/8 mit 16/1 Ereignissen sind nicht gedruckt.",
+      "beleg": "In Stage 2, 34 patients were evaluated."
+    },
+    "zellen": {}
+  },
+  "NCT03161314": {
+    "pmcid": "PMC2547889",
+    "befund": "Struktureller Defekt: Der verknuepfte Volltext ist eine Praevalenzstudie zu Fusschmerzen (North West Adelaide), nicht die Interventionsstudie zu Worst Pain.",
+    "default": {
+      "status": "U3",
+      "grund": "Falsche Quelle: PMC2547889 enthaelt keine Werte der Registerstudie (weder 'strengthening' noch 'worst pain'); 1,73/2,16 und 2,69/2,55 sind nicht pruefbar."
+    },
+    "zellen": {}
+  },
+  "NCT03569202": {
+    "pmcid": "PMC7216857",
+    "befund": "OSDI-Summenscore als Aenderung an Tag 30, ITT, beide Arme n = 26. Das Paper druckt eine Dezimalstelle, das Register drei.",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 26,
+        "printed": "26",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "ITT (SIME 26, HA 26)",
+        "timepoint": "Tag 30",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Kopfzeile 'SIME ITT, n = 26'",
+        "beleg": "|SIME ITT, n = 26; PP, n = 24|HA ITT, n = 26; PP, n = 25|Effect size; 95% CI †",
+        "zuordnung": "SIME = Sacha-Inchi-Mikroemulsion (Register: Emulsion Eye Drops), HA = Kontrolle (Control Eye Drops); ITT n = 26 je Arm.",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 26,
+        "printed": "26",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "ITT (SIME 26, HA 26)",
+        "timepoint": "Tag 30",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Kopfzeile 'HA ITT, n = 26'",
+        "beleg": "|SIME ITT, n = 26; PP, n = 24|HA ITT, n = 26; PP, n = 25|Effect size; 95% CI †",
+        "zuordnung": "HA = Comparator; ITT n = 26.",
+        "relation": "identisch"
+      },
+      "intervention_mean": {
+        "status": "R1",
+        "paper_value": -24.6,
+        "printed": "-24.6",
+        "decimals": 1,
+        "unit": "OSDI-Punkte",
+        "population": "ITT, SIME-Gruppe",
+        "timepoint": "Tag 30",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', Unterzeile 'ITT', Spalte SIME",
+        "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+        "zuordnung": "erste Wertspalte = SIME (Intervention). Register −24,64; das Paper weist eine Dezimalstelle aus.",
+        "relation": "korrigiert"
+      },
+      "intervention_standard_deviation": {
+        "status": "R1",
+        "paper_value": 16.2,
+        "printed": "16.2",
+        "decimals": 1,
+        "unit": "OSDI-Punkte",
+        "population": "ITT, SIME-Gruppe",
+        "timepoint": "Tag 30",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', ITT, SIME",
+        "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+        "zuordnung": "SD hinter −24,6. Register 16,186; Paper 16,2.",
+        "relation": "korrigiert"
+      },
+      "comparator_mean": {
+        "status": "R1",
+        "paper_value": -26.5,
+        "printed": "-26.5",
+        "decimals": 1,
+        "unit": "OSDI-Punkte",
+        "population": "ITT, HA-Gruppe",
+        "timepoint": "Tag 30",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', ITT, Spalte HA",
+        "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+        "zuordnung": "zweite Wertspalte = HA (Comparator). Register −26,53; Paper −26,5.",
+        "relation": "korrigiert"
+      },
+      "comparator_standard_deviation": {
+        "status": "R1",
+        "paper_value": 14.6,
+        "printed": "14.6",
+        "decimals": 1,
+        "unit": "OSDI-Punkte",
+        "population": "ITT, HA-Gruppe",
+        "timepoint": "Tag 30",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', ITT, HA",
+        "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+        "zuordnung": "SD hinter −26,5. Register 14,62; Paper 14,6.",
+        "relation": "korrigiert"
+      }
+    }
+  },
+  "NCT03646487": {
+    "pmcid": "PMC9966742",
+    "befund": "Adhaerenz als Mittelwert (SD) je Randomisationsgruppe, n = 11/8 nach einem Abbruch.",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 11,
+        "printed": "11",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "Randomisationsgruppe (Overall n = 19)",
+        "timepoint": "bis Entbindung (ca. 25 Wochen)",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Kopfzeile 'Probiotic (n = 11)'",
+        "beleg": "|% Adherence|Overall (n = 19)|Probiotic (n = 11)|Placebo (n = 8)|Withdrawn (n = 6)|Completed (n = 13)|Completed Probiotic (n = 7)|Completed Placebo (n = 6)",
+        "zuordnung": "Probiotic = Intervention (11), Placebo = Comparator (8); 12 randomisiert, ein Abbruch in der Probiotic-Gruppe.",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 8,
+        "printed": "8",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "Randomisationsgruppe (Overall n = 19)",
+        "timepoint": "bis Entbindung (ca. 25 Wochen)",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Kopfzeile 'Placebo (n = 8)'",
+        "beleg": "|% Adherence|Overall (n = 19)|Probiotic (n = 11)|Placebo (n = 8)|Withdrawn (n = 6)|Completed (n = 13)|Completed Probiotic (n = 7)|Completed Placebo (n = 6)",
+        "zuordnung": "Placebo = Comparator (8).",
+        "relation": "identisch"
+      },
+      "intervention_mean": {
+        "status": "R1",
+        "paper_value": 67,
+        "printed": "67",
+        "decimals": 0,
+        "unit": "% Adhaerenz",
+        "population": "Randomisationsgruppe, Probiotic",
+        "timepoint": "bis Entbindung (ca. 25 Wochen)",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'LP299V/placebo', Spalte Probiotic",
+        "beleg": "|LP299V ® /placebo|72 (27.5)|67 (29.1)|80 (25.3)|45 (22)|85 (19.4) *|79 (25)|93 (5.9)|",
+        "zuordnung": "Spalte 3 = Probiotic (Intervention): 67 (29,1). Overall 72 und Completer-Spalten sind andere Populationen.",
+        "relation": "identisch"
+      },
+      "intervention_standard_deviation": {
+        "status": "R1",
+        "paper_value": 29.1,
+        "printed": "29.1",
+        "decimals": 1,
+        "unit": "% Adhaerenz",
+        "population": "Randomisationsgruppe, Probiotic",
+        "timepoint": "bis Entbindung (ca. 25 Wochen)",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'LP299V/placebo', Spalte Probiotic",
+        "beleg": "|LP299V ® /placebo|72 (27.5)|67 (29.1)|80 (25.3)|45 (22)|85 (19.4) *|79 (25)|93 (5.9)|",
+        "zuordnung": "SD hinter 67 in derselben Zelle.",
+        "relation": "identisch"
+      },
+      "comparator_mean": {
+        "status": "R1",
+        "paper_value": 80,
+        "printed": "80",
+        "decimals": 0,
+        "unit": "% Adhaerenz",
+        "population": "Randomisationsgruppe, Placebo",
+        "timepoint": "bis Entbindung (ca. 25 Wochen)",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'LP299V/placebo', Spalte Placebo",
+        "beleg": "|LP299V ® /placebo|72 (27.5)|67 (29.1)|80 (25.3)|45 (22)|85 (19.4) *|79 (25)|93 (5.9)|",
+        "zuordnung": "Spalte 4 = Placebo (Comparator): 80 (25,3).",
+        "relation": "identisch"
+      },
+      "comparator_standard_deviation": {
+        "status": "R1",
+        "paper_value": 25.3,
+        "printed": "25.3",
+        "decimals": 1,
+        "unit": "% Adhaerenz",
+        "population": "Randomisationsgruppe, Placebo",
+        "timepoint": "bis Entbindung (ca. 25 Wochen)",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 3, Zeile 'LP299V/placebo', Spalte Placebo",
+        "beleg": "|LP299V ® /placebo|72 (27.5)|67 (29.1)|80 (25.3)|45 (22)|85 (19.4) *|79 (25)|93 (5.9)|",
+        "zuordnung": "SD hinter 80.",
+        "relation": "identisch"
+      }
+    }
+  },
+  "NCT03689374": {
+    "pmcid": "PMC9545869",
+    "befund": "SUSTAIN 11. HbA1c-Aenderung im Text mit einer Dezimalstelle; ausgewertete Armgroessen und SD nicht gedruckt.",
+    "default": {
+      "status": "U3",
+      "grund": "SD der HbA1c-Aenderung nicht gedruckt (Abbildung 1 zeigt Mittelwerte ± SE)."
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "U3",
+        "grund": "Register 795/783 sind nicht gedruckt; das Paper nennt N = 874 randomisiert je Arm. Keine ausgewerteten Armgroessen im Text.",
+        "beleg": "|Number of participants (N)|874|874|1748|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'Number of participants (N)'"
+      },
+      "comparator_group_size": {
+        "status": "U3",
+        "grund": "Register 783 nicht gedruckt; Paper nennt N = 874 randomisiert.",
+        "beleg": "|Number of participants (N)|874|874|1748|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'Number of participants (N)'"
+      },
+      "intervention_mean": {
+        "status": "R2",
+        "paper_value": -1.5,
+        "printed": "1.5",
+        "decimals": 1,
+        "unit": "Prozentpunkte HbA1c",
+        "population": "wie im Ergebnissatz berichtet (Randomisation bis EOT, on-treatment)",
+        "timepoint": "Woche 52 (EOT)",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur HbA1c-Aenderung bis EOT",
+        "beleg": "Mean HbA1c (mean at randomization: 8.6% [70.0 mmol/mol]) decreased from randomization to EOT by 1.5% points (16.6 mmol/mol) with semaglutide and by 1.2% points (13.4 mmol/mol) with IAsp",
+        "zuordnung": "erster Wert = Semaglutid (Intervention), zweiter = Insulin aspart (Comparator); EOT = Woche 52. Das Paper druckt den Rueckgang als Betrag (\"decreased ... by 1.5% points\"); das negative Vorzeichen ergibt sich aus \"decreased\" und ist damit rekonstruiert, nicht abgedruckt.",
+        "relation": "identisch",
+        "vorzeichen_rekonstruiert": true
+      },
+      "comparator_mean": {
+        "status": "R2",
+        "paper_value": -1.2,
+        "printed": "1.2",
+        "decimals": 1,
+        "unit": "Prozentpunkte HbA1c",
+        "population": "wie im Ergebnissatz berichtet (Randomisation bis EOT, on-treatment)",
+        "timepoint": "Woche 52 (EOT)",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur HbA1c-Aenderung bis EOT",
+        "beleg": "decreased from randomization to EOT by 1.5% points (16.6 mmol/mol) with semaglutide and by 1.2% points (13.4 mmol/mol) with IAsp",
+        "zuordnung": "zweiter Wert = Insulin aspart (Comparator). Das Paper druckt den Rueckgang als Betrag (\"decreased ... by 1.5% points\"); das negative Vorzeichen ergibt sich aus \"decreased\" und ist damit rekonstruiert, nicht abgedruckt.",
+        "relation": "identisch",
+        "vorzeichen_rekonstruiert": true
+      }
+    }
+  },
+  "NCT03887936": {
+    "pmcid": "PMC7933702",
+    "befund": "Der verknuepfte Volltext ist die Protokollpublikation der Studie ('We will measure ...'), keine Ergebnisberichterstattung.",
+    "default": {
+      "status": "U3",
+      "grund": "Volltext ist das Studienprotokoll; Knochenfestigkeit (FEA) wird nur als geplante Messung beschrieben, keine Ergebnisse."
+    },
+    "zellen": {}
+  },
+  "NCT04179149": {
+    "pmcid": "PMC9846621",
+    "befund": "BPI nur als Responderzahlen je Erhebungszeitpunkt; die Registerarmgroessen 27/22 sind die Zahl der BPI-Antwortenden, nicht die Arme.",
+    "default": {
+      "status": "U3",
+      "grund": "Mittelwerte 6,3/2,4 und 6,6/2,5 nicht gedruckt; BPI erscheint nur als Responderzahl."
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt Armgroessen 29/27; Register 27/22 sind die BPI-Responder (Tabelle: Baseline 27 (93,0 %) bzw. 22 (84,6 %)). Unterschiedliche Populationen.",
+        "beleg": "|Baseline|27 (93.0%)|22 (84.6%)|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 4, Abschnitt BPI"
+      },
+      "comparator_group_size": {
+        "status": "U1",
+        "grund": "Register 22 = BPI-Responder der Kontrollgruppe; Armgroesse ist 27.",
+        "beleg": "|Survey|Intervention ( n = 29)|Control ( n = 27)|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 4, Kopfzeile"
+      }
+    }
+  },
+  "NCT04817176": {
+    "pmcid": "PMC10223314",
+    "befund": "Akzeptanz als Mittelwert (SD) je Arm im Fliesstext; Armgroessen sind im Paper nicht je Arm gedruckt (nur N = 58 gesamt und outcomespezifische n).",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "U3",
+        "grund": "Armgroessen 26/24 nicht gedruckt; das Paper nennt nur N = 58 gesamt und outcomespezifische n (25/24, 26/23).",
+        "beleg": "|Baseline Characteristic|N|%|M|SD",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Baseline-Demografie"
+      },
+      "comparator_group_size": {
+        "status": "U3",
+        "grund": "Armgroesse 24 nicht gedruckt; nur N = 58 gesamt.",
+        "beleg": "|Baseline Characteristic|N|%|M|SD",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Baseline-Demografie"
+      },
+      "intervention_mean": {
+        "status": "R1",
+        "paper_value": 3.65,
+        "printed": "3.65",
+        "decimals": 2,
+        "unit": "Skala 1-4",
+        "population": "MKNA-Arm (Intervention), 6-Wochen-Befragung",
+        "timepoint": "6 Wochen",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur Akzeptanz (Servicequalitaet)",
+        "beleg": "The MKNA arm tended to rate the quality of the service ( M = 3.65, SD = 0.57) and their satisfaction ( M = 3.63, SD = 0.49) higher than the MKNE group for quality ( M = 3.6, SD = 0.50)",
+        "zuordnung": "MKNA = Intervention, MKNE = Active Comparator. Verwendet wird die Dimension 'quality of the service' (Registeroutcome Akzeptanz, Skala 1-4); die Zufriedenheitswerte 3,63/3,38 sind eine andere Dimension und werden nicht verwendet.",
+        "relation": "identisch"
+      },
+      "intervention_standard_deviation": {
+        "status": "R1",
+        "paper_value": 0.57,
+        "printed": "0.57",
+        "decimals": 2,
+        "unit": "Skala 1-4",
+        "population": "MKNA-Arm (Intervention)",
+        "timepoint": "6 Wochen",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur Akzeptanz (Servicequalitaet)",
+        "beleg": "quality of the service ( M = 3.65, SD = 0.57)",
+        "zuordnung": "SD der MKNA-Gruppe im selben Klammerausdruck.",
+        "relation": "identisch"
+      },
+      "comparator_mean": {
+        "status": "R1",
+        "paper_value": 3.6,
+        "printed": "3.6",
+        "decimals": 1,
+        "unit": "Skala 1-4",
+        "population": "MKNE-Arm (Comparator)",
+        "timepoint": "6 Wochen",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur Akzeptanz (Servicequalitaet)",
+        "beleg": "MKNE group for quality ( M = 3.6, SD = 0.50)",
+        "zuordnung": "MKNE = Comparator; 'for quality' bezieht sich auf dieselbe Dimension wie beim MKNA-Arm.",
+        "relation": "identisch"
+      },
+      "comparator_standard_deviation": {
+        "status": "R1",
+        "paper_value": 0.5,
+        "printed": "0.50",
+        "decimals": 2,
+        "unit": "Skala 1-4",
+        "population": "MKNE-Arm (Comparator)",
+        "timepoint": "6 Wochen",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zur Akzeptanz (Servicequalitaet)",
+        "beleg": "MKNE group for quality ( M = 3.6, SD = 0.50)",
+        "zuordnung": "SD der MKNE-Gruppe; gedruckt mit zwei Dezimalstellen (0,50).",
+        "relation": "identisch"
+      }
+    }
+  },
+  "NCT05367674": {
+    "pmcid": "PMC13292121",
+    "befund": "Struktureller Defekt: Der verknuepfte Volltext ist eine metaproteomische Methodenstudie zum faekalen Mikrobiom, nicht die Ernaehrungsstudie.",
+    "default": {
+      "status": "U3",
+      "grund": "Falsche Quelle: PMC13292121 behandelt Proteinextraktion aus Stuhlproben; keine der sechs Registerzahlen (-816/7465, -2109/7446) ist dort vorhanden."
+    },
+    "zellen": {}
+  },
+  "NCT05708976": {
+    "pmcid": "PMC12553885",
+    "befund": "Net Promoter Score nur fuer die Gesamtstichprobe gedruckt (7,86; SD 2,08; N = 29); Armwerte nicht berichtet.",
+    "default": {
+      "status": "U3",
+      "grund": "Armwerte 4,13/1,06 und 4,29/0,83 nicht gedruckt; gedruckt ist nur der Gesamtwert 7,86 (SD 2,08, N = 29).",
+      "beleg": "The average net promoter score for the entire sample (N = 29) was 7.86 (SD = 2.08) on a scale from 0 ( would not recommend ) to 10"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt n = 15 randomisiert je Arm; Register 15/14. Die Registerpopulation (14 auswertbare Comparator-Teilnehmer, '11 of 14 SWBH') ist eine andere Population.",
+        "beleg": "|Characteristic|Whole-body Hyperthermia (WBH), n = 15|Sham Whole-body Hyperthermia (SWBH), n = 15|Total Sample, N = 30|",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 1, Kopfzeile"
+      },
+      "comparator_group_size": {
+        "status": "U1",
+        "grund": "Paper nennt n = 15 randomisiert; Register 14 = auswertbare Teilnehmer ('11 of 14 SWBH').",
+        "beleg": "Eleven of 15 WBH participants and 11 of 14 SWBH participants reported a score of 7 or greater",
+        "source_type": "fliess_text",
+        "source_location": "Results, Absatz zum Net Promoter Score"
+      }
+    }
+  },
+  "NCT05780424": {
+    "pmcid": "PMC8700279",
+    "befund": "Ordinales Outcome Tag 5, Kategorie 1 je Arm. Die Register-Nenner weichen beim Placebo um eins ab.",
+    "default": {
+      "status": "U3",
+      "grund": "nicht geprueft"
+    },
+    "zellen": {
+      "intervention_group_size": {
+        "status": "R1",
+        "paper_value": 173,
+        "printed": "173",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "ausgewertete Patienten, BRII-196 plus BRII-198",
+        "timepoint": "Tag 5",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'Category 1', Nenner der BRII-Spalte",
+        "beleg": "| |Category 1: can independently do usual activities|42/181 (23%)|40/178 (22%)|44/173 (25%)|..|..|..|..|",
+        "zuordnung": "dritte Wertspalte = BRII-196 plus BRII-198 (Intervention); Nenner 173 der ausgewerteten Patienten (Kopfzeile nennt 176 randomisiert).",
+        "relation": "identisch"
+      },
+      "comparator_group_size": {
+        "status": "R1",
+        "paper_value": 178,
+        "printed": "178",
+        "decimals": 0,
+        "unit": "Teilnehmer",
+        "population": "ausgewertete Patienten, Placebo",
+        "timepoint": "Tag 5",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Kopfzeile 'Placebo group (n=178)' und Nenner der Placebo-Spalte",
+        "beleg": "| | |Sotrovimab group (n=182)|Placebo group (n=178) *|BRII-196 plus BRII-198 group (n=176)",
+        "zuordnung": "zweite Wertspalte = Placebo (Comparator); Nenner 178 durchgehend. Register 177 ist im Paper nicht belegt.",
+        "relation": "korrigiert"
+      },
+      "intervention_events": {
+        "status": "R1",
+        "paper_value": 44,
+        "printed": "44",
+        "decimals": 0,
+        "unit": "Teilnehmer in Kategorie 1",
+        "population": "ausgewertete Patienten, BRII-196 plus BRII-198",
+        "timepoint": "Tag 5",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'Category 1: can independently do usual activities', BRII-Spalte",
+        "beleg": "| |Category 1: can independently do usual activities|42/181 (23%)|40/178 (22%)|44/173 (25%)|",
+        "zuordnung": "44 von 173 in der BRII-Spalte (Intervention), Kategorie 1 an Tag 5.",
+        "relation": "identisch"
+      },
+      "comparator_events": {
+        "status": "R1",
+        "paper_value": 40,
+        "printed": "40",
+        "decimals": 0,
+        "unit": "Teilnehmer in Kategorie 1",
+        "population": "ausgewertete Patienten, Placebo",
+        "timepoint": "Tag 5",
+        "source_type": "tabelle",
+        "source_location": "Tabelle 2, Zeile 'Category 1', Placebo-Spalte",
+        "beleg": "| |Category 1: can independently do usual activities|42/181 (23%)|40/178 (22%)|44/173 (25%)|",
+        "zuordnung": "40 von 178 in der Placebo-Spalte (Comparator).",
+        "relation": "identisch"
+      }
+    }
+  },
+  "NCT05965713": {
+    "pmcid": "PMC13549587",
+    "befund": "UEFM-Werte erscheinen ausschliesslich in Abbildung 3; die Ergebnistabelle wurde ohne Zeilen gerendert.",
+    "default": {
+      "status": "U3",
+      "grund": "UEFM nur in Abbildung 3 (A: Messwerte Baseline/Woche 12, B: Aenderung); Tabelle 2 ohne Zeilen. 32,6/18,3 und 28,1/16,6 nicht im Text.",
+      "beleg": "[table omitted - no rows] Figure 3. Response and change in Upper Extremity Fugl-Meyer (UEFM) score (primary end point)."
+    },
+    "zellen": {}
+  },
+  "NCT06606587": {
+    "pmcid": "PMC8638438",
+    "befund": "Schmerz nur als Median [IQR] gedruckt; Mittelwerte sind im Text nicht vorhanden.",
+    "default": {
+      "status": "U3",
+      "grund": "Wong-Baker nur als Median [IQR] (6[3-8] vs 2[0-4]); Mittelwerte 1,04/1,54 und 4,24/2,85 nicht gedruckt. Eine andere Statistik ersetzt den Zielwert nicht.",
+      "beleg": "The median (IQR) induction pain value was 6[3-8] and 2[0-4] in dental needle method and needle-free system respectively, p < 0.001) (Table 3 )"
+    },
+    "zellen": {}
+  }
+}

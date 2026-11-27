@@ -1,0 +1,136 @@
+{
+  "studien_alt": 23,
+  "studien_neu_mit_gold": 11,
+  "zellen_alt": 130,
+  "zellen_neu_gesamt": 130,
+  "zellen_neu_gold": 44,
+  "loesbar_alt": 22,
+  "loesbar_neu": 44,
+  "status_alt": {
+    "R2": 4,
+    "R1": 18,
+    "U3": 84,
+    "U1": 16,
+    "U2": 8
+  },
+  "status_neu": {
+    "R1": 42,
+    "U3": 76,
+    "U1": 10,
+    "R2": 2
+  },
+  "identische_werte": 36,
+  "korrigierte_werte": 8,
+  "neue_goldzellen_ohne_register_pendant": 0,
+  "konflikte_aufgeloest": 8,
+  "konflikte_unaufgeloest": 0,
+  "weiterhin_nicht_loesbar": 86,
+  "zellen_behalten": 20,
+  "zellen_verloren": 2,
+  "zellen_gewonnen": 24,
+  "uebergaenge": {
+    "R2 -> R1": 2,
+    "R1 -> R1": 18,
+    "U3 -> R1": 12,
+    "U3 -> U3": 64,
+    "U3 -> U1": 6,
+    "U1 -> R1": 6,
+    "U2 -> U1": 2,
+    "U2 -> U3": 2,
+    "U1 -> U3": 8,
+    "U3 -> R2": 2,
+    "U1 -> U1": 2,
+    "R2 -> U3": 2,
+    "U2 -> R1": 4
+  },
+  "konflikte": [
+    {
+      "cell_id": "NCT01617434:5",
+      "study_id": "NCT01617434",
+      "field": "comparator_mean",
+      "register": "-0.11",
+      "paper": "-0.1",
+      "printed": "-0.1",
+      "beleg": "[−1.3% (−14.2 mmol/mol) vs −0.1% (−1.2 mmol/mol)]",
+      "source_location": "Results, Absatz zur HbA1c-Aenderung nach 26 Wochen",
+      "zuordnung": "zweiter Wert = Placebo. Register druckt −0,11; die Publikation weist eine Dezimalstelle aus, daher −0,1."
+    },
+    {
+      "cell_id": "NCT02145949:4",
+      "study_id": "NCT02145949",
+      "field": "intervention_standard_deviation",
+      "register": "12.08",
+      "paper": "2.93",
+      "printed": "2.93",
+      "beleg": "|Involved leg|44.81 ± 3.09|38.31 ± 2.39|48.66 ± 3.45|43.87 ± 2.93|0.03 (0.04)|",
+      "source_location": "Tabelle 3, Zeile 'Involved leg', EAA 6 Wochen",
+      "zuordnung": "SD steht hinter dem Mittelwert 43,87 in derselben Zelle. Register 12,08 stammt aus der Zeile 'Contralateral leg' (Placebo Baseline 108,29 ± 12,08) und gehoert nicht zu 'Involved leg'."
+    },
+    {
+      "cell_id": "NCT02145949:6",
+      "study_id": "NCT02145949",
+      "field": "comparator_standard_deviation",
+      "register": "10.69",
+      "paper": "2.39",
+      "printed": "2.39",
+      "beleg": "|Involved leg|44.81 ± 3.09|38.31 ± 2.39|48.66 ± 3.45|43.87 ± 2.93|0.03 (0.04)|",
+      "source_location": "Tabelle 3, Zeile 'Involved leg', Placebo 6 Wochen",
+      "zuordnung": "SD hinter 38,31. Register 10,69 findet sich in dieser Zeile nicht und ist damit nicht belegt."
+    },
+    {
+      "cell_id": "NCT03569202:3",
+      "study_id": "NCT03569202",
+      "field": "intervention_mean",
+      "register": "-24.64",
+      "paper": "-24.6",
+      "printed": "-24.6",
+      "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+      "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', Unterzeile 'ITT', Spalte SIME",
+      "zuordnung": "erste Wertspalte = SIME (Intervention). Register −24,64; das Paper weist eine Dezimalstelle aus."
+    },
+    {
+      "cell_id": "NCT03569202:4",
+      "study_id": "NCT03569202",
+      "field": "intervention_standard_deviation",
+      "register": "16.186",
+      "paper": "16.2",
+      "printed": "16.2",
+      "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+      "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', ITT, SIME",
+      "zuordnung": "SD hinter −24,6. Register 16,186; Paper 16,2."
+    },
+    {
+      "cell_id": "NCT03569202:5",
+      "study_id": "NCT03569202",
+      "field": "comparator_mean",
+      "register": "-26.53",
+      "paper": "-26.5",
+      "printed": "-26.5",
+      "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+      "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', ITT, Spalte HA",
+      "zuordnung": "zweite Wertspalte = HA (Comparator). Register −26,53; Paper −26,5."
+    },
+    {
+      "cell_id": "NCT03569202:6",
+      "study_id": "NCT03569202",
+      "field": "comparator_standard_deviation",
+      "register": "14.62",
+      "paper": "14.6",
+      "printed": "14.6",
+      "beleg": "|Symptoms|OSDI sum score (scale 0–100)|ITT|−24.6 ± 16.2 (p < 0.0001) *|−26.5 ± 14.6 (p < 0.0001) *|1.9 (p = 0.66)",
+      "source_location": "Tabelle 3, Zeile 'OSDI sum score (scale 0-100)', ITT, HA",
+      "zuordnung": "SD hinter −26,5. Register 14,62; Paper 14,6."
+    },
+    {
+      "cell_id": "NCT05780424:2",
+      "study_id": "NCT05780424",
+      "field": "comparator_group_size",
+      "register": "177.0",
+      "paper": "178",
+      "printed": "178",
+      "beleg": "| | |Sotrovimab group (n=182)|Placebo group (n=178) *|BRII-196 plus BRII-198 group (n=176)",
+      "source_location": "Tabelle 2, Kopfzeile 'Placebo group (n=178)' und Nenner der Placebo-Spalte",
+      "zuordnung": "zweite Wertspalte = Placebo (Comparator); Nenner 178 durchgehend. Register 177 ist im Paper nicht belegt."
+    }
+  ]
+}

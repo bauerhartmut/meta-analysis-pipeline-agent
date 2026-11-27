@@ -1,0 +1,508 @@
+{
+  "varianten": {
+    "publikation": {
+      "definition": "round(vorhersage, gedruckte Dezimalstellen) == gedruckter Wert; Ganzzahlen exakt",
+      "oracle_paper": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "antwort_register": {
+        "tp": 41,
+        "fp": 3,
+        "fn": 3,
+        "precision": 0.9318,
+        "recall": 0.9318,
+        "f1": 0.9318
+      }
+    },
+    "toleranz": {
+      "definition": "|delta| <= max(1e-3, 1e-3 * |gold|); Ganzzahlen exakt",
+      "oracle_paper": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "antwort_register": {
+        "tp": 37,
+        "fp": 7,
+        "fn": 7,
+        "precision": 0.8409,
+        "recall": 0.8409,
+        "f1": 0.8409
+      }
+    },
+    "historisch": {
+      "definition": "|delta| <= 1e-6 (unveraenderte Produktionsregel)",
+      "oracle_paper": {
+        "tp": 44,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "antwort_register": {
+        "tp": 36,
+        "fp": 8,
+        "fn": 8,
+        "precision": 0.8182,
+        "recall": 0.8182,
+        "f1": 0.8182
+      }
+    }
+  },
+  "zellmatrix": [
+    {
+      "cell_id": "NCT00139997:intervention_group_size",
+      "register_value": 15.0,
+      "paper_value": 15,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00139997:comparator_group_size",
+      "register_value": 11.0,
+      "paper_value": 11,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00139997:intervention_mean",
+      "register_value": 34.5,
+      "paper_value": 34.5,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00139997:intervention_standard_deviation",
+      "register_value": 30.47,
+      "paper_value": 30.47,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00139997:comparator_mean",
+      "register_value": 60.4,
+      "paper_value": 60.4,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00139997:comparator_standard_deviation",
+      "register_value": 23.61,
+      "paper_value": 23.61,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00982228:intervention_group_size",
+      "register_value": 472.0,
+      "paper_value": 472,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT00982228:comparator_group_size",
+      "register_value": 157.0,
+      "paper_value": 157,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT01617434:intervention_mean",
+      "register_value": -1.3,
+      "paper_value": -1.3,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT01617434:comparator_mean",
+      "register_value": -0.11,
+      "paper_value": -0.1,
+      "decimals": 1,
+      "relation": "korrigiert",
+      "publikation": true,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT02145949:intervention_group_size",
+      "register_value": 19.0,
+      "paper_value": 19,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT02145949:comparator_group_size",
+      "register_value": 20.0,
+      "paper_value": 20,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT02145949:intervention_mean",
+      "register_value": 43.87,
+      "paper_value": 43.87,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT02145949:intervention_standard_deviation",
+      "register_value": 12.08,
+      "paper_value": 2.93,
+      "decimals": 2,
+      "relation": "korrigiert",
+      "publikation": false,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT02145949:comparator_mean",
+      "register_value": 38.31,
+      "paper_value": 38.31,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT02145949:comparator_standard_deviation",
+      "register_value": 10.69,
+      "paper_value": 2.39,
+      "decimals": 2,
+      "relation": "korrigiert",
+      "publikation": false,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT02963935:intervention_group_size",
+      "register_value": 142.0,
+      "paper_value": 142,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT02963935:comparator_group_size",
+      "register_value": 140.0,
+      "paper_value": 140,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03028896:intervention_group_size",
+      "register_value": 66.0,
+      "paper_value": 66,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03028896:comparator_group_size",
+      "register_value": 63.0,
+      "paper_value": 63,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03028896:intervention_events",
+      "register_value": 65.0,
+      "paper_value": 65,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03028896:comparator_events",
+      "register_value": 59.0,
+      "paper_value": 59,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03569202:intervention_group_size",
+      "register_value": 26.0,
+      "paper_value": 26,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03569202:comparator_group_size",
+      "register_value": 26.0,
+      "paper_value": 26,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03569202:intervention_mean",
+      "register_value": -24.64,
+      "paper_value": -24.6,
+      "decimals": 1,
+      "relation": "korrigiert",
+      "publikation": true,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT03569202:intervention_standard_deviation",
+      "register_value": 16.186,
+      "paper_value": 16.2,
+      "decimals": 1,
+      "relation": "korrigiert",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT03569202:comparator_mean",
+      "register_value": -26.53,
+      "paper_value": -26.5,
+      "decimals": 1,
+      "relation": "korrigiert",
+      "publikation": true,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT03569202:comparator_standard_deviation",
+      "register_value": 14.62,
+      "paper_value": 14.6,
+      "decimals": 1,
+      "relation": "korrigiert",
+      "publikation": true,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT03646487:intervention_group_size",
+      "register_value": 11.0,
+      "paper_value": 11,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03646487:comparator_group_size",
+      "register_value": 8.0,
+      "paper_value": 8,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03646487:intervention_mean",
+      "register_value": 67.0,
+      "paper_value": 67,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03646487:intervention_standard_deviation",
+      "register_value": 29.1,
+      "paper_value": 29.1,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03646487:comparator_mean",
+      "register_value": 80.0,
+      "paper_value": 80,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03646487:comparator_standard_deviation",
+      "register_value": 25.3,
+      "paper_value": 25.3,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03689374:intervention_mean",
+      "register_value": -1.5,
+      "paper_value": -1.5,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT03689374:comparator_mean",
+      "register_value": -1.2,
+      "paper_value": -1.2,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT04817176:intervention_mean",
+      "register_value": 3.65,
+      "paper_value": 3.65,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT04817176:intervention_standard_deviation",
+      "register_value": 0.57,
+      "paper_value": 0.57,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT04817176:comparator_mean",
+      "register_value": 3.6,
+      "paper_value": 3.6,
+      "decimals": 1,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT04817176:comparator_standard_deviation",
+      "register_value": 0.5,
+      "paper_value": 0.5,
+      "decimals": 2,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT05780424:intervention_group_size",
+      "register_value": 173.0,
+      "paper_value": 173,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT05780424:comparator_group_size",
+      "register_value": 177.0,
+      "paper_value": 178,
+      "decimals": 0,
+      "relation": "korrigiert",
+      "publikation": false,
+      "toleranz": false,
+      "historisch": false
+    },
+    {
+      "cell_id": "NCT05780424:intervention_events",
+      "register_value": 44.0,
+      "paper_value": 44,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    },
+    {
+      "cell_id": "NCT05780424:comparator_events",
+      "register_value": 40.0,
+      "paper_value": 40,
+      "decimals": 0,
+      "relation": "identisch",
+      "publikation": true,
+      "toleranz": true,
+      "historisch": true
+    }
+  ],
+  "kontrolle_produktionsscorer": {
+    "matched_cells": 44,
+    "cell_f1": 1.0,
+    "gleich_mit_eigener_historischer_variante": true
+  }
+}
