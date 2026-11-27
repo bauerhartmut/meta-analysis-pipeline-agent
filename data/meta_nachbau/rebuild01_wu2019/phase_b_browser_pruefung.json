@@ -1,0 +1,58 @@
+{
+  "stand": "2026-11-27",
+  "zweck": "Manuelle Gegenpruefung der vier Studien, die das automatisierte Audit nicht abrufen konnte. Klaert die Frage, ob 403 ein Paywall- oder ein Bot-Schutz-Signal ist.",
+  "methode": "Chromium (Preview-Panel des Arbeitsrechners), dieselben URLs wie im automatisierten Audit. Keine Anmeldung, kein Konto, keine Umgehung von Zugangskontrollen. Zusaetzlich ein Kontrollabruf per Skript mit Browser-Kennung, um zu belegen, dass die 403 nicht an der Programmbibliothek liegt.",
+  "befunde": [
+    {
+      "studie": "JPW 2014",
+      "doi": "10.1111/dom.12187",
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187",
+      "redirect": "https://dom-pubs.onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187",
+      "content_type": "application/pdf",
+      "paywall_hinweis": false,
+      "befund": "frei lesbar",
+      "detail": "Der Browser rendert das Verlags-PDF direkt. Skriptabruf mit Browser-Kennung liefert weiterhin HTTP 403 (Cloudflare), also Bot-Schutz und keine Bezahlschranke.",
+      "konsequenz": "manueller Download im Browser moeglich; fuer die Extraktion verwendbar"
+    },
+    {
+      "studie": "JR 2014",
+      "doi": "10.2337/dc13-3055",
+      "url": "https://doi.org/10.2337/dc13-3055",
+      "redirect": "https://diabetesjournals.org/care/article/37/7/1815/37773/...",
+      "content_type": "text/html",
+      "zeichen": 46427,
+      "paywall_hinweis": false,
+      "befund": "frei lesbar",
+      "detail": "Volltextseite mit Abschnitten RESEARCH DESIGN AND METHODS und RESULTS, kein Hinweis auf Kauf oder Abo. Zusaetzlich ein signierter Supplement-Link (dc133055supplementarydata.pdf) und ein Artikel-PDF-Link vorhanden. Skriptabruf des PDF: HTTP 403.",
+      "konsequenz": "manueller Download im Browser moeglich; fuer die Extraktion verwendbar"
+    },
+    {
+      "studie": "BN 2015",
+      "doi": "10.2337/dc14-1237",
+      "url": "https://doi.org/10.2337/dc14-1237",
+      "redirect": "https://diabetesjournals.org/care/article-abstract/38/3/403/37574/...?redirectedFrom=fulltext",
+      "content_type": "text/html",
+      "zeichen": 10331,
+      "paywall_hinweis": true,
+      "befund": "Paywall",
+      "detail": "Die Weiterleitung geht auf article-abstract mit redirectedFrom=fulltext, die Seite traegt den Hinweis 'Available to Purchase' (Special Collection). Der von Europe PMC/Unpaywall gemeldete Freikopien-Link (care.diabetesjournals.org/.../403.full.pdf) liefert HTTP 403.",
+      "konsequenz": "ohne Kauf, Abo oder Bibliothek nicht verfuegbar; fuer den Nachbau fehlend"
+    },
+    {
+      "studie": "EA 2016",
+      "doi": "10.1111/dom.12853",
+      "url": "https://dom-pubs.onlinelibrary.wiley.com/doi/10.1111/dom.12853",
+      "content_type": "text/html",
+      "zeichen": 5648,
+      "paywall_hinweis": false,
+      "befund": "nur Abstract",
+      "detail": "Die Seite zeigt ausschliesslich das strukturierte Abstract (Aims, Materials and methods, Results, Conclusion) mit 5648 Zeichen; ein Volltextkoerper ist nicht ausgeliefert. Ein Support-Information-Block ist vorhanden und verlinkt drei Dateien (TableS1-S3.docx, FigureS1-S2.pptx, FileS1.doc); deren Abruf liefert per Skript HTTP 403.",
+      "konsequenz": "Volltext nicht verfuegbar; Supplement im Browser moeglicherweise ladbar, aber ohne Artikelkoerper fuer die Extraktion nicht ausreichend"
+    }
+  ],
+  "grenzen": [
+    "Die Browserpruefung belegt die Lesbarkeit, nicht die Vollstaendigkeit des jeweiligen PDF (bei JPW 2014 wurde die PDF-Auslieferung geprueft, nicht jede Seite).",
+    "Es wurde nichts heruntergeladen, was nur ueber eine Anmeldung erreichbar waere.",
+    "Die Supplemente von JR 2014 und EA 2016 wurden nicht abgerufen."
+  ]
+}

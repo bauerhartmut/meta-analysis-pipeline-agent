@@ -1,0 +1,1557 @@
+{
+ "stand": "2026-11-27T19:04:51+00:00",
+ "phase": "B (OA-Zugangs- und Machbarkeitsaudit)",
+ "fall": "rebuild01_wu2019",
+ "grundlage": "studien_v2.json (Identitaet aus Schritt A)",
+ "downloads": true,
+ "studien": [
+  {
+   "studie": "JPW 2009",
+   "doi": "10.2337/dc09-0517",
+   "pmid_schritt_a": "19528367",
+   "pmcid_schritt_a": "PMC2732143",
+   "titel": "A study of dapagliflozin in patients with type 2 diabetes receiving high doses of insulin plus insulin sensitizers: applicability of a novel insulin-independent treatment",
+   "erstautor": "Wilding JP",
+   "epmc": {
+    "pmid": "19528367",
+    "pmcid": "PMC2732143",
+    "doi": "10.2337/dc09-0517",
+    "titel": "A study of dapagliflozin in patients with type 2 diabetes receiving high doses of insulin plus insulin sensitizers: applicability of a novel insulin-independent treatment.",
+    "journal": "",
+    "jahr": "2009",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc-nd",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "abs",
+      "site": "intl-care.diabetesjournals.org",
+      "url": "http://intl-care.diabetesjournals.org/cgi/content/abstract/32/9/1656"
+     },
+     {
+      "availability": "Free after 6 months",
+      "availability_code": "F6",
+      "document_style": "html",
+      "site": "intl-care.diabetesjournals.org",
+      "url": "http://intl-care.diabetesjournals.org/cgi/content/full/32/9/1656"
+     },
+     {
+      "availability": "Free after 6 months",
+      "availability_code": "F6",
+      "document_style": "pdf",
+      "site": "intl-care.diabetesjournals.org",
+      "url": "http://intl-care.diabetesjournals.org/cgi/reprint/32/9/1656.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.2337/dc09-0517"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC2732143"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC2732143?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 80492,
+    "fehler": "",
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC2732143.xml",
+    "sha256": "16ed34230acc10aad57dc00008fcf093eeb798c4562e6ed3483e5c8eed3c8f71",
+    "struktur": {
+     "body_zeichen": 21098,
+     "tables": 3,
+     "figures": 2,
+     "referenzen": 20,
+     "abschnitte": 14,
+     "suppl_elemente": 1,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": false,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "RESEARCH DESIGN AND METHODS",
+      "Trial outcomes (dapagliflozin vs. placebo)",
+      "Statistical analysis",
+      "RESULTS",
+      "Patient population",
+      "Efficacy outcomes",
+      "Vital signs and laboratory outcomes",
+      "Safety and adverse events",
+      "CONCLUSIONS",
+      "Supplementary Material"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/zip",
+    "bytes": 234320,
+    "fehler": "",
+    "dateien": [
+     {
+      "name": "zdc0090977360002.jpg",
+      "bytes": 144070
+     },
+     {
+      "name": "supp_32_9_1656__index.html",
+      "bytes": 1040
+     },
+     {
+      "name": "supp_dc09-0517_Wilding_Online_Appendix_18May09.doc",
+      "bytes": 122880
+     },
+     {
+      "name": "zdc0090977360001.jpg",
+      "bytes": 75840
+     },
+     {
+      "name": "zdc0090977360002.gif",
+      "bytes": 7276
+     },
+     {
+      "name": "zdc0090977360001.gif",
+      "bytes": 3364
+     }
+    ],
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC2732143_suppl.zip",
+    "sha256": "d4e16b8612a008d365dbf67b45cd6ad37fdb9a1bc73d66042b6f9c03ccb24667"
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://diabetesjournals.org/care/article-pdf/32/9/1656/665551/zdc00909001656.pdf",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://diabetesjournals.org/care/article-pdf/32/9/1656/665551/zdc00909001656.pdf",
+     "landing_page_url": "https://doi.org/10.2337/dc09-0517",
+     "lizenz": "cc-by-nc-nd",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://diabetesjournals.org/care/article-pdf/32/9/1656/665551/zdc00909001656.pdf",
+      "landing_page_url": "https://doi.org/10.2337/dc09-0517",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Care"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2732143/",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/19528367",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.602.1347",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "",
+      "quelle": ""
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.773.7710",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "",
+      "quelle": ""
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.925.1194",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "",
+      "quelle": ""
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 21098 Zeichen Fliesstext, 3 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "ja (6 Dateien)",
+   "einschraenkungen": [
+    "Semantic Scholar: http 429"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC2732143, Lizenz=cc by-nc-nd, hasSuppl=Y",
+    "fullTextXML PMC2732143: HTTP 200, 80492 Bytes, sha256 16ed34230acc10aa…",
+    "Supplementary PMC2732143: HTTP 200, 6 Dateien, 234320 Bytes ZIP",
+    "OpenAlex: oa_status=hybrid, 6 Locations, 2 davon OA"
+   ]
+  },
+  {
+   "studie": "JPW 2014",
+   "doi": "10.1111/dom.12187",
+   "pmid_schritt_a": "23911013",
+   "pmcid_schritt_a": "",
+   "titel": "Dapagliflozin in patients with type 2 diabetes receiving high doses of insulin: efficacy and safety over 2 years",
+   "erstautor": "Wilding JP",
+   "epmc": {
+    "pmid": "23911013",
+    "pmcid": "",
+    "doi": "10.1111/dom.12187",
+    "titel": "Dapagliflozin in patients with type 2 diabetes receiving high doses of insulin: efficacy and safety over 2 years.",
+    "journal": "",
+    "jahr": "2014",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1111/dom.12187"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": "",
+    "best": {
+     "is_oa": false,
+     "pdf_url": "",
+     "landing_page_url": "",
+     "lizenz": "",
+     "version": ""
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1111/dom.12187",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Obesity and Metabolism"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/23911013",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [
+    {
+     "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187",
+     "code": "F",
+     "http_status": 403,
+     "content_type": "",
+     "bytes": 0,
+     "fehler": "http 403",
+     "pdf_signatur": false
+    }
+   ],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID: Europe-PMC-XML-Weg nicht verfuegbar",
+    "Semantic Scholar: http 429",
+    "kein OA-Volltextweg in OpenAlex (kein XML, keine OA-PDF-URL)",
+    "Freikopie laut Europe PMC/Unpaywall (F) https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187: HTTP 403 - automatischer Abruf verweigert"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-, hasSuppl=N",
+    "OpenAlex: oa_status=closed, 2 Locations, 0 davon OA"
+   ]
+  },
+  {
+   "studie": "JR 2014",
+   "doi": "10.2337/dc13-3055",
+   "pmid_schritt_a": "24929430",
+   "pmcid_schritt_a": "",
+   "titel": "Improved glucose control with weight loss, lower insulin doses, and no increased hypoglycemia with empagliflozin added to titrated multiple daily injections of insulin in obese inadequately controlled Type 2 diabetes",
+   "erstautor": "Rosenstock J",
+   "epmc": {
+    "pmid": "24929430",
+    "pmcid": "",
+    "doi": "10.2337/dc13-3055",
+    "titel": "Improved glucose control with weight loss, lower insulin doses, and no increased hypoglycemia with empagliflozin added to titrated multiple daily injections of insulin in obese inadequately controlled type 2 diabetes.",
+    "journal": "",
+    "jahr": "2014",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.2337/dc13-3055"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://doi.org/10.2337/dc13-3055",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "",
+     "landing_page_url": "https://doi.org/10.2337/dc13-3055",
+     "lizenz": "cc-by-nc-nd",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.2337/dc13-3055",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Care"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/24929430",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.1011.537",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "",
+      "quelle": ""
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "is_open_access": true,
+    "pdf_url": "https://doi.org/10.2337/dc13-3055",
+    "lizenz": "CCBYNCND",
+    "status": "HYBRID"
+   },
+   "pdf": {
+    "url": "https://doi.org/10.2337/dc13-3055",
+    "http_status": 403,
+    "content_type": "",
+    "bytes": 0,
+    "fehler": "http 403",
+    "datei": "",
+    "sha256": "",
+    "lizenz": "CCBYNCND",
+    "host": "Semantic Scholar"
+   },
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID: Europe-PMC-XML-Weg nicht verfuegbar",
+    "OA-PDF nicht abrufbar: http 403 (https://doi.org/10.2337/dc13-3055)"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-, hasSuppl=N",
+    "Semantic Scholar: OA-PDF https://doi.org/10.2337/dc13-3055 (Lizenz CCBYNCND)",
+    "OpenAlex: oa_status=hybrid, 3 Locations, 1 davon OA"
+   ]
+  },
+  {
+   "studie": "JR 2015",
+   "doi": "10.1111/dom.12503",
+   "pmid_schritt_a": "26040302",
+   "pmcid_schritt_a": "PMC5034797",
+   "titel": "Impact of empagliflozin added on to basal insulin in type 2 diabetes inadequately controlled on basal insulin: a 78-week randomized, double-blind, placebo-controlled trial",
+   "erstautor": "Rosenstock J",
+   "epmc": {
+    "pmid": "26040302",
+    "pmcid": "PMC5034797",
+    "doi": "10.1111/dom.12503",
+    "titel": "Impact of empagliflozin added on to basal insulin in type 2 diabetes inadequately controlled on basal insulin: a 78-week randomized, double-blind, placebo-controlled trial.",
+    "journal": "",
+    "jahr": "2015",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc-nd",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1111/dom.12503"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5034797"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5034797?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 129342,
+    "fehler": "",
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5034797.xml",
+    "sha256": "c7eae4f028d4fbd7deedf1502b3e94d4a0a6cd5e54a798b34ad85df4b6ce6d72",
+    "struktur": {
+     "body_zeichen": 34490,
+     "tables": 2,
+     "figures": 2,
+     "referenzen": 39,
+     "abschnitte": 19,
+     "suppl_elemente": 1,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Introduction",
+      "Materials and Methods",
+      "Study Design",
+      "Inclusion and Exclusion Criteria",
+      "Treatment and Interventions",
+      "Endpoints and Assessments",
+      "Statistical Analysis",
+      "Results",
+      "Patients",
+      "Efficacy: Week 18",
+      "Efficacy: Week 78",
+      "Safety"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/zip",
+    "bytes": 428162,
+    "fehler": "",
+    "dateien": [
+     {
+      "name": "DOM-17-936-s001.docx",
+      "bytes": 157996
+     },
+     {
+      "name": "DOM-17-936-g002.gif",
+      "bytes": 13528
+     },
+     {
+      "name": "DOM-17-936-g002.jpg",
+      "bytes": 211310
+     },
+     {
+      "name": "DOM-17-936-g001.gif",
+      "bytes": 7029
+     },
+     {
+      "name": "DOM-17-936-g001.jpg",
+      "bytes": 76728
+     }
+    ],
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5034797_suppl.zip",
+    "sha256": "c8871e728f55b7d4950455cab2899c9d0a9a67c5685f55dd711ab4a7628c9c69"
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12503",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12503",
+     "landing_page_url": "https://doi.org/10.1111/dom.12503",
+     "lizenz": "cc-by-nc-nd",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12503",
+      "landing_page_url": "https://doi.org/10.1111/dom.12503",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Obesity and Metabolism"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/5034797",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Europe PMC (PubMed Central)"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5034797/",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/26040302",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 34490 Zeichen Fliesstext, 2 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "ja (5 Dateien)",
+   "einschraenkungen": [
+    "Semantic Scholar: http 429"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC5034797, Lizenz=cc by-nc-nd, hasSuppl=Y",
+    "fullTextXML PMC5034797: HTTP 200, 129342 Bytes, sha256 c7eae4f028d4fbd7…",
+    "Supplementary PMC5034797: HTTP 200, 5 Dateien, 428162 Bytes ZIP",
+    "OpenAlex: oa_status=hybrid, 4 Locations, 3 davon OA"
+   ]
+  },
+  {
+   "studie": "BN 2015",
+   "doi": "10.2337/dc14-1237",
+   "pmid_schritt_a": "25468945",
+   "pmcid_schritt_a": "",
+   "titel": "Efficacy and safety of canagliflozin, an inhibitor of sodium-glucose cotransporter 2, when used in conjunction with insulin therapy in patients with Type 2 diabetes",
+   "erstautor": "Neal B",
+   "epmc": {
+    "pmid": "25468945",
+    "pmcid": "",
+    "doi": "10.2337/dc14-1237",
+    "titel": "Efficacy and safety of canagliflozin, an inhibitor of sodium-glucose cotransporter 2, when used in conjunction with insulin therapy in patients with type 2 diabetes.",
+    "journal": "",
+    "jahr": "2015",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://care.diabetesjournals.org/content/diacare/38/3/403.full.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.2337/dc14-1237"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": "",
+    "best": {
+     "is_oa": false,
+     "pdf_url": "",
+     "landing_page_url": "",
+     "lizenz": "",
+     "version": ""
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.2337/dc14-1237",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Care"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/25468945",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://hdl.handle.net/11370/367e6ae3-46a2-4d16-b857-abb090d7d4e7",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "University of Groningen research database (University of Groningen / Centre for Information Technology)"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [
+    {
+     "url": "https://care.diabetesjournals.org/content/diacare/38/3/403.full.pdf",
+     "code": "F",
+     "http_status": 403,
+     "content_type": "",
+     "bytes": 0,
+     "fehler": "http 403",
+     "pdf_signatur": false
+    }
+   ],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID: Europe-PMC-XML-Weg nicht verfuegbar",
+    "Semantic Scholar: http 429",
+    "kein OA-Volltextweg in OpenAlex (kein XML, keine OA-PDF-URL)",
+    "Freikopie laut Europe PMC/Unpaywall (F) https://care.diabetesjournals.org/content/diacare/38/3/403.full.pdf: HTTP 403 - automatischer Abruf verweigert"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-, hasSuppl=N",
+    "OpenAlex: oa_status=closed, 3 Locations, 0 davon OA"
+   ]
+  },
+  {
+   "studie": "NI 2016",
+   "doi": "10.1186/s12933-016-0407-4",
+   "pmid_schritt_a": "27316668",
+   "pmcid_schritt_a": "PMC4912792",
+   "titel": "Efficacy and safety of ipragliflozin as add-on therapy to insulin in Japanese patients with type 2 diabetes mellitus (IOLITE): a multi-centre, randomized, placebo-controlled, double-blind study",
+   "erstautor": "Inagaki N",
+   "epmc": {
+    "pmid": "27316668",
+    "pmcid": "PMC4912792",
+    "doi": "10.1186/s12933-016-0407-4",
+    "titel": "Efficacy and safety of canagliflozin in combination with insulin: a double-blind, randomized, placebo-controlled study in Japanese patients with type 2 diabetes mellitus.",
+    "journal": "",
+    "jahr": "2016",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1186/s12933-016-0407-4"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4912792"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4912792?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 129802,
+    "fehler": "",
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC4912792.xml",
+    "sha256": "094b37a407518de83a5189493af6319be64aea347b1345ad8ec9b49f4551210a",
+    "struktur": {
+     "body_zeichen": 46121,
+     "tables": 6,
+     "figures": 3,
+     "referenzen": 39,
+     "abschnitte": 33,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Background",
+      "Methods",
+      "Study design",
+      "Compliance with the declaration of Helsinki and informed consent",
+      "Inclusion and exclusion criteria",
+      "Outcome measures",
+      "Statistical analysis",
+      "Results",
+      "Patient disposition and demographic characteristics",
+      "Efficacy",
+      "Safety",
+      "Discussion"
+     ]
+    }
+   },
+   "suppl": {
+    "http_status": 0,
+    "fehler": "hasSuppl != Y (kein Versuch)"
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "gold",
+    "oa_url": "https://cardiab.biomedcentral.com/counter/pdf/10.1186/s12933-016-0407-4",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://cardiab.biomedcentral.com/counter/pdf/10.1186/s12933-016-0407-4",
+     "landing_page_url": "https://doi.org/10.1186/s12933-016-0407-4",
+     "lizenz": "cc-by",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://cardiab.biomedcentral.com/counter/pdf/10.1186/s12933-016-0407-4",
+      "landing_page_url": "https://doi.org/10.1186/s12933-016-0407-4",
+      "lizenz": "cc-by",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Cardiovascular Diabetology"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "https://repository.kulib.kyoto-u.ac.jp/bitstreams/5b41962a-da6e-4e56-b6a6-cdc37082bca8/download",
+      "landing_page_url": "https://repository.kulib.kyoto-u.ac.jp/bitstreams/5b41962a-da6e-4e56-b6a6-cdc37082bca8/download",
+      "lizenz": "cc-by",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Institutional Repositories DataBase (IRDB)"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4912792/",
+      "lizenz": "cc-by",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/27316668",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "http://hdl.handle.net/2433/216043",
+      "lizenz": "cc-by",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "Kyoto University Research Information Repository (Kyoto University)"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 46121 Zeichen Fliesstext, 6 Tabellen, 3 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "Semantic Scholar: http 429"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC4912792, Lizenz=cc by, hasSuppl=N",
+    "fullTextXML PMC4912792: HTTP 200, 129802 Bytes, sha256 094b37a407518de8…",
+    "OpenAlex: oa_status=gold, 5 Locations, 4 davon OA"
+   ]
+  },
+  {
+   "studie": "HI 2016",
+   "doi": "10.1111/dom.12745",
+   "pmid_schritt_a": "27436788",
+   "pmcid_schritt_a": "PMC5484364",
+   "titel": "Efficacy and safety of ipragliflozin as add-on therapy to insulin in Japanese patients with type 2 diabetes mellitus (IOLITE): a multi-centre, randomized, placebo-controlled, double-blind study",
+   "erstautor": "Ishihara H",
+   "epmc": {
+    "pmid": "27436788",
+    "pmcid": "PMC5484364",
+    "doi": "10.1111/dom.12745",
+    "titel": "Efficacy and safety of ipragliflozin as add-on therapy to insulin in Japanese patients with type 2 diabetes mellitus (IOLITE): a multi-centre, randomized, placebo-controlled, double-blind study.",
+    "journal": "",
+    "jahr": "2016",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1111/dom.12745"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5484364"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5484364?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 115766,
+    "fehler": "",
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5484364.xml",
+    "sha256": "1caea0e60c5bcf033f127ed8f1326b25442c4d793a6da8a018eea1047891ba04",
+    "struktur": {
+     "body_zeichen": 39861,
+     "tables": 3,
+     "figures": 3,
+     "referenzen": 19,
+     "abschnitte": 30,
+     "suppl_elemente": 2,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "INTRODUCTION",
+      "MATERIALS AND METHODS",
+      "Study design",
+      "Patients",
+      "Treatments",
+      "Endpoints and assessments",
+      "Statistical analysis",
+      "RESULTS",
+      "Patients",
+      "Efficacy",
+      "Metabolic parameters",
+      "Safety"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/zip",
+    "bytes": 150393,
+    "fehler": "",
+    "dateien": [
+     {
+      "name": "DOM-18-1207-g001.gif",
+      "bytes": 2330
+     },
+     {
+      "name": "DOM-18-1207-g003.jpg",
+      "bytes": 39544
+     },
+     {
+      "name": "DOM-18-1207-s001.docx",
+      "bytes": 18283
+     },
+     {
+      "name": "DOM-18-1207-g003.gif",
+      "bytes": 6960
+     },
+     {
+      "name": "DOM-18-1207-g001.jpg",
+      "bytes": 59155
+     },
+     {
+      "name": "DOM-18-1207-g002.gif",
+      "bytes": 7018
+     },
+     {
+      "name": "DOM-18-1207-g002.jpg",
+      "bytes": 32386
+     }
+    ],
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5484364_suppl.zip",
+    "sha256": "570ab8d498723b81d112d9644240b1cc6fb558536551f6ce3268b032a0ec0f32"
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12745",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12745",
+     "landing_page_url": "https://doi.org/10.1111/dom.12745",
+     "lizenz": "cc-by-nc",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12745",
+      "landing_page_url": "https://doi.org/10.1111/dom.12745",
+      "lizenz": "cc-by-nc",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Obesity and Metabolism"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/5484364",
+      "lizenz": "cc-by-nc",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Europe PMC (PubMed Central)"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5484364/",
+      "lizenz": "cc-by-nc",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/27436788",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 39861 Zeichen Fliesstext, 3 Tabellen, 3 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "ja (7 Dateien)",
+   "einschraenkungen": [
+    "Semantic Scholar: http 429"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC5484364, Lizenz=cc by-nc, hasSuppl=Y",
+    "fullTextXML PMC5484364: HTTP 200, 115766 Bytes, sha256 1caea0e60c5bcf03…",
+    "Supplementary PMC5484364: HTTP 200, 7 Dateien, 150393 Bytes ZIP",
+    "OpenAlex: oa_status=hybrid, 4 Locations, 3 davon OA"
+   ]
+  },
+  {
+   "studie": "EA 2016",
+   "doi": "10.1111/dom.12853",
+   "pmid_schritt_a": "27987240",
+   "pmcid_schritt_a": "",
+   "titel": "Efficacy and safety of dapagliflozin over 1 year as add-on to insulin therapy in Japanese patients with type 2 diabetes: the DAISY Trial",
+   "erstautor": "Araki E",
+   "epmc": {
+    "pmid": "27987240",
+    "pmcid": "",
+    "doi": "10.1111/dom.12853",
+    "titel": "Efficacy and safety of dapagliflozin over 1 year as add-on to insulin therapy in Japanese patients with type 2 diabetes: the DAISY (Dapagliflozin Added to patients under InSulin therapY) trial.",
+    "journal": "",
+    "jahr": "2017",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1111/dom.12853"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": "",
+    "best": {
+     "is_oa": false,
+     "pdf_url": "",
+     "landing_page_url": "",
+     "lizenz": "",
+     "version": ""
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1111/dom.12853",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Obesity and Metabolism"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/27987240",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID: Europe-PMC-XML-Weg nicht verfuegbar",
+    "Semantic Scholar: http 429",
+    "kein OA-Volltextweg in OpenAlex (kein XML, keine OA-PDF-URL)"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-, hasSuppl=N",
+    "OpenAlex: oa_status=closed, 2 Locations, 0 davon OA"
+   ]
+  },
+  {
+   "studie": "KS 2016",
+   "doi": "10.14740/jocmr2741w",
+   "pmid_schritt_a": "27738482",
+   "pmcid_schritt_a": "PMC5047019",
+   "titel": "Comparison of combined tofogliflozin and glargine, tofogliflozin added to insulin, and insulin dose-increase therapy in uncontrolled Type 2 diabetes",
+   "erstautor": "Suzuki K",
+   "epmc": {
+    "pmid": "27738482",
+    "pmcid": "PMC5047019",
+    "doi": "10.14740/jocmr2741w",
+    "titel": "Comparison of Combined Tofogliflozin and Glargine, Tofogliflozin Added to Insulin, and Insulin Dose-Increase Therapy in Uncontrolled Type 2 Diabetes.",
+    "journal": "",
+    "jahr": "2016",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.14740/jocmr2741w"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5047019"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5047019?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 84353,
+    "fehler": "",
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5047019.xml",
+    "sha256": "4b2e0e23f47a09f0f246a266fcb7b1e5bd3448992bc1cd0553f4ad1d3fba2b10",
+    "struktur": {
+     "body_zeichen": 25783,
+     "tables": 4,
+     "figures": 6,
+     "referenzen": 24,
+     "abschnitte": 17,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Introduction",
+      "Materials and Methods",
+      "Results",
+      "Patients",
+      "Change in HbA1c and FPG",
+      "Change in insulin dose",
+      "Change in weight",
+      "Changes in systolic blood pressure (SBP) and diastolic blood pressure (DBP)",
+      "Change in other parameters",
+      "Safety and tolerability",
+      "Discussion"
+     ]
+    }
+   },
+   "suppl": {
+    "http_status": 0,
+    "fehler": "hasSuppl != Y (kein Versuch)"
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://www.jocmr.org/index.php/JOCMR/article/download/2741/1614",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://www.jocmr.org/index.php/JOCMR/article/download/2741/1614",
+     "landing_page_url": "https://doi.org/10.14740/jocmr2741w",
+     "lizenz": "cc-by-nc",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://www.jocmr.org/index.php/JOCMR/article/download/2741/1614",
+      "landing_page_url": "https://doi.org/10.14740/jocmr2741w",
+      "lizenz": "cc-by-nc",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Journal of Clinical Medicine Research"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5047019/pdf/",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5047019/",
+      "lizenz": "cc-by-nc",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/5047019",
+      "lizenz": "cc-by-nc",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Europe PMC (PubMed Central)"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/27738482",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "is_open_access": true,
+    "pdf_url": "https://www.jocmr.org/index.php/JOCMR/article/download/2741/1614",
+    "lizenz": "CCBYNC",
+    "status": "GOLD"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "data/meta_nachbau/rebuild01_wu2019/volltexte/ks_2016.pdf",
+    "datenbanken": []
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 25783 Zeichen Fliesstext, 4 Tabellen, 6 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC5047019, Lizenz=cc by-nc, hasSuppl=N",
+    "fullTextXML PMC5047019: HTTP 200, 84353 Bytes, sha256 4b2e0e23f47a09f0…",
+    "Semantic Scholar: OA-PDF https://www.jocmr.org/index.php/JOCMR/article/download/2741/1614 (Lizenz CCBYNC)",
+    "OpenAlex: oa_status=diamond, 4 Locations, 3 davon OA"
+   ]
+  },
+  {
+   "studie": "YT 2017",
+   "doi": "10.1111/dom.12957",
+   "pmid_schritt_a": "28371205",
+   "pmcid_schritt_a": "PMC5637911",
+   "titel": "Efficacy and safety of tofogliflozin in Japanese patients with type 2 diabetes mellitus with inadequate glycaemic control on insulin therapy (J-STEP/INS): results of a 16-week randomized, double-blind, placebo-controlled multicentre trial",
+   "erstautor": "Terauchi Y",
+   "epmc": {
+    "pmid": "28371205",
+    "pmcid": "PMC5637911",
+    "doi": "10.1111/dom.12957",
+    "titel": "Efficacy and safety of tofogliflozin in Japanese patients with type 2 diabetes mellitus with inadequate glycaemic control on insulin therapy (J-STEP/INS): Results of a 16-week randomized, double-blind, placebo-controlled multicentre trial.",
+    "journal": "",
+    "jahr": "2017",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc-nd",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1111/dom.12957"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5637911"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC5637911?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 157765,
+    "fehler": "",
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5637911.xml",
+    "sha256": "e1540c3ee5e91e526638d1077768049e19946dece7e5657ff95a68bd4b757bb3",
+    "struktur": {
+     "body_zeichen": 32652,
+     "tables": 3,
+     "figures": 2,
+     "referenzen": 41,
+     "abschnitte": 28,
+     "suppl_elemente": 1,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "INTRODUCTION",
+      "MATERIALS AND METHODS",
+      "Study design",
+      "Participant inclusion and exclusion criteria",
+      "Insulin dosing",
+      "Study endpoints",
+      "Efficacy",
+      "Safety",
+      "Statistical analyses",
+      "Sample size determination",
+      "RESULTS",
+      "Patients"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/zip",
+    "bytes": 55953,
+    "fehler": "",
+    "dateien": [
+     {
+      "name": "DOM-19-1397-g002.jpg",
+      "bytes": 22354
+     },
+     {
+      "name": "DOM-19-1397-g001.gif",
+      "bytes": 2718
+     },
+     {
+      "name": "DOM-19-1397-g001.jpg",
+      "bytes": 26352
+     },
+     {
+      "name": "DOM-19-1397-g002.gif",
+      "bytes": 4480
+     },
+     {
+      "name": "DOM-19-1397-s001.doc",
+      "bytes": 29696
+     }
+    ],
+    "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5637911_suppl.zip",
+    "sha256": "5a7980bdb39740f2c8d01907b12e4559b3b377d03cbb443ed41214f38ceeda7c"
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12957",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12957",
+     "landing_page_url": "https://doi.org/10.1111/dom.12957",
+     "lizenz": "cc-by-nc-nd",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12957",
+      "landing_page_url": "https://doi.org/10.1111/dom.12957",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Diabetes Obesity and Metabolism"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5637911/",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/28371205",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "is_open_access": true,
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12957",
+    "lizenz": "CCBYNCND",
+    "status": "HYBRID"
+   },
+   "pdf": {},
+   "freikopien": [],
+   "lokal": {
+    "inbox": "",
+    "metadaten": "",
+    "volltext": "",
+    "datenbanken": []
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 32652 Zeichen Fliesstext, 3 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "ja (5 Dateien)",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC5637911, Lizenz=cc by-nc-nd, hasSuppl=Y",
+    "fullTextXML PMC5637911: HTTP 200, 157765 Bytes, sha256 e1540c3ee5e91e52…",
+    "Supplementary PMC5637911: HTTP 200, 5 Dateien, 55953 Bytes ZIP",
+    "Semantic Scholar: OA-PDF https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12957 (Lizenz CCBYNCND)",
+    "OpenAlex: oa_status=hybrid, 3 Locations, 2 davon OA"
+   ]
+  }
+ ],
+ "summe": {
+  "volltext_verfuegbar": 6,
+  "soll": 10,
+  "ergaenzmaterial_verfuegbar": 4,
+  "fehlende_volltexte": [
+   "JPW 2014",
+   "JR 2014",
+   "BN 2015",
+   "EA 2016"
+  ],
+  "netzanfragen": 53,
+  "netzfehler": 20
+ }
+}
