@@ -1,0 +1,50 @@
+{
+  "case_id": "rebuild01_wu2019",
+  "stand": "2026-11-27",
+  "status": "phase0_offen",
+  "meta_analysis": {
+    "titel": "Effects of sodium-glucose cotransporter 2 inhibitors in addition to insulin therapy on cardiovascular risk factors in type 2 diabetes patients",
+    "autoren": "Wu et al.",
+    "jahr": 2019,
+    "zeitschrift": "Journal of Diabetes Investigation",
+    "doi": "10.1111/jdi.12876",
+    "pmcid": "PMC6400156",
+    "pmid": "",
+    "url_pmc": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6400156/",
+    "url_verlag": "https://doi.org/10.1111/jdi.12876",
+    "berichtete_k": 10,
+    "berichtete_n": 5159,
+    "berichtete_dauer_wochen": [12, 104],
+    "angaben_herkunft": "Auftraggeber-Angabe mit Verweis auf PMC6400156; im Repository nicht nachgeprueft",
+    "angaben_verifiziert": false
+  },
+  "publikations_forschungsfrage": "Verbessert die zusaetzliche Gabe eines SGLT2-Hemmers zu einer Insulintherapie die Stoffwechsel- und kardiovaskulaeren Risikoparameter bei Menschen mit Typ-2-Diabetes? (Formulierung des Auftraggebers, nicht woertlich aus dem Artikel)",
+  "publizierte_referenzwerte": {
+    "herkunft": "Auftraggeber-Angabe mit Verweis auf PMC6400156; NICHT nachgerechnet und NICHT als Zielwert zu verwenden",
+    "verifiziert": false,
+    "werte": [
+      {"outcome": "HbA1c", "einheit": "Prozentpunkte", "effekt": -0.49},
+      {"outcome": "Nuechternblutzucker", "einheit": "mmol/L", "effekt": -1.1},
+      {"outcome": "Systolischer Blutdruck", "einheit": "mmHg", "effekt": -3.17},
+      {"outcome": "Koerpergewicht", "einheit": "kg", "effekt": -2.13},
+      {"outcome": "Hypoglykaemie", "einheit": "RR", "effekt": 1.09},
+      {"outcome": "Genitalinfektionen", "einheit": "RR", "effekt": 5.25}
+    ]
+  },
+  "studien": [
+    {"study_code": "JPW", "jahr_kurz": 2009, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "JPW", "jahr_kurz": 2014, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "JR", "jahr_kurz": 2014, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "JR", "jahr_kurz": 2015, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "BN", "jahr_kurz": 2015, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "NI", "jahr_kurz": 2016, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "HI", "jahr_kurz": 2016, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "EA", "jahr_kurz": 2016, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "KS", "jahr_kurz": 2016, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"},
+    {"study_code": "YT", "jahr_kurz": 2017, "aufgeloest": false, "doi": "", "pmid": "", "nct_id": "", "zitat": "", "status": "offen"}
+  ],
+  "abnahmegate": {
+    "G0": "10/10 Primaerstudien mit verifiziert zugreifbarem Volltext",
+    "erreicht": false
+  }
+}
