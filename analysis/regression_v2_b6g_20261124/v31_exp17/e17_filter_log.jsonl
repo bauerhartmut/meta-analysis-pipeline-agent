@@ -1,0 +1,10 @@
+{"record_id": "yun2024:2", "field": "intervention_mean", "arm": "intervention", "wert": 12.6, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:2", "field": "comparator_mean", "arm": "comparator", "wert": 13.6, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:384", "field": "intervention_mean", "arm": "intervention", "wert": 80.0, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:384", "field": "comparator_mean", "arm": "comparator", "wert": 71.0, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:389", "field": "intervention_mean", "arm": "intervention", "wert": 80.0, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:389", "field": "comparator_mean", "arm": "comparator", "wert": 71.0, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:85", "field": "intervention_mean", "arm": "intervention", "wert": 0.9, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:85", "field": "comparator_mean", "arm": "comparator", "wert": 0.93, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:86", "field": "intervention_mean", "arm": "intervention", "wert": 0.1, "outcome_type": "binary", "war_tp": false, "gold": null}
+{"record_id": "yun2024:86", "field": "comparator_mean", "arm": "comparator", "wert": 0.1, "outcome_type": "binary", "war_tp": false, "gold": null}

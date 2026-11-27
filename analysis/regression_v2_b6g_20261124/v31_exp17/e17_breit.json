@@ -1,0 +1,17 @@
+{
+  "zellen": 169,
+  "mit_kandidat": 35,
+  "ohne_kandidat": 134,
+  "gold_im_angebot": 29,
+  "quote_gold_im_angebot": 0.1716,
+  "kandidaten_median": 0,
+  "kandidaten_max": 43,
+  "top1": {
+    "mehrdeutig": 33,
+    "kein_kandidat": 134,
+    "falsch": 2
+  },
+  "orakel_obergrenze_f1": 0.8053,
+  "sha256": "eed17b60f0b604fb01abb601bfd8d3c4bb47abfb1d4e334af1bf42af3ce98dc7",
+  "liste": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/kandidaten_e17_breit.jsonl"
+}

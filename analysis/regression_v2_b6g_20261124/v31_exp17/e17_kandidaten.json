@@ -1,0 +1,25 @@
+{
+  "phase": 3,
+  "zellen": 169,
+  "klassen": {
+    "A": 26,
+    "B": 0,
+    "C": 0,
+    "D": 5,
+    "E": 138
+  },
+  "klassen_mit_kandidaten": 31,
+  "im_markdown_alt": 148,
+  "im_markdown_neu": 148,
+  "flips": [],
+  "flips_anzahl": 0,
+  "frozen": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/kandidaten_e17_frozen.json",
+  "frozen_sha256": "85d17a9928025ee9e3fa0a18dd5eb0a600a5ed7d3e561169930213abe55ad7e2",
+  "bewertung": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/kandidaten_e17_bewertung.jsonl",
+  "regex_selbsttest": {
+    "2_in_2.05": false,
+    "2_in_2": true,
+    "17_in_17.8": false,
+    "17_in_17": true
+  }
+}

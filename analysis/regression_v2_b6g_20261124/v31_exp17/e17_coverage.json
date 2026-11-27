@@ -1,0 +1,41 @@
+{
+  "phase": 4,
+  "zellen": 169,
+  "mit_kandidat": 31,
+  "gold_im_angebot": 22,
+  "quote_gold_im_angebot": 0.1302,
+  "deterministisch_ersetzt": 4,
+  "davon_richtig": 3,
+  "davon_falsch": 1,
+  "top1_eindeutig_richtig": 5,
+  "top1_eindeutig_falsch": 7,
+  "top1_mehrdeutig": 19,
+  "vorher": {
+    "tp": 1127,
+    "fp": 273,
+    "fn": 344,
+    "precision": 0.805,
+    "recall": 0.766145,
+    "f1": 0.785092
+  },
+  "nachher": {
+    "tp": 1130,
+    "fp": 270,
+    "fn": 341,
+    "precision": 0.807143,
+    "recall": 0.768185,
+    "f1": 0.787182
+  },
+  "kombi": {
+    "tp": 1130,
+    "fp": 262,
+    "fn": 341,
+    "precision": 0.811782,
+    "recall": 0.768185,
+    "f1": 0.789382
+  },
+  "kombi_predictions": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/predictions_e17_kombi.jsonl",
+  "orakel_obergrenze_f1": 0.8004,
+  "ziel_22_erreichbar": true,
+  "predictions": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/predictions_e17_coverage.jsonl"
+}

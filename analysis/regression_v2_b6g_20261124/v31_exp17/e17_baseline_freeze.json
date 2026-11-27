@@ -1,0 +1,29 @@
+{
+  "phase": 1,
+  "records": 379,
+  "hashes": {
+    "baseline_predictions": "32736613e1ee2a23d629e8bbdd3cd164b7cd596acb4856db051b42b74f26f93a",
+    "v2_predictions": "86fa4eb0ce36050aec5ef3713f1a4d440fea5f280ad93fb7e097a5ced5caff6c",
+    "records": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce59061a3d00c59d",
+    "scorer": "8cb03aff52964694256f90fb2a1cb497361e13739351136d6676b2c3db83f217",
+    "metriken": "7fb669910709de33be64bb59250b6f201e2a6b380d215e8f1e684398a2e4acdb",
+    "validator": "a3cd40ad594b1db1dedff3e7167532bead334f3b429e1d985f867503db601a48",
+    "v23_two_pass": "73c29f0eb07a2dae9f60cb7d4c1671fa30ab7187140c28a781786efe68944703"
+  },
+  "kennzahlen": {
+    "tp": 1127,
+    "fp": 273,
+    "fn": 344,
+    "precision": 0.805,
+    "recall": 0.766145,
+    "f1": 0.785092
+  },
+  "goldzellen": 1471,
+  "vorhersagezellen": 1407,
+  "fp_scorer": 273,
+  "fp_feldzaehlung": 280,
+  "records_ohne_bewertbares_gold": 5,
+  "zellen_in_diesen_records": 7,
+  "erklaerung_fp_differenz": "Der Scorer zaehlt 7 Vorhersagezellen aus 5 Records ohne bewertbares Gold separat (zellen_ohne_gold) und nicht als FP. Die Feldzaehlung ueber alle Records ergibt daher 280 statt 273; die Differenz ist kein Rundungsfehler.",
+  "baseline_sha256": "32736613e1ee2a23d629e8bbdd3cd164b7cd596acb4856db051b42b74f26f93a"
+}

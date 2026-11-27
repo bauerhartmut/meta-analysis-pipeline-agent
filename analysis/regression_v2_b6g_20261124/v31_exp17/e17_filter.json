@@ -1,0 +1,34 @@
+{
+  "phase": 2,
+  "entfernt": 10,
+  "entfernt_tp": 0,
+  "entfernt_fp": 10,
+  "records_betroffen": 5,
+  "vorher": {
+    "tp": 1127,
+    "fp": 273,
+    "fn": 344,
+    "precision": 0.805,
+    "recall": 0.766145,
+    "f1": 0.785092
+  },
+  "nachher": {
+    "tp": 1127,
+    "fp": 265,
+    "fn": 344,
+    "precision": 0.809626,
+    "recall": 0.766145,
+    "f1": 0.787286
+  },
+  "delta": {
+    "tp": 0,
+    "fp": -8,
+    "fn": 0,
+    "precision": 0.004626,
+    "recall": 0.0,
+    "f1": 0.002194
+  },
+  "tor": "PASS",
+  "log": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/e17_filter_log.jsonl",
+  "predictions": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v31_exp17/predictions_e17_filter.jsonl"
+}

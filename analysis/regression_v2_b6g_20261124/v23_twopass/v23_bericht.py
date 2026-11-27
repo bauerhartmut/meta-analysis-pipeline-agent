@@ -38,10 +38,17 @@ def formen(wert: float) -> set:
 
 
 def im_text(wert: float, text: str) -> bool:
-    """Zahl im Text, Literaturstellen wie [12] zaehlen nicht."""
+    """Zahl im Text, Literaturstellen wie [12] zaehlen nicht.
+
+    Die Grenzen sind beidseitig zahl- und trennerfest: eine Zahl trifft nicht
+    mehr als Praefix einer laengeren Dezimalzahl (2 nicht in 2.05, 17 nicht in
+    17.8). Vorher fehlte die rechte Trennerpruefung; das erzeugte falsche
+    Textbelege in der FN-Diagnose (Experiment 13) und ist in Experiment 17
+    behoben.
+    """
     sauber = ZITAT.sub(" ", text)
     for form in formen(wert):
-        if form and re.search(r"(?<![\d.])" + re.escape(form) + r"(?![\d])", sauber):
+        if form and re.search(r"(?<![\d.,])" + re.escape(form) + r"(?![\d]|[.,]\d)", sauber):
             return True
     return False
 
