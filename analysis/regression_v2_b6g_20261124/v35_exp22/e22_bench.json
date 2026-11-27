@@ -1,56 +1,52 @@
 {
   "diagnostic": {
-    "faelle": 16,
+    "faelle": 17,
     "kind": {
-      "events": 1,
-      "group_size": 12,
-      "mean": 2,
+      "group_size": 16,
       "sd": 1
     },
     "arm": {
-      "comparator": 8,
-      "intervention": 8
+      "comparator": 12,
+      "intervention": 5
     },
-    "dokumente": 12,
-    "mehrere_faelle_je_dokument": 4,
+    "dokumente": 14,
+    "mehrere_faelle_je_dokument": 3,
     "outcome_type": {
-      "binary": 2,
-      "continuous": 14
+      "binary": 4,
+      "continuous": 13
     },
     "struktur": {
-      "fliess text": 8,
-      "tabelle": 8
+      "fliess text": 12,
+      "tabelle": 5
     },
-    "loesbar": 16,
-    "belegstellen": 16,
-    "sha256": "7997538aee24f6c64cf804c8e864aaa4f404d8f0376ee28e13f80519ad15a786",
+    "loesbar": 17,
+    "belegstellen": 17,
+    "sha256": "ad88130000d6f4a736a1d9049ca48da936f90d8f2433ed2ccddde82e043913a9",
     "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v35_exp22/e22_diagnostic.jsonl"
   },
   "diagnostic_breit": {
-    "faelle": 67,
+    "faelle": 74,
     "kind": {
-      "events": 2,
-      "group_size": 62,
-      "mean": 2,
+      "group_size": 73,
       "sd": 1
     },
     "arm": {
-      "comparator": 30,
-      "intervention": 37
+      "comparator": 48,
+      "intervention": 26
     },
-    "dokumente": 12,
-    "mehrere_faelle_je_dokument": 9,
+    "dokumente": 14,
+    "mehrere_faelle_je_dokument": 12,
     "outcome_type": {
-      "binary": 9,
-      "continuous": 58
+      "binary": 12,
+      "continuous": 62
     },
     "struktur": {
-      "fliess text": 40,
-      "tabelle": 27
+      "fliess text": 55,
+      "tabelle": 19
     },
-    "loesbar": 67,
-    "belegstellen": 16,
-    "sha256": "0b66f436c9ad4c95bd3808568d9720eafc432f4ff9710e0d7e69b37876d2b308",
+    "loesbar": 74,
+    "belegstellen": 17,
+    "sha256": "bbb10d99f7128a1d6b281370fd748686e7832dd4dac629eadab210902015709c",
     "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v35_exp22/e22_diagnostic_breit.jsonl"
   },
   "representative": {
@@ -77,8 +73,8 @@
       "tabelle": 1
     },
     "loesbar": 2,
-    "belegstellen": 42,
-    "sha256": "67306150d7ef6e3d6383624ec141e6cf1d60f80447936cc62cd0f8a95b0233be",
+    "belegstellen": 41,
+    "sha256": "7d74734f668429fc840a4f8e06df894787c563d72f158b34b557dd2f67e7dac8",
     "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v35_exp22/e22_representative_50.jsonl"
   },
   "auswahlregel": {
@@ -88,7 +84,7 @@
     "gold_im_prompt": false,
     "harness_merkmal_in_der_auswahl": false,
     "zielwert_diagnostic": 50,
-    "shortfall": 34
+    "shortfall": 33
   },
   "pool": 1471
 }

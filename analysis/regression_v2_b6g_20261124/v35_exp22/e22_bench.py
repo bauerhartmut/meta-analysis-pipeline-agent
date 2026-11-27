@@ -108,9 +108,15 @@ SUFFIX_KIND = {
     "group_size": "group_size",
     "events": "events",
 }
+# Zeitpunkt nur mit Beleg: benannte Phase oder Einheit *mit* Zahl. Ein
+# einzelnes "h" traf sonst jedes Wort mit h ("HA", "however") und erzeugte
+# einen Scheinzeitpunkt.
 ZEIT_RE = re.compile(
-    r"\b(baseline|pre[- ]?treatment|post[- ]?treatment|end\s+of\s+treatment|"
-    r"follow[- ]?up|week|wk|day|month|mo|year|yr|hour|h)\s*[-–#]?\s*(\d+(?:\.\d+)?)?",
+    r"\b(?:(?:baseline|pre[- ]?treatment|post[- ]?treatment|end\s+of\s+treatment|"
+    r"follow[- ]?up)"
+    r"|(?:(?:week|weeks|wk|day|days|month|months|mo|year|years|yr|hour|hours)"
+    r"\s*[-–#]?\s*\d+(?:\.\d+)?)"
+    r"|(?:\d+(?:\.\d+)?\s*[- ]?(?:week|weeks|month|months|year|years|day|days)s?))\b",
     re.I,
 )
 TAG_RE = re.compile(r"<[^>]+>")
@@ -271,18 +277,20 @@ def zeit_tage(token: Optional[str]) -> Optional[float]:
     if not token:
         return None
     lowered = token.lower()
-    zahl = re.search(r"(\d+(?:\.\d+)?)", lowered)
-    wert = float(zahl.group(1)) if zahl else None
-    if "baseline" in lowered or "pre" in lowered:
+    if "baseline" in lowered or lowered.startswith("pre"):
         return 0.0
+    zahl = re.search(r"(\d+(?:\.\d+)?)", lowered)
+    if not zahl:
+        return None
+    wert = float(zahl.group(1))
     faktor = (365.0 if re.search(r"year|yr", lowered) else
-              30.0 if re.search(r"month|mo", lowered) else
+              30.0 if re.search(r"month|\bmo\b", lowered) else
               7.0 if re.search(r"week|wk", lowered) else
-              1.0 if re.search(r"\bday\b", lowered) else
-              1.0 / 24.0 if re.search(r"\bhour\b|^h", lowered) else None)
+              1.0 if re.search(r"\bdays?\b", lowered) else
+              1.0 / 24.0 if re.search(r"hour", lowered) else None)
     if faktor is None:
         return None
-    return (wert or 0.0) * faktor
+    return wert * faktor
 
 
 def zahlen_aus(text: str) -> List[float]:
@@ -610,7 +618,12 @@ def pruefe_tabelle(record: Dict[str, Any], fall: Dict[str, Any],
         tok = ziel_belege[0]["zeitpunkt"]
         doc_max = info.get("doc_max_tage")
         if not tokens:
-            probleme.append("zeitpunkt_fehlt_in_tabelle")
+            # Eine Gruppengroesse gilt zur Allokation; sie braucht keine
+            # Zeitpunktangabe in der Tabelle. Alle anderen Groessen schon.
+            if art == "group_size":
+                zeitpunkt = "Allokation"
+            else:
+                probleme.append("zeitpunkt_fehlt_in_tabelle")
         elif doc_max is not None and tok is not None and zeit_tage(tok) == doc_max:
             zeitpunkt = tok
         elif doc_max is not None and tok is None and info.get("max_tage") == doc_max:
@@ -716,7 +729,10 @@ def pruefe_prosa(record: Dict[str, Any], fall: Dict[str, Any], text: str) -> Dic
         probleme.append("prosa_messgroesse_nicht_explizit")
     tok = treffer[0]["zeitpunkt"]
     if not tok:
-        probleme.append("prosa_zeitpunkt_fehlt")
+        if art == "group_size":
+            tok = "Allokation"
+        else:
+            probleme.append("prosa_zeitpunkt_fehlt")
     beleg = {
         "tabelle": "(fliess text)", "label": "", "caption": "",
         "zeile": -1, "spalte": -1, "kopf": "", "reihe": satz,
@@ -844,8 +860,10 @@ def baue_bench() -> Dict[str, Any]:
     # Der Korpus traegt nicht 50 unabhaengige Belegstellen: mehrere Records
     # zitieren dieselbe Tabelle oder denselben Satz. Das wird nicht durch
     # Aufblaehen der Fallzahl verdeckt, sondern getrennt ausgewiesen.
+    repr_ids = {(f["record_id"], f["field"]) for f in repr_faelle}
     nach_d = sorted(pool, key=lambda f: f["sha_d"])
-    diag_breit: List[Dict[str, Any]] = [f for f in nach_d if f["pruefung"]["loesbar"]]
+    diag_breit: List[Dict[str, Any]] = [f for f in nach_d if f["pruefung"]["loesbar"]
+                                        and (f["record_id"], f["field"]) not in repr_ids]
     diag: List[Dict[str, Any]] = []
     gesehen: Set[Tuple[Any, ...]] = set()
     for fall in diag_breit:

@@ -1,130 +1,104 @@
 {
   "diagnostic": {
-    "faelle": 16,
+    "faelle": 17,
     "harness": {
-      "faelle": 16,
+      "faelle": 17,
       "korrekt": 1,
-      "genauigkeit": 0.0625,
+      "genauigkeit": 0.0588,
       "engpass": {
-        "s2_parsing": 10,
-        "s3_kandidat": 2,
-        "s6_zeitpunkt": 4
+        "s2_parsing": 9,
+        "s3_kandidat": 3,
+        "s4_feldtyp": 3,
+        "s6_zeitpunkt": 2
       }
     },
     "frozen": {
-      "faelle": 16,
-      "korrekt": 15,
-      "genauigkeit": 0.9375,
+      "faelle": 17,
+      "korrekt": 14,
+      "genauigkeit": 0.8235,
       "engpass": {
         "hinweis": "Modellpfad, offline nicht nacherhoben"
       }
     },
     "nach_kind": {
-      "events": {
+      "group_size": {
+        "faelle": 16,
+        "korrekt": 1,
+        "genauigkeit": 0.0625,
+        "engpass": {
+          "s2_parsing": 8,
+          "s3_kandidat": 3,
+          "s4_feldtyp": 3,
+          "s6_zeitpunkt": 2
+        }
+      },
+      "sd": {
         "faelle": 1,
         "korrekt": 0,
         "genauigkeit": 0.0,
         "engpass": {
-          "s6_zeitpunkt": 1
+          "s2_parsing": 1
         }
-      },
-      "group_size": {
+      }
+    },
+    "nach_arm": {
+      "comparator": {
         "faelle": 12,
         "korrekt": 1,
         "genauigkeit": 0.0833,
         "engpass": {
-          "s2_parsing": 9,
-          "s3_kandidat": 2,
-          "s6_zeitpunkt": 1
-        }
-      },
-      "mean": {
-        "faelle": 2,
-        "korrekt": 0,
-        "genauigkeit": 0.0,
-        "engpass": {
-          "s6_zeitpunkt": 2
-        }
-      },
-      "sd": {
-        "faelle": 1,
-        "korrekt": 0,
-        "genauigkeit": 0.0,
-        "engpass": {
-          "s2_parsing": 1
-        }
-      }
-    },
-    "nach_arm": {
-      "comparator": {
-        "faelle": 8,
-        "korrekt": 1,
-        "genauigkeit": 0.125,
-        "engpass": {
-          "s2_parsing": 6,
+          "s2_parsing": 7,
+          "s3_kandidat": 1,
+          "s4_feldtyp": 2,
           "s6_zeitpunkt": 2
         }
       },
       "intervention": {
-        "faelle": 8,
+        "faelle": 5,
         "korrekt": 0,
         "genauigkeit": 0.0,
         "engpass": {
-          "s2_parsing": 4,
+          "s2_parsing": 2,
           "s3_kandidat": 2,
-          "s6_zeitpunkt": 2
+          "s4_feldtyp": 1
         }
       }
     },
     "tp": 1,
-    "fp": 0,
+    "fp": 1,
     "fn": 15
   },
   "diagnostic_breit": {
-    "faelle": 67,
+    "faelle": 74,
     "harness": {
-      "faelle": 67,
+      "faelle": 74,
       "korrekt": 2,
-      "genauigkeit": 0.0299,
+      "genauigkeit": 0.027,
       "engpass": {
-        "s2_parsing": 49,
-        "s3_kandidat": 12,
-        "s6_zeitpunkt": 6
+        "s2_parsing": 36,
+        "s3_kandidat": 24,
+        "s4_feldtyp": 9,
+        "s6_zeitpunkt": 5
       }
     },
     "frozen": {
-      "faelle": 67,
-      "korrekt": 66,
-      "genauigkeit": 0.9851,
+      "faelle": 74,
+      "korrekt": 67,
+      "genauigkeit": 0.9054,
       "engpass": {
         "hinweis": "Modellpfad, offline nicht nacherhoben"
       }
     },
     "nach_kind": {
-      "events": {
-        "faelle": 2,
-        "korrekt": 0,
-        "genauigkeit": 0.0,
-        "engpass": {
-          "s6_zeitpunkt": 2
-        }
-      },
       "group_size": {
-        "faelle": 62,
+        "faelle": 73,
         "korrekt": 2,
-        "genauigkeit": 0.0323,
+        "genauigkeit": 0.0274,
         "engpass": {
-          "s2_parsing": 48,
-          "s3_kandidat": 12,
-          "s6_zeitpunkt": 2
-        }
-      },
-      "mean": {
-        "faelle": 2,
-        "korrekt": 0,
-        "genauigkeit": 0.0,
-        "engpass": {
-          "s6_zeitpunkt": 2
+          "s2_parsing": 35,
+          "s3_kandidat": 24,
+          "s4_feldtyp": 9,
+          "s6_zeitpunkt": 5
         }
       },
       "sd": {
@@ -138,28 +112,30 @@
     },
     "nach_arm": {
       "comparator": {
-        "faelle": 30,
+        "faelle": 48,
         "korrekt": 2,
-        "genauigkeit": 0.0667,
-        "engpass": {
-          "s2_parsing": 26,
-          "s6_zeitpunkt": 4
-        }
-      },
-      "intervention": {
-        "faelle": 37,
-        "korrekt": 0,
-        "genauigkeit": 0.0,
+        "genauigkeit": 0.0417,
         "engpass": {
           "s2_parsing": 23,
           "s3_kandidat": 12,
-          "s6_zeitpunkt": 2
+          "s4_feldtyp": 8,
+          "s6_zeitpunkt": 5
+        }
+      },
+      "intervention": {
+        "faelle": 26,
+        "korrekt": 0,
+        "genauigkeit": 0.0,
+        "engpass": {
+          "s2_parsing": 13,
+          "s3_kandidat": 12,
+          "s4_feldtyp": 1
         }
       }
     },
     "tp": 2,
-    "fp": 0,
-    "fn": 65
+    "fp": 6,
+    "fn": 66
   },
   "representative": {
     "faelle": 50,

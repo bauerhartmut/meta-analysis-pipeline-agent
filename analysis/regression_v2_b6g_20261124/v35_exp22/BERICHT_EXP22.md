@@ -22,11 +22,12 @@ numerische Wortlaut-Abgleich im Rohtext ist die unabhängige Gegenprobe.
 
 | Satz | Fälle | Dokumente | Belegstellen | Auswahl |
 | --- | --- | --- | --- | --- |
-| Diagnostic-Kern | 16 | 12 | 16 | alle lösbaren Goldzellen, je Quellenstelle genau eine |
-| Diagnostic-breit | 67 | 12 | 16 | alle lösbaren Goldzellen (auch Geschwister derselben Stelle) |
-| Representative-50 | 50 | 35 | 42 | systematische Stichprobe über `sha256('E22-R'｜record｜field)`, kein Filter |
+| Diagnostic-Kern | 17 | 14 | 17 | alle lösbaren Goldzellen, je Quellenstelle genau eine |
+| Diagnostic-breit | 74 | 14 | 17 | alle lösbaren Goldzellen (auch Geschwister derselben Stelle) |
+| Representative-50 | 50 | 35 | 41 | systematische Stichprobe über `sha256('E22-R'｜record｜field)`, kein Filter |
 
-Lösbarkeit wird über zwei unabhängige Wege geprüft (`e22_bench.py:pruefe_fall`):
+Die Sätze sind disjunkt. Lösbarkeit wird über zwei unabhängige Wege geprüft
+(`e22_bench.py:pruefe_fall`):
 
 * **Tabelle:** Zelle mit dem Goldwert an der typkorrekten Position (Mittelwert = erste
   Zahl, Streuung = zweite Zahl der Klammer, Ereignisse = erste Zahl, Gruppengröße =
@@ -35,41 +36,49 @@ Lösbarkeit wird über zwei unabhängige Wege geprüft (`e22_bench.py:pruefe_fal
   Wert in diesem Armkontext genau einmal.
 * **Fließtext:** genau ein Satz ohne Tabellenzeichen, der den Wert genau einmal nennt,
   höchstens sechs Zahlen trägt und Zielarm, Messgröße und Zeitpunkt in ≤ 150 Zeichen
-  um den Wert herum belegt.
+  um den Wert herum belegt. Für Gruppengrößen gilt der Zeitpunkt „Allokation“ ohne
+  eigene Angabe; alle anderen Größen brauchen ein explizites Zeitpunkt-Token.
 
 Jeder Fall trägt Quelle, Zitat, Offset, Feldtyp, Arm, Zeitpunkt und die erfüllten
 Kriterien (`e22_diagnostic*.jsonl`, `e22_representative_50.jsonl`).
 
 ## 3. Der erste Befund: 50 unabhängige Fälle gibt es nicht
 
-Von **1 471** numerischen Goldzellen der 379 Dev-Records sind **67 (4,6 %)**
-streng belegbar. Diese 67 Zellen stammen aus nur **16 verschiedenen Quellenstellen**
-in 12 Dokumenten — mehrere Records zitieren dieselbe Tabelle oder denselben Satz.
+Von **1 471** numerischen Goldzellen der 379 Dev-Records sind **76 (5,2 %)**
+streng belegbar. Diese 76 Zellen stammen aus nur **17 verschiedenen Quellenstellen**
+in 14 Dokumenten — mehrere Records zitieren dieselbe Tabelle oder denselben Satz.
 Ein Diagnostic-50 aus unabhängigen Fällen ist damit nicht baubar.
 
 | Grund (jeweils erster Befund) | Zellen |
 | --- | --- |
-| kein Satz mit Wert + Zielarm + Messgröße + Zeitpunkt | 1 029 |
+| kein Satz mit Wert + Zielarm + Messgröße + Zeitpunkt | 1 079 |
 | Zielarm im Kopf/Zeilenschild nicht belegt | 179 |
-| Messgröße nicht explizit benannt | 71 |
-| Zeitpunkt fehlt in der Tabelle | 52 |
-| Wert mehrfach im Zielarm | 40 |
-| Zeitpunkt fehlt im Satz | 28 |
+| Zeitpunkt fehlt in der Tabelle | 37 |
+| Wert mehrfach im Zielarm | 36 |
+| Zeitpunkt nicht der letzte der Tabelle | 21 |
+| Messgröße nicht explizit benannt | 20 |
 | Satz mehrdeutig | 13 |
-| Wert auch im Gegenarm | 2 |
+| Wert auch im Gegenarm | 7 |
+| Zeitpunkt fehlt im Satz | 3 |
 
-Das ist kein Artefakt der Stichprobe: In der repräsentativen Stichprobe erfüllen nur
-**2 von 50** Goldzellen dieselben Kriterien.
+Noch schärfer ist die Verteilung nach Messgröße: die 74 belegbaren Zellen sind
+**73 Gruppengrößen und eine Standardabweichung** — kein Mittelwert, keine
+Ereigniszahl. Nicht weil es sie nicht gibt, sondern weil im Korpus kein einzelner
+Satz und keine armgebundene Tabellenspalte Mittelwert oder Ereigniszahl so belegt,
+dass ein Mensch den Wert ohne Studiensdesign-Wissen eindeutig zuordnen kann.
+
+In der repräsentativen Stichprobe erfüllen nur **2 von 50** Goldzellen dieselben
+Kriterien.
 
 ## 4. Ergebnisse des unveränderten Harness
 
-| Satz | Harness (deterministisch) | Eingefrorener Produktionsstand |
-| --- | --- | --- |
-| Diagnostic-Kern (16) | **1 / 16** (6,3 %) | **15 / 16** (93,8 %) |
-| Diagnostic-breit (67) | **2 / 67** (3,0 %) | **66 / 67** (98,5 %) |
-| Representative-50 | **2 / 50** (4,0 %) · TP 2 / FP 1 / FN 47 | **39 / 50** (78,0 %) |
+| Satz | Harness korrekt | Harness TP/FP/FN | Produktionsstand korrekt |
+| --- | --- | --- | --- |
+| Diagnostic-Kern (17) | **1 / 17** (5,9 %) | 1 / 1 / 15 | **14 / 17** (82,4 %) |
+| Diagnostic-breit (74) | **2 / 74** (2,7 %) | 2 / 6 / 66 | **67 / 74** (90,5 %) |
+| Representative-50 | **2 / 50** (4,0 %) | 2 / 1 / 47 | **39 / 50** (78,0 %) |
 
-Der Produktionspfad löst klar lösbare Fälle fast vollständig. Der deterministische
+Der Produktionspfad löst klar lösbare Fälle weit überwiegend. Der deterministische
 Harness (`process_record` ohne Modell) löst sie nicht, weil er Fließtext nicht liest
 und die Arm-/Größenbindung an der Kopfzeile hängt.
 
@@ -80,12 +89,12 @@ Stufen: s1 Quelle → s2 Parsing → s3 Kandidat → s4 Feldtyp → s5 Arm → s
 
 | Engpass | Diagnostic-Kern | Diagnostic-breit | Representative-50 |
 | --- | --- | --- | --- |
-| s2 Parsing (Wert nicht als Zahlzelle) | 10 | 49 | 28 |
-| s3 Kandidatengenerierung | 2 | 12 | 6 |
-| s4 Feldtyp | 0 | 0 | 4 |
-| s6 Zeitpunkt | 4 | 6 | 6 |
-| s7 keine Ausgabe | 0 | 0 | 1 |
 | s1 Wert nicht im Text | 0 | 0 | 5 |
+| s2 Parsing (Wert nicht als Zahlzelle) | 9 | 36 | 28 |
+| s3 Kandidatengenerierung | 3 | 24 | 6 |
+| s4 Feldtyp | 3 | 9 | 4 |
+| s6 Zeitpunkt | 2 | 5 | 6 |
+| s7 keine Ausgabe | 0 | 0 | 1 |
 
 Der Produktionsstand scheitert auf Representative-50 in 11 Fällen: **4** Goldwerte
 stehen überhaupt nicht im Dokument, **6** nur im Fließtext oder sind aus anderen
@@ -94,26 +103,28 @@ Werten rückgerechnet, **1** ist ein falsch ausgelesener Wert (72 statt 68; 769 
 
 ### Oracle-Diagnostik (vorgegebene Zwischenstände, getrennt von den Benchmarks)
 
-| Kontrolle | Diagnostic-Kern | Representative-50 |
-| --- | --- | --- |
-| O1 Goldkandidat vorhanden | 4 Fälle | 14 Fälle |
-| … Feldtyp richtig | 4 | 10 |
-| … Arm richtig | 4 | 10 |
-| … **Zeitpunkt richtig** | **0** | **1** |
-| O2 Zuordnung vollständig richtig → korrekt ausgegeben | 0 von 0 | 0 von 1 |
-| O3 Zahlzelle vorhanden, kein Kandidat | 2 | 6 |
-| O4 Wert im Text, keine Zahlzelle | 10 | 28 |
+| Kontrolle | Diagnostic-Kern | Diagnostic-breit | Representative-50 |
+| --- | --- | --- | --- |
+| O1 Goldkandidat vorhanden | 5 | 14 | 14 |
+| … Feldtyp richtig | 2 | 5 | 10 |
+| … Arm richtig | 2 | 5 | 10 |
+| … **Zeitpunkt richtig** | **0** | **0** | **1** |
+| O2 Zuordnung vollständig richtig → korrekt ausgegeben | 0 von 0 | 0 von 0 | 0 von 1 |
+| O3 Zahlzelle vorhanden, kein Kandidat | 3 | 24 | 6 |
+| O4 Wert im Text, keine Zahlzelle | 9 | 36 | 28 |
 
-Sobald ein Kandidat existiert, stimmen Typ und Arm fast immer (4/4 bzw. 10/14). Der
-Zeitpunkt stimmt fast nie (0/4 im Kern, 1/14 repräsentativ) — er ist die einzige
-Stufe, die auch bei korrektem Kandidaten systematisch ausfällt.
+Sobald ein Kandidat existiert, stimmen Typ und Arm im Modellpfad fast immer. Der
+Zeitpunkt stimmt fast nie — er ist die einzige Stufe, die auch bei korrektem
+Kandidaten systematisch ausfällt. Im deterministischen Harness bricht zusätzlich die
+Typ-/Armbindung weg (5 von 14).
 
 ## 6. Die drei belegten Engpässe
 
-1. **Messgrundlage (Gold).** 95,4 % der Goldzellen lassen sich nicht auf eine
+1. **Messgrundlage (Gold).** 94,8 % der Goldzellen lassen sich nicht auf eine
    eindeutige Quellenstelle zurückführen. 4 von 50 repräsentativen Goldwerten stehen
-   nicht im Dokument, 6 weitere nur im Fließtext oder sind rückgerechnet. Jede
-   F1-Verbesserung auf diesen Zellen ist nicht ursächlich prüfbar.
+   nicht im Dokument, 6 weitere nur im Fließtext oder sind rückgerechnet. Belegbar
+   sind fast ausschließlich Gruppengrößen. Jede F1-Verbesserung auf den übrigen
+   Zellen ist nicht ursächlich prüfbar.
 2. **Dokumentmodell.** 29 von 67 Dokumenten (43 %) liefern keine Tabelle. 23 884
    Zahlzellen werden vor jeder Entscheidung wegen fehlender Armbenennung verworfen,
    1 741 davon trotz eines Armnamens im Text. 7 866 Kandidaten erhalten ihre Größe aus
@@ -121,21 +132,21 @@ Stufe, die auch bei korrektem Kandidaten systematisch ausfällt.
    Tabelle. Am Ende stehen 101 `FOUND` von 3 032 Zellen.
 3. **Zeitpunkt.** Es gibt keine geordnete Zeitpunktliste je Dokument und keine
    Prüfung gegen die Yun-Regel. Ein Zeitpunkt entsteht nur, wenn Kopf oder Caption
-   zufällig ein Token tragen. In der Oracle-Diagnostik ist er 1 von 15 richtig.
+   zufällig ein Token tragen. In der Oracle-Diagnostik ist er 1 von 33 richtig.
 
 ## 7. Architekturentscheidung
 
-Keine weiteren Fixes an der bestehenden Architektur. Die Messung zeigt: Auf
-eindeutig lösbaren Fällen arbeitet der Produktionspfad (15/16, 66/67); der
-verbleibende Verlust entsteht überwiegend dort, wo die Zielwerte selbst nicht
-belegbar sind. Weitere Prompt- und Filterrunden würden gegen ein Ziel optimieren,
-dessen Herkunft nicht prüfbar ist.
+Keine weiteren Fixes an der bestehenden Architektur. Auf eindeutig lösbaren Fällen
+arbeitet der Produktionspfad (14/17, 67/74); der verbleibende Verlust entsteht
+überwiegend dort, wo die Zielwerte selbst nicht belegbar sind. Weitere Prompt- und
+Filterrunden würden gegen ein Ziel optimieren, dessen Herkunft nicht prüfbar ist.
 
 Empfohlene Reihenfolge für einen Folgeauftrag (nicht in E22 umgesetzt):
 
-1. **Gold aus belegbaren Aussagen neu aufbauen.** Die 16 Kernfälle sind der Seed;
+1. **Gold aus belegbaren Aussagen neu aufbauen.** Die 17 Kernfälle sind der Seed;
    jeder neue Fall braucht Quelle, Offset, Arm, Typ, Zeitpunkt und eine zweite
-   unabhängige Prüfung. Das ist die Voraussetzung für jede belastbare Kennzahl.
+   unabhängige Prüfung. Ohne Mittelwert- und Ereignisfälle ist keine Aussage über
+   diese Feldtypen möglich.
 2. **Armmodell je Dokument.** Arme aus dem Design-Absatz ableiten (welche Gruppen,
    welche Zuordnung) und den Tabellenspalten zuordnen, statt den Armnamen im
    Spaltenkopf zu suchen. Das adressiert 23 884 verworfene Zellen.
@@ -144,9 +155,9 @@ Empfohlene Reihenfolge für einen Folgeauftrag (nicht in E22 umgesetzt):
    einmal je Dokument anwenden, nicht je Zelle über ein Regex-Token.
 
 Geschätztes Potenzial: Auf dem belegbaren Teil ist der Produktionspfad bereits bei
-93,8–98,5 %; der messbare Gewinn liegt nicht in einem besseren Modell, sondern in
-einem größeren belegbaren Ziel. Eine F1-Steigerung auf Dev379 über die 4,6 %
-belegbarer Zellen hinaus ist ohne neue Goldbasis nicht interpretierbar.
+82–91 %; der messbare Gewinn liegt nicht in einem besseren Modell, sondern in einem
+größeren belegbaren Ziel. Eine F1-Steigerung auf Dev379 über die 5,2 % belegbarer
+Zellen hinaus ist ohne neue Goldbasis nicht interpretierbar.
 
 ## 8. Grenzen dieser Untersuchung
 
@@ -157,16 +168,23 @@ belegbarer Zellen hinaus ist ohne neue Goldbasis nicht interpretierbar.
 * **Keine Modellaufrufe.** Phase 4 nutzt den eingefrorenen Stand und den
   deterministischen Harness. Der Oracle-Test „korrektes Zwischenergebnis → Entscheidung
   des Modells“ ist nicht gelaufen.
-* **Diagnostic-Ziel verfehlt.** 16 statt 30–50 unabhängige Fälle; Ursache und
-  Alternativsatz (67 Zellen) sind ausgewiesen. Der Satz ist stark auf Gruppengrößen
-  konzentriert (62 von 67), weil Mittelwerte und Streuungen im Korpus selten
-  eindeutig belegbar sind.
-* **Konservativer Prüfer.** 1 029 Zellen scheitern, weil kein einzelner Satz Arm,
+* **Diagnostic-Ziel verfehlt.** 17 statt 30–50 unabhängige Fälle; Ursache und
+  Alternativsatz (74 Zellen) sind ausgewiesen.
+* **Konservativer Prüfer.** 1 079 Zellen scheitern, weil kein einzelner Satz Arm,
   Messgröße und Zeitpunkt gemeinsam nennt. Ein Mensch mit Studiensdesign-Wissen
-  könnte einen Teil davon auflösen. Die 95,4 % sind daher eine Obergrenze des
+  könnte einen Teil davon auflösen. Die 94,8 % sind daher eine Obergrenze des
   Korpusdefizits, keine Untergrenze.
 
-## 9. Reproduktion
+## 9. Ein korrigierter Messfehler (Transparenz)
+
+Der erste Lauf las `H` aus „HA“ als Zeitpunkt, weil das Muster die Einheit `h` auch
+ohne Zahl akzeptierte. Dadurch waren 8 Fließtextfälle scheinbar zeitpunktbelegt
+(Diagnostic-Kern 16, breit 67). Das Muster verlangt jetzt eine Zahl bei kurzen
+Einheiten; beide Benchmarks wurden vollständig neu abgeleitet, alle Zahlen in diesem
+Bericht stammen aus dem korrigierten Lauf. Der Commit `42b265f` enthält den ersten,
+fehlerhaften Stand; der Korrektur-Commit ersetzt die Artefakte und diesen Bericht.
+
+## 10. Reproduktion
 
 ```
 PYTHONIOENCODING=utf-8 python analysis/regression_v2_b6g_20261124/v35_exp22/e22_bench.py --phase1
@@ -180,14 +198,14 @@ reproduziert. Hashes:
 
 | Datei | SHA256 |
 | --- | --- |
-| `e22_bench.py` | `34efa3129ed8c7394b5aeb2f3eafd44ea2079d6e013e051730bcad5f7c2ba21a` |
-| `e22_pool.jsonl` | `b08d139fd768892b6625945f3ba421473ad46d258920555a9361dc29cbf0b7e8` |
-| `e22_diagnostic.jsonl` | `917b10f9af5d629cc1ec252264e3464c4a576e2d953bf694210b2cdac37e9b73` |
-| `e22_diagnostic_breit.jsonl` | `0de65c749f9ff7b461e9c564e28238c35a97b69c31848d48b9cd5722226a7e0c` |
-| `e22_representative_50.jsonl` | `6b9560cd92540d154d9cdce8cff57c9a038ca0839740cced2d26b1b0f35b3fbb` |
-| `e22_lauf.jsonl` | `c54357e8828b0654df525117a8948b14f96e9daec97d03067a49b8f7998a25fc` |
-| `e22_auswertung.json` | `014ba9a1734e5269327839b26c11808efa00450f975eb85a947d4330f97f75b8` |
-| `e22_orakel.json` | `d785ef9d279c83d0872d768e5f121477f35a0065c1a9c23eaa5c13dfb983fa36` |
+| `e22_bench.py` | `661919bb75ffe5113a03b8c9739cb02571f5c5280b44a3828938f45cec3734c8` |
+| `e22_pool.jsonl` | `d2e59f052685e1567b4b491521fcedebf1444467fd5670506e05fad9283e58e2` |
+| `e22_diagnostic.jsonl` | `1a4d7e89aa79072b90c2c6350694d8690a47faf8f0c2eebc9609d7a566ac5bfc` |
+| `e22_diagnostic_breit.jsonl` | `5d1f3f07b1f942eedcf7e3db9e3781fa196dc6926e499b3fa5e917d85ea7420f` |
+| `e22_representative_50.jsonl` | `7fc68fe60aadbdb839ef30d4eaf2d33d53e59e56d81da57f60224d41f56262a7` |
+| `e22_lauf.jsonl` | `b26742159a1840a05d5dc4d57e73ffdbb098e366f634714e25f9ac98677f79fe` |
+| `e22_auswertung.json` | `bb90d6f77b6ef7d5c59de089eaec3e6f19aed0acebafc436e306949adba61cf8` |
+| `e22_orakel.json` | `b2d177f4de355a6663b9cdd7b97b5882c030b09d2fc2a901ec0f9ddd88670751` |
 
 Unverändert: Gold, Scorer, Matching, Toleranz, Baseline und alle Dateien aus E17–E20.
 Die Baseline bleibt bei TP/FP/FN 1 127/273/344 (F1 0,7851 vor dem E17-Filter).
