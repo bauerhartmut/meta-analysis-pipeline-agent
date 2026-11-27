@@ -1,0 +1,51 @@
+{
+  "hinweis": "Oracle-Diagnostik, nicht Benchmark-Ergebnis; keine Modellaufrufe, nur vorgegebene Zwischenstaende.",
+  "diagnostic": {
+    "O1_kandidat_vorhanden": {
+      "faelle": 4,
+      "zuordnung_richtig": 0,
+      "zuordnung_typ_richtig": 4,
+      "zuordnung_arm_richtig": 4,
+      "zuordnung_zeit_richtig": 0
+    },
+    "O2_zuordnung_richtig": {
+      "faelle": 0,
+      "ausgegeben": 0,
+      "korrekt": 0
+    },
+    "O3_zahlzelle_ohne_kandidat": 2,
+    "O4_text_ohne_zahlzelle": 10
+  },
+  "diagnostic_breit": {
+    "O1_kandidat_vorhanden": {
+      "faelle": 6,
+      "zuordnung_richtig": 0,
+      "zuordnung_typ_richtig": 6,
+      "zuordnung_arm_richtig": 6,
+      "zuordnung_zeit_richtig": 0
+    },
+    "O2_zuordnung_richtig": {
+      "faelle": 0,
+      "ausgegeben": 0,
+      "korrekt": 0
+    },
+    "O3_zahlzelle_ohne_kandidat": 12,
+    "O4_text_ohne_zahlzelle": 49
+  },
+  "representative": {
+    "O1_kandidat_vorhanden": {
+      "faelle": 14,
+      "zuordnung_richtig": 1,
+      "zuordnung_typ_richtig": 10,
+      "zuordnung_arm_richtig": 10,
+      "zuordnung_zeit_richtig": 1
+    },
+    "O2_zuordnung_richtig": {
+      "faelle": 1,
+      "ausgegeben": 0,
+      "korrekt": 0
+    },
+    "O3_zahlzelle_ohne_kandidat": 6,
+    "O4_text_ohne_zahlzelle": 28
+  }
+}

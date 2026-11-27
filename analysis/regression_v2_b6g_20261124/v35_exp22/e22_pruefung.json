@@ -1,0 +1,27 @@
+{
+  "pruefungen": {
+    "diagnostic_kern_je_belegstelle": true,
+    "diagnostic_breit_enthaelt_kern": true,
+    "diagnostic_nicht_leer": true,
+    "representative_50": true,
+    "disjunkt": true,
+    "diagnostic_nur_loesbar": true,
+    "beide_pfade_einig": true,
+    "gold_nicht_aus_predictions": true,
+    "keine_cjk": true,
+    "diagnostic_reproduzierbar": true,
+    "representative_reproduzierbar": true
+  },
+  "hashes": {
+    "e22_bench.py": "34efa3129ed8c7394b5aeb2f3eafd44ea2079d6e013e051730bcad5f7c2ba21a",
+    "e22_pool.jsonl": "b08d139fd768892b6625945f3ba421473ad46d258920555a9361dc29cbf0b7e8",
+    "e22_diagnostic.jsonl": "917b10f9af5d629cc1ec252264e3464c4a576e2d953bf694210b2cdac37e9b73",
+    "e22_diagnostic_breit.jsonl": "0de65c749f9ff7b461e9c564e28238c35a97b69c31848d48b9cd5722226a7e0c",
+    "e22_representative_50.jsonl": "6b9560cd92540d154d9cdce8cff57c9a038ca0839740cced2d26b1b0f35b3fbb",
+    "e22_bench.json": "3585709714bd54a89715fa56d4b1468313dd3e41555adf6cf33d7fb2024b413e",
+    "e22_lauf.jsonl": "c54357e8828b0654df525117a8948b14f96e9daec97d03067a49b8f7998a25fc",
+    "e22_auswertung.json": "014ba9a1734e5269327839b26c11808efa00450f975eb85a947d4330f97f75b8",
+    "e22_orakel.json": "d785ef9d279c83d0872d768e5f121477f35a0065c1a9c23eaa5c13dfb983fa36"
+  },
+  "bestanden": true
+}

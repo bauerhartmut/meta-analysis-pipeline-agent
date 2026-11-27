@@ -1,0 +1,34 @@
+{
+  "phase": 1,
+  "records": 379,
+  "dokumente": 67,
+  "dokumente_ohne_tabelle": 29,
+  "dokumente_ohne_zahlzelle": 29,
+  "zahlzellen": 41706,
+  "verworfen_skipspalte": 2230,
+  "verworfen_kein_arm": 23884,
+  "verworfen_kein_arm_trotz_armname": 1741,
+  "kandidat_pfad": 15592,
+  "kandidat_ohne_kopfgroesse": 7866,
+  "kandidat_arm_aus_fallback": 5022,
+  "kandidaten_mit_wert": 15335,
+  "kandidaten_je_feld": {
+    "comparator_events": 1492,
+    "comparator_group_size": 1243,
+    "comparator_mean": 3792,
+    "comparator_standard_deviation": 1650,
+    "intervention_events": 1026,
+    "intervention_group_size": 1209,
+    "intervention_mean": 3524,
+    "intervention_standard_deviation": 1399
+  },
+  "zell_zustaende": {
+    "AMBIGUOUS": 2,
+    "CONFLICTING_EVIDENCE": 369,
+    "FOUND": 101,
+    "INSUFFICIENT_EVIDENCE": 378,
+    "NOT_FOUND": 2182
+  },
+  "cells_gesamt": 3032,
+  "hinweis": "Zensus ueber alle 379 Dev-Records; Zaehlung je Record, Mehrfachzaehlung bei geteilten Dokumenten ist gewollt."
+}

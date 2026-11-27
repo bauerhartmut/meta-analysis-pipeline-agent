@@ -1,0 +1,94 @@
+{
+  "diagnostic": {
+    "faelle": 16,
+    "kind": {
+      "events": 1,
+      "group_size": 12,
+      "mean": 2,
+      "sd": 1
+    },
+    "arm": {
+      "comparator": 8,
+      "intervention": 8
+    },
+    "dokumente": 12,
+    "mehrere_faelle_je_dokument": 4,
+    "outcome_type": {
+      "binary": 2,
+      "continuous": 14
+    },
+    "struktur": {
+      "fliess text": 8,
+      "tabelle": 8
+    },
+    "loesbar": 16,
+    "belegstellen": 16,
+    "sha256": "7997538aee24f6c64cf804c8e864aaa4f404d8f0376ee28e13f80519ad15a786",
+    "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v35_exp22/e22_diagnostic.jsonl"
+  },
+  "diagnostic_breit": {
+    "faelle": 67,
+    "kind": {
+      "events": 2,
+      "group_size": 62,
+      "mean": 2,
+      "sd": 1
+    },
+    "arm": {
+      "comparator": 30,
+      "intervention": 37
+    },
+    "dokumente": 12,
+    "mehrere_faelle_je_dokument": 9,
+    "outcome_type": {
+      "binary": 9,
+      "continuous": 58
+    },
+    "struktur": {
+      "fliess text": 40,
+      "tabelle": 27
+    },
+    "loesbar": 67,
+    "belegstellen": 16,
+    "sha256": "0b66f436c9ad4c95bd3808568d9720eafc432f4ff9710e0d7e69b37876d2b308",
+    "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v35_exp22/e22_diagnostic_breit.jsonl"
+  },
+  "representative": {
+    "faelle": 50,
+    "kind": {
+      "events": 6,
+      "group_size": 26,
+      "mean": 9,
+      "sd": 9
+    },
+    "arm": {
+      "comparator": 24,
+      "intervention": 26
+    },
+    "dokumente": 35,
+    "mehrere_faelle_je_dokument": 7,
+    "outcome_type": {
+      "binary": 14,
+      "continuous": 36
+    },
+    "struktur": {
+      "fliess text": 1,
+      "keine": 48,
+      "tabelle": 1
+    },
+    "loesbar": 2,
+    "belegstellen": 42,
+    "sha256": "67306150d7ef6e3d6383624ec141e6cf1d60f80447936cc62cd0f8a95b0233be",
+    "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v35_exp22/e22_representative_50.jsonl"
+  },
+  "auswahlregel": {
+    "representative": "systematische Stichprobe ueber sha256('E22-R'|record|field), 50 Positionen, kein Filter",
+    "diagnostic": "alle loesbaren Goldzellen, je Belegstelle genau eine (sha256('E22-D')-Ordnung)",
+    "diagnostic_breit": "alle loesbaren Goldzellen (auch Geschwister derselben Belegstelle)",
+    "gold_im_prompt": false,
+    "harness_merkmal_in_der_auswahl": false,
+    "zielwert_diagnostic": 50,
+    "shortfall": 34
+  },
+  "pool": 1471
+}
