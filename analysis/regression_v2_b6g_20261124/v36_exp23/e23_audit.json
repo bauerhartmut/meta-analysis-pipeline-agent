@@ -1,0 +1,80 @@
+{
+  "zellen": 1471,
+  "klassen": {
+    "A_vollkette_am_wert": 389,
+    "B_vollkette_verteilt": 59,
+    "C_arm_fehlt": 538,
+    "D_wert_fehlt": 141,
+    "E_zeitpunkt_fehlt": 62,
+    "E_zeitpunkt_nicht_im_dokument": 282
+  },
+  "vollkette": 448,
+  "vollkette_anteil": 0.3046,
+  "davon_arm_am_wert": 389,
+  "davon_arm_verteilt": 59,
+  "vollkette_nach_kind": {
+    "events": 14,
+    "group_size": 409,
+    "mean": 21,
+    "sd": 4
+  },
+  "zellen_nach_kind": {
+    "events": 142,
+    "group_size": 728,
+    "mean": 327,
+    "sd": 274
+  },
+  "vollkette_nach_arm": {
+    "comparator": 253,
+    "intervention": 195
+  },
+  "vollkette_arm_arten": {
+    "am_wert": 389,
+    "ausschluss": 8,
+    "definition": 51
+  },
+  "vollkette_zeit_arten": {
+    "allokation": 409,
+    "am_wert": 21,
+    "dokumentregel": 18
+  },
+  "vollkette_typ_ok": 227,
+  "arm_fehlt_nach_kind": {
+    "events": 72,
+    "group_size": 303,
+    "mean": 89,
+    "sd": 74
+  },
+  "zeit_fehlt_nach_kind": {
+    "events": 39,
+    "mean": 150,
+    "sd": 155
+  },
+  "arm_arten": {
+    "": 679,
+    "am_wert": 670,
+    "ausschluss": 9,
+    "definition": 113
+  },
+  "zeit_arten": {
+    "": 666,
+    "allokation": 712,
+    "am_wert": 70,
+    "dokumentregel": 23
+  },
+  "dokumente_ohne_zeitpunkt": 43,
+  "e22_breit": 74,
+  "e22_breit_in_vollkette": 74,
+  "e22_kern": 17,
+  "neu_durch_verteilte_kette": 374,
+  "wert_fehlt": 141,
+  "wert_fehlt_nach_kind": {
+    "events": 17,
+    "group_size": 16,
+    "mean": 67,
+    "sd": 41
+  },
+  "wert_nur_falsche_position": 8,
+  "sha256": "f00757f4c6418c9c943d35441df1c97661cc1e874eb0a913bb5d59c1146d11ae",
+  "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v36_exp23/e23_audit.jsonl"
+}

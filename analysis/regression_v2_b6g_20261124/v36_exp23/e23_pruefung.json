@@ -1,0 +1,15 @@
+{
+  "pruefungen": {
+    "zellen_1471": true,
+    "jede_zelle_eine_klasse": true,
+    "keine_cjk": true,
+    "e22_ist_teilmenge": true,
+    "keine_klasse_ohne_beleg": true
+  },
+  "hashes": {
+    "e23_audit.py": "80f72c571a1ea95456fd6ca1c3dc40714d6968be5c57448297f2b387119807a1",
+    "e23_audit.jsonl": "ea40e74ab32436c151fb02d0900d1c02f7b1ecc21a5bf2a3cdc4c29e945606e9",
+    "e23_audit.json": "013057372139bba6ecb50fa0f1420aca0a2babdf828a253ff41e3686fe2911dd"
+  },
+  "bestanden": true
+}
