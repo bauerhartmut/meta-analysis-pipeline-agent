@@ -1,0 +1,1 @@
+{"choices":[{"finish_reason":"length","index":0,"message":{"role":"assistant"}}],"created":1795784066,"id":"Zn0Ja7SGOPiovdIP4qCyqQs","model":"gemini-4-hydrogen","object":"chat.completion","usage":{"completion_tokens":3,"prompt_tokens":32,"total_tokens":48}}

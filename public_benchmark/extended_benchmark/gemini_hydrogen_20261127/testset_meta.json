@@ -1,0 +1,165 @@
+{
+  "erstellt": "2026-11-27T12:50:00+00:00",
+  "zweck": "Kleiner Testdatensatz aus Records, auf denen GLM 5.3 im P5-Lauf Zellen geliefert und keinen einzigen Goldwert getroffen hat.",
+  "auswahlregel": "p5.zellen > 0 AND p5.tp == 0 AND glm.tp == 0",
+  "quellen": {
+    "records": "public_benchmark/extended_benchmark/yun_full/records/yun699.jsonl",
+    "records_sha256": "c22ed3fb42dbaaff7051a89cdb327c4b250a134db0a62a19d3877d5ba311c0b1",
+    "vergleich": "public_benchmark/extended_benchmark/analysis/glm53_p5_vergleich_20261120/vergleich_20261120.json",
+    "vergleich_sha256": "76a27dd278474f75e5a06369571a733be177dc5d2ca515748958d45c02d26e11"
+  },
+  "testset": {
+    "datei": "testset_glm_null.jsonl",
+    "sha256": "84d16f06bea062653d2d52c6b542bb4635f82d9f745f21609fd250f7df7a417f",
+    "records": 8,
+    "goldzellen": 26,
+    "dokumente": [
+      "PMC1863515",
+      "PMC2836833",
+      "PMC3493722",
+      "PMC4319071",
+      "PMC5800236",
+      "PMC5884950",
+      "PMC5971365"
+    ]
+  },
+  "glm_referenz": {
+    "modell": "gwdg/glm-5.3",
+    "lauf_8000": "runs/yun699_8000_alle_20261117",
+    "lauf_p5_24000": "runs/yun699_p5_24000_20261118",
+    "tp": 0,
+    "fp": 24,
+    "fn": 26,
+    "zellen": 24,
+    "records_ohne_antwort_ausgeschlossen": 33
+  },
+  "records": {
+    "yun2024:113": {
+      "goldzellen": 6,
+      "outcome": "Vegetable intake",
+      "dokument": "PMC4319071",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 4,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 4,
+      "glm_p5_fn": 6,
+      "glm_p5_klassen": {
+        "arm_vertauscht": 2,
+        "wert_abweichend": 2,
+        "fehlende_extraktion": 2,
+        "dublette_oder_wert": 4
+      }
+    },
+    "yun2024:357": {
+      "goldzellen": 2,
+      "outcome": "chemokines CXCL9",
+      "dokument": "PMC5884950",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 4,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 4,
+      "glm_p5_fn": 2,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "dublette_oder_wert": 2,
+        "fremdschluessel": 2
+      }
+    },
+    "yun2024:362": {
+      "goldzellen": 4,
+      "outcome": "clinically meaningful improvement at week 96 (⩾3-point increase on the SDMT)",
+      "dokument": "PMC5971365",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 2,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 2,
+      "glm_p5_fn": 4,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "fehlende_extraktion": 2,
+        "dublette_oder_wert": 2
+      }
+    },
+    "yun2024:533": {
+      "goldzellen": 2,
+      "outcome": "Months of sick leave",
+      "dokument": "PMC5800236",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 2,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 2,
+      "glm_p5_fn": 2,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "dublette_oder_wert": 2
+      }
+    },
+    "yun2024:615": {
+      "goldzellen": 4,
+      "outcome": "haemoglobin level between 26 and 35 wk",
+      "dokument": "PMC1863515",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 2,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 2,
+      "glm_p5_fn": 4,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "fehlende_extraktion": 2,
+        "dublette_oder_wert": 2
+      }
+    },
+    "yun2024:616": {
+      "goldzellen": 4,
+      "outcome": "leucocyte count between 26 and 35 wk",
+      "dokument": "PMC1863515",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 2,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 2,
+      "glm_p5_fn": 4,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "fehlende_extraktion": 2,
+        "dublette_oder_wert": 2
+      }
+    },
+    "yun2024:626": {
+      "goldzellen": 2,
+      "outcome": "poor compliance rates",
+      "dokument": "PMC3493722",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 2,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 2,
+      "glm_p5_fn": 2,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "dublette_oder_wert": 2
+      }
+    },
+    "yun2024:686": {
+      "goldzellen": 2,
+      "outcome": "Urinary calcium excretion",
+      "dokument": "PMC2836833",
+      "glm_8000_fehlerklasse": "length_ohne_ergebnis",
+      "glm_8000_zellen": 0,
+      "glm_p5_zellen": 6,
+      "glm_p5_tp": 0,
+      "glm_p5_fp": 6,
+      "glm_p5_fn": 2,
+      "glm_p5_klassen": {
+        "wert_abweichend": 2,
+        "dublette_oder_wert": 2,
+        "fremdschluessel": 4
+      }
+    }
+  }
+}

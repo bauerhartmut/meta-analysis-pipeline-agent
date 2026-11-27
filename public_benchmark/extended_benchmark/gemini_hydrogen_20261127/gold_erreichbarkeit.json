@@ -1,0 +1,299 @@
+{
+  "records": {
+    "yun2024:113": {
+      "dokument": "PMC4319071",
+      "goldzellen": 6,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 456.0,
+          "im_text": true,
+          "schreibweise": [
+            "456"
+          ]
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": 167.61,
+          "im_text": true,
+          "schreibweise": [
+            "167.6",
+            "167.61"
+          ]
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 83.71,
+          "im_text": true,
+          "schreibweise": [
+            "84"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 459.0,
+          "im_text": true,
+          "schreibweise": [
+            "459"
+          ]
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 173.28,
+          "im_text": true,
+          "schreibweise": [
+            "173",
+            "173.28"
+          ]
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 81.63,
+          "im_text": true,
+          "schreibweise": [
+            "82"
+          ]
+        }
+      ]
+    },
+    "yun2024:357": {
+      "dokument": "PMC5884950",
+      "goldzellen": 2,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 13.0,
+          "im_text": true,
+          "schreibweise": [
+            "13",
+            "13.0"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 13.0,
+          "im_text": true,
+          "schreibweise": [
+            "13",
+            "13.0"
+          ]
+        }
+      ]
+    },
+    "yun2024:362": {
+      "dokument": "PMC5971365",
+      "goldzellen": 4,
+      "fehlend": 4,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 720.0,
+          "im_text": false,
+          "schreibweise": []
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 432.0,
+          "im_text": false,
+          "schreibweise": []
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 682.0,
+          "im_text": false,
+          "schreibweise": []
+        },
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 369.0,
+          "im_text": false,
+          "schreibweise": []
+        }
+      ]
+    },
+    "yun2024:533": {
+      "dokument": "PMC5800236",
+      "goldzellen": 2,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 37.0,
+          "im_text": true,
+          "schreibweise": [
+            "37"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 35.0,
+          "im_text": true,
+          "schreibweise": [
+            "35"
+          ]
+        }
+      ]
+    },
+    "yun2024:615": {
+      "dokument": "PMC1863515",
+      "goldzellen": 4,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 754.0,
+          "im_text": true,
+          "schreibweise": [
+            "754"
+          ]
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": -0.4,
+          "im_text": true,
+          "schreibweise": [
+            "-0",
+            "-0.4"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 656.0,
+          "im_text": true,
+          "schreibweise": [
+            "656"
+          ]
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 0.0,
+          "im_text": true,
+          "schreibweise": [
+            "0",
+            "0.0"
+          ]
+        }
+      ]
+    },
+    "yun2024:616": {
+      "dokument": "PMC1863515",
+      "goldzellen": 4,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 754.0,
+          "im_text": true,
+          "schreibweise": [
+            "754"
+          ]
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": -423.0,
+          "im_text": true,
+          "schreibweise": [
+            "-423"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 656.0,
+          "im_text": true,
+          "schreibweise": [
+            "656"
+          ]
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 0.0,
+          "im_text": true,
+          "schreibweise": [
+            "0",
+            "0.0"
+          ]
+        }
+      ]
+    },
+    "yun2024:626": {
+      "dokument": "PMC3493722",
+      "goldzellen": 2,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 2.0,
+          "im_text": true,
+          "schreibweise": [
+            "2"
+          ]
+        },
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 3.0,
+          "im_text": true,
+          "schreibweise": [
+            "3"
+          ]
+        }
+      ]
+    },
+    "yun2024:686": {
+      "dokument": "PMC2836833",
+      "goldzellen": 2,
+      "fehlend": 0,
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 17.0,
+          "im_text": true,
+          "schreibweise": [
+            "17"
+          ]
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 17.0,
+          "im_text": true,
+          "schreibweise": [
+            "17"
+          ]
+        }
+      ]
+    }
+  },
+  "gesamt": {
+    "goldzellen": 26,
+    "erreichbar": 22,
+    "fehlend": 4
+  },
+  "hinweis": "Obergrenze der Erreichbarkeit; ein Treffer belegt nur, dass die Ziffern im Text stehen, nicht die richtige Zeile."
+}
