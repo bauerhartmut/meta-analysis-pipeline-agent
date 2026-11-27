@@ -1,0 +1,10 @@
+{
+ "pruefungen": {
+  "jede_zelle_ein_status": true,
+  "summen_stimmen": true,
+  "scorer_gleich": true,
+  "jede_fp_fn_mit_ursache": true,
+  "prediction_unveraendert": true
+ },
+ "bestanden": true
+}
