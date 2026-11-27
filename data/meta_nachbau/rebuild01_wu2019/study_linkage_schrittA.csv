@@ -1,0 +1,11 @@
+﻿study_code,jahr_studie,erstautor,ref_nr,trial,doi,pmid,pmcid,nct_id,dauer_wochen,kohorte,mehrfachpublikation_von,doppelzaehlung_risiko,status,beleg
+JPW,2009,Wilding JP,14,,10.2337/dc09-0517,19528367,PMC2732143,,12,"eigene Kohorte (12 Wochen, Hochdosis-Insulin)",,niedrig,identifiziert,Tab. 1 'JPW 2009^14' + Referenz 14
+JPW,2014,Wilding JP,15,,10.1111/dom.12187,23911013,,,104,eigene Kohorte (104 Wochen),,niedrig,identifiziert,Tab. 1 'JPW 2014^15' + Referenz 15
+JR,2014,Rosenstock J,17,,10.2337/dc13-3055,24929430,,,52,"eigene Kohorte (mehrfach taegliche Insulininjektionen, 52 Wochen)",,niedrig,identifiziert,Tab. 1 'JR 2014^17' + Referenz 17
+JR,2015,Rosenstock J,16,,10.1111/dom.12503,26040302,PMC5034797,,78,"eigene Kohorte (Basalinsulin, 78 Wochen)",,niedrig,identifiziert,Tab. 1 'JR 2015^16' + Referenz 16
+BN,2015,Neal B,19,,10.2337/dc14-1237,25468945,,,52,eigene Kohorte (52 Wochen),,niedrig,identifiziert,Tab. 1 'BN 2015^19' + Referenz 19
+NI,2016,Inagaki N,18,IOLITE,10.1186/s12933-016-0407-4,27316668,PMC4912792,,16,japanische IOLITE-Kohorte (16 Wochen),moeglicherweise HI 2016 (gleiches Studienakronym IOLITE),hoch,identifiziert_kohorte_ungeklaert,Tab. 1 'NI 2016^18' + Referenz 18; Widerspruch in der Interventionsspalte
+HI,2016,Ishihara H,20,IOLITE,10.1111/dom.12745,27436788,PMC5484364,,16,japanische IOLITE-Kohorte (16 Wochen),moeglicherweise NI 2016 (gleiches Studienakronym IOLITE),hoch,identifiziert_kohorte_ungeklaert,Tab. 1 'HI 2016^20' + Referenz 20
+EA,2016,Araki E,21,DAISY,10.1111/dom.12853,27987240,,,16,japanische DAISY-Kohorte,,niedrig,identifiziert_mit_jahresdiskrepanz,Tab. 1 'EA 2016^21' + Referenz 21 (Jahr 2017)
+KS,2016,Suzuki K,22,,10.14740/jocmr2741w,27738482,PMC5047019,,24,"eigene Kohorte (24 Wochen, drei Arme)",,"niedrig (Kohorte), aber Kontrollarm-Doppelzaehlung im Pool moeglich",identifiziert,Tab. 1 'KS 2016^22' + Referenz 22
+YT,2017,Terauchi Y,23,J-STEP/INS,10.1111/dom.12957,28371205,PMC5637911,,16,japanische J-STEP/INS-Kohorte (16 Wochen),,niedrig,identifiziert,Tab. 1 'YT 2017^23' + Referenz 23

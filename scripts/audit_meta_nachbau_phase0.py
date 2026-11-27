@@ -269,9 +269,9 @@ def pruefe_volltext(pmcid: str, sichern: bool) -> dict:
 # --------------------------------------------------------------------------- #
 # Tabellen
 # --------------------------------------------------------------------------- #
-def schreibe_csv(name: str, kopf: list, zeilen: list) -> None:
+def schreibe_csv(name: str, kopf: list, zeilen: list, suffix: str = "") -> None:
     """CSV mit UTF-8-BOM, damit Excel unter Windows die Umlaute richtig zeigt."""
-    ziel = FALL / name
+    ziel = FALL / name.replace(".csv", suffix + ".csv")
     with ziel.open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.writer(f)
         writer.writerow(kopf)
@@ -288,6 +288,9 @@ def main() -> int:
                         help="erlaubte Volltexte unter quellen/ ablegen (braucht --netz)")
     parser.add_argument("--pause", type=float, default=0.6,
                         help="Pause zwischen Netzanfragen in Sekunden (Standard 0.6)")
+    parser.add_argument("--suffix", default="",
+                        help="Namenszusatz fuer Tabellen und Protokoll (z.B. _schrittA); "
+                             "laesst den Phase-0-Stand unveraendert")
     args = parser.parse_args()
 
     if args.sichern and not args.netz:
@@ -489,25 +492,25 @@ def main() -> int:
         ["quelle_id", "rolle", "label", "jahr", "zitat", "doi", "pmid", "pmcid",
          "nct_id", "url", "beschaffungsweg", "lizenz", "datei_lokal", "sha256",
          "status", "beleg"],
-        quelle_zeilen,
+        quelle_zeilen, args.suffix,
     )
     schreibe_csv(
         "study_linkage.csv",
         ["study_code", "jahr_studie", "aufgeloeste_studie", "doi", "pmid", "nct_id",
          "mehrfachpublikation_von", "status", "beleg"],
-        linkage_zeilen,
+        linkage_zeilen, args.suffix,
     )
     schreibe_csv(
         "fulltext_availability.csv",
         ["studie", "doi", "epmc_oa", "in_pmc", "hat_pmcid", "volltext_verifiziert",
          "http_status", "bytes", "wurzel", "datei", "ergaenzmaterial", "status",
          "beleg"],
-        volltext_zeilen,
+        volltext_zeilen, args.suffix,
     )
     schreibe_csv(
         "extractability_audit.csv",
         ["studie"] + [k for k, _, _ in ZIELWERTE] + ["belegstelle", "status"],
-        extrakt_zeilen,
+        extrakt_zeilen, args.suffix,
     )
 
     # -- 4. Gate und Protokoll ----------------------------------------------
@@ -524,15 +527,17 @@ def main() -> int:
         protokoll["befunde"].append(
             "Offline-Lauf: kein OA-Status und kein Volltextzugriff geprueft. "
             "Die Spalten epmc_oa und volltext_verifiziert bleiben leer.")
-    (FALL / "audit.json").write_text(
+    (FALL / ("audit" + args.suffix + ".json")).write_text(
         json.dumps(protokoll, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
 
     print("\n=== Gate G0 ===")
     print("  aufgeloeste Studien:      " + str(aufgeloest) + "/" + str(len(studien)))
     print("  verifizierte Volltexte:   " + str(verifiziert) + "/" + str(len(studien)))
     print("  bestanden:                " + ("ja" if protokoll["gate_g0"]["bestanden"] else "nein"))
-    print("  Tabellen:                 data/meta_nachbau/rebuild01_wu2019/*.csv")
-    print("  Protokoll:                data/meta_nachbau/rebuild01_wu2019/audit.json")
+    print("  Tabellen:                 data/meta_nachbau/rebuild01_wu2019/*"
+          + args.suffix + ".csv")
+    print("  Protokoll:                data/meta_nachbau/rebuild01_wu2019/audit"
+          + args.suffix + ".json")
     return 0
 
 

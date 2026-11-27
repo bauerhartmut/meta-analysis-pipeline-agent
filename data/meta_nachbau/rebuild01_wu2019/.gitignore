@@ -5,3 +5,4 @@ volltexte/*
 volltexte_txt/*
 !volltexte_txt/README.md
 audit.json
+audit_*.json
