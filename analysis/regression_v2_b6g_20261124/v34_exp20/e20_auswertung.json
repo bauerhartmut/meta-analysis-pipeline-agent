@@ -1,0 +1,984 @@
+{
+ "entscheidungen": {
+  "zellen": 52,
+  "auswahl": 11,
+  "enthaltung": 32,
+  "uneinig": 9,
+  "ungueltig": 0,
+  "goldzellen": 52,
+  "schutz_tp": 3
+ },
+ "gesamt": {
+  "baseline": {
+   "tp": 1127,
+   "fp": 273,
+   "fn": 344,
+   "f1": 0.785092,
+   "precision": 0.805,
+   "recall": 0.766145
+  },
+  "kombi": {
+   "tp": 1130,
+   "fp": 262,
+   "fn": 341,
+   "f1": 0.789382,
+   "precision": 0.811782,
+   "recall": 0.768185
+  },
+  "e20_alle": {
+   "tp": 1133,
+   "fp": 259,
+   "fn": 338,
+   "f1": 0.791477,
+   "precision": 0.813937,
+   "recall": 0.770224
+  },
+  "e20_goldzellen": {
+   "tp": 1133,
+   "fp": 259,
+   "fn": 338,
+   "f1": 0.791477,
+   "precision": 0.813937,
+   "recall": 0.770224
+  }
+ },
+ "zellbilanz_alle": {
+  "zellen": 52,
+  "bilanz": {
+   "vor_fp": 49,
+   "nach_fp": 46,
+   "nach_tp": 6,
+   "vor_tp": 3
+  },
+  "auswahl_richtig": 3,
+  "auswahl_falsch": 8,
+  "praezision_auswahl": 0.2727,
+  "je_feld": {
+   "comparator_group_size": {
+    "fp": 6,
+    "tp": 3
+   },
+   "comparator_mean": {
+    "fp": 7
+   },
+   "comparator_standard_deviation": {
+    "fp": 8
+   },
+   "intervention_group_size": {
+    "fp": 14
+   },
+   "intervention_mean": {
+    "fp": 5
+   },
+   "intervention_standard_deviation": {
+    "tp": 3,
+    "fp": 6
+   }
+  },
+  "je_dokument": {
+   "PMC2972614": {
+    "fp": 4
+   },
+   "PMC4033571": {
+    "fp": 1
+   },
+   "PMC4132222": {
+    "fp": 1
+   },
+   "PMC4183415": {
+    "tp": 1,
+    "fp": 1
+   },
+   "PMC4215531": {
+    "fp": 2
+   },
+   "PMC4319071": {
+    "fp": 18
+   },
+   "PMC4550271": {
+    "fp": 4
+   },
+   "PMC5459456": {
+    "tp": 1,
+    "fp": 5
+   },
+   "PMC5614421": {
+    "fp": 2
+   },
+   "PMC5686687": {
+    "tp": 2,
+    "fp": 2
+   },
+   "PMC5777419": {
+    "fp": 5,
+    "tp": 2
+   },
+   "PMC5830087": {
+    "fp": 1
+   }
+  },
+  "schutz_tp": 3
+ },
+ "zellbilanz_gold": {
+  "zellen": 52,
+  "bilanz": {
+   "vor_fp": 49,
+   "nach_fp": 46,
+   "nach_tp": 6,
+   "vor_tp": 3
+  },
+  "auswahl_richtig": 3,
+  "auswahl_falsch": 8,
+  "praezision_auswahl": 0.2727,
+  "je_feld": {
+   "comparator_group_size": {
+    "fp": 6,
+    "tp": 3
+   },
+   "comparator_mean": {
+    "fp": 7
+   },
+   "comparator_standard_deviation": {
+    "fp": 8
+   },
+   "intervention_group_size": {
+    "fp": 14
+   },
+   "intervention_mean": {
+    "fp": 5
+   },
+   "intervention_standard_deviation": {
+    "tp": 3,
+    "fp": 6
+   }
+  },
+  "je_dokument": {
+   "PMC2972614": {
+    "fp": 4
+   },
+   "PMC4033571": {
+    "fp": 1
+   },
+   "PMC4132222": {
+    "fp": 1
+   },
+   "PMC4183415": {
+    "tp": 1,
+    "fp": 1
+   },
+   "PMC4215531": {
+    "fp": 2
+   },
+   "PMC4319071": {
+    "fp": 18
+   },
+   "PMC4550271": {
+    "fp": 4
+   },
+   "PMC5459456": {
+    "tp": 1,
+    "fp": 5
+   },
+   "PMC5614421": {
+    "fp": 2
+   },
+   "PMC5686687": {
+    "tp": 2,
+    "fp": 2
+   },
+   "PMC5777419": {
+    "fp": 5,
+    "tp": 2
+   },
+   "PMC5830087": {
+    "fp": 1
+   }
+  },
+  "schutz_tp": 3
+ },
+ "entscheidungen_detail": [
+  {
+   "record_id": "yun2024:110",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 6,
+   "lauf_a": "K02",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:110",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:110",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_mean",
+   "zielarm": "intervention",
+   "kandidaten": 11,
+   "lauf_a": "K01",
+   "grund_a": "modell",
+   "lauf_b": "K01",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K01",
+   "wert": 2.42,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:111",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 6,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:111",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:111",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_mean",
+   "zielarm": "intervention",
+   "kandidaten": 11,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "K03",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:112",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 6,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:112",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 1,
+   "lauf_a": "K01",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:112",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_mean",
+   "zielarm": "intervention",
+   "kandidaten": 12,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:113",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:113",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 18,
+   "lauf_a": "K10",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:113",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:114",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 6,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:114",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:114",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_mean",
+   "zielarm": "intervention",
+   "kandidaten": 11,
+   "lauf_a": "K10",
+   "grund_a": "modell",
+   "lauf_b": "K10",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K10",
+   "wert": 2.22,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:115",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "K01",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:115",
+   "dokument_id": "PMC4319071",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 15,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:115",
+   "dokument_id": "PMC4319071",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 1,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:217",
+   "dokument_id": "PMC5459456",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 8,
+   "lauf_a": "K06",
+   "grund_a": "modell",
+   "lauf_b": "K06",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K06",
+   "wert": 16.0,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:22",
+   "dokument_id": "PMC2972614",
+   "field": "comparator_mean",
+   "zielarm": "comparator",
+   "kandidaten": 40,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:22",
+   "dokument_id": "PMC2972614",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 19,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:22",
+   "dokument_id": "PMC2972614",
+   "field": "intervention_mean",
+   "zielarm": "intervention",
+   "kandidaten": 20,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:22",
+   "dokument_id": "PMC2972614",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 20,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:221",
+   "dokument_id": "PMC5459456",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 23,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:221",
+   "dokument_id": "PMC5459456",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 26,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "K15",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:222",
+   "dokument_id": "PMC5459456",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 23,
+   "lauf_a": "K16",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:222",
+   "dokument_id": "PMC5459456",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 25,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:223",
+   "dokument_id": "PMC5459456",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 23,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "K01",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:252",
+   "dokument_id": "PMC5614421",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 6,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:252",
+   "dokument_id": "PMC5614421",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 6,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:291",
+   "dokument_id": "PMC4215531",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 32,
+   "lauf_a": "K28",
+   "grund_a": "modell",
+   "lauf_b": "K28",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K28",
+   "wert": 14.0,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:295",
+   "dokument_id": "PMC4215531",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 32,
+   "lauf_a": "K10",
+   "grund_a": "modell",
+   "lauf_b": "K10",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K10",
+   "wert": 10.4,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:346",
+   "dokument_id": "PMC5686687",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 3,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": true
+  },
+  {
+   "record_id": "yun2024:346",
+   "dokument_id": "PMC5686687",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 3,
+   "lauf_a": "K01",
+   "grund_a": "modell",
+   "lauf_b": "K01",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K01",
+   "wert": 5.0,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:347",
+   "dokument_id": "PMC5686687",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 3,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": true
+  },
+  {
+   "record_id": "yun2024:347",
+   "dokument_id": "PMC5686687",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 3,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:512",
+   "dokument_id": "PMC4033571",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 10,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:637",
+   "dokument_id": "PMC4132222",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 16,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:643",
+   "dokument_id": "PMC5830087",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 13,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:675",
+   "dokument_id": "PMC4550271",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 20,
+   "lauf_a": "K18",
+   "grund_a": "modell",
+   "lauf_b": "K18",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K18",
+   "wert": 320.0,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:675",
+   "dokument_id": "PMC4550271",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 74,
+   "lauf_a": "K59",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "uneinig",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:676",
+   "dokument_id": "PMC4550271",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 20,
+   "lauf_a": "K18",
+   "grund_a": "modell",
+   "lauf_b": "K18",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K18",
+   "wert": 320.0,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:676",
+   "dokument_id": "PMC4550271",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 74,
+   "lauf_a": "K48",
+   "grund_a": "modell",
+   "lauf_b": "K48",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K48",
+   "wert": 98.0,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:680",
+   "dokument_id": "PMC5777419",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 2,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:681",
+   "dokument_id": "PMC5777419",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 2,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:681",
+   "dokument_id": "PMC5777419",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 8,
+   "lauf_a": "K04",
+   "grund_a": "modell",
+   "lauf_b": "K04",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K04",
+   "wert": 14.6,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:683",
+   "dokument_id": "PMC5777419",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 2,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:683",
+   "dokument_id": "PMC5777419",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 3,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:684",
+   "dokument_id": "PMC5777419",
+   "field": "comparator_standard_deviation",
+   "zielarm": "comparator",
+   "kandidaten": 2,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:684",
+   "dokument_id": "PMC5777419",
+   "field": "intervention_standard_deviation",
+   "zielarm": "intervention",
+   "kandidaten": 7,
+   "lauf_a": "K04",
+   "grund_a": "modell",
+   "lauf_b": "K04",
+   "grund_b": "modell",
+   "status": "auswahl",
+   "wahl": "K04",
+   "wert": 14.8,
+   "geschuetzt": false
+  },
+  {
+   "record_id": "yun2024:99",
+   "dokument_id": "PMC4183415",
+   "field": "comparator_group_size",
+   "zielarm": "comparator",
+   "kandidaten": 2,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": true
+  },
+  {
+   "record_id": "yun2024:99",
+   "dokument_id": "PMC4183415",
+   "field": "intervention_group_size",
+   "zielarm": "intervention",
+   "kandidaten": 3,
+   "lauf_a": "ABSTAIN",
+   "grund_a": "modell",
+   "lauf_b": "ABSTAIN",
+   "grund_b": "modell",
+   "status": "enthaltung",
+   "wahl": null,
+   "wert": null,
+   "geschuetzt": false
+  }
+ ],
+ "sha_eingabe": "1cb8ee9f3c77695ba9f52093fd7f6160c52f88c3d4f73fbbd0a5bffd31b57535",
+ "sha_prompts": "ebce8db0501770b101da302e983d8df36b0567ccf1591e92aed7402f6b520dcf",
+ "modell": "gwdg/glm-5.3"
+}

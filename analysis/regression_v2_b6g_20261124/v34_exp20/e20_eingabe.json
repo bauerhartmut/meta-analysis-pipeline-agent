@@ -1,0 +1,9 @@
+{
+ "zellen": 52,
+ "kandidaten": 683,
+ "kandidaten_median": 8,
+ "kandidaten_max": 74,
+ "sha_eingabe": "1cb8ee9f3c77695ba9f52093fd7f6160c52f88c3d4f73fbbd0a5bffd31b57535",
+ "quelle": "analysis/regression_v2_b6g_20261124/v32_exp18/e18_a_kandidaten.jsonl",
+ "gold_im_prompt": false
+}
