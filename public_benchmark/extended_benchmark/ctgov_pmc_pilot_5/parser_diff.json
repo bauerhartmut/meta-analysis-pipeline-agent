@@ -1,0 +1,314 @@
+{
+  "records": {
+    "ctgov:NCT00940589": {
+      "pmcid": "PMC4069047",
+      "outcome_typ": "continuous",
+      "text_chars": 45927,
+      "abgeschnitten": true,
+      "tabellen_wrap": 7,
+      "tabellen_wrap_mit_table": 7,
+      "tabellen_parser": 7,
+      "tabellen_ohne_kopf": 0,
+      "pipe_zeilen": 169,
+      "goldzellen": 6,
+      "gold_im_roh_xml": 6,
+      "gold_im_harness_text": 6,
+      "gold_im_prompt_fenster": 6,
+      "gold_in_parser_zelle": 6,
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "value": 29.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 26.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "intervention_mean",
+          "value": 0.45,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "value": 5.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_mean",
+          "value": 0.19,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "value": 6.28,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        }
+      ]
+    },
+    "ctgov:NCT02391584": {
+      "pmcid": "PMC6075883",
+      "outcome_typ": "continuous",
+      "text_chars": 36824,
+      "abgeschnitten": false,
+      "tabellen_wrap": 6,
+      "tabellen_wrap_mit_table": 6,
+      "tabellen_parser": 6,
+      "tabellen_ohne_kopf": 1,
+      "pipe_zeilen": 94,
+      "goldzellen": 6,
+      "gold_im_roh_xml": 6,
+      "gold_im_harness_text": 6,
+      "gold_im_prompt_fenster": 6,
+      "gold_in_parser_zelle": 4,
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "value": 28.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 27.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "intervention_mean",
+          "value": -2.9,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "value": 1.4,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_mean",
+          "value": -0.6,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "value": 1.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        }
+      ]
+    },
+    "ctgov:NCT03006978": {
+      "pmcid": "PMC5903489",
+      "outcome_typ": "continuous",
+      "text_chars": 41706,
+      "abgeschnitten": false,
+      "tabellen_wrap": 4,
+      "tabellen_wrap_mit_table": 4,
+      "tabellen_parser": 4,
+      "tabellen_ohne_kopf": 0,
+      "pipe_zeilen": 40,
+      "goldzellen": 6,
+      "gold_im_roh_xml": 6,
+      "gold_im_harness_text": 6,
+      "gold_im_prompt_fenster": 6,
+      "gold_in_parser_zelle": 3,
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "value": 12.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 12.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "intervention_mean",
+          "value": 11.7,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "value": 2.6,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_mean",
+          "value": -0.3,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "value": 1.1,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        }
+      ]
+    },
+    "ctgov:NCT03217136": {
+      "pmcid": "PMC10259210",
+      "outcome_typ": "binary",
+      "text_chars": 36552,
+      "abgeschnitten": false,
+      "tabellen_wrap": 4,
+      "tabellen_wrap_mit_table": 4,
+      "tabellen_parser": 3,
+      "tabellen_ohne_kopf": 0,
+      "pipe_zeilen": 73,
+      "goldzellen": 4,
+      "gold_im_roh_xml": 4,
+      "gold_im_harness_text": 4,
+      "gold_im_prompt_fenster": 4,
+      "gold_in_parser_zelle": 3,
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "value": 70.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 21.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "intervention_events",
+          "value": 56.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_events",
+          "value": 13.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        }
+      ]
+    },
+    "ctgov:NCT03476460": {
+      "pmcid": "PMC10141633",
+      "outcome_typ": "binary",
+      "text_chars": 34139,
+      "abgeschnitten": false,
+      "tabellen_wrap": 6,
+      "tabellen_wrap_mit_table": 6,
+      "tabellen_parser": 3,
+      "tabellen_ohne_kopf": 0,
+      "pipe_zeilen": 132,
+      "goldzellen": 4,
+      "gold_im_roh_xml": 4,
+      "gold_im_harness_text": 4,
+      "gold_im_prompt_fenster": 4,
+      "gold_in_parser_zelle": 2,
+      "gold": [
+        {
+          "field": "intervention_group_size",
+          "value": 123.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "comparator_group_size",
+          "value": 129.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": false
+        },
+        {
+          "field": "intervention_events",
+          "value": 5.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        },
+        {
+          "field": "comparator_events",
+          "value": 4.0,
+          "im_roh_xml": true,
+          "im_harness_text": true,
+          "im_prompt_fenster": true,
+          "in_parser_zelle": true
+        }
+      ]
+    }
+  },
+  "gesamt": {
+    "tabellen_wrap": 27,
+    "tabellen_wrap_mit_table": 27,
+    "tabellen_parser": 23,
+    "pipe_zeilen": 508,
+    "goldzellen": 26,
+    "gold_im_roh_xml": 26,
+    "gold_im_harness_text": 26,
+    "gold_im_prompt_fenster": 26,
+    "gold_in_parser_zelle": 18,
+    "tabellen_ohne_kopf": 1
+  }
+}

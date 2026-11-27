@@ -1,0 +1,419 @@
+{
+  "erstellt": "2026-11-27T14:29:44+00:00",
+  "kandidaten_gesamt": 41,
+  "aufnahmefaehig": 11,
+  "ausgeschlossen": [
+    {
+      "nct": "NCT03047629",
+      "grund": "3 CT.gov-Arme statt 2"
+    },
+    {
+      "nct": "NCT05780424",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; Gold nur 3/4 im 45k-Fenster"
+    },
+    {
+      "nct": "NCT02788188",
+      "grund": "7 CT.gov-Arme statt 2"
+    },
+    {
+      "nct": "NCT00125619",
+      "grund": "Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT01907269",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; Gold nur 3/4 im 45k-Fenster"
+    },
+    {
+      "nct": "NCT05966129",
+      "grund": "Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT01737281",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; Gold nur 2/4 im 45k-Fenster"
+    },
+    {
+      "nct": "NCT02784704",
+      "grund": "CT.gov 11/11 vs. Publikation 177/195 — manuell geprüft"
+    },
+    {
+      "nct": "NCT04702451",
+      "grund": "keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT02427568",
+      "grund": "Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT03176134",
+      "grund": "6 CT.gov-Arme statt 2"
+    },
+    {
+      "nct": "NCT03575468",
+      "grund": "keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT05780437",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; Gold nur 3/4 im 45k-Fenster"
+    },
+    {
+      "nct": "NCT00006184",
+      "grund": "Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT01290614",
+      "grund": "keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT04281901",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; Gold nur 5/6 im 45k-Fenster"
+    },
+    {
+      "nct": "NCT02756949",
+      "grund": "keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT04075318",
+      "grund": "11 CT.gov-Arme statt 2"
+    },
+    {
+      "nct": "NCT03033875",
+      "grund": "3 CT.gov-Arme statt 2; keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT03261401",
+      "grund": "10 CT.gov-Arme statt 2"
+    },
+    {
+      "nct": "NCT04411680",
+      "grund": "Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT05438576",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; beide Armnamen generisch"
+    },
+    {
+      "nct": "NCT00741026",
+      "grund": "keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT03453840",
+      "grund": "4 CT.gov-Arme statt 2; Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT02095951",
+      "grund": "Armname nicht im Dokument"
+    },
+    {
+      "nct": "NCT00529659",
+      "grund": "keine Ergebniszeile mit allen Goldwerten"
+    },
+    {
+      "nct": "NCT03524118",
+      "grund": "6 CT.gov-Arme statt 2"
+    },
+    {
+      "nct": "NCT04905498",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; beide Armnamen generisch"
+    },
+    {
+      "nct": "NCT02765399",
+      "grund": "keine Ergebniszeile mit allen Goldwerten; Gold nur 3/6 im 45k-Fenster"
+    },
+    {
+      "nct": "NCT04544787",
+      "grund": "7 CT.gov-Arme statt 2"
+    }
+  ],
+  "ausgewaehlt": 5,
+  "verteilung": {
+    "studien": 5,
+    "outcome_typen": [
+      "binary",
+      "continuous"
+    ],
+    "mit_tabellenbeleg": 5,
+    "mit_fliess_text": 2,
+    "goldzeile_tabelle": 2,
+    "goldzeile_fliess_text": 3
+  },
+  "gate": {
+    "zwei_ctgov_arme": true,
+    "alle_goldwerte_exakt_im_45k_fenster": true,
+    "goldzeile_alle_werte": true
+  },
+  "records": {
+    "ctgov:NCT00940589": {
+      "pmcid": "PMC4069047",
+      "pmid": "24971004",
+      "outcome": "Change From Baseline to 24 Weeks in ADAS-cog",
+      "outcome_typ": "continuous",
+      "goldzellen": 6,
+      "arme": {
+        "intervention": "Circadin",
+        "comparator": "Placebo"
+      },
+      "beleg": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 29.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table S1"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 26.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table S1"
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": 0.45,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 5.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table S1"
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": 0.19,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 6.28,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        }
+      ]
+    },
+    "ctgov:NCT02391584": {
+      "pmcid": "PMC6075883",
+      "pmid": "29912819",
+      "outcome": "Change From Baseline in Mean Overall ETDQ-7 Scores",
+      "outcome_typ": "continuous",
+      "goldzellen": 6,
+      "arme": {
+        "intervention": "XprESS",
+        "comparator": "Continued medical management"
+      },
+      "beleg": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 28.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 1"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 27.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 2"
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": -2.9,
+          "im_text": true,
+          "stelle": "fliess text",
+          "tabelle": ""
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 1.4,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 1"
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": -0.6,
+          "im_text": true,
+          "stelle": "fliess text",
+          "tabelle": ""
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 1.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 1"
+        }
+      ]
+    },
+    "ctgov:NCT03006978": {
+      "pmcid": "PMC5903489",
+      "pmid": "29692600",
+      "outcome": "Mean Change in Tear Breakup Time From Baseline to Month 1",
+      "outcome_typ": "continuous",
+      "goldzellen": 6,
+      "arme": {
+        "intervention": "TearCare",
+        "comparator": "Warm Compress"
+      },
+      "beleg": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 12.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 12.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "intervention_mean",
+          "arm": "intervention",
+          "value": 11.7,
+          "im_text": true,
+          "stelle": "fliess text",
+          "tabelle": ""
+        },
+        {
+          "field": "intervention_standard_deviation",
+          "arm": "intervention",
+          "value": 2.6,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 3"
+        },
+        {
+          "field": "comparator_mean",
+          "arm": "comparator",
+          "value": -0.3,
+          "im_text": true,
+          "stelle": "fliess text",
+          "tabelle": ""
+        },
+        {
+          "field": "comparator_standard_deviation",
+          "arm": "comparator",
+          "value": 1.1,
+          "im_text": true,
+          "stelle": "fliess text",
+          "tabelle": ""
+        }
+      ]
+    },
+    "ctgov:NCT03217136": {
+      "pmcid": "PMC10259210",
+      "pmid": "37000942",
+      "outcome": "Number of Participants Experiencing ≥1 Adverse Events (AEs)",
+      "outcome_typ": "binary",
+      "goldzellen": 4,
+      "arme": {
+        "intervention": "Ceftolozane/Tazobactam",
+        "comparator": "Meropenem"
+      },
+      "beleg": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 70.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 2."
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 21.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 2."
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 56.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 3."
+        },
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 13.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "TABLE 3."
+        }
+      ]
+    },
+    "ctgov:NCT03476460": {
+      "pmcid": "PMC10141633",
+      "pmid": "37109303",
+      "outcome": "Number of Participants With Acute Kidney Injury During the First 48 Hours After Contrast Administration",
+      "outcome_typ": "binary",
+      "goldzellen": 4,
+      "arme": {
+        "intervention": "Oral Sodium Chloride",
+        "comparator": "Intravenous Sodium Chloride"
+      },
+      "beleg": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 123.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 129.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 5.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        },
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 4.0,
+          "im_text": true,
+          "stelle": "tabelle",
+          "tabelle": "Table 1"
+        }
+      ]
+    }
+  }
+}

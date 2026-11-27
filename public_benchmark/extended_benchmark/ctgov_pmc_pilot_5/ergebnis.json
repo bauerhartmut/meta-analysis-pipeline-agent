@@ -1,0 +1,241 @@
+{
+  "modell": "gwdg/glm-5.3",
+  "prompt_version": "v2_timepoint",
+  "max_tokens": 24000,
+  "kosten": {
+    "prompt_tokens": 52141,
+    "completion_tokens": 3456,
+    "records_mit_antwort": 5
+  },
+  "metriken": {
+    "goldzellen": 26,
+    "zellen": 26,
+    "tp": 26,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "record_exact": 5,
+    "records": 5,
+    "arm_swap_records": 0
+  },
+  "fn_nach_klasse": {
+    "c_parser_oder_fenster": 0,
+    "a_falscher_wert": 0,
+    "a_falsche_bindung": 0,
+    "b_keine_zelle": 0
+  },
+  "felder": {
+    "comparator_events": {
+      "gold": 2,
+      "predicted": 2,
+      "matched": 2,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 2
+    },
+    "comparator_group_size": {
+      "gold": 5,
+      "predicted": 5,
+      "matched": 5,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 5
+    },
+    "comparator_mean": {
+      "gold": 3,
+      "predicted": 3,
+      "matched": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 3
+    },
+    "comparator_standard_deviation": {
+      "gold": 3,
+      "predicted": 3,
+      "matched": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 3
+    },
+    "intervention_events": {
+      "gold": 2,
+      "predicted": 2,
+      "matched": 2,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 2
+    },
+    "intervention_group_size": {
+      "gold": 5,
+      "predicted": 5,
+      "matched": 5,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 5
+    },
+    "intervention_mean": {
+      "gold": 3,
+      "predicted": 3,
+      "matched": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 3
+    },
+    "intervention_standard_deviation": {
+      "gold": 3,
+      "predicted": 3,
+      "matched": 3,
+      "recall": 1.0,
+      "precision": 1.0,
+      "mae": 0.0,
+      "mae_covered": 3
+    }
+  },
+  "records": [
+    {
+      "record_id": "ctgov:NCT00940589",
+      "pmcid": "PMC4069047",
+      "outcome_typ": "continuous",
+      "goldzellen": 6,
+      "zellen": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parse_error": "",
+      "prompt_chars": 45990,
+      "prompt_limited": true,
+      "prompt_tokens": 12719,
+      "completion_tokens": 795,
+      "gold_im_prompt": {
+        "intervention_group_size": true,
+        "comparator_group_size": true,
+        "intervention_mean": true,
+        "intervention_standard_deviation": true,
+        "comparator_mean": true,
+        "comparator_standard_deviation": true
+      },
+      "fn_klassen": [],
+      "fp_zellen": []
+    },
+    {
+      "record_id": "ctgov:NCT02391584",
+      "pmcid": "PMC6075883",
+      "outcome_typ": "continuous",
+      "goldzellen": 6,
+      "zellen": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parse_error": "",
+      "prompt_chars": 37839,
+      "prompt_limited": false,
+      "prompt_tokens": 9800,
+      "completion_tokens": 750,
+      "gold_im_prompt": {
+        "intervention_group_size": true,
+        "comparator_group_size": true,
+        "intervention_mean": true,
+        "intervention_standard_deviation": true,
+        "comparator_mean": true,
+        "comparator_standard_deviation": true
+      },
+      "fn_klassen": [],
+      "fp_zellen": []
+    },
+    {
+      "record_id": "ctgov:NCT03006978",
+      "pmcid": "PMC5903489",
+      "outcome_typ": "continuous",
+      "goldzellen": 6,
+      "zellen": 6,
+      "tp": 6,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parse_error": "",
+      "prompt_chars": 42715,
+      "prompt_limited": false,
+      "prompt_tokens": 9870,
+      "completion_tokens": 910,
+      "gold_im_prompt": {
+        "intervention_group_size": true,
+        "comparator_group_size": true,
+        "intervention_mean": true,
+        "intervention_standard_deviation": true,
+        "comparator_mean": true,
+        "comparator_standard_deviation": true
+      },
+      "fn_klassen": [],
+      "fp_zellen": []
+    },
+    {
+      "record_id": "ctgov:NCT03217136",
+      "pmcid": "PMC10259210",
+      "outcome_typ": "binary",
+      "goldzellen": 4,
+      "zellen": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parse_error": "",
+      "prompt_chars": 37569,
+      "prompt_limited": false,
+      "prompt_tokens": 9954,
+      "completion_tokens": 414,
+      "gold_im_prompt": {
+        "intervention_group_size": true,
+        "comparator_group_size": true,
+        "intervention_events": true,
+        "comparator_events": true
+      },
+      "fn_klassen": [],
+      "fp_zellen": []
+    },
+    {
+      "record_id": "ctgov:NCT03476460",
+      "pmcid": "PMC10141633",
+      "outcome_typ": "binary",
+      "goldzellen": 4,
+      "zellen": 4,
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "f1": 1.0,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "parse_error": "",
+      "prompt_chars": 35216,
+      "prompt_limited": false,
+      "prompt_tokens": 9798,
+      "completion_tokens": 587,
+      "gold_im_prompt": {
+        "intervention_group_size": true,
+        "comparator_group_size": true,
+        "intervention_events": true,
+        "comparator_events": true
+      },
+      "fn_klassen": [],
+      "fp_zellen": []
+    }
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "NCT00940589": {
+    "text_chars": 45927,
+    "prompt_fenster": 45000,
+    "abgeschnitten": true,
+    "pipe_tabellenzeilen": 169,
+    "harness_tabellen": 7,
+    "harness_tabellenkopf": [
+      [
+        "Parameter / N=39 / Mean age (years) ± SD (N) / Age range (years)",
+        "PRM / N=34 / 73.5±8.6 / 52.0–85.0",
+        "Placebo / 77.3±6.6 / 57.0–85.0"
+      ],
+      [
+        "N",
+        "PRM / Mean ± SD",
+        "Placebo / Median",
+        "P *",
+        "N",
+        "Mean ± SD",
+        "Median",
+        "P *",
+        "P **",
+        ""
+      ],
+      [
+        "N",
+        "PRM / (%)",
+        "Placebo / N",
+        "(%)",
+        ""
+      ],
+      [
+        "System organ class/preferred term / N",
+        "PRM N=39 / (%)",
+        "Control N=34 / N",
+        "(%)",
+        ""
+      ],
+      [
+        "N / ADAS-Cog / FAS",
+        "PRM / Mean ± SD",
+        "Placebo / Median",
+        "P *",
+        "N",
+        "Mean ± SD",
+        "Median",
+        "P *",
+        "P **",
+        ""
+      ]
+    ],
+    "gold_im_prompt_fenster": 6,
+    "gold_im_volltext": 6,
+    "gold_in_pipe_zeile": 6,
+    "gold_in_parser_zelle": 6,
+    "zellen": [
+      {
+        "field": "intervention_group_size",
+        "value": 29.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_group_size",
+        "value": 26.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "intervention_mean",
+        "value": 0.45,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "intervention_standard_deviation",
+        "value": 5.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_mean",
+        "value": 0.19,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_standard_deviation",
+        "value": 6.28,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      }
+    ],
+    "arme": [
+      {
+        "rolle": "intervention",
+        "name": "Circadin",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      },
+      {
+        "rolle": "comparator",
+        "name": "Placebo",
+        "quelle": "gruppentitel",
+        "spezifisch": false,
+        "im_volltext": true,
+        "in_pipe_zeile": true
+      }
+    ],
+    "goldzeile": {
+      "ok": true,
+      "beleg": "tabelle",
+      "zeile": "|Changes 24 weeks|29|0.45±5.00|−2.0|0.670|26|0.19±6.28|0.5|0.877|0.448 +++",
+      "kandidaten": 1,
+      "wert_felder": 4
+    }
+  },
+  "NCT02391584": {
+    "text_chars": 36824,
+    "prompt_fenster": 45000,
+    "abgeschnitten": false,
+    "pipe_tabellenzeilen": 94,
+    "harness_tabellen": 6,
+    "harness_tabellenkopf": [
+      [
+        "Characteristic",
+        "Balloon Dilation",
+        "Control",
+        "P Value a"
+      ],
+      [
+        "Baseline Symptom",
+        "Balloon Dilation",
+        "Control",
+        "P Value a"
+      ],
+      [
+        "Procedure Details / Procedure location / Clinic office / Ambulatory surgical center / Hospital outpatient / Anesthesia type / Local anesthesia only / General anesthesia / Converted from local to general / Eustachian tubes treated / Bilateral / Unilateral",
+        "Randomized to Balloon Dilation / N = 30 a / 70.0% (21/30) / 26.7% (8/30) / 3.3% (1/30) / 30.0% (9/30) / 0.0% (0/30) / 66.7% (20/30) / 33.3% (10/30)",
+        "Control Crossed Over to Balloon Dilation / N = 23 / 73.9% (17/23) / 17.4% (4/23) / 8.7% (2/23) / 26.1% (6/23) / 0.0% (0/23) / 78.3% (18/23) / 21.7% (5/23)",
+        "All Participants Undergoing Balloon Dilation / N = 53 / 71.7% (38/53) / 22.6% (12/53) / 5.7% (3/53) / 28.3% (15/53) / 0.0% (0/53)"
+      ],
+      [
+        "Status / Tympanic membrane position / Improved / Not improved",
+        "Balloon Dilation / 66.7% (10/15) / 33.3% (5/15)",
+        "Control / 0.0% (0/12) / 100% (12/12)",
+        "Between Arm P Value / <0.001 a"
+      ],
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    ],
+    "gold_im_prompt_fenster": 6,
+    "gold_im_volltext": 6,
+    "gold_in_pipe_zeile": 4,
+    "gold_in_parser_zelle": 4,
+    "zellen": [
+      {
+        "field": "intervention_group_size",
+        "value": 28.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_group_size",
+        "value": 27.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "intervention_mean",
+        "value": -2.9,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": false,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "intervention_standard_deviation",
+        "value": 1.4,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_mean",
+        "value": -0.6,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": false,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "comparator_standard_deviation",
+        "value": 1.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      }
+    ],
+    "arme": [
+      {
+        "rolle": "intervention",
+        "name": "XprESS",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      },
+      {
+        "rolle": "comparator",
+        "name": "Continued medical management",
+        "quelle": "beschreibung",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      }
+    ],
+    "goldzeile": {
+      "ok": true,
+      "beleg": "fliess_text",
+      "zeile": "Mean (SD) change in overall ETDQ-7 score at 6 weeks was −2.9 (1.4) for balloon dilation compared with −0.6 (1.0) for control: balloon dilation was superior to control ( p  < 0.0001)",
+      "kandidaten": 2,
+      "wert_felder": 4
+    }
+  },
+  "NCT03006978": {
+    "text_chars": 41706,
+    "prompt_fenster": 45000,
+    "abgeschnitten": false,
+    "pipe_tabellenzeilen": 40,
+    "harness_tabellen": 4,
+    "harness_tabellenkopf": [
+      [
+        "Parameter / Age (years)",
+        "Overall (n=24)",
+        "TearCare ® system (n=12)",
+        "Warm compress (n=12)"
+      ],
+      [
+        "End point – mean (SD)",
+        "TearCare ® system (n=12)",
+        "Warm compress (n=12)"
+      ],
+      [
+        "Study visit / Mean (SD) (n=12)",
+        "TearCare ® system / Difference from baseline (SD)",
+        "Warm compress / Mean (SD) (n=12)",
+        "Difference from baseline (SD)",
+        ""
+      ],
+      [
+        "Study visit / Mean (SD) (n=12)",
+        "TearCare ® system / Difference from baseline",
+        "Warm compress / Mean (SD) (n=12)",
+        "Difference from baseline",
+        ""
+      ]
+    ],
+    "gold_im_prompt_fenster": 6,
+    "gold_im_volltext": 6,
+    "gold_in_pipe_zeile": 3,
+    "gold_in_parser_zelle": 3,
+    "zellen": [
+      {
+        "field": "intervention_group_size",
+        "value": 12.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_group_size",
+        "value": 12.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "intervention_mean",
+        "value": 11.7,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": false,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "intervention_standard_deviation",
+        "value": 2.6,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_mean",
+        "value": -0.3,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": false,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "comparator_standard_deviation",
+        "value": 1.1,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": false,
+        "in_parser_zelle": false
+      }
+    ],
+    "arme": [
+      {
+        "rolle": "intervention",
+        "name": "TearCare",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": true
+      },
+      {
+        "rolle": "comparator",
+        "name": "Warm Compress",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": true
+      }
+    ],
+    "goldzeile": {
+      "ok": true,
+      "beleg": "fliess_text",
+      "zeile": "At the 1-month follow-up, TearCare subjects demonstrated an improvement from baseline in mean (±SD) TBUT of 11.7±2.6 seconds compared with an average worsening of −0.3±1.1 seconds for subjects in the WC group ( p <0.0001)",
+      "kandidaten": 2,
+      "wert_felder": 4
+    }
+  },
+  "NCT03217136": {
+    "text_chars": 36552,
+    "prompt_fenster": 45000,
+    "abgeschnitten": false,
+    "pipe_tabellenzeilen": 73,
+    "harness_tabellen": 3,
+    "harness_tabellenkopf": [
+      [
+        "Age group / n",
+        "C/T + MTZ * / Dose",
+        "MEM + pbo * / n",
+        "Dose",
+        ""
+      ],
+      [
+        "Characteristic",
+        "C/T + MTZ (N = 70)",
+        "MEM + placebo (N = 21)"
+      ],
+      [
+        "AE category, n (%) / Overall AE summary",
+        "C/T + MTZ (N=70)",
+        "MEM + placebo (N=21)",
+        "Difference * (95% CI)"
+      ]
+    ],
+    "gold_im_prompt_fenster": 4,
+    "gold_im_volltext": 4,
+    "gold_in_pipe_zeile": 4,
+    "gold_in_parser_zelle": 3,
+    "zellen": [
+      {
+        "field": "intervention_group_size",
+        "value": 70.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "comparator_group_size",
+        "value": 21.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "intervention_events",
+        "value": 56.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_events",
+        "value": 13.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      }
+    ],
+    "arme": [
+      {
+        "rolle": "intervention",
+        "name": "Ceftolozane/Tazobactam",
+        "quelle": "interventionsname",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      },
+      {
+        "rolle": "comparator",
+        "name": "Meropenem",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      }
+    ],
+    "goldzeile": {
+      "ok": true,
+      "beleg": "tabelle",
+      "zeile": "|≥1 AE|56 (80.0)|13 (61.9)|18.1 (−2.6 to 41.1)",
+      "kandidaten": 2,
+      "wert_felder": 2
+    }
+  },
+  "NCT03476460": {
+    "text_chars": 34139,
+    "prompt_fenster": 45000,
+    "abgeschnitten": false,
+    "pipe_tabellenzeilen": 132,
+    "harness_tabellen": 3,
+    "harness_tabellenkopf": [
+      [
+        "eGFR, mL/min/1.73 m 2",
+        "Per-Protocol Population / Oral NaCl Hydration (n = 123)",
+        "Intravenous Hydration (n = 129)",
+        "p"
+      ],
+      [
+        "Total adverse events / Total adverse events related to study treatment",
+        "Safety Population / Oral NaCl Hydration (n = 134) / 31 (23.1%) / 27 (20.1%)",
+        "Intravenous Hydration (n = 137) / 6 (4.4%) / 2 (1.5%)"
+      ],
+      [
+        "Variable / Oral NaCl Hydration (n = 134) / eGFR, mL/min/1.73 m 2",
+        "Intention-to-Treat Population / Intravenous Hydration (n = 137)",
+        "p",
+        ""
+      ]
+    ],
+    "gold_im_prompt_fenster": 4,
+    "gold_im_volltext": 4,
+    "gold_in_pipe_zeile": 4,
+    "gold_in_parser_zelle": 2,
+    "zellen": [
+      {
+        "field": "intervention_group_size",
+        "value": 123.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "comparator_group_size",
+        "value": 129.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": false
+      },
+      {
+        "field": "intervention_events",
+        "value": 5.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      },
+      {
+        "field": "comparator_events",
+        "value": 4.0,
+        "im_volltext": true,
+        "im_prompt_fenster": true,
+        "in_pipe_zeile": true,
+        "in_parser_zelle": true
+      }
+    ],
+    "arme": [
+      {
+        "rolle": "intervention",
+        "name": "Oral Sodium Chloride",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      },
+      {
+        "rolle": "comparator",
+        "name": "Intravenous Sodium Chloride",
+        "quelle": "gruppentitel",
+        "spezifisch": true,
+        "im_volltext": true,
+        "in_pipe_zeile": false
+      }
+    ],
+    "goldzeile": {
+      "ok": true,
+      "beleg": "fliess_text",
+      "zeile": "2745 jclinmed Journal of Clinical Medicine J Clin Med Multidisciplinary Digital Publishing Institute (MDPI) PMC10141633 10141633 10141633 37109303 10.3390/jcm12082965 Oral Sodium Chloride in the Prevention of Contrast-Associated Acute Kidney Injury in Elderly Outpatients: The PNIC-Na Randomized Non-Inferiority Trial Suárez Carantoña Cecilia Writing – original draft, Writing – review & editing 1 2 * Escobar Cervantes Carlos Writing – review & editing 3 Fabregate Martín Conceptualization, Methodology, Formal analysis, Writing – review & editing 1 López Rodríguez Mónica Validation 1 2 Bara Ledesma Nuria Software 1 Soto Pérez-Olivares Javier Methodology 4 5 Ruiz Ortega Raúl Antonio Validation 1 2 López Castellanos Genoveva Validation 1 2 Olavarría Delgado Andreina Investigation 5 Blázquez Sánchez Javier Conceptualization 5 Gómez del Olmo Vicente Validation 1 2 Moralejo Martín Myriam Data curation 1 Pumares Álvarez María Belén Data curation 1 Sánchez Gallego María de la Concepción 1 Llàcer Pau Visualization 1 2 Liaño Fernando Conceptualization 6 Manzano Luis Conceptualization, Project administration, Funding acquisition 1 2 * Zhou Dong Academic Editor Haase-Fielitz Anja Academic Editor 1 Internal Medicine Department, Hospital Universitario Ramón y Cajal, IRYCIS, CTRA M-607 Colmenar Viejo, Km 9.10, 28034 Madrid, Spain 2 Faculty of Medicine and Health Sciences, Universidad de Alcalá (UAH), Pl",
+      "kandidaten": 21,
+      "wert_felder": 2
+    }
+  }
+}
