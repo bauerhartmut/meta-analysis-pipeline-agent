@@ -1,0 +1,31 @@
+{
+ "labels": {
+  "labels": 2547,
+  "offen": 2080,
+  "aufgeloest": 466,
+  "evidenz_rolle": 68,
+  "evidenz_prosa": 367,
+  "evidenz_alias": 70,
+  "evidenz_armname": 20,
+  "mehrdeutig": 1
+ },
+ "zellen": {
+  "qualifiziert": 52,
+  "treffer_qualifiziert": 33,
+  "kein_treffer_qualifiziert": 136,
+  "kein_zielarm": 21,
+  "kein_kandidat": 96
+ },
+ "qualifizierte_goldkandidaten": 33,
+ "qualifizierte_treffer": 33,
+ "evidenz_arten_qualifiziert": {
+  "rolle": 197,
+  "lexikon": 8,
+  "prosa": 516,
+  "alias": 339,
+  "armname": 164
+ },
+ "sha256": "b859f6df9c6b672e0a9317a78b9e9bb0559673eff7ef61e57c5b36f281ad03e5",
+ "zellen_datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v33_exp19/e19_zellen.jsonl",
+ "qualifiziert_datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v33_exp19/e19_qualifiziert.jsonl"
+}
