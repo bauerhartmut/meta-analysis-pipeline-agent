@@ -1,0 +1,2248 @@
+{
+ "stand": "2026-11-27T21:45:44+00:00",
+ "phase": "C (vollstaendige Zugangspruefung des gewaehlten Kandidaten)",
+ "kandidat": {
+  "pmid": "26979548",
+  "pmcid": "PMC4793156",
+  "doi": "10.1136/bmj.i1102",
+  "titel": "The impact of communicating genetic risks of disease on risk-reducing health behaviour: systematic review with meta-analysis.",
+  "journal": "",
+  "jahr": "2016",
+  "zitationen": 370,
+  "lizenz": "cc by",
+  "has_suppl": "Y",
+  "autoren": "Hollands GJ, French DP, Griffin SJ, Prevost AT, Sutton S, King S, Marteau TM.",
+  "k_abstract": 18,
+  "k_stelle": "",
+  "k_hinweis": 18,
+  "endpunkte_abstract": 3,
+  "kontinuierlich": true,
+  "slug": "hollands2016-26979548",
+  "sr_xml": {
+   "datei": "data/meta_nachbau/phase_c_kandidaten/sr_cache/PMC4793156.xml",
+   "sha256": "5bcdf20f5a7cf9ab7fb12228037f71989e98da03a2fd8086bacc62fd52cf1d43",
+   "http_status": 200,
+   "fehler": ""
+  },
+  "sr_tables": 1,
+  "sr_figures": 5,
+  "sr_suppl_elemente": 2,
+  "k_im_text": [],
+  "refs": 51,
+  "refs_mit_id": 51,
+  "refs_quelle": "Europe-PMC-Referenzendpunkt",
+  "rct_anfragen": 2,
+  "rcts_erkannt": 20,
+  "rcts_mit_pmcid": 14,
+  "oa_quote_epmc": 0.7,
+  "doi_quote": 0.0,
+  "id_quote": 1.0,
+  "doppelverdacht": 0,
+  "zitatzahl_ueber_bericht": false,
+  "doppel_beispiele": [],
+  "punkte": 7.0,
+  "gruende": [
+   "k im Zielbereich",
+   "Supplementary vorhanden",
+   ">= 3 Endpunkte mit KI im Abstract",
+   "kontinuierliche Effektmasse berichtet",
+   "Zitatzahl passt zur berichteten Studienzahl",
+   ">= 90 % der Zitate mit DOI oder PMID"
+  ],
+  "gate_studien": true,
+  "gate_oa": false,
+  "gate_endpunkte": true,
+  "gate_identitaet": true,
+  "alle_gates": false
+ },
+ "grundlage": "Referenzliste des OA-Volltexts PMC4793156 (Europe PMC fullTextXML), gefiltert auf PMID-bzw. DOI-Treffer mit Publikationstyp \"Randomized Controlled Trial\"",
+ "soll": 20,
+ "studien": [
+  {
+   "studie": "Nielsen DE 2014",
+   "doi": "10.1371/journal.pone.0112665",
+   "pmid": "25398084",
+   "pmcid": "PMC4232422",
+   "titel": "Disclosure of genetic information and change in dietary intake: a randomized controlled trial.",
+   "erstautor": "Nielsen DE",
+   "jahr": "2014",
+   "epmc": {
+    "pmid": "25398084",
+    "pmcid": "PMC4232422",
+    "doi": "10.1371/journal.pone.0112665",
+    "titel": "Disclosure of genetic information and change in dietary intake: a randomized controlled trial.",
+    "journal": "",
+    "jahr": "2014",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1371/journal.pone.0112665"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4232422"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4232422?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 96675,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4232422.xml",
+    "sha256": "49be1ae660460864efccb08a522386694d80f6634c89eedd1f6db364424be4fe",
+    "struktur": {
+     "body_zeichen": 35377,
+     "tables": 3,
+     "figures": 1,
+     "referenzen": 41,
+     "abschnitte": 26,
+     "suppl_elemente": 4,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Introduction",
+      "Materials and Methods",
+      "Ethics Statement",
+      "Study Design and Subjects",
+      "Dietary Reports and Recommendations",
+      "Study outcomes",
+      "Statistical Analyses",
+      "Results",
+      "Subject Characteristics",
+      "Changes in Dietary Intakes",
+      "Discussion",
+      "Supporting Information"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/zip",
+    "bytes": 420962,
+    "fehler": "",
+    "dateien": [
+     {
+      "name": "pone.0112665.t003.jpg",
+      "bytes": 66120
+     },
+     {
+      "name": "pone.0112665.g001.gif",
+      "bytes": 13885
+     },
+     {
+      "name": "pone.0112665.t001.gif",
+      "bytes": 10501
+     },
+     {
+      "name": "pone.0112665.g001.jpg",
+      "bytes": 139633
+     },
+     {
+      "name": "pone.0112665.s002.docx",
+      "bytes": 16925
+     },
+     {
+      "name": "pone.0112665.s001.doc",
+      "bytes": 218624
+     },
+     {
+      "name": "pone.0112665.t002.jpg",
+      "bytes": 42647
+     },
+     {
+      "name": "pone.0112665.t003.gif",
+      "bytes": 10346
+     },
+     {
+      "name": "pone.0112665.t001.jpg",
+      "bytes": 81360
+     },
+     {
+      "name": "pone.0112665.t002.gif",
+      "bytes": 8844
+     }
+    ],
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4232422_suppl.zip",
+    "sha256": "2b43beeb97db7c890bd3dac524a7f1c7e2c89b90a9ebe3452f2c01b8a9856009"
+   },
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 35377 Zeichen Fliesstext, 3 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "ja (10 Dateien)",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC4232422, Lizenz=cc by",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4232422.xml",
+    "Volltext PMC4232422 via lokal vorhanden (Wiederaufnahme): HTTP 0, 96675 Bytes",
+    "Supplementary: 10 Dateien"
+   ]
+  },
+  {
+   "studie": "Weinberg DS 2014",
+   "doi": "10.7326/m14-0765",
+   "pmid": "25329201",
+   "pmcid": "PMC4412019",
+   "titel": "Genetic and environmental risk assessment and colorectal cancer screening in an average-risk population: a randomized trial.",
+   "erstautor": "Weinberg DS",
+   "jahr": "2014",
+   "epmc": {
+    "pmid": "25329201",
+    "pmcid": "PMC4412019",
+    "doi": "10.7326/m14-0765",
+    "titel": "Genetic and environmental risk assessment and colorectal cancer screening in an average-risk population: a randomized trial.",
+    "journal": "",
+    "jahr": "2014",
+    "is_open_access": "N",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.7326/M14-0765"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4412019"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4412019?pdf=render"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.7326/m14-0765"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 122501,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4412019_efetch.xml",
+    "sha256": "d351ffed4df0c5cc3b40c714a13d747c96f109d5603389836345fb7592984f3a",
+    "struktur": {
+     "body_zeichen": 25015,
+     "tables": 6,
+     "figures": 1,
+     "referenzen": 33,
+     "abschnitte": 23,
+     "suppl_elemente": 1,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Introduction",
+      "Methods",
+      "Design Overview",
+      "Setting and Participants",
+      "Randomization and Intervention",
+      "GERA Intervention Arm",
+      "Usual care (control) Arm",
+      "Outcomes and Follow-up",
+      "Statistical Analysis",
+      "Results",
+      "Discussion",
+      "Supplementary Material"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 296,
+    "fehler": "kein ZIP",
+    "dateien": [],
+    "datei": "",
+    "sha256": ""
+   },
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 25015 Zeichen Fliesstext, 6 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "im XML verlinkt, nicht geladen",
+   "einschraenkungen": [
+    "hasSuppl=Y, ZIP nicht abrufbar: kein ZIP"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=Y, PMCID=PMC4412019, Lizenz=-",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4412019_efetch.xml",
+    "Volltext PMC4412019 via lokal vorhanden (Wiederaufnahme): HTTP 0, 122501 Bytes"
+   ]
+  },
+  {
+   "studie": "Chao S 2008",
+   "doi": "10.1097/wad.0b013e31815a9dcc",
+   "pmid": "18317253",
+   "pmcid": "PMC2483341",
+   "titel": "Health behavior changes after genetic risk assessment for Alzheimer disease: The REVEAL Study.",
+   "erstautor": "Chao S",
+   "jahr": "2008",
+   "epmc": {
+    "pmid": "18317253",
+    "pmcid": "PMC2483341",
+    "doi": "10.1097/wad.0b013e31815a9dcc",
+    "titel": "Health behavior changes after genetic risk assessment for Alzheimer disease: The REVEAL Study.",
+    "journal": "",
+    "jahr": "2008",
+    "is_open_access": "N",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "abs",
+      "site": "www.alzheimerjournal.com",
+      "url": "http://content.wkhealth.com/linkback/openurl?issn=0893-0341&volume=22&issue=1&spage=94"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1097/WAD.0b013e31815a9dcc"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC2483341"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC2483341?pdf=render"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1097/wad.0b013e31815a9dcc"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 0,
+    "fehler": "http 500; NCBI efetch: nur 0 Zeichen Fliesstext, vermutlich nur Abstract",
+    "datei": "",
+    "sha256": "",
+    "struktur": {}
+   },
+   "suppl": {},
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "green",
+    "oa_url": "http://europepmc.org/articles/PMC2483341",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "",
+     "landing_page_url": "http://europepmc.org/articles/PMC2483341",
+     "lizenz": "",
+     "version": "acceptedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1097/wad.0b013e31815a9dcc",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Alzheimer Disease & Associated Disorders"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/18317253",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://kclpure.kcl.ac.uk/portal/en/publications/12d62a1e-85b4-4f0d-a189-6812f3d85d37",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Research Portal (King's College London)"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "http://europepmc.org/articles/PMC2483341",
+      "lizenz": "",
+      "version": "acceptedVersion",
+      "host_type": "repository",
+      "quelle": "Europe PMC (PubMed Central)"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2483341/",
+      "lizenz": "",
+      "version": "acceptedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "Volltext PMC2483341: http 500; NCBI efetch: nur 0 Zeichen Fliesstext, vermutlich nur Abstract"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=Y, PMCID=PMC2483341, Lizenz=-"
+   ]
+  },
+  {
+   "studie": "Meisel SF 2012",
+   "doi": "10.1186/1745-6215-13-235",
+   "pmid": "23216922",
+   "pmcid": "PMC3575361",
+   "titel": "Genetic test feedback with weight control advice: study protocol for a randomized controlled trial.",
+   "erstautor": "Meisel SF",
+   "jahr": "2012",
+   "epmc": {
+    "pmid": "23216922",
+    "pmcid": "PMC3575361",
+    "doi": "10.1186/1745-6215-13-235",
+    "titel": "Genetic test feedback with weight control advice: study protocol for a randomized controlled trial.",
+    "journal": "",
+    "jahr": "2012",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1186/1745-6215-13-235"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3575361"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3575361?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 77717,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3575361.xml",
+    "sha256": "c30da8e5ec1a130d173b3c111fdb396a91a8c53bc0f9d479060ddcb7d0b88749",
+    "struktur": {
+     "body_zeichen": 29129,
+     "tables": 0,
+     "figures": 1,
+     "referenzen": 41,
+     "abschnitte": 40,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Background",
+      "Study objectives and hypotheses",
+      "Primary research objective",
+      "Secondary research objectives",
+      "Methods/design",
+      "Study design",
+      "Intervention group (‘Feedback and Advice’ group)",
+      "Control group (‘Advice Only’ group)",
+      "Randomization",
+      "Minimizing other sources of bias",
+      "Recruitment and consent",
+      "Participants"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 29129 Zeichen Fliesstext, 0 Tabellen, 1 Abbildungen)",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC3575361, Lizenz=cc by",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3575361.xml",
+    "Volltext PMC3575361 via lokal vorhanden (Wiederaufnahme): HTTP 0, 77717 Bytes"
+   ]
+  },
+  {
+   "studie": "Komiya Y 2006",
+   "doi": "10.1539/joh.48.161",
+   "pmid": "16788276",
+   "pmcid": "",
+   "titel": "Application of aldehyde dehydrogenase 2 (ALDH2) genetic diagnosis in support of decreasing alcohol intake.",
+   "erstautor": "Komiya Y",
+   "jahr": "2006",
+   "epmc": {
+    "pmid": "16788276",
+    "pmcid": "",
+    "doi": "10.1539/joh.48.161",
+    "titel": "Application of aldehyde dehydrogenase 2 (ALDH2) genetic diagnosis in support of decreasing alcohol intake.",
+    "journal": "",
+    "jahr": "2006",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1539/joh.48.161"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": "",
+    "best": {
+     "is_oa": false,
+     "pdf_url": "",
+     "landing_page_url": "",
+     "lizenz": "",
+     "version": ""
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1539/joh.48.161",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Journal of Occupational Health"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/16788276",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "is_open_access": false,
+    "pdf_url": "",
+    "lizenz": "",
+    "status": "CLOSED"
+   },
+   "pdf": {},
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-"
+   ]
+  },
+  {
+   "studie": "Whitwell SC 2011",
+   "doi": "10.1186/1471-2458-11-44",
+   "pmid": "21247480",
+   "pmcid": "PMC3036624",
+   "titel": "Trial Protocol: Communicating DNA-based risk assessments for Crohn's disease: a randomised controlled trial assessing impact upon stopping smoking.",
+   "erstautor": "Whitwell SC",
+   "jahr": "2011",
+   "epmc": {
+    "pmid": "21247480",
+    "pmcid": "PMC3036624",
+    "doi": "10.1186/1471-2458-11-44",
+    "titel": "Trial Protocol: Communicating DNA-based risk assessments for Crohn's disease: a randomised controlled trial assessing impact upon stopping smoking.",
+    "journal": "",
+    "jahr": "2011",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "abs",
+      "site": "BioMedCentral",
+      "url": "http://www.biomedcentral.com/1471-2458/11/44/abstract"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "BioMedCentral",
+      "url": "http://www.biomedcentral.com/1471-2458/11/44"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "BioMedCentral",
+      "url": "http://www.biomedcentral.com/content/pdf/1471-2458-11-44.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1186/1471-2458-11-44"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3036624"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3036624?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 67911,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3036624.xml",
+    "sha256": "50516059865ffbeec277879601991cbde1ce6f59445de8d7ee7e8df51cc8f579",
+    "struktur": {
+     "body_zeichen": 32280,
+     "tables": 2,
+     "figures": 1,
+     "referenzen": 27,
+     "abschnitte": 51,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": false,
+     "hat_diskussion": false,
+     "hat_fazit": false,
+     "abschnittstitel": [
+      "Background",
+      "Objective and hypotheses",
+      "Hypothesis I (Main hypothesis)",
+      "Hypothesis II",
+      "Hypothesis III",
+      "Methods/Design",
+      "Trial design (see Figure 1)",
+      "Participants",
+      "Interventions",
+      "Communication of risk assessment for Crohn's disease",
+      "Comparison (non-DNA) arm",
+      "Intervention (DNA) arm"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "eingeschraenkt (32280 Zeichen Fliesstext, 2 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "Abschnittstitel ohne Ergebnisse/Diskussion/Fazit"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC3036624, Lizenz=cc by",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3036624.xml",
+    "Volltext PMC3036624 via lokal vorhanden (Wiederaufnahme): HTTP 0, 67911 Bytes"
+   ]
+  },
+  {
+   "studie": "Hendershot CS 2010",
+   "doi": "10.1007/s12160-010-9207-3",
+   "pmid": "20652463",
+   "pmcid": "PMC2977977",
+   "titel": "Evaluation of a brief web-based genetic feedback intervention for reducing alcohol-related health risks associated with ALDH2.",
+   "erstautor": "Hendershot CS",
+   "jahr": "2010",
+   "epmc": {
+    "pmid": "20652463",
+    "pmcid": "PMC2977977",
+    "doi": "10.1007/s12160-010-9207-3",
+    "titel": "Evaluation of a brief web-based genetic feedback intervention for reducing alcohol-related health risks associated with ALDH2.",
+    "journal": "",
+    "jahr": "2010",
+    "is_open_access": "N",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://academic.oup.com/abm/article-pdf/40/1/77/22068631/12160_2010_article_9207.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1007/s12160-010-9207-3"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC2977977"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC2977977?pdf=render"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1007/s12160-010-9207-3"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "NCBI efetch (db=pmc)",
+    "http_status": 200,
+    "content_type": "text/xml; charset=UTF-8",
+    "bytes": 121040,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC2977977_efetch.xml",
+    "sha256": "f6f99fbb5455e6e704d8d7609e8bea046f46d885f496c65b9fce05e4dbf64d93",
+    "struktur": {
+     "body_zeichen": 34207,
+     "tables": 2,
+     "figures": 2,
+     "referenzen": 55,
+     "abschnitte": 23,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Method",
+      "Participants",
+      "Study Design",
+      "Personalized Genetic Feedback",
+      "Attention-Control Feedback",
+      "Overview and Theoretical Basis of Primary and Secondary Outcome Variables",
+      "Alcohol Use",
+      "Risk Perception",
+      "Motivation",
+      "Behavioral Intentions",
+      "Fear Arousal",
+      "Alcohol Expectancies"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 34207 Zeichen Fliesstext, 2 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=Y, PMCID=PMC2977977, Lizenz=-",
+    "Volltext PMC2977977 via NCBI efetch (db=pmc): HTTP 200, 121040 Bytes"
+   ]
+  },
+  {
+   "studie": "Myers RE 2011",
+   "doi": "10.1016/j.cct.2010.08.013",
+   "pmid": "20828635",
+   "pmcid": "PMC3006063",
+   "titel": "A randomized trial of genetic and environmental risk assessment (GERA) for colorectal cancer risk in primary care: trial design and baseline findings.",
+   "erstautor": "Myers RE",
+   "jahr": "2011",
+   "epmc": {
+    "pmid": "20828635",
+    "pmcid": "PMC3006063",
+    "doi": "10.1016/j.cct.2010.08.013",
+    "titel": "A randomized trial of genetic and environmental risk assessment (GERA) for colorectal cancer risk in primary care: trial design and baseline findings.",
+    "journal": "",
+    "jahr": "2011",
+    "is_open_access": "N",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://europepmc.org/articles/pmc3006063?pdf=render"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1016/j.cct.2010.08.013"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3006063"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3006063?pdf=render"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1016/j.cct.2010.08.013"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "NCBI efetch (db=pmc)",
+    "http_status": 200,
+    "content_type": "text/xml; charset=UTF-8",
+    "bytes": 90603,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3006063_efetch.xml",
+    "sha256": "88183014f3e06305f6ccc74e3e47726b5bdd6fa5878857a8884809389030a690",
+    "struktur": {
+     "body_zeichen": 24117,
+     "tables": 2,
+     "figures": 1,
+     "referenzen": 36,
+     "abschnitte": 19,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "1. Introduction",
+      "2. Methods",
+      "2.1. Participant enrollment",
+      "2.2. Baseline telephone survey",
+      "2.3. Sample size and power estimates",
+      "2.4. Study contacts after randomization",
+      "2.5. Follow-up survey",
+      "2.6. CRC screening kit mailing",
+      "2.7. Endpoint survey",
+      "2.8. Measurement of CRC screening use",
+      "3. Results",
+      "4. Discussion and Conclusion"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 24117 Zeichen Fliesstext, 2 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=Y, PMCID=PMC3006063, Lizenz=-",
+    "Volltext PMC3006063 via NCBI efetch (db=pmc): HTTP 200, 90603 Bytes"
+   ]
+  },
+  {
+   "studie": "Hollands GJ 2012",
+   "doi": "10.1136/bmj.e4708",
+   "pmid": "22822007",
+   "pmcid": "PMC3401124",
+   "titel": "Effect of communicating DNA based risk assessments for Crohn's disease on smoking cessation: randomised controlled trial.",
+   "erstautor": "Hollands GJ",
+   "jahr": "2012",
+   "epmc": {
+    "pmid": "22822007",
+    "pmcid": "PMC3401124",
+    "doi": "10.1136/bmj.e4708",
+    "titel": "Effect of communicating DNA based risk assessments for Crohn's disease on smoking cessation: randomised controlled trial.",
+    "journal": "",
+    "jahr": "2012",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://www.bmj.com/content/bmj/345/bmj.e4708.full.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1136/bmj.e4708"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3401124"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 83528,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3401124.xml",
+    "sha256": "cbc204eea62fc99fe9b214b4b8a0fdaf43e967c9fcac3a6e2ac51306f94033bc",
+    "struktur": {
+     "body_zeichen": 32829,
+     "tables": 3,
+     "figures": 2,
+     "referenzen": 41,
+     "abschnitte": 36,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Introduction",
+      "Hypotheses tested in trial",
+      "Hypothesis 1",
+      "Hypothesis 2 (effect of communicating presence of risk increasing mutations)",
+      "Hypothesis 3 (effect of communicating absence of risk increasing mutations)",
+      "Methods",
+      "Interventions",
+      "Risk assessment for Crohn’s disease",
+      "Brief advice on smoking cessation",
+      "Recruitment and follow-up procedures",
+      "Outcomes",
+      "Primary outcome"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 32829 Zeichen Fliesstext, 3 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC3401124, Lizenz=cc by-nc",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3401124.xml",
+    "Volltext PMC3401124 via lokal vorhanden (Wiederaufnahme): HTTP 0, 83528 Bytes"
+   ]
+  },
+  {
+   "studie": "Godino JG 2012",
+   "doi": "10.1186/1471-2458-12-444",
+   "pmid": "22708638",
+   "pmcid": "PMC3490832",
+   "titel": "Effect of communicating genetic and phenotypic risk for type 2 diabetes in combination with lifestyle advice on objectively measured physical activity: protocol of a randomised controlled trial.",
+   "erstautor": "Godino JG",
+   "jahr": "2012",
+   "epmc": {
+    "pmid": "22708638",
+    "pmcid": "PMC3490832",
+    "doi": "10.1186/1471-2458-12-444",
+    "titel": "Effect of communicating genetic and phenotypic risk for type 2 diabetes in combination with lifestyle advice on objectively measured physical activity: protocol of a randomised controlled trial.",
+    "journal": "",
+    "jahr": "2012",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1186/1471-2458-12-444"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3490832"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3490832?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 147902,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3490832.xml",
+    "sha256": "576020772dfeec4aaece976157fd9263ae767b8cbada53f803511ee0bdc5ddc6",
+    "struktur": {
+     "body_zeichen": 58468,
+     "tables": 1,
+     "figures": 1,
+     "referenzen": 94,
+     "abschnitte": 34,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": false,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Background",
+      "Objectives",
+      "Methods",
+      "Study design",
+      "Recruitment",
+      "Baseline assessment",
+      "Randomisation, allocation concealment and blinding",
+      "Intervention",
+      "Genetic risk estimate",
+      "Phenotypic risk estimate",
+      "Standard lifestyle advice",
+      "Immediate post-intervention assessment"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "eingeschraenkt (58468 Zeichen Fliesstext, 1 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "Abschnittstitel ohne Ergebnisse"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC3490832, Lizenz=cc by",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3490832.xml",
+    "Volltext PMC3490832 via lokal vorhanden (Wiederaufnahme): HTTP 0, 147902 Bytes"
+   ]
+  },
+  {
+   "studie": "Lerman C 1997",
+   "doi": "10.1037//0278-6133.16.1.87",
+   "pmid": "9028818",
+   "pmcid": "",
+   "titel": "Incorporating biomarkers of exposure and genetic susceptibility into smoking cessation treatment: effects on smoking-related cognitions, emotions, and behavior change.",
+   "erstautor": "Lerman C",
+   "jahr": "1997",
+   "epmc": {
+    "pmid": "9028818",
+    "pmcid": "",
+    "doi": "10.1037//0278-6133.16.1.87",
+    "titel": "Incorporating biomarkers of exposure and genetic susceptibility into smoking cessation treatment: effects on smoking-related cognitions, emotions, and behavior change.",
+    "journal": "",
+    "jahr": "1997",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1037//0278-6133.16.1.87"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": "",
+    "best": {
+     "is_oa": false,
+     "pdf_url": "",
+     "landing_page_url": "",
+     "lizenz": "",
+     "version": ""
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1037/0278-6133.16.1.87",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Health Psychology"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1037//0278-6133.16.1.87",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Health Psychology"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/9028818",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://hdl.handle.net/10822/530370",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "DigitalGeorgetown (Georgetown University Library)"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "is_open_access": false,
+    "pdf_url": "",
+    "lizenz": "",
+    "status": "CLOSED"
+   },
+   "pdf": {},
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-"
+   ]
+  },
+  {
+   "studie": "Meisel SF 2015",
+   "doi": "10.1002/oby.20958",
+   "pmid": "25522302",
+   "pmcid": "PMC4361051",
+   "titel": "Genetic susceptibility testing and readiness to control weight: Results from a randomized controlled trial.",
+   "erstautor": "Meisel SF",
+   "jahr": "2015",
+   "epmc": {
+    "pmid": "25522302",
+    "pmcid": "PMC4361051",
+    "doi": "10.1002/oby.20958",
+    "titel": "Genetic susceptibility testing and readiness to control weight: Results from a randomized controlled trial.",
+    "journal": "",
+    "jahr": "2015",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1002/oby.20958"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4361051"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4361051?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 84379,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4361051.xml",
+    "sha256": "3d91633c307c30b975b5d9e47c05d74e307dde1b2028b1ba123a74a3d6cc410e",
+    "struktur": {
+     "body_zeichen": 24970,
+     "tables": 5,
+     "figures": 3,
+     "referenzen": 34,
+     "abschnitte": 35,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Introduction",
+      "Study objectives",
+      "Primary research objective",
+      "Secondary research objectives",
+      "Methods",
+      "Study design",
+      "Participants",
+      "Study setting",
+      "Interventions",
+      "DNA collection and genotyping",
+      "Weight control leaflet",
+      "Intervention group (feedback and advice, “FA” group)"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 24970 Zeichen Fliesstext, 5 Tabellen, 3 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC4361051, Lizenz=cc by",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC4361051.xml",
+    "Volltext PMC4361051 via lokal vorhanden (Wiederaufnahme): HTTP 0, 84379 Bytes"
+   ]
+  },
+  {
+   "studie": "Glanz K 2013",
+   "doi": "10.1158/1055-9965.epi-12-1174",
+   "pmid": "23392000",
+   "pmcid": "PMC3617083",
+   "titel": "Melanoma genetic testing, counseling, and adherence to skin cancer prevention and detection behaviors.",
+   "erstautor": "Glanz K",
+   "jahr": "2013",
+   "epmc": {
+    "pmid": "23392000",
+    "pmcid": "PMC3617083",
+    "doi": "10.1158/1055-9965.epi-12-1174",
+    "titel": "Melanoma genetic testing, counseling, and adherence to skin cancer prevention and detection behaviors.",
+    "journal": "",
+    "jahr": "2013",
+    "is_open_access": "N",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://cebp.aacrjournals.org/content/cebp/22/4/607.full.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1158/1055-9965.EPI-12-1174"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3617083"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3617083?pdf=render"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1158/1055-9965.epi-12-1174"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "NCBI efetch (db=pmc)",
+    "http_status": 200,
+    "content_type": "text/xml; charset=UTF-8",
+    "bytes": 88866,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3617083_efetch.xml",
+    "sha256": "dc9f6f60c8e8b3d0d600a3c336686acc24e8749c55e087a12e6e76fdf74f1f53",
+    "struktur": {
+     "body_zeichen": 22737,
+     "tables": 2,
+     "figures": 1,
+     "referenzen": 25,
+     "abschnitte": 19,
+     "suppl_elemente": 1,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "INTRODUCTION",
+      "MATERIALS AND METHODS",
+      "Design Overview",
+      "Parent Familial Melanoma Study",
+      "Recruitment and Procedures",
+      "Intervention: Genetic counseling session",
+      "Measures: Survey instruments, process evaluation",
+      "Statistical analysis",
+      "RESULTS",
+      "Participation and Sample Characteristics",
+      "Main Outcomes",
+      "Reactions to Genetic Counseling Sessions"
+     ]
+    }
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 296,
+    "fehler": "kein ZIP",
+    "dateien": [],
+    "datei": "",
+    "sha256": ""
+   },
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 22737 Zeichen Fliesstext, 2 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "im XML verlinkt, nicht geladen",
+   "einschraenkungen": [
+    "hasSuppl=Y, ZIP nicht abrufbar: kein ZIP"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=Y, PMCID=PMC3617083, Lizenz=-",
+    "Volltext PMC3617083 via NCBI efetch (db=pmc): HTTP 200, 88866 Bytes"
+   ]
+  },
+  {
+   "studie": "Marteau T 2004",
+   "doi": "10.1002/ajmg.a.30102",
+   "pmid": "15216550",
+   "pmcid": "",
+   "titel": "Psychological impact of genetic testing for familial hypercholesterolemia within a previously aware population: a randomized controlled trial.",
+   "erstautor": "Marteau T",
+   "jahr": "2004",
+   "epmc": {
+    "pmid": "15216550",
+    "pmcid": "",
+    "doi": "10.1002/ajmg.a.30102",
+    "titel": "Psychological impact of genetic testing for familial hypercholesterolemia within a previously aware population: a randomized controlled trial.",
+    "journal": "",
+    "jahr": "2004",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1002/ajmg.a.30102"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": false,
+    "oa_status": "closed",
+    "oa_url": "",
+    "best": {
+     "is_oa": false,
+     "pdf_url": "",
+     "landing_page_url": "",
+     "lizenz": "",
+     "version": ""
+    },
+    "orte": [
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1002/ajmg.a.30102",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "American Journal of Medical Genetics Part A"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/15216550",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://kclpure.kcl.ac.uk/portal/en/publications/5d4724dc-43b4-4960-acc2-7bf2db071051",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Research Portal (King's College London)"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://research.brighton.ac.uk/en/publications/5455953a-f1fb-42b7-8ddf-aa455ed1f4ae",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "University of Brighton Repository (University of Brighton)"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://openresearch.surrey.ac.uk/esploro/outputs/journalArticle/Psychological-impact-of-genetic-testing-for/99512766202346",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "University of Surrey Open Research repository"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://discovery.ucl.ac.uk/10034542/",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "UCL Discovery (University College London)"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://discovery.ucl.ac.uk/136229/",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "UCL Discovery (University College London)"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://epubs.surrey.ac.uk/822441/",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "University of Surrey Open Research repository"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "is_open_access": false,
+    "pdf_url": "",
+    "lizenz": "",
+    "status": "CLOSED"
+   },
+   "pdf": {},
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-"
+   ]
+  },
+  {
+   "studie": "Voils CI 2015",
+   "doi": "10.1007/s11606-015-3315-5",
+   "pmid": "25876740",
+   "pmcid": "PMC4617940",
+   "titel": "Does Type 2 Diabetes Genetic Testing and Counseling Reduce Modifiable Risk Factors? A Randomized Controlled Trial of Veterans.",
+   "erstautor": "Voils CI",
+   "jahr": "2015",
+   "epmc": {
+    "pmid": "25876740",
+    "pmcid": "PMC4617940",
+    "doi": "10.1007/s11606-015-3315-5",
+    "titel": "Does Type 2 Diabetes Genetic Testing and Counseling Reduce Modifiable Risk Factors? A Randomized Controlled Trial of Veterans.",
+    "journal": "",
+    "jahr": "2015",
+    "is_open_access": "N",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "",
+    "has_suppl": "Y",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://link.springer.com/content/pdf/10.1007/s11606-015-3315-5.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1007/s11606-015-3315-5"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4617940"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC4617940?pdf=render"
+     },
+     {
+      "availability": "Free",
+      "availability_code": "F",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1007/s11606-015-3315-5"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "Europe PMC fullTextXML",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 0,
+    "fehler": "http 500; NCBI efetch: nur 0 Zeichen Fliesstext, vermutlich nur Abstract",
+    "datei": "",
+    "sha256": "",
+    "struktur": {}
+   },
+   "suppl": {
+    "quelle": "Europe PMC supplementaryFiles",
+    "http_status": 200,
+    "content_type": "application/xml",
+    "bytes": 296,
+    "fehler": "kein ZIP",
+    "dateien": [],
+    "datei": "",
+    "sha256": ""
+   },
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "bronze",
+    "oa_url": "https://link.springer.com/content/pdf/10.1007/s11606-015-3315-5.pdf",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://link.springer.com/content/pdf/10.1007/s11606-015-3315-5.pdf",
+     "landing_page_url": "https://doi.org/10.1007/s11606-015-3315-5",
+     "lizenz": "",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://link.springer.com/content/pdf/10.1007/s11606-015-3315-5.pdf",
+      "landing_page_url": "https://doi.org/10.1007/s11606-015-3315-5",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Journal of General Internal Medicine"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/4617940",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "Europe PMC (PubMed Central)"
+     },
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4617940/",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed Central"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/25876740",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {},
+   "pdf": {
+    "url": "https://link.springer.com/content/pdf/10.1007/s11606-015-3315-5.pdf",
+    "http_status": 200,
+    "content_type": "application/pdf",
+    "bytes": 267115,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/volltexte/voils2015.pdf",
+    "sha256": "294dcb0110a2e232e6b166c4c37c8aa5d870bb00c38333c5e9233afaa388b9ad",
+    "lizenz": "",
+    "seiten": 8,
+    "zeichen": 11276,
+    "identitaet": "plausibel"
+   },
+   "zugang": "ja",
+   "vollstaendigkeit": "PDF mit 8 Seiten, Textschicht 11276 Zeichen auf den ersten 3 Seiten",
+   "tabellen": "im PDF (nicht maschinell geprueft)",
+   "ergaenzmaterial": "angekuendigt, nicht abrufbar",
+   "einschraenkungen": [
+    "Volltext PMC4617940: http 500; NCBI efetch: nur 0 Zeichen Fliesstext, vermutlich nur Abstract",
+    "hasSuppl=Y, ZIP nicht abrufbar: kein ZIP"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=Y, PMCID=PMC4617940, Lizenz=-",
+    "OA-PDF: 8 Seiten, Identitaet plausibel"
+   ]
+  },
+  {
+   "studie": "McBride CM 2002",
+   "doi": "",
+   "pmid": "12050092",
+   "pmcid": "",
+   "titel": "Incorporating genetic susceptibility feedback into a smoking cessation program for African-American smokers with low income.",
+   "erstautor": "McBride CM",
+   "jahr": "2002",
+   "epmc": {
+    "pmid": "12050092",
+    "pmcid": "",
+    "doi": "",
+    "titel": "Incorporating genetic susceptibility feedback into a smoking cessation program for African-American smokers with low income.",
+    "journal": "",
+    "jahr": "2002",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": []
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "fehler": "keine DOI"
+   },
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID",
+    "OpenAlex: keine DOI"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-"
+   ]
+  },
+  {
+   "studie": "Audrain J 1997",
+   "doi": "10.1016/s0306-4603(97)00060-9",
+   "pmid": "9426791",
+   "pmcid": "",
+   "titel": "Genetic susceptibility testing in smoking-cessation treatment: one-year outcomes of a randomized trial.",
+   "erstautor": "Audrain J",
+   "jahr": "1997",
+   "epmc": {
+    "pmid": "9426791",
+    "pmcid": "",
+    "doi": "10.1016/s0306-4603(97)00060-9",
+    "titel": "Genetic susceptibility testing in smoking-cessation treatment: one-year outcomes of a randomized trial.",
+    "journal": "",
+    "jahr": "1997",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "cc by-nc-nd",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "doi",
+      "site": "Unpaywall",
+      "url": "https://doi.org/10.1016/s0306-4603(97)00060-9"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1016/s0306-4603(97)00060-9"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "oa_url": "https://www.sciencedirect.com/science/article/pii/S0306460397000609/pdf",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0306460397000609/pdf",
+     "landing_page_url": "https://doi.org/10.1016/s0306-4603(97)00060-9",
+     "lizenz": "cc-by-nc-nd",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0306460397000609/pdf",
+      "landing_page_url": "https://doi.org/10.1016/s0306-4603(97)00060-9",
+      "lizenz": "cc-by-nc-nd",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Addictive Behaviors"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/9426791",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     }
+    ]
+   },
+   "semantic_scholar": {},
+   "pdf": {
+    "url": "https://www.sciencedirect.com/science/article/pii/S0306460397000609/pdf",
+    "http_status": 403,
+    "content_type": "",
+    "bytes": 0,
+    "fehler": "http 403",
+    "datei": "",
+    "sha256": "",
+    "lizenz": "cc-by-nc-nd"
+   },
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID",
+    "OA-PDF nicht abrufbar: http 403 (https://www.sciencedirect.com/science/article/pii/S0306460397000609/pdf)"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=cc by-nc-nd"
+   ]
+  },
+  {
+   "studie": "Grant RW 2013",
+   "doi": "10.2337/dc12-0884",
+   "pmid": "22933432",
+   "pmcid": "PMC3526219",
+   "titel": "Personalized genetic risk counseling to motivate diabetes prevention: a randomized trial.",
+   "erstautor": "Grant RW",
+   "jahr": "2013",
+   "epmc": {
+    "pmid": "22933432",
+    "pmcid": "PMC3526219",
+    "doi": "10.2337/dc12-0884",
+    "titel": "Personalized genetic risk counseling to motivate diabetes prevention: a randomized trial.",
+    "journal": "",
+    "jahr": "2013",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by-nc-nd",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://care.diabetesjournals.org/content/diacare/36/1/13.full.pdf"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Unpaywall",
+      "url": "https://care.diabetesjournals.org/content/diacare/36/1/13.full.pdf"
+     },
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.2337/dc12-0884"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3526219"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3526219?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 75113,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3526219.xml",
+    "sha256": "579f2dade0e12b6d2496b109f04f28ef3c9bd27c938b1b0f59eb3aadb2c62364",
+    "struktur": {
+     "body_zeichen": 30290,
+     "tables": 3,
+     "figures": 1,
+     "referenzen": 38,
+     "abschnitte": 22,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": true,
+     "hat_diskussion": false,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "RESEARCH DESIGN AND METHODS",
+      "Study design",
+      "Study participants",
+      "Calculation of relative and absolute diabetes genetic risk",
+      "Intervention implementation",
+      "Outcome measures",
+      "Statistical analyses",
+      "RESULTS",
+      "Study participants",
+      "Changes in self-reported attitudes",
+      "Differences in program attendance and weight loss",
+      "Secondary analysis of higher- versus lower-risk intervention arms"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Methoden, Ergebnisse, Diskussion/Fazit, 30290 Zeichen Fliesstext, 3 Tabellen, 1 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC3526219, Lizenz=cc by-nc-nd",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3526219.xml",
+    "Volltext PMC3526219 via lokal vorhanden (Wiederaufnahme): HTTP 0, 75113 Bytes"
+   ]
+  },
+  {
+   "studie": "Voils CI 2012",
+   "doi": "10.1186/1745-6215-13-121",
+   "pmid": "22852560",
+   "pmcid": "PMC3464684",
+   "titel": "Examining the impact of genetic testing for type 2 diabetes on health behaviors: study protocol for a randomized controlled trial.",
+   "erstautor": "Voils CI",
+   "jahr": "2012",
+   "epmc": {
+    "pmid": "22852560",
+    "pmcid": "PMC3464684",
+    "doi": "10.1186/1745-6215-13-121",
+    "titel": "Examining the impact of genetic testing for type 2 diabetes on health behaviors: study protocol for a randomized controlled trial.",
+    "journal": "",
+    "jahr": "2012",
+    "is_open_access": "Y",
+    "in_pmc": "Y",
+    "in_epmc": "Y",
+    "lizenz": "cc by",
+    "has_suppl": "N",
+    "has_pdf": "Y",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1186/1745-6215-13-121"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "html",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3464684"
+     },
+     {
+      "availability": "Open access",
+      "availability_code": "OA",
+      "document_style": "pdf",
+      "site": "Europe_PMC",
+      "url": "https://europepmc.org/articles/PMC3464684?pdf=render"
+     }
+    ]
+   },
+   "xml": {
+    "quelle": "lokal vorhanden (Wiederaufnahme)",
+    "http_status": 0,
+    "content_type": "",
+    "bytes": 90575,
+    "fehler": "",
+    "datei": "data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3464684.xml",
+    "sha256": "901505fd6a16b41bd7a4c1568c5f5ebc9161ced789e26724c80a26f793e542e6",
+    "struktur": {
+     "body_zeichen": 34902,
+     "tables": 2,
+     "figures": 2,
+     "referenzen": 36,
+     "abschnitte": 38,
+     "suppl_elemente": 0,
+     "formeln": 0,
+     "hat_methoden": true,
+     "hat_ergebnisse": false,
+     "hat_diskussion": true,
+     "hat_fazit": true,
+     "abschnittstitel": [
+      "Background",
+      "Methods/Design",
+      "Study design and overview",
+      "Study population and recruitment",
+      "Baseline visit",
+      "Randomization",
+      "Genetic testing",
+      "Risk stratification",
+      "Development of risk counseling protocol",
+      "Conventional risk counseling (both arms)",
+      "Genetic risk (CR + G)",
+      "Control counseling (CR + E)"
+     ]
+    }
+   },
+   "suppl": {},
+   "openalex": {},
+   "semantic_scholar": {},
+   "pdf": {},
+   "zugang": "ja",
+   "vollstaendigkeit": "eingeschraenkt (34902 Zeichen Fliesstext, 2 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "Abschnittstitel ohne Ergebnisse"
+   ],
+   "belege": [
+    "Europe PMC: OA=Y, inPMC=Y, PMCID=PMC3464684, Lizenz=cc by",
+    "Volltext bereits lokal: data/meta_nachbau/phase_c_kandidaten/vollpruefung_hollands2016-26979548/quellen/PMC3464684.xml",
+    "Volltext PMC3464684 via lokal vorhanden (Wiederaufnahme): HTTP 0, 90575 Bytes"
+   ]
+  },
+  {
+   "studie": "Hietaranta-Luoma HL 2014",
+   "doi": "10.1159/000371743",
+   "pmid": "25720616",
+   "pmcid": "",
+   "titel": "An intervention study of individual, apoE genotype-based dietary and physical-activity advice: impact on health behavior.",
+   "erstautor": "Hietaranta-Luoma HL",
+   "jahr": "2014",
+   "epmc": {
+    "pmid": "25720616",
+    "pmcid": "",
+    "doi": "10.1159/000371743",
+    "titel": "An intervention study of individual, apoE genotype-based dietary and physical-activity advice: impact on health behavior.",
+    "journal": "",
+    "jahr": "2014",
+    "is_open_access": "N",
+    "in_pmc": "N",
+    "in_epmc": "N",
+    "lizenz": "",
+    "has_suppl": "N",
+    "has_pdf": "N",
+    "wege": [
+     {
+      "availability": "Subscription required",
+      "availability_code": "S",
+      "document_style": "doi",
+      "site": "DOI",
+      "url": "https://doi.org/10.1159/000371743"
+     }
+    ]
+   },
+   "xml": {},
+   "suppl": {},
+   "openalex": {
+    "is_oa": true,
+    "oa_status": "gold",
+    "oa_url": "https://doi.org/10.1159/000371743",
+    "best": {
+     "is_oa": true,
+     "pdf_url": "",
+     "landing_page_url": "https://doi.org/10.1159/000371743",
+     "lizenz": "",
+     "version": "publishedVersion"
+    },
+    "orte": [
+     {
+      "is_oa": true,
+      "pdf_url": "",
+      "landing_page_url": "https://doi.org/10.1159/000371743",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "journal",
+      "quelle": "Lifestyle Genomics"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/25720616",
+      "lizenz": "",
+      "version": "publishedVersion",
+      "host_type": "repository",
+      "quelle": "PubMed"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "http://jukuri.luke.fi/handle/10024/485828",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "Jukuri (Natural Resources Institute Finland (Luke))"
+     },
+     {
+      "is_oa": false,
+      "pdf_url": "",
+      "landing_page_url": "https://jukuri.luke.fi/handle/11111/76793",
+      "lizenz": "",
+      "version": "submittedVersion",
+      "host_type": "repository",
+      "quelle": "Jukuri (Natural Resources Institute Finland (Luke))"
+     }
+    ]
+   },
+   "semantic_scholar": {
+    "fehler": "http 429"
+   },
+   "pdf": {},
+   "zugang": "nein",
+   "vollstaendigkeit": "kein Volltext abrufbar",
+   "tabellen": "nein",
+   "ergaenzmaterial": "nein",
+   "einschraenkungen": [
+    "kein PMCID"
+   ],
+   "belege": [
+    "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-"
+   ]
+  }
+ ],
+ "summe": {
+  "volltext_verfuegbar": 13,
+  "soll": 20,
+  "quote": 0.65,
+  "ergaenzmaterial_verfuegbar": 1,
+  "mit_tabellen": 12,
+  "fehlende_volltexte": [
+   "Chao S 2008",
+   "Komiya Y 2006",
+   "Lerman C 1997",
+   "Marteau T 2004",
+   "McBride CM 2002",
+   "Audrain J 1997",
+   "Hietaranta-Luoma HL 2014"
+  ],
+  "netzanfragen": 53,
+  "netzfehler": 13
+ }
+}

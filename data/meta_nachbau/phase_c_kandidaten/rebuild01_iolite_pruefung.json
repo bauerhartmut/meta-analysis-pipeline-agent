@@ -1,0 +1,125 @@
+{
+ "stand": "2026-11-27T21:51:05+00:00",
+ "frage": "Sind NI 2016 und HI 2016 dieselbe IOLITE-Kohorte?",
+ "artefakte": [
+  "data/meta_nachbau/rebuild01_wu2019/quellen/PMC4912792.xml",
+  "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5484364.xml"
+ ],
+ "pruefungen": {
+  "register_gleich": [],
+  "wirkstoffe_getrennt": true,
+  "wirkstoffe_a": [
+   "canagliflozin"
+  ],
+  "wirkstoffe_b": [
+   "ipragliflozin"
+  ],
+  "autoren_gleich": [],
+  "titel_identisch": false,
+  "shingles_8_wort": {
+   "a": 8007,
+   "b": 7122,
+   "gemeinsam": 99,
+   "jaccard": 0.0066
+  }
+ },
+ "befund": "verschiedener dominierender Wirkstoff (canagliflozin 86 Nennungen gegen ipragliflozin 84), damit verschiedene Studien",
+ "sicherheit": "hoch",
+ "studien": {
+  "NI 2016": {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC4912792.xml",
+   "sha256": "094b37a407518de83a5189493af6319be64aea347b1345ad8ec9b49f4551210a",
+   "doi": "10.1186/s12933-016-0407-4",
+   "pmcid": "PMC4912792",
+   "pmid": "27316668",
+   "titel": "Efficacy and safety of canagliflozin in combination with insulin: a double-blind, randomized, placebo-controlled study in Japanese patients with type 2 diabetes mellitus",
+   "journal": "Cardiovascular Diabetology",
+   "jahr": "2016",
+   "band": "15",
+   "seiten": "89",
+   "autoren": [
+    "Inagaki Nobuya",
+    "Harashima Shin-ichi",
+    "Maruyama Nobuko",
+    "Kawaguchi Yutaka",
+    "Goda Maki",
+    "Iijima Hiroaki"
+   ],
+   "autorenzahl": 6,
+   "affiliationen": 4,
+   "finanzierung": [],
+   "register": [],
+   "wirkstoffe": {
+    "canagliflozin": 86,
+    "dapagliflozin": 9,
+    "empagliflozin": 6,
+    "tofogliflozin": 2
+   },
+   "akronym_treffer": 0,
+   "patientenzahlen_im_text": [
+    201,
+    146,
+    13,
+    10
+   ],
+   "wochenangaben": [
+    4,
+    8,
+    12,
+    16,
+    18,
+    24,
+    52,
+    78
+   ],
+   "zeichen": 50411
+  },
+  "HI 2016": {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/quellen/PMC5484364.xml",
+   "sha256": "1caea0e60c5bcf033f127ed8f1326b25442c4d793a6da8a018eea1047891ba04",
+   "doi": "10.1111/dom.12745",
+   "pmcid": "PMC5484364",
+   "pmid": "27436788",
+   "titel": "Efficacy and safety of ipragliflozin as add‐on therapy to insulin in Japanese patients with type 2 diabetes mellitus (IOLITE): a multi‐centre, randomized, placebo‐controlled, double‐blind study",
+   "journal": "Diabetes, Obesity & Metabolism",
+   "jahr": "2016",
+   "band": "18",
+   "seiten": "1207",
+   "autoren": [
+    "Ishihara Hisamitsu",
+    "Yamaguchi Susumu",
+    "Nakao Ikko",
+    "Okitsu Akira",
+    "Asahina Seitaro"
+   ],
+   "autorenzahl": 5,
+   "affiliationen": 2,
+   "finanzierung": [],
+   "register": [
+    "NCT02175784"
+   ],
+   "wirkstoffe": {
+    "canagliflozin": 2,
+    "ipragliflozin": 84,
+    "dapagliflozin": 4,
+    "empagliflozin": 3
+   },
+   "akronym_treffer": 2,
+   "patientenzahlen_im_text": [
+    262,
+    245,
+    52,
+    13
+   ],
+   "wochenangaben": [
+    6,
+    12,
+    16,
+    18,
+    52
+   ],
+   "zeichen": 42871
+  }
+ },
+ "methode": "Offline-Vergleich der beiden in Phase B gespeicherten JATS-Dateien. Keine Netzanfrage, keine Ergebnisextraktion, keine Statistik."
+}

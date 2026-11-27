@@ -1,0 +1,4 @@
+sr_cache/
+vollpruefung_*/quellen/
+vollpruefung_*/volltexte/*
+!vollpruefung_*/volltexte/README.md
