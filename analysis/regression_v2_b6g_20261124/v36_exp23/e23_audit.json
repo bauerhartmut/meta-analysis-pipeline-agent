@@ -1,20 +1,20 @@
 {
   "zellen": 1471,
   "klassen": {
-    "A_vollkette_am_wert": 389,
+    "A_vollkette_am_wert": 377,
     "B_vollkette_verteilt": 59,
-    "C_arm_fehlt": 538,
-    "D_wert_fehlt": 141,
-    "E_zeitpunkt_fehlt": 62,
-    "E_zeitpunkt_nicht_im_dokument": 282
+    "C_arm_fehlt": 539,
+    "D_wert_fehlt": 158,
+    "E_zeitpunkt_fehlt": 61,
+    "E_zeitpunkt_nicht_im_dokument": 277
   },
-  "vollkette": 448,
-  "vollkette_anteil": 0.3046,
-  "davon_arm_am_wert": 389,
+  "vollkette": 436,
+  "vollkette_anteil": 0.2964,
+  "davon_arm_am_wert": 377,
   "davon_arm_verteilt": 59,
   "vollkette_nach_kind": {
     "events": 14,
-    "group_size": 409,
+    "group_size": 397,
     "mean": 21,
     "sd": 4
   },
@@ -25,56 +25,56 @@
     "sd": 274
   },
   "vollkette_nach_arm": {
-    "comparator": 253,
-    "intervention": 195
+    "comparator": 245,
+    "intervention": 191
   },
   "vollkette_arm_arten": {
-    "am_wert": 389,
+    "am_wert": 377,
     "ausschluss": 8,
     "definition": 51
   },
   "vollkette_zeit_arten": {
-    "allokation": 409,
+    "allokation": 397,
     "am_wert": 21,
     "dokumentregel": 18
   },
   "vollkette_typ_ok": 227,
   "arm_fehlt_nach_kind": {
-    "events": 72,
-    "group_size": 303,
-    "mean": 89,
-    "sd": 74
+    "events": 68,
+    "group_size": 315,
+    "mean": 86,
+    "sd": 70
   },
   "zeit_fehlt_nach_kind": {
-    "events": 39,
-    "mean": 150,
-    "sd": 155
+    "events": 38,
+    "mean": 149,
+    "sd": 151
   },
   "arm_arten": {
-    "": 679,
-    "am_wert": 670,
+    "": 697,
+    "am_wert": 650,
     "ausschluss": 9,
-    "definition": 113
+    "definition": 115
   },
   "zeit_arten": {
-    "": 666,
+    "": 668,
     "allokation": 712,
-    "am_wert": 70,
+    "am_wert": 68,
     "dokumentregel": 23
   },
   "dokumente_ohne_zeitpunkt": 43,
   "e22_breit": 74,
   "e22_breit_in_vollkette": 74,
   "e22_kern": 17,
-  "neu_durch_verteilte_kette": 374,
-  "wert_fehlt": 141,
+  "neu_durch_verteilte_kette": 362,
+  "wert_fehlt": 158,
   "wert_fehlt_nach_kind": {
-    "events": 17,
+    "events": 22,
     "group_size": 16,
-    "mean": 67,
-    "sd": 41
+    "mean": 71,
+    "sd": 49
   },
-  "wert_nur_falsche_position": 8,
-  "sha256": "f00757f4c6418c9c943d35441df1c97661cc1e874eb0a913bb5d59c1146d11ae",
+  "wert_nur_falsche_position": 9,
+  "sha256": "74fd0d41af8035020d38d9f90222dc99d0b78b6b59b8fd98aecad43bc9b51287",
   "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v36_exp23/e23_audit.jsonl"
 }

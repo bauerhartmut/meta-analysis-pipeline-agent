@@ -59,6 +59,42 @@ E22_KERN = V35 / "e22_diagnostic.jsonl"
 
 CJK = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 
+# Zahl nur als eigenstaendiges Token: "HC19" ist eine Probandenkennung,
+# "[4, 5, 11]" eine Zitationsnummer, "P<0.01" ein p-Wert. Ohne diese Grenze
+# akzeptierte der Audit Zufallstreffer als Goldwert.
+ZAHL_STRENG = re.compile(r"(?<![A-Za-z0-9.,])-?\d+(?:[.,]\d+)?(?![A-Za-z0-9])")
+ZITAT_KLAMMER = re.compile(r"\[[^\]]{0,80}\]")
+
+
+def strenge_zahlen(text: str) -> List[float]:
+    """Zahlen als eigenstaendige Tokens, ohne Klammerzitate."""
+    roh = ZITAT_KLAMMER.sub(lambda m: " " * len(m.group(0)), text or "")
+    aus: List[float] = []
+    for treffer in ZAHL_STRENG.finditer(roh):
+        wert = number_value(treffer.group(0))
+        if wert is not None:
+            aus.append(wert)
+    return aus
+
+
+def zellwert_streng(text: str, art: str, gold: float) -> Optional[int]:
+    """Wie e22.zellwert_treffer, aber auf strengen Tokens."""
+    zahlen = strenge_zahlen(text)
+    if not zahlen:
+        return None
+    if art == "mean":
+        stellen = [0]
+    elif art == "sd":
+        stellen = [1] if len(zahlen) > 1 else []
+    elif art == "events":
+        stellen = [0]
+    else:
+        stellen = [0] if len(zahlen) == 1 and re.fullmatch(r"\s*-?\d+\s*", text or "") else []
+    for stelle in stellen:
+        if stelle < len(zahlen) and abs(zahlen[stelle] - gold) <= e22.TOLERANZ:
+            return stelle
+    return None
+
 
 def sha(obj: Any) -> str:
     roh = json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -148,7 +184,7 @@ def wert_orte(dok: Dokument, fall: Dict[str, Any]) -> List[Dict[str, Any]]:
             for si, zelle in enumerate(zeile):
                 if si == 0 or not zelle.text:
                     continue
-                stelle = e22.zellwert_treffer(zelle.text, art, gold)
+                stelle = zellwert_streng(zelle.text, art, gold)
                 header = tabelle.header[si] if si < len(tabelle.header) else ""
                 if stelle is not None:
                     orte.append({
@@ -156,7 +192,7 @@ def wert_orte(dok: Dokument, fall: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "spalte": si, "kopf": header, "reihe": label,
                         "zelltext": zelle.text, "offset": zelle.start, "stelle": stelle,
                     })
-                elif any(abs(z - gold) <= e22.TOLERANZ for z in e22.zahlen_aus(zelle.text)):
+                elif any(abs(z - gold) <= e22.TOLERANZ for z in strenge_zahlen(zelle.text)):
                     orte.append({
                         "art": "zelle_falsche_position", "tabelle": tabelle.table_id,
                         "zeile": zi, "spalte": si, "kopf": header, "reihe": label,
@@ -177,7 +213,7 @@ def wert_orte(dok: Dokument, fall: Dict[str, Any]) -> List[Dict[str, Any]]:
                         "zelltext": header, "offset": -1, "stelle": "kopf",
                     })
     for offset, satz in dok.saetze:
-        if not e22.zahlen_funde(satz + "\n", gold, nur_tabellen=False):
+        if not any(abs(z - gold) <= e22.TOLERANZ for z in strenge_zahlen(satz)):
             continue
         orte.append({"art": "satz", "satz": satz, "offset": offset,
                      "tabelle": "", "kopf": "", "reihe": satz[:200], "spalte": -1})

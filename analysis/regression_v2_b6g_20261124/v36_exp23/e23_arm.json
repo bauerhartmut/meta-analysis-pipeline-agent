@@ -1,0 +1,55 @@
+{
+  "dokumente_je_split": {
+    "dev": 153,
+    "test": 92,
+    "val": 134
+  },
+  "ergebnis": {
+    "dev": {
+      "gebunden": 22,
+      "richtig": 20,
+      "precision": 0.9091,
+      "neue_vollketten": 2,
+      "davon_stand_korrekt": 2,
+      "regeln": {
+        "kopf": {
+          "gebunden": 22,
+          "richtig": 20,
+          "precision": 0.9091
+        }
+      }
+    },
+    "val": {
+      "gebunden": 6,
+      "richtig": 3,
+      "precision": 0.5,
+      "neue_vollketten": 3,
+      "davon_stand_korrekt": 3,
+      "regeln": {
+        "kopf": {
+          "gebunden": 6,
+          "richtig": 3,
+          "precision": 0.5
+        }
+      }
+    },
+    "test": {
+      "gebunden": 4,
+      "richtig": 0,
+      "precision": 0.0,
+      "neue_vollketten": 0,
+      "davon_stand_korrekt": 0,
+      "regeln": {
+        "kopf": {
+          "gebunden": 4,
+          "richtig": 0,
+          "precision": 0.0
+        }
+      }
+    }
+  },
+  "bindungen_gesamt": 32,
+  "audit_sha256": "90140fab55a907952a4d519b6bb6b1a83337b1b538a32eb0e6af1ddc39ddb487",
+  "sha256": "1cf82f19c89c56262bbe5ffd12c4a319d7cf352f91e0ab84ca98d83bbea9572e",
+  "hinweis": "Armzuordnung nur fuer Zellen der Klasse C (Audit: Arm fehlt). Richtigkeit gegen Gold-Arm; Gold nur zur Bewertung gelesen."
+}

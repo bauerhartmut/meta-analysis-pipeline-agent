@@ -1,0 +1,10 @@
+{
+  "pruefungen": {
+    "drei_mengen": true,
+    "jede_bindung_mit_beleg": true,
+    "keine_bindung_ohne_arm": true,
+    "keine_cjk": true,
+    "audit_unveraendert": true
+  },
+  "bestanden": true
+}

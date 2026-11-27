@@ -1,0 +1,10 @@
+{
+  "pruefungen": {
+    "stichprobe_vollstaendig": true,
+    "alle_typkritischen": true,
+    "jedes_urteil": true,
+    "keine_cjk": true,
+    "audit_unveraendert": true
+  },
+  "bestanden": true
+}

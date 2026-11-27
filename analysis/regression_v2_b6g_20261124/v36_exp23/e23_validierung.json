@@ -1,0 +1,71 @@
+{
+  "stichprobe": 30,
+  "gruppen": {
+    "vollkette": {
+      "faelle": 30,
+      "bestaetigt": 17,
+      "urteile": {
+        "arm_schwach": 11,
+        "bestaetigt": 17,
+        "wert_widerlegt": 1,
+        "zeitpunkt_offen": 1
+      },
+      "quote": 0.5667,
+      "konfidenz_95": [
+        0.392,
+        0.7262
+      ]
+    },
+    "armproblem": {
+      "faelle": 30,
+      "bestaetigt": 26,
+      "urteile": {
+        "C_bestaetigt": 26,
+        "C_mehrdeutig": 2,
+        "C_widerlegt_arm_doch_belegbar": 2
+      },
+      "quote": 0.8667,
+      "konfidenz_95": [
+        0.7032,
+        0.9469
+      ]
+    },
+    "typkritisch": {
+      "faelle": 56,
+      "bestaetigt": 37,
+      "urteile": {
+        "arm_schwach": 9,
+        "arm_unbelegt": 8,
+        "bestaetigt": 37,
+        "mehrdeutig": 1,
+        "zeitpunkt_offen": 1
+      },
+      "quote": 0.6607,
+      "konfidenz_95": [
+        0.53,
+        0.7708
+      ]
+    }
+  },
+  "urteile_gesamt": {
+    "C_bestaetigt": 26,
+    "C_mehrdeutig": 2,
+    "C_widerlegt_arm_doch_belegbar": 2,
+    "arm_schwach": 20,
+    "arm_unbelegt": 8,
+    "bestaetigt": 54,
+    "mehrdeutig": 1,
+    "wert_widerlegt": 1,
+    "zeitpunkt_offen": 2
+  },
+  "probleme_gesamt": {
+    "arm_gar_nicht_belegt": 8,
+    "arm_nur_alias": 22,
+    "wert_nicht_an_der_stelle": 2,
+    "zeitpunkt_nicht_belegt": 15
+  },
+  "audit_sha256": "90140fab55a907952a4d519b6bb6b1a83337b1b538a32eb0e6af1ddc39ddb487",
+  "sha256": "f6c4e249af5c7f21ea3b5ec742ceae22b09dc67c806a5b4c3847c2b8f401ab49",
+  "datei": "D:/daswu/AIResearch/analysis/regression_v2_b6g_20261124/v36_exp23/e23_validierung.jsonl",
+  "hinweis": "Strenger Gegencheck: voller Armname statt Alias, Zahl an der zitierten Stelle, Zeitpunkt dokumentweit letzter oder Allokation."
+}

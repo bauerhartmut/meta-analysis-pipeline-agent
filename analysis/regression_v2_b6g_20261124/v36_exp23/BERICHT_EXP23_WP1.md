@@ -148,3 +148,34 @@ keine CJK-Zeichen, E22-Satz vollständig enthalten, keine Klasse ohne Beleg).
 | `e23_audit.py` | `80f72c571a1ea95456fd6ca1c3dc40714d6968be5c57448297f2b387119807a1` |
 | `e23_audit.jsonl` | `ea40e74ab32436c151fb02d0900d1c02f7b1ecc21a5bf2a3cdc4c29e945606e9` |
 | `e23_audit.json` | `013057372139bba6ecb50fa0f1420aca0a2babdf828a253ff41e3686fe2911dd` |
+
+## 10. Korrektur nach der Stichprobenprüfung (WP1b)
+
+Die Validierung traf Zellen, deren scheinbarer Wert eine Literaturangabe
+(`[4, 5, 11, 12]`) oder eine Probandenkennung (`HC19`) war. Die Zahlenerkennung
+verlangte keine Tokengrenzen und zählte sie mit. Korrigiert wurde nur diese
+Erkennung; Gold, Scorer und Pipeline blieben unberührt.
+
+| Kennzahl | oben (WP1) | korrigiert |
+| --- | --- | --- |
+| Vollkette | 448 (30,5 %) | **436 (29,6 %)** |
+| A / B | 389 / 59 | 377 / 59 |
+| Arm nicht belegbar | 538 | 539 |
+| Wert fehlt | 141 | 158 |
+| Zeitpunkt nicht bestimmbar | 344 | 338 |
+| neu gegenüber E22 | 374 | 362 |
+
+Nach Feldtyp: Gruppengröße 397, Mittelwert 21, Streuung 4, Ereignisse 14 (Anteile
+54,5 % / 6,4 % / 1,5 % / 9,9 % unverändert). Wertlücken: Mittelwert 71, Streuung 49,
+Ereignisse 22, Gruppengröße 16. Zeitpunktlücken: Mittelwert 149, Streuung 151,
+Ereignisse 38. Der eingefrorene Stand erreicht auf den 436 Vollketten 371 korrekt
+(85,1 %), auf den übrigen 1 035 Zellen 759 (73,3 %).
+
+Zusätzlich zeigte die Validierung, dass die **Ausschluss-Regel** (zwei Wertspalten,
+anderer Kopf trägt den Gegenarm) nicht belastbar ist: alle 8 Vollketten ohne jeden
+Armbeleg stammen aus ihr. Belastbar sind damit 436 − 8 = **428 Vollketten**; die
+8 Zellen sind an `arm_art = "ausschluss"` erkennbar.
+
+Alle weiteren Zahlen dieses Berichts (Abschnitte 3 bis 5) sind durch die Tabelle
+oben zu ersetzen; die Aussagen und Rangfolgen ändern sich nicht. Details:
+`BERICHT_EXP23_WP1B_VALIDIERUNG.md`.
