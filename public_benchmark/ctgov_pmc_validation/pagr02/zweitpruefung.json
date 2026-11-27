@@ -1,0 +1,16 @@
+{
+  "version": "PAGR-02",
+  "zellen": 44,
+  "wert_gleich": 44,
+  "status_gleich": 44,
+  "dissens": 0,
+  "befunde_ohne_wertdissens": 15,
+  "status_verteilung_pruefer2": {
+    "R1": 42,
+    "R2": 2
+  },
+  "reviewer_2": "codebuff-agent (gleiche Instanz wie Reviewer 1)",
+  "unabhaengigkeit": false,
+  "blindung": "pruefpaket_v2 ohne Wert/Beleg/Status; Kenntnis der Erstwerte durch dieselbe Instanz nicht ausgeschlossen",
+  "paket_v1_offenlegung": "pagr01/pruefpaket enthielt behaupteten Wert, Belegstelle und Status und war damit nicht blind"
+}

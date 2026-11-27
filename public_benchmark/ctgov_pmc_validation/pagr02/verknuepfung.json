@@ -1,0 +1,50 @@
+{
+  "verknuepfungen": 23,
+  "klassen": {
+    "A_identisch": 12,
+    "B_inhaltlich": 3,
+    "C_eingeschraenkt": 4,
+    "D_sachfremd": 1,
+    "E_ohne_ergebnisse": 3
+  },
+  "studien_mit_gold_je_klasse": {
+    "A_identisch": 12,
+    "B_inhaltlich": 3,
+    "C_eingeschraenkt": 4,
+    "D_sachfremd": 1,
+    "E_ohne_ergebnisse": 3
+  },
+  "goldzellen_je_klasse": {
+    "A_identisch": 34,
+    "B_inhaltlich": 4,
+    "C_eingeschraenkt": 6
+  },
+  "defekte": [
+    "NCT03161314",
+    "NCT01532986",
+    "NCT01816061",
+    "NCT03887936"
+  ],
+  "eingeschraenkt": [
+    "NCT00982228",
+    "NCT05367674",
+    "NCT05780424",
+    "NCT06606587"
+  ],
+  "ohne_eigene_nct": [
+    "NCT03047629",
+    "NCT04179149",
+    "NCT04817176",
+    "NCT00982228",
+    "NCT05780424",
+    "NCT06606587",
+    "NCT03161314"
+  ],
+  "klassen_definition": {
+    "A_identisch": "eigene NCT im Volltext, Ergebnispublikation",
+    "B_inhaltlich": "NCT nicht gedruckt, Identitaet ueber Titel/Arme/Population",
+    "C_eingeschraenkt": "Aggregat-/Plattform-/Fremdregistrierungspublikation",
+    "D_sachfremd": "Volltext gehoert zu einem anderen Artikel",
+    "E_ohne_ergebnisse": "Protokoll-/Designarbeit ohne Ergebniswerte"
+  }
+}

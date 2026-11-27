@@ -1,0 +1,45 @@
+cell_id,blind_id,study_id,field,wert_reviewer_1,wert_reviewer_2,status_reviewer_1,status_reviewer_2,adjudikation,anmerkung
+NCT00139997:1,G-5b078cfe18,NCT00139997,intervention_group_size,15.0,15,R1,R1,bestaetigt,
+NCT00139997:2,G-0cabc05daf,NCT00139997,comparator_group_size,11.0,11,R1,R1,bestaetigt,
+NCT00139997:3,G-2552b4767e,NCT00139997,intervention_mean,34.5,34.5,R1,R1,bestaetigt,
+NCT00139997:4,G-0f1a26cda9,NCT00139997,intervention_standard_deviation,30.47,30.47,R1,R1,bestaetigt,
+NCT00139997:5,G-ebbe92042a,NCT00139997,comparator_mean,60.4,60.4,R1,R1,bestaetigt,
+NCT00139997:6,G-4a9280e067,NCT00139997,comparator_standard_deviation,23.61,23.61,R1,R1,bestaetigt,
+NCT00982228:1,G-8615c5eeec,NCT00982228,intervention_group_size,472.0,472,R1,R1,bestaetigt_mit_anmerkung,"Aggregatpublikation (Meta-Analyse); Gruppengroesse aus der Trial-Tabelle, nicht aus dem Studienbericht."
+NCT00982228:2,G-97bc2a3641,NCT00982228,comparator_group_size,157.0,157,R1,R1,bestaetigt_mit_anmerkung,"Aggregatpublikation (Meta-Analyse); Gruppengroesse aus der Trial-Tabelle, nicht aus dem Studienbericht."
+NCT01617434:3,G-212a5590e5,NCT01617434,intervention_mean,-1.3,-1.3,R1,R1,bestaetigt,
+NCT01617434:5,G-d2e70b4d0a,NCT01617434,comparator_mean,-0.1,-0.1,R1,R1,bestaetigt,
+NCT02145949:1,G-cd9ecbceb7,NCT02145949,intervention_group_size,19.0,19,R1,R1,bestaetigt_mit_anmerkung,"Analysepopulation (19/20), nicht randomisierte Zahl."
+NCT02145949:2,G-5c90aa92f8,NCT02145949,comparator_group_size,20.0,20,R1,R1,bestaetigt_mit_anmerkung,"Analysepopulation (19/20), nicht randomisierte Zahl."
+NCT02145949:3,G-84dbd5da35,NCT02145949,intervention_mean,43.87,43.87,R1,R1,bestaetigt_mit_anmerkung,Spaltenfolge Placebo|Placebo|EAA|EAA durch die Kopfzeile bestaetigt; Baseline 48.66 nicht verwendet.
+NCT02145949:4,G-1b38997ea4,NCT02145949,intervention_standard_deviation,2.93,2.93,R1,R1,bestaetigt,
+NCT02145949:5,G-1d10544e6b,NCT02145949,comparator_mean,38.31,38.31,R1,R1,bestaetigt,
+NCT02145949:6,G-3f53014cd1,NCT02145949,comparator_standard_deviation,2.39,2.39,R1,R1,bestaetigt,
+NCT02963935:1,G-dc09d489fa,NCT02963935,intervention_group_size,142.0,142,R1,R1,bestaetigt,
+NCT02963935:2,G-156b0a62dc,NCT02963935,comparator_group_size,140.0,140,R1,R1,bestaetigt,
+NCT03028896:1,G-7d793531c1,NCT03028896,intervention_group_size,66.0,66,R1,R1,bestaetigt,
+NCT03028896:2,G-5970d93842,NCT03028896,comparator_group_size,63.0,63,R1,R1,bestaetigt,
+NCT03028896:3,G-00ba9ec7c9,NCT03028896,intervention_events,65.0,65,R1,R1,bestaetigt_mit_anmerkung,"Text: 65/66 = 98,5 %."
+NCT03028896:4,G-c80e3de931,NCT03028896,comparator_events,59.0,59,R1,R1,bestaetigt_mit_anmerkung,"Text: 59/63 = 93,7 %."
+NCT03569202:1,G-033e788c61,NCT03569202,intervention_group_size,26.0,26,R1,R1,bestaetigt,
+NCT03569202:2,G-80b9186d5e,NCT03569202,comparator_group_size,26.0,26,R1,R1,bestaetigt,
+NCT03569202:3,G-4035c9329f,NCT03569202,intervention_mean,-24.6,-24.6,R1,R1,bestaetigt,
+NCT03569202:4,G-944ed3d96e,NCT03569202,intervention_standard_deviation,16.2,16.2,R1,R1,bestaetigt,
+NCT03569202:5,G-76048fbe04,NCT03569202,comparator_mean,-26.5,-26.5,R1,R1,bestaetigt,
+NCT03569202:6,G-b5e8d62453,NCT03569202,comparator_standard_deviation,14.6,14.6,R1,R1,bestaetigt,
+NCT03646487:1,G-c18ff826bc,NCT03646487,intervention_group_size,11.0,11,R1,R1,bestaetigt_mit_anmerkung,"Analysepopulation mit Adhaerenzdaten; 12 randomisiert, eine Teilnehmerin ausgeschlossen."
+NCT03646487:2,G-e0299201ec,NCT03646487,comparator_group_size,8.0,8,R1,R1,bestaetigt,
+NCT03646487:3,G-4cd531dcb0,NCT03646487,intervention_mean,67.0,67,R1,R1,bestaetigt_mit_anmerkung,Overall (72) und Completer-Spalten sind andere Populationen.
+NCT03646487:4,G-3a8e33cc0b,NCT03646487,intervention_standard_deviation,29.1,29.1,R1,R1,bestaetigt,
+NCT03646487:5,G-2fcfaaa139,NCT03646487,comparator_mean,80.0,80,R1,R1,bestaetigt,
+NCT03646487:6,G-73e71e50e3,NCT03646487,comparator_standard_deviation,25.3,25.3,R1,R1,bestaetigt,
+NCT03689374:3,G-6c40b489a0,NCT03689374,intervention_mean,-1.5,-1.5,R2,R2,bestaetigt_mit_anmerkung,"Betrag gedruckt, Richtung nur ueber 'decreased'; Vorzeichen rekonstruiert."
+NCT03689374:5,G-2018bfd936,NCT03689374,comparator_mean,-1.2,-1.2,R2,R2,bestaetigt_mit_anmerkung,"Betrag gedruckt, Richtung nur ueber 'decreased'; Vorzeichen rekonstruiert."
+NCT04817176:3,G-a94717b0da,NCT04817176,intervention_mean,3.65,3.65,R1,R1,bestaetigt_mit_anmerkung,"Dimension 'quality of the service' verwendet, nicht 'satisfaction' (3.63)."
+NCT04817176:4,G-ac834b2867,NCT04817176,intervention_standard_deviation,0.57,0.57,R1,R1,bestaetigt,
+NCT04817176:5,G-5d5a1cd4ff,NCT04817176,comparator_mean,3.6,3.6,R1,R1,bestaetigt_mit_anmerkung,"Eine Dezimalstelle gedruckt (3.6), SD dagegen zweistellig (0.50)."
+NCT04817176:6,G-c35fbe694f,NCT04817176,comparator_standard_deviation,0.5,0.5,R1,R1,bestaetigt,
+NCT05780424:1,G-9adfbc651e,NCT05780424,intervention_group_size,173.0,173,R1,R1,bestaetigt_mit_anmerkung,Tag-5-Analysepopulation; die Kopfzeile nennt 176 randomisiert.
+NCT05780424:2,G-31e0153bd8,NCT05780424,comparator_group_size,178.0,178,R1,R1,bestaetigt_mit_anmerkung,Register nennt 177; das Paper druckt 178 durchgehend (Kopfzeile und Nenner).
+NCT05780424:3,G-47e90e3f19,NCT05780424,intervention_events,44.0,44,R1,R1,bestaetigt,
+NCT05780424:4,G-483ad7e44d,NCT05780424,comparator_events,40.0,40,R1,R1,bestaetigt,

@@ -303,3 +303,13 @@ Empfohlene Reihenfolge vor einem Modelllauf:
 `pagr01/pagr_freeze.py` · `pagr01/pagr_manifest.json` ·
 `pagr01/pagr_kontext.py` · `pagr01/pagr_kontext2.py` ·
 `pagr01/pagr_lookup.py` (Belegsuche, rein lesend)
+
+## Nachtrag PAGR-02 (27.11.2026)
+
+Bericht: `pagr02/pagr02_report.md`. Ergebnis: 23 CT.gov/PMC-Verknuepfungen
+klassifiziert (15 sauber, 4 eingeschraenkt, 4 unbrauchbar), 44 Goldzellen blind
+zweitgelesen (0 Wertdissens, aber ohne personelle Unabhaengigkeit),
+Kandidatenpool lokal erschoepft (23/23 verwendet). Die Goldwerte sind
+unveraendert; 6 Zellen stammen aus Aggregat-/Plattformpublikationen.
+Entscheidung unveraendert: **NO-GO fuer Phase 5**, GO fuer externe
+Zweitpruefung und Pool-Erweiterung.
