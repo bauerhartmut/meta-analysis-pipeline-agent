@@ -1,0 +1,159 @@
+{
+  "seed": 20261127,
+  "verfahren": "random.Random(seed).sample auf alphabetisch sortiertem Kandidatenpool ohne Pilotstudien",
+  "pool_nach_pilotausschluss": 23,
+  "zielgroesse": 30,
+  "gezogen": 23,
+  "pilot_ausgeschlossen": [
+    "NCT00940589",
+    "NCT01059799",
+    "NCT02391584",
+    "NCT02784704",
+    "NCT02788188",
+    "NCT03006978",
+    "NCT03217136",
+    "NCT03309020",
+    "NCT03461276",
+    "NCT03476460"
+  ],
+  "studien": [
+    {
+      "nct": "NCT00139997",
+      "pmcid": "PMC1971065",
+      "pmid": "17683643",
+      "outcome": "Percentage SIGH SAD (Structured Interview Guide For The Hamilton Depression Rating Scale), SAD Version"
+    },
+    {
+      "nct": "NCT00982228",
+      "pmcid": "PMC3752969",
+      "pmid": "23130654",
+      "outcome": "Main Trial (Primary Endpoint): Change in Glycosylated Haemoglobin (HbA1c) After 52 Weeks of Treatment"
+    },
+    {
+      "nct": "NCT01532986",
+      "pmcid": "PMC4681014",
+      "pmid": "26670300",
+      "outcome": "Proportion of Measures Adhered To in the PD Guidelines"
+    },
+    {
+      "nct": "NCT01617434",
+      "pmcid": "PMC5054929",
+      "pmid": "26179619",
+      "outcome": "Change in Glycosylated Haemoglobin (HbA1c) From Baseline to Week 26"
+    },
+    {
+      "nct": "NCT01816061",
+      "pmcid": "PMC4675019",
+      "pmid": "26664736",
+      "outcome": "Change From Baseline in Community Reintegration for Injured Service Members at 2 Months"
+    },
+    {
+      "nct": "NCT02145949",
+      "pmcid": "PMC6145559",
+      "pmid": "30280129",
+      "outcome": "MRI Quadriceps Involved Leg"
+    },
+    {
+      "nct": "NCT02207946",
+      "pmcid": "PMC7766785",
+      "pmid": "33419261",
+      "outcome": "Change From Baseline to Week 4 in Maximum Angular Tremor Amplitude of the Wrist (Injected Limb)"
+    },
+    {
+      "nct": "NCT02384993",
+      "pmcid": "PMC6971821",
+      "pmid": "31970062",
+      "outcome": "Feasibility: Percentage of Participants Who Completed the Study"
+    },
+    {
+      "nct": "NCT02963935",
+      "pmcid": "PMC7065111",
+      "pmid": "32090517",
+      "outcome": "Change in Body Weight (%)"
+    },
+    {
+      "nct": "NCT03028896",
+      "pmcid": "PMC6555754",
+      "pmid": "31170926",
+      "outcome": "First Attempt Success Rate"
+    },
+    {
+      "nct": "NCT03047629",
+      "pmcid": "PMC8288812",
+      "pmid": "34316590",
+      "outcome": "Number of Participants With Treatment-related Adverse Events as Assessed by Common Terminology Criteria for Adverse Events."
+    },
+    {
+      "nct": "NCT03161314",
+      "pmcid": "PMC2547889",
+      "pmid": "18822153",
+      "outcome": "Worst Pain"
+    },
+    {
+      "nct": "NCT03569202",
+      "pmcid": "PMC7216857",
+      "pmid": "31579987",
+      "outcome": "Change From Baseline OSDI"
+    },
+    {
+      "nct": "NCT03646487",
+      "pmcid": "PMC9966742",
+      "pmid": "36839232",
+      "outcome": "Mean Adherence to the Supplement Regimen"
+    },
+    {
+      "nct": "NCT03689374",
+      "pmcid": "PMC9545869",
+      "pmid": "35546450",
+      "outcome": "Change From Baseline in Glycated Haemoglobin (HbA1c)"
+    },
+    {
+      "nct": "NCT03887936",
+      "pmcid": "PMC7933702",
+      "pmid": "33718653",
+      "outcome": "Finite Element Analysis of Bone to Measure Bone Strength"
+    },
+    {
+      "nct": "NCT04179149",
+      "pmcid": "PMC9846621",
+      "pmid": "36683601",
+      "outcome": "Pain Perception"
+    },
+    {
+      "nct": "NCT04817176",
+      "pmcid": "PMC10223314",
+      "pmid": "37242211",
+      "outcome": "Acceptability"
+    },
+    {
+      "nct": "NCT05367674",
+      "pmcid": "PMC13292121",
+      "pmid": "40886942",
+      "outcome": "Produce Intake"
+    },
+    {
+      "nct": "NCT05708976",
+      "pmcid": "PMC12553885",
+      "pmid": "41146956",
+      "outcome": "Net Promoter Score, and Enrollment Likelihood"
+    },
+    {
+      "nct": "NCT05780424",
+      "pmcid": "PMC8700279",
+      "pmid": "34953520",
+      "outcome": "Number of Participants With an Ordinal Outcome on Day 5"
+    },
+    {
+      "nct": "NCT05965713",
+      "pmcid": "PMC13549587",
+      "pmid": "42708130",
+      "outcome": "Upper Extremity Fugl-Meyer (UEFM)"
+    },
+    {
+      "nct": "NCT06606587",
+      "pmcid": "PMC8638438",
+      "pmid": "34852779",
+      "outcome": "Pain Perception Measured by the Wong-Baker FACES Pain Rating Scale"
+    }
+  ]
+}

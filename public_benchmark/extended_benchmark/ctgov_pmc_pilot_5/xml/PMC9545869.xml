@@ -1,0 +1,807 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article id="dom14765" xml:lang="en" article-type="research-article" dtd-version="1.4"><?da-xref-anchor-style autodetect?><processing-meta base-tagset="archiving" mathml-version="3.0" table-model="xhtml" tagset-family="jats"><restricted-by>pmc</restricted-by></processing-meta><front><journal-meta><journal-id journal-id-type="nlm-ta">Diabetes Obes Metab</journal-id><journal-id journal-id-type="iso-abbrev">Diabetes Obes Metab</journal-id><journal-id journal-id-type="pmc-domain-id">379</journal-id><journal-id journal-id-type="pmc-domain">blackwellopen</journal-id><journal-id journal-id-type="nlm-id">100883645</journal-id><journal-id journal-id-type="publisher-id">DOM</journal-id><journal-title-group><journal-title>Diabetes, Obesity &amp; Metabolism</journal-title></journal-title-group><issn pub-type="ppub">1462-8902</issn><issn pub-type="epub">1463-1326</issn><?publisher_abbrev blackwell?><custom-meta-group><custom-meta><meta-name>pmc-is-collection-domain</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-collection-title</meta-name><meta-value>Wiley Open Access Collection</meta-value></custom-meta></custom-meta-group></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC9545869</article-id><article-id pub-id-type="pmcid-ver">PMC9545869.1</article-id><article-id pub-id-type="pmcaid">9545869</article-id><article-id pub-id-type="pmcaiid">9545869</article-id><article-id pub-id-type="pmid">35546450</article-id><article-id pub-id-type="doi">10.1111/dom.14765</article-id><article-id pub-id-type="publisher-id">DOM14765</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="overline"><subject>Original Article</subject></subj-group><subj-group subj-group-type="heading"><subject>Original Articles</subject></subj-group></article-categories><title-group><article-title>Effect of once‐weekly semaglutide versus thrice‐daily insulin aspart, both as add‐on to metformin and optimized insulin glargine treatment in participants with type 2 diabetes (<styled-content style="fixed-case" toggle="no">SUSTAIN</styled-content> 11): A randomized, open‐label, multinational, phase 3b trial</article-title><alt-title alt-title-type="left-running-head">Kellerer et al.</alt-title></title-group><contrib-group><contrib id="dom14765-cr-0001" contrib-type="author" corresp="yes"><name name-style="western"><surname>Kellerer</surname><given-names initials="M">Monika</given-names></name><degrees>MD</degrees><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-9834-5976</contrib-id><xref rid="dom14765-aff-0001" ref-type="aff">
+<sup>1</sup>
+</xref><address><email>monika.kellerer@vinzenz.de</email></address></contrib><contrib id="dom14765-cr-0002" contrib-type="author"><name name-style="western"><surname>Kaltoft</surname><given-names initials="MS">Margit Staum</given-names></name><degrees>MD</degrees><xref rid="dom14765-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="dom14765-cr-0003" contrib-type="author"><name name-style="western"><surname>Lawson</surname><given-names initials="J">Jack</given-names></name><degrees>MBBS</degrees><xref rid="dom14765-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="dom14765-cr-0004" contrib-type="author"><name name-style="western"><surname>Nielsen</surname><given-names initials="LL">Lasse Lykke</given-names></name><degrees>MSc</degrees><xref rid="dom14765-aff-0002" ref-type="aff">
+<sup>2</sup>
+</xref></contrib><contrib id="dom14765-cr-0005" contrib-type="author"><name name-style="western"><surname>Strojek</surname><given-names initials="K">Krzysztof</given-names></name><degrees>MD</degrees><xref rid="dom14765-aff-0003" ref-type="aff">
+<sup>3</sup>
+</xref></contrib><contrib id="dom14765-cr-0006" contrib-type="author"><name name-style="western"><surname>Tabak</surname><given-names initials="Ö">Ömür</given-names></name><degrees>MD</degrees><xref rid="dom14765-aff-0004" ref-type="aff">
+<sup>4</sup>
+</xref></contrib><contrib id="dom14765-cr-0007" contrib-type="author"><name name-style="western"><surname>Jacob</surname><given-names initials="S">Stephan</given-names></name><degrees>MD</degrees><contrib-id contrib-id-type="orcid" authenticated="false">https://orcid.org/0000-0002-4954-1145</contrib-id><xref rid="dom14765-aff-0005" ref-type="aff">
+<sup>5</sup>
+</xref></contrib></contrib-group><aff id="dom14765-aff-0001">
+<label>
+<sup>1</sup>
+</label>
+<named-content content-type="organisation-division">Centre for Internal Medicine I</named-content>
+<institution>Marienhospital</institution>
+<city>Stuttgart</city>
+<country country="DE">Germany</country>
+</aff><aff id="dom14765-aff-0002">
+<label>
+<sup>2</sup>
+</label>
+<institution>Novo Nordisk A/S</institution>
+<city>Søborg</city>
+<country country="DK">Denmark</country>
+</aff><aff id="dom14765-aff-0003">
+<label>
+<sup>3</sup>
+</label>
+<named-content content-type="organisation-division">Department of Internal Diseases Diabetology and Cardiometabolic Diseases, Faculty of Medical Sciences in Zabrze</named-content>
+<institution>Medical University of Silesia</institution>
+<city>Katowice</city>
+<country country="PL">Poland</country>
+</aff><aff id="dom14765-aff-0004">
+<label>
+<sup>4</sup>
+</label>
+<institution>Istanbul Kanuni Sultan Suleyman Education and Research Hospital</institution>
+<city>Istanbul</city>
+<country country="TR">Turkey</country>
+</aff><aff id="dom14765-aff-0005">
+<label>
+<sup>5</sup>
+</label>
+<named-content content-type="organisation-division">Department of Internal Medicine, Division of Endocrinology/Diabetology</named-content>
+<institution>Cardiometabolic Institute</institution>
+<city>Villingen‐Schwenningen</city>
+<country country="DE">Germany</country>
+</aff><author-notes><corresp id="correspondenceTo">
+<label>*</label>
+<bold>Correspondence</bold>
+<break/>
+Monika Kellerer MD, Ärztliche Direktorin, Zentrum für Innere Medizin 1, Marienhospital Stuttgart, Böheimstrasse 37, 70199 Stuttgart, Germany.<break/>
+Email: <email>monika.kellerer@vinzenz.de</email>
+<break/>
+</corresp></author-notes><pub-date pub-type="epub"><day>29</day><month>6</month><year>2022</year></pub-date><pub-date pub-type="ppub"><month>9</month><year>2022</year></pub-date><volume>24</volume><issue seq="110">9</issue><issue-id pub-id-type="pmc-issue-id">418734</issue-id><issue-id pub-id-type="doi">10.1111/dom.v24.9</issue-id><fpage>1788</fpage><lpage>1799</lpage><history>
+<date date-type="rev-recd"><day>05</day><month>5</month><year>2022</year></date>
+<date date-type="received"><day>14</day><month>3</month><year>2022</year></date>
+<date date-type="accepted"><day>08</day><month>5</month><year>2022</year></date>
+</history><pub-history><event event-type="pmc-release"><date><day>07</day><month>10</month><year>2022</year></date></event><event event-type="pmc-live"><date><day>14</day><month>10</month><year>2022</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2022-10-15 00:17:55.123"><day>15</day><month>10</month><year>2022</year></date></event></pub-history><permissions><copyright-statement content-type="article-copyright">© 2022 The Authors. <italic toggle="yes">Diabetes, Obesity and Metabolism</italic> published by John Wiley &amp; Sons Ltd.</copyright-statement><license><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbynclicense">https://creativecommons.org/licenses/by-nc/4.0/</ali:license_ref><license-p>This is an open access article under the terms of the <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">http://creativecommons.org/licenses/by-nc/4.0/</ext-link> License, which permits use, distribution and reproduction in any medium, provided the original work is properly cited and is not used for commercial purposes.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="DOM-24-1788.pdf"><?pdf-name DOM-24-1788.pdf?><?pdf-size 935790?><?pdf-md5 b1bc158b986abc0aae8e6ce68d4a73d2?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:39bc/9545869/b1bc158b986a/DOM-24-1788.pdf?></self-uri><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pdf" xlink:href="file:DOM-24-1788.pdf"/><abstract><title>Abstract</title><sec id="dom14765-sec-0001"><title>Aim</title><p>To compare the efficacy and safety of once‐weekly (OW) semaglutide versus thrice‐daily (TID) insulin aspart (IAsp) in participants with inadequately controlled type 2 diabetes (T2D) treated with insulin glargine (IGlar) and metformin.</p></sec><sec id="dom14765-sec-0002"><title>Materials and Methods</title><p>SUSTAIN 11 (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmc:clinical-trial" xlink:href="NCT03689374">NCT03689374</ext-link>) was a randomized (1:1), parallel, open‐label, multinational, phase 3b trial. After a 12‐week run‐in to optimize once‐daily IGlar U100, 1748 adults with T2D (HbA1c &gt;7.5% to ≤10.0%) were randomized to OW semaglutide or TID IAsp as add‐on to optimized IGlar and metformin for 52 weeks. The primary outcome was change in HbA1c from randomization to week 52. Confirmatory secondary endpoints included the occurrence of severe hypoglycaemic episodes and change in body weight (BW). Safety was assessed.</p></sec><sec id="dom14765-sec-0003"><title>Results</title><p>HbA1c (randomization: 8.6% [70.0 mmol/mol]) decreased by 1.5% points (16.6 mmol/mol) and 1.2% points (13.4 mmol/mol) with semaglutide (n = 874) and IAsp (n = 874), respectively (estimated treatment difference [ETD] −0.29% points [95% confidence interval {CI} −0.38; −0.20]; <italic toggle="no">P</italic> &lt; .0001 for non‐inferiority). Few severe hypoglycaemic episodes were recorded in either group, with no statistically significant difference between the groups. Change in BW from randomization (87.9 kg) to week 52 was in favour of semaglutide (−4.1 kg) versus IAsp (+2.8 kg) (ETD −6.99 kg [95% CI −7.41; −6.57]). A higher proportion of participants experienced adverse events with semaglutide (58.5%) versus IAsp (52.1%); most were mild to moderate.</p></sec><sec id="dom14765-sec-0004"><title>Conclusions</title><p>In this basal insulin‐treated population, OW semaglutide improved glycaemic control to a greater extent than TID IAsp and provided numerically greater weight loss.</p></sec></abstract><kwd-group kwd-group-type="author-generated"><kwd id="dom14765-kwd-0001">GLP‐1 analogue</kwd><kwd id="dom14765-kwd-0002">glycaemic control</kwd><kwd id="dom14765-kwd-0003">hypoglycaemia</kwd><kwd id="dom14765-kwd-0004">insulin therapy</kwd><kwd id="dom14765-kwd-0005">type 2 diabetes</kwd><kwd id="dom14765-kwd-0006">weight control</kwd></kwd-group><funding-group><award-group id="funding-0001"><funding-source><institution-wrap><institution>Novo Nordisk
+</institution><institution-id institution-id-type="doi">10.13039/501100004191</institution-id></institution-wrap></funding-source></award-group></funding-group><counts><fig-count count="1"/><table-count count="4"/><page-count count="12"/><word-count count="8175"/></counts><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY-NC</meta-value></custom-meta><custom-meta><meta-name>source-schema-version-number</meta-name><meta-value>2.0</meta-value></custom-meta><custom-meta><meta-name>cover-date</meta-name><meta-value>September 2022</meta-value></custom-meta><custom-meta><meta-name>details-of-publishers-convertor</meta-name><meta-value>Converter:WILEY_ML3GV2_TO_JATSPMC version:6.2.0 mode:remove_FC converted:07.10.2022</meta-value></custom-meta></custom-meta-group></article-meta><notes><p content-type="self-citation">
+<mixed-citation publication-type="journal" id="dom14765-cit-9001">
+<string-name name-style="western">
+<surname>Kellerer</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kaltoft</surname>
+<given-names>MS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lawson</surname>
+<given-names>J</given-names>
+</string-name>, et al. <article-title>Effect of once‐weekly semaglutide versus thrice‐daily insulin aspart, both as add‐on to metformin and optimized insulin glargine treatment in participants with type 2 diabetes (<styled-content style="fixed-case" toggle="no">SUSTAIN</styled-content> 11): A randomized, open‐label, multinational, phase 3b trial</article-title>. <source>Diabetes Obes Metab</source>. <year>2022</year>;<volume>24</volume>(<issue>9</issue>):<fpage>1788</fpage>‐<lpage>1799</lpage>. doi:<pub-id pub-id-type="doi">10.1111/dom.14765</pub-id>
+<pub-id pub-id-type="pmid">35546450</pub-id><pub-id pub-id-type="pmcid">PMC9545869</pub-id></mixed-citation>
+</p><fn-group id="dom14765-ntgp-0001"><fn id="dom14765-note-0001"><p>
+<bold>Funding information</bold> Novo Nordisk A/S</p></fn></fn-group></notes></front><body id="dom14765-body-0001"><sec id="dom14765-sec-0005"><label>1</label><title>INTRODUCTION</title><p>Treatment guidelines for type 2 diabetes (T2D) recommend a patient‐centric, individualized approach. Goals include minimizing hypoglycaemia and weight gain, and reducing the risk of complications such as atherosclerotic cardiovascular (CV) disease.<xref rid="dom14765-bib-0001" ref-type="bibr">
+<sup>1</sup>
+</xref>, <xref rid="dom14765-bib-0002" ref-type="bibr">
+<sup>2</sup>
+</xref> While some clinical guidelines recommend a glucagon‐like peptide‐1 receptor agonist (GLP‐1RA) as the first injectable antihyperglycaemic during treatment intensification,<xref rid="dom14765-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref>, <xref rid="dom14765-bib-0004" ref-type="bibr">
+<sup>4</sup>
+</xref> many patients are prescribed basal insulin (BI).<xref rid="dom14765-bib-0005" ref-type="bibr">
+<sup>5</sup>
+</xref> When patients have insufficient control with BI, either a GLP‐1RA or bolus insulin can be considered.<xref rid="dom14765-bib-0001" ref-type="bibr">
+<sup>1</sup>
+</xref>, <xref rid="dom14765-bib-0002" ref-type="bibr">
+<sup>2</sup>
+</xref>, <xref rid="dom14765-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref>, <xref rid="dom14765-bib-0004" ref-type="bibr">
+<sup>4</sup>
+</xref>
+</p><p>Systematic reviews and meta‐analyses of randomized clinical trials indicate that treatment with long‐ or short‐acting GLP‐1RA/insulin combinations is associated with similar HbA1c reductions, greater weight loss, lower hypoglycaemia risk and lower insulin dose versus basal‐plus and basal–bolus insulin (BBI) regimens.<xref rid="dom14765-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref>, <xref rid="dom14765-bib-0007" ref-type="bibr">
+<sup>7</sup>
+</xref> In short‐term (26‐30 weeks) studies, improved quality of life (QoL) was observed with a once‐daily GLP‐1RA/insulin compared with BBI.<xref rid="dom14765-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref>, <xref rid="dom14765-bib-0009" ref-type="bibr">
+<sup>9</sup>
+</xref>, <xref rid="dom14765-bib-0010" ref-type="bibr">
+<sup>10</sup>
+</xref>
+</p><p>Subcutaneous (s.c.) once‐weekly (OW) semaglutide (Novo Nordisk A/S) is a long‐acting GLP‐1RA approved for T2D treatment.<xref rid="dom14765-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref>, <xref rid="dom14765-bib-0012" ref-type="bibr">
+<sup>12</sup>
+</xref> In the SUSTAIN clinical trial programme, OW semaglutide 1.0 mg consistently showed superior HbA1c and body weight (BW) reductions versus placebo (including as add‐on to BI in SUSTAIN 5) and a range of active comparators, including dipeptidyl peptidase‐4 inhibitors (DPP‐4is), sodium‐glucose co‐transporter‐2 inhibitors, other GLP‐1RAs and insulin glargine (IGlar).<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> The semaglutide safety profile was similar to that of other GLP‐1RAs,<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> and, in SUSTAIN 4, there were fewer hypoglycaemic episodes with OW semaglutide versus IGlar, both as add‐on to stable treatment with metformin ± sulphonylurea.<xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref> Additionally, CV benefits and positive effects on some kidney outcomes have been shown with OW semaglutide in participants with T2D.<xref rid="dom14765-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>, <xref rid="dom14765-bib-0023" ref-type="bibr">
+<sup>23</sup>
+</xref> Compared with BBI, the lower number of injections required with OW semaglutide may also enhance treatment adherence and QoL.<xref rid="dom14765-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref>, <xref rid="dom14765-bib-0024" ref-type="bibr">
+<sup>24</sup>
+</xref>, <xref rid="dom14765-bib-0025" ref-type="bibr">
+<sup>25</sup>
+</xref>
+</p><p>The SUSTAIN 11 trial (<ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmc:clinical-trial" xlink:href="NCT03689374">NCT03689374</ext-link>) compared the efficacy and safety of OW semaglutide versus thrice‐daily (TID) insulin aspart (IAsp; a rapid‐acting insulin analogue), both as add‐on to metformin and IGlar U100, in adults with T2D.</p></sec><sec sec-type="materials-and-methods" id="dom14765-sec-0006"><label>2</label><title>MATERIALS AND METHODS</title><sec id="dom14765-sec-0007"><label>2.1</label><title>Trial design</title><p>SUSTAIN 11 was a 52‐week, randomized, open‐label, multicentre, multinational, active‐controlled, two‐armed phase 3b trial conducted in 21 countries (see the supporting information in the supplementary appendix). It was conducted in compliance with the International Council on Harmonisation of Technical Requirements for Registration of Pharmaceuticals for Human Use Good Clinical Practice guidelines,<xref rid="dom14765-bib-0026" ref-type="bibr">
+<sup>26</sup>
+</xref> and the Declaration of Helsinki<xref rid="dom14765-bib-0027" ref-type="bibr">
+<sup>27</sup>
+</xref> (for the protocol, see the supporting information). Some trial design elements (such as the insulin titration regimen and selection of confirmatory secondary endpoints) were informed by the requirements of the German Drug Regulatory Affairs Act.<xref rid="dom14765-bib-0028" ref-type="bibr">
+<sup>28</sup>
+</xref>, <xref rid="dom14765-bib-0029" ref-type="bibr">
+<sup>29</sup>
+</xref>
+</p></sec><sec id="dom14765-sec-0008"><label>2.2</label><title>Participants</title><p>Adults with inadequately controlled T2D (HbA1c &gt;7.5% to ≤10.0%; &gt;58 to ≤86 mmol/mol) with IGlar and metformin ± one additional oral antihyperglycaemic drug (OAD), who were willing to undergo individualized treatment intensification toward an HbA1c target of 6.5% to 7.5% (48‐58 mmol/mol), were enrolled. The exclusion criteria included the use of other glucose‐lowering agents; for the full eligibility criteria, see the supporting information. All the participants provided written informed consent.</p></sec><sec id="dom14765-sec-0009"><label>2.3</label><title>Treatments and randomization</title><p>Participants underwent a 2‐week screening period, followed by 12‐week run‐in, 52‐week treatment and 5‐week follow‐up periods (Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S1</xref>). At run‐in start, participants were transferred from their previous once‐ or twice‐daily BI injections to s.c. once‐daily IGlar (U100).<xref rid="dom14765-bib-0030" ref-type="bibr">
+<sup>30</sup>
+</xref> Self‐measured plasma glucose (SMPG) profiles were used to optimize the IGlar dose during run‐in and throughout the trial. For further details on the titration algorithms, see the supporting information. Participants continued metformin treatment (1500‐3000 mg or maximum tolerated dose) throughout the trial unless related safety concerns arose; additional OADs were discontinued.</p><p>At run‐in end, participants with HbA1c of more than 7.5% to 10.0% or less (&gt;58 to ≤86 mmol/mol) were randomized 1:1 to receive OW semaglutide 1.0 mg or TID IAsp 100 U/ml injections from week 0 (randomization/baseline) to week 52 (end of treatment [EOT]). Participants randomized to OW semaglutide underwent dose escalation as per label.<xref rid="dom14765-bib-0011" ref-type="bibr">
+<sup>11</sup>
+</xref>, <xref rid="dom14765-bib-0012" ref-type="bibr">
+<sup>12</sup>
+</xref> Semaglutide dose reduction from 1.0 to 0.5 mg was allowed for safety concerns or unacceptable intolerability.</p><p>Participants randomized to IAsp were initiated at 4 U TID. Dose adjustments of both IGlar and IAsp were based on SMPG measurements according to the titration guidelines (supporting information) and individualized treatment goals, at the investigator′s discretion. Persistent and/or unacceptable hyperglycaemia was initially managed with adjustment of insulin doses, followed by rescue medication, at the investigator′s discretion. Initiation of a sulphonylurea, incretin‐based therapy (GLP‐1RA or DPP‐4i) or prandial insulin was not permitted. For further details on treatments and randomization, see the supporting information.</p></sec><sec id="dom14765-sec-0010"><label>2.4</label><title>Endpoints</title><p>The primary endpoint was change in HbA1c (% points) from randomization to EOT. For further information on the primary estimand (hypothetical estimand), see the supporting information. Confirmatory secondary efficacy endpoints were: time to first event adjudication committee (EAC)‐confirmed severe hypoglycaemic episode; time to first EAC‐confirmed severe hypoglycaemic episode requiring hospitalization or documented medical help, or that was life‐threatening; and change in BW (kg) from randomization to EOT. For other prespecified supportive secondary endpoints evaluating glycaemic control, hypoglycaemia, anthropometric and patient‐reported outcomes, see the supporting information. The following hypoglycaemic episodes were assessed: severe, documented symptomatic, asymptomatic and pseudo‐hypoglycaemia (≤3.9 mmol/L cut‐off [&gt;3.9 mmol/L for pseudo‐hypoglycaemia], American Diabetes Association [ADA] 2013 definition)<xref rid="dom14765-bib-0031" ref-type="bibr">
+<sup>31</sup>
+</xref>; clinically significant hypoglycaemia (&lt;3.0 mmol/L cut‐off, ADA 2018 definition)<xref rid="dom14765-bib-0032" ref-type="bibr">
+<sup>32</sup>
+</xref>; symptomatic or asymptomatic blood glucose (BG)‐confirmed hypoglycaemia (&lt;3.1 mmol/L cut‐off). Safety endpoints included the occurrence of: adverse events (AEs); serious AEs (≥0.5% in any arm) by system organ class (SOC); AEs with fatal outcome by SOC; and AEs leading to premature treatment discontinuation. An external independent committee (blinded to treatment allocation) adjudicated the following events: severe hypoglycaemic episode, acute pancreatitis and all deaths (for either association with severe hypoglycaemic episode [ADA definition] or acute pancreatitis). All AEs were coded using the Medical Dictionary for Regulatory Activities version 23.1.<xref rid="dom14765-bib-0033" ref-type="bibr">
+<sup>33</sup>
+</xref>
+</p></sec><sec id="dom14765-sec-0011"><label>2.5</label><title>Statistical analysis</title><p>SUSTAIN 11 was designed to jointly confirm the non‐inferiority of the primary endpoint (with &gt;99.9% power) and superiority of the confirmatory severe hypoglycaemic endpoints and confirmatory body weight endpoint with semaglutide versus IAsp (with 85% power). An estimated sample size of 1736 randomized participants was required to ensure sufficient power, based on a two‐sided significance level of .05 with the following assumptions: no treatment difference for the primary endpoint with a non‐inferiority margin of 0.3% points and a standard deviation of 1.1% points, and for the secondary confirmatory hypoglycaemia endpoints, incidence rates for EAC‐confirmed severe hypoglycaemia of 1.0 per 100 patient years of risk (100‐PYR) for semaglutide and 4.0 per 100‐PYR for IAsp and incidence rates for EAC‐confirmed severe hypoglycaemic episodes requiring hospitalization, documented medical help, or that were life‐threatening of 0.675 per 100‐PYR for semaglutide and 2.7 per 100‐PYR for IAsp.</p><p>Hierarchical testing was used to preserve the overall type 1 error (Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S2</xref>), with the testing order, designed to accommodate the requirements of the German reimbursement authorities, was: (a) non‐inferiority of semaglutide versus IAsp for change in HbA1c; (b) superiority of semaglutide versus IAsp for occurrence of EAC‐confirmed severe hypoglycaemic episodes; (c) superiority of semaglutide versus IAsp for occurrence of EAC‐confirmed severe hypoglycaemic episodes requiring hospitalization or documented medical help, or that were life‐threatening; (d) superiority of semaglutide versus IAsp for change in BW; and (e) superiority of semaglutide versus IAsp for change in HbA1c. If the corresponding null hypothesis of no treatment difference was not rejected, confirmatory testing stopped and subsequent testing in the hierarchy was not performed. For the other efficacy endpoints, which were not part of the testing hierarchy (i.e. not confirmatory), estimated treatment differences (ETDs), 95% confidence intervals (CIs) and the associated <italic toggle="yes">P</italic> values (not tested for multiplicity) are provided.</p><p>The primary endpoint, confirmatory secondary BW endpoint and supportive secondary endpoints were analysed using analysis of covariance (ANCOVA) with treatment as a fixed factor and baseline values as a covariate, based on on‐treatment data from the full analysis set (FAS) or from the safety analysis set (SAS, pulse data only). Before analysis, missing data were multiple imputed using observed data from participants within the same group defined by randomized treatment. The confirmatory secondary hypoglycaemic endpoints were analysed using a Cox proportional hazards model with treatment as a fixed factor, based on on‐treatment data from the FAS. Safety outcomes were summarized descriptively, using on‐treatment data from the SAS, except for AEs with fatal outcome, which were evaluated using in‐trial data from the SAS. Summaries of treatment‐emergent hypoglycaemic episodes are presented as an overview, including all episodes and episodes by severity. For further information on statistical analyses, see the supporting information.</p></sec></sec><sec sec-type="results" id="dom14765-sec-0012"><label>3</label><title>RESULTS</title><sec id="dom14765-sec-0013"><label>3.1</label><title>Patient disposition and characteristics at randomization</title><p>From October 2018 (first patient first visit) to October 2019 (last patient first visit), 2968 patients were screened; 1748 were randomized. In the semaglutide arm, 850 (97.3%) participants completed the trial, 826 (94.5%) completed treatment and 24 (2.7%) participants withdrew from the trial. In the IAsp arm, 831 (95.1%) participants completed the trial, 806 (92.2%) completed treatment and 43 (4.9%) withdrew from the trial (Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S3</xref>).</p><p>Characteristics at randomization and concomitant illnesses and complications present at screening were generally balanced between the two arms (Table <xref rid="dom14765-tbl-0001" ref-type="table">1</xref>).</p><table-wrap position="float" id="dom14765-tbl-0001" content-type="TABLE" orientation="portrait"><label>TABLE 1</label><caption><p>Participant characteristics at randomization</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><thead valign="middle"><tr style="border-bottom:solid 1px #000000"><th align="left" valign="middle" rowspan="1" colspan="1"/><th align="left" valign="middle" rowspan="1" colspan="1">Semaglutide</th><th align="left" valign="middle" rowspan="1" colspan="1">Insulin aspart</th><th align="left" valign="middle" rowspan="1" colspan="1">Total</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" rowspan="1" colspan="1">Number of participants (N)</td><td align="char" valign="top" rowspan="1" colspan="1">874</td><td align="char" valign="top" rowspan="1" colspan="1">874</td><td align="char" valign="top" rowspan="1" colspan="1">1748</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Age, y</td><td align="char" valign="top" rowspan="1" colspan="1">60.8 (9.4)</td><td align="char" valign="top" rowspan="1" colspan="1">61.5 (9.5)</td><td align="char" valign="top" rowspan="1" colspan="1">61.2 (9.4)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">Sex</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Male</td><td align="char" valign="top" rowspan="1" colspan="1">445 (50.9)</td><td align="char" valign="top" rowspan="1" colspan="1">449 (51.4)</td><td align="char" valign="top" rowspan="1" colspan="1">894 (51.1)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">Race</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">White</td><td align="char" valign="top" rowspan="1" colspan="1">674 (77.1)</td><td align="char" valign="top" rowspan="1" colspan="1">691 (79.1)</td><td align="char" valign="top" rowspan="1" colspan="1">1365 (78.1)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Black or African American</td><td align="char" valign="top" rowspan="1" colspan="1">21 (2.4)</td><td align="char" valign="top" rowspan="1" colspan="1">14 (1.6)</td><td align="char" valign="top" rowspan="1" colspan="1">35 (2.0)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Asian</td><td align="char" valign="top" rowspan="1" colspan="1">176 (20.1)</td><td align="char" valign="top" rowspan="1" colspan="1">166 (19.0)</td><td align="char" valign="top" rowspan="1" colspan="1">342 (19.6)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Other</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">6 (0.3)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">Ethnicity</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Hispanic or Latino</td><td align="char" valign="top" rowspan="1" colspan="1">23 (2.6)</td><td align="char" valign="top" rowspan="1" colspan="1">22 (2.5)</td><td align="char" valign="top" rowspan="1" colspan="1">45 (2.6)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Not Hispanic or Latino</td><td align="char" valign="top" rowspan="1" colspan="1">851 (97.4)</td><td align="char" valign="top" rowspan="1" colspan="1">852 (97.5)</td><td align="char" valign="top" rowspan="1" colspan="1">1703 (97.4)</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">HbA1c, %</td><td align="char" valign="top" rowspan="1" colspan="1">8.6 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">8.5 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">8.6 (0.7)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">mmol/mol</td><td align="char" valign="top" rowspan="1" colspan="1">70.3 (7.7)</td><td align="char" valign="top" rowspan="1" colspan="1">69.8 (7.7)</td><td align="char" valign="top" rowspan="1" colspan="1">70.0 (7.7)</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Diabetes duration, y</td><td align="char" valign="top" rowspan="1" colspan="1">13.4 (6.8)</td><td align="char" valign="top" rowspan="1" colspan="1">13.4 (6.5)</td><td align="char" valign="top" rowspan="1" colspan="1">13.4 (6.7)</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Body weight, kg</td><td align="char" valign="top" rowspan="1" colspan="1">87.6 (18.1)</td><td align="char" valign="top" rowspan="1" colspan="1">88.1 (18.4)</td><td align="char" valign="top" rowspan="1" colspan="1">87.9 (18.2)</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Body mass index, kg/m<sup>2</sup>
+</td><td align="char" valign="top" rowspan="1" colspan="1">31.4 (5.5)</td><td align="char" valign="top" rowspan="1" colspan="1">31.7 (5.5)</td><td align="char" valign="top" rowspan="1" colspan="1">31.5 (5.5)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">Renal function, ml/min/1.73 m<sup>2</sup>
+</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Normal (≥90)</td><td align="char" valign="top" rowspan="1" colspan="1">533 (61.0)</td><td align="char" valign="top" rowspan="1" colspan="1">549 (62.8)</td><td align="char" valign="top" rowspan="1" colspan="1">1082 (61.9)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Mild impairment (60 to &lt;90)</td><td align="char" valign="top" rowspan="1" colspan="1">282 (32.3)</td><td align="char" valign="top" rowspan="1" colspan="1">272 (31.1)</td><td align="char" valign="top" rowspan="1" colspan="1">554 (31.7)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Moderate impairment (30 to &lt;60)</td><td align="char" valign="top" rowspan="1" colspan="1">55 (6.3)</td><td align="char" valign="top" rowspan="1" colspan="1">52 (5.9)</td><td align="char" valign="top" rowspan="1" colspan="1">107 (6.1)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Severe impairment (15 to &lt;30)</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">1 (0.1)</td><td align="char" valign="top" rowspan="1" colspan="1">4 (0.2)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">End‐stage impairment (&lt;15)</td><td align="char" valign="top" rowspan="1" colspan="1">1 (0.1)</td><td align="char" valign="top" rowspan="1" colspan="1">0</td><td align="char" valign="top" rowspan="1" colspan="1">1 (0.1)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">Selected concomitant illnesses at screening</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Hypertension</td><td align="char" valign="top" rowspan="1" colspan="1">690 (78.9)</td><td align="char" valign="top" rowspan="1" colspan="1">686 (78.5)</td><td align="char" valign="top" rowspan="1" colspan="1">1376 (78.7)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Dyslipidaemia<xref rid="dom14765-note-0003" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">246 (28.1)</td><td align="char" valign="top" rowspan="1" colspan="1">266 (30.4)</td><td align="char" valign="top" rowspan="1" colspan="1">512 (29.3)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Hyperlipidaemia<xref rid="dom14765-note-0003" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">235 (26.9)</td><td align="char" valign="top" rowspan="1" colspan="1">220 (25.2)</td><td align="char" valign="top" rowspan="1" colspan="1">455 (26.0)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Obesity<xref rid="dom14765-note-0004" ref-type="table-fn">
+<sup>b</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">175 (20.0)</td><td align="char" valign="top" rowspan="1" colspan="1">188 (21.5)</td><td align="char" valign="top" rowspan="1" colspan="1">363 (20.8)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Hepatic steatosis</td><td align="char" valign="top" rowspan="1" colspan="1">88 (10.1)</td><td align="char" valign="top" rowspan="1" colspan="1">93 (10.6)</td><td align="char" valign="top" rowspan="1" colspan="1">181 (10.4)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Hypercholesterolaemia<xref rid="dom14765-note-0003" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">69 (7.9)</td><td align="char" valign="top" rowspan="1" colspan="1">64 (7.3)</td><td align="char" valign="top" rowspan="1" colspan="1">133 (7.6)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Previous myocardial ischaemia</td><td align="char" valign="top" rowspan="1" colspan="1">45 (5.1)</td><td align="char" valign="top" rowspan="1" colspan="1">61 (7.0)</td><td align="char" valign="top" rowspan="1" colspan="1">106 (6.1)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Coronary artery disease</td><td align="char" valign="top" rowspan="1" colspan="1">51 (5.8)</td><td align="char" valign="top" rowspan="1" colspan="1">52 (5.9)</td><td align="char" valign="top" rowspan="1" colspan="1">103 (5.9)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Benign prostatic hyperplasia</td><td align="char" valign="top" rowspan="1" colspan="1">48 (5.5)</td><td align="char" valign="top" rowspan="1" colspan="1">52 (5.9)</td><td align="char" valign="top" rowspan="1" colspan="1">100 (5.7)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">History of diabetes complications at screening</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Diabetic retinopathy</td><td align="char" valign="top" rowspan="1" colspan="1">146 (16.7)</td><td align="char" valign="top" rowspan="1" colspan="1">131 (15.0)</td><td align="char" valign="top" rowspan="1" colspan="1">277 (15.8)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Diabetic neuropathy</td><td align="char" valign="top" rowspan="1" colspan="1">258 (29.5)</td><td align="char" valign="top" rowspan="1" colspan="1">249 (28.5)</td><td align="char" valign="top" rowspan="1" colspan="1">507 (29.0)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Diabetic nephropathy</td><td align="char" valign="top" rowspan="1" colspan="1">109 (12.5)</td><td align="char" valign="top" rowspan="1" colspan="1">85 (9.7)</td><td align="char" valign="top" rowspan="1" colspan="1">194 (11.1)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Macroangiopathy<xref rid="dom14765-note-0005" ref-type="table-fn">
+<sup>c</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">114 (13.0)</td><td align="char" valign="top" rowspan="1" colspan="1">100 (11.4)</td><td align="char" valign="top" rowspan="1" colspan="1">214 (12.2)</td></tr><tr><td colspan="4" align="left" valign="top" rowspan="1">Concomitant antidiabetes medication</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Mean metformin dose, mg</td><td align="char" valign="top" rowspan="1" colspan="1">2059 (473.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2061 (462.9)</td><td align="char" valign="top" rowspan="1" colspan="1">2060 (468.0)</td></tr></tbody></table><table-wrap-foot id="dom14765-ntgp-0002"><fn id="dom14765-note-0002"><p>
+<italic toggle="yes">Note</italic>: Data are mean (standard deviation), with the exception of data on sex, race, ethnicity, renal function, concomitant illnesses at screening and history of diabetes complications at screening, which are presented as n (%). Data for participant characteristics were measured at the last assessment before dosing.</p></fn><fn id="dom14765-note-0003"><label>
+<sup>a</sup>
+</label><p>For participants to be classified as having concomitant dyslipidaemia, hyperlipidaemia or hypercholesterolaemia, a formal diagnosis listed in the medical history was required, and this classification was therefore not based on laboratory assessments of lipids.</p></fn><fn id="dom14765-note-0004"><label>
+<sup>b</sup>
+</label><p>For participants to be classified as having concomitant obesity, a formal diagnosis listed in the medical history was required; this requirement resulted in a discrepancy with the usual definition of obesity, as approximately 58% of participants had a body mass index of &gt;30 kg/m<sup>2</sup>.</p></fn><fn id="dom14765-note-0005"><label>
+<sup>c</sup>
+</label><p>Included peripheral vascular disease.</p></fn></table-wrap-foot></table-wrap></sec><sec id="dom14765-sec-0014"><label>3.2</label><title>Insulin and semaglutide doses</title><p>Total estimated daily BI dose decreased from randomization to EOT with semaglutide and IAsp (observed baselines: 40.2 and 40.9 U; estimated EOT values: 30.8 and 34.8 U, respectively); decreases were greater with semaglutide versus IAsp (estimated ratios to baseline: 0.84 vs. 0.95, respectively; estimated treatment ratio [ETR] 0.88 [95% CI 0.85; 0.92], <italic toggle="yes">P</italic> &lt; .0001). Total estimated daily insulin dose at EOT (basal plus study medication in the IAsp group) was lower with semaglutide versus IAsp (30.8 and 67.6 U; estimated ratios to baseline: 0.84 vs. 1.85, respectively; ETR 0.46 [95% CI 0.44; 0.47], <italic toggle="yes">P</italic> &lt; .0001). Descriptive observed insulin data can be found in Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S1</xref>.</p><p>Mean dose of semaglutide was 0.86 mg at EOT (71.9%, 26.9% and 1.1% of participants who remained on treatment were on 1.0, 0.5 and 0.25 mg doses, respectively, at EOT).</p></sec><sec id="dom14765-sec-0015"><label>3.3</label><title>Glycaemic control</title><p>Mean HbA1c (mean at randomization: 8.6% [70.0 mmol/mol]) decreased from randomization to EOT by 1.5% points (16.6 mmol/mol) with semaglutide and by 1.2% points (13.4 mmol/mol) with IAsp (ETD −0.29% points [95 CI −0.38; −0.20], −3.2 mmol/mol [95% CI −4.1; −2.2]; <italic toggle="yes">P</italic> &lt; .0001 for non‐inferiority; Figure <xref rid="dom14765-fig-0001" ref-type="fig">1A</xref>). Superiority was not tested because the confirmatory statistical testing hierarchy was not completed (Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S2</xref>). These results were supported by sensitivity analyses (Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S2</xref>). At EOT, greater proportions of participants treated with semaglutide versus IAsp achieved an HbA1c of 7.5% or less (≤58.0 mmol/mol; estimated odds ratio [OR] 1.68 [95% CI 1.35; 2.10]), an HbA1c of less than 7.0% (&lt;53.0 mmol/mol; estimated OR 1.72 [95% CI 1.40; 2.10]), and an HbA1c of 6.5% or less (≤48.0 mmol/mol; estimated OR 1.90 [95% CI 1.51; 2.39]; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S3</xref>).</p><fig position="float" fig-type="FIGURE" id="dom14765-fig-0001" orientation="portrait"><label>FIGURE 1</label><caption><p>Change in A, HbA1c (primary endpoint) and B, body weight (secondary endpoint) from randomization to EOT. Primary and secondary endpoints from randomization to week 52. A, Change in HbA1c. Mean estimates (±SE) are from an ANCOVA where missing data were multiple imputed using data from participants within the same group defined by randomized treatment. The dashed line is the overall average value at randomization. B, Change in body weight. Mean (±SE) estimates are from an ANCOVA where missing data were multiple imputed using data from participants within the same group defined by randomized treatment. The dashed line is the overall average value at randomization. ANCOVA, analysis of covariance; CI, confidence interval; EOT, end of treatment; ETD, estimated treatment difference; SE, standard error.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="anchor" id="jats-graphic-1" orientation="portrait" xlink:href="DOM-24-1788-g001.jpg"><?image-name DOM-24-1788-g001.jpg?><?image-size 98082?><?image-md5 e66e8a94e2c8daaa7434cd202bad5743?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 790?><?image-original-width 1064?><?image-scaled-height 526?><?image-scaled-width 709?><?image-cloudpmc-urn urn:cdn:blobs/39bc/9545869/e66e8a94e2c8/DOM-24-1788-g001.jpg?><?thumb-name DOM-24-1788-g001.gif?><?thumb-size 3090?><?thumb-md5 48e31aca7d440ced11497c781d79cd4b?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 79?><?thumb-scaled-width 107?><?thumb-cloudpmc-urn urn:cdn:blobs/39bc/9545869/48e31aca7d44/DOM-24-1788-g001.gif?></graphic></fig><p>Regarding other glycaemic endpoints, change from baseline to EOT in fasting BG favoured semaglutide versus IAsp (all <italic toggle="yes">P</italic> &lt; .0001), mean seven‐point self‐monitoring of BG (SMBG) was similar between treatment arms (<italic toggle="yes">P</italic> = .5631), and postprandial increment favoured IAsp versus semaglutide (<italic toggle="yes">P</italic> &lt; .0001) (Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S4</xref> and Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S4A,B</xref>).</p></sec><sec id="dom14765-sec-0016"><label>3.4</label><title>Hypoglycaemia</title><p>Few EAC‐confirmed severe hypoglycaemic episodes were reported with semaglutide (four events) and IAsp (seven events; estimated rate ratio [ERR] 0.58 [95% CI 0.15; 2.20]; <italic toggle="yes">P</italic> = .4231) (Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S5A</xref>, Table <xref rid="dom14765-tbl-0002" ref-type="table">2</xref>). Superiority for semaglutide versus IAsp for the time to first EAC‐confirmed severe hypoglycaemic episode from randomization to EOT was not confirmed (hazard ratio 0.65 [95% CI 0.18; 2.30]; <italic toggle="yes">P</italic> = .50 for superiority). Consequently, further confirmatory testing was not performed for subsequent confirmatory endpoints lower in the testing hierarchy (shown in Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S2</xref>).</p><table-wrap position="float" id="dom14765-tbl-0002" content-type="TABLE" orientation="portrait"><label>TABLE 2</label><caption><p>Secondary hypoglycaemia outcomes (A) and proportions of participants achieving composite endpoints relating to HbA1c targets and hypoglycaemia episodes after 52 weeks of treatment (B)</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="left" span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><col align="left" span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><col align="char" char="[ " span="1"/><col align="char" char=". " span="1"/><thead valign="middle"><tr style="border-bottom:solid 1px #000000"><th colspan="9" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">(A) Secondary hypoglycaemia outcomes</th></tr><tr style="border-bottom:solid 1px #000000"><th style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1"/><th colspan="3" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Semaglutide (N = 874)</th><th colspan="3" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Insulin aspart (N = 874)</th><th colspan="2" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Statistical analyses</th></tr><tr style="border-bottom:solid 1px #000000"><th style="border-bottom:solid 1px #000000; border-right:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1"/><th style="border-right:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1">n (%)</th><th style="border-right:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1">E</th><th style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1">R</th><th align="left" valign="middle" rowspan="1" colspan="1">n (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">E</th><th align="left" valign="middle" rowspan="1" colspan="1">R</th><th style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1">ERR [95% CI]</th><th align="left" valign="middle" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" rowspan="1" colspan="1">Exposure time (y)</td><td align="left" valign="top" rowspan="1" colspan="1">938.3</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="left" valign="top" rowspan="1" colspan="1">916.8</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">EAC‐confirmed severe hypoglycaemic episodes</td><td align="left" valign="top" rowspan="1" colspan="1">4 (0.5)</td><td align="char" valign="top" rowspan="1" colspan="1">4</td><td align="char" valign="top" rowspan="1" colspan="1">0.4</td><td align="left" valign="top" rowspan="1" colspan="1">6 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">7</td><td align="char" valign="top" rowspan="1" colspan="1">0.8</td><td align="char" valign="top" rowspan="1" colspan="1">0.58 [0.15; 2.20]</td><td align="char" valign="top" rowspan="1" colspan="1">.4231</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">
+<p>EAC‐confirmed severe hypoglycaemic episodes requiring hospitalization, documented help or that were life‐threatening</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">2 (0.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="left" valign="top" rowspan="1" colspan="1">4 (0.5)</td><td align="char" valign="top" rowspan="1" colspan="1">4</td><td align="char" valign="top" rowspan="1" colspan="1">0.4</td><td align="char" valign="top" rowspan="1" colspan="1">0.49 [0.09; 2.65]</td><td align="left" valign="top" rowspan="1" colspan="1">Not tested<xref rid="dom14765-note-0008" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">EAC‐confirmed severe or BG‐confirmed symptomatic hypoglycaemic episodes (BG ≤3.9 mmol/L)</td><td align="left" valign="top" rowspan="1" colspan="1">330 (37.8)</td><td align="char" valign="top" rowspan="1" colspan="1">1420</td><td align="char" valign="top" rowspan="1" colspan="1">151</td><td align="left" valign="top" rowspan="1" colspan="1">528 (60.4)</td><td align="char" valign="top" rowspan="1" colspan="1">5616</td><td align="char" valign="top" rowspan="1" colspan="1">613</td><td align="char" valign="top" rowspan="1" colspan="1">0.25 [0.20; 0.30]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">EAC‐confirmed severe or BG‐confirmed symptomatic hypoglycaemic episodes (BG &lt;3.1 mmol/L)</td><td align="left" valign="top" rowspan="1" colspan="1">139 (15.9)</td><td align="char" valign="top" rowspan="1" colspan="1">254</td><td align="char" valign="top" rowspan="1" colspan="1">27.1</td><td align="left" valign="top" rowspan="1" colspan="1">328 (37.5)</td><td align="char" valign="top" rowspan="1" colspan="1">1744</td><td align="char" valign="top" rowspan="1" colspan="1">190</td><td align="char" valign="top" rowspan="1" colspan="1">0.14 [0.11; 0.18]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">
+<p>EAC‐confirmed severe or clinically significant<xref rid="dom14765-note-0009" ref-type="table-fn">
+<sup>b</sup>
+</xref> hypoglycaemic episodes (BG &lt;3.0 mmol/L)</p>
+</td><td align="left" valign="top" rowspan="1" colspan="1">169 (19.3)</td><td align="char" valign="top" rowspan="1" colspan="1">339</td><td align="char" valign="top" rowspan="1" colspan="1">36.1</td><td align="left" valign="top" rowspan="1" colspan="1">379 (43.4)</td><td align="char" valign="top" rowspan="1" colspan="1">2270</td><td align="char" valign="top" rowspan="1" colspan="1">248</td><td align="char" valign="top" rowspan="1" colspan="1">0.15 [0.12; 0.19]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr></tbody></table><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><col align="char" char="[ " span="1"/><col align="char" char=". " span="1"/><thead valign="middle"><tr style="border-bottom:solid 1px #000000"><th colspan="7" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">(B) Participants achieving composite endpoints after 52 weeks of treatment</th></tr><tr style="border-bottom:solid 1px #000000"><th style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1" colspan="1"/><th colspan="2" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Semaglutide</th><th colspan="2" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Insulin aspart</th><th colspan="2" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Statistical analyses</th></tr><tr style="border-bottom:solid 1px #000000"><th align="left" valign="middle" rowspan="1" colspan="1"/><th align="left" valign="middle" rowspan="1" colspan="1">Proportion achieving endpoint (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">Estimated odds of endpoint</th><th align="left" valign="middle" rowspan="1" colspan="1">Proportion achieving endpoint (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">Estimated odds of endpoint</th><th align="left" valign="middle" rowspan="1" colspan="1">OR [95% CI]</th><th align="left" valign="middle" rowspan="1" colspan="1">
+<italic toggle="yes">P</italic> value</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" rowspan="1" colspan="1">HbA1c &lt;7.0% at week 52 without an EAC‐confirmed severe or clinically significant hypoglycaemic episode (BG &lt;3.0 mmol/L)</td><td align="char" valign="top" rowspan="1" colspan="1">40.4</td><td align="char" valign="top" rowspan="1" colspan="1">0.7</td><td align="char" valign="top" rowspan="1" colspan="1">20.3</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="char" valign="top" rowspan="1" colspan="1">2.90 [2.32; 3.63]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">HbA1c &lt;7.0% at week 52 without an EAC‐confirmed severe or clinically significant hypoglycaemic episode (BG &lt;3.0 mmol/L) and no weight gain</td><td align="char" valign="top" rowspan="1" colspan="1">36.6</td><td align="char" valign="top" rowspan="1" colspan="1">0.6</td><td align="char" valign="top" rowspan="1" colspan="1">5.5</td><td align="char" valign="top" rowspan="1" colspan="1">0.1</td><td align="char" valign="top" rowspan="1" colspan="1">11.06 [7.91; 15.46]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">HbA1c ≤7.5% without an EAC‐confirmed severe hypoglycaemic episode</td><td align="char" valign="top" rowspan="1" colspan="1">74.7</td><td align="char" valign="top" rowspan="1" colspan="1">3.2</td><td align="char" valign="top" rowspan="1" colspan="1">65.1</td><td align="char" valign="top" rowspan="1" colspan="1">1.9</td><td align="char" valign="top" rowspan="1" colspan="1">1.68 [1.35; 2.10]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">HbA1c ≤7.5% without an EAC‐confirmed severe hypoglycaemic episode requiring hospitalization, documented medical help or that was life‐threatening</td><td align="char" valign="top" rowspan="1" colspan="1">75.0</td><td align="char" valign="top" rowspan="1" colspan="1">3.2</td><td align="char" valign="top" rowspan="1" colspan="1">65.2</td><td align="char" valign="top" rowspan="1" colspan="1">1.9</td><td align="char" valign="top" rowspan="1" colspan="1">1.70 [1.36; 2.12]</td><td align="char" valign="top" rowspan="1" colspan="1">&lt;.0001</td></tr></tbody></table><table-wrap-foot id="dom14765-ntgp-0003"><fn id="dom14765-note-0006"><p>
+<italic toggle="yes">Note</italic>: (A) All episodes were analysed using a Cox proportional hazards model with treatment group as a categorical fixed factor. Data are presented from the on‐treatment full analysis set. (B) Data are presented from the on‐treatment full analysis set. The binary endpoints were analysed using a logistic regression model with treatment as a fixed factor and baseline values as covariates. Before analysis, missing data for individual components were imputed separately using observed data from participants within the same group defined by randomized treatment. For continuous variables, missing values were imputed using a regression model including randomized treatment group and data from randomization and all previous visits as covariates, and subsequently were dichotomized. For hypoglycaemic episodes, episodes in the remaining unobserved part of the observation period were imputed using a Bayes Poisson log‐link model with treatment as a fixed factor and baseline value as a covariate, and the logarithm of the time period covered by the participant's on‐treatment observation period as offset and subsequently the total number of hypoglycaemic episodes were dichotomized. Severe hypoglycaemic episodes were classified as per the American Diabetes Association definition.</p></fn><fn id="dom14765-note-0007"><p>Abbreviations: BG, blood glucose; CI, confidence interval; E, number of events; EAC, event adjudication committee; ERR, estimated rate ratio; n, number of participants experiencing ≥1 event; OR, odds ratio; R, event rate per 100 exposure‐years.</p></fn><fn id="dom14765-note-0008"><label>
+<sup>a</sup>
+</label><p>Not tested because of the positioning of the endpoint in the hierarchical testing order.</p></fn><fn id="dom14765-note-0009"><label>
+<sup>b</sup>
+</label><p>Clinically significant hypoglycaemic episodes did not need to be symptomatic.</p></fn></table-wrap-foot></table-wrap><p>Few EAC‐confirmed severe hypoglycaemic episodes that required hospitalization, documented help or were life‐threatening were reported in either the semaglutide (two events) or the IAsp (four events) arms (ERR 0.49 [95% CI 0.09; 2.65]; superiority not tested; Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S5B</xref>, Table <xref rid="dom14765-tbl-0002" ref-type="table">2</xref>).</p><p>Fewer events of EAC‐confirmed severe or clinically significant hypoglycaemic episodes (BG &lt;3.0 mmol/L; with no requirement to be symptomatic) occurred with semaglutide (339 events) versus IAsp (2270 events; Table <xref rid="dom14765-tbl-0002" ref-type="table">2</xref>; <italic toggle="yes">P</italic> &lt; .0001). Four composite endpoints, including an HbA1c of &lt;7.0% or ≤7.5% and hypoglycaemic episodes of various definitions, also favoured semaglutide versus IAsp (all <italic toggle="yes">P</italic> &lt; .0001; Table <xref rid="dom14765-tbl-0002" ref-type="table">2</xref>).</p></sec><sec id="dom14765-sec-0017"><label>3.5</label><title>Body weight</title><p>Mean BW decreased from randomization (87.9 kg) to EOT by 4.1 kg with semaglutide but increased by 2.8 kg with IAsp (ETD −6.99 kg [95% CI −7.41; −6.57]; Figure <xref rid="dom14765-fig-0001" ref-type="fig">1B</xref>; superiority not tested). Sensitivity analyses supported these results (Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S2</xref>). At EOT, greater proportions of participants treated with semaglutide versus IAsp achieved weight loss of 5% or more from randomization (OR 24.15 [95% CI 15.90; 36.68]; <italic toggle="yes">P</italic> &lt; .0001) or 10% or more (OR 35.98 [95% CI 13.25; 97.71]; <italic toggle="yes">P</italic> &lt; .0001; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S3</xref>). Percentage change in BW (ETD −8.03% [95% CI −8.52; −7.55]), absolute change in body mass index (ETD −2.54 kg/m<sup>2</sup> [95% CI −2.69; −2.39]) and absolute change in waist circumference (ETD −5.31 cm [95% CI −5.81; −4.80]) also favoured semaglutide versus IAsp (all <italic toggle="yes">P</italic> &lt; .0001; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S5</xref>).</p></sec><sec id="dom14765-sec-0018"><label>3.6</label><title>Blood pressure, pulse rate and lipids</title><p>Systolic blood pressure decreased from randomization to EOT by 3.0 mmHg with semaglutide but increased by 0.9 mmHg with IAsp; there was a difference between semaglutide and IAsp (ETD −3.9 [95% CI −5.0; −2.7]; <italic toggle="yes">P</italic> &lt; .0001; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S6</xref> and Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S4C</xref>). Diastolic blood pressure also decreased with semaglutide versus IAsp (<italic toggle="yes">P</italic> &lt; .0216; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S6</xref> and Figure <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S4D</xref>). Pulse rate increased from randomization (75.2 beats per minute [bpm]) to EOT by 2.4 bpm with semaglutide and by 1.0 bpm with IAsp (ETD 1.4 bpm [95% CI 0.6; 2.1]; <italic toggle="yes">P</italic> = .0003). Changes in lipids were small and not statistically significant except for total cholesterol (Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S6</xref>).</p></sec><sec id="dom14765-sec-0019"><label>3.7</label><title>Patient‐reported outcomes</title><p>At randomization, scores for all domains of the short version of the 36‐item Short Form Health Survey version 2 (SF‐36v2™), Diabetes Quality of Life Clinical Trial Questionnaire (DQLCTQ‐R), and Treatment Related Impact Measure for Diabetes (TRIM‐D) questionnaire were similar between the treatment arms.</p><p>Of the eight SF‐36v2™ domains, from randomization to EOT, improvements were observed with seven domains with semaglutide, as well as the physical and mental component summary scores, and four domains with IAsp, as well as the physical component summary score; improvements with semaglutide versus IAsp were reported in four domains. The physical component summary score improved with semaglutide versus IAsp (1.3 vs. 0.4, respectively; ETD 0.95 [95% CI 0.37; 1.53]; <italic toggle="yes">P</italic> = .0014), while changes in the mental component summary score were similar (0.2 vs. −0.4, respectively; ETD 0.59 [95% CI −0.14; 1.32]; <italic toggle="yes">P</italic> = .1114; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S7</xref>).</p><p>Of the eight DQLCTQ‐R domains, improvements were observed from randomization to EOT in all domains with semaglutide and in four domains with IAsp. Improvements with semaglutide versus IAsp were recorded in all domains (<italic toggle="yes">P</italic> &lt; .05; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S7</xref>).</p><p>Of the five TRIM‐D domains, improvements from randomization to EOT were reported in all domains (and in total score) with semaglutide, but in only one domain with IAsp. There was an improvement for all domains with semaglutide versus IAsp (<italic toggle="yes">P</italic> &lt; .0001 for all; Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S7</xref>).</p></sec><sec id="dom14765-sec-0020"><label>3.8</label><title>Safety</title><p>In total, AEs were reported by 511 participants (58.5%) with semaglutide and 450 participants (52.1%) with IAsp. Most AEs were mild‐to‐moderate in severity (Table <xref rid="dom14765-tbl-0003" ref-type="table">3</xref>). The most commonly reported AEs in the semaglutide group were gastrointestinal (GI) disorders (Table <xref rid="dom14765-tbl-0003" ref-type="table">3</xref>), the most frequent of which were nausea, diarrhoea and vomiting (14.8%, 7.4% and 5.7% of participants, respectively, with semaglutide, and 0.8%, 2.7% and 0.6% of participants, respectively, with IAsp). GI AEs mostly had onset during the dose‐escalation period with semaglutide, but were more evenly distributed over time with IAsp; in both arms, most GI AEs resolved by end‐of‐trial. More participants treated with semaglutide versus IAsp experienced an AE leading to premature treatment discontinuation (3.7% and 0.7%, respectively; Table <xref rid="dom14765-tbl-0003" ref-type="table">3</xref>); this difference was largely driven by GI AEs (1.7% and 0.0%, respectively).</p><table-wrap position="float" id="dom14765-tbl-0003" content-type="TABLE" orientation="portrait"><label>TABLE 3</label><caption><p>Overview of adverse events</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="char" char="( " span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><col align="char" char="( " span="1"/><col align="char" char=". " span="1"/><col align="char" char=". " span="1"/><thead valign="middle"><tr style="border-bottom:solid 1px #000000"><th rowspan="2" style="border-bottom:solid 1px #000000" align="left" valign="middle" colspan="1"/><th colspan="3" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Semaglutide</th><th colspan="3" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Insulin aspart</th></tr><tr style="border-bottom:solid 1px #000000"><th align="left" valign="middle" rowspan="1" colspan="1">n (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">E</th><th align="left" valign="middle" rowspan="1" colspan="1">R</th><th align="left" valign="middle" rowspan="1" colspan="1">n (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">E</th><th align="left" valign="middle" rowspan="1" colspan="1">R</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" rowspan="1" colspan="1">Number of participants (N)</td><td align="char" valign="top" rowspan="1" colspan="1">874</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1">864</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">AEs</td><td align="char" valign="top" rowspan="1" colspan="1">511 (58.5)</td><td align="char" valign="top" rowspan="1" colspan="1">1642</td><td align="char" valign="top" rowspan="1" colspan="1">175</td><td align="char" valign="top" rowspan="1" colspan="1">450 (52.1)</td><td align="char" valign="top" rowspan="1" colspan="1">1260</td><td align="char" valign="top" rowspan="1" colspan="1">137.4</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Gastrointestinal disorders AEs by SOC</td><td align="char" valign="top" rowspan="1" colspan="1">275 (31.5)</td><td align="char" valign="top" rowspan="1" colspan="1">621</td><td align="char" valign="top" rowspan="1" colspan="1">66.2</td><td align="char" valign="top" rowspan="1" colspan="1">76 (8.8)</td><td align="char" valign="top" rowspan="1" colspan="1">100</td><td align="char" valign="top" rowspan="1" colspan="1">10.9</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Nausea</td><td align="char" valign="top" rowspan="1" colspan="1">129 (14.8)</td><td align="char" valign="top" rowspan="1" colspan="1">174</td><td align="char" valign="top" rowspan="1" colspan="1">18.5</td><td align="char" valign="top" rowspan="1" colspan="1">7 (0.8)</td><td align="char" valign="top" rowspan="1" colspan="1">7</td><td align="char" valign="top" rowspan="1" colspan="1">0.8</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Diarrhoea</td><td align="char" valign="top" rowspan="1" colspan="1">65 (7.4)</td><td align="char" valign="top" rowspan="1" colspan="1">98</td><td align="char" valign="top" rowspan="1" colspan="1">10.4</td><td align="char" valign="top" rowspan="1" colspan="1">23 (2.7)</td><td align="char" valign="top" rowspan="1" colspan="1">29</td><td align="char" valign="top" rowspan="1" colspan="1">3.2</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Vomiting</td><td align="char" valign="top" rowspan="1" colspan="1">50 (5.7)</td><td align="char" valign="top" rowspan="1" colspan="1">78</td><td align="char" valign="top" rowspan="1" colspan="1">8.3</td><td align="char" valign="top" rowspan="1" colspan="1">5 (0.6)</td><td align="char" valign="top" rowspan="1" colspan="1">6</td><td align="char" valign="top" rowspan="1" colspan="1">0.7</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Dyspepsia</td><td align="char" valign="top" rowspan="1" colspan="1">36 (4.1)</td><td align="char" valign="top" rowspan="1" colspan="1">46</td><td align="char" valign="top" rowspan="1" colspan="1">4.9</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">3</td><td align="char" valign="top" rowspan="1" colspan="1">0.3</td></tr><tr><td colspan="7" align="left" valign="top" rowspan="1">Severity</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Mild</td><td align="char" valign="top" rowspan="1" colspan="1">412 (47.1)</td><td align="char" valign="top" rowspan="1" colspan="1">1132</td><td align="char" valign="top" rowspan="1" colspan="1">120.6</td><td align="char" valign="top" rowspan="1" colspan="1">375 (43.4)</td><td align="char" valign="top" rowspan="1" colspan="1">902</td><td align="char" valign="top" rowspan="1" colspan="1">98.4</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Moderate</td><td align="char" valign="top" rowspan="1" colspan="1">223 (25.5)</td><td align="char" valign="top" rowspan="1" colspan="1">446</td><td align="char" valign="top" rowspan="1" colspan="1">47.5</td><td align="char" valign="top" rowspan="1" colspan="1">162 (18.8)</td><td align="char" valign="top" rowspan="1" colspan="1">300</td><td align="char" valign="top" rowspan="1" colspan="1">32.7</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Severe</td><td align="char" valign="top" rowspan="1" colspan="1">47 (5.4)</td><td align="char" valign="top" rowspan="1" colspan="1">64</td><td align="char" valign="top" rowspan="1" colspan="1">6.8</td><td align="char" valign="top" rowspan="1" colspan="1">40 (4.6)</td><td align="char" valign="top" rowspan="1" colspan="1">58</td><td align="char" valign="top" rowspan="1" colspan="1">6.3</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Serious AEs</td><td align="char" valign="top" rowspan="1" colspan="1">65 (7.4)</td><td align="char" valign="top" rowspan="1" colspan="1">102</td><td align="char" valign="top" rowspan="1" colspan="1">10.9</td><td align="char" valign="top" rowspan="1" colspan="1">84 (9.7)</td><td align="char" valign="top" rowspan="1" colspan="1">124</td><td align="char" valign="top" rowspan="1" colspan="1">13.5</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Fatal<xref rid="dom14765-note-0012" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">12<xref rid="dom14765-note-0012" ref-type="table-fn">
+<sup>a</sup>
+</xref> (1.4)</td><td align="char" valign="top" rowspan="1" colspan="1">14<xref rid="dom14765-note-0012" ref-type="table-fn">
+<sup>a</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">1.5</td><td align="char" valign="top" rowspan="1" colspan="1">1 (0.1)</td><td align="char" valign="top" rowspan="1" colspan="1">1</td><td align="char" valign="top" rowspan="1" colspan="1">0.1</td></tr><tr><td colspan="7" align="left" valign="top" rowspan="1">Serious AEs by SOC (≥0.5% in any treatment arm or of special interest)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Infections and infestations</td><td align="char" valign="top" rowspan="1" colspan="1">17 (1.9)</td><td align="char" valign="top" rowspan="1" colspan="1">23</td><td align="char" valign="top" rowspan="1" colspan="1">2.5</td><td align="char" valign="top" rowspan="1" colspan="1">15 (1.7)</td><td align="char" valign="top" rowspan="1" colspan="1">20</td><td align="char" valign="top" rowspan="1" colspan="1">2.2</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Cardiac disorders<xref rid="dom14765-note-0013" ref-type="table-fn">
+<sup>b</sup>
+</xref>
+</td><td align="char" valign="top" rowspan="1" colspan="1">15 (1.7)</td><td align="char" valign="top" rowspan="1" colspan="1">23</td><td align="char" valign="top" rowspan="1" colspan="1">2.5</td><td align="char" valign="top" rowspan="1" colspan="1">18 (2.1)</td><td align="char" valign="top" rowspan="1" colspan="1">25</td><td align="char" valign="top" rowspan="1" colspan="1">2.7</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Neoplasms benign, malignant and unspecified (including cysts and polyps)</td><td align="char" valign="top" rowspan="1" colspan="1">11 (1.3)</td><td align="char" valign="top" rowspan="1" colspan="1">11</td><td align="char" valign="top" rowspan="1" colspan="1">1.2</td><td align="char" valign="top" rowspan="1" colspan="1">9 (1.0)</td><td align="char" valign="top" rowspan="1" colspan="1">10</td><td align="char" valign="top" rowspan="1" colspan="1">1.1</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Nervous system disorders</td><td align="char" valign="top" rowspan="1" colspan="1">7 (0.8)</td><td align="char" valign="top" rowspan="1" colspan="1">8</td><td align="char" valign="top" rowspan="1" colspan="1">0.9</td><td align="char" valign="top" rowspan="1" colspan="1">12 (1.4)</td><td align="char" valign="top" rowspan="1" colspan="1">12</td><td align="char" valign="top" rowspan="1" colspan="1">1.3</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Injury, poisoning and procedural complications</td><td align="char" valign="top" rowspan="1" colspan="1">6 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">7</td><td align="char" valign="top" rowspan="1" colspan="1">0.7</td><td align="char" valign="top" rowspan="1" colspan="1">8 (0.9)</td><td align="char" valign="top" rowspan="1" colspan="1">10</td><td align="char" valign="top" rowspan="1" colspan="1">1.1</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Gastrointestinal disorders</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">3</td><td align="char" valign="top" rowspan="1" colspan="1">0.3</td><td align="char" valign="top" rowspan="1" colspan="1">5 (0.6)</td><td align="char" valign="top" rowspan="1" colspan="1">6</td><td align="char" valign="top" rowspan="1" colspan="1">0.7</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Metabolism and nutrition disorders</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">3</td><td align="char" valign="top" rowspan="1" colspan="1">0.3</td><td align="char" valign="top" rowspan="1" colspan="1">5 (0.6)</td><td align="char" valign="top" rowspan="1" colspan="1">5</td><td align="char" valign="top" rowspan="1" colspan="1">0.5</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Musculoskeletal and connective tissue disorders</td><td align="char" valign="top" rowspan="1" colspan="1">2 (0.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="char" valign="top" rowspan="1" colspan="1">6 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">8</td><td align="char" valign="top" rowspan="1" colspan="1">0.9</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Eye disorders</td><td align="char" valign="top" rowspan="1" colspan="1">2 (0.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="char" valign="top" rowspan="1" colspan="1">5 (0.6)</td><td align="char" valign="top" rowspan="1" colspan="1">5</td><td align="char" valign="top" rowspan="1" colspan="1">0.5</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">General disorders and administration site conditions</td><td align="char" valign="top" rowspan="1" colspan="1">4 (0.5)</td><td align="char" valign="top" rowspan="1" colspan="1">4</td><td align="char" valign="top" rowspan="1" colspan="1">0.4</td><td align="char" valign="top" rowspan="1" colspan="1">3 (0.3)</td><td align="char" valign="top" rowspan="1" colspan="1">3</td><td align="char" valign="top" rowspan="1" colspan="1">0.3</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Respiratory, thoracic and mediastinal disorders</td><td align="char" valign="top" rowspan="1" colspan="1">2 (0.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="char" valign="top" rowspan="1" colspan="1">4 (0.5)</td><td align="char" valign="top" rowspan="1" colspan="1">5</td><td align="char" valign="top" rowspan="1" colspan="1">0.5</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Surgical and medical procedures</td><td align="char" valign="top" rowspan="1" colspan="1">2 (0.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="char" valign="top" rowspan="1" colspan="1">4 (0.5)</td><td align="char" valign="top" rowspan="1" colspan="1">4</td><td align="char" valign="top" rowspan="1" colspan="1">0.4</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Vascular disorders</td><td align="char" valign="top" rowspan="1" colspan="1">1 (0.1)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td><td align="char" valign="top" rowspan="1" colspan="1">5 (0.6)</td><td align="char" valign="top" rowspan="1" colspan="1">6</td><td align="char" valign="top" rowspan="1" colspan="1">0.7</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">AEs leading to treatment discontinuation</td><td align="char" valign="top" rowspan="1" colspan="1">32 (3.7)</td><td align="char" valign="top" rowspan="1" colspan="1">32</td><td align="char" valign="top" rowspan="1" colspan="1">3.4</td><td align="char" valign="top" rowspan="1" colspan="1">6 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">6</td><td align="char" valign="top" rowspan="1" colspan="1">0.7</td></tr><tr><td colspan="7" align="left" valign="top" rowspan="1">AEs leading to treatment discontinuation by SOC (≥0.5% in any treatment arm)</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Gastrointestinal disorders</td><td align="char" valign="top" rowspan="1" colspan="1">15 (1.7)</td><td align="char" valign="top" rowspan="1" colspan="1">15</td><td align="char" valign="top" rowspan="1" colspan="1">1.6</td><td align="char" valign="top" rowspan="1" colspan="1">0</td><td align="left" valign="top" rowspan="1" colspan="1">—</td><td align="left" valign="top" rowspan="1" colspan="1">—</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Neoplasms benign, malignant and unspecified (including cysts and polyps)</td><td align="char" valign="top" rowspan="1" colspan="1">6 (0.7)</td><td align="char" valign="top" rowspan="1" colspan="1">6</td><td align="char" valign="top" rowspan="1" colspan="1">0.6</td><td align="char" valign="top" rowspan="1" colspan="1">1 (0.1)</td><td align="char" valign="top" rowspan="1" colspan="1">1</td><td align="char" valign="top" rowspan="1" colspan="1">0.1</td></tr></tbody></table><table-wrap-foot id="dom14765-ntgp-0004"><fn id="dom14765-note-0010"><p>
+<italic toggle="yes">Note</italic>: Data from the on‐treatment safety analysis set are presented, except for AEs with fatal outcomes, which are from the in‐trial observation period.</p></fn><fn id="dom14765-note-0011"><p>Abbreviations: %, proportion of participants experiencing ≥1 event; AE, adverse event; E, number of events; IAsp, insulin aspart; n, number of participants experiencing ≥1 event; R, event rate per 100 exposure‐years; SOC, system organ class.</p></fn><fn id="dom14765-note-0012"><label>
+<sup>a</sup>
+</label><p>There was multiple reporting of one AE that led to fatal outcome, which resulted in 14 events but only 12 fatalities. Further details of fatalities are in Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S8</xref>.</p></fn><fn id="dom14765-note-0013"><label>
+<sup>b</sup>
+</label><p>Serious cardiac disorders experienced by ≥1 subjects in the trial included acute myocardial infarction (n = 3 with semaglutide and n = 4 with IAsp), coronary artery disease (n = 4 with semaglutide and n = 1 with IAsp), coronary artery stenosis (n = 1 with semaglutide and n = 3 with IAsp), angina pectoris (n = 2 with IAsp), unstable angina (n = 1 with semaglutide and n = 1 with IAsp), coronary artery atherosclerosis (n = 1 with semaglutide), coronary artery occlusion (n = 1 with semaglutide) and myocardial ischaemia (n = 1 with IAsp).</p></fn></table-wrap-foot></table-wrap><p>Hypoglycaemic episodes by classification are shown in Table <xref rid="dom14765-tbl-0004" ref-type="table">4</xref>. In general, rates of hypoglycaemia were lower with semaglutide versus IAsp.</p><table-wrap position="float" id="dom14765-tbl-0004" content-type="TABLE" orientation="portrait"><label>TABLE 4</label><caption><p>Hypoglycaemic episodes by classification</p></caption><table frame="hsides" rules="groups"><col align="left" span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><col align="char" char="( " span="1"/><thead valign="middle"><tr style="border-bottom:solid 1px #000000"><th rowspan="2" style="border-bottom:solid 1px #000000" align="left" valign="middle" colspan="1"/><th colspan="3" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Semaglutide</th><th colspan="3" style="border-bottom:solid 1px #000000" align="left" valign="middle" rowspan="1">Insulin aspart</th></tr><tr style="border-bottom:solid 1px #000000"><th align="left" valign="middle" rowspan="1" colspan="1">n (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">E</th><th align="left" valign="middle" rowspan="1" colspan="1">R</th><th align="left" valign="middle" rowspan="1" colspan="1">n (%)</th><th align="left" valign="middle" rowspan="1" colspan="1">E</th><th align="left" valign="middle" rowspan="1" colspan="1">R</th></tr></thead><tbody valign="top"><tr><td align="left" valign="top" rowspan="1" colspan="1">Number of participants (N)</td><td align="char" valign="top" rowspan="1" colspan="1">874</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1">864</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Exposure time (y)</td><td align="char" valign="top" rowspan="1" colspan="1">938.3</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1">916.8</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">Severe or BG‐confirmed symptomatic</td><td align="char" valign="top" rowspan="1" colspan="1">139 (15.9)</td><td align="char" valign="top" rowspan="1" colspan="1">254</td><td align="char" valign="top" rowspan="1" colspan="1">27.1</td><td align="char" valign="top" rowspan="1" colspan="1">328 (38.0)</td><td align="char" valign="top" rowspan="1" colspan="1">1745</td><td align="char" valign="top" rowspan="1" colspan="1">190.3</td></tr><tr><td align="left" valign="top" rowspan="1" colspan="1">ADA classified</td><td align="char" valign="top" rowspan="1" colspan="1">539 (61.7)</td><td align="char" valign="top" rowspan="1" colspan="1">3544</td><td align="char" valign="top" rowspan="1" colspan="1">377.7</td><td align="char" valign="top" rowspan="1" colspan="1">664 (76.9)</td><td align="char" valign="top" rowspan="1" colspan="1">11 017</td><td align="char" valign="top" rowspan="1" colspan="1">1202</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Severe hypoglycaemia</td><td align="char" valign="top" rowspan="1" colspan="1">4 (0.5)</td><td align="char" valign="top" rowspan="1" colspan="1">4</td><td align="char" valign="top" rowspan="1" colspan="1">0.4</td><td align="char" valign="top" rowspan="1" colspan="1">7 (0.8)</td><td align="char" valign="top" rowspan="1" colspan="1">8</td><td align="char" valign="top" rowspan="1" colspan="1">0.9</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Documented symptomatic hypoglycaemia</td><td align="char" valign="top" rowspan="1" colspan="1">328 (37.5)</td><td align="char" valign="top" rowspan="1" colspan="1">1416</td><td align="char" valign="top" rowspan="1" colspan="1">150.9</td><td align="char" valign="top" rowspan="1" colspan="1">527 (61.0)</td><td align="char" valign="top" rowspan="1" colspan="1">5609</td><td align="char" valign="top" rowspan="1" colspan="1">611.8</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Asymptomatic hypoglycaemia</td><td align="char" valign="top" rowspan="1" colspan="1">413 (47.3)</td><td align="char" valign="top" rowspan="1" colspan="1">2091</td><td align="char" valign="top" rowspan="1" colspan="1">222.8</td><td align="char" valign="top" rowspan="1" colspan="1">499 (57.8)</td><td align="char" valign="top" rowspan="1" colspan="1">5329</td><td align="char" valign="top" rowspan="1" colspan="1">581.2</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Probable symptomatic hypoglycaemia</td><td align="char" valign="top" rowspan="1" colspan="1">13 (1.5)</td><td align="char" valign="top" rowspan="1" colspan="1">17</td><td align="char" valign="top" rowspan="1" colspan="1">1.8</td><td align="char" valign="top" rowspan="1" colspan="1">25 (2.9)</td><td align="char" valign="top" rowspan="1" colspan="1">35</td><td align="char" valign="top" rowspan="1" colspan="1">3.8</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Pseudo‐hypoglycaemia</td><td align="char" valign="top" rowspan="1" colspan="1">13 (1.5)</td><td align="char" valign="top" rowspan="1" colspan="1">16</td><td align="char" valign="top" rowspan="1" colspan="1">1.7</td><td align="char" valign="top" rowspan="1" colspan="1">15 (1.7)</td><td align="char" valign="top" rowspan="1" colspan="1">34</td><td align="char" valign="top" rowspan="1" colspan="1">3.7</td></tr><tr><td style="padding-left:10%" align="left" valign="top" rowspan="1" colspan="1">Unclassifiable</td><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1"/><td align="char" valign="top" rowspan="1" colspan="1">2 (0.2)</td><td align="char" valign="top" rowspan="1" colspan="1">2</td><td align="char" valign="top" rowspan="1" colspan="1">0.2</td></tr></tbody></table><table-wrap-foot id="dom14765-ntgp-0005"><fn id="dom14765-note-0014"><p>
+<italic toggle="yes">Note</italic>: Hypoglycaemic episodes were defined according to the ADA 2013 definition using BG levels of 3.9 mmol/L as a cut‐off (≤3.9 mmol/L to confirm severe, documented symptomatic and asymptomatic hypoglycaemia and BG levels of &gt;3.9 mmol/L used to confirm pseudo‐hypoglycaemia), according to the ADA 2018 definition (&lt;3.0 mmol/L to confirm clinically significant hypoglycaemia), or using a BG cut‐off level below which symptoms of hypoglycaemia occur in normal physiology (&lt;3.1 mmol/L used to confirm symptomatic or asymptomatic BG‐confirmed hypoglycaemia). Data are presented for the on‐treatment safety analysis set.</p></fn><fn id="dom14765-note-0015"><p>Abbreviations: %, percentage of participants experiencing ≥1 event; ADA, American Diabetes Association; BG, blood glucose; E, number of events; N, number of participants experiencing ≥1 event; R, event rate per 100 years of exposure.</p></fn></table-wrap-foot></table-wrap><p>Slightly fewer serious AEs were reported with semaglutide versus IAsp (Table <xref rid="dom14765-tbl-0003" ref-type="table">3</xref>); overall, the most frequently reported serious AEs were cardiac disorders (1.7% and 2.1% with semaglutide and IAsp, respectively). Other serious AEs with semaglutide and IAsp were infections and infestations (1.9% and 1.7%, respectively) and neoplasms (benign, malignant and unspecified; 1.3% and 1.0%, respectively).</p><p>Three AEs with fatal outcome were reported during the run‐in period and, postrandomization, 12 (1.4%) participants in the semaglutide arm and one (0.1%) participant in the IAsp arm died (Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S8</xref>). During the treatment period, 11 AEs with fatal outcome occurred with semaglutide (onset of events: day 4 to day 346) and one AE with fatal outcome occurred with IAsp (onset at day 209). An AE with fatal outcome occurred during the follow‐up period (onset at day 372) with semaglutide.</p><p>AEs with fatal outcome with semaglutide were distributed across multiple SOCs and preferred terms with no apparent pattern. These AEs with fatal outcome were primarily in participants with multiple longstanding pre‐existing medical conditions. All fatal events were evaluated by the investigator as unlikely to be related to the trial drug. All deaths were adjudicated as ‘death not associated with severe hypoglycaemia or acute pancreatitis’, except for one event that could not be adjudicated because of insufficient information. There were two AEs with fatal outcome because of coronavirus disease 2019 (COVID‐19)‐related pneumonia, one in each treatment arm. For further details, see Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S8</xref>.</p></sec></sec><sec sec-type="discussion" id="dom14765-sec-0021"><label>4</label><title>DISCUSSION</title><p>The SUSTAIN 11 results showed that OW semaglutide was non‐inferior (<italic toggle="yes">P</italic> &lt; .0001) to TID IAsp for glycaemic control in BI‐treated participants with uncontrolled T2D, with a greater decrease in HbA1c over 52 weeks observed with semaglutide versus IAsp. Furthermore, a greater proportion of participants achieved HbA1c targets of 7.5% or less, less than 7.0%, and 6.5% or less with semaglutide versus IAsp (<italic toggle="yes">P</italic> &lt; .0001). Although the estimated BI dose decreased with both semaglutide and IAsp, the reduction in HbA1c was still greater with semaglutide.</p><p>Improvements in glycaemic control in both arms were accompanied by a very low (and lower than expected) risk for severe hypoglycaemia, which was probably a result of the comparatively conservative insulin titration algorithms (with broad limits for no adjustments between 4.0 and 6.9 mmol/L) and broad HbA1c targets (individualized targets ranged from 6.5% to 7.5%), as well as increased caution and awareness from investigators in the context of a population with advanced T2D. All other non‐severe, clinically significant hypoglycaemic endpoints favoured semaglutide over IAsp.</p><p>Reductions in HbA1c were accompanied by weight loss with semaglutide, whereas BW increases were observed with IAsp; there was a numerical treatment difference in BW of 6.99 kg at EOT for semaglutide versus IAsp. Furthermore, higher proportions of participants achieved weight‐loss responses of 5% or higher or 10% or higher with semaglutide compared with IAsp (<italic toggle="yes">P</italic> &lt; .0001). This reflects the known effects of GLP‐1RAs and insulins on BW previously shown in other randomized clinical trials, with GLP‐1RAs associated with weight loss and insulins with weight gain.<xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0034" ref-type="bibr">
+<sup>34</sup>
+</xref>, <xref rid="dom14765-bib-0035" ref-type="bibr">
+<sup>35</sup>
+</xref>
+</p><p>In our study, decreases in systolic blood pressure were observed with semaglutide, in accordance with previous studies with GLP‐1RAs,<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="dom14765-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> whereas slight increases occurred with IAsp. The pulse increase observed in semaglutide‐treated participants did not appear to be associated with any increase in arrythmia or adverse cardiac events. Such increases in pulse are a well‐recognized effect of GLP‐1RAs<xref rid="dom14765-bib-0036" ref-type="bibr">
+<sup>36</sup>
+</xref> and were also observed in SUSTAIN 6, a cardiovascular outcomes trial (CVOT) of OW semaglutide, in which a CV benefit was observed.<xref rid="dom14765-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>
+</p><p>QoL and treatment satisfaction, measured by the SF‐36v2™, DQLCTQ‐R and TRIM‐D questionnaires, were generally greater with semaglutide than with IAsp. This may in part reflect the less burdensome injection schedule with semaglutide compared with IAsp (OW and TID, respectively), the need to assess BG less frequently, the greater decrease in estimated BI dose, and the overall better efficacy profile in terms of HbA1c and BW. Previous studies have indicated that the less intensive GLP‐1RA plus BI dosing schedules may increase adherence compared with BBI.<xref rid="dom14765-bib-0008" ref-type="bibr">
+<sup>8</sup>
+</xref>, <xref rid="dom14765-bib-0037" ref-type="bibr">
+<sup>37</sup>
+</xref> The OW injection regimen of semaglutide may therefore be an additional benefit to patients in real‐world clinical practice.</p><p>In SUSTAIN 11, both semaglutide and IAsp were generally well tolerated. As expected for a GLP‐1RA, GI events were the most commonly reported AEs with semaglutide. Across treatment arms, serious AEs, including cardiac disorders, were reported by similar proportions of subjects and with comparable event rates.</p><p>An imbalance in AEs with fatal outcome was observed with semaglutide versus IAsp, which contrasts with previous, extensive data with OW semaglutide from clinical trials,<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="dom14765-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> including the CVOT SUSTAIN 6<xref rid="dom14765-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref> and real‐world data.<xref rid="dom14765-bib-0038" ref-type="bibr">
+<sup>38</sup>
+</xref>, <xref rid="dom14765-bib-0039" ref-type="bibr">
+<sup>39</sup>
+</xref>, <xref rid="dom14765-bib-0040" ref-type="bibr">
+<sup>40</sup>
+</xref>, <xref rid="dom14765-bib-0041" ref-type="bibr">
+<sup>41</sup>
+</xref> There was no clustering of causes or any observed pattern regarding the timing of AEs with fatal outcome (Table <xref rid="dom14765-supitem-0001" ref-type="supplementary-material">S8</xref>). Deaths primarily occurred in participants with multiple, longstanding pre‐existing medical conditions. All deaths were adjudicated by an independent and blinded external adjudication committee; none were associated with severe hypoglycaemia or acute pancreatitis. All were rated by the investigator as unlikely to be related to the trial drug. Two fatalities were related to COVID‐19; however, the COVID‐19 pandemic appeared to have a limited impact on the trial and did not affect participant safety, trial integrity or the overall conclusions. The safety profile of OW semaglutide in this trial was determined to be consistent with its well‐established safety profile and consistent with the GLP‐1RA drug class in general.<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref>, <xref rid="dom14765-bib-0022" ref-type="bibr">
+<sup>22</sup>
+</xref>
+</p><p>Participants enrolled in this trial were slightly older than other SUSTAIN trial populations, had longer diabetes duration and late‐stage, uncontrolled T2D, as reflected by higher baseline HbA1c.<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> Despite these differences, the effects of semaglutide on HbA1c and BW were comparable with those reported from other SUSTAIN trials.<xref rid="dom14765-bib-0013" ref-type="bibr">
+<sup>13</sup>
+</xref>, <xref rid="dom14765-bib-0014" ref-type="bibr">
+<sup>14</sup>
+</xref>, <xref rid="dom14765-bib-0015" ref-type="bibr">
+<sup>15</sup>
+</xref>, <xref rid="dom14765-bib-0016" ref-type="bibr">
+<sup>16</sup>
+</xref>, <xref rid="dom14765-bib-0017" ref-type="bibr">
+<sup>17</sup>
+</xref>, <xref rid="dom14765-bib-0018" ref-type="bibr">
+<sup>18</sup>
+</xref>, <xref rid="dom14765-bib-0019" ref-type="bibr">
+<sup>19</sup>
+</xref>, <xref rid="dom14765-bib-0020" ref-type="bibr">
+<sup>20</sup>
+</xref>, <xref rid="dom14765-bib-0021" ref-type="bibr">
+<sup>21</sup>
+</xref> In a systematic literature review and network meta‐analysis, in participants with T2D previously receiving 1‐2 OADs, OW semaglutide 1.0 mg showed greater reductions in HbA1c and BW, and was well tolerated, versus GLP‐1RA comparators.<xref rid="dom14765-bib-0042" ref-type="bibr">
+<sup>42</sup>
+</xref> Our results are also mostly consistent with the systematic review and meta‐analysis mentioned in the Introduction,<xref rid="dom14765-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref> in which GLP‐1RA/insulin combinations resulted in greater weight losses, lower hypoglycaemia risk and lower insulin dose versus basal‐plus and BBI regimens.<xref rid="dom14765-bib-0006" ref-type="bibr">
+<sup>6</sup>
+</xref>
+</p><p>In this trial, glycaemic control was evaluated via change in HbA1c and seven‐point SMBG profile. Although the measurement of glycaemic variability via continuous glucose monitoring would have provided additional useful information, the approach taken reflected clinical practice for many individuals with T2D at the time the trial commenced (2018), and, indeed, is still reflective of care for many patients with T2D today.</p><p>In conclusion, the combination of BI and a GLP‐1RA is a common treatment choice in patients with advanced T2D,<xref rid="dom14765-bib-0043" ref-type="bibr">
+<sup>43</sup>
+</xref> and our results confirm that this is appropriate. Furthermore, evidence suggests that GLP‐1RAs provide an alternative to the addition of bolus insulin to BI when individualizing T2D treatment.<xref rid="dom14765-bib-0044" ref-type="bibr">
+<sup>44</sup>
+</xref> SUSTAIN 11 was the first large, prospective, head‐to‐head trial comparing OW semaglutide with a rapid‐acting insulin analogue, as add‐on to metformin and optimized IGlar. Despite the challenging population, results support the established, favourable benefit–risk profile of OW semaglutide, which is in keeping with current guideline recommendations.<xref rid="dom14765-bib-0003" ref-type="bibr">
+<sup>3</sup>
+</xref>, <xref rid="dom14765-bib-0004" ref-type="bibr">
+<sup>4</sup>
+</xref> This provides useful information for both physicians and patients when making joint treatment decisions to optimize the management of T2D.</p></sec><sec id="dom14765-sec-0023"><title>AUTHOR CONTRIBUTIONS</title><p>L.L.N. performed statistical analyses. All the authors acquired, analysed, or interpreted data; drafted and critically revised the manuscript. M.S.K. is the guarantor of this work and, as such, had full access to all the data in the study and takes responsibility for the integrity of the data and the accuracy of the data analysis.</p></sec><sec sec-type="COI-statement" id="dom14765-sec-0022"><title>CONFLICT OF INTEREST</title><p>M.K. receives consulting fees from Abbott, Bayer AG, Boehringer Ingelheim, Eli Lilly, MSD, Novo Nordisk, and Sanofi. Payments or honoraria for lectures, presentations, speakers′ bureaus, manuscript writing, or educational events are received from Abbott, AstraZeneca, Bayer AG, Boehringer Ingelheim, Eli Lilly, MSD, Novartis, and Novo Nordisk. M.S.K., J.L., and L.L.N. are employees of Novo Nordisk A/S. M.S.K. is a shareholder in Novo Nordisk A/S. K.S. receives consulting fees and support for attending meetings and/or travel from Eli Lilly and Sanofi. Payments or honoraria for lectures, presentations, speakers′ bureaus, manuscript writing, or educational events are provided from Bayer AG, Bioton, Boehringer Ingelheim, Eli Lilly, Merck, Novo Nordisk, Sanofi, and Servier. O.T. has nothing to disclose. S.J. receives payments or honoraria for lectures from Amgen, AstraZeneca, Bayer AG, Berlin Chemie, BMS, Boehringer Ingelheim, Eli Lilly, MSD, Novartis, Novo Nordisk, Pfizer, Roche, Sanofi, SCIARC, and VIFOR. S.J. participates on Data Safety Monitoring Boards or Advisory Boards for Amgen, AstraZeneca, Bayer AG, Boehringer Ingelheim, Eli Lilly, MSD, and Novo Nordisk. S.J. participates in the German Diabetes Association working groups on (i) diabetes prevention and (ii) diabetes and the heart.</p></sec><sec id="dom14765-sec-0025"><sec disp-level="2" id="dom14765-sec-0026"><title>PEER REVIEW</title><p>The peer review history for this article is available at <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://publons.com/publon/10.1111/dom.14765" ext-link-type="uri">https://publons.com/publon/10.1111/dom.14765</ext-link>.</p></sec></sec><sec sec-type="supplementary-material"><title>Supporting information</title><supplementary-material id="dom14765-supitem-0001" position="float" content-type="local-data" orientation="portrait"><caption><p>
+<bold>Appendix S1</bold> Supporting Information</p></caption><media xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="DOM-24-1788-s001.docx" position="float" orientation="portrait"><?suppdata-name DOM-24-1788-s001.docx?><?suppdata-size 566641?><?suppdata-md5 c7ed83a0a1cf88cb8d52ae28831ef6cb?><?suppdata-image-server-status NEVER_LOAD?><?suppdata-mime-type application?><?suppdata-mime-sub-type vnd.openxmlformats-officedocument.wordprocessingml.document?><?suppdata-cloudpmc-urn urn:app:39bc/9545869/c7ed83a0a1cf/DOM-24-1788-s001.docx?><caption><p>Click here for additional data file.</p></caption></media></supplementary-material></sec></body><back><ack id="dom14765-sec-0024"><title>ACKNOWLEDGEMENTS</title><p>We thank all the participants, investigators and trial‐site staff who were involved in the conduct of the trial. We also thank Kim Kruse Jensen and Mette Marie Koefoed for their review and input to the manuscript, and Carola Krause, Flavia Sciota and Alexander Jones (all from AXON Communications), for medical writing and editorial assistance (funded by Novo Nordisk).</p></ack><sec sec-type="data-availability" id="dom14765-sec-0027"><title>DATA AVAILABILITY STATEMENT</title><p>The data sets analyzed during the current study are available on reasonable request.</p></sec><ref-list id="dom14765-bibl-0001" content-type="cited-references"><title>REFERENCES</title><ref id="dom14765-bib-0001"><label>1</label><mixed-citation publication-type="journal" id="dom14765-cit-0001">
+<string-name name-style="western">
+<surname>Bailey</surname>
+<given-names>CJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aschner</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Del Prato</surname>
+<given-names>S</given-names>
+</string-name>, et al. <article-title>Individualized glycaemic targets and pharmacotherapy in type 2 diabetes</article-title>. <source>Diab Vasc Dis Res.</source>
+<year>2013</year>;<volume>10</volume>(<issue>5</issue>):<fpage>397</fpage>‐<lpage>409</lpage>.<pub-id pub-id-type="pmid">23711582</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/1479164113490765</pub-id></mixed-citation></ref><ref id="dom14765-bib-0002"><label>2</label><mixed-citation publication-type="journal" id="dom14765-cit-0002">
+<string-name name-style="western">
+<surname>Bailey</surname>
+<given-names>CJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Blonde</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Del Prato</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Leiter</surname>
+<given-names>LA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nesto</surname>
+<given-names>R</given-names>
+</string-name>, <collab collab-type="authors">Global Partnership for Effective Diabetes Management</collab>
+. <article-title>What are the practical implications for treating diabetes in light of recent evidence? Updated recommendations from the Global Partnership for Effective Diabetes Management</article-title>. <source>Diab Vasc Dis Res.</source>
+<year>2009</year>;<volume>6</volume>(<issue>4</issue>):<fpage>283</fpage>‐<lpage>287</lpage>.<pub-id pub-id-type="pmid">20368223</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1177/1479164109341691</pub-id></mixed-citation></ref><ref id="dom14765-bib-0003"><label>3</label><mixed-citation publication-type="journal" id="dom14765-cit-0003">
+<string-name name-style="western">
+<surname>Buse</surname>
+<given-names>JB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wexler</surname>
+<given-names>DJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tsapas</surname>
+<given-names>A</given-names>
+</string-name>, et al. <article-title>2019 update to: Management of hyperglycaemia in type 2 diabetes, 2018. A consensus report by the American Diabetes Association (ADA) and the European Association for the Study of Diabetes (EASD)</article-title>. <source>Diabetologia.</source>
+<year>2020</year>;<volume>63</volume>(<issue>2</issue>):<fpage>221</fpage>‐<lpage>228</lpage>.<pub-id pub-id-type="pmid">31853556</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s00125-019-05039-w</pub-id></mixed-citation></ref><ref id="dom14765-bib-0004"><label>4</label><mixed-citation publication-type="journal" id="dom14765-cit-0004">
+<collab collab-type="authors">American Diabetes Association Professional Practice Committee</collab>
+. <article-title>9. Pharmacologic approaches to glycemic treatment: standards of medical care in diabetes‐2022</article-title>. <source>Diabetes Care.</source>
+<year>2022</year>;<volume>45</volume>(<issue>Supplement_1</issue>):<fpage>S125</fpage>‐<lpage>S143</lpage>.<pub-id pub-id-type="pmid">34964831</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc22-S009</pub-id></mixed-citation></ref><ref id="dom14765-bib-0005"><label>5</label><mixed-citation publication-type="journal" id="dom14765-cit-0005">
+<string-name name-style="western">
+<surname>Peng</surname>
+<given-names>XV</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McCrimmon</surname>
+<given-names>RJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shepherd</surname>
+<given-names>L</given-names>
+</string-name>, et al. <article-title>Glycemic control following GLP‐1 RA or basal insulin initiation in real‐world practice: a retrospective, observational, longitudinal cohort study</article-title>. <source>Diabetes Ther.</source>
+<year>2020</year>;<volume>11</volume>(<issue>11</issue>):<fpage>2629</fpage>‐<lpage>2645</lpage>.<pub-id pub-id-type="pmid">32902774</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s13300-020-00905-y</pub-id><pub-id pub-id-type="pmcid">PMC7547934</pub-id></mixed-citation></ref><ref id="dom14765-bib-0006"><label>6</label><mixed-citation publication-type="journal" id="dom14765-cit-0006">
+<string-name name-style="western">
+<surname>Castellana</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cignarelli</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brescia</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Laviola</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giorgino</surname>
+<given-names>F</given-names>
+</string-name>. <article-title>GLP‐1 receptor agonist added to insulin versus basal‐plus or basal‐bolus insulin therapy in type 2 diabetes: a systematic review and meta‐analysis</article-title>. <source>Diabetes Metab Res Rev.</source>
+<year>2019</year>;<volume>35</volume>(<issue>1</issue>):<elocation-id>e3082</elocation-id>.<pub-id pub-id-type="pmid">30270567</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/dmrr.3082</pub-id></mixed-citation></ref><ref id="dom14765-bib-0007"><label>7</label><mixed-citation publication-type="journal" id="dom14765-cit-0007">
+<string-name name-style="western">
+<surname>Maiorino</surname>
+<given-names>MI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chiodini</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bellastella</surname>
+<given-names>G</given-names>
+</string-name>, et al. <article-title>The good companions: insulin and glucagon‐like peptide‐1 receptor agonist in type 2 diabetes. A systematic review and meta‐analysis of randomized controlled trials</article-title>. <source>Diabetes Res Clin Pract.</source>
+<year>2019</year>;<volume>154</volume>:<fpage>101</fpage>‐<lpage>115</lpage>.<pub-id pub-id-type="pmid">31238059</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.diabres.2019.06.009</pub-id></mixed-citation></ref><ref id="dom14765-bib-0008"><label>8</label><mixed-citation publication-type="journal" id="dom14765-cit-0008">
+<string-name name-style="western">
+<surname>Patel</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Abreu</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tumyan</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Adams‐Huet</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Li</surname>
+<given-names>X</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lingvay</surname>
+<given-names>I</given-names>
+</string-name>. <article-title>Effect of medication adherence on clinical outcomes in type 2 diabetes: analysis of the SIMPLE study</article-title>. <source>BMJ Open Diabetes Res Care.</source>
+<year>2019</year>;<volume>7</volume>(<issue>1</issue>):<elocation-id>e000761</elocation-id>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1136/bmjdrc-2019-000761</pub-id><pub-id pub-id-type="pmcid">PMC6887507</pub-id><pub-id pub-id-type="pmid">31803482</pub-id></mixed-citation></ref><ref id="dom14765-bib-0009"><label>9</label><mixed-citation publication-type="journal" id="dom14765-cit-0009">
+<string-name name-style="western">
+<surname>Diamant</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nauck</surname>
+<given-names>MA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shaginian</surname>
+<given-names>R</given-names>
+</string-name>, et al. <article-title>Glucagon‐like peptide 1 receptor agonist or bolus insulin with optimized basal insulin in type 2 diabetes</article-title>. <source>Diabetes Care.</source>
+<year>2014</year>;<volume>37</volume>(<issue>10</issue>):<fpage>2763</fpage>‐<lpage>2773</lpage>.<pub-id pub-id-type="pmid">25011946</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc14-0876</pub-id></mixed-citation></ref><ref id="dom14765-bib-0010"><label>10</label><mixed-citation publication-type="journal" id="dom14765-cit-0010">
+<string-name name-style="western">
+<surname>Rosenstock</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fonseca</surname>
+<given-names>VA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gross</surname>
+<given-names>JL</given-names>
+</string-name>, et al. <article-title>Advancing basal insulin replacement in type 2 diabetes inadequately controlled with insulin glargine plus oral agents: a comparison of adding albiglutide, a weekly GLP‐1 receptor agonist, versus thrice‐daily prandial insulin lispro</article-title>. <source>Diabetes Care.</source>
+<year>2014</year>;<volume>37</volume>(<issue>8</issue>):<fpage>2317</fpage>‐<lpage>2325</lpage>.<pub-id pub-id-type="pmid">24898300</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc14-0001</pub-id></mixed-citation></ref><ref id="dom14765-bib-0011"><label>11</label><mixed-citation publication-type="miscellaneous" id="dom14765-cit-0011">
+<collab collab-type="authors">Novo Nordisk</collab>
+. <article-title>Ozempic summary of product characteristics</article-title>. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://www.ema.europa.eu/docs/en_GB/document_library/EPAR_-_Product_Information/human/004174/WC500244163.pdf" ext-link-type="uri">http://www.ema.europa.eu/docs/en_GB/document_library/EPAR_-_Product_Information/human/004174/WC500244163.pdf</ext-link>. Accessed May 2022.</mixed-citation></ref><ref id="dom14765-bib-0012"><label>12</label><mixed-citation publication-type="miscellaneous" id="dom14765-cit-0012">
+<collab collab-type="authors">Novo Nordisk</collab>
+. <article-title>Ozempic (semaglutide) prescribing information</article-title>. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.novo-pi.com/ozempic.pdf" ext-link-type="uri">https://www.novo-pi.com/ozempic.pdf</ext-link>. Accessed May 2022.</mixed-citation></ref><ref id="dom14765-bib-0013"><label>13</label><mixed-citation publication-type="journal" id="dom14765-cit-0013">
+<string-name name-style="western">
+<surname>Sorli</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Harashima</surname>
+<given-names>SI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tsoukas</surname>
+<given-names>GM</given-names>
+</string-name>, et al. <article-title>Efficacy and safety of once‐weekly semaglutide monotherapy versus placebo in patients with type 2 diabetes (SUSTAIN 1): a double‐blind, randomised, placebo‐controlled, parallel‐group, multinational, multicentre phase 3a trial</article-title>. <source>Lancet Diabetes Endocrinol.</source>
+<year>2017</year>;<volume>5</volume>(<issue>4</issue>):<fpage>251</fpage>‐<lpage>260</lpage>.<pub-id pub-id-type="pmid">28110911</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S2213-8587(17)30013-X</pub-id></mixed-citation></ref><ref id="dom14765-bib-0014"><label>14</label><mixed-citation publication-type="journal" id="dom14765-cit-0014">
+<string-name name-style="western">
+<surname>Ahrén</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Masmiquel</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kumar</surname>
+<given-names>H</given-names>
+</string-name>, et al. <article-title>Efficacy and safety of once‐weekly semaglutide versus once‐daily sitagliptin as an add‐on to metformin, thiazolidinediones, or both, in patients with type 2 diabetes (SUSTAIN 2): a 56‐week, double‐blind, phase 3a, randomised trial</article-title>. <source>Lancet Diabetes Endocrinol.</source>
+<year>2017</year>;<volume>5</volume>(<issue>5</issue>):<fpage>341</fpage>‐<lpage>354</lpage>.<pub-id pub-id-type="pmid">28385659</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S2213-8587(17)30092-X</pub-id></mixed-citation></ref><ref id="dom14765-bib-0015"><label>15</label><mixed-citation publication-type="journal" id="dom14765-cit-0015">
+<string-name name-style="western">
+<surname>Ahmann</surname>
+<given-names>AJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Capehorn</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Charpentier</surname>
+<given-names>G</given-names>
+</string-name>, et al. <article-title>Efficacy and safety of once‐weekly semaglutide versus exenatide ER in subjects with type 2 diabetes (SUSTAIN 3): a 56‐week, open‐label, randomized clinical trial</article-title>. <source>Diabetes Care.</source>
+<year>2018</year>;<volume>41</volume>(<issue>2</issue>):<fpage>258</fpage>‐<lpage>266</lpage>.<pub-id pub-id-type="pmid">29246950</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc17-0417</pub-id></mixed-citation></ref><ref id="dom14765-bib-0016"><label>16</label><mixed-citation publication-type="journal" id="dom14765-cit-0016">
+<string-name name-style="western">
+<surname>Aroda</surname>
+<given-names>VR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bain</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cariou</surname>
+<given-names>B</given-names>
+</string-name>, et al. <article-title>Efficacy and safety of once‐weekly semaglutide versus once‐daily insulin glargine as add‐on to metformin (with or without sulfonylureas) in insulin‐naive patients with type 2 diabetes (SUSTAIN 4): a randomised, open‐label, parallel‐group, multicentre, multinational, phase 3a trial</article-title>. <source>Lancet Diabetes Endocrinol.</source>
+<year>2017</year>;<volume>5</volume>(<issue>5</issue>):<fpage>355</fpage>‐<lpage>366</lpage>.<pub-id pub-id-type="pmid">28344112</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S2213-8587(17)30085-2</pub-id></mixed-citation></ref><ref id="dom14765-bib-0017"><label>17</label><mixed-citation publication-type="journal" id="dom14765-cit-0017">
+<string-name name-style="western">
+<surname>Rodbard</surname>
+<given-names>HW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lingvay</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reed</surname>
+<given-names>J</given-names>
+</string-name>, et al. <article-title>Semaglutide added to basal insulin in type 2 diabetes (SUSTAIN 5): a randomized, controlled trial</article-title>. <source>J Clin Endocrinol Metab.</source>
+<year>2018</year>;<volume>103</volume>(<issue>6</issue>):<fpage>2291</fpage>‐<lpage>2301</lpage>.<pub-id pub-id-type="pmid">29688502</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1210/jc.2018-00070</pub-id><pub-id pub-id-type="pmcid">PMC5991220</pub-id></mixed-citation></ref><ref id="dom14765-bib-0018"><label>18</label><mixed-citation publication-type="journal" id="dom14765-cit-0018">
+<string-name name-style="western">
+<surname>Pratley</surname>
+<given-names>RE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aroda</surname>
+<given-names>VR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lingvay</surname>
+<given-names>I</given-names>
+</string-name>, et al. <article-title>Semaglutide versus dulaglutide once weekly in patients with type 2 diabetes (SUSTAIN 7): a randomised, open‐label, phase 3b trial</article-title>. <source>Lancet Diabetes Endocrinol.</source>
+<year>2018</year>;<volume>6</volume>(<issue>4</issue>):<fpage>275</fpage>‐<lpage>286</lpage>.<pub-id pub-id-type="pmid">29397376</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S2213-8587(18)30024-X</pub-id></mixed-citation></ref><ref id="dom14765-bib-0019"><label>19</label><mixed-citation publication-type="journal" id="dom14765-cit-0019">
+<string-name name-style="western">
+<surname>Lingvay</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Catarig</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Frias</surname>
+<given-names>JP</given-names>
+</string-name>, et al. <article-title>Efficacy and safety of once‐weekly semaglutide versus daily canagliflozin as add‐on to metformin in patients with type 2 diabetes (SUSTAIN 8): a double‐blind, phase 3b, randomised controlled trial</article-title>. <source>Lancet Diabetes Endocrinol.</source>
+<year>2019</year>;<volume>7</volume>(<issue>11</issue>):<fpage>834</fpage>‐<lpage>844</lpage>.<pub-id pub-id-type="pmid">31540867</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S2213-8587(19)30311-0</pub-id></mixed-citation></ref><ref id="dom14765-bib-0020"><label>20</label><mixed-citation publication-type="journal" id="dom14765-cit-0020">
+<string-name name-style="western">
+<surname>Zinman</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bhosekar</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Busch</surname>
+<given-names>R</given-names>
+</string-name>, et al. <article-title>Semaglutide once weekly as add‐on to SGLT‐2 inhibitor therapy in type 2 diabetes (SUSTAIN 9): a randomised, placebo‐controlled trial</article-title>. <source>Lancet Diabetes Endocrinol.</source>
+<year>2019</year>;<volume>7</volume>(<issue>5</issue>):<fpage>356</fpage>‐<lpage>367</lpage>.<pub-id pub-id-type="pmid">30833170</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S2213-8587(19)30066-X</pub-id></mixed-citation></ref><ref id="dom14765-bib-0021"><label>21</label><mixed-citation publication-type="journal" id="dom14765-cit-0021">
+<string-name name-style="western">
+<surname>Capehorn</surname>
+<given-names>MS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Catarig</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Furberg</surname>
+<given-names>JK</given-names>
+</string-name>, et al. <article-title>Efficacy and safety of once‐weekly semaglutide 1.0mg vs once‐daily liraglutide 1.2 mg as add‐on to 1‐3 oral antidiabetic drugs in subjects with type 2 diabetes (SUSTAIN 10)</article-title>. <source>Diabetes Metab.</source>
+<year>2020</year>;<volume>46</volume>(<issue>2</issue>):<fpage>100</fpage>‐<lpage>109</lpage>.<pub-id pub-id-type="pmid">31539622</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.diabet.2019.101117</pub-id></mixed-citation></ref><ref id="dom14765-bib-0022"><label>22</label><mixed-citation publication-type="journal" id="dom14765-cit-0022">
+<string-name name-style="western">
+<surname>Marso</surname>
+<given-names>SP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bain</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Consoli</surname>
+<given-names>A</given-names>
+</string-name>, et al. <article-title>Semaglutide and cardiovascular outcomes in patients with type 2 diabetes</article-title>. <source>N Engl J Med.</source>
+<year>2016</year>;<volume>375</volume>(<issue>19</issue>):<fpage>1834</fpage>‐<lpage>1844</lpage>.<pub-id pub-id-type="pmid">27633186</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1056/NEJMoa1607141</pub-id></mixed-citation></ref><ref id="dom14765-bib-0023"><label>23</label><mixed-citation publication-type="journal" id="dom14765-cit-0023">
+<string-name name-style="western">
+<surname>Husain</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bain</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jeppesen</surname>
+<given-names>OK</given-names>
+</string-name>, et al. <article-title>Semaglutide (SUSTAIN and PIONEER) reduces cardiovascular events in type 2 diabetes across varying cardiovascular risk</article-title>. <source>Diabetes Obes Metab.</source>
+<year>2020</year>;<volume>22</volume>(<issue>3</issue>):<fpage>442</fpage>‐<lpage>451</lpage>.<pub-id pub-id-type="pmid">31903692</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/dom.13955</pub-id><pub-id pub-id-type="pmcid">PMC7064975</pub-id></mixed-citation></ref><ref id="dom14765-bib-0024"><label>24</label><mixed-citation publication-type="journal" id="dom14765-cit-0024">
+<string-name name-style="western">
+<surname>Jendle</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Birkenfeld</surname>
+<given-names>AL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Polonsky</surname>
+<given-names>WH</given-names>
+</string-name>, et al. <article-title>Improved treatment satisfaction in patients with type 2 diabetes treated with once‐weekly semaglutide in the SUSTAIN trials</article-title>. <source>Diabetes Obes Metab.</source>
+<year>2019</year>;<volume>21</volume>(<issue>10</issue>):<fpage>2315</fpage>‐<lpage>2326</lpage>.<pub-id pub-id-type="pmid">31215727</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/dom.13816</pub-id><pub-id pub-id-type="pmcid">PMC6771774</pub-id></mixed-citation></ref><ref id="dom14765-bib-0025"><label>25</label><mixed-citation publication-type="journal" id="dom14765-cit-0025">
+<string-name name-style="western">
+<surname>Jodar</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Michelsen</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Polonsky</surname>
+<given-names>W</given-names>
+</string-name>, et al. <article-title>Semaglutide improves health‐related quality of life versus placebo when added to standard of care in patients with type 2 diabetes at high cardiovascular risk (SUSTAIN 6)</article-title>. <source>Diabetes Obes Metab.</source>
+<year>2020</year>;<volume>22</volume>(<issue>8</issue>):<fpage>1339</fpage>‐<lpage>1347</lpage>.<pub-id pub-id-type="pmid">32227613</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/dom.14039</pub-id><pub-id pub-id-type="pmcid">PMC7383680</pub-id></mixed-citation></ref><ref id="dom14765-bib-0026"><label>26</label><mixed-citation publication-type="journal" id="dom14765-cit-0026">
+<collab collab-type="authors">International Conference on Harmonisation of technical requirements for registration of pharmaceuticals for human use</collab>
+. <article-title>ICH harmonized tripartite guideline: guideline for good clinical practice</article-title>. <source>J Postgrad Med.</source>
+<year>2001</year>;<volume>47</volume>(<issue>1</issue>):<fpage>45</fpage>‐<lpage>50</lpage>.<pub-id pub-id-type="pmid">11590294</pub-id></mixed-citation></ref><ref id="dom14765-bib-0027"><label>27</label><mixed-citation publication-type="journal" id="dom14765-cit-0027">
+<collab collab-type="authors">World Medical Association</collab>
+. <article-title>World Medical Association declaration of Helsinki: ethical principles for medical research involving human subjects</article-title>. <source>JAMA.</source>
+<year>2013</year>;<volume>310</volume>(<issue>20</issue>):<fpage>2191</fpage>‐<lpage>2194</lpage>.<pub-id pub-id-type="pmid">24141714</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1001/jama.2013.281053</pub-id></mixed-citation></ref><ref id="dom14765-bib-0028"><label>28</label><mixed-citation publication-type="miscellaneous" id="dom14765-cit-0028">
+<collab collab-type="authors">Bundesanzeiger Verlag</collab>
+. <article-title>Gesetz zur Neuordnung des Arzneimittelmarktes in der gesetzlichen Krankenversicherung (Arzneimittelmarktneuordnungsgesetz—AMNOG)</article-title> [article online], 2010. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="http://www.bgbl.de/xaver/bgbl/start.xav?startbk=Bundesanzeiger_BGBl%26jumpTo=bgbl110s2262.pdf" ext-link-type="uri">http://www.bgbl.de/xaver/bgbl/start.xav?startbk=Bundesanzeiger_BGBl&amp;jumpTo=bgbl110s2262.pdf</ext-link>. Accessed May 2022.</mixed-citation></ref><ref id="dom14765-bib-0029"><label>29</label><mixed-citation publication-type="miscellaneous" id="dom14765-cit-0029">
+<collab collab-type="authors">Nationale Versorgungs Leitlinien</collab>
+. <article-title>Typ‐2‐diabetes</article-title> [article online], 2021. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.leitlinien.de/themen/diabetes/pdf/diabetes-2aufl-vers1.pdf" ext-link-type="uri">https://www.leitlinien.de/themen/diabetes/pdf/diabetes-2aufl-vers1.pdf</ext-link>. Accessed May 2022.</mixed-citation></ref><ref id="dom14765-bib-0030"><label>30</label><mixed-citation publication-type="miscellaneous" id="dom14765-cit-0030">
+<collab collab-type="authors">Sanofi</collab>
+. <article-title>Lantus summary of product characteristics</article-title>. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.ema.europa.eu/en/documents/product-information/lantus-epar-product-information_en.pdf" ext-link-type="uri">https://www.ema.europa.eu/en/documents/product-information/lantus-epar-product-information_en.pdf</ext-link>. Accessed May 2022.</mixed-citation></ref><ref id="dom14765-bib-0031"><label>31</label><mixed-citation publication-type="journal" id="dom14765-cit-0031">
+<string-name name-style="western">
+<surname>Seaquist</surname>
+<given-names>ER</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Anderson</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Childs</surname>
+<given-names>B</given-names>
+</string-name>, et al. <article-title>Hypoglycemia and diabetes: a report of a workgroup of the American Diabetes Association and the Endocrine Society</article-title>. <source>J Clin Endocrinol Metab.</source>
+<year>2013</year>;<volume>98</volume>(<issue>5</issue>):<fpage>1845</fpage>‐<lpage>1859</lpage>.<pub-id pub-id-type="pmid">23589524</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1210/jc.2012-4127</pub-id></mixed-citation></ref><ref id="dom14765-bib-0032"><label>32</label><mixed-citation publication-type="journal" id="dom14765-cit-0032">American Diabetes Association. <article-title>6. Glycemic targets: standards of medical care in diabetes‐2018</article-title>. <source>Diabetes Care</source>. <year>2018</year>;<volume>41</volume>(<issue>Suppl 1</issue>):<fpage>S55</fpage>‐<lpage>S64</lpage>.<pub-id pub-id-type="pmid">29222377</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc18-S006</pub-id></mixed-citation></ref><ref id="dom14765-bib-0033"><label>33</label><mixed-citation publication-type="miscellaneous" id="dom14765-cit-0033">Medical Dictionary for Regulatory Activities (MedDRA). MedDRA Version 23.1. 2020. <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://www.meddra.org" ext-link-type="uri">https://www.meddra.org</ext-link>. Accessed May 2022.</mixed-citation></ref><ref id="dom14765-bib-0034"><label>34</label><mixed-citation publication-type="journal" id="dom14765-cit-0034">
+<string-name name-style="western">
+<surname>Giorgino</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Benroubi</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sun</surname>
+<given-names>JH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zimmermann</surname>
+<given-names>AG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pechtner</surname>
+<given-names>V</given-names>
+</string-name>. <article-title>Efficacy and safety of once‐weekly dulaglutide versus insulin glargine in patients with type 2 diabetes on metformin and glimepiride (AWARD‐2)</article-title>. <source>Diabetes Care.</source>
+<year>2015</year>;<volume>38</volume>(<issue>12</issue>):<fpage>2241</fpage>‐<lpage>2249</lpage>.<pub-id pub-id-type="pmid">26089386</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc14-1625</pub-id></mixed-citation></ref><ref id="dom14765-bib-0035"><label>35</label><mixed-citation publication-type="journal" id="dom14765-cit-0035">
+<string-name name-style="western">
+<surname>Diamant</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Van Gaal</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stranks</surname>
+<given-names>S</given-names>
+</string-name>, et al. <article-title>Once weekly exenatide compared with insulin glargine titrated to target in patients with type 2 diabetes (DURATION‐3): an open‐label randomised trial</article-title>. <source>Lancet.</source>
+<year>2010</year>;<volume>375</volume>(<issue>9733</issue>):<fpage>2234</fpage>‐<lpage>2243</lpage>.<pub-id pub-id-type="pmid">20609969</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S0140-6736(10)60406-0</pub-id></mixed-citation></ref><ref id="dom14765-bib-0036"><label>36</label><mixed-citation publication-type="journal" id="dom14765-cit-0036">
+<string-name name-style="western">
+<surname>Lorenz</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lawson</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Owens</surname>
+<given-names>D</given-names>
+</string-name>, et al. <article-title>Differential effects of glucagon‐like peptide‐1 receptor agonists on heart rate</article-title>. <source>Cardiovasc Diabetol.</source>
+<year>2017</year>;<volume>16</volume>(<issue>1</issue>):<fpage>6</fpage>.<pub-id pub-id-type="pmid">28086882</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1186/s12933-016-0490-6</pub-id><pub-id pub-id-type="pmcid">PMC5237337</pub-id></mixed-citation></ref><ref id="dom14765-bib-0037"><label>37</label><mixed-citation publication-type="journal" id="dom14765-cit-0037">
+<string-name name-style="western">
+<surname>Rosenstock</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nino</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Soffer</surname>
+<given-names>J</given-names>
+</string-name>, et al. <article-title>Impact of a weekly glucagon‐like peptide 1 receptor agonist, albiglutide, on glycemic control and on reducing prandial insulin use in type 2 diabetes inadequately controlled on multiple insulin therapy: a randomized trial</article-title>. <source>Diabetes Care.</source>
+<year>2020</year>;<volume>43</volume>(<issue>10</issue>):<fpage>2509</fpage>‐<lpage>2518</lpage>.<pub-id pub-id-type="pmid">32694215</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc19-2316</pub-id><pub-id pub-id-type="pmcid">PMC7510023</pub-id></mixed-citation></ref><ref id="dom14765-bib-0038"><label>38</label><mixed-citation publication-type="journal" id="dom14765-cit-0038">
+<string-name name-style="western">
+<surname>Yale</surname>
+<given-names>JF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Catarig</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Grau</surname>
+<given-names>K</given-names>
+</string-name>, et al. <article-title>Use of once‐weekly semaglutide in patients with type 2 diabetes in routine clinical practice: results from the SURE Canada multicentre, prospective, observational study</article-title>. <source>Diabetes Obes Metab.</source>
+<year>2021</year>;<volume>23</volume>(<issue>10</issue>):<fpage>2269</fpage>‐<lpage>2278</lpage>.<pub-id pub-id-type="pmid">34142429</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/dom.14468</pub-id><pub-id pub-id-type="pmcid">PMC9291287</pub-id></mixed-citation></ref><ref id="dom14765-bib-0039"><label>39</label><mixed-citation publication-type="journal" id="dom14765-cit-0039">
+<string-name name-style="western">
+<surname>Rajamand Ekberg</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bodholdt</surname>
+<given-names>U</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Catarig</surname>
+<given-names>AM</given-names>
+</string-name>, et al. <article-title>Real‐world use of once‐weekly semaglutide in patients with type 2 diabetes: results from the SURE Denmark/Sweden multicentre, prospective, observational study</article-title>. <source>Prim Care Diabetes.</source>
+<year>2021</year>;<volume>15</volume>(<issue>5</issue>):<fpage>871</fpage>‐<lpage>878</lpage>.<pub-id pub-id-type="pmid">34183269</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.pcd.2021.06.008</pub-id></mixed-citation></ref><ref id="dom14765-bib-0040"><label>40</label><mixed-citation publication-type="journal" id="dom14765-cit-0040">
+<string-name name-style="western">
+<surname>Rudofsky</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Catarig</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Favre</surname>
+<given-names>L</given-names>
+</string-name>, et al. <article-title>Real‐world use of once‐weekly semaglutide in patients with type 2 diabetes: results from the SURE Switzerland multicentre, prospective, observational study</article-title>. <source>Diabetes Res Clin Pract.</source>
+<year>2021</year>;<volume>178</volume>:<elocation-id>108931</elocation-id>.<pub-id pub-id-type="pmid">34217773</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.diabres.2021.108931</pub-id></mixed-citation></ref><ref id="dom14765-bib-0041"><label>41</label><mixed-citation publication-type="journal" id="dom14765-cit-0041">
+<string-name name-style="western">
+<surname>Holmes</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bell</surname>
+<given-names>HE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bozkurt</surname>
+<given-names>K</given-names>
+</string-name>, et al. <article-title>Real‐world use of once‐weekly semaglutide in type 2 diabetes: results from the SURE UK multicentre, prospective, observational study</article-title>. <source>Diabetes Ther.</source>
+<year>2021</year>;<volume>12</volume>(<issue>11</issue>):<fpage>2891</fpage>‐<lpage>2905</lpage>.<pub-id pub-id-type="pmid">34562237</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s13300-021-01141-8</pub-id><pub-id pub-id-type="pmcid">PMC8475854</pub-id></mixed-citation></ref><ref id="dom14765-bib-0042"><label>42</label><mixed-citation publication-type="journal" id="dom14765-cit-0042">
+<string-name name-style="western">
+<surname>Witkowski</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wilkinson</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Webb</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weids</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Glah</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vrazic</surname>
+<given-names>H</given-names>
+</string-name>. <article-title>A systematic literature review and network meta‐analysis comparing once‐weekly semaglutide with other GLP‐1 receptor agonists in patients with type 2 diabetes previously receiving basal insulin</article-title>. <source>Diabetes Ther.</source>
+<year>2018</year>;<volume>9</volume>(<issue>3</issue>):<fpage>1233</fpage>‐<lpage>1251</lpage>.<pub-id pub-id-type="pmid">29713961</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s13300-018-0428-y</pub-id><pub-id pub-id-type="pmcid">PMC5984931</pub-id></mixed-citation></ref><ref id="dom14765-bib-0043"><label>43</label><mixed-citation publication-type="journal" id="dom14765-cit-0043">
+<string-name name-style="western">
+<surname>Rodbard</surname>
+<given-names>HW</given-names>
+</string-name>. <article-title>The clinical impact of GLP‐1 receptor agonists in type 2 diabetes: focus on the long‐acting analogs</article-title>. <source>Diabetes Technol Ther.</source>
+<year>2018</year>;<volume>20</volume>(<issue>S2</issue>):<fpage>S233</fpage>‐<lpage>S241</lpage>.<pub-id pub-id-type="pmid">29870275</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1089/dia.2018.0103</pub-id></mixed-citation></ref><ref id="dom14765-bib-0044"><label>44</label><mixed-citation publication-type="journal" id="dom14765-cit-0044">
+<string-name name-style="western">
+<surname>Rosenstock</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guerci</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hanefeld</surname>
+<given-names>M</given-names>
+</string-name>, et al. <article-title>Prandial options to advance basal insulin glargine therapy: testing lixisenatide plus basal insulin versus insulin glulisine either as basal‐plus or basal‐bolus in type 2 diabetes: the GetGoal Duo‐2 trial</article-title>. <source>Diabetes Care.</source>
+<year>2016</year>;<volume>39</volume>(<issue>8</issue>):<fpage>1318</fpage>‐<lpage>1328</lpage>.<pub-id pub-id-type="pmid">27222510</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2337/dc16-0014</pub-id></mixed-citation></ref></ref-list></back></article>

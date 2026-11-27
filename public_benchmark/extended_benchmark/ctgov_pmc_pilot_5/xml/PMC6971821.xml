@@ -1,0 +1,1128 @@
+
+<!DOCTYPE article
+  PUBLIC "-//NLM//DTD JATS (Z39.96) Journal Archiving and Interchange DTD with MathML3 v1.4 20241031//EN" "JATS-archivearticle1-4-mathml3.dtd">
+<article article-type="research-article" xml:lang="en" dtd-version="1.4"><front><journal-meta><journal-id journal-id-type="nlm-ta">Brain Plast</journal-id><journal-id journal-id-type="iso-abbrev">Brain Plast</journal-id><journal-id journal-id-type="pmc-domain-id">3406</journal-id><journal-id journal-id-type="pmc-domain">brainplast</journal-id><journal-id journal-id-type="nlm-id">101669568</journal-id><journal-id journal-id-type="publisher-id">BPL</journal-id><journal-title-group><journal-title>Brain Plasticity</journal-title></journal-title-group><issn pub-type="ppub">2213-6304</issn><issn pub-type="epub">2213-6312</issn><issn-l>2213-6304</issn-l><?publisher_abbrev iospress?><publisher><publisher-name>IOS Press</publisher-name></publisher></journal-meta><article-meta><article-id pub-id-type="pmcid">PMC6971821</article-id><article-id pub-id-type="pmcid-ver">PMC6971821.1</article-id><article-id pub-id-type="pmcaid">6971821</article-id><article-id pub-id-type="pmcaiid">6971821</article-id><article-id pub-id-type="pmid">31970062</article-id><article-id pub-id-type="doi">10.3233/BPL-190093</article-id><article-id pub-id-type="publisher-id">BPL190093</article-id><article-version article-version-type="pmc-version">1</article-version><article-categories><subj-group subj-group-type="heading"><subject>Research Report</subject></subj-group></article-categories><title-group><article-title>Brain Glucose Metabolism, Cognition, and Cardiorespiratory Fitness Following Exercise Training in Adults at Risk for Alzheimer’s Disease</article-title><alt-title alt-title-type="left-running-head">J.M. Gaitán et al.</alt-title><alt-title alt-title-type="right-running-head">Aerobic Exercise Impacts AD Biomarkers</alt-title></title-group><contrib-group><contrib contrib-type="author"><name name-style="western"><surname>Gaitán</surname><given-names initials="JM">Julian M.</given-names></name><xref ref-type="aff" rid="aff1">a</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Boots</surname><given-names initials="EA">Elizabeth A.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="author-notes" rid="fn1">1</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Dougherty</surname><given-names initials="RJ">Ryan J.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff2">b</xref><xref ref-type="aff" rid="aff3">c</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Oh</surname><given-names initials="JM">Jennifer M.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff4">d</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Ma</surname><given-names initials="Y">Yue</given-names></name><xref ref-type="aff" rid="aff1">a</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Edwards</surname><given-names initials="DF">Dorothy F.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff4">d</xref><xref ref-type="aff" rid="aff5">e</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Christian</surname><given-names initials="BT">Bradley T.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff6">f</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Cook</surname><given-names initials="DB">Dane B.</given-names></name><xref ref-type="aff" rid="aff2">b</xref><xref ref-type="aff" rid="aff3">c</xref></contrib><contrib contrib-type="author"><name name-style="western"><surname>Okonkwo</surname><given-names initials="OC">Ozioma C.</given-names></name><xref ref-type="aff" rid="aff1">a</xref><xref ref-type="aff" rid="aff4">d</xref><xref ref-type="aff" rid="aff5">e</xref><xref ref-type="corresp" rid="cor1">*</xref></contrib><aff id="aff1">
+<label>a</label>
+<institution>Wisconsin Alzheimer’s Disease Research Center</institution>, <institution>University of Wisconsin School of Medicine and Public Health</institution>, Madison, WI, <country>USA</country>
+</aff><aff id="aff2">
+<label>b</label>Department of Kinesiology, <institution>University of Wisconsin School of Education</institution>, Madison, WI, <country>USA</country>
+</aff><aff id="aff3">
+<label>c</label>
+<institution>William S. Middleton Memorial Veterans Hospital</institution>, Madison, WI, <country>USA</country>
+</aff><aff id="aff4">
+<label>d</label>
+<institution>Geriatric Research Education and Clinical Center</institution>, William S. Middleton Memorial Veterans Hospital, Madison, WI, <country>USA</country>
+</aff><aff id="aff5">
+<label>e</label>Wisconsin Alzheimer’s Institute, <institution>University of Wisconsin School of Medicine and Public Health</institution>, Madison, WI, <country>USA</country>
+</aff><aff id="aff6">
+<label>f</label>Department of Medical Physics, <institution>University of Wisconsin School of Medicine and Public Health</institution>, Madison, WI, <country>USA</country>
+</aff></contrib-group><contrib-group><contrib contrib-type="editor"><name name-style="western"><surname>Okonkwo</surname><given-names initials="O">Ozioma</given-names></name></contrib><contrib contrib-type="editor"><name name-style="western"><surname>van Praag</surname><given-names initials="H">Henriette</given-names></name></contrib></contrib-group><author-notes><fn id="fn1"><label><sup>1</sup></label><p>Present address: Department of Psychology, University of Illinois at Chicago, Chicago, IL, USA, and Rush Alzheimer’s Disease Research Center, Rush University Medical Center, Chicago, IL, USA.</p></fn><corresp id="cor1"><label>*</label>Correspondence to: Ozioma Okonkwo, PhD, Department of Medicine and Alzheimer’s Disease Research Center, University of Wisconsin School of Medicine and Public Health, 600 Highland Ave. J5/1M CSC MC2420, Madison,∥WI 53792, USA. Tel.: +1 608 265 4479; Fax: +1 608 265 3091; E-mail: <email>ozioma@medicine.wisc.edu</email>.</corresp></author-notes><pub-date date-type="preprint" publication-format="electronic"><day>18</day><month>12</month><year>2019</year></pub-date><pub-date date-type="pub" publication-format="electronic"><day>26</day><month>12</month><year>2019</year></pub-date><pub-date date-type="collection" publication-format="electronic"><year>2019</year></pub-date><volume>5</volume><issue>1</issue><issue-id pub-id-type="pmc-issue-id">350424</issue-id><issue-title>Exercise Effects on Cognitive Function in Humans</issue-title><fpage>83</fpage><lpage>95</lpage><pub-history><event event-type="pmc-release"><date><day>26</day><month>12</month><year>2019</year></date></event><event event-type="pmc-live"><date><day>22</day><month>01</month><year>2020</year></date></event><event event-type="pmc-last-change"><date iso-8601-date="2025-08-23 16:25:44.420"><day>23</day><month>08</month><year>2025</year></date></event></pub-history><permissions><copyright-statement>© 2019 – IOS Press and the authors. All rights reserved</copyright-statement><copyright-year>2019</copyright-year><license xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="https://creativecommons.org/licenses/by-nc/4.0/" license-type="open-access"><ali:license_ref xmlns:ali="http://www.niso.org/schemas/ali/1.0/" specific-use="textmining" content-type="ccbynclicense">https://creativecommons.org/licenses/by-nc/4.0/</ali:license_ref><license-p>This is an open access article distributed under the terms of the <ext-link ext-link-type="uri" xlink:href="https://creativecommons.org/licenses/by-nc/4.0/">Creative Commons Attribution Non-Commercial (CC BY-NC 4.0) License</ext-link>, which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited.</license-p></license></permissions><self-uri xmlns:xlink="http://www.w3.org/1999/xlink" content-type="pmc-pdf" xlink:href="bpl-5-bpl190093.pdf"><?pdf-name bpl-5-bpl190093.pdf?><?pdf-size 414013?><?pdf-md5 2754298f3f69cea5da9abbbd67a5a49e?><?pdf-image-server-status NEVER_LOAD?><?pdf-cloudpmc-urn urn:app:ebe5/6971821/2754298f3f69/bpl-5-bpl190093.pdf?></self-uri><abstract><p>Aerobic exercise has been associated with reduced burden of brain and cognitive changes related to Alzheimer’s disease (AD). However, it is unknown whether exercise training in asymptomatic individuals harboring risk for AD improves outcomes associated with AD. We investigated the effect of 26 weeks of supervised aerobic treadmill exercise training on brain glucose metabolism and cognition among 23 late-middle-aged adults from a cohort enriched with familial and genetic risk of AD. They were randomized to Usual Physical Activity (PA) or Enhanced PA conditions. Usual PA received instruction about maintaining an active lifestyle. Enhanced PA completed a progressive exercise training program consisting of 3 sessions of treadmill walking per week for 26 weeks. By week seven, participants exercised at 70– 80% heart rate reserve for 50 minutes per session to achieve 150 minutes of moderate intensity activity per week in accordance with public health guidelines. Before and after the intervention, participants completed a graded treadmill test to assess VO<sub>2</sub>peak as a measure of cardiorespiratory fitness (CRF), wore an accelerometer to measure free-living PA, underwent <sup>18</sup>F-fluorodeoxyglucose positron emission tomography imaging to assess brain glucose metabolism, and a neuropsychological battery to assess episodic memory and executive function. VO<sub>2</sub>peak increased, sedentary behavior decreased, and moderate-to-vigorous PA increased significantly in the Enhanced PA group as compared to Usual PA. Glucose metabolism in the posterior cingulate cortex (PCC) did not change significantly in Enhanced PA relative to Usual PA. However, change in PCC glucose metabolism correlated positively with change in VO<sub>2</sub>peak. Executive function, but not episodic memory, was significantly improved after Enhanced PA relative to Usual PA. Improvement in executive function correlated with increased VO<sub>2</sub>peak. Favorable CRF adaptation after 26 weeks of aerobic exercise training was associated with improvements in PCC glucose metabolism and executive function, important markers of AD.</p></abstract><kwd-group><label>Keywords</label><kwd>Aerobic exercise</kwd><kwd>physical activity</kwd><kwd>Alzheimer’s disease</kwd><kwd>posterior cingulate cortex</kwd><kwd>executive function</kwd><kwd>episodic memory</kwd></kwd-group><custom-meta-group><custom-meta><meta-name>pmc-status-qastatus</meta-name><meta-value>0</meta-value></custom-meta><custom-meta><meta-name>pmc-status-live</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-status-embargo</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-status-released</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-open-access</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-olf</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-manuscript</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-legally-suppressed</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-pdf</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-has-supplement</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-pdf-only</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-suppress-copyright</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-real-version</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-is-scanned-article</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-preprint</meta-name><meta-value>no</meta-value></custom-meta><custom-meta><meta-name>pmc-prop-in-epmc</meta-name><meta-value>yes</meta-value></custom-meta><custom-meta><meta-name>pmc-license-ref</meta-name><meta-value>CC BY-NC</meta-value></custom-meta></custom-meta-group></article-meta></front><body><sec id="sec0005"><title>INTRODUCTION</title><p>The human and monetary costs of Alzheimer’s disease (AD) are concerning given that the prevalence of AD is expected to increase dramatically in the coming years [<xref rid="ref001" ref-type="bibr">1</xref>]. While disease-modifying agents are under investigation, attention is shifting toward prevention of AD especially via non-pharmacological approaches [<xref rid="ref002" ref-type="bibr">2</xref>]. Furthermore, the preclinical phase is now believed to be the most opportune window during which to modify the disease course prior to substantial neuronal damage [<xref rid="ref002" ref-type="bibr">2</xref>].</p><p>Aerobic exercise training is a low-cost, low-risk intervention that may delay disease progression. In animal models, exercise has been shown to alter the pathophysiology of AD [<xref rid="ref003" ref-type="bibr">3– 5</xref>]. Furthermore, mounting evidence from randomized controlled trials reveals that aerobic exercise training in older adults can affect outcomes associated with AD including brain volume, memory, and executive function [<xref rid="ref006" ref-type="bibr">6– 8</xref>] although effect sizes may be small to medium [<xref rid="ref009" ref-type="bibr">9</xref>]. The mechanisms by which exercise benefits brain health (e.g. brain volume) and supports cognition have yet to be fully elucidated. Cross-sectional, animal model, and limited human intervention data support that cardiorespiratory fitness (CRF) is related to possible mechanisms that support brain health such as angiogenesis [<xref rid="ref010" ref-type="bibr">10, 11</xref>] and white matter/brain structure integrity [<xref rid="ref012" ref-type="bibr">12– 14</xref>]. Nonetheless, whether aerobic exercise training affects key biomarkers of AD remains unknown. While asymptomatic individuals with genetic and familial history of AD face increased risk of developing AD [<xref rid="ref015" ref-type="bibr">15, 16</xref>], it also remains unknown whether aerobic exercise training modulates CRF and outcomes associated with AD among such individuals. This is important because interventions to alter AD pathophysiology are more likely to be effective if implemented prior to significant neuronal damage [<xref rid="ref002" ref-type="bibr">2</xref>] and because targeting at-risk individuals lends itself to reducing the growing population with AD.</p><p>Posterior cingulate cortex (PCC) hypometabolism is an established characteristic of AD that appears early in the disease course and is suggestive of neuronal damage [<xref rid="ref017" ref-type="bibr">17</xref>]. PCC hypometabolism can even be detected in cognitively normal individuals with increased risk for the disease [<xref rid="ref018" ref-type="bibr">18</xref>]. While evidence supports that aerobic exercise benefits brain structure and function, how brain glucose metabolism responds to aerobic exercise training among individuals at risk for AD remains unknown. Furthermore, episodic memory and executive function are cognitive domains relevant to AD [<xref rid="ref019" ref-type="bibr">19, 20</xref>] that can be improved with aerobic exercise [<xref rid="ref006" ref-type="bibr">6, 8</xref>]. Disturbance in executive function has been shown to be present in cognitively normal individuals with AD pathology, sometimes prior to detectable memory deficit. The color-word interference (i.e., Stroop) effect may be a particularly relevant measure of executive function for identifying pre-clinical AD [<xref rid="ref020" ref-type="bibr">20</xref>].</p><p>In this study, we investigated whether engagement in 26 weeks of aerobic exercise training favorably alters brain glucose metabolism and cognition in asymptomatic, late-middle-aged adults at risk for AD. The hypothesis was that participants performing aerobic exercise training would preserve brain glucose metabolism, memory, and executive function while scores in the comparison group would decline.</p></sec><sec id="sec0010"><title>METHODS</title><sec id="sec0015"><title>Participants</title><p>Twenty-three asymptomatic, late-middle-aged adults were included in this pilot randomized, controlled, 26-week aerobic exercise training intervention. Participants were recruited from the Wisconsin Registry for Alzheimer’s Prevention (WRAP), a cohort enriched for family history of AD and the APOE <italic toggle="yes">ɛ</italic>4 allele [<xref rid="ref021" ref-type="bibr">21</xref>], or the Wisconsin Alzheimer’s Disease Research Center (WADRC) Investigating Memory in People At risk, Causes and Treatments (IMPACT) cohort. Thirty-eight (WRAP) to 40% (WADRC IMPACT) of participants in these cohorts carry at least one APOE <italic toggle="yes">ɛ</italic>4 allele as compared to approximately 15% in a population of comparable age [<xref rid="ref022" ref-type="bibr">22</xref>]. To be eligible for our study, participants were required to be between ages 45 to 80, have a documented positive parental history of AD, be deemed cognitively healthy by a consensus panel consisting of at least of a physician, a neuropsychologist, and one other clinician (e.g., a nurse practitioner), and be physically inactive (&lt;150 min/week moderate intensity activity) according to a telephone assessment of physical activity (PA) [<xref rid="ref023" ref-type="bibr">23</xref>]. Exclusion criteria were pregnancy, diabetes, presence of significant neurological disease, known structural brain abnormalities, contraindication to magnetic resonance imaging (MRI), medical condition prohibiting safe participation in aerobic exercise training, severe psychiatric conditions or history of substance abuse, any significant medical condition affecting cognition, severe untreated hypertension, use of antipsychotic medications, and cancer in the previous five years. <xref ref-type="fig" rid="bpl-5-bpl190093-g001">Figure 1</xref> details the enrollment process for the study. All study procedures were completed at baseline and post-intervention, as described below. Participants gave written informed consent prior to study entry and the study was approved by the University of Wisconsin – Madison Institutional Review Board. The study was registered with ClinicalTrials.gov, number <ext-link xmlns:xlink="http://www.w3.org/1999/xlink" ext-link-type="pmc:clinical-trial" xlink:href="NCT02384993">NCT02384993</ext-link>.</p><fig id="bpl-5-bpl190093-g001" orientation="portrait" position="float"><label>Fig. 1</label><caption><p>Recruitment and study protocol flowchart.</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g001.jpg"><?image-name bpl-5-bpl190093-g001.jpg?><?image-size 117240?><?image-md5 95f5e4d446922308d4d7c6cc37794d44?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 2553?><?image-original-width 1968?><?image-scaled-height 1021?><?image-scaled-width 787?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/95f5e4d44692/bpl-5-bpl190093-g001.jpg?><?thumb-name bpl-5-bpl190093-g001.gif?><?thumb-size 12602?><?thumb-md5 dfd292a1b6a9b68607d152712fe287df?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 130?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/dfd292a1b6a9/bpl-5-bpl190093-g001.gif?></graphic></fig></sec><sec id="sec0020"><title>Randomization and intervention</title><p>Participants were block randomized using a 1:1 scheme, stratified for age and sex, into either Usual PA or Enhanced PA. Participants randomized to Usual PA received informal education at the time of randomization about the importance of maintaining a healthy and active lifestyle. They were then provided with a copy of “Exercise &amp; Physical Activity: Your Everyday Guide from the National Institute on Aging.” No additional guidance or instruction about an exercise program was given to this group during the study.</p><p>Participants in the Enhanced PA group completed three sessions per week of supervised treadmill walking for 26 weeks. Session duration increased by five minutes each week from 15 minutes in week one to 40 minutes in week six, and finally 50 minutes in weeks seven to 26. Treadmill speed and incline was adjusted by the supervising exercise specialist to achieve 50– 60% heart rate reserve (HRR) for weeks one and two, 60– 70% HRR for weeks three through six, and 70– 80% HRR for weeks seven through 26. The intent of this structured program was to incrementally increase exercise duration and intensity, given that these individuals had previously engaged in little PA. Thus, beginning in week seven and continuing through week 26, participants completed 150 minutes per week of moderate intensity aerobic exercise in accordance with public health PA guidelines [<xref rid="ref024" ref-type="bibr">24</xref>]. If a participant could not attend an exercise session(s) due to travel, they were asked to complete any missed sessions independently or to reschedule sessions with the exercise specialist. Heart rate (HR) and rating of perceived exertion (RPE; [<xref rid="ref025" ref-type="bibr">25</xref>]) were assessed by the exercise specialist every five minutes throughout each session. Exercise sessions began and ended with five-minute warm up and cool down periods.</p></sec><sec id="sec0025"><title>Clinical assessment</title><p>Participants reported to the University of Wisconsin – Madison Clinical Research Unit in the morning after a 12-hour fast from food, nicotine, caffeine, alcohol, and medications with vasomodulatory properties. Blood pressure was obtained three times after the participant was seated for 10 minutes and the average of the second and third readings was recorded for systolic and diastolic blood pressure. Weight was measured to the nearest tenth of a kilogram using a medical grade scale and height was measured using a stadiometer. All participants already had parental history of AD and APOE genetic status on record [<xref rid="ref021" ref-type="bibr">21</xref>]. Fasting blood samples were collected from the antecubital vein and sent to the UW Health Central Laboratory for analysis of clinical laboratory values.</p></sec><sec id="sec0030"><title>Cardiorespiratory fitness</title><p>Participants performed a continuous graded peak oxygen consumption (VO<sub>2</sub>peak) test on a treadmill (Trackmaster TMX428CP, Full Vision Inc., Newton, KS) to assess CRF after a 12-hour fast from nicotine, caffeine, alcohol, and medication (prescription and over-the-counter). Participants refrained from exercise on the day of the test. The graded treadmill test was administered by a certified exercise physiologist and supervised by a physician. During a brief warm-up period, a comfortable walking speed was determined that was kept constant for the duration of testing. The majority of participants walked at 3.5 miles per hour; however, if the participant indicated that speed to be uncomfortable, a slower speed was chosen. The test began with an incline of 0%, and the incline was increased by 2.5% every two minutes until the participant reached volitional exhaustion or the supervising exercise physiologist stopped the test due to safety concerns.</p><p>A metabolic cart and 2-way non-rebreathing valve (TrueOne 2400, ParvoMedics, Sandy, UT) were used to obtain continuous measurements of VO<sub>2</sub>, VCO<sub>2</sub>, and minute ventilation. The system was calibrated prior to each test using standard gases with known concentrations and with a calibrated three-liter syringe. HR via electrocardiogram and RPE were recorded during the last 30 seconds of each stage. Criteria for meeting VO<sub>2</sub>peak involved satisfying at least two of the following: respiratory exchange ratio≥1.1, achievement of 90% of age-predicted maximum HR, RPE≥17, and a change in VO<sub>2</sub> &lt; 200 mL with an increase in treadmill incline [<xref rid="ref026" ref-type="bibr">26</xref>]. Following volitional exhaustion, the speed and grade of the treadmill were reduced to 2 mph and 0% grade for a 3-minute active recovery period.</p></sec><sec id="sec0035"><title>Accelerometry</title><p>Participants wore a triaxial accelerometer (GT3X+, Actigraph LLC, Pensacola, FL) for seven consecutive days to record free-living PA and sedentary behavior before and after the intervention. The device was given to participants at the end of the post-intervention visit such that accelerometer data collection was done the week following the completion of the exercise intervention and all other post-intervention testing. The accelerometer was worn on the hip during all waking hours except while bathing or swimming. Participants kept a written log detailing when they wore the device and when they exercised or did any other activity. This facilitated the interpretation of accelerometer data by the study team. Standard accelerometer data inclusion criteria were used: at least 10 hours of valid wear time per day for a minimum of three weekdays and one weekend day [<xref rid="ref027" ref-type="bibr">27</xref>]. Accelerometer data in 1-second epochs were processed using the sojourn-3 axis method [<xref rid="ref028" ref-type="bibr">28</xref>] to calculate time spent sedentary and in light (LPA), moderate (MPA), and vigorous (VPA) intensity PA [<xref rid="ref028" ref-type="bibr">28, 29</xref>]. Briefly, this method utilizes data from vertical, anterior-posterior, and medial-lateral axes to identify independent bout intervals— time between starting one activity and transitioning to another— by instances of rapid acceleration or deceleration.</p><p>Within the sojourn-3 axis method [<xref rid="ref028" ref-type="bibr">28</xref>], estimated metabolic equivalents (METs) are determined for each bout interval using a validated neural network approach [<xref rid="ref030" ref-type="bibr">30</xref>], as opposed to the traditional counts-per-minute approach. The METs values were classified into PA intensity categories: &lt;1.5 METs = sedentary, 1.5– 2.99 METs = LPA, 3– 6 METs = MPA, and &gt; 6 METs = VPA. Moderate and vigorous PA were collapsed into a composite score of moderate-to-vigorous PA (MVPA) as our intent was to determine whether participants were engaged in PA aligned with public health guidelines that recommend moderate and/or vigorous PA [<xref rid="ref024" ref-type="bibr">24</xref>]</p></sec><sec id="sec0040"><title>Neuroimaging protocol</title><p>Participants underwent <sup>18</sup>F-fluorodeoxyglucose (FDG) positron emission tomography (FDG-PET) imaging after a four-hour fast from food, nicotine, caffeine, and alcohol. Details of the FDG-PET scan have been published previously [<xref rid="ref031" ref-type="bibr">31– 33</xref>]. Images were acquired on a Siemens EXACT HR+ scanner (Siemens AG, Erlangen, Germany) using the Alzheimer’s Disease Neuroimaging Initiative (ADNI) protocol [<xref rid="ref034" ref-type="bibr">34</xref>] which involves a 5 mCi FDG injection. Imaging began after a 30-minute uptake period, and the scan was a 30-minute transaxial acquisition. Post-processing was done using an automated pipeline [<xref rid="ref035" ref-type="bibr">35</xref>]. Each FDG-PET image was proportionally scaled to the mean FDG signal from the cerebellar vermis and pons. We focused on the posterior cingulate cortex (PCC), a well-established inception site for AD-related neurometabolic alterations [<xref rid="ref036" ref-type="bibr">36</xref>], and sampled FDG uptake values from it using the PCC mask within the ADNI FDG Meta-ROI suite [<xref rid="ref037" ref-type="bibr">37</xref>]. The mean FDG uptake in the entire PCC was calculated for each group for statistical analysis.</p></sec><sec id="sec0045"><title>Cognitive function</title><p>A trained technician administered the cognitive test battery to each participant. These tests targeted global cognition, as well as cognitive domains of episodic verbal memory and executive function. The test battery included the Mini Mental State Examination (MMSE) [<xref rid="ref038" ref-type="bibr">38</xref>], California Verbal Learning Test-II (CVLT) [<xref rid="ref039" ref-type="bibr">39</xref>], and the Delis-Kaplan Executive Function System (D-KEFS) which comprises Verbal Fluency, Design Fluency, Trail Making, Sorting, Color-Word Interference (CWI), and Tower subtests [<xref rid="ref040" ref-type="bibr">40</xref>]. For the D-KEFS, only the CWI subtest was analyzed for the present report due to its particular sensitivity to executive dysfunction in pre-clinical AD [<xref rid="ref020" ref-type="bibr">20</xref>].</p></sec><sec id="sec0050"><title>Statistical analyses</title><p>Data were analyzed using SPSS 25.0 (IBM Corp., Armonk, NY). Independent samples <italic toggle="yes">t</italic>-tests (for continuous variables) and Fischer’s exact tests (for categorical variables) were used to analyze baseline differences between treatment groups. For each outcome, we calculated change from baseline to post-intervention. Then, independent samples <italic toggle="yes">t</italic>-tests was used to analyze differences between groups on the change measure. The change in PCC FDG uptake was not normally distributed within the Usual PA group. The data for this variable were thus transformed using Blom’s formula prior to being analyzed using the <italic toggle="yes">t</italic>-test. Pearson’s correlation was used to determine associations between outcomes. Data are presented as mean (standard deviation), and significance was established as <italic toggle="yes">p</italic> &lt; 0.05.</p></sec></sec><sec id="sec0055"><title>RESULTS</title><sec id="sec0060"><title>Baseline characteristics</title><p>The Usual and Enhanced PA groups were composed of late-middle aged participants with an overweight BMI on average. Participants had normal cognition as demonstrated by their MMSE scores and had on average 16 years of schooling. Usual and Enhanced PA groups were similar in age, sex, years of schooling, APOE positivity, parental history of AD, cognitive capacity, body habitus, and blood pressure. <xref rid="bpl-5-bpl190093-t001" ref-type="table">Table 1</xref> presents the characteristics of the participants within Usual and Enhanced PA at baseline. Furthermore, <xref rid="bpl-5-bpl190093-t001" ref-type="table">Table 1</xref> shows that the randomization procedure successfully produced groups that did not differ at baseline on the outcome measures, including VO<sub>2</sub>peak, sedentary behavior and MVPA, brain glucose metabolism, and cognitive performance.</p><table-wrap id="bpl-5-bpl190093-t001" orientation="portrait" position="float"><label>Table 1</label><caption><p>Baseline characteristics of the participants</p></caption><table frame="hsides" rules="groups"><colgroup span="1"><col align="left" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/></colgroup><thead valign="top"><tr><td rowspan="1" colspan="1">Variable</td><td rowspan="1" colspan="1">Usual PA, <italic toggle="yes">n</italic> = 12</td><td rowspan="1" colspan="1">Enhanced PA, <italic toggle="yes">n</italic> = 11</td><td rowspan="1" colspan="1"><italic toggle="yes">p</italic></td></tr></thead><tbody><tr><td rowspan="1" colspan="1"><italic toggle="yes">Characteristics</italic></td></tr><tr><td rowspan="1" colspan="1">  Age, y</td><td rowspan="1" colspan="1">63.92 (5.19)</td><td rowspan="1" colspan="1">65.88 (4.00)</td><td rowspan="1" colspan="1">0.33</td></tr><tr><td rowspan="1" colspan="1">  Female, n</td><td rowspan="1" colspan="1">6</td><td rowspan="1" colspan="1">5</td><td rowspan="1" colspan="1">0.99</td></tr><tr><td rowspan="1" colspan="1">  Education, y</td><td rowspan="1" colspan="1">16.67 (2.57)</td><td rowspan="1" colspan="1">16.27 (2.33)</td><td rowspan="1" colspan="1">0.71</td></tr><tr><td rowspan="1" colspan="1">  Parental history of AD, n</td><td rowspan="1" colspan="1">12</td><td rowspan="1" colspan="1">11</td><td rowspan="1" colspan="1">–</td></tr><tr><td rowspan="1" colspan="1">  APOE <italic toggle="yes">ɛ</italic>4 positive, n</td><td rowspan="1" colspan="1">5</td><td rowspan="1" colspan="1">3</td><td rowspan="1" colspan="1">0.67</td></tr><tr><td rowspan="1" colspan="1">  MMSE, a.u.</td><td rowspan="1" colspan="1">29.67 (0.49)</td><td rowspan="1" colspan="1">29.55 (0.69)</td><td rowspan="1" colspan="1">0.63</td></tr><tr><td rowspan="1" colspan="1">  BMI, kg/m<sup>2</sup></td><td rowspan="1" colspan="1">29.38 (5.96)</td><td rowspan="1" colspan="1">29.89 (4.81)</td><td rowspan="1" colspan="1">0.82</td></tr><tr><td rowspan="1" colspan="1">  Systolic BP, mmHg</td><td rowspan="1" colspan="1">128.50 (19.65)</td><td rowspan="1" colspan="1">123.23 (18.65)</td><td rowspan="1" colspan="1">0.52</td></tr><tr><td rowspan="1" colspan="1">  Diastolic BP, mmHg</td><td rowspan="1" colspan="1">79.92 (9.47)</td><td rowspan="1" colspan="1">75.96 (10.45)</td><td rowspan="1" colspan="1">0.35</td></tr><tr><td rowspan="1" colspan="1"><italic toggle="yes">Outcomes</italic></td></tr><tr><td rowspan="1" colspan="1">  VO<sub>2</sub>peak, mL/kg/min</td><td rowspan="1" colspan="1">25.74 (6.58)</td><td rowspan="1" colspan="1">23.57 (4.97)</td><td rowspan="1" colspan="1">0.39</td></tr><tr><td rowspan="1" colspan="1">  Sedentary behavior, min</td><td rowspan="1" colspan="1">670.73 (94.26)</td><td rowspan="1" colspan="1">725.96 (75.81)</td><td rowspan="1" colspan="1">0.14</td></tr><tr><td rowspan="1" colspan="1">  MVPA, min</td><td rowspan="1" colspan="1">78.97 (35.29)</td><td rowspan="1" colspan="1">60.58 (23.49)</td><td rowspan="1" colspan="1">0.16</td></tr><tr><td rowspan="1" colspan="1">  Brain glucose metabolism, a.u.</td><td rowspan="1" colspan="1">1.49 (0.12)</td><td rowspan="1" colspan="1">1.50 (0.11)</td><td rowspan="1" colspan="1">0.84</td></tr><tr><td rowspan="1" colspan="1">  CVLT Total, words</td><td rowspan="1" colspan="1">49.58 (11.06)</td><td rowspan="1" colspan="1">53.18 (7.99)</td><td rowspan="1" colspan="1">0.39</td></tr><tr><td rowspan="1" colspan="1">  CVLT Long Delay, words</td><td rowspan="1" colspan="1">10.83 (2.82)</td><td rowspan="1" colspan="1">12.00 (2.72)</td><td rowspan="1" colspan="1">0.33</td></tr><tr><td rowspan="1" colspan="1">  D-KEFS CWI, seconds</td><td rowspan="1" colspan="1">60.00 (11.71)</td><td rowspan="1" colspan="1">64.82 (15.11)</td><td rowspan="1" colspan="1">0.40</td></tr></tbody></table><table-wrap-foot><p>Characteristics of the participants at study entry. <italic toggle="yes">p</italic>-values result from <italic toggle="yes">t</italic>-tests and Fischer’s exact tests to determine differences between groups. Data are presented as mean (standard deviation). Abbreviations: physical activity (PA); Alzheimer’s disease (AD); apolipoprotein E epsilon 4 (APOE <italic toggle="yes">ɛ</italic>4); Mini-Mental State Examination (MMSE); body mass index (BMI); blood pressure (BP); peak oxygen consumption (VO<sub>2</sub>peak).</p></table-wrap-foot></table-wrap></sec><sec id="sec0065"><title>Exercise training characteristics</title><p>Participants in the Enhanced PA group successfully engaged in moderate intensity aerobic exercise with mean HRR and RPE over 73% and 12 a.u., respectively, during their 50-minute exercise sessions. <xref rid="bpl-5-bpl190093-t002" ref-type="table">Table 2</xref> presents summary data for exercise intensity, volume, and adherence for participants in the Enhanced PA group. Data in <xref rid="bpl-5-bpl190093-t002" ref-type="table">Table 2</xref> represent group means from weeks 7– 26 of the intervention because weeks 1– 6 consisted of a gradual increase of session duration and intensity. Six of the 11 participants randomized to Enhanced PA missed at least one supervised exercise session due to travel or illness. Participants missed an average of 2.4 and a maximum of 10 (by a single participant) supervised sessions over the course of the program, and the maximum number of supervised sessions missed by a single participant was 10. In all, participants missed 26 sessions during the intervention. Of these, they made up 19 sessions (e.g., by independently exercising while traveling), resulting in only 7 uncompleted sessions. Thus, 851 out of 858 total expected sessions were completed, resulting in a 99.2% session adherence rate.</p><table-wrap id="bpl-5-bpl190093-t002" orientation="portrait" position="float"><label>Table 2</label><caption><p>Enhanced PA aerobic exercise intervention characteristics</p></caption><table frame="hsides" rules="groups"><colgroup span="1"><col align="left" span="1"/><col align="center" span="1"/></colgroup><thead valign="top"><tr><td rowspan="1" colspan="1">Variable</td><td rowspan="1" colspan="1">Enhanced PA, <italic toggle="yes">n</italic> = 11</td></tr></thead><tbody><tr><td rowspan="1" colspan="1">HR, bpm</td><td rowspan="1" colspan="1">128.8 (2.6)</td></tr><tr><td rowspan="1" colspan="1">HRR, %</td><td rowspan="1" colspan="1">73.5 (2.5)</td></tr><tr><td rowspan="1" colspan="1">Treadmill speed, mph</td><td rowspan="1" colspan="1">3.3 (0.3)</td></tr><tr><td rowspan="1" colspan="1">Treadmill incline, %</td><td rowspan="1" colspan="1">7.7 (3.3)</td></tr><tr><td rowspan="1" colspan="1">Session RPE, a.u.</td><td rowspan="1" colspan="1">12.1 (1.5)</td></tr><tr><td rowspan="1" colspan="1">Session adherence, %</td><td rowspan="1" colspan="1">99.2</td></tr></tbody></table><table-wrap-foot><p>Descriptive statistics of the Enhanced PA intervention. Data are from weeks 7– 26 (full exercise dose) of the intervention, as weeks 1– 6 were comprised of a gradual buildup of session duration and intensity. Session adherence % is presented for the full 26 weeks of the intervention. Data are presented as mean (standard deviation). Abbreviations: physical activity (PA); heart rate (HR); heart rate reserve (HRR); rating of perceived exertion (RPE).</p></table-wrap-foot></table-wrap></sec><sec id="sec0070"><title>Accelerometry</title><p>Sedentary behavior decreased from baseline to post- intervention from 726.0±22.9 min/day to 698.6±27.1 min/day in the Enhanced PA group and increased from 670.7±27.2 min/day to 690.1±26.7 min/day in the Usual PA group. The decline in sedentary behavior among Enhanced PA was significant as compared to the change in the Usual PA group, <italic toggle="yes">p</italic> = 0.003 (<xref ref-type="fig" rid="bpl-5-bpl190093-g003">Fig. 3</xref>A). Moderate-to-vigorous PA (MVPA) increased in the Enhanced PA group from 60.58±7.08 min/day to 89.05± 15.48 min/day and decreased in the Usual PA group from 78.97±10.19 min/day to 69.3±8.37 min/day. The increase in MVPA in the Enhanced PA group was significant as compared to the change in the Usual PA group, <italic toggle="yes">p</italic> = 0.008 (<xref ref-type="fig" rid="bpl-5-bpl190093-g003">Fig. 3</xref>B).</p></sec><sec id="sec0075"><title>Cardiorespiratory fitness</title><p>VO<sub>2</sub>peak increased from baseline to post- intervention from 23.57±4.97 mL/kg/min to 27.46±4.71 mL/kg/min in the Enhanced PA group, and from 25.74±6.58 mL/kg/min to 27.18±6.05 mL/kg/min in the Usual PA group. The increase in VO<sub>2</sub>peak was significantly greater in Enhanced PA than Usual PA, <italic toggle="yes">p</italic> = 0.018 (<xref ref-type="fig" rid="bpl-5-bpl190093-g002">Fig. 2</xref>). The change in MVPA from baseline to post-intervention was not significantly correlated with change in VO<sub>2</sub>peak, <italic toggle="yes">r</italic> = 0.129, <italic toggle="yes">p</italic> = 0.557.</p><fig id="bpl-5-bpl190093-g002" orientation="portrait" position="float"><label>Fig. 2</label><caption><p>Change in VO<sub>2</sub>peak after the 26-week intervention. Independent samples <italic toggle="yes">t</italic>-test was conducted to determine the statistical significance of the difference between Usual PA (<italic toggle="yes">n</italic> = 12) and Enhanced PA (<italic toggle="yes">n</italic> = 11). Abbreviations: peak oxygen consumption (VO<sub>2</sub>peak); physical activity (PA).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g002.jpg"><?image-name bpl-5-bpl190093-g002.jpg?><?image-size 119306?><?image-md5 53c3cab9b707f5f235926bbb8bd3d4d1?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1378?><?image-original-width 1437?><?image-scaled-height 689?><?image-scaled-width 718?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/53c3cab9b707/bpl-5-bpl190093-g002.jpg?><?thumb-name bpl-5-bpl190093-g002.gif?><?thumb-size 12425?><?thumb-md5 1d1fc4ef62c656f4f554774ec0a0167e?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 96?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/1d1fc4ef62c6/bpl-5-bpl190093-g002.gif?></graphic></fig><fig id="bpl-5-bpl190093-g003" orientation="portrait" position="float"><label>Fig. 3</label><caption><p>Change in sedentary behavior (A) and moderate-to-vigorous physical activity (B) after the 26-week intervention. Independent samples <italic toggle="yes">t</italic>-test was conducted to determine the statistical significance of the difference between Usual PA (<italic toggle="yes">n</italic> = 12) and Enhanced PA (<italic toggle="yes">n</italic> = 11). Abbreviations: moderate-to-vigorous physical activity (MVPA); physical activity (PA).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g003.jpg"><?image-name bpl-5-bpl190093-g003.jpg?><?image-size 153718?><?image-md5 537df4e4555cc8f8ac6190350b5e3ac1?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 2954?><?image-original-width 1437?><?image-scaled-height 1476?><?image-scaled-width 718?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/537df4e4555c/bpl-5-bpl190093-g003.jpg?><?thumb-name bpl-5-bpl190093-g003.gif?><?thumb-size 11970?><?thumb-md5 cfa4c8af0a0dc04e5937314e576dddae?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 206?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/cfa4c8af0a0d/bpl-5-bpl190093-g003.gif?></graphic></fig></sec><sec id="sec0080"><title>Cerebral glucose metabolism</title><p>Because only change in PCC FDG (but not pre- or post-intervention values) was Blom-transformed due to non-normality (see <italic toggle="yes">METHODS: STATISTICAL ANALYSIS</italic>), raw values are presented as follows: PCC FDG uptake changed from baseline to post- intervention in the Enhanced PA group from 1.50±0.03 a.u. to 1.54±0.04 a.u. and changed in the Usual PA group from 1.49±0.04 a.u. to 1.52±0.04 a.u. Blom-transformed change in PCC FDG uptake was not different between groups, <italic toggle="yes">p</italic> = 0.482 (<xref ref-type="fig" rid="bpl-5-bpl190093-g004">Fig. 4</xref>). However, Pearson’s correlation with data from both groups pooled revealed that Blom-transformed change in PCC FDG uptake was positively correlated, albeit not significantly, with change in VO<sub>2</sub>peak, <italic toggle="yes">r</italic> = 0.381, <italic toggle="yes">p</italic> = 0.073 (<xref ref-type="fig" rid="bpl-5-bpl190093-g005">Fig. 5</xref>); it was not significantly correlated with change from baseline to post-intervention MVPA, <italic toggle="yes">r</italic> = 0.200,<italic toggle="yes">p</italic> = 0.360.</p><fig id="bpl-5-bpl190093-g004" orientation="portrait" position="float"><label>Fig. 4</label><caption><p>Change in PCC FDG uptake after the 26-week intervention. Independent samples <italic toggle="yes">t</italic>-test was conducted to determine the statistical significance of the difference between Usual PA (<italic toggle="yes">n</italic> = 12) and Enhanced PA (<italic toggle="yes">n</italic> = 11). Abbreviations: Posterior cingulate cortex <sup>18</sup>F-fluorodeoxyglucose (PCC FDG); physical activity (PA).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g004.jpg"><?image-name bpl-5-bpl190093-g004.jpg?><?image-size 73906?><?image-md5 aa4cd9c290895efd90c124dffd73fe8e?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1354?><?image-original-width 1437?><?image-scaled-height 677?><?image-scaled-width 718?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/aa4cd9c29089/bpl-5-bpl190093-g004.jpg?><?thumb-name bpl-5-bpl190093-g004.gif?><?thumb-size 11672?><?thumb-md5 775abfc492a14454bafde95c5c3c871e?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 94?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/775abfc492a1/bpl-5-bpl190093-g004.gif?></graphic></fig><fig id="bpl-5-bpl190093-g005" orientation="portrait" position="float"><label>Fig. 5</label><caption><p>Pearson’s correlation between changes in PCC FDG uptake and VO<sub>2</sub>peak after 26 weeks of Usual PA (<italic toggle="yes">n</italic> = 12) or Enhanced PA (<italic toggle="yes">n</italic> = 11). Abbreviations: Posterior cingulate cortex <sup>18</sup>F-fluorodeoxyglucose (PCC FDG); peak oxygen consumption (VO<sub>2</sub>peak); physical activity (PA).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g005.jpg"><?image-name bpl-5-bpl190093-g005.jpg?><?image-size 56928?><?image-md5 005735dcbdf9163522f408e78db41674?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1058?><?image-original-width 1437?><?image-scaled-height 529?><?image-scaled-width 718?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/005735dcbdf9/bpl-5-bpl190093-g005.jpg?><?thumb-name bpl-5-bpl190093-g005.gif?><?thumb-size 10469?><?thumb-md5 e356b6c8c1b529e2699f15b1d8661c9e?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 108?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/e356b6c8c1b5/bpl-5-bpl190093-g005.gif?></graphic></fig></sec><sec id="sec0085"><title>Cognitive function</title><p>Scores on the baseline MMSE indicated normal cognition in Enhanced and Usual PA and are presented in <xref rid="bpl-5-bpl190093-t001" ref-type="table">Table 1</xref>. <xref rid="bpl-5-bpl190093-t003" ref-type="table">Table 3</xref> presents results of cognitive testing within each group, as well as effect sizes within and between groups. Higher scores on the CVLT indicate more words recalled and thus better performance. In contrast, lower scores on the D-KEFS CWI indicate faster responses and thus better performance. CVLT Total and Long Delay scores increased from baseline to post-intervention in both groups. D-KEFS CWI scores decreased from baseline to post- intervention in the Enhanced PA group and remained constant in the Usual PA group. In order to plot all cognitive test results on the same graph, we converted the raw scores to z-scores (<xref ref-type="fig" rid="bpl-5-bpl190093-g006">Fig. 6</xref>). Changes in the standardized CVLT Total and Long Delay were not different between groups, <italic toggle="yes">p</italic> = 0.210 and <italic toggle="yes">p</italic> = 0.169, respectively. In contrast, the Enhanced PA group improved significantly on the D-KEFS CWI as compared to the Usual PA group, <italic toggle="yes">p</italic> = 0.022. Improvement on the D-KEFS CWI was positively correlated with change in VO<sub>2</sub>peak when both groups were pooled, <italic toggle="yes">r</italic> = – 0.449, <italic toggle="yes">p</italic> = 0.032 (<xref ref-type="fig" rid="bpl-5-bpl190093-g007">Fig. 7</xref>) but was not significantly correlated with change in MVPA, <italic toggle="yes">r</italic> = – 0.221, <italic toggle="yes">p</italic> = 0.312.</p><table-wrap id="bpl-5-bpl190093-t003" orientation="portrait" position="float"><label>Table 3</label><caption><p>Baseline and post-intervention cognitive scores</p></caption><table frame="hsides" rules="groups"><colgroup span="1"><col align="left" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/><col align="center" span="1"/></colgroup><thead valign="top"><tr><td rowspan="1" colspan="1"/><td colspan="3" align="center" rowspan="1">Usual PA</td><td colspan="3" align="center" rowspan="1">Enhanced PA</td></tr><tr><td rowspan="1" colspan="1"/><td rowspan="1" colspan="1">Baseline</td><td rowspan="1" colspan="1">Post</td><td rowspan="1" colspan="1">Effect Size</td><td rowspan="1" colspan="1">Baseline</td><td rowspan="1" colspan="1">Post</td><td rowspan="1" colspan="1">Effect Size</td></tr></thead><tbody><tr><td rowspan="1" colspan="1">MMSE, a.u.</td><td rowspan="1" colspan="1">29.67 (0.49)</td><td rowspan="1" colspan="1">29.08 (1.24)</td><td rowspan="1" colspan="1">0.626</td><td rowspan="1" colspan="1">29.55 (0.69)</td><td rowspan="1" colspan="1">29.55 (0.52)</td><td rowspan="1" colspan="1">0.000</td></tr><tr><td rowspan="1" colspan="1">CVLT Total, words</td><td rowspan="1" colspan="1">49.58 (11.06)</td><td rowspan="1" colspan="1">53.33 (9.18)</td><td rowspan="1" colspan="1">0.369</td><td rowspan="1" colspan="1">53.18 (7.99)</td><td rowspan="1" colspan="1">60.64 (9.04)</td><td rowspan="1" colspan="1">0.874</td></tr><tr><td rowspan="1" colspan="1">CVLT Long Delay, words</td><td rowspan="1" colspan="1">10.83 (2.83)</td><td rowspan="1" colspan="1">11.42 (3.26)</td><td rowspan="1" colspan="1">0.193</td><td rowspan="1" colspan="1">12.00 (2.72)</td><td rowspan="1" colspan="1">14.00 (1.73)</td><td rowspan="1" colspan="1">0.877</td></tr><tr><td rowspan="1" colspan="1">D-KEFS CWI, seconds</td><td rowspan="1" colspan="1">60.00 (11.71)</td><td rowspan="1" colspan="1">60.00 (11.99)</td><td rowspan="1" colspan="1">0.000</td><td rowspan="1" colspan="1">64.82 (15.11)</td><td rowspan="1" colspan="1">57.64 (11.96)</td><td rowspan="1" colspan="1">0.527</td></tr></tbody></table><table-wrap-foot><p>Cognitive test scores at baseline and post-intervention; within-group Cohen’s <italic toggle="yes">d</italic> effect sizes for Usual and Enhanced PA groups. Data are presented as mean (standard deviation). Abbreviations: physical activity (PA); Mini-Mental State Examination (MMSE); California Verbal Learning Test-II (CVLT); Delis-Kaplan Executive Function System Color Word Interference (D-KEFS CWI).</p></table-wrap-foot></table-wrap><fig id="bpl-5-bpl190093-g006" orientation="portrait" position="float"><label>Fig. 6</label><caption><p>Change in CVLT Total and Delayed scores, and D-KEFS Color Word Interference scores after the 26-week intervention. Raw scores were converted to <italic toggle="yes">z</italic>-scores so that the three tests could be plotted along the same y-axis. Independent samples <italic toggle="yes">t</italic>-tests were conducted to determine the statistical significance of the difference between Usual PA (<italic toggle="yes">n</italic> = 12) and Enhanced PA (<italic toggle="yes">n</italic> = 11). Higher scores indicate better performance for the CVLT whereas lower scores indicate better performance for the D-KEFS CWI. Abbreviations: California Verbal Learning Test-II Total Score (CVLT Total); California Verbal Learning Test-II Long Delay (CVLT Long Delay); Delis-Kaplan Executive Function System Color Word Interference (D-KEFS CWI); physical activity (PA).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g006.jpg"><?image-name bpl-5-bpl190093-g006.jpg?><?image-size 78659?><?image-md5 c2648f9e42a87b9d97c1c556ebda455d?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 1231?><?image-original-width 1437?><?image-scaled-height 615?><?image-scaled-width 718?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/c2648f9e42a8/bpl-5-bpl190093-g006.jpg?><?thumb-name bpl-5-bpl190093-g006.gif?><?thumb-size 11945?><?thumb-md5 15b981bce69522773d87f5d7b14d5c74?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 86?><?thumb-scaled-width 100?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/15b981bce695/bpl-5-bpl190093-g006.gif?></graphic></fig><fig id="bpl-5-bpl190093-g007" orientation="portrait" position="float"><label>Fig. 7</label><caption><p>Pearson’s correlation between in changes in D-KEFS Color Word Interference scores and VO<sub>2</sub>peak after 26 weeks of Usual PA (<italic toggle="yes">n</italic> = 12) or Enhanced PA (<italic toggle="yes">n</italic> = 11). The y-axis <italic toggle="yes">Δ</italic> D-KEFS values are <italic toggle="yes">z</italic>-scores calculated to align with the <italic toggle="yes">z</italic>-scores plotted in <xref ref-type="fig" rid="bpl-5-bpl190093-g005">Figure 5</xref>. Abbreviations: Delis-Kaplan Executive Function System (D-KEFS); peak oxygen consumption (VO<sub>2</sub>peak); physical activity (PA).</p></caption><graphic xmlns:xlink="http://www.w3.org/1999/xlink" position="float" orientation="portrait" xlink:href="bpl-5-bpl190093-g007.jpg"><?image-name bpl-5-bpl190093-g007.jpg?><?image-size 55701?><?image-md5 3a0c10c7fb4c25797a7dbb1ec1e31651?><?image-image-server-status LOAD_COMPLETED?><?image-original-height 942?><?image-original-width 1432?><?image-scaled-height 471?><?image-scaled-width 716?><?image-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/3a0c10c7fb4c/bpl-5-bpl190093-g007.jpg?><?thumb-name bpl-5-bpl190093-g007.gif?><?thumb-size 10297?><?thumb-md5 28dac08576cd965ebc35618c410e39a3?><?thumb-image-server-status NEVER_LOAD?><?thumb-scaled-height 80?><?thumb-scaled-width 121?><?thumb-cloudpmc-urn urn:cdn:blobs/ebe5/6971821/28dac08576cd/bpl-5-bpl190093-g007.gif?></graphic></fig></sec></sec><sec id="sec0090"><title>DISCUSSION</title><p>The major finding of this study is that increased brain glucose metabolism and executive function following 26 weeks of aerobic exercise training was associated with CRF improvement. Furthermore, executive function was improved in participants randomized to Enhanced PA as compared to those maintaining Usual PA. The present results are consistent with mounting evidence that aerobic exercise training has positive effects on brain structure and function in late-middle aged adults with normal cognition [<xref rid="ref006" ref-type="bibr">6, 41– 46</xref>]. Importantly, we expand on this body of literature by demonstrating beneficial effects of aerobic exercise on brain glucose metabolism in a sample enriched for AD risk. Furthermore, we demonstrate that six months of aerobic exercise training is feasible and acceptable in this population with a session adherence rate of over 99%. A particularly notable finding of this study is that the Enhanced PA group successfully increased CRF and MVPA and decreased sedentary behavior, which is likely attributable to the study design and excellent adherence on the part of the participants.</p><p>Our findings are in accordance with a previous study demonstrating that aerobic exercise training may benefit brain glucose metabolism. Porto and colleagues reported that 24 weeks of aerobic exercise training increased PCC glucose metabolism among individuals with MCI [<xref rid="ref047" ref-type="bibr">47</xref>]. Their exercise training was similar in session duration, intensity, and intervention duration, but was lower in total training volume (i.e., two sessions/week) and the improvement in CRF was approximately half of that observed in our Enhanced PA group. It is possible that more frequent exercise sessions would have resulted in more robust improvement, but also possible that individuals who have already progressed to MCI have less capacity to improve CRF than our cognitively normal cohort [<xref rid="ref048" ref-type="bibr">48</xref>]. Robinson et al. reported that 12 weeks of high-intensity interval exercise in cognitively normal, older adults resulted in no change in PCC glucose metabolism despite an increase in the left parietal and temporal lobes and right caudate nucleus [<xref rid="ref049" ref-type="bibr">49</xref>]. Furthermore, that study did not reveal any correlation between CRF and brain glucose uptake. There may be several explanations for our divergent findings. A recent meta-analysis indicates exercise training for more than 52 total hours is needed to observe change in cognitive function [<xref rid="ref050" ref-type="bibr">50</xref>]. Robinson et al.’s exercise intervention lasted only 12 weeks and consisted of approximately 35 total hours of training, which is substantially less than our 26-week intervention of approximately 58 hours of training. Furthermore, the type of training performed in their study included high intensity interval training, using 4 intervals of 4 minutes at 90% of VO<sub>2</sub>peak with 3 minutes of low intensity recovery between intervals; it is possible that moderate intensity PA is sufficient for promoting brain glucose metabolism [<xref rid="ref029" ref-type="bibr">29</xref>]. More research is needed to understand how to better customize exercise dose (i.e., frequency, intensity, and duration) for targeted improvement in brain glucose metabolism.</p><p>Previous findings from our laboratory [<xref rid="ref029" ref-type="bibr">29</xref>] show that engagement in physical activity is positively associated with brain glucose metabolism in a cohort similar to the present one. The results of this pilot intervention extend those observational, cross-sectional findings by demonstrating that CRF contributes to the relationship between structured exercise training and brain glucose metabolism. The data we report here suggest that improvement in CRF contributes to enhanced brain glucose metabolism in the PCC, a region in which hypometabolism is a feature of the earliest stages of AD [<xref rid="ref051" ref-type="bibr">51</xref>]. In that previous investigation by our group [<xref rid="ref029" ref-type="bibr">29</xref>], engagement in higher amounts of moderate intensity PA was positively associated with PCC glucose metabolism in a stepwise fashion: individuals in the highest two tertiles of minutes of moderate PA (average of 68.1 and 105.7 minutes/day, respectively) had significantly greater brain glucose metabolism than those in the lowest tertile. As a result of the intervention, the Enhanced PA group in the present study increased MVPA to an amount consistent with detectably higher brain glucose metabolism (i.e., 90 minutes/day of MVPA) [<xref rid="ref029" ref-type="bibr">29</xref>]. While there was no significant correlation between change in PCC metabolism and MVPA, there was with VO<sub>2</sub>peak, suggesting that engagement in MVPA should aim to increase CRF in order to benefit PCC glucose metabolism. This is supported by previous research from our laboratory [<xref rid="ref052" ref-type="bibr">52</xref>] and others [<xref rid="ref012" ref-type="bibr">12</xref>] demonstrating CRF to be a stronger predictor than PA for a variety of outcomes that are linked with AD.</p><p>Our results demonstrate a significant effect of aerobic exercise training on a measure of executive function in our at-risk cohort. Enhancing executive function prior to AD-related cognitive decline may provide some measure of resilience to the disease. Our findings are in accordance with aerobic exercise interventions resulting in improved performance on tests of executive function in individuals with normal cognition [<xref rid="ref042" ref-type="bibr">42, 45, 53, 54</xref>], although contradictions have been reported [<xref rid="ref055" ref-type="bibr">55</xref>]. A recent study reported that cognition and executive function also improved among individuals with MCI after six weeks of aerobic exercise training [<xref rid="ref056" ref-type="bibr">56</xref>]. On the other hand, two recent six-month aerobic exercise interventions did not result in significant change in executive function among individuals with AD [<xref rid="ref048" ref-type="bibr">48, 57</xref>]. In the context of the existing AD literature, findings from the present study reinforce the idea that aerobic exercise may have a more substantial impact on executive function when implemented prior to disease onset or early in the disease course [<xref rid="ref058" ref-type="bibr">58– 60</xref>]. Further research should aim to determine the mechanisms underpinning the relationship between exercise training, VO<sub>2</sub>peak, and executive function in individuals at risk for AD.</p><p>Our findings demonstrate no significant effect of exercise training on the CVLT. This is surprising given studies that report improvement in episodic memory after aerobic exercise training, even in individuals with MCI [<xref rid="ref061" ref-type="bibr">61, 62</xref>]. It is possible that the mechanisms underpinning the relationship between CRF and executive function do not impact episodic memory to the same degree, as we did not observe a significant correlation between performance on the CVLT and VO<sub>2</sub>peak. Chapman et al. also found no improvement on the CVLT after 12 weeks of three sessions per week of moderate intensity aerobic exercise training among older individuals with normal cognition, nor did they observe a significant increase in CRF [<xref rid="ref055" ref-type="bibr">55</xref>]. It is important to note that, while not statistically significant, our Enhanced PA group did increase their CVLT scores on average. It is likely that the present study was underpowered to detect such a change in episodic memory and that a ceiling effect may have been observed since mean scores were high.</p><p>There are limitations to the present study that must be considered. Due to budgetary constraints, the staff who conducted the neuropsychological evaluations was not blinded to the participants’ treatment assignment. This is a potential source of bias that could have affected the cognitive outcomes of the study. However, this limitation could not have affected findings on brain glucose metabolism, especially as the technicians conducting the FDG-PET scans were blinded. Secondly, this was a pilot study primarily designed to establish feasibility of the protocol; further research including a larger sample is needed to validate the present findings and to allow determination of effects that may be specific to sex or genetic risk profile, as preliminary evidence shows that individuals at high genetic risk differ on brain glucose metabolism as a function of CRF [<xref rid="ref063" ref-type="bibr">63</xref>]. Thirdly, the Usual PA group did not have weekly interactions with an exercise trainer, and thus may not have received the same degree of structured social engagement as the Enhanced PA group. Social engagement is known to impact cognitive outcomes [<xref rid="ref064" ref-type="bibr">64</xref>], and such an effect was observed in an exercise training study [<xref rid="ref065" ref-type="bibr">65</xref>]. Finally, practice effects could have affected the validity of the cognitive testing since tests were given just six months apart.</p><p>In conclusion, increased CRF following this six-month intervention was associated with enhanced brain glucose metabolism in the PCC, a region linked to AD, and cognition among late-middle-aged individuals at risk for AD. If these findings are supported by a larger-scale study, this would provide strong evidence that adults at risk for AD may enhance brain function and cognition by engaging in aerobic exercise training.</p></sec><sec sec-type="COI-statement" id="sec0095"><title>CONFLICT OF INTEREST</title><p>The authors have no conflict of interest to report.</p></sec></body><back><ack><title>ACKNOWLEDGMENTS</title><p>This work was supported by grants from the Alzheimer’s Association (NIRGD-305257), the Extendicare Foundation, and the National Institute on Aging (K23 AG045957, R01 AG027161, P50 AG033514, and UL1RR025011). Ryan J. Dougherty was supported by a National Research Service Award from the National Institute on Aging of the National Institutes of Health under Award Number F31AG062009. We thank the staff and study participants of the Wisconsin Registry for Alzheimer’s Prevention and the Wisconsin Alzheimer’s Disease Research Center.</p></ack><ref-list><title>REFERENCES</title><ref id="ref001"><label>[1]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Hebert</surname>
+<given-names>LE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weuve</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Scherr</surname>
+<given-names>PA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Evans</surname>
+<given-names>DA</given-names>
+</string-name>. <article-title>Alzheimer disease in the United States (2010-2050) estimated using the 2010 census</article-title>. <source>Neurology</source>. <year>2013</year>;<volume>80</volume>(<issue>19</issue>):<fpage>1778</fpage>–<lpage>83</lpage>.<pub-id pub-id-type="pmid">23390181</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1212/WNL.0b013e31828726f5</pub-id><pub-id pub-id-type="pmcid">PMC3719424</pub-id></mixed-citation></ref><ref id="ref002"><label>[2]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Sperling</surname>
+<given-names>RA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jack</surname>
+<given-names>CR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aisen</surname>
+<given-names>PS</given-names>
+</string-name>. <article-title>Testing the Right Target and Right Drug at the Right Stage</article-title>. <source>Sci Transl Med</source>. <year>2011</year>;<volume>3</volume>(<issue>111</issue>):<fpage>111cm33</fpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1126/scitranslmed.3002609</pub-id><pub-id pub-id-type="pmcid">PMC3752906</pub-id><pub-id pub-id-type="pmid">22133718</pub-id></mixed-citation></ref><ref id="ref003"><label>[3]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Adlard</surname>
+<given-names>PA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Perreau</surname>
+<given-names>VM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pop</surname>
+<given-names>V</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cotman</surname>
+<given-names>CW</given-names>
+</string-name>. <article-title>Voluntary Exercise Decreases Amyloid Load in a Transgenic Model of Alzheimer’s Disease</article-title>. <source>J Neurosci</source>. <year>2005</year>;<volume>25</volume>(<issue>17</issue>):<fpage>4217</fpage>–<lpage>21</lpage>.<pub-id pub-id-type="pmid">15858047</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1523/JNEUROSCI.0496-05.2005</pub-id><pub-id pub-id-type="pmcid">PMC6725122</pub-id></mixed-citation></ref><ref id="ref004"><label>[4]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Wu</surname>
+<given-names>C-W</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chang</surname>
+<given-names>Y-T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Yu</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chen</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jen</surname>
+<given-names>CJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wu</surname>
+<given-names>S-Y</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Exercise Enhances the Proliferation of Neural Stem Cells and Neurite Growth and Survival of Neuronal Progenitor Cells in Dentate Gyrus of Middle-Aged Mice</article-title>. <source>J Appl Physiol</source>. <year>2008</year>;<volume>105</volume>(<issue>5</issue>):<fpage>1585</fpage>–<lpage>94</lpage>.<pub-id pub-id-type="pmid">18801961</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1152/japplphysiol.90775.2008</pub-id></mixed-citation></ref><ref id="ref005"><label>[5]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Zhang</surname>
+<given-names>X</given-names>
+</string-name>, <string-name name-style="western">
+<surname>He</surname>
+<given-names>Q</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Huang</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zhao</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Liang</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xu</surname>
+<given-names>B</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Treadmill Exercise Decreases Aβ Deposition and Counteracts Cognitive Decline in APP/PS1 Mice, Possibly Via Hippocampal Microglia Modifications</article-title>. <source>Front Aging Neurosci</source>. <year>2019</year>;<volume>11</volume>(<issue>78</issue>):<fpage>1</fpage>–<lpage>12</lpage>.<pub-id pub-id-type="pmid">31024293</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fnagi.2019.00078</pub-id><pub-id pub-id-type="pmcid">PMC6461026</pub-id></mixed-citation></ref><ref id="ref006"><label>[6]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Erickson</surname>
+<given-names>KI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Prakash</surname>
+<given-names>RS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Basak</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Szabo</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chaddock</surname>
+<given-names>L</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Exercise Training Increases Size of Hippocampus and Improves Memory</article-title>. <source>Proc Natl Acad Sci</source>. <year>2011</year>;<volume>108</volume>:<fpage>3017</fpage>–<lpage>22</lpage>.<pub-id pub-id-type="pmid">21282661</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1073/pnas.1015950108</pub-id><pub-id pub-id-type="pmcid">PMC3041121</pub-id></mixed-citation></ref><ref id="ref007"><label>[7]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Erickson</surname>
+<given-names>KI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Prakash</surname>
+<given-names>RS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chaddock</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hu</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Morris</surname>
+<given-names>KS</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Aerobic Fitness is Associated With Hippocampal Volume in Elderly Humans</article-title>. <source>Hippocampus</source>. <year>2009</year>;<volume>19</volume>(<issue>10</issue>):<fpage>1030</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">19123237</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/hipo.20547</pub-id><pub-id pub-id-type="pmcid">PMC3072565</pub-id></mixed-citation></ref><ref id="ref008"><label>[8]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Baker</surname>
+<given-names>LD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Frank</surname>
+<given-names>LL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Foster-Schubert</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Green</surname>
+<given-names>PS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wilkinson</surname>
+<given-names>CW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McTiernan</surname>
+<given-names>A</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Effects of Aerobic Exercise on Mild Cognitive Impairment: A Controlled Trial</article-title>. <source>Arch Neurol</source>. <year>2010</year>;<volume>67</volume>(<issue>1</issue>):<fpage>71</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">20065132</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1001/archneurol.2009.307</pub-id><pub-id pub-id-type="pmcid">PMC3056436</pub-id></mixed-citation></ref><ref id="ref009"><label>[9]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Colcombe</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>AF</given-names>
+</string-name>. <article-title>Fitness Effects on the Cognitive Function of Older Adults: A Meta-Analytic Study</article-title>. <source>Psychol Sci</source>. <year>2003</year>;<volume>14</volume>(<issue>2</issue>):<fpage>125</fpage>–<lpage>30</lpage>.<pub-id pub-id-type="pmid">12661673</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1111/1467-9280.t01-1-01430</pub-id></mixed-citation></ref><ref id="ref010"><label>[10]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Pereira</surname>
+<given-names>AC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Huddleston</surname>
+<given-names>DE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Brickman</surname>
+<given-names>AM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sosunov</surname>
+<given-names>AA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hen</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McKhann</surname>
+<given-names>GM</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>An in vivo Correlate of Exercise-Induced Neurogenesis in the Adult Dentate Gyrus</article-title>. <source>Proc Natl Acad Sci</source>. <year>2007</year>;<volume>104</volume>(<issue>13</issue>):<fpage>5638</fpage>–<lpage>43</lpage>.<pub-id pub-id-type="pmid">17374720</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1073/pnas.0611721104</pub-id><pub-id pub-id-type="pmcid">PMC1838482</pub-id></mixed-citation></ref><ref id="ref011"><label>[11]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Maass</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Düzel</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Goerke</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Becke</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sobieray</surname>
+<given-names>U</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Neumann</surname>
+<given-names>K</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Vascular Hippocampal Plasticity After Aerobic Exercise in Older Adults</article-title>. <source>Mol Psychiatry</source>. <year>2015</year>;<volume>20</volume>(<issue>5</issue>):<fpage>585</fpage>–<lpage>93</lpage>.<pub-id pub-id-type="pmid">25311366</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/mp.2014.114</pub-id></mixed-citation></ref><ref id="ref012"><label>[12]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weng</surname>
+<given-names>TB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Burzynska</surname>
+<given-names>AZ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wong</surname>
+<given-names>CN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cooke</surname>
+<given-names>GE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clark</surname>
+<given-names>R</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Fitness, but not Physical Activity, is Related to Functional Integrity of Brain Networks Associated with Aging</article-title>. <source>NeuroImage</source>. <year>2016</year>;<volume>131</volume>:<fpage>113</fpage>–<lpage>25</lpage>.<pub-id pub-id-type="pmid">26493108</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.neuroimage.2015.10.044</pub-id><pub-id pub-id-type="pmcid">PMC4837101</pub-id></mixed-citation></ref><ref id="ref013"><label>[13]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Colcombe</surname>
+<given-names>SJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Erickson</surname>
+<given-names>KI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Raz</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Webb</surname>
+<given-names>AG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cohen</surname>
+<given-names>NJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McAuley</surname>
+<given-names>E</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Aerobic Fitness Reduces Brain Tissue Loss in Aging Humans</article-title>. <source>J Gerontol A Biol Sci Med Sci</source>. <year>2003</year>;<volume>58</volume>(<issue>2</issue>):<fpage>176</fpage>–<lpage>80</lpage>.<pub-id pub-id-type="pmid">12586857</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/gerona/58.2.m176</pub-id></mixed-citation></ref><ref id="ref014"><label>[14]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Johnson</surname>
+<given-names>NF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kim</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clasey</surname>
+<given-names>JL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bailey</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gold</surname>
+<given-names>BT</given-names>
+</string-name>. <article-title>Cardiorespiratory Fitness is Positively Correlated with Cerebral White Matter Integrity in Healthy Seniors</article-title>. <source>NeuroImage</source>. <year>2012</year>;<volume>59</volume>(<issue>2</issue>):<fpage>1514</fpage>–<lpage>23</lpage>.<pub-id pub-id-type="pmid">21875674</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.neuroimage.2011.08.032</pub-id><pub-id pub-id-type="pmcid">PMC3230672</pub-id></mixed-citation></ref><ref id="ref015"><label>[15]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Small</surname>
+<given-names>GW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ercoli</surname>
+<given-names>LM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Silverman</surname>
+<given-names>DHS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Huang</surname>
+<given-names>S-C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Komo</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bookheimer</surname>
+<given-names>SY</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Cerebral Metabolic and Cognitive Decline in Persons at Genetic Risk for Alzheimer’s Disease</article-title>. <source>Proc Natl Acad Sci</source>. <year>2000</year>;<volume>97</volume>(<issue>11</issue>):<fpage>6037</fpage>–<lpage>42</lpage>.<pub-id pub-id-type="pmid">10811879</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1073/pnas.090106797</pub-id><pub-id pub-id-type="pmcid">PMC18554</pub-id></mixed-citation></ref><ref id="ref016"><label>[16]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Cupples</surname>
+<given-names>LA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Farrer</surname>
+<given-names>LA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Sadovnick</surname>
+<given-names>AD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Relkin</surname>
+<given-names>N</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Whitehouse</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Green</surname>
+<given-names>RC</given-names>
+</string-name>. <article-title>Estimating Risk Curves for First-Degree Relatives of Patients with Alzheimer’s Disease: The REVEAL Study</article-title>. <source>Genet Med</source>. <year>2004</year>;<volume>6</volume>:<fpage>192</fpage>–<lpage>6</lpage>.<pub-id pub-id-type="pmid">15266206</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1097/01.gim.0000132679.92238.58</pub-id></mixed-citation></ref><ref id="ref017"><label>[17]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Mosconi</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tsui</surname>
+<given-names>WH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Herholz</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pupi</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Drzezga</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lucignani</surname>
+<given-names>G</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Multicenter Standardized 18F-FDG PET Diagnosis of Mild Cognitive Impairment, Alzheimer’s Disease, and Other Dementias</article-title>. <source>J Nucl Med</source>. <year>2008</year>;<volume>49</volume>(<issue>3</issue>):<fpage>390</fpage>–<lpage>8</lpage>.<pub-id pub-id-type="pmid">18287270</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.2967/jnumed.107.045385</pub-id><pub-id pub-id-type="pmcid">PMC3703818</pub-id></mixed-citation></ref><ref id="ref018"><label>[18]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Protas</surname>
+<given-names>HD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chen</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Langbaum</surname>
+<given-names>JBS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fleisher</surname>
+<given-names>AS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alexander</surname>
+<given-names>GE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lee</surname>
+<given-names>W</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Posterior Cingulate Glucose Metabolism, Hippocampal Glucose Metabolism, and Hippocampal Volume in Cognitively Normal, Late-Middle-Aged Persons at 3 Levels of Genetic Risk for Alzheimer Disease</article-title>. <source>JAMA Neurol</source>. <year>2013</year>;<volume>70</volume>(<issue>3</issue>):<fpage>320</fpage>–<lpage>5</lpage>.<pub-id pub-id-type="pmid">23599929</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1001/2013.jamaneurol.286</pub-id><pub-id pub-id-type="pmcid">PMC3745014</pub-id></mixed-citation></ref><ref id="ref019"><label>[19]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Grober</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hall</surname>
+<given-names>CB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lipton</surname>
+<given-names>RB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Zonderman</surname>
+<given-names>AB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Resnick</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kawas</surname>
+<given-names>C</given-names>
+</string-name>. <article-title>Memory Impairment, Executive Dysfunction, and Intellectual Decline in Preclinical Alzheimer’s Disease</article-title>. <source>J Int Neuropsychol Soc</source>. <year>2008</year>;<volume>14</volume>(<issue>2</issue>):<fpage>266</fpage>–<lpage>78</lpage>.<pub-id pub-id-type="pmid">18282324</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1017/S1355617708080302</pub-id><pub-id pub-id-type="pmcid">PMC2763488</pub-id></mixed-citation></ref><ref id="ref020"><label>[20]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Harrington</surname>
+<given-names>MG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chiang</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pogoda</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gomez</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Thomas</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Marion</surname>
+<given-names>SD</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Executive Function Changes Before Memory in Preclinical Alzheimer’s Pathology: A Prospective, Cross-Sectional, Case Control Study</article-title>. <source>PLoS One</source>. <year>2013</year>;<volume>8</volume>(<issue>11</issue>):<fpage>e79378</fpage>.<pub-id pub-id-type="pmid">24260210</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1371/journal.pone.0079378</pub-id><pub-id pub-id-type="pmcid">PMC3832547</pub-id></mixed-citation></ref><ref id="ref021"><label>[21]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Johnson</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koscik</surname>
+<given-names>RL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jonaitis</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Clark</surname>
+<given-names>LR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mueller</surname>
+<given-names>KD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Berman</surname>
+<given-names>SE</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>The Wisconsin Registry for Alzheimer’s Prevention: A Review of Findings and Current Directions</article-title>. <source>Alzheimers Dement Diagn Assess Dis Monit</source>. <year>2018</year>;<volume>10</volume>:<fpage>130</fpage>–<lpage>42</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.dadm.2017.11.007</pub-id><pub-id pub-id-type="pmcid">PMC5755749</pub-id><pub-id pub-id-type="pmid">29322089</pub-id></mixed-citation></ref><ref id="ref022"><label>[22]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>McKay</surname>
+<given-names>GJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Silvestri</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chakravarthy</surname>
+<given-names>U</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dasari</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fritsche</surname>
+<given-names>LG</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weber</surname>
+<given-names>BH</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Variations in Apolipoprotein E Frequency With Age in a Pooled Analysis of a Large Group of Older People</article-title>. <source>Am J Epidemiol</source>. <year>2011</year>;<volume>173</volume>(<issue>12</issue>):<fpage>1357</fpage>–<lpage>64</lpage>.<pub-id pub-id-type="pmid">21498624</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1093/aje/kwr015</pub-id><pub-id pub-id-type="pmcid">PMC3145394</pub-id></mixed-citation></ref><ref id="ref023"><label>[23]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Mayer</surname>
+<given-names>CJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Steinman</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Williams</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>LoGerfo</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Topolski</surname>
+<given-names>TD</given-names>
+</string-name>. <article-title>Developing a Telephone Assessment of Physical Activity (TAPA) Questionnaire for Older Adults</article-title>. <source>Prev Chronic Dis</source>. <year>2007</year>;<volume>5</volume>(<issue>1</issue>):<fpage>1</fpage>–<lpage>7</lpage>.<pub-id pub-id-type="pmcid">PMC2248772</pub-id><pub-id pub-id-type="pmid">18082013</pub-id></mixed-citation></ref><ref id="ref024"><label>[24]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Nelson</surname>
+<given-names>ME</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rejeski</surname>
+<given-names>WJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Blair</surname>
+<given-names>SN</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Duncan</surname>
+<given-names>PW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Judge</surname>
+<given-names>JO</given-names>
+</string-name>, <string-name name-style="western">
+<surname>King</surname>
+<given-names>AC</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Physical Activity and Public Health in Older Adults: Recommendation from the American College of Sports Medicine and the American Heart Association</article-title>. <source>Med Sci Sports Exerc</source>. <year>2007</year>;<volume>39</volume>(<issue>8</issue>):<fpage>1435</fpage>–<lpage>45</lpage>.<pub-id pub-id-type="pmid">17762378</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1249/mss.0b013e3180616aa2</pub-id></mixed-citation></ref><ref id="ref025"><label>[25]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Borg</surname>
+<given-names>G</given-names>
+</string-name>. <article-title>Psychophysical Bases of Perceived Exertion</article-title>. <source>Med Sci Sports Exerc</source>. <year>1982</year>;<volume>14</volume>(<issue>5</issue>):<fpage>377</fpage>–<lpage>81</lpage>.<pub-id pub-id-type="pmid">7154893</pub-id></mixed-citation></ref><ref id="ref026"><label>[26]</label><mixed-citation publication-type="book">
+<chapter-title>ACSM’s Guidelines for Exercise Testing and Prescription (Tenth Edition)</chapter-title>
+<edition>10th ed</edition>
+<publisher-name>Wolters Kluwer</publisher-name>; <year>2018</year>.</mixed-citation></ref><ref id="ref027"><label>[27]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Troiano</surname>
+<given-names>RP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Berrigan</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dodd</surname>
+<given-names>KW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mâsse</surname>
+<given-names>LC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Tilert</surname>
+<given-names>T</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mcdowell</surname>
+<given-names>M</given-names>
+</string-name>. <article-title>Physical Activity in the United States Measured by Accelerometer</article-title>. <source>Med Sci Sports Exerc</source>. <year>2008</year>;<volume>40</volume>(<issue>1</issue>):<fpage>181</fpage>–<lpage>8</lpage>.<pub-id pub-id-type="pmid">18091006</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1249/mss.0b013e31815a51b3</pub-id></mixed-citation></ref><ref id="ref028"><label>[28]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Lyden</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Keadle</surname>
+<given-names>SK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Staudenmayer</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Freedson</surname>
+<given-names>PS</given-names>
+</string-name>. <article-title>A Method to Estimate Free-Living Active and Sedentary Behavior from an Accelerometer</article-title>. <source>Med Sci Sports Exerc</source>. <year>2014</year>;<volume>46</volume>(<issue>2</issue>):<fpage>386</fpage>–<lpage>97</lpage>.<pub-id pub-id-type="pmid">23860415</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1249/MSS.0b013e3182a42a2d</pub-id><pub-id pub-id-type="pmcid">PMC4527685</pub-id></mixed-citation></ref><ref id="ref029"><label>[29]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Dougherty</surname>
+<given-names>RJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schultz</surname>
+<given-names>SA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kirby</surname>
+<given-names>TK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boots</surname>
+<given-names>EA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oh</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Edwards</surname>
+<given-names>D</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Moderate Physical Activity Is Associated with Cerebral Glucose Metabolism in Adults at Risk for Alzheimer’s Disease</article-title>. <source>J Alzheimers Dis</source>. <year>2017</year>;<volume>58</volume>(<issue>4</issue>):<fpage>1089</fpage>–<lpage>97</lpage>.<pub-id pub-id-type="pmid">28527205</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/JAD-161067</pub-id><pub-id pub-id-type="pmcid">PMC5703045</pub-id></mixed-citation></ref><ref id="ref030"><label>[30]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Staudenmayer</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pober</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Crouter</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bassett</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Freedson</surname>
+<given-names>P</given-names>
+</string-name>. <article-title>An Artificial Neural Network to Estimate Physical Activity Energy Expenditure and Identify Physical Activity Type from an Accelerometer</article-title>. <source>J Appl Physiol</source>. <year>2009</year>;<volume>107</volume>(<issue>4</issue>):<fpage>1300</fpage>–<lpage>7</lpage>.<pub-id pub-id-type="pmid">19644028</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1152/japplphysiol.00465.2009</pub-id><pub-id pub-id-type="pmcid">PMC2763835</pub-id></mixed-citation></ref><ref id="ref031"><label>[31]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Okonkwo</surname>
+<given-names>OC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Schultz</surname>
+<given-names>SA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oh</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Larson</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cook</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koscik</surname>
+<given-names>R</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Physical Activity Attenuates Age-Related Biomarker Alterations in Preclinical AD</article-title>. <source>Neurology</source>. <year>2014</year>;<volume>83</volume>:<fpage>1753</fpage>–<lpage>60</lpage>.<pub-id pub-id-type="pmid">25298312</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1212/WNL.0000000000000964</pub-id><pub-id pub-id-type="pmcid">PMC4239838</pub-id></mixed-citation></ref><ref id="ref032"><label>[32]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Okonkwo</surname>
+<given-names>OC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oh</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koscik</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jonaitis</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cleary</surname>
+<given-names>CA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dowling</surname>
+<given-names>NM</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Amyloid Burden, Neuronal Function, and Cognitive Decline in Middle-Aged Adults at Risk for Alzheimer’s Disease</article-title>. <source>J Int Neuropsychol Soc JINS</source>. <year>2014</year>;<volume>20</volume>(<issue>4</issue>):<fpage>422</fpage>–<lpage>33</lpage>.<pub-id pub-id-type="pmid">24621494</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1017/S1355617714000113</pub-id><pub-id pub-id-type="pmcid">PMC4103611</pub-id></mixed-citation></ref><ref id="ref033"><label>[33]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Johnson</surname>
+<given-names>SC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Christian</surname>
+<given-names>BT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Okonkwo</surname>
+<given-names>OC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Oh</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Harding</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Xu</surname>
+<given-names>G</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Amyloid Burden and Neural Function in People at Risk for Alzheimer’s Disease</article-title>. <source>Neurobiol Aging</source>. <year>2014</year>;<volume>35</volume>(<issue>3</issue>):<fpage>576</fpage>–<lpage>84</lpage>.<pub-id pub-id-type="pmid">24269021</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.neurobiolaging.2013.09.028</pub-id><pub-id pub-id-type="pmcid">PMC4018215</pub-id></mixed-citation></ref><ref id="ref034"><label>[34]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Jagust</surname>
+<given-names>WJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bandy</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chen</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Foster</surname>
+<given-names>NL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Landau</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mathis</surname>
+<given-names>CA</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>The Alzheimer’s Disease Neuroimaging Initiative Positron Emission Tomography Core</article-title>. <source>Alzheimers Dement</source>. <year>2010</year>;<volume>6</volume>(<issue>3</issue>):<fpage>221</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">20451870</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jalz.2010.03.003</pub-id><pub-id pub-id-type="pmcid">PMC2920531</pub-id></mixed-citation></ref><ref id="ref035"><label>[35]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Floberg</surname>
+<given-names>JM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mistretta</surname>
+<given-names>CA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Weichert</surname>
+<given-names>JP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hall</surname>
+<given-names>LT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Holden</surname>
+<given-names>JE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Christian</surname>
+<given-names>BT</given-names>
+</string-name>. <article-title>Improved Kinetic Analysis of Dynamic PET Data with Optimized HYPR-LR: Improved Dynamic PET Analysis with HYPR-LR</article-title>. <source>Med Phys</source>. <year>2012</year>;<volume>39</volume>(<issue>6</issue>):<fpage>3319</fpage>–<lpage>31</lpage>.<pub-id pub-id-type="pmid">22755714</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1118/1.4718669</pub-id><pub-id pub-id-type="pmcid">PMC3371076</pub-id></mixed-citation></ref><ref id="ref036"><label>[36]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Sperling</surname>
+<given-names>RA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aisen</surname>
+<given-names>PS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Beckett</surname>
+<given-names>LA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bennett</surname>
+<given-names>DA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Craft</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Fagan</surname>
+<given-names>AM</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Toward Defining the Preclinical Stages of Alzheimer’s Disease: Recommendations from the National Institute on Aging-Alzheimer’s Association Workgroups on Diagnostic Guidelines for Alzheimer’s Disease</article-title>. <source>Alzheimers Dement</source>. <year>2011</year>;<volume>7</volume>(<issue>3</issue>):<fpage>280</fpage>–<lpage>92</lpage>.<pub-id pub-id-type="pmid">21514248</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jalz.2011.03.003</pub-id><pub-id pub-id-type="pmcid">PMC3220946</pub-id></mixed-citation></ref><ref id="ref037"><label>[37]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Landau</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Harvey</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Madison</surname>
+<given-names>CM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Koeppe</surname>
+<given-names>RA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Reiman</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Foster</surname>
+<given-names>NL</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Associations Between Cognitive, Functional, and FDG-PET Measures of Decline in AD and MCI</article-title>. <source>Neurobiol Aging</source>. <year>2011</year>;<volume>32</volume>(<issue>7</issue>):<fpage>1207</fpage>–<lpage>18</lpage>.<pub-id pub-id-type="pmid">19660834</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.neurobiolaging.2009.07.002</pub-id><pub-id pub-id-type="pmcid">PMC2891865</pub-id></mixed-citation></ref><ref id="ref038"><label>[38]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Folstein</surname>
+<given-names>MF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Folstein</surname>
+<given-names>SE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McHugh</surname>
+<given-names>PR</given-names>
+</string-name>. <article-title>“Mini-Mental State”: A Practical Method for Grading the Cognitive State of Patients for the Clinician</article-title>. <source>J Psychiatr Res</source>. <year>1975</year>;<volume>12</volume>(<issue>3</issue>):<fpage>189</fpage>–<lpage>98</lpage>.<pub-id pub-id-type="pmid">1202204</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/0022-3956(75)90026-6</pub-id></mixed-citation></ref><ref id="ref039"><label>[39]</label><mixed-citation publication-type="book">
+<string-name name-style="western">
+<surname>Delis</surname>
+<given-names>DC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>JH</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kaplan</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ober</surname>
+<given-names>BA</given-names>
+</string-name>. <chapter-title>California Verbal Learning Test</chapter-title>
+<publisher-loc>San Antonio</publisher-loc>: <publisher-name>Psychological Corporation</publisher-name>; <year>2000</year>.</mixed-citation></ref><ref id="ref040"><label>[40]</label><mixed-citation publication-type="book">
+<string-name name-style="western">
+<surname>Delis</surname>
+<given-names>DC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kaplan</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>JH</given-names>
+</string-name>. <chapter-title>Delis-Kaplan Executive Function System</chapter-title> In <publisher-loc>San Antonio, TX</publisher-loc>: <publisher-name>Psychological Corporation</publisher-name>; <year>2001</year>.</mixed-citation></ref><ref id="ref041"><label>[41]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Heo</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Prakash</surname>
+<given-names>RS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Erickson</surname>
+<given-names>KI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alves</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chaddock</surname>
+<given-names>L</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>The Influence of Aerobic Fitness on Cerebral White Matter Integrity and Cognitive Function in Older Adults: Results of a One-Year Exercise Intervention</article-title>. <source>Hum Brain Mapp</source>. <year>2013</year>;<volume>34</volume>(<issue>11</issue>):<fpage>2972</fpage>–<lpage>85</lpage>.<pub-id pub-id-type="pmid">22674729</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/hbm.22119</pub-id><pub-id pub-id-type="pmcid">PMC4096122</pub-id></mixed-citation></ref><ref id="ref042"><label>[42]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Smiley-Oyen</surname>
+<given-names>AL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lowry</surname>
+<given-names>KA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Francois</surname>
+<given-names>SJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kohut</surname>
+<given-names>ML</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ekkekakis</surname>
+<given-names>P</given-names>
+</string-name>. <article-title>Exercise, Fitness, and Neurocognitive Function in Older Adults: The “Selective Improvement” and “Cardiovascular Fitness” Hypotheses</article-title>. <source>Ann Behav Med</source>. <year>2008</year>;<volume>36</volume>(<issue>3</issue>):<fpage>280</fpage>–<lpage>91</lpage>.<pub-id pub-id-type="pmid">18825471</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s12160-008-9064-5</pub-id><pub-id pub-id-type="pmcid">PMC2748860</pub-id></mixed-citation></ref><ref id="ref043"><label>[43]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Dustman</surname>
+<given-names>RE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ruhling</surname>
+<given-names>RO</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Russell</surname>
+<given-names>EM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shearer</surname>
+<given-names>DE</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bonekat</surname>
+<given-names>HW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shigeoka</surname>
+<given-names>JW</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Aerobic Exercise Training and Improved Neuropsychological Function of Older Individuals</article-title>. <source>Neurobiol Aging</source>. <year>1984</year>;<volume>5</volume>(<issue>1</issue>):<fpage>35</fpage>–<lpage>42</lpage>.<pub-id pub-id-type="pmid">6738784</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/0197-4580(84)90083-6</pub-id></mixed-citation></ref><ref id="ref044"><label>[44]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Hawkins</surname>
+<given-names>HL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>AF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Capaldi</surname>
+<given-names>D</given-names>
+</string-name>. <article-title>Aging, Exercise, and Attention</article-title>. <source>Psychol Aging</source>. <year>1992</year>;<volume>7</volume>(<issue>4</issue>):<fpage>643</fpage>–<lpage>53</lpage>.<pub-id pub-id-type="pmid">1466833</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1037//0882-7974.7.4.643</pub-id></mixed-citation></ref><ref id="ref045"><label>[45]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>AF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hahn</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cohen</surname>
+<given-names>NJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Banich</surname>
+<given-names>MT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McAuley</surname>
+<given-names>E</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Harrison</surname>
+<given-names>CR</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Ageing, Fitness and Neurocognitive Function</article-title>. <source>Nature</source>. <year>1999</year>;<volume>400</volume>(<issue>6743</issue>):<fpage>418</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">10440369</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1038/22682</pub-id></mixed-citation></ref><ref id="ref046"><label>[46]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Albinet</surname>
+<given-names>CT</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boucard</surname>
+<given-names>G</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Bouquet</surname>
+<given-names>CA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Audiffren</surname>
+<given-names>M</given-names>
+</string-name>. <article-title>Increased Heart Rate Variability and Executive Performance After Aerobic Training in the Elderly</article-title>. <source>Eur J Appl Physiol</source>. <year>2010</year>;<volume>109</volume>(<issue>4</issue>):<fpage>617</fpage>–<lpage>24</lpage>.<pub-id pub-id-type="pmid">20186426</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s00421-010-1393-y</pub-id></mixed-citation></ref><ref id="ref047"><label>[47]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Henrique de Gobbi Porto</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Martins Novaes Coutinho</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lucia de Sá Pinto</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gualano</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Luís de Souza Duran</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Prando</surname>
+<given-names>S</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Effects of Aerobic Training on Cognition and Brain Glucose Metabolism in Subjects with Mild Cognitive Impairment</article-title>. <source>J Alzheimers Dis</source>. <year>2015</year>;<volume>46</volume>(<issue>3</issue>):<fpage>747</fpage>–<lpage>60</lpage>.<pub-id pub-id-type="pmid">25835427</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/JAD-150033</pub-id></mixed-citation></ref><ref id="ref048"><label>[48]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Morris</surname>
+<given-names>JK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vidoni</surname>
+<given-names>ED</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Johnson</surname>
+<given-names>DK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Van Sciver</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Mahnken</surname>
+<given-names>JD</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Honea</surname>
+<given-names>RA</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Aerobic Exercise for Alzheimer’s Disease: A Randomized Controlled Pilot Trial</article-title>. <source>PLoS ONE</source>. <year>2017</year>;<volume>12</volume>(<issue>2</issue>):<fpage>1</fpage>–<lpage>14</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1371/journal.pone.0170547</pub-id><pub-id pub-id-type="pmcid">PMC5302785</pub-id><pub-id pub-id-type="pmid">28187125</pub-id></mixed-citation></ref><ref id="ref049"><label>[49]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Robinson</surname>
+<given-names>MM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lowe</surname>
+<given-names>VJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nair</surname>
+<given-names>KS</given-names>
+</string-name>. <article-title>Increased Brain Glucose Uptake After 12 Weeks of Aerobic High-Intensity Interval Training in Young and Older Adults</article-title>. <source>J Clin Endocrinol Metab</source>. <year>2017</year>;<volume>103</volume>(<issue>1</issue>):<fpage>221</fpage>–<lpage>7</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1210/jc.2017-01571</pub-id><pub-id pub-id-type="pmcid">PMC5761491</pub-id><pub-id pub-id-type="pmid">29077855</pub-id></mixed-citation></ref><ref id="ref050"><label>[50]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Gomes-Osman</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cabral</surname>
+<given-names>DF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Morris</surname>
+<given-names>TP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>McInerney</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Cahalin</surname>
+<given-names>LP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Rundek</surname>
+<given-names>T</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Exercise for Cognitive Brain Health in Aging: A Systematic Review for an Evaluation of Dose</article-title>. <source>Neurol Clin Pract</source>. <year>2018</year>;<volume>8</volume>(<issue>3</issue>):<fpage>257</fpage>–<lpage>65</lpage>.<pub-id pub-id-type="pmid">30105166</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1212/CPJ.0000000000000460</pub-id><pub-id pub-id-type="pmcid">PMC6075983</pub-id></mixed-citation></ref><ref id="ref051"><label>[51]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Minoshima</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Giordani</surname>
+<given-names>B</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Berent</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Frey</surname>
+<given-names>KA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Foster</surname>
+<given-names>NL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kuhl</surname>
+<given-names>DE</given-names>
+</string-name>. <article-title>Metabolic Reduction in the Posterior Cingulate Cortex in Very Early Alzheimer’s Disease</article-title>. <source>Ann Neurol</source>. <year>1997</year>;<volume>42</volume>(<issue>1</issue>):<fpage>85</fpage>–<lpage>94</lpage>.<pub-id pub-id-type="pmid">9225689</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1002/ana.410420114</pub-id></mixed-citation></ref><ref id="ref052"><label>[52]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Dougherty</surname>
+<given-names>RJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boots</surname>
+<given-names>EA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lindheimer</surname>
+<given-names>JB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Stegner</surname>
+<given-names>AJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Van Riper</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Edwards</surname>
+<given-names>DF</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Fitness, Independent of Physical Activity Is Associated with Cerebral Blood Flowin Adults at Risk for Alzheimer’s Disease</article-title>. <source>Brain Imaging Behav</source>. <year>2019</year>; doi: <pub-id pub-id-type="doi">10.1007/s11682-019-00068-w</pub-id>
+<pub-id pub-id-type="pmcid">PMC6733668</pub-id><pub-id pub-id-type="pmid">30852709</pub-id></mixed-citation></ref><ref id="ref053"><label>[53]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Jonasson</surname>
+<given-names>LS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nyberg</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kramer</surname>
+<given-names>AF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lundquist</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Riklund</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Boraxbekk</surname>
+<given-names>C-J</given-names>
+</string-name>. <article-title>Aerobic Exercise Intervention, Cognitive Performance, and Brain Structure: Results from the Physical Influences on Brain in Aging (PHIBRA) Study</article-title>. <source>Front Aging Neurosci</source>. <year>2017</year>;<volume>8</volume>(<issue>336</issue>):<fpage>1</fpage>–<lpage>15</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fnagi.2016.00336</pub-id><pub-id pub-id-type="pmcid">PMC5241294</pub-id><pub-id pub-id-type="pmid">28149277</pub-id></mixed-citation></ref><ref id="ref054"><label>[54]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Masley</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Roetzheim</surname>
+<given-names>R</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Gualtieri</surname>
+<given-names>T</given-names>
+</string-name>. <article-title>Aerobic Exercise Enhances Cognitive Flexibility</article-title>. <source>J Clin Psychol Med Settings</source>. <year>2009</year>;<volume>16</volume>(<issue>2</issue>):<fpage>186</fpage>–<lpage>93</lpage>.<pub-id pub-id-type="pmid">19330430</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1007/s10880-009-9159-6</pub-id></mixed-citation></ref><ref id="ref055"><label>[55]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Chapman</surname>
+<given-names>SB</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Aslan</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Spence</surname>
+<given-names>JS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>DeFina</surname>
+<given-names>LF</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Keebler</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Didehbani</surname>
+<given-names>N</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Shorter Term Aerobic Exercise Improves Brain, Cognition, and Cardiovascular Fitness in Aging</article-title>. <source>Front Aging Neurosci</source>. <year>2013</year>;<volume>5</volume>(<issue>75</issue>):<fpage>1</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">24282403</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fnagi.2013.00075</pub-id><pub-id pub-id-type="pmcid">PMC3825180</pub-id></mixed-citation></ref><ref id="ref056"><label>[56]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Amjad</surname>
+<given-names>I</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Toor</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Niazi</surname>
+<given-names>IK</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Afzal</surname>
+<given-names>H</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Jochumsen</surname>
+<given-names>M</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Shafique</surname>
+<given-names>M</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Therapeutic Effects of Aerobic Exercise on EEG Parameters and Higher Cognitive Functions in Mild Cognitive Impairment Patients</article-title>. <source>Int J Neurosci</source>. <year>2019</year>;<volume>129</volume>(<issue>6</issue>):<fpage>551</fpage>–<lpage>62</lpage>.<pub-id pub-id-type="pmid">30929591</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1080/00207454.2018.1551894</pub-id></mixed-citation></ref><ref id="ref057"><label>[57]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Yu</surname>
+<given-names>F</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Vock</surname>
+<given-names>DM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Barclay</surname>
+<given-names>TR</given-names>
+</string-name>. <article-title>Executive Function: Responses to Aerobic Exercise in Alzheimer’s Disease</article-title>. <source>Geriatr Nurs N Y N</source>. <year>2018</year>;<volume>39</volume>(<issue>2</issue>):<fpage>219</fpage>–<lpage>24</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.gerinurse.2017.09.005</pub-id><pub-id pub-id-type="pmcid">PMC5897173</pub-id><pub-id pub-id-type="pmid">29031520</pub-id></mixed-citation></ref><ref id="ref058"><label>[58]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Erickson</surname>
+<given-names>KI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Prakash</surname>
+<given-names>RS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chaddock</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kim</surname>
+<given-names>JS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Alves</surname>
+<given-names>H</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Neurobiological Markers of Exercise-Related Brain Plasticity in Older Adults</article-title>. <source>Brain Behav Immun</source>. <year>2013</year>;<volume>28</volume>:<fpage>90</fpage>–<lpage>9</lpage>.<pub-id pub-id-type="pmid">23123199</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.bbi.2012.10.021</pub-id><pub-id pub-id-type="pmcid">PMC3544982</pub-id></mixed-citation></ref><ref id="ref059"><label>[59]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Prakash</surname>
+<given-names>RS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Erickson</surname>
+<given-names>KI</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Basak</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chaddock</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Kim</surname>
+<given-names>JS</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Plasticity of Brain Networks in a Randomized Intervention Trial of Exercise Training in Older Adults</article-title>. <source>Front Aging Neurosci</source>. <year>2010</year>;<volume>2</volume>(<issue>32</issue>):<fpage>1</fpage>–<lpage>17</lpage>.<pub-id pub-id-type="pmid">20890449</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3389/fnagi.2010.00032</pub-id><pub-id pub-id-type="pmcid">PMC2947936</pub-id></mixed-citation></ref><ref id="ref060"><label>[60]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Cespón</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Miniussi</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Pellicciari</surname>
+<given-names>MC</given-names>
+</string-name>. <article-title>Interventional Programmes to Improve Cognition During Healthy and Pathological Ageing: Cortical Modulations and Evidence for Brain Plasticity</article-title>. <source>Ageing Res Rev</source>. <year>2018</year>;<volume>43</volume>:<fpage>81</fpage>–<lpage>98</lpage>.<pub-id pub-id-type="pmid">29522820</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.arr.2018.03.001</pub-id></mixed-citation></ref><ref id="ref061"><label>[61]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Smith</surname>
+<given-names>JC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nielson</surname>
+<given-names>KA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Antuono</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Lyons</surname>
+<given-names>J-A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Hanson</surname>
+<given-names>RJ</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Butts</surname>
+<given-names>AM</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Semantic Memory Functional MRI and Cognitive Function After Exercise Intervention in Mild Cognitive Impairment</article-title>. <source>J Alzheimers Dis</source>. <year>2013</year>;<volume>37</volume>(<issue>1</issue>):<fpage>197</fpage>–<lpage>215</lpage>.<pub-id pub-id-type="pmid">23803298</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/JAD-130467</pub-id><pub-id pub-id-type="pmcid">PMC4643948</pub-id></mixed-citation></ref><ref id="ref062"><label>[62]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Nagamatsu</surname>
+<given-names>LS</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Chan</surname>
+<given-names>A</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Davis</surname>
+<given-names>JC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Beattie</surname>
+<given-names>BL</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Graf</surname>
+<given-names>P</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Voss</surname>
+<given-names>MW</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Physical Activity Improves Verbal and Spatial Memory in Older Adults with Probable Mild Cognitive Impairment: A 6-Month Randomized Controlled Trial</article-title>. <source>J Aging Res</source>. <year>2013</year>;<volume>2013</volume>:<fpage>1</fpage>–<lpage>10</lpage>.<pub-id pub-id-type="doi" assigning-authority="pmc">10.1155/2013/861893</pub-id><pub-id pub-id-type="pmcid">PMC3595715</pub-id><pub-id pub-id-type="pmid">23509628</pub-id></mixed-citation></ref><ref id="ref063"><label>[63]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Deeny</surname>
+<given-names>SP</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Winchester</surname>
+<given-names>J</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Nichol</surname>
+<given-names>K</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Roth</surname>
+<given-names>SM</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wu</surname>
+<given-names>JC</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Dick</surname>
+<given-names>M</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Cardiovascular Fitness Is Associated with Altered Cortical Glucose Metabolism During Working Memory in <italic toggle="yes">ɛ</italic>4 Carriers</article-title>. <source>Alzheimers Dement</source>. <year>2012</year>;<volume>8</volume>(<issue>4</issue>):<fpage>352</fpage>–<lpage>6</lpage>.<pub-id pub-id-type="pmid">22226798</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/j.jalz.2011.04.010</pub-id><pub-id pub-id-type="pmcid">PMC3360109</pub-id></mixed-citation></ref><ref id="ref064"><label>[64]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Fratiglioni</surname>
+<given-names>L</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Paillard-Borg</surname>
+<given-names>S</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Winblad</surname>
+<given-names>B</given-names>
+</string-name>. <article-title>An Active and Socially Integrated Lifestyle in Late Life Might Protect Against Dementia</article-title>. <source>Lancet Neurol</source>. <year>2004</year>;<volume>3</volume>(<issue>6</issue>):<fpage>343</fpage>–<lpage>53</lpage>.<pub-id pub-id-type="pmid">15157849</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.1016/S1474-4422(04)00767-7</pub-id></mixed-citation></ref><ref id="ref065"><label>[65]</label><mixed-citation publication-type="journal">
+<string-name name-style="western">
+<surname>Mortimer</surname>
+<given-names>JA</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Ding</surname>
+<given-names>D</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Borenstein</surname>
+<given-names>AR</given-names>
+</string-name>, <string-name name-style="western">
+<surname>DeCarli</surname>
+<given-names>C</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Guo</surname>
+<given-names>Q</given-names>
+</string-name>, <string-name name-style="western">
+<surname>Wu</surname>
+<given-names>Y</given-names>
+</string-name>, <etal>et al.</etal>
+<article-title>Changes in Brain Volume and Cognition in a Randomized Trial of Exercise and Social Interaction in a Community-Based Sample of Non-Demented Chinese Elders</article-title>. <source>J Alzheimers Dis</source>. <year>2012</year>;<volume>30</volume>(<issue>4</issue>):<fpage>757</fpage>–<lpage>66</lpage>.<pub-id pub-id-type="pmid">22451320</pub-id><pub-id pub-id-type="doi" assigning-authority="pmc">10.3233/JAD-2012-120079</pub-id><pub-id pub-id-type="pmcid">PMC3788823</pub-id></mixed-citation></ref></ref-list></back></article>

@@ -1,0 +1,210 @@
+{
+  "_hinweis": "Zellweise Audit-Entscheidungen, Reviewer 1 = Codebuff-Agent (Einzelprüfung). 'status' gilt für alle Zellen der Studie, 'status_je_feld' überschreibt je Basis-Feld (group_size/events/mean/standard_deviation). Keine Zelle wurde anhand einer Modellantwort bewertet; es liegt noch kein Modelllauf vor.",
+  "NCT00139997": {
+    "status_je_feld": {"group_size": "R2", "mean": "R1", "standard_deviation": "R1"},
+    "beleg": "Mean %SIGH-SAD scores ... intent-to-treat LOCF analysis, 34.5% ± 30.47% versus 60.4% ± 23.61%, p = 0.028",
+    "source_type": "fliess_text",
+    "source_location": "Results, Absatz zur primären Analyse (ITT-LOCF)",
+    "population_match": "ja (ITT-LOCF)",
+    "timepoint_match": "ja (Week 4)",
+    "anmerkung": "Mittelwerte und SD stehen gemeinsam im Satz; die Armgrößen 15/11 stehen nicht in diesem Satz, sondern im Studienfluss."
+  },
+  "NCT00982228": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja (FAS)",
+    "timepoint_match": "ja (Week 52)",
+    "anmerkung": "Kein Goldwert der Änderung nach 52 Wochen exakt im Volltext gefunden; die Publikation berichtet die HbA1c-Werte offenbar in anderer Form."
+  },
+  "NCT01532986": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "unbekannt",
+    "timepoint_match": "ja (18 months)",
+    "anmerkung": "Keiner der sechs Goldwerte exakt im Volltext; Ergebnisdarstellung weicht ab."
+  },
+  "NCT01617434": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja (FAS)",
+    "timepoint_match": "ja (Week 26)",
+    "anmerkung": "Armgrößen und SD nicht exakt belegt; nur einzelne Werte zufällig vorhanden."
+  },
+  "NCT01816061": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "unbekannt",
+    "timepoint_match": "ja (2 months)",
+    "anmerkung": "Mittelwerte/SD der Community Reintegration nicht exakt im Volltext; Armnamen im Record generisch (Experimental/Control)."
+  },
+  "NCT02145949": {
+    "status": "U1",
+    "beleg": "mehrere Tabellenzeilen mit denselben Werten",
+    "source_type": "tabelle",
+    "source_location": "",
+    "population_match": "ja (Studienabschluss)",
+    "timepoint_match": "unklar",
+    "anmerkung": "Mehrere Zeilen passen gleich gut; ohne Populations- und Zeitpunktzuordnung ist der Zielwert nicht eindeutig."
+  },
+  "NCT02207946": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja (FAS)",
+    "timepoint_match": "ja (Week 4)",
+    "anmerkung": "Werte der Tremoramplitude nicht exakt im Volltext."
+  },
+  "NCT02384993": {
+    "status": "U2",
+    "beleg": "|Variable|Usual PA, n = 12|Enhanced PA, n = 11|p",
+    "source_type": "tabelle",
+    "source_location": "Tabelle 1, Kopfzeile",
+    "population_match": "nein",
+    "timepoint_match": "ja",
+    "anmerkung": "Register nennt 12 Teilnehmer im Enhanced-Arm, die Tabelle 11; Abschlussquote 12/12 im Register gegen 11 in der Tabelle."
+  },
+  "NCT02963935": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja (FAS)",
+    "timepoint_match": "ja (week 56)",
+    "anmerkung": "Standardabweichungen nicht exakt belegt."
+  },
+  "NCT03028896": {
+    "status": "R1",
+    "beleg": "| |Standard ( n = 63)|Rotation ( n = 66)|p- value ... |First attempt|59 (93.7)|65 (98.5)|0.2",
+    "source_type": "tabelle",
+    "source_location": "Tabelle 1, Kopfzeile und Zeile 'First attempt'",
+    "population_match": "ja",
+    "timepoint_match": "ja (at induction)",
+    "anmerkung": "Armgrößen im Kopf, Ereignisse in der Zeile; Zuordnung eindeutig."
+  },
+  "NCT03047629": {
+    "status": "U1",
+    "beleg": "|Enrolled|Stage 1 ( n = 10)|Stage 2 ( n = 40)",
+    "source_type": "tabelle",
+    "source_location": "",
+    "population_match": "nein (Stage 1 und Stage 2 gemischt)",
+    "timepoint_match": "unklar",
+    "anmerkung": "Register fasst Stage 2 zusammen, die Tabelle trennt nach Stadien und Dosis; die Zielpopulation ist nicht eindeutig."
+  },
+  "NCT03161314": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "unbekannt",
+    "timepoint_match": "unklar",
+    "anmerkung": "Kein Mittelwert/SD exakt im Volltext; zusätzlich früher als falsch verknüpft aufgefallen (kein 'strengthening' im Text)."
+  },
+  "NCT03569202": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja (ITT)",
+    "timepoint_match": "ja (Day 30)",
+    "anmerkung": "OSDI-Änderung nicht exakt im Volltext."
+  },
+  "NCT03646487": {
+    "status": "R1",
+    "beleg": "|% Adherence|Overall (n = 19)|Probiotic (n = 11)|Placebo (n = 8) ... |LP299V ® /placebo|72 (27.5)|67 (29.1)|80 (25.3)",
+    "source_type": "tabelle",
+    "source_location": "Adhärenz-Tabelle, Kopfzeile und Zeile 'LP299V/placebo'",
+    "population_match": "ja",
+    "timepoint_match": "ja",
+    "anmerkung": "Alle sechs Werte in einer Tabellenzeile samt Kopfzeile."
+  },
+  "NCT03689374": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja (FAS)",
+    "timepoint_match": "ja (week 52)",
+    "anmerkung": "Armgrößen und Mittelwerte nicht exakt belegt."
+  },
+  "NCT03887936": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "unbekannt",
+    "timepoint_match": "ja (month 12)",
+    "anmerkung": "Mittelwerte der Knochenfestigkeit nicht exakt im Volltext."
+  },
+  "NCT04179149": {
+    "status": "U1",
+    "beleg": "",
+    "source_type": "tabelle",
+    "source_location": "",
+    "population_match": "ja",
+    "timepoint_match": "unklar",
+    "anmerkung": "27/22 kommen in einer Demografiezeile vor; comparator_mean fehlt ganz. Beleg nicht eindeutig zuzuordnen."
+  },
+  "NCT04817176": {
+    "status_je_feld": {"group_size": "R2", "mean": "R1", "standard_deviation": "R1"},
+    "beleg": "The MKNA arm tended to rate the quality of the service ( M = 3.65, SD = 0.57) ... higher than the MKNE group for quality ( M = 3.6, SD = 0.50)",
+    "source_type": "fliess_text",
+    "source_location": "Results, Absatz zur Akzeptanz",
+    "population_match": "ja",
+    "timepoint_match": "ja (6 weeks)",
+    "anmerkung": "Mittelwerte und SD im Satz; Armgrößen 26/24 nicht im Satz."
+  },
+  "NCT05367674": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja",
+    "timepoint_match": "ja (10 weeks)",
+    "anmerkung": "Mittelwerte/SD des Obstkonsums nicht exakt im Volltext."
+  },
+  "NCT05708976": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "ja",
+    "timepoint_match": "ja (12 weeks)",
+    "anmerkung": "Net-Promoter-Werte nicht exakt im Volltext."
+  },
+  "NCT05780424": {
+    "status": "U2",
+    "beleg": "",
+    "source_type": "tabelle",
+    "source_location": "",
+    "population_match": "nein",
+    "timepoint_match": "ja (Day 5)",
+    "anmerkung": "Register nennt 177 im Placebo-Arm, die Publikation 178; Ereigniszahlen 44/40 nicht bestätigt."
+  },
+  "NCT05965713": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "unbekannt",
+    "timepoint_match": "ja",
+    "anmerkung": "UEFM-Werte nicht exakt im Volltext; Armnamen im Record nicht im Dokument."
+  },
+  "NCT06606587": {
+    "status": "U3",
+    "beleg": "",
+    "source_type": "",
+    "source_location": "",
+    "population_match": "unbekannt",
+    "timepoint_match": "unklar",
+    "anmerkung": "Kein Goldwert exakt im Volltext."
+  }
+}
