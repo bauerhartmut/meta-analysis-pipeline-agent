@@ -1,0 +1,1009 @@
+{
+ "A": {
+  "zellen": 169,
+  "treffer": 46,
+  "candidate_recall": 0.2722,
+  "typ_belegt": 46,
+  "arm_belegt": 17,
+  "zeit_belegt": 46,
+  "mehrdeutige_treffer": 0,
+  "kandidaten_median": 0,
+  "kandidaten_max": 212,
+  "kandidaten_summe": 2940,
+  "wert_precision": 0.01565,
+  "feld": {
+   "events": {
+    "kein_treffer": 6
+   },
+   "group_size": {
+    "kein_treffer": 60,
+    "treffer": 8
+   },
+   "mean": {
+    "treffer": 14,
+    "kein_treffer": 46
+   },
+   "standard_deviation": {
+    "treffer": 24,
+    "kein_treffer": 11
+   }
+  },
+  "dokument": {
+   "PMC1216327": {
+    "kein_treffer": 1
+   },
+   "PMC1863515": {
+    "kein_treffer": 12
+   },
+   "PMC2430617": {
+    "kein_treffer": 2
+   },
+   "PMC2596788": {
+    "kein_treffer": 2
+   },
+   "PMC2836833": {
+    "kein_treffer": 4,
+    "treffer": 2
+   },
+   "PMC2972614": {
+    "treffer": 4
+   },
+   "PMC3169777": {
+    "kein_treffer": 1
+   },
+   "PMC3214395": {
+    "kein_treffer": 1
+   },
+   "PMC3263860": {
+    "kein_treffer": 6
+   },
+   "PMC3475525": {
+    "kein_treffer": 1
+   },
+   "PMC4033571": {
+    "kein_treffer": 3
+   },
+   "PMC4132222": {
+    "kein_treffer": 1
+   },
+   "PMC4183415": {
+    "kein_treffer": 2
+   },
+   "PMC4215531": {
+    "kein_treffer": 7,
+    "treffer": 9
+   },
+   "PMC4319071": {
+    "treffer": 12,
+    "kein_treffer": 8
+   },
+   "PMC4323894": {
+    "kein_treffer": 1
+   },
+   "PMC4357072": {
+    "kein_treffer": 4
+   },
+   "PMC4458006": {
+    "kein_treffer": 1
+   },
+   "PMC4493951": {
+    "kein_treffer": 2
+   },
+   "PMC4550271": {
+    "treffer": 4
+   },
+   "PMC4830045": {
+    "kein_treffer": 2
+   },
+   "PMC4996097": {
+    "kein_treffer": 2
+   },
+   "PMC5079604": {
+    "kein_treffer": 2
+   },
+   "PMC5154016": {
+    "kein_treffer": 5
+   },
+   "PMC5325897": {
+    "kein_treffer": 4
+   },
+   "PMC5459456": {
+    "kein_treffer": 5,
+    "treffer": 6
+   },
+   "PMC5541727": {
+    "kein_treffer": 12
+   },
+   "PMC5614421": {
+    "treffer": 2
+   },
+   "PMC5686687": {
+    "kein_treffer": 5
+   },
+   "PMC5777419": {
+    "kein_treffer": 10,
+    "treffer": 7
+   },
+   "PMC5777645": {
+    "kein_treffer": 2
+   },
+   "PMC5830087": {
+    "kein_treffer": 3
+   },
+   "PMC5874317": {
+    "kein_treffer": 4
+   },
+   "PMC5971365": {
+    "kein_treffer": 8
+   }
+  },
+  "sha256": "02b0f8844bec05f1dee6379332ff3922266998e12bbcb18d693896fb9a5a2bfc"
+ },
+ "B": {
+  "zellen": 35,
+  "treffer": 24,
+  "candidate_recall": 0.6857,
+  "typ_belegt": 24,
+  "arm_belegt": 4,
+  "zeit_belegt": 24,
+  "mehrdeutige_treffer": 0,
+  "kandidaten_median": 15,
+  "kandidaten_max": 94,
+  "kandidaten_summe": 1119,
+  "wert_precision": 0.02145,
+  "feld": {
+   "standard_deviation": {
+    "treffer": 24,
+    "kein_treffer": 11
+   }
+  },
+  "dokument": {
+   "PMC2972614": {
+    "treffer": 2
+   },
+   "PMC3475525": {
+    "kein_treffer": 1
+   },
+   "PMC4215531": {
+    "treffer": 9
+   },
+   "PMC5325897": {
+    "kein_treffer": 2
+   },
+   "PMC5459456": {
+    "treffer": 6
+   },
+   "PMC5541727": {
+    "kein_treffer": 6
+   },
+   "PMC5777419": {
+    "treffer": 7
+   },
+   "PMC5874317": {
+    "kein_treffer": 2
+   }
+  },
+  "sha256": "e971f7341cdcdb2bb54b142afa16c59d473530b6ab040586c1c0823db09bac19"
+ },
+ "C": {
+  "zaehler": {
+   "dokumente": 34,
+   "xml_tabellen": 117,
+   "md_tabellen": 74,
+   "spalten": 541,
+   "spalten_mit_pfad": 493,
+   "spalten_mit_arm": 69,
+   "spalten_mit_typ": 226,
+   "vergleichbare_tabellen": 71,
+   "gleiche_spalten": 158,
+   "tabellen_mit_abweichung": 53,
+   "ohne_kopf": 18,
+   "laengen_abweichung": 3
+  },
+  "tabellen": [
+   {
+    "doc": "PMC1216327",
+    "tabelle": "Table 1",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 0,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC1216327",
+    "tabelle": "Table 2",
+    "spalten": 7,
+    "mit_pfad": 6,
+    "mit_typ": 6,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC1216327",
+    "tabelle": "Table 3",
+    "spalten": 7,
+    "mit_pfad": 6,
+    "mit_typ": 6,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC1216327",
+    "tabelle": "Table 4",
+    "spalten": 8,
+    "mit_pfad": 7,
+    "mit_typ": 6,
+    "md_spalten": 8
+   },
+   {
+    "doc": "PMC1216327",
+    "tabelle": "Table 5",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 2,
+    "md_spalten": 3
+   },
+   {
+    "doc": "PMC1216327",
+    "tabelle": "Table 6",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2430617",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC2430617",
+    "tabelle": "Table 2",
+    "spalten": 9,
+    "mit_pfad": 8,
+    "mit_typ": 6,
+    "md_spalten": 9
+   },
+   {
+    "doc": "PMC2430617",
+    "tabelle": "Table 3",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 2,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2430617",
+    "tabelle": "Table 4",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 4,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2596788",
+    "tabelle": "Table 1",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 2,
+    "md_spalten": 3
+   },
+   {
+    "doc": "PMC2596788",
+    "tabelle": "Table 2",
+    "spalten": 7,
+    "mit_pfad": 6,
+    "mit_typ": 0,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC2596788",
+    "tabelle": "Table 3",
+    "spalten": 13,
+    "mit_pfad": 12,
+    "mit_typ": 0,
+    "md_spalten": 13
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 1",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 4,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 2",
+    "spalten": 8,
+    "mit_pfad": 8,
+    "mit_typ": 3,
+    "md_spalten": 8
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 3",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 4",
+    "spalten": 7,
+    "mit_pfad": 6,
+    "mit_typ": 2,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 5",
+    "spalten": 7,
+    "mit_pfad": 6,
+    "mit_typ": 2,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 6",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 4,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2836833",
+    "tabelle": "Table 7",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 4,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC2972614",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC2972614",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC3169777",
+    "tabelle": "Table 1",
+    "spalten": 9,
+    "mit_pfad": 9,
+    "mit_typ": 1,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC3169777",
+    "tabelle": "Table 2",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 1,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC3169777",
+    "tabelle": "Table 3",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 1,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC3475525",
+    "tabelle": "Table 1",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 5,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC3475525",
+    "tabelle": "",
+    "spalten": 1,
+    "mit_pfad": 1,
+    "mit_typ": 0,
+    "md_spalten": 8
+   },
+   {
+    "doc": "PMC3475525",
+    "tabelle": "Table 2",
+    "spalten": 8,
+    "mit_pfad": 8,
+    "mit_typ": 5,
+    "md_spalten": 8
+   },
+   {
+    "doc": "PMC3475525",
+    "tabelle": "Table 3",
+    "spalten": 8,
+    "mit_pfad": 8,
+    "mit_typ": 5,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4033571",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4033571",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4132222",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4183415",
+    "tabelle": "Table 1",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 0,
+    "md_spalten": 3
+   },
+   {
+    "doc": "PMC4183415",
+    "tabelle": "Table 2",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 0,
+    "md_spalten": 3
+   },
+   {
+    "doc": "PMC4183415",
+    "tabelle": "Table 3",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 0,
+    "md_spalten": 3
+   },
+   {
+    "doc": "PMC4183415",
+    "tabelle": "Table 4",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC4183415",
+    "tabelle": "Table 5",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC4183415",
+    "tabelle": "Table 6",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC4215531",
+    "tabelle": "Table 1",
+    "spalten": 8,
+    "mit_pfad": 7,
+    "mit_typ": 0,
+    "md_spalten": 9
+   },
+   {
+    "doc": "PMC4215531",
+    "tabelle": "Table 2",
+    "spalten": 10,
+    "mit_pfad": 8,
+    "mit_typ": 0,
+    "md_spalten": 10
+   },
+   {
+    "doc": "PMC4319071",
+    "tabelle": "Table 1",
+    "spalten": 10,
+    "mit_pfad": 10,
+    "mit_typ": 7,
+    "md_spalten": 10
+   },
+   {
+    "doc": "PMC4319071",
+    "tabelle": "Table 2",
+    "spalten": 10,
+    "mit_pfad": 10,
+    "mit_typ": 8,
+    "md_spalten": 10
+   },
+   {
+    "doc": "PMC4319071",
+    "tabelle": "Table 3",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 1,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC4319071",
+    "tabelle": "Table 4",
+    "spalten": 10,
+    "mit_pfad": 10,
+    "mit_typ": 8,
+    "md_spalten": 10
+   },
+   {
+    "doc": "PMC4319071",
+    "tabelle": "Table 5",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 1,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC4458006",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4493951",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 3,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4493951",
+    "tabelle": "Table 2",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4550271",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4550271",
+    "tabelle": "Table 2",
+    "spalten": 8,
+    "mit_pfad": 8,
+    "mit_typ": 5,
+    "md_spalten": 8
+   },
+   {
+    "doc": "PMC4550271",
+    "tabelle": "Table 3",
+    "spalten": 10,
+    "mit_pfad": 10,
+    "mit_typ": 8,
+    "md_spalten": 10
+   },
+   {
+    "doc": "PMC4550271",
+    "tabelle": "Table 4",
+    "spalten": 7,
+    "mit_pfad": 6,
+    "mit_typ": 3,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC4550271",
+    "tabelle": "Table 5",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4830045",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4830045",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4830045",
+    "tabelle": "Table 3",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4830045",
+    "tabelle": "Table 4",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC4996097",
+    "tabelle": "Table 1.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4996097",
+    "tabelle": "Table 2.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4996097",
+    "tabelle": "Table 3.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4996097",
+    "tabelle": "Table 4.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 3,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC4996097",
+    "tabelle": "Table 5.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5154016",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5154016",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5154016",
+    "tabelle": "Table 3",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5325897",
+    "tabelle": "Appendix 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 1,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5325897",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5325897",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5325897",
+    "tabelle": "Table 3",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5459456",
+    "tabelle": "Table 1",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5459456",
+    "tabelle": "Table 2",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5459456",
+    "tabelle": "Table 3",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5459456",
+    "tabelle": "Table 4",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5459456",
+    "tabelle": "Table 5",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5541727",
+    "tabelle": "Table 1",
+    "spalten": 1,
+    "mit_pfad": 1,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5541727",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 2,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5541727",
+    "tabelle": "Table 3",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 2,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5541727",
+    "tabelle": "Table 4",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5541727",
+    "tabelle": "Table 5",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 0,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5614421",
+    "tabelle": "Table 1",
+    "spalten": 3,
+    "mit_pfad": 3,
+    "mit_typ": 2,
+    "md_spalten": 3
+   },
+   {
+    "doc": "PMC5614421",
+    "tabelle": "Table 2",
+    "spalten": 8,
+    "mit_pfad": 8,
+    "mit_typ": 5,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC5614421",
+    "tabelle": "Table 3",
+    "spalten": 7,
+    "mit_pfad": 7,
+    "mit_typ": 4,
+    "md_spalten": 7
+   },
+   {
+    "doc": "PMC5686687",
+    "tabelle": "Table 1.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5686687",
+    "tabelle": "Table 2.",
+    "spalten": 4,
+    "mit_pfad": 4,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5777419",
+    "tabelle": "Table 1",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 3,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5777419",
+    "tabelle": "Table 2",
+    "spalten": 16,
+    "mit_pfad": 15,
+    "mit_typ": 9,
+    "md_spalten": 16
+   },
+   {
+    "doc": "PMC5777419",
+    "tabelle": "Table 3",
+    "spalten": 10,
+    "mit_pfad": 10,
+    "mit_typ": 8,
+    "md_spalten": 10
+   },
+   {
+    "doc": "PMC5777645",
+    "tabelle": "Table 1",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 3,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5777645",
+    "tabelle": "Table 2",
+    "spalten": 4,
+    "mit_pfad": 3,
+    "mit_typ": 2,
+    "md_spalten": 4
+   },
+   {
+    "doc": "PMC5777645",
+    "tabelle": "Table 3",
+    "spalten": 5,
+    "mit_pfad": 4,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5777645",
+    "tabelle": "Table 4",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 0,
+    "md_spalten": 5
+   },
+   {
+    "doc": "PMC5830087",
+    "tabelle": "Table 1",
+    "spalten": 3,
+    "mit_pfad": 2,
+    "mit_typ": 2,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5830087",
+    "tabelle": "Table 2",
+    "spalten": 6,
+    "mit_pfad": 5,
+    "mit_typ": 4,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5830087",
+    "tabelle": "Table 3",
+    "spalten": 3,
+    "mit_pfad": 3,
+    "mit_typ": 2,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5830087",
+    "tabelle": "Table 4",
+    "spalten": 3,
+    "mit_pfad": 3,
+    "mit_typ": 3,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5830087",
+    "tabelle": "Table 5",
+    "spalten": 5,
+    "mit_pfad": 5,
+    "mit_typ": 5,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5830087",
+    "tabelle": "Table 6",
+    "spalten": 3,
+    "mit_pfad": 3,
+    "mit_typ": 2,
+    "md_spalten": 0
+   },
+   {
+    "doc": "PMC5874317",
+    "tabelle": "Table 1",
+    "spalten": 2,
+    "mit_pfad": 2,
+    "mit_typ": 0,
+    "md_spalten": 2
+   },
+   {
+    "doc": "PMC5874317",
+    "tabelle": "Table 2",
+    "spalten": 13,
+    "mit_pfad": 12,
+    "mit_typ": 12,
+    "md_spalten": 13
+   }
+  ],
+  "sha256": "928323aea1025fcf62d84eb270b33f802f666fd3080b8ab2b4aad109e1388aef"
+ },
+ "D": {
+  "zellen_mit_kandidat": 73,
+  "arm_aus_zeile": 23,
+  "treffer": 46,
+  "treffer_arm_ziel": 17,
+  "treffer_arm_zeile": 14,
+  "arm_aus_kopf": 32,
+  "arm_offen": 25,
+  "sha256": "4c74c8cd119e01b2c1d6270e5c78963ad513c04a875349df471d3f83bbf10d08"
+ }
+}

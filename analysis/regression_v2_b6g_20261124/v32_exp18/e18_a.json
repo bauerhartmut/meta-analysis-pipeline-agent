@@ -1,0 +1,140 @@
+{
+ "zellen": 169,
+ "treffer": 46,
+ "candidate_recall": 0.2722,
+ "typ_belegt": 46,
+ "arm_belegt": 17,
+ "zeit_belegt": 46,
+ "mehrdeutige_treffer": 0,
+ "kandidaten_median": 0,
+ "kandidaten_max": 212,
+ "kandidaten_summe": 2940,
+ "wert_precision": 0.01565,
+ "feld": {
+  "events": {
+   "kein_treffer": 6
+  },
+  "group_size": {
+   "kein_treffer": 60,
+   "treffer": 8
+  },
+  "mean": {
+   "treffer": 14,
+   "kein_treffer": 46
+  },
+  "standard_deviation": {
+   "treffer": 24,
+   "kein_treffer": 11
+  }
+ },
+ "dokument": {
+  "PMC1216327": {
+   "kein_treffer": 1
+  },
+  "PMC1863515": {
+   "kein_treffer": 12
+  },
+  "PMC2430617": {
+   "kein_treffer": 2
+  },
+  "PMC2596788": {
+   "kein_treffer": 2
+  },
+  "PMC2836833": {
+   "kein_treffer": 4,
+   "treffer": 2
+  },
+  "PMC2972614": {
+   "treffer": 4
+  },
+  "PMC3169777": {
+   "kein_treffer": 1
+  },
+  "PMC3214395": {
+   "kein_treffer": 1
+  },
+  "PMC3263860": {
+   "kein_treffer": 6
+  },
+  "PMC3475525": {
+   "kein_treffer": 1
+  },
+  "PMC4033571": {
+   "kein_treffer": 3
+  },
+  "PMC4132222": {
+   "kein_treffer": 1
+  },
+  "PMC4183415": {
+   "kein_treffer": 2
+  },
+  "PMC4215531": {
+   "kein_treffer": 7,
+   "treffer": 9
+  },
+  "PMC4319071": {
+   "treffer": 12,
+   "kein_treffer": 8
+  },
+  "PMC4323894": {
+   "kein_treffer": 1
+  },
+  "PMC4357072": {
+   "kein_treffer": 4
+  },
+  "PMC4458006": {
+   "kein_treffer": 1
+  },
+  "PMC4493951": {
+   "kein_treffer": 2
+  },
+  "PMC4550271": {
+   "treffer": 4
+  },
+  "PMC4830045": {
+   "kein_treffer": 2
+  },
+  "PMC4996097": {
+   "kein_treffer": 2
+  },
+  "PMC5079604": {
+   "kein_treffer": 2
+  },
+  "PMC5154016": {
+   "kein_treffer": 5
+  },
+  "PMC5325897": {
+   "kein_treffer": 4
+  },
+  "PMC5459456": {
+   "kein_treffer": 5,
+   "treffer": 6
+  },
+  "PMC5541727": {
+   "kein_treffer": 12
+  },
+  "PMC5614421": {
+   "treffer": 2
+  },
+  "PMC5686687": {
+   "kein_treffer": 5
+  },
+  "PMC5777419": {
+   "kein_treffer": 10,
+   "treffer": 7
+  },
+  "PMC5777645": {
+   "kein_treffer": 2
+  },
+  "PMC5830087": {
+   "kein_treffer": 3
+  },
+  "PMC5874317": {
+   "kein_treffer": 4
+  },
+  "PMC5971365": {
+   "kein_treffer": 8
+  }
+ },
+ "sha256": "02b0f8844bec05f1dee6379332ff3922266998e12bbcb18d693896fb9a5a2bfc"
+}

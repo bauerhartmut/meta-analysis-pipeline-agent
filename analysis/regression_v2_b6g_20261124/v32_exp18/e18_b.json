@@ -1,0 +1,46 @@
+{
+ "zellen": 35,
+ "treffer": 24,
+ "candidate_recall": 0.6857,
+ "typ_belegt": 24,
+ "arm_belegt": 4,
+ "zeit_belegt": 24,
+ "mehrdeutige_treffer": 0,
+ "kandidaten_median": 15,
+ "kandidaten_max": 94,
+ "kandidaten_summe": 1119,
+ "wert_precision": 0.02145,
+ "feld": {
+  "standard_deviation": {
+   "treffer": 24,
+   "kein_treffer": 11
+  }
+ },
+ "dokument": {
+  "PMC2972614": {
+   "treffer": 2
+  },
+  "PMC3475525": {
+   "kein_treffer": 1
+  },
+  "PMC4215531": {
+   "treffer": 9
+  },
+  "PMC5325897": {
+   "kein_treffer": 2
+  },
+  "PMC5459456": {
+   "treffer": 6
+  },
+  "PMC5541727": {
+   "kein_treffer": 6
+  },
+  "PMC5777419": {
+   "treffer": 7
+  },
+  "PMC5874317": {
+   "kein_treffer": 2
+  }
+ },
+ "sha256": "e971f7341cdcdb2bb54b142afa16c59d473530b6ab040586c1c0823db09bac19"
+}
