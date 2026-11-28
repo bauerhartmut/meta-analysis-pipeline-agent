@@ -1,0 +1,40 @@
+studie;outcome;status;effekt_neu;effekt_harness;se_neu;se_harness;urteil
+JPW 2009;HbA1c;berichtet;-0.7800;-0.7800;0.2041;0.2041;"stimmt; Punktwert weicht von KI-Mitte ab (0.020)"
+JPW 2009;FPG;berichtet_umgerechnet;-1.5207;-1.5206;0.6470;0.6470;"stimmt; Punktwert weicht von KI-Mitte ab (0.050)"
+JPW 2009;Gewicht;berichtet;-2.4000;-2.4000;0.7143;0.7143;stimmt
+JPW 2009;Insulin;berichtet;-2.5000;-2.5000;3.9031;3.9031;"stimmt; Punktwert weicht von KI-Mitte ab (0.050)"
+JPW 2009;PPG;abgeleitet;-3.3633;-3.3633;1.3046;1.3051;stimmt (Rundung)
+JPW 2014;HbA1c; p-value) -0.35 (-0.55, -0.15;-0.3500;-0.3500;0.1020;0.1020;stimmt
+JPW 2014;FPG; p-value) -0.31 (-0.89, 0.28;-0.3100;-0.3100;0.2985;0.2985;"stimmt; Punktwert weicht von KI-Mitte ab (0.005)"
+JPW 2014;Gewicht; p-value) -3.33 (-4.38, -2.27;-3.3300;-3.3300;0.5383;0.5383;stimmt
+JPW 2014;Insulin; p-value) -19.2 (-25.5, -12.9;-19.2000;-19.2000;3.2143;3.2143;stimmt
+JR 2014;HbA1c;berichtet;-0.5200;-0.5200;0.0700;0.0700;stimmt
+JR 2014;FPG;abgeleitet;-1.5500;-1.5500;0.2263;0.2263;stimmt
+JR 2014;Gewicht;abgeleitet;-1.8800;-1.8800;0.2546;0.2546;stimmt
+JR 2014;Insulin;berichtet;-11.2000;-11.2000;3.1000;3.1000;stimmt
+JR 2014;DBP;abgeleitet;-2.0000;-2.0000;0.8485;0.8485;stimmt
+JR 2015;HbA1c;berichtet;-0.7000;-0.7000;0.1000;0.1000;stimmt
+JR 2015;FPG;berichtet;-1.6000;-1.6000;0.3000;0.3000;stimmt
+JR 2015;Gewicht;berichtet;-0.9000;-0.9000;0.8000;0.8000;stimmt
+JR 2015;Insulin;berichtet;-5.9000;-5.9000;2.3000;2.3000;stimmt
+NI 2016;HbA1c;berichtet;-1.1000;-1.1000;0.1173;0.1173;stimmt
+NI 2016;FPG;berichtet_umgerechnet;-1.8093;-1.8093;0.3879;0.3879;stimmt
+NI 2016;Gewicht;abgeleitet;-1.6400;-1.6400;0.2546;0.2546;stimmt
+NI 2016;SBP;berichtet;-3.1900;-3.1900;1.6837;1.6837;stimmt
+NI 2016;DBP;berichtet;-1.2400;-1.2400;1.0383;1.0383;"stimmt; Punktwert weicht von KI-Mitte ab (0.005)"
+HI 2016;HbA1c;berichtet;-1.0700;-1.0700;0.0842;0.0842;stimmt
+HI 2016;FPG;berichtet;-2.2300;-2.2300;0.2424;0.2423;stimmt
+HI 2016;Gewicht;berichtet;-1.0700;-1.0700;0.1735;0.1735;stimmt
+KS 2016;HbA1c;abgeleitet;-0.7000;-0.7000;0.2788;0.2788;stimmt
+KS 2016;FPG;abgeleitet;-2.7972;-2.7973;0.6601;0.6601;stimmt (Rundung)
+KS 2016;Gewicht;abgeleitet;-3.5000;-3.5000;0.9186;0.9186;stimmt
+KS 2016;Insulin;abgeleitet;-7.7000;-7.7000;1.8326;1.8321;stimmt (Rundung)
+KS 2016;SBP;abgeleitet;-5.3000;-5.3000;4.8348;4.8347;stimmt
+KS 2016;DBP;abgeleitet;-6.1000;-6.1000;5.1843;5.1843;stimmt
+YT 2017;HbA1c;berichtet;-1.0700;-1.0700;0.0900;0.0900;stimmt
+YT 2017;FPG;berichtet_umgerechnet;-1.7815;-1.7816;0.2425;0.2425;stimmt
+YT 2017;Gewicht;berichtet;-1.4000;-1.4000;0.2290;0.2290;stimmt
+YT 2017;SBP;berichtet;-2.2000;-2.2000;1.9300;1.9300;stimmt
+YT 2017;DBP;berichtet;-2.9000;-2.9000;1.2600;1.2600;stimmt
+YT 2017;Insulin;berichtet;-1.3000;-1.3000;0.5200;0.5200;stimmt
+YT 2017;PPG;berichtet_umgerechnet;-3.7573;-3.7573;0.4329;0.4329;stimmt

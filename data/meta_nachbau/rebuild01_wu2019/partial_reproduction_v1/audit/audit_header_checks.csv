@@ -1,0 +1,31 @@
+studie;outcome;herkunft;zeilenbeschriftung;spaltenkopf;urteil
+JPW 2009;HbA1c;PMC2732143 Table 2 r06;Difference in change vs. placebo + insulin;Change from baseline and differences in change vs. placebo + insulin*†;Spaltenkopf nennt Arm oder Differenz
+JPW 2009;FPG;PMC2732143 Table 2 r12;Difference in change vs. placebo + insulin;Change from baseline and differences in change vs. placebo + insulin*†;Spaltenkopf nennt Arm oder Differenz
+JPW 2009;Gewicht;PMC2732143 Table 2 r18;Difference in change vs. placebo + insulin;Change from baseline and differences in change vs. placebo + insulin*†;Spaltenkopf nennt Arm oder Differenz
+JPW 2009;Insulin;PMC2732143 Table 2 r24;Difference in change vs. placebo + insulin;Change from baseline and differences in change vs. placebo + insulin*†;Spaltenkopf nennt Arm oder Differenz
+JPW 2009;PPG;PMC2732143 Table 2 r26-r28;Placebo + insulin;Change from baseline and differences in change vs. placebo + insulin*†;Spaltenkopf nennt Arm oder Differenz
+JR 2015;HbA1c;PMC5034797 Table 1 r12;%;Empagliflozin 25 mg;Spaltenkopf nennt Arm oder Differenz
+JR 2015;FPG;PMC5034797 Table 1 r38;Difference vs placebo (95% CI);Empagliflozin 10 mg;Spaltenkopf nennt Arm oder Differenz
+JR 2015;Gewicht;PMC5034797 Table 1 r47;Difference vs placebo (95% CI);Empagliflozin 25 mg;Spaltenkopf nennt Arm oder Differenz
+JR 2015;Insulin;PMC5034797 Table 1 r32;Difference vs placebo (95% CI);Empagliflozin 25 mg;Spaltenkopf nennt Arm oder Differenz
+NI 2016;HbA1c;PMC4912792 Table 2 r05;Difference (95 % CI) vs placebo (%);Canagliflozin 100 mg;Spaltenkopf nennt Arm oder Differenz
+NI 2016;FPG;PMC4912792 Table 3 r05;Difference (95 % CI) vs placebo;Canagliflozin 100 mg;Spaltenkopf nennt Arm oder Differenz
+NI 2016;Gewicht;PMC4912792 Table 3 r10/r13;LS mean (SE) changea;Placebo;Spaltenkopf nennt Arm oder Differenz
+NI 2016;SBP;PMC4912792 Table 3 r19;Difference (95 % CI) vs placebo;Canagliflozin 100 mg;Spaltenkopf nennt Arm oder Differenz
+NI 2016;DBP;PMC4912792 Table 3 r25;Difference (95 % CI) vs placebo;Canagliflozin 100 mg;Spaltenkopf nennt Arm oder Differenz
+HI 2016;HbA1c;PMC5484364 Table 2 r06;[−1.07 (−1.24, −0.91)], p < .001;Placebo(N = 87);Spaltenkopf nennt Arm oder Differenz
+HI 2016;FPG;PMC5484364 Table 2 r11;AMD (95% CI);Placebo(N = 87);Spaltenkopf nennt Arm oder Differenz
+HI 2016;Gewicht;PMC5484364 Table 2 r61;AMD (95% CI);Placebo(N = 87);Spaltenkopf nennt Arm oder Differenz
+KS 2016;HbA1c;PMC5047019 Table 3 r03;"Adjusted mean change from baseline (95% CI; P-value)";Insulin (n = 15);Spaltenkopf nennt Arm oder Differenz
+KS 2016;FPG;PMC5047019 Table 3 r06;"Adjusted mean change from baseline (95% CI; P-value)";Insulin (n = 15);Spaltenkopf nennt Arm oder Differenz
+KS 2016;Gewicht;PMC5047019 Table 3 r09;"Adjusted mean change from baseline (95% CI; P-value)";Insulin (n = 15);Spaltenkopf nennt Arm oder Differenz
+KS 2016;Insulin;PMC5047019 Table 3 r12;"Adjusted mean change from baseline (95% CI; P-value)";Insulin (n = 15);Spaltenkopf nennt Arm oder Differenz
+KS 2016;SBP;PMC5047019 Table 3 r15;"Adjusted mean change from baseline (95% CI; P-value)";Insulin (n = 15);Spaltenkopf nennt Arm oder Differenz
+KS 2016;DBP;PMC5047019 Table 3 r18;"Adjusted mean change from baseline (95% CI; P-value)";Insulin (n = 15);Spaltenkopf nennt Arm oder Differenz
+YT 2017;HbA1c;PMC5637911 Table 2 r05;LS mean;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz
+YT 2017;FPG;PMC5637911 Table 2 r06;FPG, mg/dL;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz
+YT 2017;Gewicht;PMC5637911 Table 2 r12;Body weight, kg;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz
+YT 2017;SBP;PMC5637911 Table 2 r15;Systolic BP, mm Hg;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz
+YT 2017;DBP;PMC5637911 Table 2 r18;Diastolic BP, mm Hg;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz
+YT 2017;Insulin;PMC5637911 Table 2 r36;Insulin dose, U;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz
+YT 2017;PPG;PMC5637911 Table 2 r09;PPG, mg/dL;LS mean difference (s.e.);Spaltenkopf nennt Arm oder Differenz

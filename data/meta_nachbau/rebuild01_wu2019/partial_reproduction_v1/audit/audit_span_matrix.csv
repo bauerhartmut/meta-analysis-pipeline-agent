@@ -1,0 +1,22 @@
+datei;tabelle;zeilen;spalten;spalten_im_harness;vergleich_der_implementierungen
+PMC2732143.xml;Table 1;25;4;25;identisch
+PMC2732143.xml;Table 2;29;5;29;identisch
+PMC2732143.xml;Table 3;39;4;39;identisch
+PMC4912792.xml;Table 1;53;3;53;identisch
+PMC4912792.xml;Table 2;34;3;34;identisch
+PMC4912792.xml;Table 3;51;3;51;identisch
+PMC4912792.xml;Table 4;30;5;30;identisch
+PMC4912792.xml;Table 5;13;6;13;identisch
+PMC4912792.xml;Table 6;10;6;10;identisch
+PMC5034797.xml;Table 1;53;4;53;identisch
+PMC5034797.xml;Table 2;47;4;47;identisch
+PMC5047019.xml;Table 1;8;2;8;identisch
+PMC5047019.xml;Table 2;30;4;30;identisch
+PMC5047019.xml;Table 3;34;4;34;identisch
+PMC5047019.xml;Table 4;2;4;2;identisch
+PMC5484364.xml;Table 1;27;4;27;identisch
+PMC5484364.xml;Table 2;80;4;80;identisch
+PMC5484364.xml;Table 3;25;5;25;identisch
+PMC5637911.xml;Table 1;37;3;37;identisch
+PMC5637911.xml;Table 2;39;11;39;identisch
+PMC5637911.xml;Table 3;50;3;50;identisch
