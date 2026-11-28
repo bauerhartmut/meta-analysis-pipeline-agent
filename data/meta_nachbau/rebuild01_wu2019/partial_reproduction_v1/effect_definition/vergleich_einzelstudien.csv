@@ -1,0 +1,11 @@
+studie;unser_effekt;unser_se;plot_md;plot_se;differenz;richtung
+BN 2015;nicht beschafft;;-0.720;0.052;;
+Eiichi 2016;nicht beschafft;;-0.640;0.156;;
+HI 2016;-1.070;0.084;-1.340;0.142;+0.270;Plot staerker
+JPW 2009;-0.780;0.204;-0.870;0.254;+0.090;Plot staerker
+JPW 2014;-0.350;0.102;0.080;0.155;-0.430;Plot schwaecher (naeher 0)
+JR 2014;-0.520;0.070;0.350;0.170;-0.870;Plot schwaecher (naeher 0)
+JR 2015;-0.700;0.100;-0.600;0.197;-0.100;Plot schwaecher (naeher 0)
+KS 2016;-0.700;0.279;-0.700;0.258;+0.000;gleich
+NI 2016;-1.100;0.117;-1.230;0.180;+0.130;Plot staerker
+YT 2017;-1.070;0.090;-1.070;0.110;-0.000;Plot schwaecher (naeher 0)

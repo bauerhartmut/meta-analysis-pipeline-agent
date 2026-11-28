@@ -1,0 +1,9 @@
+studie;effektgroesse;adjustierung;bezug;zeitpunkt;se_quelle;n_exp;n_ctrl;effekt;se;gewicht_prozent
+JPW 2009;berichtete Differenz der Veraenderungen;unadjustiert (einfache Differenz);Veraenderung;Woche 12;berichtete Differenz und KI;23;19;-0.78;0.204082;10.1
+JPW 2014;adjustierte Differenz;adjustiert (MMRM);Veraenderung;Woche 104;berichtete Differenz und KI;194;193;-0.35;0.102041;13.5
+JR 2014;adjustierte Differenz;adjustiert;Veraenderung;Woche 18;berichtete Differenz und KI;189;188;-0.52;0.07;14.3
+JR 2015;adjustierte Differenz;adjustiert;Veraenderung;Woche 18;berichtete Differenz und KI;;;-0.7;0.1;13.5
+NI 2016;adjustierte Differenz;adjustiert (ANCOVA);Veraenderung;Ende Behandlung;berichtete Differenz und KI;76;70;-1.10;0.117347;13.0
+HI 2016;adjustierte Differenz (AMD);adjustiert;Veraenderung;Ende Behandlung;berichtete Differenz und KI;168;87;-1.07;0.084184;13.9
+KS 2016;Differenz zweier adjustierter Mittelwerte;adjustiert je Arm;Veraenderung;Woche 24;aus Arm-KI abgeleitet (Unabhaengigkeit unterstellt);19;15;-0.7;0.278780;7.9
+YT 2017;LS-Mean-Differenz;adjustiert;Veraenderung;Woche 16;berichteter Standardfehler;140;70;-1.07;0.090;13.8

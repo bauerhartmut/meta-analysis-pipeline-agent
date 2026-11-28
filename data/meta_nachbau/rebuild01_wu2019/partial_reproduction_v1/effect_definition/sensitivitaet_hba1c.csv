@@ -1,0 +1,7 @@
+variante;k;md;ci_low;ci_high;tau2;chi2;df;i2_prozent;z;differenz_zu_publiziert
+V1 Original exakt (17 Zeilen, Kontrolle mehrfach);17;-0.4928;-0.710;-0.275;0.1769;194.03;16;91.8;-4.44;-0.0028
+V2 eine Zeile je Studie, armweise Mittelwerte/SD;10;-0.6753;-0.969;-0.382;0.1945;104.17;9;91.4;-4.51;-0.1853
+V3 unsere Extraktion, adjustierte Differenzen (8 Studien);8;-0.7899;-1.013;-0.567;0.0855;61.95;7;88.7;-6.95;-0.2999
+V4 Original mit korrigierter Kontrollverdopplung;10;-0.6357;-0.950;-0.322;0.2338;156.91;9;94.3;-3.97;-0.1457
+V5 unsere 8 Studien, armweise Plotwerte;8;-0.6728;-1.125;-0.220;0.3915;103.84;7;93.3;-2.91;-0.1828
+V6 alle 10 Studien, berichtete Differenzen (BN/Eiichi genaehert);10;-0.7685;-0.934;-0.603;0.0554;63.26;9;85.8;-9.12;-0.2785
