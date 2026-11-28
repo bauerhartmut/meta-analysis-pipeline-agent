@@ -1,0 +1,790 @@
+{
+ "stand": "2026-11-28T12:14:08+00:00",
+ "modus": "pruefen",
+ "kandidat": {
+  "thema": "diabetes",
+  "doi": "10.3390/nu18203312",
+  "pmcid": "PMC13708722",
+  "titel": "Impact of GLP-1 Receptor Agonists on Cognitive Performance in Adults at Risk of Alzheimer's Disease: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+  "journal": "",
+  "jahr": "2026",
+  "refs": 38,
+  "refs_quelle": "epmc_xml",
+  "k_text": 0,
+  "k_satz": "",
+  "rct_refs": 10,
+  "rct_ab2015": 10,
+  "studien": [
+   {
+    "doi": "10.3389/fnagi.2016.00108",
+    "titel": "In Alzheimer’s Disease, 6-Month Treatment with GLP-1 Analog Prevents Decline of Brain Glucose Metabolism: Randomized, Placebo-Controlled, Double-Blind Clinical Trial",
+    "jahr": "2016"
+   },
+   {
+    "doi": "10.1007/s40618-024-02320-7",
+    "titel": "Long-acting exenatide does not prevent cognitive decline in mild cognitive impairment: A proof-of-concept clinical trial",
+    "jahr": "2024"
+   },
+   {
+    "doi": "10.1111/dom.14399",
+    "titel": "Glucagon-like peptide-1 receptor agonists improve biomarkers of inflammation and oxidative stress: A systematic review and meta-analysis of randomised controlled trials",
+    "jahr": "2021"
+   },
+   {
+    "doi": "10.1136/bmj.l4898",
+    "titel": "RoB 2: A revised tool for assessing risk of bias in randomised trials",
+    "jahr": "2019"
+   },
+   {
+    "doi": "10.1001/jamainternmed.2025.1189",
+    "titel": "Glucose-Lowering Medications, Glycemia, and Cognitive Outcomes: The GRADE Randomized Clinical Trial",
+    "jahr": "2025"
+   },
+   {
+    "doi": "10.2337/dc21-2064",
+    "titel": "Enhancement of Impaired Olfactory Neural Activation and Cognitive Capacity by Liraglutide, but Not Dapagliflozin or Acarbose, in Patients with Type 2 Diabetes: A 16-Week Randomized Parallel Comparativ",
+    "jahr": "2022"
+   },
+   {
+    "doi": "10.1016/s1474-4422(20)30173-3",
+    "titel": "Effect of dulaglutide on cognitive impairment in type 2 diabetes: An exploratory analysis of the REWIND trial",
+    "jahr": "2020"
+   },
+   {
+    "doi": "10.2174/011570159x439787260312090015",
+    "titel": "The Efficacy of Glucagon-like Peptide-1 Receptor Agonists on Different Cognitive Domains: A Meta-analysis of Randomized Controlled Trials",
+    "jahr": "2026"
+   },
+   {
+    "doi": "10.1016/s0140-6736(26)00459-9",
+    "titel": "Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer’s disease (evoke and evoke+): Two phase 3, randomised, placebo-controlled trials",
+    "jahr": "2026"
+   },
+   {
+    "doi": "10.1038/s41591-025-04106-7",
+    "titel": "Liraglutide in mild to moderate Alzheimer’s disease: A phase 2b clinical trial",
+    "jahr": "2026"
+   }
+  ]
+ },
+ "studien": [
+  {
+   "doi": "10.3389/fnagi.2016.00108",
+   "pmcid": "PMC4877513",
+   "epmc_oa": "Y",
+   "unpaywall": "gold",
+   "openalex": "gold",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC4877513/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "cc by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://www.frontiersin.org/articles/10.3389/fnagi.2016.00108/pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.frontiersin.org/articles/10.3389/fnagi.2016.00108/pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/4877513",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877513/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://researchprofiles.ku.dk/da/publications/3c5d2f40-eecd-46de-8d82-84dfa50a7527",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pure.au.dk/portal/en/publications/c4d29fdf-dff0-47d1-9b0c-cf8e80a2a581",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://www.frontiersin.org/articles/10.3389/fnagi.2016.00108/pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/4877513",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4877513/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://researchprofiles.ku.dk/da/publications/3c5d2f40-eecd-46de-8d82-84dfa50a7527",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pure.au.dk/portal/en/publications/c4d29fdf-dff0-47d1-9b0c-cf8e80a2a581",
+     "host_typ": "publisher",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    }
+   ],
+   "titel": "In Alzheimer's Disease, 6-Month Treatment with GLP-1 Analog Prevents Decline of Brain Glucose Metabolism: Randomized, Placebo-Controlled, Double-Blind Clinical ",
+   "titel_ref": "In Alzheimer’s Disease, 6-Month Treatment with GLP-1 Analog Prevents Decline of Brain Glucose Metabolism: Randomized, Placebo-Controlled, Double-Blind Clinical Trial",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.3390_nu18203312.d/10.3389_fnagi.2016.00108.xml",
+    "sha256": "9d54d75b6089afa8cebe6a95da5609df6b27ceaabcac93448f6618a628058625",
+    "bytes": 122924,
+    "status": "geladen_xml",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": "0"
+  },
+  {
+   "doi": "10.1007/s40618-024-02320-7",
+   "pmcid": "PMC11368991",
+   "epmc_oa": "Y",
+   "unpaywall": "hybrid",
+   "openalex": "hybrid",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11368991/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "cc by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://link.springer.com/content/pdf/10.1007/s40618-024-02320-7.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://link.springer.com/content/pdf/10.1007/s40618-024-02320-7.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11368991/pdf/40618_2024_Article_2320.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://link.springer.com/content/pdf/10.1007/s40618-024-02320-7.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11368991/pdf/40618_2024_Article_2320.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    }
+   ],
+   "titel": "Long-acting exenatide does not prevent cognitive decline in mild cognitive impairment: a proof-of-concept clinical trial.",
+   "titel_ref": "Long-acting exenatide does not prevent cognitive decline in mild cognitive impairment: A proof-of-concept clinical trial",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.3390_nu18203312.d/10.1007_s40618-024-02320-7.xml",
+    "sha256": "57ce8eaa3a1385f5a7ff5a31a86cf838964e3d4b7182104919d8fb3a7af452bc",
+    "bytes": 147683,
+    "status": "geladen_xml",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": "3"
+  },
+  {
+   "doi": "10.1111/dom.14399",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "hybrid",
+   "openalex": "hybrid",
+   "fundstellen": [
+    {
+     "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.14399",
+     "host_typ": "publisher",
+     "lizenz": "cc-by-nc",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.14399",
+     "host_typ": "publisher",
+     "lizenz": "cc-by-nc",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.14399",
+     "host_typ": "publisher",
+     "lizenz": "cc-by-nc",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    }
+   ],
+   "titel": "Glucagon-like peptide-1 receptor agonists improve biomarkers of inflammation and oxidative stress: A systematic review and meta-analysis of randomised controlle",
+   "titel_ref": "Glucagon-like peptide-1 receptor agonists improve biomarkers of inflammation and oxidative stress: A systematic review and meta-analysis of randomised controlled trials",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1136/bmj.l4898",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "bronze",
+   "openalex": "bronze",
+   "fundstellen": [
+    {
+     "url": "https://www.bmj.com/content/bmj/366/bmj.l4898.full.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.bmj.com/content/bmj/366/bmj.l4898.full.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://research.manchester.ac.uk/files/126244835/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/ws/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research.monash.edu/files/283730678/283729907_oa.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://portal.findresearcher.sdu.dk/files/153995356/RoB_2_A_revised_tool_for_assessing_risk_of_bias_in_randomised_trials.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by-nc",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/150579/1/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:07232d35-5114-422f-a2d7-ad624b633af7/files/m744638088f228f63555ee22729746532",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://mcgill.scholaris.ca/bitstreams/132876ee-a96b-4465-ae9c-1bc9b76c19c1/download",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://escholarship.mcgill.ca/concern/articles/cf95jg69g",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://www.bmj.com/content/bmj/366/bmj.l4898.full.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://research.manchester.ac.uk/files/126244835/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/ws/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research.monash.edu/files/283730678/283729907_oa.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://portal.findresearcher.sdu.dk/files/153995356/RoB_2_A_revised_tool_for_assessing_risk_of_bias_in_randomised_trials.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by-nc",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/150579/1/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:07232d35-5114-422f-a2d7-ad624b633af7/files/m744638088f228f63555ee22729746532",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://mcgill.scholaris.ca/bitstreams/132876ee-a96b-4465-ae9c-1bc9b76c19c1/download",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://escholarship.mcgill.ca/concern/articles/cf95jg69g",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    }
+   ],
+   "titel": "RoB 2: a revised tool for assessing risk of bias in randomised trials.",
+   "titel_ref": "RoB 2: A revised tool for assessing risk of bias in randomised trials",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.3390_nu18203312.d/10.1136_bmj.l4898.pdf",
+    "sha256": "4a7863299a69f79a77e6b1839281d07ab357f27b7fcb849f577116794d0c6449",
+    "bytes": 401968,
+    "status": "geladen_pdf",
+    "fehler": "",
+    "versuche": 2
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1001/jamainternmed.2025.1189",
+   "pmcid": "PMC12090067",
+   "epmc_oa": "N",
+   "unpaywall": "green",
+   "openalex": "green",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12090067/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12090067/",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12090067/",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12090067/",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    }
+   ],
+   "titel": "Glucose-Lowering Medications, Glycemia, and Cognitive Outcomes: The GRADE Randomized Clinical Trial.",
+   "titel_ref": "Glucose-Lowering Medications, Glycemia, and Cognitive Outcomes: The GRADE Randomized Clinical Trial",
+   "abruf": {
+    "datei": "",
+    "sha256": "",
+    "bytes": 0,
+    "status": "fehlgeschlagen",
+    "fehler": "kein PDF/XML",
+    "versuche": 4
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.2337/dc21-2064",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "bronze",
+   "openalex": "bronze",
+   "fundstellen": [
+    {
+     "url": "https://diabetesjournals.org/care/article-pdf/45/5/1201/678659/dc212064.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://diabetesjournals.org/care/article-pdf/45/5/1201/678659/dc212064.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://diabetesjournals.org/care/article-pdf/45/5/1201/678659/dc212064.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    }
+   ],
+   "titel": "Enhancement of Impaired Olfactory Neural Activation and Cognitive Capacity by Liraglutide, but Not Dapagliflozin or Acarbose, in Patients With Type 2 Diabetes: ",
+   "titel_ref": "Enhancement of Impaired Olfactory Neural Activation and Cognitive Capacity by Liraglutide, but Not Dapagliflozin or Acarbose, in Patients with Type 2 Diabetes: A 16-Week Randomized Parallel Comparativ",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1016/s1474-4422(20)30173-3",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "closed",
+   "openalex": "closed",
+   "fundstellen": [],
+   "titel": "Effect of dulaglutide on cognitive impairment in type 2 diabetes: an exploratory analysis of the REWIND trial.",
+   "titel_ref": "Effect of dulaglutide on cognitive impairment in type 2 diabetes: An exploratory analysis of the REWIND trial",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.2174/011570159x439787260312090015",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "closed",
+   "openalex": "closed",
+   "fundstellen": [],
+   "titel": "The Efficacy of Glucagon-like Peptide-1 Receptor Agonists on Different Cognitive Domains: A Meta-analysis of Randomized Controlled Trials.",
+   "titel_ref": "The Efficacy of Glucagon-like Peptide-1 Receptor Agonists on Different Cognitive Domains: A Meta-analysis of Randomized Controlled Trials",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1016/s0140-6736(26)00459-9",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "hybrid",
+   "openalex": "hybrid",
+   "fundstellen": [
+    {
+     "url": "https://www.thelancet.com/pdfs/journals/lancet/PIIS0140-6736(26)00459-9.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.thelancet.com/pdfs/journals/lancet/PIIS0140-6736(26)00459-9.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.thelancet.com/pdfs/journals/lancet/PIIS0140-6736(26)00459-9.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    }
+   ],
+   "titel": "Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer's disease (evoke and evoke+): two phase 3, randomised, placeb",
+   "titel_ref": "Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer’s disease (evoke and evoke+): Two phase 3, randomised, placebo-controlled trials",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1038/s41591-025-04106-7",
+   "pmcid": "PMC12823385",
+   "epmc_oa": "Y",
+   "unpaywall": "hybrid",
+   "openalex": "hybrid",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12823385/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "cc by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41591-025-04106-7.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41591-025-04106-7.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:1f8ed684-2290-4638-9646-2896ed26dec8/files/rmc87ps51t",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://pure.manchester.ac.uk/ws/files/1715966946/s41591-025-04106-7.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823385/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://kclpure.kcl.ac.uk/portal/files/364301464/s41591-025-04106-7.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pure.au.dk/portal/en/publications/43fea7b0-29df-4f07-8a9d-9bcdacee0783",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pure.qub.ac.uk/en/publications/0dc578cf-c43d-48ad-8aad-342185c44446",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/en/publications/95d2e222-fecf-49c5-b10e-01198c57a588",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://eprints.ncl.ac.uk/fulltext.aspx?url=309318/EDF9153D-B580-4286-812C-B1A66EDC3B70.pdf&pub_id=309318",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://doi.org/10.25405/ncl.34538280",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://doi.org/10.25405/ncl.34538280.v1",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://www.nature.com/articles/s41591-025-04106-7.pdf",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:1f8ed684-2290-4638-9646-2896ed26dec8/files/rmc87ps51t",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://pure.manchester.ac.uk/ws/files/1715966946/s41591-025-04106-7.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12823385/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://kclpure.kcl.ac.uk/portal/files/364301464/s41591-025-04106-7.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://pure.au.dk/portal/en/publications/43fea7b0-29df-4f07-8a9d-9bcdacee0783",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pure.qub.ac.uk/en/publications/0dc578cf-c43d-48ad-8aad-342185c44446",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/en/publications/95d2e222-fecf-49c5-b10e-01198c57a588",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://eprints.ncl.ac.uk/fulltext.aspx?url=309318/EDF9153D-B580-4286-812C-B1A66EDC3B70.pdf&pub_id=309318",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://doi.org/10.25405/ncl.34538280",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://doi.org/10.25405/ncl.34538280.v1",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    }
+   ],
+   "titel": "Liraglutide in mild to moderate Alzheimer's disease: a phase 2b clinical trial.",
+   "titel_ref": "Liraglutide in mild to moderate Alzheimer’s disease: A phase 2b clinical trial",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.3390_nu18203312.d/10.1038_s41591-025-04106-7.xml",
+    "sha256": "d08a5786f690e556a2f6397c88e5da013bae2d83d291145cffba89ef552cea11",
+    "bytes": 171330,
+    "status": "geladen_xml",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": "2"
+  }
+ ],
+ "raten": {
+  "n": 10,
+  "automatisch": 5,
+  "verifiziert": 4,
+  "auto_quote": 0.5,
+  "veri_quote": 0.4
+ },
+ "grenzen": []
+}

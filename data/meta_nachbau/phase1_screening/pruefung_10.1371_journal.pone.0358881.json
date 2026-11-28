@@ -1,0 +1,628 @@
+{
+ "stand": "2026-11-28T12:12:04+00:00",
+ "modus": "pruefen",
+ "kandidat": {
+  "thema": "diabetes",
+  "doi": "10.1371/journal.pone.0358881",
+  "pmcid": "PMC13637911",
+  "titel": "Educational and behavioural interventions for reducing fear of hypoglycaemia in adults with type 2 diabetes: A systematic review and meta-analysis of randomised controlled trials.",
+  "journal": "",
+  "jahr": "2026",
+  "refs": 39,
+  "refs_quelle": "epmc_xml",
+  "k_text": 11,
+  "k_satz": "11",
+  "rct_refs": 8,
+  "rct_ab2015": 8,
+  "studien": [
+   {
+    "doi": "10.1016/j.jpsychores.2024.111679",
+    "titel": "FREE: a randomized controlled feasibility trial of a cognitive behavioral therapy and technology-assisted intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes",
+    "jahr": "2024"
+   },
+   {
+    "doi": "10.1136/bmj.l4898",
+    "titel": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+    "jahr": "2019"
+   },
+   {
+    "doi": "10.2196/59142",
+    "titel": "Effectiveness of King’s theory of goal attainment in blood glucose management for newly diagnosed patients with type 2 diabetes: randomized controlled trial",
+    "jahr": "2024"
+   },
+   {
+    "doi": "10.1007/s00592-025-02549-5",
+    "titel": "Effects of a health education intervention based on the behavior change wheel on fear of hypoglycemia behavior in type 2 diabetes mellitus patients: a randomized controlled pilot trial",
+    "jahr": "2025"
+   },
+   {
+    "doi": "10.1186/s40359-020-00450-0",
+    "titel": "The effect of eye movement desensitization and reprocessing on the fear of hypoglycemia in type 2 diabetic patients: a randomized clinical trial",
+    "jahr": "2020"
+   },
+   {
+    "doi": "10.1097/cin.0000000000001439",
+    "titel": "A digital diabetes clinic intervention for individuals starting insulin therapy: randomized controlled trial",
+    "jahr": "2025"
+   },
+   {
+    "doi": "10.1016/j.jcjd.2021.01.001",
+    "titel": "Self-management group education to reduce fear of hypoglycemia as a barrier to physical activity in adults living with type 1 diabetes: a pilot randomized controlled trial",
+    "jahr": "2021"
+   },
+   {
+    "doi": "10.1186/s13063-019-3876-4",
+    "titel": "A cognitive behavioral therapy intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes (FREE): study protocol for a randomized controlled trial",
+    "jahr": "2019"
+   }
+  ]
+ },
+ "studien": [
+  {
+   "doi": "10.1016/j.jpsychores.2024.111679",
+   "pmcid": "PMC11162312",
+   "epmc_oa": "N",
+   "unpaywall": "bronze",
+   "openalex": "bronze",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11162312/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/am/pii/S0022399924000916",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/am/pii/S0022399924000916",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11162312/pdf/nihms-1989788.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://www.sciencedirect.com/science/article/am/pii/S0022399924000916",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11162312/pdf/nihms-1989788.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    }
+   ],
+   "titel": "FREE: A randomized controlled feasibility trial of a cognitive behavioral therapy and technology-assisted intervention to reduce fear of hypoglycemia in young a",
+   "titel_ref": "FREE: a randomized controlled feasibility trial of a cognitive behavioral therapy and technology-assisted intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes",
+   "abruf": {
+    "datei": "",
+    "sha256": "",
+    "bytes": 0,
+    "status": "fehlgeschlagen",
+    "fehler": "http 200 / 1816 B",
+    "versuche": 3
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1136/bmj.l4898",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "bronze",
+   "openalex": "bronze",
+   "fundstellen": [
+    {
+     "url": "https://www.bmj.com/content/bmj/366/bmj.l4898.full.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.bmj.com/content/bmj/366/bmj.l4898.full.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://research.manchester.ac.uk/files/126244835/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/ws/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research.monash.edu/files/283730678/283729907_oa.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://portal.findresearcher.sdu.dk/files/153995356/RoB_2_A_revised_tool_for_assessing_risk_of_bias_in_randomised_trials.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by-nc",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/150579/1/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:07232d35-5114-422f-a2d7-ad624b633af7/files/m744638088f228f63555ee22729746532",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://mcgill.scholaris.ca/bitstreams/132876ee-a96b-4465-ae9c-1bc9b76c19c1/download",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://escholarship.mcgill.ca/concern/articles/cf95jg69g",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://www.bmj.com/content/bmj/366/bmj.l4898.full.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://research.manchester.ac.uk/files/126244835/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/ws/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research.monash.edu/files/283730678/283729907_oa.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://research-information.bris.ac.uk/files/208988877/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "other-oa",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://portal.findresearcher.sdu.dk/files/153995356/RoB_2_A_revised_tool_for_assessing_risk_of_bias_in_randomised_trials.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by-nc",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://eprints.whiterose.ac.uk/150579/1/bmj.l4898.full.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://ora.ox.ac.uk/objects/uuid:07232d35-5114-422f-a2d7-ad624b633af7/files/m744638088f228f63555ee22729746532",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://mcgill.scholaris.ca/bitstreams/132876ee-a96b-4465-ae9c-1bc9b76c19c1/download",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://escholarship.mcgill.ca/concern/articles/cf95jg69g",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    }
+   ],
+   "titel": "RoB 2: a revised tool for assessing risk of bias in randomised trials.",
+   "titel_ref": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.1371_journal.pone.0358881.d/10.1136_bmj.l4898.pdf",
+    "sha256": "4a7863299a69f79a77e6b1839281d07ab357f27b7fcb849f577116794d0c6449",
+    "bytes": 401968,
+    "status": "bereits_archiviert",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.2196/59142",
+   "pmcid": "PMC11565083",
+   "epmc_oa": "Y",
+   "unpaywall": "gold",
+   "openalex": "gold",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11565083/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "cc by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://doi.org/10.2196/59142",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://doi.org/10.2196/59142",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "http://dx.doi.org/10.2196/preprints.59142",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11565083",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "http://psasir.upm.edu.my/id/eprint/114696/1/114696.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://doi.org/10.2196/59142",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "http://dx.doi.org/10.2196/preprints.59142",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/11565083",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "http://psasir.upm.edu.my/id/eprint/114696/1/114696.pdf",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    }
+   ],
+   "titel": "Effectiveness of King's Theory of Goal Attainment in Blood Glucose Management for Newly Diagnosed Patients With Type 2 Diabetes: Randomized Controlled Trial.",
+   "titel_ref": "Effectiveness of King’s theory of goal attainment in blood glucose management for newly diagnosed patients with type 2 diabetes: randomized controlled trial",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.1371_journal.pone.0358881.d/10.2196_59142.xml",
+    "sha256": "622259b3d21af94555b625453db7f6e0ff55b771db05ed46878e6f3dc70c24e7",
+    "bytes": 92598,
+    "status": "geladen_xml",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": "1"
+  },
+  {
+   "doi": "10.1007/s00592-025-02549-5",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "closed",
+   "openalex": "closed",
+   "fundstellen": [],
+   "titel": "Effects of a health education intervention based on the behavior change wheel on fear of hypoglycemia behavior in type 2 diabetes mellitus patients: a randomize",
+   "titel_ref": "Effects of a health education intervention based on the behavior change wheel on fear of hypoglycemia behavior in type 2 diabetes mellitus patients: a randomized controlled pilot trial",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1186/s40359-020-00450-0",
+   "pmcid": "PMC7414664",
+   "epmc_oa": "Y",
+   "unpaywall": "gold",
+   "openalex": "gold",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC7414664/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "cc by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://bmcpsychology.biomedcentral.com/track/pdf/10.1186/s40359-020-00450-0",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://bmcpsychology.biomedcentral.com/track/pdf/10.1186/s40359-020-00450-0",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414664/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "http://repository.unand.ac.id/10661/1/Skripsi.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    },
+    {
+     "url": "https://bmcpsychology.biomedcentral.com/track/pdf/10.1186/s40359-020-00450-0",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7414664/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "http://repository.unand.ac.id/10661/1/Skripsi.pdf",
+     "host_typ": "repository",
+     "lizenz": "",
+     "erlaubt": false,
+     "begruendung": "Host/Lizenz unverifiziert"
+    }
+   ],
+   "titel": "The effect of eye movement desensitization and reprocessing on the fear of hypoglycemia in type 2 diabetic patients: a randomized clinical trial.",
+   "titel_ref": "The effect of eye movement desensitization and reprocessing on the fear of hypoglycemia in type 2 diabetic patients: a randomized clinical trial",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.1371_journal.pone.0358881.d/10.1186_s40359-020-00450-0.xml",
+    "sha256": "53b6e4a43742579bbf40ae0084363fffde46b15efda2403ed0b675fb006b87cb",
+    "bytes": 71011,
+    "status": "geladen_xml",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": "0"
+  },
+  {
+   "doi": "10.1097/cin.0000000000001439",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "closed",
+   "openalex": "closed",
+   "fundstellen": [],
+   "titel": "A Digital Diabetes Clinic Intervention for Individuals Starting Insulin Therapy: Randomized Controlled Trial.",
+   "titel_ref": "A digital diabetes clinic intervention for individuals starting insulin therapy: randomized controlled trial",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1016/j.jcjd.2021.01.001",
+   "pmcid": "",
+   "epmc_oa": "N",
+   "unpaywall": "closed",
+   "openalex": "closed",
+   "fundstellen": [],
+   "titel": "Self-Management Group Education to Reduce Fear of Hypoglycemia as a Barrier to Physical Activity in Adults Living With Type 1 Diabetes: A Pilot Randomized Contr",
+   "titel_ref": "Self-management group education to reduce fear of hypoglycemia as a barrier to physical activity in adults living with type 1 diabetes: a pilot randomized controlled trial",
+   "abruf": {
+    "status": "keine_erlaubte_quelle",
+    "versuche": 0
+   },
+   "supplemente": ""
+  },
+  {
+   "doi": "10.1186/s13063-019-3876-4",
+   "pmcid": "PMC6938021",
+   "epmc_oa": "Y",
+   "unpaywall": "gold",
+   "openalex": "gold",
+   "fundstellen": [
+    {
+     "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6938021/fullTextXML",
+     "host_typ": "repository",
+     "lizenz": "cc by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://trialsjournal.biomedcentral.com/track/pdf/10.1186/s13063-019-3876-4",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://trialsjournal.biomedcentral.com/track/pdf/10.1186/s13063-019-3876-4",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6938021/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://figshare.com/articles/journal_contribution/A_cognitive_behavioral_therapy_intervention_to_reduce_fear_of_hypoglycemia_in_young_adults_with_type_1_diabetes_FREE_study_protocol_for_a_randomized_controlled_trial/18837119",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://doi.org/10.25417/uic.18837119",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://doi.org/10.25417/uic.18837119.v1",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://doi.org/10.25417/uic.18837119.v2",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://trialsjournal.biomedcentral.com/track/pdf/10.1186/s13063-019-3876-4",
+     "host_typ": "publisher",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host"
+    },
+    {
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6938021/",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "PMC/Repositorium"
+    },
+    {
+     "url": "https://figshare.com/articles/journal_contribution/A_cognitive_behavioral_therapy_intervention_to_reduce_fear_of_hypoglycemia_in_young_adults_with_type_1_diabetes_FREE_study_protocol_for_a_randomized_controlled_trial/18837119",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": true,
+     "begruendung": "Repositorium mit CC-Lizenz"
+    },
+    {
+     "url": "https://doi.org/10.25417/uic.18837119",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://doi.org/10.25417/uic.18837119.v1",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    },
+    {
+     "url": "https://doi.org/10.25417/uic.18837119.v2",
+     "host_typ": "repository",
+     "lizenz": "cc-by",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver"
+    }
+   ],
+   "titel": "A cognitive behavioral therapy intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes (FREE): study protocol for a randomized controll",
+   "titel_ref": "A cognitive behavioral therapy intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes (FREE): study protocol for a randomized controlled trial",
+   "abruf": {
+    "datei": "data/meta_nachbau/phase1_screening/primaerstudien/10.1371_journal.pone.0358881.d/10.1186_s13063-019-3876-4.xml",
+    "sha256": "e264c0c64bb51f487d553e7b5ba4417233c56db7c5c7c6f8abf36bc86c526d5f",
+    "bytes": 106741,
+    "status": "geladen_xml",
+    "fehler": "",
+    "versuche": 1
+   },
+   "supplemente": "2"
+  }
+ ],
+ "raten": {
+  "n": 8,
+  "automatisch": 5,
+  "verifiziert": 4,
+  "auto_quote": 0.625,
+  "veri_quote": 0.5
+ },
+ "grenzen": []
+}

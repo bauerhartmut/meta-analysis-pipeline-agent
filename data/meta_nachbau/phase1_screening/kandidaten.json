@@ -1,0 +1,1057 @@
+{
+ "stand": "2026-11-28T12:03:18+00:00",
+ "modus": "entdecken",
+ "kandidaten": [
+  {
+   "thema": "diabetes",
+   "doi": "10.1007/s00125-026-06789-0",
+   "pmcid": "PMC13714115",
+   "titel": "Interventions to reduce diabetes-related distress among adults with type 1 or type 2 diabetes: a systematic review and meta-analysis of randomised controlled trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 186,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 108,
+   "rct_ab2015": 83,
+   "studien": [
+    {
+     "doi": "10.1001/jamainternmed.2022.2947",
+     "titel": "Effect of a comprehensive telehealth intervention vs telemonitoring and care coordination in patients with persistently poor type 2 diabetes control: a randomized clinical trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.2337/dc18-0391",
+     "titel": "T1-REDEEM: a randomized controlled trial to reduce diabetes distress among adults with type 1 diabetes",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.2337/dc14-1416",
+     "titel": "The effect of a diabetes-specific cognitive behavioral treatment program (DIAMOS) for patients with diabetes and subclinical depression: results of a randomized controlled trial",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1136/bmjopen-2021-049238",
+     "titel": "ACTonDiabetes—a guided psychological internet intervention based on Acceptance and Commitment Therapy (ACT) for adults living with type 1 or 2 diabetes: results of a randomised controlled feasibility ",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.3389/fcdhc.2023.1209236",
+     "titel": "Internet-based cognitive-behavioral therapy is effective in reducing depressive symptomatology in type 1 diabetes: results of a randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.2196/13857",
+     "titel": "Web-based benefit-finding writing for adults with type 1 or type 2 diabetes: preliminary randomized controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.2337/dc16-0416",
+     "titel": "Kindness matters: a randomized controlled trial of a mindful self-compassion intervention improves depression, distress, and HbA1c among patients with diabetes",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1186/s12882-018-1183-z",
+     "titel": "The combined diabetes and renal control trial (C-DIRECT) - a feasibility randomised controlled trial to evaluate outcomes in multi-morbid patients with diabetes and on dialysis using a mixed methods a",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.2196/jmir.7274",
+     "titel": "Web-based cognitive behavior therapy for depression in people with diabetes mellitus: a randomized controlled trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1159/000520319",
+     "titel": "Evaluation of a stepped care approach to manage depression and diabetes distress in patients with type 1 diabetes and type 2 diabetes: results of a randomized controlled trial (ECCE HOMO Study)",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1007/s12671-013-0235-5",
+     "titel": "Individual mindfulness-based cognitive therapy for people with diabetes: a pilot randomized controlled trial",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1136/bmjopen-2023-072061",
+     "titel": "Impact of an acceptance and commitment therapy programme on HbA1c, self-management and psychosocial factors in adults with type 1 diabetes and elevated HbA1c levels: a randomised controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1136/bmjopen-2016-013295",
+     "titel": "The effect of guided self-determination on self-management in persons with type 1 diabetes mellitus and HbA 1c ≥64 mmol/mol: a group-based randomised controlled trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.2337/dc14-1599",
+     "titel": "Cognitive behavioral therapy versus sertraline in patients with depression and poorly controlled diabetes: the Diabetes and Depression (DAD) study: a randomized controlled multicenter trial",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1136/bmjdrc-2021-002631",
+     "titel": "Effects of an integrated mindfulness intervention for veterans with diabetes distress: a randomized controlled trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.2196/16729",
+     "titel": "A web-based mental health intervention to improve social and occupational functioning in adults with type 2 diabetes (The Springboard Trial): 12-month outcomes of a randomized controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1016/j.ijnurstu.2019.103407",
+     "titel": "The effects of an empowerment-based self-management intervention on empowerment level, psychological distress, and quality of life in patients with poorly controlled type 2 diabetes: a randomized cont",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1002/nur.22195",
+     "titel": "Effectiveness of a nurse-led mindfulness stress-reduction intervention on diabetes distress, diabetes self-management, and HbA1c levels among people with type 2 diabetes: a pilot randomized controlled",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1111/dme.12816",
+     "titel": "Effectiveness of tailored support for people with type 2 diabetes after a first acute coronary event: a multicentre randomized controlled trial (the Diacourse-ACE study)",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1186/s12913-019-4776-8",
+     "titel": "Effectiveness of motivational interviewing on improving care for patients with type 2 diabetes in China: a randomized controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.2337/dc16-0035",
+     "titel": "Health and psychosocial outcomes of a telephonic couples behavior change intervention in patients with poorly controlled type 2 diabetes: a randomized clinical trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1186/s12888-023-04546-w",
+     "titel": "Cognitive behavior therapy for diabetes distress, depression, health anxiety, quality of life and treatment adherence among patients with type-II diabetes mellitus: a randomized control trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.2337/dc18-2400",
+     "titel": "Program ACTIVE II: outcomes from a randomized, multistate community-based depression treatment for rural and urban adults with type 2 diabetes",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.3390/ijerph20010328",
+     "titel": "The TELE-DD randomised controlled trial on treatment adherence in patients with type 2 diabetes and comorbid depression: clinical outcomes after 18-month follow-up",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.3399/bjgp18x696185",
+     "titel": "Nurse-led psychological intervention for type 2 diabetes: a cluster randomised controlled trial (Diabetes-6 study) in primary care",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1016/j.cct.2018.04.007",
+     "titel": "COMRADE: a randomized trial of an individually tailored integrated care intervention for uncontrolled type 2 diabetes with depression and/or distress in the rural southeastern US",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.2147/dmso.s221245",
+     "titel": "Efficacy of acceptance and commitment therapy for emotional distress in the elderly with type 2 diabetes: a randomized controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1136/bmjdrc-2016-000307",
+     "titel": "Problem-solving therapy for adults with diabetic retinopathy and diabetes-specific distress: a pilot randomized controlled trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1177/26350106221133027",
+     "titel": "Cognitive behavioral therapy (CBT) telehealth augmented with a CBT smartphone application to address type 2 diabetes self-management: a randomized pilot trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1016/j.invent.2023.100658",
+     "titel": "An online acceptance, commitment, and self-compassion based treatment to decrease psychological distress in people with type 2 diabetes: a feasibility randomised-controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1370/afm.1798",
+     "titel": "Peer coaches to improve diabetes outcomes in rural Alabama: a cluster randomized trial",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1016/j.jcjd.2021.01.001",
+     "titel": "Self-management group education to reduce fear of hypoglycemia as a barrier to physical activity in adults living with type 1 diabetes: a pilot randomized controlled trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1080/08870446.2022.2060507",
+     "titel": "Initial evaluation of the Optimal Health Program for people with diabetes: 12-month outcomes of a randomised controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.20473/jn.v18i1.42714",
+     "titel": "Effects of the tailored intervention program in lowering blood glucose levels and diabetes distress among patients with diabetes in Indonesia: a randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.2337/dc16-1614",
+     "titel": "Effectiveness of HypoAware, a brief partly web-based psychoeducational intervention for adults with type 1 and insulin-treated type 2 diabetes and problematic hypoglycemia: a cluster randomized contro",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1038/s41598-023-37231-9",
+     "titel": "A randomized controlled trial for evaluating an occupational therapy self management intervention in adults with type 2 diabetes",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1111/dme.13346",
+     "titel": "The effect of an education programme (MEDIAS 2 BSC) of non-intensive insulin treatment regimens for people with type 2 diabetes: a randomized, multi-centre trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1093/tbm/ibac046",
+     "titel": "The impact of enhancing self-management support for diabetes in Community Health Centers through patient engagement and relationship building: a primary care pragmatic cluster-randomized trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.2337/dc17-1634",
+     "titel": "Occupational therapy intervention improves glycemic control and quality of life among young adults with diabetes: the resilient, empowered, active living with diabetes (REAL Diabetes) randomized contr",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1371/journal.pone.0218242",
+     "titel": "Effectiveness of a self-management support program for type 2 diabetes patients in the first years of illness: results from a randomized controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1016/j.diabres.2016.07.022",
+     "titel": "A randomized, controlled trial of a stress management intervention for Latinos with type 2 diabetes delivered by community health workers: outcomes for psychological wellbeing, glycemic control, and c",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1001/jamanetworkopen.2022.9975",
+     "titel": "Comparison of collaborative goal setting with enhanced education for managing diabetes-associated distress and hemoglobin A1c levels: a randomized clinical trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1016/j.diabet.2024.101563",
+     "titel": "Effects of nudge strategy-based dietary education intervention in patients with type 2 diabetes mellitus: a cluster randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.4103/ijcm.ijcm_843_22",
+     "titel": "Effectiveness of diabetes self-management education on distress and HbA1C among Indian type 2 diabetes mellitus patients: a randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.4093/dmj.2023.0298",
+     "titel": "Enhancing diabetes care through a mobile application: a randomized clinical trial on integrating physical and mental health among disadvantaged individuals",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1353/hpu.2024.a933280",
+     "titel": "Cluster randomized trial of diabetes group visits in community health centers across the Midwest",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1136/bmj.k1959",
+     "titel": "Effectiveness of text message based, diabetes self management support programme (SMS4BG): two arm, parallel randomised controlled trial",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1177/1932296820942286",
+     "titel": "A digital lifestyle program in outpatient treatment of type 2 diabetes: a randomized controlled study",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1089/tmj.2016.0265",
+     "titel": "Improved medication adherence and frequency of blood glucose self-testing using an m-health platform versus usual care in a multisite randomized clinical trial among people with type 2 diabetes in Ind",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1186/s12913-023-09188-y",
+     "titel": "Change in glycaemic control with structured diabetes self-management education in urban low-resource settings: multicentre randomised trial of effectiveness",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1016/j.jcjd.2016.10.012",
+     "titel": "Diabetes nurse case management in a Canadian tertiary care setting: results of a randomized controlled trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.13023/jah.0303.06",
+     "titel": "Addressing diabetes distress in self-management programs: results of a randomized feasibility study",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1136/bmjopen-2017-016009",
+     "titel": "Web-based self-management support for people with type 2 diabetes (HeLP-Diabetes): randomised controlled trial in English primary care",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1136/bmjopen-2021-050804",
+     "titel": "Patient-reported outcome measures for knowledge transfer and behaviour modification interventions in type 2 diabetes-the INDICA study: a multiarm cluster randomised controlled trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1093/ije/dyab072",
+     "titel": "Meta Salud Diabetes for cardiovascular disease prevention in Mexico: a cluster-randomized behavioural clinical trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1001/jamanetworkopen.2022.37960",
+     "titel": "Effectiveness of a health coaching intervention for patient-family dyads to improve outcomes among adults with diabetes: a randomized clinical trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1111/dme.14931",
+     "titel": "From clinic to community: a randomized controlled trial of a peer support model for adults with type 2 diabetes from specialty care settings in British Columbia",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1136/bmjopen-2014-007014",
+     "titel": "Lessons learnt from a cluster-randomised trial evaluating the effectiveness of self-management support (SMS) delivered by practice nurses in routine diabetes care",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1186/s40814-023-01318-x",
+     "titel": "The diabetes insulin self-management education (DIME) intervention for people with type 2 diabetes starting insulin: a pilot feasibility randomised controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1016/s2213-8587(24)00089-5",
+     "titel": "Comparing advanced hybrid closed loop therapy and standard insulin therapy in pregnant women with type 1 diabetes (CRISTAL): a parallel-group, open-label, randomised controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.2337/dc20-1447",
+     "titel": "Six months of hybrid closed-loop versus manual insulin delivery with fingerprick blood glucose monitoring in adults with type 1 diabetes: a randomized, controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.2337/dc21-1667",
+     "titel": "Closed-loop insulin delivery versus sensor-augmented pump therapy in older adults with type 1 diabetes (ORACL): a randomized, crossover trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1007/s40618-021-01624-2",
+     "titel": "Implantable and transcutaneous continuous glucose monitoring system: a randomized cross over trial comparing accuracy, efficacy and acceptance",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1111/dme.13561",
+     "titel": "A randomized controlled pilot study of continuous glucose monitoring and flash glucose monitoring in people with type 1 diabetes and impaired awareness of hypoglycaemia",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1089/dia.2023.0376",
+     "titel": "A randomized controlled trial assessing the impact of continuous glucose monitoring with a predictive hypoglycemia alert function on hypoglycemia in physical activity for people with type 1 diabetes (",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1016/j.diabres.2022.110147",
+     "titel": "Prevention of hypoglycemia by intermittent-scanning continuous glucose monitoring device combined with structured education in patients with type 1 diabetes mellitus: a randomized, crossover trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1177/2164957x221096590",
+     "titel": "Flash glucose monitoring with the freestyle libre 2: results from the flash-UK randomised controlled trial (on behalf of the study group)",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.2337/dc17-0133",
+     "titel": "The impact of continuous glucose monitoring on markers of quality of life in adults with type 1 diabetes: further findings from the DIAMOND randomized clinical trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1001/jama.2020.6928",
+     "titel": "Effect of continuous glucose monitoring on hypoglycemia in older adults with type 1 diabetes: a randomized clinical trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1016/s0140-6736(16)31535-5",
+     "titel": "Novel glucose-sensing technology and hypoglycaemia in type 1 diabetes: a multicentre, non-masked, randomised controlled trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1007/s00125-021-05555-8",
+     "titel": "Flash glucose monitoring and automated bolus calculation in type 1 diabetes treated with multiple daily insulin injections: a 26 week randomised, controlled, multicentre trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1016/s2213-8587(16)30193-0",
+     "titel": "Continuous glucose monitoring for patients with type 1 diabetes and impaired awareness of hypoglycaemia (IN CONTROL): a randomised, open-label, crossover trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.7326/m16-2855",
+     "titel": "Continuous glucose monitoring versus usual care in patients with type 2 diabetes receiving multiple daily insulin injections: a randomized trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1007/s13300-016-0223-6",
+     "titel": "Flash glucose-sensing technology as a replacement for blood glucose monitoring for the management of insulin-treated type 2 diabetes: a multicenter, open-label randomized controlled trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1111/dme.12849",
+     "titel": "Effects of self-monitoring of glucose on distress and self-efficacy in people with non-insulin-treated type 2 diabetes: a randomized controlled trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1016/s2213-8587(19)30385-7",
+     "titel": "Use of professional-mode flash glucose monitoring, at 3-month intervals, in adults with type 2 diabetes in general practice (GP-OSMOTIC): a pragmatic, open-label, 12-month, randomised controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1111/dme.13625",
+     "titel": "Effect of peer support on diabetes distress: a cluster randomized controlled trial",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1016/j.genhosppsych.2023.09.013",
+     "titel": "The impact of veteran support and resources for diabetes (iNSPiRED) on diabetes distress: results from a randomized, parallel-group trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1371/journal.pone.0120277",
+     "titel": "Impact of community based peer support in type 2 diabetes: a cluster randomised controlled trial of individual and/or group approaches",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1089/heq.2020.0002",
+     "titel": "Pilot cluster randomized controlled trial of integrative nutritional counseling versus standard diabetes self-management education for Chinese Americans with type 2 diabetes",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1111/dom.14949",
+     "titel": "IMpact of flash glucose monitoring in pEople with type 2 diabetes inadequately controlled with non-insulin antihyperglycaemic ThErapy (IMMEDIATE): a randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1155/2019/1073131",
+     "titel": "Effects of an outpatient diabetes self-management education on patients with type 2 diabetes in China: a randomized controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1186/s12955-015-0279-4",
+     "titel": "Treatment satisfaction and quality-of-life between type 2 diabetes patients initiating long- vs. intermediate-acting basal insulin therapy in combination with oral hypoglycemic agents–a randomized, pr",
+     "jahr": "2015"
+    }
+   ]
+  },
+  {
+   "thema": "diabetes",
+   "doi": "10.3389/fcdhc.2026.1922860",
+   "pmcid": "PMC13581737",
+   "titel": "Moisturizer formulations for diabetic foot xerosis: a systematic review and meta-analysis of randomized controlled trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 42,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 4,
+   "rct_ab2015": 4,
+   "studien": [
+    {
+     "doi": "10.1185/03007995.2015.1037731",
+     "titel": "Use of a urea, arginine and carnosine cream versus a standard emollient glycerol cream for treatment of severe xerosis of the feet in patients with type 2 diabetes: a randomized, 8 month, assessor-bli",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1111/dme.13402",
+     "titel": "Treatment by a moisturizer of xerosis and cracks of the feet in men and women with diabetes: a randomized, double-blind, placebo-controlled study",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1111/jdv.14095",
+     "titel": "Efficacy of an emollient cream in the treatment of xerosis in diabetic foot: a double-blind, randomized, vehicle-controlled clinical trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1016/j.jid.2020.03.945",
+     "titel": "Design and methodological issues of within-person (split-body) randomized controlled trials evaluating a topical treatment: a systematic review",
+     "jahr": "2023"
+    }
+   ]
+  },
+  {
+   "thema": "diabetes",
+   "doi": "10.1002/edm2.70264",
+   "pmcid": "PMC13472645",
+   "titel": "Effects of Zinc Supplementation on Glycemic Control, Insulin Resistance, Inflammation and Oxidative Stress in Diabetes: A Systematic Review and Meta-Analysis of Randomized Controll",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 39,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 10,
+   "rct_ab2015": 10,
+   "studien": [
+    {
+     "doi": "10.1016/j.diabres.2016.03.010",
+     "titel": "Zinc Supplementation for Improving Glucose Handling in Pre‐Diabetes: A Double Blind Randomized Placebo Controlled Pilot Study",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1016/j.jdiacomp.2015.07.001",
+     "titel": "Zinc Supplementation and the Effects on Metabolic Status in Gestational Diabetes: A Randomized, Double‐Blind, Placebo‐Controlled Trial",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1055/s-0035-1564146",
+     "titel": "Zinc Supplementation and the Effects on Pregnancy Outcomes in Gestational Diabetes: A Randomized, Double‐Blind, Placebo‐Controlled Trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1016/j.nut.2019.110702",
+     "titel": "Zinc Supplementation Improves Glucose Homeostasis in Patients With β‐Thalassemia Major Complicated With Diabetes Mellitus: A Randomized Controlled Trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1111/wrr.12537",
+     "titel": "The Effects of Zinc Supplementation on Wound Healing and Metabolic Status in Patients With Diabetic Foot Ulcer: A Randomized, Double‐Blind, Placebo‐Controlled Trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1002/ptr.7136",
+     "titel": "The Effect of Curcumin and Zinc Co‐Supplementation on Glycemic Parameters in Overweight or Obese Prediabetic Subjects: A Phase 2 Randomized, Placebo‐Controlled Trial With a Multi‐Arm, Parallel‐Group D",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1007/s00592-022-01888-x",
+     "titel": "The Effect of Zinc Supplementation on Glucose Homeostasis: A Randomised Double‐Blind Placebo‐Controlled Trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1007/s12011-021-02649-7",
+     "titel": "The Effects of Zinc Sulfate Supplementation on Serum Copeptin, C‐Reactive Protein and Metabolic Markers in Zinc‐Deficient Diabetic Patients on Hemodialysis: A Randomized, Double‐Blind, Placebo‐Control",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1016/j.clinbiochem.2019.05.008",
+     "titel": "Effects of Zinc Supplementation on Superoxide Dismutase Activity and Gene Expression, and Metabolic Parameters in Overweight Type 2 Diabetes Patients: A Randomized, Double‐Blind, Controlled Trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1155/2023/4875636",
+     "titel": "Profiling Inflammatory Biomarkers Following Curcumin Supplementation: An Umbrella Meta‐Analysis of Randomized Clinical Trials",
+     "jahr": "2023"
+    }
+   ]
+  },
+  {
+   "thema": "diabetes",
+   "doi": "10.1371/journal.pone.0358881",
+   "pmcid": "PMC13637911",
+   "titel": "Educational and behavioural interventions for reducing fear of hypoglycaemia in adults with type 2 diabetes: A systematic review and meta-analysis of randomised controlled trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 39,
+   "refs_quelle": "epmc_xml",
+   "k_text": 11,
+   "k_satz": "11",
+   "rct_refs": 8,
+   "rct_ab2015": 8,
+   "studien": [
+    {
+     "doi": "10.1016/j.jpsychores.2024.111679",
+     "titel": "FREE: a randomized controlled feasibility trial of a cognitive behavioral therapy and technology-assisted intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1136/bmj.l4898",
+     "titel": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.2196/59142",
+     "titel": "Effectiveness of King’s theory of goal attainment in blood glucose management for newly diagnosed patients with type 2 diabetes: randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1007/s00592-025-02549-5",
+     "titel": "Effects of a health education intervention based on the behavior change wheel on fear of hypoglycemia behavior in type 2 diabetes mellitus patients: a randomized controlled pilot trial",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.1186/s40359-020-00450-0",
+     "titel": "The effect of eye movement desensitization and reprocessing on the fear of hypoglycemia in type 2 diabetic patients: a randomized clinical trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1097/cin.0000000000001439",
+     "titel": "A digital diabetes clinic intervention for individuals starting insulin therapy: randomized controlled trial",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.1016/j.jcjd.2021.01.001",
+     "titel": "Self-management group education to reduce fear of hypoglycemia as a barrier to physical activity in adults living with type 1 diabetes: a pilot randomized controlled trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1186/s13063-019-3876-4",
+     "titel": "A cognitive behavioral therapy intervention to reduce fear of hypoglycemia in young adults with type 1 diabetes (FREE): study protocol for a randomized controlled trial",
+     "jahr": "2019"
+    }
+   ]
+  },
+  {
+   "thema": "diabetes",
+   "doi": "10.3390/nu18203312",
+   "pmcid": "PMC13708722",
+   "titel": "Impact of GLP-1 Receptor Agonists on Cognitive Performance in Adults at Risk of Alzheimer's Disease: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 38,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 10,
+   "rct_ab2015": 10,
+   "studien": [
+    {
+     "doi": "10.3389/fnagi.2016.00108",
+     "titel": "In Alzheimer’s Disease, 6-Month Treatment with GLP-1 Analog Prevents Decline of Brain Glucose Metabolism: Randomized, Placebo-Controlled, Double-Blind Clinical Trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1007/s40618-024-02320-7",
+     "titel": "Long-acting exenatide does not prevent cognitive decline in mild cognitive impairment: A proof-of-concept clinical trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1111/dom.14399",
+     "titel": "Glucagon-like peptide-1 receptor agonists improve biomarkers of inflammation and oxidative stress: A systematic review and meta-analysis of randomised controlled trials",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1136/bmj.l4898",
+     "titel": "RoB 2: A revised tool for assessing risk of bias in randomised trials",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1001/jamainternmed.2025.1189",
+     "titel": "Glucose-Lowering Medications, Glycemia, and Cognitive Outcomes: The GRADE Randomized Clinical Trial",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.2337/dc21-2064",
+     "titel": "Enhancement of Impaired Olfactory Neural Activation and Cognitive Capacity by Liraglutide, but Not Dapagliflozin or Acarbose, in Patients with Type 2 Diabetes: A 16-Week Randomized Parallel Comparativ",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1016/s1474-4422(20)30173-3",
+     "titel": "Effect of dulaglutide on cognitive impairment in type 2 diabetes: An exploratory analysis of the REWIND trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.2174/011570159x439787260312090015",
+     "titel": "The Efficacy of Glucagon-like Peptide-1 Receptor Agonists on Different Cognitive Domains: A Meta-analysis of Randomized Controlled Trials",
+     "jahr": "2026"
+    },
+    {
+     "doi": "10.1016/s0140-6736(26)00459-9",
+     "titel": "Efficacy and safety of oral semaglutide 14 mg (flexible dose) in early-stage symptomatic Alzheimer’s disease (evoke and evoke+): Two phase 3, randomised, placebo-controlled trials",
+     "jahr": "2026"
+    },
+    {
+     "doi": "10.1038/s41591-025-04106-7",
+     "titel": "Liraglutide in mild to moderate Alzheimer’s disease: A phase 2b clinical trial",
+     "jahr": "2026"
+    }
+   ]
+  },
+  {
+   "thema": "diabetes",
+   "doi": "10.1186/s40795-026-01424-y",
+   "pmcid": "PMC13640189",
+   "titel": "Oral magnesium supplements and insulin resistance in individuals with diabetes and pre-diabetes: an updated systematic review and meta-analysis of randomized controlled trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 0,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 0,
+   "rct_ab2015": 0,
+   "studien": []
+  },
+  {
+   "thema": "ernaehrung",
+   "doi": "10.3389/or.2026.1926991",
+   "pmcid": "PMC13755329",
+   "titel": "Comparative effects of exercise and nutritional interventions on muscle mass and body composition in adults with cancer: a systematic review and network meta-analysis of randomized",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 0,
+   "refs_quelle": "epmc_xml",
+   "k_text": 21,
+   "k_satz": "21",
+   "rct_refs": 0,
+   "rct_ab2015": 0,
+   "studien": []
+  },
+  {
+   "thema": "ernaehrung",
+   "doi": "10.1016/j.advnut.2026.100759",
+   "pmcid": "PMC13783233",
+   "titel": "Exercise, Dietary, and Combined Exercise-Dietary Interventions for Metabolic Syndrome: A Bayesian Network and Component Network Meta-Analysis of Randomized Controlled Trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 122,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 48,
+   "rct_ab2015": 41,
+   "studien": [
+    {
+     "doi": "10.2337/dc18-0836",
+     "titel": "Effect of a lifestyle intervention program with energy-restricted Mediterranean diet and exercise on weight loss and cardiovascular risk factors: one-year results of the PREDIMED-Plus trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.7326/m24-0859",
+     "titel": "Time-restricted eating in adults with metabolic syndrome: a randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1038/s41366-025-01822-5",
+     "titel": "Are low carbohydrate diet interventions beneficial for metabolic syndrome and its components? A systematic review and meta-analysis of randomized controlled trials",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.3390/nu10111577",
+     "titel": "The combined effect of promoting the Mediterranean diet and physical activity on metabolic risk factors in adults: a systematic review and meta-analysis of randomised controlled trials",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1136/bmj.l4898",
+     "titel": "RoB 2: a revised tool for assessing risk of bias in randomised trials",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1038/s41598-021-82372-4",
+     "titel": "Effects of very low volume high intensity versus moderate intensity interval training in obese metabolic syndrome patients: a randomized controlled study",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1024/0300-9831/a000462",
+     "titel": "Effect of the Mediterranean diet in combination with exercise on metabolic syndrome parameters: 1-year randomized controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.3945/ajcn.114.104026",
+     "titel": "Type and amount of dietary protein in the treatment of metabolic syndrome: a randomized controlled trial",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1159/000471485",
+     "titel": "Effect of a high-protein diet versus standard-protein diet on weight loss and biomarkers of metabolic syndrome: a randomized clinical trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1139/apnm-2020-0972",
+     "titel": "Aerobic training, resistance training, or their combination as a means to fight against excess weight and metabolic syndrome in obese students—which is the most effective modality? A randomized contro",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.4415/ann_16_02_24",
+     "titel": "Efficacy and safety of spinning exercise in middle-aged and older adults with metabolic syndrome: randomized control trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.3390/antiox12101847",
+     "titel": "Differential effects of very-low-volume exercise modalities on telomere length, inflammation, and cardiometabolic health in obese metabolic syndrome patients: a subanalysis from two randomized control",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1093/ajcn/nqab246",
+     "titel": "A lifestyle intervention with an energy-restricted Mediterranean diet and physical activity enhances HDL function: a substudy of the PREDIMED-Plus randomized controlled trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.3390/nu11122950",
+     "titel": "The effects of the Dietary Approaches to Stop Hypertension (DASH) diet on metabolic syndrome in hospitalized schizophrenic patients: a randomized controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1111/1753-0407.12614",
+     "titel": "Resistance training reduces metabolic syndrome and inflammatory markers in older women: a randomized controlled trial",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1016/j.xcrm.2022.100777",
+     "titel": "Time-restricted eating with or without low-carbohydrate diet reduces visceral fat and improves metabolic syndrome: a randomized trial, Cell Rep",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1113/jp285366",
+     "titel": "Efficacy of morning versus afternoon aerobic exercise training on reducing metabolic syndrome components: a randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1002/jcsm.13780",
+     "titel": "Long-term effects of high-intensity aerobic training on metabolic syndrome: an 8-year follow-up randomized clinical trial",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.1016/j.jesf.2020.06.004",
+     "titel": "The effects of aerobic, resistance, and combined exercises on the plasma irisin levels, HOMA-IR, and lipid profiles in women with metabolic syndrome: a randomized controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1016/j.nut.2019.110666",
+     "titel": "Effects of using high-intensity interval training and calorie restriction in different orders on metabolic syndrome: a randomized controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1016/j.joca.2023.05.014",
+     "titel": "A multidisciplinary lifestyle program for metabolic syndrome-associated osteoarthritis: the \"Plants for Joints\" randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.3390/nu12103213",
+     "titel": "Does the energy restriction intermittent fasting diet alleviate metabolic syndrome biomarkers? A randomized controlled trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1186/s12944-023-01940-x",
+     "titel": "Effect of resistance training and high-intensity interval training on metabolic parameters and serum level of Sirtuin1 in postmenopausal women with metabolic syndrome: a randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1186/s12902-024-01661-x",
+     "titel": "The effect of dietary approaches to stop hypertension (DASH) diet on fatty liver and cardiovascular risk factors in subjects with metabolic syndrome: a randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1016/j.anr.2024.01.006",
+     "titel": "Effects of a remote physical activity improvement program on male office workers with metabolic syndrome in their 30s and 40s with sedentary behavior: a randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1249/mss.0000000000003054",
+     "titel": "Reducing sedentary time and whole-body insulin sensitivity in metabolic syndrome: a 6-month randomized controlled trial",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.5935/abc.20160186",
+     "titel": "Lifestyle intervention on metabolic syndrome and its impact on quality of life: a randomized controlled trial",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.1007/s10865-016-9721-2",
+     "titel": "Lifestyle modification and weight reduction among low-income patients with the metabolic syndrome: the CHARMS randomized controlled trial",
+     "jahr": "2016"
+    },
+    {
+     "doi": "10.1186/s13063-016-1771-9",
+     "titel": "Physical activity and nutrition behaviour outcomes of a cluster-randomized controlled trial for adults with metabolic syndrome in Vietnam",
+     "jahr": "2017"
+    },
+    {
+     "doi": "10.2147/cia.s303920",
+     "titel": "The effect of a lifestyle intervention program using a mobile application for adults with metabolic syndrome, versus the effect of a program using a booklet: a pilot randomized controlled trial",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1186/s40798-021-00395-7",
+     "titel": "Exercise training intensity and the fitness-fatness index in adults with metabolic syndrome: a randomized trial, Sports Med",
+     "jahr": "2021"
+    },
+    {
+     "doi": "10.1038/s41598-024-51473-1",
+     "titel": "Exercise-induced effects on asprosin and indices of atherogenicity and insulin resistance in males with metabolic syndrome: a randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1007/s40200-020-00614-0",
+     "titel": "Low advanced glycation end product diet improves the central obesity, insulin resistance and inflammatory profiles in Iranian patients with metabolic syndrome: a randomized clinical trial",
+     "jahr": "2020"
+    },
+    {
+     "doi": "10.1016/j.ctim.2019.08.021",
+     "titel": "Modified alternate-day fasting vs. calorie restriction in the treatment of patients with metabolic syndrome: a randomized clinical trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1016/s2468-2667(19)30075-1",
+     "titel": "Telemonitoring-supported exercise training, metabolic syndrome severity, and work ability in company employees: a randomised controlled trial",
+     "jahr": "2019"
+    },
+    {
+     "doi": "10.1016/j.archger.2017.12.011",
+     "titel": "Effects of concurrent training on muscle strength in older adults with metabolic syndrome: a randomized controlled clinical trial",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1186/s13063-015-0950-4",
+     "titel": "Interactive web-based lifestyle intervention and metabolic syndrome: findings from the Red Ruby (a randomized controlled trial)",
+     "jahr": "2015"
+    },
+    {
+     "doi": "10.1016/j.numecd.2018.08.005",
+     "titel": "Comparison of a Mediterranean to a low-fat diet intervention in adults with type 1 diabetes and metabolic syndrome: a 6-month randomized trial",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1136/bjsports-2024-108481",
+     "titel": "High-intensity interval training for cardiometabolic health in adults with metabolic syndrome: a systematic review and meta-analysis of randomised controlled trials",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1080/02640414.2025.2544433",
+     "titel": "Effect of exercise on endothelial function in prehypertensive and hypertensive individuals: a network meta-analysis of randomised controlled trials",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.3390/obesities5040068",
+     "titel": "The combined effect of the Mediterranean diet and physical activity on the components of metabolic syndrome in adults: a systematic review of randomised controlled trials",
+     "jahr": "2025"
+    }
+   ]
+  },
+  {
+   "thema": "ernaehrung",
+   "doi": "10.3389/fnut.2026.1929818",
+   "pmcid": "PMC13696209",
+   "titel": "Effect of different dietary patterns on patients with type 2 diabetes: a systematic review and meta-analysis of randomized controlled trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 34,
+   "refs_quelle": "epmc_xml",
+   "k_text": 25,
+   "k_satz": "25",
+   "rct_refs": 6,
+   "rct_ab2015": 6,
+   "studien": [
+    {
+     "doi": "10.3390/ijerph191610429",
+     "titel": "Ketogenic diet benefits to weight loss, Glycemic control, and lipid profiles in overweight patients with type 2 diabetes mellitus: a Meta-analysis of randomized controlled trails",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.1093/ajcn/nqac154",
+     "titel": "Effect of a ketogenic diet versus Mediterranean diet on glycated hemoglobin in individuals with prediabetes and type 2 diabetes mellitus: the interventional keto-med randomized crossover trial",
+     "jahr": "2022"
+    },
+    {
+     "doi": "10.3390/nu16203533",
+     "titel": "Is fasting superior to continuous caloric restriction for weight loss and metabolic outcomes in obese adults? A systematic review and Meta-analysis of randomized clinical trials",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.1016/s0140-6736(17)33102-1",
+     "titel": "Primary care-led weight management for remission of type 2 diabetes (DiRECT): an open-label, cluster-randomised trial",
+     "jahr": "2018"
+    },
+    {
+     "doi": "10.1186/s12933-024-02426-5",
+     "titel": "Effects of dietary interventions and intermittent fasting on HDL function in obese individuals with T2DM: a randomized controlled trial",
+     "jahr": "2024"
+    },
+    {
+     "doi": "10.2337/dc18-0836",
+     "titel": "Effect of a lifestyle intervention program with energy-restricted Mediterranean diet and exercise on weight loss and cardiovascular risk factors: one-year results of the PREDIMED-plus trial",
+     "jahr": "2019"
+    }
+   ]
+  },
+  {
+   "thema": "ernaehrung",
+   "doi": "10.1002/alz.71997",
+   "pmcid": "PMC13778434",
+   "titel": "Multidomain interventions for dementia prevention: a large‑scale systematic review and meta‑analysis of 27 randomized controlled trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 0,
+   "refs_quelle": "epmc_xml",
+   "k_text": 27,
+   "k_satz": "27",
+   "rct_refs": 0,
+   "rct_ab2015": 0,
+   "studien": []
+  },
+  {
+   "thema": "ernaehrung",
+   "doi": "10.7759/cureus.117606",
+   "pmcid": "PMC13743133",
+   "titel": "Effectiveness of the Low Fermentable Oligosaccharides, Disaccharides, Monosaccharides, and Polyols Diet for Patients With Irritable Bowel Syndrome Managed in Primary and Secondary ",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 45,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 0,
+   "rct_ab2015": 0,
+   "studien": []
+  },
+  {
+   "thema": "ernaehrung",
+   "doi": "10.7759/cureus.115038",
+   "pmcid": "PMC13597135",
+   "titel": "Intracapsular Versus Extracapsular Tonsillectomy: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 24,
+   "refs_quelle": "epmc_xml",
+   "k_text": 0,
+   "k_satz": "",
+   "rct_refs": 0,
+   "rct_ab2015": 0,
+   "studien": []
+  },
+  {
+   "thema": "praevention",
+   "doi": "10.1002/edm2.70358",
+   "pmcid": "PMC13659930",
+   "titel": "Efficacy and Safety of Enlicitide in Hypercholesterolemia: A Systematic Review and Meta-Analysis of Randomized Controlled Trials.",
+   "journal": "",
+   "jahr": "2026",
+   "refs": 36,
+   "refs_quelle": "epmc_xml",
+   "k_text": 3,
+   "k_satz": "3",
+   "rct_refs": 6,
+   "rct_ab2015": 5,
+   "studien": [
+    {
+     "doi": "10.1016/j.jacc.2023.02.018",
+     "titel": "Phase 2b Randomized Trial of the Oral PCSK9 Inhibitor MK‐0616",
+     "jahr": "2023"
+    },
+    {
+     "doi": "10.1056/nejmoa2511002",
+     "titel": "A Placebo‐Controlled Trial of the Oral PCSK9 Inhibitor Enlicitide",
+     "jahr": "2026"
+    },
+    {
+     "doi": "10.1001/jama.2025.20620",
+     "titel": "Efficacy and Safety of Oral PCSK9 Inhibitor Enlicitide in Adults With Heterozygous Familial Hypercholesterolemia: A Randomized Clinical Trial",
+     "jahr": "2026"
+    },
+    {
+     "doi": "10.1016/j.jacc.2025.03.499",
+     "titel": "An Oral PCSK9 Inhibitor for Treatment of Hypercholesterolemia: The PURSUIT Randomized Trial",
+     "jahr": "2025"
+    },
+    {
+     "doi": "10.1016/j.jacc.2026.03.036",
+     "titel": "Oral PCSK9 Inhibitor Enlicitide Versus Oral Nonstatin Therapies: A Phase 3 Randomized Clinical Trial",
+     "jahr": "2026"
+    }
+   ]
+  }
+ ],
+ "themen": {
+  "diabetes": 6,
+  "ernaehrung": 6,
+  "praevention": 6
+ },
+ "grenzen": [],
+ "abfragen": {
+  "diabetes": "(TITLE:\"meta-analysis\") AND (TITLE:\"randomized\" OR TITLE:\"randomised\" OR TITLE:\"trial\" OR TITLE:\"RCT\") AND (ABSTRACT:diabetes)",
+  "ernaehrung": "(TITLE:\"meta-analysis\") AND (TITLE:\"randomized\" OR TITLE:\"randomised\" OR TITLE:\"trial\" OR TITLE:\"RCT\") AND (ABSTRACT:diet OR ABSTRACT:nutrition)",
+  "praevention": "(TITLE:\"meta-analysis\") AND (TITLE:\"randomized\" OR TITLE:\"randomised\" OR TITLE:\"trial\" OR TITLE:\"RCT\") AND (ABSTRACT:prevention)",
+  "digital_health": "(TITLE:\"meta-analysis\") AND (TITLE:\"randomized\" OR TITLE:\"randomised\" OR TITLE:\"trial\" OR TITLE:\"RCT\") AND (ABSTRACT:telemedicine OR ABSTRACT:\"digital health\" OR ABSTRACT:mHealth)",
+  "kardiovaskulaer": "(TITLE:\"meta-analysis\") AND (TITLE:\"randomized\" OR TITLE:\"randomised\" OR TITLE:\"trial\" OR TITLE:\"RCT\") AND (ABSTRACT:cardiovascular)"
+ }
+}

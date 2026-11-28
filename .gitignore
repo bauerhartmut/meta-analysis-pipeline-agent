@@ -201,3 +201,7 @@ docs/internal/goldstandard_entscheidung_*.md
 docs/internal/probelauf_eignung_20261110.md
 data/tudagpt_tokens.jsonl
 public_benchmark/extended_benchmark/iterativ/kontrolle/p5_positivkontrolle/ok.json
+
+# Phase-1-Screening: geladene Primaervolltexte und Laufprotokolle bleiben lokal
+data/meta_nachbau/phase1_screening/primaerstudien/
+data/meta_nachbau/phase1_screening/*.log
