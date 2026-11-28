@@ -107,7 +107,34 @@ Diabetes Obes Metab 2017; 19: 562–570.
 - Beim Ablegen prüfen: **16 Wochen** (Tabelle 1 der Metaanalyse) gegen
   „over 1 year" im Titel — diese Diskrepanz ist nur am Volltext auflösbar.
 
-## 4 Was danach passiert
+## 4 Erste Beschaffung am 2026-11-28: vier Fehlgriffe
+
+Alle vier geladenen PDFs wurden inhaltlich geprüft (DOI, Titelbegriffe,
+Erstautor, Jahr, Seiten aus dem PDF-Text — nicht der Dateiname). Keine der
+vier Dateien ist eine der gesuchten Studien. Sie liegen jetzt in
+`volltexte/_nicht_zugeordnet/`, das Protokoll in `beschaffung_verworfen.json`.
+
+| Datei | Was es tatsächlich ist | DOI | Warum es nicht passt |
+|---|---|---|---|
+| `dc141142.pdf` | Saxagliptin plus Dapagliflozin als Dual-Add-on, Diabetes Care 2015; 38: 376–383 | `10.2337/dc14-1142` | gleiches Heft und gleiches Jahr wie BN 2015, aber falscher Artikel — BN 2015 steht auf S. 403–411 |
+| `kosiborod-et-al-2017-…-sodium-glucose-cotransporter-2.pdf` | Kosiborod et al., CVD-REAL, Circulation 2017; 136: 249–259 | `10.1161/CIRCULATIONAHA.117.029190` | Beobachtungsstudie, keine der zehn RCTs |
+| `11892_2017_Article_916.pdf` | Jerram, Dang, Leslie: Epigenetik bei Typ-1-Diabetes, Curr Diab Rep 2017; 17: 89 | `10.1007/s11892-017-0916-x` | anderes Thema |
+| `2024-fishing-…-salmon-fishery.pdf` | del Valle et al., kommerzielle Lachsfischerei in British Columbia | — | anderes Fach; enthält den Co-Autor „Benjamin Neal" — genau die Falle einer Suche nach dem Nachnamen „Neal" |
+
+Lehre daraus: nicht nach Autor oder Dateiname suchen, sondern über DOI oder
+Heft und erste Seite. Und nach jedem Download prüfen lassen:
+
+```
+python scripts/pruefe_beschaffte_volltexte.py
+```
+
+Das Skript liest DOI, Titelbegriffe, Erstautor, Jahr und Seiten aus dem PDF,
+nennt die erkannte Studie oder sagt, dass es keine ist, und schreibt das
+Protokoll nach `beschaffung_pruefung.json`. Der Dateiname ist dabei egal;
+die passende Datei wird anschließend auf `jpw_2014.pdf`, `jr_2014.pdf`,
+`bn_2015.pdf` bzw. `ea_2016.pdf` umbenannt, damit die Skripte sie finden.
+
+## 5 Was danach passiert
 
 1. Ich prüfe je Datei PDF-Signatur, Textebene und Erstautor auf Seite 1–3
    (Identitätsprobe aus Phase B), berechne SHA-256 und trage Pfad + Prüfsumme

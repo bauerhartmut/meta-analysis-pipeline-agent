@@ -1,0 +1,76 @@
+{
+ "stand": "2026-11-28T09:56:59+00:00",
+ "ordner": "data/meta_nachbau/rebuild01_wu2019/volltexte",
+ "erwartet": [
+  {
+   "studie": "JPW 2014",
+   "datei": "jpw_2014.pdf"
+  },
+  {
+   "studie": "JR 2014",
+   "datei": "jr_2014.pdf"
+  },
+  {
+   "studie": "BN 2015",
+   "datei": "bn_2015.pdf"
+  },
+  {
+   "studie": "EA 2016",
+   "datei": "ea_2016.pdf"
+  }
+ ],
+ "befunde": [
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/ks_2016.pdf",
+   "name": "ks_2016.pdf",
+   "bytes": 1675256,
+   "sha256": "00da66e576518941ee5902ed63c80af5a1985b0fb41c06c7dba35ad1c1eae9f1",
+   "pdf_signatur": true,
+   "seiten": 10,
+   "textzeichen_seite1_3": 15072,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "",
+   "punkte": 3,
+   "kandidaten": [
+    {
+     "studie": "JR 2014",
+     "punkte": 3,
+     "belege": [
+      "Titelbegriff: titrated",
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "JPW 2014",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "BN 2015",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2015"
+     ]
+    },
+    {
+     "studie": "EA 2016",
+     "punkte": 0,
+     "belege": []
+    }
+   ],
+   "textauszug": "Articles © The authors | Journal compilation © J Clin Med Res and Elmer Press Inc™ | www.jocmr.org This is an open-access article distributed under the terms of the Creative Commons Attribution-NonCommercial 4.0 International License, which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited 805 Original Article J Clin"
+  }
+ ],
+ "zuordnung": {},
+ "offen": [
+  "JPW 2014",
+  "JR 2014",
+  "BN 2015",
+  "EA 2016"
+ ],
+ "nicht_zuordenbar": [],
+ "hinweis": "Zuordnung nur ueber PDF-Inhalt (DOI, Titelbegriffe, Erstautor, Jahr, Seiten); der Dateiname zaehlt nicht."
+}

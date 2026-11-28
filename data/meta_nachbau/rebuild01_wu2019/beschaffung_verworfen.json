@@ -1,0 +1,215 @@
+{
+ "stand": "2026-11-28T09:56:44+00:00",
+ "ordner": "data/meta_nachbau/rebuild01_wu2019/volltexte/_nicht_zugeordnet",
+ "erwartet": [
+  {
+   "studie": "JPW 2014",
+   "datei": "jpw_2014.pdf"
+  },
+  {
+   "studie": "JR 2014",
+   "datei": "jr_2014.pdf"
+  },
+  {
+   "studie": "BN 2015",
+   "datei": "bn_2015.pdf"
+  },
+  {
+   "studie": "EA 2016",
+   "datei": "ea_2016.pdf"
+  }
+ ],
+ "befunde": [
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/_nicht_zugeordnet/11892_2017_Article_916.pdf",
+   "name": "11892_2017_Article_916.pdf",
+   "bytes": 745157,
+   "sha256": "4f630316e2ac7ba6e6bb9cdd6e247b36600156e6bf28c27e6f7b3270ab07da94",
+   "pdf_signatur": true,
+   "seiten": 11,
+   "textzeichen_seite1_3": 14917,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "",
+   "punkte": 3,
+   "kandidaten": [
+    {
+     "studie": "EA 2016",
+     "punkte": 3,
+     "belege": [
+      "Titelbegriff: daisy",
+      "Jahr: 2017"
+     ]
+    },
+    {
+     "studie": "JPW 2014",
+     "punkte": 0,
+     "belege": []
+    },
+    {
+     "studie": "JR 2014",
+     "punkte": 0,
+     "belege": []
+    },
+    {
+     "studie": "BN 2015",
+     "punkte": 0,
+     "belege": []
+    }
+   ],
+   "textauszug": "PA THOGENESIS OF TYPE 1 DIABETES (A PUGLIESE, SECTION EDITOR) The Role of Epigenetics in Type 1 Diabetes Samuel T. Jerram1 & Mary N. Dang 1 & R. David Leslie 1,2 Published online: 16 August 2017 # The Author(s) 2017. This article is an open access publication Abstract Purpose of Review Epigenetics is defined as mitotically heri- table changes in gene expression that do not directly alter the DNA s"
+  },
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/_nicht_zugeordnet/2024-fishing-in-turbulent-waters-resilience-risk-and-trust-in-british-columbia-s-declining-commercial-salmon-fishery.pdf",
+   "name": "2024-fishing-in-turbulent-waters-resilience-risk-and-trust-in-british-columbia-s-declining-commercial-salmon-fishery.pdf",
+   "bytes": 1298783,
+   "sha256": "08a4e9ab2dfe1a439aa257104d89d0bb75cbf88ad0f75c2ed6484c3f8767481e",
+   "pdf_signatur": true,
+   "seiten": 17,
+   "textzeichen_seite1_3": 15714,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "",
+   "punkte": 3,
+   "kandidaten": [
+    {
+     "studie": "BN 2015",
+     "punkte": 3,
+     "belege": [
+      "Erstautor: Neal",
+      "Jahr: 2015"
+     ]
+    },
+    {
+     "studie": "JPW 2014",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "JR 2014",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "EA 2016",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2017"
+     ]
+    }
+   ],
+   "textauszug": "OPEN ACCESS | Research Article Fishing in turbulent waters: resilience, risk, and trust in British Columbia’s declining commercial salmon ﬁshery Elias del Valle a, Benjamin Neal a,b, Ilse Martínez-Candelas a, Patrick Dannc,D a w nW e b bd,a n d Loren McClenachan a,e aSchool of Environmental Studies, University of Victoria, Victoria BC, Canada;bDepartment of Biology, University of Victoria, Victori"
+  },
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/_nicht_zugeordnet/dc141142.pdf",
+   "name": "dc141142.pdf",
+   "bytes": 948044,
+   "sha256": "9b5ed219f669411561eebc8985c0cc96a84b0e7213f551a032c506f85c132f00",
+   "pdf_signatur": true,
+   "seiten": 8,
+   "textzeichen_seite1_3": 16074,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "",
+   "punkte": 4,
+   "kandidaten": [
+    {
+     "studie": "JR 2014",
+     "punkte": 4,
+     "belege": [
+      "Erstautor: Rosenstock",
+      "Journal: Diabetes Care",
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "BN 2015",
+     "punkte": 3,
+     "belege": [
+      "Journal: Diabetes Care",
+      "Jahr: 2015",
+      "Seiten: 403-411"
+     ]
+    },
+    {
+     "studie": "JPW 2014",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "EA 2016",
+     "punkte": 0,
+     "belege": []
+    }
+   ],
+   "textauszug": "Dual Add-on Therapy in Type 2 Diabetes Poorly Controlled With Metformin Monotherapy: A Randomized Double-Blind Trial of Saxagliptin Plus Dapaglif lozin Addition Versus Single Addition of Saxagliptin or Dapaglif lozin to Metformin Diabetes Care 2015;38:376 –383 | DOI: 10.2337/dc14-1142 OBJECTIVE This study compared the ef ﬁcacy and safety of dual add-on of saxagliptin plus dapagliﬂozin versus saxag"
+  },
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/_nicht_zugeordnet/kosiborod-et-al-2017-lower-risk-of-heart-failure-and-death-in-patients-initiated-on-sodium-glucose-cotransporter-2.pdf",
+   "name": "kosiborod-et-al-2017-lower-risk-of-heart-failure-and-death-in-patients-initiated-on-sodium-glucose-cotransporter-2.pdf",
+   "bytes": 863073,
+   "sha256": "1164fd59fc1fea0c52ecba7c1b1baab4fc4c4b951e5964ff0ff73ea088da023d",
+   "pdf_signatur": true,
+   "seiten": 11,
+   "textzeichen_seite1_3": 16892,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "",
+   "punkte": 4,
+   "kandidaten": [
+    {
+     "studie": "JPW 2014",
+     "punkte": 4,
+     "belege": [
+      "Titelbegriff: dapagliflozin",
+      "Erstautor: Wilding"
+     ]
+    },
+    {
+     "studie": "BN 2015",
+     "punkte": 3,
+     "belege": [
+      "Titelbegriff: canagliflozin",
+      "Jahr: 2015"
+     ]
+    },
+    {
+     "studie": "EA 2016",
+     "punkte": 3,
+     "belege": [
+      "Titelbegriff: dapagliflozin",
+      "Jahr: 2017"
+     ]
+    },
+    {
+     "studie": "JR 2014",
+     "punkte": 2,
+     "belege": [
+      "Titelbegriff: empagliflozin"
+     ]
+    }
+   ],
+   "textauszug": "Circulation. 2017;136:249–259. DOI: 10.1161/CIRCULATIONAHA.117.029190 July 18, 2017 249 ORIGINAL RESEARCH ARTICLE Editorial, see p 260 BACKGROUND: Reduction in cardiovascular death and hospitalization for heart failure (HHF) was recently reported with the sodium-glucose cotransporter-2 inhibitor (SGLT-2i) empagliflozin in patients with type 2 diabetes mellitus who have atherosclerotic cardiovascul"
+  }
+ ],
+ "zuordnung": {},
+ "offen": [
+  "JPW 2014",
+  "JR 2014",
+  "BN 2015",
+  "EA 2016"
+ ],
+ "nicht_zuordenbar": [
+  "11892_2017_Article_916.pdf",
+  "2024-fishing-in-turbulent-waters-resilience-risk-and-trust-in-british-columbia-s-declining-commercial-salmon-fishery.pdf",
+  "dc141142.pdf",
+  "kosiborod-et-al-2017-lower-risk-of-heart-failure-and-death-in-patients-initiated-on-sodium-glucose-cotransporter-2.pdf"
+ ],
+ "hinweis": "Zuordnung nur ueber PDF-Inhalt (DOI, Titelbegriffe, Erstautor, Jahr, Seiten); der Dateiname zaehlt nicht."
+}
