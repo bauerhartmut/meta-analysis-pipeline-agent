@@ -1,0 +1,40 @@
+studie;doi;outcome;einheit;zeitpunkt;intervention;n_int;n_ctrl;effekt;se;herkunft;zitat;status
+JPW 2009;10.2337/dc09-0517;HbA1c;%;Woche 12;Dapagliflozin 20 mg + Insulin;23;19;-0.78;0.204082;PMC2732143 Table 2 r06;Difference in change vs. placebo + insulin -0.78 (-1.2 to -0.4);berichtet
+JPW 2009;10.2337/dc09-0517;FPG;mmol/L;Woche 12;Dapagliflozin 20 mg + Insulin;23;22;-1.5206;0.646975;PMC2732143 Table 2 r12;Difference in change vs. placebo + insulin -27.4 (-50.3 to -4.6) mg/dl, umgerechnet durch 18.0182;berichtet_umgerechnet
+JPW 2009;10.2337/dc09-0517;Gewicht;kg;Woche 12;Dapagliflozin 20 mg + Insulin;23;22;-2.4;0.714286;PMC2732143 Table 2 r18;Difference in change vs. placebo + insulin -2.4 (-3.8 to -1.0);berichtet
+JPW 2009;10.2337/dc09-0517;Insulin;U/Tag;Woche 12;Dapagliflozin 20 mg + Insulin;24;22;-2.5;3.903061;PMC2732143 Table 2 r24;Difference in change vs. placebo + insulin -2.5 (-10.2 to 5.1);berichtet
+JPW 2009;10.2337/dc09-0517;PPG;mmol/L;Woche 12;Dapagliflozin 20 mg + Insulin;18;15;-3.3633;1.305109;PMC2732143 Table 2 r26-r28;Change from baseline 20 mg -41.9 (-74.8 to -8.9) vs Placebo 18.7 (-13.5 to 50.9) mg/dl, Differenz und SE abgeleitet, umgerechnet;abgeleitet
+JPW 2014;10.1111/dom.12187;HbA1c;%;Woche 104;Dapagliflozin 10 mg + Insulin;194;193;-0.35;0.102041;jpw_2014.pdf Table 2, 104 weeks, 10 mg;Difference vs. placebo (95% CI; p-value) -0.35 (-0.55, -0.15; 0.0007);berichtet
+JPW 2014;10.1111/dom.12187;FPG;mmol/L;Woche 104;Dapagliflozin 10 mg + Insulin;133;101;-0.31;0.298469;jpw_2014.pdf Table 2, 104 weeks, 10 mg;Difference vs. placebo (95% CI; p-value) -0.31 (-0.89, 0.28; 0.3065);berichtet
+JPW 2014;10.1111/dom.12187;Gewicht;kg;Woche 104;Dapagliflozin 10 mg + Insulin;141;107;-3.33;0.538265;jpw_2014.pdf Table 2, 104 weeks, 10 mg;Difference vs. placebo (95% CI; p-value) -3.33 (-4.38, -2.27; <0.0001);berichtet
+JPW 2014;10.1111/dom.12187;Insulin;U/Tag;Woche 104;Dapagliflozin 10 mg + Insulin;140;104;-19.2;3.214286;jpw_2014.pdf Table 2, 104 weeks, 10 mg;Difference vs. placebo (95% CI; p-value) -19.2 (-25.5, -12.9; <0.0001);berichtet
+JR 2014;10.2337/dc13-3055;HbA1c;%;Woche 18;Empagliflozin 25 mg + Insulin;189;188;-0.52;0.07;jr_2014.pdf Table 1, week 18;Difference vs. placebo (95% CI) -0.52 +/- 0.07 (-0.67 to -0.37);berichtet
+JR 2014;10.2337/dc13-3055;FPG;mmol/L;Woche 18;Empagliflozin 25 mg + Insulin;189;188;-1.55;0.226274;jr_2014.pdf, Results week 18;Adjusted mean +/- SE changes from baseline in FPG 0.19 +/- 0.16 (placebo) vs -1.36 +/- 0.16 (25 mg), Differenz und SE abgeleitet;abgeleitet
+JR 2014;10.2337/dc13-3055;Gewicht;kg;Woche 18;Empagliflozin 25 mg + Insulin;189;188;-1.88;0.254558;jr_2014.pdf, Results week 18;0.34 +/- 0.18 kg (placebo) vs -1.54 +/- 0.18 kg (25 mg), Differenz und SE abgeleitet;abgeleitet
+JR 2014;10.2337/dc13-3055;Insulin;U/Tag;Woche 52;Empagliflozin 25 mg + Insulin;189;188;-11.2;3.1;jr_2014.pdf Table 1, insulin week 52;Difference vs. placebo (95% CI) -11.2 +/- 3.1 (-17.2 to -5.2);berichtet
+JR 2014;10.2337/dc13-3055;DBP;mmHg;Woche 52;Empagliflozin 25 mg + Insulin;189;188;-2.0;0.848528;jr_2014.pdf, Results week 52;-2.5 +/- 0.6 vs -0.5 +/- 0.6 mmHg (P = 0.035), Differenz und SE abgeleitet;abgeleitet
+JR 2015;10.1111/dom.12503;HbA1c;%;Woche 18;Empagliflozin 25 mg + Insulin;;;-0.7;0.1;PMC5034797 Table 1 r12;Difference vs placebo (95% CI) -0.7 +/- 0.1 (-0.9, -0.5);berichtet
+JR 2015;10.1111/dom.12503;FPG;mmol/L;Woche 18;Empagliflozin 25 mg + Insulin;;;-1.6;0.3;PMC5034797 Table 1 r38;Difference vs placebo (95% CI) -1.6 +/- 0.3 (-2.1, -1.1);berichtet
+JR 2015;10.1111/dom.12503;Gewicht;kg;Woche 18;Empagliflozin 25 mg + Insulin;;;-0.9;0.8;PMC5034797 Table 1 r47;Difference vs placebo (95% CI) -0.9 +/- 0.8 (-2.5, 0.8);berichtet
+JR 2015;10.1111/dom.12503;Insulin;U/Tag;Woche 78;Empagliflozin 25 mg + Insulin;;;-5.9;2.3;PMC5034797 Table 1 r32;Difference vs placebo (95% CI) -5.9 +/- 2.3 (-10.4, -1.5);berichtet
+NI 2016;10.1186/s12933-016-0407-4;HbA1c;%;Ende Behandlung;Canagliflozin 100 mg + Insulin;76;70;-1.10;0.117347;PMC4912792 Table 2 r05;Difference (95 % CI) vs placebo (%) -1.10 (-1.33, -0.87);berichtet
+NI 2016;10.1186/s12933-016-0407-4;FPG;mmol/L;Ende Behandlung;Canagliflozin 100 mg + Insulin;75;70;-1.8093;0.387916;PMC4912792 Table 3 r05;Difference (95 % CI) vs placebo -32.6 (-46.3, -18.9) mg/dL, umgerechnet durch 18.0182;berichtet_umgerechnet
+NI 2016;10.1186/s12933-016-0407-4;Gewicht;kg;Ende Behandlung;Canagliflozin 100 mg + Insulin;75;70;-1.64;0.254558;PMC4912792 Table 3 r10/r13;LS mean (SE) change 0.15 (0.18) vs -1.49 (0.18) kg, Differenz und SE abgeleitet (Zeile r13 nennt -2.37 mit unklarer Einheit);abgeleitet
+NI 2016;10.1186/s12933-016-0407-4;SBP;mmHg;Ende Behandlung;Canagliflozin 100 mg + Insulin;76;70;-3.19;1.683673;PMC4912792 Table 3 r19;Difference (95 % CI) vs placebo -3.19 (-6.49, 0.11);berichtet
+NI 2016;10.1186/s12933-016-0407-4;DBP;mmHg;Ende Behandlung;Canagliflozin 100 mg + Insulin;76;70;-1.24;1.038265;PMC4912792 Table 3 r25;Difference (95 % CI) vs placebo -1.24 (-3.27, 0.80);berichtet
+HI 2016;10.1111/dom.12745;HbA1c;%;Ende Behandlung;Ipragliflozin + Insulin;168;87;-1.07;0.084184;PMC5484364 Table 2 r06;AMD (95% CI) [-1.07 (-1.24, -0.91)], p < .001;berichtet
+HI 2016;10.1111/dom.12745;FPG;mmol/L;Ende Behandlung;Ipragliflozin + Insulin;168;87;-2.23;0.242347;PMC5484364 Table 2 r11;AMD (95% CI) -2.23 (-2.70, -1.75);berichtet
+HI 2016;10.1111/dom.12745;Gewicht;kg;Ende Behandlung;Ipragliflozin + Insulin;168;87;-1.07;0.173469;PMC5484364 Table 2 r61;AMD (95% CI) -1.07 (-1.41, -0.73), p < .001;berichtet
+KS 2016;10.14740/jocmr2741w;HbA1c;%;Woche 24;Tofogliflozin + Insulin;19;15;-0.7;0.278780;PMC5047019 Table 3 r03;Adjusted mean change -0.3 (-0.60 to 0.02) vs -1.0 (-1.49 to -0.59), Differenz und SE abgeleitet;abgeleitet
+KS 2016;10.14740/jocmr2741w;FPG;mmol/L;Woche 24;Tofogliflozin + Insulin;19;15;-2.7973;0.660109;PMC5047019 Table 3 r06;-10.9 (-20.9 to -0.87) vs -61.3 (-81.86 to -39.76) mg/dL, Differenz und SE abgeleitet, umgerechnet;abgeleitet
+KS 2016;10.14740/jocmr2741w;Gewicht;kg;Woche 24;Tofogliflozin + Insulin;19;15;-3.5;0.918553;PMC5047019 Table 3 r09;0.6 (-0.28 to 1.39) vs -2.9 (-4.46 to -1.27), Differenz und SE abgeleitet;abgeleitet
+KS 2016;10.14740/jocmr2741w;Insulin;U/Tag;Woche 24;Tofogliflozin + Insulin;19;15;-7.7;1.832052;PMC5047019 Table 3 r12;5.1 (3.10 to 7.02) vs -2.6 (-5.57 to 0.45), Differenz und SE abgeleitet;abgeleitet
+KS 2016;10.14740/jocmr2741w;SBP;mmHg;Woche 24;Tofogliflozin + Insulin;19;15;-5.3;4.834716;PMC5047019 Table 3 r15;1.1 (-5.83 to 7.97) vs -4.2 (-10.66 to 2.33), Differenz und SE abgeleitet;abgeleitet
+KS 2016;10.14740/jocmr2741w;DBP;mmHg;Woche 24;Tofogliflozin + Insulin;19;15;-6.1;5.184300;PMC5047019 Table 3 r18;0.5 (-5.60 to 6.67) vs -5.6 (-13.71 to 2.49), Differenz und SE abgeleitet;abgeleitet
+YT 2017;10.1111/dom.12957;HbA1c;%;Woche 16;Tofogliflozin + Insulin;140;70;-1.07;0.090;PMC5637911 Table 2 r05;LS mean difference (s.e.) -1.07 (0.090), 95% CI -1.246, -0.890;berichtet
+YT 2017;10.1111/dom.12957;FPG;mmol/L;Woche 16;Tofogliflozin + Insulin;140;70;-1.7816;0.242530;PMC5637911 Table 2 r06;LS mean difference (s.e.) -32.1 (4.37) mg/dL, umgerechnet durch 18.0182;berichtet_umgerechnet
+YT 2017;10.1111/dom.12957;Gewicht;kg;Woche 16;Tofogliflozin + Insulin;140;70;-1.40;0.229;PMC5637911 Table 2 r12;LS mean difference (s.e.) -1.40 (0.229), 95% CI -1.847, -0.943;berichtet
+YT 2017;10.1111/dom.12957;SBP;mmHg;Woche 16;Tofogliflozin + Insulin;140;70;-2.2;1.93;PMC5637911 Table 2 r15;LS mean difference (s.e.) -2.2 (1.93);berichtet
+YT 2017;10.1111/dom.12957;DBP;mmHg;Woche 16;Tofogliflozin + Insulin;140;70;-2.9;1.26;PMC5637911 Table 2 r18;LS mean difference (s.e.) -2.9 (1.26);berichtet
+YT 2017;10.1111/dom.12957;Insulin;U/Tag;Woche 16;Tofogliflozin + Insulin;140;70;-1.3;0.52;PMC5637911 Table 2 r36;LS mean difference (s.e.) -1.3 (0.52), 95% CI -2.31, -0.25;berichtet
+YT 2017;10.1111/dom.12957;PPG;mmol/L;Woche 16;Tofogliflozin + Insulin;140;70;-3.7573;0.432902;PMC5637911 Table 2 r09;LS mean difference (s.e.) -67.7 (7.80) mg/dL, umgerechnet durch 18.0182;berichtet_umgerechnet

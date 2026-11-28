@@ -1,0 +1,8 @@
+outcome;einheit;k;wmd;ci_low;ci_high;se;i2_prozent;tau2;q;df;p_q;fixed_wmd;fixed_ci_low;fixed_ci_high;studien;hinweis
+HbA1c;%;8;-0.7899;-1.0126;-0.5672;0.1136;88.7;0.08554;61.947;7;0.0000;-0.7756;-0.8460;-0.7051;JPW 2009|JPW 2014|JR 2014|JR 2015|NI 2016|HI 2016|KS 2016|YT 2017;enthaelt abgeleitete/umgerechnete Werte: JPW 2014, KS 2016
+FPG;mmol/L;8;-1.6432;-2.1045;-1.1820;0.2353;76.3;0.31053;29.583;7;0.0001;-1.6264;-1.8363;-1.4166;JPW 2009|JPW 2014|JR 2014|JR 2015|NI 2016|HI 2016|KS 2016|YT 2017;enthaelt abgeleitete/umgerechnete Werte: JPW 2009, JPW 2014, JR 2014, KS 2016, NI 2016, YT 2017
+PPG;mmol/L;2;-3.7182;-4.5236;-2.9129;0.4109;0.0;0.00000;0.082;1;0.7745;-3.7182;-4.5236;-2.9129;JPW 2009|YT 2017;enthaelt abgeleitete/umgerechnete Werte: JPW 2009, YT 2017
+Insulin;U/Tag;6;-7.7082;-12.8006;-2.6157;2.5982;90.1;33.74602;50.420;5;0.0000;-2.5620;-3.4909;-1.6330;JPW 2009|JPW 2014|JR 2014|JR 2015|KS 2016|YT 2017;enthaelt abgeleitete/umgerechnete Werte: JPW 2014, KS 2016
+Gewicht;kg;8;-1.8151;-2.2964;-1.3338;0.2456;74.4;0.29069;27.296;7;0.0003;-1.5147;-1.7198;-1.3096;JPW 2009|JPW 2014|JR 2014|JR 2015|NI 2016|HI 2016|KS 2016|YT 2017;enthaelt abgeleitete/umgerechnete Werte: JPW 2014, JR 2014, KS 2016, NI 2016
+SBP;mmHg;3;-2.9257;-5.3310;-0.5204;1.2272;0.0;0.00000;0.407;2;0.8158;-2.9257;-5.3310;-0.5204;NI 2016|KS 2016|YT 2017;enthaelt abgeleitete/umgerechnete Werte: KS 2016
+DBP;mmHg;4;-2.0048;-3.1395;-0.8701;0.5789;0.0;0.00000;1.671;3;0.6433;-2.0048;-3.1395;-0.8701;JR 2014|NI 2016|KS 2016|YT 2017;enthaelt abgeleitete/umgerechnete Werte: JR 2014, KS 2016

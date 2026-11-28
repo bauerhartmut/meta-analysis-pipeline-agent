@@ -1,0 +1,770 @@
+##########################################################################################
+PMC2732143.xml
+
+== Table 1 (4 Spalten) :: Demographic and baseline characteristics of randomly assigned patients in the treatment cohort
+r00  | Placebo + insulin | 10 mg dapagliflozin + insulin | 20 mg dapagliflozin + insulin
+r01 n | 23 | 24 | 24
+r02 Age (years) | 58.4 ± 6.5 | 55.7 ± 9.2 | 56.1 ± 10.6
+r03 Sex |  |  | 
+r04 Male | 16 (69.6) | 13 (54.2) | 13 (54.2)
+r05 Female | 7 (30.4) | 11 (45.8) | 11 (45.8)
+r06 Race |  |  | 
+r07 White | 22 (95.7) | 22 (91.7) | 23 (95.8)
+r08 Black/African American | 0 | 1 (4.2) | 1 (4.2)
+r09 Asian | 0 | 1 (4.2) | 0
+r10 Other | 1 (4.3) | 0 | 0
+r11 Ethnicity* |  |  | 
+r12 Hispanic/Latino | 5 (21.7) | 3 (12.5) | 2 (8.3)
+r13 Non-Hispanic/Latino | 12 (52.2) | 14 (58.3) | 16 (66.7)
+r14 Not reported | 6 (26.1) | 7 (29.2) | 6 (25.0)
+r15 Weight (kg) | 101.8 ± 16.5 | 103.4 ± 10.2 | 101.2 ± 15.3
+r16 BMI (kg/m2) | 34.8 ± 4.6 | 35.5 ± 3.6 | 36.2 ± 4.6
+r17 Duration of type 2 diabetes (years) | 13.8 ± 7.3 | 11.8 ± 5.8 | 11.3 ± 5.6
+r18 Background antihyperglycemic medication |  |  | 
+r19 Metformin + insulin | 18 (78.3) | 19 (79.2) | 16 (66.7)
+r20 Metformin + insulin + TZD | 4 (17.4) | 2 (8.3) | 6 (25.0)
+r21 TZD + insulin | 1 (4.3) | 3 (12.5) | 2 (8.3)
+r22 Total daily insulin dose† | 90.0 (70.0–136.0) | 93.0 (67.5–136.0) | 84.5 (58.0–135.5)
+r23 A1C (%) | 8.4 ± 0.9 | 8.4 ± 0.7 | 8.5 ± 0.9
+r24 FPG (mg/dl) | 165.9 ± 51.5 | 156.0 ± 39.0 | 161.6 ± 55.0
+
+== Table 2 (5 Spalten) :: Baseline, with treatment, and change from baseline in efficacy parameters for randomly assigned patients in the treatmen
+r00  | n | Baseline* | Week 12 (LOCF)* | Change from baseline and differences in change vs. placebo + insulin*†
+r01 A1C (%) |  |  |  | 
+r02 Placebo + insulin | 19‡ | 8.3 ± 0.8 | 8.5 ± 0.8 | 0.09 (−0.2 to 0.4)
+r03 10 mg dapagliflozin+ insulin | 23‡ | 8.4 ± 0.7 | 7.8 ± 0.7 | −0.61 (−0.9 to −0.4)
+r04 Difference in change vs. placebo + insulin |  |  |  | −0.70 (−1.1 to −0.3)
+r05 20 mg dapagliflozin+ insulin | 23‡ | 8.5 ± 0.9 | 7.8 ± 0.6 | −0.69 (−0.9 to −0.4)
+r06 Difference in change vs. placebo + insulin |  |  |  | −0.78 (−1.2 to −0.4)
+r07 FPG (mg/dl) |  |  |  | 
+r08 Placebo + insulin | 22‡ | 166.8 ± 52.6 | 180.8 ± 56.9 | 17.8 (1.4 to 34.2)
+r09 10 mg dapagliflozin + insulin | 23‡ | 155.7 ± 39.8 | 160.5 ± 38.7 | 2.4 (−13.6 to 18.3)
+r10 Difference in change vs. placebo + insulin |  |  |  | −15.4 (−38.4 to 7.5)
+r11 20 mg dapagliflozin + insulin | 23‡ | 157.9 ± 53.0 | 149.4 ± 32.0 | −9.6 (−25.6 to 6.3)
+r12 Difference in change vs. placebo + insulin |  |  |  | −27.4 (−50.3 to −4.6)
+r13 Body weight (kg) |  |  |  | 
+r14 Placebo + insulin | 22‡ | 101.3 ± 16.7 | 99.4 ± 16.7 | −1.9 (−2.9 to −0.9)
+r15 10 mg dapagliflozin + insulin | 23‡ | 102.8 ± 9.9 | 98.2 ± 9.4 | −4.5 (−5.5 to −3.5)
+r16 Difference in change vs. placebo + insulin |  |  |  | −2.6 (−4.0 to −1.2)
+r17 20 mg dapagliflozin + insulin | 23‡ | 102.1 ± 15.0 | 97.8 ± 14.1 | −4.3 (−5.3 to −3.3)
+r18 Difference in change vs. placebo + insulin |  |  |  | −2.4 (−3.8 to −1.0)
+r19 TDDI (units) |  |  |  | 
+r20 Placebo + insulin | 22‡ | 54.1 ± 27.3 | 55.7 ± 26.5 | 1.7 (−3.8 to 7.2)
+r21 10 mg dapagliflozin + insulin | 24‡ | 52.4 ± 24.4 | 51.3 ± 20.1 | −1.4 (−6.6 to 3.9)
+r22 Difference in change vs. placebo + insulin |  |  |  | −3.1 (−10.7 to 4.6)
+r23 20 mg dapagliflozin + insulin | 24‡ | 54.5 ± 36.3 | 53.5 ± 32.1 | −0.8 (−6.1 to 4.5)
+r24 Difference in change vs. placebo + insulin |  |  |  | −2.5 (−10.2 to 5.1)
+r25 PPG (mg/dl) |  |  |  | 
+r26 Placebo + insulin | 15‡ | 312.6 ± 82.2 | 331.3 ± 46.8 | 18.7 (−13.5 to 50.9)
+r27 10 mg dapagliflozin + insulin | 19‡ | 320.2 ± 51.4 | 286.0 ± 55.1 | −34.3 (−67.5 to −1.1)
+r28 20 mg dapagliflozin + insulin | 18‡ | 314.5 ± 71.8 | 272.6 ± 51.2 | −41.9 (−74.8 to −8.9)
+
+== Table 3 (4 Spalten) :: Adverse and special interest events, double-blind treatment period for patients in the treatment cohort
+r00  | Placebo + insulin | 10 mg dapagliflozin + insulin | 20 mg dapagliflozin + insulin
+r01 n | 23 | 24 | 24
+r02 Overall adverse events* |  |  | 
+r03 At least one adverse event | 15 (65.2) | 18 (75.0) | 16 (66.7)
+r04 At least one serious adverse event | 1 (4.3)† |  | 1 (4.2)‡
+r05 Adverse event leading to discontinuation of study medication | 1 (4.3)§ | 1 (4.2)‖ | 1 (4.2)¶
+r06 Most common adverse events (frequency >5% in any treatment group) |  |  | 
+r07 Nausea | 1 (4.3) | 1 (4.2) | 3 (12.5)
+r08 Pollakiuria | 4 (17.4) | 2 (8.3) | 3 (12.5)
+r09 Vomiting |  |  | 3 (12.5)
+r10 Vulvovaginal mycotic infection |  |  | 3 (12.5)
+r11 Anxiety |  |  | 2 (8.3)
+r12 Back pain | 2 (8.7) | 3 (12.5) | 2 (8.3)
+r13 Dry mouth |  |  | 2 (8.3)
+r14 Nasopharyngitis | 2 (8.7) | 2 (8.3) | 2 (8.3)
+r15 Edema, peripheral |  |  | 2 (8.3)
+r16 Abdominal pain, upper | 2 (8.7) |  | 1 (4.2)
+r17 Fatigue |  | 2 (8.3) | 1 (4.2)
+r18 Influenza | 2 (8.7) | 1 (4.2) | 1 (4.2)
+r19 Pain in extremity | 1 (4.3) | 2 (8.3) | 1 (4.2)
+r20 Thirst | 1 (4.3) | 2 (8.3) | 1 (4.2)
+r21 Upper respiratory tract infection | 2 (8.7) | 2 (8.3) | 1 (4.2)
+r22 Headache | 2 (8.7) | 3 (12.5) | 
+r23 Pharyngolaryngeal pain |  | 2 (8.3) | 
+r24 Procedural pain | 2 (8.7) |  | 
+r25 Adverse events of special interest |  |  | 
+r26 Urinary tract infection |  |  | 1 (4.2)
+r27 Genital tract infection (total patients with an event) | 1 (4.3) |  | 5 (20.8)
+r28 Vulvovaginal mycotic infection |  |  | 3 (12.5)
+r29 Balanitis candida |  |  | 1 (4.2)
+r30 Vaginal candidiasis |  |  | 1 (4.2)
+r31 Genital infection, fungal | 1 (4.3) |  | 
+r32 Events of hypoglycemia |  |  | 
+r33 Total patients with hypoglycemia | 3 (13.0) | 7 (29.2) | 6 (25.0)
+r34 Major episode of hypoglycemia# | 1 (4.3) |  | 
+r35 Discontinuation due to lack of glycemic control |  |  | 
+r36 Overall | 2 (8.7) | 1 (4.2) | 
+r37 Before up-titration of insulin | 1 (4.3) |  | 
+r38 On or after day of up-titration of insulin | 1 (4.3) | 1 (4.2) | 
+##########################################################################################
+PMC4912792.xml
+
+== Table 1 (3 Spalten) :: Patient demographics and baseline characteristics (full analysis set)
+r00  | Placebo (N = 70) | Canagliflozin 100 mg (N = 76)
+r01 Sex, N (%) |  | 
+r02 Male | 49 (70.0) | 44 (57.9)
+r03 Female | 21 (30.0) | 32 (42.1)
+r04 Age (years) |  | 
+r05 Mean ± SD | 56.1 ± 10.9 | 59.7 ± 9.4
+r06 Duration of diabetes (years) |  | 
+r07 Mean ± SD | 12.34 ± 8.21 | 15.18 ± 8.61
+r08 Body weight (kg) |  | 
+r09 Mean ± SD | 69.68 ± 13.13 | 69.95 ± 13.93
+r10 BMI (kg/m2) |  | 
+r11 Mean ± SD | 25.99 ± 4.40 | 26.88 ± 4.82
+r12 Waist circumference (cm) |  | 
+r13 Mean ± SD | 90.80 ± 10.97 | 92.93 ± 11.87
+r14 Diabetic complications, N (%) |  | 
+r15 All | 48 (68.6) | 50 (65.8)
+r16 Retinopathy | 26 (37.1) | 35 (46.1)
+r17 Neuropathy | 13 (18.6) | 14 (18.4)
+r18 Nephropathy | 28 (40.0) | 31 (40.8)
+r19 Nondiabetic complications, N (%) |  | 
+r20 Hypertension | 40 (57.1) | 48 (63.2)
+r21 Dyslipidemia | 49 (70.0) | 63 (82.9)
+r22 HbA1c (%) |  | 
+r23 Mean ± SD | 8.85 ± 0.84 | 8.89 ± 0.81
+r24 Fasting plasma glucose (mg/dL) |  | 
+r25 Mean ± SD | 169.1 ± 52.6 | 169.9 ± 44.4
+r26 Fasting C-peptide (ng/mL) |  | 
+r27 Mean ± SD | 1.018 ± 0.776 | 0.959 ± 0.703
+r28 HOMA2- %B (%) |  | 
+r29 Mean ± SD | 24.18 ± 13.84 | 22.62 ± 11.24
+r30 eGFR (mL/min/1.73 m2) |  | 
+r31 Mean ± SD | 86.1 ± 21.7 | 83.8 ± 18.4
+r32 Daily dose of insulin (unit) |  | 
+r33 Mean ± SD | 28.1 ± 14.0 | 31.1 ± 15.1
+r34 Daily dose of insulin by insulin regimen (unit) |  | 
+r35 Premixed |  | 
+r36 N | 26 | 28
+r37 Mean ± SD | 29.0 ± 11.6 | 33.1 ± 14.7
+r38 Intermediate-acting |  | 
+r39 N | 0 | 0
+r40 Mean ± SD | – | –
+r41 Long-acting |  | 
+r42 N | 24 | 24
+r43 Mean ± SD | 20.9 ± 12.2 | 20.5 ± 12.3
+r44 Premixed + rapid-or short-acting |  | 
+r45 N | 1 | 0
+r46 Mean ± SD | 16.0 | –
+r47 Intermediate + rapid-or short-acting |  | 
+r48 N | 0 | 0
+r49 Mean ± SD | – | –
+r50 Long-acting + rapid-or short-acting |  | 
+r51 N | 19 | 24
+r52 Mean ± SD | 36.7 ± 14.9 | 39.5 ± 12.1
+
+== Table 2 (3 Spalten) :: Effect of canagliflozin on HbA1c levels
+r00  | Placebo | Canagliflozin 100 mg
+r01 Total |  | 
+r02 N | 70 | 76
+r03 Mean (SD) baseline (%) | 8.85 (0.84) | 8.89 (0.81)
+r04 LS mean (SE) change (%)a | 0.13 (0.08) | −0.97 (0.08)
+r05 Difference (95 % CI) vs placebo (%) | – | −1.10 (−1.33, −0.87)
+r06 p value |  | <0.001
+r07 N | 66 | 73
+r08 LS mean (SE) change (%)b | 0.15 (0.08) | −0.98 (0.08)
+r09 Difference (95 % CI) vs placebo (%) | – | −1.13 (−1.36, −0.89)
+r10 p value | – | <0.001
+r11 Each insulin regimen |  | 
+r12 Premixed |  | 
+r13 N | 26 | 28
+r14 Mean (SD) baseline (%) | 8.70 (0.82) | 8.73 (0.73)
+r15 LS mean (SE) change (%)a | −0.01 (0.13) | −0.89 (0.12)
+r16 Difference (95 % CI) vs placebo (%) | – | −0.88 (−1.24, −0.52)
+r17 p value | – | <0.001
+r18 Long-acting |  | 
+r19 N | 24 | 24
+r20 Mean (SD) baseline (%) | 8.89 (0.85) | 9.02 (0.87)
+r21 LS mean (SE) change (%)a | 0.26 (0.12) | −1.18 (0.12)
+r22 Difference (95 % CI) vs placebo (%) | – | −1.44 (−1.79, −1.09)
+r23 p value | – | <0.001
+r24 Premixed + rapid- or short-acting |  | 
+r25 N | 1 | 0
+r26 Mean (SD) baseline (%) | 7.50 (−) | –
+r27 LS mean (SE) change (%)a | 0.10 (0.00) | –
+r28 Long-acting + rapid- or short-acting |  | 
+r29 N | 19 | 24
+r30 Mean (SD) baseline (%) | 9.09 (0.80) | 8.96 (0.83)
+r31 LS mean (SE) change (%)a | 0.17 (0.19) | −0.83 (0.17)
+r32 Difference (95 % CI) vs placebo (%) | – | −1.00 (−1.51, −0.49)
+r33 p value | – | <0.001
+
+== Table 3 (3 Spalten) :: Effect of canagliflozin on secondary endpoints
+r00 Parameters | Placebo | Canagliflozin 100 mg
+r01 FPG (mg/dL) |  | 
+r02 N | 70 | 75
+r03 Mean (SD) baseline | 169.1 (52.6) | 170.6 (44.4)
+r04 LS mean (SE) changea | −1.4 (5.0) | −34.1 (4.8)
+r05 Difference (95 % CI) vs placebo | – | −32.6 (−46.3, −18.9)
+r06 p value | – | <0.001
+r07 Body weight (kg) |  | 
+r08 N | 70 | 75
+r09 Mean (SD) baseline | 69.68 (13.13) | 70.19 (13.86)
+r10 LS mean (SE) changea | 0.15 (0.18) | −1.49 (0.18)
+r11 (%) |  | 
+r12 LS mean (SE) percent changea | 0.24 (0.26) | −2.13 (0.25)
+r13 Difference (95 % CI) vs placebo | – | −2.37 (−3.09, −1.65)
+r14 p value | – | <0.001
+r15 SBP (mmHg) |  | 
+r16 N | 70 | 76
+r17 Mean (SD) baseline | 129.95 (16.32) | 136.85 (12.01)
+r18 LS mean (SE) changea | −0.40 (1.19) | −3.58 (1.14)
+r19 Difference (95 % CI) vs placebo | – | −3.19 (−6.49, 0.11)
+r20 p value | – | 0.058
+r21 DBP (mmHg) |  | 
+r22 N | 70 | 76
+r23 Mean (SD) baseline | 77.23 (10.87) | 78.34 (10.18)
+r24 LS mean (SE) changea | −0.31 (0.74) | −1.55 (0.71)
+r25 Difference (95 % CI) vs placebo | – | −1.24 (−3.27, 0.80)
+r26 p value | – | 0.232
+r27 Triglyceride (mg/dL) |  | 
+r28 N | 70 | 75
+r29 Mean (SD) baseline | 144.0 (114.0) | 124.5 (112.3)
+r30 LS mean (SE) changea | −4.0 (7.7) | −7.8 (7.4)
+r31 Difference (95 % CI) vs placebo | – | −3.8 (−25.0, 17.3)
+r32 p value | – | 0.721
+r33 HDL-cholesterol (mg/dL) |  | 
+r34 N | 70 | 75
+r35 Mean (SD) baseline | 57.6 (16.9) | 61.9 (16.1)
+r36 LS mean (SE) changea | −0.5 (1.0) | 3.3 (1.0)
+r37 Difference (95 % CI) vs placebo | – | 3.7 (1.0, 6.5)
+r38 p value | – | 0.007
+r39 Proinsulin/C-peptide |  | 
+r40 N | 69 | 74
+r41 Mean (SD) baseline | 0.0267 (0.0323) | 0.0235 (0.0380)
+r42 LS mean (SE) changea | 0.0003 (0.0016) | −0.0024 (0.0015)
+r43 Difference (95 % CI) vs placebo | – | −0.0026 (−0.0070, 0.0017)
+r44 p value | – | 0.235
+r45 HOMA2- %B (%) |  | 
+r46 N | 69 | 74
+r47 Mean (SD) baseline | 24.26 (13.92) | 22.23 (11.12)
+r48 LS mean (SE) changea | 0.88 (1.42) | 10.15 (1.37)
+r49 Difference (95 % CI) vs placebo | – | 9.27 (5.35, 13.19)
+r50 p value | – | <0.001
+
+== Table 4 (5 Spalten) :: Summary of safety data (safety analysis set)
+r00  | Placebo |  | Canagliflozin 100 mg | 
+r01  | (N = 71) |  | (N = 75) | 
+r02  | n (%) | 95 % CI | n (%) | 95 % CI
+r03 Adverse events | 46 (64.8) | 52.5–75.8 | 51 (68.0) | 56.2–78.3
+r04 Adverse drug reactions | 16 (22.5) | 13.5–34.0 | 30 (40.0) | 28.9–52.0
+r05 Serious adverse events | 1 (1.4) | 0.0–7.6 | 3 (4.0) | 0.8–11.2
+r06 Serious adverse drug reactions | 0 (0.0) | 0.0–5.1 | 0 (0.0) | 0.0–4.8
+r07 Adverse events leading to discontinuation | 0 (0.0) | 0.0–5.1 | 1 (1.3) | 0.0–7.2
+r08 Adverse drug reactions leading to discontinuation | 0 (0.0) | 0.0–5.1 | 0 (0.0) | 0.0–4.8
+r09 Deaths | 0 (0.0) | 0.0–5.1 | 0 (0.0) | 0.0–4.8
+r10 AEs of special interest |  |  |  | 
+r11 Documented hypoglycemiaa | 21 (29.6) |  | 30 (40.0) | 
+r12 Hypoglycemia | 15 (21.1) |  | 19 (25.3) | 
+r13 Blood glucose decreased | 11 (15.5) |  | 20 (26.7) | 
+r14 Urinary tract infection | 0 (0) |  | 1 (1.3) | 
+r15 Cystitis | 0 (0) |  | 1 (1.3) | 
+r16 Osmotic diuresis | 2 (2.8) |  | 4 (5.3) | 
+r17 Pollakiuria | 1 (1.4) |  | 4 (5.3) | 
+r18 Polyuria | 0 (0) |  | 3 (4.0) | 
+r19 Thirst | 1 (1.4) |  | 1 (1.3) | 
+r20 Fracture | 1 (1.4) |  | 0 (0) | 
+r21 Foot Fracture | 1 (1.4) |  | 0 (0) | 
+r22 Skin disorder | 0 (0) |  | 2 (2.7) | 
+r23 Seborrheic dermatitis | 0 (0) |  | 1 (1.3) | 
+r24 Urticaria | 0 (0) |  | 1 (1.3) | 
+r25 Ketone bodies | 2 (2.8) |  | 3 (4.0) | 
+r26 Blood ketone bodies increased | 2 (2.8) |  | 3 (4.0) | 
+r27 (Number of female patients) | (N = 22) |  | (N = 31) | 
+r28 Vulvovaginitis | 0 (0) |  | 1 (3.2) | 
+r29 Genital candidiasis | 0 (0) |  | 1 (3.2) | 
+
+== Table 5 (6 Spalten) :: Incidence of hypoglycemia classified according to insulin regimen
+r00  | Total | Premixed | Long-acting | Premixed + rapid- or short-acting | Long-acting + rapid- or short-acting
+r01 Placebo |  |  |  |  | 
+r02 Number of patients | N = 71 | N = 26 | N = 24 | N = 1 | N = 20
+r03 Hypoglycemia n (%) | 21 (29.6) | 6 (23.1) | 5 (20.8) | 1 (100.0) | 9 (45.0)
+r04 Cumulative exposure (subject-year) | 21.3 | 7.87 | 7.25 | 0.31 | 5.88
+r05 Number of events | 96 | 33 | 29 | 3 | 31
+r06 Incidence per subject-year exposure | 4.51 | 4.19 | 4.00 | 9.78 | 5.28
+r07 Canagliflozin 100 mg |  |  |  |  | 
+r08 Number of patients | N = 75 | N = 28 | N = 24 | – | N = 23
+r09 Hypoglycemia n (%) | 30 (40.0) | 12 (42.9) | 8 (33.3) | – | 10 (43.5)
+r10 Cumulative exposure (subject-year) | 22.57 | 8.35 | 7.17 |  | 7.06
+r11 Number of events | 180 | 50 | 64 |  | 66
+r12 Incidence per subject-year exposure | 7.97 | 5.99 | 8.93 |  | 9.35
+
+== Table 6 (6 Spalten) :: Incidence of hypoglycemia in patients with insulin dose reduction
+r00 Type of insulin regimen | Total (N = 3) | Premixed (N = 1) | Long-acting (N = 1) | Premixed + rapid- or short-acting (N = 1) | Long-acting + rapid- or short-acting (N = 0)
+r01 Placebo |  |  |  |  | 
+r02 Before first dose reduction |  |  |  |  | 
+r03 Cumulative exposure (subject-year) | 0.72 | 0.23 | 0.26 | 0.23 | –
+r04 Number of events | 16 | 14 | 0 | 2 | –
+r05 Incidence per subject-year exposure | 22.31 | 60.88 | 0 | 8.70 | –
+r06 After first dose reduction |  |  |  |  | 
+r07 Cumulative exposure (subject-year) | 0.18 | 0.08 | 0.03 | 0.08 | –
+r08 Number of events | 5 | 4 | 0 | 1 | –
+r09 Incidence per subject-year exposure | 27.26 | 52.18 | 0 | 13.04 | –
+##########################################################################################
+PMC5034797.xml
+
+== Table 1 (4 Spalten) :: Summary of changes in glycated haemoglobin, plasma glucose, insulin dose and body weight at weeks 18 and 78
+r00  | Placebo | Empagliflozin 10 mg | Empagliflozin 25 mg
+r01 Primary endpoint |  |  | 
+r02 HbA1c at baseline |  |  | 
+r03 % | 8.1 ± 0.1 | 8.3 ± 0.1 | 8.3 ± 0.1
+r04 mmol/mol | 65 ± 0.8 | 67 ± 0.8 | 68 ± 0.9
+r05 HbA1c at week 18 |  |  | 
+r06 % | 8.1 ± 0.1 | 7.7 ± 0.1 | 7.6 ± 0.1
+r07 mmol/mol | 65 ± 1.1 | 60 ± 1.0 | 59 ± 0.9
+r08 Change from baseline in HbA1c |  |  | 
+r09 % | 0.0 ± 0.1 | −0.6 ± 0.1 | −0.7 ± 0.1
+r10 mmol/mol | −0.1 ± 0.8 | −6.2 ± 0.8 | −7.8 ± 0.8
+r11 Difference vs placebo (95% CI) |  |  | 
+r12 % | — | −0.6 ± 0.1 (−0.8, −0.4) | −0.7 ± 0.1 (−0.9, −0.5)
+r13 mmol/mol |  | −6.1 ± 1.1 (−8.2, −3.9) | −7.7 ± 1.1 (−9.8, −5.5)
+r14 p value |  | <0.001 | <0.001
+r15 Key secondary endpoints |  |  | 
+r16 HbA1c at baseline |  |  | 
+r17 % | 8.1 ± 0.1 | 8.3 ± 0.1 | 8.3 ± 0.1
+r18 mmol/mol | 65 ± 0.8 | 67 ± 0.8 | 67 ± 0.9
+r19 HbA1c at week 78 |  |  | 
+r20 % | 8.1 ± 0.1 | 7.8 ± 0.1 | 7.6 ± 0.1
+r21 mmol/mol | 65 ± 1.2 | 61 ± 0.9 | 60 ± 1.0
+r22 Change from baseline in HbA1c |  |  | 
+r23 % | 0.0 ± 0.1 | −0.5 ± 0.1 | −0.6 ± 0.1
+r24 mmol/mol | −0.2 ± 1.0 | −5.2 ± 0.9 | −7.0 ± 1.0
+r25 Difference vs placebo (95% CI) |  |  | 
+r26 % | — | −0.5 ± 0.1 (−0.7, −0.2) | −0.6 ± 0.1 (−0.9, −0.4)
+r27 mmol/mol |  | −5.0 ± 1.3 (−7.7, −2.5) | −6.8 ± 1.3 (−9.5, −4.2)
+r28 p value |  | <0.001 | <0.001
+r29 Insulin dose at baseline, IU | 47.8 ± 3.1 | 45.1 ± 2.6 | 48.4 ± 2.8
+r30 Insulin dose at week 78, IU | 52.6 ± 3.0 | 44.4 ± 2.3 | 48.0 ± 2.8
+r31 Change from baseline in insulin dose, IU | 5.5 ± 1.6 | −1.2 ± 1.5 | −0.5 ± 1.6
+r32 Difference vs placebo (95% CI) | — | −6.7 ± 2.2 (−10.9, −2.4) | −5.9 ± 2.3 (−10.4, −1.5)
+r33 p value |  | 0.002 | 0.009
+r34 Secondary endpoints |  |  | 
+r35 FPG at baseline, mmol/l | 7.9 ± 0.2 | 7.7 ± 0.2 | 8.1 ± 0.2
+r36 FPG at week 18, mmol/l | 8.4 ± 0.3 | 6.8 ± 0.2 | 6.9 ± 0.2
+r37 Change from baseline in FPG, mmol/l | 0.6 ± 0.2 | −1.0 ± 0.2 | −1.1 ± 0.2
+r38 Difference vs placebo (95% CI) | — | −1.6 ± 0.2 (−2.1, −1.1) | −1.6 ± 0.3 (−2.1, −1.1)
+r39 p value |  | <0.001 | <0.001
+r40 FPG at week 78, mmol/l | 8.0 ± 0.2 | 7.2 ± 0.2 | 7.1 ± 0.2
+r41 Change from baseline in FPG, mmol/l | 0.2 ± 0.2 | −0.6 ± 0.2 | −0.8 ± 0.2
+r42 Difference vs placebo (95% CI) | — | −0.7 ± 0.3 (−1.2, −0.2) | −1.0 ± 0.3 (−1.5, −0.5)
+r43 p value |  | 0.005 | <0.001
+r44 Body weight at baseline, kg | 90.5 ± 1.7 | 91.6 ± 1.5 | 94.7 ± 1.7
+r45 Body weight at week 18, kg | 90.4 ± 1.8 | 89.9 ± 1.5 | 93.9 ± 2.1
+r46 Change from baseline in body weight, kg | 0.0 ± 0.6 | −1.7 ± 0.6 | −0.9 ± 0.6
+r47 Difference vs placebo (95% CI) | — | −1.7 ± 0.8 (−3.3, −0.1) | −0.9 ± 0.8 (−2.5, 0.8)
+r48 p value |  | 0.035 | 0.293
+r49 Body weight at week 78, kg | 91.2 ± 1.9 | 89.4 ± 1.5 | 92.7 ± 1.7
+r50 Change from baseline in body weight, kg | 0.7 ± 0.5 | −2.2 ± 0.5 | −2.0 ± 0.5
+r51 Difference vs placebo (95% CI) | — | −2.9 ± 0.7 (−4.3, −1.5) | −2.8 ± 0.7 (−4.2, −1.3)
+r52 p value |  | <0.001 | <0.001
+
+== Table 2 (4 Spalten) :: Summary of adverse events
+r00  | Placebo N = 170 | Empagliflozin 10 mg N = 169 | Empagliflozin 25 mg N = 155
+r01 ≥1AE(s) | 148 (87) | 143 (85) | 135 (87)
+r02 ≥1 drug‐related* AE(s) | 52 (31) | 65 (38) | 68 (44)
+r03 ≥1AE(s) leading to discontinuation | 13 (8) | 19 (11) | 20 (13)
+r04 ≥1 serious AE(s) | 28 (16) | 28 (17) | 28 (18)
+r05 Deaths | 1 (1) | 0 | 0
+r06 AEs with frequency ≥5% in any group (by preferred term) |  |  | 
+r07 Hypoglycaemia | 56 (33) | 56 (33) | 55 (35)
+r08 Nasopharyngitis | 22 (13) | 20 (12) | 17 (11)
+r09 Urinary tract infection | 13 (8) | 21 (12) | 16 (10)
+r10 Hyperglycaemia | 17 (10) | 16 (9) | 15 (10)
+r11 Upper respiratory tract infection | 10 (6) | 18 (11) | 13 (8)
+r12 Back pain | 13 (8) | 11 (7) | 13 (8)
+r13 Dizziness | 12 (7) | 18 (11) | 7 (5)
+r14 Diarrhoea | 13 (8) | 10 (6) | 11 (7)
+r15 Nausea | 12 (7) | 9 (5) | 8 (5)
+r16 Arthralgia | 10 (6) | 6 (4) | 8 (5)
+r17 Cough | 9 (5) | 6 (4) | 4 (3)
+r18 Headache | 5 (3) | 5 (3) | 8 (5)
+r19 Depression | 4 (2) | 11 (7) | 2 (1)
+r20 Vomiting | 5 (3) | 4 (2) | 8 (5)
+r21 Fatigue | 2 (1) | 10 (6) | 4 (3)
+r22 Hypertension | 12 (7) | 1 (1) | 3 (2)
+r23 Confirmed hypoglycaemic AEs [plasma glucose ≤3.9 mmol/l (≤70 mg/dl) and/or requiring assistance] | 60 (35) | 61 (36) | 56 (36)
+r24 Symptomatic [glucose concentration ≥3.0 to ≤3.9 mmol/l (≥54 to ≤70 mg/dl) accompanied by typical symptoms of hypoglycaemia but not requiring assistance]† | 22 (13) | 28 (17) | 21 (14)
+r25 Symptomatic hypoglycaemic AEs† [glucose concentration <3.0 mmol/l (<54 mg/dl) accompanied by typical symptoms of hypoglycaemia but not requiring assistance] | 29 (17) | 22 (13) | 31 (20)
+r26 Severe hypoglycaemic events† (events requiring assistance) | 0 | 0 | 2 (1)
+r27 Events consistent with urinary tract infection‡ | 15 (9) | 25 (15) | 18 (12)
+r28 By gender |  |  | 
+r29 Male | 3 (3) | 5 (5) | 7 (8)
+r30 Female | 12 (15) | 20 (26) | 11 (18)
+r31 Number of events per patient |  |  | 
+r32 0 | 155 (91) | 144 (85) | 137 (88)
+r33 1 | 10 (6) | 20 (12) | 12 (8)
+r34 2 | 4 (2) | 2 (1) | 3 (2)
+r35 3 or 4 | 0 | 3 (2) | 1 (1)
+r36 ≥5 | 1 (1) | 0 | 2 (1)
+r37 Events consistent with genital infection§ | 3 (2) | 13 (8) | 8 (5)
+r38 By gender |  |  | 
+r39 Male | 0 | 7 (8) | 4 (4)
+r40 Female | 3 (4) | 6 (8) | 4 (6)
+r41 Number of events per patient |  |  | 
+r42 0 | 167 (98) | 156 (92) | 147 (95)
+r43 1 | 3 (2) | 11 (7) | 7 (5)
+r44 2 | 0 | 1 (1) | 0
+r45 3 or 4 | 0 | 1 (1) | 0
+r46 ≥5 | 0 | 0 | 1 (1)
+##########################################################################################
+PMC5047019.xml
+
+== Table 1 (2 Spalten) :: Insulin Dose Algorithm
+r00 Mean pre-breakfast glucose value and/or mean pre-dinner glucose value (mg/dL) | Adjustment of basal insulin or mixed insulin dose (units)
+r01 ≤ 56 | -4
+r02 56 - 80 | -2
+r03 81 - 110 | No adjustment
+r04 111 - 126 | 1
+r05 127 - 144 | 2
+r06 145 - 162 | 3
+r07 ≥ 163 | ≥ 4
+
+== Table 2 (4 Spalten) :: Demographic and Baseline Patient Characteristics
+r00  | Insulin (n = 15) | Insulin + tofogliflozin (n = 19) | Glargine + tofogliflozin (n = 19)
+r01 Mean age (SD), years | 62.0 (10.1) | 54.1 (11.5) | 56.6 (12.5)
+r02 Male, n (%) | 10 (66.6) | 10 (52.6) | 8 (42.1)
+r03 Mean weight (SD), kg | 69.8 (15.6) | 83.6 (20.5) | 79.2 (22.1)
+r04 Mean BMI (SD), kg/m2 | 26.2 (3.9) | 30.2 (5.1) | 29.2 (7.0)
+r05 Mean duration of type 2 diabetes (SD), years | 17.2 (8.3) | 12.7 (4.2) | 15.3 (5.9)
+r06 Mean duration of insulin treatment (SD), years | 7.1 (3.3) | 6.8 (2.8) | 6.9 (4.8)
+r07 Insulin regimen, n (%) |  |  | 
+r08 Basal | 1 (6.6) | 2 (10.5) | 0 (0.0)
+r09 Mix | 13 (86.6) | 11 (57.9) | 12 (63.1)
+r10 Bolus + basal | 1 (6.6) | 6 (31.6) | 7 (36.8)
+r11 Mean total insulin dose (SD), U | 35.9 (16.0) | 42.2 (23.1) | 39.9 (12.1)
+r12 Background OAD, n (%) |  |  | 
+r13 Sulphonylurea | 2 (13.3) | 5 (26.3) | 4 (21.0)
+r14 DPP4 inhibitor | 7 (46.6) | 8 (42.1) | 10 (52.6)
+r15 Metformin | 10 (66.6) | 11 (57.9) | 15 (78.9)
+r16 Others | 1 (6.7) | 0 (0.0) | 0 (0.0)
+r17 Mean HbA1c (SD), % | 8.1 (0.3) | 9.0 (1.2) | 8.8 (0.9)
+r18 Mean fasting plasma glucose (SD), mg/dL | 165.0 (16.6) | 185.5 (24.6) | 171.9 (24.1)
+r19 Concomitant medications, n (%) |  |  | 
+r20 Antihypertensive agents | 11 (73.3) | 10 (52.6) | 15 (78.9)
+r21 Lipid-lowering agents | 9 (60.0) | 13 (68.4) | 13 (68.4)
+r22 Acetylsalicylic acid | 1 (6.6) | 1 (5.2) | 0 (0.0)
+r23 Mean eGFR (SD), mL/min/1.73 m2 | 85.3 (23.1) | 89.4 (34.6) | 91.7 (29.3)
+r24 Mean SBP (SD), mm Hg | 126.4 (9.5) | 127.5 (13.7) | 130.5 (5.9)
+r25 Mean DBP (SD), mm Hg | 74.3 (12.9) | 76.4 (13.3) | 74.6 (10.3)
+r26 Mean total cholesterol (SD), mg/dL | 173.3 (20.0) | 179.1 (25.3) | 180.6 (26.8)
+r27 Mean triglycerides (SD), mg/dL | 147.8 (72.2) | 166.6 (114.4) | 152.9 (55.8)
+r28 Mean LDL cholesterol (SD), mg/dL | 102.2 (19.2) | 103.2 (17.3) | 108.6 (24.2)
+r29 Mean HDL cholesterol (SD), mg/dL | 54.5 (12.5) | 54.0 (12.5) | 54.5 (10.1)
+
+== Table 3 (4 Spalten) :: Efficacy at 24 weeks
+r00  | Insulin (n = 15) | Insulin + tofogliflozin (n = 19) | Glargine + tofogliflozin (n = 19)
+r01 HbA1c, % |  |  | 
+r02 Baseline (SD) | 8.1 (0.3) | 9.0 (1.2) | 8.8 (0.9)
+r03 Adjusted mean change from baseline (95% CI; P-value) | -0.3 (-0.60 to 0.02; 0.062) | -1.0 (-1.49 to -0.59; 0.0001) | -0.8 (-1.28 to -0.22; 0.008)
+r04 Fasting plasma glucose, mg/dL |  |  | 
+r05 Baseline (SD) | 165.0 (16.6) | 185.5 (24.6) | 171.9 (24.1)
+r06 Adjusted mean change from baseline (95% CI; P-value) | -10.9 (-20.9 to -0.87; 0.0359) | -61.3 (-81.86 to -39.76; < 0.0001) | -33.1 (-46.41 to -19.73; 0.0001)
+r07 Total weight, kg |  |  | 
+r08 Baseline (SD) | 69.8 (15.6) | 83.6 (20.5) | 79.2 (22.1)
+r09 Adjusted mean change from baseline (95% CI; P-value) | 0.6 (-0.28 to 1.39; 0.1772) | -2.9 (-4.46 to -1.27; 0.0014) | -3.4 (-4.87 to -1.91; 0.0002)
+r10 Mean daily insulin dose, U |  |  | 
+r11 Baseline (SD) | 35.9 (16.0) | 42.2 (23.1) | 39.9 (12.1)
+r12 Adjusted mean change from baseline (95% CI; P-value) | 5.1 (3.10 to 7.02; < 0.0001) | -2.6 (-5.57 to 0.45; 0.091) | -12.7 (-15.2 to -10.2; < 0.0001)
+r13 Systolic blood pressure, mm Hg |  |  | 
+r14 Baseline (SD) | 126.4 (9.5) | 127.5 (13.7) | 130.5 (5.9)
+r15 Adjusted mean change from baseline (95% CI; P-value) | 1.1 (-5.83 to 7.97; 0.7341) | -4.2 (-10.66 to 2.33; 0.1937) | -7.8 (-15.27 to -0.26; 0.0435)
+r16 Diastolic blood pressure, mm Hg |  |  | 
+r17 Baseline (SD) | 74.3 (12.9) | 76.4 (13.3) | 74.6 (10.3)
+r18 Adjusted mean change from baseline (95% CI; P-value) | 0.5 (-5.60 to 6.67; 0.8548) | -5.6 (-13.71 to 2.49; 0.1623) | -3.3 (-8.68 to 2.06; 0.2083)
+r19 HDL cholesterol, mg/dL |  |  | 
+r20 Baseline (SD) | 54.5 (12.5) | 54.0 (12.5) | 54.5 (10.1)
+r21 Adjusted mean change from baseline (95% CI; P-value) | 2.3 (-4.15 to 8.93; 0.4429) | 1.8 (-1.01 to 4.68; 0.1925) | -1.57 (3.61 to 0.46; 0.1191)
+r22 Triglycerides, mg/dL |  |  | 
+r23 Baseline (SD) | 147.8 (72.2) | 166.6 (114.4) | 152.9 (55.8)
+r24 Adjusted mean change from baseline (95% CI; P-value) | -0.85 (-22.40 to 20.71; 0.9333) | -13.1 (-59.31 to 33.09; 0.5572) | -25.6 (-44.39 to -6.89; 0.0112)
+r25 LDL cholesterol, mg/dL |  |  | 
+r26 Baseline (SD) | 102.2 (19.2) | 103.2 (17.3) | 108.6 (24.2)
+r27 Adjusted mean change from baseline (95% CI; P-value) | 2.0 (-5.00 to 9.00; 0.5455) | 2.2 (-4.28 to 8.73; 0.4807) | 2.2 (-4.28 to 8.72; 0.4807)
+r28 Total cholesterol, mg/dL |  |  | 
+r29 Baseline (SD) | 102.2 (19.2) | 103.2 (17.3) | 108.6 (24.2)
+r30 Adjusted mean change from baseline (95% CI; P-value) | 2.0 (-5.00 to 9.00; 0.5455) | 2.2 (-4.28 to 8.73; 0.4807) | 2.2 (-4.28 to 8.72; 0.4807)
+r31 eGFR, mL/min/1.73 m2 |  |  | 
+r32 Baseline (SD) | 85.3 (23.1) | 89.4 (34.6) | 91.7 (29.3)
+r33 Adjusted mean change from baseline (95% CI; P-value) | -10.9 (-20.73 to -1.00; 0.0332) | -8.8 (-14.28 to -3.28; 0.0037) | -3.2 (-11.56 to 5.14; 0.4282)
+
+== Table 4 (4 Spalten) :: Treatment-Emergent Adverse Events
+r00  | Insulin (n = 15) | Insulin + tofogliflozin (n = 19) | Glargine + tofogliflozin (n = 19)
+r01 Hypoglycemia (n) | 4 | 5 | 4
+##########################################################################################
+PMC5484364.xml
+
+== Table 1 (4 Spalten) :: Baseline characteristics
+r00  | Placebo | Ipragliflozin | p‐value
+r01  | N = 87 | N = 168 | 
+r02 Male | 51 (58.6) | 105 (62.5) | .589 1
+r03 Age (years) | 59.2 ± 9.3 | 58.7 ± 11.1 | .723 2
+r04 Age ≥ 65 years | 24 (27.6) | 58 (34.5) | .322 1
+r05 Body weight, kg | 70.32 ± 12.17 | 69.05 ± 11.61 | .415 2
+r06 Height, cm | 163.03 ± 9.74 | 164.08 ± 8.86 | .384 2
+r07 BMI, kg/m2 | 26.42 ± 3.81 | 25.61 ± 3.53 | .089 2
+r08 SBP, mm Hg | 131.6 ± 14.7 | 131.2 ± 14.0 | .838 2
+r09 DBP, mm Hg | 77.0 ± 11.0 | 76.8 ± 10.1 | .910 2
+r10 Duration of diabetes mellitus, months | 171.4 ± 102.5 | 151.1 ± 93.5 | .115 2
+r11 Patients who entered a washout period before the observation period | 24 (27.6) | 43 (25.6) | .765 1
+r12 HbA1c, mmol/mol | 70.8 ± 9.5 | 71.2 ± 8.4 | .723 2
+r13 HbA1c, % | 8.62 ± 0.86 | 8.67 ± 0.77 | .640 2
+r14 FPG, mmol/L | 8.91 ± 2.41 | 8.87 ± 2.53 | .921 2
+r15 FPG mg/dL | 160.5 ± 43.4 | 159.9 ± 45.7 | .921 2
+r16 C‐peptide, nmol/L | 0.36 ± 0.23 | 0.33 ± 0.21 | .327 2
+r17 eGFR, mL/min/1.73 m2 | 80.11 ± 21.94 | 83.98 ± 20.27 | .162 2
+r18 eGFR ≥ 90 mL/min/1.73 m2 | 20 (23.0) | 59 (35.1) | .063 1
+r19 Insulin type |  |  | .953 1
+r20 Mixed | 24 (27.6) | 50 (29.8) | 
+r21 Intermediate‐acting | 6 (6.9) | 11 (6.5) | 
+r22 Long‐acting | 57 (65.5) | 107 (63.7) | 
+r23 Total insulin dose (units/day) |  |  | .693 1
+r24 <15 | 30 (34.5) | 59 (35.1) | 
+r25 ≥15 to <30 | 41 (47.1) | 71 (42.3) | 
+r26 ≥30 | 16 (18.4) | 38 (22.6) | 
+
+== Table 2 (4 Spalten) :: Efficacy variables
+r00  |  | Placebo(N = 87) | Ipragliflozin(N = 168)
+r01 HbA1c, mmol/mol [%] | Baseline / EOT | 70.8 ± 9.5 / 73.7 ± 11.7 | 71.2 ± 8.4 / 62.5 ± 8.9
+r02  |  | [8.62 ± 0.86 / 8.90 ± 1.07] | [8.67 ± 0.77 / 7.88 ± 0.81]
+r03  | Change | 2.9 ± 7.0 | −8.7 ± 7.2
+r04  |  | [0.27 ± 0.65] | [−0.79 ± 0.66]
+r05  | AMD (95% CI) | −11.7 (−13.5, −9.9) | 
+r06  |  | [−1.07 (−1.24, −0.91)], p < .001 | 
+r07 FPG, mmol/L [mg/dL] | Baseline / EOT | 8.91 ± 2.41 / 9.48 ± 2.88 | 8.87 ± 2.53 / 7.26 ± 1.79 (167)
+r08  |  | [160.5 ± 43.4 / 170.9 ± 52.0] | [159.9 ± 45.7 / 130.7 ± 32.3]
+r09  | Change | 0.58 ± 2.19 | −1.62 ± 2.19 (167)
+r10  |  | [10.4 ± 39.6] | [−29.3 ± 39.4]
+r11  | AMD (95% CI) | −2.23 (−2.70, −1.75) | 
+r12  |  | [−40.3 (−48.9, −31.7)], p < .001 | 
+r13 Glycoalbumin, % | Baseline / EOT | 23.43 ± 3.92 / 23.63 ± 4.26 | 23.48 ± 3.58 / 19.88 ± 3.41
+r14  | Change | 0.20 ± 2.08 | −3.60 ± 2.33
+r15  | AMD (95% CI) | −3.84 (−4.40, −3.29), p < .001 | 
+r16 SMBG, mmol/L [mg/dL] |  |  | 
+r17 Fasting | Baseline / EOT | 8.739 ± 2.353 (86) / 7.761 ± 1.831 (58) | 8.349 ± 2.355 (161) / 6.935 ± 1.492 (123)
+r18  |  | [157.44 ± 42.40] / [139.82 ± 32.99] | [150.41 ± 42.44]/ [124.94 ± 26.87]
+r19  | Change | −0.101 ± 1.517 (58) | −1.643 ± 1.674 (119)
+r20  |  | [−1.83 ± 27.33] | [−29.60 ± 30.16]
+r21  | AMD (95% CI) | −1.185 (−1.591, −0.779), p < .001 | 
+r22  |  | [−21.36 (−28.67, −14.04)], p < .001 | 
+r23 1 h after breakfast | Baseline / EOT | 13.458 ± 3.131 (83) / 12.797 ± 3.229 (58) | 12.817 ± 3.029 (159) / 11.349 ± 2.374 (123)
+r24  |  | [242.46 ± 56.40] / [230.53 ± 58.18] | [230.91 ± 54.57] / [204.46 ± 42.78]
+r25  | Change | 0.438 ± 3.114 (57) | −1.464 ± 2.830 (117)
+r26  |  | [7.89 ± 56.08] | [−26.37 ± 50.99]
+r27  | AMD (95% CI) | −1.639 (−2.431, −0.847), p < .001 | 
+r28  |  | [−29.51 (−43.78, −15.24)], p < .001 | 
+r29 Before lunch | Baseline / EOT | 9.359 ± 3.240 (83) / 8.686 ± 2.427 (58) | 9.181 ± 2.983 (161) / 7.507 ± 2.355 (120)
+r30  |  | [168.61 ± 58.38] / [156.48 ± 43.71] | [165.39 ± 53.75] / [135.24 ± 42.42]
+r31  | Change | 0.247 ± 2.410 (57) | −1.852 ± 3.113 (116)
+r32  |  | [4.45 ± 43.41] | [−33.37 ± 56.07]
+r33  | AMD (95% CI) | −1.464 (−2.194, −0.733), p < .001 | 
+r34  |  | [−26.37 (−39.52, −13.22)], p < .001 | 
+r35 1 h after lunch | Baseline / EOT | 13.340 ± 2.729 (84) / 13.271 ± 2.521 (59) | 13.201 ± 2.937 (161) / 11.866 ± 2.361 (122)
+r36  |  | [240.31 ± 49.16] / [239.08 ± 45.42] | [237.81 ± 52.91] / [213.78 ± 42.53]
+r37  | Change | 0.636 ± 2.523 (59) | −1.378 ± 2.955 (116)
+r38  |  | [11.45 ± 45.46] | [−24.81 ± 53.24]
+r39  | AMD (95% CI) | −1.591 (−2.311, −0.871), p < .001 | 
+r40  |  | [−28.65 (−41.62, −15.69)], p < .001 | 
+r41 Before dinner | Baseline / EOT | 9.715 ± 3.203 (84) / 9.655 ± 2.853 (59) | 9.658 ± 2.813 (161) / 7.966 ± 2.381 (121)
+r42  |  | [175.02 ± 57.69] / [173.93 ± 51.41] | [173.99 ± 50.67] / [143.51 ± 42.89]
+r43  | Change | 0.621 ± 2.633 (58) | −1.647 ± 2.613 (116)
+r44  |  | [11.17 ± 47.44] | [−29.67 ± 47.07]
+r45  | AMD (95% CI) | −1.968 (−2.680, −1.256), p < .001 | 
+r46  |  | [−35.44 (−48.26, −22.62)], p < .001 | 
+r47 1 h after dinner | Baseline / EOT | 12.854 ± 3.385 (83) / 12.546 ± 3.354 (59) | 12.711 ± 3.281 (160) / 11.378 ± 2.763 (121)
+r48  |  | [231.57 ± 60.99] / [226.01 ± 60.44] | [228.99 ± 59.11] / [204.98 ± 49.79]
+r49  | Change | 0.602 ± 2.713 (57) | −1.404 ± 2.944 (115)
+r50  |  | [10.85 ± 48.89] | [−25.28 ± 53.04]
+r51  | AMD (95% CI) | −1.489 (−2.287, −0.692), p < .001 | 
+r52  |  | [−26.82 (−41.19, −12.45)], p < .001 | 
+r53 Before bedtime | Baseline / EOT | 12.359 ± 3.213 (84) / 11.750 ± 3.529 (59) | 11.998 ± 3.299 (156) / 10.236 ± 3.031 (120)
+r54  |  | [222.65 ± 57.88] / [211.68 ± 63.56] | [216.14 ± 59.45] / [184.39 ± 54.60]
+r55  | Change | 0.397 ± 3.379 (58) | −1.684 ± 2.922 (111)
+r56  |  | [7.16 ± 60.86] | [−30.34 ± 52.65]
+r57  | AMD (95% CI) | −1.838 (−2.722, −0.954), p < .001 | 
+r58  |  | [−33.12 (−49.05, −17.19)], p < .001 | 
+r59 Body weight, kg | Baseline / EOT | 70.26 ± 12.16 / 70.21 ± 11.94 | 69.03 ± 11.67 / 67.94 ± 11.58
+r60  | Change | −0.05 ± 1.42 | −1.09 ± 1.27
+r61  | AMD (95% CI) | −1.07 (−1.41, −0.73), p < .001 | 
+r62 Waist circumference, cm | Baseline / EOT | 92.80 ± 9.33 / 92.00 ± 8.69 (68) | 90.79 ± 9.59 / 90.41 ± 9.37 (127)
+r63  | Change | −0.84 ± 3.62 (68) | −1.36 ± 3.36 (127)
+r64  | AMD (95% CI) | −0.63 (−1.63, 0.37), p = .215 | 
+r65 C‐peptide, nmol/L | Baseline / EOT | 0.36 ± 0.23 / 0.37 ± 0.22 (68) | 0.33 ± 0.21 / 0.34 ± 0.21 (127)
+r66  | Change | 0.05 ± 0.13 (68) | −0.03 ± 0.14 (127)
+r67  | AMD (95% CI) | −0.07 (−0.11, −0.03), p < .001 | 
+r68 Glucagon, ng/L | Baseline / EOT | 145.5 ± 148.5 1 / 122.4 ± 26.4 | 124.4 ± 21.9 (167) / 120.5 ± 22.3
+r69  | Change | −23.2 ± 150.8 | −3.9 ± 20.3 (167)
+r70  | AMD (95% CI) | −1.5 (−7.8, 4.8), p = .637 | 
+r71 Glucagon, ng/L (per‐protocol analysis set) | Baseline / EOT | 129.4 ± 25.7 / 118.6 ± 19.9 (65) | 124.6 ± 23.0 / 117.7 ± 22.2 (123)
+r72  | Change | −10.8 ± 20.1 (65) | −6.9 ± 19.6 (123)
+r73  | AMD (95% CI) | 1.7 (−3.4, 6.8), p = .510 | 
+r74 Leptin, nmol/L | Baseline / EOT | 0.763 ± 0.511 / 0.742 ± 0.523 | 0.750 ± 0523 (167) / 0.691 ± 0.508
+r75  | Change | −0.021 ± 0.243 | −0.057 ± 0.219 (167)
+r76  | AMD (95% CI) | −0.040 (−0.097, 0.018), p = .172 | 
+r77 Adiponectin, µg/mL | Baseline / EOT | 7.17 ± 3.62 / 7.60 ± 3.94 | 7.24 ± 3.65 (167) / 7.99 ± 3.71
+r78  | Change | 0.43 ± 1.10 | 0.76 ± 1.07 (167)
+r79  | AMD (95% CI) | 0.33 (0.05, 0.62), p = .022 | 
+
+== Table 3 (5 Spalten) :: Treatment‐emergent adverse events
+r00  | Placebo (N = 87) |  | Ipragliflozin (N = 175) | 
+r01  | n (%) | Events | n (%) | Events
+r02 Total TEAEs | 49 (56.3) | 112 | 130 (74.3) | 349
+r03 Serious TEAEs | 2 (2.3) | 2 | 2 (1.1) | 3
+r04 TEAEs leading to permanent discontinuation | 2 (2.3) | 2 | 2 (1.1) | 2
+r05 Total drug‐related TEAEs | 19 (21.8) | 44 | 74 (42.3) | 205
+r06 Drug‐related serious TEAEs | 1 (1.1) | 1 | 1 (0.6) | 2
+r07 Drug‐related TEAEs leading to permanent discontinuation | 1 (1.1) | 1 | 2 (1.1) | 2
+r08 TEAEs of special interest |  |  |  | 
+r09 Hypoglycaemia‐related events | 13 (14.9) | 36 | 52 (29.7) | 168
+r10 Urinary tract infection | 1 (1.1) | 1 | 4 (2.3) | 4
+r11 Genital infection | 0 | 0 | 7 (4.0) | 7
+r12 Body fluid volume and electrolytes | 1 (1.1) | 1 | 4 (2.3) | 4
+r13 Drug‐related TEAEs by preferred term in ≥1% of patients in either group |  |  |  | 
+r14 Hypoglycaemia | 13 (14.9) | 36 | 51 (29.1) | 164
+r15 Pollakiuria | 1 (1.1) | 1 | 8 (4.6) | 8
+r16 Blood ketone bodies increased | 1 (1.1) | 1 | 5 (2.9) | 5
+r17 Thirst | 0 | 0 | 3 (1.7) | 3
+r18 Vulvovaginal candidiasis | 0 | 0 | 3 (1.7) | 3
+r19 Muscle spasms | 2 (2.3) | 2 | 1 (0.6) | 2
+r20 Constipation | 1 (1.1) | 1 | 2 (1.1) | 2
+r21 Rash | 0 | 0 | 2 (1.1) | 2
+r22 Urine β2 microglobulin increased | 1 (1.1) | 1 | 1 (0.6) | 1
+r23 Cerebral infarction | 1 (1.1) | 1 | 0 | 0
+r24 Dizziness | 1 (1.1) | 1 | 0 | 0
+##########################################################################################
+PMC5637911.xml
+
+== Table 1 (3 Spalten) :: Baseline demographic and clinical characteristics
+r00 Characteristics | Tofogliflozin (n = 141) | Placebo (n = 70)
+r01 Age, years | 59.1 ± 10.8 | 56.4 ± 10.0
+r02 ≥65 years, n (%) | 59 (41.8) | 17 (24.3)
+r03 Male, n (%) | 90 (63.8) | 48 (68.6)
+r04 HbA1c, % | 8.53 ± 0.75 | 8.40 ± 0.65
+r05 HbA1c ≥8.0%, n (%) | 107 (75.9) | 50 (71.4)
+r06 eGFR, mL/min/1.73 m2 | 79.7 ± 19.8 | 79.5 ± 17.0
+r07 eGFR ≥30 to <60 mL/min/1.73 m2, n (%) | 14 (9.9) | 9 (12.9)
+r08 Body weight, kg | 68.87 ± 13.20 | 72.24 ± 11.12
+r09 BMI, kg/m2 | 25.8 ± 3.5 | 26.9 ± 3.9
+r10 BMI, n (%) |  | 
+r11 <25 kg/m2 | 61 (43.3) | 24 (34.3)
+r12 ≥25 to <30 kg/m2 | 62 (44.0) | 29 (41.4)
+r13 ≥30 kg/m2 | 18 (12.8) | 17 (24.3)
+r14 FPG, mg/dL | 163.4 ± 47.5 | 162.4 ± 43.2
+r15 PPG, mg/dL | 299.9 ± 68.5 | 302.6 ± 65.6
+r16 Duration of diabetes, years | 15.02 ± 9.36 | 12.39 ± 7.34
+r17 Insulin treatment, n (%) |  | 
+r18 Basal‐bolus | 34 (24.1) | 17 (24.3)
+r19 Bolus | 16 (11.3) | 8 (11.4)
+r20 Premix | 23 (16.3) | 11 (15.7)
+r21 Basal | 68 (48.2) | 34 (48.6)
+r22 Basal only | 34 (24.1) | 9 (12.9)
+r23 Basal combined with DPP‐4 inhibitors | 34 (24.1) | 25 (35.7)
+r24 Comorbidity |  | 
+r25 Diabetic retinopathy | 67 (47.5) | 34 (48.6)
+r26 Diabetic sensory or motor neuropathya | 41 (29.1) | 13 (18.6)
+r27 Diabetic autonomic neuropathya | 9 (6.4) | 0
+r28 Diabetic nephropathya | 63 (44.7) | 27 (38.6)
+r29 Cardiac disordersb | 21 (15.0) | 7 (10.0)
+r30 Concomitant cardiovascular medicationb |  | 
+r31 β‐blocking agents | 11 (7.9) | 10 (14.3)
+r32 Diuretics | 10 (7.1) | 4 (5.7)
+r33 Agents acting on the renin‐angiotensin system | 5 (3.6) | 8 (11.4)
+r34 Lipid‐modifying agents | 5 (3.6) | 5 (7.1)
+r35 Peripheral vasodilators | 1 (0.7) | 1 (1.4)
+r36 Vasoprotectives | 1 (0.7) | 1 (1.4)
+
+== Table 2 (11 Spalten) :: Results for primary and secondary efficacy endpoints
+r00  |  | Tofogliflozin |  |  | Placebo |  |  | Estimated placebo vs tofogliflozin difference |  | 
+r01  |  | n | Mean | s.d. | n | Mean | s.d. | LS mean difference (s.e.) | 95% CI | P
+r02 HbA1c, % | Baseline | 140 | 8.53 | 0.76 | 70 | 8.40 | 0.65 | – | – | –
+r03  | Week 16 | 135 | 7.80 | 0.85 | 66 | 8.74 | 0.91 |  |  | 
+r04  | Change from baseline to week 16 | 135 | −0.72 | 0.71 | 66 | 0.35 | 0.74 |  |  | 
+r05  | LS mean | 135 | −0.59 | 0.069 | 135 | 0.48 | 0.089 | −1.07 (0.090) | −1.246, −0.890 | <.0001
+r06 FPG, mg/dL | Baseline | 140 | 164.0 | 47.2 | 70 | 162.4 | 43.2 | −32.1 (4.37) | −40.69, −23.44 | <.0001
+r07  | Week 16 | 135 | 134.7 | 30.0 | 66 | 165.8 | 46.4 |  |  | 
+r08  | Change from baseline to week 16 | 135 | −27.2 | 38.4 | 66 | 5.3 | 41.9 |  |  | 
+r09 PPG, mg/dL | Baseline | 140 | 300.3 | 68.6 | 70 | 302.6 | 65.6 | −67.7 (7.80) | −83.04, −52.27 | <.0001
+r10  | Week 16 | 134 | 236.4 | 61.9 | 66 | 302.1 | 74.6 |  |  | 
+r11  | Change from baseline to week 16 | 134 | −65.0 | 55.1 | 66 | 3.2 | 64.3 |  |  | 
+r12 Body weight, kg | Baseline | 140 | 68.84 | 13.24 | 70 | 72.24 | 11.12 | −1.40 (0.229) | −1.847, −0.943 | <.0001
+r13  | Week 16 | 135 | 67.41 | 13.02 | 66 | 72.42 | 11.65 |  |  | 
+r14  | Change from baseline to week 16 | 135 | −1.34 | 1.62 | 66 | 0.03 | 1.36 |  |  | 
+r15 Systolic BP, mm Hg | Baseline | 140 | 134.8 | 16.4 | 70 | 134.7 | 15.9 | −2.2 (1.93) | −5.99, 1.63 | .2605
+r16  | Week 16 | 135 | 130.1 | 17.2 | 66 | 132.2 | 16.6 |  |  | 
+r17  | Change from baseline to week 16 | 135 | −4.8 | 15.0 | 66 | −2.7 | 11.8 |  |  | 
+r18 Diastolic BP, mm Hg | Baseline | 140 | 76.4 | 10.5 | 70 | 77.9 | 11.0 | −2.9 (1.26) | −5.38, −0.43 | .0218
+r19  | Week 16 | 135 | 74.5 | 11.7 | 66 | 78.6 | 10.4 |  |  | 
+r20  | Change from baseline to week 16 | 135 | −1.8 | 9.4 | 66 | 0.4 | 7.7 |  |  | 
+r21 Uric acid, mg/dL | Baseline | 140 | 5.05 | 1.25 | 70 | 5.23 | 1.42 | −0.29 (0.105) | −0.500, −0.084 | .0062
+r22  | Week 16 | 135 | 4.87 | 1.24 | 66 | 5.27 | 1.44 |  |  | 
+r23  | Change from baseline to week 16 | 135 | −0.18 | 0.74 | 66 | 0.07 | 0.73 |  |  | 
+r24 Total cholesterol, mg/dL | Baseline | 140 | 203.3 | 40.5 | 70 | 204.9 | 32.4 | 1.80 (3.51) | −5.10, 8.73 | .6056
+r25  | Week 16 | 135 | 206.7 | 35.8 | 66 | 204.7 | 31.4 |  |  | 
+r26  | Change from baseline to week 16 | 135 | 3.6 | 27.4 | 66 | 2.2 | 24.4 |  |  | 
+r27 HDL cholesterol, mg/dL | Baseline | 140 | 57.0 | 17.0 | 70 | 55.6 | 13.9 | 2.7 (1.38) | −0.07, 5.37 | .0559
+r28  | Week 16 | 135 | 59.7 | 18.8 | 66 | 56.3 | 14.2 |  |  | 
+r29  | Change from baseline to week 16 | 135 | 2.9 | 9.0 | 66 | 0.3 | 9.6 |  |  | 
+r30 LDL cholesterol, mg/dL | Baseline | 140 | 121.4 | 33.0 | 70 | 130.2 | 26.9 | 1.6 (2.99) | −4.25, 7.54 | .5822
+r31  | Week 16 | 135 | 125.6 | 32.8 | 66 | 129.5 | 26.8 |  |  | 
+r32  | Change from baseline to week 16 | 135 | 4.1 | 22.2 | 66 | 1.1 | 17.7 |  |  | 
+r33 Triglycerides, mg/dL | Baseline | 140 | 177.0 | 218.9 | 70 | 128.6 | 65.6 | 10.1 (14.78) | −19.02, 39.29 | .4938
+r34  | Week 16 | 135 | 145.6 | 111.9 | 66 | 124.5 | 78.1 |  |  | 
+r35  | Change from baseline to week 16 | 135 | −31.1 | 214.2 | 66 | 3.9 | 60.6 |  |  | 
+r36 Insulin dose, U | Baseline | 140 | 26.7 | 17.7 | 70 | 28.5 | 19.4 | −1.3 (0.52) | −2.31, −0.25 | .0152
+r37  | Week 16 | 128 | 25.5 | 15.9 | 64 | 28.7 | 19.1 |  |  | 
+r38  | Change from baseline to Week 16 | 128 | −1.3 | 4.8 | 64 | −0.2 | 0.8 |  |  | 
+
+== Table 3 (3 Spalten) :: Safety results
+r00  | Tofogliflozin (N = 140) n (%) | Placebo (N = 70) n (%)
+r01 Overall summary |  | 
+r02 Any TEAE | 95 (67.9) | 49 (70.0)
+r03 Any TEAE possibly related to study treatment | 58 (41.4) | 17 (24.3)
+r04 TEAE leading to death | 0 | 0
+r05 Any serious TEAE | 1 (0.7) | 4 (5.7)
+r06 Any serious TEAE possibly related to study treatment | 1 (0.7) | 1 (1.4)
+r07 TEAE leading to permanent treatment discontinuation | 3 (2.1) | 0
+r08 Individual TEAEs occurring in >3% of patients in either group |  | 
+r09 Hypoglycaemia | 43 (30.7) | 15 (21.4)
+r10 Nasopharyngitis | 13 (9.3) | 9 (12.9)
+r11 Thirst | 9 (6.4) | 0
+r12 Blood ketones increased | 5 (3.6) | 2 (2.9)
+r13 Urine output increased | 5 (3.6) | 0
+r14 Pharyngitis | 3 (2.1) | 3 (4.3)
+r15 Influenza | 1 (0.7) | 6 (8.6)
+r16 TEAEs of special interest |  | 
+r17 Urinary tract infection | 0 | 1 (1.4)
+r18 Cystitis | 0 | 1 (1.4)
+r19 Genital infection | 1 (0.7) | 0
+r20 Vaginal infection | 1 (0.7) | 0
+r21 Skin and subcutaneous tissue disorders | 8 (5.7) | 2 (2.9)
+r22 Asteatotic eczema | 3 (2.1) | 0
+r23 Rash | 2 (1.4) | 0
+r24 Cold urticaria | 1 (0.7) | 0
+r25 Dyshidrotic eczema | 1 (0.7) | 0
+r26 Eczema | 1 (0.7) | 0
+r27 Prurigo | 1 (0.7) | 0
+r28 Dermatitis contact | 0 | 2 (2.9)
+r29 Excessive urination | 10 (7.1) | 0
+r30 Urine output increased | 5 (3.6) | 0
+r31 Pollakiuria | 3 (2.1) | 0
+r32 Nocturia | 1 (0.7) | 0
+r33 Polyuria | 1 (0.7) | 0
+r34 AEs related to volume depletion | 11 (7.9) | 2 (2.9)
+r35 Thirst | 9 (6.4) | 0
+r36 Constipation | 3 (2.1) | 0
+r37 Cerebellar infarction | 0 | 1 (1.4)
+r38 Lacunar infarction | 0 | 1 (1.4)
+r39 Hypoglycaemia |  | 
+r40 Any hypoglycaemia (per protocol) | 44 (31.4) | 15 (21.4)
+r41 Severe hypoglycaemia | 2 (1.4) | 0
+r42 Hypoglycaemic unconsciousness | 1 (0.7) | 0
+r43 Documented symptomatic hypoglycaemia | 26 (18.6) | 9 (12.9)
+r44 Plasma glucose <3.0 mmol/L (54 mg/dL) | 10 (7.1) | 6 (8.6)
+r45 Asymptomatic hypoglycaemia | 13 (9.3) | 4 (5.7)
+r46 Plasma glucose <3.0 mmol/L (54 mg/dL) | 3 (2.1) | 1 (1.4)
+r47 Probable symptomatic hypoglycaemia | 11 (7.9) | 2 (2.9)
+r48 Nocturnal hypoglycaemia | 12 (8.6) | 3 (4.3)
+r49 Daytime hypoglycaemia | 41 (29.3) | 14 (20.0)

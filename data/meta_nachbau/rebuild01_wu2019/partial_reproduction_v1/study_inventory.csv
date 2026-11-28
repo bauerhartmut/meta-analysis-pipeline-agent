@@ -1,0 +1,9 @@
+studie;doi;outcomes_extrahiert;anzahl_werte;datei;zugangsstatus
+JPW 2009;10.2337/dc09-0517;FPG|Gewicht|HbA1c|Insulin|PPG;5;PMC2732143;lokal geprueft
+JPW 2014;10.1111/dom.12187;FPG|Gewicht|HbA1c|Insulin;4;jpw_2014.pdf;lokal geprueft
+JR 2014;10.2337/dc13-3055;DBP|FPG|Gewicht|HbA1c|Insulin;5;jr_2014.pdf|jr_2014.pdf,;lokal geprueft
+JR 2015;10.1111/dom.12503;FPG|Gewicht|HbA1c|Insulin;4;PMC5034797;lokal geprueft
+NI 2016;10.1186/s12933-016-0407-4;DBP|FPG|Gewicht|HbA1c|SBP;5;PMC4912792;lokal geprueft
+HI 2016;10.1111/dom.12745;FPG|Gewicht|HbA1c;3;PMC5484364;lokal geprueft
+KS 2016;10.14740/jocmr2741w;DBP|FPG|Gewicht|HbA1c|Insulin|SBP;6;PMC5047019;lokal geprueft
+YT 2017;10.1111/dom.12957;DBP|FPG|Gewicht|HbA1c|Insulin|PPG|SBP;7;PMC5637911;lokal geprueft

@@ -1,0 +1,50 @@
+outcome;pruefung;variante;k;wmd;ci_low;ci_high;i2_prozent;delta_zur_hauptanalyse
+HbA1c;leave_one_out;ohne YT 2017;7;-0.7451;-0.9825;-0.5076;87.8;+0.0448
+HbA1c;leave_one_out;ohne JPW 2009;7;-0.7909;-1.0322;-0.5496;90.3;-0.0010
+HbA1c;leave_one_out;ohne JR 2015;7;-0.8035;-1.0625;-0.5444;90.2;-0.0136
+HbA1c;leave_one_out;ohne JPW 2014;7;-0.8595;-1.0752;-0.6437;85.7;-0.0696
+HbA1c;leave_one_out;ohne HI 2016;7;-0.7444;-0.9796;-0.5093;87.2;+0.0454
+HbA1c;leave_one_out;ohne JR 2014;7;-0.8351;-1.0709;-0.5994;86.3;-0.0453
+HbA1c;leave_one_out;ohne NI 2016;7;-0.7436;-0.9808;-0.5063;88.8;+0.0463
+HbA1c;leave_one_out;ohne KS 2016;7;-0.7976;-1.0338;-0.5615;90.3;-0.0078
+HbA1c;nur_berichtete_differenzen;alle;6;-0.8741;-1.1043;-0.6439;88.1;-0.0842
+HbA1c;fixed_effect;Vergleich;8;-0.7756;-0.8460;-0.7051;-;+0.0143
+FPG;leave_one_out;ohne YT 2017;7;-1.6276;-2.1822;-1.0729;79.4;+0.0157
+FPG;leave_one_out;ohne JPW 2009;7;-1.6557;-2.1507;-1.1607;79.7;-0.0125
+FPG;leave_one_out;ohne JR 2015;7;-1.6563;-2.1953;-1.1172;79.7;-0.0130
+FPG;leave_one_out;ohne JPW 2014;7;-1.8257;-2.0820;-1.5694;17.3;-0.1824
+FPG;leave_one_out;ohne HI 2016;7;-1.5359;-2.0191;-1.0527;72.6;+0.1074
+FPG;leave_one_out;ohne JR 2014;7;-1.6687;-2.2340;-1.1034;79.6;-0.0255
+FPG;leave_one_out;ohne NI 2016;7;-1.6242;-2.1425;-1.1058;79.6;+0.0191
+FPG;leave_one_out;ohne KS 2016;7;-1.5512;-2.0184;-1.0840;77.2;+0.0920
+FPG;nur_berichtete_differenzen;alle;5;-1.8772;-2.1435;-1.6109;0.0;-0.2339
+FPG;fixed_effect;Vergleich;8;-1.6264;-1.8363;-1.4166;-;+0.0168
+Insulin;leave_one_out;ohne YT 2017;5;-9.2726;-14.0015;-4.5438;74.4;-1.5645
+Insulin;leave_one_out;ohne JPW 2009;5;-8.5873;-14.3371;-2.8375;92.1;-0.8791
+Insulin;leave_one_out;ohne JR 2015;5;-8.1515;-14.3638;-1.9393;91.7;-0.4433
+Insulin;leave_one_out;ohne JPW 2014;5;-5.5050;-9.5912;-1.4189;82.6;+2.2031
+Insulin;leave_one_out;ohne JR 2014;5;-7.0575;-12.5383;-1.5768;90.6;+0.6506
+Insulin;leave_one_out;ohne KS 2016;5;-7.7881;-14.1409;-1.4354;90.5;-0.0800
+Insulin;nur_berichtete_differenzen;alle;4;-4.8561;-9.4093;-0.3030;77.5;+2.8520
+Insulin;fixed_effect;Vergleich;6;-2.5620;-3.4909;-1.6330;-;+5.1462
+Gewicht;leave_one_out;ohne YT 2017;7;-1.9426;-2.5449;-1.3403;77.8;-0.1275
+Gewicht;leave_one_out;ohne JPW 2009;7;-1.7681;-2.2697;-1.2664;76.7;+0.0470
+Gewicht;leave_one_out;ohne JR 2015;7;-1.8850;-2.3915;-1.3786;77.5;-0.0699
+Gewicht;leave_one_out;ohne JPW 2014;7;-1.5887;-1.9872;-1.1903;61.2;+0.2263
+Gewicht;leave_one_out;ohne HI 2016;7;-1.9754;-2.4859;-1.4649;64.6;-0.1603
+Gewicht;leave_one_out;ohne JR 2014;7;-1.8265;-2.3923;-1.2608;75.8;-0.0114
+Gewicht;leave_one_out;ohne NI 2016;7;-1.8868;-2.4751;-1.2984;77.8;-0.0717
+Gewicht;leave_one_out;ohne KS 2016;7;-1.7082;-2.1712;-1.2452;73.4;+0.1069
+Gewicht;nur_berichtete_differenzen;alle;4;-1.2743;-1.6477;-0.9009;29.5;+0.5408
+Gewicht;fixed_effect;Vergleich;8;-1.5147;-1.7198;-1.3096;-;+0.3004
+SBP;leave_one_out;ohne YT 2017;2;-3.4182;-6.5346;-0.3018;0.0;-0.4925
+SBP;leave_one_out;ohne NI 2016;2;-2.6261;-6.1393;0.8871;0.0;+0.2996
+SBP;leave_one_out;ohne KS 2016;2;-2.7622;-5.2489;-0.2754;0.0;+0.1635
+SBP;nur_berichtete_differenzen;alle;2;-2.7622;-5.2489;-0.2754;0.0;+0.1635
+SBP;fixed_effect;Vergleich;3;-2.9257;-5.3310;-0.5204;-;+0.0000
+DBP;leave_one_out;ohne YT 2017;3;-1.7653;-3.0428;-0.4877;0.0;+0.2396
+DBP;leave_one_out;ohne JR 2014;3;-2.0090;-3.5611;-0.4570;0.0;-0.0042
+DBP;leave_one_out;ohne NI 2016;3;-2.3499;-3.7169;-0.9830;0.0;-0.3451
+DBP;leave_one_out;ohne KS 2016;3;-1.9531;-3.0950;-0.8113;0.0;+0.0517
+DBP;nur_berichtete_differenzen;alle;2;-1.9165;-3.5152;-0.3178;3.3;+0.0883
+DBP;fixed_effect;Vergleich;4;-2.0048;-3.1395;-0.8701;-;+0.0000
