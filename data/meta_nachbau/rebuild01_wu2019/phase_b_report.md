@@ -214,3 +214,25 @@ Goldstandard-Extraktion, keine Freigabe der nächsten Stufe.
 Freigabe der 8/10-Teilreproduktion mit manueller Beschaffung von JPW 2014 und
 JR 2014. Unabhängig davon ist die IOLITE-Frage (NI/HI) jetzt offline
 entscheidbar, weil beide Volltexte lokal liegen.
+
+## Nachtrag 2026-11-28: zwei manuell beschaffte Volltexte liegen vor
+
+Die Zahlen in Abschnitt 3 und 4 beschreiben den Stand vom 2026-11-27 und
+bleiben als Protokoll unverändert. Nach manueller Beschaffung durch den
+Nutzer sind zwei der vier offenen Studien lokal vorhanden und geprüft:
+
+| Studie | Datei | Seiten | DOI im PDF-Text | SHA-256 |
+|---|---|---:|---|---|
+| JPW 2014 | `volltexte/jpw_2014.pdf` | 13 | `10.1111/dom.12187` (18×) | `4b9404940f3ee02be2eabef43b845d949542fc01ba79ed966ed1c082e99f9629` |
+| JR 2014 | `volltexte/jr_2014.pdf` | 9 | `10.2337/dc13-3055` (2×) | `e286eadd97fc5a8ae05074411eef884ed72583a7c0ef8b4ccd3657bd7636a0ed` |
+
+Begleitende Belege: JPW 2014 nennt im Kopf „Diabetes, Obesity and Metabolism
+16: 124–136, 2014", NCT00673231 zweimal, Erstautor Wilding; JR 2014 nennt im
+Kopf „Diabetes Care 2014;37:1815–1823", Erstautor Rosenstock. Beide PDFs
+haben eine Textebene (64.756 bzw. 44.178 Zeichen) und je 3 Tabellen.
+
+Damit sind **8 von 10** Volltexten lokal; offen sind BN 2015 und EA 2016
+(beide Paywall, nur Bibliothek/Fernleihe). `phase_b_zugang.json` /
+`phase_b_zugang.csv` sind fortgeschrieben (`volltext_verfuegbar: 8`). Die
+Entscheidung aus Abschnitt 7 ist noch offen, betrifft aber jetzt nur noch
+zwei statt vier Studien.

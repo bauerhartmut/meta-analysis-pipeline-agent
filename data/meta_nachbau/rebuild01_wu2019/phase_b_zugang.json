@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-27T19:04:51+00:00",
+ "stand": "2026-11-28T12:00:00+00:00",
  "phase": "B (OA-Zugangs- und Machbarkeitsaudit)",
  "fall": "rebuild01_wu2019",
  "grundlage": "studien_v2.json (Identitaet aus Schritt A)",
@@ -321,23 +321,35 @@
    "lokal": {
     "inbox": "",
     "metadaten": "",
-    "volltext": "",
+    "volltext": "data/meta_nachbau/rebuild01_wu2019/volltexte/jpw_2014.pdf",
     "datenbanken": []
    },
-   "zugang": "nein",
-   "vollstaendigkeit": "kein Volltext abrufbar",
-   "tabellen": "nein",
-   "ergaenzmaterial": "nein",
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Volltext-PDF, 13 Seiten, 64756 Zeichen Textebene, 3 Tabellen, 3 Abbildungen)",
+   "tabellen": "ja (3)",
+   "ergaenzmaterial": "unbekannt (nicht beschafft)",
    "einschraenkungen": [
     "kein PMCID: Europe-PMC-XML-Weg nicht verfuegbar",
     "Semantic Scholar: http 429",
-    "kein OA-Volltextweg in OpenAlex (kein XML, keine OA-PDF-URL)",
-    "Freikopie laut Europe PMC/Unpaywall (F) https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187: HTTP 403 - automatischer Abruf verweigert"
+    "Freikopie laut Europe PMC/Unpaywall (F) https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/dom.12187: HTTP 403 - automatischer Abruf verweigert",
+    "PDF manuell durch Nutzer beschafft (2026-11-28), nicht automatisiert"
    ],
    "belege": [
     "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-, hasSuppl=N",
-    "OpenAlex: oa_status=closed, 2 Locations, 0 davon OA"
-   ]
+    "OpenAlex: oa_status=closed, 2 Locations, 0 davon OA",
+    "Volltext-PDF data/meta_nachbau/rebuild01_wu2019/volltexte/jpw_2014.pdf: 765770 Bytes, 13 Seiten, sha256 4b9404940f3ee02b…; DOI im Text {'10.1111/dom.12187': 18, 'dom.12187': 18}"
+   ],
+   "volltext_pdf": {
+    "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/jpw_2014.pdf",
+    "bytes": 765770,
+    "seiten": 13,
+    "textzeichen": 64756,
+    "sha256": "4b9404940f3ee02be2eabef43b845d949542fc01ba79ed966ed1c082e99f9629",
+    "beschaffung": "manuell durch Nutzer, 2026-11-28",
+    "identitaetspruefung": "PDF-Signatur ok; DOI im Volltext {'10.1111/dom.12187': 18, 'dom.12187': 18}; Erstautor 10x; Kopfzeile 1x; 13 Seiten",
+    "tabellen": 3,
+    "abbildungen": 3
+   }
   },
   {
    "studie": "JR 2014",
@@ -433,22 +445,35 @@
    "lokal": {
     "inbox": "",
     "metadaten": "",
-    "volltext": "",
+    "volltext": "data/meta_nachbau/rebuild01_wu2019/volltexte/jr_2014.pdf",
     "datenbanken": []
    },
-   "zugang": "nein",
-   "vollstaendigkeit": "kein Volltext abrufbar",
-   "tabellen": "nein",
-   "ergaenzmaterial": "nein",
+   "zugang": "ja",
+   "vollstaendigkeit": "vollstaendig (Volltext-PDF, 9 Seiten, 44178 Zeichen Textebene, 3 Tabellen, 2 Abbildungen)",
+   "tabellen": "ja (3)",
+   "ergaenzmaterial": "unbekannt (nicht beschafft)",
    "einschraenkungen": [
     "kein PMCID: Europe-PMC-XML-Weg nicht verfuegbar",
-    "OA-PDF nicht abrufbar: http 403 (https://doi.org/10.2337/dc13-3055)"
+    "OA-PDF nicht abrufbar: http 403 (https://doi.org/10.2337/dc13-3055)",
+    "PDF manuell durch Nutzer beschafft (2026-11-28), nicht automatisiert"
    ],
    "belege": [
     "Europe PMC: OA=N, inPMC=N, PMCID=-, Lizenz=-, hasSuppl=N",
     "Semantic Scholar: OA-PDF https://doi.org/10.2337/dc13-3055 (Lizenz CCBYNCND)",
-    "OpenAlex: oa_status=hybrid, 3 Locations, 1 davon OA"
-   ]
+    "OpenAlex: oa_status=hybrid, 3 Locations, 1 davon OA",
+    "Volltext-PDF data/meta_nachbau/rebuild01_wu2019/volltexte/jr_2014.pdf: 1409628 Bytes, 9 Seiten, sha256 e286eadd97fc5a8a…; DOI im Text {'10.2337/dc13-3055': 2}"
+   ],
+   "volltext_pdf": {
+    "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/jr_2014.pdf",
+    "bytes": 1409628,
+    "seiten": 9,
+    "textzeichen": 44178,
+    "sha256": "e286eadd97fc5a8ae05074411eef884ed72583a7c0ef8b4ccd3657bd7636a0ed",
+    "beschaffung": "manuell durch Nutzer, 2026-11-28",
+    "identitaetspruefung": "PDF-Signatur ok; DOI im Volltext {'10.2337/dc13-3055': 2}; Erstautor 9x; Kopfzeile 1x; 9 Seiten",
+    "tabellen": 3,
+    "abbildungen": 2
+   }
   },
   {
    "studie": "JR 2015",
@@ -1542,12 +1567,10 @@
   }
  ],
  "summe": {
-  "volltext_verfuegbar": 6,
+  "volltext_verfuegbar": 8,
   "soll": 10,
   "ergaenzmaterial_verfuegbar": 4,
   "fehlende_volltexte": [
-   "JPW 2014",
-   "JR 2014",
    "BN 2015",
    "EA 2016"
   ],

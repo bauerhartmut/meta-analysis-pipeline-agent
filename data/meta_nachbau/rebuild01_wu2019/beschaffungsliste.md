@@ -1,10 +1,11 @@
 # Beschaffungsliste — die vier fehlenden Primärvolltexte
 
 **Fall:** Wu et al. 2019 (DOI `10.1111/jdi.12876`), zehn eingeschlossene RCTs.
-**Stand:** 2026-11-28. Grundlage: `phase_b_zugang.json` / `phase_b_zugang.csv`
-(Phase B, 6/10 automatisiert, 8/10 dokumentiert).
-**Zweck:** Die vier offenen Volltexte manuell beschaffen, damit aus 6/10
-automatisiert bzw. 8/10 dokumentiert eine vollständige Abdeckung wird.
+**Stand:** 2026-11-28, nach der zweiten Beschaffungsrunde. Grundlage:
+`phase_b_zugang.json` / `phase_b_zugang.csv` (8/10 Volltexte lokal;
+offen: BN 2015, EA 2016).
+**Zweck:** Die zwei verbleibenden Volltexte manuell beschaffen, damit aus
+8/10 eine vollständige Abdeckung wird.
 
 ## 1 Wohin die Dateien gehören
 
@@ -37,8 +38,8 @@ Extraktion wertlos (die Kette nimmt nur Dokumente mit extrahierbarem Text).
 
 | Prio | Studie | Dateiname | DOI | PMID | Zeitschrift, Jahr, Seiten | Zugang |
 |---|---|---|---|---|---|---|
-| 1 | JPW 2014 (Wilding) | `jpw_2014.pdf` | `10.1111/dom.12187` | 23911013 | Diabetes Obes Metab 2014; 16: 124–136 | frei lesbar, nur Bot-Schutz |
-| 1 | JR 2014 (Rosenstock) | `jr_2014.pdf` | `10.2337/dc13-3055` | 24929430 | Diabetes Care 2014; 37: 1815–1823 | CC BY-NC-ND, frei lesbar im Browser |
+| 1 | JPW 2014 (Wilding) | `jpw_2014.pdf` | `10.1111/dom.12187` | 23911013 | Diabetes Obes Metab 2014; 16: 124–136 | frei lesbar, nur Bot-Schutz — **beschafft** |
+| 1 | JR 2014 (Rosenstock) | `jr_2014.pdf` | `10.2337/dc13-3055` | 24929430 | Diabetes Care 2014; 37: 1815–1823 | CC BY-NC-ND, frei lesbar im Browser — **beschafft** |
 | 2 | BN 2015 (Neal) | `bn_2015.pdf` | `10.2337/dc14-1237` | 25468945 | Diabetes Care 2015; 38: 403–411 | Paywall („Available to Purchase") |
 | 2 | EA 2016 (Araki, DAISY) | `ea_2016.pdf` | `10.1111/dom.12853` | 27987240 | Diabetes Obes Metab 2017; 19: 562–570 (online first 2016) | Paywall, nur Abstract |
 
@@ -134,12 +135,33 @@ Protokoll nach `beschaffung_pruefung.json`. Der Dateiname ist dabei egal;
 die passende Datei wird anschließend auf `jpw_2014.pdf`, `jr_2014.pdf`,
 `bn_2015.pdf` bzw. `ea_2016.pdf` umbenannt, damit die Skripte sie finden.
 
-## 5 Was danach passiert
+## 5 Zweite Runde am 2026-11-28: 2 von 4 beschafft
+
+Der Nutzer fand zwei der vier Studien. Beide wurden inhaltlich geprüft und
+übernommen (vorher `1815.pdf` bzw. der lange Wiley-Dateiname):
+
+| Studie | Datei | Seiten | Textebene | Identitätsbeleg am PDF-Text |
+|---|---|---:|---:|---|
+| JPW 2014 | `volltexte/jpw_2014.pdf` | 13 | 64.756 Zeichen | DOI `10.1111/dom.12187` 18×, Kopfzeile „Diabetes, Obesity and Metabolism 16: 124–136, 2014", Erstautor Wilding, NCT00673231 2× |
+| JR 2014 | `volltexte/jr_2014.pdf` | 9 | 44.178 Zeichen | DOI `10.2337/dc13-3055` 2×, Kopfzeile „Diabetes Care 2014;37:1815–1823", Erstautor Rosenstock |
+
+Beide enthalten 3 Tabellen (JPW 2014 zusätzlich 3 Abbildungen, JR 2014 2) —
+also Volltexte, keine Abstract-Seiten. Pfade und volle Prüfsummen stehen in
+`phase_b_zugang.json` (Feld `volltext_pdf`) und `phase_b_zugang.csv`,
+eingetragen mit `scripts/trage_phase_b_pdf_ein.py`:
+
+- `jpw_2014.pdf` — `4b9404940f3ee02be2eabef43b845d949542fc01ba79ed966ed1c082e99f9629`
+- `jr_2014.pdf` — `e286eadd97fc5a8ae05074411eef884ed72583a7c0ef8b4ccd3657bd7636a0ed`
+
+**Offen bleiben BN 2015 und EA 2016** — beide Paywall, beide nur über
+Bibliothek/Fernleihe. Stand damit: 6/10 automatisiert, 8/10 lokal, 2/10 offen.
+
+## 6 Was danach passiert
 
 1. Ich prüfe je Datei PDF-Signatur, Textebene und Erstautor auf Seite 1–3
    (Identitätsprobe aus Phase B), berechne SHA-256 und trage Pfad + Prüfsumme
    in `phase_b_zugang.json` und `phase_b_zugang.csv` nach.
-2. Zähler wird aktualisiert: 6/10 → bis zu 10/10 automatisiert.
+2. Zähler wird aktualisiert: 8/10 lokal → bis zu 10/10 automatisiert.
 3. Erst dann beginnt die Auswertung; bis dahin keine Extraktion, keine
    Modellaufrufe, keine Statistik.
 

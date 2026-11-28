@@ -1,5 +1,5 @@
 {
- "stand": "2026-11-28T09:56:59+00:00",
+ "stand": "2026-11-28T10:14:15+00:00",
  "ordner": "data/meta_nachbau/rebuild01_wu2019/volltexte",
  "erwartet": [
   {
@@ -20,6 +20,101 @@
   }
  ],
  "befunde": [
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/jpw_2014.pdf",
+   "name": "jpw_2014.pdf",
+   "bytes": 765770,
+   "sha256": "4b9404940f3ee02be2eabef43b845d949542fc01ba79ed966ed1c082e99f9629",
+   "pdf_signatur": true,
+   "seiten": 13,
+   "textzeichen_seite1_3": 18261,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "JPW 2014",
+   "punkte": 12,
+   "kandidaten": [
+    {
+     "studie": "JPW 2014",
+     "punkte": 12,
+     "belege": [
+      "DOI im Text",
+      "Titelbegriff: high doses of insulin",
+      "Titelbegriff: over 2 years",
+      "Erstautor: Wilding",
+      "Jahr: 2014",
+      "Seiten: 124-136"
+     ]
+    },
+    {
+     "studie": "JR 2014",
+     "punkte": 3,
+     "belege": [
+      "Titelbegriff: titrated",
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "BN 2015",
+     "punkte": 0,
+     "belege": []
+    },
+    {
+     "studie": "EA 2016",
+     "punkte": 0,
+     "belege": []
+    }
+   ],
+   "textauszug": "original article Diabetes, Obesity and Metabolism 16: 124–136, 2014. © 2013 John Wiley & Sons Ltdoriginal article Dapagliﬂozin in patients with type 2 diabetes receiving high doses of insulin: efﬁcacy and safety over 2 years J. P. H. Wilding 1,V .W o o2, K. Rohwedder 3,J .S u g g4 & S. Parikh 4 for the Dapagliﬂozin 006 Study Group † 1Diabetes and Endocrinology Research Group, Department of Obesity"
+  },
+  {
+   "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/jr_2014.pdf",
+   "name": "jr_2014.pdf",
+   "bytes": 1409628,
+   "sha256": "e286eadd97fc5a8ae05074411eef884ed72583a7c0ef8b4ccd3657bd7636a0ed",
+   "pdf_signatur": true,
+   "seiten": 9,
+   "textzeichen_seite1_3": 17164,
+   "textschicht": true,
+   "lesefehler": "",
+   "bester_treffer": "JR 2014",
+   "punkte": 15,
+   "kandidaten": [
+    {
+     "studie": "JR 2014",
+     "punkte": 15,
+     "belege": [
+      "DOI im Text",
+      "Titelbegriff: empagliflozin",
+      "Titelbegriff: multiple daily injections",
+      "Titelbegriff: titrated",
+      "Erstautor: Rosenstock",
+      "Journal: Diabetes Care",
+      "Jahr: 2014",
+      "Seiten: 1815-1823"
+     ]
+    },
+    {
+     "studie": "JPW 2014",
+     "punkte": 1,
+     "belege": [
+      "Jahr: 2014"
+     ]
+    },
+    {
+     "studie": "BN 2015",
+     "punkte": 1,
+     "belege": [
+      "Journal: Diabetes Care"
+     ]
+    },
+    {
+     "studie": "EA 2016",
+     "punkte": 0,
+     "belege": []
+    }
+   ],
+   "textauszug": "Improved Glucose Control With Weight Loss, Lower Insulin Doses, and No Increased Hypoglycemia With Empaglif lozin Added to Titrated Multiple Daily Injections of Insulin in Obese Inadequately Controlled Type 2 Diabetes Diabetes Care 2014;37:1815 –1823 | DOI: 10.2337/dc13-3055 OBJECTIVE We investigated the ef ﬁcacy and safety of the sodium glucose cotransporter 2 inhibitor, empagli ﬂozin, added to m"
+  },
   {
    "datei": "data/meta_nachbau/rebuild01_wu2019/volltexte/ks_2016.pdf",
    "name": "ks_2016.pdf",
@@ -64,10 +159,11 @@
    "textauszug": "Articles © The authors | Journal compilation © J Clin Med Res and Elmer Press Inc™ | www.jocmr.org This is an open-access article distributed under the terms of the Creative Commons Attribution-NonCommercial 4.0 International License, which permits unrestricted non-commercial use, distribution, and reproduction in any medium, provided the original work is properly cited 805 Original Article J Clin"
   }
  ],
- "zuordnung": {},
+ "zuordnung": {
+  "JPW 2014": "jpw_2014.pdf",
+  "JR 2014": "jr_2014.pdf"
+ },
  "offen": [
-  "JPW 2014",
-  "JR 2014",
   "BN 2015",
   "EA 2016"
  ],
