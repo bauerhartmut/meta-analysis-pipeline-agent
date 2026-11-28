@@ -1,0 +1,8 @@
+﻿studie,ref,doi,pmid,epmc_oa,epmc_pmcid,unpaywall_status,openalex_status,fundstellen_gesamt,freigegebene_fundstelle,lizenz,zugangsbedingung,datei,sha256,abrufstatus,befund
+Flicker 2005,31,10.1111/j.1532-5415.2005.00468.x,16274368,N,,closed,closed,0,,,,,,keine_erlaubte_quelle,
+Law 2006,39,10.1093/ageing/afj080,16641143,N,,closed,closed,0,,,,,,keine_erlaubte_quelle,
+Smith 2007,32,10.1093/rheumatology/kem240,17998225,N,,bronze,bronze,1,,,,,,keine_erlaubte_quelle,"Verlags-Host, Automatikabruf nicht freigegeben"
+Grant 2005,28,10.1016/s0140-6736(05)63013-9,15885294,N,,green,green,2,,,,,,keine_erlaubte_quelle,"DOI-Resolver, kein Volltext"
+Pfeifer 2009,36,10.1007/s00198-008-0662-7,18629569,N,,closed,closed,0,,,,,,keine_erlaubte_quelle,
+Sanders 2010,41,10.1001/jama.2010.594,20460620,N,,bronze,bronze,1,,,,,,keine_erlaubte_quelle,"Verlags-Host, Automatikabruf nicht freigegeben"
+Glendenning 2012,40,10.1002/jbmr.524,21956713,N,,closed,closed,0,,,,,,keine_erlaubte_quelle,

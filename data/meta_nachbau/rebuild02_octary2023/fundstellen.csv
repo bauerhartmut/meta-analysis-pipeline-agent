@@ -1,0 +1,5 @@
+﻿studie,quelle,url,host,host_typ,lizenz,version,erlaubt,begruendung
+Smith 2007,Unpaywall,https://academic.oup.com/rheumatology/article-pdf/46/12/1852/5061574/kem240.pdf,academic.oup.com,publisher,,publishedVersion,nein,"Verlags-Host, Automatikabruf nicht freigegeben"
+Grant 2005,Unpaywall,https://doi.org/10.25405/ncl.34656222,doi.org,repository,,,nein,"DOI-Resolver, kein Volltext"
+Grant 2005,Unpaywall,https://doi.org/10.25405/ncl.34656222.v1,doi.org,repository,,,nein,"DOI-Resolver, kein Volltext"
+Sanders 2010,Unpaywall,https://jamanetwork.com/journals/jama/articlepdf/185854/joc05053_1815_1822.pdf,jamanetwork.com,publisher,,publishedVersion,nein,"Verlags-Host, Automatikabruf nicht freigegeben"

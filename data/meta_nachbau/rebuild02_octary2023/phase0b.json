@@ -1,0 +1,235 @@
+{
+ "stand": "2026-11-28T11:39:04+00:00",
+ "fall": "rebuild02_octary2023",
+ "modus": "aus-json",
+ "policy": "FULLTEXT_ACQUISITION.md: PMC/Repositorium mit offener Lizenz erlaubt, Verlags-Host nicht",
+ "studien": [
+  {
+   "studie": "Flicker 2005",
+   "ref": 31,
+   "doi": "10.1111/j.1532-5415.2005.00468.x",
+   "pmid": "16274368",
+   "fundstellen": [],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "closed",
+    "is_oa": false,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "closed",
+    "is_oa": false
+   },
+   "fehler": [],
+   "abruf": {}
+  },
+  {
+   "studie": "Law 2006",
+   "ref": 39,
+   "doi": "10.1093/ageing/afj080",
+   "pmid": "16641143",
+   "fundstellen": [],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "closed",
+    "is_oa": false,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "closed",
+    "is_oa": false
+   },
+   "fehler": [],
+   "abruf": {}
+  },
+  {
+   "studie": "Smith 2007",
+   "ref": 32,
+   "doi": "10.1093/rheumatology/kem240",
+   "pmid": "17998225",
+   "fundstellen": [
+    {
+     "quelle": "Unpaywall",
+     "url": "https://academic.oup.com/rheumatology/article-pdf/46/12/1852/5061574/kem240.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "version": "publishedVersion",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host, Automatikabruf nicht freigegeben"
+    }
+   ],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "bronze",
+    "is_oa": true,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "bronze",
+    "is_oa": true
+   },
+   "fehler": [],
+   "abruf": {}
+  },
+  {
+   "studie": "Grant 2005",
+   "ref": 28,
+   "doi": "10.1016/s0140-6736(05)63013-9",
+   "pmid": "15885294",
+   "fundstellen": [
+    {
+     "quelle": "Unpaywall",
+     "url": "https://doi.org/10.25405/ncl.34656222",
+     "host_typ": "repository",
+     "lizenz": "",
+     "version": "",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver, kein Volltext"
+    },
+    {
+     "quelle": "Unpaywall",
+     "url": "https://doi.org/10.25405/ncl.34656222.v1",
+     "host_typ": "repository",
+     "lizenz": "",
+     "version": "",
+     "erlaubt": false,
+     "begruendung": "DOI-Resolver, kein Volltext"
+    }
+   ],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "green",
+    "is_oa": true,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "green",
+    "is_oa": true
+   },
+   "fehler": [],
+   "abruf": {}
+  },
+  {
+   "studie": "Pfeifer 2009",
+   "ref": 36,
+   "doi": "10.1007/s00198-008-0662-7",
+   "pmid": "18629569",
+   "fundstellen": [],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "closed",
+    "is_oa": false,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "closed",
+    "is_oa": false
+   },
+   "fehler": [],
+   "abruf": {}
+  },
+  {
+   "studie": "Sanders 2010",
+   "ref": 41,
+   "doi": "10.1001/jama.2010.594",
+   "pmid": "20460620",
+   "fundstellen": [
+    {
+     "quelle": "Unpaywall",
+     "url": "https://jamanetwork.com/journals/jama/articlepdf/185854/joc05053_1815_1822.pdf",
+     "host_typ": "publisher",
+     "lizenz": "",
+     "version": "publishedVersion",
+     "erlaubt": false,
+     "begruendung": "Verlags-Host, Automatikabruf nicht freigegeben"
+    }
+   ],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "bronze",
+    "is_oa": true,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "bronze",
+    "is_oa": true
+   },
+   "fehler": [],
+   "abruf": {}
+  },
+  {
+   "studie": "Glendenning 2012",
+   "ref": 40,
+   "doi": "10.1002/jbmr.524",
+   "pmid": "21956713",
+   "fundstellen": [],
+   "epmc": {
+    "oa": "N",
+    "in_pmc": "N",
+    "pmcid": "",
+    "pdf": "N",
+    "lizenz": ""
+   },
+   "unpaywall": {
+    "oa_status": "closed",
+    "is_oa": false,
+    "journal_is_oa": false
+   },
+   "openalex": {
+    "oa_status": "closed",
+    "is_oa": false
+   },
+   "fehler": [],
+   "abruf": {}
+  }
+ ],
+ "grenzen": [],
+ "bilanz": {
+  "offen_geprueft": 7,
+  "frei_verfuegbar": 0,
+  "mit_archiv": 1,
+  "stufen": {
+   "paywall": 4,
+   "manuell_frei": 2,
+   "nicht_beschaffbar": 1,
+   "automatisiert_frei": 1
+  },
+  "soll": 8
+ }
+}
