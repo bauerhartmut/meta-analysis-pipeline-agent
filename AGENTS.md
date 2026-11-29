@@ -55,9 +55,23 @@ neue Tabelle, nicht nur für S004:
 - **Unsicher heißt abstinieren, nicht raten.** Lieber eine Zelle offen mit
   dokumentiertem Grund als eine falsche Zuordnung. Falsche Zuordnungen sind
   schwerwiegender als fehlende.
+- **Bei verschmolzenen Labels zusätzlich den Content-Stream lesen.** Der
+  pypdf-Visitor ist keine verlustfreie Sicht: er fasst Text zu Chunks
+  zusammen, und ohne Zeilenlabel wird die ganze Zahlenzeile ein Stück
+  (S004: 7 Zeilen je Tabelle). `Tj`/`TJ` mit Textmatrix und Breiten aus
+  `/Widths` erhalten Position und Abstand. Zellzahlen aus dem Visitor sind
+  eine Untergrenze, keine Wahrheit.
+- **Getrennte Textoperationen sind kein Beweis für getrennte Spalten.**
+  Die Zuordnung Label zu Spaltengruppe braucht einen Residualtest
+  (Labelmitte gegen Gruppenmitte) mit dokumentiertem Abstand zur
+  zweitbesten Gruppe. Ohne diesen Abstand: abstinieren.
+- **Zeilengleichheit ist kein Labelkriterium.** Zeilenlabels können auf
+  einer eigenen Grundlinie stehen (S004: 5,6–5,8 pt tiefer) und umgebrochen
+  sein. Ohne belastbaren Nachweis bleibt das Label leer; die Tiefe wird als
+  Evidenz erfasst.
 - **Diagnose und produktive Parseränderung strikt trennen.** Erst lesend
   messen und belegen, dann (mit Freigabe) aktivieren. Prototypen bleiben
-  deaktiviert, bis die Validierung vorliegt.
+deaktiviert, bis die Validierung vorliegt.
 
 ## Qualitätsregeln
 
