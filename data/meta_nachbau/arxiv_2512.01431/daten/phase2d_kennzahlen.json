@@ -1,0 +1,156 @@
+{
+  "gold_effekte": 12,
+  "goldfehler": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "g_gold": 0.0055299112
+    }
+  ],
+  "ohne_quelle": [
+    {
+      "studie": "S006",
+      "report": "R001"
+    },
+    {
+      "studie": "S006",
+      "report": "R002"
+    }
+  ],
+  "reproduzierbare": 9,
+  "extrahiert": 2,
+  "rekonstruiert": 2,
+  "getroffen": 2,
+  "extraktionsrate": 0.2222,
+  "rekonstruktionsrate": 0.2222,
+  "rekonstruktionsrate_unter_extrahierten": 1.0,
+  "reproduktionsrate_R": 0.2222,
+  "zeilen": {
+    "gesamt": 41,
+    "mit_armgroessen": 0,
+    "mit_roheinheit": 39,
+    "mit_zitat": 41
+  },
+  "je_effekt": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "g_gold": 0.0055299112,
+      "g_rekonstruiert": 0.37963157682046694,
+      "extrahiert": true,
+      "rekonstruiert": true,
+      "stimmt": false,
+      "art": "Lesefehler (Zeile weicht vom Rohwert ab)"
+    },
+    {
+      "studie": "S002",
+      "report": "R001",
+      "g_gold": 0.0176098092,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile mit passendem Rohwert"
+    },
+    {
+      "studie": "S002",
+      "report": "R002",
+      "g_gold": -0.070266978,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile mit passendem Rohwert"
+    },
+    {
+      "studie": "S003",
+      "report": "R001",
+      "g_gold": 0.326901592,
+      "g_rekonstruiert": 0.3277271011018108,
+      "extrahiert": true,
+      "rekonstruiert": true,
+      "stimmt": true,
+      "art": "rekonstruiert"
+    },
+    {
+      "studie": "S003",
+      "report": "R002",
+      "g_gold": 0.1089051171,
+      "g_rekonstruiert": 0.10918013006512589,
+      "extrahiert": true,
+      "rekonstruiert": true,
+      "stimmt": true,
+      "art": "rekonstruiert"
+    },
+    {
+      "studie": "S004",
+      "report": "R001",
+      "g_gold": -0.0703105402,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile (0 Zeilen trotz Text)"
+    },
+    {
+      "studie": "S004",
+      "report": "R002",
+      "g_gold": -0.0356217751,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile (0 Zeilen trotz Text)"
+    },
+    {
+      "studie": "S005",
+      "report": "R001",
+      "g_gold": -0.1313594127,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile (0 Zeilen trotz Text)"
+    },
+    {
+      "studie": "S006",
+      "report": "R001",
+      "g_gold": 0.1485036764,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "Studie nicht im Lauf (keine freie Kopie)"
+    },
+    {
+      "studie": "S006",
+      "report": "R002",
+      "g_gold": 0.195395169,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "Studie nicht im Lauf (keine freie Kopie)"
+    },
+    {
+      "studie": "S007",
+      "report": "R001",
+      "g_gold": 0.0223181843,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile (JSON-Fehlschlag: json_parse_failed (cap 8192))"
+    },
+    {
+      "studie": "S007",
+      "report": "R002",
+      "g_gold": -0.0527943448,
+      "g_rekonstruiert": null,
+      "extrahiert": false,
+      "rekonstruiert": false,
+      "stimmt": false,
+      "art": "keine Zeile (JSON-Fehlschlag: json_parse_failed (cap 8192))"
+    }
+  ]
+}

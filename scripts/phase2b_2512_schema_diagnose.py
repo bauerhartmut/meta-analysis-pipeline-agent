@@ -130,6 +130,8 @@ def main() -> int:
     lauf = json.loads((DATEN / "pipeline_extraktion.json").read_text(encoding="utf-8"))
     roh = rohwerte()
     zeilen = {d["id"]: d["zeilen"] for d in lauf["dokumente"]}
+    fehlschlaege = {d["id"]: str(d.get("fehlschlag") or "")
+                    for d in lauf["dokumente"]}
 
     ergebnis = []
     for e in gold["effekte"]:
@@ -190,11 +192,26 @@ def main() -> int:
             if eintrag["se"] is None and g_schema is None:
                 ohne_praezision.append(eintrag)
 
+        # Drei getrennte Kennzahlen je Effekt: gefunden, gerechnet, getroffen.
+        # Der beste Kandidat ist der mit der kleinsten Abweichung - gewaehlt
+        # nur unter Zeilen, die den Rohwert bereits tragen (kein Vergleich
+        # ueber Effekte hinweg).
+        beste = None
+        for k in genau + lesefehler:
+            for g, d in ((k["g_arme"], k["delta_arme"]),
+                         (k["g_schema"], k["delta_schema"])):
+                if g is not None and d is not None and (beste is None or d < beste[1]):
+                    beste = (g, d)
+
         if sid not in zeilen:
             art = "Studie nicht im Lauf (keine freie Kopie)"
-        elif (sid, rid) in HINWEISE:
+        elif (sid, rid) in HINWEISE and not (genau or lesefehler):
             # Belegt im Lauf-Log: drei JSON-Parseversuche am Token-Limit.
             art = HINWEISE[(sid, rid)]
+        elif fehlschlaege.get(sid) and not (genau or lesefehler):
+            # Der Lauf hat den Modellaufruf als Fehlschlag markiert - das ist
+            # kein "nichts gefunden", sondern ein Abbruch mit Ursache.
+            art = "keine Zeile (JSON-Fehlschlag: %s)" % fehlschlaege[sid]
         elif any(k["arme_ok"] for k in genau):
             art = "Schema (Armgroessen) - mit Armen rekonstruiert"
         elif any(k["schema_ok"] for k in lesefehler):
@@ -222,6 +239,10 @@ def main() -> int:
             "kandidaten_genau": genau, "kandidaten_lesefehler": lesefehler,
             "zeilen_der_studie": len(zeilen.get(sid, [])),
             "ohne_praezision": len(ohne_praezision),
+            "extrahiert": bool(genau or lesefehler),
+            "g_rekonstruiert": beste[0] if beste else None,
+            "rekonstruiert": beste is not None,
+            "stimmt": bool(beste is not None and beste[1] <= schwelle),
         })
 
     zaehlung: dict[str, int] = {}

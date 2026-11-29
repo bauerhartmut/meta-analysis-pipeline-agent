@@ -6,13 +6,12 @@
     "lesefehler_rel": 0.05
   },
   "klassen": {
-    "keine Zeile (Antwort am Token-Limit abgeschnitten)": 1,
-    "keine Zeile mit passendem Rohwert": 3,
-    "Skala normalisiert - rekonstruiert": 1,
-    "Skala: OR aus Prozentangabe ((OR-1) gelesen)": 1,
-    "keine Zeile (0 Zeilen trotz Text)": 2,
+    "Lesefehler (Zeile weicht vom Rohwert ab)": 1,
+    "keine Zeile mit passendem Rohwert": 2,
+    "rekonstruiert": 2,
+    "keine Zeile (0 Zeilen trotz Text)": 3,
     "Studie nicht im Lauf (keine freie Kopie)": 2,
-    "Schema (Armgroessen) - mit Armen rekonstruiert": 2
+    "keine Zeile (JSON-Fehlschlag: json_parse_failed (cap 8192))": 2
   },
   "effekte": [
     {
@@ -43,11 +42,32 @@
       "zielwerte": [
         0.07610000000000006
       ],
-      "art": "keine Zeile (Antwort am Token-Limit abgeschnitten)",
+      "art": "Lesefehler (Zeile weicht vom Rohwert ab)",
       "kandidaten_genau": [],
-      "kandidaten_lesefehler": [],
-      "zeilen_der_studie": 0,
-      "ohne_praezision": 0
+      "kandidaten_lesefehler": [
+        {
+          "effect": 7.61,
+          "effect_type": "mean_diff",
+          "se": 1.5051296979277293,
+          "n": null,
+          "outcome": "Compliance rate",
+          "variante": "x100",
+          "rohwert": 7.610000000000006,
+          "g_schema": null,
+          "g_arme": 0.37963157682046694,
+          "delta_schema": null,
+          "delta_arme": 0.3741016656204669,
+          "schema_ok": false,
+          "arme_ok": false,
+          "zitat": "This 7.61% difference is statistically significant: t(695) = 5.06, p < .001, with a 95% confidence interval (CI) for the mean difference of [4.66%, 10.56%]."
+        }
+      ],
+      "zeilen_der_studie": 22,
+      "ohne_praezision": 0,
+      "extrahiert": true,
+      "g_rekonstruiert": 0.37963157682046694,
+      "rekonstruiert": true,
+      "stimmt": false
     },
     {
       "studie": "S002",
@@ -80,8 +100,12 @@
       "art": "keine Zeile mit passendem Rohwert",
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
-      "zeilen_der_studie": 17,
-      "ohne_praezision": 0
+      "zeilen_der_studie": 8,
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S002",
@@ -114,8 +138,12 @@
       "art": "keine Zeile mit passendem Rohwert",
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
-      "zeilen_der_studie": 17,
-      "ohne_praezision": 0
+      "zeilen_der_studie": 8,
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S003",
@@ -145,28 +173,32 @@
       "zielwerte": [
         1.812
       ],
-      "art": "Skala normalisiert - rekonstruiert",
-      "kandidaten_genau": [],
-      "kandidaten_lesefehler": [
+      "art": "rekonstruiert",
+      "kandidaten_genau": [
         {
-          "effect": 0.812,
+          "effect": 1.812,
           "effect_type": "or",
-          "se": 0.3436287632387544,
+          "se": 0.34362876323875446,
           "n": 900,
-          "outcome": "odds of higher post-debate agreement",
-          "variante": "OR aus Prozent: (OR-1) gelesen",
-          "rohwert": 0.812,
+          "outcome": "post-debate agreement",
+          "variante": "1:1",
+          "rohwert": 1.812,
           "g_schema": 0.3277271011018108,
           "g_arme": null,
           "delta_schema": 0.0008255091018107841,
           "delta_arme": null,
           "schema_ok": true,
           "arme_ok": false,
-          "zitat": "We estimate that the odds of greater agreement with opponents is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P  < 0.01) higher in the Human–AI (pers"
+          "zitat": "We estimate that the odds of greater agreement with opponents is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P < 0.01) higher in the Human–AI (perso"
         }
       ],
+      "kandidaten_lesefehler": [],
       "zeilen_der_studie": 11,
-      "ohne_praezision": 0
+      "ohne_praezision": 0,
+      "extrahiert": true,
+      "g_rekonstruiert": 0.3277271011018108,
+      "rekonstruiert": true,
+      "stimmt": true
     },
     {
       "studie": "S003",
@@ -196,36 +228,37 @@
       "zielwerte": [
         1.219
       ],
-      "art": "Skala: OR aus Prozentangabe ((OR-1) gelesen)",
-      "kandidaten_genau": [],
+      "art": "rekonstruiert",
+      "kandidaten_genau": [
+        {
+          "effect": 1.219,
+          "effect_type": "or",
+          "se": 0.2385247911122757,
+          "n": 900,
+          "outcome": "post-debate agreement",
+          "variante": "1:1",
+          "rohwert": 1.219,
+          "g_schema": 0.10918013006512589,
+          "g_arme": null,
+          "delta_schema": 0.000275012965125887,
+          "delta_arme": null,
+          "schema_ok": true,
+          "arme_ok": false,
+          "zitat": "For the Human–AI (+21.9%, 95% CI [−16.2%, +77.3%], P = 0.30) and the Human–Human (personalized) (−15.7%, 95% CI [−42.2%, +23.0%], P = 0.38) conditions, there is"
+        }
+      ],
       "kandidaten_lesefehler": [
         {
-          "effect": 0.219,
+          "effect": 2.228,
           "effect_type": "or",
-          "se": 0.23852479111227573,
-          "n": 900,
-          "outcome": "odds of higher post-debate agreement",
-          "variante": "OR aus Prozent: (OR-1) gelesen",
-          "rohwert": 0.21900000000000008,
-          "g_schema": -0.8372941236567372,
-          "g_arme": null,
-          "delta_schema": 0.9461992407567372,
-          "delta_arme": null,
-          "schema_ok": false,
-          "arme_ok": false,
-          "zitat": "For the Human–AI (+21.9%, 95% CI [−16.2%, +77.3%], P  = 0.30) and the Human–Human (personalized) (−15.7%, 95% CI [−42.2%, +23.0%], P  = 0.38) conditions, there "
-        },
-        {
-          "effect": 1.228,
-          "effect_type": "or",
-          "se": 0.9211903964774628,
+          "se": 0.9211903964774627,
           "n": null,
-          "outcome": "odds of higher post-debate agreement",
-          "variante": "0.7 % neben dem Rohwert",
-          "rohwert": 1.219,
-          "g_schema": 0.11323569396644076,
+          "outcome": "post-debate agreement",
+          "variante": "+1",
+          "rohwert": 2.2190000000000003,
+          "g_schema": 0.44167196100174083,
           "g_arme": null,
-          "delta_schema": 0.004330576866440755,
+          "delta_schema": 0.3327668439017408,
           "delta_arme": null,
           "schema_ok": false,
           "arme_ok": false,
@@ -233,7 +266,11 @@
         }
       ],
       "zeilen_der_studie": 11,
-      "ohne_praezision": 0
+      "ohne_praezision": 0,
+      "extrahiert": true,
+      "g_rekonstruiert": 0.10918013006512589,
+      "rekonstruiert": true,
+      "stimmt": true
     },
     {
       "studie": "S004",
@@ -267,7 +304,11 @@
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
       "zeilen_der_studie": 0,
-      "ohne_praezision": 0
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S004",
@@ -301,7 +342,11 @@
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
       "zeilen_der_studie": 0,
-      "ohne_praezision": 0
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S005",
@@ -332,11 +377,15 @@
         -2.9,
         -3.9100000000000037
       ],
-      "art": "keine Zeile mit passendem Rohwert",
+      "art": "keine Zeile (0 Zeilen trotz Text)",
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
-      "zeilen_der_studie": 6,
-      "ohne_praezision": 0
+      "zeilen_der_studie": 0,
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S006",
@@ -368,7 +417,11 @@
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
       "zeilen_der_studie": 0,
-      "ohne_praezision": 0
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S006",
@@ -402,7 +455,11 @@
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
       "zeilen_der_studie": 0,
-      "ohne_praezision": 0
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S007",
@@ -432,28 +489,15 @@
       "zielwerte": [
         0.26
       ],
-      "art": "Schema (Armgroessen) - mit Armen rekonstruiert",
-      "kandidaten_genau": [
-        {
-          "effect": 0.26,
-          "effect_type": "mean_diff",
-          "se": 0.9489970298798565,
-          "n": 892,
-          "outcome": "Policy support (smoking ban)",
-          "variante": "1:1",
-          "rohwert": 0.26,
-          "g_schema": 0.018331154912006608,
-          "g_arme": 0.02234177179968104,
-          "delta_schema": 0.0039870293879933905,
-          "delta_arme": 2.3587499681041596e-05,
-          "schema_ok": false,
-          "arme_ok": true,
-          "zitat": "The effects of exposure to LLM-generated messages and human-generated messages on policy support were similar in magnitude (Study 1: t (892) = 0.27, p = 0.787, "
-        }
-      ],
+      "art": "keine Zeile (JSON-Fehlschlag: json_parse_failed (cap 8192))",
+      "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
-      "zeilen_der_studie": 13,
-      "ohne_praezision": 0
+      "zeilen_der_studie": 0,
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     },
     {
       "studie": "S007",
@@ -483,28 +527,15 @@
       "zielwerte": [
         -0.52
       ],
-      "art": "Schema (Armgroessen) - mit Armen rekonstruiert",
-      "kandidaten_genau": [
-        {
-          "effect": -0.52,
-          "effect_type": "mean_diff",
-          "se": 0.6224604174480778,
-          "n": 1501,
-          "outcome": "Policy support (assault weapons ban)",
-          "variante": "1:1",
-          "rohwert": -0.52,
-          "g_schema": -0.04310363245030827,
-          "g_arme": -0.052585663027664174,
-          "delta_schema": 0.009690712349691724,
-          "delta_arme": 0.00020868177233582252,
-          "schema_ok": false,
-          "arme_ok": true,
-          "zitat": "The effects of exposure to LLM-generated messages and human-generated messages on policy support were similar in magnitude (Study 1: t (892) = 0.27, p = 0.787, "
-        }
-      ],
+      "art": "keine Zeile (JSON-Fehlschlag: json_parse_failed (cap 8192))",
+      "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
-      "zeilen_der_studie": 13,
-      "ohne_praezision": 0
+      "zeilen_der_studie": 0,
+      "ohne_praezision": 0,
+      "extrahiert": false,
+      "g_rekonstruiert": null,
+      "rekonstruiert": false,
+      "stimmt": false
     }
   ]
 }
