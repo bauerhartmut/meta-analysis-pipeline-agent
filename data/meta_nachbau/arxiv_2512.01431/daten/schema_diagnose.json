@@ -8,7 +8,8 @@
   "klassen": {
     "keine Zeile (Antwort am Token-Limit abgeschnitten)": 1,
     "keine Zeile mit passendem Rohwert": 3,
-    "Skala: OR aus Prozentangabe ((OR-1) gelesen)": 2,
+    "Skala normalisiert - rekonstruiert": 1,
+    "Skala: OR aus Prozentangabe ((OR-1) gelesen)": 1,
     "keine Zeile (0 Zeilen trotz Text)": 2,
     "Studie nicht im Lauf (keine freie Kopie)": 2,
     "Schema (Armgroessen) - mit Armen rekonstruiert": 2
@@ -144,7 +145,7 @@
       "zielwerte": [
         1.812
       ],
-      "art": "Skala: OR aus Prozentangabe ((OR-1) gelesen)",
+      "art": "Skala normalisiert - rekonstruiert",
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [
         {
@@ -155,11 +156,11 @@
           "outcome": "odds of higher post-debate agreement",
           "variante": "OR aus Prozent: (OR-1) gelesen",
           "rohwert": 0.812,
-          "g_schema": -0.11481696538601657,
+          "g_schema": 0.3277271011018108,
           "g_arme": null,
-          "delta_schema": 0.4417185573860166,
+          "delta_schema": 0.0008255091018107841,
           "delta_arme": null,
-          "schema_ok": false,
+          "schema_ok": true,
           "arme_ok": false,
           "zitat": "We estimate that the odds of greater agreement with opponents is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P  < 0.01) higher in the Human–AI (pers"
         }

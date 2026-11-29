@@ -1,0 +1,61 @@
+{
+  "gold_effekte": 12,
+  "rekonstruiert_ohne_zusatzannahme": [
+    "S003/R001"
+  ],
+  "rekonstruiert_mit_armgroessen": [
+    "S007/R001",
+    "S007/R002"
+  ],
+  "klassen": {
+    "keine Zeile (Antwort am Token-Limit abgeschnitten)": 1,
+    "keine Zeile mit passendem Rohwert": 3,
+    "Skala normalisiert - rekonstruiert": 1,
+    "Skala: OR aus Prozentangabe ((OR-1) gelesen)": 1,
+    "keine Zeile (0 Zeilen trotz Text)": 2,
+    "Studie nicht im Lauf (keine freie Kopie)": 2,
+    "Schema (Armgroessen) - mit Armen rekonstruiert": 2
+  },
+  "s004": {
+    "budget": 24000,
+    "prompt_zeichen": 23623,
+    "prompt_anteil_volltext": 0.2307,
+    "tabellenbloecke": 3,
+    "roh_zeichen": 15,
+    "json_ok": true,
+    "zeilen": 0,
+    "goldwerte_im_prompt": {
+      "4.17": true,
+      "4.21": true,
+      "0.62": true,
+      "0.51": true,
+      "3.85": true,
+      "3.88": false,
+      "0.87": true,
+      "0.81": false
+    }
+  },
+  "s001_60k": {
+    "budget": 60000,
+    "max_tokens": 8192,
+    "prompt_zeichen": 57194,
+    "roh_zeichen": 18241,
+    "json_ok": true,
+    "zeilen": 22,
+    "plausibel": 22,
+    "goldwerte_im_prompt": {
+      "67.52": true,
+      "59.91": true,
+      "7.61": true,
+      "4.66": true,
+      "10.56": true
+    },
+    "goldwerte_in_antwort": {
+      "67.52": false,
+      "59.91": false,
+      "7.61": true,
+      "4.66": true,
+      "10.56": true
+    }
+  }
+}
