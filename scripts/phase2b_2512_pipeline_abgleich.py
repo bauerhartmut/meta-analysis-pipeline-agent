@@ -24,6 +24,10 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from research_agent.meta.scales import normalize  # noqa: E402
+
 BASE = Path("data/meta_nachbau/arxiv_2512.01431")
 Z = 1.959963984540054
 LOG_TO_D = math.sqrt(3) / math.pi
@@ -68,6 +72,14 @@ def zu_g(zeile: dict) -> dict | None:
     if eff is None:
         return None
     et = str(zeile.get("effect_type") or "").lower()
+    # Phase 2C §3: Skala deterministisch normalisieren, bevor konvertiert
+    # wird. Nur wenn das Zitat die Regel belegt ("the odds ... is +81.2%"),
+    # wird OR = 1 + p/100 gesetzt; sonst bleibt die Zeile unveraendert.
+    norm = normalize(et, eff, str(zeile.get("quote") or ""),
+                     str(zeile.get("raw_unit") or ""),
+                     str(zeile.get("raw_value") or ""))
+    if norm is not None:
+        eff, et = norm.effect, norm.effect_type
     se = zahl(zeile.get("se"))
     lo, hi = zahl(zeile.get("ci_low")), zahl(zeile.get("ci_high"))
     if se is None and lo is not None and hi is not None:

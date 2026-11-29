@@ -197,6 +197,8 @@ def main() -> int:
             art = HINWEISE[(sid, rid)]
         elif any(k["arme_ok"] for k in genau):
             art = "Schema (Armgroessen) - mit Armen rekonstruiert"
+        elif any(k["schema_ok"] for k in lesefehler):
+            art = "Skala normalisiert - rekonstruiert"
         elif any(k["schema_ok"] for k in genau):
             art = "rekonstruiert"
         elif genau:

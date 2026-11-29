@@ -142,12 +142,20 @@ async def lauf(args) -> int:
             "effect_type": r.get("effect_type"), "effect": r.get("effect"),
             "se": r.get("se"), "ci_low": r.get("ci_low"), "ci_high": r.get("ci_high"),
             "ci_level": r.get("ci_level"), "n": r.get("n"),
+            # Phase 2C: Armgroessen und Rohwert/Skala getrennt mitschreiben.
+            "n_treatment": r.get("n_treatment"), "n_control": r.get("n_control"),
+            "raw_value": r.get("raw_value"), "raw_unit": r.get("raw_unit"),
+            "transformation": r.get("transformation"),
             "disputed": r.get("disputed"), "rejection_reason": r.get("rejection_reason"),
             "quote": str(r.get("quote") or "")[:300],
         } for r in rows]
-        print("%s: %d Zeilen extrahiert" % (vor["id"], len(zeilen)), flush=True)
+        fehler = ex.last_failure
+        print("%s: %d Zeilen extrahiert%s" % (
+            vor["id"], len(zeilen), (" (FEHLSCHLAG: %s)" % fehler) if fehler else ""),
+            flush=True)
         ergebnis.append({"id": vor["id"], "source_id": vor["source_id"],
-                         "zeichen": vor["zeichen"], "zeilen": zeilen})
+                         "zeichen": vor["zeichen"], "zeilen": zeilen,
+                         "fehlschlag": fehler})
 
     ziel = BASE / "daten" / "pipeline_extraktion.json"
     ziel.parent.mkdir(parents=True, exist_ok=True)

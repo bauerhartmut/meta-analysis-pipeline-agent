@@ -140,6 +140,20 @@ class StudyEffect:
     ci_level: float = 0.95  # as reported, never assumed
     n: Optional[int] = None
     events: Optional[int] = None
+    # Arm-Level (Phase 2C): die Groessen der beiden Arme, wenn der Text sie
+    # nennt. `n` bleibt die Gesamtstichprobe. Fehlt ein Arm, bleibt er None -
+    # geschaetzt wird nie, denn d = t*sqrt(1/n1 + 1/n2) braucht beide.
+    n_treatment: Optional[int] = None
+    n_control: Optional[int] = None
+    # Rohwert und Einheit, getrennt vom normierten Effekt: `raw_value` steht
+    # woertlich wie im Paper ("+81.2", "0.26"), `raw_unit` sagt, was er ist
+    # (percent_odds_change, mean_diff_points, scale_points), `transformation`
+    # nennt die Regel, mit der `effect` daraus wurde ("OR=1+p/100", "identity").
+    # Ohne diese drei ist ein Skalenfehler von einem Lesefehler nicht zu
+    # unterscheiden - genau das passierte bei S003 und S001.
+    raw_value: str = ""
+    raw_unit: str = ""
+    transformation: str = ""
     design: str = ""
     population: str = ""
     moderators: str = "{}"  # JSON object
