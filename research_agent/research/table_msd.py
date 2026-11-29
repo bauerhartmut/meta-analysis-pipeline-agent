@@ -33,6 +33,8 @@ from .table_extractor import _caption_re, _layout_header, _split_cols
 __all__ = [
     "MsdZelle", "Spalte", "ist_paar", "spalten_aus_kopf", "msd_zellen",
     "msd_zellen_aus_pdf", "zahl",
+    # Geometrischer Prototyp (Phase D2), standardmaessig NICHT im Einsatz:
+    "GeoZelle", "geo_zeilen", "geo_bloecke", "msd_zellen_geometrisch",
 ]
 
 
@@ -392,3 +394,276 @@ def msd_zellen_aus_pdf(pdf_pfad: str, text: str = "",
             continue
         zellen.extend(msd_zellen(layout, text))
     return zellen
+
+
+# --------------------------------------------------------------------------
+# Geometrischer Prototyp (Phase D2) - deaktiviert
+#
+# Anlass: In S004 Table 2/3 verschmilzt der Layouttext die Study-Trenner mit
+# der Fussnote zu "Study 12". Der Visitor liefert dieselben Textstuecke mit
+# echter x/y-Position; damit sind Study-Zeilen eindeutig nachweisbar.
+#
+# Der Pfad ist absichtlich NICHT in `msd_zellen`/`msd_zellen_aus_pdf`
+# eingebaut. Er wird nur explizit aufgerufen und muss erst validiert werden.
+#
+# Regeln (siehe AGENTS.md, Abschnitt Tabellen- und Layoutdiagnose):
+# - Kein Raten aus der Reihenfolge: ein Study-Block beginnt nur bei einer
+#   Zeile, deren gesamter Text "Study <n>" ist.
+# - Keine Zuordnung ohne Geometrie: ein Stueck gehoert zu einem Messslot nur
+#   innerhalb der x-Toleranz.
+# - Mehrdeutig bleibt mehrdeutig: kommt derselbe Arm in einer Tabelle
+#   mehrfach vor, traegt die Zelle keinen Arm.
+# --------------------------------------------------------------------------
+
+GEO_ZEILEN_TOLERANZ = 2.0   # pt: Stuecke gleicher Zeile (S004: 0,0)
+GEO_SLOT_TOLERANZ = 12.0    # pt: Datenpaar bzw. Armlabel zum Messslot
+# Nur einstellige Study-Nummern gelten als Trenner: "Study 12" ist aus dem
+# Text allein nicht von "Study 1" plus Fussnote "2" zu unterscheiden (genau
+# so entstand im Layouttext die Zeile "Study 12"). Mehrstellig bleibt offen -
+# lieber kein Block als der falsche.
+_STUDY_ZEILE_RE = re.compile(r"^Study\s+([1-9])$")
+_MESSKOPF_RE = re.compile(r"^M\s*\(\s*SD\s*\)$")
+
+
+@dataclass
+class GeoZelle(MsdZelle):
+    """MsdZelle plus Study-Block und geometrischem Beleg."""
+
+    study: str = ""          # "Study 1" aus einer expliziten Trennerzeile
+    study_y: float = -1.0
+    paar_x: float = -1.0
+    slot_x: float = -1.0
+    abstention: str = ""     # Grund, falls arm leer bleibt
+
+    def to_dict(self) -> dict:
+        daten = super().to_dict()
+        daten.update({"study": self.study, "study_y": self.study_y,
+                      "paar_x": self.paar_x, "slot_x": self.slot_x,
+                      "abstention": self.abstention})
+        return daten
+
+
+def geo_zeilen(seite, toleranz: float = GEO_ZEILEN_TOLERANZ) -> List[dict]:
+    """Textstuecke einer Seite per Visitor, ueber y zu Zeilen gruppiert.
+
+    Rueckgabe je Zeile: ``y``, ``text`` (Stuecke mit Leerzeichen verbunden)
+    und ``stuecke`` als Liste von ``{x, size, text}`` aufsteigend nach x.
+    """
+    roh: List[Tuple[float, float, float, str]] = []
+
+    def sammle(text, cm, tm, font_dict, font_size):  # noqa: ANN001
+        stueck = (text or "").strip()
+        if not stueck:
+            return
+        try:
+            groesse = float(font_size)
+        except (TypeError, ValueError):
+            groesse = 0.0
+        try:
+            roh.append((round(float(tm[5]), 1), round(float(tm[4]), 1),
+                        round(groesse, 2), stueck))
+        except (TypeError, ValueError, IndexError):
+            return
+
+    try:
+        seite.extract_text(visitor_text=sammle)
+    except Exception:  # noqa: BLE001 - defekte Seite: keine Zeilen, kein Absturz
+        return []
+
+    roh.sort(key=lambda s: (-s[0], s[1]))
+    zeilen: List[dict] = []
+    for y, x, groesse, stueck in roh:
+        if zeilen and abs(zeilen[-1]["y"] - y) <= toleranz:
+            zeilen[-1]["stuecke"].append({"x": x, "size": groesse, "text": stueck})
+        else:
+            zeilen.append({"y": y, "stuecke": [{"x": x, "size": groesse,
+                                                 "text": stueck}]})
+    for zeile in zeilen:
+        zeile["stuecke"].sort(key=lambda s: s["x"])
+        zeile["text"] = " ".join(s["text"] for s in zeile["stuecke"])
+    return zeilen
+
+
+def _geo_paare(stuecke: Sequence[dict]) -> List[Tuple[float, str]]:
+    """Paare einer Zeile als (x, Text) - auch wenn M und (SD) getrennt sind.
+
+    S004 trennt gelegentlich ``2.44`` und ``(0.82)`` in zwei Stuecke; ohne
+    Zusammensetzen ginge das Paar verloren (nicht falsch, aber unnoetig leer).
+    """
+    paare: List[Tuple[float, str]] = []
+    i = 0
+    while i < len(stuecke):
+        text = stuecke[i]["text"]
+        if ist_paar(text):
+            paare.append((stuecke[i]["x"], text.strip()))
+            i += 1
+            continue
+        if i + 1 < len(stuecke):
+            zusammen = "%s %s" % (text, stuecke[i + 1]["text"])
+            if ist_paar(zusammen):
+                paare.append((stuecke[i]["x"], zusammen.strip()))
+                i += 2
+                continue
+        i += 1
+    return paare
+
+
+def geo_bloecke(zeilen: Sequence[dict]) -> List[dict]:
+    """Study-Bloecke einer Seite: nur bei expliziter Zeile ``Study <n>``.
+
+    Der Block reicht vom Trenner bis zum naechsten Trenner (oder bis zum
+    Seitenende). Ohne Trenner gibt es keinen Block - auch nicht "den ersten".
+    Fussnotenzeilen zaehlen nicht als Trenner, weil ihr Text nicht genau
+    ``Study <n>`` ist.
+    """
+    bloecke: List[dict] = []
+    aktuell = ""
+    aktuell_y = -1.0
+    for zeile in zeilen:
+        treffer = _STUDY_ZEILE_RE.match(zeile["text"].strip())
+        if treffer:
+            aktuell = "Study %s" % treffer.group(1)
+            aktuell_y = zeile["y"]
+            bloecke.append({"study": aktuell, "y": aktuell_y, "zeilen": []})
+            continue
+        if bloecke:
+            bloecke[-1]["zeilen"].append(zeile)
+    return bloecke
+
+
+def _geo_slots(kopf_zeilen: Sequence[Sequence[Tuple[float, str]]],
+               zeilen: Sequence[dict]) -> List[dict]:
+    """Messslots aus der Kopfzeile ``M (SD)``.
+
+    Messebene ist die Kopfzeile mit den meisten ``M (SD)``-Stuecken oberhalb
+    der ersten Datenzeile. Armlabels werden anschliessend ueber die x-Naehe
+    zugeordnet - ohne Breitenschaetzung, weil der Visitor keine Breite liefert.
+    """
+    beste: List[dict] = []
+    for stuecke in kopf_zeilen:
+        slots = [{"x": x, "label": "", "messung": text}
+                 for x, text in stuecke if _MESSKOPF_RE.match(text.strip())]
+        if len(slots) > len(beste):
+            beste = slots
+    if not beste:
+        return []
+    # Armlabels: jede Kopfzeile ueber der Messebene, Stueck nahe am Slot.
+    oberkante = min((s["x"] for s in beste), default=0.0)
+    for stuecke in kopf_zeilen:
+        for x, text in stuecke:
+            if _MESSKOPF_RE.match(text.strip()) or not _arm_tauglich(text):
+                continue
+            naechster, abstand = None, GEO_SLOT_TOLERANZ
+            for slot in beste:
+                d = abs(x - slot["x"])
+                if d <= abstand:
+                    naechster, abstand = slot, d
+            if naechster is not None:
+                naechster["label"] = (naechster["label"] + " / " + text.strip()).strip(" /")
+    return beste
+
+
+def _geo_slot_fuer(x: float, slots: Sequence[dict]) -> Optional[dict]:
+    bester, abstand = None, GEO_SLOT_TOLERANZ
+    for slot in slots:
+        d = abs(x - slot["x"])
+        if d <= abstand:
+            bester, abstand = slot, d
+    return bester
+
+
+def msd_zellen_geometrisch(pdf_pfad: str, text: str = "",
+                           max_seiten: int = 20) -> List[GeoZelle]:
+    """Prototyp: M(SD)-Zellen mit Study-Block aus der Visitor-Geometrie.
+
+    Nicht im produktiven Pfad. Liefert je Zelle den Study-Block, die x-Position
+    des Paares und - falls der Arm nicht eindeutig ist - einen Abstentionsgrund.
+    """
+    try:
+        from pypdf import PdfReader
+    except Exception:  # noqa: BLE001
+        return []
+    try:
+        reader = PdfReader(str(pdf_pfad))
+    except Exception:  # noqa: BLE001
+        return []
+
+    ergebnis: List[GeoZelle] = []
+    for seite in list(reader.pages)[:max_seiten]:
+        zeilen = geo_zeilen(seite)
+        if not zeilen:
+            continue
+        caption = ""
+        for zeile in zeilen:
+            if _caption_re.match(zeile["text"]):
+                caption = _caption(zeile["text"])
+                break
+        bloecke = geo_bloecke(zeilen)
+        if not bloecke:
+            continue
+        # Kopfzeilen: alle Zeilen ohne Datenpaare. Die Messspaltenzeile steht
+        # in S004 unter "Study 1" (y = 470,9 < 482,9) und wird deshalb nicht
+        # ueber die Hoehe gesucht, sondern ueber das M(SD)-Muster.
+        kopf: List[List[Tuple[float, str]]] = []
+        for zeile in zeilen:
+            if any(ist_paar(s["text"]) for s in zeile["stuecke"]):
+                continue
+            stuecke = [(s["x"], s["text"]) for s in zeile["stuecke"]]
+            # Die Messspaltenzeile ist breit (S004: 15 Stuecke) - ein reines
+            # Zaehllimit wuerde genau die Zeile ausschliessen, auf die es
+            # ankommt.
+            breit_erlaubt = any(_MESSKOPF_RE.match(s["text"].strip())
+                                for s in zeile["stuecke"])
+            if stuecke and (len(stuecke) <= 24 or breit_erlaubt):
+                kopf.append(stuecke)
+        slots = _geo_slots(kopf, zeilen)
+        if not slots:
+            continue
+
+        roh: List[GeoZelle] = []
+        for block in bloecke:
+            for zeile in block["zeilen"]:
+                paare = _geo_paare(zeile["stuecke"])
+                if not paare:
+                    continue
+                label = " ".join(s["text"] for s in zeile["stuecke"]
+                                 if not ist_paar(s["text"])
+                                 and not re.match(r"^[\(\*\d.,\s]+\)?$", s["text"]))
+                for x, wert in paare:
+                    m = PAAR_RE.match(wert)
+                    if not m:
+                        continue
+                    slot = _geo_slot_fuer(x, slots)
+                    arm_label = slot["label"] if slot else ""
+                    beleg, offset = _beleg(text, m.group("m"), m.group("sd"))
+                    roh.append(GeoZelle(
+                        tabelle=caption, zeile=label.strip(), arm="",
+                        spalte=slots.index(slot) if slot else -1,
+                        mittelwert=m.group("m"), streuung=m.group("sd"),
+                        zitat=beleg, offset=offset,
+                        gruppe_raw=arm_label,
+                        spalte_spanne=((slot["x"], slot["x"]) if slot else (-1, -1)),
+                        regel="geometrie: x-naehe zum messslot",
+                        study=block["study"], study_y=block["y"],
+                        paar_x=x, slot_x=slot["x"] if slot else -1.0,
+                    ))
+
+        # Eindeutigkeit je Tabelle: Study + Armlabel nur einmal.
+        zaehlung: dict = {}
+        for zelle in roh:
+            schluessel = (zelle.study, zelle.gruppe_raw)
+            zaehlung[schluessel] = zaehlung.get(schluessel, 0) + 1
+        for zelle in roh:
+            schluessel = (zelle.study, zelle.gruppe_raw)
+            if not zelle.gruppe_raw:
+                zelle.abstention = "kein armlabel am messslot"
+            elif zaehlung.get(schluessel, 0) > 1:
+                zelle.abstention = ("arm %s kommt in %s %dx vor"
+                                    % (zelle.gruppe_raw, zelle.study,
+                                       zaehlung[schluessel]))
+            else:
+                zelle.arm = "%s / %s" % (zelle.study, zelle.gruppe_raw)
+                zelle.eindeutig = True
+                zelle.abstention = ""
+        ergebnis.extend(roh)
+    return ergebnis

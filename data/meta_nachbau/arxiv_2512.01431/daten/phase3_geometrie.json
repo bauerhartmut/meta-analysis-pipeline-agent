@@ -1,0 +1,3594 @@
+{
+  "studien": [
+    {
+      "studie": "S001",
+      "baseline": {
+        "zellen": 20,
+        "belegt": 20,
+        "eindeutig": 0,
+        "offen_mit_grund": 0,
+        "offen_ohne_grund": 20
+      },
+      "prototyp": {
+        "zellen": 0,
+        "belegt": 0,
+        "eindeutig": 0,
+        "offen_mit_grund": 0,
+        "offen_ohne_grund": 0
+      },
+      "studien_labels": [],
+      "arme": [],
+      "abstention_gruende": {},
+      "beispiele": [],
+      "alle": []
+    },
+    {
+      "studie": "S002",
+      "baseline": {
+        "zellen": 0,
+        "belegt": 0,
+        "eindeutig": 0,
+        "offen_mit_grund": 0,
+        "offen_ohne_grund": 0
+      },
+      "prototyp": {
+        "zellen": 0,
+        "belegt": 0,
+        "eindeutig": 0,
+        "offen_mit_grund": 0,
+        "offen_ohne_grund": 0
+      },
+      "studien_labels": [],
+      "arme": [],
+      "abstention_gruende": {},
+      "beispiele": [],
+      "alle": []
+    },
+    {
+      "studie": "S004",
+      "baseline": {
+        "zellen": 179,
+        "belegt": 179,
+        "eindeutig": 3,
+        "offen_mit_grund": 162,
+        "offen_ohne_grund": 14
+      },
+      "prototyp": {
+        "zellen": 120,
+        "belegt": 120,
+        "eindeutig": 0,
+        "offen_mit_grund": 120,
+        "offen_ohne_grund": 0
+      },
+      "studien_labels": [
+        "Study 1",
+        "Study 2",
+        "Study 3"
+      ],
+      "arme": [],
+      "abstention_gruende": {
+        "arm": 120
+      },
+      "beispiele": [
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.49",
+          "streuung": "0.62",
+          "streuung_art": "SD",
+          "zitat": "3.49 (0.62)",
+          "offset": 31785,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.47",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "3.47 (0.66)",
+          "offset": 31802,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.54",
+          "streuung": "0.63",
+          "streuung_art": "SD",
+          "zitat": "3.54 (0.63)",
+          "offset": 31976,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.41",
+          "streuung": "0.65",
+          "streuung_art": "SD",
+          "zitat": "3.41 (0.65)",
+          "offset": 31847,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        }
+      ],
+      "alle": [
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.49",
+          "streuung": "0.62",
+          "streuung_art": "SD",
+          "zitat": "3.49 (0.62)",
+          "offset": 31785,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.47",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "3.47 (0.66)",
+          "offset": 31802,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.54",
+          "streuung": "0.63",
+          "streuung_art": "SD",
+          "zitat": "3.54 (0.63)",
+          "offset": 31976,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.41",
+          "streuung": "0.65",
+          "streuung_art": "SD",
+          "zitat": "3.41 (0.65)",
+          "offset": 31847,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "2.52",
+          "streuung": "0.77",
+          "streuung_art": "SD",
+          "zitat": "2.52 (0.77)",
+          "offset": 31927,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "2.17",
+          "streuung": "0.79",
+          "streuung_art": "SD",
+          "zitat": "2.17 (0.79)",
+          "offset": 31944,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "2.24",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "2.24 (0.76)",
+          "offset": 32118,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "2.44",
+          "streuung": "0.82",
+          "streuung_art": "SD",
+          "zitat": "2.44 (0.82)",
+          "offset": 31989,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.51",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "3.51 (0.66)",
+          "offset": 32069,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.59",
+          "streuung": "0.72",
+          "streuung_art": "SD",
+          "zitat": "3.59 (0.72)",
+          "offset": 32086,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.59",
+          "streuung": "0.68",
+          "streuung_art": "SD",
+          "zitat": "3.59 (0.68)",
+          "offset": 32260,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.51",
+          "streuung": "0.69",
+          "streuung_art": "SD",
+          "zitat": "3.51 (0.69)",
+          "offset": 32131,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 482.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.6",
+          "streuung": "0.64",
+          "streuung_art": "SD",
+          "zitat": "3.6 (0.64)",
+          "offset": 32998,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 177.4,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.32",
+          "streuung": "0.78",
+          "streuung_art": "SD",
+          "zitat": "3.32 (0.78)",
+          "offset": 33015,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.52",
+          "streuung": "0.71",
+          "streuung_art": "SD",
+          "zitat": "3.52 (0.71)",
+          "offset": 33331,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.42",
+          "streuung": "0.74",
+          "streuung_art": "SD",
+          "zitat": "3.42 (0.74)",
+          "offset": 33060,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "1.69",
+          "streuung": "0.85",
+          "streuung_art": "SD",
+          "zitat": "1.69 (0.85)",
+          "offset": 33140,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "1.84",
+          "streuung": "0.99",
+          "streuung_art": "SD",
+          "zitat": "1.84 (0.99)",
+          "offset": 33157,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "1.72",
+          "streuung": "0.94",
+          "streuung_art": "SD",
+          "zitat": "1.72 (0.94)",
+          "offset": 33473,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "1.81",
+          "streuung": "0.91",
+          "streuung_art": "SD",
+          "zitat": "1.81 (0.91)",
+          "offset": 33202,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "1.62",
+          "streuung": "0.7",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.7)",
+          "offset": 33282,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 177.4,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "1.62",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.76)",
+          "offset": 33299,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "1.62",
+          "streuung": "0.73",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.73)",
+          "offset": 33615,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "1.63",
+          "streuung": "0.73",
+          "streuung_art": "SD",
+          "zitat": "1.63 (0.73)",
+          "offset": 33344,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.61",
+          "streuung": "1.03",
+          "streuung_art": "SD",
+          "zitat": "3.61 (1.03)",
+          "offset": 33424,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.26",
+          "streuung": "1.15",
+          "streuung_art": "SD",
+          "zitat": "3.26 (1.15)",
+          "offset": 33441,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.52",
+          "streuung": "1.08",
+          "streuung_art": "SD",
+          "zitat": "3.52 (1.08)",
+          "offset": 33735,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.37",
+          "streuung": "1.12",
+          "streuung_art": "SD",
+          "zitat": "3.37 (1.12)",
+          "offset": 33486,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "4.21",
+          "streuung": "0.51",
+          "streuung_art": "SD",
+          "zitat": "4.21 (0.51)",
+          "offset": 34777,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.17",
+          "streuung": "0.62",
+          "streuung_art": "SD",
+          "zitat": "4.17 (0.62)",
+          "offset": 34794,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "4.22",
+          "streuung": "0.53",
+          "streuung_art": "SD",
+          "zitat": "4.22 (0.53)",
+          "offset": 34944,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "4.16",
+          "streuung": "0.6",
+          "streuung_art": "SD",
+          "zitat": "4.16 (0.6)",
+          "offset": 34959,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 377.9,
+          "paar_x": 447.4,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.36",
+          "streuung": "0.79",
+          "streuung_art": "SD",
+          "zitat": "3.36 (0.79)",
+          "offset": 35751,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.35",
+          "streuung": "0.74",
+          "streuung_art": "SD",
+          "zitat": "3.35 (0.74)",
+          "offset": 35626,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.48",
+          "streuung": "0.7",
+          "streuung_art": "SD",
+          "zitat": "3.48 (0.7)",
+          "offset": 35798,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 391.9,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.23",
+          "streuung": "0.8",
+          "streuung_art": "SD",
+          "zitat": "3.23 (0.8)",
+          "offset": 35387,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 447.4,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "1.88",
+          "streuung": "1.03",
+          "streuung_art": "SD",
+          "zitat": "1.88 (1.03)",
+          "offset": 36002,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "1.66",
+          "streuung": "0.77",
+          "streuung_art": "SD",
+          "zitat": "1.66 (0.77)",
+          "offset": 35768,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "1.62",
+          "streuung": "0.8",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.8)",
+          "offset": 36049,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 391.9,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "1.91",
+          "streuung": "1",
+          "streuung_art": "SD",
+          "zitat": "1.91 (1)",
+          "offset": 35530,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 451.1,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "2.31",
+          "streuung": "0.80",
+          "streuung_art": "SD",
+          "zitat": "2.31 (0.80)",
+          "offset": 36251,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "2.28",
+          "streuung": "0.72",
+          "streuung_art": "SD",
+          "zitat": "2.28 (0.72)",
+          "offset": 35910,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "2.36",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "2.36 (0.76)",
+          "offset": 36300,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "2.23",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "2.23 (0.76)",
+          "offset": 35671,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.39",
+          "streuung": "1.01",
+          "streuung_art": "SD",
+          "zitat": "3.39 (1.01)",
+          "offset": 36504,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.32",
+          "streuung": "1.02",
+          "streuung_art": "SD",
+          "zitat": "3.32 (1.02)",
+          "offset": 36019,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.43",
+          "streuung": "1",
+          "streuung_art": "SD",
+          "zitat": "3.43 (1)",
+          "offset": 36554,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 395.6,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.28",
+          "streuung": "1.02",
+          "streuung_art": "SD",
+          "zitat": "3.28 (1.02)",
+          "offset": 35813,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.46",
+          "streuung": "0.78",
+          "streuung_art": "SD",
+          "zitat": "3.46 (0.78)",
+          "offset": 36712,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.48",
+          "streuung": "0.78",
+          "streuung_art": "SD",
+          "zitat": "3.48 (0.78)",
+          "offset": 36161,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.51",
+          "streuung": "0.83",
+          "streuung_art": "SD",
+          "zitat": "3.51 (0.83)",
+          "offset": 36760,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.43",
+          "streuung": "0.73",
+          "streuung_art": "SD",
+          "zitat": "3.43 (0.73)",
+          "offset": 35955,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "4.33",
+          "streuung": "0.75",
+          "streuung_art": "SD",
+          "zitat": "4.33 (0.75)",
+          "offset": 36799,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.34",
+          "streuung": "0.68",
+          "streuung_art": "SD",
+          "zitat": "4.34 (0.68)",
+          "offset": 36270,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "4.4",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "4.4 (0.66)",
+          "offset": 36846,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 391.9,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "4.28",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "4.28 (0.76)",
+          "offset": 36064,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.88",
+          "streuung": "0.81",
+          "streuung_art": "SD",
+          "zitat": "3.88 (0.81)",
+          "offset": 36981,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.85",
+          "streuung": "0.87",
+          "streuung_art": "SD",
+          "zitat": "3.85 (0.87)",
+          "offset": 36730,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.94",
+          "streuung": "0.85",
+          "streuung_art": "SD",
+          "zitat": "3.94 (0.85)",
+          "offset": 37033,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.79",
+          "streuung": "0.82",
+          "streuung_art": "SD",
+          "zitat": "3.79 (0.82)",
+          "offset": 36566,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 203.9,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.49",
+          "streuung": "0.62",
+          "streuung_art": "SD",
+          "zitat": "3.49 (0.62)",
+          "offset": 31785,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.47",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "3.47 (0.66)",
+          "offset": 31802,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 3x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.54",
+          "streuung": "0.63",
+          "streuung_art": "SD",
+          "zitat": "3.54 (0.63)",
+          "offset": 31976,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.41",
+          "streuung": "0.65",
+          "streuung_art": "SD",
+          "zitat": "3.41 (0.65)",
+          "offset": 31847,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 1 3x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "2.52",
+          "streuung": "0.77",
+          "streuung_art": "SD",
+          "zitat": "2.52 (0.77)",
+          "offset": 31927,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "2.17",
+          "streuung": "0.79",
+          "streuung_art": "SD",
+          "zitat": "2.17 (0.79)",
+          "offset": 31944,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 3x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "2.24",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "2.24 (0.76)",
+          "offset": 32118,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "2.44",
+          "streuung": "0.82",
+          "streuung_art": "SD",
+          "zitat": "2.44 (0.82)",
+          "offset": 31989,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 1 3x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.51",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "3.51 (0.66)",
+          "offset": 32069,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.59",
+          "streuung": "0.72",
+          "streuung_art": "SD",
+          "zitat": "3.59 (0.72)",
+          "offset": 32086,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 1 3x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.59",
+          "streuung": "0.68",
+          "streuung_art": "SD",
+          "zitat": "3.59 (0.68)",
+          "offset": 32260,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 1 6x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Story - Consistent Beliefs",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.51",
+          "streuung": "0.69",
+          "streuung_art": "SD",
+          "zitat": "3.51 (0.69)",
+          "offset": 32131,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 1",
+          "study_y": 478.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 1 3x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.6",
+          "streuung": "0.64",
+          "streuung_art": "SD",
+          "zitat": "3.6 (0.64)",
+          "offset": 32998,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 177.4,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.32",
+          "streuung": "0.78",
+          "streuung_art": "SD",
+          "zitat": "3.32 (0.78)",
+          "offset": 33015,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.52",
+          "streuung": "0.71",
+          "streuung_art": "SD",
+          "zitat": "3.52 (0.71)",
+          "offset": 33331,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.42",
+          "streuung": "0.74",
+          "streuung_art": "SD",
+          "zitat": "3.42 (0.74)",
+          "offset": 33060,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "1.69",
+          "streuung": "0.85",
+          "streuung_art": "SD",
+          "zitat": "1.69 (0.85)",
+          "offset": 33140,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "1.84",
+          "streuung": "0.99",
+          "streuung_art": "SD",
+          "zitat": "1.84 (0.99)",
+          "offset": 33157,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "1.72",
+          "streuung": "0.94",
+          "streuung_art": "SD",
+          "zitat": "1.72 (0.94)",
+          "offset": 33473,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "1.81",
+          "streuung": "0.91",
+          "streuung_art": "SD",
+          "zitat": "1.81 (0.91)",
+          "offset": 33202,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "1.62",
+          "streuung": "0.7",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.7)",
+          "offset": 33282,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 177.4,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "1.62",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.76)",
+          "offset": 33299,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "1.62",
+          "streuung": "0.73",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.73)",
+          "offset": 33615,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "1.63",
+          "streuung": "0.73",
+          "streuung_art": "SD",
+          "zitat": "1.63 (0.73)",
+          "offset": 33344,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.61",
+          "streuung": "1.03",
+          "streuung_art": "SD",
+          "zitat": "3.61 (1.03)",
+          "offset": 33424,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.26",
+          "streuung": "1.15",
+          "streuung_art": "SD",
+          "zitat": "3.26 (1.15)",
+          "offset": 33441,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.52",
+          "streuung": "1.08",
+          "streuung_art": "SD",
+          "zitat": "3.52 (1.08)",
+          "offset": 33735,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.37",
+          "streuung": "1.12",
+          "streuung_art": "SD",
+          "zitat": "3.37 (1.12)",
+          "offset": 33486,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "4.21",
+          "streuung": "0.51",
+          "streuung_art": "SD",
+          "zitat": "4.21 (0.51)",
+          "offset": 34777,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.17",
+          "streuung": "0.62",
+          "streuung_art": "SD",
+          "zitat": "4.17 (0.62)",
+          "offset": 34794,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "4.22",
+          "streuung": "0.53",
+          "streuung_art": "SD",
+          "zitat": "4.22 (0.53)",
+          "offset": 34944,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 2 10x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Policy Support",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "4.16",
+          "streuung": "0.6",
+          "streuung_art": "SD",
+          "zitat": "4.16 (0.6)",
+          "offset": 34959,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 2",
+          "study_y": 373.3,
+          "paar_x": 447.4,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 2 5x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.36",
+          "streuung": "0.79",
+          "streuung_art": "SD",
+          "zitat": "3.36 (0.79)",
+          "offset": 35751,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.35",
+          "streuung": "0.74",
+          "streuung_art": "SD",
+          "zitat": "3.35 (0.74)",
+          "offset": 35626,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.48",
+          "streuung": "0.7",
+          "streuung_art": "SD",
+          "zitat": "3.48 (0.7)",
+          "offset": 35798,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 391.9,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Transportation",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.23",
+          "streuung": "0.8",
+          "streuung_art": "SD",
+          "zitat": "3.23 (0.8)",
+          "offset": 35387,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 447.4,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "1.88",
+          "streuung": "1.03",
+          "streuung_art": "SD",
+          "zitat": "1.88 (1.03)",
+          "offset": 36002,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "1.66",
+          "streuung": "0.77",
+          "streuung_art": "SD",
+          "zitat": "1.66 (0.77)",
+          "offset": 35768,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "1.62",
+          "streuung": "0.8",
+          "streuung_art": "SD",
+          "zitat": "1.62 (0.8)",
+          "offset": 36049,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 391.9,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Counterarguing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "1.91",
+          "streuung": "1",
+          "streuung_art": "SD",
+          "zitat": "1.91 (1)",
+          "offset": 35530,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 451.1,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "2.31",
+          "streuung": "0.80",
+          "streuung_art": "SD",
+          "zitat": "2.31 (0.80)",
+          "offset": 36251,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "2.28",
+          "streuung": "0.72",
+          "streuung_art": "SD",
+          "zitat": "2.28 (0.72)",
+          "offset": 35910,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "2.36",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "2.36 (0.76)",
+          "offset": 36300,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Psychological Reactance",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "2.23",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "2.23 (0.76)",
+          "offset": 35671,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.39",
+          "streuung": "1.01",
+          "streuung_art": "SD",
+          "zitat": "3.39 (1.01)",
+          "offset": 36504,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.32",
+          "streuung": "1.02",
+          "streuung_art": "SD",
+          "zitat": "3.32 (1.02)",
+          "offset": 36019,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.43",
+          "streuung": "1",
+          "streuung_art": "SD",
+          "zitat": "3.43 (1)",
+          "offset": 36554,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 395.6,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Self - Referencing",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.28",
+          "streuung": "1.02",
+          "streuung_art": "SD",
+          "zitat": "3.28 (1.02)",
+          "offset": 35813,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.46",
+          "streuung": "0.78",
+          "streuung_art": "SD",
+          "zitat": "3.46 (0.78)",
+          "offset": 36712,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.48",
+          "streuung": "0.78",
+          "streuung_art": "SD",
+          "zitat": "3.48 (0.78)",
+          "offset": 36161,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.51",
+          "streuung": "0.83",
+          "streuung_art": "SD",
+          "zitat": "3.51 (0.83)",
+          "offset": 36760,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Susceptibility",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.43",
+          "streuung": "0.73",
+          "streuung_art": "SD",
+          "zitat": "3.43 (0.73)",
+          "offset": 35955,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "4.33",
+          "streuung": "0.75",
+          "streuung_art": "SD",
+          "zitat": "4.33 (0.75)",
+          "offset": 36799,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.34",
+          "streuung": "0.68",
+          "streuung_art": "SD",
+          "zitat": "4.34 (0.68)",
+          "offset": 36270,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "4.4",
+          "streuung": "0.66",
+          "streuung_art": "SD",
+          "zitat": "4.4 (0.66)",
+          "offset": 36846,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 391.9,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Perceived Severity",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "4.28",
+          "streuung": "0.76",
+          "streuung_art": "SD",
+          "zitat": "4.28 (0.76)",
+          "offset": 36064,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 0,
+          "mittelwert": "3.88",
+          "streuung": "0.81",
+          "streuung_art": "SD",
+          "zitat": "3.88 (0.81)",
+          "offset": 36981,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            182.0,
+            182.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 174.8,
+          "slot_x": 182.0,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.85",
+          "streuung": "0.87",
+          "streuung_art": "SD",
+          "zitat": "3.85 (0.87)",
+          "offset": 36730,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            237.5,
+            237.5
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 230.3,
+          "slot_x": 237.5,
+          "abstention": "arm AI kommt in Study 3 7x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 2,
+          "mittelwert": "3.94",
+          "streuung": "0.85",
+          "streuung_art": "SD",
+          "zitat": "3.94 (0.85)",
+          "offset": 37033,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            396.6,
+            396.6
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 389.4,
+          "slot_x": 396.6,
+          "abstention": "arm Human kommt in Study 3 14x vor"
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Behavioral Intention",
+          "arm": "",
+          "spalte": 3,
+          "mittelwert": "3.79",
+          "streuung": "0.82",
+          "streuung_art": "SD",
+          "zitat": "3.79 (0.82)",
+          "offset": 36566,
+          "belegt": true,
+          "gruppe_raw": "AI / (SD)",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            452.0,
+            452.0
+          ],
+          "regel": "geometrie: x-naehe zum messslot",
+          "eindeutig": false,
+          "study": "Study 3",
+          "study_y": 199.3,
+          "paar_x": 444.8,
+          "slot_x": 452.0,
+          "abstention": "arm AI / (SD) kommt in Study 3 7x vor"
+        }
+      ]
+    }
+  ],
+  "s004_bloecke": [
+    {
+      "seite": 7,
+      "tabelle": "Table 2",
+      "bloecke": [
+        {
+          "study": "Study 1",
+          "y": 482.9,
+          "zeilen_mit_paaren": 8
+        },
+        {
+          "study": "Study 2",
+          "y": 377.9,
+          "zeilen_mit_paaren": 10
+        },
+        {
+          "study": "Study 3",
+          "y": 203.9,
+          "zeilen_mit_paaren": 9
+        }
+      ]
+    },
+    {
+      "seite": 11,
+      "tabelle": "Table 3",
+      "bloecke": [
+        {
+          "study": "Study 1",
+          "y": 478.3,
+          "zeilen_mit_paaren": 8
+        },
+        {
+          "study": "Study 2",
+          "y": 373.3,
+          "zeilen_mit_paaren": 10
+        },
+        {
+          "study": "Study 3",
+          "y": 199.3,
+          "zeilen_mit_paaren": 9
+        }
+      ]
+    }
+  ]
+}

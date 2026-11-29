@@ -36,6 +36,29 @@ jede Sitzung.
 - Vor einem neuen Netzlauf: Telemetrie des letzten Laufs auswerten, nicht
   blind wiederholen.
 
+## Tabellen- und Layoutdiagnose
+
+Gelernt aus S004 (ANOVA-Tabellen, Phase 3/4). Diese Regeln gelten für jede
+neue Tabelle, nicht nur für S004:
+
+- **Bei verschmolzenen Layoutzeilen zusätzlich geometrisch prüfen.** Wenn der
+  Layouttext Labels unplausibel zusammenzieht (`Study 12` aus `Study 1` plus
+  Fußnote `2`), ist die y/x-Sicht über den pypdf-Visitor die nächste Instanz.
+- **Textpositionen und Fontgrößen als Evidenz erfassen**, nicht nur als
+  Debug-Ausgabe: x, y und Größe gehören in das Diagnoseartefakt.
+- **Hochgestellte Fußnoten von Tabellenzeilen unterscheiden.** Eine Fußnote
+  steht in eigener Zeile versetzt (S004: 8,5 pt tiefer); sie ist kein
+  Zeilenlabel und keine Gruppenzugehörigkeit.
+- **Study-Blöcke nur bei explizitem Text- oder Geometrienachweis erkennen,**
+  nie aus der Reihenfolge. `Study 1` als eigene Zeile ist ein Nachweis; die
+  Annahme "der zweite Block ist Study 2" ist keiner.
+- **Unsicher heißt abstinieren, nicht raten.** Lieber eine Zelle offen mit
+  dokumentiertem Grund als eine falsche Zuordnung. Falsche Zuordnungen sind
+  schwerwiegender als fehlende.
+- **Diagnose und produktive Parseränderung strikt trennen.** Erst lesend
+  messen und belegen, dann (mit Freigabe) aktivieren. Prototypen bleiben
+  deaktiviert, bis die Validierung vorliegt.
+
 ## Qualitätsregeln
 
 - Keine erfundenen Werte. Jede Zahl im Bericht muss aus DB, Log oder einer
