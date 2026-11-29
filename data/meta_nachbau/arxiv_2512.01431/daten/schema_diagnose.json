@@ -9,7 +9,7 @@
     "keine Zeile (Antwort am Token-Limit abgeschnitten)": 1,
     "keine Zeile mit passendem Rohwert": 3,
     "Skala: OR aus Prozentangabe ((OR-1) gelesen)": 2,
-    "keine Zeile (Dokument lieferte nichts)": 2,
+    "keine Zeile (0 Zeilen trotz Text)": 2,
     "Studie nicht im Lauf (keine freie Kopie)": 2,
     "Schema (Armgroessen) - mit Armen rekonstruiert": 2
   },
@@ -262,7 +262,7 @@
       "zielwerte": [
         -0.040000000000000036
       ],
-      "art": "keine Zeile (Dokument lieferte nichts)",
+      "art": "keine Zeile (0 Zeilen trotz Text)",
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
       "zeilen_der_studie": 0,
@@ -296,7 +296,7 @@
       "zielwerte": [
         -0.029999999999999805
       ],
-      "art": "keine Zeile (Dokument lieferte nichts)",
+      "art": "keine Zeile (0 Zeilen trotz Text)",
       "kandidaten_genau": [],
       "kandidaten_lesefehler": [],
       "zeilen_der_studie": 0,

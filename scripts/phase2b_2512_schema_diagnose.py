@@ -210,7 +210,8 @@ def main() -> int:
         elif zeilen.get(sid):
             art = "keine Zeile mit passendem Rohwert"
         else:
-            art = "keine Zeile (Dokument lieferte nichts)"
+            # Dokument lag vor, das Modell las aber keine Effekte.
+            art = "keine Zeile (0 Zeilen trotz Text)"
         ergebnis.append({
             "studie": sid, "report": rid, "g_gold": g_gold,
             "schwelle_1pct": schwelle, "n_treatment": n_t, "n_control": n_c,

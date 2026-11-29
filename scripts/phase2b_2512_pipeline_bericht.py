@@ -17,7 +17,6 @@ Aufruf:
 from __future__ import annotations
 
 import json
-import subprocess
 from pathlib import Path
 
 BASE = Path("data/meta_nachbau/arxiv_2512.01431")
@@ -33,12 +32,10 @@ def lade(name: str, pflicht: bool = True):
     return json.loads(pfad.read_text(encoding="utf-8"))
 
 
-def commit_hash() -> str:
-    try:
-        return subprocess.run(["git", "rev-parse", "--short", "HEAD"],
-                              capture_output=True, text=True, check=True).stdout.strip()
-    except Exception:
-        return "unbekannt"
+# Commit mit Rohdaten und Diagnose dieses Laufs. Bewusst fest eingetragen:
+# der Bericht verweist damit auf den Stand der Daten, nicht auf sich selbst
+# (sonst aendert sich der Hash bei jeder Neuerzeugung).
+LAUF_COMMIT = "f3cb86c"
 
 
 def main() -> int:
@@ -156,17 +153,17 @@ def main() -> int:
     add("  der Zeile 0,219. Richtig gelesen, falsch skaliert.")
     add("* **3 x nicht extrahiert** - S002/R001 (0,014), S002/R002 (-0,059),")
     add("  S005/R001 (-2,9 Prozentpunkte). Diese Zeilen stehen nicht im Output.")
-    add("* **2 x Dokument ohne Text** - S004 (beide Effekte, 0 Zeilen aus dem")
-    add("  PsyArXiv-PDF - wie im Vorlauf).")
+    add("* **2 x 0 Zeilen trotz Text** - S004 (beide Effekte). Das PDF liefert")
+    add("  87.876 Zeichen und drei Tabellenbloecke, das Modell liest daraus aber")
+    add("  keine einzige Effektzeile - ohne JSON-Fehler im Log. Ursache offen.")
     add("* **2 x Studie nicht im Lauf** - S006, keine freie Kopie.")
     add("* **1 x Ausgabelimit** - S001 bei 60k Budget (Abschnitt 1).")
     add("")
     add("Kurz: von den zwoelf Effekten sind **zwei** eine reine Schema-Frage und")
     add("**zwei** eine Skalenfrage. Die uebrigen **acht** scheitern daran, dass die")
-    add("Zeile, der Text oder die Quelle fehlt (3 nicht extrahiert, 2 kein Text im")
-    add("PDF, 2 Quelle fehlt, 1 Ausgabelimit). Die Textauswahl war die Ursache")
+    add("Zeile oder die Quelle fehlt (3 nicht extrahiert, 2 null Zeilen trotz")
+    add("Text, 2 Quelle fehlt, 1 Ausgabelimit). Die Textauswahl war die Ursache")
     add("dafuer, dass S001 im Vorlauf gar nichts lieferte - nicht die der 0/12.")
-    add("")
     add("")
     add("## 5. Was das fuer die Aussendarstellung heisst")
     add("")
@@ -188,7 +185,11 @@ def main() -> int:
     add("   ist OR = 1 + p/100 und nicht p/100. Betrifft S003 (2 Effekte).")
     add("3. **`max_tokens` fuer die Effekt-Extraktion** anheben oder die Extraktion")
     add("   in Abschnitte teilen: bei 60k Prompt schneidet die Antwort ab.")
-    add("4. **S004-PDF**: 0 Zeilen aus dem Dokument, Ursache offen (Textgewinnung).")
+    add("4. **S004**: 0 Zeilen trotz 87.876 Zeichen Text und drei Tabellenbloecken;")
+    add("   das Modell antwortet ohne Fehler, findet aber nichts. Zu pruefen: ist der")
+    add("   PDF-Text lesbar (Spalten, Tabellen als Bild) oder fehlt der Prompt-Teil?")
+    add("   Ausschlussverfahren: derselbe Text mit 24k Budget, dann ist es kein")
+    add("   Ausgabelimit.")
     add("5. **S002/S005**: die konkreten Vergleichszeilen stehen nicht im Output;")
     add("   ohne Arm- und Kontrastangabe im Schema ist die Auswahl der Zeile")
     add("   nicht steuerbar.")
@@ -212,7 +213,8 @@ def main() -> int:
     add("")
     add("## 8. Commit")
     add("")
-    add("Lauf und Auswertung: `%s`" % commit_hash())
+    add("Rohdaten und Diagnose: `%s`. Der Bericht ist daraus erzeugt;" % LAUF_COMMIT)
+    add("Praezisierungen am Text aendern die Zahlen nicht.")
     add("")
 
     ziel = BASE / "pipeline_report.md"

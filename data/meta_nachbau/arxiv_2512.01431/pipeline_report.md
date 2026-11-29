@@ -54,8 +54,8 @@ Rohwerte aus `effects_raw.csv` (M_diff, M_t-M_c, OR) mit enger Toleranz
 | S002 | R002 | keine Zeile mit passendem Rohwert | -0.0703 | - | - |
 | S003 | R001 | Skala: OR aus Prozentangabe ((OR-1) gelesen) | 0.3269 | -0.1148 | - |
 | S003 | R002 | Skala: OR aus Prozentangabe ((OR-1) gelesen) | 0.1089 | -0.8373 | - |
-| S004 | R001 | keine Zeile (Dokument lieferte nichts) | -0.0703 | - | - |
-| S004 | R002 | keine Zeile (Dokument lieferte nichts) | -0.0356 | - | - |
+| S004 | R001 | keine Zeile (0 Zeilen trotz Text) | -0.0703 | - | - |
+| S004 | R002 | keine Zeile (0 Zeilen trotz Text) | -0.0356 | - | - |
 | S005 | R001 | keine Zeile mit passendem Rohwert | -0.1314 | - | - |
 | S006 | R001 | Studie nicht im Lauf (keine freie Kopie) | 0.1485 | - | - |
 | S006 | R002 | Studie nicht im Lauf (keine freie Kopie) | 0.1954 | - | - |
@@ -66,7 +66,7 @@ Klassen:
 
 * 3 x keine Zeile mit passendem Rohwert
 * 2 x Skala: OR aus Prozentangabe ((OR-1) gelesen)
-* 2 x keine Zeile (Dokument lieferte nichts)
+* 2 x keine Zeile (0 Zeilen trotz Text)
 * 2 x Studie nicht im Lauf (keine freie Kopie)
 * 2 x Schema (Armgroessen) - mit Armen rekonstruiert
 * 1 x keine Zeile (Antwort am Token-Limit abgeschnitten)
@@ -94,17 +94,17 @@ die zwoelf Effekte so:
   der Zeile 0,219. Richtig gelesen, falsch skaliert.
 * **3 x nicht extrahiert** - S002/R001 (0,014), S002/R002 (-0,059),
   S005/R001 (-2,9 Prozentpunkte). Diese Zeilen stehen nicht im Output.
-* **2 x Dokument ohne Text** - S004 (beide Effekte, 0 Zeilen aus dem
-  PsyArXiv-PDF - wie im Vorlauf).
+* **2 x 0 Zeilen trotz Text** - S004 (beide Effekte). Das PDF liefert
+  87.876 Zeichen und drei Tabellenbloecke, das Modell liest daraus aber
+  keine einzige Effektzeile - ohne JSON-Fehler im Log. Ursache offen.
 * **2 x Studie nicht im Lauf** - S006, keine freie Kopie.
 * **1 x Ausgabelimit** - S001 bei 60k Budget (Abschnitt 1).
 
 Kurz: von den zwoelf Effekten sind **zwei** eine reine Schema-Frage und
 **zwei** eine Skalenfrage. Die uebrigen **acht** scheitern daran, dass die
-Zeile, der Text oder die Quelle fehlt (3 nicht extrahiert, 2 kein Text im
-PDF, 2 Quelle fehlt, 1 Ausgabelimit). Die Textauswahl war die Ursache
+Zeile oder die Quelle fehlt (3 nicht extrahiert, 2 null Zeilen trotz
+Text, 2 Quelle fehlt, 1 Ausgabelimit). Die Textauswahl war die Ursache
 dafuer, dass S001 im Vorlauf gar nichts lieferte - nicht die der 0/12.
-
 
 ## 5. Was das fuer die Aussendarstellung heisst
 
@@ -126,7 +126,11 @@ rechnerisch bestaetigt.
    ist OR = 1 + p/100 und nicht p/100. Betrifft S003 (2 Effekte).
 3. **`max_tokens` fuer die Effekt-Extraktion** anheben oder die Extraktion
    in Abschnitte teilen: bei 60k Prompt schneidet die Antwort ab.
-4. **S004-PDF**: 0 Zeilen aus dem Dokument, Ursache offen (Textgewinnung).
+4. **S004**: 0 Zeilen trotz 87.876 Zeichen Text und drei Tabellenbloecken;
+   das Modell antwortet ohne Fehler, findet aber nichts. Zu pruefen: ist der
+   PDF-Text lesbar (Spalten, Tabellen als Bild) oder fehlt der Prompt-Teil?
+   Ausschlussverfahren: derselbe Text mit 24k Budget, dann ist es kein
+   Ausgabelimit.
 5. **S002/S005**: die konkreten Vergleichszeilen stehen nicht im Output;
    ohne Arm- und Kontrastangabe im Schema ist die Auswahl der Zeile
    nicht steuerbar.
@@ -149,5 +153,6 @@ Vorlauf: `daten/pipeline_extraktion_alt.json`,
 
 ## 8. Commit
 
-Lauf und Auswertung: `f3cb86c`
+Rohdaten und Diagnose: `f3cb86c`. Der Bericht ist daraus erzeugt;
+Praezisierungen am Text aendern die Zahlen nicht.
 
