@@ -1,0 +1,126 @@
+{
+  "modus": "blind - liest keine Golddatei",
+  "effekte": 12,
+  "g_gerechnet": 1,
+  "d_gerechnet": 3,
+  "t_gerechnet": 4,
+  "nicht_rechenbar": 3,
+  "einzelpruefung": [
+    {
+      "id": "S001/R001",
+      "outcome": "compliance rate (%)",
+      "fundstelle": "S001.txt:251 (Overall, M (SD) in %) und :320 (n = 354 je Bedingung)",
+      "art": "arme",
+      "status": "g gerechnet",
+      "g": 0.38337855213799354,
+      "d": 0.3837864016615446,
+      "J": 0.9989373007438895
+    },
+    {
+      "id": "S002/R001",
+      "outcome": "pooled binary outcome, Chatbot vs. Human",
+      "fundstelle": "S002.txt:356 (SE = 0.010; p = 0.896), Tabelle A.11 (Binary DVs)",
+      "art": "koeffizient",
+      "status": "t gerechnet, d nicht rechenbar",
+      "b": -0.001,
+      "se": 0.01,
+      "t": -0.1,
+      "grund": "d = t*sqrt(1/n1+1/n2) braucht die Fallzahl je Arm"
+    },
+    {
+      "id": "S002/R002",
+      "outcome": "pooled continuous outcome, Chatbot vs. Human",
+      "fundstelle": "S002.txt:357 (0.059 scale points, SE 0.025; p = 0.018), Tabelle A.11",
+      "art": "koeffizient",
+      "status": "t gerechnet, d nicht rechenbar",
+      "b": -0.059,
+      "se": 0.025,
+      "t": -2.36,
+      "grund": "d = t*sqrt(1/n1+1/n2) braucht die Fallzahl je Arm"
+    },
+    {
+      "id": "S003/R001",
+      "outcome": "post-treatment agreement (personalized LLM vs. human)",
+      "fundstelle": "S003.txt (\"the odds ... is +81.2 %\"), OR mit 95%-KI",
+      "art": "or",
+      "status": "d gerechnet (ohne n)",
+      "d": 0.3277271011018108,
+      "se_d": 0.1022633209895553,
+      "grund": "Hedges-Korrektur braucht n je Arm - nicht gedruckt"
+    },
+    {
+      "id": "S003/R002",
+      "outcome": "post-treatment agreement (LLM vs. human)",
+      "fundstelle": "S003.txt (\"+21.9 %\"), OR mit 95%-KI",
+      "art": "or",
+      "status": "d gerechnet (ohne n)",
+      "d": 0.10918013006512589,
+      "se_d": 0.10540282988003055,
+      "grund": "Hedges-Korrektur braucht n je Arm - nicht gedruckt"
+    },
+    {
+      "id": "S004/R001",
+      "outcome": "policy support (5-point)",
+      "fundstelle": "S004.pdf Tab. 2, Zeile Policy Support, Faktor Message Source",
+      "art": "arme_ohne_n",
+      "status": "Armwerte gelesen, g nicht rechenbar",
+      "grund": "Fallzahl je Arm steht nicht im Dokument"
+    },
+    {
+      "id": "S004/R002",
+      "outcome": "behavioral intention (5-point)",
+      "fundstelle": "S004.pdf Tab. 2, Zeile Behavioral Intention, Faktor Message Source",
+      "art": "arme_ohne_n",
+      "status": "Armwerte gelesen, g nicht rechenbar",
+      "grund": "Fallzahl je Arm steht nicht im Dokument"
+    },
+    {
+      "id": "S005/R001",
+      "outcome": "scaled agreement",
+      "fundstelle": "S005.txt (27.597 Zeichen) enthaelt 51,72 / 55,63 / 30,75 / 29,24 nicht",
+      "art": "fehlt",
+      "status": "nicht extrahierbar",
+      "grund": "Gruppenmittelwerte stehen nicht im vorhandenen Volltext"
+    },
+    {
+      "id": "S006/R001",
+      "outcome": "perceived message effectiveness",
+      "fundstelle": "primaerstudien/ enthaelt kein S006",
+      "art": "fehlt",
+      "status": "nicht extrahierbar",
+      "grund": "kein Dokument im Arbeitsverzeichnis"
+    },
+    {
+      "id": "S006/R002",
+      "outcome": "perceived message effectiveness",
+      "fundstelle": "primaerstudien/ enthaelt kein S006",
+      "art": "fehlt",
+      "status": "nicht extrahierbar",
+      "grund": "kein Dokument im Arbeitsverzeichnis"
+    },
+    {
+      "id": "S007/R001",
+      "outcome": "policy support (101-point), smoking ban",
+      "fundstelle": "S007.txt (Study 1: t(892) = 0.27, b = 0.26, 95% KI [-1.60, 2.12])",
+      "art": "koeffizient_ci",
+      "status": "t gerechnet, d nicht rechenbar",
+      "b": 0.26,
+      "se": 0.9489970298798565,
+      "t": 0.2739734602045237,
+      "df": 892,
+      "grund": "d braucht die Fallzahl je Arm - nur die Gesamt- df ist gedruckt"
+    },
+    {
+      "id": "S007/R002",
+      "outcome": "policy support (101-point), assault weapons ban",
+      "fundstelle": "S007.txt (Study 2: t(1501) = -0.84, b = -0.52, 95% KI [-1.74, 0.70])",
+      "art": "koeffizient_ci",
+      "status": "t gerechnet, d nicht rechenbar",
+      "b": -0.52,
+      "se": 0.6224604174480778,
+      "t": -0.8353944852137937,
+      "df": 1501,
+      "grund": "d braucht die Fallzahl je Arm - nur die Gesamt- df ist gedruckt"
+    }
+  ]
+}

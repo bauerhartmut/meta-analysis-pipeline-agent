@@ -1,0 +1,167 @@
+{
+  "blind_g": 1,
+  "vergleichbar": 7,
+  "innerhalb_1pct": 4,
+  "basis_pool": {
+    "estimate": 0.022627264720244133,
+    "se": 0.03598727472979811,
+    "ci_lo": -0.04790649765190856,
+    "ci_hi": 0.09316102709239683,
+    "tau2": 0.010117008829399775,
+    "I2": 75.96771705233598
+  },
+  "pool_mit_blindem_s001": {
+    "estimate": 0.06137040357162288,
+    "se": 0.04762046192602034,
+    "ci_lo": -0.03196398673053788,
+    "ci_hi": 0.15470479387378364,
+    "tau2": 0.021363781209659666,
+    "I2": 86.95940425925421
+  },
+  "einzelpruefung": [
+    {
+      "id": "S001/R001",
+      "status": "g gerechnet",
+      "gold_g": 0.005529911187976289,
+      "gold_methode": "Mean+SD",
+      "blind_g": 0.38337855213799354,
+      "blind_d": 0.3837864016615446,
+      "blind_t": null,
+      "gold_t_implizit": 0.07364894998418037,
+      "delta": 0.37784864095001724,
+      "ebene": "g"
+    },
+    {
+      "id": "S002/R001",
+      "status": "t gerechnet, d nicht rechenbar",
+      "gold_g": 0.017609809200139926,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": -0.1,
+      "gold_t_implizit": 0.5185185185185185,
+      "delta": 0.6185185185185185,
+      "ebene": "t"
+    },
+    {
+      "id": "S002/R002",
+      "status": "t gerechnet, d nicht rechenbar",
+      "gold_g": -0.07026697798520926,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": -2.36,
+      "gold_t_implizit": -2.36,
+      "delta": 0.0,
+      "ebene": "t"
+    },
+    {
+      "id": "S003/R001",
+      "status": "d gerechnet (ohne n)",
+      "gold_g": 0.3269015920310254,
+      "gold_methode": "OR to d",
+      "blind_g": null,
+      "blind_d": 0.3277271011018108,
+      "blind_t": null,
+      "gold_t_implizit": 2.8381999506279922,
+      "delta": 0.0008255090707853796,
+      "ebene": "d~g (d ohne J-Korrektur)"
+    },
+    {
+      "id": "S003/R002",
+      "status": "d gerechnet (ohne n)",
+      "gold_g": 0.10890511714304749,
+      "gold_methode": "OR to d",
+      "blind_g": null,
+      "blind_d": 0.10918013006512589,
+      "blind_t": null,
+      "gold_t_implizit": 0.9455276622488817,
+      "delta": 0.0002750129220784048,
+      "ebene": "d~g (d ohne J-Korrektur)"
+    },
+    {
+      "id": "S004/R001",
+      "status": "Armwerte gelesen, g nicht rechenbar",
+      "gold_g": -0.07031054019175063,
+      "gold_methode": "Mean+SD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": null,
+      "gold_t_implizit": -0.6572387403606678,
+      "delta": null,
+      "ebene": "-"
+    },
+    {
+      "id": "S004/R002",
+      "status": "Armwerte gelesen, g nicht rechenbar",
+      "gold_g": -0.035621775078186035,
+      "gold_methode": "Mean+SD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": null,
+      "gold_t_implizit": -0.35061365675873335,
+      "delta": null,
+      "ebene": "-"
+    },
+    {
+      "id": "S005/R001",
+      "status": "nicht extrahierbar",
+      "gold_g": -0.13135941274607293,
+      "gold_methode": "Mean+SD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": null,
+      "gold_t_implizit": -3.9898270983366584,
+      "delta": null,
+      "ebene": "-"
+    },
+    {
+      "id": "S006/R001",
+      "status": "nicht extrahierbar",
+      "gold_g": 0.14850367636069556,
+      "gold_methode": "F to d",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": null,
+      "gold_t_implizit": 2.1047565179849186,
+      "delta": null,
+      "ebene": "-"
+    },
+    {
+      "id": "S006/R002",
+      "status": "nicht extrahierbar",
+      "gold_g": 0.195395169026128,
+      "gold_methode": "Mean+SD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": null,
+      "gold_t_implizit": 2.059796080491422,
+      "delta": null,
+      "ebene": "-"
+    },
+    {
+      "id": "S007/R001",
+      "status": "t gerechnet, d nicht rechenbar",
+      "gold_g": 0.022318184294895623,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": 0.2739734602045237,
+      "gold_t_implizit": 0.2736842105263158,
+      "delta": 0.0002892496782078702,
+      "ebene": "t"
+    },
+    {
+      "id": "S007/R002",
+      "status": "t gerechnet, d nicht rechenbar",
+      "gold_g": -0.052794344774167404,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "blind_g": null,
+      "blind_d": null,
+      "blind_t": -0.8353944852137937,
+      "gold_t_implizit": -0.8387096774193549,
+      "delta": 0.0033151922055612015,
+      "ebene": "t"
+    }
+  ]
+}
