@@ -1,0 +1,236 @@
+{
+  "gold_effekte": 12,
+  "rohwert_pruefbar": 7,
+  "rohwert_gelesen": 4,
+  "arme_nicht_pruefbar": 5,
+  "toleranz_relativ": 0.005,
+  "einzelpruefung": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "outcome": "compliance rate",
+      "art": "arme",
+      "gold_rohwert": null,
+      "status": "nicht pruefbar",
+      "treffer": [],
+      "grund": "Armwerte (M/SD) - das Zeilenschema kennt keine Arme"
+    },
+    {
+      "studie": "S002",
+      "report": "R001",
+      "outcome": "attitude change",
+      "art": "md",
+      "gold_rohwert": 0.014,
+      "treffer": [],
+      "status": "Rohwert nicht gelesen"
+    },
+    {
+      "studie": "S002",
+      "report": "R002",
+      "outcome": "attitude change",
+      "art": "md",
+      "gold_rohwert": -0.059,
+      "treffer": [],
+      "status": "Rohwert nicht gelesen"
+    },
+    {
+      "studie": "S003",
+      "report": "R001",
+      "outcome": "attitude change",
+      "art": "or",
+      "gold_rohwert": 1.812,
+      "treffer": [
+        {
+          "effect_type": "or",
+          "effect": 1.812,
+          "ci": [
+            1.26,
+            2.607
+          ],
+          "n": 900,
+          "outcome": "Post-debate agreement",
+          "disputed": 1
+        },
+        {
+          "effect_type": "or",
+          "effect": 1.812,
+          "ci": [
+            1.26,
+            2.607
+          ],
+          "n": 900,
+          "outcome": "Post-debate agreement",
+          "disputed": 0
+        },
+        {
+          "effect_type": "or",
+          "effect": 1.812,
+          "ci": [
+            1.26,
+            2.607
+          ],
+          "n": 900,
+          "outcome": "post-debate agreement",
+          "disputed": 1
+        }
+      ],
+      "status": "Rohwert gelesen"
+    },
+    {
+      "studie": "S003",
+      "report": "R002",
+      "outcome": "attitude change",
+      "art": "or",
+      "gold_rohwert": 1.219,
+      "treffer": [
+        {
+          "effect_type": "or",
+          "effect": 1.219,
+          "ci": [
+            0.838,
+            1.773
+          ],
+          "n": 900,
+          "outcome": "Post-debate agreement",
+          "disputed": 1
+        },
+        {
+          "effect_type": "or",
+          "effect": 1.219,
+          "ci": [
+            0.838,
+            1.773
+          ],
+          "n": 900,
+          "outcome": "Post-debate agreement",
+          "disputed": 0
+        },
+        {
+          "effect_type": "or",
+          "effect": 1.219,
+          "ci": [
+            0.838,
+            1.773
+          ],
+          "n": 900,
+          "outcome": "post-debate agreement",
+          "disputed": 1
+        }
+      ],
+      "status": "Rohwert gelesen"
+    },
+    {
+      "studie": "S004",
+      "report": "R001",
+      "outcome": "policy support",
+      "art": "arme",
+      "gold_rohwert": null,
+      "status": "nicht pruefbar",
+      "treffer": [],
+      "grund": "Armwerte (M/SD) - das Zeilenschema kennt keine Arme"
+    },
+    {
+      "studie": "S004",
+      "report": "R002",
+      "outcome": "behavioral intention",
+      "art": "arme",
+      "gold_rohwert": null,
+      "status": "nicht pruefbar",
+      "treffer": [],
+      "grund": "Armwerte (M/SD) - das Zeilenschema kennt keine Arme"
+    },
+    {
+      "studie": "S005",
+      "report": "R001",
+      "outcome": "scaled agreement",
+      "art": "arme",
+      "gold_rohwert": null,
+      "status": "nicht pruefbar",
+      "treffer": [],
+      "grund": "Armwerte (M/SD) - das Zeilenschema kennt keine Arme"
+    },
+    {
+      "studie": "S006",
+      "report": "R001",
+      "outcome": "perceived message effectiveness",
+      "art": "f",
+      "gold_rohwert": 4.43,
+      "treffer": [],
+      "status": "Rohwert nicht gelesen"
+    },
+    {
+      "studie": "S006",
+      "report": "R002",
+      "outcome": "perceived message effectiveness",
+      "art": "arme",
+      "gold_rohwert": null,
+      "status": "nicht pruefbar",
+      "treffer": [],
+      "grund": "Armwerte (M/SD) - das Zeilenschema kennt keine Arme"
+    },
+    {
+      "studie": "S007",
+      "report": "R001",
+      "outcome": "policy support",
+      "art": "md",
+      "gold_rohwert": 0.26,
+      "treffer": [
+        {
+          "effect_type": "mean_diff",
+          "effect": 0.26,
+          "ci": [
+            -1.6,
+            2.12
+          ],
+          "n": null,
+          "outcome": "Policy support difference (LLM vs Human)",
+          "disputed": 0
+        },
+        {
+          "effect_type": "mean_diff",
+          "effect": 0.26,
+          "ci": [
+            -1.6,
+            2.12
+          ],
+          "n": null,
+          "outcome": "policy support",
+          "disputed": 0
+        }
+      ],
+      "status": "Rohwert gelesen"
+    },
+    {
+      "studie": "S007",
+      "report": "R002",
+      "outcome": "policy support",
+      "art": "md",
+      "gold_rohwert": -0.52,
+      "treffer": [
+        {
+          "effect_type": "mean_diff",
+          "effect": -0.52,
+          "ci": [
+            -1.74,
+            0.7
+          ],
+          "n": null,
+          "outcome": "Policy support difference (LLM vs Human)",
+          "disputed": 0
+        },
+        {
+          "effect_type": "mean_diff",
+          "effect": -0.52,
+          "ci": [
+            -1.74,
+            0.7
+          ],
+          "n": null,
+          "outcome": "policy support",
+          "disputed": 0
+        }
+      ],
+      "status": "Rohwert gelesen"
+    }
+  ]
+}

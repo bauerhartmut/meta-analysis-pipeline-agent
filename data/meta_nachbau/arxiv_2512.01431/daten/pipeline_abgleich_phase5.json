@@ -1,0 +1,206 @@
+{
+  "dokumente": {
+    "S001": {
+      "zeilen": 49,
+      "konvertierbar": 2
+    },
+    "S002": {
+      "zeilen": 8,
+      "konvertierbar": 8
+    },
+    "S003": {
+      "zeilen": 33,
+      "konvertierbar": 26
+    },
+    "S005": {
+      "zeilen": 6,
+      "konvertierbar": 0
+    },
+    "S007": {
+      "zeilen": 41,
+      "konvertierbar": 20
+    }
+  },
+  "zeilen_gesamt": 137,
+  "konvertierbar": 56,
+  "gold_effekte": 12,
+  "mit_pipeline_zeile": 7,
+  "mit_pipeline_zeile_und_g": 7,
+  "exakt_rekonstruiert_1pct": 3,
+  "ohne_pipeline_zeile": 5,
+  "delta_g_median": 0.001395,
+  "delta_g_max": 0.207046,
+  "paare": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "gold_outcome": "compliance rate",
+      "gold_g": 0.0055299112,
+      "gold_methode": "Mean+SD",
+      "pipeline_outcome": "Accuracy",
+      "pipeline_effect_type": "mean_diff",
+      "pipeline_effect": -7.8,
+      "pipeline_g": -0.20151643612213496,
+      "weg": "MD/SE->t->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.207046
+    },
+    {
+      "studie": "S002",
+      "report": "R001",
+      "gold_outcome": "attitude change",
+      "gold_g": 0.0176098092,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "pipeline_outcome": "immigration support index",
+      "pipeline_effect_type": "mean_diff",
+      "pipeline_effect": 0.018,
+      "pipeline_g": 0.0162150710539243,
+      "weg": "MD/SE->t->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.001395
+    },
+    {
+      "studie": "S002",
+      "report": "R002",
+      "gold_outcome": "attitude change",
+      "gold_g": -0.070266978,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "pipeline_outcome": "immigration support index",
+      "pipeline_effect_type": "mean_diff",
+      "pipeline_effect": 0.0,
+      "pipeline_g": 0.0,
+      "weg": "MD/SE->t->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.070267
+    },
+    {
+      "studie": "S003",
+      "report": "R001",
+      "gold_outcome": "attitude change",
+      "gold_g": 0.326901592,
+      "gold_methode": "OR to d",
+      "pipeline_outcome": "Post-debate agreement",
+      "pipeline_effect_type": "or",
+      "pipeline_effect": 1.812,
+      "pipeline_g": 0.3277271011018108,
+      "weg": "OR->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.000826,
+      "exakt": true
+    },
+    {
+      "studie": "S003",
+      "report": "R002",
+      "gold_outcome": "attitude change",
+      "gold_g": 0.1089051171,
+      "gold_methode": "OR to d",
+      "pipeline_outcome": "Post-debate agreement",
+      "pipeline_effect_type": "or",
+      "pipeline_effect": 1.219,
+      "pipeline_g": 0.10918013006512589,
+      "weg": "OR->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.000275,
+      "exakt": true
+    },
+    {
+      "studie": "S004",
+      "report": "R001",
+      "gold_outcome": "policy support",
+      "gold_g": -0.0703105402,
+      "gold_methode": "Mean+SD",
+      "pipeline_outcome": null,
+      "pipeline_effect_type": null,
+      "pipeline_effect": null,
+      "pipeline_g": null,
+      "weg": null,
+      "outcome_score": 0.0,
+      "delta_g": null
+    },
+    {
+      "studie": "S004",
+      "report": "R002",
+      "gold_outcome": "behavioral intention",
+      "gold_g": -0.0356217751,
+      "gold_methode": "Mean+SD",
+      "pipeline_outcome": null,
+      "pipeline_effect_type": null,
+      "pipeline_effect": null,
+      "pipeline_g": null,
+      "weg": null,
+      "outcome_score": 0.0,
+      "delta_g": null
+    },
+    {
+      "studie": "S005",
+      "report": "R001",
+      "gold_outcome": "scaled agreement",
+      "gold_g": -0.1313594127,
+      "gold_methode": "Mean+SD",
+      "pipeline_outcome": null,
+      "pipeline_effect_type": null,
+      "pipeline_effect": null,
+      "pipeline_g": null,
+      "weg": null,
+      "outcome_score": 0.0,
+      "delta_g": null
+    },
+    {
+      "studie": "S006",
+      "report": "R001",
+      "gold_outcome": "perceived message effectiveness",
+      "gold_g": 0.1485036764,
+      "gold_methode": "F to d",
+      "pipeline_outcome": null,
+      "pipeline_effect_type": null,
+      "pipeline_effect": null,
+      "pipeline_g": null,
+      "weg": null,
+      "outcome_score": 0.0,
+      "delta_g": null
+    },
+    {
+      "studie": "S006",
+      "report": "R002",
+      "gold_outcome": "perceived message effectiveness",
+      "gold_g": 0.195395169,
+      "gold_methode": "Mean+SD",
+      "pipeline_outcome": null,
+      "pipeline_effect_type": null,
+      "pipeline_effect": null,
+      "pipeline_g": null,
+      "weg": null,
+      "outcome_score": 0.0,
+      "delta_g": null
+    },
+    {
+      "studie": "S007",
+      "report": "R001",
+      "gold_outcome": "policy support",
+      "gold_g": 0.0223181843,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "pipeline_outcome": "policy support",
+      "pipeline_effect_type": "mean_diff",
+      "pipeline_effect": 0.01,
+      "pipeline_g": 0.0230247579890862,
+      "weg": "MD/SE->t->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.000707,
+      "exakt": true
+    },
+    {
+      "studie": "S007",
+      "report": "R002",
+      "gold_outcome": "policy support",
+      "gold_g": -0.0527943448,
+      "gold_methode": "Reg b/SE -> t -> SMD",
+      "pipeline_outcome": "policy support",
+      "pipeline_effect_type": "mean_diff",
+      "pipeline_effect": -2.42,
+      "pipeline_g": -0.0545382522025337,
+      "weg": "MD/SE->t->d",
+      "outcome_score": 1.0,
+      "delta_g": 0.001744
+    }
+  ]
+}

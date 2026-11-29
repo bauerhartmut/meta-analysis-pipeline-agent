@@ -17,6 +17,7 @@ die Praezision, ist die Zeile nicht konvertierbar.
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import math
@@ -105,7 +106,13 @@ def zu_g(zeile: dict) -> dict | None:
 
 
 def main() -> int:
-    pfad = BASE / "daten" / "pipeline_extraktion.json"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--extraktion", default="",
+                    help="Extraktionsdatei (Standard: Phase-2B-Artefakt)")
+    ap.add_argument("--out", default="",
+                    help="Zieldatei des Abgleichs (Standard: pipeline_abgleich.json)")
+    args = ap.parse_args()
+    pfad = Path(args.extraktion) if args.extraktion else BASE / "daten" / "pipeline_extraktion.json"
     if not pfad.exists():
         print("fehlt:", pfad)
         return 2
@@ -176,7 +183,8 @@ def main() -> int:
         "delta_g_max": max(deltas) if deltas else None,
         "paare": ergebnis,
     }
-    ziel = BASE / "daten" / "pipeline_abgleich.json"
+    ziel = (Path(args.out) if args.out
+            else BASE / "daten" / "pipeline_abgleich.json")
     ziel.write_text(json.dumps(bericht, ensure_ascii=False, indent=2), encoding="utf-8")
 
     print("Pipeline-Zeilen: %d (konvertierbar: %d) aus %d Dokumenten"
