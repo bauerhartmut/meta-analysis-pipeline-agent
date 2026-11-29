@@ -1,0 +1,37 @@
+{
+  "quelle": "osf.io/mtyqz data/df_extended.csv (Autorenskript-Logik)",
+  "n_llm": 351,
+  "n_human": 346,
+  "df": 695,
+  "llm": {
+    "mittel": 67.5170714059603,
+    "sd": 20.21173598423564
+  },
+  "human": {
+    "mittel": 59.911345077530044,
+    "sd": 19.438133889285087
+  },
+  "differenz": 7.605726328430251,
+  "t": 5.062447911683892,
+  "d": 0.38351764432927443,
+  "hedges_g": 0.38310362744082976,
+  "paper": {
+    "llm": 67.52,
+    "human": 59.91,
+    "sd_llm": 20.21,
+    "sd_human": 19.44,
+    "t": 5.06,
+    "df": 695,
+    "differenz": 7.61
+  },
+  "gold": {
+    "m_diff": 0.0761,
+    "sd_treatment": 0.2021,
+    "sd_control": 19.44
+  },
+  "gold_fehler": {
+    "befund": "Die Goldzeile fuehrt SD_treatment als 0,2021 und SD_control als 19,44 - zwei Einheiten in derselben Zeile.",
+    "folge": "Jede SD-basierte Effektgroesse aus dieser Zeile wird um den Faktor ~100 verzerrt; M_diff 0,0761 ist dagegen korrekt als Anteil gefuehrt (7,61 Prozentpunkte).",
+    "korrektur_vorschlag": "SD_treatment = 20.21 (Paper und Rohdaten)."
+  }
+}

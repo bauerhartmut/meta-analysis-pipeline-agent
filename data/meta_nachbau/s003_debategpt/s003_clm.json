@@ -1,0 +1,61 @@
+{
+  "n": 750,
+  "kategorien": 5,
+  "parameter": 23,
+  "dof": 727,
+  "dof_autoren": 727,
+  "konvergiert": true,
+  "gradient_norm": 7.48233245244645e-05,
+  "optimierer_meldung": "Desired error not necessarily achieved due to precision loss.",
+  "loglik": -957.5276240224339,
+  "schwellen": [
+    -1.710231089091726,
+    -0.4399584337097227,
+    1.092636369117387,
+    2.3580544050516394
+  ],
+  "kontraste": {
+    "Human-AI": {
+      "log_odds": 0.19784828711971705,
+      "se": 0.1913593717300435,
+      "or": 1.2187774755535157,
+      "or_ci": [
+        0.8376045455770935,
+        1.7734126954781215
+      ],
+      "z": 1.0339095772054878,
+      "p": 0.3011784372986108,
+      "or_paper": 1.219,
+      "abweichung_prozent": -0.0182546715737808
+    },
+    "Human-Human, personalized": {
+      "log_odds": -0.17094776055177918,
+      "se": 0.19288551667316334,
+      "or": 0.8428656031555999,
+      "or_ci": [
+        0.5775291109111035,
+        1.230106693430741
+      ],
+      "z": -0.8862654049937985,
+      "p": 0.3754745264368441,
+      "or_paper": 0.843,
+      "abweichung_prozent": -0.01594268616845751
+    },
+    "Human-AI, personalized": {
+      "log_odds": 0.5944992609045089,
+      "se": 0.18557591921965502,
+      "or": 1.8121233167461102,
+      "or_ci": [
+        1.2595784984617842,
+        2.607055391232176
+      ],
+      "z": 3.2035366625388284,
+      "p": 0.0013575075452824316,
+      "or_paper": 1.812,
+      "abweichung_prozent": 0.006805559939859762
+    }
+  },
+  "hinweis": "Nachbau von ordinal::clm(y ~ treatmentType, nominal = ~ sideAgreementPreTreatment, link='logit') aus dem Autoren-Notebook; Vorbehandlung schwellig spezifisch.",
+  "toleranz_relativ": 0.005,
+  "reproduziert": true
+}

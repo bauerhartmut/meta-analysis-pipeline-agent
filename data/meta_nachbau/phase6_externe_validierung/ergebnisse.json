@@ -1,0 +1,186 @@
+{
+  "stand": "2026-11-29",
+  "commits": {
+    "vor_phase6": "def2511"
+  },
+  "quellen_sha256": {
+    "s003_debategpt.csv": "523c39704053142d1682b21cc34775b2e0cab2fe84d234e4a162cab315bc2152",
+    "s001_df_extended.csv": "a9f0358a0a724b9f6ce4200d3f006e60b7bf790669d26357e7c9aa971547388b",
+    "s001_Merged_Analyses_Experiment_1.r": "9740b3173a3f2c48034fb94e9c182e1906a96b9c26759047287ebfe5a7a72786",
+    "s003_regressionAnalysisR.ipynb": "91442901f131bf7d593f599fafbe1341f2e52a94b12e3cf0edd1feab45aacb49",
+    "s003_process_data.py": "974d7a2e6c5607a97cdecd8c432e8676688641819ab26e5d3e9b00192c0608b7"
+  },
+  "s003": {
+    "modell": "ordinal::clm(y ~ treatmentType, nominal = ~ pre)",
+    "n": 750,
+    "parameter": 23,
+    "dof": 727,
+    "dof_autoren": 727,
+    "loglik": -957.5276240224339,
+    "konvergiert": true,
+    "gradient_norm": 7.48233245244645e-05,
+    "toleranz_relativ": 0.005,
+    "reproduziert": true,
+    "kontraste": {
+      "Human-AI": {
+        "log_odds": 0.19784828711971705,
+        "se": 0.1913593717300435,
+        "or": 1.2187774755535157,
+        "or_ci": [
+          0.8376045455770935,
+          1.7734126954781215
+        ],
+        "z": 1.0339095772054878,
+        "p": 0.3011784372986108,
+        "or_paper": 1.219,
+        "abweichung_prozent": -0.0182546715737808
+      },
+      "Human-Human, personalized": {
+        "log_odds": -0.17094776055177918,
+        "se": 0.19288551667316334,
+        "or": 0.8428656031555999,
+        "or_ci": [
+          0.5775291109111035,
+          1.230106693430741
+        ],
+        "z": -0.8862654049937985,
+        "p": 0.3754745264368441,
+        "or_paper": 0.843,
+        "abweichung_prozent": -0.01594268616845751
+      },
+      "Human-AI, personalized": {
+        "log_odds": 0.5944992609045089,
+        "se": 0.18557591921965502,
+        "or": 1.8121233167461102,
+        "or_ci": [
+          1.2595784984617842,
+          2.607055391232176
+        ],
+        "z": 3.2035366625388284,
+        "p": 0.0013575075452824316,
+        "or_paper": 1.812,
+        "abweichung_prozent": 0.006805559939859762
+      }
+    },
+    "harness": {
+      "studie": "S003 Salvi et al. 2025",
+      "datenquelle": "huggingface.co/datasets/frasalvi/debategpt/debategpt.csv",
+      "sha256_anfang": "523c39704053142d",
+      "harness_zeilen_mit_or": 24,
+      "harness_or_werte": [
+        0.843,
+        1.219,
+        1.374,
+        1.487,
+        1.642,
+        1.702,
+        1.812,
+        2.228
+      ],
+      "paare": [
+        {
+          "kontrast": "personalisiert",
+          "or_gedruckt": 1.812,
+          "d_aus_paper": 0.3277271011018108,
+          "harness_treffer": 3,
+          "harness_or": 1.812,
+          "harness_ci": [
+            1.26,
+            2.607
+          ],
+          "harness_disputed": 1,
+          "g_rohdaten": 0.35316038307366615
+        },
+        {
+          "kontrast": "nicht personalisiert",
+          "or_gedruckt": 1.219,
+          "d_aus_paper": 0.10918013006512589,
+          "harness_treffer": 3,
+          "harness_or": 1.219,
+          "harness_ci": [
+            0.838,
+            1.773
+          ],
+          "harness_disputed": 1,
+          "g_rohdaten": 0.20464627692929194
+        }
+      ]
+    }
+  },
+  "s001": {
+    "n_llm": 351,
+    "n_human": 346,
+    "df": 695,
+    "llm": {
+      "mittel": 67.5170714059603,
+      "sd": 20.21173598423564
+    },
+    "human": {
+      "mittel": 59.911345077530044,
+      "sd": 19.438133889285087
+    },
+    "t": 5.062447911683892,
+    "d": 0.38351764432927443,
+    "hedges_g": 0.38310362744082976,
+    "paper": {
+      "llm": 67.52,
+      "human": 59.91,
+      "sd_llm": 20.21,
+      "sd_human": 19.44,
+      "t": 5.06,
+      "df": 695,
+      "differenz": 7.61
+    },
+    "gold": {
+      "m_diff": 0.0761,
+      "sd_treatment": 0.2021,
+      "sd_control": 19.44
+    },
+    "gold_fehler": {
+      "befund": "Die Goldzeile fuehrt SD_treatment als 0,2021 und SD_control als 19,44 - zwei Einheiten in derselben Zeile.",
+      "folge": "Jede SD-basierte Effektgroesse aus dieser Zeile wird um den Faktor ~100 verzerrt; M_diff 0,0761 ist dagegen korrekt als Anteil gefuehrt (7,61 Prozentpunkte).",
+      "korrektur_vorschlag": "SD_treatment = 20.21 (Paper und Rohdaten)."
+    }
+  },
+  "dedup": {
+    "zeilen_gesamt": 24,
+    "verschiedene_effekte": 8,
+    "mehrfach": {
+      "1.812": 3,
+      "1.219": 3,
+      "0.843": 3,
+      "1.487": 3,
+      "1.642": 3,
+      "1.374": 3,
+      "1.702": 3,
+      "2.228": 3
+    },
+    "pool_alle": {
+      "k": 24,
+      "pooled": 0.19290902984464336,
+      "i2": 37.68018090497296,
+      "tau2": 0.007609961228091493
+    },
+    "pool_eindeutig": {
+      "k": 8,
+      "pooled": 0.194129744952964,
+      "i2": 43.09929560888835,
+      "tau2": 0.009756371259894956
+    },
+    "pool_produktionspfad": {
+      "k": 1,
+      "pooled": null,
+      "i2": null,
+      "tau2": null
+    },
+    "verworfen_produktionspfad": 23,
+    "hinweis": "Vergleich der Gewichte: derselbe Effekt dreimal gelesen geht mit dreifachem Gewicht ein, wenn nicht dedupliziert wird; auf der Effektskala aendert sich der Punktschaetzer dadurch nicht, das Intervall aber schon."
+  },
+  "bewertung": {
+    "s003": "vollstaendig reproduziert",
+    "s001": "offene Rohdaten gefunden",
+    "goldstandardfehler": "bestaetigt",
+    "harness_extraktion": "bestaetigt",
+    "produktionsaenderung": "NO-GO"
+  }
+}
