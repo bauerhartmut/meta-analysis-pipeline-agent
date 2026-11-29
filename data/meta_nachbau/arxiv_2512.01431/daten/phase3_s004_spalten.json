@@ -1,0 +1,1748 @@
+{
+  "pdf": "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.pdf",
+  "tabellen": [
+    {
+      "seite": 5,
+      "caption": "Table 1",
+      "kopf": [
+        {
+          "text": "Study 1                Study 2                Study 3",
+          "zellen": [
+            {
+              "text": "Study 1",
+              "start": 65,
+              "ende": 72
+            },
+            {
+              "text": "Study 2",
+              "start": 88,
+              "ende": 95
+            },
+            {
+              "text": "Study 3",
+              "start": 111,
+              "ende": 118
+            }
+          ]
+        },
+        {
+          "text": "M (SD) or n (%)         M (SD) or n (%)        M (SD) or n (%)",
+          "zellen": [
+            {
+              "text": "M (SD) or n (%)",
+              "start": 60,
+              "ende": 75
+            },
+            {
+              "text": "M (SD) or n (%)",
+              "start": 84,
+              "ende": 99
+            },
+            {
+              "text": "M (SD) or n (%)",
+              "start": 107,
+              "ende": 122
+            }
+          ]
+        }
+      ],
+      "daten": [
+        {
+          "label": "Age",
+          "paare": [
+            {
+              "text": "38.43 (12.95)",
+              "start": 62,
+              "ende": 75
+            },
+            {
+              "text": "41.23 (14.57)",
+              "start": 85,
+              "ende": 98
+            },
+            {
+              "text": "31.77 (6.97)",
+              "start": 109,
+              "ende": 121
+            }
+          ]
+        }
+      ],
+      "matrix": [
+        {
+          "messspalte": "M (SD) or n (%)",
+          "start": 60,
+          "ende": 75,
+          "ueberlappungen": [
+            {
+              "label": "Study 1",
+              "start": 65,
+              "ende": 72,
+              "ueberlappung": 7,
+              "anteil_der_messspalte": 0.47
+            }
+          ],
+          "eindeutig": true
+        },
+        {
+          "messspalte": "M (SD) or n (%)",
+          "start": 84,
+          "ende": 99,
+          "ueberlappungen": [
+            {
+              "label": "Study 2",
+              "start": 88,
+              "ende": 95,
+              "ueberlappung": 7,
+              "anteil_der_messspalte": 0.47
+            }
+          ],
+          "eindeutig": true
+        },
+        {
+          "messspalte": "M (SD) or n (%)",
+          "start": 107,
+          "ende": 122,
+          "ueberlappungen": [
+            {
+              "label": "Study 3",
+              "start": 111,
+              "ende": 118,
+              "ueberlappung": 7,
+              "anteil_der_messspalte": 0.47
+            }
+          ],
+          "eindeutig": true
+        }
+      ]
+    },
+    {
+      "seite": 7,
+      "caption": "Table 2",
+      "kopf": [
+        {
+          "text": "Message Source                                                                Message Label         ",
+          "zellen": [
+            {
+              "text": "Message Source",
+              "start": 71,
+              "ende": 85
+            },
+            {
+              "text": "Message Label",
+              "start": 149,
+              "ende": 162
+            },
+            {
+              "text": "Message Source ×",
+              "start": 187,
+              "ende": 203
+            }
+          ]
+        },
+        {
+          "text": "2                                                                       2          Message Label    ",
+          "zellen": [
+            {
+              "text": "2",
+              "start": 107,
+              "ende": 108
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "Message Label",
+              "start": 190,
+              "ende": 203
+            },
+            {
+              "text": "2",
+              "start": 213,
+              "ende": 214
+            }
+          ]
+        },
+        {
+          "text": "Human                AI                 F           Partial η           Human                AI     ",
+          "zellen": [
+            {
+              "text": "Human",
+              "start": 43,
+              "ende": 48
+            },
+            {
+              "text": "AI",
+              "start": 64,
+              "ende": 66
+            },
+            {
+              "text": "F",
+              "start": 83,
+              "ende": 84
+            },
+            {
+              "text": "Partial η",
+              "start": 95,
+              "ende": 104
+            },
+            {
+              "text": "Human",
+              "start": 115,
+              "ende": 120
+            },
+            {
+              "text": "AI",
+              "start": 136,
+              "ende": 138
+            },
+            {
+              "text": "F",
+              "start": 155,
+              "ende": 156
+            },
+            {
+              "text": "Partial η",
+              "start": 167,
+              "ende": 176
+            },
+            {
+              "text": "F",
+              "start": 190,
+              "ende": 191
+            },
+            {
+              "text": "Partial η",
+              "start": 202,
+              "ende": 211
+            }
+          ]
+        },
+        {
+          "text": "Study 12                                                                    2                       ",
+          "zellen": [
+            {
+              "text": "Study 12",
+              "start": 103,
+              "ende": 111
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "2",
+              "start": 213,
+              "ende": 214
+            }
+          ]
+        },
+        {
+          "text": "Study 22                                                                    2                       ",
+          "zellen": [
+            {
+              "text": "Study 22",
+              "start": 103,
+              "ende": 111
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "2",
+              "start": 213,
+              "ende": 214
+            }
+          ]
+        },
+        {
+          "text": "Study 32                                                                    2                       ",
+          "zellen": [
+            {
+              "text": "Study 32",
+              "start": 103,
+              "ende": 111
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "2",
+              "start": 213,
+              "ende": 214
+            }
+          ]
+        }
+      ],
+      "daten": [
+        {
+          "label": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
+          "paare": [
+            {
+              "text": "3.49 (0.62)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.47 (0.66)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.54 (0.63)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.41 (0.65)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Counterarguing 15.57*** 0.051 4.79* 0.016 0.06 0.000",
+          "paare": [
+            {
+              "text": "2.52 (0.77)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "2.17 (0.79)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "2.24 (0.76)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "2.44 (0.82)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
+          "paare": [
+            {
+              "text": "3.51 (0.66)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.59 (0.72)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.59 (0.68)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.51 (0.69)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
+          "paare": [
+            {
+              "text": "4.00 (0.74)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.24 (0.61)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.22 (0.59)",
+              "start": 105,
+              "ende": 116
+            },
+            {
+              "text": "4.03 (0.76)",
+              "start": 121,
+              "ende": 132
+            }
+          ]
+        },
+        {
+          "label": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
+          "paare": [
+            {
+              "text": "4.38 (0.65)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.56 (0.57)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.57 (0.54)",
+              "start": 105,
+              "ende": 116
+            },
+            {
+              "text": "4.38 (0.67)",
+              "start": 121,
+              "ende": 132
+            }
+          ]
+        },
+        {
+          "label": "Transportation 13.42*** 0.038 1.91 0.006 0.55 0.002",
+          "paare": [
+            {
+              "text": "3.6 (0.64)",
+              "start": 41,
+              "ende": 51
+            },
+            {
+              "text": "3.32 (0.78)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.52 (0.71)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.42 (0.74)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
+          "paare": [
+            {
+              "text": "1.69 (0.85)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "1.84 (0.99)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "1.72 (0.94)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "1.81 (0.91)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
+          "paare": [
+            {
+              "text": "1.62 (0.7)",
+              "start": 41,
+              "ende": 51
+            },
+            {
+              "text": "1.62 (0.76)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "1.62 (0.73)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "1.63 (0.73)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
+          "paare": [
+            {
+              "text": "3.61 (1.03)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.26 (1.15)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.52 (1.08)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.37 (1.12)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
+          "paare": [
+            {
+              "text": "3.99 (0.72)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.97 (0.8)",
+              "start": 57,
+              "ende": 67
+            },
+            {
+              "text": "4.04 (0.72)",
+              "start": 107,
+              "ende": 118
+            },
+            {
+              "text": "3.92 (0.8)",
+              "start": 124,
+              "ende": 134
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
+          "paare": [
+            {
+              "text": "3.19 (0.92)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.12 (0.99)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "3.11 (0.96)",
+              "start": 106,
+              "ende": 117
+            },
+            {
+              "text": "3.21 (0.95)",
+              "start": 122,
+              "ende": 133
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
+          "paare": [
+            {
+              "text": "4.21 (0.86)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.98 (1.07)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.11 (1)",
+              "start": 108,
+              "ende": 116
+            },
+            {
+              "text": "4.09 (0.95)",
+              "start": 123,
+              "ende": 134
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 0.30 0.001 0.48 0.001 0.2 0.001",
+          "paare": [
+            {
+              "text": "3.02 (0.87)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "2.97 (0.88)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "2.96 (0.9)",
+              "start": 107,
+              "ende": 117
+            },
+            {
+              "text": "3.03 (0.85)",
+              "start": 123,
+              "ende": 134
+            }
+          ]
+        },
+        {
+          "label": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
+          "paare": [
+            {
+              "text": "4.21 (0.51)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.17 (0.62)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "4.22 (0.53)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "4.16 (0.6)",
+              "start": 132,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
+          "paare": [
+            {
+              "text": "3.36 (0.79)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.35 (0.74)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.48 (0.7)",
+              "start": 113,
+              "ende": 123
+            },
+            {
+              "text": "3.23 (0.8)",
+              "start": 132,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Counterarguing 5.80* 0.015 9.50** 0.024 0.04 0.000",
+          "paare": [
+            {
+              "text": "1.88 (1.03)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "1.66 (0.77)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "1.62 (0.8)",
+              "start": 113,
+              "ende": 123
+            },
+            {
+              "text": "1.91 (1)",
+              "start": 133,
+              "ende": 141
+            }
+          ]
+        },
+        {
+          "label": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
+          "paare": [
+            {
+              "text": "2.31 (0.80)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "2.28 (0.72)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "2.36 (0.76)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "2.23 (0.76)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
+          "paare": [
+            {
+              "text": "3.39 (1.01)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.32 (1.02)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.43 (1)",
+              "start": 114,
+              "ende": 122
+            },
+            {
+              "text": "3.28 (1.02)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
+          "paare": [
+            {
+              "text": "3.46 (0.78)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.48 (0.78)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.51 (0.83)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.43 (0.73)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
+          "paare": [
+            {
+              "text": "4.33 (0.75)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.34 (0.68)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "4.4 (0.66)",
+              "start": 113,
+              "ende": 123
+            },
+            {
+              "text": "4.28 (0.76)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
+          "paare": [
+            {
+              "text": "4.55 (0.59)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.62 (0.56)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.64 (0.53)",
+              "start": 106,
+              "ende": 117
+            },
+            {
+              "text": "4.53 (0.61)",
+              "start": 122,
+              "ende": 133
+            }
+          ]
+        },
+        {
+          "label": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
+          "paare": [
+            {
+              "text": "3.88 (0.81)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.85 (0.87)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.94 (0.85)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.79 (0.82)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        }
+      ],
+      "matrix": [
+        {
+          "messspalte": "Study 32",
+          "start": 103,
+          "ende": 111,
+          "ueberlappungen": [
+            {
+              "label": "2",
+              "start": 107,
+              "ende": 108,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 0.12
+            },
+            {
+              "label": "Partial η",
+              "start": 95,
+              "ende": 104,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 0.12
+            },
+            {
+              "label": "Study 12",
+              "start": 103,
+              "ende": 111,
+              "ueberlappung": 8,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "Study 22",
+              "start": 103,
+              "ende": 111,
+              "ueberlappung": 8,
+              "anteil_der_messspalte": 1.0
+            }
+          ],
+          "eindeutig": false
+        },
+        {
+          "messspalte": "2",
+          "start": 179,
+          "ende": 180,
+          "ueberlappungen": [
+            {
+              "label": "2",
+              "start": 179,
+              "ende": 180,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 179,
+              "ende": 180,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 179,
+              "ende": 180,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            }
+          ],
+          "eindeutig": true
+        },
+        {
+          "messspalte": "2",
+          "start": 213,
+          "ende": 214,
+          "ueberlappungen": [
+            {
+              "label": "2",
+              "start": 213,
+              "ende": 214,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 213,
+              "ende": 214,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 213,
+              "ende": 214,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            }
+          ],
+          "eindeutig": true
+        }
+      ]
+    },
+    {
+      "seite": 11,
+      "caption": "Table 3",
+      "kopf": [
+        {
+          "text": "Message Source                                                                Message Label         ",
+          "zellen": [
+            {
+              "text": "Message Source",
+              "start": 71,
+              "ende": 85
+            },
+            {
+              "text": "Message Label",
+              "start": 149,
+              "ende": 162
+            },
+            {
+              "text": "Message Source ×",
+              "start": 188,
+              "ende": 204
+            }
+          ]
+        },
+        {
+          "text": "2                                                                       2          Message Label    ",
+          "zellen": [
+            {
+              "text": "2",
+              "start": 107,
+              "ende": 108
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "Message Label",
+              "start": 190,
+              "ende": 203
+            },
+            {
+              "text": "2",
+              "start": 214,
+              "ende": 215
+            }
+          ]
+        },
+        {
+          "text": "Human                AI                 F           Partial η           Human                AI     ",
+          "zellen": [
+            {
+              "text": "Human",
+              "start": 43,
+              "ende": 48
+            },
+            {
+              "text": "AI",
+              "start": 64,
+              "ende": 66
+            },
+            {
+              "text": "F",
+              "start": 83,
+              "ende": 84
+            },
+            {
+              "text": "Partial η",
+              "start": 95,
+              "ende": 104
+            },
+            {
+              "text": "Human",
+              "start": 115,
+              "ende": 120
+            },
+            {
+              "text": "AI",
+              "start": 136,
+              "ende": 138
+            },
+            {
+              "text": "F",
+              "start": 155,
+              "ende": 156
+            },
+            {
+              "text": "Partial η",
+              "start": 168,
+              "ende": 177
+            },
+            {
+              "text": "F",
+              "start": 190,
+              "ende": 191
+            },
+            {
+              "text": "Partial η",
+              "start": 202,
+              "ende": 211
+            }
+          ]
+        },
+        {
+          "text": "Study 12                                                                    2                       ",
+          "zellen": [
+            {
+              "text": "Study 12",
+              "start": 103,
+              "ende": 111
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "2",
+              "start": 214,
+              "ende": 215
+            }
+          ]
+        },
+        {
+          "text": "Study 22                                                                    2                       ",
+          "zellen": [
+            {
+              "text": "Study 22",
+              "start": 103,
+              "ende": 111
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "2",
+              "start": 214,
+              "ende": 215
+            }
+          ]
+        },
+        {
+          "text": "Study 32                                                                    2                       ",
+          "zellen": [
+            {
+              "text": "Study 32",
+              "start": 103,
+              "ende": 111
+            },
+            {
+              "text": "2",
+              "start": 179,
+              "ende": 180
+            },
+            {
+              "text": "2",
+              "start": 214,
+              "ende": 215
+            }
+          ]
+        }
+      ],
+      "daten": [
+        {
+          "label": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
+          "paare": [
+            {
+              "text": "3.49 (0.62)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.47 (0.66)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.54 (0.63)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.41 (0.65)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Counterarguing 15.57 0.051 4.79* 0.016 0.06 0.000",
+          "paare": [
+            {
+              "text": "2.52 (0.77)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "2.17 (0.79)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "2.24 (0.76)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "2.44 (0.82)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
+          "paare": [
+            {
+              "text": "3.51 (0.66)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.59 (0.72)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.59 (0.68)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.51 (0.69)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
+          "paare": [
+            {
+              "text": "4.00 (0.74)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.24 (0.61)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.22 (0.59)",
+              "start": 105,
+              "ende": 116
+            },
+            {
+              "text": "4.03 (0.76)",
+              "start": 121,
+              "ende": 132
+            }
+          ]
+        },
+        {
+          "label": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
+          "paare": [
+            {
+              "text": "4.38 (0.65)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.56 (0.57)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.57 (0.54)",
+              "start": 105,
+              "ende": 116
+            },
+            {
+              "text": "4.38 (0.67)",
+              "start": 121,
+              "ende": 132
+            }
+          ]
+        },
+        {
+          "label": "Transportation 13.42 0.038 1.91 0.006 0.55 0.002",
+          "paare": [
+            {
+              "text": "3.6 (0.64)",
+              "start": 41,
+              "ende": 51
+            },
+            {
+              "text": "3.32 (0.78)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.52 (0.71)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.42 (0.74)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
+          "paare": [
+            {
+              "text": "1.69 (0.85)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "1.84 (0.99)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "1.72 (0.94)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "1.81 (0.91)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
+          "paare": [
+            {
+              "text": "1.62 (0.7)",
+              "start": 41,
+              "ende": 51
+            },
+            {
+              "text": "1.62 (0.76)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "1.62 (0.73)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "1.63 (0.73)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
+          "paare": [
+            {
+              "text": "3.61 (1.03)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.26 (1.15)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.52 (1.08)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.37 (1.12)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
+          "paare": [
+            {
+              "text": "3.99 (0.72)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.97 (0.8)",
+              "start": 57,
+              "ende": 67
+            },
+            {
+              "text": "4.04 (0.72)",
+              "start": 107,
+              "ende": 118
+            },
+            {
+              "text": "3.92 (0.8)",
+              "start": 124,
+              "ende": 134
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
+          "paare": [
+            {
+              "text": "3.19 (0.92)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.12 (0.99)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "3.11 (0.96)",
+              "start": 106,
+              "ende": 117
+            },
+            {
+              "text": "3.21 (0.95)",
+              "start": 122,
+              "ende": 133
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
+          "paare": [
+            {
+              "text": "4.21 (0.86)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.98 (1.07)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.11 (1)",
+              "start": 108,
+              "ende": 116
+            },
+            {
+              "text": "4.09 (0.95)",
+              "start": 123,
+              "ende": 134
+            }
+          ]
+        },
+        {
+          "label": "Attribution - 0.3 0.001 0.48 0.001 0.2 0.001",
+          "paare": [
+            {
+              "text": "3.02 (0.87)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "2.97 (0.88)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "2.96 (0.9)",
+              "start": 108,
+              "ende": 118
+            },
+            {
+              "text": "3.03 (0.85)",
+              "start": 124,
+              "ende": 135
+            }
+          ]
+        },
+        {
+          "label": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
+          "paare": [
+            {
+              "text": "4.21 (0.51)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.17 (0.62)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "4.22 (0.53)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "4.16 (0.6)",
+              "start": 132,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
+          "paare": [
+            {
+              "text": "3.36 (0.79)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.35 (0.74)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.48 (0.7)",
+              "start": 113,
+              "ende": 123
+            },
+            {
+              "text": "3.23 (0.8)",
+              "start": 132,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Counterarguing 5.8* 0.015 9.50** 0.024 0.04 0.000",
+          "paare": [
+            {
+              "text": "1.88 (1.03)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "1.66 (0.77)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "1.62 (0.8)",
+              "start": 113,
+              "ende": 123
+            },
+            {
+              "text": "1.91 (1)",
+              "start": 133,
+              "ende": 141
+            }
+          ]
+        },
+        {
+          "label": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
+          "paare": [
+            {
+              "text": "2.31 (0.80)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "2.28 (0.72)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "2.36 (0.76)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "2.23 (0.76)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
+          "paare": [
+            {
+              "text": "3.39 (1.01)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.32 (1.02)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.43 (1)",
+              "start": 114,
+              "ende": 122
+            },
+            {
+              "text": "3.28 (1.02)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
+          "paare": [
+            {
+              "text": "3.46 (0.78)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.48 (0.78)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.51 (0.83)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.43 (0.73)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
+          "paare": [
+            {
+              "text": "4.33 (0.75)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.34 (0.68)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "4.4 (0.66)",
+              "start": 113,
+              "ende": 123
+            },
+            {
+              "text": "4.28 (0.76)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        },
+        {
+          "label": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
+          "paare": [
+            {
+              "text": "4.55 (0.59)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "4.62 (0.56)",
+              "start": 56,
+              "ende": 67
+            },
+            {
+              "text": "4.64 (0.53)",
+              "start": 106,
+              "ende": 117
+            },
+            {
+              "text": "4.53 (0.61)",
+              "start": 122,
+              "ende": 133
+            }
+          ]
+        },
+        {
+          "label": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
+          "paare": [
+            {
+              "text": "3.88 (0.81)",
+              "start": 40,
+              "ende": 51
+            },
+            {
+              "text": "3.85 (0.87)",
+              "start": 59,
+              "ende": 70
+            },
+            {
+              "text": "3.94 (0.85)",
+              "start": 112,
+              "ende": 123
+            },
+            {
+              "text": "3.79 (0.82)",
+              "start": 131,
+              "ende": 142
+            }
+          ]
+        }
+      ],
+      "matrix": [
+        {
+          "messspalte": "Study 32",
+          "start": 103,
+          "ende": 111,
+          "ueberlappungen": [
+            {
+              "label": "2",
+              "start": 107,
+              "ende": 108,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 0.12
+            },
+            {
+              "label": "Partial η",
+              "start": 95,
+              "ende": 104,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 0.12
+            },
+            {
+              "label": "Study 12",
+              "start": 103,
+              "ende": 111,
+              "ueberlappung": 8,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "Study 22",
+              "start": 103,
+              "ende": 111,
+              "ueberlappung": 8,
+              "anteil_der_messspalte": 1.0
+            }
+          ],
+          "eindeutig": false
+        },
+        {
+          "messspalte": "2",
+          "start": 179,
+          "ende": 180,
+          "ueberlappungen": [
+            {
+              "label": "2",
+              "start": 179,
+              "ende": 180,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 179,
+              "ende": 180,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 179,
+              "ende": 180,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            }
+          ],
+          "eindeutig": true
+        },
+        {
+          "messspalte": "2",
+          "start": 214,
+          "ende": 215,
+          "ueberlappungen": [
+            {
+              "label": "2",
+              "start": 214,
+              "ende": 215,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 214,
+              "ende": 215,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            },
+            {
+              "label": "2",
+              "start": 214,
+              "ende": 215,
+              "ueberlappung": 1,
+              "anteil_der_messspalte": 1.0
+            }
+          ],
+          "eindeutig": true
+        }
+      ]
+    }
+  ]
+}
