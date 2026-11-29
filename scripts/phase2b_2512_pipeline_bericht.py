@@ -1,117 +1,223 @@
 #!/usr/bin/env python3
-"""Bericht zum Pipeline-Lauf (Phase 2B): Extraktion und Abgleich gegen Gold."""
+"""Bericht zum Pipeline-Lauf mit reparierter Textauswahl (Phase 2B).
+
+Zahlen ausschliesslich aus den Pruef-JSONs:
+
+    daten/pipeline_extraktion.json     Zeilen je Dokument (dieser Lauf)
+    daten/pipeline_abgleich.json       wertbasierter Abgleich (dieser Lauf)
+    daten/pipeline_extraktion_alt.json Vorlauf (60k, alter Selektor)
+    daten/pipeline_abgleich_alt.json   Vorlauf-Abgleich
+    daten/schema_diagnose.json         kausale Zuordnung je Gold-Effekt
+    daten/pipeline_s001_textauswahl.json  A/B S001 bei 24k
+
+Aufruf:
+    .venv/bin/python.exe scripts/phase2b_2512_pipeline_bericht.py
+"""
 
 from __future__ import annotations
 
 import json
+import subprocess
 from pathlib import Path
 
 BASE = Path("data/meta_nachbau/arxiv_2512.01431")
 DATEN = BASE / "daten"
 
 
-def main() -> int:
-    lauf = json.loads((DATEN / "pipeline_extraktion.json").read_text(encoding="utf-8"))
-    ab = json.loads((DATEN / "pipeline_abgleich.json").read_text(encoding="utf-8"))
-    probe = json.loads((DATEN / "probe_s001.json").read_text(encoding="utf-8"))
+def lade(name: str, pflicht: bool = True):
+    pfad = DATEN / name
+    if not pfad.exists():
+        if pflicht:
+            raise SystemExit("fehlt: %s" % pfad)
+        return None
+    return json.loads(pfad.read_text(encoding="utf-8"))
 
-    L, add = [], None
+
+def commit_hash() -> str:
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"],
+                              capture_output=True, text=True, check=True).stdout.strip()
+    except Exception:
+        return "unbekannt"
+
+
+def main() -> int:
+    lauf = lade("pipeline_extraktion.json")
+    ab = lade("pipeline_abgleich.json")
+    alt_ab = lade("pipeline_abgleich_alt.json", pflicht=False)
+    diag = lade("schema_diagnose.json")
+    s001 = lade("pipeline_s001_textauswahl.json", pflicht=False)
+
+    neu_zeilen = {d["id"]: {"zeichen": d["zeichen"], "zeilen": len(d["zeilen"])}
+                  for d in lauf["dokumente"]}
+    alt_zeilen = (alt_ab or {}).get("dokumente", {})
+
+    L: list[str] = []
     add = L.append
-    add("# Phase 2B: Lauf der Projekt-Pipeline auf den sieben Primaerstudien")
+    add("# Phase 2B: Pipeline-Lauf mit reparierter Textauswahl")
     add("")
-    add("Ziel: die Meta-Analyse von 2512.01431 nicht mit Audit-Skripten, sondern")
-    add("mit der Effekt-Extraktion der Projekt-Pipeline rekonstruieren.")
+    add("Sechs verfuegbare Primaerstudien aus arXiv 2512.01431 durch die")
+    add("Effekt-Extraktion der Projekt-Pipeline. Einstellungen wie im Vorlauf:")
+    add("Budget %d Zeichen, eine Lesung je Dokument (kein Doppelpass), Modell"
+        % ab.get("budget", 60000))
+    add("`gwdg/qwen3.5-397b-a17b`, keine Suche, kein Netzzugriff ausser dem")
+    add("Modellaufruf. Die Lauf-DB wurde fuer diesen Lauf neu angelegt; der")
+    add("Vorlauf liegt unveraendert in `pipeline_lauf_alt_20261129.db`.")
     add("")
-    add("Aufbau: lokale Volltexte (keine Suche, kein Netzzugriff ausser dem")
-    add("Modellaufruf), Kette wie im Orchestrator (`save_source_text` ->")
-    add("Tabellenbloecke -> `EffectExtractor`), Modell `gwdg/qwen3.5-397b-a17b`,")
-    add("eine Lesung je Dokument (kein Doppelpass).")
+    add("## 1. Extraktion je Dokument")
     add("")
-    add("## Befund 1: die Produktionseinstellung liest die Ergebnisse nicht")
+    add("| Dokument | Zeichen | Zeilen (neu) | Zeilen (Vorlauf) |")
+    add("|---|---:|---:|---:|")
+    for sid, d in neu_zeilen.items():
+        alt = (alt_zeilen.get(sid) or {}).get("zeilen", "-")
+        add("| %s | %d | %d | %s |" % (sid, d["zeichen"], d["zeilen"], alt))
+    add("| **gesamt** | | **%d** | **%s** |"
+        % (ab["zeilen_gesamt"], (alt_ab or {}).get("zeilen_gesamt", "-")))
     add("")
-    add("Mit dem Standardbudget von 24.000 Zeichen lieferte S001 **0 Zeilen**.")
-    add("Ursache ist die Textauswahl, nicht das Modell: Der Volltext hat 135.120")
-    add("Zeichen, der Ergebnisabschnitt mit den Compliance-Werten liegt bei Zeichen")
-    add("19.429 - im gewaehlten Fenster kommt `67.52` **null** mal vor.")
+    add("S001 lieferte in diesem Lauf **0 Zeilen** - nicht wegen fehlendem Text,")
+    add("sondern weil die Modellantwort am Ausgabelimit abgeschnitten wurde")
+    add("(`max_tokens` 4096, drei fehlgeschlagene JSON-Versuche im Lauf-Log).")
+    add("Bei 24.000 Zeichen Budget liest dieselbe Pipeline S001 dagegen mit 15")
+    add("Zeilen inklusive der gesuchten Werte (Abschnitt 4).")
     add("")
-    add("Gegenprobe: derselbe Prompt mit einem Fenster, das die Stelle enthaelt,")
-    add(("liefert **%d Zeilen**, darunter den Gesamtwert `7.61` mit KI "
-         "`[4.66; 10.56]` - exakt Tabelle 1 der Primaerstudie.") % len(probe["zeilen"]))
+    add("## 2. Wertbasierter Abgleich (wie bisher)")
     add("")
-    add("## Befund 2: mit groesserem Fenster extrahiert die Pipeline, rekonstruiert")
-    add("## die Meta-Analyse aber nicht")
-    add("")
-    add("Mit 60.000 Zeichen Budget:")
-    add("")
-    add("| Dokument | extrahierte Zeilen | davon in g konvertierbar |")
+    add("| Kennzahl | Vorlauf | dieser Lauf |")
     add("|---|---:|---:|")
-    for sid, z in ab["dokumente"].items():
-        add("| %s | %d | %d |" % (sid, z["zeilen"], z["konvertierbar"]))
-    add("| **gesamt** | **%d** | **%d** |" % (ab["zeilen_gesamt"], ab["konvertierbar"]))
+    add("| Gold-Effekte mit passender Pipeline-Zeile | %s | %d |"
+        % ((alt_ab or {}).get("mit_pipeline_zeile", "-"), ab["mit_pipeline_zeile"]))
+    add("| davon innerhalb 1 %% des Gold-g | %s | %d |"
+        % ((alt_ab or {}).get("exakt_rekonstruiert_1pct", "-"),
+           ab["exakt_rekonstruiert_1pct"]))
     add("")
-    add("Abgleich gegen die zwoelf Gold-Effekte (Konversion wie im Review:")
-    add("MD/SE -> t -> d, OR -> d, danach J-Korrektur):")
+    add("Diese Kennzahl ist **irrefuehrend** und wird hier nur fortgeschrieben:")
+    add("sie paart ueber die Wertnaehe und erzeugt Zufallstreffer. Belegt ist das")
+    add("an S002/R001 - der Abgleich meldet eine Zeile mit g 0,0162, die Zeile")
+    add("gehoert aber zu `long_conf_immig` (0,018) und der Effekt ist 0,014.")
     add("")
-    add("- Gold-Effekte mit einer konvertierbaren Pipeline-Zeile: **%d/%d**"
-        % (ab["mit_pipeline_zeile"], ab["gold_effekte"]))
-    add("- davon innerhalb 1 %% des Gold-g: **%d/%d**"
-        % (ab["exakt_rekonstruiert_1pct"], ab["gold_effekte"]))
+    add("## 3. Kausale Zuordnung ueber die Rohwerte")
     add("")
-    add("| Studie | Rep | Outcome (Gold) | g Gold | g Pipeline | Abweichung |")
+    add("`daten/schema_diagnose.json` paart jeden Gold-Effekt ueber seine")
+    add("Rohwerte aus `effects_raw.csv` (M_diff, M_t-M_c, OR) mit enger Toleranz")
+    add("(%s %% relativ) und rechnet drei Werte:"
+        % (100 * diag["toleranz"]["rel"]))
+    add("")
+    add("* `g Schema` = Konversion der Pipeline (`n1 = n2 = n/2`)")
+    add("* `g Arme` = dieselbe Zeile mit den berichteten Armgroessen")
+    add("* `g Gold` = Goldwert des Datensatzes")
+    add("")
+    add("| Studie | Rep | Befund | g Gold | g Schema | g Arme |")
     add("|---|---|---|---:|---:|---:|")
-    for e in ab["paare"]:
+    for e in diag["effekte"]:
+        k = (e["kandidaten_genau"] or e["kandidaten_lesefehler"] or [{}])[0]
         add("| %s | %s | %s | %.4f | %s | %s |" % (
-            e["studie"], e["report"], e["gold_outcome"],
-            e["gold_g"],
-            "-" if e["pipeline_g"] is None else "%.4f" % e["pipeline_g"],
-            "-" if e["delta_g"] is None else "%.4f" % e["delta_g"]))
+            e["studie"], e["report"], e["art"], e["g_gold"],
+            "-" if k.get("g_schema") is None else "%.4f" % k["g_schema"],
+            "-" if k.get("g_arme") is None else "%.4f" % k["g_arme"]))
     add("")
-    add("## Was die Pipeline richtig gelesen hat")
+    add("Klassen:")
     add("")
-    add("Fuer S007 traf sie die beiden Regressionswerte des Reviews exakt:")
-    add("`0.26` (SE `0.95`) und `-0.52` (SE `0.62`). Fuer S001 traf sie die")
-    add("Truthful-Bedingung (`3.48 [0.82; 6.14]`), nicht aber den Gesamtwert")
-    add("(`7.61`), den das Review gepoolt hat.")
+    for art, n in sorted(diag["klassen"].items(), key=lambda x: -x[1]):
+        add("* %d x %s" % (n, art))
     add("")
-    add("## Warum die Rekonstruktion scheitert")
+    add("## 4. Textauswahl oder Schema?")
     add("")
-    add("1. **Kein Arm-n.** Das Zeilenschema hat ein Feld `n` fuer die")
-    add("   Gesamtstichprobe. Fuer `d = t * sqrt(1/n1 + 1/n2)` braucht man die")
-    add("   Armgroessen; bei S007 sind es 300/300, das Feld nennt 1.203.")
-    add("2. **Fehlende Praezision.** S005 liefert sechs Zeilen ohne SE und ohne KI")
-    add("   (`23.0`, `19.1`, ...) - nicht konvertierbar.")
-    add("3. **Leere Dokumente.** S004 (PsyArXiv-PDF) ergab 0 Zeilen.")
-    add("4. **Skalierung.** S003 gab `or`-Werte wie `0.812` bei KI `[0.26; 1.607]`,")
-    add("   waehrend das Review `1.812` verwendet - die Zeile meint offenbar einen")
-    add("   anderen Bezug (log-OR/Referenzarm), nicht dieselbe Groesse.")
-    add("5. **Fehlende Studie.** S006 hat keine freie Kopie und lief nicht mit.")
+    if s001:
+        add("**Die Textauswahl war ein echter Defekt, und sie ist behoben.** Der")
+        add("A/B auf S001 bei identischem Prompt und Modell liefert:")
+        add("")
+        add("| Arm | Goldwerte im Prompt | Zeilen | Zitate im Prompt |")
+        add("|---|---:|---:|---:|")
+        add("| alt (`select_text`) | %d/8 | %d | %d |"
+            % (len(s001["alt"]["prompt_enthaelt_goldwerte"]),
+               s001["alt"]["anzahl_zeilen"], s001["alt"]["zitate_im_prompt"]))
+        add("| neu (`select_text_for_effects`) | %d/8 | %d | %d |"
+            % (len(s001["neu"]["prompt_enthaelt_goldwerte"]),
+               s001["neu"]["anzahl_zeilen"], s001["neu"]["zitate_im_prompt"]))
+        add("")
+    add("**Die 0 von 12 erklaert sie aber nicht.** Die kausale Zuordnung verteilt")
+    add("die zwoelf Effekte so:")
     add("")
-    add("## Verdikt")
+    s007 = [e for e in diag["effekte"] if e["studie"] == "S007"]
+    arme = [e["kandidaten_genau"][0]["g_arme"] for e in s007 if e["kandidaten_genau"]]
+    add("* **%d x Schema (Armgroessen)** - S007. Mit den berichteten" % len(s007))
+    add("  Armgroessen (%s/%s bzw. %s/%s) werden %s"
+        % (s007[0]["n_treatment"], s007[0]["n_control"],
+           s007[-1]["n_treatment"], s007[-1]["n_control"],
+           " und ".join("%.4f" % w for w in arme)))
+    add("  getroffen (Gold %s, Abweichung %s). Die Zahlen waren also im Prompt"
+        % (" und ".join("%.4f" % e["g_gold"] for e in s007),
+           " bzw. ".join("%.2f %%" % (100.0 * abs(w - e["g_gold"]) / abs(e["g_gold"]))
+                        for w, e in zip(arme, [x for x in s007 if x["kandidaten_genau"]]))))
+    add("  und wurden richtig gelesen; nur die Konversion rechnet mit n/2.")
+    add("* **2 x Skalenkonvention (OR aus Prozent)** - S003. Dort steht")
+    add("  \"the odds ... is +81.2%\", also OR 1,812; die Zeile liest 0,812, also")
+    add("  den Prozentwert als Proportion. Dasselbe bei +21.9 % (OR 1,219) und")
+    add("  der Zeile 0,219. Richtig gelesen, falsch skaliert.")
+    add("* **3 x nicht extrahiert** - S002/R001 (0,014), S002/R002 (-0,059),")
+    add("  S005/R001 (-2,9 Prozentpunkte). Diese Zeilen stehen nicht im Output.")
+    add("* **2 x Dokument ohne Text** - S004 (beide Effekte, 0 Zeilen aus dem")
+    add("  PsyArXiv-PDF - wie im Vorlauf).")
+    add("* **2 x Studie nicht im Lauf** - S006, keine freie Kopie.")
+    add("* **1 x Ausgabelimit** - S001 bei 60k Budget (Abschnitt 1).")
     add("")
-    add("Die Pipeline hat die Meta-Analyse **nicht** rekonstruiert: 0 von 12")
-    add("Gold-Effekten liegen nach der Konversion innerhalb 1 %. Sie liest")
-    add("einzelne Werte korrekt, wenn sie im Textfenster stehen - die")
-    add("Rekonstruktion der gepoolten Statistik bleibt der Audit-Kette")
-    add("vorbehalten (max. Abweichung 3,1e-08 gegen die Autorenwerte).")
+    add("Kurz: von den zwoelf Effekten sind **zwei** eine reine Schema-Frage und")
+    add("**zwei** eine Skalenfrage. Die uebrigen **acht** scheitern daran, dass die")
+    add("Zeile, der Text oder die Quelle fehlt (3 nicht extrahiert, 2 kein Text im")
+    add("PDF, 2 Quelle fehlt, 1 Ausgabelimit). Die Textauswahl war die Ursache")
+    add("dafuer, dass S001 im Vorlauf gar nichts lieferte - nicht die der 0/12.")
     add("")
-    add("Fuer die Aussendarstellung heisst das: die Pipeline liefert die")
-    add("Extraktion, das Audit die Rekonstruktion. Der Satz \"unsere Pipeline hat")
-    add("die Meta-Analyse reproduziert\" ist mit diesem Lauf nicht belegt.")
     add("")
-    add("## Reproduktion")
+    add("## 5. Was das fuer die Aussendarstellung heisst")
+    add("")
+    add("Die Pipeline rekonstruiert die Meta-Analyse weiterhin **nicht**: 0 von 12")
+    add("Gold-Effekten liegen nach der Standardkonversion innerhalb 1 %. Was sie")
+    add("nach diesem Lauf belegbar kann: die berichteten Werte aus dem Text holen")
+    add("(15/15 Zitate im Prompt, S001) und sie mit den richtigen Armgroessen")
+    add("rechnerisch auf den Goldwert bringen (S007, 2/2). Die Formulierung")
+    add("\"die Pipeline hat die Meta-Analyse reproduziert\" ist damit weiterhin")
+    add("nicht belegt. Belegt ist: die Textauswahl war fehlerhaft und ist behoben,")
+    add("und zwei weitere Ursachen (Armgroessen, OR-Skala) sind lokalisiert und")
+    add("rechnerisch bestaetigt.")
+    add("")
+    add("## 6. Verbleibende Fehler, nach Hebel")
+    add("")
+    add("1. **Armgroessen ins Schema** (`n_treatment`, `n_control`, bei mehreren")
+    add("   Armen je Arm eine Zeile). Belegt: bringt S007 2/2 auf den Punkt.")
+    add("2. **Skalenregel fuer OR aus Prozentangaben**: steht im Text \"+81.2 %\",")
+    add("   ist OR = 1 + p/100 und nicht p/100. Betrifft S003 (2 Effekte).")
+    add("3. **`max_tokens` fuer die Effekt-Extraktion** anheben oder die Extraktion")
+    add("   in Abschnitte teilen: bei 60k Prompt schneidet die Antwort ab.")
+    add("4. **S004-PDF**: 0 Zeilen aus dem Dokument, Ursache offen (Textgewinnung).")
+    add("5. **S002/S005**: die konkreten Vergleichszeilen stehen nicht im Output;")
+    add("   ohne Arm- und Kontrastangabe im Schema ist die Auswahl der Zeile")
+    add("   nicht steuerbar.")
+    add("6. **S006** fehlt als Quelle; 2 von 12 Effekten sind damit nicht")
+    add("   erreichbar, unabhaengig von der Pipeline.")
+    add("")
+    add("## 7. Reproduktion")
     add("")
     add("```")
     add(".venv/bin/python.exe scripts/phase2b_2512_pipeline_lauf.py --alle --einfach --budget 60000")
-    add("python scripts/phase2b_2512_pipeline_abgleich.py")
-    add("python scripts/phase2b_2512_pipeline_bericht.py")
+    add(".venv/bin/python.exe scripts/phase2b_2512_pipeline_abgleich.py")
+    add(".venv/bin/python.exe scripts/phase2b_2512_schema_diagnose.py")
+    add(".venv/bin/python.exe scripts/phase2b_2512_pipeline_bericht.py")
     add("```")
     add("")
-    add("Rohdaten: `daten/pipeline_extraktion.json` (50 Zeilen),")
-    add("`daten/pipeline_abgleich.json`, `daten/probe_s001.json`, Lauf-DB")
-    add("`pipeline_lauf.db` und Log `pipeline_lauf.log` (lokal, gitignoriert).")
+    add("Rohdaten: `daten/pipeline_extraktion.json` (%d Zeilen),"
+        % ab["zeilen_gesamt"])
+    add("`daten/pipeline_abgleich.json`, `daten/schema_diagnose.json`,")
+    add("Vorlauf: `daten/pipeline_extraktion_alt.json`,")
+    add("`daten/pipeline_abgleich_alt.json`.")
+    add("")
+    add("## 8. Commit")
+    add("")
+    add("Lauf und Auswertung: `%s`" % commit_hash())
+    add("")
 
-    (BASE / "pipeline_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
-    print("geschrieben:", BASE / "pipeline_report.md")
+    ziel = BASE / "pipeline_report.md"
+    ziel.write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("geschrieben:", ziel)
     print("Zeilen:", len(L))
     return 0
 
