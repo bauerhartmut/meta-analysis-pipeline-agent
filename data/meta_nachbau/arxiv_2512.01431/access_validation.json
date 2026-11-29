@@ -1,0 +1,94 @@
+{
+  "studien": [
+    {
+      "id": "S001",
+      "titel": "When Large Language Models are More Persuasive Than Incentivized Humans, and Why",
+      "quelle": "arxiv",
+      "wert": "2505.09662",
+      "status": "geladen",
+      "aus_cache": true,
+      "valid": true,
+      "validierungsgrund": "ok",
+      "bytes": 2508564,
+      "sha256": "cafb8b865dcdf5c2891752881de60949f0b7e724fc89d46e91c236efa8ae400c",
+      "datei": "S001.pdf"
+    },
+    {
+      "id": "S002",
+      "titel": "A Framework to Assess the Persuasion Risks LLM Chatbots Pose to Democratic Societies",
+      "quelle": "arxiv",
+      "wert": "2505.00036",
+      "status": "geladen",
+      "aus_cache": true,
+      "valid": true,
+      "validierungsgrund": "ok",
+      "bytes": 2793012,
+      "sha256": "c0246d5c974f0080afdf59f1685dd6b86fb865d855058193ef914a335c8b5f76",
+      "datei": "S002.pdf"
+    },
+    {
+      "id": "S003",
+      "titel": "On the Conversational Persuasiveness of GPT-4",
+      "quelle": "epmc",
+      "wert": "PMC12367540",
+      "status": "geladen",
+      "aus_cache": true,
+      "valid": true,
+      "validierungsgrund": "ok",
+      "bytes": 113023,
+      "sha256": "0c4d7d2360cb4b8eb2dd528a66901e5cbf9df4cbbc3357c20655606ac920729e",
+      "datei": "S003.xml",
+      "text_bytes": 56922
+    },
+    {
+      "id": "S004",
+      "titel": "Can AI tell good stories? Narrative transportation and persuasion with ChatGPT",
+      "quelle": "osf",
+      "wert": "c3549",
+      "status": "geladen",
+      "finale_url": "https://idvyorynw6xy.compat.objectstorage.us-ashburn-1.oraclecloud.com/cos-prod-osf-1-files-ash/f2c4a88ef22a4c54b121a7f6df65f15b16f80f2da0f7d873914bd7a6a7c014f3?response-content-disposition=attachment%3B+filename%3D%22Preprint_ChatGPT+Narrative_August2024.pdf%22%3B+filename%2A%3DUTF-8%27%27Preprint_ChatGPT%2520Narrative_August2024.pdf&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=8a1e5869d3122814cba7bd4265a84ad444199855%2F20261129%2Fus-ashburn-1%2Fs3%2Faws4_request&X-Amz-Date=20261129T125342Z&X-Amz-Expires=60&X-Amz-SignedHeaders=host&X-Amz-Signature=682bb2131d5b6aeca422c501f6cf1ae6d181f5be0a2c004e898e75781d5a8cf5",
+      "valid": true,
+      "validierungsgrund": "pdf",
+      "bytes": 839801,
+      "sha256": "f2c4a88ef22a4c54b121a7f6df65f15b16f80f2da0f7d873914bd7a6a7c014f3",
+      "datei": "S004.pdf"
+    },
+    {
+      "id": "S005",
+      "titel": "How persuasive is AI-generated propaganda?",
+      "quelle": "epmc",
+      "wert": "PMC10878360",
+      "status": "geladen",
+      "aus_cache": true,
+      "valid": true,
+      "validierungsgrund": "ok",
+      "bytes": 55527,
+      "sha256": "e7384212b9a2b5eca1e3a69794ba53bebe05904d23ea7809af0d1f5ba3584ea4",
+      "datei": "S005.xml",
+      "text_bytes": 32498
+    },
+    {
+      "id": "S006",
+      "titel": "Working With AI to Persuade: Examining an LLM's Ability to Generate Pro-Vaccination Messages",
+      "quelle": "keine",
+      "wert": "",
+      "status": "keine_offene_kopie_bekannt"
+    },
+    {
+      "id": "S007",
+      "titel": "LLM-generated messages can persuade humans on policy issues",
+      "quelle": "epmc",
+      "wert": "PMC12215518",
+      "status": "geladen",
+      "aus_cache": true,
+      "valid": true,
+      "validierungsgrund": "ok",
+      "bytes": 115946,
+      "sha256": "edbc273fafd5c10921a96f75d99a022c5f9cc2fefffe7b743a484e742fc4460a",
+      "datei": "S007.xml",
+      "text_bytes": 73930
+    }
+  ],
+  "geladen": 6,
+  "gesamt": 7
+}

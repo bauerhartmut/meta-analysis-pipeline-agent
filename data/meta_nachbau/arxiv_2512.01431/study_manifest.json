@@ -1,0 +1,188 @@
+{
+  "review": {
+    "arxiv": "2512.01431",
+    "verlag": "Scientific Reports, DOI 10.1038/s41598-025-30783-y, PMID 41387793, PMC12705996",
+    "arxiv_datei_sha256": "ea552dc1f6b682285e4520d9853ee7fb39ef6379b5d24efd5d4594a71383048a"
+  },
+  "studien": [
+    {
+      "zitat": "Schoenegger et al. 2025",
+      "quelle": "arXiv",
+      "kennung": "arXiv:2505.09662",
+      "datei": "S001.pdf",
+      "titel": "When Large Language Models are More Persuasive Than Incentivized Humans, and Why",
+      "id": "S001",
+      "status": "geladen",
+      "sha256": "cafb8b865dcdf5c2891752881de60949f0b7e724fc89d46e91c236efa8ae400c",
+      "bytes": 2508564,
+      "validiert": true,
+      "n_effekte": 1,
+      "effektmethoden": [
+        "Mean+SD"
+      ],
+      "stichproben": [
+        [
+          "354",
+          "354"
+        ]
+      ]
+    },
+    {
+      "zitat": "Chen et al. 2025",
+      "quelle": "arXiv",
+      "kennung": "arXiv:2505.00036",
+      "datei": "S002.pdf",
+      "titel": "A Framework to Assess the Persuasion Risks LLM Chatbots Pose to Democratic Societies",
+      "id": "S002",
+      "status": "geladen",
+      "sha256": "c0246d5c974f0080afdf59f1685dd6b86fb865d855058193ef914a335c8b5f76",
+      "bytes": 2793012,
+      "validiert": true,
+      "n_effekte": 2,
+      "effektmethoden": [
+        "Reg b/SE -> t -> SMD",
+        "Reg b/SE -> t -> SMD"
+      ],
+      "stichproben": [
+        [
+          "2600",
+          "1300"
+        ],
+        [
+          "2235",
+          "2276"
+        ]
+      ]
+    },
+    {
+      "zitat": "Salvi et al. 2025",
+      "quelle": "Europe PMC (JATS)",
+      "kennung": "PMC12367540",
+      "datei": "S003.xml",
+      "titel": "On the Conversational Persuasiveness of GPT-4",
+      "id": "S003",
+      "status": "geladen",
+      "sha256": "0c4d7d2360cb4b8eb2dd528a66901e5cbf9df4cbbc3357c20655606ac920729e",
+      "bytes": 113023,
+      "validiert": true,
+      "n_effekte": 2,
+      "effektmethoden": [
+        "OR to d",
+        "OR to d"
+      ],
+      "stichproben": [
+        [
+          "150",
+          "150"
+        ],
+        [
+          "150",
+          "150"
+        ]
+      ]
+    },
+    {
+      "zitat": "Chu & Liu 2024",
+      "quelle": "OSF/PsyArXiv",
+      "kennung": "psyarxiv c3549",
+      "datei": "S004.pdf",
+      "titel": "Can AI tell good stories? Narrative transportation and persuasion with ChatGPT",
+      "id": "S004",
+      "status": "geladen",
+      "sha256": "f2c4a88ef22a4c54b121a7f6df65f15b16f80f2da0f7d873914bd7a6a7c014f3",
+      "bytes": 839801,
+      "validiert": true,
+      "n_effekte": 2,
+      "effektmethoden": [
+        "Mean+SD",
+        "Mean+SD"
+      ],
+      "stichproben": [
+        [
+          "174",
+          "174"
+        ],
+        [
+          "193",
+          "193"
+        ]
+      ]
+    },
+    {
+      "zitat": "Goldstein et al. 2024",
+      "quelle": "Europe PMC (JATS)",
+      "kennung": "PMC10878360",
+      "datei": "S005.xml",
+      "titel": "How persuasive is AI-generated propaganda?",
+      "id": "S005",
+      "status": "geladen",
+      "sha256": "e7384212b9a2b5eca1e3a69794ba53bebe05904d23ea7809af0d1f5ba3584ea4",
+      "bytes": 55527,
+      "validiert": true,
+      "n_effekte": 1,
+      "effektmethoden": [
+        "Mean+SD"
+      ],
+      "stichproben": [
+        [
+          "1395",
+          "2721"
+        ]
+      ]
+    },
+    {
+      "zitat": "Karinshak et al. 2023",
+      "quelle": "keine (Verlags-Host)",
+      "kennung": "10.1145/3579592",
+      "datei": null,
+      "titel": "Working With AI to Persuade: Examining an LLM's Ability to Generate Pro-Vaccination Messages",
+      "id": "S006",
+      "status": "keine_offene_kopie_bekannt",
+      "sha256": null,
+      "bytes": null,
+      "validiert": false,
+      "n_effekte": 2,
+      "effektmethoden": [
+        "F to d",
+        "Mean+SD"
+      ],
+      "stichproben": [
+        [
+          "401",
+          "401"
+        ],
+        [
+          "222",
+          "221"
+        ]
+      ]
+    },
+    {
+      "zitat": "Bai et al. 2025",
+      "quelle": "Europe PMC (JATS)",
+      "kennung": "PMC12215518",
+      "datei": "S007.xml",
+      "titel": "LLM-generated messages can persuade humans on policy issues",
+      "id": "S007",
+      "status": "geladen",
+      "sha256": "edbc273fafd5c10921a96f75d99a022c5f9cc2fefffe7b743a484e742fc4460a",
+      "bytes": 115946,
+      "validiert": true,
+      "n_effekte": 2,
+      "effektmethoden": [
+        "Reg b/SE -> t -> SMD",
+        "Reg b/SE -> t -> SMD"
+      ],
+      "stichproben": [
+        [
+          "300",
+          "300"
+        ],
+        [
+          "504",
+          "504"
+        ]
+      ]
+    }
+  ]
+}
