@@ -138,5 +138,61 @@ class KeineUmdeutungTest(unittest.TestCase):
         self.assertIsInstance(MsdZelle("", "", "", -1, "0", "0"), MsdZelle)
 
 
+HIERARCHISCH = (
+    "Table 7\n"
+    "                        Study 1            Study 2\n"
+    "                        M (SD)             M (SD)\n"
+    "Transportation          3.6 (0.64)         3.32 (0.78)\n"
+)
+
+DOPPELT = (
+    "Table 8\n"
+    "                        Human              AI                 Human              AI\n"
+    "Transportation          3.6 (0.64)         3.32 (0.78)        3.5 (0.6)          3.3 (0.7)\n"
+)
+
+
+class HierarchieTest(unittest.TestCase):
+    """Gruppenlabel ueber mehreren Messspalten (Folgeauftrag Phase 2)."""
+
+    def test_gruppe_ueber_einer_messspalte_wird_zugeordnet(self):
+        zellen = msd_zellen(HIERARCHISCH)
+        self.assertEqual([z.arm for z in zellen], ["Study 1", "Study 2"])
+        self.assertTrue(all(z.eindeutig for z in zellen))
+
+    def test_zuordnung_traegt_ihre_herkunft(self):
+        zelle = msd_zellen(HIERARCHISCH)[0]
+        self.assertEqual(zelle.gruppe_raw, "Study 1")
+        self.assertNotEqual(zelle.gruppe_spanne, (-1, -1))
+        self.assertNotEqual(zelle.spalte_spanne, (-1, -1))
+        self.assertIn("messspalte", zelle.regel)
+        self.assertTrue(zelle.belegt or not zelle.zitat)
+
+    def test_gleiches_gruppenlabel_zweimal_bleibt_offen(self):
+        """Human/AI stehen in zwei Studienbloecken. Ohne die obere Ebene ist
+        die Spalte mehrdeutig - dann wird nichts zugeordnet."""
+        zellen = msd_zellen(DOPPELT)
+        self.assertEqual([z.arm for z in zellen], ["", "", "", ""])
+        self.assertTrue(all(not z.eindeutig for z in zellen))
+        self.assertEqual([z.gruppe_raw for z in zellen],
+                         ["Human", "AI", "Human", "AI"])
+
+    def test_angehaengte_ziffer_ist_nicht_unterscheidbar(self):
+        """Bekannte Grenze: pypdf liefert Superscripts als normales Zeichen,
+        "Study 12" (Study 1, Fussnote 2) ist von "Study 12" (zwoelf) nicht zu
+        trennen. Im echten S004 deckt so ein Label keine Messspalte und wird
+        deshalb nicht zugeordnet - hier haelt der Test das Verhalten fest.
+        """
+        layout = (
+            "Table 9\n"
+            "                        Study 12           Study 22\n"
+            "                        M (SD)             M (SD)\n"
+            "Transportation          3.6 (0.64)         3.32 (0.78)\n"
+        )
+        zellen = msd_zellen(layout)
+        self.assertEqual([z.arm for z in zellen], ["Study 12", "Study 22"])
+        self.assertTrue(all(z.eindeutig for z in zellen))
+
+
 if __name__ == "__main__":
     unittest.main()

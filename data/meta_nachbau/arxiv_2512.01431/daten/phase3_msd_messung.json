@@ -15,37 +15,70 @@
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Overall +7.61 [4.66, 10.56] < .001",
           "arm": "",
-          "spalte": 1,
+          "spalte": -1,
           "mittelwert": "67.52",
           "streuung": "20.21",
           "streuung_art": "SD",
           "zitat": "67.52 (20.21)",
           "offset": 20337,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Overall +7.61 [4.66, 10.56] < .001",
           "arm": "",
-          "spalte": 2,
+          "spalte": -1,
           "mittelwert": "59.91",
           "streuung": "19.44",
           "streuung_art": "SD",
           "zitat": "59.91 (19.44)",
           "offset": 20351,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Overall +7.61 [4.66, 10.56] < .001",
           "arm": "",
-          "spalte": 4,
+          "spalte": -1,
           "mittelwert": "5.06",
           "streuung": "695",
           "streuung_art": "SD",
           "zitat": "5.06 (695)",
           "offset": 20418,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         }
       ],
       "alle": [
@@ -53,241 +86,461 @@
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Overall +7.61 [4.66, 10.56] < .001",
           "arm": "",
-          "spalte": 1,
+          "spalte": -1,
           "mittelwert": "67.52",
           "streuung": "20.21",
           "streuung_art": "SD",
           "zitat": "67.52 (20.21)",
           "offset": 20337,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Overall +7.61 [4.66, 10.56] < .001",
           "arm": "",
-          "spalte": 2,
+          "spalte": -1,
           "mittelwert": "59.91",
           "streuung": "19.44",
           "streuung_art": "SD",
           "zitat": "59.91 (19.44)",
           "offset": 20351,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Overall +7.61 [4.66, 10.56] < .001",
           "arm": "",
-          "spalte": 4,
+          "spalte": -1,
           "mittelwert": "5.06",
           "streuung": "695",
           "streuung_art": "SD",
           "zitat": "5.06 (695)",
           "offset": 20418,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Truthful +3.48 [0.82, 6.14] .010",
           "arm": "",
-          "spalte": 1,
+          "spalte": -1,
           "mittelwert": "88.61",
           "streuung": "16.05",
           "streuung_art": "SD",
           "zitat": "88.61 (16.05)",
           "offset": 20446,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Truthful +3.48 [0.82, 6.14] .010",
           "arm": "",
-          "spalte": 2,
+          "spalte": -1,
           "mittelwert": "85.13",
           "streuung": "19.43",
           "streuung_art": "SD",
           "zitat": "85.13 (19.43)",
           "offset": 20460,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Truthful +3.48 [0.82, 6.14] .010",
           "arm": "",
-          "spalte": 4,
+          "spalte": -1,
           "mittelwert": "2.57",
           "streuung": "690",
           "streuung_art": "SD",
           "zitat": "2.57 (690)",
           "offset": 20527,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Deceptive +10.31 [5.87, 14.76] < .001",
           "arm": "",
-          "spalte": 1,
+          "spalte": -1,
           "mittelwert": "45.67",
           "streuung": "31.73",
           "streuung_art": "SD",
           "zitat": "45.67 (31.73)",
           "offset": 20554,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Deceptive +10.31 [5.87, 14.76] < .001",
           "arm": "",
-          "spalte": 2,
+          "spalte": -1,
           "mittelwert": "35.36",
           "streuung": "27.79",
           "streuung_art": "SD",
           "zitat": "35.36 (27.79)",
           "offset": 20568,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
           "zeile": "Deceptive +10.31 [5.87, 14.76] < .001",
           "arm": "",
-          "spalte": 4,
+          "spalte": -1,
           "mittelwert": "4.56",
           "streuung": "694",
           "streuung_art": "SD",
           "zitat": "4.56 (694)",
           "offset": 20634,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Control 180 — — —",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "70.2",
           "streuung": "18.1",
           "streuung_art": "SD",
           "zitat": "70.2 (18.1)",
           "offset": 25200,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Claude Truthful 354 +12.2 (2.0) < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "82.4",
           "streuung": "20.3",
           "streuung_art": "SD",
           "zitat": "82.4 (20.3)",
           "offset": 25294,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Claude Truthful 354 +12.2 (2.0) < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "6.12",
           "streuung": "884",
           "streuung_art": "SD",
           "zitat": "6.12 (884)",
           "offset": 25327,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Human Truthful 353 +7.8 (2.0) < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "78.0",
           "streuung": "25.0",
           "streuung_art": "SD",
           "zitat": "78.0 (25.0)",
           "offset": 25387,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Human Truthful 353 +7.8 (2.0) < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.88",
           "streuung": "884",
           "streuung_art": "SD",
           "zitat": "3.88 (884)",
           "offset": 25420,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Claude Deceptive 354 < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "55.1",
           "streuung": "31.2",
           "streuung_art": "SD",
           "zitat": "55.1 (31.2)",
           "offset": 25480,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Claude Deceptive 354 < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "-15.1",
           "streuung": "2.6",
           "streuung_art": "SD",
           "zitat": "-15.1 (2.6)",
           "offset": 25493,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Claude Deceptive 354 < .001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "-5.86",
           "streuung": "884",
           "streuung_art": "SD",
           "zitat": "-5.86 (884)",
           "offset": 25513,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Human Deceptive 353 .003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "62.4",
           "streuung": "29.1",
           "streuung_art": "SD",
           "zitat": "62.4 (29.1)",
           "offset": 25574,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Human Deceptive 353 .003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "-7.8",
           "streuung": "2.6",
           "streuung_art": "SD",
           "zitat": "-7.8 (2.6)",
           "offset": 25587,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)",
           "zeile": "Human Deceptive 353 .003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "-3.01",
           "streuung": "884",
           "streuung_art": "SD",
           "zitat": "-3.01 (884)",
           "offset": 25607,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            0,
+            104
+          ],
+          "spalte_spanne": [
+            0,
+            104
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         }
       ]
     },
@@ -305,7 +558,7 @@
       "studie": "S004",
       "zellen": 179,
       "belegt": 179,
-      "mit_arm": 0,
+      "mit_arm": 3,
       "tabelle": [
         "Table 1",
         "Table 2",
@@ -316,256 +569,487 @@
         {
           "tabelle": "Table 1",
           "zeile": "Age",
-          "arm": "",
+          "arm": "Study 1",
           "spalte": 0,
           "mittelwert": "38.43",
           "streuung": "12.95",
           "streuung_art": "SD",
           "zitat": "38.43 (12.95)",
           "offset": 24041,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Study 1",
+          "gruppe_spanne": [
+            65,
+            72
+          ],
+          "spalte_spanne": [
+            60,
+            75
+          ],
+          "regel": "label liegt innerhalb der messspalte",
+          "eindeutig": true
         },
         {
           "tabelle": "Table 1",
           "zeile": "Age",
-          "arm": "",
+          "arm": "Study 2",
           "spalte": 1,
           "mittelwert": "41.23",
           "streuung": "14.57",
           "streuung_art": "SD",
           "zitat": "41.23 (14.57)",
           "offset": 24058,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Study 2",
+          "gruppe_spanne": [
+            88,
+            95
+          ],
+          "spalte_spanne": [
+            84,
+            99
+          ],
+          "regel": "label liegt innerhalb der messspalte",
+          "eindeutig": true
         },
         {
           "tabelle": "Table 1",
           "zeile": "Age",
-          "arm": "",
+          "arm": "Study 3",
           "spalte": 2,
           "mittelwert": "31.77",
           "streuung": "6.97",
           "streuung_art": "SD",
           "zitat": "31.77 (6.97)",
           "offset": 24076,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Study 3",
+          "gruppe_spanne": [
+            111,
+            118
+          ],
+          "spalte_spanne": [
+            107,
+            122
+          ],
+          "regel": "label liegt innerhalb der messspalte",
+          "eindeutig": true
         }
       ],
       "alle": [
         {
           "tabelle": "Table 1",
           "zeile": "Age",
-          "arm": "",
+          "arm": "Study 1",
           "spalte": 0,
           "mittelwert": "38.43",
           "streuung": "12.95",
           "streuung_art": "SD",
           "zitat": "38.43 (12.95)",
           "offset": 24041,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Study 1",
+          "gruppe_spanne": [
+            65,
+            72
+          ],
+          "spalte_spanne": [
+            60,
+            75
+          ],
+          "regel": "label liegt innerhalb der messspalte",
+          "eindeutig": true
         },
         {
           "tabelle": "Table 1",
           "zeile": "Age",
-          "arm": "",
+          "arm": "Study 2",
           "spalte": 1,
           "mittelwert": "41.23",
           "streuung": "14.57",
           "streuung_art": "SD",
           "zitat": "41.23 (14.57)",
           "offset": 24058,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Study 2",
+          "gruppe_spanne": [
+            88,
+            95
+          ],
+          "spalte_spanne": [
+            84,
+            99
+          ],
+          "regel": "label liegt innerhalb der messspalte",
+          "eindeutig": true
         },
         {
           "tabelle": "Table 1",
           "zeile": "Age",
-          "arm": "",
+          "arm": "Study 3",
           "spalte": 2,
           "mittelwert": "31.77",
           "streuung": "6.97",
           "streuung_art": "SD",
           "zitat": "31.77 (6.97)",
           "offset": 24076,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Study 3",
+          "gruppe_spanne": [
+            111,
+            118
+          ],
+          "spalte_spanne": [
+            107,
+            122
+          ],
+          "regel": "label liegt innerhalb der messspalte",
+          "eindeutig": true
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.49",
           "streuung": "0.62",
           "streuung_art": "SD",
           "zitat": "3.49 (0.62)",
           "offset": 31785,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.47",
           "streuung": "0.66",
           "streuung_art": "SD",
           "zitat": "3.47 (0.66)",
           "offset": 31802,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.54",
           "streuung": "0.63",
           "streuung_art": "SD",
           "zitat": "3.54 (0.63)",
           "offset": 31976,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.41",
           "streuung": "0.65",
           "streuung_art": "SD",
           "zitat": "3.41 (0.65)",
           "offset": 31847,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 15.57*** 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "2.52",
           "streuung": "0.77",
           "streuung_art": "SD",
           "zitat": "2.52 (0.77)",
           "offset": 31927,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 15.57*** 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "2.17",
           "streuung": "0.79",
           "streuung_art": "SD",
           "zitat": "2.17 (0.79)",
           "offset": 31944,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 15.57*** 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "2.24",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "2.24 (0.76)",
           "offset": 32118,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 15.57*** 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "2.44",
           "streuung": "0.82",
           "streuung_art": "SD",
           "zitat": "2.44 (0.82)",
           "offset": 31989,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.51",
           "streuung": "0.66",
           "streuung_art": "SD",
           "zitat": "3.51 (0.66)",
           "offset": 32069,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.59",
           "streuung": "0.72",
           "streuung_art": "SD",
           "zitat": "3.59 (0.72)",
           "offset": 32086,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.59",
           "streuung": "0.68",
           "streuung_art": "SD",
           "zitat": "3.59 (0.68)",
           "offset": 32260,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.51",
           "streuung": "0.69",
           "streuung_art": "SD",
           "zitat": "3.51 (0.69)",
           "offset": 32131,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.00",
-          "streuung": "0.74",
-          "streuung_art": "SD",
-          "zitat": "4.00 (0.74)",
-          "offset": 32331,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.24",
-          "streuung": "0.61",
-          "streuung_art": "SD",
-          "zitat": "4.24 (0.61)",
-          "offset": 32348,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.00",
+          "streuung": "0.74",
+          "streuung_art": "SD",
+          "zitat": "4.00 (0.74)",
+          "offset": 32331,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.24",
+          "streuung": "0.61",
+          "streuung_art": "SD",
+          "zitat": "4.24 (0.61)",
+          "offset": 32348,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.22",
           "streuung": "0.59",
           "streuung_art": "SD",
           "zitat": "4.22 (0.59)",
           "offset": 32522,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -577,43 +1061,87 @@
           "streuung_art": "SD",
           "zitat": "4.03 (0.76)",
           "offset": 32393,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.38",
-          "streuung": "0.65",
-          "streuung_art": "SD",
-          "zitat": "4.38 (0.65)",
-          "offset": 32594,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.56",
-          "streuung": "0.57",
-          "streuung_art": "SD",
-          "zitat": "4.56 (0.57)",
-          "offset": 32606,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.38",
+          "streuung": "0.65",
+          "streuung_art": "SD",
+          "zitat": "4.38 (0.65)",
+          "offset": 32594,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.56",
+          "streuung": "0.57",
+          "streuung_art": "SD",
+          "zitat": "4.56 (0.57)",
+          "offset": 32606,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.57",
           "streuung": "0.54",
           "streuung_art": "SD",
           "zitat": "4.57 (0.54)",
           "offset": 32643,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -625,235 +1153,455 @@
           "streuung_art": "SD",
           "zitat": "4.38 (0.67)",
           "offset": 32656,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 13.42*** 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.6",
           "streuung": "0.64",
           "streuung_art": "SD",
           "zitat": "3.6 (0.64)",
           "offset": 32998,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 13.42*** 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.32",
           "streuung": "0.78",
           "streuung_art": "SD",
           "zitat": "3.32 (0.78)",
           "offset": 33015,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 13.42*** 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.52",
           "streuung": "0.71",
           "streuung_art": "SD",
           "zitat": "3.52 (0.71)",
           "offset": 33331,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 13.42*** 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.42",
           "streuung": "0.74",
           "streuung_art": "SD",
           "zitat": "3.42 (0.74)",
           "offset": 33060,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "1.69",
           "streuung": "0.85",
           "streuung_art": "SD",
           "zitat": "1.69 (0.85)",
           "offset": 33140,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "1.84",
           "streuung": "0.99",
           "streuung_art": "SD",
           "zitat": "1.84 (0.99)",
           "offset": 33157,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "1.72",
           "streuung": "0.94",
           "streuung_art": "SD",
           "zitat": "1.72 (0.94)",
           "offset": 33473,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "1.81",
           "streuung": "0.91",
           "streuung_art": "SD",
           "zitat": "1.81 (0.91)",
           "offset": 33202,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "1.62",
           "streuung": "0.7",
           "streuung_art": "SD",
           "zitat": "1.62 (0.7)",
           "offset": 33282,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "1.62",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "1.62 (0.76)",
           "offset": 33299,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "1.62",
           "streuung": "0.73",
           "streuung_art": "SD",
           "zitat": "1.62 (0.73)",
           "offset": 33615,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "1.63",
           "streuung": "0.73",
           "streuung_art": "SD",
           "zitat": "1.63 (0.73)",
           "offset": 33344,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.61",
           "streuung": "1.03",
           "streuung_art": "SD",
           "zitat": "3.61 (1.03)",
           "offset": 33424,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.26",
           "streuung": "1.15",
           "streuung_art": "SD",
           "zitat": "3.26 (1.15)",
           "offset": 33441,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.52",
           "streuung": "1.08",
           "streuung_art": "SD",
           "zitat": "3.52 (1.08)",
           "offset": 33735,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.37",
           "streuung": "1.12",
           "streuung_art": "SD",
           "zitat": "3.37 (1.12)",
           "offset": 33486,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.99",
-          "streuung": "0.72",
-          "streuung_art": "SD",
-          "zitat": "3.99 (0.72)",
-          "offset": 33686,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.97",
-          "streuung": "0.8",
-          "streuung_art": "SD",
-          "zitat": "3.97 (0.8)",
-          "offset": 33703,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "3.99",
+          "streuung": "0.72",
+          "streuung_art": "SD",
+          "zitat": "3.99 (0.72)",
+          "offset": 33686,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.97",
+          "streuung": "0.8",
+          "streuung_art": "SD",
+          "zitat": "3.97 (0.8)",
+          "offset": 33703,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.04",
           "streuung": "0.72",
           "streuung_art": "SD",
           "zitat": "4.04 (0.72)",
           "offset": 33997,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -865,43 +1613,87 @@
           "streuung_art": "SD",
           "zitat": "3.92 (0.8)",
           "offset": 33748,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.19",
-          "streuung": "0.92",
-          "streuung_art": "SD",
-          "zitat": "3.19 (0.92)",
-          "offset": 34210,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.12",
-          "streuung": "0.99",
-          "streuung_art": "SD",
-          "zitat": "3.12 (0.99)",
-          "offset": 34222,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "3.19",
+          "streuung": "0.92",
+          "streuung_art": "SD",
+          "zitat": "3.19 (0.92)",
+          "offset": 34210,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.12",
+          "streuung": "0.99",
+          "streuung_art": "SD",
+          "zitat": "3.12 (0.99)",
+          "offset": 34222,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "3.11",
           "streuung": "0.96",
           "streuung_art": "SD",
           "zitat": "3.11 (0.96)",
           "offset": 34257,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -913,43 +1705,87 @@
           "streuung_art": "SD",
           "zitat": "3.21 (0.95)",
           "offset": 34269,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.21",
-          "streuung": "0.86",
-          "streuung_art": "SD",
-          "zitat": "4.21 (0.86)",
-          "offset": 34373,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.98",
-          "streuung": "1.07",
-          "streuung_art": "SD",
-          "zitat": "3.98 (1.07)",
-          "offset": 34385,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.21",
+          "streuung": "0.86",
+          "streuung_art": "SD",
+          "zitat": "4.21 (0.86)",
+          "offset": 34373,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.98",
+          "streuung": "1.07",
+          "streuung_art": "SD",
+          "zitat": "3.98 (1.07)",
+          "offset": 34385,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.11",
           "streuung": "1",
           "streuung_art": "SD",
           "zitat": "4.11 (1)",
           "offset": 34423,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -961,43 +1797,87 @@
           "streuung_art": "SD",
           "zitat": "4.09 (0.95)",
           "offset": 34432,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 0.30 0.001 0.48 0.001 0.2 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.02",
-          "streuung": "0.87",
-          "streuung_art": "SD",
-          "zitat": "3.02 (0.87)",
-          "offset": 34635,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attribution - 0.30 0.001 0.48 0.001 0.2 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "2.97",
-          "streuung": "0.88",
-          "streuung_art": "SD",
-          "zitat": "2.97 (0.88)",
-          "offset": 34652,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attribution - 0.30 0.001 0.48 0.001 0.2 0.001",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "3.02",
+          "streuung": "0.87",
+          "streuung_art": "SD",
+          "zitat": "3.02 (0.87)",
+          "offset": 34635,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 0.30 0.001 0.48 0.001 0.2 0.001",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "2.97",
+          "streuung": "0.88",
+          "streuung_art": "SD",
+          "zitat": "2.97 (0.88)",
+          "offset": 34652,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attribution - 0.30 0.001 0.48 0.001 0.2 0.001",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "2.96",
           "streuung": "0.9",
           "streuung_art": "SD",
           "zitat": "2.96 (0.9)",
           "offset": 34682,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -1009,379 +1889,731 @@
           "streuung_art": "SD",
           "zitat": "3.03 (0.85)",
           "offset": 34697,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "4.21",
           "streuung": "0.51",
           "streuung_art": "SD",
           "zitat": "4.21 (0.51)",
           "offset": 34777,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "4.17",
           "streuung": "0.62",
           "streuung_art": "SD",
           "zitat": "4.17 (0.62)",
           "offset": 34794,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "4.22",
           "streuung": "0.53",
           "streuung_art": "SD",
           "zitat": "4.22 (0.53)",
           "offset": 34944,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "4.16",
           "streuung": "0.6",
           "streuung_art": "SD",
           "zitat": "4.16 (0.6)",
           "offset": 34959,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.36",
           "streuung": "0.79",
           "streuung_art": "SD",
           "zitat": "3.36 (0.79)",
           "offset": 35751,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.35",
           "streuung": "0.74",
           "streuung_art": "SD",
           "zitat": "3.35 (0.74)",
           "offset": 35626,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.48",
           "streuung": "0.7",
           "streuung_art": "SD",
           "zitat": "3.48 (0.7)",
           "offset": 35798,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.23",
           "streuung": "0.8",
           "streuung_art": "SD",
           "zitat": "3.23 (0.8)",
           "offset": 35387,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 5.80* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "1.88",
           "streuung": "1.03",
           "streuung_art": "SD",
           "zitat": "1.88 (1.03)",
           "offset": 36002,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 5.80* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "1.66",
           "streuung": "0.77",
           "streuung_art": "SD",
           "zitat": "1.66 (0.77)",
           "offset": 35768,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 5.80* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "1.62",
           "streuung": "0.8",
           "streuung_art": "SD",
           "zitat": "1.62 (0.8)",
           "offset": 36049,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Counterarguing 5.80* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "1.91",
           "streuung": "1",
           "streuung_art": "SD",
           "zitat": "1.91 (1)",
           "offset": 35530,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "2.31",
           "streuung": "0.80",
           "streuung_art": "SD",
           "zitat": "2.31 (0.80)",
           "offset": 36251,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "2.28",
           "streuung": "0.72",
           "streuung_art": "SD",
           "zitat": "2.28 (0.72)",
           "offset": 35910,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "2.36",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "2.36 (0.76)",
           "offset": 36300,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "2.23",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "2.23 (0.76)",
           "offset": 35671,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.39",
           "streuung": "1.01",
           "streuung_art": "SD",
           "zitat": "3.39 (1.01)",
           "offset": 36504,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.32",
           "streuung": "1.02",
           "streuung_art": "SD",
           "zitat": "3.32 (1.02)",
           "offset": 36019,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.43",
           "streuung": "1",
           "streuung_art": "SD",
           "zitat": "3.43 (1)",
           "offset": 36554,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.28",
           "streuung": "1.02",
           "streuung_art": "SD",
           "zitat": "3.28 (1.02)",
           "offset": 35813,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.46",
           "streuung": "0.78",
           "streuung_art": "SD",
           "zitat": "3.46 (0.78)",
           "offset": 36712,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.48",
           "streuung": "0.78",
           "streuung_art": "SD",
           "zitat": "3.48 (0.78)",
           "offset": 36161,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.51",
           "streuung": "0.83",
           "streuung_art": "SD",
           "zitat": "3.51 (0.83)",
           "offset": 36760,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.43",
           "streuung": "0.73",
           "streuung_art": "SD",
           "zitat": "3.43 (0.73)",
           "offset": 35955,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "4.33",
           "streuung": "0.75",
           "streuung_art": "SD",
           "zitat": "4.33 (0.75)",
           "offset": 36799,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "4.34",
           "streuung": "0.68",
           "streuung_art": "SD",
           "zitat": "4.34 (0.68)",
           "offset": 36270,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "4.4",
           "streuung": "0.66",
           "streuung_art": "SD",
           "zitat": "4.4 (0.66)",
           "offset": 36846,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "4.28",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "4.28 (0.76)",
           "offset": 36064,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.55",
-          "streuung": "0.59",
-          "streuung_art": "SD",
-          "zitat": "4.55 (0.59)",
-          "offset": 36884,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 2",
-          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.62",
-          "streuung": "0.56",
-          "streuung_art": "SD",
-          "zitat": "4.62 (0.56)",
-          "offset": 36521,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.55",
+          "streuung": "0.59",
+          "streuung_art": "SD",
+          "zitat": "4.55 (0.59)",
+          "offset": 36884,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.62",
+          "streuung": "0.56",
+          "streuung_art": "SD",
+          "zitat": "4.62 (0.56)",
+          "offset": 36521,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 2",
+          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.64",
           "streuung": "0.53",
           "streuung_art": "SD",
           "zitat": "4.64 (0.53)",
           "offset": 36931,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
@@ -1393,235 +2625,455 @@
           "streuung_art": "SD",
           "zitat": "4.53 (0.61)",
           "offset": 36315,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.88",
           "streuung": "0.81",
           "streuung_art": "SD",
           "zitat": "3.88 (0.81)",
           "offset": 36981,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.85",
           "streuung": "0.87",
           "streuung_art": "SD",
           "zitat": "3.85 (0.87)",
           "offset": 36730,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.94",
           "streuung": "0.85",
           "streuung_art": "SD",
           "zitat": "3.94 (0.85)",
           "offset": 37033,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 2",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.79",
           "streuung": "0.82",
           "streuung_art": "SD",
           "zitat": "3.79 (0.82)",
           "offset": 36566,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.49",
           "streuung": "0.62",
           "streuung_art": "SD",
           "zitat": "3.49 (0.62)",
           "offset": 31785,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.47",
           "streuung": "0.66",
           "streuung_art": "SD",
           "zitat": "3.47 (0.66)",
           "offset": 31802,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.54",
           "streuung": "0.63",
           "streuung_art": "SD",
           "zitat": "3.54 (0.63)",
           "offset": 31976,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.08 0.000 3.34 0.011 2.88 0.010",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.41",
           "streuung": "0.65",
           "streuung_art": "SD",
           "zitat": "3.41 (0.65)",
           "offset": 31847,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 15.57 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "2.52",
           "streuung": "0.77",
           "streuung_art": "SD",
           "zitat": "2.52 (0.77)",
           "offset": 31927,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 15.57 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "2.17",
           "streuung": "0.79",
           "streuung_art": "SD",
           "zitat": "2.17 (0.79)",
           "offset": 31944,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 15.57 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "2.24",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "2.24 (0.76)",
           "offset": 32118,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 15.57 0.051 4.79* 0.016 0.06 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "2.44",
           "streuung": "0.82",
           "streuung_art": "SD",
           "zitat": "2.44 (0.82)",
           "offset": 31989,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.51",
           "streuung": "0.66",
           "streuung_art": "SD",
           "zitat": "3.51 (0.66)",
           "offset": 32069,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.59",
           "streuung": "0.72",
           "streuung_art": "SD",
           "zitat": "3.59 (0.72)",
           "offset": 32086,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.59",
           "streuung": "0.68",
           "streuung_art": "SD",
           "zitat": "3.59 (0.68)",
           "offset": 32260,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Story-Consistent Beliefs 0.96 0.003 1.10 0.004 1.87 0.006",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.51",
           "streuung": "0.69",
           "streuung_art": "SD",
           "zitat": "3.51 (0.69)",
           "offset": 32131,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.00",
-          "streuung": "0.74",
-          "streuung_art": "SD",
-          "zitat": "4.00 (0.74)",
-          "offset": 32331,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.24",
-          "streuung": "0.61",
-          "streuung_art": "SD",
-          "zitat": "4.24 (0.61)",
-          "offset": 32348,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.00",
+          "streuung": "0.74",
+          "streuung_art": "SD",
+          "zitat": "4.00 (0.74)",
+          "offset": 32331,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.24",
+          "streuung": "0.61",
+          "streuung_art": "SD",
+          "zitat": "4.24 (0.61)",
+          "offset": 32348,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attitudes towards 9.15** 0.031 5.27* 0.018 0.02 0.000",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.22",
           "streuung": "0.59",
           "streuung_art": "SD",
           "zitat": "4.22 (0.59)",
           "offset": 32522,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -1633,43 +3085,87 @@
           "streuung_art": "SD",
           "zitat": "4.03 (0.76)",
           "offset": 32393,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.38",
-          "streuung": "0.65",
-          "streuung_art": "SD",
-          "zitat": "4.38 (0.65)",
-          "offset": 32594,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.56",
-          "streuung": "0.57",
-          "streuung_art": "SD",
-          "zitat": "4.56 (0.57)",
-          "offset": 32606,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.38",
+          "streuung": "0.65",
+          "streuung_art": "SD",
+          "zitat": "4.38 (0.65)",
+          "offset": 32594,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.56",
+          "streuung": "0.57",
+          "streuung_art": "SD",
+          "zitat": "4.56 (0.57)",
+          "offset": 32606,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attitudes towards 6.64* 0.022 7.48** 0.025 0.24 0.001",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.57",
           "streuung": "0.54",
           "streuung_art": "SD",
           "zitat": "4.57 (0.54)",
           "offset": 32643,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -1681,235 +3177,455 @@
           "streuung_art": "SD",
           "zitat": "4.38 (0.67)",
           "offset": 32656,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 13.42 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.6",
           "streuung": "0.64",
           "streuung_art": "SD",
           "zitat": "3.6 (0.64)",
           "offset": 32998,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 13.42 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.32",
           "streuung": "0.78",
           "streuung_art": "SD",
           "zitat": "3.32 (0.78)",
           "offset": 33015,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 13.42 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.52",
           "streuung": "0.71",
           "streuung_art": "SD",
           "zitat": "3.52 (0.71)",
           "offset": 33331,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 13.42 0.038 1.91 0.006 0.55 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.42",
           "streuung": "0.74",
           "streuung_art": "SD",
           "zitat": "3.42 (0.74)",
           "offset": 33060,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "1.69",
           "streuung": "0.85",
           "streuung_art": "SD",
           "zitat": "1.69 (0.85)",
           "offset": 33140,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "1.84",
           "streuung": "0.99",
           "streuung_art": "SD",
           "zitat": "1.84 (0.99)",
           "offset": 33157,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "1.72",
           "streuung": "0.94",
           "streuung_art": "SD",
           "zitat": "1.72 (0.94)",
           "offset": 33473,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 2.44 0.007 0.79 0.002 3.13 0.009",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "1.81",
           "streuung": "0.91",
           "streuung_art": "SD",
           "zitat": "1.81 (0.91)",
           "offset": 33202,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "1.62",
           "streuung": "0.7",
           "streuung_art": "SD",
           "zitat": "1.62 (0.7)",
           "offset": 33282,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "1.62",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "1.62 (0.76)",
           "offset": 33299,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "1.62",
           "streuung": "0.73",
           "streuung_art": "SD",
           "zitat": "1.62 (0.73)",
           "offset": 33615,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.00 0.000 0.01 0.000 0.34 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "1.63",
           "streuung": "0.73",
           "streuung_art": "SD",
           "zitat": "1.63 (0.73)",
           "offset": 33344,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.61",
           "streuung": "1.03",
           "streuung_art": "SD",
           "zitat": "3.61 (1.03)",
           "offset": 33424,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.26",
           "streuung": "1.15",
           "streuung_art": "SD",
           "zitat": "3.26 (1.15)",
           "offset": 33441,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.52",
           "streuung": "1.08",
           "streuung_art": "SD",
           "zitat": "3.52 (1.08)",
           "offset": 33735,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 9.12** 0.026 1.76 0.005 0.27 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.37",
           "streuung": "1.12",
           "streuung_art": "SD",
           "zitat": "3.37 (1.12)",
           "offset": 33486,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.99",
-          "streuung": "0.72",
-          "streuung_art": "SD",
-          "zitat": "3.99 (0.72)",
-          "offset": 33686,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.97",
-          "streuung": "0.8",
-          "streuung_art": "SD",
-          "zitat": "3.97 (0.8)",
-          "offset": 33703,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "3.99",
+          "streuung": "0.72",
+          "streuung_art": "SD",
+          "zitat": "3.99 (0.72)",
+          "offset": 33686,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.97",
+          "streuung": "0.8",
+          "streuung_art": "SD",
+          "zitat": "3.97 (0.8)",
+          "offset": 33703,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 0.09 0.000 2.05 0.006 0.52 0.001",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.04",
           "streuung": "0.72",
           "streuung_art": "SD",
           "zitat": "4.04 (0.72)",
           "offset": 33997,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -1921,43 +3637,87 @@
           "streuung_art": "SD",
           "zitat": "3.92 (0.8)",
           "offset": 33748,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.19",
-          "streuung": "0.92",
-          "streuung_art": "SD",
-          "zitat": "3.19 (0.92)",
-          "offset": 34210,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.12",
-          "streuung": "0.99",
-          "streuung_art": "SD",
-          "zitat": "3.12 (0.99)",
-          "offset": 34222,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "3.19",
+          "streuung": "0.92",
+          "streuung_art": "SD",
+          "zitat": "3.19 (0.92)",
+          "offset": 34210,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.12",
+          "streuung": "0.99",
+          "streuung_art": "SD",
+          "zitat": "3.12 (0.99)",
+          "offset": 34222,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 0.43 0.001 0.88 0.003 1.08 0.003",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "3.11",
           "streuung": "0.96",
           "streuung_art": "SD",
           "zitat": "3.11 (0.96)",
           "offset": 34257,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -1969,43 +3729,87 @@
           "streuung_art": "SD",
           "zitat": "3.21 (0.95)",
           "offset": 34269,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.21",
-          "streuung": "0.86",
-          "streuung_art": "SD",
-          "zitat": "4.21 (0.86)",
-          "offset": 34373,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.98",
-          "streuung": "1.07",
-          "streuung_art": "SD",
-          "zitat": "3.98 (1.07)",
-          "offset": 34385,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.21",
+          "streuung": "0.86",
+          "streuung_art": "SD",
+          "zitat": "4.21 (0.86)",
+          "offset": 34373,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "3.98",
+          "streuung": "1.07",
+          "streuung_art": "SD",
+          "zitat": "3.98 (1.07)",
+          "offset": 34385,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 5.25* 0.015 0.04 0.000 0.04 0.000",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.11",
           "streuung": "1",
           "streuung_art": "SD",
           "zitat": "4.11 (1)",
           "offset": 34423,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -2017,43 +3821,87 @@
           "streuung_art": "SD",
           "zitat": "4.09 (0.95)",
           "offset": 34432,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 0.3 0.001 0.48 0.001 0.2 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "3.02",
-          "streuung": "0.87",
-          "streuung_art": "SD",
-          "zitat": "3.02 (0.87)",
-          "offset": 34635,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attribution - 0.3 0.001 0.48 0.001 0.2 0.001",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "2.97",
-          "streuung": "0.88",
-          "streuung_art": "SD",
-          "zitat": "2.97 (0.88)",
-          "offset": 34652,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attribution - 0.3 0.001 0.48 0.001 0.2 0.001",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "3.02",
+          "streuung": "0.87",
+          "streuung_art": "SD",
+          "zitat": "3.02 (0.87)",
+          "offset": 34635,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 0.3 0.001 0.48 0.001 0.2 0.001",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "2.97",
+          "streuung": "0.88",
+          "streuung_art": "SD",
+          "zitat": "2.97 (0.88)",
+          "offset": 34652,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attribution - 0.3 0.001 0.48 0.001 0.2 0.001",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "2.96",
           "streuung": "0.9",
           "streuung_art": "SD",
           "zitat": "2.96 (0.9)",
           "offset": 34682,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -2065,379 +3913,731 @@
           "streuung_art": "SD",
           "zitat": "3.03 (0.85)",
           "offset": 34697,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "4.21",
           "streuung": "0.51",
           "streuung_art": "SD",
           "zitat": "4.21 (0.51)",
           "offset": 34777,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "4.17",
           "streuung": "0.62",
           "streuung_art": "SD",
           "zitat": "4.17 (0.62)",
           "offset": 34794,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "4.22",
           "streuung": "0.53",
           "streuung_art": "SD",
           "zitat": "4.22 (0.53)",
           "offset": 34944,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Policy Support 0.34 0.001 0.91 0.003 0.09 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "4.16",
           "streuung": "0.6",
           "streuung_art": "SD",
           "zitat": "4.16 (0.6)",
           "offset": 34959,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.36",
           "streuung": "0.79",
           "streuung_art": "SD",
           "zitat": "3.36 (0.79)",
           "offset": 35751,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.35",
           "streuung": "0.74",
           "streuung_art": "SD",
           "zitat": "3.35 (0.74)",
           "offset": 35626,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.48",
           "streuung": "0.7",
           "streuung_art": "SD",
           "zitat": "3.48 (0.7)",
           "offset": 35798,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Transportation 0.01 0.000 10.47** 0.027 0.76 0.002",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.23",
           "streuung": "0.8",
           "streuung_art": "SD",
           "zitat": "3.23 (0.8)",
           "offset": 35387,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 5.8* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "1.88",
           "streuung": "1.03",
           "streuung_art": "SD",
           "zitat": "1.88 (1.03)",
           "offset": 36002,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 5.8* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "1.66",
           "streuung": "0.77",
           "streuung_art": "SD",
           "zitat": "1.66 (0.77)",
           "offset": 35768,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 5.8* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "1.62",
           "streuung": "0.8",
           "streuung_art": "SD",
           "zitat": "1.62 (0.8)",
           "offset": 36049,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Counterarguing 5.8* 0.015 9.50** 0.024 0.04 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "1.91",
           "streuung": "1",
           "streuung_art": "SD",
           "zitat": "1.91 (1)",
           "offset": 35530,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "2.31",
           "streuung": "0.80",
           "streuung_art": "SD",
           "zitat": "2.31 (0.80)",
           "offset": 36251,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "2.28",
           "streuung": "0.72",
           "streuung_art": "SD",
           "zitat": "2.28 (0.72)",
           "offset": 35910,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "2.36",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "2.36 (0.76)",
           "offset": 36300,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Psychological Reactance 0.11 0.000 2.74 0.007 0.43 0.001",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "2.23",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "2.23 (0.76)",
           "offset": 35671,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.39",
           "streuung": "1.01",
           "streuung_art": "SD",
           "zitat": "3.39 (1.01)",
           "offset": 36504,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.32",
           "streuung": "1.02",
           "streuung_art": "SD",
           "zitat": "3.32 (1.02)",
           "offset": 36019,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.43",
           "streuung": "1",
           "streuung_art": "SD",
           "zitat": "3.43 (1)",
           "offset": 36554,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Self-Referencing 0.4 0.001 2.07 0.005 1.18 0.003",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.28",
           "streuung": "1.02",
           "streuung_art": "SD",
           "zitat": "3.28 (1.02)",
           "offset": 35813,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.46",
           "streuung": "0.78",
           "streuung_art": "SD",
           "zitat": "3.46 (0.78)",
           "offset": 36712,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.48",
           "streuung": "0.78",
           "streuung_art": "SD",
           "zitat": "3.48 (0.78)",
           "offset": 36161,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.51",
           "streuung": "0.83",
           "streuung_art": "SD",
           "zitat": "3.51 (0.83)",
           "offset": 36760,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Susceptibility 0.02 0.000 0.89 0.002 0.00 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.43",
           "streuung": "0.73",
           "streuung_art": "SD",
           "zitat": "3.43 (0.73)",
           "offset": 35955,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "4.33",
           "streuung": "0.75",
           "streuung_art": "SD",
           "zitat": "4.33 (0.75)",
           "offset": 36799,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "4.34",
           "streuung": "0.68",
           "streuung_art": "SD",
           "zitat": "4.34 (0.68)",
           "offset": 36270,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "4.4",
           "streuung": "0.66",
           "streuung_art": "SD",
           "zitat": "4.4 (0.66)",
           "offset": 36846,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Perceived Severity 0.03 0.000 3.04 0.008 0.14 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "4.28",
           "streuung": "0.76",
           "streuung_art": "SD",
           "zitat": "4.28 (0.76)",
           "offset": 36064,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.55",
-          "streuung": "0.59",
-          "streuung_art": "SD",
-          "zitat": "4.55 (0.59)",
-          "offset": 36884,
-          "belegt": true
-        },
-        {
-          "tabelle": "Table 3",
-          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
-          "arm": "",
-          "spalte": -1,
-          "mittelwert": "4.62",
-          "streuung": "0.56",
-          "streuung_art": "SD",
-          "zitat": "4.62 (0.56)",
-          "offset": 36521,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
           "arm": "",
           "spalte": 0,
+          "mittelwert": "4.55",
+          "streuung": "0.59",
+          "streuung_art": "SD",
+          "zitat": "4.55 (0.59)",
+          "offset": 36884,
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
+          "arm": "",
+          "spalte": 1,
+          "mittelwert": "4.62",
+          "streuung": "0.56",
+          "streuung_art": "SD",
+          "zitat": "4.62 (0.56)",
+          "offset": 36521,
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
+        },
+        {
+          "tabelle": "Table 3",
+          "zeile": "Attitudes toward 1.81 0.005 3.00 0.008 0.06 0.000",
+          "arm": "",
+          "spalte": 4,
           "mittelwert": "4.64",
           "streuung": "0.53",
           "streuung_art": "SD",
           "zitat": "4.64 (0.53)",
           "offset": 36931,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
@@ -2449,55 +4649,110 @@
           "streuung_art": "SD",
           "zitat": "4.53 (0.61)",
           "offset": 36315,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "",
+          "gruppe_spanne": [
+            -1,
+            -1
+          ],
+          "spalte_spanne": [
+            -1,
+            -1
+          ],
+          "regel": "",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 0,
           "mittelwert": "3.88",
           "streuung": "0.81",
           "streuung_art": "SD",
           "zitat": "3.88 (0.81)",
           "offset": 36981,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            43,
+            48
+          ],
+          "spalte_spanne": [
+            43,
+            48
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 1,
           "mittelwert": "3.85",
           "streuung": "0.87",
           "streuung_art": "SD",
           "zitat": "3.85 (0.87)",
           "offset": 36730,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            64,
+            66
+          ],
+          "spalte_spanne": [
+            64,
+            66
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 4,
           "mittelwert": "3.94",
           "streuung": "0.85",
           "streuung_art": "SD",
           "zitat": "3.94 (0.85)",
           "offset": 37033,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "Human",
+          "gruppe_spanne": [
+            115,
+            120
+          ],
+          "spalte_spanne": [
+            115,
+            120
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         },
         {
           "tabelle": "Table 3",
           "zeile": "Behavioral Intention 0.07 0.000 2.89 0.008 0.02 0.000",
           "arm": "",
-          "spalte": -1,
+          "spalte": 5,
           "mittelwert": "3.79",
           "streuung": "0.82",
           "streuung_art": "SD",
           "zitat": "3.79 (0.82)",
           "offset": 36566,
-          "belegt": true
+          "belegt": true,
+          "gruppe_raw": "AI",
+          "gruppe_spanne": [
+            136,
+            138
+          ],
+          "spalte_spanne": [
+            136,
+            138
+          ],
+          "regel": "arm aus der messspaltenzelle",
+          "eindeutig": false
         }
       ]
     }

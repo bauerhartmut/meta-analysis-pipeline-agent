@@ -7,7 +7,7 @@ Text. Bewertet wird die Extraktionsleistung, nicht die Trefferquote.
 |---|---:|---:|---:|---|---:|
 | S001 | 20 | 20 | 0 | Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1), Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1) | 8 |
 | S002 | 0 | 0 | 0 | - | 0 |
-| S004 | 179 | 179 | 0 | Table 1, Table 2, Table 3 | 27 |
+| S004 | 179 | 179 | 3 | Table 1, Table 2, Table 3 | 27 |
 
 Zelle = ein M(SD)-Paar. *belegt* = das Paar steht so im
 gespeicherten Dokumenttext. *mit Armzuordnung* = die Spalte
@@ -23,9 +23,9 @@ traegt ein eindeutiges Label aus dem mehrzeiligen Kopf.
 
 **S004**
 
-- `Age` | (Arm unbekannt) | M = 38.43, SD = 12.95 | Zitat: `38.43 (12.95)`
-- `Age` | (Arm unbekannt) | M = 41.23, SD = 14.57 | Zitat: `41.23 (14.57)`
-- `Age` | (Arm unbekannt) | M = 31.77, SD = 6.97 | Zitat: `31.77 (6.97)`
+- `Age` | Study 1 | M = 38.43, SD = 12.95 | Zitat: `38.43 (12.95)`
+- `Age` | Study 2 | M = 41.23, SD = 14.57 | Zitat: `41.23 (14.57)`
+- `Age` | Study 3 | M = 31.77, SD = 6.97 | Zitat: `31.77 (6.97)`
 
 ## Grenze
 

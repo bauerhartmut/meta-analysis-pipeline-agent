@@ -62,6 +62,10 @@ class Spalte:
     label: str
     arm: str = ""      # Kopfanteil ueber der Messspalte, z. B. "Human"
     messung: str = ""  # Kopf der Messspalte, z. B. "M (SD)"
+    gruppe_start: int = -1
+    gruppe_ende: int = -1
+    regel: str = ""
+    eindeutig: bool = False
 
 
 @dataclass
@@ -74,6 +78,11 @@ class MsdZelle:
     streuung: str
     zitat: str = ""
     offset: int = -1
+    gruppe_raw: str = ""
+    gruppe_spanne: Tuple[int, int] = (-1, -1)
+    spalte_spanne: Tuple[int, int] = (-1, -1)
+    regel: str = ""
+    eindeutig: bool = False
 
     @property
     def m(self) -> Optional[float]:
@@ -93,6 +102,9 @@ class MsdZelle:
             "spalte": self.spalte, "mittelwert": self.mittelwert,
             "streuung": self.streuung, "streuung_art": "SD",
             "zitat": self.zitat, "offset": self.offset, "belegt": self.belegt,
+            "gruppe_raw": self.gruppe_raw, "gruppe_spanne": list(self.gruppe_spanne),
+            "spalte_spanne": list(self.spalte_spanne), "regel": self.regel,
+            "eindeutig": self.eindeutig,
         }
 
 
@@ -131,6 +143,81 @@ def spalten_aus_kopf(kopf_zeilen: Sequence[Sequence[Tuple[int, int, str]]]
     return spalten
 
 
+def _deckung(label: Tuple[int, int], ziel: Tuple[int, int]) -> Tuple[float, str]:
+    """Wie gut deckt ein Label die Zielspanne - und nach welcher Regel."""
+    s, e = label
+    zs, ze_ = ziel
+    breite = max(ze_ - zs, 1)
+    ueber = min(ze_, e) - max(zs, s)
+    if e <= ze_ and s >= zs:
+        return 1.0, "label liegt innerhalb der messspalte"
+    if ueber <= 0:
+        return 0.0, "keine ueberlappung"
+    anteil = ueber / breite
+    return anteil, "ueberlappung %.0f %% der messspalte" % (100 * anteil)
+
+
+def hierarchie(kopf_zeilen: Sequence[Sequence[Tuple[int, int, str]]],
+               paar_intervalle: Sequence[Tuple[int, int]]) -> List[Spalte]:
+    """Spaltenhierarchie aus mehreren Kopfzeilen und den beobachteten Paaren.
+
+    Die Messebene wird geometrisch bestimmt: die Kopfzeile, deren Zellen die
+    Intervalle der tatsaechlich gefundenen M(SD)-Paare am besten abdecken -
+    nicht einfach die letzte Kopfzeile (die ist bei S004 ein Superscript-
+    Fragment). Uebergeordnete Labels werden anschliessend aus den uebrigen
+    Kopfzeilen uebernommen, wenn sie die Messspalte enthalten oder zur Haelfte
+    decken. Bleibt ein Label mehrdeutig, traegt die Spalte keinen Arm.
+    """
+    if not kopf_zeilen or not paar_intervalle:
+        return []
+    basis_idx, basis_score = 0, -1.0
+    for idx, zeile in enumerate(kopf_zeilen):
+        summe = 0.0
+        for ps, pe in paar_intervalle:
+            bestes = 0.0
+            for s, e, _ in zeile:
+                ueber = min(pe, e) - max(ps, s)
+                if ueber > 0:
+                    bestes = max(bestes, ueber / max(pe - ps, 1))
+            summe += bestes
+        score = summe / max(len(paar_intervalle), 1)
+        if score > basis_score:
+            basis_idx, basis_score = idx, score
+
+    spalten: List[Spalte] = []
+    for s, e, mess in kopf_zeilen[basis_idx]:
+        treffer = []
+        for zidx, zeile in enumerate(kopf_zeilen):
+            if zidx == basis_idx:
+                continue
+            bestes = None
+            for s2, e2, text2 in zeile:
+                deckung, regel = _deckung((s2, e2), (s, e))
+                if deckung >= 0.5 and (bestes is None or deckung > bestes[3]):
+                    bestes = (text2, s2, e2, deckung, regel)
+            if bestes and _arm_tauglich(bestes[0]):
+                treffer.append(bestes)
+        arm = " / ".join(t[0] for t in treffer)
+        # Steht ueber der Messspalte keine Gruppe, benennt das Basislabel
+        # selbst den Arm ("Human", "AI") - sofern es kein Messmuster ist.
+        # Traegt es beides in einer Zelle ("Human M (SD)"), ist der Teil vor
+        # dem Messmuster der Arm.
+        if not arm:
+            vor_muster = re.split(r"M\s*\(\s*SD\s*\)", mess)[0].strip(" -/")
+            if _arm_tauglich(vor_muster):
+                arm = vor_muster
+        spalten.append(Spalte(
+            start=s, end=e, label=" / ".join([t[0] for t in treffer] + [mess]),
+            arm=arm, messung=mess,
+            # Ohne Gruppenzeile sitzt der Armname in der Messspaltenzelle
+            # selbst - dann ist deren Spanne auch die Gruppenspanne.
+            gruppe_start=treffer[0][1] if treffer else s,
+            gruppe_ende=treffer[0][2] if treffer else e,
+            regel=treffer[0][4] if treffer else "arm aus der messspaltenzelle",
+        ))
+    return spalten
+
+
 def _spalte_fuer(start: int, ende: int, spalten: Sequence[Spalte]) -> int:
     """Index der Spalte mit der groessten x-Ueberlappung, sonst -1."""
     bester, beste = -1, 0
@@ -151,7 +238,9 @@ def _arm_tauglich(label: str) -> bool:
     label = (label or "").strip()
     if not label or len(label) > 40:
         return False
-    if label[-1:].isdigit():
+    # Superscript-Reste kleben an einem Buchstaben ("Study12", "\u03b72");
+    # "Study 1" mit Leerzeichen ist dagegen ein normaler Armname.
+    if re.search(r"[A-Za-z]\d", label):
         return False
     if re.search(r"M\s*\(\s*SD\s*\)", label):
         return False
@@ -196,7 +285,9 @@ def _kopf_verdacht(zellen: Sequence[Tuple[int, int, str]]) -> bool:
     hat zwei. Kriterien hier: zwei bis sechs kurze Zellen, hoechstens vier
     Ziffern, kein Satzende. Lange Prosa faellt damit heraus.
     """
-    if not 2 <= len(zellen) <= 6:
+    # Breite Tabellen haben viele Spalten (S004: zehn in einer Kopfzeile);
+    # die Zellenzahl allein sagt nichts ueber Prosa aus.
+    if not 2 <= len(zellen) <= 12:
         return False
     if any(len(text) > 20 for _, _, text in zellen):
         return False
@@ -215,44 +306,70 @@ def msd_zellen(layout: str, text: str = "") -> List[MsdZelle]:
     ``layout`` ist der Layouttext (pypdf), ``text`` der gespeicherte
     Dokumenttext fuer den Zitatbeleg. Ohne ``text`` bleiben Zellen unbelegt.
     """
-    ergebnis: List[MsdZelle] = []
+    # Erster Durchlauf: Kopfzeilen und Datenzeilen je Tabelle sammeln. Die
+    # Messebene laesst sich erst bestimmen, wenn die Paarintervalle bekannt
+    # sind - deshalb zwei Durchgaenge und keine "letzte Kopfzeile"-Regel.
+    abschnitte: List[tuple] = []
     caption = ""
     kopf: List[Sequence[Tuple[int, int, str]]] = []
+    daten: List[tuple] = []
     for roh in layout.splitlines():
         if _caption_re.match(roh):
+            if caption or kopf or daten:
+                abschnitte.append((caption, kopf, daten))
             caption = _caption(roh)
-            kopf = []
+            kopf, daten = [], []
             continue
         zellen = _split_cols(roh)
         if not zellen:
             continue
         paare = [z for z in zellen if ist_paar(z[2])]
-        if not paare:
-            if _layout_header(roh) or _kopf_verdacht(zellen):
-                kopf.append(zellen)
-            elif roh.strip() and len(roh.strip()) > 80 and roh.strip()[-1] in ".?!":
-                # Prosa beendet den Kopf: was danach kommt, ist keine Tabelle.
-                kopf = []
+        if paare:
+            daten.append((zellen, paare))
+        elif _layout_header(roh) or _kopf_verdacht(zellen):
+            kopf.append(zellen)
+        elif roh.strip() and len(roh.strip()) > 80 and roh.strip()[-1] in ".?!":
+            # Prosa beendet den Kopf: was danach kommt, ist keine Tabelle.
+            kopf = []
+    abschnitte.append((caption, kopf, daten))
+
+    ergebnis: List[MsdZelle] = []
+    for caption, kopf_zeilen, datenzeilen in abschnitte:
+        if not datenzeilen:
             continue
-        spalten = spalten_aus_kopf(kopf) if kopf else []
-        arms = _einheitslabel(spalten) if spalten else []
-        zeilen_label = " ".join(z[2] for z in zellen if not ist_paar(z[2])).strip()
-        for start, ende, wert in paare:
-            m = PAAR_RE.match(wert)
-            if not m:
-                continue
-            idx = _spalte_fuer(start, ende, spalten) if spalten else -1
-            beleg, offset = _beleg(text, m.group("m"), m.group("sd"))
-            ergebnis.append(MsdZelle(
-                tabelle=caption,
-                zeile=zeilen_label,
-                arm=arms[idx] if 0 <= idx < len(arms) else "",
-                spalte=idx,
-                mittelwert=m.group("m"),
-                streuung=m.group("sd"),
-                zitat=beleg,
-                offset=offset,
-            ))
+        intervalle = [(s, e) for _, paare in datenzeilen for s, e, _ in paare]
+        spalten = hierarchie(kopf_zeilen, intervalle)
+        zaehlung: dict = {}
+        for sp in spalten:
+            if sp.arm:
+                zaehlung[sp.arm] = zaehlung.get(sp.arm, 0) + 1
+        for zellen, paare in datenzeilen:
+            zeilen_label = " ".join(z[2] for z in zellen if not ist_paar(z[2])).strip()
+            for start, ende, wert in paare:
+                m = PAAR_RE.match(wert)
+                if not m:
+                    continue
+                idx = _spalte_fuer(start, ende, spalten) if spalten else -1
+                sp = spalten[idx] if 0 <= idx < len(spalten) else None
+                # Ein Arm ist nur gueltig, wenn er in dieser Tabelle genau
+                # einmal vorkommt - sonst ist die Spalte nicht zuordenbar.
+                eindeutig = bool(sp and sp.arm and zaehlung.get(sp.arm) == 1)
+                beleg, offset = _beleg(text, m.group("m"), m.group("sd"))
+                ergebnis.append(MsdZelle(
+                    tabelle=caption,
+                    zeile=zeilen_label,
+                    arm=sp.arm if eindeutig else "",
+                    spalte=idx,
+                    mittelwert=m.group("m"),
+                    streuung=m.group("sd"),
+                    zitat=beleg,
+                    offset=offset,
+                    gruppe_raw=sp.arm if sp else "",
+                    gruppe_spanne=((sp.gruppe_start, sp.gruppe_ende) if sp else (-1, -1)),
+                    spalte_spanne=((sp.start, sp.end) if sp else (-1, -1)),
+                    regel=sp.regel if sp else "",
+                    eindeutig=eindeutig,
+                ))
     return ergebnis
 
 
