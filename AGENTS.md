@@ -87,11 +87,17 @@ neue Tabelle, nicht nur für S004:
   Treffer) - nie aus der Spaltenreihenfolge geschlossen.
 - **Dubletten in der Quelle prüfen, bevor Zellzahlen als Gewinn zählen.**
   In S004 ist Table 3 eine wertegleiche Kopie von Table 2 (88/88 Zellen).
-  176 Zellen sind dort 88 distinkte Tabellenzeilen; doppelte Tabellen
+  176 Zellen sind dort 88 distinkte Zellen in 22 Zeilen; doppelte Tabellen
   dürfen die Coverage nicht künstlich erhöhen.
 - **Diagnose und produktive Parseränderung strikt trennen.** Erst lesend
   messen und belegen, dann (mit Freigabe) aktivieren. Prototypen bleiben
-deaktiviert, bis die Validierung vorliegt.
+  deaktiviert, bis die Validierung vorliegt.
+- **Stichproben vor der Prüfung festlegen, nicht danach.** Auswahlkriterien,
+  Seed und Rahmen gehören in einen eigenen Commit, bevor ein Wert gelesen
+  wird. Keine Auswahl über bereits bekannte Treffer.
+- **Zellzahlen und Zeilenzahlen getrennt ausweisen.** 176 Zellen können 22
+  Zeilen mit je vier Armen sein; wer Zellen als Zeilen zählt, überschätzt die
+  Unabhängigkeit der Beobachtungen.
 
 ## Qualitätsregeln
 

@@ -1,0 +1,35 @@
+{
+  "quelle": "gerendertes Tabellenbild (pypdfium2, Skala 5), S004 Seite 7, Table 2",
+  "datum": "2026-11-29",
+  "methode": "Visuelle Lesung ohne Extraktionswerte und ohne Stichproben-IDs im Bild; Spalten ueber die M (SD)-Kopfanker und die Faktorlabels im Bild zugeordnet.",
+  "hinweis_label": "Zeilenlabels wie gedruckt notiert; Bindestrich- und Leerzeichenvarianten sind typografisch, nicht inhaltlich.",
+  "hinweis_faktor": "Faktor und Stufe sind die gedruckten Spaltenkoepfe (Message Source, Message Label; Human, AI). Die Behandlung/Kontrolle-Semantik stammt nur aus der Goldtabelle, nicht aus dem Bild.",
+  "arme": [
+    {"id": "E4-01", "study": "Study 1", "zeile": "Attitudes towards character (Nimuk)", "faktor": "Message Source", "level": "Human", "mittelwert": "4.38", "streuung": "0.65"},
+    {"id": "E4-02", "study": "Study 1", "zeile": "Attitudes towards character (Noni)", "faktor": "Message Label", "level": "AI", "mittelwert": "4.03", "streuung": "0.76"},
+    {"id": "E4-03", "study": "Study 1", "zeile": "Story- Consistent Beliefs", "faktor": "Message Source", "level": "Human", "mittelwert": "3.51", "streuung": "0.66"},
+    {"id": "E4-04", "study": "Study 1", "zeile": "Story- Consistent Beliefs", "faktor": "Message Label", "level": "Human", "mittelwert": "3.59", "streuung": "0.68"},
+    {"id": "E4-05", "study": "Study 1", "zeile": "Counterarguing", "faktor": "Message Source", "level": "AI", "mittelwert": "2.17", "streuung": "0.79"},
+    {"id": "E4-06", "study": "Study 1", "zeile": "Transportation", "faktor": "Message Label", "level": "AI", "mittelwert": "3.41", "streuung": "0.65"},
+    {"id": "E4-07", "study": "Study 2", "zeile": "Policy Support", "faktor": "Message Source", "level": "AI", "mittelwert": "4.17", "streuung": "0.62"},
+    {"id": "E4-08", "study": "Study 2", "zeile": "Attribution - Individual Solution", "faktor": "Message Source", "level": "Human", "mittelwert": "3.02", "streuung": "0.87"},
+    {"id": "E4-09", "study": "Study 2", "zeile": "Attribution - Social Solution", "faktor": "Message Label", "level": "AI", "mittelwert": "4.09", "streuung": "0.95"},
+    {"id": "E4-10", "study": "Study 2", "zeile": "Attribution - Individual Cause", "faktor": "Message Source", "level": "AI", "mittelwert": "3.12", "streuung": "0.99"},
+    {"id": "E4-11", "study": "Study 2", "zeile": "Attribution - Social Cause", "faktor": "Message Label", "level": "Human", "mittelwert": "4.04", "streuung": "0.72"},
+    {"id": "E4-12", "study": "Study 2", "zeile": "Self-Referencing", "faktor": "Message Source", "level": "Human", "mittelwert": "3.61", "streuung": "1.03"},
+    {"id": "E4-13", "study": "Study 2", "zeile": "Self-Referencing", "faktor": "Message Label", "level": "Human", "mittelwert": "3.52", "streuung": "1.08"},
+    {"id": "E4-14", "study": "Study 2", "zeile": "Psychological Reactance", "faktor": "Message Label", "level": "AI", "mittelwert": "1.63", "streuung": "0.73"},
+    {"id": "E4-15", "study": "Study 3", "zeile": "Behavioral Intention", "faktor": "Message Label", "level": "AI", "mittelwert": "3.79", "streuung": "0.82"},
+    {"id": "E4-16", "study": "Study 3", "zeile": "Perceived Severity", "faktor": "Message Label", "level": "AI", "mittelwert": "4.28", "streuung": "0.76"},
+    {"id": "E4-17", "study": "Study 3", "zeile": "Perceived Susceptibility", "faktor": "Message Source", "level": "AI", "mittelwert": "3.48", "streuung": "0.78"},
+    {"id": "E4-18", "study": "Study 3", "zeile": "Perceived Susceptibility", "faktor": "Message Label", "level": "Human", "mittelwert": "3.51", "streuung": "0.83"},
+    {"id": "E4-19", "study": "Study 3", "zeile": "Transportation", "faktor": "Message Source", "level": "Human", "mittelwert": "3.36", "streuung": "0.79"},
+    {"id": "E4-20", "study": "Study 3", "zeile": "Transportation", "faktor": "Message Label", "level": "Human", "mittelwert": "3.48", "streuung": "0.7"}
+  ],
+  "abstinierte_faelle": [
+    {"tabelle": "Table 1", "seite": 5, "zeile": "Age", "werte": ["38.43 (12.95)", "41.23 (14.57)", "31.77 (6.97)"],
+     "befund": "Kopfzeile ist 'M (SD) or n (%)' je Study; es gibt keine F- und keine Partial-eta-Spalte. Die drei Zellen sind korrekt abgestiniert."},
+    {"tabelle": "Table 1", "seite": 5, "zeile": "Study 1 als Abschnittsueberschrift",
+     "befund": "Die Zeile 'Study 1' auf Seite 5 ist eine Abschnittsueberschrift im Fliesstext (Method/Sample), kein Tabellenblock-Trenner."}
+  ]
+}

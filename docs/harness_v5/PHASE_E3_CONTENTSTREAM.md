@@ -59,7 +59,7 @@ keinen ANOVA-Kopf. Sie bleiben offen mit Grund (`kein messslot in reichweite`)
 und zaehlen nicht zu den Zieltabellen.
 
 Gesamt-PDF: 179 Zellen, davon 176 in Table 2/3. Die 176 sind 88 distinkte
-Tabellenzeilen, siehe Abschnitt 6.
+Zellen in 22 Zeilen, siehe Abschnitt 6.
 
 ## 3. Die 56 zusaetzlichen Zellen
 
@@ -155,8 +155,9 @@ variables") und dieselben Zellwerte. Der Fliesstext verweist fuer Table 3 auf
 andere Analysen (Satzlaenge, Absaetze). Das ist ein Produktionsfehler der
 Quelle, kein Extraktionsfehler.
 
-Konsequenz fuer die Kennzahl: **176 Zellen sind 88 distinkte Tabellenzeilen.**
-Die Zell-Coverage darf nicht als Verdopplung gelesen werden.
+Konsequenz fuer die Kennzahl: **176 Zellen sind 88 distinkte Zellen in 22
+Zeilen** (je Zeile vier Arme). Die Zell-Coverage darf nicht als Verdopplung
+gelesen werden, und Zellen sind keine unabhaengigen Beobachtungen.
 
 ## 7. Geometrische Kennzahlen (reproduziert aus Phase E2)
 
@@ -232,8 +233,8 @@ verliert nichts. Die Baseline bleibt unveraendert.
 Die Faktorenebene ist implementiert, die Paritaet ist vollstaendig
 (120/120 wiedergefunden, 0 verlorene Zuordnungen), die 56 zusaetzlichen
 Zellen sind einzeln erklaert, und die gedruckten Goldwerte stimmen exakt -
-inklusive der Faktoridentitaet `Message Source`. Die 176 Zellen sind
-allerdings 88 distinkte Zeilen, weil Table 3 eine Dublette ist.
+inklusive der Faktoridentitaet `Message Source`. Die 176 Zellen sind 88
+distinkte Zellen in 22 Zeilen, weil Table 3 eine Dublette ist.
 
 Die Aktivierung bleibt gesperrt, bis sie separat freigegeben ist. Vor einer
 Aktivierung ist zu entscheiden, wie der Doppelpfad (Visitor + Content-Stream)

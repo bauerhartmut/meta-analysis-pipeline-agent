@@ -118,7 +118,7 @@ Beide Tabellen tragen denselben Caption-Text und dieselben
 Zellwerte; der Fliesstext verweist fuer Table 3 auf andere
 Analysen (Satzlaenge, Absaetze). Das ist ein Produktionsfehler der
 Quelle, kein Extraktionsfehler - und der Grund, warum 176 Zellen
-nur 88 distinkte Tabellenzeilen sind.
+nur 88 distinkte Zellen in 22 Zeilen sind (je Zeile vier Arme).
 
 ## 7. S001 getrennt: Baseline und Content-Stream
 
