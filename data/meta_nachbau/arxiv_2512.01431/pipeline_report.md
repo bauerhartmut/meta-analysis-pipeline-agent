@@ -1,99 +1,153 @@
-# Phase 2B: Lauf der Projekt-Pipeline auf den sieben Primaerstudien
+# Phase 2B: Pipeline-Lauf mit reparierter Textauswahl
 
-Ziel: die Meta-Analyse von 2512.01431 nicht mit Audit-Skripten, sondern
-mit der Effekt-Extraktion der Projekt-Pipeline rekonstruieren.
+Sechs verfuegbare Primaerstudien aus arXiv 2512.01431 durch die
+Effekt-Extraktion der Projekt-Pipeline. Einstellungen wie im Vorlauf:
+Budget 60000 Zeichen, eine Lesung je Dokument (kein Doppelpass), Modell
+`gwdg/qwen3.5-397b-a17b`, keine Suche, kein Netzzugriff ausser dem
+Modellaufruf. Die Lauf-DB wurde fuer diesen Lauf neu angelegt; der
+Vorlauf liegt unveraendert in `pipeline_lauf_alt_20261129.db`.
 
-Aufbau: lokale Volltexte (keine Suche, kein Netzzugriff ausser dem
-Modellaufruf), Kette wie im Orchestrator (`save_source_text` ->
-Tabellenbloecke -> `EffectExtractor`), Modell `gwdg/qwen3.5-397b-a17b`,
-eine Lesung je Dokument (kein Doppelpass).
+## 1. Extraktion je Dokument
 
-## Befund 1: die Produktionseinstellung liest die Ergebnisse nicht
+| Dokument | Zeichen | Zeilen (neu) | Zeilen (Vorlauf) |
+|---|---:|---:|---:|
+| S001 | 135120 | 0 | 13 |
+| S002 | 114147 | 17 | 8 |
+| S003 | 45089 | 11 | 11 |
+| S004 | 87876 | 0 | 0 |
+| S005 | 27597 | 6 | 6 |
+| S007 | 65618 | 13 | 12 |
+| **gesamt** | | **47** | **50** |
 
-Mit dem Standardbudget von 24.000 Zeichen lieferte S001 **0 Zeilen**.
-Ursache ist die Textauswahl, nicht das Modell: Der Volltext hat 135.120
-Zeichen, der Ergebnisabschnitt mit den Compliance-Werten liegt bei Zeichen
-19.429 - im gewaehlten Fenster kommt `67.52` **null** mal vor.
+S001 lieferte in diesem Lauf **0 Zeilen** - nicht wegen fehlendem Text,
+sondern weil die Modellantwort am Ausgabelimit abgeschnitten wurde
+(`max_tokens` 4096, drei fehlgeschlagene JSON-Versuche im Lauf-Log).
+Bei 24.000 Zeichen Budget liest dieselbe Pipeline S001 dagegen mit 15
+Zeilen inklusive der gesuchten Werte (Abschnitt 4).
 
-Gegenprobe: derselbe Prompt mit einem Fenster, das die Stelle enthaelt,
-liefert **5 Zeilen**, darunter den Gesamtwert `7.61` mit KI `[4.66; 10.56]` - exakt Tabelle 1 der Primaerstudie.
+## 2. Wertbasierter Abgleich (wie bisher)
 
-## Befund 2: mit groesserem Fenster extrahiert die Pipeline, rekonstruiert
-## die Meta-Analyse aber nicht
-
-Mit 60.000 Zeichen Budget:
-
-| Dokument | extrahierte Zeilen | davon in g konvertierbar |
+| Kennzahl | Vorlauf | dieser Lauf |
 |---|---:|---:|
-| S001 | 13 | 0 |
-| S002 | 8 | 8 |
-| S003 | 11 | 8 |
-| S004 | 0 | 0 |
-| S005 | 6 | 0 |
-| S007 | 12 | 11 |
-| **gesamt** | **50** | **27** |
+| Gold-Effekte mit passender Pipeline-Zeile | 6 | 6 |
+| davon innerhalb 1 % des Gold-g | 0 | 0 |
 
-Abgleich gegen die zwoelf Gold-Effekte (Konversion wie im Review:
-MD/SE -> t -> d, OR -> d, danach J-Korrektur):
+Diese Kennzahl ist **irrefuehrend** und wird hier nur fortgeschrieben:
+sie paart ueber die Wertnaehe und erzeugt Zufallstreffer. Belegt ist das
+an S002/R001 - der Abgleich meldet eine Zeile mit g 0,0162, die Zeile
+gehoert aber zu `long_conf_immig` (0,018) und der Effekt ist 0,014.
 
-- Gold-Effekte mit einer konvertierbaren Pipeline-Zeile: **6/12**
-- davon innerhalb 1 % des Gold-g: **0/12**
+## 3. Kausale Zuordnung ueber die Rohwerte
 
-| Studie | Rep | Outcome (Gold) | g Gold | g Pipeline | Abweichung |
+`daten/schema_diagnose.json` paart jeden Gold-Effekt ueber seine
+Rohwerte aus `effects_raw.csv` (M_diff, M_t-M_c, OR) mit enger Toleranz
+(0.5 % relativ) und rechnet drei Werte:
+
+* `g Schema` = Konversion der Pipeline (`n1 = n2 = n/2`)
+* `g Arme` = dieselbe Zeile mit den berichteten Armgroessen
+* `g Gold` = Goldwert des Datensatzes
+
+| Studie | Rep | Befund | g Gold | g Schema | g Arme |
 |---|---|---|---:|---:|---:|
-| S001 | R001 | compliance rate | 0.0055 | - | - |
-| S002 | R001 | attitude change | 0.0176 | 0.0162 | 0.0014 |
-| S002 | R002 | attitude change | -0.0703 | 0.0000 | 0.0703 |
-| S003 | R001 | attitude change | 0.3269 | 0.1958 | 0.1311 |
-| S003 | R002 | attitude change | 0.1089 | 0.1132 | 0.0043 |
-| S004 | R001 | policy support | -0.0703 | - | - |
-| S004 | R002 | behavioral intention | -0.0356 | - | - |
-| S005 | R001 | scaled agreement | -0.1314 | - | - |
-| S006 | R001 | perceived message effectiveness | 0.1485 | - | - |
-| S006 | R002 | perceived message effectiveness | 0.1954 | - | - |
-| S007 | R001 | policy support | 0.0223 | 0.0158 | 0.0065 |
-| S007 | R002 | policy support | -0.0528 | -0.0372 | 0.0156 |
+| S001 | R001 | keine Zeile (Antwort am Token-Limit abgeschnitten) | 0.0055 | - | - |
+| S002 | R001 | keine Zeile mit passendem Rohwert | 0.0176 | - | - |
+| S002 | R002 | keine Zeile mit passendem Rohwert | -0.0703 | - | - |
+| S003 | R001 | Skala: OR aus Prozentangabe ((OR-1) gelesen) | 0.3269 | -0.1148 | - |
+| S003 | R002 | Skala: OR aus Prozentangabe ((OR-1) gelesen) | 0.1089 | -0.8373 | - |
+| S004 | R001 | keine Zeile (Dokument lieferte nichts) | -0.0703 | - | - |
+| S004 | R002 | keine Zeile (Dokument lieferte nichts) | -0.0356 | - | - |
+| S005 | R001 | keine Zeile mit passendem Rohwert | -0.1314 | - | - |
+| S006 | R001 | Studie nicht im Lauf (keine freie Kopie) | 0.1485 | - | - |
+| S006 | R002 | Studie nicht im Lauf (keine freie Kopie) | 0.1954 | - | - |
+| S007 | R001 | Schema (Armgroessen) - mit Armen rekonstruiert | 0.0223 | 0.0183 | 0.0223 |
+| S007 | R002 | Schema (Armgroessen) - mit Armen rekonstruiert | -0.0528 | -0.0431 | -0.0526 |
 
-## Was die Pipeline richtig gelesen hat
+Klassen:
 
-Fuer S007 traf sie die beiden Regressionswerte des Reviews exakt:
-`0.26` (SE `0.95`) und `-0.52` (SE `0.62`). Fuer S001 traf sie die
-Truthful-Bedingung (`3.48 [0.82; 6.14]`), nicht aber den Gesamtwert
-(`7.61`), den das Review gepoolt hat.
+* 3 x keine Zeile mit passendem Rohwert
+* 2 x Skala: OR aus Prozentangabe ((OR-1) gelesen)
+* 2 x keine Zeile (Dokument lieferte nichts)
+* 2 x Studie nicht im Lauf (keine freie Kopie)
+* 2 x Schema (Armgroessen) - mit Armen rekonstruiert
+* 1 x keine Zeile (Antwort am Token-Limit abgeschnitten)
 
-## Warum die Rekonstruktion scheitert
+## 4. Textauswahl oder Schema?
 
-1. **Kein Arm-n.** Das Zeilenschema hat ein Feld `n` fuer die
-   Gesamtstichprobe. Fuer `d = t * sqrt(1/n1 + 1/n2)` braucht man die
-   Armgroessen; bei S007 sind es 300/300, das Feld nennt 1.203.
-2. **Fehlende Praezision.** S005 liefert sechs Zeilen ohne SE und ohne KI
-   (`23.0`, `19.1`, ...) - nicht konvertierbar.
-3. **Leere Dokumente.** S004 (PsyArXiv-PDF) ergab 0 Zeilen.
-4. **Skalierung.** S003 gab `or`-Werte wie `0.812` bei KI `[0.26; 1.607]`,
-   waehrend das Review `1.812` verwendet - die Zeile meint offenbar einen
-   anderen Bezug (log-OR/Referenzarm), nicht dieselbe Groesse.
-5. **Fehlende Studie.** S006 hat keine freie Kopie und lief nicht mit.
+**Die Textauswahl war ein echter Defekt, und sie ist behoben.** Der
+A/B auf S001 bei identischem Prompt und Modell liefert:
 
-## Verdikt
+| Arm | Goldwerte im Prompt | Zeilen | Zitate im Prompt |
+|---|---:|---:|---:|
+| alt (`select_text`) | 0/8 | 0 | 0 |
+| neu (`select_text_for_effects`) | 8/8 | 15 | 15 |
 
-Die Pipeline hat die Meta-Analyse **nicht** rekonstruiert: 0 von 12
-Gold-Effekten liegen nach der Konversion innerhalb 1 %. Sie liest
-einzelne Werte korrekt, wenn sie im Textfenster stehen - die
-Rekonstruktion der gepoolten Statistik bleibt der Audit-Kette
-vorbehalten (max. Abweichung 3,1e-08 gegen die Autorenwerte).
+**Die 0 von 12 erklaert sie aber nicht.** Die kausale Zuordnung verteilt
+die zwoelf Effekte so:
 
-Fuer die Aussendarstellung heisst das: die Pipeline liefert die
-Extraktion, das Audit die Rekonstruktion. Der Satz "unsere Pipeline hat
-die Meta-Analyse reproduziert" ist mit diesem Lauf nicht belegt.
+* **2 x Schema (Armgroessen)** - S007. Mit den berichteten
+  Armgroessen (300/300 bzw. 504/504) werden 0.0223 und -0.0526
+  getroffen (Gold 0.0223 und -0.0528, Abweichung 0.11 % bzw. 0.40 %). Die Zahlen waren also im Prompt
+  und wurden richtig gelesen; nur die Konversion rechnet mit n/2.
+* **2 x Skalenkonvention (OR aus Prozent)** - S003. Dort steht
+  "the odds ... is +81.2%", also OR 1,812; die Zeile liest 0,812, also
+  den Prozentwert als Proportion. Dasselbe bei +21.9 % (OR 1,219) und
+  der Zeile 0,219. Richtig gelesen, falsch skaliert.
+* **3 x nicht extrahiert** - S002/R001 (0,014), S002/R002 (-0,059),
+  S005/R001 (-2,9 Prozentpunkte). Diese Zeilen stehen nicht im Output.
+* **2 x Dokument ohne Text** - S004 (beide Effekte, 0 Zeilen aus dem
+  PsyArXiv-PDF - wie im Vorlauf).
+* **2 x Studie nicht im Lauf** - S006, keine freie Kopie.
+* **1 x Ausgabelimit** - S001 bei 60k Budget (Abschnitt 1).
 
-## Reproduktion
+Kurz: von den zwoelf Effekten sind **zwei** eine reine Schema-Frage und
+**zwei** eine Skalenfrage. Die uebrigen **acht** scheitern daran, dass die
+Zeile, der Text oder die Quelle fehlt (3 nicht extrahiert, 2 kein Text im
+PDF, 2 Quelle fehlt, 1 Ausgabelimit). Die Textauswahl war die Ursache
+dafuer, dass S001 im Vorlauf gar nichts lieferte - nicht die der 0/12.
+
+
+## 5. Was das fuer die Aussendarstellung heisst
+
+Die Pipeline rekonstruiert die Meta-Analyse weiterhin **nicht**: 0 von 12
+Gold-Effekten liegen nach der Standardkonversion innerhalb 1 %. Was sie
+nach diesem Lauf belegbar kann: die berichteten Werte aus dem Text holen
+(15/15 Zitate im Prompt, S001) und sie mit den richtigen Armgroessen
+rechnerisch auf den Goldwert bringen (S007, 2/2). Die Formulierung
+"die Pipeline hat die Meta-Analyse reproduziert" ist damit weiterhin
+nicht belegt. Belegt ist: die Textauswahl war fehlerhaft und ist behoben,
+und zwei weitere Ursachen (Armgroessen, OR-Skala) sind lokalisiert und
+rechnerisch bestaetigt.
+
+## 6. Verbleibende Fehler, nach Hebel
+
+1. **Armgroessen ins Schema** (`n_treatment`, `n_control`, bei mehreren
+   Armen je Arm eine Zeile). Belegt: bringt S007 2/2 auf den Punkt.
+2. **Skalenregel fuer OR aus Prozentangaben**: steht im Text "+81.2 %",
+   ist OR = 1 + p/100 und nicht p/100. Betrifft S003 (2 Effekte).
+3. **`max_tokens` fuer die Effekt-Extraktion** anheben oder die Extraktion
+   in Abschnitte teilen: bei 60k Prompt schneidet die Antwort ab.
+4. **S004-PDF**: 0 Zeilen aus dem Dokument, Ursache offen (Textgewinnung).
+5. **S002/S005**: die konkreten Vergleichszeilen stehen nicht im Output;
+   ohne Arm- und Kontrastangabe im Schema ist die Auswahl der Zeile
+   nicht steuerbar.
+6. **S006** fehlt als Quelle; 2 von 12 Effekten sind damit nicht
+   erreichbar, unabhaengig von der Pipeline.
+
+## 7. Reproduktion
 
 ```
 .venv/bin/python.exe scripts/phase2b_2512_pipeline_lauf.py --alle --einfach --budget 60000
-python scripts/phase2b_2512_pipeline_abgleich.py
-python scripts/phase2b_2512_pipeline_bericht.py
+.venv/bin/python.exe scripts/phase2b_2512_pipeline_abgleich.py
+.venv/bin/python.exe scripts/phase2b_2512_schema_diagnose.py
+.venv/bin/python.exe scripts/phase2b_2512_pipeline_bericht.py
 ```
 
-Rohdaten: `daten/pipeline_extraktion.json` (50 Zeilen),
-`daten/pipeline_abgleich.json`, `daten/probe_s001.json`, Lauf-DB
-`pipeline_lauf.db` und Log `pipeline_lauf.log` (lokal, gitignoriert).
+Rohdaten: `daten/pipeline_extraktion.json` (47 Zeilen),
+`daten/pipeline_abgleich.json`, `daten/schema_diagnose.json`,
+Vorlauf: `daten/pipeline_extraktion_alt.json`,
+`daten/pipeline_abgleich_alt.json`.
+
+## 8. Commit
+
+Lauf und Auswertung: `f3cb86c`
+
