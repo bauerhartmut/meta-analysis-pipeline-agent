@@ -60,8 +60,8 @@ Neu im Zeilenschema (`StudyEffect`, DB-Migration, Prompt-Felder):
   er ist und die Regel, mit der `effect` daraus wurde.
 
 Pruefung: Schreib-/Lesetest auf einer frischen DB (alle fuenf Spalten
-kommen zurueck), 181 Tests gruen in `test_fulltext`, `test_scales`,
-`test_components`.
+kommen zurueck), Patch-Pruefskript Exit 0, volle Testsuite gruen
+(Abschnitt 5).
 
 Wirkung an S007 (Armgroessen 300/300 bzw. 504/504):
 
@@ -112,7 +112,8 @@ nicht, die Regel darf dort nicht greifen. Der naechste Lauf liefert
 Damit: **1 von 12** ohne Zusatzannahme rekonstruiert, **2 weitere**
 mit den berichteten Armgroessen. Vor Phase 2C waren es 0 von 12.
 
-Tests: 181 gruen (`test_fulltext`, `test_scales`, `test_components`).
+Tests: volle Suite `research_agent/tests` - **1781 bestanden, 2 uebersprungen** in
+431 Sekunden (`python -m pytest research_agent/tests -q`); Auszug davon sind die 8 neuen Skalentests.
 Kein Test wurde abgeschwaecht; die neuen Felder sind additiv, alte
 Zeilen behalten Default `None`/`''`.
 

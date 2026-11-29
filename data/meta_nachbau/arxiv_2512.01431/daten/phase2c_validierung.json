@@ -16,6 +16,14 @@
     "Studie nicht im Lauf (keine freie Kopie)": 2,
     "Schema (Armgroessen) - mit Armen rekonstruiert": 2
   },
+  "tests": {
+    "suite": "research_agent/tests",
+    "passed": 1781,
+    "skipped": 2,
+    "dauer_s": 430.63,
+    "befehl": "python -m pytest research_agent/tests -q",
+    "quelle": "pytest_phase2c.log (lokal, gitignored)"
+  },
   "s004": {
     "budget": 24000,
     "prompt_zeichen": 23623,

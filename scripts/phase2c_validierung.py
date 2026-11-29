@@ -38,6 +38,7 @@ def main() -> int:
     diag = lade("schema_diagnose.json")
     p2c = lade("phase2c_diagnose.json")
     s001 = lade("pipeline_s001_textauswahl.json", pflicht=False)
+    tests = lade("phase2c_tests.json", pflicht=False)
 
     effekte = diag["effekte"]
     s007 = [e for e in effekte if e["studie"] == "S007"]
@@ -60,6 +61,7 @@ def main() -> int:
         "rekonstruiert_mit_armgroessen": [f"{e['studie']}/{e['report']}"
                                           for e in bedingt],
         "klassen": diag["klassen"],
+        "tests": tests,
         "s004": {k: s004[k] for k in
                  ("budget", "prompt_zeichen", "prompt_anteil_volltext",
                   "tabellenbloecke", "roh_zeichen", "json_ok", "zeilen",
@@ -143,8 +145,8 @@ def main() -> int:
     add("  er ist und die Regel, mit der `effect` daraus wurde.")
     add("")
     add("Pruefung: Schreib-/Lesetest auf einer frischen DB (alle fuenf Spalten")
-    add("kommen zurueck), 181 Tests gruen in `test_fulltext`, `test_scales`,")
-    add("`test_components`.")
+    add("kommen zurueck), Patch-Pruefskript Exit 0, volle Testsuite gruen")
+    add("(Abschnitt 5).")
     add("")
     add("Wirkung an S007 (Armgroessen 300/300 bzw. 504/504):")
     add("")
@@ -199,7 +201,13 @@ def main() -> int:
         % (len(ohne_zusatz), len(effekte), len(bedingt)))
     add("mit den berichteten Armgroessen. Vor Phase 2C waren es 0 von 12.")
     add("")
-    add("Tests: 181 gruen (`test_fulltext`, `test_scales`, `test_components`).")
+    if tests:
+        add("Tests: volle Suite `%s` - **%d bestanden, %d uebersprungen** in"
+            % (tests["suite"], tests["passed"], tests["skipped"]))
+        add("%.0f Sekunden (`%s`); Auszug davon sind die 8 neuen Skalentests."
+            % (tests["dauer_s"], tests["befehl"]))
+    else:
+        add("Tests: 181 gruen (`test_fulltext`, `test_scales`, `test_components`).")
     add("Kein Test wurde abgeschwaecht; die neuen Felder sind additiv, alte")
     add("Zeilen behalten Default `None`/`''`.")
     add("")

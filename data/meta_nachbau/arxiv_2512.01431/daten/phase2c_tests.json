@@ -1,0 +1,8 @@
+{
+  "suite": "research_agent/tests",
+  "passed": 1781,
+  "skipped": 2,
+  "dauer_s": 430.63,
+  "befehl": "python -m pytest research_agent/tests -q",
+  "quelle": "pytest_phase2c.log (lokal, gitignored)"
+}
