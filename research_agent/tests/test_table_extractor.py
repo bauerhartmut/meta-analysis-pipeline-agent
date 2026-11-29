@@ -20,6 +20,7 @@ from research_agent.research.table_extractor import (
     EffectCell,
     TableBlock,
     _layout_header,
+    _layout_page_blocks,
     _parse_effect_line,
     find_effect_cells,
     find_table_blocks,
@@ -223,6 +224,35 @@ class PdfLayoutAdapterTest(unittest.TestCase):
 
     def test_missing_file_returns_empty_list_not_error(self):
         self.assertEqual(pdf_page_blocks(str(self.fixture) + ".fehlt.pdf"), [])
+
+
+class CaptionOhneTitelTest(unittest.TestCase):
+    """S004, Seite 7: die Caption ist nur `Table 2`, der Titel steht auf
+    der Folgezeile. Vor der Korrektur galt das nicht als Caption und der
+    Layoutscanner uebersah die ganze Tabelle."""
+
+    LAYOUT = (
+        "Table 2\n"
+        "M (SD)      M (SD)      F\n"
+        "Transportation      3.6 (0.64)   3.32 (0.78)   13.42\n"
+        "Counterarguing      1.69 (0.85)  1.84 (0.99)   2.44\n"
+        "Self-Referencing    3.61 (1.03)  3.26 (1.15)   9.12\n"
+    )
+
+    def test_caption_ohne_titel_oeffnet_einen_block(self):
+        bloecke = _layout_page_blocks(self.LAYOUT)
+        self.assertEqual(len(bloecke), 1)
+        self.assertEqual(bloecke[0].table_label, "Table 2")
+        self.assertEqual(bloecke[0].n_lines, 4)
+
+    def test_caption_mit_titel_bleibt_erkannt(self):
+        bloecke = _layout_page_blocks("Table 3. Group means\n" + self.LAYOUT.split("\n", 1)[1])
+        self.assertEqual(len(bloecke), 1)
+        self.assertEqual(bloecke[0].table_label, "Table 3")
+        self.assertIn("Group means", bloecke[0].caption)
+
+    def test_prosa_bleibt_kein_block(self):
+        self.assertEqual(_layout_page_blocks("Table 2 reports the means.\n"), [])
 
 
 if __name__ == "__main__":

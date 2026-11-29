@@ -27,6 +27,7 @@ CHECKS = (
       "If the text reports no effect size", "select_text_for_effects",
       "MAX_OUTPUT_TOKENS", "last_failure", "n_treatment", "raw_unit")),
     ("research_agent/database.py", ("n_treatment", "raw_unit")),
+    ("research_agent/research/table_extractor.py", ("Titel optional",)),
     ("research_agent/llm/engine.py",
      ('"effects", "effect_rows", "rows",',)),
     ("research_agent/meta/pool_gates.py",
