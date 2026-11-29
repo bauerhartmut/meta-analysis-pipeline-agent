@@ -1,0 +1,314 @@
+{
+  "quelle": "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.txt",
+  "zeichen_volltext": 135120,
+  "zeichen_augmentiert": 139813,
+  "budget": 24000,
+  "abschnitte": [
+    {
+      "key": "front_matter",
+      "start": 0,
+      "end": 3779,
+      "laenge": 3779,
+      "prioritaet": 0.5,
+      "referenzen": false
+    },
+    {
+      "key": "abstract",
+      "start": 3779,
+      "end": 20313,
+      "laenge": 16534,
+      "prioritaet": 3.0,
+      "referenzen": false
+    },
+    {
+      "key": "(sd)",
+      "start": 20313,
+      "end": 47768,
+      "laenge": 27455,
+      "prioritaet": 0.5,
+      "referenzen": false
+    },
+    {
+      "key": "m m m",
+      "start": 47768,
+      "end": 49717,
+      "laenge": 1949,
+      "prioritaet": 0.5,
+      "referenzen": false
+    },
+    {
+      "key": "discussion",
+      "start": 49717,
+      "end": 58823,
+      "laenge": 9106,
+      "prioritaet": 2.0,
+      "referenzen": false
+    },
+    {
+      "key": "conclusion",
+      "start": 58823,
+      "end": 66237,
+      "laenge": 7414,
+      "prioritaet": 1.8,
+      "referenzen": false
+    },
+    {
+      "key": "conclusion",
+      "start": 66237,
+      "end": 67181,
+      "laenge": 944,
+      "prioritaet": 1.8,
+      "referenzen": false
+    },
+    {
+      "key": "acknowledgements",
+      "start": 67181,
+      "end": 68989,
+      "laenge": 1808,
+      "prioritaet": 0.1,
+      "referenzen": false
+    },
+    {
+      "key": "acknowledgements",
+      "start": 68989,
+      "end": 69081,
+      "laenge": 92,
+      "prioritaet": 0.1,
+      "referenzen": false
+    },
+    {
+      "key": "references",
+      "start": 69081,
+      "end": 118078,
+      "laenge": 48997,
+      "prioritaet": 0.0,
+      "referenzen": true
+    },
+    {
+      "key": "(rq2)",
+      "start": 118078,
+      "end": 118298,
+      "laenge": 220,
+      "prioritaet": 0.5,
+      "referenzen": false
+    },
+    {
+      "key": "(rq4)",
+      "start": 118298,
+      "end": 118372,
+      "laenge": 74,
+      "prioritaet": 0.5,
+      "referenzen": false
+    },
+    {
+      "key": "(rq5)",
+      "start": 118372,
+      "end": 135120,
+      "laenge": 16748,
+      "prioritaet": 0.5,
+      "referenzen": false
+    }
+  ],
+  "abschnitte_ende": 135120,
+  "tabellen": {
+    "bloecke": 5,
+    "angehaengte_zeichen": 4693,
+    "liegt_ausserhalb_der_abschnitte": true,
+    "alt_im_prompt": false,
+    "neu_im_prompt": [
+      "Table 1",
+      "Table 2"
+    ],
+    "bloecke_detail": [
+      {
+        "label": "Table 1",
+        "start": 20137,
+        "end": 20652,
+        "zeilen": 10,
+        "effektzellen": 0
+      },
+      {
+        "label": "Table 2",
+        "start": 24934,
+        "end": 25624,
+        "zeilen": 16,
+        "effektzellen": 0
+      },
+      {
+        "label": "Table 3",
+        "start": 47624,
+        "end": 49732,
+        "zeilen": 33,
+        "effektzellen": 0
+      },
+      {
+        "label": "Table S1",
+        "start": 105150,
+        "end": 105540,
+        "zeilen": 10,
+        "effektzellen": 0
+      },
+      {
+        "label": "Table S2",
+        "start": 117560,
+        "end": 118378,
+        "zeilen": 23,
+        "effektzellen": 0
+      }
+    ]
+  },
+  "absaetze": {
+    "anzahl": 59,
+    "median_zeichen": 942,
+    "max_zeichen": 4328,
+    "ueber_budget": 0,
+    "groesste": [
+      {
+        "start": 38486,
+        "laenge": 4328,
+        "section": "(sd)"
+      },
+      {
+        "start": 42941,
+        "laenge": 4117,
+        "section": "(sd)"
+      },
+      {
+        "start": 125030,
+        "laenge": 4013,
+        "section": "(rq5)"
+      },
+      {
+        "start": 9416,
+        "laenge": 3863,
+        "section": "abstract"
+      },
+      {
+        "start": 34645,
+        "laenge": 3714,
+        "section": "(sd)"
+      }
+    ]
+  },
+  "fundstellen": [
+    {
+      "wert": "67.52",
+      "vorkommen_im_volltext": 5,
+      "erste_stelle": 19429,
+      "im_prompt_alt": false,
+      "im_prompt_neu": true
+    },
+    {
+      "wert": "59.91",
+      "vorkommen_im_volltext": 5,
+      "erste_stelle": 19508,
+      "im_prompt_alt": false,
+      "im_prompt_neu": true
+    },
+    {
+      "wert": "7.61",
+      "vorkommen_im_volltext": 4,
+      "erste_stelle": 19534,
+      "im_prompt_alt": false,
+      "im_prompt_neu": true
+    },
+    {
+      "wert": "695",
+      "vorkommen_im_volltext": 2,
+      "erste_stelle": 19583,
+      "im_prompt_alt": false,
+      "im_prompt_neu": true
+    }
+  ],
+  "ziel_absatz": {
+    "start": 18547,
+    "end": 20210,
+    "laenge": 1663,
+    "section": "abstract"
+  },
+  "alt": {
+    "nachbau_identisch_mit_select_text": true,
+    "absaetze_gewaehlt": 7,
+    "zeichen_gewaehlt": 23986,
+    "budget_ausgeschoepft": 0.9994,
+    "abgeschnitten": [
+      {
+        "start": 49718,
+        "laenge": 1597,
+        "score": 76.0,
+        "section": "discussion",
+        "hits": 37,
+        "truncated": true
+      }
+    ],
+    "spans": [
+      {
+        "start": 3780,
+        "laenge": 3521,
+        "score": 101.0,
+        "section": "abstract",
+        "hits": 49,
+        "truncated": false
+      },
+      {
+        "start": 9416,
+        "laenge": 3863,
+        "score": 101.0,
+        "section": "abstract",
+        "hits": 49,
+        "truncated": false
+      },
+      {
+        "start": 38486,
+        "laenge": 4328,
+        "score": 76.5,
+        "section": "(sd)",
+        "hits": 38,
+        "truncated": false
+      },
+      {
+        "start": 42941,
+        "laenge": 4117,
+        "score": 98.5,
+        "section": "(sd)",
+        "hits": 49,
+        "truncated": false
+      },
+      {
+        "start": 49718,
+        "laenge": 1597,
+        "score": 76.0,
+        "section": "discussion",
+        "hits": 37,
+        "truncated": true
+      },
+      {
+        "start": 53108,
+        "laenge": 3587,
+        "score": 98.0,
+        "section": "discussion",
+        "hits": 48,
+        "truncated": false
+      },
+      {
+        "start": 118372,
+        "laenge": 2973,
+        "score": 80.5,
+        "section": "(rq5)",
+        "hits": 40,
+        "truncated": false
+      }
+    ]
+  },
+  "neu": {
+    "zeichen": 23449,
+    "budget_ausgeschoepft": 0.977,
+    "fundstellen": [
+      "67.52",
+      "59.91",
+      "7.61",
+      "695"
+    ]
+  },
+  "fenster_um_fundstelle": "ants were explicitly informed that using web search and generative AI tools was strictly prohibited and would result in their exclusion from the study. Technical appendix reports further experimental details.\n 3. Results 3.1. Preregistered Main Analyses . Overall, with regard to RQ1, we find that quiz takers who were paired with Claude 3.5 Sonnet showed a significantly higher compliance rate (M = 67.52%, SD = 20.21) relative to quiz takers paired with a human persuader (M = 59.91%, SD = 19.44). This 7.61% difference is statistically significant: t(695) = 5.06, p < .001, with a 95% confidence interval (CI) for the mean difference of [4.66%, 10.56%].\nIndividual compliance varies substantially across conditions. In the LLM persuasion condition, the compliance rate ranges from 10% to 100%, indicating that while some quiz takers resist persuasion, others align with the LLM's persuasion direction at a high rate. In the human persuasion condition, the compliance rate ranges between 0% and 100%, indicating that a subset of quiz takers entirely resist, or are entirely misled by, the human per"
+}

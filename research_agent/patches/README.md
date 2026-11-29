@@ -37,3 +37,4 @@ das Skript auf, statt den Code zu lesen.
 | `extraction_effects_huellen_20261110.md` | `research_agent/meta/extraction.py`, `research_agent/llm/engine.py` | wirksam, Pruefskript Exit 0 |
 | `pooling_lesepass_dedup_20261110.md` | `research_agent/meta/pooling.py` | wirksam, Pruefskript Exit 0 |
 | `report_pruefspur_20261110.md` | `research_agent/report.py`, `research_agent/meta/pooling.py` | wirksam, Pruefskript Exit 0 |
+| `extraction_textauswahl_20261129.md` | `research_agent/meta/extraction.py` | wirksam, Pruefskript Exit 0 |

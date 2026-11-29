@@ -24,7 +24,7 @@ REPO = Path(__file__).resolve().parent.parent
 CHECKS = (
     ("research_agent/meta/extraction.py",
      ("Answer with ONE JSON object", "holds one object per",
-      "If the text reports no effect size")),
+      "If the text reports no effect size", "select_text_for_effects")),
     ("research_agent/llm/engine.py",
      ('"effects", "effect_rows", "rows",',)),
     ("research_agent/meta/pool_gates.py",

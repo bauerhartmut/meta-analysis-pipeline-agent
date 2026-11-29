@@ -353,6 +353,177 @@ def _terms(terms: Optional[Iterable[str]]) -> List[str]:
     return out
 
 
+# --- results-prioritised selection (effect extraction) ---------------------
+# `select_text` ranks paragraphs by how often the *topic* occurs in them. That
+# is right for "does this paper discuss X" and wrong for "which number does
+# this paper report": a results paragraph states "M = 67.52%, SD = 20.21,
+# t(695) = 5.06" and mentions the topic twice, while a prose paragraph repeats
+# "the study of ... and the ..." fifty times. Measured on S001
+# (arXiv 2505.09662, 135 120 chars, 24 000 budget): the paragraph holding the
+# reported effect scored 3.0, two abstract paragraphs scored 101.0, and the
+# budget was spent before the effect was ever reachable - 0 rows extracted.
+#
+# Two further defects of the same path, both measured on that paper:
+#   * the two-column PDF glues the heading into a line ("3. Results 3.1. ..."),
+#     so `results` is missing from the section map and the numeric text is
+#     scored with the priority of whatever block swallowed it;
+#   * `augment_document_text` APPENDS its table blocks, which therefore sit
+#     behind the end of every section and were never scored at all - the table
+#     path was silently unreachable.
+# Hence this selector: stopwords do not count as topic hits, reported estimates
+# are recognised as such, appended text is treated as results, and a paragraph
+# too large for one budget slot is split at sentence ends instead of competing
+# as a 4 000-char monolith.
+_SELECT_STOPWORDS = frozenset("""
+ a an the and or but if then than that this these those there their they them
+ of in on at to for from with by as is are was were be been being has have had
+ do does did not no nor so such very much many more most less least some any
+ all each both other same own only just also into over under between among
+ across during after before about above below up down out off again further
+ once here when where why how what which who whom whose can could may might
+ must should would will shall it its i we you he she our your his her us
+ per via et al e.g i.e
+""".split())
+
+# A reported estimate - interval, test statistic, group mean/SD, ratio measure.
+# Deliberately narrow: these tokens are what a quantitative synthesis needs, so
+# a paragraph carrying one is worth prompt space regardless of its wording.
+_RESULT_MARKER_RE = re.compile(
+    r"(?:9[05]\s*%\s*(?:CI|confidence)|confidence\s+interval|\bCI\s*[=:\[]"
+    r"|\bp\s*[<>=]\s*[.0-9]|\bt\s*\(\s*\d+\s*\)|\bF\s*\(\s*\d+\s*[,)]"
+    r"|\b[MS]D?\s*[=:]\s*[-\u2212]?\d|\bSMD\b|\bHedges|\bCohen"
+    r"|\beffect\s+size|\b(?:OR|HR|RR)\s*[=:]|\bodds\s+ratio"
+    r"|\bmean\s+differ|\bR\s*2\s*=)",
+    re.IGNORECASE,
+)
+
+# One prompt block. A single PDF paragraph can be a whole page (4 328 chars on
+# S001 = 18 % of the budget); splitting at sentence ends makes the ranking
+# comparable between prose and numbers and stops one block from being cut
+# mid-value at the budget edge.
+_WINDOW_CHARS = 1800
+# Share of the budget reserved for paragraphs that carry a reported estimate.
+_MUST_SHARE = 0.6
+
+
+def _prompt_windows(text: str, start: int, end: int,
+                    limit: int = _WINDOW_CHARS) -> List[dict]:
+    """Split ``text[start:end]`` into <= ``limit`` char windows at sentence ends.
+
+    Offsets stay exact: every window is a literal slice of ``text``, so a quote
+    taken from the prompt is still a quote from the stored document.
+    """
+    body = text or ""
+    stop_all = min(int(end), len(body))
+    out: List[dict] = []
+    pos = max(0, int(start))
+    while pos < stop_all:
+        stop = min(pos + limit, stop_all)
+        if stop < stop_all:
+            window = body[pos:stop]
+            cut = -1
+            for match in re.finditer(r"[.!?](?:\s|$)", window):
+                if match.end() >= limit // 2:
+                    cut = match.end()
+            if cut > 0:
+                stop = pos + cut
+        chunk = body[pos:stop]
+        if chunk.strip():
+            out.append({"start": pos, "end": stop, "text": chunk})
+        pos = stop
+    return out
+
+
+def select_text_for_effects(
+    text: str,
+    terms: Optional[Iterable[str]] = None,
+    budget: int = 24000,
+    sections: Optional[Sequence[dict]] = None,
+    window_chars: int = _WINDOW_CHARS,
+) -> str:
+    """Prompt text for the effect extractor: results before prose.
+
+    Difference to `select_text` (which the fact extractor keeps using):
+
+    * topic hits ignore stopwords, so a long generic paragraph cannot outrank a
+      short numeric one;
+    * a paragraph that states an estimate (CI, p, t/F, M/SD, OR/HR, effect
+      size) is ranked as a result whatever its section was called - the section
+      map of a two-column PDF often has no `results` at all;
+    * text appended after the section map (the detected table blocks) is scored
+      as results instead of being unreachable;
+    * a block that does not fit is skipped, not a reason to stop filling.
+
+    Quotes are still verified against the full document, so this changes what
+    the model reads, never what counts as evidence.
+    """
+    body = text or ""
+    if budget <= 0 or len(body) <= budget:
+        return body
+    sections = list(sections or split_sections(body))
+    wanted = [term for term in _terms(terms) if term not in _SELECT_STOPWORDS]
+
+    regions = [(int(s.get("start", 0)), int(s.get("end", len(body))),
+                str(s.get("key", "")), bool(s.get("is_references")))
+               for s in sections]
+    covered = max((region[1] for region in regions), default=0)
+    if covered < len(body):
+        regions.append((covered, len(body), "results", False))
+
+    windows: List[dict] = []
+    for start, end, key, is_references in regions:
+        if is_references:
+            continue
+        priority = SECTION_PRIORITY.get(key, 0.5)
+        for chunk in paragraphs(body, start, end):
+            pieces = (_prompt_windows(body, chunk["start"], chunk["end"], window_chars)
+                      if len(chunk["text"]) > window_chars else [chunk])
+            for piece in pieces:
+                lowered = piece["text"].lower()
+                hits = sum(lowered.count(term) for term in wanted)
+                digits = sum(char.isdigit() for char in piece["text"])
+                density = digits / max(1, len(piece["text"]))
+                marker = bool(_RESULT_MARKER_RE.search(piece["text"]))
+                windows.append({
+                    **piece, "key": key, "hits": hits, "density": density,
+                    "marker": marker,
+                    "score": (priority + 1.5 * min(hits, 6)
+                              + (2.5 if marker else 0.0)
+                              + (0.8 if density >= 0.06 else 0.0)),
+                })
+    if not windows:
+        return body[:budget]
+
+    picked: List[dict] = []
+    used = 0
+    must_cap = max(0, int(budget * _MUST_SHARE))
+    for window in sorted((w for w in windows if w["marker"]),
+                         key=lambda w: (-SECTION_PRIORITY.get(w["key"], 0.5),
+                                        w["start"])[:2]):
+        size = len(window["text"]) + 2
+        if used + size > must_cap:
+            continue
+        picked.append(window)
+        used += size
+
+    taken = {window["start"] for window in picked}
+    for window in sorted(windows, key=lambda w: (-w["score"], w["start"])):
+        if window["start"] in taken:
+            continue
+        size = len(window["text"]) + 2
+        if used + size > budget:
+            continue
+        picked.append(window)
+        taken.add(window["start"])
+        used += size
+        if used >= budget * 0.95:
+            break
+    if not picked:
+        return body[:budget]
+    picked.sort(key=lambda window: window["start"])
+    return "\n\n".join(window["text"] for window in picked)
+
+
 def select_text(
     text: str,
     terms: Optional[Iterable[str]] = None,

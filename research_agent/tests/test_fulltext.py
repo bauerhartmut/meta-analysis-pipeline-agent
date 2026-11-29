@@ -30,6 +30,7 @@ from research_agent.research.fulltext import (
     page_offsets,
     section_for_offset,
     select_text,
+    select_text_for_effects,
     split_sections,
 )
 
@@ -254,6 +255,48 @@ class TestSelectText(unittest.TestCase):
         document = f"Introduction\n{filler}\n\nResults\nThe heritability estimate rose with age.\n"
         selection = select_text(document, ["heritability", "age"], budget=300)
         self.assertIn("heritability estimate rose", selection)
+
+
+class TestSelectTextForEffects(unittest.TestCase):
+    """The effect path must reach the numbers, not the most topical prose."""
+
+    NUMBERS = ("The observed difference was M = 67.52%, SD = 20.21, "
+               "t(695) = 5.06, 95% CI [4.66, 10.56].")
+
+    def test_numeric_paragraph_without_topic_words_is_kept(self):
+        # Prose repeats the topic-obscuring stopwords; the effect paragraph
+        # names none of them. Topic-word ranking alone loses the number.
+        prose = ("The study of the topic is about the effect of the discussion "
+                 "and the results of the topic. ") * 40
+        document = f"Abstract\n{prose}\n\nResults\n{self.NUMBERS}\n"
+        selection = select_text_for_effects(document, ["topic", "effect"],
+                                           budget=600)
+        self.assertIn("67.52", selection)
+        self.assertLessEqual(len(selection), 600)
+
+    def test_appended_table_blocks_are_reachable(self):
+        # augment_document_text appends its blocks; the section map does not
+        # cover them, and they used to be scored out of existence.
+        original = ("Abstract\nNothing quantitative here at all.\n\n"
+                    "Results\nProse only, no numbers reported.\n")
+        appended = (original + "\n=== Detected table blocks (verbatim) ===\n"
+                    "[[Table 1 | Means]]\nGroup   n   M   SD\n"
+                    "AI  354  67.52  20.21\nHuman  354  59.91  19.44\n")
+        selection = select_text_for_effects(
+            appended, ["persuasion"], budget=200,
+            sections=split_sections(original))
+        self.assertIn("67.52", selection)
+
+    def test_budget_is_respected(self):
+        document = ("Results\n" + (self.NUMBERS + " ") * 60)
+        selection = select_text_for_effects(document, ["difference"], budget=900)
+        self.assertLessEqual(len(selection), 900)
+        self.assertIn("67.52", selection)
+
+    def test_short_text_is_returned_whole(self):
+        text = f"Results\n{self.NUMBERS}\n"
+        self.assertEqual(select_text_for_effects(text, ["difference"], budget=5000),
+                         text)
 
 
 class TestPdfExtraction(unittest.TestCase):
