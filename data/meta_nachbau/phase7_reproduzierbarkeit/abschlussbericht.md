@@ -15,6 +15,30 @@ Nach Phase 6 blieben zwei methodische Unsicherheiten:
    (Liang-Zeger). Ob die gedruckten Intervalle diese Rechnung tragen, war
    offen.
 
+## Herkunft der Zahlen: Harness oder Agent
+
+Die Validierung trennt zwei Leistungen, die leicht verwechselt werden. Der
+Harness ist der Produktionspfad, der aus einem Dokument Zeilen extrahiert
+(`pipeline_extraktion_phase5.json`). Alles, was in diesem Bericht gerechnet
+wird — R-Modell, Cluster-Varianz, Goldkorrektur —, ist Agentenarbeit.
+
+| Zahl | Quelle | Urheber |
+|---|---|---|
+| S003 OR 1,812 / 1,219 / 0,843 mit CIs | `pipeline_extraktion_phase5.json`, 33 S003-Zeilen | **Harness** |
+| S001 Mittelwertsdifferenz 7,61 Prozentpunkte | dieselbe Datei, 49 S001-Zeilen (`mean_diff`, teils `disputed`) | **Harness** |
+| S001 g = 0,3834 | `scripts/phase5_blind_extraktion.py`, von Hand gepflegte Lesungstabelle M 67,52 / SD 20,21 / n 354 | **Agent** (manuelle Lesung, dann gerechnet) |
+| S001 t = 5,062, d = 0,3835, g = 0,3831 | `scripts/s001_nachrechnen.py` auf den OSF-Rohdaten | **Agent** |
+| S003 Koeffizienten, SEs, CIs, logLik, dof (R und Python) | `s003_clm_r.json`, `s003_clm.json` | **Agent** |
+| Cluster-SE CR0/CR1, Score-Kontrolle | `s003_clm.json` | **Agent** |
+| Gold-Patch S001 | `gold_patch_s001.json` | **Agent** |
+
+Konsequenz für die Bewertung: In dieser externen Validierung ist die
+Extraktionsdimension **nur für S003** durch einen echten Harness-Lauf belegt.
+Für S001 hat der Harness die Differenz (7,61) korrekt gelesen, aber keine
+effektstarke Zeile (g) geliefert; das g stammt aus einer manuellen Lesung.
+Die frühere Formulierung in Phase 6, "der Harness las g = 0,3834", ist dort
+korrigiert.
+
 ## 2. Phase 1: R-Umgebung
 
 R war auf dem Rechner nicht installiert. Zwei Wege wurden versucht, beide

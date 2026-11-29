@@ -165,14 +165,22 @@ angewendet, Gold bleibt unverändert): die ganze Zeile in Prozent führen
 `M_diff = 7.61`), dann `hedges_g = 0.3834`, `n_total = 697` (bzw. 708 mit
 Anmerkung „11 ohne Antwort"). Vollständiger Patch: siehe Phase 7.
 
-Der Harness las für S001 g = 0,3834 und traf damit den korrekten Wert auf
-0,08 % genau — der Fehler sitzt im Gold, nicht in der Extraktion.
+> **Korrektur (Phase 7):** Die frühere Fassung sagte hier, *der Harness* habe
+> g = 0,3834 gelesen. Das ist falsch. Der Harness-Lauf
+> (`pipeline_extraktion_phase5.json`, 49 S001-Zeilen) enthält **keine** Zeile
+> mit g = 0,3834; er liest die Mittelwertsdifferenz **7,61 Prozentpunkte**
+> (`mean_diff`, mehrfach, teils als `disputed`) und trifft damit die gedruckte
+> Differenz exakt. Die Armwerte M 67,52 / SD 20,21 / n 354 und die Rechnung
+> zum g stehen in `scripts/phase5_blind_extraktion.py` in einer von Hand
+> gepflegten Lesungstabelle — das ist eine Agentenleistung, keine
+> Harness-Zeile. Der Befund (Gold falsch, korrekter Wert nachrechenbar)
+> bleibt; die Zuordnung zur Extraktionsdimension ändert sich.
 
 ## 7. Die drei Bewertungsdimensionen
 
 | Dimension | S003 | S001 |
 |---|---|---|
-| **A. Extraction Accuracy** | Beide Ziel-ORs und beide CIs zeichengenau gelesen, Belegstelle vorhanden | g = 0,3834 gelesen, korrekt (0,3831) |
+| **A. Extraction Accuracy** | Beide Ziel-ORs und beide CIs zeichengenau gelesen, Belegstelle vorhanden | Harness liest 7,61 Prozentpunkte (`mean_diff`), gedruckt sind 7,61 — korrekt. g = 0,3834 ist **keine** Harness-Zeile, sondern eine Rechnung aus manuell gelesenen Armwerten |
 | | Einschränkung: derselbe OR-Wert erscheint mit zwei verschiedenen Belegstellen, eine davon aus einer anderen Analyse (N = 900); das ist eine Kontext-, keine Wertschwäche | p-Wert nur als „< 0,01" gelesen, nicht als Zahl |
 | **B. Statistical Reproducibility** | **vollständig**: OR 1,8121 / 1,2188 / 0,8429 bei exakten CIs | **vollständig**: M, SD, t, df exakt |
 | **C. Gold Standard Validity** | Gold-OR 1,812 und 1,219 stimmen mit dem Paper und dem Modell überein | **fehlerhaft**: SD_treatment in falscher Einheit, d/g leer, n falsch |
