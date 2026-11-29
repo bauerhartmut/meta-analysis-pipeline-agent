@@ -39,6 +39,9 @@ def messe(pdf: Path, text: str) -> dict:
         "zellen": len(zellen),
         "belegt": sum(1 for z in zellen if z.belegt),
         "mit_arm": sum(1 for z in zellen if z.arm),
+        # Abstention Quality: offen ist erlaubt, aber der Grund muss dranstehen.
+        "offen_mit_grund": sum(1 for z in zellen if not z.arm and z.gruppe_raw),
+        "offen_ohne_grund": sum(1 for z in zellen if not z.arm and not z.gruppe_raw),
         "tabelle": sorted({z.tabelle for z in zellen if z.tabelle}),
         "zeilen_labels": len({z.zeile for z in zellen if z.zeile}),
         "beispiele": [z.to_dict() for z in zellen[:3]],
@@ -64,16 +67,22 @@ def main() -> int:
     md = ["# Phase 3: M(SD)-Lesung aus dem PDF-Layout\n",
           "Kein Goldzugriff: das Messskript liest nur PDF und gespeicherten",
           "Text. Bewertet wird die Extraktionsleistung, nicht die Trefferquote.\n",
-          "| Studie | Zellen | belegt | mit Armzuordnung | Tabellen | Zeilenlabels |",
-          "|---|---:|---:|---:|---|---:|"]
+          "| Studie | Zellen | belegt | mit Armzuordnung | offen mit Grund | offen ohne Grund | Tabellen |",
+          "|---|---:|---:|---:|---:|---:|---|"]
     for e in ergebnisse:
-        md.append("| %s | %d | %d | %d | %s | %d |" % (
+        md.append("| %s | %d | %d | %d | %d | %d | %s |" % (
             e["studie"], e["zellen"], e["belegt"], e["mit_arm"],
-            ", ".join(e["tabelle"]) or "-", e["zeilen_labels"]))
+            e["offen_mit_grund"], e["offen_ohne_grund"],
+            ", ".join(e["tabelle"]) or "-"))
     md.append("")
     md.append("Zelle = ein M(SD)-Paar. *belegt* = das Paar steht so im")
     md.append("gespeicherten Dokumenttext. *mit Armzuordnung* = die Spalte")
-    md.append("traegt ein eindeutiges Label aus dem mehrzeiligen Kopf.\n")
+    md.append("traegt ein eindeutiges Label aus dem mehrzeiligen Kopf.")
+    md.append("*offen mit Grund* = ein Gruppenlabel wurde erkannt, ist aber")
+    md.append("mehrdeutig; *offen ohne Grund* = gar kein Label gefunden.\n")
+    md.append("Abstention Quality: offen ist zulaessig, solange der Grund")
+    md.append("dokumentiert ist - eine hohe Zuordnungsquote mit falschen")
+    md.append("Zuordnungen waere schlechter.\n")
     md.append("## Beispiele\n")
     for e in ergebnisse:
         if not e["beispiele"]:
@@ -91,10 +100,12 @@ def main() -> int:
     md.append("SE um. Zellen ohne Beleg zaehlen als unbelegt, nicht als Fund.")
     BERICHT.write_text("\n".join(md) + "\n", encoding="utf-8")
 
-    print("%-6s %8s %8s %10s %8s" % ("Studie", "Zellen", "belegt", "mit Arm", "Tabellen"))
+    print("%-6s %8s %8s %8s %8s %8s" % ("Studie", "Zellen", "belegt", "Arm",
+                                        "offen+G", "offen-G"))
     for e in ergebnisse:
-        print("%-6s %8d %8d %10d %8d" % (e["studie"], e["zellen"], e["belegt"],
-                                         e["mit_arm"], len(e["tabelle"])))
+        print("%-6s %8d %8d %8d %8d %8d" % (
+            e["studie"], e["zellen"], e["belegt"], e["mit_arm"],
+            e["offen_mit_grund"], e["offen_ohne_grund"]))
     print("\ngeschrieben:", ZIEL.name, "und", BERICHT.name)
     return 0
 

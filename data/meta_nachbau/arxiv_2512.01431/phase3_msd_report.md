@@ -3,15 +3,21 @@
 Kein Goldzugriff: das Messskript liest nur PDF und gespeicherten
 Text. Bewertet wird die Extraktionsleistung, nicht die Trefferquote.
 
-| Studie | Zellen | belegt | mit Armzuordnung | Tabellen | Zeilenlabels |
-|---|---:|---:|---:|---|---:|
-| S001 | 20 | 20 | 0 | Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1), Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1) | 8 |
-| S002 | 0 | 0 | 0 | - | 0 |
-| S004 | 179 | 179 | 3 | Table 1, Table 2, Table 3 | 27 |
+| Studie | Zellen | belegt | mit Armzuordnung | offen mit Grund | offen ohne Grund | Tabellen |
+|---|---:|---:|---:|---:|---:|---|
+| S001 | 20 | 20 | 0 | 0 | 20 | Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1), Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1) |
+| S002 | 0 | 0 | 0 | 0 | 0 | - |
+| S004 | 179 | 179 | 3 | 162 | 14 | Table 1, Table 2, Table 3 |
 
 Zelle = ein M(SD)-Paar. *belegt* = das Paar steht so im
 gespeicherten Dokumenttext. *mit Armzuordnung* = die Spalte
 traegt ein eindeutiges Label aus dem mehrzeiligen Kopf.
+*offen mit Grund* = ein Gruppenlabel wurde erkannt, ist aber
+mehrdeutig; *offen ohne Grund* = gar kein Label gefunden.
+
+Abstention Quality: offen ist zulaessig, solange der Grund
+dokumentiert ist - eine hohe Zuordnungsquote mit falschen
+Zuordnungen waere schlechter.
 
 ## Beispiele
 

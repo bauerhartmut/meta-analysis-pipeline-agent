@@ -5,6 +5,8 @@
       "zellen": 20,
       "belegt": 20,
       "mit_arm": 0,
+      "offen_mit_grund": 0,
+      "offen_ohne_grund": 20,
       "tabelle": [
         "Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)",
         "Table 2. Accuracy by Persuasion Direction and Persuader type (Study 1)"
@@ -549,6 +551,8 @@
       "zellen": 0,
       "belegt": 0,
       "mit_arm": 0,
+      "offen_mit_grund": 0,
+      "offen_ohne_grund": 0,
       "tabelle": [],
       "zeilen_labels": 0,
       "beispiele": [],
@@ -559,6 +563,8 @@
       "zellen": 179,
       "belegt": 179,
       "mit_arm": 3,
+      "offen_mit_grund": 162,
+      "offen_ohne_grund": 14,
       "tabelle": [
         "Table 1",
         "Table 2",
