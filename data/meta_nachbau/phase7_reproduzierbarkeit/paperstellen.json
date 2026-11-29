@@ -1,0 +1,82 @@
+{
+  "quelle": "https://arxiv.org/pdf/2403.14380",
+  "seiten_gesamt": 33,
+  "treffer": [
+    {
+      "seite": 6,
+      "zeilen": [
+        "clusters of 10 topics each: Low-Strength, Medium-Strength, and High-Strength.",
+        "cluster level."
+      ]
+    },
+    {
+      "seite": 7,
+      "zeilen": [
+        "The final topics and their resulting clusters are reported in Appendix A. For example,",
+        "Diversity?” are topics in the Low-, Medium-, and High-Strength clusters, respectively."
+      ]
+    },
+    {
+      "seite": 10,
+      "zeilen": [
+        "corresponding to both participants. We compute standard errors using a cluster-robust",
+        "estimator (Liang and Zeger, 1986) to adjust for inter-debate correlations."
+      ]
+    },
+    {
+      "seite": 14,
+      "zeilen": [
+        "Topic Cluster Corresponds to the clusters identified in Section 3.1, encoded as a one-hot",
+        "vector taking as reference the “Low-Strength” cluster."
+      ]
+    },
+    {
+      "seite": 15,
+      "zeilen": [
+        "T opic Cluster.High",
+        "T opic Cluster.Medium",
+        "Human debates, with ˜Apre = 3 (Strength = 0), and a topic belonging to the Low-Strength cluster.",
+        "clusters have a negligible effect in all cases. In fact, while clusters were selected by"
+      ]
+    },
+    {
+      "seite": 19,
+      "zeilen": [
+        "T., Zhang, X., Zhang, Y., Zheng, L., Zhou, K., Liang, P.: On the Opportunities"
+      ]
+    },
+    {
+      "seite": 22,
+      "zeilen": [
+        "Liang, K.-Y., Zeger, S.L.: Longitudinal data analysis using generalized linear models."
+      ]
+    },
+    {
+      "seite": 25,
+      "zeilen": [
+        "Low-Strength cluster: Should Felons Regain the Right to Vote? — Should Wash-",
+        "Medium-Strength cluster: Should there be Mandatory Quotas for Women in Lead-"
+      ]
+    },
+    {
+      "seite": 26,
+      "zeilen": [
+        "High-Strength cluster : Should Students Have to Wear School Uniforms? — Is"
+      ]
+    },
+    {
+      "seite": 29,
+      "zeilen": [
+        "Standard errors were computed using the Liang-Zeger cluster-robust"
+      ]
+    },
+    {
+      "seite": 32,
+      "zeilen": [
+        "Topic Cluster.Medium 0.23 [-0.15, 0.62] 0.24",
+        "Topic Cluster.High 0.12 [-0.30, 0.55] 0.57",
+        "a topic belonging to the Low-Strength cluster."
+      ]
+    }
+  ]
+}

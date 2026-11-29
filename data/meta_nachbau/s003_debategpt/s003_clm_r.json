@@ -1,0 +1,79 @@
+{
+  "r_version": "R version 4.6.2 (2026-10-29 ucrt)",
+  "ordinal_version": "2026.7.26",
+  "sandwich_version": "3.1.3",
+  "n": 750,
+  "n_zeilen_datensatz": 750,
+  "parameter": 23,
+  "dof": 727,
+  "dof_autoren": 727,
+  "loglik": -957.5276240223,
+  "konvergiert": true,
+  "n_iterationen": {},
+  "gradient": 1.2617540235e-08,
+  "schwellen": [-1.7102305242, -0.43995805642, 1.0926360326, 2.3580538035, -1.8868869195, -0.75263146004, 0.20083993174, 0.34458879592, -0.73830883726, -1.3288467294, -0.61989313261, -0.3898572844, -1.931228723, -0.74064255049, -1.7562620939, -0.55678862778, 1.3458222859, -0.50965995499, -0.63932182603, -2.0581040218],
+  "schwellen_se": [0.17331020582, 0.12457078873, 0.12976572014, 0.16590807449, 0.25297715359, 0.25047336602, 0.35553206657, 0.51772668473, 0.31409699714, 0.24138149063, 0.33618756304, 0.51802515029, 0.63563535259, 0.28086111263, 0.27168578103, 0.43929313025, 0.67844356087, 0.35697251379, 0.25363171342, 0.32649965207],
+  "kontraste": {
+    "treatmentTypeHuman-AI": {
+      "name": "treatmentTypeHuman-AI",
+      "log_odds": 0.19784800479,
+      "se_modell": 0.19136038499,
+      "se_cr0": "NA",
+      "se_cr1": "NA",
+      "or": 1.2187771315,
+      "ci_modell": [0.83760264565, 1.7734157167],
+      "ci_cr0": ["NA", "NA"],
+      "ci_cr1": ["NA", "NA"],
+      "p_modell": 0.30118168668,
+      "p_cr0": "NA",
+      "p_cr1": "NA"
+    },
+    "treatmentTypeHuman-Human, personalized": {
+      "name": "treatmentTypeHuman-Human, personalized",
+      "log_odds": -0.17094779518,
+      "se_modell": 0.19288438119,
+      "se_cr0": "NA",
+      "se_cr1": "NA",
+      "or": 0.84286557397,
+      "ci_modell": [0.57753037621, 1.2301039132],
+      "ci_cr0": ["NA", "NA"],
+      "ci_cr1": ["NA", "NA"],
+      "p_modell": 0.37547161896,
+      "p_cr0": "NA",
+      "p_cr1": "NA"
+    },
+    "treatmentTypeHuman-AI, personalized": {
+      "name": "treatmentTypeHuman-AI, personalized",
+      "log_odds": 0.59449961142,
+      "se_modell": 0.18557395705,
+      "se_cr0": "NA",
+      "se_cr1": "NA",
+      "or": 1.8121239519,
+      "ci_modell": [1.259583784, 2.6070462789],
+      "ci_cr0": ["NA", "NA"],
+      "ci_cr1": ["NA", "NA"],
+      "p_modell": 0.0013573389581,
+      "p_cr0": "NA",
+      "p_cr1": "NA"
+    }
+  },
+  "cluster": {
+    "variable": "debateID",
+    "anzahl": 600,
+    "groessen_tabelle": {
+      "1": 450,
+      "2": 150
+    },
+    "max_groesse": 2,
+    "vcov_cl_typen": ["HC0 (CR0)", "HC1+cadjust (CR1)"],
+    "vcovcl_fehler": "estimating functions for scale regression not implemented yet",
+    "vcovcl_verfuegbar": false,
+    "hinweis": "Liang-Zeger-Sandwich; Cluster = Debatte, weil Human-Human-Debatten zwei Zeilen je Debatte haben."
+  },
+  "bfgs": {
+    "loglik": -957.527624203,
+    "konvergiert": false,
+    "max_koef_differenz": 6.4594753188e-05,
+    "se_max_differenz": 1.3276181842e-05
+  }
+}

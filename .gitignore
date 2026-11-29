@@ -214,3 +214,14 @@ data/meta_nachbau/arxiv_2512.01431/*.log
 
 # Phase 2C: Volltexte von Prompts und Modellantworten (Paper-Text)
 data/meta_nachbau/arxiv_2512.01431/phase2c/
+
+# --- lokale R-Umgebung (Phase 7), nicht im Repo ---
+.r-env/
+.r-env-dl/
+.R-cran/
+data/meta_nachbau/phase7_reproduzierbarkeit/quellen/
+data/meta_nachbau/phase7_reproduzierbarkeit/r_cran_install.log
+data/meta_nachbau/s003_debategpt/debategpt.csv
+data/meta_nachbau/s003_debategpt/process_data.py
+data/meta_nachbau/s003_debategpt/regressionAnalysisR.ipynb
+data/meta_nachbau/s001_schoenegger/osf/

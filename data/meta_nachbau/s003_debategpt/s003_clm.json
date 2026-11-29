@@ -55,7 +55,142 @@
       "abweichung_prozent": 0.006805559939859762
     }
   },
+  "score_kontrolle": {
+    "beobachtungen_geprueft": 25,
+    "parameter_geprueft": 23,
+    "max_absolute_abweichung": 1.811530536688366e-09,
+    "max_relative_abweichung": 7.792906738050812e-09,
+    "seed": 20261129,
+    "log_p_summe": -957.5276240224339
+  },
   "hinweis": "Nachbau von ordinal::clm(y ~ treatmentType, nominal = ~ sideAgreementPreTreatment, link='logit') aus dem Autoren-Notebook; Vorbehandlung schwellig spezifisch.",
+  "cluster_se": {
+    "variable": "debateID",
+    "hinweis": "Liang-Zeger-Sandwich (Liang & Zeger 1986); Cluster = Debatte, weil Human-Human-Debatten zwei Zeilen haben.",
+    "n_cluster": 600,
+    "cluster_groessen": {
+      "1": 450,
+      "2": 150
+    },
+    "max_cluster_groesse": 2,
+    "korrektur_cr1": 1.031981316866947,
+    "korrektur_formel": "G/(G-1) * (n-1)/(n-p)",
+    "score_summe_max": 7.48233245244645e-05,
+    "gegenprobe_topic": {
+      "n_cluster": 30,
+      "se_cr1": {
+        "Human-AI": 0.19943491146662215,
+        "Human-Human, personalized": 0.23356987845885704,
+        "Human-AI, personalized": 0.1527255458964302
+      },
+      "hinweis": "Liang-Zeger mit Cluster = Thema statt Debatte; nur zur Gegenprobe, der Preprint nennt Debatten."
+    },
+    "ohne_cluster": {
+      "hinweis": "Kontrolle: Sandwich mit einer Beobachtung je Cluster muss die modellbasierten SEs naeherungsweise reproduzieren.",
+      "max_relative_abweichung_se": 0.050602584785494176
+    },
+    "kontraste": {
+      "Human-AI": {
+        "log_odds": 0.19784828711971705,
+        "se_modell": 0.1913593717300435,
+        "se_cr0": 0.19455675851415744,
+        "se_cr1": 0.19764336496945428,
+        "ci_modell": [
+          0.8376045455770935,
+          1.7734126954781215
+        ],
+        "ci_cr0": [
+          0.8323718894425995,
+          1.7845611483964408
+        ],
+        "ci_cr1": [
+          0.8273515421694347,
+          1.7953898182405261
+        ],
+        "p_cr0": 0.30919239722447633,
+        "p_cr1": 0.3168090039997037,
+        "ci_papier": [
+          0.838,
+          1.773
+        ],
+        "abstand_modell": 0.0004719026526329717,
+        "abstand_cr0": 0.006716122383532697,
+        "abstand_cr1": 0.0127069902512712,
+        "se_topic_cr1": 0.19943491146662215,
+        "ci_topic_cr1": [
+          0.8244515020974189,
+          1.8017051714232675
+        ],
+        "abstand_topic": 0.01619017000748313
+      },
+      "Human-Human, personalized": {
+        "log_odds": -0.17094776055177918,
+        "se_modell": 0.19288551667316334,
+        "se_cr0": 0.20036373919711045,
+        "se_cr1": 0.2035424723109653,
+        "ci_modell": [
+          0.5775291109111035,
+          1.230106693430741
+        ],
+        "ci_cr0": [
+          0.5691259726603192,
+          1.2482692042010641
+        ],
+        "ci_cr1": [
+          0.5655912251502976,
+          1.2560704505167468
+        ],
+        "p_cr0": 0.39355554772988777,
+        "p_cr1": 0.40098529019262363,
+        "ci_papier": [
+          0.578,
+          1.23
+        ],
+        "abstand_modell": 0.0008146870050111943,
+        "abstand_cr0": 0.01535298847695643,
+        "abstand_cr1": 0.02146846859810103,
+        "se_topic_cr1": 0.23356987845885704,
+        "ci_topic_cr1": [
+          0.5332652553356454,
+          1.3322120987156802
+        ],
+        "abstand_topic": 0.08309926724852046
+      },
+      "Human-AI, personalized": {
+        "log_odds": 0.5944992609045089,
+        "se_modell": 0.18557591921965502,
+        "se_cr0": 0.1747594819516032,
+        "se_cr1": 0.17753200833020702,
+        "ci_modell": [
+          1.2595784984617842,
+          2.607055391232176
+        ],
+        "ci_cr0": [
+          1.2865664042581866,
+          2.552367996106897
+        ],
+        "ci_cr1": [
+          1.279594096753525,
+          2.566275448930463
+        ],
+        "p_cr0": 0.0006694016803598114,
+        "p_cr1": 0.0008119524792431832,
+        "ci_papier": [
+          1.26,
+          2.607
+        ],
+        "abstand_modell": 0.0003345250303300462,
+        "abstand_cr0": 0.021084447823957575,
+        "abstand_cr1": 0.015621231710601147,
+        "se_topic_cr1": 0.1527255458964302,
+        "ci_topic_cr1": [
+          1.3433448884363652,
+          2.444488339042411
+        ],
+        "abstand_topic": 0.06614673685425809
+      }
+    }
+  },
   "toleranz_relativ": 0.005,
   "reproduziert": true
 }

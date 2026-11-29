@@ -1,0 +1,118 @@
+{
+  "golddatei": "data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv",
+  "gold_zeile": "S001/R001",
+  "gold_sha256": "8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd",
+  "status": "vorschlag_nicht_angewendet",
+  "befund": {
+    "werte": {
+      "M_treatment": 0.6752,
+      "SD_treatment": 0.2021,
+      "M_control": 0.5991,
+      "SD_control": 19.44,
+      "n_treatment": 354,
+      "n_control": 354,
+      "n_total": 708,
+      "t": 5.06,
+      "df": 695
+    },
+    "einheiten": "M_treatment/M_control in Anteilen (0-1), SD_control in Prozentpunkten (0-100) - zwei Einheiten in derselben Zeile. SD_treatment 0,2021 ist der Anteil von 20,21 Punkten.",
+    "verhaeltnis_sd": 96.19000494804553,
+    "leere_felder": [
+      "M_diff",
+      "SE_treatment",
+      "SE_control",
+      "cohens_d",
+      "hedges_g",
+      "M_treatment_perc",
+      "M_control_perc"
+    ]
+  },
+  "rechnung": {
+    "A_prozent_konsistent": 0.3837864016615446,
+    "B_anteile_konsistent": 0.3837864016615449,
+    "C_nur_sd_treatment_gehoben": 0.003837864016615449,
+    "D_goldstand_unveraendert": 0.005535794072218817,
+    "rohdaten": 0.38351764432927443,
+    "A_gleich_B": true,
+    "A_trifft_rohdaten": true,
+    "hedges_g_A": 0.3833720946428384,
+    "hedges_g_rohdaten": 0.38310362744082976
+  },
+  "fallzahl": {
+    "n_total_gold": 708,
+    "n_ausgewertet_rohdaten": 697,
+    "differenz": 11
+  },
+  "patch": {
+    "empfehlung": "A_prozent_konsistent",
+    "begruendung": "Das Paper druckt Prozent (M 67,52/59,91; SD 20,21/19,44). Variante B ist rechnerisch gleichwertig, solange M und SD dieselbe Einheit haben.",
+    "felder": [
+      {
+        "feld": "M_treatment",
+        "alt": 0.6752,
+        "neu": 67.52
+      },
+      {
+        "feld": "M_control",
+        "alt": 0.5991,
+        "neu": 59.91
+      },
+      {
+        "feld": "SD_treatment",
+        "alt": 0.2021,
+        "neu": 20.21
+      },
+      {
+        "feld": "SD_control",
+        "alt": 19.44,
+        "neu": 19.44
+      },
+      {
+        "feld": "M_diff",
+        "alt": null,
+        "neu": 7.61
+      },
+      {
+        "feld": "SE_treatment",
+        "alt": null,
+        "neu": 1.0741
+      },
+      {
+        "feld": "SE_control",
+        "alt": null,
+        "neu": 1.0332
+      },
+      {
+        "feld": "cohens_d",
+        "alt": null,
+        "neu": 0.3838
+      },
+      {
+        "feld": "hedges_g",
+        "alt": null,
+        "neu": 0.3834
+      },
+      {
+        "feld": "n_total",
+        "alt": 708,
+        "neu": 697
+      }
+    ],
+    "se_herleitung": "SE = SD / sqrt(n), SD 20,21 bzw. 19,44, n 354 bzw. 346."
+  },
+  "pruefung": {
+    "goldstand_konsistent": false,
+    "t_aus_rohdaten": 5.062447911683892,
+    "df_aus_rohdaten": 695,
+    "hinweis": "t = 5,06 und df = 695 sind mit d = 0,3835 vereinbar; der unveraenderte Goldstand ergibt d = 0.0055."
+  },
+  "wirkung_auf_pool": {
+    "referenz_phase6": {
+      "ohne_korrektur": 0.022627,
+      "mit_korrektur": 0.06137,
+      "quelle": "data/meta_nachbau/phase6_externe_validierung/abschlussbericht.md, Abschnitt 11"
+    },
+    "hinweis": "Die Poolwirkung wurde in Phase 6 gerechnet; hier nicht neu geschaetzt, um den Goldstand nicht anzufassen."
+  },
+  "gold_unveraendert": true
+}

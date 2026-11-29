@@ -144,18 +144,26 @@ Die Goldzeile (`effects_raw.csv`, S001/R001) enthält dagegen:
 | `M_control` | 0,5991 | 0,5991 | richtig (Anteil) |
 | `SD_treatment` | **0,2021** | **20,21** | **falsche Einheit** (Anteil statt Prozent) |
 | `SD_control` | 19,44 | 19,44 | richtig (Prozent) |
-| `M_diff` | 0,0761 | 0,0761 | richtig |
+| `M_diff` | leer | 0,0761 | **nicht befüllt** (0,0761 = 0,6752 − 0,5991, nachgerechnet) |
 | `cohens_d` / `hedges_g` | leer | 0,3835 / 0,3831 | nicht befüllt |
 | `n_total` | 708 | 697 ausgewertet | 11 Personen ohne verwertbare Antwort |
 
 Folge: jede SD-basierte Effektgröße aus dieser Zeile wird um Faktor ~100 zu
-klein. Aus den Gold-SDs ergibt sich d = 0,0038 statt 0,3835. Das ist die
-Ursache des bekannten Einheitenfehlers, und sie ist jetzt belegt statt
-vermutet.
+klein. Aus dem unveränderten Goldstand ergibt sich d = 0,0055, bei Division
+durch `SD_control` allein d = 0,0039 — statt 0,3835. Das ist die Ursache des
+bekannten Einheitenfehlers, und sie ist jetzt belegt statt vermutet.
+
+> **Präzisierung in Phase 7** (`data/meta_nachbau/phase7_reproduzierbarkeit/`):
+> Die Einzelkorrektur `SD_treatment = 20.21` genügt nicht, weil `M_treatment`
+> und `M_control` in Anteilen stehen und `SD_control` in Prozent. Erst eine
+> durchgängig gleiche Einheit ergibt d = 0,3838. Außerdem ist `M_diff` in der
+> Goldzeile leer; 0,0761 ist die rechnerische Differenz.
 
 **Verdikt: Goldstandardfehler bestätigt.** Vorgeschlagene Korrektur (nicht
-angewendet, Gold bleibt unverändert): `SD_treatment = 20.21`, `hedges_g =
-0.3831`, `n_total = 697` (bzw. 708 mit Anmerkung „11 ohne Antwort").
+angewendet, Gold bleibt unverändert): die ganze Zeile in Prozent führen
+(`M_treatment = 67.52`, `M_control = 59.91`, `SD_treatment = 20.21`,
+`M_diff = 7.61`), dann `hedges_g = 0.3834`, `n_total = 697` (bzw. 708 mit
+Anmerkung „11 ohne Antwort"). Vollständiger Patch: siehe Phase 7.
 
 Der Harness las für S001 g = 0,3834 und traf damit den korrekten Wert auf
 0,08 % genau — der Fehler sitzt im Gold, nicht in der Extraktion.
