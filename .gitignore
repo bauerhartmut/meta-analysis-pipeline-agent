@@ -208,3 +208,6 @@ data/meta_nachbau/phase1_screening/*.log
 
 # Phase 2B: geladene Primaervolltexte bleiben lokal
 data/meta_nachbau/arxiv_2512.01431/primaerstudien/
+data/meta_nachbau/arxiv_2512.01431/pipeline_lauf.db
+data/meta_nachbau/arxiv_2512.01431/fulltext/
+data/meta_nachbau/arxiv_2512.01431/*.log
