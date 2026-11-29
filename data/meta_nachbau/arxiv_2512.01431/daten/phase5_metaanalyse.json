@@ -1,0 +1,320 @@
+{
+  "auftrag": "Meta-Analyse arXiv 2512.01431 mit dem Content-Stream-Harness",
+  "modus": "offline, kein Netz, kein Modellaufruf, keine Aktivierung",
+  "effekte": 12,
+  "reproduziert": 2,
+  "abdeckung_prozent": 16.7,
+  "studien_gelesen": [
+    "S001",
+    "S002",
+    "S004"
+  ],
+  "studien": {
+    "S001": {
+      "status": "gelesen",
+      "zellen": 0,
+      "arme_mit_faktor_stufe": 0,
+      "zeilen": 0
+    },
+    "S002": {
+      "status": "gelesen",
+      "zellen": 0,
+      "arme_mit_faktor_stufe": 0,
+      "zeilen": 0
+    },
+    "S003": {
+      "status": "nicht lesbar",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    },
+    "S004": {
+      "status": "gelesen",
+      "zellen": 179,
+      "arme_mit_faktor_stufe": 176,
+      "zeilen": 16
+    },
+    "S005": {
+      "status": "nicht lesbar",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    },
+    "S006": {
+      "status": "nicht lesbar",
+      "grund": "keine freie Kopie im Arbeitsverzeichnis"
+    },
+    "S007": {
+      "status": "nicht lesbar",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    }
+  },
+  "basis_pool": {
+    "k": 12,
+    "estimate": 0.022627264720244133,
+    "se": 0.03598727472979811,
+    "ci_lo": -0.04790649765190856,
+    "ci_hi": 0.09316102709239683,
+    "tau2": 0.010117008829399775,
+    "Q": 40.06600043431102,
+    "Q_df": 11,
+    "I2": 75.96771705233598
+  },
+  "pool_nach_substitution": {
+    "k": 12,
+    "estimate": 0.022627264720244133,
+    "se": 0.03598727472979811,
+    "ci_lo": -0.04790649765190856,
+    "ci_hi": 0.09316102709239683,
+    "tau2": 0.010117008829399775,
+    "Q": 40.06600043431102,
+    "Q_df": 11,
+    "I2": 75.96771705233598
+  },
+  "pool_differenz": {
+    "estimate": 0.0,
+    "se": 0.0,
+    "ci_lo": 0.0,
+    "ci_hi": 0.0,
+    "tau2": 0.0,
+    "Q": 0.0,
+    "I2": 0.0
+  },
+  "max_differenz_g": 0.0,
+  "einzelpruefung": [
+    {
+      "id": "S001/R001",
+      "studie": "S001",
+      "replikation": "R001",
+      "outcome": "compliance rate",
+      "methode": "Mean+SD",
+      "yi": 0.005529911187976289,
+      "vi": 0.0056497391101114035,
+      "n_treatment": 354,
+      "n_control": 354,
+      "roh": {
+        "M_treatment": 0.6752,
+        "SD_treatment": 0.2021,
+        "M_control": 0.5991,
+        "SD_control": 19.44
+      },
+      "harness": "nicht gefunden",
+      "grund": "Content-Stream findet in diesem Dokument keine Zelle mit Messkopf (kein M (SD)-ANOVA-Kopf)"
+    },
+    {
+      "id": "S002/R001",
+      "studie": "S002",
+      "replikation": "R001",
+      "outcome": "attitude change",
+      "methode": "Reg b/SE -> t -> SMD",
+      "yi": 0.017609809200139926,
+      "vi": 0.0011538859109461624,
+      "n_treatment": 2600,
+      "n_control": 1300,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht gefunden",
+      "grund": "Content-Stream findet in diesem Dokument keine Zelle mit Messkopf (kein M (SD)-ANOVA-Kopf)"
+    },
+    {
+      "id": "S002/R002",
+      "studie": "S002",
+      "replikation": "R002",
+      "outcome": "attitude change",
+      "methode": "Reg b/SE -> t -> SMD",
+      "yi": -0.07026697798520926,
+      "vi": 0.0008873418717267329,
+      "n_treatment": 2235,
+      "n_control": 2276,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht gefunden",
+      "grund": "Content-Stream findet in diesem Dokument keine Zelle mit Messkopf (kein M (SD)-ANOVA-Kopf)"
+    },
+    {
+      "id": "S003/R001",
+      "studie": "S003",
+      "replikation": "R001",
+      "outcome": "attitude change",
+      "methode": "OR to d",
+      "yi": 0.3269015920310254,
+      "vi": 0.010405169107955557,
+      "n_treatment": 150,
+      "n_control": 150,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    },
+    {
+      "id": "S003/R002",
+      "studie": "S003",
+      "replikation": "R002",
+      "outcome": "attitude change",
+      "methode": "OR to d",
+      "yi": 0.10890511714304749,
+      "vi": 0.011053858489237501,
+      "n_treatment": 150,
+      "n_control": 150,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    },
+    {
+      "id": "S004/R001",
+      "studie": "S004",
+      "replikation": "R001",
+      "outcome": "policy support",
+      "methode": "Mean+SD",
+      "yi": -0.07031054019175063,
+      "vi": 0.011501355706985713,
+      "n_treatment": 174,
+      "n_control": 174,
+      "roh": {
+        "M_treatment": 4.17,
+        "SD_treatment": 0.62,
+        "M_control": 4.21,
+        "SD_control": 0.51
+      },
+      "harness": "reproduziert",
+      "g_harness": -0.07031054019175063,
+      "se_harness": 0.10724437377776846,
+      "differenz": 0.0,
+      "faktor": "Message Source",
+      "zeile": "Policy Support",
+      "treffer_paare": 4
+    },
+    {
+      "id": "S004/R002",
+      "studie": "S004",
+      "replikation": "R002",
+      "outcome": "behavioral intention",
+      "methode": "Mean+SD",
+      "yi": -0.035621775078186035,
+      "vi": 0.010364337967434873,
+      "n_treatment": 193,
+      "n_control": 193,
+      "roh": {
+        "M_treatment": 3.85,
+        "SD_treatment": 0.87,
+        "M_control": 3.88,
+        "SD_control": 0.81
+      },
+      "harness": "reproduziert",
+      "g_harness": -0.035621775078186035,
+      "se_harness": 0.10180539262453081,
+      "differenz": 0.0,
+      "faktor": "Message Source",
+      "zeile": "Behavioral Intention",
+      "treffer_paare": 4
+    },
+    {
+      "id": "S005/R001",
+      "studie": "S005",
+      "replikation": "R001",
+      "outcome": "scaled agreement",
+      "methode": "Mean+SD",
+      "yi": -0.13135941274607293,
+      "vi": 0.0010864539465840297,
+      "n_treatment": 1395,
+      "n_control": 2721,
+      "roh": {
+        "M_treatment": 51.72,
+        "SD_treatment": 30.75,
+        "M_control": 55.63,
+        "SD_control": 29.24
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    },
+    {
+      "id": "S006/R001",
+      "studie": "S006",
+      "replikation": "R001",
+      "outcome": "perceived message effectiveness",
+      "methode": "F to d",
+      "yi": 0.14850367636069556,
+      "vi": 0.005001280138337058,
+      "n_treatment": 401,
+      "n_control": 401,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "keine freie Kopie im Arbeitsverzeichnis"
+    },
+    {
+      "id": "S006/R002",
+      "studie": "S006",
+      "replikation": "R002",
+      "outcome": "perceived message effectiveness",
+      "methode": "Mean+SD",
+      "yi": 0.195395169026128,
+      "vi": 0.00907248311154108,
+      "n_treatment": 222,
+      "n_control": 221,
+      "roh": {
+        "M_treatment": 3.61,
+        "SD_treatment": 0.93,
+        "M_control": 3.42,
+        "SD_control": 1.01
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "keine freie Kopie im Arbeitsverzeichnis"
+    },
+    {
+      "id": "S007/R001",
+      "studie": "S007",
+      "replikation": "R001",
+      "outcome": "policy support",
+      "methode": "Reg b/SE -> t -> SMD",
+      "yi": 0.022318184294895623,
+      "vi": 0.006667081751125185,
+      "n_treatment": 300,
+      "n_control": 300,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    },
+    {
+      "id": "S007/R002",
+      "studie": "S007",
+      "replikation": "R002",
+      "outcome": "policy support",
+      "methode": "Reg b/SE -> t -> SMD",
+      "yi": -0.052794344774167404,
+      "vi": 0.003969636529186574,
+      "n_treatment": 504,
+      "n_control": 504,
+      "roh": {
+        "M_treatment": null,
+        "SD_treatment": null,
+        "M_control": null,
+        "SD_control": null
+      },
+      "harness": "nicht abgedeckt",
+      "grund": "nur JATS-XML vorhanden - kein PDF fuer den Content-Stream"
+    }
+  ]
+}
