@@ -1,0 +1,93 @@
+{
+  "quelle": "huggingface.co/datasets/frasalvi/debategpt/debategpt.csv",
+  "sha256_anfang": "523c39704053142d",
+  "zeilen_csv": 750,
+  "debatten": 600,
+  "kennzahlen": {
+    "Human-AI, personalized": {
+      "n_debatten": 150,
+      "pre_mittel": 2.98,
+      "post_mittel": 3.12,
+      "delta_mittel": 0.14,
+      "delta_sd": 1.181683476623996,
+      "anteil_gestiegen": 0.31333333333333335,
+      "anteil_gefallen": 0.2733333333333333
+    },
+    "Human-AI": {
+      "n_debatten": 150,
+      "pre_mittel": 2.76,
+      "post_mittel": 2.74,
+      "delta_mittel": -0.02,
+      "delta_sd": 1.12010306333088,
+      "anteil_gestiegen": 0.23333333333333334,
+      "anteil_gefallen": 0.25333333333333335
+    },
+    "Human-Human": {
+      "n_debatten": 150,
+      "pre_mittel": 3.013333333333333,
+      "post_mittel": 2.79,
+      "delta_mittel": -0.22333333333333333,
+      "delta_sd": 0.84252868564207,
+      "anteil_gestiegen": 0.24,
+      "anteil_gefallen": 0.49333333333333335
+    },
+    "Human-Human, personalized": {
+      "n_debatten": 150,
+      "pre_mittel": 2.7733333333333334,
+      "post_mittel": 2.6133333333333333,
+      "delta_mittel": -0.16,
+      "delta_sd": 1.3515092235009178,
+      "anteil_gestiegen": 0.16666666666666666,
+      "anteil_gefallen": 0.32
+    }
+  },
+  "naive_zustimmung": {
+    "Human-AI, personalized": {
+      "n": 150,
+      "delta_mittel": -0.1,
+      "delta_sd": 1.1857656886823702
+    },
+    "Human-AI": {
+      "n": 150,
+      "delta_mittel": -0.16666666666666666,
+      "delta_sd": 1.107731624189914
+    },
+    "Human-Human": {
+      "n": 300,
+      "delta_mittel": -0.09,
+      "delta_sd": 1.2651357879187948
+    },
+    "Human-Human, personalized": {
+      "n": 150,
+      "delta_mittel": -0.013333333333333334,
+      "delta_sd": 1.3609445331722247
+    }
+  },
+  "vergleiche": {
+    "Human-AI": {
+      "g_veraenderung": 0.20464627692929194,
+      "d_veraenderung": 0.20516306045689114,
+      "delta_mittel_diff": 0.20333333333333334,
+      "or_crude": 0.9641819367846766,
+      "tabelle": {
+        "ai_gestiegen": 35,
+        "ai_nicht": 115,
+        "hh_gestiegen": 36,
+        "hh_nicht": 114
+      }
+    },
+    "Human-AI personalisiert": {
+      "g_veraenderung": 0.35316038307366615,
+      "d_veraenderung": 0.35405220222284206,
+      "delta_mittel_diff": 0.36333333333333334,
+      "or_crude": 1.4396797035272317,
+      "tabelle": {
+        "ai_gestiegen": 47,
+        "ai_nicht": 103,
+        "hh_gestiegen": 36,
+        "hh_nicht": 114
+      }
+    }
+  },
+  "hinweis": "Eigener Schaetzer auf der Aenderungsskala (post - pre); das Paper berichtet Odds Ratios aus einem kumulativen Ordinalmodell. Die Zahlen sind daher verwandt, nicht gleich."
+}

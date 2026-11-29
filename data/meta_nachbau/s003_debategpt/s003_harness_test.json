@@ -1,0 +1,44 @@
+{
+  "studie": "S003 Salvi et al. 2025",
+  "datenquelle": "huggingface.co/datasets/frasalvi/debategpt/debategpt.csv",
+  "sha256_anfang": "523c39704053142d",
+  "harness_zeilen_mit_or": 24,
+  "harness_or_werte": [
+    0.843,
+    1.219,
+    1.374,
+    1.487,
+    1.642,
+    1.702,
+    1.812,
+    2.228
+  ],
+  "paare": [
+    {
+      "kontrast": "personalisiert",
+      "or_gedruckt": 1.812,
+      "d_aus_paper": 0.3277271011018108,
+      "harness_treffer": 3,
+      "harness_or": 1.812,
+      "harness_ci": [
+        1.26,
+        2.607
+      ],
+      "harness_disputed": 1,
+      "g_rohdaten": 0.35316038307366615
+    },
+    {
+      "kontrast": "nicht personalisiert",
+      "or_gedruckt": 1.219,
+      "d_aus_paper": 0.10918013006512589,
+      "harness_treffer": 3,
+      "harness_or": 1.219,
+      "harness_ci": [
+        0.838,
+        1.773
+      ],
+      "harness_disputed": 1,
+      "g_rohdaten": 0.20464627692929194
+    }
+  ]
+}
