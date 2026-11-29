@@ -197,6 +197,24 @@ class StudyEffect:
     # dazu benutzt, die Zahlen selbst zu pruefen: die Zahlen selbst laufen
     # nur verglichen, nie gemittelt.
     vision_meta: str = "{}"
+    # Phase 5: deterministisch gelesene Armwerte (Content-Stream / Tabellenregel).
+    # Getrennt von `effect`/`se`: ein Armwert ist eine gelesene Zahl, kein
+    # Effekt. Fehlt die Fallzahl, bleibt `effect` None - gerechnet wird nur mit
+    # beiden Armen und beiden n, nie mit einer Annahme.
+    arm1_label: str = ""
+    arm1_n: Optional[int] = None
+    arm1_mean: Optional[float] = None
+    arm1_sd: Optional[float] = None
+    arm2_label: str = ""
+    arm2_n: Optional[int] = None
+    arm2_mean: Optional[float] = None
+    arm2_sd: Optional[float] = None
+    # llm | deterministic | mixed - wer die Zeile erzeugt hat. Ohne diese
+    # Angabe ist ein Rechenergebnis nicht von einem Modelloutput zu trennen.
+    extraction_kind: str = "llm"
+    # exact | uncertain | not_extractable - wie sicher die Zeile ist.
+    # `uncertain` heisst: Werte gelesen, Zuordnung oder Fallzahl offen.
+    confidence: str = ""
     created_at: str = field(default_factory=now_iso)
 
     def to_dict(self) -> dict:

@@ -68,9 +68,14 @@ async def lauf(args) -> int:
               % (vor["id"], vor["zeichen"], vor["bloecke"]), flush=True)
         ex = EffectExtractor(llm, db, double_pass=True)
         try:
+            pdf = basis.QUELLEN / doc[1]
             await ex.extract(vor["source_id"], vor["text_llm"], topic=basis.TOPIC,
                              sections=vor["sections"],
-                             source_text_id=vor["text_id"])
+                             source_text_id=vor["text_id"],
+                             # Phase 5: deterministische Arm- und
+                             # Regressionstabellen-Lesung mitgeben; ohne PDF
+                             # bleibt der Modellpfad unveraendert.
+                             pdf_pfad=str(pdf) if pdf.suffix.lower() == ".pdf" else "")
         except Exception as exc:
             print("%s: FEHLER %r" % (vor["id"], exc), flush=True)
             continue

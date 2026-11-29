@@ -41,3 +41,5 @@ das Skript auf, statt den Code zu lesen.
 | `extraction_arme_skalen_20261129.md` | `research_agent/meta/extraction.py` | wirksam, Pruefskript Exit 0 |
 | `database_arme_skalen_20261129.md` | `research_agent/database.py` | wirksam, Pruefskript Exit 0 |
 | `table_caption_ohne_titel_20261129.md` | `research_agent/research/table_extractor.py` | wirksam, Pruefskript Exit 0 |
+| `database_armwerte_20261129.md` | `research_agent/database.py` | wirksam, Pruefskript Exit 0 |
+| `extraction_deterministisch_20261129.md` | `research_agent/meta/extraction.py` | wirksam, Pruefskript Exit 0 |
