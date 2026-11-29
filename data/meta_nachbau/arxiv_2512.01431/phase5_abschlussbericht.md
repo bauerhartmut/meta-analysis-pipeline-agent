@@ -143,7 +143,17 @@ Studiendatensatz, weil die Tabelle sie nicht druckt (im JSON je Zeile als
 5. **Kein Modelllauf in dieser Phase.** Die Verbesserung ist offline gemessen;
    ein Lauf nach der Integration steht aus.
 
-## 8. Empfehlung
+## 8. Commit
+
+`679b8aa` - "Deterministische Arm- und Regressionslesung im Harness".
+Enthalten: `meta/deterministic.py`, die additiven Felder in `models.py`, die
+drei Skripte und Berichte sowie die Patch-Eintraege fuer die beiden
+geschuetzten Kerndateien. Nicht im Commit (gitignored, wie vorgeschrieben):
+`database.py` und `meta/extraction.py`; Sicherungen unter
+`local_patches/database_20261129_armwerte.py` und
+`local_patches/extraction_20261129_deterministisch.py`.
+
+## 9. Empfehlung
 
 Naechster Hebel: **Fallzahl je Arm aus dem Methodenteil** (deterministisch:
 "a sample of N participants", "n = 174 per condition") - damit werden die
