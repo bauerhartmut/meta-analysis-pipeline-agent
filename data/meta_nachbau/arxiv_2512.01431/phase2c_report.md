@@ -109,6 +109,10 @@ nicht, die Regel darf dort nicht greifen. Der naechste Lauf liefert
 | S007 | R001 | Schema (Armgroessen) - mit Armen rekonstruiert | 0.0223 | ja, wenn Armgroessen aus dem Text kommen |
 | S007 | R002 | Schema (Armgroessen) - mit Armen rekonstruiert | -0.0528 | ja, wenn Armgroessen aus dem Text kommen |
 
+S001 steht in dieser Tabelle mit dem Phase-2B-Lauf (Limit 4096). Die
+2C-Messung mit 8192 Token liefert 22 Zeilen (Abschnitt 2); ein Lauf mit
+dem neuen Limit ist nicht Teil von Phase 2C und steht aus.
+
 Damit: **1 von 12** ohne Zusatzannahme rekonstruiert, **2 weitere**
 mit den berichteten Armgroessen. Vor Phase 2C waren es 0 von 12.
 

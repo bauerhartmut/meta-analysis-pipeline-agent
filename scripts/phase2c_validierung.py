@@ -197,6 +197,10 @@ def main() -> int:
         add("| %s | %s | %s | %.4f | %s |"
             % (e["studie"], e["report"], e["art"], e["g_gold"], stand))
     add("")
+    add("S001 steht in dieser Tabelle mit dem Phase-2B-Lauf (Limit 4096). Die")
+    add("2C-Messung mit 8192 Token liefert 22 Zeilen (Abschnitt 2); ein Lauf mit")
+    add("dem neuen Limit ist nicht Teil von Phase 2C und steht aus.")
+    add("")
     add("Damit: **%d von %d** ohne Zusatzannahme rekonstruiert, **%d weitere**"
         % (len(ohne_zusatz), len(effekte), len(bedingt)))
     add("mit den berichteten Armgroessen. Vor Phase 2C waren es 0 von 12.")
