@@ -1,0 +1,86 @@
+[
+  {
+    "arxiv_id": "2306.15369",
+    "geladen": true,
+    "bytes": 447967,
+    "sha256": "1dd78b1e61b4a45e6d7276f09a074fcfb4bcd99e2044b8efdf328c910e4d12f4",
+    "text_bytes": 36517
+  },
+  {
+    "arxiv_id": "2507.11571",
+    "geladen": true,
+    "bytes": 4618657,
+    "sha256": "dcd087f11d0b4ba45cc6138970007a362cf367e191ac52a5f703ce880586a21a",
+    "text_bytes": 35149
+  },
+  {
+    "arxiv_id": "2607.24749",
+    "geladen": true,
+    "bytes": 260204,
+    "sha256": "e8a69fdedcbe145d8a59a3c7aaa3e199975b544b31201bb9ecec5a40bcb9eeea",
+    "text_bytes": 61394
+  },
+  {
+    "arxiv_id": "2610.33103",
+    "geladen": true,
+    "bytes": 1212027,
+    "sha256": "4753cc303f9c91b42b9b33f7507ef8e3271e8941f3d3c0e1271fb6ec4fa6e2a5",
+    "text_bytes": 84468
+  },
+  {
+    "arxiv_id": "2509.09728",
+    "geladen": true,
+    "bytes": 419422,
+    "sha256": "783435f92de2f6348fe1e7b44545a9ded494e02028f0a1061cdf75d39603b416",
+    "text_bytes": 59016
+  },
+  {
+    "arxiv_id": "2605.04779",
+    "geladen": true,
+    "bytes": 621089,
+    "sha256": "e255556dc74916bfc636eab7bc2b97203fb0e7495f076a8f8b3d3b7fc6927089",
+    "text_bytes": 110503
+  },
+  {
+    "arxiv_id": "2512.01431",
+    "geladen": true,
+    "bytes": 383063,
+    "sha256": "b4d0fe004e98b0b9dc2e37666696126c52ec7161478102c484b74fa54ad8d38d",
+    "text_bytes": 74191
+  },
+  {
+    "arxiv_id": "2407.16895",
+    "geladen": true,
+    "bytes": 9380723,
+    "sha256": "a1a6b53860074f89b9bfb65414714a8494533dacb383979e73ce8059e93ea607",
+    "text_bytes": 91321
+  },
+  {
+    "arxiv_id": "2601.07648",
+    "geladen": true,
+    "bytes": 7215639,
+    "sha256": "f6891f20cec128c882858eca118319d4ec3cfd7c7587cdb654d526a8ada09f50",
+    "text_bytes": 176074
+  },
+  {
+    "arxiv_id": "2604.05766",
+    "geladen": true,
+    "bytes": 621951,
+    "sha256": "2b9d1c20b6fe9ec45b1344ef77b1632c693495e0d4152ba05e24fb0b82024ee3",
+    "text_bytes": 41825
+  },
+  {
+    "arxiv_id": "2003.03033",
+    "geladen": true,
+    "bytes": 781534,
+    "sha256": "ebd44b6c55c225b1b98c52427de6a3076e7b9cc6b76bcd957f11ff806a66188d",
+    "text_bytes": 105836
+  },
+  {
+    "arxiv_id": "2409.12183",
+    "geladen": true,
+    "bytes": 6024455,
+    "sha256": "9f6aeece29b29ed4a20e7edbb430267e11ed6481ce872edc1bff91a9069573a1",
+    "text_bytes": 232990
+  }
+]

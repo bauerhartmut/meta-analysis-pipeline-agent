@@ -1,0 +1,62 @@
+[
+  {
+    "label": "S1 Alazzam, Alsmadi & Akour 2017",
+    "kind": "titel",
+    "wert": "Software fault proneness prediction: a comparative study between bagging, boosting, and stacking ensemble and base learner methods",
+    "gefunden": true,
+    "titel_openalex": "Software fault proneness prediction: a comparative study between bagging, boosting, and stacking ensemble and base learner methods",
+    "ueberlappung": 1.0,
+    "jahr": 2017,
+    "doi": "https://doi.org/10.1504/ijdats.2017.10003991",
+    "is_oa": false,
+    "oa_status": "closed",
+    "venue": "International Journal of Data Analysis Techniques and Strategies",
+    "best_oa_url": null,
+    "best_oa_host": null,
+    "n_locations": 2
+  },
+  {
+    "label": "S2 Kakkar & Jain 2018",
+    "kind": "titel",
+    "wert": "Is Open-Source Software Valuable for Software Defect Prediction of Proprietary Software and Vice Versa",
+    "fehler": "<HTTPError 429: 'Too Many Requests'>"
+  },
+  {
+    "label": "S3 Bowes, Hall & Petric 2018",
+    "kind": "titel",
+    "wert": "Software defect prediction: do different classifiers find the same defects",
+    "gefunden": true,
+    "titel_openalex": "Software defect prediction: do different classifiers find the same defects?",
+    "ueberlappung": 0.9,
+    "jahr": 2017,
+    "doi": "https://doi.org/10.1007/s11219-016-9353-3",
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "venue": "Software Quality Journal",
+    "best_oa_url": "https://link.springer.com/content/pdf/10.1007/s11219-016-9353-3.pdf",
+    "best_oa_host": "Software Quality Journal",
+    "n_locations": 4
+  },
+  {
+    "label": "S4 Ali, Iqbal & Aftab 2019",
+    "kind": "titel",
+    "wert": "Performance analysis of machine learning techniques on software defect prediction using NASA datasets",
+    "gefunden": true,
+    "titel_openalex": "Performance Analysis of Machine Learning Techniques on Software Defect Prediction using NASA Datasets",
+    "ueberlappung": 1.0,
+    "jahr": 2019,
+    "doi": "https://doi.org/10.14569/ijacsa.2019.0100538",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "venue": "International Journal of Advanced Computer Science and Applications",
+    "best_oa_url": "https://thesai.org/Downloads/Volume10No5/Paper_38-Performance_Analysis_of_Machine_Learning_Techniques.pdf",
+    "best_oa_host": "International Journal of Advanced Computer Science and Applications",
+    "n_locations": 1
+  },
+  {
+    "label": "S5 Khakhar & Dubey 2020",
+    "kind": "titel",
+    "wert": "The integrity of machine learning algorithms against software defect prediction",
+    "fehler": "<HTTPError 429: 'Too Many Requests'>"
+  }
+]

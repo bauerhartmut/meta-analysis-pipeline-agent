@@ -1,0 +1,35 @@
+{
+  "abfragen": [
+    {
+      "abfrage": "cs_abs_meta",
+      "query": "abs:\"meta-analysis\" AND (cat:cs.AI OR cat:cs.CL OR cat:cs.CV OR cat:cs.CY OR cat:cs.DB OR cat:cs.DL OR cat:cs.GL OR cat:cs.HC OR cat:cs.IR OR cat:cs.LG OR cat:cs.NE OR cat:cs.RO OR cat:cs.SE OR cat:cs.SI)",
+      "rohtreffer": 250,
+      "neu_cs_uebersicht": 249
+    },
+    {
+      "abfrage": "cs_ti_meta",
+      "query": "ti:\"meta-analysis\" AND (cat:cs.AI OR cat:cs.CL OR cat:cs.CV OR cat:cs.CY OR cat:cs.DB OR cat:cs.DL OR cat:cs.GL OR cat:cs.HC OR cat:cs.IR OR cat:cs.LG OR cat:cs.NE OR cat:cs.RO OR cat:cs.SE OR cat:cs.SI)",
+      "rohtreffer": 125,
+      "neu_cs_uebersicht": 46
+    },
+    {
+      "abfrage": "cs_abs_sysrev",
+      "query": "abs:\"systematic review\" AND abs:\"meta-analysis\" AND (cat:cs.AI OR cat:cs.CL OR cat:cs.CV OR cat:cs.CY OR cat:cs.DB OR cat:cs.DL OR cat:cs.GL OR cat:cs.HC OR cat:cs.IR OR cat:cs.LG OR cat:cs.NE OR cat:cs.RO OR cat:cs.SE OR cat:cs.SI)",
+      "rohtreffer": 51,
+      "neu_cs_uebersicht": 8
+    },
+    {
+      "abfrage": "statml_abs_meta",
+      "query": "abs:\"meta-analysis\" AND cat:stat.ML",
+      "rohtreffer": 42,
+      "neu_cs_uebersicht": 5
+    },
+    {
+      "abfrage": "all_meta_broad",
+      "query": "all:\"meta-analysis\" AND all:\"included studies\"",
+      "rohtreffer": 13,
+      "neu_cs_uebersicht": 0
+    }
+  ],
+  "n_kandidaten": 308
+}

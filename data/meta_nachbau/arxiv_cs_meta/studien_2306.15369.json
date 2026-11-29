@@ -1,0 +1,7 @@
+[
+  {"label": "S1 Alazzam, Alsmadi & Akour 2017", "kind": "titel", "wert": "Software fault proneness prediction: a comparative study between bagging, boosting, and stacking ensemble and base learner methods"},
+  {"label": "S2 Kakkar & Jain 2018", "kind": "titel", "wert": "Is Open-Source Software Valuable for Software Defect Prediction of Proprietary Software and Vice Versa"},
+  {"label": "S3 Bowes, Hall & Petric 2018", "kind": "titel", "wert": "Software defect prediction: do different classifiers find the same defects"},
+  {"label": "S4 Ali, Iqbal & Aftab 2019", "kind": "titel", "wert": "Performance analysis of machine learning techniques on software defect prediction using NASA datasets"},
+  {"label": "S5 Khakhar & Dubey 2020", "kind": "titel", "wert": "The integrity of machine learning algorithms against software defect prediction"}
+]

@@ -1,0 +1,697 @@
+[
+  {
+    "arxiv_id": "1703.04081v2",
+    "titel": "Feature overwriting as a finite mixture process: Evidence from comprehension data",
+    "jahr": "2017-03-12",
+    "primary_category": "stat.ML",
+    "k_abstract": [
+      10
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "1709.02261v3",
+    "titel": "Extracting data from vector figures in scholarly articles",
+    "jahr": "2017-09-06",
+    "primary_category": "cs.DL",
+    "k_abstract": [
+      136
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.5281/zenodo.839536",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "1712.00675v1",
+    "titel": "The impact of software complexity on cost and quality - A comparative analysis between Open source and proprietary software",
+    "jahr": "2017-12-02",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      57
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": "International Journal on Software Engineering and Application, vol. 8 (2), 17-31, 2017"
+  },
+  {
+    "arxiv_id": "1812.01954v1",
+    "titel": "Closing the gap between software engineering education and industrial needs",
+    "jahr": "2018-12-05",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      33
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2003.03033v1",
+    "titel": "What is the State of Neural Network Pruning?",
+    "jahr": "2020-03-06",
+    "primary_category": "cs.LG",
+    "k_abstract": [
+      81
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2006.12559v2",
+    "titel": "Artificial Intelligence-Assisted Energy and Thermal Comfort Control for Sustainable Buildings: An Extended Representation of the Systematic Review",
+    "jahr": "2020-06-22",
+    "primary_category": "eess.SP",
+    "k_abstract": [
+      77
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2008.11473v1",
+    "titel": "MetaMetaZipf. What do analyses of city size distributions have in common?",
+    "jahr": "2020-08-26",
+    "primary_category": "physics.soc-ph",
+    "k_abstract": [
+      66
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1007/s11192-021-04256-8",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2107.09543v2",
+    "titel": "Data synthesis and adversarial networks: A review and meta-analysis in cancer imaging",
+    "jahr": "2021-07-20",
+    "primary_category": "eess.IV",
+    "k_abstract": [
+      164
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1016/j.media.2022.102704",
+    "journal_ref": "Medical Image Analysis (2022)"
+  },
+  {
+    "arxiv_id": "2110.14910v1",
+    "titel": "Diagnosis of COVID-19 Using Machine Learning and Deep Learning: A review",
+    "jahr": "2021-10-28",
+    "primary_category": "eess.IV",
+    "k_abstract": [
+      52,
+      440
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.2174/1573405617666210713113439",
+    "journal_ref": "Current Medical Imaging, 2021"
+  },
+  {
+    "arxiv_id": "2112.05780v1",
+    "titel": "A Scoping Review of Publicly Available Language Tasks in Clinical Natural Language Processing",
+    "jahr": "2021-12-07",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      35
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2112.07047v2",
+    "titel": "SoK: A Framework for Unifying At-Risk User Research",
+    "jahr": "2021-12-13",
+    "primary_category": "cs.CY",
+    "k_abstract": [
+      85
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1109/SP46214.2022.9833643",
+    "journal_ref": "2022 IEEE Symposium on Security and Privacy (SP)"
+  },
+  {
+    "arxiv_id": "2208.10536v2",
+    "titel": "A Meta-Analysis of Solar Forecasting Based on Skill Score",
+    "jahr": "2022-08-22",
+    "primary_category": "stat.AP",
+    "k_abstract": [
+      320,
+      447
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2209.10485v1",
+    "titel": "Towards a Standardised Performance Evaluation Protocol for Cooperative MARL",
+    "jahr": "2022-09-21",
+    "primary_category": "cs.LG",
+    "k_abstract": [
+      75
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2209.15137v3",
+    "titel": "Generalizable machine learning for stress monitoring from wearable devices: A systematic literature review",
+    "jahr": "2022-09-29",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      24
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1016/j.ijmedinf.2023.105026",
+    "journal_ref": "International Journal of Medical Informatics Volume 173, May 2023, 105026"
+  },
+  {
+    "arxiv_id": "2302.06065v1",
+    "titel": "A Systematic Literature Review of Explainable AI for Software Engineering",
+    "jahr": "2023-02-13",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      869
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2306.07999v3",
+    "titel": "Artificial intelligence in digital pathology: a systematic review and meta-analysis of diagnostic test accuracy",
+    "jahr": "2023-06-13",
+    "primary_category": "physics.med-ph",
+    "k_abstract": [
+      48,
+      100
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1038/s41746-024-01106-8",
+    "journal_ref": "npj Digit. Med. 7, 114 (2024)"
+  },
+  {
+    "arxiv_id": "2306.15369v1",
+    "titel": "A Meta-analytical Comparison of Naive Bayes and Random Forest for Software Defect Prediction",
+    "jahr": "2023-06-27",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      5
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1007/978-3-031-35501-1_14",
+    "journal_ref": "Intelligent Systems Design and Applications. ISDA 2022. Lecture Notes in Networks and Systems, vol 716"
+  },
+  {
+    "arxiv_id": "2306.16171v1",
+    "titel": "A systematic literature review on source code similarity measurement and clone detection: techniques, applications, and challenges",
+    "jahr": "2023-06-28",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      136
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2404.05762v1",
+    "titel": "Evaluating the Effectiveness of Artificial Intelligence in Predicting Adverse Drug Reactions among Cancer Patients: A Systematic Review and Meta-Analysis",
+    "jahr": "2024-04-06",
+    "primary_category": "q-bio.QM",
+    "k_abstract": [
+      10,
+      17
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1109/I2CIT57984.2023.11004405",
+    "journal_ref": "2023 IEEE International Conference Challenges and Innovations on TIC (I2CIT), Hammamet, Tunisia, 2023, pp. 1-8"
+  },
+  {
+    "arxiv_id": "2405.06087v2",
+    "titel": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+    "jahr": "2024-05-09",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      300
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1038/s41562-024-02024-1",
+    "journal_ref": "Nat Hum Behav (2024)"
+  },
+  {
+    "arxiv_id": "2405.05658v1",
+    "titel": "Artificial intelligence for abnormality detection in high volume neuroimaging: a systematic review and meta-analysis",
+    "jahr": "2024-05-09",
+    "primary_category": "eess.IV",
+    "k_abstract": [
+      16
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2407.16895v1",
+    "titel": "(Unfair) Norms in Fairness Research: A Meta-Analysis",
+    "jahr": "2024-06-17",
+    "primary_category": "cs.CY",
+    "k_abstract": [
+      139
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2408.00208v1",
+    "titel": "Prognosis of COVID-19 using Artificial Intelligence: A Systematic Review and Meta-analysis",
+    "jahr": "2024-08-01",
+    "primary_category": "physics.med-ph",
+    "k_abstract": [
+      36
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2409.06712v1",
+    "titel": "A Meta-analysis of College Students' Intention to Use Generative Artificial Intelligence",
+    "jahr": "2024-08-25",
+    "primary_category": "cs.CY",
+    "k_abstract": [
+      87
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2409.12183v3",
+    "titel": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+    "jahr": "2024-09-18",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      100
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2410.08308v1",
+    "titel": "Machine Learning for Missing Value Imputation",
+    "jahr": "2024-10-10",
+    "primary_category": "cs.LG",
+    "k_abstract": [
+      100
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2411.07322v1",
+    "titel": "Artificial Intelligence-Informed Handheld Breast Ultrasound for Screening: A Systematic Review of Diagnostic Test Accuracy",
+    "jahr": "2024-11-11",
+    "primary_category": "eess.IV",
+    "k_abstract": [
+      34
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2411.10053v1",
+    "titel": "That Chip Has Sailed: A Critique of Unfounded Skepticism Around AI for Chip Design",
+    "jahr": "2024-11-15",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      3
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2412.04749v1",
+    "titel": "Machine learning algorithms to predict the risk of rupture of intracranial aneurysms: a systematic review",
+    "jahr": "2024-12-06",
+    "primary_category": "cs.CV",
+    "k_abstract": [
+      6,
+      20
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1007/s00062-024-01474-4",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2504.01366v1",
+    "titel": "Virtual Reality and Artificial Intelligence as Psychological Countermeasures in Space and Other Isolated and Confined Environments: A Scoping Review",
+    "jahr": "2025-04-02",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      19
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2504.12529v1",
+    "titel": "Is Trust Correlated With Explainability in AI? A Meta-Analysis",
+    "jahr": "2025-04-16",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      90
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1109/TTS.2025.3558448",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2507.11571v1",
+    "titel": "Data-Driven Meta-Analysis and Public-Dataset Evaluation for Sensor-Based Gait Age Estimation",
+    "jahr": "2025-07-15",
+    "primary_category": "cs.CV",
+    "k_abstract": [
+      9
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.5281/zenodo.15883607",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2508.13207v1",
+    "titel": "Utilizing the RAIN method and Graph SAGE Model to Identify Effective Drug Combinations for Gastric Neoplasm Treatment",
+    "jahr": "2025-08-16",
+    "primary_category": "q-bio.QM",
+    "k_abstract": [
+      61
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2509.09728v1",
+    "titel": "A meta-analysis on the performance of machine-learning based language models for sentiment analysis",
+    "jahr": "2025-09-10",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      20
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2509.09544v3",
+    "titel": "MetaGraph: A Large-Scale Meta-Analysis of GenAI in Financial NLP (2022-2025)",
+    "jahr": "2025-09-11",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      681
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2509.21542v1",
+    "titel": "Psychological and behavioural responses in human-agent vs. human-human interactions: a systematic review and meta-analysis",
+    "jahr": "2025-09-25",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      468
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1038/s44271-026-00466-z",
+    "journal_ref": "Commun Psychol (2026)"
+  },
+  {
+    "arxiv_id": "2509.22725v2",
+    "titel": "A Meta-Analysis of LLM Effects on Students across Qualification, Socialisation, and Subjectification",
+    "jahr": "2025-09-25",
+    "primary_category": "cs.CY",
+    "k_abstract": [
+      188
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2511.04997v1",
+    "titel": "Do intelligent tutoring systems benefit K-12 students? A meta-analysis and evaluation of heterogeneity of treatment effects in the U.S",
+    "jahr": "2025-11-07",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      18,
+      77
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2512.13253v3",
+    "titel": "Human learning is an understudied but promising lever for boosting human--AI synergy",
+    "jahr": "2025-12-15",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      74
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2601.06178v1",
+    "titel": "Performance of models for monitoring sustainable development goals from remote sensing: A three-level meta-regression",
+    "jahr": "2026-01-07",
+    "primary_category": "cs.CY",
+    "k_abstract": [
+      20
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2601.07648v3",
+    "titel": "What Are We Measuring in NLG? A Meta-Analysis of Evaluation Trends 2020-2025",
+    "jahr": "2026-01-12",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      171
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2601.18685v6",
+    "titel": "LLAMA LIMA: A Living Meta-Analysis on the Effects of Generative AI on Learning Mathematics",
+    "jahr": "2026-01-26",
+    "primary_category": "math.HO",
+    "k_abstract": [
+      37
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2602.05628v1",
+    "titel": "AI chatbots versus human healthcare professionals: a systematic review and meta-analysis of empathy in patient care",
+    "jahr": "2026-02-05",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      2,
+      13,
+      15
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1093/bmb/ldaf017",
+    "journal_ref": "British Medical Bulletin, Volume 156, Issue 1, December 2025, ldaf017"
+  },
+  {
+    "arxiv_id": "2605.23910v2",
+    "titel": "Document Classification Pattern Recognition via Information Fusion: A Systematic Review of Multimodal and Multiview Representation Approaches",
+    "jahr": "2026-04-07",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      139
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1016/j.inffus.2026.104247",
+    "journal_ref": "Information Fusion, 132, 2026, 104247"
+  },
+  {
+    "arxiv_id": "2604.05766v1",
+    "titel": "The LLM Effect on IR Benchmarks: A Meta-Analysis of Effectiveness, Baselines, and Contamination",
+    "jahr": "2026-04-07",
+    "primary_category": "cs.IR",
+    "k_abstract": [
+      143
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2605.04779v1",
+    "titel": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+    "jahr": "2026-05-06",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      27
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2607.24749v1",
+    "titel": "Game AI Not Fun? A Scoping Review and Meta-Analysis on the Differences in Enjoyment between Human and Computer Opponents",
+    "jahr": "2026-05-22",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      9
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2608.23421v2",
+    "titel": "A Comprehensive Analysis of Arabic Natural Language Processing Research: Trends, Topic Evolution, and Research Gaps -- A Bibliometric and Topic-Based Study",
+    "jahr": "2026-08-24",
+    "primary_category": "cs.CL",
+    "k_abstract": [
+      942
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2610.33103v1",
+    "titel": "Prospect Theory in Large Language Models: A Meta-Analysis of Loss Aversion, Diminishing Sensitivity, and Probability Weighting",
+    "jahr": "2026-10-22",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      11
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2611.07124v1",
+    "titel": "Machine Learning for Live-Birth Prediction After IVF/ICSI From Structured Clinical Data: A Systematic Review, Meta-Analysis, and Critical Appraisal",
+    "jahr": "2026-11-04",
+    "primary_category": "cs.LG",
+    "k_abstract": [
+      48
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2611.12385v1",
+    "titel": "Clinical predictions using artificial intelligence in neurosurgery and its subspecialties: a systematic review and meta-analysis",
+    "jahr": "2026-11-09",
+    "primary_category": "q-bio.TO",
+    "k_abstract": [
+      51,
+      451
+    ],
+    "verdacht_werkzeug": false,
+    "doi": "10.1080/02688697.2026.2759623",
+    "journal_ref": "Br J Neurosurg. Published online November 6, 2026"
+  },
+  {
+    "arxiv_id": "2504.20113v1",
+    "titel": "Transforming Evidence Synthesis: A Systematic Review of the Evolution of Automated Meta-Analysis in the Age of AI",
+    "jahr": "2025-04-28",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      54,
+      978
+    ],
+    "verdacht_werkzeug": true,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2505.20310v2",
+    "titel": "Manalyzer: End-to-end Automated Meta-analysis with Multi-agent System",
+    "jahr": "2025-05-22",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      729
+    ],
+    "verdacht_werkzeug": true,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2508.15941v1",
+    "titel": "A Systematic Literature Review of Machine Learning Approaches for Migrating Monolithic Systems to Microservices",
+    "jahr": "2025-08-21",
+    "primary_category": "cs.SE",
+    "k_abstract": [
+      81
+    ],
+    "verdacht_werkzeug": true,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2606.05206v1",
+    "titel": "Ontology-constrained multi-LLM scoring of hypothesis support in the predictive processing literature",
+    "jahr": "2026-05-23",
+    "primary_category": "q-bio.NC",
+    "k_abstract": [
+      31
+    ],
+    "verdacht_werkzeug": true,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2607.15247v1",
+    "titel": "AutoSynthesis: An agentic system for automated meta-analysis",
+    "jahr": "2026-07-16",
+    "primary_category": "cs.AI",
+    "k_abstract": [
+      28
+    ],
+    "verdacht_werkzeug": true,
+    "doi": "",
+    "journal_ref": ""
+  },
+  {
+    "arxiv_id": "2610.42001v1",
+    "titel": "AutoAnalysis: An automated, self-updating meta-analysis of human-AI collaboration",
+    "jahr": "2026-10-30",
+    "primary_category": "cs.HC",
+    "k_abstract": [
+      420,
+      955
+    ],
+    "verdacht_werkzeug": true,
+    "doi": "",
+    "journal_ref": ""
+  }
+]

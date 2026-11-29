@@ -1,0 +1,13 @@
+[
+  {"label": "Ross, Kim & Lo 2024 (COLM)", "kind": "titel", "wert": "LLM economicus? Mapping the behavioral biases of LLMs via utility theory"},
+  {"label": "Jia et al. 2024 (NeurIPS)", "kind": "titel", "wert": "Decision-making behavior evaluation framework for LLMs under uncertain context"},
+  {"label": "Hartley et al. 2025 (ACL Findings)", "kind": "titel", "wert": "How personality traits shape LLM risk-taking behaviour"},
+  {"label": "Corazzini et al. 2025", "kind": "arxiv", "wert": "2511.12319"},
+  {"label": "Wang R. et al. 2025", "kind": "arxiv", "wert": "2508.08992"},
+  {"label": "Wang Z. et al. 2025", "kind": "arxiv", "wert": "2601.14268"},
+  {"label": "Liu et al. 2025 (EMNLP)", "kind": "titel", "wert": "Evaluating and aligning human economic risk preferences in LLMs"},
+  {"label": "Ge, Zhang & Vorobeychik 2026", "kind": "arxiv", "wert": "2602.15173"},
+  {"label": "Yee & Koh 2026", "kind": "arxiv", "wert": "2602.01022"},
+  {"label": "Waisman 2026 (Masterarbeit)", "kind": "titel", "wert": "Do language models decide like us? Evidence from biases in decision-making under risk and uncertainty"},
+  {"label": "Yechiam & Tarabeih 2026", "kind": "arxiv", "wert": "2608.12339"}
+]

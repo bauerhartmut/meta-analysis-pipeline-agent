@@ -1,0 +1,20 @@
+{
+  "2512.01431": [
+    {
+      "label": "S1 LLMs More Persuasive Than Incentivized Humans",
+      "is_oa": true,
+      "best_oa_host": "arXiv",
+      "best_oa_url": "https://arxiv.org/abs/2505.09662",
+      "nachweis": "arXiv-API id_list=2505.09662: 'When Large Language Models are More Persuasive Than Incentivized Humans, and Why' (Titelfassung im Review weicht ab)"
+    }
+  ],
+  "2610.33103": [
+    {
+      "label": "Liu et al. 2025 (EMNLP)",
+      "is_oa": true,
+      "best_oa_host": "ACL Anthology",
+      "best_oa_url": "https://aclanthology.org/2025.emnlp-main.917.pdf",
+      "nachweis": "OpenAlex-Wiederholung nach HTTP 429: DOI 10.18653/v1/2025.emnlp-main.917, is_oa=true, pdf_url=aclanthology.org"
+    }
+  ]
+}

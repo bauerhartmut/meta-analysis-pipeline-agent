@@ -1,0 +1,332 @@
+{
+  "2306.15369": {
+    "text_bytes": 35897,
+    "n_arxiv_ids": 1,
+    "arxiv_ids": [
+      "2306.15369"
+    ],
+    "n_dois": 0,
+    "dois": [],
+    "ausschnitte": [
+      " proce- dure, we defined the inclusion and exclusion criteria using PICOC approach in advance. - Inclusion Criteria: We included studies that � are discussing NB and RF models in software defect prediction. � are with publicly available datasets for software defect prediction. � benchmarked performance with appropriate metrics for comparison. - Exclusion criteria � Studies that do not include our research objects. � Studies with unpublished datasets. � Studies that are with no validation of experimental results or ",
+      " is performed on the data we retrieved after literature review, the studies selected for meta-analysis are presented in Table 1. In the table, NB experiments represents the number of experiments performed for Naive Bayes, and RF for Random Forest. Y represents the presence of a specific measure in the study, and N means absence. Title Year NB RF Recall Precision F- Total Total Experiments Experiments Measure Models Metrics S1 [10] 2017 Y Y 4 S2 [18] 2018 4 4 Y 11 5 S3 [6] 2018 7 7 Y Y Y 6 2 S4 [1] 2019 3 3 Y 4 6 S5"
+    ]
+  },
+  "2507.11571": {
+    "text_bytes": 34612,
+    "n_arxiv_ids": 0,
+    "arxiv_ids": [],
+    "n_dois": 2,
+    "dois": [
+      "10.1000/oulp-age",
+      "10.5281/zenodo.1234567"
+    ],
+    "ausschnitte": [
+      " thigh and lower leg Heel-strike angle Foot-ground angle at initial contact Toe-off angle Foot-ground angle at lift-off Table 1: Definitions of common gait features Several sensors can be used for gait data collection, including force plates, accelerometers, and cameras. Force plates are used to measure the forces exerted on the ground during gait and provide accurate measurements of gait parameters such as stride length and cadence. Accelerometers are used to measure the acceleration and orientation of body segmen"
+    ]
+  },
+  "2607.24749": {
+    "text_bytes": 60838,
+    "n_arxiv_ids": 2,
+    "arxiv_ids": [
+      "2509.21542",
+      "2607.24749"
+    ],
+    "n_dois": 23,
+    "dois": [
+      "10.1007/978-3-319-21996-7",
+      "10.1007/s11031-006-9051-8",
+      "10.1007/s11682-008-9047-y",
+      "10.1016/j.chb.2007.11.002",
+      "10.1016/j.ijhcs.2018.09.008",
+      "10.1016/j.nicl.2013.09.005",
+      "10.1016/j.rasd.2014.10.015",
+      "10.1037/ppm0000210",
+      "10.1038/s41598-025-20328-8",
+      "10.1080/10447318.2024.2316374",
+      "10.1080/15213260903052240",
+      "10.1093/abm/kax061",
+      "10.1093/cercor/bhs259",
+      "10.1093/scan/nsz082",
+      "10.1109/roman.2008.4600728",
+      "10.1109/t-affc.2013.12",
+      "10.1145/2212908.2212954",
+      "10.1162/pres.15.4.381",
+      "10.1186/s12984-017-0336-9",
+      "10.1371/journal.pone.0073519",
+      "10.1371/journal.pone.0123329",
+      "10.4018/ijgcms.2019010101",
+      "10.4018/ijgcms.2019070103"
+    ],
+    "ausschnitte": [
+      "nst human versus computer opponents. First, the scoping ing system [6]. review was conducted to map the landscape of 20 included studies, detailing their study designs, outcome measures, and To bridge these general psychological findings and game- research foci. Second, a three-level meta-analysis synthesizing specific applications, organizing the fragmented empirical re- baseline comparisons from nine studies quantitatively assesses the sults regarding player enjoyment (which is often interpreted differences in en",
+      " designs, outcome mea- teammates, or non-player characters (NPCs). Since the time of sures, and research foci across 20 included studies. Second, Pac-Man (Namco, 1980) [2], developers and researchers have a quantitative synthesis of baseline differences in enjoyment put efforts into improving character AI technology, employing between human and computer opponent conditions through a the latest techniques, such as large language models [3]. three-level meta-analysis was conducted. These works together These improvem"
+    ]
+  },
+  "2610.33103": {
+    "text_bytes": 83378,
+    "n_arxiv_ids": 7,
+    "arxiv_ids": [
+      "2402.17385",
+      "2508.08992",
+      "2511.12319",
+      "2601.14268",
+      "2602.01022",
+      "2602.15173",
+      "2608.12339"
+    ],
+    "n_dois": 0,
+    "dois": [],
+    "ausschnitte": [
+      " a study already included through citation searching (Yee & Koh, 2026), so no eligible study was lost. From each of the included studies, I recorded the available parameters and the sample size needed for approximating their sampling distribution (i.e., number of agent runs). I also recorded the task used to elicit choices (certainty-equivalent, direct choice, or the Tanaka multiple-pricelist)2 and whether each 2 The three task types differ only in how the model is asked to reveal its preferences. In the certainty ",
+      "Nonmonetary domain 40 393 Predicts human, not LLM, choices 13 Aligns LLM risk preferences with humans 3 Duplicate of an included study 2 Model other than PT (CRRA / EU) 1 Studies included in the meta-analysis: 11 32 language models, 102 fitted estimates (28 loss aversion, 43 diminishing sensitivity, 31 probability weighting) Figure 1. PRISMA flow diagram of study selection. The included Studies The search yielded 102 fitted estimates from 11 studies covering 32 language models. In sum 28 estimates were computed for"
+    ]
+  },
+  "2509.09728": {
+    "text_bytes": 58051,
+    "n_arxiv_ids": 1,
+    "arxiv_ids": [
+      "2509.09728"
+    ],
+    "n_dois": 1,
+    "dois": [
+      "10.1002/jrsm.35"
+    ],
+    "ausschnitte": [
+      " policies of Statistics Netherlands. The data and code used in this study are available upon request. Reference list of included studies The reference list below contains the studies included in the meta-analysis and meta regression. References Cheatham, S., Kummervold, P. E., Parisi, L., Lanfranchi, B., Croci, I., Comunello, F., Rota, M. C., Filia, A., Tozzi, A. E., Rizzo, C., & Gesualdo, F. (2022). Understanding the vaccine stance of Italian tweets and addressing language changes through the COVID-19 pandemic: De",
+      "used in this study are available upon request. Reference list of included studies The reference list below contains the studies included in the meta-analysis and meta regression. References Cheatham, S., Kummervold, P. E., Parisi, L., Lanfranchi, B., Croci, I., Comunello, F., Rota, M. C., Filia, A., Tozzi, A. E., Rizzo, C., & Gesualdo, F. (2022). Understanding the vaccine stance of Italian tweets and addressing language changes through the COVID-19 pandemic: Development and validation of a machine learning model. F"
+    ]
+  },
+  "2605.04779": {
+    "text_bytes": 108783,
+    "n_arxiv_ids": 26,
+    "arxiv_ids": [
+      "2107.03374",
+      "2302.06590",
+      "2310.06770",
+      "2402.11364",
+      "2403.07974",
+      "2405.01543",
+      "2405.12731",
+      "2409.08379",
+      "2410.12944",
+      "2501.01257",
+      "2505.17241",
+      "2507.02183",
+      "2507.09089",
+      "2508.12285",
+      "2509.12491",
+      "2510.00328",
+      "2510.06000",
+      "2510.10165",
+      "2510.10819",
+      "2510.12399",
+      "2511.04144",
+      "2511.04427",
+      "2511.11757",
+      "2512.02556",
+      "2601.20245",
+      "2605.04779"
+    ],
+    "n_dois": 0,
+    "dois": [],
+    "ausschnitte": [
+      "P 1 00 P 4 01 P 4 00 P 2 00 P 3 00 P 5 00 P 7 01 P 3 00 P 1 00 P 1 00 P 6 00 P 8 00 P 9 01 P 0 01 P 0 012 Identifier of included study Figure 5: Longitudinal analysis of productivity effects by publication year. The plot shows a cumulative meta-analysis over time. Each point shows the pooled effect size after sequentially adding studies in chronological order from 2022 to 2025, while background colors indicate the publication year. Shaded bands represent 95% CIs around the cumulative estimates. Light back- ground s",
+      "s. For this, we again use a random-effects model while accounting for variation across education contexts. Notably, the included studies differed in whether GenAI assistance was available during the assessment itself or only during the learning phase, a distinction that, as we show in the section below, proves critical for interpreting the pooled results. Overall, we find a small but statistically non-significant pooled effect of GenAI assistance on learning outcomes (Hedges' g = 0.14, 95% CI: [-0.18, 0.47], SE = 0"
+    ]
+  },
+  "2512.01431": {
+    "text_bytes": 73088,
+    "n_arxiv_ids": 14,
+    "arxiv_ids": [
+      "2105.03354",
+      "2310.05984",
+      "2401.10816",
+      "2411.10109",
+      "2412.15501",
+      "2412.19610",
+      "2501.17273",
+      "2502.14155",
+      "2505.00036",
+      "2505.07775",
+      "2505.09662",
+      "2505.17241",
+      "2507.23492",
+      "2512.01431"
+    ],
+    "n_dois": 1,
+    "dois": [
+      "10.3102/10769986030003261"
+    ],
+    "ausschnitte": [
+      "e, 101-point scale, binary proportion Table 1: Extracted dimensions. The table summarizes the dimensions coded from the included studies. Some dimensions were aggregated for analysis, specifically for the LLM model and do- main. The interaction type \"one-shot\" refers to message conditions where the LLM produces a single static output, whereas \"interactive\" refers to multi-turn setups allowing adaptive communi- cation. Statistical analysis To standardize persuasive effects across studies, we computed effect sizes us",
+      " Hedges' g. We aimed to extract reported values of Cohen's d directly from the primary studies. However, as none of the included studies reported standardized effect sizes, we calculated Cohen's d based on avail- able summary statistics (e.g., means, standard deviations, sample sizes, t- or F -values), following established conversion formulas [40-42]. All values were subsequently corrected for small-sample bias using the standard Hedges' g correction [43]. To maintain statistical independence, only one effect size"
+    ]
+  },
+  "2407.16895": {
+    "text_bytes": 90008,
+    "n_arxiv_ids": 6,
+    "arxiv_ids": [
+      "1907.07892",
+      "2006.09663",
+      "2112.01716",
+      "2305.06415",
+      "2309.11503",
+      "2407.16895"
+    ],
+    "n_dois": 1,
+    "dois": [
+      "10.1145/3531146.3533161"
+    ],
+    "ausschnitte": [
+      "f the pipeline where the intervention is proposed [Pre- processing; In-processing; Post-processing; or Multiple Points] Table 1 | Table of Collected Labels & Definitions. We pre-generated initial levels for variables such as \"Data Type\" and expanded levels for instances that did not fit the existing scheme. 4 (Unfair) Norms in Fairness Research: A Meta-Analysis Additionally, we note any available information on dataset provenance, allowing for identification of potential biases towards specific regions or populatio"
+    ]
+  },
+  "2601.07648": {
+    "text_bytes": 173936,
+    "n_arxiv_ids": 7,
+    "arxiv_ids": [
+      "2006.14799",
+      "2411.15594",
+      "2412.05579",
+      "2501.12948",
+      "2505.09388",
+      "2508.10925",
+      "2601.07648"
+    ],
+    "n_dois": 0,
+    "dois": [],
+    "ausschnitte": [
+      "uman evaluation scores by metric and criterion. Individual observations are shown as gray dots. n denotes the number of studies included. Values are based on human annotated 70 papers. and presence of LaaJ as the independent variables. Variable (reference) LR [95% CI] Specifically, we report LR with 95% confidence intervals (a CI interval excluding 1 indicates sig- LaaJ use 1.28 [1.16, 1.41] nificance) with modified Poisson regression with Year 2021 (vs. 2020) 1.11 [0.98, 1.27] robust standard errors, as the presen",
+      "P, NAACL, and INLG. points for more rigorous NLG evaluation. In total, 14,171 papers were collected (full statistics in Table 18 of Appendix C). Next, we describe our 2 Related Work paper annotation process as shown in Figure 2. LLMs for Annotation of Research Papers. Tan 3.1 LLM Annotation et al. (2024) point out that LLMs can reliably an- notate instructions and responses, even for specific We extract the full text of each paper from PDF domains, with human-level quality. A few prior format using GROBID2. We then"
+    ]
+  },
+  "2604.05766": {
+    "text_bytes": 41476,
+    "n_arxiv_ids": 4,
+    "arxiv_ids": [
+      "2403.06789",
+      "2411.02284",
+      "2502.02464",
+      "2604.05766"
+    ],
+    "n_dois": 15,
+    "dois": [
+      "10.1007/978-",
+      "10.1145/2661829.2661894",
+      "10.1145/2882782",
+      "10.1145/3331184.3331340",
+      "10.1145/3458553.3458563",
+      "10.1145/3539618.3592071",
+      "10.1145/3726302.3730065",
+      "10.1145/3746252",
+      "10.1145/3767695.3769476",
+      "10.1145/nnnnnnn.nnnnnnn",
+      "10.1162/TACL.a.20",
+      "10.1162/TACL.a.20/2540087/tacl.a.20.pdf",
+      "10.18653/v1/2020.findings-",
+      "10.48550/arXiv.2411.02284",
+      "10.6028/NIST.SP.1266.deep-"
+    ],
+    "ausschnitte": [
+      " rather based models report MAP on Robust04, limiting trend analysis for than relevance judgement ability. this metric. Table 1 reports the resulting contamination estimates for two LLM-based models more frequently report nDCG@10, which widely used LLM-based rerankers. On DL20, RankZephyr exhibits has become the most common metric in recent Robust04 evaluation. contamination levels between 26.12% and 31.95%, while RankGPT As shown in Figure 2, we observe steadily increasing performance (gpt-4o-mini) reaches approxi",
+      "stimate of potential impact of contamination. Overall, contamination appears measurable on both benchmarks, As shown in Table 1, excluding potentially contaminated topics but its impact on reported effectiveness remains difficult to quan- generally reduces effectiveness, but stays within the bootstrapped tify reliably in IR settings. The small number of non-contaminated confidence intervals (CI, 10,000 bootstrapped samples from the topics after filtering, together with uncertainty in adapting DCQ to PC-NC topics). "
+    ]
+  },
+  "2003.03033": {
+    "text_bytes": 104697,
+    "n_arxiv_ids": 21,
+    "arxiv_ids": [
+      "1409.1556",
+      "1412.6553",
+      "1510.00149",
+      "1511.05077",
+      "1511.06530",
+      "1608.08710",
+      "1611.06440",
+      "1702.06257",
+      "1703.09039",
+      "1711.09224",
+      "1802.08435",
+      "1806.05382",
+      "1808.08558",
+      "1811.00206",
+      "1811.06965",
+      "1902.08192",
+      "1903.01611",
+      "1905.11946",
+      "1906.02773",
+      "1906.06307",
+      "2003.03033"
+    ],
+    "n_dois": 3,
+    "dois": [
+      "10.1080/09540098908915626",
+      "10.1103/PhysRevA.39",
+      "10.1109/72"
+    ],
+    "ausschnitte": [
+      "195 (dataset, architecture) combinations. multiplying the reported fraction of pruned size/FLOPs by a stan- As shown in Table 1, even the most common combination dardized initial value. This value is set to the median initial size or of dataset and architecture--VGG-16 on ImageNet3 (Deng number of FLOPs reported for that architecture across all papers. et al., 2009)--is used in only 22 out of 81 papers. More- This normalization scheme is not perfect, but does help control for over, three of the top six most common ",
+      "8 6 15 ImageNet ResNet-34 6 12 CIFAR-10 ResNet-110 5 9 CIFAR-10 PreResNet-164 4 6 CIFAR-10 ResNet-32 4 3 0 0 2 4 6 8 10 Table 1: All combinations of dataset and architecture Compares to this many other papers used in at least 4 out of 81 papers. Peer-Reviewed Other ods are nearby on the x-axis, it is not clear whether one meaningfully outperforms another since neither reports a Figure 2: Reported comparisons between papers. standard deviation or other measure of central tendency. Fi- nally, most papers in our corpu"
+    ]
+  },
+  "2409.12183": {
+    "text_bytes": 230160,
+    "n_arxiv_ids": 33,
+    "arxiv_ids": [
+      "1803.05457",
+      "2110.14168",
+      "2201.07207",
+      "2206.04615",
+      "2209.00840",
+      "2209.07686",
+      "2210.02406",
+      "2303.08774",
+      "2304.11477",
+      "2305.07095",
+      "2305.14325",
+      "2306.12672",
+      "2307.09288",
+      "2307.13702",
+      "2310.06825",
+      "2310.07923",
+      "2402.01622",
+      "2402.04210",
+      "2402.08115",
+      "2403.05530",
+      "2404.00205",
+      "2404.02575",
+      "2404.11041",
+      "2404.14219",
+      "2405.00332",
+      "2405.14838",
+      "2405.20625",
+      "2406.02787",
+      "2406.05761",
+      "2406.16264",
+      "2407.21783",
+      "2408.06195",
+      "2409.12183"
+    ],
+    "n_dois": 13,
+    "dois": [
+      "10.1145/3474381",
+      "10.1162/tacl",
+      "10.18653/V1/2024.NAACL-LONG.416",
+      "10.18653/v1/2022.emnlp-main.142",
+      "10.18653/v1/2022.findings-emnlp.520",
+      "10.18653/v1/2022.nllp-1.17",
+      "10.18653/v1/2023.emnlp-main.507",
+      "10.18653/v1/2023.findings-acl.824",
+      "10.18653/v1/2023.findings-emnlp.248",
+      "10.18653/v1/2024.naacl-industry.30",
+      "10.18653/v1/2024.naacl-long.69",
+      "10.18653/v1/D19-1454",
+      "10.18653/v1/N19-1421"
+    ],
+    "ausschnitte": [
+      " prompt approaches. We deal with tool-augmented approaches in Section 5. 3 Published as a conference paper at ICLR 2025 Table 1: A few categories for experimental comparisons. Full list in Appendix B. Category Description Symbolic and algorithmic Tasks involving symbol manipulation which can be solved by executing a Math program. This includes entity tracking datasets (e.g., SCONE, Coin Flip) Logical reasoning and algorithmic tasks (e.g., BBH word sorting or finding shortest paths in a graph). Encyclopedic knowledg",
+      " into account both the task format and the kinds of reasoning involved. Definitions for several categories are shown in Table 1 and the full description is given in Appendix B. B QUANTITATIVE META-ANALYSIS See the full list of categories and their descriptions that we used for the meta-analysis in Table 2. C EXPANDED EXPERIMENTAL DETAILS A full list of the datasets can be found in Table 4. Each model can be seen in Table 5. We use one answer parser for all datasets of the same answer response format (one for multip"
+    ]
+  }
+}

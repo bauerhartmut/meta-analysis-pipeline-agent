@@ -1,0 +1,122 @@
+[
+  {
+    "label": "Ross, Kim & Lo 2024 (COLM)",
+    "kind": "titel",
+    "wert": "LLM economicus? Mapping the behavioral biases of LLMs via utility theory",
+    "gefunden": true,
+    "titel_openalex": "LLM economicus? Mapping the Behavioral Biases of LLMs via Utility Theory",
+    "ueberlappung": 1.0,
+    "jahr": 2024,
+    "doi": "https://doi.org/10.2139/ssrn.4926791",
+    "is_oa": true,
+    "oa_status": "green",
+    "venue": "SSRN Electronic Journal",
+    "best_oa_url": "https://arxiv.org/pdf/2408.02784",
+    "best_oa_host": "arXiv",
+    "n_locations": 2
+  },
+  {
+    "label": "Jia et al. 2024 (NeurIPS)",
+    "kind": "titel",
+    "wert": "Decision-making behavior evaluation framework for LLMs under uncertain context",
+    "gefunden": true,
+    "titel_openalex": "Decision-Making Behavior Evaluation Framework for LLMs under Uncertain Context",
+    "ueberlappung": 1.0,
+    "jahr": 2024,
+    "doi": "https://doi.org/10.52202/079017-3601",
+    "is_oa": true,
+    "oa_status": "diamond",
+    "venue": "neural information processing systems",
+    "best_oa_url": "https://doi.org/10.52202/079017-3601",
+    "best_oa_host": "neural information processing systems",
+    "n_locations": 3
+  },
+  {
+    "label": "Hartley et al. 2025 (ACL Findings)",
+    "kind": "titel",
+    "wert": "How personality traits shape LLM risk-taking behaviour",
+    "gefunden": true,
+    "titel_openalex": "How Personality Traits Shape LLM Risk-Taking Behaviour",
+    "ueberlappung": 1.0,
+    "jahr": 2025,
+    "doi": "https://doi.org/10.18653/v1/2025.findings-acl.1085",
+    "is_oa": true,
+    "oa_status": "hybrid",
+    "venue": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+    "best_oa_url": "https://aclanthology.org/2025.findings-acl.1085.pdf",
+    "best_oa_host": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+    "n_locations": 1
+  },
+  {
+    "label": "Corazzini et al. 2025",
+    "kind": "arxiv",
+    "wert": "2511.12319",
+    "arxiv_gefunden": true,
+    "titel_arxiv": "Decision and Gender Biases in Large Language Models: A Behavioral Economic Perspective",
+    "is_oa": true,
+    "best_oa_url": "https://arxiv.org/abs/2511.12319",
+    "best_oa_host": "arXiv"
+  },
+  {
+    "label": "Wang R. et al. 2025",
+    "kind": "arxiv",
+    "wert": "2508.08992",
+    "arxiv_gefunden": true,
+    "titel_arxiv": "Rethinking Prospect Theory for LLMs: Revealing the Instability of Decision-Making under Epistemic Uncertainty",
+    "is_oa": true,
+    "best_oa_url": "https://arxiv.org/abs/2508.08992",
+    "best_oa_host": "arXiv"
+  },
+  {
+    "label": "Wang Z. et al. 2025",
+    "kind": "arxiv",
+    "wert": "2601.14268",
+    "arxiv_gefunden": true,
+    "titel_arxiv": "Developmental trajectories of decision making and affective dynamics in large language models",
+    "is_oa": true,
+    "best_oa_url": "https://arxiv.org/abs/2601.14268",
+    "best_oa_host": "arXiv"
+  },
+  {
+    "label": "Liu et al. 2025 (EMNLP)",
+    "kind": "titel",
+    "wert": "Evaluating and aligning human economic risk preferences in LLMs",
+    "fehler": "<HTTPError 429: 'Too Many Requests'>"
+  },
+  {
+    "label": "Ge, Zhang & Vorobeychik 2026",
+    "kind": "arxiv",
+    "wert": "2602.15173",
+    "arxiv_gefunden": true,
+    "titel_arxiv": "Mind the (DH) Gap! A Contrast in Risky Choices Between Reasoning and Conversational LLMs",
+    "is_oa": true,
+    "best_oa_url": "https://arxiv.org/abs/2602.15173",
+    "best_oa_host": "arXiv"
+  },
+  {
+    "label": "Yee & Koh 2026",
+    "kind": "arxiv",
+    "wert": "2602.01022",
+    "arxiv_gefunden": true,
+    "titel_arxiv": "Calibrating Behavioral Parameters with Large Language Models",
+    "is_oa": true,
+    "best_oa_url": "https://arxiv.org/abs/2602.01022",
+    "best_oa_host": "arXiv"
+  },
+  {
+    "label": "Waisman 2026 (Masterarbeit)",
+    "kind": "titel",
+    "wert": "Do language models decide like us? Evidence from biases in decision-making under risk and uncertainty",
+    "gefunden": false
+  },
+  {
+    "label": "Yechiam & Tarabeih 2026",
+    "kind": "arxiv",
+    "wert": "2608.12339",
+    "arxiv_gefunden": true,
+    "titel_arxiv": "Mimicry without understanding: the origins of decision bias in large language models",
+    "is_oa": true,
+    "best_oa_url": "https://arxiv.org/abs/2608.12339",
+    "best_oa_host": "arXiv"
+  }
+]
