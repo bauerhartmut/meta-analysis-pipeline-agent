@@ -241,6 +241,75 @@
         "truncated": true
       }
     ],
+    "ziel_absatz_score": 39.0,
+    "ziel_absatz_hits": 18,
+    "ziel_absatz_gewaehlt": false,
+    "top_kandidaten": [
+      {
+        "start": 3780,
+        "laenge": 3521,
+        "score": 101.0,
+        "hits": 49,
+        "section": "abstract",
+        "gewaehlt": true
+      },
+      {
+        "start": 9416,
+        "laenge": 3863,
+        "score": 101.0,
+        "hits": 49,
+        "section": "abstract",
+        "gewaehlt": true
+      },
+      {
+        "start": 42941,
+        "laenge": 4117,
+        "score": 98.5,
+        "hits": 49,
+        "section": "(sd)",
+        "gewaehlt": true
+      },
+      {
+        "start": 53108,
+        "laenge": 3587,
+        "score": 98.0,
+        "hits": 48,
+        "section": "discussion",
+        "gewaehlt": true
+      },
+      {
+        "start": 118372,
+        "laenge": 2973,
+        "score": 80.5,
+        "hits": 40,
+        "section": "(rq5)",
+        "gewaehlt": true
+      },
+      {
+        "start": 38486,
+        "laenge": 4328,
+        "score": 76.5,
+        "hits": 38,
+        "section": "(sd)",
+        "gewaehlt": true
+      },
+      {
+        "start": 49718,
+        "laenge": 3263,
+        "score": 76.0,
+        "hits": 37,
+        "section": "discussion",
+        "gewaehlt": true
+      },
+      {
+        "start": 34645,
+        "laenge": 3714,
+        "score": 64.5,
+        "hits": 32,
+        "section": "(sd)",
+        "gewaehlt": false
+      }
+    ],
     "spans": [
       {
         "start": 3780,

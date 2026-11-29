@@ -51,8 +51,11 @@ TOPIC = ("persuasive power of large language models compared with human "
 NEEDLES = ("67.52", "59.91", "7.61", "695")
 
 
-def nachbildung(body: str, terms, budget: int, sections) -> list[dict]:
-    """Kopie der Auswahlschleife aus fulltext.select_text, mit Spur."""
+def nachbildung(body: str, terms, budget: int, sections) -> tuple[list[dict], list[dict]]:
+    """Kopie der Auswahlschleife aus fulltext.select_text, mit Spur.
+
+    Returns (gewaehlte Absaetze, alle bewerteten Absaetze).
+    """
     wanted = _terms(terms)
     scored: list[dict] = []
     for section in sections:
@@ -84,7 +87,7 @@ def nachbildung(body: str, terms, budget: int, sections) -> list[dict]:
         if used >= budget * 0.95:
             break
     chosen.sort(key=lambda c: c["start"])
-    return chosen
+    return chosen, scored
 
 
 def fenster(text: str, start: int, stop: int) -> str:
@@ -99,7 +102,7 @@ def main() -> int:
     text = pdf_normalize(QUELLE.read_text(encoding="utf-8", errors="replace"))
     sections = split_sections(text)
     aug, bloecke = augment_document_text(text)
-    gewaehlt = nachbildung(aug, TOPIC.split(), BUDGET, sections)
+    gewaehlt, bewertet = nachbildung(aug, TOPIC.split(), BUDGET, sections)
     auswahl = select_text(aug, TOPIC.split(), BUDGET, sections)
     nachbau_text = "\n\n".join(c["text"] for c in gewaehlt)
 
@@ -128,6 +131,16 @@ def main() -> int:
                     "laenge": len(chunk["text"]), "section": chunk["section"],
                 }
                 break
+
+    gewaehlt_starts = {c["start"] for c in gewaehlt}
+    ziel_score = next((c for c in bewertet
+                       if erste is not None and c["start"] <= erste < c["end"]),
+                      None)
+    top_kandidaten = [{
+        "start": c["start"], "laenge": len(c["text"]), "score": round(c["score"], 2),
+        "hits": c["hits"], "section": c.get("section"),
+        "gewaehlt": c["start"] in gewaehlt_starts,
+    } for c in sorted(bewertet, key=lambda c: (-c["score"], c["start"]))[:8]]
 
     funde = []
     for needle in NEEDLES:
@@ -194,6 +207,12 @@ def main() -> int:
             "zeichen_gewaehlt": gewaehlt_gesamt,
             "budget_ausgeschoepft": round(gewaehlt_gesamt / BUDGET, 4),
             "abgeschnitten": [c for c in gewaehlt_spans if c["truncated"]],
+            "ziel_absatz_score": (None if ziel_score is None
+                                  else round(ziel_score["score"], 2)),
+            "ziel_absatz_hits": (None if ziel_score is None else ziel_score["hits"]),
+            "ziel_absatz_gewaehlt": (False if ziel_score is None
+                                     else ziel_score["start"] in gewaehlt_starts),
+            "top_kandidaten": top_kandidaten,
             "spans": gewaehlt_spans,
         },
         "neu": {

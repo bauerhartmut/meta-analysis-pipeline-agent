@@ -499,7 +499,7 @@ def select_text_for_effects(
     must_cap = max(0, int(budget * _MUST_SHARE))
     for window in sorted((w for w in windows if w["marker"]),
                          key=lambda w: (-SECTION_PRIORITY.get(w["key"], 0.5),
-                                        w["start"])[:2]):
+                                        w["start"])):
         size = len(window["text"]) + 2
         if used + size > must_cap:
             continue

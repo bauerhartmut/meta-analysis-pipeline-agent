@@ -13,6 +13,7 @@ Aufruf:
 from __future__ import annotations
 
 import json
+import math
 import re
 import subprocess
 from pathlib import Path
@@ -58,6 +59,19 @@ def main() -> int:
     ohne_praezision = sum(1 for z in neu["zeilen"]
                           if z["se"] is None and z["ci_low"] is None)
 
+    # Armgroessen aus dem Audit-Datensatz, um den KI-Weg nachzurechnen.
+    rekon = json.loads((DATEN / "effect_size_reconstruction.json")
+                       .read_text(encoding="utf-8"))
+    s001 = next(e for e in rekon["effekte"]
+                if e["Study_ID"] == "S001" and e["Report_ID"] == "R001")
+    n1, n2 = int(s001["n_treatment"]), int(s001["n_control"])
+    g_arme = None
+    if treffer_zeile and treffer_zeile.get("se"):
+        t_wert = treffer_zeile["effect"] / treffer_zeile["se"]
+        d_arm = t_wert * math.sqrt(1.0 / n1 + 1.0 / n2)
+        df_arm = n1 + n2 - 2
+        g_arme = (1.0 - 3.0 / (4.0 * df_arm - 1.0)) * d_arm
+
     L: list[str] = []
     add = L.append
     add("# Phase 2B: Ergebnispriorisierte Textauswahl (nur S001)")
@@ -94,15 +108,35 @@ def main() -> int:
     add("Fundstelle liegt bei %d..%d (%d Zeichen, Abschnitt `%s`). Er nennt die"
         % (ziel.get("start", -1), ziel.get("end", -1), ziel.get("laenge", -1),
            ziel.get("section", "?")))
-    add("Zahlen (`67.52`, `SD = 20.21`, `t(695) = 5.06`), aber kaum Themenbegriffe.")
-    add("Er kommt auf **%.1f Punkte**; der bestbewertete gewaehlte Absatz kommt auf"
-        % (3.0 if ziel.get("section") == "abstract" else 0.0))
-    add("**%.1f** (%d Treffer von \"the\", \"of\", \"with\", \"human\") und das Budget"
+    add("Zahlen (`67.52`, `SD = 20.21`, `t(695) = 5.06`). Er kommt auf **%.2f Punkte**"
+        % (diag["alt"]["ziel_absatz_score"] or 0.0))
+    add("bei %s Treffern und wurde **%s**. Der bestbewertete gewaehlte Absatz kommt"
+        % (diag["alt"]["ziel_absatz_hits"],
+           "gewaehlt" if diag["alt"]["ziel_absatz_gewaehlt"] else "nicht gewaehlt"))
+    add("auf **%.2f** bei **%d** Treffern."
         % (hoechster.get("score", 0.0), hoechster.get("hits", 0)))
-    add("war nach %d Zeichen (%.1f %%) erschoepft, bevor die Fundstelle an die Reihe"
+    add("")
+    add("Die Treffer sind dabei fast alle Stoppwoerter: der Themenstring enthaelt")
+    add("\"the\", \"of\", \"with\" und \"human\", und `_terms` filtert nur auf")
+    add("Mindestlaenge. Ein Absatz, der \"the ... of the ... with the\" wiederholt,")
+    add("sammelt Treffer, ohne ein einziges Ergebnis zu nennen.")
+    add("")
+    add("Das Budget war nach %d Zeichen (%.1f %%) erschoepft, bevor die Fundstelle"
         % (diag["alt"]["zeichen_gewaehlt"],
            100.0 * diag["alt"]["budget_ausgeschoepft"]))
-    add("kam. Das Fenster war also nicht zu klein - es war falsch gefuellt.")
+    add("an die Reihe kam. Das Fenster war also nicht zu klein - es war falsch")
+    add("gefuellt:")
+    add("")
+    add("| Rang | Absatz ab | Laenge | Punkte | Treffer | gewaehlt |")
+    add("|---:|---:|---:|---:|---:|---|")
+    for rang, k in enumerate(diag["alt"]["top_kandidaten"], start=1):
+        add("| %d | %d | %d | %.2f | %d | %s |" % (
+            rang, k["start"], k["laenge"], k["score"], k["hits"],
+            "ja" if k["gewaehlt"] else "nein"))
+    add("")
+    add("Der Zielabsatz taucht in dieser Rangliste nicht auf: er liegt mit")
+    add("%.2f Punkten unter dem schwaechsten noch gewaehlten Kandidaten (Rang 7)."
+        % (diag["alt"]["ziel_absatz_score"] or 0.0))
     add("")
     add("**c) Die Tabellenbloecke waren unerreichbar.** `augment_document_text`")
     add("haengt %d erkannte Tabellenbloecke (%d Zeichen) HINTER den Volltext an."
@@ -220,9 +254,15 @@ def main() -> int:
     add("   354/354, also andere Armgroessen als die Gesamtsumme nahelegt. Das")
     add("   bleibt der naechste Schema-Fix (Phase 2) und wurde hier NICHT")
     add("   vorweggenommen.")
-    add("2. **KI-Rundung.** Der Weg MD/KI -> t -> d liegt bei diesem Papier rund")
-    add("   0.9 % unter dem Weg M/SD (KI auf zwei Nachkommastellen gerundet).")
-    add("   Kein Pipeline-Fehler, aber die 1-%-Toleranz ist damit knapp.")
+    if g_arme is not None and korrigiert:
+        add("2. **KI-Rundung.** Mit den berichteten Armgroessen %d/%d ergibt derselbe"
+            % (n1, n2))
+        add("   Weg (MD/KI -> t -> d, J-Korrektur) rechnerisch g = **%.4f**, also"
+            % g_arme)
+        add("   %.2f %% unter dem M/SD-Wert **%.4f**. Ursache ist die auf zwei"
+            % (100.0 * (korrigiert - g_arme) / korrigiert, korrigiert))
+        add("   Nachkommastellen gerundete KI - kein Pipeline-Fehler, aber die")
+        add("   1-%-Toleranz ist fuer diesen Weg knapp.")
     add("3. **%d von %d Zeilen ohne Praezision** (kein SE, kein KI) und damit nicht"
         % (ohne_praezision, neu["anzahl_zeilen"]))
     add("   poolbar - ueberwiegend Genauigkeitswerte (\"Accuracy\"), die der Text")
