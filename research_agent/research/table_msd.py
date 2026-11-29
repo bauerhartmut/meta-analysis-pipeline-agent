@@ -427,19 +427,46 @@ _MESSKOPF_RE = re.compile(r"^M\s*\(\s*SD\s*\)$")
 
 @dataclass
 class GeoZelle(MsdZelle):
-    """MsdZelle plus Study-Block und geometrischem Beleg."""
+    """MsdZelle plus Study-Block und geometrischem Beleg.
+
+    Die Felder ab ``faktor`` sind additiv fuer den Content-Stream-Pfad
+    (Phase E3). Der Visitor-Pfad laesst sie auf ihren Defaults und bleibt
+    damit unveraendert.
+    """
 
     study: str = ""          # "Study 1" aus einer expliziten Trennerzeile
     study_y: float = -1.0
     paar_x: float = -1.0
+    paar_y: float = -1.0     # Grundlinie der Zahlenzeile
     slot_x: float = -1.0
     abstention: str = ""     # Grund, falls arm leer bleibt
+    # Faktorenebene aus dem Content-Stream (Phase E3):
+    faktor: str = ""         # z. B. "Message Source"
+    level: str = ""          # z. B. "Human" / "AI"
+    gruppe: int = -1         # Spaltengruppe der Kopfzeile
+    label_residuum: float = -1.0        # Labelmitte gegen Gruppenmitte
+    label_zweitbester_abstand: float = -1.0
+    label_unterzeile_tiefe: float = 0.0  # Tiefe der zweiten Labelzeile
+    label_regel: str = ""               # wie das Zeilenlabel belegt ist
+    label_abstention: str = ""          # Grund, falls zeile leer bleibt
+    slot_abstand: float = -1.0
+    quelle: str = ""                    # "visitor" / "contentstream"
 
     def to_dict(self) -> dict:
         daten = super().to_dict()
         daten.update({"study": self.study, "study_y": self.study_y,
-                      "paar_x": self.paar_x, "slot_x": self.slot_x,
-                      "abstention": self.abstention})
+                      "paar_x": self.paar_x, "paar_y": self.paar_y,
+                      "slot_x": self.slot_x,
+                      "abstention": self.abstention,
+                      "faktor": self.faktor, "level": self.level,
+                      "gruppe": self.gruppe,
+                      "label_residuum": self.label_residuum,
+                      "label_zweitbester_abstand": self.label_zweitbester_abstand,
+                      "label_unterzeile_tiefe": self.label_unterzeile_tiefe,
+                      "label_regel": self.label_regel,
+                      "label_abstention": self.label_abstention,
+                      "slot_abstand": self.slot_abstand,
+                      "quelle": self.quelle})
         return daten
 
 

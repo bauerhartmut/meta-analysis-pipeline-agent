@@ -1,0 +1,934 @@
+{
+  "pdf": "S004.pdf",
+  "contentstream": {
+    "zellen": 179,
+    "mit_faktor_level": 176,
+    "mit_outcome": 179,
+    "vollstaendig": 176,
+    "offen_mit_grund": 3,
+    "offen_ohne_grund": 0,
+    "abstention_gruende": {
+      "kein messslot in reichweite": 3
+    },
+    "label_regeln": {
+      "label auf der grundlinie": 123,
+      "zweiszeilig symmetrisch": 56
+    }
+  },
+  "contentstream_zieltabellen": {
+    "zellen": 176,
+    "mit_faktor_level": 176,
+    "mit_outcome": 176,
+    "vollstaendig": 176,
+    "offen_mit_grund": 0,
+    "offen_ohne_grund": 0,
+    "abstention_gruende": {},
+    "label_regeln": {
+      "label auf der grundlinie": 120,
+      "zweiszeilig symmetrisch": 56
+    }
+  },
+  "je_tabelle": {
+    "Table 2": {
+      "zellen": 88,
+      "mit_faktor_level": 88,
+      "mit_outcome": 88,
+      "vollstaendig": 88,
+      "offen_mit_grund": 0,
+      "offen_ohne_grund": 0,
+      "abstention_gruende": {},
+      "label_regeln": {
+        "label auf der grundlinie": 60,
+        "zweiszeilig symmetrisch": 28
+      }
+    },
+    "Table 3": {
+      "zellen": 88,
+      "mit_faktor_level": 88,
+      "mit_outcome": 88,
+      "vollstaendig": 88,
+      "offen_mit_grund": 0,
+      "offen_ohne_grund": 0,
+      "abstention_gruende": {},
+      "label_regeln": {
+        "label auf der grundlinie": 60,
+        "zweiszeilig symmetrisch": 28
+      }
+    },
+    "Table 1": {
+      "zellen": 3,
+      "mit_faktor_level": 0,
+      "mit_outcome": 3,
+      "vollstaendig": 0,
+      "offen_mit_grund": 3,
+      "offen_ohne_grund": 0,
+      "abstention_gruende": {
+        "kein messslot in reichweite": 3
+      },
+      "label_regeln": {
+        "label auf der grundlinie": 3
+      }
+    }
+  },
+  "paritaet": {
+    "frozen_zellen": 120,
+    "neu_zellen": 179,
+    "wiedergefunden": 120,
+    "fehlend": [],
+    "verlorene_zuordnung": [],
+    "label_abweichung": [],
+    "zusaetzliche_zellen": 59,
+    "zusaetzliche_zellen_zieltabellen": 56,
+    "zusaetzliche_zellen_andere": 3,
+    "delta_zeilen": [
+      {
+        "tabelle": "Table 1",
+        "study": "Study 1",
+        "paar_y": 240.36,
+        "zeile": "Age",
+        "label_regel": "label auf der grundlinie",
+        "label_unterzeile_tiefe": 0.0,
+        "zellen": 3,
+        "kombinationen": [
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ],
+          [
+            "",
+            ""
+          ]
+        ],
+        "vier_verschiedene": false,
+        "werte": [
+          [
+            "",
+            "38.43",
+            "12.95"
+          ],
+          [
+            "",
+            "41.23",
+            "14.57"
+          ],
+          [
+            "",
+            "31.77",
+            "6.97"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 1",
+        "paar_y": 395.64,
+        "zeile": "Attitudes towards character (Nimuk)",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.38",
+            "0.65"
+          ],
+          [
+            "AI",
+            "4.56",
+            "0.57"
+          ],
+          [
+            "Human",
+            "4.57",
+            "0.54"
+          ],
+          [
+            "AI",
+            "4.38",
+            "0.67"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 1",
+        "paar_y": 418.56,
+        "zeile": "Attitudes towards character (Noni)",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.64 pt)",
+        "label_unterzeile_tiefe": 5.64,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.00",
+            "0.74"
+          ],
+          [
+            "AI",
+            "4.24",
+            "0.61"
+          ],
+          [
+            "Human",
+            "4.22",
+            "0.59"
+          ],
+          [
+            "AI",
+            "4.03",
+            "0.76"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 2",
+        "paar_y": 233.16,
+        "zeile": "Attribution - Individual Solution",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "3.02",
+            "0.87"
+          ],
+          [
+            "AI",
+            "2.97",
+            "0.88"
+          ],
+          [
+            "Human",
+            "2.96",
+            "0.9"
+          ],
+          [
+            "AI",
+            "3.03",
+            "0.85"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 2",
+        "paar_y": 256.08,
+        "zeile": "Attribution - Social Solution",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.64 pt)",
+        "label_unterzeile_tiefe": 5.64,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.21",
+            "0.86"
+          ],
+          [
+            "AI",
+            "3.98",
+            "1.07"
+          ],
+          [
+            "Human",
+            "4.11",
+            "1"
+          ],
+          [
+            "AI",
+            "4.09",
+            "0.95"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 2",
+        "paar_y": 279.12,
+        "zeile": "Attribution - Individual Cause",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "3.19",
+            "0.92"
+          ],
+          [
+            "AI",
+            "3.12",
+            "0.99"
+          ],
+          [
+            "Human",
+            "3.11",
+            "0.96"
+          ],
+          [
+            "AI",
+            "3.21",
+            "0.95"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 2",
+        "paar_y": 302.16,
+        "zeile": "Attribution - Social Cause",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "3.99",
+            "0.72"
+          ],
+          [
+            "AI",
+            "3.97",
+            "0.8"
+          ],
+          [
+            "Human",
+            "4.04",
+            "0.72"
+          ],
+          [
+            "AI",
+            "3.92",
+            "0.8"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 2",
+        "study": "Study 3",
+        "paar_y": 105.12,
+        "zeile": "Attitudes toward Skin Protection",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.55",
+            "0.59"
+          ],
+          [
+            "AI",
+            "4.62",
+            "0.56"
+          ],
+          [
+            "Human",
+            "4.64",
+            "0.53"
+          ],
+          [
+            "AI",
+            "4.53",
+            "0.61"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 1",
+        "paar_y": 391.08,
+        "zeile": "Attitudes towards character (Nimuk)",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.38",
+            "0.65"
+          ],
+          [
+            "AI",
+            "4.56",
+            "0.57"
+          ],
+          [
+            "Human",
+            "4.57",
+            "0.54"
+          ],
+          [
+            "AI",
+            "4.38",
+            "0.67"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 1",
+        "paar_y": 414.0,
+        "zeile": "Attitudes towards character (Noni)",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.00",
+            "0.74"
+          ],
+          [
+            "AI",
+            "4.24",
+            "0.61"
+          ],
+          [
+            "Human",
+            "4.22",
+            "0.59"
+          ],
+          [
+            "AI",
+            "4.03",
+            "0.76"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 2",
+        "paar_y": 228.6,
+        "zeile": "Attribution - Individual Solution",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "3.02",
+            "0.87"
+          ],
+          [
+            "AI",
+            "2.97",
+            "0.88"
+          ],
+          [
+            "Human",
+            "2.96",
+            "0.9"
+          ],
+          [
+            "AI",
+            "3.03",
+            "0.85"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 2",
+        "paar_y": 251.52,
+        "zeile": "Attribution - Social Solution",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.21",
+            "0.86"
+          ],
+          [
+            "AI",
+            "3.98",
+            "1.07"
+          ],
+          [
+            "Human",
+            "4.11",
+            "1"
+          ],
+          [
+            "AI",
+            "4.09",
+            "0.95"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 2",
+        "paar_y": 274.56,
+        "zeile": "Attribution - Individual Cause",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "3.19",
+            "0.92"
+          ],
+          [
+            "AI",
+            "3.12",
+            "0.99"
+          ],
+          [
+            "Human",
+            "3.11",
+            "0.96"
+          ],
+          [
+            "AI",
+            "3.21",
+            "0.95"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 2",
+        "paar_y": 297.6,
+        "zeile": "Attribution - Social Cause",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "3.99",
+            "0.72"
+          ],
+          [
+            "AI",
+            "3.97",
+            "0.8"
+          ],
+          [
+            "Human",
+            "4.04",
+            "0.72"
+          ],
+          [
+            "AI",
+            "3.92",
+            "0.8"
+          ]
+        ]
+      },
+      {
+        "tabelle": "Table 3",
+        "study": "Study 3",
+        "paar_y": 100.56,
+        "zeile": "Attitudes toward Skin Protection",
+        "label_regel": "zweiszeilig symmetrisch (5.76/5.76 pt)",
+        "label_unterzeile_tiefe": 5.76,
+        "zellen": 4,
+        "kombinationen": [
+          [
+            "Message Label",
+            "AI"
+          ],
+          [
+            "Message Label",
+            "Human"
+          ],
+          [
+            "Message Source",
+            "AI"
+          ],
+          [
+            "Message Source",
+            "Human"
+          ]
+        ],
+        "vier_verschiedene": true,
+        "werte": [
+          [
+            "Human",
+            "4.55",
+            "0.59"
+          ],
+          [
+            "AI",
+            "4.62",
+            "0.56"
+          ],
+          [
+            "Human",
+            "4.64",
+            "0.53"
+          ],
+          [
+            "AI",
+            "4.53",
+            "0.61"
+          ]
+        ]
+      }
+    ],
+    "neu_doppelte_schluessel": [],
+    "frozen_doppelte_schluessel": []
+  },
+  "gold": [
+    {
+      "outcome_gold": "policy support",
+      "kontrolle_gold": [
+        "4.21",
+        "0.51"
+      ],
+      "behandlung_gold": [
+        "4.17",
+        "0.62"
+      ],
+      "kandidatenzellen": 8,
+      "treffer": [
+        {
+          "tabelle": "Table 2",
+          "study": "Study 2",
+          "zeile": "Policy Support",
+          "faktor": "Message Source",
+          "kontrolle": [
+            "4.21",
+            "0.51"
+          ],
+          "behandlung": [
+            "4.17",
+            "0.62"
+          ]
+        },
+        {
+          "tabelle": "Table 3",
+          "study": "Study 2",
+          "zeile": "Policy Support",
+          "faktor": "Message Source",
+          "kontrolle": [
+            "4.21",
+            "0.51"
+          ],
+          "behandlung": [
+            "4.17",
+            "0.62"
+          ]
+        }
+      ],
+      "eindeutig": true
+    },
+    {
+      "outcome_gold": "behavioral intention",
+      "kontrolle_gold": [
+        "3.88",
+        "0.81"
+      ],
+      "behandlung_gold": [
+        "3.85",
+        "0.87"
+      ],
+      "kandidatenzellen": 8,
+      "treffer": [
+        {
+          "tabelle": "Table 2",
+          "study": "Study 3",
+          "zeile": "Behavioral Intention",
+          "faktor": "Message Source",
+          "kontrolle": [
+            "3.88",
+            "0.81"
+          ],
+          "behandlung": [
+            "3.85",
+            "0.87"
+          ]
+        },
+        {
+          "tabelle": "Table 3",
+          "study": "Study 3",
+          "zeile": "Behavioral Intention",
+          "faktor": "Message Source",
+          "kontrolle": [
+            "3.88",
+            "0.81"
+          ],
+          "behandlung": [
+            "3.85",
+            "0.87"
+          ]
+        }
+      ],
+      "eindeutig": true
+    }
+  ],
+  "dublette": {
+    "zellen_table2": 88,
+    "zellen_table3": 88,
+    "gemeinsame_schluessel": 88,
+    "wertegleich": 88,
+    "nur_table2": 0,
+    "nur_table3": 0
+  },
+  "s001": {
+    "baseline_zellen": 20,
+    "baseline_eindeutig": 0,
+    "contentstream_zellen": 0,
+    "contentstream_faktor_level": 0,
+    "contentstream_outcome": 0,
+    "contentstream_eindeutig": 0,
+    "abstention_gruende": {}
+  }
+}

@@ -69,6 +69,26 @@ neue Tabelle, nicht nur für S004:
   einer eigenen Grundlinie stehen (S004: 5,6–5,8 pt tiefer) und umgebrochen
   sein. Ohne belastbaren Nachweis bleibt das Label leer; die Tiefe wird als
   Evidenz erfasst.
+- **Umgebrochene Zeilenlabels nur bei Symmetrie zusammensetzen.** Ein
+  zweizeiliges Label liegt eine halbe Zeilenhöhe über **und** unter der
+  Zahlenzeile (S004: 5,76/5,64 pt), also symmetrisch um deren Grundlinie.
+  Eine einseitige Labelzeile daneben ist kein Label: sie ist von der
+  Fortsetzung einer Nachbarzeile nicht zu unterscheiden. Die Leserichtung
+  oben→unten ist Geometrie, nicht Textreihenfolge.
+- **Faktorlabels nur im Kopfbereich suchen, nicht auf der ganzen Seite.**
+  Ohne Obergrenze zählt jeder Seitentext als Kandidat; in S004 lag der
+  Watermark `PREPRINT` 4,83 pt von der Gruppenmitte `Message Source`
+  entfernt und wurde als zweites Label akzeptiert. Die Tabellen-Caption ist
+  die Grenze; ohne Caption gilt ein begrenztes Band über der Armlabel-Zeile.
+  Die frühere y-Fensterung war eine stille S004-Annahme.
+- **Goldabgleich nur gegen gedruckte Rohwerte, Faktoridentität suchen statt
+  annehmen.** Verglichen wird M/SD als Text, wie gedruckt. Welche
+  Faktorgruppe das Goldpaar trägt, wird gesucht (eindeutig oder kein
+  Treffer) - nie aus der Spaltenreihenfolge geschlossen.
+- **Dubletten in der Quelle prüfen, bevor Zellzahlen als Gewinn zählen.**
+  In S004 ist Table 3 eine wertegleiche Kopie von Table 2 (88/88 Zellen).
+  176 Zellen sind dort 88 distinkte Tabellenzeilen; doppelte Tabellen
+  dürfen die Coverage nicht künstlich erhöhen.
 - **Diagnose und produktive Parseränderung strikt trennen.** Erst lesend
   messen und belegen, dann (mit Freigabe) aktivieren. Prototypen bleiben
 deaktiviert, bis die Validierung vorliegt.
