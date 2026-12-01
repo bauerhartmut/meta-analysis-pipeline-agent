@@ -28,14 +28,16 @@
       "soll": 94
     },
     "M6_provenienz": {
-      "wert": 1.0,
-      "treffer": 573,
+      "wert": 0.7557,
+      "treffer": 433,
       "soll": 573,
-      "streng_x_je_zelle": 0.7557,
-      "referenztabellen_belegt": 1.0,
+      "definition": "praeregistriert: Seite+y+x+Rohtext je Zelle",
+      "M6b_beleg": 1.0,
+      "M6b_treffer": 573,
+      "M6b_definition": "Seite+y+Rohtext und (Zell-x oder Run-x+Zeichenoffset)",
       "referenztabellen_streng": 0.7308,
-      "ohne_x": 140,
-      "definition": "belegt = Seite+y+Rohtext und (Zell-x oder Run-x+Offset); streng = zusaetzlich Zell-x"
+      "referenztabellen_belegt": 1.0,
+      "ohne_x": 140
     },
     "M7_enthaltungen": {
       "wert": 1.0,

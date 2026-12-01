@@ -223,16 +223,19 @@
       }
     },
     {
-      "fall": "A17 M1-M7",
+      "fall": "A17 M1-M7 (M6 praeregistriert streng)",
       "bestanden": true,
       "detail": {
-        "M1_tabellen_recall": 1.0,
-        "M2_zeilen_recall": 1.0,
-        "M3_spaltenzuordnung": 1.0,
-        "M4_msd_paarung": 1.0,
-        "M5_armzuordnung": 1.0,
-        "M6_provenienz": 1.0,
-        "M7_enthaltungen": 1.0
+        "werte": {
+          "M1_tabellen_recall": 1.0,
+          "M2_zeilen_recall": 1.0,
+          "M3_spaltenzuordnung": 1.0,
+          "M4_msd_paarung": 1.0,
+          "M5_armzuordnung": 1.0,
+          "M6_provenienz": 0.7557,
+          "M7_enthaltungen": 1.0
+        },
+        "M6b_beleg": 1.0
       }
     },
     {

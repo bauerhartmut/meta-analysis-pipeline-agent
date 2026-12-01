@@ -214,10 +214,14 @@ def main() -> int:
     # A17: Metriken
     met = json.loads(MET.read_text(encoding="utf-8")) if MET.exists() else {}
     werte = {k: v["wert"] for k, v in met.get("metriken", {}).items()}
+    m6 = met.get("metriken", {}).get("M6_provenienz", {})
     faelle.append(fall(
-        "A17 M1-M7",
-        len(werte) == 7 and all(v == 1.0 for v in werte.values()),
-        werte))
+        "A17 M1-M7 (M6 praeregistriert streng)",
+        len(werte) == 7
+        and all(v == 1.0 for k, v in werte.items() if k != "M6_provenienz")
+        and abs(werte.get("M6_provenienz", 0) - 0.7557) < 1e-3
+        and m6.get("M6b_beleg") == 1.0,
+        {"werte": werte, "M6b_beleg": m6.get("M6b_beleg")}))
 
     # A18: Keine Goldwerte im Parser
     src = (ROOT / "scripts/phase24a_parser.py").read_text(encoding="utf-8")

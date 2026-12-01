@@ -17,11 +17,12 @@ Parserausführung committet.
 
 Der deterministische Layout-Parser rekonstruiert **8 von 8 Tabellen**,
 **573 Zellen** und **193 M/SD-Paare** aus den beiden Original-PDFs; beide
-Zielzeilen sind mit Seite, x, y und Rohtext belegt, alle sieben
-präregistrierten Metriken erreichen unter ihrer Definition **1,0** — mit
-einer ausgewiesenen Einschränkung: 140 Zellen stammen aus Ganzzeilen-
-Textoperatoren und sind nur über Run-Position plus Zeichenoffset belegt,
-nicht über eine eigene Zell-x-Koordinate.
+Zielzeilen sind mit Seite, x, y und Rohtext belegt. **Sechs der sieben
+präregistrierten Metriken erreichen 1,0; M6 (Provenienz mit eigener
+Zell-x) erreicht 0,7557 und verfehlt das Abnahmekriterium.** 140 Zellen
+stammen aus Ganzzeilen-Textoperatoren und sind nur über Run-Position plus
+Zeichenoffset belegt; die Zusatzmetrik M6b belegt sie mit 1,0, ersetzt M6
+aber nicht.
 
 ## 2. Was der Parser tut
 
@@ -131,11 +132,13 @@ Für diese Zeilen ist die Reihenfolge der Zellen belegt, die einzelne
 Zell-x aber nicht. Der Parser markiert sie mit
 `spaltenpruefung = "reihenfolge"` und erfindet keine Koordinate. Deshalb:
 
-- **M6 belegt** (Seite + y + Rohtext + Zell-x *oder* Run-x + Offset): 573/573.
-- **M6 streng** (zusätzlich eigene Zell-x): 433/573 = 0,7557.
+- **M6 (präregistriert, eigene Zell-x):** 433/573 = **0,7557**.
+- **M6b (Zusatz: Zell-x *oder* Run-x + Zeichenoffset):** 573/573 = 1,0.
 
-Die strengere Zahl wird nicht als Erfolg umetikettiert. Sie ist die ehrliche
-Aussage über die Grenze des Textlayers.
+M6 ist die präregistrierte Metrik; sie wird nicht nachträglich umdefiniert.
+M6b erklärt, warum die Lücke entsteht, und belegt, dass kein Wert ohne
+Textstelle dasteht — aber sie ersetzt M6 nicht. Das Abnahmekriterium
+„M6 = 1,0“ ist **nicht erfüllt**.
 
 ## 5. Metriken
 
@@ -150,8 +153,17 @@ S001/T1, S001/T2, S004/T2 (30 Zeilen, 260 Zellen, 99 M/SD-Paare).
 | M3 | Spaltenzuordnungsgenauigkeit | 1,0000 | 260/260 | Rohtext exakt |
 | M4 | M/SD-Paarungsgenauigkeit | 1,0000 | 99/99 | beide Zahlen aus derselben Zelle |
 | M5 | Armzuordnungsgenauigkeit | 1,0000 | 94/94 | nur Zellen mit Arm |
-| M6 | Provenienzvollständigkeit | 1,0000 | 573/573 | streng: 0,7557 (433/573) |
+| M6 | Provenienzvollständigkeit (präregistriert) | **0,7557** | 433/573 | eigene Zell-x fehlt bei 140 Zellen |
+| M6b | Zusatz: Beleg über Run + Offset | 1,0000 | 573/573 | ersetzt M6 nicht |
 | M7 | Anteil korrekter Enthaltungen | 1,0000 | 25/25 | 13 Zeilen S001/T3, 12 Zeilen S004/T1 |
+
+**Abnahmekriterium 2 ist nicht erfüllt.** Es verlangte M6 = 1,0; die
+präregistrierte Metrik steht bei 0,7557. Die Ursache ist eine Eigenschaft
+des Textlayers, kein fehlender Beleg: Für sieben Zeilen je S004-Tabelle
+liefert das PDF die Zahlen als einen Textoperator, sodass keine eigene
+Zell-x existiert. Der Parser erfindet sie nicht. Eine Lösung wäre ein
+zweiter Extraktionspfad (Geometrie aus dem Content-Stream oder OCR), der in
+Phase 24A nicht gebaut wurde.
 
 **Was 1,0 hier nicht bedeutet.** Der Prüfstandard ist klein und wurde mit
 Kenntnis dieser beiden PDFs geschrieben; er ist kein Held-out-Test. Die
@@ -264,7 +276,7 @@ von F/p/η² als Effektgröße.
 | A14 | jede Zelle hat Seite, y, Rohtext und Zell-x oder Run-x+Offset |
 | A15 | S001/T3: 13 Zeilen, keine M/SD-Spalte, keine Paare |
 | A16 | „Table 2 shows …“ ist keine Unterschrift, „Table 2“ schon |
-| A17 | M1–M7 alle 1,0 |
+| A17 | M1–M5 und M7 = 1,0; M6 = 0,7557; M6b = 1,0 |
 | A18 | kein `354`, `174`, `4.17`, `4.21` im Parsercode |
 | A19 | Phase 23/24 und Gold per `git status` unverändert |
 | A20 | zwei Läufe erzeugen byte-gleiches `rekonstruktion.json` |
@@ -283,9 +295,9 @@ python scripts/phase24a_auswertung.py
 python scripts/phase24a_tests.py
 ```
 
-Erwartet: 8 Tabellen, 573 Zellen, 193 M/SD-Paare; M1–M7 = 1,0 (M6 streng
-0,7557); 21/21 Tests. Die Ausgaben stehen in `rekonstruktion.json`,
-`metriken.json` und `tests.json`.
+Erwartet: 8 Tabellen, 573 Zellen, 193 M/SD-Paare; M1–M5 und M7 = 1,0,
+M6 = 0,7557, M6b = 1,0; 21/21 Tests. Die Ausgaben stehen in
+`rekonstruktion.json`, `metriken.json` und `tests.json`.
 
 ## 11. Nächster Schritt
 

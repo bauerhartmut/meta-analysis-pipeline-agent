@@ -149,17 +149,20 @@ def main() -> int:
                      or (c.get("run_x") is not None
                          and c.get("offset") is not None)))
 
+    streng_n = sum(1 for c in alle if voll(c))
+    belegt_n = sum(1 for c in alle if belegt(c))
     erg["metriken"]["M6_provenienz"] = {
-        "wert": quote(sum(1 for c in alle if belegt(c)), len(alle)),
-        "treffer": sum(1 for c in alle if belegt(c)), "soll": len(alle),
-        "streng_x_je_zelle": quote(sum(1 for c in alle if voll(c)), len(alle)),
-        "referenztabellen_belegt": quote(
-            sum(1 for c in ref_zellen if belegt(c)), len(ref_zellen)),
+        "wert": quote(streng_n, len(alle)),
+        "treffer": streng_n, "soll": len(alle),
+        "definition": "praeregistriert: Seite+y+x+Rohtext je Zelle",
+        "M6b_beleg": quote(belegt_n, len(alle)),
+        "M6b_treffer": belegt_n,
+        "M6b_definition": "Seite+y+Rohtext und (Zell-x oder Run-x+Zeichenoffset)",
         "referenztabellen_streng": quote(
             sum(1 for c in ref_zellen if voll(c)), len(ref_zellen)),
-        "ohne_x": sum(1 for c in alle if c.get("x") is None),
-        "definition": "belegt = Seite+y+Rohtext und (Zell-x oder Run-x+Offset); "
-                      "streng = zusaetzlich Zell-x"}
+        "referenztabellen_belegt": quote(
+            sum(1 for c in ref_zellen if belegt(c)), len(ref_zellen)),
+        "ohne_x": sum(1 for c in alle if c.get("x") is None)}
     erg["detail"]["M6"] = {
         "ohne_x_nach_tabelle": {
             t["id"]: sum(1 for z in t["zeilen"] for c in z["zellen"]
