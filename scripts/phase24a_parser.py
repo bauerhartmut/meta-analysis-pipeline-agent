@@ -542,9 +542,13 @@ def _zellen(zeile: dict, spalten: list[dict], seite: int,
                                 ("zeile" if arm else None)),
                  "rolle": rolle, "typ": s["typ"],
                  "rohtext": roh, "x": r["x"], "y": r["y"],
+                 "w": r.get("w", 0),
+                 "x_rechts": (round(r["x"] + r["w"], 2)
+                              if r.get("w") else None),
                  "run_x": r.get("run_x", r["x"]),
                  "offset": r.get("offset", 0),
                  "abw_zugewiesen": (round(d_zu, 2) if d_zu is not None else None),
+                 "abw_rechts": None,
                  "spaltenpruefung": "geometrie" if r["x"] is not None
                  else "reihenfolge",
                  "M": None, "SD": None, "wert": None}
@@ -661,6 +665,23 @@ def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
         z.pop("zahlen", None)
         zeilen_out.append(z)
 
+    # Zweiter Geometriebeleg: rechte Zellkante. Nur Diagnose; die primäre
+    # Entscheidung bleibt die 6-pt-Regel um die linke Spaltenmitte.
+    kanten: dict[int, list[float]] = {}
+    for z in zeilen_out:
+        for c in z["zellen"]:
+            if c.get("x_rechts") is not None:
+                kanten.setdefault(c["spalte"], []).append(c["x_rechts"])
+    for s in spalten:
+        v = sorted(kanten.get(s["index"], []))
+        s["x_rechts"] = round(v[len(v) // 2], 2) if v else None
+    for z in zeilen_out:
+        for c in z["zellen"]:
+            s = next((x for x in spalten if x["index"] == c["spalte"]), None)
+            if (s and s.get("x_rechts") is not None
+                    and c.get("x_rechts") is not None):
+                c["abw_rechts"] = round(abs(c["x_rechts"] - s["x_rechts"]), 2)
+
     _mehrdeutigkeiten(zeilen_out)
 
     vollstaendig = sum(1 for z in zeilen_out if z["status"] == "ok")
@@ -682,7 +703,8 @@ def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
         "caption": cap["caption"], "caption_zeile": cap["caption_zeile"],
         "studien": [s for _, s in studien],
         "spalten": [{k: s[k] for k in ("index", "x", "x_min", "x_max",
-                                       "text", "arm", "faktor", "typ")}
+                                       "x_rechts", "text", "arm", "faktor",
+                                       "typ") if k in s}
                     for s in spalten],
         "zeilen": zeilen_out,
         "status": status,

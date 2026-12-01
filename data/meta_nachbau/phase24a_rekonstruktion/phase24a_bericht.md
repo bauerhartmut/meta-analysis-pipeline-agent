@@ -16,7 +16,8 @@ der ersten Parserausführung committet.
 | `4cb85df` | Korrektur: M6 wird nicht nachträglich umdefiniert |
 | `085da99` | Gruppenköpfe, Status, M7-Konfusionsmatrix, pdftotext-Gegenrechnung, 30 Tests |
 | `ff1a557` | Bericht v2 |
-| *(folgt)* | Diese Fassung: 6 pt primär, 14 pt Sensitivität, 32 Tests |
+| `b0987eb` | 6 pt primär, Shift-Prüfung an der zugewiesenen Spalte, 32 Tests |
+| HEAD | Diese Fassung: Rechte-Kante-Diagnose, M3-Fehler bereinigt |
 
 **Korrektur der Commit-Historie.** Bericht v1 behauptete, `d28b6cc` enthalte
 den Prüfstandard. Das ist falsch: `d28b6cc` enthält ausschließlich
@@ -317,21 +318,30 @@ Ohne unabhängige Sicht wäre die Zuordnung geraten; sie unterbleibt.
 
 Die Präregistrierung nennt ±6 pt um die Spaltenmitte und erklärt Toleranzen
 für unveränderlich. **Die primäre Auswertung hält sich daran.** Gemessen
-beträgt die Streuung der Linkskanten in diesen PDFs maximal **7,44 pt**;
-der minimale Spaltenabstand ist **42,84 pt** (nicht 55,4 — das ist nur der
-erste Pitch in S004/T2).
+beträgt die Streuung der Linkskanten in diesen PDFs maximal **7,44 pt**.
+Der minimale Spaltenabstand ist global **28,32 pt** (S001/TS1), in S004/T2
+**42,84 pt**; die frühere Angabe „55,4 pt“ war nur der erste Pitch einer
+Tabelle.
 
 Folge bei 6 pt: **7 Zeilen** werden `spalte_unklar`:
 
-| Tabelle | Zeile | Abweichung | Zelltyp |
-|---|---|---:|---|
-| S004/T1 | Age | 7,08 | M/SD |
-| S004/T2 | Study 1 Counterarguing | 7,44 | F |
-| S004/T2 | Study 2 Transportation | 7,44 | F |
-| S004/T2 | Study 3 Counterarguing | 6,24 | M/SD |
-| S004/T2 | Study 3 Self-Referencing | 6,24 | M/SD |
-| S004/T3 | Study 3 Counterarguing | 6,24 | M/SD |
-| S004/T3 | Study 3 Self-Referencing | 6,24 | M/SD |
+| Tabelle | Zeile | links | rechts | Zelltyp |
+|---|---|---:|---:|---|
+| S004/T1 | Age | 7,08 | 7,03 | M/SD |
+| S004/T2 | Study 1 Counterarguing | 7,44 | 2,46 | F |
+| S004/T2 | Study 2 Transportation | 7,44 | 2,46 | F |
+| S004/T2 | Study 3 Counterarguing | 6,24 | 6,21 | M/SD |
+| S004/T2 | Study 3 Self-Referencing | 6,24 | 6,21 | M/SD |
+| S004/T3 | Study 3 Counterarguing | 6,24 | 6,21 | M/SD |
+| S004/T3 | Study 3 Self-Referencing | 6,24 | 6,21 | M/SD |
+
+**Zweiter Geometriebeleg (rechte Zellkante, nur Diagnose).** Die rechte
+Kante bestätigt 4 der 7 Zellen (2,46 pt): Die beiden F-Zellen und die
+beiden M/SD-Zellen in Study 3 liegen auch rechts innerhalb von 6 pt. Drei
+bleiben außerhalb: Age (7,03) und die beiden 6,21-Zellen. Damit sind 4/7
+geometrisch bestätigt, 3/7 bleiben Grenzfälle. Die primären Metriken werden
+dadurch **nicht** angehoben; die Diagnose steht in `rekonstruktion.json`
+als `abw_rechts`.
 
 Daraus folgen M2 26/30, M3 256/260, M4 97/99, M5 96/98, M5b 86/88. Bei
 14 pt sind alle 7 Zeilen `ok` und M2–M5 erreichen 1,0 — diese Fassung steht
@@ -342,7 +352,9 @@ prüfte den Abstand zur *nächstgelegenen* statt zur *zugewiesenen* Spalte;
 ein Ein-Spalten-Shift passierte dadurch 7 von 10 Zellen. Jetzt gilt
 `abs(x - x_zugewiesen) > Toleranz`; A32 testet einen Shift um 42,84 pt,
 inklusive einer Platzhalterzelle ohne x. Bei 6 pt wird jede Verschiebung um
-mindestens eine Spalte erkannt.
+mindestens eine Spalte für **geometrisch belegte** Zellen erkannt. Die 140
+Zellen mit `spaltenpruefung = "reihenfolge"` haben keine eigene x und
+bleiben von dieser Prüfung unberührt.
 
 ### 8.6 Der Prüfstandard ist belegt, aber nicht unabhängig ausgewählt
 
@@ -472,6 +484,8 @@ pdftotext 299/299.
 - Toleranz: **6 pt primär**, 7 Zeilen `spalte_unklar`, 14 pt nur Sensitivität.
 - Shift-Prüfung: zugewiesene statt nächstgelegene Spalte; A32.
 - Textintegrität 81/81 und pdftotext 299/299.
+- Rechte Zellkante als zweiter Beleg: 4/7 der Grenzfälle bestätigt, 3/7 bleiben.
+- `M3_fehler`: 4 Zeilen- und 4 Zelleneinträge, keine Folgefehler.
 - Tests 21 → 32.
 
 ## 13. Nächster Schritt

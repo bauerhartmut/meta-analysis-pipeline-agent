@@ -111,8 +111,9 @@ def main() -> int:
                 if pz["status"] == "spalte_unklar":
                     # Zeile zaehlt als nicht rekonstruiert, ihre Zellen
                     # bleiben aber im Nenner von M3-M5.
-                    fehler.append({"tabelle": tid, "zeile": rz["label"],
-                                   "fehler": "spalte_unklar"})
+                    fehler.append({"tabelle": tid, "studie": rz["studie"],
+                                   "zeile": rz["label"],
+                                   "fehler": "zeile_spalte_unklar"})
                 else:
                     zeilen_ok += 1
                 for i, (soll_text, pzelle) in enumerate(
@@ -123,9 +124,12 @@ def main() -> int:
                     if zell_norm(soll_text) == zell_norm(pzelle["rohtext"]) and klar:
                         zellen_ok += 1
                     else:
-                        fehler.append({"tabelle": tid, "zeile": rz["label"],
-                                       "spalte": i, "parser": pzelle["rohtext"],
-                                       "soll": soll_text, "klar": klar})
+                        fehler.append({"tabelle": tid, "studie": rz["studie"],
+                                       "zeile": rz["label"], "spalte": i,
+                                       "parser": pzelle["rohtext"],
+                                       "soll": soll_text, "klar": klar,
+                                       "fehler": ("zelle" if klar
+                                                  else "spalte_unklar")})
                     sp = r["spalten"][i]
                     if sp["typ"] == "m_sd":
                         pm = PAAR.match(zell_norm(soll_text))
@@ -136,9 +140,10 @@ def main() -> int:
                         if (pzelle["M"] == float(pm.group(1))
                                 and pzelle["SD"] == float(pm.group(2)) and klar):
                             msd_ok += 1
-                        else:
-                            fehler.append({"tabelle": tid, "zeile": rz["label"],
-                                           "spalte": i, "fehler": "msd",
+                        elif klar:
+                            fehler.append({"tabelle": tid, "studie": rz["studie"],
+                                           "zeile": rz["label"], "spalte": i,
+                                           "fehler": "msd",
                                            "parser": [pzelle["M"], pzelle["SD"]],
                                            "soll": [float(pm.group(1)),
                                                     float(pm.group(2))]})
@@ -147,8 +152,9 @@ def main() -> int:
                             arm_soll += 1
                             if pzelle["arm"] == arm_wert and klar:
                                 arm_ok += 1
-                            else:
+                            elif klar:
                                 fehler.append({"tabelle": tid,
+                                               "studie": rz["studie"],
                                                "zeile": rz["label"],
                                                "spalte": i,
                                                "arm_parser": pzelle["arm"],
@@ -157,9 +163,9 @@ def main() -> int:
                         faktor_soll += 1
                         if pzelle["faktor"] == sp["faktor"] and klar:
                             faktor_ok += 1
-                        else:
-                            fehler.append({"tabelle": tid, "zeile": rz["label"],
-                                           "spalte": i,
+                        elif klar:
+                            fehler.append({"tabelle": tid, "studie": rz["studie"],
+                                           "zeile": rz["label"], "spalte": i,
                                            "faktor_parser": pzelle["faktor"],
                                            "faktor_soll": sp["faktor"]})
         return {

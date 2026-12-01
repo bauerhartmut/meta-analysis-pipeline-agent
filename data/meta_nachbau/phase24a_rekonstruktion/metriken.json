@@ -105,111 +105,67 @@
     "M3_fehler": [
       {
         "tabelle": "S004/T2",
+        "studie": "1",
         "zeile": "Counterarguing",
-        "fehler": "spalte_unklar"
+        "fehler": "zeile_spalte_unklar"
       },
       {
         "tabelle": "S004/T2",
+        "studie": "1",
         "zeile": "Counterarguing",
         "spalte": 2,
         "parser": "15.57***",
         "soll": "15.57***",
-        "klar": false
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Transportation",
+        "klar": false,
         "fehler": "spalte_unklar"
       },
       {
         "tabelle": "S004/T2",
+        "studie": "2",
+        "zeile": "Transportation",
+        "fehler": "zeile_spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "studie": "2",
         "zeile": "Transportation",
         "spalte": 2,
         "parser": "13.42***",
         "soll": "13.42***",
-        "klar": false
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Counterarguing",
+        "klar": false,
         "fehler": "spalte_unklar"
       },
       {
         "tabelle": "S004/T2",
+        "studie": "3",
+        "zeile": "Counterarguing",
+        "fehler": "zeile_spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "studie": "3",
         "zeile": "Counterarguing",
         "spalte": 5,
         "parser": "1.91 (1)",
         "soll": "1.91 (1)",
-        "klar": false
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Counterarguing",
-        "spalte": 5,
-        "fehler": "msd",
-        "parser": [
-          1.91,
-          1.0
-        ],
-        "soll": [
-          1.91,
-          1.0
-        ]
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Counterarguing",
-        "spalte": 5,
-        "arm_parser": "AI",
-        "arm_soll": "AI"
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Counterarguing",
-        "spalte": 5,
-        "faktor_parser": "Message Label",
-        "faktor_soll": "Message Label"
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Self-Referencing",
+        "klar": false,
         "fehler": "spalte_unklar"
       },
       {
         "tabelle": "S004/T2",
+        "studie": "3",
+        "zeile": "Self-Referencing",
+        "fehler": "zeile_spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "studie": "3",
         "zeile": "Self-Referencing",
         "spalte": 4,
         "parser": "3.43 (1)",
         "soll": "3.43 (1)",
-        "klar": false
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Self-Referencing",
-        "spalte": 4,
-        "fehler": "msd",
-        "parser": [
-          3.43,
-          1.0
-        ],
-        "soll": [
-          3.43,
-          1.0
-        ]
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Self-Referencing",
-        "spalte": 4,
-        "arm_parser": "Human",
-        "arm_soll": "Human"
-      },
-      {
-        "tabelle": "S004/T2",
-        "zeile": "Self-Referencing",
-        "spalte": 4,
-        "faktor_parser": "Message Label",
-        "faktor_soll": "Message Label"
+        "klar": false,
+        "fehler": "spalte_unklar"
       }
     ],
     "M6": {

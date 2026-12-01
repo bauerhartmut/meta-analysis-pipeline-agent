@@ -247,7 +247,7 @@
       "fall": "A18 kein Gold-n und kein Zielwert im Parser",
       "bestanden": true,
       "detail": {
-        "laenge": 35027
+        "laenge": 36084
       }
     },
     {
@@ -262,7 +262,7 @@
       "fall": "A20 Determinismus",
       "bestanden": true,
       "detail": {
-        "hash": "dd1fb0015904ab02"
+        "hash": "c4c588e4f7628dd2"
       }
     },
     {
