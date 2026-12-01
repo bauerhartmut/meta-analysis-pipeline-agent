@@ -3,7 +3,8 @@
 > **Nachtrag nach dem Pilotlauf (2026-12-01):** Der Lauf ist ausgeführt.
 > 8 Aufrufe, A und B je Klasse 4, 0/2 Freigaben. Ergebnis und
 > Quellenprüfung: `pilot_ergebnis.md`. Die folgenden Abschnitte sind der
-> eingefrorene Vorlauf; sie wurden nach dem Lauf nicht verändert.
+> historische Vorlauf-Audit; der aktuelle Status steht im Nachtrag und in
+> `pilot_ergebnis.md`.
 
 **Stand vor dem Lauf.** Zum Auditzeitpunkt gab es keinen Modellaufruf und
 kein `ergebnis.json`. Die Präregistrierung
@@ -61,8 +62,9 @@ vor dem Lauf korrigiert und in den Auditfällen festgehalten:
 | Die Hashliste ließ Blindcheck, Schema, PDFs und Textlayer aus, und eine Teilmenge bestand den Preflight | feste Pflichtliste im Runner; fehlende Einträge brechen ab | 8b |
 | Ein defektes `eingefroren.json` warf einen `JSONDecodeError` | der Preflight meldet den Befund statt abzustürzen | 8c |
 
-Das ist keine nachträgliche Ergebniskorrektur: Es gab keinen Aufruf und kein
-`ergebnis.json`. Die Korrekturen machen den Vergleich strenger.
+Das ist keine nachträgliche Ergebniskorrektur: Zum Auditzeitpunkt gab es
+keinen Aufruf und kein `ergebnis.json`. Die Korrekturen machten den
+Vergleich strenger.
 
 ## A — Vertragsqualität unabhängig vom Modell
 
@@ -309,11 +311,11 @@ Prototyp, kein Wirksamkeitsnachweis. Details: `pilot_ergebnis.md`.
 
 ## Empfehlung
 
-**Den Acht-Aufrufe-Lauf jetzt freigeben — mit n=2 und der ausgewiesenen
-Grenze.** Das Audit hat die sechs Fragen beantwortet; die verbleibenden
-Unsicherheiten sind bekannt und werden im Ergebnisbericht ausgewiesen. Der
-Lauf kostet acht Aufrufe, überschreibt nichts und ist durch
-`PHASE23_FREIGABE=1` plus Hash-Preflight gesichert.
+**Der Acht-Aufrufe-Lauf ist ausgeführt — mit n=2 und der ausgewiesenen
+Grenze.** Das Audit hatte die sechs Fragen beantwortet; die verbleibenden
+Unsicherheiten sind im Ergebnisbericht ausgewiesen. Der Lauf kostete acht
+Aufrufe, überschrieb nichts und war durch `PHASE23_FREIGABE=1` plus
+Hash-Preflight gesichert.
 
 **S007-PDF nicht als Voraussetzung behandeln.** Die Beschaffung ist sinnvoll,
 aber sie löst das Problem nicht: S007 braucht zusätzlich eine Regel für
