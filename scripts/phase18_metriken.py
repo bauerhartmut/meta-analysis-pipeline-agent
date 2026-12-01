@@ -20,18 +20,12 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase16_scorer import bewerte  # noqa: E402
+from phase17_evidenzschema import PFLICHT  # noqa: E402  (eine Quelle fuer Pflichtfelder)
 
 ZIEL = ROOT / "data" / "meta_nachbau" / "phase18_schemavergleich"
 DATEN = ROOT / "data" / "meta_nachbau" / "arxiv_2512.01431" / "daten"
 REF = ROOT / "data" / "meta_nachbau" / "phase14_referenzvalidierung"
 
-PFLICHT = {
-    "mean_sd": ["M_treatment", "SD_treatment", "M_control", "SD_control",
-                "n_treatment", "n_control"],
-    "md_se": ["M_diff", "SE_diff"],
-    "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
-    "f": ["F_value", "df"],
-}
 FELDTYP = {"M_treatment": "mean", "M_control": "mean", "SD_treatment": "sd",
            "SD_control": "sd", "n_treatment": "n", "n_control": "n",
            "M_diff": "md", "SE_diff": "se", "odds_ratio": "or",
@@ -72,17 +66,29 @@ def gold_g(ident: str) -> float | None:
 
 
 def zahl(wert) -> float | None:
-    """Tausendertrennzeichen erkennen, bevor Komma zum Dezimalpunkt wird.
-    `1,290` ist 1290, nicht 1.29."""
+    """`1,290` ist 1290 (Tausendertrenner), `0,014` ist 0,014 (Dezimalkomma).
+    Tausendertrenner nur bei fuehrender Ziffer ungleich 0 und Ergebnis >= 1000."""
     s = str(wert).replace("%", "").strip()
-    if re.fullmatch(r"-?\d{1,3}(,\d{3})+", s):
-        s = s.replace(",", "")
+    m = re.fullmatch(r"(-?)(\d{1,3}(?:,\d{3})+)", s)
+    if m and m.group(2).split(",")[0] != "0" and len(m.group(2).replace(",", "")) > 3:
+        s = m.group(1) + m.group(2).replace(",", "")
     else:
         s = s.replace(",", ".")
     try:
         return float(s)
     except Exception:
         return None
+
+
+def vergleiche(wert, soll) -> str:
+    """Einheitenbewusst: Prozent gegen Anteil ist kein Fehler, sondern eine
+    Umrechnung. Reihenfolge: roh, /100, *100. Ohne Treffer: FP."""
+    if wert is None or soll is None:
+        return "FN"
+    for kandidat in (wert, wert / 100, wert * 100):
+        if bewerte("A", "mean", kandidat, soll, True) == "TP":
+            return "TP"
+    return "FP"
 
 
 def retten(antwort: str, bereits: list[dict]) -> list[dict]:
@@ -195,8 +201,13 @@ def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
                 if st == "missing":
                     fn += 1
                     continue
-                zustand = bewerte("A", FELDTYP.get(feld, "mean"), wert,
-                                  soll.get(feld), ident not in NICHT_LAUFFAEHIG)
+                if wert is None:
+                    # geliefert, aber nicht als Zahl lesbar (z. B. "3.47 (0.66)")
+                    unparsebar += 1
+                    details.append({"id": ident, "feld": feld, "zustand": "UNPARSEBAR",
+                                    "ist": z.get("wert")})
+                    continue
+                zustand = vergleiche(wert, soll.get(feld))
                 if zustand == "TP":
                     tp += 1
                 elif zustand == "FP":

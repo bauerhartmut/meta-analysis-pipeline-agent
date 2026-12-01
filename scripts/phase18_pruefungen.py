@@ -22,9 +22,6 @@ QUELLEN = ROOT / "data" / "meta_nachbau" / "arxiv_2512.01431" / "primaerstudien"
 DATEN = ROOT / "data" / "meta_nachbau" / "arxiv_2512.01431" / "daten"
 REF = ROOT / "data" / "meta_nachbau" / "phase14_referenzvalidierung"
 
-FELDNAMEN = {"M_treatment", "SD_treatment", "M_control", "SD_control",
-             "n_treatment", "n_control", "M_diff", "SE_diff", "odds_ratio",
-             "CI_lower_or", "CI_upper_or", "F_value", "df"}
 VOR, NACH = 40, 25
 STRUKTUREN = {"mean_sd", "md_se", "or", "f"}
 VERBOTEN = {"calculation_method", "gold", "hedges_g", "cohens_d", "referenz_v3"}

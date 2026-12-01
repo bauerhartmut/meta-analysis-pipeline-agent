@@ -51,27 +51,28 @@ Kosten insgesamt: **14 Aufrufe, 23.864 Tokens**. Im finalen Datensatz:
 
 | Metrik | alt | neu |
 |---|---:|---:|
-| TP / FP / FN | 1 / **10** / 17 | 0 / **10** / 18 |
-| Precision / Recall | 0,091 / 0,056 | 0,00 / 0,00 |
-| F1 | 0,069 | nicht definiert (0 TP) |
+| TP / FP / FN | **4 / 7 / 15** | 0 / **10** / 18 |
+| Precision / Recall | 0,364 / 0,211 | 0,00 / 0,00 |
+| F1 | **0,267** | nicht definiert (0 TP) |
 | Pflichtfeld-Recall | **0,318** | **0,182** |
 | Schema-Accuracy | – (keine Deklaration) | **0,40** |
 | Status-Accuracy | 1,00 (n = 7) | 1,00 (n = 4) |
 | davon degeneriert | ja (`gold_status_werte = [present]`) | ja |
 | Statusverteilung | `present` 7 | `present` 4 |
 | stillschweigend ausgelassen | 15 | 18 |
-| **geliefert, aber unparsebar** | **10** | 0 |
+| **geliefert, aber unparsebar** | **12** | 0 |
 | strukturfremde Zeilen (als FP) | 6 | 6 |
 | doppelte Zeilen | 0 | 0 |
 | Feldzeilen gesamt | 13 | 10 |
 | Parse-Rate | 0,80 | 1,00 |
 | Ebene B | 0 TP, 5 UNSCORABLE | 0 TP, 5 UNSCORABLE |
 
-**Der eine TP ist ein Einheitenfall.** S001 `SD_control = 19,44` stimmt
-numerisch mit dem Goldwert überein — aber das Goldfeld ist in Prozent
-geführt, der korrekte Wert wäre 0,1944. Die 0,5-%-Toleranz sieht Einheiten
-nicht. Der einzige Treffer des alten Laufs ist also nur scheinbar richtig;
-das ist derselbe Fehler, der in Phase 12/13 als Einheitenmix belegt wurde.
+**Die Wertung ist einheitenbewusst.** S001 führt `M_treatment = 0,6752` als
+Anteil, das Paper druckt 67,52 %. Ein roher Zahlenvergleich hätte die
+korrekt gelesenen Werte als FP gezählt — das wäre der Gold-Einheitenfehler
+aus Phase 12/13, nicht ein Modellfehler. Der Vergleich prüft deshalb roh,
+/100 und ·100; ein Treffer in einer dieser Darstellungen ist TP. Damit hat
+`alt` vier TP (67,52 / 20,21 / 59,91 / 19,44), nicht einen.
 
 **Status-Accuracy 1,00 ist degeneriert.** Alle lauffähigen Goldfelder sind
 `present`; das Modell hat ausschließlich `present` vergeben. Die Metrik ist
@@ -82,11 +83,17 @@ und S001 einen Wert errechnete.
 
 ## Sensitivität der Zählentscheidung
 
-Die zehn geborgenen Felder des alten Laufs werden **nicht** gewertet: Ein
-kaputtes Ausgabeformat ist ein Formatdefekt, kein Extraktionserfolg. Würde man
-sie werten, ergäbe sich für `alt` TP 4, FP 6, FN 18 — Precision 0,40,
-Recall 0,18, F1 0,25. Das Urteil ändert sich dadurch nicht, es wird nur
-deutlicher: Kriterium 1 und 3 bleiben in beiden Rechnungen verletzt.
+Die zwölf geborgenen bzw. nicht als Zahl lesbaren Felder des alten Laufs
+**werden gewertet**, wenn ihr Wert lesbar ist: Sie stehen im Output, und
+Extraktionsqualität ist nicht Formatkonformität. Zwei Werte (`3,47 (0,66)`)
+sind nicht lesbar und zählen weder als TP noch als FN noch als FP.
+
+Die Gegenrechnung: Würde man formal defekten Output gar nicht werten, wäre
+`alt` bei TP 1, FP 7, FN 18, Recall 0,136 — dann wäre Kriterium 1 **erfüllt**
+(0,136 < 0,182). Kriterien 3 und 4 blieben verletzt. Die Zählentscheidung
+ist also für genau ein Kriterium ausschlaggebend; sie ist oben offengelegt,
+weil sie das Ergebnis in eine Richtung verschiebt, die dem neuen Schema
+**nicht** hilft.
 
 ## Urteil: Phase 18 nicht bestanden
 
@@ -94,13 +101,15 @@ deutlicher: Kriterium 1 und 3 bleiben in beiden Rechnungen verletzt.
 |---|---|---|
 | 1 | Vollständigkeit steigt | **verletzt** — 0,318 (alt) gegen 0,182 (neu), ein Rückgang |
 | 2 | Statusklassifikation korrekt | **nicht messbar** (degeneriert) |
-| 3 | Extraktions-F1 sinkt nicht | **verletzt** — 0,069 auf 0 |
-| 4 | keine zusätzlichen falschen Werte | erfüllt — FP 10 → 10, nicht mehr |
+| 3 | Extraktions-F1 sinkt nicht | **verletzt** — 0,267 auf 0 |
+| 4 | keine zusätzlichen falschen Werte | **verletzt** — FP 7 → 10 |
 | 5 | `unverified`/`unresolved` nicht als Fehler | eingehalten (keine emittiert) |
 
-Zwei Kriterien verletzt, eines nicht messbar. Das Urteil ist damit deutlicher
-als in der ersten Fassung dieses Berichts, wo der degenerierte alte Lauf
-noch als Auslassung gezählt wurde und Kriterium 1 als „met" erschien.
+**Drei von fünf Kriterien verletzt**, eines nicht messbar. Das Urteil ist
+deutlicher als in jeder früheren Fassung dieses Berichts: Zuerst zählte ich
+den degenerierten alten Lauf als Auslassung (Kriterium 1 schien „met"),
+dann wertete ich einheitenblind (Kriterium 4 schien erfüllt). Beide Fehler
+begünstigten das neue Schema — beide sind korrigiert.
 
 ## Was tatsächlich passiert ist
 
