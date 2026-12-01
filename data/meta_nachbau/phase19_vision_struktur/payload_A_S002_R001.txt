@@ -1,0 +1,10 @@
+You see one page of an academic paper. Identify the table that reports the PRIMARY effect of this study (the main experimental comparison), not an additional or secondary analysis.
+Decide the effect structure from what the table actually reports:
+- mean_sd: group means and standard deviations per arm
+- md_se: a mean difference together with its standard error
+- or: an odds ratio with confidence interval
+- f: an F statistic with degrees of freedom as the primary result
+Rules: a reported F statistic from an additional ANOVA does NOT make the structure `f`. A reported difference does NOT make it `md_se` when the table's primary presentation is group means and standard deviations.
+Answer ONLY with one JSON object per line, no wrapper, no commentary:
+{"id":"S002/R001","tabelle":"<caption exactly as printed>","zeile":"<row label exactly as printed>","struktur":"<mean_sd|md_se|or|f>","beleg":"<the column headers that show this>","begruendung":"<one sentence>"}}
+Do not guess. If the table cannot be identified, use "struktur":"unbestimmt".

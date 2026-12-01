@@ -1,0 +1,59 @@
+{
+  "befunde": [
+    {
+      "id": "S001/R001",
+      "seite": 7,
+      "caption_im_text": true,
+      "goldzahlen_a": [],
+      "goldzahlen_b": [],
+      "verbotene": [],
+      "ok": true
+    },
+    {
+      "id": "S002/R001",
+      "seite": 28,
+      "caption_im_text": true,
+      "goldzahlen_a": [],
+      "goldzahlen_b": [],
+      "verbotene": [],
+      "ok": true
+    },
+    {
+      "id": "S002/R002",
+      "seite": 28,
+      "caption_im_text": true,
+      "goldzahlen_a": [],
+      "goldzahlen_b": [],
+      "verbotene": [],
+      "ok": true
+    },
+    {
+      "id": "S004/R001",
+      "seite": 7,
+      "caption_im_text": true,
+      "goldzahlen_a": [],
+      "goldzahlen_b": [],
+      "verbotene": [],
+      "ok": true
+    },
+    {
+      "id": "S004/R002",
+      "seite": 7,
+      "caption_im_text": true,
+      "goldzahlen_a": [],
+      "goldzahlen_b": [],
+      "verbotene": [],
+      "ok": true
+    }
+  ],
+  "stufe_a_strukturen": [
+    "f",
+    "md_se",
+    "mean_sd",
+    "or"
+  ],
+  "stufe_b_strukturen": [
+    "or"
+  ],
+  "ok": true
+}
