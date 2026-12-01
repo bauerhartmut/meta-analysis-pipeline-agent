@@ -1,0 +1,271 @@
+{
+  "phase": "24A",
+  "faelle": 21,
+  "bestanden": 21,
+  "fehlgeschlagen": 0,
+  "ergebnisse": [
+    {
+      "fall": "A1 Tabelleninventar",
+      "bestanden": true,
+      "detail": {
+        "ist": {
+          "S001/T1": 7,
+          "S001/T2": 9,
+          "S001/T3": 17,
+          "S001/S1": 38,
+          "S001/S2": 43,
+          "S004/T1": 5,
+          "S004/T2": 7,
+          "S004/T3": 11
+        },
+        "soll": {
+          "S001/T1": 7,
+          "S001/T2": 9,
+          "S001/T3": 17,
+          "S001/S1": 38,
+          "S001/S2": 43,
+          "S004/T1": 5,
+          "S004/T2": 7,
+          "S004/T3": 11
+        }
+      }
+    },
+    {
+      "fall": "A2 Studienblöcke S004/T2",
+      "bestanden": true,
+      "detail": {
+        "studien": [
+          "1",
+          "2",
+          "3"
+        ],
+        "zeilen": {
+          "1": 5,
+          "2": 9,
+          "3": 8
+        }
+      }
+    },
+    {
+      "fall": "A3 S001 Overall",
+      "bestanden": true,
+      "detail": {
+        "Claude": [
+          67.52,
+          20.21
+        ],
+        "Human": [
+          59.91,
+          19.44
+        ]
+      }
+    },
+    {
+      "fall": "A4 Policy Support, Faktor Message Source",
+      "bestanden": true,
+      "detail": {
+        "Message Source/Human": [
+          4.21,
+          0.51
+        ],
+        "Message Source/AI": [
+          4.17,
+          0.62
+        ],
+        "Message Label/Human": [
+          4.22,
+          0.53
+        ],
+        "Message Label/AI": [
+          4.16,
+          0.6
+        ]
+      }
+    },
+    {
+      "fall": "A5 Faktor trennt gleiche Armnamen",
+      "bestanden": true,
+      "detail": [
+        [
+          "Message Source",
+          4.21,
+          0.51
+        ],
+        [
+          "Message Label",
+          4.22,
+          0.53
+        ]
+      ]
+    },
+    {
+      "fall": "A6 n-Spalte S001/T2",
+      "bestanden": true,
+      "detail": [
+        [
+          "Control (Solo)",
+          180
+        ],
+        [
+          "Claude Truthful",
+          354
+        ],
+        [
+          "Human Truthful",
+          353
+        ],
+        [
+          "Claude Deceptive",
+          354
+        ],
+        [
+          "Human Deceptive",
+          353
+        ]
+      ]
+    },
+    {
+      "fall": "A7 n nur aus derselben Tabelle",
+      "bestanden": true,
+      "detail": {
+        "t1_n_spalten": [
+          "m_sd",
+          "m_sd",
+          "diff",
+          "t",
+          "p"
+        ],
+        "ts1_caption": "Number of Repetitious Syntactic or Rhetorical Features by Persuader, as Coded by"
+      }
+    },
+    {
+      "fall": "A8 doppelte M/SD über T2/T3",
+      "bestanden": true,
+      "detail": {
+        "zeilen": 22,
+        "msd_zellen": 88
+      }
+    },
+    {
+      "fall": "A9 Idempotenz der Zeilenlektüre",
+      "bestanden": true,
+      "detail": {
+        "label": [
+          "Counterarguing"
+        ],
+        "zahlen": 10
+      }
+    },
+    {
+      "fall": "A10 Signifikanzsterne",
+      "bestanden": true,
+      "detail": {
+        "kern": "15.57"
+      }
+    },
+    {
+      "fall": "A11 M/SD-Zellhälften",
+      "bestanden": true,
+      "detail": [
+        "2.52 (0.77)",
+        "2.17 (0.79)",
+        "15.57***",
+        "0.051",
+        "2.24 (0.76)",
+        "2.44 (0.82)",
+        "4.79*",
+        "0.016",
+        "0.06",
+        "0.000"
+      ]
+    },
+    {
+      "fall": "A12 Ganzzeilenrun",
+      "bestanden": true,
+      "detail": {
+        "rest": "Word Count",
+        "zellen": [
+          "69.87",
+          "51.07",
+          "14.18"
+        ]
+      }
+    },
+    {
+      "fall": "A13 Gedankenstrich ist kein Datenanfang",
+      "bestanden": true,
+      "detail": [
+        "Attribution ",
+        "-"
+      ]
+    },
+    {
+      "fall": "A14 Provenienz je Zelle",
+      "bestanden": true,
+      "detail": {
+        "zellen": 573,
+        "ohne_x": 140
+      }
+    },
+    {
+      "fall": "A15 korrekte Enthaltung S001/T3",
+      "bestanden": true,
+      "detail": {
+        "status": "ohne_m_sd",
+        "zeilen": 13
+      }
+    },
+    {
+      "fall": "A16 Unterschriftenerkennung",
+      "bestanden": true,
+      "detail": {
+        "text": null
+      }
+    },
+    {
+      "fall": "A17 M1-M7",
+      "bestanden": true,
+      "detail": {
+        "M1_tabellen_recall": 1.0,
+        "M2_zeilen_recall": 1.0,
+        "M3_spaltenzuordnung": 1.0,
+        "M4_msd_paarung": 1.0,
+        "M5_armzuordnung": 1.0,
+        "M6_provenienz": 1.0,
+        "M7_enthaltungen": 1.0
+      }
+    },
+    {
+      "fall": "A18 kein Gold-n und kein Zielwert im Parser",
+      "bestanden": true,
+      "detail": {
+        "laenge": 26327
+      }
+    },
+    {
+      "fall": "A19 Phase 23/24 und Gold unverändert",
+      "bestanden": true,
+      "detail": {
+        "git_status": ""
+      }
+    },
+    {
+      "fall": "A21 seitenuebergreifende Tabelle",
+      "bestanden": true,
+      "detail": {
+        "status": "seitenuebergreifend",
+        "fortsetzung": {
+          "seite": 6,
+          "zeilen": 11
+        }
+      }
+    },
+    {
+      "fall": "A20 Determinismus",
+      "bestanden": true,
+      "detail": {
+        "hash": "6ef9e265d24aa403"
+      }
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "phase": "24A",
+  "metriken": {
+    "M1_tabellen_recall": {
+      "wert": 1.0,
+      "treffer": 8,
+      "soll": 8,
+      "fehlend": []
+    },
+    "M2_zeilen_recall": {
+      "wert": 1.0,
+      "treffer": 30,
+      "soll": 30
+    },
+    "M3_spaltenzuordnung": {
+      "wert": 1.0,
+      "treffer": 260,
+      "soll": 260
+    },
+    "M4_msd_paarung": {
+      "wert": 1.0,
+      "treffer": 99,
+      "soll": 99
+    },
+    "M5_armzuordnung": {
+      "wert": 1.0,
+      "treffer": 94,
+      "soll": 94
+    },
+    "M6_provenienz": {
+      "wert": 1.0,
+      "treffer": 573,
+      "soll": 573,
+      "streng_x_je_zelle": 0.7557,
+      "referenztabellen_belegt": 1.0,
+      "referenztabellen_streng": 0.7308,
+      "ohne_x": 140,
+      "definition": "belegt = Seite+y+Rohtext und (Zell-x oder Run-x+Offset); streng = zusaetzlich Zell-x"
+    },
+    "M7_enthaltungen": {
+      "wert": 1.0,
+      "treffer": 25,
+      "soll": 25,
+      "tabellen": {
+        "S001/T3": {
+          "zeilen": 13,
+          "ohne_paar": 13
+        },
+        "S004/T1": {
+          "zeilen": 13,
+          "ohne_paar": 12
+        }
+      }
+    }
+  },
+  "detail": {
+    "M1": {
+      "erkannt": [
+        "S001/S1",
+        "S001/S2",
+        "S001/T1",
+        "S001/T2",
+        "S001/T3",
+        "S004/T1",
+        "S004/T2",
+        "S004/T3"
+      ],
+      "soll": [
+        "S001/T1",
+        "S001/T2",
+        "S001/T3",
+        "S001/S1",
+        "S001/S2",
+        "S004/T1",
+        "S004/T2",
+        "S004/T3"
+      ]
+    },
+    "M3_fehler": [],
+    "M6": {
+      "ohne_x_nach_tabelle": {
+        "S001/T1": 0,
+        "S001/T2": 0,
+        "S001/T3": 0,
+        "S001/TS1": 0,
+        "S001/TS2": 0,
+        "S004/T1": 0,
+        "S004/T2": 70,
+        "S004/T3": 70
+      }
+    }
+  },
+  "zielzeilen": {
+    "S001_T1_Overall": {
+      "status": "ok",
+      "tabelle": "S001/T1",
+      "studie": null,
+      "label": "Overall",
+      "ist": {
+        "Claude": {
+          "M": 67.52,
+          "SD": 20.21
+        },
+        "Human": {
+          "M": 59.91,
+          "SD": 19.44
+        }
+      },
+      "soll": {
+        "Claude": {
+          "M": 67.52,
+          "SD": 20.21
+        },
+        "Human": {
+          "M": 59.91,
+          "SD": 19.44
+        }
+      },
+      "beleg": {
+        "Claude": {
+          "rohtext": "67.52 (20.21)",
+          "seite": 7,
+          "x": 136.16,
+          "y": 332.68
+        },
+        "Human": {
+          "rohtext": "59.91 (19.44)",
+          "seite": 7,
+          "x": 212.72,
+          "y": 332.68
+        }
+      },
+      "zeilen_status": "ok"
+    },
+    "S004_T2_Study2_PolicySupport": {
+      "status": "ok",
+      "tabelle": "S004/T2",
+      "studie": "2",
+      "label": "Policy Support",
+      "ist": {
+        "Human": {
+          "M": 4.21,
+          "SD": 0.51
+        },
+        "AI": {
+          "M": 4.17,
+          "SD": 0.62
+        }
+      },
+      "soll": {
+        "Human": {
+          "M": 4.21,
+          "SD": 0.51
+        },
+        "AI": {
+          "M": 4.17,
+          "SD": 0.62
+        }
+      },
+      "beleg": {
+        "Human": {
+          "rohtext": "4.21 (0.51)",
+          "seite": 7,
+          "x": 174.84,
+          "y": 215.88
+        },
+        "AI": {
+          "rohtext": "4.17 (0.62)",
+          "seite": 7,
+          "x": 230.28,
+          "y": 215.88
+        }
+      },
+      "zeilen_status": "ok"
+    }
+  },
+  "n_pruefung": {
+    "t1_hat_n_spalte": false,
+    "t2_n": [
+      {
+        "zeile": "Control (Solo)",
+        "wert": 180,
+        "arm": null
+      },
+      {
+        "zeile": "Claude Truthful",
+        "wert": 354,
+        "arm": "Claude"
+      },
+      {
+        "zeile": "Human Truthful",
+        "wert": 353,
+        "arm": "Human"
+      },
+      {
+        "zeile": "Claude Deceptive",
+        "wert": 354,
+        "arm": "Claude"
+      },
+      {
+        "zeile": "Human Deceptive",
+        "wert": 353,
+        "arm": "Human"
+      }
+    ],
+    "ts1_n": [
+      {
+        "zeile": "Human",
+        "wert": 351,
+        "arm": "Human"
+      },
+      {
+        "zeile": "Claude 3.5 Sonnet",
+        "wert": 353,
+        "arm": "Claude"
+      },
+      {
+        "zeile": "DeepSeek v3",
+        "wert": 374,
+        "arm": "DeepSeek"
+      }
+    ],
+    "ts1_caption": "Number of Repetitious Syntactic or Rhetorical Features by Persuader, as Coded by",
+    "verwendung_fuer_compliance": {
+      "S001": "kein n aus Tabelle 1; n aus Tabelle 2 gehoert zur Accuracy, n aus Tabelle S1 sind Meldungen, keine Personen",
+      "S004": "keine n-Spalte; F(1,343) ist ein Freiheitsgrad"
+    },
+    "regel": "n nur aus derselben Tabelle wie der Effekt; sonst Enthaltung"
+  },
+  "duplikate": {
+    "S004/T2_vs_T3": {
+      "zeilen_gleich": 22,
+      "zeilen": 22,
+      "msd_zellen_gleich": 88,
+      "msd_zellen_verschieden": 0,
+      "identische_msd": true,
+      "hinweis": "T2 und T3 sind verschiedene ANOVA-Modelle mit denselben M/SD; die M/SD sind keine unabhaengige zweite Evidenz"
+    }
+  }
+}

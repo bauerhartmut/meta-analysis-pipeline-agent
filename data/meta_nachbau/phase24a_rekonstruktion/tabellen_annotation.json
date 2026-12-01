@@ -1,0 +1,12 @@
+{
+  "_zweck": "Strukturelle Annotation: nur Faktornamen in Spaltenreihenfolge. Keine Zahlenwerte, keine Zielzeilen, kein Gold. Die Zuordnung der Armspalten zu Faktoren erfolgt ueber die Lage der Armlaeufe im Kopf; die Namen werden der Reihe nach den zusammenhaengenden Armgruppen zugewiesen.",
+  "S001": {
+    "faktoren": []
+  },
+  "S004": {
+    "faktoren": [
+      "Message Source",
+      "Message Label"
+    ]
+  }
+}

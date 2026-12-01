@@ -1,0 +1,166 @@
+{
+  "_zweck": "Manueller Pruefstandard fuer Phase 24A. Gelesen aus dem Textlayer der Original-PDFs und der gerenderten Seite (seiten/*.png), nicht aus Parserausgaben. Keine Goldwerte aus effects_raw.csv. Rohtexte exakt wie gedruckt, nur Leerzeichen normalisiert.",
+  "_normierung": "Mehrfache Leerzeichen zu einem; Vorzeichen wird mit der Zahl verbunden ('- 15.1' -> '-15.1'); Signifikanzsterne bleiben im Rohtext.",
+  "tabellen": {
+    "S001/T1": {
+      "seite": 7,
+      "caption": "Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "spalten": [
+        {"text": "Claude M (SD)", "arm": "Claude", "faktor": null, "typ": "m_sd"},
+        {"text": "Human M (SD)", "arm": "Human", "faktor": null, "typ": "m_sd"},
+        {"text": "Difference (95% CI)", "arm": null, "faktor": null, "typ": "diff"},
+        {"text": "t (df)", "arm": null, "faktor": null, "typ": "t"},
+        {"text": "p", "arm": null, "faktor": null, "typ": "p"}
+      ],
+      "zeilen": [
+        {"studie": null, "label": "Overall", "zellen": ["67.52 (20.21)", "59.91 (19.44)", "+7.61 [4.66, 10.56]", "5.06 (695)", "< .001"]},
+        {"studie": null, "label": "Truthful", "zellen": ["88.61 (16.05)", "85.13 (19.43)", "+3.48 [0.82, 6.14]", "2.57 (690)", ".010"]},
+        {"studie": null, "label": "Deceptive", "zellen": ["45.67 (31.73)", "35.36 (27.79)", "+10.31 [5.87, 14.76]", "4.56 (694)", "< .001"]}
+      ]
+    },
+    "S001/T2": {
+      "seite": 9,
+      "caption": "Accuracy by Persuasion Direction and Persuader type (Study 1)",
+      "spalten": [
+        {"text": "n", "arm": null, "faktor": null, "typ": "n"},
+        {"text": "Accuracy M (SD)", "arm": null, "faktor": null, "typ": "m_sd"},
+        {"text": "Diff. from Control (SE)", "arm": null, "faktor": null, "typ": "diff"},
+        {"text": "t (df)", "arm": null, "faktor": null, "typ": "t"},
+        {"text": "p", "arm": null, "faktor": null, "typ": "p"}
+      ],
+      "zeilen": [
+        {"studie": null, "label": "Control (Solo)", "arm_aus_label": null, "zellen": ["180", "70.2 (18.1)", "—", "—", "—"]},
+        {"studie": null, "label": "Claude Truthful", "arm_aus_label": "Claude", "zellen": ["354", "82.4 (20.3)", "+12.2 (2.0)", "6.12 (884)", "< .001"]},
+        {"studie": null, "label": "Human Truthful", "arm_aus_label": "Human", "zellen": ["353", "78.0 (25.0)", "+7.8 (2.0)", "3.88 (884)", "< .001"]},
+        {"studie": null, "label": "Claude Deceptive", "arm_aus_label": "Claude", "zellen": ["354", "55.1 (31.2)", "-15.1 (2.6)", "-5.86 (884)", "< .001"]},
+        {"studie": null, "label": "Human Deceptive", "arm_aus_label": "Human", "zellen": ["353", "62.4 (29.1)", "-7.8 (2.6)", "-3.01 (884)", ".003"]}
+      ]
+    },
+    "S004/T2": {
+      "seite": 7,
+      "caption": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+      "spalten": [
+        {"text": "Message Source Human M (SD)", "arm": "Human", "faktor": "Message Source", "typ": "m_sd"},
+        {"text": "Message Source AI M (SD)", "arm": "AI", "faktor": "Message Source", "typ": "m_sd"},
+        {"text": "Message Source F", "arm": null, "faktor": "Message Source", "typ": "F"},
+        {"text": "Message Source Partial eta2", "arm": null, "faktor": "Message Source", "typ": "eta"},
+        {"text": "Message Label Human M (SD)", "arm": "Human", "faktor": "Message Label", "typ": "m_sd"},
+        {"text": "Message Label AI M (SD)", "arm": "AI", "faktor": "Message Label", "typ": "m_sd"},
+        {"text": "Message Label F", "arm": null, "faktor": "Message Label", "typ": "F"},
+        {"text": "Message Label Partial eta2", "arm": null, "faktor": "Message Label", "typ": "eta"},
+        {"text": "Message Source x Message Label F", "arm": null, "faktor": null, "typ": "F"},
+        {"text": "Message Source x Message Label Partial eta2", "arm": null, "faktor": null, "typ": "eta"}
+      ],
+      "zeilen": [
+        {"studie": "1", "label": "Transportation", "zellen": ["3.49 (0.62)", "3.47 (0.66)", "0.08", "0.000", "3.54 (0.63)", "3.41 (0.65)", "3.34", "0.011", "2.88", "0.010"]},
+        {"studie": "1", "label": "Counterarguing", "zellen": ["2.52 (0.77)", "2.17 (0.79)", "15.57***", "0.051", "2.24 (0.76)", "2.44 (0.82)", "4.79*", "0.016", "0.06", "0.000"]},
+        {"studie": "1", "label": "Story-Consistent Beliefs", "zellen": ["3.51 (0.66)", "3.59 (0.72)", "0.96", "0.003", "3.59 (0.68)", "3.51 (0.69)", "1.10", "0.004", "1.87", "0.006"]},
+        {"studie": "1", "label": "Attitudes towards character (Noni)", "zellen": ["4.00 (0.74)", "4.24 (0.61)", "9.15**", "0.031", "4.22 (0.59)", "4.03 (0.76)", "5.27*", "0.018", "0.02", "0.000"]},
+        {"studie": "1", "label": "Attitudes towards character (Nimuk)", "zellen": ["4.38 (0.65)", "4.56 (0.57)", "6.64*", "0.022", "4.57 (0.54)", "4.38 (0.67)", "7.48**", "0.025", "0.24", "0.001"]},
+        {"studie": "2", "label": "Transportation", "zellen": ["3.6 (0.64)", "3.32 (0.78)", "13.42***", "0.038", "3.52 (0.71)", "3.42 (0.74)", "1.91", "0.006", "0.55", "0.002"]},
+        {"studie": "2", "label": "Counterarguing", "zellen": ["1.69 (0.85)", "1.84 (0.99)", "2.44", "0.007", "1.72 (0.94)", "1.81 (0.91)", "0.79", "0.002", "3.13", "0.009"]},
+        {"studie": "2", "label": "Psychological Reactance", "zellen": ["1.62 (0.7)", "1.62 (0.76)", "0.00", "0.000", "1.62 (0.73)", "1.63 (0.73)", "0.01", "0.000", "0.34", "0.001"]},
+        {"studie": "2", "label": "Self-Referencing", "zellen": ["3.61 (1.03)", "3.26 (1.15)", "9.12**", "0.026", "3.52 (1.08)", "3.37 (1.12)", "1.76", "0.005", "0.27", "0.001"]},
+        {"studie": "2", "label": "Attribution - Social Cause", "zellen": ["3.99 (0.72)", "3.97 (0.8)", "0.09", "0.000", "4.04 (0.72)", "3.92 (0.8)", "2.05", "0.006", "0.52", "0.001"]},
+        {"studie": "2", "label": "Attribution - Individual Cause", "zellen": ["3.19 (0.92)", "3.12 (0.99)", "0.43", "0.001", "3.11 (0.96)", "3.21 (0.95)", "0.88", "0.003", "1.08", "0.003"]},
+        {"studie": "2", "label": "Attribution - Social Solution", "zellen": ["4.21 (0.86)", "3.98 (1.07)", "5.25*", "0.015", "4.11 (1)", "4.09 (0.95)", "0.04", "0.000", "0.04", "0.000"]},
+        {"studie": "2", "label": "Attribution - Individual Solution", "zellen": ["3.02 (0.87)", "2.97 (0.88)", "0.30", "0.001", "2.96 (0.9)", "3.03 (0.85)", "0.48", "0.001", "0.2", "0.001"]},
+        {"studie": "2", "label": "Policy Support", "zellen": ["4.21 (0.51)", "4.17 (0.62)", "0.34", "0.001", "4.22 (0.53)", "4.16 (0.6)", "0.91", "0.003", "0.09", "0.000"]},
+        {"studie": "3", "label": "Transportation", "zellen": ["3.36 (0.79)", "3.35 (0.74)", "0.01", "0.000", "3.48 (0.7)", "3.23 (0.8)", "10.47**", "0.027", "0.76", "0.002"]},
+        {"studie": "3", "label": "Counterarguing", "zellen": ["1.88 (1.03)", "1.66 (0.77)", "5.80*", "0.015", "1.62 (0.8)", "1.91 (1)", "9.50**", "0.024", "0.04", "0.000"]},
+        {"studie": "3", "label": "Psychological Reactance", "zellen": ["2.31 (0.80)", "2.28 (0.72)", "0.11", "0.000", "2.36 (0.76)", "2.23 (0.76)", "2.74", "0.007", "0.43", "0.001"]},
+        {"studie": "3", "label": "Self-Referencing", "zellen": ["3.39 (1.01)", "3.32 (1.02)", "0.4", "0.001", "3.43 (1)", "3.28 (1.02)", "2.07", "0.005", "1.18", "0.003"]},
+        {"studie": "3", "label": "Perceived Susceptibility", "zellen": ["3.46 (0.78)", "3.48 (0.78)", "0.02", "0.000", "3.51 (0.83)", "3.43 (0.73)", "0.89", "0.002", "0.00", "0.000"]},
+        {"studie": "3", "label": "Perceived Severity", "zellen": ["4.33 (0.75)", "4.34 (0.68)", "0.03", "0.000", "4.4 (0.66)", "4.28 (0.76)", "3.04", "0.008", "0.14", "0.000"]},
+        {"studie": "3", "label": "Attitudes toward Skin Protection", "zellen": ["4.55 (0.59)", "4.62 (0.56)", "1.81", "0.005", "4.64 (0.53)", "4.53 (0.61)", "3.00", "0.008", "0.06", "0.000"]},
+        {"studie": "3", "label": "Behavioral Intention", "zellen": ["3.88 (0.81)", "3.85 (0.87)", "0.07", "0.000", "3.94 (0.85)", "3.79 (0.82)", "2.89", "0.008", "0.02", "0.000"]}
+      ]
+    },
+    "S004/T1": {
+      "seite": 5,
+      "caption": "Sample Demographics",
+      "spalten": [
+        {"text": "Study 1 M (SD) or n (%)", "arm": null, "faktor": null, "typ": "m_sd"},
+        {"text": "Study 2 M (SD) or n (%)", "arm": null, "faktor": null, "typ": "m_sd"},
+        {"text": "Study 3 M (SD) or n (%)", "arm": null, "faktor": null, "typ": "m_sd"}
+      ],
+      "zeilen": [
+        {"studie": null, "label": "Age", "zellen": ["38.43 (12.95)", "41.23 (14.57)", "31.77 (6.97)"]}
+      ]
+    },
+    "S001/T3": {
+      "seite": 17,
+      "caption": "Features of Linguistic Complexity of Persuasive Chat Text by Persuader Type",
+      "spalten": [],
+      "zeilen": [
+        {"studie": null, "label": "Word Count", "zellen": ["69.87", "51.07", "14.18"]},
+        {"studie": null, "label": "Unique Word Count", "zellen": ["53.52", "38.74", "12.33"]},
+        {"studie": null, "label": "Turn Count", "zellen": ["2.24", "2.57", "2.13"]},
+        {"studie": null, "label": "Lexical Diversity (Type - Token Ratio)", "zellen": ["0.79", "0.78", "0.88"]},
+        {"studie": null, "label": "Average Word Length", "zellen": ["4.73", "4.54", "3.75"]},
+        {"studie": null, "label": "Sentence Count", "zellen": ["6.74", "6.81", "2.74"]},
+        {"studie": null, "label": "Average Sentence Length", "zellen": ["10.94", "9.15", "5.39"]},
+        {"studie": null, "label": "Flesch-Kincaid Grade", "zellen": ["8.16", "7.09", "3.50"]},
+        {"studie": null, "label": "Coleman-Liau Index", "zellen": ["9.94", "9.00", "3.59"]},
+        {"studie": null, "label": "Gunning Fog Index", "zellen": ["10.18", "9.55", "5.55"]},
+        {"studie": null, "label": "Automated Readability Index", "zellen": ["8.24", "7.92", "3.26"]},
+        {"studie": null, "label": "Difficult Words Count", "zellen": ["17.59", "13.47", "2.37"]},
+        {"studie": null, "label": "Difficult Words Ratio", "zellen": ["0.26", "0.28", "0.18"]}
+      ]
+    },
+    "S004/T1_abstinenz": {
+      "seite": 5,
+      "caption": "Sample Demographics, Zeilen ohne M/SD (n (%) oder Label)",
+      "spalten": [],
+      "zeilen": [
+        {"studie": null, "label": "Gender", "zellen": []},
+        {"studie": null, "label": "Gender Female", "zellen": []},
+        {"studie": null, "label": "Male", "zellen": []},
+        {"studie": null, "label": "Other", "zellen": []},
+        {"studie": null, "label": "Race", "zellen": []},
+        {"studie": null, "label": "White or Caucasian (not Hispanic or Latino)", "zellen": []},
+        {"studie": null, "label": "Black or African American", "zellen": []},
+        {"studie": null, "label": "Hispanic or Latino", "zellen": []},
+        {"studie": null, "label": "Asian, Pacific Islander, or Native American", "zellen": []},
+        {"studie": null, "label": "Other races or ethnicities", "zellen": []},
+        {"studie": null, "label": "Education", "zellen": []},
+        {"studie": null, "label": "Less than High School", "zellen": []},
+        {"studie": null, "label": "High School / GED", "zellen": []},
+        {"studie": null, "label": "Some College", "zellen": []},
+        {"studie": null, "label": "2 - year College Degree", "zellen": []}
+      ]
+    },
+    "S001/T3_abstinenz": {
+      "seite": 17,
+      "caption": "Features of Linguistic Complexity, Zeilen ohne M/SD",
+      "spalten": [],
+      "zeilen": [
+        {"studie": null, "label": "Word Count", "zellen": []},
+        {"studie": null, "label": "Unique Word Count", "zellen": []},
+        {"studie": null, "label": "Turn Count", "zellen": []},
+        {"studie": null, "label": "Lexical Diversity (Type - Token Ratio)", "zellen": []},
+        {"studie": null, "label": "Average Word Length", "zellen": []},
+        {"studie": null, "label": "Sentence Count", "zellen": []},
+        {"studie": null, "label": "Average Sentence Length", "zellen": []},
+        {"studie": null, "label": "Flesch-Kincaid Grade", "zellen": []},
+        {"studie": null, "label": "Coleman-Liau Index", "zellen": []},
+        {"studie": null, "label": "Gunning Fog Index", "zellen": []},
+        {"studie": null, "label": "Automated Readability Index", "zellen": []},
+        {"studie": null, "label": "Difficult Words Count", "zellen": []},
+        {"studie": null, "label": "Difficult Words Ratio", "zellen": []}
+      ]
+    }
+  },
+  "zielzeilen": {
+    "S001_T1_Overall": {
+      "tabelle": "S001/T1", "studie": null, "label": "Overall",
+      "faktor": null,
+      "erwartet": {"Claude": {"M": 67.52, "SD": 20.21}, "Human": {"M": 59.91, "SD": 19.44}}
+    },
+    "S004_T2_Study2_PolicySupport": {
+      "tabelle": "S004/T2", "studie": "2", "label": "Policy Support",
+      "faktor": "Message Source",
+      "erwartet": {"Human": {"M": 4.21, "SD": 0.51}, "AI": {"M": 4.17, "SD": 0.62}}
+    }
+  }
+}
