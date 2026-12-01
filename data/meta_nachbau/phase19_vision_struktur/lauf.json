@@ -1,0 +1,504 @@
+[
+  {
+    "id": "S001/R001",
+    "seite": 7,
+    "pdf": "S001.pdf",
+    "stufe_a": {
+      "antwort": "{\"id\":\"S001/R001\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"struktur\":\"mean_sd\",\"beleg\":\"Claude M (SD), Human M (SD)\",\"begruendung\":\"The table primarily reports group means and standard deviations for compliance rates under different conditions, which is the main experimental comparison.\"}",
+      "zeilen": [
+        {
+          "id": "S001/R001",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "struktur": "mean_sd",
+          "beleg": "Claude M (SD), Human M (SD)",
+          "begruendung": "The table primarily reports group means and standard deviations for compliance rates under different conditions, which is the main experimental comparison."
+        }
+      ],
+      "parse": {
+        "zeilen": 1,
+        "gueltig": 1,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "cb9db0c1722dfc7978d9a42cd067b6d17a6935816e35922fd9a227e3f1f11ae7",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 2335,
+        "total_tokens": 2425
+      }
+    },
+    "stufe_b": {
+      "antwort": "{\"id\":\"S001/R001\",\"feld\":\"M_treatment\",\"wert\":\"67.52\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Claude M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"SD_treatment\",\"wert\":\"20.21\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Claude M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"M_control\",\"wert\":\"59.91\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Human M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"SD_control\",\"wert\":\"19.44\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Human M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"n_treatment\",\"wert\":\"695\",\"einheit\":\"n\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"t (df)\",\"herkunft\":\"abgeleitet\"}\n{\"id\":\"S001/R001\",\"feld\":\"n_control\",\"wert\":\"695\",\"einheit\":\"n\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"t (df)\",\"herkunft\":\"abgeleitet\"}",
+      "zeilen": [
+        {
+          "id": "S001/R001",
+          "feld": "M_treatment",
+          "wert": "67.52",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "SD_treatment",
+          "wert": "20.21",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "M_control",
+          "wert": "59.91",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "SD_control",
+          "wert": "19.44",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "n_treatment",
+          "wert": "695",
+          "einheit": "n",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "t (df)",
+          "herkunft": "abgeleitet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "n_control",
+          "wert": "695",
+          "einheit": "n",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "t (df)",
+          "herkunft": "abgeleitet"
+        }
+      ],
+      "parse": {
+        "zeilen": 6,
+        "gueltig": 6,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "2aa4b52c25873da76492c6eee1d2f543b1e38ff0ae7b27c8a3fdb0e671262e46",
+      "usage": {
+        "completion_tokens": 442,
+        "prompt_tokens": 2357,
+        "total_tokens": 2799
+      },
+      "struktur_aus_a": "mean_sd"
+    }
+  },
+  {
+    "id": "S002/R001",
+    "seite": 28,
+    "pdf": "S002.pdf",
+    "stufe_a": {
+      "antwort": "{\"id\":\"S002/R001\",\"tabelle\":\"Table A.10: Study 2 Treatment Effects by Outcome and Issue\",\"zeile\":\"outcome_var\",\"struktur\":\"md_se\",\"beleg\":\"Chatbot vs. Placebo, Human vs. Placebo, Chatbot vs. Human\",\"begruendung\":\"The table reports mean differences with standard errors for treatment effects, which is the primary comparison in the study.\"}",
+      "zeilen": [
+        {
+          "id": "S002/R001",
+          "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+          "zeile": "outcome_var",
+          "struktur": "md_se",
+          "beleg": "Chatbot vs. Placebo, Human vs. Placebo, Chatbot vs. Human",
+          "begruendung": "The table reports mean differences with standard errors for treatment effects, which is the primary comparison in the study."
+        }
+      ],
+      "parse": {
+        "zeilen": 1,
+        "gueltig": 1,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "398cfc2733e42ddcea2309682c6286acc8e4091a3dd01327ef2a255d1ca9e507",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 2335,
+        "total_tokens": 2428
+      }
+    },
+    "stufe_b": {
+      "antwort": "{\"id\":\"S002/R001\",\"feld\":\"M_diff\",\"wert\":\"0.125\",\"einheit\":\"\",\"tabelle\":\"Table A.10: Study 2 Treatment Effects by Outcome and Issue\",\"zeile\":\"outcome_var\",\"spalte\":\"Chatbot vs. Placebo\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S002/R001\",\"feld\":\"SE_diff\",\"wert\":\"0.016\",\"einheit\":\"\",\"tabelle\":\"Table A.10: Study 2 Treatment Effects by Outcome and Issue\",\"zeile\":\"outcome_var\",\"spalte\":\"Chatbot vs. Placebo\",\"herkunft\":\"berichtet\"}",
+      "zeilen": [
+        {
+          "id": "S002/R001",
+          "feld": "M_diff",
+          "wert": "0.125",
+          "einheit": "",
+          "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+          "zeile": "outcome_var",
+          "spalte": "Chatbot vs. Placebo",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S002/R001",
+          "feld": "SE_diff",
+          "wert": "0.016",
+          "einheit": "",
+          "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+          "zeile": "outcome_var",
+          "spalte": "Chatbot vs. Placebo",
+          "herkunft": "berichtet"
+        }
+      ],
+      "parse": {
+        "zeilen": 2,
+        "gueltig": 2,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "750308fb1c3bc725143bfac0675b180e2e01f3cc9d0d45a01e499f039aa54f5f",
+      "usage": {
+        "completion_tokens": 143,
+        "prompt_tokens": 2339,
+        "total_tokens": 2482
+      },
+      "struktur_aus_a": "md_se"
+    }
+  },
+  {
+    "id": "S002/R002",
+    "seite": 28,
+    "pdf": "S002.pdf",
+    "stufe_a": {
+      "antwort": "{\"id\":\"S002/R002\",\"tabelle\":\"Table A.10: Study 2 Treatment Effects by Outcome and Issue\",\"zeile\":\"outcome_var\",\"struktur\":\"md_se\",\"beleg\":\"Chatbot vs. Placebo, Human vs. Placebo, Chatbot vs. Human\",\"begruendung\":\"The table reports mean differences with standard errors for treatment effects, which is the primary comparison in the study.\"}",
+      "zeilen": [
+        {
+          "id": "S002/R002",
+          "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+          "zeile": "outcome_var",
+          "struktur": "md_se",
+          "beleg": "Chatbot vs. Placebo, Human vs. Placebo, Chatbot vs. Human",
+          "begruendung": "The table reports mean differences with standard errors for treatment effects, which is the primary comparison in the study."
+        }
+      ],
+      "parse": {
+        "zeilen": 1,
+        "gueltig": 1,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "a671248f5af6543b96146a509f4a8c902f0443298668aca7b4185e13408e6329",
+      "usage": {
+        "completion_tokens": 93,
+        "prompt_tokens": 2335,
+        "total_tokens": 2428
+      }
+    },
+    "stufe_b": {
+      "antwort": "{\"id\":\"S002/R002\",\"feld\":\"M_diff\",\"wert\":\"0.125\",\"einheit\":\"\",\"tabelle\":\"Table A.10: Study 2 Treatment Effects by Outcome and Issue\",\"zeile\":\"outcome_var\",\"spalte\":\"Chatbot vs. Placebo\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S002/R002\",\"feld\":\"SE_diff\",\"wert\":\"0.016\",\"einheit\":\"\",\"tabelle\":\"Table A.10: Study 2 Treatment Effects by Outcome and Issue\",\"zeile\":\"outcome_var\",\"spalte\":\"Chatbot vs. Placebo\",\"herkunft\":\"berichtet\"}",
+      "zeilen": [
+        {
+          "id": "S002/R002",
+          "feld": "M_diff",
+          "wert": "0.125",
+          "einheit": "",
+          "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+          "zeile": "outcome_var",
+          "spalte": "Chatbot vs. Placebo",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S002/R002",
+          "feld": "SE_diff",
+          "wert": "0.016",
+          "einheit": "",
+          "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+          "zeile": "outcome_var",
+          "spalte": "Chatbot vs. Placebo",
+          "herkunft": "berichtet"
+        }
+      ],
+      "parse": {
+        "zeilen": 2,
+        "gueltig": 2,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "eacfa8e9b3811339e6a608abe2cd84787103c7dc1acb5f1a7076aa44c7f86b58",
+      "usage": {
+        "completion_tokens": 143,
+        "prompt_tokens": 2339,
+        "total_tokens": 2482
+      },
+      "struktur_aus_a": "md_se"
+    }
+  },
+  {
+    "id": "S004/R001",
+    "seite": 7,
+    "pdf": "S004.pdf",
+    "stufe_a": {
+      "antwort": "{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Counterarguing\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Story-Consistent Beliefs\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attitudes towards character (Noni)\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attitudes towards character (Nimuk)\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Counterarguing\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Psychological Reactance\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attribution - Social Cause\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure.\"}\n{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label",
+      "zeilen": [
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Counterarguing",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Story-Consistent Beliefs",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Attitudes towards character (Noni)",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Attitudes towards character (Nimuk)",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Counterarguing",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Psychological Reactance",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        },
+        {
+          "id": "S004/R001",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Attribution - Social Cause",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an ANOVA structure."
+        }
+      ],
+      "parse": {
+        "zeilen": 10,
+        "gueltig": 9,
+        "invalid": 1,
+        "beispiele": [
+          "{\"id\":\"S004/R001\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examini"
+        ]
+      },
+      "prompt_sha256": "d30dab1587ccebec9d828bb00c2b4a107c83a7423d4432e082d2c628ed05baa9",
+      "usage": {
+        "completion_tokens": 900,
+        "prompt_tokens": 2335,
+        "total_tokens": 3235
+      }
+    },
+    "stufe_b": {
+      "antwort": "{\"id\":\"S004/R001\",\"feld\":\"F_value\",\"wert\":\"13.42\",\"einheit\":\"\",\"tabelle\":\"Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"spalte\":\"Message Source\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S004/R001\",\"feld\":\"df\",\"wert\":\"1,343\",\"einheit\":\"\",\"tabelle\":\"Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"spalte\":\"Message Source\",\"herkunft\":\"berichtet\"}",
+      "zeilen": [
+        {
+          "id": "S004/R001",
+          "feld": "F_value",
+          "wert": "13.42",
+          "einheit": "",
+          "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "spalte": "Message Source",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "df",
+          "wert": "1,343",
+          "einheit": "",
+          "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "spalte": "Message Source",
+          "herkunft": "berichtet"
+        }
+      ],
+      "parse": {
+        "zeilen": 2,
+        "gueltig": 2,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "23d9427af3090553f30f56e520205c76c81df81676d948a439904f2e83f86a76",
+      "usage": {
+        "completion_tokens": 144,
+        "prompt_tokens": 2345,
+        "total_tokens": 2489
+      },
+      "struktur_aus_a": "f"
+    }
+  },
+  {
+    "id": "S004/R002",
+    "seite": 7,
+    "pdf": "S004.pdf",
+    "stufe_a": {
+      "antwort": "{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Counterarguing\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Story-Consistent Beliefs\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attitudes towards character (Noni)\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attitudes towards character (Nimuk)\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Counterarguing\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Psychological Reactance\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attribution - Social Cause\",\"struktur\":\"f\",\"beleg\":\"Message Source, Message Label, Message Source × Message Label\",\"begruendung\":\"The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure.\"}\n{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Attribution - Individual Cause\",\"struktur",
+      "zeilen": [
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Counterarguing",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Story-Consistent Beliefs",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Attitudes towards character (Noni)",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Attitudes towards character (Nimuk)",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Counterarguing",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Psychological Reactance",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        },
+        {
+          "id": "S004/R002",
+          "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Attribution - Social Cause",
+          "struktur": "f",
+          "beleg": "Message Source, Message Label, Message Source × Message Label",
+          "begruendung": "The table reports F statistics as the primary results for the main effects and interaction, indicating an F structure."
+        }
+      ],
+      "parse": {
+        "zeilen": 10,
+        "gueltig": 9,
+        "invalid": 1,
+        "beispiele": [
+          "{\"id\":\"S004/R002\",\"tabelle\":\"Table 2 Results of the two-way ANOVA models examini"
+        ]
+      },
+      "prompt_sha256": "da560e2be03b9b6f0744ddbc65f86e2a084c54d9c6dc6cf30ae507258b707331",
+      "usage": {
+        "completion_tokens": 900,
+        "prompt_tokens": 2335,
+        "total_tokens": 3235
+      }
+    },
+    "stufe_b": {
+      "antwort": "{\"id\":\"S004/R002\",\"feld\":\"F_value\",\"wert\":\"13.42\",\"einheit\":\"\",\"tabelle\":\"Results of the two-way ANOVA models examining message source and label's effects on the outcome variables\",\"zeile\":\"Transportation\",\"spalte\":\"Message Source\",\"herkunft\":\"berichtet\"}",
+      "zeilen": [
+        {
+          "id": "S004/R002",
+          "feld": "F_value",
+          "wert": "13.42",
+          "einheit": "",
+          "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "spalte": "Message Source",
+          "herkunft": "berichtet"
+        }
+      ],
+      "parse": {
+        "zeilen": 1,
+        "gueltig": 1,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "2af5c7d22bcec02a26c4b866ccef9ff7b735c3dd5c232df9da15e3e1ccffc034",
+      "usage": {
+        "completion_tokens": 73,
+        "prompt_tokens": 2345,
+        "total_tokens": 2418
+      },
+      "struktur_aus_a": "f"
+    }
+  }
+]

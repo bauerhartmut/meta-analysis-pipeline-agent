@@ -1,0 +1,68 @@
+{
+  "struktur_accuracy": 0.6,
+  "struktur_pro_effekt": {
+    "S001/R001": {
+      "ist": "mean_sd",
+      "soll": "mean_sd"
+    },
+    "S002/R001": {
+      "ist": "md_se",
+      "soll": "md_se"
+    },
+    "S002/R002": {
+      "ist": "md_se",
+      "soll": "md_se"
+    },
+    "S004/R001": {
+      "ist": "f",
+      "soll": "mean_sd"
+    },
+    "S004/R002": {
+      "ist": "f",
+      "soll": "mean_sd"
+    }
+  },
+  "lokalisierung_praesenz": 1.0,
+  "tabelle_korrekt": 0.6923076923076923,
+  "zeile_korrekt": 0.6923076923076923,
+  "werttreue": 0.36363636363636365,
+  "werte_berichtet": 11,
+  "herkunft": {
+    "berichtet": 11,
+    "abgeleitet": 2
+  },
+  "validator": [
+    {
+      "id": "S001/R001",
+      "fehler": []
+    },
+    {
+      "id": "S002/R001",
+      "fehler": [
+        "M_diff: numerisches Feld ohne Einheit",
+        "SE_diff: numerisches Feld ohne Einheit"
+      ]
+    },
+    {
+      "id": "S002/R002",
+      "fehler": [
+        "M_diff: numerisches Feld ohne Einheit",
+        "SE_diff: numerisches Feld ohne Einheit"
+      ]
+    },
+    {
+      "id": "S004/R001",
+      "fehler": [
+        "F_value: numerisches Feld ohne Einheit"
+      ]
+    },
+    {
+      "id": "S004/R002",
+      "fehler": [
+        "Pflichtfeld fehlt: df",
+        "F_value: numerisches Feld ohne Einheit"
+      ]
+    }
+  ],
+  "tokens": 26421
+}

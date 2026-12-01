@@ -1,0 +1,110 @@
+[
+  {
+    "id": "S001/R001",
+    "seite": 7,
+    "pdf": "S001.pdf",
+    "stufe_a": {
+      "antwort": "{\"id\":\"S001/R001\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"struktur\":\"mean_sd\",\"beleg\":\"Claude M (SD), Human M (SD)\",\"begruendung\":\"The table primarily reports group means and standard deviations for compliance rates under different conditions, which is the main experimental comparison.\"}",
+      "zeilen": [
+        {
+          "id": "S001/R001",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "struktur": "mean_sd",
+          "beleg": "Claude M (SD), Human M (SD)",
+          "begruendung": "The table primarily reports group means and standard deviations for compliance rates under different conditions, which is the main experimental comparison."
+        }
+      ],
+      "parse": {
+        "zeilen": 1,
+        "gueltig": 1,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "cb9db0c1722dfc7978d9a42cd067b6d17a6935816e35922fd9a227e3f1f11ae7",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 2335,
+        "total_tokens": 2425
+      }
+    },
+    "stufe_b": {
+      "antwort": "{\"id\":\"S001/R001\",\"feld\":\"M_treatment\",\"wert\":\"67.52\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Claude M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"SD_treatment\",\"wert\":\"20.21\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Claude M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"M_control\",\"wert\":\"59.91\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Human M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"SD_control\",\"wert\":\"19.44\",\"einheit\":\"%\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"Human M (SD)\",\"herkunft\":\"berichtet\"}\n{\"id\":\"S001/R001\",\"feld\":\"n_treatment\",\"wert\":\"695\",\"einheit\":\"n\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"t (df)\",\"herkunft\":\"abgeleitet\"}\n{\"id\":\"S001/R001\",\"feld\":\"n_control\",\"wert\":\"695\",\"einheit\":\"n\",\"tabelle\":\"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)\",\"zeile\":\"Overall\",\"spalte\":\"t (df)\",\"herkunft\":\"abgeleitet\"}",
+      "zeilen": [
+        {
+          "id": "S001/R001",
+          "feld": "M_treatment",
+          "wert": "67.52",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "SD_treatment",
+          "wert": "20.21",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "M_control",
+          "wert": "59.91",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "SD_control",
+          "wert": "19.44",
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "n_treatment",
+          "wert": "695",
+          "einheit": "n",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "t (df)",
+          "herkunft": "abgeleitet"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "n_control",
+          "wert": "695",
+          "einheit": "n",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "t (df)",
+          "herkunft": "abgeleitet"
+        }
+      ],
+      "parse": {
+        "zeilen": 6,
+        "gueltig": 6,
+        "invalid": 0,
+        "beispiele": []
+      },
+      "prompt_sha256": "2aa4b52c25873da76492c6eee1d2f543b1e38ff0ae7b27c8a3fdb0e671262e46",
+      "usage": {
+        "completion_tokens": 442,
+        "prompt_tokens": 2357,
+        "total_tokens": 2799
+      },
+      "struktur_aus_a": "mean_sd"
+    }
+  }
+]

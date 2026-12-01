@@ -1,0 +1,103 @@
+# Phase 19: Struktur vor Werten — Bericht
+
+Präregistrierung: `0a46dda4f5d2516804b5b2159a59381d0fc2016128f7449f99c4c87fdd9afff4`,
+eigener Commit vor dem ersten Aufruf.
+
+## Vorprüfung — bestanden
+
+| Prüfung | Ergebnis |
+|---|---|
+| richtige Seite je Effekt (Caption im PDF-Textlayer) | 5/5 |
+| Goldzahl im Prompt | keine |
+| `calculation_method`, `hedges_g`, `gold` im Prompt | nicht enthalten |
+| Stufe A nennt alle vier Strukturen | ja |
+| Stufe B nennt nur die gewählte Struktur | ja |
+
+Kein Gold im Kontext, auch nicht in Stufe B: Dort steht nur die eigene
+Antwort aus Stufe A.
+
+## Ergebnis je Effekt
+
+| Effekt | Struktur | Gold | Tabelle | Zeile/Spalte | Werttreue |
+|---|---|---|---|---:|---:|
+| S001/R001 | `mean_sd` | `mean_sd` | Table 1, Overall | korrekt | 4/4 |
+| S002/R001 | `md_se` | `md_se` | **A.10** statt A.11 | Placebo-Kontrast | 0/2 |
+| S002/R002 | `md_se` | `md_se` | **A.10** statt A.11 | Placebo-Kontrast | 0/2 |
+| S004/R001 | `f` | `mean_sd` | Table 2 | ANOVA-Spalte | 0/2 |
+| S004/R002 | `f` | `mean_sd` | Table 2 | ANOVA-Spalte | 0/1 |
+
+## Kennzahlen
+
+| Diagnose | Wert |
+|---|---|
+| Strukturidentifikation | **3/5** (Phase 18: 2/5) |
+| Quellenlokalisierung (Tabelle **und** Zeile **und** Spalte vorhanden) | **13/13** |
+| davon Tabelle tatsächlich richtig | 9/13 (69 %) |
+| davon Zeile tatsächlich richtig | 9/13 (69 %) |
+| Werttreue (nur `berichtet`) | **4/11** (36 %) |
+| Herkunft | `berichtet` 11, `abgeleitet` 2 |
+| Tokens | 26.421 |
+
+## Urteil: Phase 19 nicht bestanden
+
+| # | Kriterium | Ergebnis |
+|---|---|---|
+| 1 | Strukturidentifikation ≥ 4/5 | **verletzt** — 3/5 |
+| 2 | kein `abgeleitet` als Extraktion | eingehalten — beide abgeleiteten Werte sind als solche deklariert |
+| 3 | Lokalisierung ≥ 80 % | **erfüllt** — 13/13 (100 %) |
+| 4 | Werttreue ≥ 80 % | **verletzt** — 36 % |
+| 5 | Validator ohne Fehler außer S001-Einheit | **verletzt** — vier Effekte mit fehlender Einheit |
+
+Drei von fünf Kriterien verletzt.
+
+## Was die zwei Stufen geleistet haben
+
+**1. S001 ist gelöst.** Genau der Effekt, an dem der Textlauf scheiterte: Das
+Modell nennt `mean_sd`, die Tabelle, die Zeile `Overall` und als Beleg
+„Claude M (SD), Human M (SD)". Alle vier Werte exakt, Einheit `%`, Spalte
+korrekt. Die Trennung von Struktur und Werten hat hier gegriffen.
+
+**2. S004 bleibt strukturell falsch.** Table 2 heißt „two-way ANOVA models";
+das Modell liest die F-Spalte (13,42; df 1,343) und erklärt `f`. Die Tabelle
+enthält aber auch Gruppenmittel und SD je Arm — daraus rechnet die Referenz
+`mean_sd`. Die ANOVA-Überschrift schlägt den Tabelleninhalt.
+
+**3. S002 wählt die falsche Tabelle und den falschen Kontrast.** A.10 statt
+A.11, Spalte „Chatbot vs. Placebo" statt des Human-Kontrasts. Die
+Lokalisierungsangaben sind präzise — und präzise falsch. Genau deshalb ist
+die 100-%-Präsenz bei nur 69 % Korrektheit kein Erfolg.
+
+**4. Beide Reports liefern identische Werte.** R001 und R002 bekommen
+dieselben Zahlen (0,125 / 0,016) und dieselbe Tabelle. Das Modell trennt die
+beiden Report-Einheiten nicht — derselbe Befund wie in Phase 18.
+
+**5. Die Herkunftsdeklaration funktioniert.** Die zwei `n`-Felder sind als
+`abgeleitet` markiert, mit Wert 695 — das ist die **df**, nicht die
+Fallzahl. Das Modell rechnet und sagt es. Damit ist der Wert nicht als
+Extraktion gewertet, und der Fehler ist sichtbar statt still.
+
+## Einschränkung der Aussage
+
+Fünf Effekte, ein Durchgang, ein Modell. Der Anstieg 2/5 → 3/5 ist eine
+diagnostische Beobachtung, kein Nachweis einer allgemeinen Verbesserung.
+Werttreue ist zusätzlich dadurch gedrückt, dass zwei Effekte die falsche
+Tabelle lasen — die Metrik misst also Tabellenauswahl und Lesegenauigkeit
+zusammen.
+
+## Grenzen
+
+* Kein Streuungsmaß (Temperatur 0, ein Durchgang).
+* S006 ohne Dokument, S003/S005/S007 nicht Teil dieser Stichprobe.
+* Die Werttreue-Prüfung vergleicht gegen den Textlayer von Phase 9; weicht
+  das PDF-Bild davon ab, wäre das ein unentdeckter Confounder.
+* Phase-16-Scorer und Phase-17-Validator sind unverändert übernommen.
+
+## Konsequenz
+
+Die Strukturfrage ist mit Vision **teilweise** lösbar: eindeutige Tabellen
+werden richtig gelesen, Tabellen mit konkurrierenden Statistikspalten nicht.
+Der nächste Schritt ist keine neue Struktur und keine Toleranzänderung,
+sondern eine präregistrierte Regel für die Tabellenauswahl: erst den
+Kontrast und die Zielgröße festlegen, dann die Tabelle wählen — und bei
+vorhandenen Gruppenmitteln plus SD je Arm `mean_sd` Vorrang geben vor
+F-Spalten derselben Tabelle.
