@@ -225,19 +225,26 @@ def main() -> int:
     # A17: Metriken (Evaluator neu ausführen, nicht alte Datei lesen)
     import phase24a_auswertung as a
     with contextlib.redirect_stdout(io.StringIO()):
+        p.main()
         a.main()
     met = json.loads(MET.read_text(encoding="utf-8"))
     werte = {k: v["wert"] for k, v in met["metriken"].items()}
     m6 = met["metriken"]["M6_provenienz"]
+    erwartet = {"M1_tabellen_recall": 1.0, "M2_zeilen_recall": 0.8667,
+                "M3_spaltenzuordnung": 0.9846, "M4_msd_paarung": 0.9798,
+                "M5_armzuordnung": 0.9796, "M5b_faktorzuordnung": 0.9773,
+                "M6_provenienz": 0.7557, "M7_enthaltungen": 1.0}
+    sens = met.get("sensitivity_14pt", {})
     faelle.append(fall(
-        "A17 M1-M7 (M6 praeregistriert streng)",
+        "A17 M1-M7 (6 pt primaer, 14 pt Sensitivitaet)",
         len(werte) == 8
-        and all(v == 1.0 for k, v in werte.items()
-                if k not in ("M6_provenienz",))
-        and abs(werte["M6_provenienz"] - 0.7557) < 1e-3
+        and all(abs(werte.get(k, -1) - v) < 1e-3 for k, v in erwartet.items())
         and m6["M6b_beleg"] == 1.0
+        and bool(sens.get("metriken"))
+        and all(v["wert"] == 1.0 for v in sens["metriken"].values())
         and met["abnahme"]["2_kein_wert_ohne_beleg_m6"]["erfuellt"] is False,
-        {"werte": werte, "M6b_beleg": m6["M6b_beleg"]}))
+        {"werte": werte, "M6b_beleg": m6["M6b_beleg"],
+         "sensitivitaet": {k: v["wert"] for k, v in sens.get("metriken", {}).items()}}))
 
     # A18: Keine Goldwerte im Parser
     src = (ROOT / "scripts/phase24a_parser.py").read_text(encoding="utf-8")
@@ -313,19 +320,22 @@ def main() -> int:
         t1["zahlen"]["zeilen_unvollstaendig"] == 0
         and t1["zahlen"]["zeilen_ohne_m_sd"] == 12
         and t1["zahlen"]["zeilen_gruppe"] == 3
-        and t1["zahlen"]["zeilen_ok"] == 1,
+        and t1["zahlen"]["zeilen_ok"] == 0
+        and t1["zahlen"]["zeilen_spalte_unklar"] == 1,
         t1["zahlen"]))
 
     # A25: M7 ist eine gemessene Konfusionsmatrix.
     m7 = met["metriken"]["M7_enthaltungen"]
     faelle.append(fall(
         "A25 M7 Konfusionsmatrix",
-        m7["wert"] == 1.0 and m7["soll"] == 25
+        m7["wert"] == 1.0 and m7["soll"] == 28
+        and m7["datenzeilen"] == {"wert": 1.0, "treffer": 25, "soll": 25}
         and m7["verwirrung"] == {"richtig": 25, "falsches_paar": 0,
                                  "zeile_fehlt": 0}
         and m7["falsche_enthaltung"] == []
         and m7["gruppen"] == {"richtig": 3, "soll": 3, "fehler": {}},
-        {"verwirrung": m7["verwirrung"], "gruppen": m7["gruppen"]}))
+        {"verwirrung": m7["verwirrung"], "gruppen": m7["gruppen"],
+         "datenzeilen": m7["datenzeilen"]}))
 
     # A26: Spaltentoleranz 14 pt, keine verschobene Zelle bleibt unentdeckt.
     devs = []
@@ -335,23 +345,35 @@ def main() -> int:
             for c in z["zellen"]:
                 if c["x"] is not None and c["spalte"] in xs:
                     devs.append(abs(c["x"] - xs[c["spalte"]]))
+    spalt = [z for t in d["tabellen"] for z in t["zeilen"]
+             if z["status"] == "spalte_unklar"]
+    sens = d.get("sensitivity_14pt", {})
     faelle.append(fall(
-        "A26 Spaltentoleranz",
-        d["toleranzen"]["spalten_tol"] == 14.0
-        and max(devs, default=0) <= 14.0
-        and not any(z["status"] == "spalte_unklar"
-                    for t in d["tabellen"] for z in t["zeilen"]),
-        {"max_abw": round(max(devs, default=0), 2), "zellen": len(devs)}))
+        "A26 Spaltentoleranz 6 pt primaer, 14 pt Sensitivitaet",
+        d["toleranzen"]["spalten_tol"] == 6.0
+        and len(spalt) == 7
+        and max(devs, default=0) <= 7.5
+        and sens.get("toleranz") == 14.0
+        and len(sens.get("zeilen", [])) == 7
+        and all(z["status_14pt"] != "spalte_unklar"
+                for z in sens.get("zeilen", [])),
+        {"max_abw": round(max(devs, default=0), 2), "zellen": len(devs),
+         "spalte_unklar": [f"{t['id']}:{z['label']}" for t in d["tabellen"]
+                           for z in t["zeilen"]
+                           if z["status"] == "spalte_unklar"]}))
 
     # A27: Label + Zellen ergeben die Zahlenzeile exakt.
     rows_all = [z for t in d["tabellen"] for z in t["zeilen"]
                 if z["status"] != "gruppe"]
+    def text_ok(z):
+        teile = ([z["label_inline"]] if z["label_inline"] else []) \
+            + [c["rohtext"] for c in z["zellen"]]
+        return p.norm(" ".join(teile)) == p.norm(z["rohzeile"])
     faelle.append(fall(
         "A27 Textintegrität je Zeile",
-        all(z.get("text_integritaet") for z in rows_all)
-        and len(rows_all) == 81,
+        all(text_ok(z) for z in rows_all) and len(rows_all) == 81,
         {"zeilen": len(rows_all),
-         "ok": sum(1 for z in rows_all if z.get("text_integritaet"))}))
+         "ok": sum(1 for z in rows_all if text_ok(z))}))
 
     # A28: Unabhängige pdftotext-Gegenrechnung
     pdfj = ZIEL / "pdftotext_pruefung.json"
@@ -369,7 +391,7 @@ def main() -> int:
     m5b = met["metriken"]["M5b_faktorzuordnung"]
     faelle.append(fall(
         "A29 Faktorzuordnung S004/T2",
-        m5b["wert"] == 1.0 and m5b["soll"] == 88, m5b))
+        abs(m5b["wert"] - 0.9773) < 1e-3 and m5b["soll"] == 88, m5b))
 
     # A30: Unbenannte Zahlenblöcke werden erkannt, nicht verworfen.
     def syn(y, text):
@@ -387,6 +409,33 @@ def main() -> int:
         len(scan) == 1 and scan[0]["status"] == "ohne_caption"
         and scan[0]["zeilen"] == 2 and leer == [],
         {"scan": scan, "belegt": leer}))
+
+    # A31: Control- und Treatment-Rolle sind getrennt.
+    zc = zeile(d, "S001/T2", None, "Control (Solo)")
+    zt = zeile(d, "S001/T2", None, "Claude Truthful")
+    faelle.append(fall(
+        "A31 Control- und Treatment-Rolle",
+        {c["rolle"] for c in zc["zellen"]} == {"control"}
+        and {c["rolle"] for c in zt["zellen"]} == {"treatment"},
+        {"control": sorted({c["rolle"] for c in zc["zellen"]}),
+         "treatment": sorted({c["rolle"] for c in zt["zellen"]})}))
+
+    # A32: Ein-Spalten-Shift wird an der zugewiesenen Spalte erkannt.
+    spalten_syn = [
+        {"index": 0, "x": 100.0, "text": "A M (SD)", "arm": "Human",
+         "faktor": None, "typ": "m_sd"},
+        {"index": 1, "x": 142.84, "text": "B M (SD)", "arm": "AI",
+         "faktor": None, "typ": "m_sd"},
+    ]
+    zeile_syn = {"label": "Row", "zahlen": [
+        {"text": "1.0 (0.2)", "x": 142.84, "y": 10,
+         "run_x": 142.84, "offset": 0},
+        {"text": "\u2014", "x": None, "y": 10, "run_x": 300.0, "offset": 0},
+    ]}
+    _, fehler_syn = p._zellen(zeile_syn, spalten_syn, 1)
+    faelle.append(fall(
+        "A32 Ein-Spalten-Shift erkannt",
+        any(f.startswith("spalte_unklar") for f in fehler_syn), fehler_syn))
 
     bestanden = sum(1 for f in faelle if f["bestanden"])
     out = {"phase": "24A", "faelle": len(faelle), "bestanden": bestanden,

@@ -39,12 +39,13 @@ SUP_TOL = 6.0
 COL_GAP = 20.0
 KOPF_ABW = 24.0
 KOPF_FRAGMENT = 12.0
-# Gemessene Linkskanten-Streuung in diesen PDFs: max 7,44 pt; Spaltenabstand
-# 55,4 pt. 14 pt fängt eine Spaltenverschiebung, ohne gueltige Zellen zu
-# verwerfen. Die praeregistrierten 6 pt verwerfen 7 gueltige Zellen.
-SPALTEN_TOL = 14.0
+# Primaer gilt die praeregistrierte Toleranz von 6 pt um die zugewiesene
+# Spaltenmitte. 14 pt ist ausschliesslich eine Sensitivitaetsanalyse: die
+# gemessene Linkskanten-Streuung betraegt max 7,44 pt, der minimale
+# Spaltenabstand 42,84 pt.
+SPALTEN_TOL = 6.0
+SPALTEN_TOL_SENS = 14.0
 GRUPPE_ABW = 20.0
-FORT_SETZUNG = 7.0
 
 CAPTION = re.compile(r"^Table\s+(S\s?\d+|\d+)\s*(?:[.:]\s*(.*))?$", re.I)
 STUDY = re.compile(r"^(Study|Experiment|Panel)\s+([A-Z0-9]+)$", re.I)
@@ -172,6 +173,10 @@ def ist_note(run: dict) -> bool:
 def ist_zahlrun(run: dict) -> bool:
     t = kern(run["text"])
     return bool(NUM.match(t)) or t in FEHLT
+
+
+def p_control(text: str) -> bool:
+    return bool(re.search(r"\bcontrol\b", text, re.I))
 
 
 def _arm(text: str) -> str | None:
@@ -509,7 +514,8 @@ def _zeilen_bauen(block: list[dict], daten_ab: int) -> list[dict]:
     return zeilen
 
 
-def _zellen(zeile: dict, spalten: list[dict], seite: int) -> tuple[list[dict], list[str]]:
+def _zellen(zeile: dict, spalten: list[dict], seite: int,
+            tol: float = SPALTEN_TOL) -> tuple[list[dict], list[str]]:
     fehler: list[str] = []
     zahlen = zeile["zahlen"]
     if len(zahlen) != len(spalten):
@@ -517,23 +523,28 @@ def _zellen(zeile: dict, spalten: list[dict], seite: int) -> tuple[list[dict], l
         return [], fehler
     zellen = []
     for r, s in zip(zahlen, spalten):
-        abstand = (sorted(abs(r["x"] - x["x"]) for x in spalten)[:2]
-                   if r["x"] is not None else [])
-        if r["x"] is not None and abstand and abstand[0] > SPALTEN_TOL:
+        # Entscheidend ist der Abstand zur ZUGEWIESENEN Spalte, nicht zur
+        # naechstgelegenen: eine Verschiebung um eine Spalte hat zur falschen
+        # Spalte 0 pt und muss trotzdem auffallen.
+        d_zu = abs(r["x"] - s["x"]) if r["x"] is not None else None
+        if d_zu is not None and d_zu > tol:
             fehler.append(f"spalte_unklar: x={r['x']} vs {s['x']}")
         roh = r["text"].strip()
         text = kern(roh)
         arm = s["arm"] or _arm(zeile["label"])
+        # Nur das Zeilenlabel entscheidet ueber Control: "Diff. from Control"
+        # im Kopf ist eine Vergleichsspalte, kein Control-Arm.
+        rolle = ("control" if p_control(zeile["label"])
+                 else "treatment" if arm else "unknown")
         zelle = {"seite": seite, "spalte": s["index"], "spaltentext": s["text"],
                  "faktor": s["faktor"], "arm": arm,
                  "arm_quelle": ("kopf" if s["arm"] else
                                 ("zeile" if arm else None)),
-                 "typ": s["typ"],
+                 "rolle": rolle, "typ": s["typ"],
                  "rohtext": roh, "x": r["x"], "y": r["y"],
                  "run_x": r.get("run_x", r["x"]),
                  "offset": r.get("offset", 0),
-                 "spalt_abstand": (round(abstand[1] - abstand[0], 2)
-                                   if len(abstand) > 1 else None),
+                 "abw_zugewiesen": (round(d_zu, 2) if d_zu is not None else None),
                  "spaltenpruefung": "geometrie" if r["x"] is not None
                  else "reihenfolge",
                  "M": None, "SD": None, "wert": None}
@@ -593,7 +604,7 @@ def _mehrdeutigkeiten(zeilen_out: list[dict]) -> None:
 
 
 def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
-            annotation: dict | None) -> dict:
+            annotation: dict | None, tol: float = SPALTEN_TOL) -> dict:
     block = zeilen[cap["start"]:]
     ende = _block_ende(block, 0, 0)
     block = block[:ende]
@@ -624,7 +635,7 @@ def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
             z.pop("zahlen", None)
             zeilen_out.append(z)
             continue
-        zellen, fehler = _zellen(z, spalten, seite)
+        zellen, fehler = _zellen(z, spalten, seite, tol)
         hat_paar = any(c["typ"] == "m_sd" and c["M"] is not None for c in zellen)
         hat_npct = any(c["typ"] == "n_pct" for c in zellen)
         platzhalter = any(c["typ"] == "m_sd" and c["M"] is None
@@ -682,7 +693,10 @@ def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
                    "zeilen_gruppe": gruppen,
                    "zeilen_unvollstaendig": sum(
                        1 for z in zeilen_out
-                       if z["status"] not in ("ok", "ohne_m_sd", "gruppe")),
+                       if z["status"] not in ("ok", "ohne_m_sd", "gruppe",
+                                               "spalte_unklar")),
+                   "zeilen_spalte_unklar": sum(
+                       1 for z in zeilen_out if z["status"] == "spalte_unklar"),
                    "text_integritaet_ok": sum(
                        1 for z in zeilen_out if z["text_integritaet"]),
                    "m_sd_spalten": len(m_sd_spalten)},
@@ -773,6 +787,7 @@ def main() -> int:
            "pdfs": {}, "tabellen": [], "ohne_caption": [], "n_zeilen": []}
     seiten: dict[str, dict[int, list[dict]]] = {}
     belegt_map: dict[tuple[str, int], set[int]] = {}
+    caps_map: dict[tuple[str, int], list] = {}
     for pdf, pfad in PDFS.items():
         reader = PdfReader(str(pfad))
         out["pdfs"][pdf] = {"pfad": str(pfad.relative_to(ROOT)),
@@ -783,6 +798,7 @@ def main() -> int:
             seiten[pdf][nr] = zeilen
             caps = [(i, c) for i, _ in enumerate(zeilen)
                     if (c := _caption(zeilen, i, nr, pdf))]
+            caps_map[(pdf, nr)] = caps
             belegt: set[int] = set()
             for k, (i, cap) in enumerate(caps):
                 ende = caps[k + 1][0] if k + 1 < len(caps) else len(zeilen)
@@ -827,6 +843,35 @@ def main() -> int:
     cont_seiten = {(t["pdf"], t["fortsetzung"]["seite"])
                    for t in out["tabellen"] if t.get("fortsetzung")}
     out["ohne_caption"] = _ohne_caption_scan(seiten, belegt_map, cont_seiten)
+
+    # Sensitivitaet: dieselben Tabellen mit 14 pt. Nur zur Diagnose; die
+    # primaere Ausgabe bleibt bei den praeregistrierten 6 pt.
+    sens_zeilen: list[dict] = []
+    sens_tabellen: list[dict] = []
+    for (pdf, nr), caps in caps_map.items():
+        for _, cap in caps:
+            t6 = next((t for t in out["tabellen"] if t["id"] == cap["id"]), None)
+            if t6 is None:
+                continue
+            t14 = tabelle(pdf, nr, seiten[pdf][nr], cap, annotation.get(pdf),
+                          tol=SPALTEN_TOL_SENS)
+            sens_tabellen.append({"id": t14["id"], "status": t14["status"],
+                                  "zahlen": t14["zahlen"],
+                                  "spalten": t14["spalten"],
+                                  "zeilen": t14["zeilen"]})
+            for a, b in zip(t6["zeilen"], t14["zeilen"]):
+                if (a["status"] == "spalte_unklar"
+                        and b["status"] != "spalte_unklar"):
+                    abw = [c["abw_zugewiesen"] for c in a["zellen"]
+                           if c.get("abw_zugewiesen") is not None]
+                    sens_zeilen.append({
+                        "tabelle": t6["id"], "study": a["study"],
+                        "label": a["label"], "status_6pt": a["status"],
+                        "status_14pt": b["status"],
+                        "max_abw": max(abw) if abw else None})
+    out["sensitivity_14pt"] = {"toleranz": SPALTEN_TOL_SENS,
+                               "zeilen": sens_zeilen,
+                               "tabellen": sens_tabellen}
 
     ZIEL.mkdir(parents=True, exist_ok=True)
     (ZIEL / "rekonstruktion.json").write_text(

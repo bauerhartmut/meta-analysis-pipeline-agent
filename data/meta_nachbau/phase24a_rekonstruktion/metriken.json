@@ -13,31 +13,31 @@
       "definition": "erkannte Tabellen mit korrekter Seite/ID; Datenzeilen getrennt"
     },
     "M2_zeilen_recall": {
-      "wert": 1.0,
-      "treffer": 30,
+      "wert": 0.8667,
+      "treffer": 26,
       "soll": 30
     },
     "M3_spaltenzuordnung": {
-      "wert": 1.0,
-      "treffer": 260,
+      "wert": 0.9846,
+      "treffer": 256,
       "soll": 260
     },
     "M4_msd_paarung": {
-      "wert": 1.0,
-      "treffer": 99,
+      "wert": 0.9798,
+      "treffer": 97,
       "soll": 99,
       "platzhalter_ausgeschlossen": 0,
-      "definition": "nur gedruckte M(SD)-Paare; Platzhalter zaehlen nicht"
+      "definition": "nur gedruckte M(SD)-Paare; Platzhalter und spalte_unklar zaehlen nicht"
     },
     "M5_armzuordnung": {
-      "wert": 1.0,
-      "treffer": 98,
+      "wert": 0.9796,
+      "treffer": 96,
       "soll": 98,
-      "definition": "Arm aus Kopf oder Zeilenlabel"
+      "definition": "Arm aus Kopf oder Zeilenlabel; spalte_unklar zaehlt nicht"
     },
     "M5b_faktorzuordnung": {
-      "wert": 1.0,
-      "treffer": 88,
+      "wert": 0.9773,
+      "treffer": 86,
       "soll": 88,
       "definition": "Zusatzmetrik: Faktor der Armgruppe (S004/T2)"
     },
@@ -55,9 +55,14 @@
     },
     "M7_enthaltungen": {
       "wert": 1.0,
-      "treffer": 25,
-      "soll": 25,
-      "definition": "Datenzeilen ohne M/SD in den Referenzlisten; richtig = Zeile vorhanden und kein Paar erzeugt",
+      "treffer": 28,
+      "soll": 28,
+      "definition": "praeregistriert: alle Zeilen ohne M/SD in den Referenzlisten, inkl. Gruppenkoepfe",
+      "datenzeilen": {
+        "wert": 1.0,
+        "treffer": 25,
+        "soll": 25
+      },
       "verwirrung": {
         "richtig": 25,
         "falsches_paar": 0,
@@ -97,7 +102,116 @@
         "S004/T3"
       ]
     },
-    "M3_fehler": [],
+    "M3_fehler": [
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "fehler": "spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "spalte": 2,
+        "parser": "15.57***",
+        "soll": "15.57***",
+        "klar": false
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Transportation",
+        "fehler": "spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Transportation",
+        "spalte": 2,
+        "parser": "13.42***",
+        "soll": "13.42***",
+        "klar": false
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "fehler": "spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "spalte": 5,
+        "parser": "1.91 (1)",
+        "soll": "1.91 (1)",
+        "klar": false
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "spalte": 5,
+        "fehler": "msd",
+        "parser": [
+          1.91,
+          1.0
+        ],
+        "soll": [
+          1.91,
+          1.0
+        ]
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "spalte": 5,
+        "arm_parser": "AI",
+        "arm_soll": "AI"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Counterarguing",
+        "spalte": 5,
+        "faktor_parser": "Message Label",
+        "faktor_soll": "Message Label"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Self-Referencing",
+        "fehler": "spalte_unklar"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Self-Referencing",
+        "spalte": 4,
+        "parser": "3.43 (1)",
+        "soll": "3.43 (1)",
+        "klar": false
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Self-Referencing",
+        "spalte": 4,
+        "fehler": "msd",
+        "parser": [
+          3.43,
+          1.0
+        ],
+        "soll": [
+          3.43,
+          1.0
+        ]
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Self-Referencing",
+        "spalte": 4,
+        "arm_parser": "Human",
+        "arm_soll": "Human"
+      },
+      {
+        "tabelle": "S004/T2",
+        "zeile": "Self-Referencing",
+        "spalte": 4,
+        "faktor_parser": "Message Label",
+        "faktor_soll": "Message Label"
+      }
+    ],
     "M6": {
       "ohne_x_nach_tabelle": {
         "S001/T1": 0,
@@ -109,6 +223,11 @@
         "S004/T2": 70,
         "S004/T3": 70
       }
+    },
+    "rollen": {
+      "treatment": 256,
+      "unknown": 312,
+      "control": 5
     }
   },
   "zielzeilen": {
@@ -273,7 +392,9 @@
       "detail": {
         "ohne_status": [],
         "unvollstaendige_tabellen": [
-          "S001/TS2"
+          "S001/TS2",
+          "S004/T2",
+          "S004/T3"
         ],
         "seitenuebergreifend": [
           {
@@ -303,8 +424,98 @@
     },
     "5_synthetisch_und_pdf_getrennt": {
       "erfuellt": true,
-      "detail": "21+ Regressionstests und PDF-Evaluation getrennt berichtet"
+      "detail": "30 Regressionstests und PDF-Evaluation getrennt berichtet"
     }
+  },
+  "sensitivity_14pt": {
+    "toleranz": 14.0,
+    "metriken": {
+      "M2": {
+        "wert": 1.0,
+        "treffer": 30,
+        "soll": 30
+      },
+      "M3": {
+        "wert": 1.0,
+        "treffer": 260,
+        "soll": 260
+      },
+      "M4": {
+        "wert": 1.0,
+        "treffer": 99,
+        "soll": 99,
+        "platzhalter_ausgeschlossen": 0
+      },
+      "M5": {
+        "wert": 1.0,
+        "treffer": 98,
+        "soll": 98
+      },
+      "M5b": {
+        "wert": 1.0,
+        "treffer": 88,
+        "soll": 88
+      }
+    },
+    "zeilen": [
+      {
+        "tabelle": "S004/T1",
+        "study": null,
+        "label": "Age",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 7.08
+      },
+      {
+        "tabelle": "S004/T2",
+        "study": "1",
+        "label": "Counterarguing",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 7.44
+      },
+      {
+        "tabelle": "S004/T2",
+        "study": "2",
+        "label": "Transportation",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 7.44
+      },
+      {
+        "tabelle": "S004/T2",
+        "study": "3",
+        "label": "Counterarguing",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 6.24
+      },
+      {
+        "tabelle": "S004/T2",
+        "study": "3",
+        "label": "Self - Referencing",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 6.24
+      },
+      {
+        "tabelle": "S004/T3",
+        "study": "3",
+        "label": "Counterarguing",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 6.24
+      },
+      {
+        "tabelle": "S004/T3",
+        "study": "3",
+        "label": "Self - Referencing",
+        "status_6pt": "spalte_unklar",
+        "status_14pt": "ok",
+        "max_abw": 6.24
+      }
+    ],
+    "hinweis": "Sensitivitaet, nicht die praeregistrierte Messung"
   },
   "unabhaengige_pruefung": {
     "zweck": "Unabhaengige Gegenrechnung des Pruefstandards mit pdftotext -layout",

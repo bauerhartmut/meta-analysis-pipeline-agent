@@ -1,7 +1,7 @@
 {
   "phase": "24A",
-  "faelle": 30,
-  "bestanden": 30,
+  "faelle": 32,
+  "bestanden": 32,
   "fehlgeschlagen": 0,
   "ergebnisse": [
     {
@@ -220,27 +220,34 @@
       }
     },
     {
-      "fall": "A17 M1-M7 (M6 praeregistriert streng)",
+      "fall": "A17 M1-M7 (6 pt primaer, 14 pt Sensitivitaet)",
       "bestanden": true,
       "detail": {
         "werte": {
           "M1_tabellen_recall": 1.0,
-          "M2_zeilen_recall": 1.0,
-          "M3_spaltenzuordnung": 1.0,
-          "M4_msd_paarung": 1.0,
-          "M5_armzuordnung": 1.0,
-          "M5b_faktorzuordnung": 1.0,
+          "M2_zeilen_recall": 0.8667,
+          "M3_spaltenzuordnung": 0.9846,
+          "M4_msd_paarung": 0.9798,
+          "M5_armzuordnung": 0.9796,
+          "M5b_faktorzuordnung": 0.9773,
           "M6_provenienz": 0.7557,
           "M7_enthaltungen": 1.0
         },
-        "M6b_beleg": 1.0
+        "M6b_beleg": 1.0,
+        "sensitivitaet": {
+          "M2": 1.0,
+          "M3": 1.0,
+          "M4": 1.0,
+          "M5": 1.0,
+          "M5b": 1.0
+        }
       }
     },
     {
       "fall": "A18 kein Gold-n und kein Zielwert im Parser",
       "bestanden": true,
       "detail": {
-        "laenge": 32655
+        "laenge": 35027
       }
     },
     {
@@ -255,7 +262,7 @@
       "fall": "A20 Determinismus",
       "bestanden": true,
       "detail": {
-        "hash": "ee963890b5abd9f3"
+        "hash": "dd1fb0015904ab02"
       }
     },
     {
@@ -339,10 +346,11 @@
       "detail": {
         "zeilen": 16,
         "zellen": 39,
-        "zeilen_ok": 1,
+        "zeilen_ok": 0,
         "zeilen_ohne_m_sd": 12,
         "zeilen_gruppe": 3,
         "zeilen_unvollstaendig": 0,
+        "zeilen_spalte_unklar": 1,
         "text_integritaet_ok": 16,
         "m_sd_spalten": 3
       }
@@ -360,15 +368,29 @@
           "richtig": 3,
           "soll": 3,
           "fehler": {}
+        },
+        "datenzeilen": {
+          "wert": 1.0,
+          "treffer": 25,
+          "soll": 25
         }
       }
     },
     {
-      "fall": "A26 Spaltentoleranz",
+      "fall": "A26 Spaltentoleranz 6 pt primaer, 14 pt Sensitivitaet",
       "bestanden": true,
       "detail": {
         "max_abw": 7.44,
-        "zellen": 433
+        "zellen": 433,
+        "spalte_unklar": [
+          "S004/T1:Age",
+          "S004/T2:Counterarguing",
+          "S004/T2:Transportation",
+          "S004/T2:Counterarguing",
+          "S004/T2:Self - Referencing",
+          "S004/T3:Counterarguing",
+          "S004/T3:Self - Referencing"
+        ]
       }
     },
     {
@@ -391,8 +413,8 @@
       "fall": "A29 Faktorzuordnung S004/T2",
       "bestanden": true,
       "detail": {
-        "wert": 1.0,
-        "treffer": 88,
+        "wert": 0.9773,
+        "treffer": 86,
         "soll": 88,
         "definition": "Zusatzmetrik: Faktor der Armgruppe (S004/T2)"
       }
@@ -415,6 +437,25 @@
         ],
         "belegt": []
       }
+    },
+    {
+      "fall": "A31 Control- und Treatment-Rolle",
+      "bestanden": true,
+      "detail": {
+        "control": [
+          "control"
+        ],
+        "treatment": [
+          "treatment"
+        ]
+      }
+    },
+    {
+      "fall": "A32 Ein-Spalten-Shift erkannt",
+      "bestanden": true,
+      "detail": [
+        "spalte_unklar: x=142.84 vs 100.0"
+      ]
     }
   ]
 }

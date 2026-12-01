@@ -14,8 +14,9 @@ der ersten Parserausführung committet.
 | `fc41443` | Parser, Auswertung, 21 Tests, **Prüfstandard**, erste Maschinenausgaben |
 | `b47654f` | Bericht v1 |
 | `4cb85df` | Korrektur: M6 wird nicht nachträglich umdefiniert |
-| `085da99` | Diese Fassung: Gruppenköpfe, Status, M7-Konfusionsmatrix, Toleranz, pdftotext-Gegenrechnung, 30 Tests |
-| *(folgt)* | Dieser Bericht |
+| `085da99` | Gruppenköpfe, Status, M7-Konfusionsmatrix, pdftotext-Gegenrechnung, 30 Tests |
+| `ff1a557` | Bericht v2 |
+| *(folgt)* | Diese Fassung: 6 pt primär, 14 pt Sensitivität, 32 Tests |
 
 **Korrektur der Commit-Historie.** Bericht v1 behauptete, `d28b6cc` enthalte
 den Prüfstandard. Das ist falsch: `d28b6cc` enthält ausschließlich
@@ -30,12 +31,15 @@ Zellen.
 
 Der Parser identifiziert **8 von 8 Tabellen** (7 mit Datenzeilen), erzeugt
 **84 Zeilen** (81 Datenzeilen, 3 Gruppenköpfe), **573 Zellen** und **193
-M/SD-Paare**; beide Zielzeilen sind mit Seite, x, y und Rohtext belegt, und
-**sechs der sieben präregistrierten Metriken erreichen 1,0 — M6 erreicht
-0,7557 und verfehlt das Abnahmekriterium 2.** 140 Zellen stammen aus
-Ganzzeilen-Textoperatoren und haben keine eigene Zell-x; die Zusatzmetrik
-M6b belegt sie über Run-Position plus Zeichenoffset mit 1,0, ersetzt M6 aber
-nicht.
+M/SD-Paare**. Beide Zielzeilen sind mit Seite, x, y und Rohtext belegt.
+
+Unter der **präregistrierten Spaltentoleranz von 6 pt** erreichen **M1
+(8/8) und M7 (28/28) den Wert 1,0**; M2 steht bei 0,8667 (26/30), M3 bei
+0,9846 (256/260), M4 bei 0,9798 (97/99), M5 bei 0,9796 (96/98), M6 bei
+**0,7557** (433/573). Sieben Zeilen werden als `spalte_unklar` ausgewiesen,
+weil ihre Zellen 6,24–7,44 pt von der Spaltenmitte abweichen. Bei 14 pt
+erreichen M2–M5 den Wert 1,0 — das ist eine **Sensitivitätsanalyse**, nicht
+die primäre Messung. **Abnahmekriterium 2 (M6 = 1,0) ist nicht erfüllt.**
 
 ## 2. Architektur
 
@@ -59,13 +63,14 @@ Darauf aufbauend:
 - **Gruppenköpfe:** Eine Labelzeile oberhalb der Zahlenzeile gehört nur dann
   zum Label, wenn sie an derselben Labelkante steht. Steht sie deutlich
   anders (S004/T1: `Gender` x=147,24 vs `Female` x=235,20), ist sie ein
-  Gruppenkopf und wird als eigene Zeile ohne Zahlen ausgewiesen. Die frühere
-  Fassung erzeugte daraus `Gender Female` und verdeckte den Kopf.
+  Gruppenkopf und wird als eigene Zeile ohne Zahlen ausgewiesen.
 - **Studienidentität:** `Study 1/2/3` eröffnet Blöcke; jede Datenzeile erbt
   den letzten Block oberhalb ihrer y-Position.
-- **Armidentität:** Der Arm kommt aus dem Headerpfad, sonst aus dem
-  Zeilenlabel (`Claude Truthful` → Claude). Die Quelle steht in
-  `arm_quelle` (`kopf`/`zeile`). Die Annotation nennt nur Faktornamen.
+- **Arm und Rolle:** Der Arm kommt aus dem Headerpfad, sonst aus dem
+  Zeilenlabel (`Claude Truthful` → Claude); die Quelle steht in
+  `arm_quelle`. Die Rolle ist `control` nur bei `Control` im Zeilenlabel,
+  `treatment` bei einem Arm, sonst `unknown`. „Diff. from Control“ im Kopf
+  ist eine Vergleichsspalte, kein Control-Arm.
 - **M/SD-Paarung:** M und SD sind eine Zelle. Ein M ohne SD erzeugt kein
   Paar; `—` ist ein Platzhalter, kein Wert.
 - **Status:** `ok`, `ohne_m_sd` (Tabelle/Zelle ohne M/SD-Spalte oder
@@ -80,7 +85,7 @@ Darauf aufbauend:
 
 ## 3. Tabelleninventar
 
-| Tabelle | Seite | Status | Zeilen | davon Daten | Zellen | M/SD-Paare |
+| Tabelle | Seite | Status (6 pt) | Zeilen | davon Daten | Zellen | M/SD-Paare |
 |---|---:|---|---:|---:|---:|---:|
 | S001/T1 Compliance | 7 | ok | 3 | 3 | 15 | 6 |
 | S001/T2 Accuracy | 9 | ok | 5 | 5 | 25 | 5 |
@@ -88,63 +93,59 @@ Darauf aufbauend:
 | S001/S1 Repetitious Features | 38 | ok | 3 | 3 | 15 | 3 |
 | S001/S2 Robustness Checks | 43 | unvollstaendig (`keine_zahlenzeilen`) | 0 | 0 | 0 | 0 |
 | S004/T1 Demographics | 5 (+6) | seitenuebergreifend | 16 | 13 | 39 | 3 |
-| S004/T2 ANOVA | 7 | ok | 22 | 22 | 220 | 88 |
-| S004/T3 ANOVA | 11 | ok | 22 | 22 | 220 | 88 |
+| S004/T2 ANOVA | 7 | unvollstaendig (4 `spalte_unklar`) | 22 | 22 | 220 | 88 |
+| S004/T3 ANOVA | 11 | unvollstaendig (2 `spalte_unklar`) | 22 | 22 | 220 | 88 |
 
 S004/T2 und T3 enthalten je **5/9/8** Zeilen in Study 1/2/3. S001/S1 trägt
 eine n-Spalte mit 351/353/374; S001/T2 mit 180/354/353/354/353. Beide werden
 als eigene Evidenz ausgegeben und **nicht** in einen Effekt übernommen.
 S004/T1 hat 3 Gruppenköpfe (`Gender`, `Race`, `Education`), 12 n(%)-Zeilen
 und die Alterszeile; die Fortsetzung auf Seite 6 (11 Zeilen) ist ausgewiesen,
-aber nicht zugeordnet (Abschnitt 8.5).
+aber nicht zugeordnet (Abschnitt 8.4).
 
 ## 4. Die drei Fehlerklassen, konkret
 
-| Klasse | Prüfung | Ergebnis |
+| Klasse | Prüfung | Ergebnis (6 pt primär) |
 |---|---|---|
-| **Zahlenerkennung** | Vollständig und unverändert gelesen? Sterne, Vorzeichen, Zellhälften, Platzhalter. | 260/260 Zellen der Referenztabellen; 99/99 Paare; 0 Abweichungen |
-| **Semantische Zuordnung** | Tabelle, Studie, Zeile, Faktor, Arm getrennt. | 30/30 Zeilen; 98/98 Arme; 88/88 Faktoren; Zielzeilen exakt |
+| **Zahlenerkennung** | Vollständig und unverändert gelesen? Sterne, Vorzeichen, Zellhälften, Platzhalter. | 256/260 Zellen der Referenztabellen; 97/99 Paare; 0 Lesefehler |
+| **Semantische Zuordnung** | Tabelle, Studie, Zeile, Faktor, Arm getrennt. | 26/30 Zeilen; 96/98 Arme; 86/88 Faktoren; Zielzeilen exakt |
 | **Provenienz** | Seite, y, Rohtext und (Zell-x oder Run-x + Offset). | 573/573 belegt; 433/573 mit eigener Zell-x |
+
+Die 4 fehlenden Zellen und 2 fehlenden Paare sind **keine Lesefehler**: Der
+Rohtext stimmt in allen 260 Zellen. Sie sind Geometrieausreißer zwischen
+6,24 und 7,44 pt (Abschnitt 8.5).
 
 ### 4.1 Zahlenerkennung
 
 Vier PDF-Eigenheiten, die zu falschen Zusammensetzungen führen konnten:
 
 - **Signifikanzsterne:** `15.57***` ist 15,57 mit Sternen; der Rohtext bleibt.
-  Ohne diese Trennung brach die Zahlenfolge ab und die halbe Zeile wurde
-  Label.
 - **Zellhälften:** `2.44` und `(0.82)` stehen als zwei Runs in derselben
   Zelle; sie werden nur zusammengeführt, wenn das zweite Stück eine
   Klammerzahl ist.
 - **Vorzeichen als eigener Run:** `- 15.1 (2.6)` wird zu `-15.1 (2.6)`,
   wenn beide Runs weniger als 12 pt auseinanderliegen.
-- **Gedankenstrich:** Eine Zeile aus `—` ist kein Datenanfang; vorher
-  entstand daraus eine Phantomzeile.
+- **Gedankenstrich:** Eine Zeile aus `—` ist kein Datenanfang.
 
 **Textintegrität:** Für jede Datenzeile gilt `Label_inline + Zellrohtexte =
-Zahlenzeile` (Leerzeichen normalisiert). **81/81** Zeilen bestehen (A27).
-Das ist die belastbare Form von „die Summe der Zellrohtexte ergibt den
-Zeilentext“: Umgebrochene Labelteile stehen nicht auf der Zahlenzeile und
-werden deshalb nicht hineingerechnet.
+Zahlenzeile` (Leerzeichen normalisiert). **81/81** Zeilen bestehen (A27,
+unabhängig aus dem JSON nachgerechnet). Umgebrochene Labelteile stehen nicht
+auf der Zahlenzeile und werden deshalb nicht hineingerechnet.
 
 ### 4.2 Semantische Zuordnung
 
 1. **Mehrzeilige Labels.** `Attribution -` steht über der Zahlenzeile,
    `Social Cause` darunter; der Parser ordnet beide derselben Zeile zu.
-   Die frühere Gruppenkopf-Regel zerriss diese Zeilen, weil die Zahlenzeile
-   kein Inline-Label hat und ihre erste Zahl bei x=174,84 liegt. Die Regel
-   greift jetzt nur, wenn ein Inline-Label existiert.
-2. **Gleiche Armnamen in zwei Faktoren.** In S004/T2 heißt die erste
-   Armspalte `Message Source / Human`, die fünfte `Message Label / Human`.
-   Beide tragen `Human`, aber verschiedene Zellen. A5 zeigt 4,21/0,51
-   (Message Source) und 4,22/0,53 (Message Label) und dass der Faktor sie
-   trennt.
-3. **Gruppenköpfe.** `Gender`, `Race`, `Education` sind keine Labelpräfixe.
-   Der Textlayer belegt die verschiedenen Kanten (147,24 vs 235,20;
-   151,92 vs 86,28; 141,72 vs 173,76).
+   Die Gruppenkopf-Regel greift nur, wenn ein Inline-Label existiert.
+2. **Gleiche Armnamen in zwei Faktoren.** `Message Source / Human` und
+   `Message Label / Human`: A5 zeigt 4,21/0,51 und 4,22/0,53 und dass der
+   Faktor sie trennt.
+3. **Gruppenköpfe.** `Gender`, `Race`, `Education` sind keine Labelpräfixe;
+   die x-Kanten belegen das (147,24 vs 235,20; 151,92 vs 86,28; 141,72 vs
+   173,76).
 4. **Zielzeile.** `Study 2 / Policy Support / Message Source` ergibt Human
-   4,21 (0,51) und AI 4,17 (0,62). Dieselbe Zeile trägt unter
-   `Message Label` Human 4,22 (0,53) und AI 4,16 (0,60).
+   4,21 (0,51) und AI 4,17 (0,62); unter `Message Label` stehen 4,22 (0,53)
+   und 4,16 (0,60).
 
 ### 4.3 Provenienz
 
@@ -179,30 +180,38 @@ Prüfstandard: `pruefstandard.json`, handgeschrieben aus Textlayer und
 gerenderter Seite, **nicht** aus Parserausgaben. Referenztabellen für
 M2–M5: S001/T1, S001/T2, S004/T2 (30 Zeilen, 260 Zellen, 99 Paare).
 
+**Primär (präregistrierte 6-pt-Toleranz):**
+
 | Nr. | Metrik | Wert | Treffer/Soll | Anmerkung |
 |---|---|---:|---|---|
 | M1 | Tabellen-Recall | 1,0000 | 8/8 | 7 mit Datenzeilen; S001/S2 ohne |
-| M2 | Zeilen-Recall | 1,0000 | 30/30 | Labels normalisiert |
-| M3 | Spaltenzuordnungsgenauigkeit | 1,0000 | 260/260 | Rohtext exakt, 0 Fehler |
-| M4 | M/SD-Paarungsgenauigkeit | 1,0000 | 99/99 | Platzhalter ausgeschlossen (0) |
-| M5 | Armzuordnungsgenauigkeit | 1,0000 | 98/98 | Kopf- **und** Zeilenarme |
-| M5b | Faktorzuordnung (Zusatz) | 1,0000 | 88/88 | S004/T2, nicht präregistriert |
+| M2 | Zeilen-Recall | **0,8667** | 26/30 | 4 Zeilen `spalte_unklar` |
+| M3 | Spaltenzuordnungsgenauigkeit | **0,9846** | 256/260 | 4 Zellen außerhalb 6 pt |
+| M4 | M/SD-Paarungsgenauigkeit | **0,9798** | 97/99 | 2 Paare außerhalb 6 pt; 0 Platzhalter |
+| M5 | Armzuordnungsgenauigkeit | **0,9796** | 96/98 | 2 Arme außerhalb 6 pt |
+| M5b | Faktorzuordnung (Zusatz) | **0,9773** | 86/88 | 2 Faktoren außerhalb 6 pt |
 | M6 | Provenienz (präregistriert) | **0,7557** | 433/573 | eigene Zell-x fehlt bei 140 |
 | M6b | Beleg über Run + Offset (Zusatz) | 1,0000 | 573/573 | ersetzt M6 nicht |
-| M7 | Korrekte Enthaltungen | 1,0000 | 25/25 | Konfusionsmatrix; Gruppen 3/3 |
+| M7 | Korrekte Enthaltungen | 1,0000 | 28/28 | 25 Datenzeilen + 3 Gruppen |
 
-**M7 ist jetzt gemessen, nicht gesetzt.** Die frühere Fassung zählte
-„Zeilen ohne M/SD“ und verglich sie mit der fest verdrahteten Zahl 25. Jetzt
-werden die Referenzlisten `S001/T3_abstinenz` (13) und
-`S004/T1_abstinenz` (12 Datenzeilen) einzeln aufgelöst:
+**Sensitivität 14 pt (nicht primär):** M2 30/30, M3 260/260, M4 99/99,
+M5 98/98, M5b 88/88. Die 7 betroffenen Zeilen sind dann `ok`. Diese Zahlen
+sind getrennt in `metriken.json` unter `sensitivity_14pt` ausgewiesen.
+
+**M7 ist gemessen, nicht gesetzt.** Die Referenzlisten
+`S001/T3_abstinenz` (13) und `S004/T1_abstinenz` (15) werden einzeln
+aufgelöst. Präregistriert sind alle Zeilen ohne M/SD, also **28** (25
+Datenzeilen + 3 Gruppenköpfe):
 
 | | Zahl |
 |---|---:|
-| richtig: Zeile vorhanden, kein Paar erzeugt | 25 |
-| falsches Paar: Zeile vorhanden, Paar erzeugt | 0 |
+| richtig (Datenzeilen) | 25 |
+| falsches Paar | 0 |
 | Zeile fehlt | 0 |
-| falsche Enthaltung: Zeile nicht in Referenz, kein Paar | 0 |
+| falsche Enthaltung | 0 |
 | Gruppenköpfe richtig | 3/3 |
+| **gesamt** | **28/28** |
+| Datenzeilen separat | 25/25 |
 
 Der Referenzeintrag `Gender Female` ist ein zusammengezogenes Label; der
 Evaluator löst ihn explizit in Gruppenkopf `Gender` + Zeile `Female` auf.
@@ -211,8 +220,7 @@ Referenzwerte bleiben unverändert.
 
 **Was 1,0 hier nicht bedeutet.** Der Prüfstandard ist klein und wurde mit
 Kenntnis dieser beiden PDFs geschrieben; er ist kein Held-out-Test. Die
-Metriken zeigen, dass der Parser **diese** Tabellen vollständig und
-nachvollziehbar rekonstruiert, nicht, dass er unbekannte Layouts beherrscht.
+Sensitivität 1,0 belegt nicht, dass der Parser unbekannte Layouts beherrscht.
 Ein bestandener synthetischer Test ersetzt die Evaluation an den PDFs nicht;
 beide werden getrennt berichtet.
 
@@ -222,9 +230,9 @@ beide werden getrennt berichtet.
 |---|---|---|---|
 | 1 | M1 = 1,0 und beide Zielzeilen mit Provenienz | **erfüllt** | M1 8/8; beide `ok` |
 | 2 | Kein Wert ohne Rohtextbeleg (M6 = 1,0) | **nicht erfüllt** | M6 0,7557; M6b 1,0 |
-| 3 | Jede nicht rekonstruierbare Zeile ausgewiesen | **erfüllt** | S001/S2 `keine_zahlenzeilen`; T1 11 Rohzeilen gelistet; kein Status fehlt |
+| 3 | Jede nicht rekonstruierbare Zeile ausgewiesen | **erfüllt** | S001/S2 `keine_zahlenzeilen`; T1 11 Rohzeilen; 7 `spalte_unklar` |
 | 4 | Phase 23/24 und Gold byte-gleich | **erfüllt** | `git diff 6bd0201` leer (A19) |
-| 5 | Synthetisch und PDF getrennt berichtet | **erfüllt** | 30 Tests + PDF-Evaluation getrennt |
+| 5 | Synthetisch und PDF getrennt berichtet | **erfüllt** | 32 Tests + PDF-Evaluation getrennt |
 
 **Kriterium 2 ist der einzige Fehlschlag.** Die Ursache ist eine Eigenschaft
 des Textlayers, kein fehlender Beleg: Für sieben Zeilen je S004-Tabelle
@@ -281,12 +289,12 @@ weicht ab. Sie unterscheiden sich in vier Zeilen bei F/η², also in
 verschiedenen ANOVA-Modellen. Die M/SD sind **keine unabhängige zweite
 Evidenz**; T3 darf nicht als Bestätigung von T2 zählen.
 
-### 8.3 Gruppenköpfe waren ein echter Parserfehler — und ein Referenzfehler
+### 8.3 Gruppenköpfe waren ein Parser- und ein Referenzfehler
 
 Die frühere Fassung erzeugte `Gender Female`, `Race White or Caucasian …`,
 `Education Less than High School` und markierte die n(%)-Zeilen als
 `unvollstaendig`. Beides ist behoben: 3 Gruppenköpfe, 12 n(%)-Zeilen als
-`ohne_m_sd`, Alterszeile `ok`, 0 `unvollstaendig`.
+`ohne_m_sd`, Alterszeile (bei 6 pt `spalte_unklar`), 0 `unvollstaendig`.
 
 Der Referenzeintrag `Gender Female` zeigt, dass dieselbe Zusammenziehung
 auch beim manuellen Schreiben passieren kann. Der Alias ist deshalb
@@ -303,19 +311,38 @@ Grund: `pypdf` und `pdftotext -layout` sind sich bei der Label-Zahl-Paarung
 im Income-Block **uneinig**. `pypdf` paart `Below $15,000` mit 32 (10,9 %),
 `pdftotext` setzt `Income` auf diese Zeile und verschiebt die Labels um
 eine Zeile. Eine gerenderte Seite 6 liegt nicht vor (`pdftoppm` fehlt).
-Ohne unabhängige Sicht wäre die Zuordnung geraten; sie unterbleibt. Das ist
-eine ausgewiesene Lücke, kein vollständiges Inventar.
+Ohne unabhängige Sicht wäre die Zuordnung geraten; sie unterbleibt.
 
-### 8.5 Spaltentoleranz: 6 pt verwerfen, 60 pt übersehen
+### 8.5 Die 6-pt-Toleranz ist primär — mit messbaren Kosten
 
-Die Präregistrierung nennt ±6 pt um die Spaltenmitte. Gemessen beträgt die
-Streuung der Linkskanten in diesen PDFs **maximal 7,44 pt** (7 von 433
-Zellen über 6 pt), der Spaltenabstand **55,4 pt**. Mit 6 pt würden 7 gültige
-Zellen `spalte_unklar`; mit 60 pt bliebe eine ganze Spaltenverschiebung
-(55,4 pt) unbemerkt. Deshalb steht die Toleranz bei **14 pt** (halber
-Mindestabstand): 0 verworfene Zellen, eine Verschiebung hätte mindestens
-41 pt Abstand zur richtigen Spalte. Das ist eine begründete Abweichung von
-der Präregistrierung, keine stille Anpassung.
+Die Präregistrierung nennt ±6 pt um die Spaltenmitte und erklärt Toleranzen
+für unveränderlich. **Die primäre Auswertung hält sich daran.** Gemessen
+beträgt die Streuung der Linkskanten in diesen PDFs maximal **7,44 pt**;
+der minimale Spaltenabstand ist **42,84 pt** (nicht 55,4 — das ist nur der
+erste Pitch in S004/T2).
+
+Folge bei 6 pt: **7 Zeilen** werden `spalte_unklar`:
+
+| Tabelle | Zeile | Abweichung | Zelltyp |
+|---|---|---:|---|
+| S004/T1 | Age | 7,08 | M/SD |
+| S004/T2 | Study 1 Counterarguing | 7,44 | F |
+| S004/T2 | Study 2 Transportation | 7,44 | F |
+| S004/T2 | Study 3 Counterarguing | 6,24 | M/SD |
+| S004/T2 | Study 3 Self-Referencing | 6,24 | M/SD |
+| S004/T3 | Study 3 Counterarguing | 6,24 | M/SD |
+| S004/T3 | Study 3 Self-Referencing | 6,24 | M/SD |
+
+Daraus folgen M2 26/30, M3 256/260, M4 97/99, M5 96/98, M5b 86/88. Bei
+14 pt sind alle 7 Zeilen `ok` und M2–M5 erreichen 1,0 — diese Fassung steht
+getrennt unter `sensitivity_14pt`. Sie ist **keine** Ersatzmessung.
+
+**Die Shift-Prüfung war zwischenzeitlich falsch.** Eine frühere Fassung
+prüfte den Abstand zur *nächstgelegenen* statt zur *zugewiesenen* Spalte;
+ein Ein-Spalten-Shift passierte dadurch 7 von 10 Zellen. Jetzt gilt
+`abs(x - x_zugewiesen) > Toleranz`; A32 testet einen Shift um 42,84 pt,
+inklusive einer Platzhalterzelle ohne x. Bei 6 pt wird jede Verschiebung um
+mindestens eine Spalte erkannt.
 
 ### 8.6 Der Prüfstandard ist belegt, aber nicht unabhängig ausgewählt
 
@@ -331,13 +358,14 @@ die Reihenfolge nicht. Zwei Gegenmittel:
 Was fehlt: eine zweite, unabhängig geschriebene Referenz (andere Person oder
 anderes Werkzeug) für die **Auswahl** der Zellen. Das bleibt offen.
 
-### 8.7 Unbenannte Tabellen
+### 8.7 Unbenannte Tabellen: Scanner vorhanden, aber eng
 
-Der Scanner `_ohne_caption_scan` sucht Zahlenblöcke (≥3 Zahlen, ≥2 Zeilen)
-außerhalb caption-gebundener Bereiche und außerhalb der T1-Fortsetzung. Auf
-diesen beiden PDFs findet er **keinen** Kandidaten; der Zustand ist über
-den synthetischen Test A30 geprüft. Eine Tabelle ohne Unterschrift würde
-nicht mehr stillschweigend verschwinden, sondern als `ohne_caption` gelistet.
+`_ohne_caption_scan` sucht Zahlenblöcke (≥3 Zahlen, ≥2 Zeilen) außerhalb
+caption-gebundener Bereiche und außerhalb der T1-Fortsetzung, mit
+`x0 > 60` und Zeilenlänge < 140. Auf diesen PDFs findet er **keinen**
+Kandidaten; A30 prüft den Zustand synthetisch. Eine Tabelle am linken Rand
+oder mit sehr langen Zeilen könnte ihm entgehen. Der Scanner ist damit ein
+Netz, kein Beweis.
 
 ## 9. Fehlerfälle und Grenzen
 
@@ -345,9 +373,10 @@ nicht mehr stillschweigend verschwinden, sondern als `ohne_caption` gelistet.
 |---|---|---|
 | S004/T1 Fortsetzung Seite 6 | `seitenuebergreifend`, 11 `rohzeilen` | nicht zugeordnet; Extraktoren uneinig |
 | S001/S2 ohne Zahlenzeilen | `unvollstaendig`, `keine_zahlenzeilen` | 0 Zeilen; ausgewiesen |
+| 7 Zeilen außerhalb 6 pt | `spalte_unklar` | ausgewiesen, nicht stillschweigend übernommen |
 | 140 Zellen ohne eigene Zell-x | `spaltenpruefung = "reihenfolge"` | Reihenfolge belegt, Geometrie nicht |
 | Überlappende Tabellenbereiche | in diesen PDFs nicht beobachtet | nicht getestet |
-| Fehlende Unterschrift | Scanner + A30 | kein stilles Verwerfen |
+| Fehlende Unterschrift | Scanner + A30 | erkannt, aber Scanner eng |
 | Mehrdeutige Zeile/Zelle | `mehrdeutig_*` | kein Effekt aus mehrdeutigen Zeilen |
 | Andere Verlage/Scans | nicht untersucht | keine Aussage |
 
@@ -357,7 +386,7 @@ Fortsetzung von T1 ist die einzige bekannte Lücke im Inventar.
 
 ## 10. Testprotokoll
 
-`scripts/phase24a_tests.py`: **30/30 bestanden** (`tests.json`, Exit 0).
+`scripts/phase24a_tests.py`: **32/32 bestanden** (`tests.json`, Exit 0).
 
 | Test | Prüfung |
 |---|---|
@@ -377,30 +406,32 @@ Fortsetzung von T1 ist die einzige bekannte Lücke im Inventar.
 | A14 | Jede Zelle hat Seite, y, Rohtext, x oder Run+Offset |
 | A15 | S001/T3: 13 Zeilen `ohne_m_sd`, keine Paare |
 | A16 | „Table 2 shows …“ ist keine Unterschrift |
-| A17 | Evaluator neu ausführen; M1–M5/M5b/M7 = 1,0, M6 = 0,7557, M6b = 1,0, Kriterium 2 falsch |
+| A17 | Parser + Evaluator neu; M1/M7 1,0, M2–M5/M5b unter 1,0, M6 0,7557, Sensitivität 1,0 |
 | A18 | kein `354`, `174`, `4.17`, `4.21` im Parsercode |
 | A19 | `git diff 6bd0201` für Phase 23/24/Gold leer |
 | A20 | zwei Läufe erzeugen byte-gleiches `rekonstruktion.json` |
 | A21 | T1-Fortsetzung: Seite 6, 11 Zeilen, 11 Rohzeilen |
 | A22 | doppelte Labels/Werte → `mehrdeutig_*`, kein Überschreiben |
 | A23 | Gruppenköpfe `Gender`/`Race`/`Education` eigene Zeilen; `Female` ohne Präfix |
-| A24 | 12 n(%)-Zeilen `ohne_m_sd`, 3 Gruppen, 1 `ok`, 0 `unvollstaendig` |
-| A25 | M7-Konfusionsmatrix 25/25, 0 falsche Paare, 0 fehlende Zeilen, 3/3 Gruppen |
-| A26 | Toleranz 14 pt; max. Abweichung ≤14; keine `spalte_unklar` |
-| A27 | Textintegrität 81/81 Datenzeilen |
+| A24 | 12 n(%)-Zeilen `ohne_m_sd`, 3 Gruppen, 0 `unvollstaendig`, 1 `spalte_unklar` |
+| A25 | M7: 28/28 gesamt, 25/25 Datenzeilen, 0 falsche Paare, 3/3 Gruppen |
+| A26 | 6 pt primär; 7 `spalte_unklar`; 14 pt Sensitivität löst alle 7 |
+| A27 | Textintegrität 81/81, unabhängig aus dem JSON nachgerechnet |
 | A28 | pdftotext-Gegenrechnung 299/299 |
-| A29 | Faktorzuordnung 88/88 |
+| A29 | Faktorzuordnung 86/88 (6 pt) |
 | A30 | `ohne_caption` erkennt synthetischen Block, respektiert belegte Bereiche |
+| A31 | Control- und Treatment-Rolle getrennt |
+| A32 | Ein-Spalten-Shift (42,84 pt) wird an der zugewiesenen Spalte erkannt |
 
 **Mapping zur Präregistrierung.** Die präregistrierten Fälle A1–A14 wurden
-in der Implementierung neu numeriert und erweitert; die inhaltliche Bindung:
+neu numeriert und erweitert:
 
 | Präregistriert | Umgesetzt |
 |---|---|
 | A1 Tabellenidentität | A1 |
 | A2 Studienidentität | A2 |
 | A3 Zeilenidentität (5/9/8) | A2 |
-| A4 9 Spalten je Studie | **Abweichung:** tatsächlich 10 numerische Spalten; die Präregistrierung war falsch. Geprüft über M3 (260/260). |
+| A4 9 Spalten je Studie | **Abweichung:** tatsächlich 10 numerische Spalten; die Präregistrierung war falsch. Geprüft über M3. |
 | A5 M/SD-Paarung | A11, A14 |
 | A6 Arm S004 | A4, A5 |
 | A7 Arm S001/T1 | A3 |
@@ -412,8 +443,6 @@ in der Implementierung neu numeriert und erweitert; die inhaltliche Bindung:
 | A13 Textlayerintegrität | A27 (Inline-Label + Zellen = Zahlenzeile) |
 | A14 Unveränderlichkeit | A19 |
 
-Die Abweichungen sind ausgewiesen, nicht stillschweigend ersetzt.
-
 ## 11. Reproduktion
 
 ```bash
@@ -424,24 +453,26 @@ python scripts/phase24a_tests.py
 ```
 
 Erwartet: 8 Tabellen, 84 Zeilen (81 Daten, 3 Gruppen), 573 Zellen,
-193 M/SD-Paare; M1–M5/M5b/M7 = 1,0, M6 = 0,7557, M6b = 1,0; Zielzeilen
-`ok`; 30/30 Tests; pdftotext 299/299.
+193 M/SD-Paare; M1 1,0, M2 0,8667, M3 0,9846, M4 0,9798, M5 0,9796,
+M5b 0,9773, M6 0,7557, M7 1,0; Sensitivität 14 pt M2–M5 1,0; 32/32 Tests;
+pdftotext 299/299.
 
 ## 12. Was sich gegenüber Bericht v1 geändert hat
 
 - „8 von 8 rekonstruiert“ → 8 identifiziert, 7 mit Datenzeilen; S001/S2
   ausgewiesen.
 - T1: 13 → 16 Zeilen (13 Daten + 3 Gruppen); n(%)-Zeilen nicht mehr
-  `unvollstaendig`; `zeilen_ok` 1/16 ist korrekt (nur Age hat M/SD).
-- M7: fest verdrahtete 25 → gemessene Konfusionsmatrix 25/25 + 3/3.
-- M4: Platzhalter werden ausgeschlossen (hier 0); Zähler 99/99.
-- M5: 94 → 98, weil Zeilenarme aus S001/T2 mitzählen.
-- M5b: Faktorzuordnung 88/88 ergänzt.
-- M6: unverändert 0,7557; bereits in `4cb85df` nicht umdefiniert.
+  `unvollstaendig`.
+- M7: fest verdrahtete 25 → 28/28 gesamt und 25/25 Datenzeilen.
+- M4: Platzhalter ausgeschlossen; 97/99 bei 6 pt.
+- M5: 94 → 96/98, weil Zeilenarme mitzählen.
+- M5b: Faktorzuordnung 86/88 bei 6 pt.
+- M6: unverändert 0,7557; nicht umdefiniert.
 - Commit-Tabelle korrigiert: Prüfstandard in `fc41443`, nicht `d28b6cc`.
-- Toleranz 6 → 14 pt, mit Messung und Sensitivität begründet.
-- Textintegrität 81/81 und pdftotext 299/299 ergänzt.
-- Tests 21 → 30.
+- Toleranz: **6 pt primär**, 7 Zeilen `spalte_unklar`, 14 pt nur Sensitivität.
+- Shift-Prüfung: zugewiesene statt nächstgelegene Spalte; A32.
+- Textintegrität 81/81 und pdftotext 299/299.
+- Tests 21 → 32.
 
 ## 13. Nächster Schritt
 
@@ -451,7 +482,9 @@ impliziert, widersprüchlich, fehlend), Quelle mit Zitat und Fundstelle
 Meldungen) und der Tabelle. Die OSF-Nachrechnung (351/346) ist
 `rohdaten_reanalyse`, kein gedrucktes Tabellen-n.
 
-**Danach:** T1-Fortsetzung über Content-Stream-Geometrie oder eine
-gerenderte Seite zuordnen; eine zweite unabhängige Referenz schreiben; dann
-ein neuer, präregistrierter Modelllauf mit mehr Studien. Phase 23 bleibt als
-0/2-Pilot unverändert, Phase 24 als Study-2-Prototyp unverändert.
+**Danach:** Die 7 Zeilen außerhalb 6 pt brauchen einen zweiten
+Geometriepfad (rechte Zellkante oder Content-Stream), damit die Toleranz
+nicht über Validität entscheidet; die T1-Fortsetzung braucht eine gerenderte
+Seite; dann eine zweite unabhängige Referenz und ein neuer, präregistrierter
+Modelllauf mit mehr Studien. Phase 23 bleibt als 0/2-Pilot unverändert,
+Phase 24 als Study-2-Prototyp unverändert.
