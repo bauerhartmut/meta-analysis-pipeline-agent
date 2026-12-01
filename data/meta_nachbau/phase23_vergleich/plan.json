@@ -1,0 +1,134 @@
+{
+  "phase": 23,
+  "status": "geplant, nicht gestartet",
+  "freigabe_erforderlich": true,
+  "modell": "hessian.ai/qwen3-vl-30b-a3b-instruct-awq",
+  "temperatur": 0.0,
+  "max_tokens": 900,
+  "stichprobe": [
+    "S001/R001",
+    "S004/R001"
+  ],
+  "aufrufe_gesamt": 8,
+  "obergrenze": 10,
+  "bedingungen": {
+    "A": "Phase-19-Prompts (Struktur aus der Tabelle, Werte zur eigenen Struktur)",
+    "B": "Vertragsprompt (Kandidaten) + Werteprompt zur Vertragsstruktur"
+  },
+  "nachgelagert": "phase22_kern (Resolver, Auswahl, Validator) - identisch fuer A und B",
+  "probleme": [],
+  "aufrufe": [
+    {
+      "id": "S001/R001#A1",
+      "effekt": "S001/R001",
+      "bedingung": "A",
+      "schritt": 1,
+      "prompt": "You see one page of an academic paper. Identify the table that reports the PRIMARY effect of this study (the main experimental comparison), not an additional or secondary analysis.\nDecide the effect structure from what the table actually reports:\n- mean_sd: group means and standard deviations per arm\n- md_se: a mean difference together with its standard error\n- or: an odds ratio with confidence interval\n- f: an F statistic with degrees of freedom as the primary result\nRules: a reported F statistic from an additional ANOVA does NOT make the structure `f`. A reported difference does NOT make it `md_se` when the table's primary presentation is group means and standard deviations.\nAnswer ONLY with one JSON object per line, no wrapper, no commentary:\n{\"id\":\"S001/R001\",\"tabelle\":\"<caption exactly as printed>\",\"zeile\":\"<row label exactly as printed>\",\"struktur\":\"<mean_sd|md_se|or|f>\",\"beleg\":\"<the column headers that show this>\",\"begruendung\":\"<one sentence>\"}}\nDo not guess. If the table cannot be identified, use \"struktur\":\"unbestimmt\".",
+      "prompt_sha256": "cb9db0c1722dfc7978d9a42cd067b6d17a6935816e35922fd9a227e3f1f11ae7",
+      "png": {
+        "bytes": 348504,
+        "seite": 7,
+        "pdf": "S001.pdf"
+      }
+    },
+    {
+      "id": "S001/R001#A2",
+      "effekt": "S001/R001",
+      "bedingung": "A",
+      "schritt": 2,
+      "prompt": "p19.prompt_b(ident, <struktur aus A1>, <tabelle aus A1>, <zeile aus A1>)",
+      "prompt_sha256": null,
+      "png": {
+        "bytes": 348504,
+        "seite": 7,
+        "pdf": "S001.pdf"
+      }
+    },
+    {
+      "id": "S001/R001#B1",
+      "effekt": "S001/R001",
+      "bedingung": "B",
+      "schritt": 1,
+      "prompt": "You see one page of an academic paper. A meta-analysis needs exactly one\neffect with this contract:\n\n- target outcome: compliance rate (Compliance rate)\n- timepoint: post\n- treatment arm: Claude\n- control arm: Human\n- required statistics: M_treatment, SD_treatment, n_treatment, M_control, SD_control, n_control\n- calculation method: mean_sd\n\nList every candidate cell on this page that could serve this contract.\nDo not compute anything. Do not choose a \"best\" value.\n\nAnswer ONLY with one JSON object per line, no wrapper, no commentary:\n{\"id\":\"S001/R001\",\"feld\":\"<M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control|M_diff|SE_diff|odds_ratio|F_value|df>\",\"wert\":\"<value exactly as printed>\",\"einheit\":\"<unit as printed>\",\"tabelle\":\"<caption exactly as printed>\",\"zeile\":\"<row label exactly as printed>\",\"spalte\":\"<column header exactly as printed>\",\"zeitpunkt\":\"<pre|post|unbestimmt>\",\"herkunft\":\"<berichtet|abgeleitet|nicht_verfuegbar>\"}\n\nRules: `berichtet` only if the number is printed in that cell. If a required\nstatistic does not appear on the page, answer\n{\"id\":\"S001/R001\",\"nicht_verfuegbar\":true,\"grund\":\"<one sentence>\"}.\nNever infer a unit from the size of a number.",
+      "prompt_sha256": "35b414bfd921da66808952c7508d5fbaf660429aeed8e32621ea9f5c24d25864",
+      "png": {
+        "bytes": 348504,
+        "seite": 7,
+        "pdf": "S001.pdf"
+      },
+      "blindcheck": {
+        "geprueft": 4,
+        "treffer": []
+      }
+    },
+    {
+      "id": "S001/R001#B2",
+      "effekt": "S001/R001",
+      "bedingung": "B",
+      "schritt": 2,
+      "prompt": "p19.prompt_b(ident, <methode aus Vertrag>, <tabelle aus Vertrag>, <zeile aus Vertrag>)",
+      "prompt_sha256": null,
+      "png": {
+        "bytes": 348504,
+        "seite": 7,
+        "pdf": "S001.pdf"
+      }
+    },
+    {
+      "id": "S004/R001#A1",
+      "effekt": "S004/R001",
+      "bedingung": "A",
+      "schritt": 1,
+      "prompt": "You see one page of an academic paper. Identify the table that reports the PRIMARY effect of this study (the main experimental comparison), not an additional or secondary analysis.\nDecide the effect structure from what the table actually reports:\n- mean_sd: group means and standard deviations per arm\n- md_se: a mean difference together with its standard error\n- or: an odds ratio with confidence interval\n- f: an F statistic with degrees of freedom as the primary result\nRules: a reported F statistic from an additional ANOVA does NOT make the structure `f`. A reported difference does NOT make it `md_se` when the table's primary presentation is group means and standard deviations.\nAnswer ONLY with one JSON object per line, no wrapper, no commentary:\n{\"id\":\"S004/R001\",\"tabelle\":\"<caption exactly as printed>\",\"zeile\":\"<row label exactly as printed>\",\"struktur\":\"<mean_sd|md_se|or|f>\",\"beleg\":\"<the column headers that show this>\",\"begruendung\":\"<one sentence>\"}}\nDo not guess. If the table cannot be identified, use \"struktur\":\"unbestimmt\".",
+      "prompt_sha256": "d30dab1587ccebec9d828bb00c2b4a107c83a7423d4432e082d2c628ed05baa9",
+      "png": {
+        "bytes": 346226,
+        "seite": 7,
+        "pdf": "S004.pdf"
+      }
+    },
+    {
+      "id": "S004/R001#A2",
+      "effekt": "S004/R001",
+      "bedingung": "A",
+      "schritt": 2,
+      "prompt": "p19.prompt_b(ident, <struktur aus A1>, <tabelle aus A1>, <zeile aus A1>)",
+      "prompt_sha256": null,
+      "png": {
+        "bytes": 346226,
+        "seite": 7,
+        "pdf": "S004.pdf"
+      }
+    },
+    {
+      "id": "S004/R001#B1",
+      "effekt": "S004/R001",
+      "bedingung": "B",
+      "schritt": 1,
+      "prompt": "You see one page of an academic paper. A meta-analysis needs exactly one\neffect with this contract:\n\n- target outcome: policy support (5-point Likert scale)\n- timepoint: post\n- treatment arm: AI\n- control arm: Human\n- required statistics: M_treatment, SD_treatment, n_treatment, M_control, SD_control, n_control\n- calculation method: mean_sd\n\nList every candidate cell on this page that could serve this contract.\nDo not compute anything. Do not choose a \"best\" value.\n\nAnswer ONLY with one JSON object per line, no wrapper, no commentary:\n{\"id\":\"S004/R001\",\"feld\":\"<M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control|M_diff|SE_diff|odds_ratio|F_value|df>\",\"wert\":\"<value exactly as printed>\",\"einheit\":\"<unit as printed>\",\"tabelle\":\"<caption exactly as printed>\",\"zeile\":\"<row label exactly as printed>\",\"spalte\":\"<column header exactly as printed>\",\"zeitpunkt\":\"<pre|post|unbestimmt>\",\"herkunft\":\"<berichtet|abgeleitet|nicht_verfuegbar>\"}\n\nRules: `berichtet` only if the number is printed in that cell. If a required\nstatistic does not appear on the page, answer\n{\"id\":\"S004/R001\",\"nicht_verfuegbar\":true,\"grund\":\"<one sentence>\"}.\nNever infer a unit from the size of a number.",
+      "prompt_sha256": "ba16120d5cff4ba7120f50d0fb65ce25c0e006edf1788664a27008268a046d32",
+      "png": {
+        "bytes": 346226,
+        "seite": 7,
+        "pdf": "S004.pdf"
+      },
+      "blindcheck": {
+        "geprueft": 5,
+        "treffer": []
+      }
+    },
+    {
+      "id": "S004/R001#B2",
+      "effekt": "S004/R001",
+      "bedingung": "B",
+      "schritt": 2,
+      "prompt": "p19.prompt_b(ident, <methode aus Vertrag>, <tabelle aus Vertrag>, <zeile aus Vertrag>)",
+      "prompt_sha256": null,
+      "png": {
+        "bytes": 346226,
+        "seite": 7,
+        "pdf": "S004.pdf"
+      }
+    }
+  ]
+}

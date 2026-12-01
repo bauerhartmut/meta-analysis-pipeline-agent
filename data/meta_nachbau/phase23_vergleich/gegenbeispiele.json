@@ -1,0 +1,91 @@
+{
+  "phase": "23B",
+  "faelle": 6,
+  "bestanden": 6,
+  "fehlgeschlagen": 0,
+  "ergebnisse": [
+    {
+      "fall": "B1 richtige Tabelle, falsche Zeile",
+      "erwartet": "ablehnung",
+      "eingetreten": "ablehnung",
+      "erwarteter_code": "V4_endpunkt_widerspruch",
+      "codes": [
+        "V4_endpunkt_widerspruch"
+      ],
+      "bestanden": true,
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "B2 richtige Zeile, falscher Zeitpunkt",
+      "erwartet": "ablehnung",
+      "eingetreten": "ablehnung",
+      "erwarteter_code": "V5_zeitpunkt_widerspruch",
+      "codes": [
+        "V5_zeitpunkt_widerspruch"
+      ],
+      "bestanden": true,
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "B3 richtige Arme, falscher Kontrast",
+      "erwartet": "ablehnung",
+      "eingetreten": "ablehnung",
+      "erwarteter_code": "V6_arm_widerspruch",
+      "codes": [
+        "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
+        "V2_feld_fehlt",
+        "V6_arm_widerspruch"
+      ],
+      "bestanden": true,
+      "effekt": null,
+      "resolver": "mehrdeutig"
+    },
+    {
+      "fall": "B4 richtige Statistik, falsches Outcome",
+      "erwartet": "ablehnung",
+      "eingetreten": "ablehnung",
+      "erwarteter_code": "V4_endpunkt_widerspruch",
+      "codes": [
+        "V4_endpunkt_widerspruch"
+      ],
+      "bestanden": true,
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "B5a zwei kohaerente Saetze, nur einer passt",
+      "erwartet": "ablehnung",
+      "eingetreten": "ablehnung",
+      "erwarteter_code": "V14_mehrdeutig",
+      "codes": [
+        "V14_mehrdeutig",
+        "V15_feld_in_falscher_spalte",
+        "V2_feld_fehlt"
+      ],
+      "bestanden": true,
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "B5b zwei kohaerente Kontrastspalten, eine passt",
+      "erwartet": "freigabe",
+      "eingetreten": "freigabe",
+      "erwarteter_code": null,
+      "codes": [],
+      "bestanden": true,
+      "effekt": {
+        "typ": "mean_diff",
+        "wert": 0.014,
+        "se": 0.02,
+        "eingaben": {
+          "M_diff": 0.014,
+          "SE_diff": 0.02
+        }
+      },
+      "resolver": "aufgeloest"
+    }
+  ]
+}

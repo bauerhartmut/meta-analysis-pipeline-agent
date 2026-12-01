@@ -1,0 +1,865 @@
+{
+  "phase": "23A",
+  "definition": {
+    "protokoll": "Review-Frage oder Auswertungsverfahren",
+    "quelle": "unabhaengig verifizierte Quellenbeschreibung (Phase 21)",
+    "unbekannt": "nicht belegt, Quelle vorhanden",
+    "nur_originalpublikation": "kein PDF im Bestand; nur am Original klaerbar"
+  },
+  "je_effekt": {
+    "S001/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "mean_sd"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M",
+            "SD",
+            "n"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "compliance rate (Compliance rate)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "Claude"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "Claude (treatment) vs. Human (control)"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "quelle",
+          "wert": "Overall"
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Table 1 (S. 7)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 7,
+        "unbekannt": 0,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 4,
+        "treffer": []
+      },
+      "hat_pdf": true,
+      "vertrag_vollstaendig": true
+    },
+    "S002/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "md_se"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_diff",
+            "SE_diff"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "SE",
+            "diff"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "attitude change (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "Chatbot"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "Chatbot (treatment) vs. Human (control), dritte Kontrastspalte"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "unbekannt",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Table A.10 (S. 28)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 6,
+        "unbekannt": 1,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 0,
+        "treffer": []
+      },
+      "hat_pdf": true,
+      "vertrag_vollstaendig": false
+    },
+    "S002/R002": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "md_se"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_diff",
+            "SE_diff"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "SE",
+            "diff"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "attitude change (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "unbekannt",
+          "wert": null
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "Chatbot"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "Chatbot (treatment) vs. Human (control)"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "quelle",
+          "wert": "Scale DVs"
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Table A.11 (S. 28)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 6,
+        "unbekannt": 1,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 2,
+        "treffer": []
+      },
+      "hat_pdf": true,
+      "vertrag_vollstaendig": false
+    },
+    "S003/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "or"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "odds_ratio",
+            "CI_lower_or",
+            "CI_upper_or"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "CI",
+            "OR"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "attitude change (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "Human-AI"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human-Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "Human-AI (personalized) vs. Human-Human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Supplementary Table 4 (zitiert als 'Full numerical results', nicht im Bestand)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 6,
+        "unbekannt": 0,
+        "nur_originalpublikation": 1
+      },
+      "blindcheck": {
+        "geprueft": 3,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": false
+    },
+    "S003/R002": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "or"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "odds_ratio",
+            "CI_lower_or",
+            "CI_upper_or"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "CI",
+            "OR"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "attitude change (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "Human-AI"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human-Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "Human-AI vs. Human-Human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Supplementary Table 4 (zitiert, nicht im Bestand)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 6,
+        "unbekannt": 0,
+        "nur_originalpublikation": 1
+      },
+      "blindcheck": {
+        "geprueft": 3,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": false
+    },
+    "S004/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "mean_sd"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M",
+            "SD",
+            "n"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "policy support (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "AI"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "AI (treatment) vs. Human (control)"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "quelle",
+          "wert": "Policy Support"
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Table 2 (S. 7)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 7,
+        "unbekannt": 0,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 5,
+        "treffer": []
+      },
+      "hat_pdf": true,
+      "vertrag_vollstaendig": true
+    },
+    "S004/R002": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "mean_sd"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M",
+            "SD",
+            "n"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "behavioral intention (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "AI"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "AI (treatment) vs. Human (control)"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "unbekannt",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Table 2 (S. 7)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 6,
+        "unbekannt": 1,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 5,
+        "treffer": []
+      },
+      "hat_pdf": true,
+      "vertrag_vollstaendig": false
+    },
+    "S005/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "mean_sd"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M",
+            "SD",
+            "n"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "scaled agreement (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "llm"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "llm vs human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 4,
+        "unbekannt": 0,
+        "nur_originalpublikation": 3
+      },
+      "blindcheck": {
+        "geprueft": 4,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": false
+    },
+    "S006/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "f"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "F_value",
+            "df"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "F",
+            "df"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "perceived message effectiveness (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "llm"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "llm vs human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 4,
+        "unbekannt": 0,
+        "nur_originalpublikation": 3
+      },
+      "blindcheck": {
+        "geprueft": 1,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": false
+    },
+    "S006/R002": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "mean_sd"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M",
+            "SD",
+            "n"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "perceived message effectiveness (5-point Likert scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "llm"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "llm vs human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        },
+        "tabelle_soll": {
+          "herkunft": "nur_originalpublikation",
+          "wert": null
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 4,
+        "unbekannt": 0,
+        "nur_originalpublikation": 3
+      },
+      "blindcheck": {
+        "geprueft": 4,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": false
+    },
+    "S007/R001": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "md_se"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_diff",
+            "SE_diff"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "SE",
+            "diff"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "policy support (101-point scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "LLM"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "LLM vs. Human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "quelle",
+          "wert": "Studie 1 (Smoking Ban), Kontrast LLM vs. Human"
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Supplementary Table 1a (zitiert, nicht im Bestand)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 7,
+        "unbekannt": 0,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 2,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": true
+    },
+    "S007/R002": {
+      "anforderungen": {
+        "methode": {
+          "herkunft": "protokoll",
+          "wert": "md_se"
+        },
+        "benoetigt": {
+          "herkunft": "protokoll",
+          "wert": [
+            "M_diff",
+            "SE_diff"
+          ]
+        },
+        "erlaubte_statistik": {
+          "herkunft": "protokoll",
+          "wert": [
+            "SE",
+            "diff"
+          ]
+        },
+        "zulaessige_herkunft": {
+          "herkunft": "protokoll",
+          "wert": [
+            "berichtet"
+          ]
+        },
+        "zielgroesse": {
+          "herkunft": "quelle",
+          "wert": "policy support (101-point scale)"
+        },
+        "zeitpunkt": {
+          "herkunft": "quelle",
+          "wert": "post"
+        },
+        "treatment": {
+          "herkunft": "quelle",
+          "wert": "LLM"
+        },
+        "control": {
+          "herkunft": "quelle",
+          "wert": "Human"
+        },
+        "kontrast": {
+          "herkunft": "quelle",
+          "wert": "LLM vs. Human"
+        },
+        "zeilenlabel_soll": {
+          "herkunft": "quelle",
+          "wert": "Studie 2 (Assault Weapons Ban), Kontrast LLM vs. Human"
+        },
+        "tabelle_soll": {
+          "herkunft": "quelle",
+          "wert": "Supplementary Table 2a (zitiert, nicht im Bestand)"
+        }
+      },
+      "zaehlung": {
+        "protokoll": 4,
+        "quelle": 7,
+        "unbekannt": 0,
+        "nur_originalpublikation": 0
+      },
+      "blindcheck": {
+        "geprueft": 2,
+        "treffer": []
+      },
+      "hat_pdf": false,
+      "vertrag_vollstaendig": true
+    }
+  },
+  "summe": {
+    "protokoll": 48,
+    "quelle": 70,
+    "unbekannt": 3,
+    "nur_originalpublikation": 11
+  },
+  "blindcheck": {
+    "goldwerte_im_vertrag": [],
+    "sauber": true
+  },
+  "hinweis": "Der Blindcheck prueft nur Ziffernfolgen mit mindestens drei Stellen; kurze Zahlen wie Tabellennummern sind ausgenommen."
+}
