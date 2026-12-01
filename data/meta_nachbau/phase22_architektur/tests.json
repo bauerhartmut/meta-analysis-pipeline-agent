@@ -1,7 +1,7 @@
 {
   "phase": 22,
-  "tests": 13,
-  "bestanden": 13,
+  "tests": 15,
+  "bestanden": 15,
   "fehlgeschlagen": 0,
   "faelle": [
     {
@@ -43,6 +43,9 @@
       "bestanden": true,
       "freigabe": false,
       "codes": [
+        "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
+        "V2_feld_fehlt",
         "V6_arm_widerspruch"
       ],
       "effekt": null,
@@ -55,6 +58,7 @@
       "freigabe": false,
       "codes": [
         "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
         "V2_feld_fehlt",
         "V6_arm_widerspruch"
       ],
@@ -90,6 +94,7 @@
       "bestanden": true,
       "freigabe": false,
       "codes": [
+        "V18_armspalte_fehlt",
         "V2_feld_fehlt",
         "V6_arm_widerspruch",
         "V7_statistiktyp_falsch"
@@ -144,6 +149,19 @@
       "resolver": "aufgeloest"
     },
     {
+      "fall": "T13 Arme vertauscht",
+      "erwartet": "V18_armspalte_fehlt",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
+        "V2_feld_fehlt"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
       "fall": "T8 Resolver: Kontrastspalte statt Placebo",
       "erwartet": "aufgeloest + Chatbot vs. Human",
       "bestanden": true,
@@ -176,6 +194,19 @@
       ],
       "effekt": null,
       "resolver": null
+    },
+    {
+      "fall": "T14 M_diff und SE_diff aus verschiedenen Spalten",
+      "erwartet": "V2_feld_fehlt",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
+        "V2_feld_fehlt"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
     }
   ]
 }

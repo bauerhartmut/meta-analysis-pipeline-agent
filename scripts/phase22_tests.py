@@ -87,6 +87,26 @@ def t12():
             "effekt": None, "resolver": None}
 
 
+def t14():
+    """M_diff aus dem richtigen Kontrast, SE_diff aus der Placebo-Spalte."""
+    v = dict(VERTRAG, treatment="Chatbot", control="Human", methode="md_se",
+             benoetigt=["M_diff", "SE_diff"], erlaubte_statistik=["diff", "SE"],
+             zeilenlabel_soll="Scale DVs")
+    ks = [dict(k("M_diff", 0.014, "Chatbot vs. Human"), statistik="diff",
+               zeile="Scale DVs"),
+          dict(k("SE_diff", 0.020, "Chatbot vs. Placebo"), statistik="SE",
+               zeile="Scale DVs")]
+    res = resolver(ks, v)
+    aus = auswaehlen(ks, v, res)
+    urteil = validator(ks, v, res, aus)
+    effekt = konstruiere(v, urteil, aus)
+    return {"fall": "T14 M_diff und SE_diff aus verschiedenen Spalten",
+            "erwartet": "V2_feld_fehlt", "bestanden": not urteil["freigabe"]
+            and "V2_feld_fehlt" in urteil["codes"],
+            "freigabe": urteil["freigabe"], "codes": urteil["codes"],
+            "effekt": effekt, "resolver": res["status"]}
+
+
 def main() -> int:
     ZIEL.mkdir(parents=True, exist_ok=True)
     faelle = [
@@ -142,6 +162,13 @@ def main() -> int:
         prüfe("T11 Wert nicht lesbar statt Absturz",
               vollstaendig(M_treatment=k("M_treatment", None, "AI M (SD)")),
               "V17_wert_unlesbar"),
+
+        # T13/T14 sind die Sonden aus dem dritten Audit: Armtausch und
+        # Cross-Arm-Paar erzeugten vorher einen Effekt mit falschem Vorzeichen.
+        prüfe("T13 Arme vertauscht",
+              vollstaendig(M_treatment=k("M_treatment", 4.21, "Human M (SD)"),
+                           M_control=k("M_control", 4.17, "AI M (SD)")),
+              "V18_armspalte_fehlt"),
     ]
 
     # T8 prueft den Resolver selbst, nicht den Validator: die drei echten
@@ -165,6 +192,7 @@ def main() -> int:
           "passende_kontrastspalten": r["passende_kontrastspalten"]}
     faelle.append(t8)
     faelle.append(t12())
+    faelle.append(t14())
 
     bestanden = sum(1 for f in faelle if f["bestanden"])
     ergebnis = {"phase": 22, "tests": len(faelle), "bestanden": bestanden,

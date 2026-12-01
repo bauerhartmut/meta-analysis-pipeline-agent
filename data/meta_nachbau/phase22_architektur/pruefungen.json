@@ -72,6 +72,10 @@
         }
       },
       "mehrdeutig": [],
+      "arm_fehlt": [
+        "n_treatment",
+        "n_control"
+      ],
       "passende_spalten": [
         "claude m (sd)",
         "human m (sd)"
@@ -80,6 +84,14 @@
     "urteil": {
       "freigabe": false,
       "verstoesse": [
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "n_treatment: keine Kandidatenspalte fuer diesen Arm"
+        },
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "n_control: keine Kandidatenspalte fuer diesen Arm"
+        },
         {
           "code": "V2_feld_fehlt",
           "detail": "n_treatment"
@@ -97,8 +109,10 @@
           "detail": "n_control: Spalten t (df)"
         }
       ],
+      "tabelle_pruefbar": true,
       "codes": [
         "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
         "V2_feld_fehlt"
       ]
     },
@@ -121,6 +135,10 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
+      "arm_fehlt": [
+        "M_diff",
+        "SE_diff"
+      ],
       "passende_spalten": []
     },
     "urteil": {
@@ -131,6 +149,7 @@
           "detail": "fehlende Angaben: zeile"
         }
       ],
+      "tabelle_pruefbar": false,
       "codes": [
         "V1_vertrag_unvollstaendig"
       ]
@@ -154,6 +173,10 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
+      "arm_fehlt": [
+        "M_diff",
+        "SE_diff"
+      ],
       "passende_spalten": []
     },
     "urteil": {
@@ -164,6 +187,7 @@
           "detail": "fehlende Angaben: zeitpunkt"
         }
       ],
+      "tabelle_pruefbar": false,
       "codes": [
         "V1_vertrag_unvollstaendig"
       ]
@@ -185,11 +209,43 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
+      "arm_fehlt": [
+        "M_treatment",
+        "SD_treatment",
+        "n_treatment",
+        "M_control",
+        "SD_control",
+        "n_control"
+      ],
       "passende_spalten": []
     },
     "urteil": {
       "freigabe": false,
       "verstoesse": [
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "M_treatment: keine Kandidatenspalte fuer diesen Arm"
+        },
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "SD_treatment: keine Kandidatenspalte fuer diesen Arm"
+        },
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "n_treatment: keine Kandidatenspalte fuer diesen Arm"
+        },
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "M_control: keine Kandidatenspalte fuer diesen Arm"
+        },
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "SD_control: keine Kandidatenspalte fuer diesen Arm"
+        },
+        {
+          "code": "V18_armspalte_fehlt",
+          "detail": "n_control: keine Kandidatenspalte fuer diesen Arm"
+        },
         {
           "code": "V2_feld_fehlt",
           "detail": "M_treatment"
@@ -223,7 +279,9 @@
           "detail": "Resolver: unbestimmt, passend: [], fremd: []"
         }
       ],
+      "tabelle_pruefbar": false,
       "codes": [
+        "V18_armspalte_fehlt",
         "V2_feld_fehlt",
         "V6_arm_widerspruch",
         "V7_statistiktyp_falsch"
@@ -246,6 +304,14 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
+      "arm_fehlt": [
+        "M_treatment",
+        "SD_treatment",
+        "n_treatment",
+        "M_control",
+        "SD_control",
+        "n_control"
+      ],
       "passende_spalten": []
     },
     "urteil": {
@@ -256,6 +322,7 @@
           "detail": "fehlende Angaben: zeile"
         }
       ],
+      "tabelle_pruefbar": false,
       "codes": [
         "V1_vertrag_unvollstaendig"
       ]

@@ -9,6 +9,7 @@
     "freigegeben": 0,
     "verstoesse_je_code": {
       "V15_feld_in_falscher_spalte": 1,
+      "V18_armspalte_fehlt": 2,
       "V1_vertrag_unvollstaendig": 3,
       "V2_feld_fehlt": 2,
       "V6_arm_widerspruch": 1,

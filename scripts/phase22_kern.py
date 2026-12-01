@@ -175,15 +175,30 @@ def auswaehlen(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
     """
     passende = set(resolution["treatment_spalten"]) | set(resolution["control_spalten"]) \
         | set(resolution["passende_kontrastspalten"])
-    felder, mehrdeutig = {}, []
+    felder, mehrdeutig, arm_fehlt = {}, [], []
     for f in vertrag["benoetigt"]:
+        # Der Feldname traegt den Arm. M_treatment darf nur aus einer
+        # Treatment-Spalte kommen, sonst tauscht ein vertauschtes Paar
+        # stillschweigend die Arme und der Effekt bekommt das falsche
+        # Vorzeichen.
+        if f.endswith("_treatment"):
+            erlaubt = set(resolution["treatment_spalten"])
+        elif f.endswith("_control"):
+            erlaubt = set(resolution["control_spalten"])
+        else:
+            erlaubt = set(resolution["passende_kontrastspalten"])
+        if not erlaubt:
+            arm_fehlt.append(f)
+            continue
         kand = [k for k in kandidaten
-                if k["feld"] == f and norm(k["spalte"]) in passende]
+                if k["feld"] == f and norm(k["spalte"]) in erlaubt]
         if len(kand) == 1:
             felder[f] = kand[0]
         elif len(kand) > 1:
             mehrdeutig.append(f)
-    return {"felder": felder, "mehrdeutig": mehrdeutig,
+        else:
+            arm_fehlt.append(f)
+    return {"felder": felder, "mehrdeutig": mehrdeutig, "arm_fehlt": arm_fehlt,
             "passende_spalten": sorted(passende)}
 
 
@@ -199,6 +214,7 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict,
         v("V1_vertrag_unvollstaendig",
           "fehlende Angaben: " + ", ".join(vertrag["fehlende_angaben"]))
         return {"freigabe": False, "verstoesse": verstoesse,
+                "tabelle_pruefbar": False,
                 "codes": ["V1_vertrag_unvollstaendig"]}
 
     gewaehlt = auswahl["felder"]
@@ -206,6 +222,10 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict,
     # V14 mehrere Kandidaten fuer dasselbe Pflichtfeld
     for f in auswahl["mehrdeutig"]:
         v("V14_mehrdeutig", f"{f}: mehrere Kandidaten in passenden Spalten")
+
+    # V18 Feld nicht aus der Spalte seines eigenen Arms
+    for f in auswahl["arm_fehlt"]:
+        v("V18_armspalte_fehlt", f"{f}: keine Kandidatenspalte fuer diesen Arm")
 
     # V2 Pflichtfelder vorhanden (in der Auswahl)
     for f in vertrag["benoetigt"]:
@@ -271,7 +291,12 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict,
         if n and n["wert"] is not None and n["wert"] < 2:
             v("V12_wert_unplausibel", f"n_{arm} < 2")
 
+    # Sichtbar machen, wo die Tabellenbindung nicht pruefbar ist: ohne
+    # Tabellen-ID im Kandidaten laesst sich V16 nicht entscheiden.
+    tabellen_pruefbar = bool(gewaehlt) and all(
+        tabellen_id(k.get("tabelle")) for k in gewaehlt.values())
     return {"freigabe": not verstoesse, "verstoesse": verstoesse,
+            "tabelle_pruefbar": tabellen_pruefbar,
             "codes": sorted({x["code"] for x in verstoesse})}
 
 

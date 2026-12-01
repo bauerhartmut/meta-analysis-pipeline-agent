@@ -95,9 +95,17 @@ Das schließt zwei Lücken:
    verlangt der Kandidatenvergleich: erst alle plausiblen Kandidaten, dann
    eine gemeinsame Prüfung der ausgewählten.
 
+Die Auswahl bindet außerdem **Feld an Arm**: `M_treatment` darf nur aus einer
+Treatment-Spalte kommen, `M_control` nur aus der Kontrollspalte, und bei
+`md_se` müssen beide Werte aus derselben Kontrastspalte stammen. Ohne diese
+Bindung tauscht ein vertauschtes Paar stillschweigend die Arme — der Effekt
+bekommt das falsche Vorzeichen und besteht trotzdem jede Kohärenzprüfung.
+Genau das war im dritten Audit reproduzierbar (`−0,04` statt `+0,04`); jetzt
+greift V18.
+
 ## Schritt 4 — Kohärenzvalidator
 
-16 Prüfungen je Effekt, jede mit eigenem Code:
+17 Prüfungen je Effekt, jede mit eigenem Code:
 
 | Code | Prüfung |
 |---|---|
@@ -117,6 +125,7 @@ Das schließt zwei Lücken:
 | V15 | Feld vorhanden, aber in einer Nicht-Vertragsspalte |
 | V16 | Tabelle widerspricht dem Vertrag |
 | V17 | Wert nicht als Zahl lesbar (verweigert statt abzustürzen) |
+| V18 | Feld nicht aus der Spalte seines eigenen Arms |
 
 Dazu eine Querschnittsprüfung **V13**: dieselbe Schätzung für zwei
 verschiedene Effekte. Sie läuft über den ganzen Korpus, nicht je Zeile.
@@ -127,10 +136,10 @@ verschiedene Effekte. Sie läuft über den ganzen Korpus, nicht je Zeile.
 
 | Effekt | Resolver | Verstöße |
 |---|---|---|
-| S001/R001 | aufgelöst | V2 + V15 — `n` steht nur in der Spalte `t (df)`, also der df |
+| S001/R001 | aufgelöst | V2, V15, V18 — `n` steht nur in der Spalte `t (df)`, also der df, und damit in keiner Armspalte |
 | S002/R001 | widerspruch | V1 — Zeile fehlt im Vertrag |
 | S002/R002 | widerspruch | V1 — Zeitpunkt fehlt im Vertrag |
-| S004/R001 | unbestimmt | V2, V6, V7 — F/df statt Mittelwerten, Spalte `Message Source` trägt keinen Arm |
+| S004/R001 | unbestimmt | V2, V6, V7, V18 — F/df statt Mittelwerten, Spalte `Message Source` trägt keinen Arm |
 | S004/R002 | unbestimmt | V1 — Zeile fehlt im Vertrag |
 
 Der Querschnitt findet zusätzlich: **S002/R001 und S002/R002 liefern dieselbe
@@ -142,25 +151,28 @@ Validator prüft nur, ob aus **dieser** Antwort ein Effekt gebaut werden darf.
 
 ## Schritt 6 — Die Fehlerfälle als Tests
 
-`scripts/phase22_tests.py`, **13 von 13 bestanden**: sieben bekannte
+`scripts/phase22_tests.py`, **15 von 15 bestanden**: sieben bekannte
 Fehlerfälle, eine Positivkontrolle, ein Resolver-Test, ein Bypass-Test,
-ein Tabellentest, ein Unlesbarkeitstest, ein echter Vertragsbau-Test.
+ein Tabellentest, ein Unlesbarkeitstest, ein echter Vertragsbau-Test und
+zwei Arm-Sonden.
 
 | Fall | Erwartet | Ergebnis |
 |---|---|---|
 | T0 Positivkontrolle: kohärentes Paar | Freigabe | freigegeben, Effekt 0,04 (SE 0,0433) |
 | T1 richtige Zahl, falscher Endpunkt | V4 | V4, V8 |
-| T2 richtige Zahl, falscher Arm | V6 | V6 |
-| T3 richtige Tabelle, falscher Kontrast | V6 | V15, V2, V6 |
+| T2 richtige Zahl, falscher Arm | V6 | V15, V18, V2, V6 |
+| T3 richtige Tabelle, falscher Kontrast | V6 | V15, V18, V2, V6 |
 | T4 richtiger Typ, falscher Zeitpunkt | V5 | V5 |
 | T5 Mittelwerte richtig, SD aus anderer Zeile | V8 | V4, V8 |
-| T6 F-Wert statt `mean_sd` | V7 | V2, V6, V7 |
+| T6 F-Wert statt `mean_sd` | V7 | V18, V2, V6, V7 |
 | T7 SE abgeleitet statt berichtet | V3 | V3 |
 | T9 doppelter Wert für dasselbe Pflichtfeld | V14 | V14, V15, V2 |
 | T10 kohärentes Paar aus falscher Tabelle | V16 | V16 |
 | T11 Wert nicht lesbar | V17 | V17, kein Absturz |
 | T8 Resolver: Placebo-Spalte | aufgelöst + `Chatbot vs. Human` | aufgelöst, Placebo verworfen |
 | T12 echter Vertragsbau S002 | `Chatbot | Human` | `Chatbot | Human` |
+| T13 Arme vertauscht | V18 | V15, V18, V2 |
+| T14 `M_diff`/`SE_diff` aus verschiedenen Spalten | V2 | V15, V18, V2 |
 
 Die Positivkontrolle ist der wichtigste Test: Sie zeigt, dass der Validator
 nicht einfach alles ablehnt. Ein kohärentes Paar geht durch und erzeugt einen
@@ -178,7 +190,7 @@ handgeschriebenen Test-Dicts.
 
 | Fehler | Neuer Fang | Schicht |
 |---|---|---|
-| S001: df als n | V15 + V2 — der Wert steht in der df-Spalte, nicht in einer Armspalte | Auswahl |
+| S001: df als n | V18 + V15 — der Wert steht in der df-Spalte, also in keiner Armspalte | Auswahl |
 | S002: zwei Kontraste, dieselben Werte | V6 + V13 — Placebo-Spalte und identische Schätzung | Resolver + Querschnitt |
 | S004: F statt Gruppenmittel | V7 + V2 — Typ passt nicht, Pflichtfelder fehlen | Auswahl + Validator |
 | S004/R002: Endpunkte gemischt | V1 — kein Vertrag, weil die Zeile unbestimmt ist | Vertrag |
@@ -195,8 +207,12 @@ Würde ein Agent die SE als berichtet ausgeben, fiele er unter V3.
 ## Was der Prototyp nicht leistet
 
 - **Er prüft Kohärenz, nicht Wahrheit.** Ein in sich stimmiges, aber falsches
-  Paar besteht alle 16 Prüfungen. Der Goldabgleich bleibt eine separate
+  Paar besteht alle 17 Prüfungen. Der Goldabgleich bleibt eine separate
   Schicht (Phase 21, Dimensionen A/B/C).
+- **Tabellenbindung nur mit Tabellen-ID.** Nennt der Kandidat keine Nummer
+  (`Results of the two-way ANOVA…`), kann V16 nicht entscheiden; das Urteil
+  trägt dann `tabelle_pruefbar: false`. Eine Ablehnung wäre dort falsch, weil
+  die Caption die richtige Tabelle sein kann.
 - **Einheiten nur intern.** V10 vergleicht M gegen SD desselben Arms. Der
   Vertrag trägt keine Soll-Einheit, deshalb würde der S001-Einheitenmix aus
   Phase 21 hier nicht auffallen.
@@ -215,9 +231,9 @@ Würde ein Agent die SE als berichtet ausgeben, fiele er unter V3.
 | 1 | Vertrag für alle zwölf Zeilen | **erfüllt** — 12 angelegt, 4 vollständig, 8 mit benannten Lücken |
 | 2 | einheitliches Kandidatenschema | **erfüllt** — 10 Felder je Kandidat |
 | 3 | Kontrast-Resolver | **erfüllt** — Textpaar statt Reihenfolge, T8 |
-| 4 | Kohärenzvalidator in Python | **erfüllt** — 16 Prüfungen + Querschnitt, deterministisch |
+| 4 | Kohärenzvalidator in Python | **erfüllt** — 17 Prüfungen + Querschnitt, deterministisch |
 | 5 | Phase-19-Antworten neu bewertet | **erfüllt** — 0/5 freigegeben, jeder Grund benannt |
-| 6 | Fehlerfälle einzeln ausgewertet | **erfüllt** — 13/13 Tests, inkl. Positivkontrolle, Bypass und Tabellenbindung |
+| 6 | Fehlerfälle einzeln ausgewertet | **erfüllt** — 15/15 Tests, inkl. Positivkontrolle, Bypass, Armtausch und Tabellenbindung |
 | 7 | kein Modellaufruf | **erfüllt** |
 
 Sieben von sieben.
