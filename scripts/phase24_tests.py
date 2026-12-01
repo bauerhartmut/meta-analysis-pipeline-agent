@@ -46,7 +46,7 @@ def main() -> int:
     zu = ordne_kandidaten("S004/R001", b)
     status = {p["rolle"]: p["status"] for p in zu["paare"]}
     faelle.append(fall(
-        "T2 S004/B Zeile-Arm-Konflikt",
+                "T2 S004/B Rollen- und Zielarmkonflikt",
         status == {"treatment": "ok", "control": "zeile_und_arm_konflikt"}
         and len(zu["n"]) == 2 and all(n["status"] == "n_verworfen" for n in zu["n"]),
         {"paare": status, "n": [n["status"] for n in zu["n"]]}))
@@ -94,30 +94,49 @@ def main() -> int:
          "zeilen": rs["zeilen_status"], "spalten": rs["spalten_status"],
          "gruende": rs["gruende"]}))
 
-    # T6: Die Spaltenreihenfolge ist Human, AI; das Gold bestaetigt die
+    # T6: Ein extern belegtes n mit klarer Testprovenienz wird verwendet.
+    n_test = {"zustand": "belegt", "wert": 100,
+              "beleg": "synthetisch T9, kein Goldwert"}
+    r9 = rekonstruiere("S004/R001", synt, n_daten=n_test)
+    faelle.append(fall(
+        "T6 belegtes n konstruiert den Effekt",
+        r9["entscheidung"] == "freigegeben" and r9["effekt"] is not None
+        and abs(r9["effekt"]["M_diff"] + 0.04) < 1e-9,
+        {"entscheidung": r9["entscheidung"], "effekt": r9["effekt"]}))
+
+    # T7: `belegt` ohne Belegstelle ist kein Nachweis.
+    n_kaputt = {"zustand": "belegt", "wert": 100, "beleg": ""}
+    r10 = rekonstruiere("S004/R001", synt, n_daten=n_kaputt)
+    faelle.append(fall(
+        "T7 belegt ohne Belegstelle wird abgelehnt",
+        r10["entscheidung"] == "abgelehnt"
+        and "n: belegt ohne Belegstelle" in r10["gruende"],
+        {"gruende": r10["gruende"]}))
+
+    # T8: Die Spaltenreihenfolge ist Human, AI; das Gold bestaetigt die
     # Armwerte. Die haeufig invertierte Annahme wird ausgeschlossen.
     ps = TABELLEN["S004/R001"]["zeilen"]["Policy Support"]
     faelle.append(fall(
-        "T6 Policy-Support-Arme",
+        "T8 Policy-Support-Arme",
         ps["Human"]["M"] == 4.21 and ps["Human"]["SD"] == 0.51
         and ps["AI"]["M"] == 4.17 and ps["AI"]["SD"] == 0.62,
         {"Human": ps["Human"], "AI": ps["AI"]}))
 
-    # T7: 354/174 sind keine Zielwerte im Code; n hat nur eine Quelle.
+    # T9: 354/174 sind keine Zielwerte im Code; n hat nur eine Quelle.
     src = Path(__file__).with_name("phase24_kern.py").read_text(encoding="utf-8")
     nq = lade_n_quellen()
     faelle.append(fall(
-        "T7 kein Gold-n im Code",
+        "T9 kein Gold-n im Code",
         "354" not in src and "174" not in src
         and all(v["zustand"] == "widerspruch" and v["wert"] is None
                 for v in nq.values()),
         {"n": {i: v["zustand"] for i, v in nq.items()}}))
 
-    # T8: Phase 23 bleibt unangetastet und wird nur gelesen.
+    # T10: Phase 23 bleibt unangetastet und wird nur gelesen.
     klassen = {i: [e[seite]["klasse"] for seite in ("A", "B")]
                for i, e in d["effekte"].items()}
     faelle.append(fall(
-        "T8 Phase 23 unveraendert",
+        "T10 Phase 23 unveraendert",
         d.get("status") == "abgeschlossen" and d.get("versuche") == 8
         and all(v == [4, 4] for v in klassen.values()),
         {"status": d.get("status"), "versuche": d.get("versuche"),

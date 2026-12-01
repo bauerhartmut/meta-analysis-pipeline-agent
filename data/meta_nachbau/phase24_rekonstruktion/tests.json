@@ -1,7 +1,7 @@
 {
   "phase": 24,
-  "faelle": 8,
-  "bestanden": 8,
+  "faelle": 10,
+  "bestanden": 10,
   "fehlgeschlagen": 0,
   "ergebnisse": [
     {
@@ -13,7 +13,7 @@
       }
     },
     {
-      "fall": "T2 S004/B Zeile-Arm-Konflikt",
+      "fall": "T2 S004/B Rollen- und Zielarmkonflikt",
       "bestanden": true,
       "detail": {
         "paare": {
@@ -66,7 +66,27 @@
       }
     },
     {
-      "fall": "T6 Policy-Support-Arme",
+      "fall": "T6 belegtes n konstruiert den Effekt",
+      "bestanden": true,
+      "detail": {
+        "entscheidung": "freigegeben",
+        "effekt": {
+          "M_diff": -0.040000000000000036,
+          "SE_diff": 0.08028075734570521
+        }
+      }
+    },
+    {
+      "fall": "T7 belegt ohne Belegstelle wird abgelehnt",
+      "bestanden": true,
+      "detail": {
+        "gruende": [
+          "n: belegt ohne Belegstelle"
+        ]
+      }
+    },
+    {
+      "fall": "T8 Policy-Support-Arme",
       "bestanden": true,
       "detail": {
         "Human": {
@@ -82,7 +102,7 @@
       }
     },
     {
-      "fall": "T7 kein Gold-n im Code",
+      "fall": "T9 kein Gold-n im Code",
       "bestanden": true,
       "detail": {
         "n": {
@@ -92,7 +112,7 @@
       }
     },
     {
-      "fall": "T8 Phase 23 unveraendert",
+      "fall": "T10 Phase 23 unveraendert",
       "bestanden": true,
       "detail": {
         "status": "abgeschlossen",

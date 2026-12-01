@@ -19,9 +19,9 @@ Effekt konstruiert.
 | Paket | Umsetzung | Ergebnis |
 |---|---|---|
 | **A** Tabellenzeilen atomar | `zellen()` liefert je (Tabelle, Zeile, Arm) genau ein M/SD-Paar mit Beleg. Kein Feld wird einzeln weitergegeben. | 6 Zellen für S001, 18 für S004 (9 Zeilen × 2 Arme) |
-| **B** Zeilen- und Spaltenidentität | `ordne_paar()` sucht die Zelle, deren **M und SD gemeinsam** passen; danach werden Zeile und Arm getrennt geprüft. | S001: 2/2 Paare ok. S004/B: 1 Armkonflikt, 1 Zeilen-und-Arm-Konflikt |
-| **C** n aus anderer Quelle | `n_quellen.json` ist die einzige n-Quelle; `wert` ist leer, `zustand` ist `widerspruch`. Kein n im Code, kein Gold-n als Ziel. | beide n offen; 4 n-Kandidaten verworfen |
-| **D** S001/S004-Regression | `phase24_tests.py` prüft atomare Zellen, Armordnung, n-Ablehnung und die unveränderte Phase 23. | **8/8 bestanden** |
+| **B** Zeilen- und Spaltenidentität | `ordne_paar()` sucht die Zelle, deren **M und SD gemeinsam** passen; danach werden Zeile und Arm getrennt geprüft. | S001: 2/2 Paare ok. S004/B: 1 Paar ok, aber im falschen Treatment-Slot; 1 Zeilen-und-Arm-Konflikt |
+| **C** n aus anderer Quelle | `n_quellen.json` ist die einzige n-Quelle; `wert` ist leer, `zustand` ist `widerspruch`. Kein n im Code, kein Gold-n als Ziel. | beide n offen; **6** n-Kandidaten verworfen |
+| **D** S001/S004-Regression | `phase24_tests.py` prüft atomare Zellen, Armordnung, n-Ablehnung und die unveränderte Phase 23. | **10/10 bestanden** |
 | **E** alte Phase-19-Kandidaten | `phase19_zuordnung()` ordnet die vorhandenen Kandidaten nach M/SD-Paar zu, nicht nach ihren Labels. | S001: 2 Paare ok, n fehlt. S004/B: 0 vollständige Zielzeilen |
 
 ## 3. Die Quellenkorrektur: S004 ist nicht „Individual Solution“
@@ -38,12 +38,13 @@ zusammen eine wichtigere Präzisierung als der bisherige Pilotbericht:
   in der Tabelle nicht gedruckt.
 
 Die im Nutzerbeispiel genannte Zuordnung „AI 4.21/0.51, Human 4.17/0.62“
-ist damit invertiert; der Pilotbericht wurde an die visuelle Spaltenfolge
-angeglichen. Das Gold bestätigt die visuelle Reihenfolge:
+ist damit invertiert; die Korrektur steht im separaten
+`nachtrag_s004_quelle.md`, der archivierte Pilotbericht bleibt unverändert.
+Das Gold bestätigt die visuelle Reihenfolge:
 `M_treatment = 4.17` (AI), `M_control = 4.21` (Human).
-Die Phase-23-Ergebnisdatei bleibt unverändert; im Pilotbericht wurde nur
-diese Quellenbeschreibung korrigiert. Die Klassifikation 0/2 und Klasse 4
-steht weiterhin.
+Die Phase-23-Ergebnisdatei bleibt unverändert; die Korrektur steht als
+separater `nachtrag_s004_quelle.md` neben dem archivierten Pilotbericht.
+Die Klassifikation 0/2 und Klasse 4 steht weiterhin.
 
 ### Was B tatsächlich liefert
 
@@ -118,18 +119,20 @@ sortiert.
 
 ## 7. Tests
 
-`phase24_tests.py`: **8/8 bestanden**.
+`phase24_tests.py`: **10/10 bestanden**.
 
 | Test | Prüfung |
 |---|---|
 | T1 | 6 bzw. 18 atomare Zellen; jede Zelle trägt Zeile, Arm, M, SD, Beleg |
-| T2 | S004/B: treatment-Paar ist Human, control-Paar ist Social-Solution-AI |
+| T2 | S004/B: Rollen- und Zielarmkonflikt; treatment-Paar ist Human, control-Paar Social-Solution-AI |
 | T3 | S004/B wird abgelehnt, inklusive n |
 | T4 | S001: Zeile/Arm ok, n widerspruch, keine Freigabe |
-| T5 | synthetisch korrekte S004-Zielzeile besteht Zeile/Arm, scheitert nur am n |
-| T6 | Policy Support: Human 4.21/0.51, AI 4.17/0.62 |
-| T7 | kein 354/174 im Code; n-Quelle ist Daten |
-| T8 | Phase 23 unverändert: 8 Versuche, A/B je Klasse 4 |
+| T5 | synthetisch korrekte S004-Zielzeile besteht Zeile/Arm, scheitert nur am fehlenden n |
+| T6 | ein synthetisch belegtes n mit Belegstelle konstruiert den Effekt |
+| T7 | `belegt` ohne Belegstelle wird abgelehnt |
+| T8 | Policy Support: Human 4.21/0.51, AI 4.17/0.62 |
+| T9 | kein 354/174 im Code; n-Quelle ist Daten |
+| T10 | Phase 23 unverändert: 8 Versuche, A/B je Klasse 4 |
 
 ## 8. Grenzen
 

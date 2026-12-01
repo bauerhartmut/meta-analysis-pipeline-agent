@@ -16,7 +16,6 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -209,7 +208,7 @@ def ordne_kandidaten(ident: str, kandidaten: list[dict]) -> dict:
     return {"paare": ps, "n": ns}
 
 
-def rekonstruiere(ident: str, kandidaten: list[dict]) -> dict:
+def rekonstruiere(ident: str, kandidaten: list[dict], n_daten: dict | None = None) -> dict:
     """Ein Effekt entsteht nur aus vollstaendigen, atomaren Zielzeilen."""
     t = TABELLEN[ident]
     zu = ordne_kandidaten(ident, kandidaten)
@@ -227,9 +226,15 @@ def rekonstruiere(ident: str, kandidaten: list[dict]) -> dict:
             gruende.append(f"{rolle}: falsche Zeile")
         elif p["matched"]["arm"] != arm_soll:
             gruende.append(f"{rolle}: falscher Arm")
-    n_quelle_daten = n_quelle(ident)
-    if n_quelle_daten["zustand"] != "belegt":
-        gruende.append(f"n: {n_quelle_daten['zustand']} - {n_quelle_daten['detail']}")
+    n_quelle_daten = n_daten or n_quelle(ident)
+    if n_quelle_daten.get("zustand") == "belegt":
+        if not str(n_quelle_daten.get("beleg") or "").strip():
+            gruende.append("n: belegt ohne Belegstelle")
+        if not isinstance(n_quelle_daten.get("wert"), (int, float)) \
+                or n_quelle_daten["wert"] <= 0:
+            gruende.append("n: belegt ohne positiven Wert")
+    else:
+        gruende.append(f"n: {n_quelle_daten.get('zustand')} - {n_quelle_daten.get('detail')}")
     effekt = None
     if not gruende:
         mt, mc = nach_rolle["treatment"]["M"], nach_rolle["control"]["M"]
