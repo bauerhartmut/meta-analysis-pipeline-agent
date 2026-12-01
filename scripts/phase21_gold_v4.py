@@ -6,7 +6,7 @@ Status je Effektzeile und den drei getrennten Qualitaetsdimensionen:
 
   A  Extraction Accuracy          - steht der gelesene Wert woertlich in der Quelle?
   B  Source Attribution Accuracy  - Tabelle, Kontrast, Zeile, Spalte richtig?
-  C  Statistical Interpretation   - Statistikktyp, Einheit, Ableitung richtig?
+  C  Statistical Interpretation   - Wert, Statistikktyp und Einheit richtig?
 """
 
 from __future__ import annotations
@@ -27,6 +27,12 @@ ZIEL = BASIS / "phase21_gold_v4"
 KOMPONENTEN = ["studie", "tabelle", "endpunkt", "zeitpunkt", "kontrast", "zeile", "spalte"]
 B, U = "belegt", "unbestimmt"
 
+PFLICHT = {"mean_sd": ["M_treatment", "SD_treatment", "n_treatment",
+                       "M_control", "SD_control", "n_control"],
+           "md_se": ["M_diff", "SE_diff"],
+           "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
+           "f": ["F_value", "df"]}
+
 
 def sha(p: Path) -> str:
     return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -34,6 +40,13 @@ def sha(p: Path) -> str:
 
 def norm(s: str) -> str:
     return re.sub(r"\s+", " ", (s or "").replace("\u2212", "-")).strip()
+
+
+def zahl(s) -> float | None:
+    try:
+        return float(str(s).replace(",", "."))
+    except (TypeError, ValueError):
+        return None
 
 
 def pdf_seite(pdf: Path, nadeln: list[str]) -> int | None:
@@ -52,13 +65,7 @@ def pdf_seite(pdf: Path, nadeln: list[str]) -> int | None:
     return None
 
 
-def quelle(studie: str) -> tuple[Path, Path]:
-    return QUELLEN / f"{studie}.txt", QUELLEN / f"{studie}.pdf"
-
-
 # --- Befunde dieser Phase, jeder mit Zitat aus dem Textlayer -----------------
-# S003: relative Odds-Zunahme im Fliesstext; die Tabelle mit den Koeffizienten
-# ist Supplementary Table 4 und liegt nicht im Bestand.
 S003_BELEG = {
     "S003/R001": dict(
         kontrast="Human-AI (personalized) vs. Human-Human",
@@ -97,44 +104,51 @@ S007_BELEG = {
     ),
 }
 
+ZELLBEREICH = {
+    "S001/R001": "Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)",
+    "S004/R001": "Table 2, Zeile 'Policy Support', Spalten 'Human M (SD)' (2) und 'AI M (SD)' (3)",
+}
 
-def komponente(wert, fundstelle=None, grund=None, seite=None, element=None) -> dict:
+
+def komponente(wert, fundstelle=None, grund=None, seite=None, element=None,
+               im_bestand=True) -> dict:
     if wert is None:
         return {"wert": None, "status": U, "grund": grund}
     return {"wert": wert, "status": B, "fundstelle": fundstelle,
-            "pdf_seite": seite, "element_id": element}
+            "pdf_seite": seite, "element_id": element, "im_bestand": im_bestand}
 
 
 def baue_effekte(defs: dict, schema: dict) -> dict:
     out = {}
     for ident, d in defs.items():
         studie = ident.split("/")[0]
-        txt, pdf = quelle(studie)
+        txt, pdf = QUELLEN / f"{studie}.txt", QUELLEN / f"{studie}.pdf"
         hat_pdf = pdf.exists()
         e = {k: dict(d[k]) for k in KOMPONENTEN}
+        e["_im_bestand"] = {k: True for k in KOMPONENTEN}
 
         if ident in S003_BELEG:
             b = S003_BELEG[ident]
             e["tabelle"] = komponente(b["tabelle"], "S003.txt: Sec4 (Results), "
-                                      "Absatz 'Aggregate results'",
-                                      seite=None, element="Sec4")
+                                      "Absatz 'Aggregate results'", element="Sec4",
+                                      im_bestand=False)
             e["kontrast"] = komponente(b["kontrast"], "S003.txt: Sec4", element="Sec4")
-            e["zeile"] = komponente(b["zeile"] if "zeile" in b else None,
-                                    grund="Koeffiziententabelle (Supplementary Table 4) "
-                                          "nicht im Bestand; Zeilenlabel nicht belegbar")
-            e["spalte"] = komponente(None,
-                                     grund="Spaltenkopf der Supplementary Table 4 nicht belegbar")
+            e["zeile"] = komponente(
+                None, grund="Koeffiziententabelle (Supplementary Table 4) nicht im "
+                            "Bestand; Zeilenlabel nicht belegbar")
+            e["spalte"] = komponente(
+                None, grund="Spaltenkopf der Supplementary Table 4 nicht belegbar")
             e["zeitpunkt"] = komponente("post", "S003.txt: Sec4 (post-debate agreement)",
                                         element="Sec4")
             e["_zitat"] = b["zitat"]
             e["_wert_abgeleitet"] = b["wert_abgeleitet"]
+            e["_im_bestand"]["tabelle"] = False
 
         if ident in S007_BELEG:
             b = S007_BELEG[ident]
             e["tabelle"] = komponente(b["tabelle"], "S007.txt: Sec3 (Results), "
-                                      "Absatz 'Policy support'",
-                                      seite=pdf_seite(pdf, ["Policy support"]) if hat_pdf else None,
-                                      element="Sec3")
+                                      "Absatz 'Policy support'", element="Sec3",
+                                      im_bestand=False)
             e["zeile"] = komponente(b["zeile"], "S007.txt: Sec3", element="Sec3")
             e["spalte"] = komponente(b["spalte"], "S007.txt: Sec3", element="Sec3")
             e["kontrast"] = komponente("LLM vs. Human", "S007.txt: Sec3 "
@@ -143,6 +157,7 @@ def baue_effekte(defs: dict, schema: dict) -> dict:
                                         element="Sec3")
             e["_zitat"] = b["zitat"]
             e["_wert_abgeleitet"] = b["wert_abgeleitet"]
+            e["_im_bestand"]["tabelle"] = False
 
         if ident == "S004/R002":
             e["_begruendung"] = (
@@ -171,13 +186,21 @@ def baue_effekte(defs: dict, schema: dict) -> dict:
             e["tabelle"]["zitierende_seite"] = pdf_seite(pdf, ["A.10"])
 
         belegt = sum(1 for k in KOMPONENTEN if e[k]["status"] == B)
-        status = e.get("_status") or ("vollstaendig" if belegt == 7
-                                      else "teilweise" if belegt >= 2 else "offen")
+        alles_im_bestand = all(e["_im_bestand"][k] for k in KOMPONENTEN)
+        if e.get("_status"):
+            status = e["_status"]
+        elif belegt == len(KOMPONENTEN):
+            status = "vollstaendig" if alles_im_bestand else "vollstaendig_zitiert"
+        elif belegt >= 2:
+            status = "teilweise"
+        else:
+            status = "offen"
         out[ident] = {
             "komponenten": e,
             "belegt": belegt,
             "von": len(KOMPONENTEN),
             "status": status,
+            "zellbereich": ZELLBEREICH.get(ident),
             "calculation_method": schema.get(ident),
             "begruendung": e.get("_begruendung"),
             "zitat": e.get("_zitat"),
@@ -187,8 +210,8 @@ def baue_effekte(defs: dict, schema: dict) -> dict:
 
 
 # --- Dimension A: steht der gelesene Wert woertlich in der Quelle? -----------
-def dimension_a(lauf: list, defs: dict) -> dict:
-    treffer = geprueft = fehlt = 0
+def dimension_a(lauf: list) -> dict:
+    treffer = geprueft = 0
     detail = {}
     texte = {}
     for e in lauf:
@@ -206,64 +229,122 @@ def dimension_a(lauf: list, defs: dict) -> dict:
             w = norm(str(z.get("wert") or ""))
             if not w:
                 continue
-            # Zahlenformat vereinheitlichen: 67.52 und 67,52 gelten beide
             varianten = {w, w.replace(".", ","), w.rstrip("0").rstrip(".")}
             if any(v and v in t for v in varianten):
                 ok += 1
         if n:
             geprueft += n
             treffer += ok
-            fehlt += n - ok
             detail[ident] = {"berichtet": n, "woertlich_gefunden": ok}
     return {"definition": "Anteil der als 'berichtet' deklarierten Werte, die woertlich "
-                          "im Textlayer der Quelle stehen",
-            "geprueft": geprueft, "gefunden": treffer, "nicht_gefunden": fehlt,
+                          "im Textlayer der Quelle stehen. Prueft Vorkommen, nicht "
+                          "Zuordnung - eine Zahl aus der falschen Zeile besteht hier.",
+            "geprueft": geprueft, "gefunden": treffer, "nicht_gefunden": geprueft - treffer,
             "quote": round(treffer / geprueft, 3) if geprueft else None,
             "je_effekt": detail}
 
 
-# --- Dimension C: Statistikktyp, Einheit, Ableitung --------------------------
-def dimension_c(lauf: list, defs: dict, schema: dict) -> dict:
-    pflicht = {"mean_sd": ["M_treatment", "SD_treatment", "n_treatment",
-                           "M_control", "SD_control", "n_control"],
-               "md_se": ["M_diff", "SE_diff"],
-               "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
-               "f": ["F_value", "df"]}
+# --- Dimension B: Attribution, S004/R002 nicht bewertbar --------------------
+def dimension_b() -> dict:
+    d = json.loads((P20 / "bewertung_v2.json").read_text(encoding="utf-8"))
+    zeilen = []
+    for e in d["identitaet_details"]:
+        ident = e["id"]
+        wertung = dict(e["identitaet"])
+        if ident == "S004/R002":
+            # Die Referenzzeile selbst ist unberechenbar; der Kontrast ist nicht
+            # pruefbar, also nicht falsch. not_applicable zaehlt nie als Fehler.
+            wertung["kontrast"] = "nicht_bewertbar"
+            wertung["spalte"] = "nicht_bewertbar"
+        werte = [v for v in wertung.values() if v != "nicht_bewertbar"]
+        # ohne_falschangabe auf der Phase-20-Wertung, damit die Zahl mit 1/5
+        # anschlussfaehig bleibt; die entkoppelte Wertung steht daneben.
+        original = list(e["identitaet"].values())
+        zeilen.append({"id": ident, "identitaet": wertung,
+                       "vollstaendig_korrekt": all(v == "richtig" for v in werte),
+                       "ohne_falschangabe": all(v != "falsch" for v in original)})
+    bilanz = {k: {"richtig": 0, "falsch": 0, "unbestimmt": 0, "nicht_bewertbar": 0}
+              for k in KOMPONENTEN}
+    for z in zeilen:
+        for k, v in z["identitaet"].items():
+            bilanz[k][v] = bilanz[k].get(v, 0) + 1
+    return {"quelle": "phase20_definition/bewertung_v2.json, S004/R002 entkoppelt",
+            "definition": "Tabelle, Kontrast, Zeile, Spalte gegen die Golddefinition; "
+                          "unberechenbare Referenzzeilen zaehlen als nicht bewertbar",
+            "komponenten": bilanz, "je_effekt": zeilen,
+            "identitaet_vollstaendig": sum(1 for z in zeilen if z["vollstaendig_korrekt"]),
+            "ohne_falschangabe": sum(1 for z in zeilen if z["ohne_falschangabe"]),
+            "n": len(zeilen)}
+
+
+# --- Dimension C: Wert, Statistikktyp, Einheit ------------------------------
+def einheitenbewusst(geliefert: float, gold: float) -> float:
+    """Bringt gelieferten Wert in die Einheit des Goldwerts (Anteil <-> Prozent)."""
+    if abs(gold) <= 1.5 and abs(geliefert) > 1.5:
+        return geliefert / 100
+    if abs(gold) > 1.5 and abs(geliefert) <= 1.5 and abs(geliefert) > 0:
+        return geliefert * 100
+    return geliefert
+
+
+def dimension_c(lauf: list, schema: dict, gold: dict) -> dict:
     detail = {}
+    schaetzungen: dict[tuple, list[str]] = {}
     for e in lauf:
         ident = e["id"]
         methode = schema.get(ident)
-        soll = pflicht.get(methode, [])
+        soll = PFLICHT.get(methode, [])
         zeilen = (e.get("stufe_b") or {}).get("zeilen") or []
-        vorhanden = {z.get("feld") for z in zeilen}
-        abgeleitet = {z.get("feld") for z in zeilen
-                      if (z.get("herkunft") or "").lower() == "abgeleitet"}
-        fehlend = [f for f in soll if f not in vorhanden]
-        fehlend_abgeleitet = [f for f in soll if f in abgeleitet]
-        if fehlend:
+        geliefert = {}
+        for z in zeilen:
+            geliefert.setdefault(z.get("feld"), z)
+
+        if not soll:
+            detail[ident] = {"methode": methode, "urteil": "unbestimmt",
+                             "grund": "keine Pflichtfelder fuer diese Methode bekannt"}
+            continue
+
+        felder, richtig, falsch, fehlt = {}, 0, [], []
+        for f in soll:
+            g = zahl(gold.get(ident, {}).get(f))
+            if f not in geliefert:
+                fehlt.append(f)
+                continue
+            v = zahl(geliefert[f].get("wert"))
+            if g is None or v is None:
+                fehlt.append(f)
+                continue
+            v2 = einheitenbewusst(v, g)
+            ok = abs(v2 - g) <= max(5e-4, abs(g) * 1e-6)
+            felder[f] = {"geliefert": v, "gold": g, "richtig": ok,
+                         "herkunft": geliefert[f].get("herkunft")}
+            if ok:
+                richtig += 1
+            else:
+                falsch.append(f)
+            if f in ("M_diff", "odds_ratio", "M_treatment"):
+                schaetzungen.setdefault((round(v2, 6),), []).append(ident)
+
+        if fehlt:
             urteil = "falsch"          # geforderter Statistikktyp nicht geliefert
-        elif fehlend_abgeleitet:
-            urteil = "teilweise"       # Wert nur durch Ableitung
-        else:
+        elif not falsch:
             urteil = "richtig"
-        detail[ident] = {"methode": methode, "fehlende_felder": fehlend,
-                         "nur_abgeleitet": fehlend_abgeleitet, "urteil": urteil}
+        elif richtig:
+            urteil = "teilweise"
+        else:
+            urteil = "falsch"
+        detail[ident] = {"methode": methode, "urteil": urteil, "felder": felder,
+                         "fehlende_felder": fehlt, "falsche_werte": falsch}
+
+    wiederholt = {f"{k[0]}": v for k, v in schaetzungen.items() if len(v) > 1}
     z = [d["urteil"] for d in detail.values()]
-    return {"definition": "wurde der geforderte Statistikktyp geliefert und sind alle "
-                          "Pflichtfelder berichtet (nicht abgeleitet)?",
+    return {"definition": "Stimmen die gelieferten Pflichtwerte mit dem Goldwert "
+                          "ueberein (einheitenbewusst), und wurde der geforderte "
+                          "Statistikktyp geliefert?",
             "richtig": z.count("richtig"), "teilweise": z.count("teilweise"),
-            "falsch": z.count("falsch"), "je_effekt": detail}
-
-
-# --- Dimension B: aus Phase 20 (bereits berechnet) ---------------------------
-def dimension_b() -> dict:
-    p = P20 / "bewertung_v2.json"
-    d = json.loads(p.read_text(encoding="utf-8"))
-    return {"quelle": "phase20_definition/bewertung_v2.json",
-            "definition": "Tabelle, Kontrast, Zeile, Spalte gegen die Golddefinition",
-            "komponenten": d["komponenten_bilanz"],
-            "identitaet_vollstaendig": d["identitaet_vollstaendig_korrekt"],
-            "n": len(d["identitaet_details"])}
+            "falsch": z.count("falsch"), "unbestimmt": z.count("unbestimmt"),
+            "gleiche_schaetzung_fuer_mehrere_effekte": wiederholt,
+            "je_effekt": detail}
 
 
 def main() -> int:
@@ -275,16 +356,22 @@ def main() -> int:
     defs = json.loads((P20 / "definitionen.json").read_text(encoding="utf-8"))["definitionen"]
     lauf = json.loads((P19 / "lauf.json").read_text(encoding="utf-8"))
 
-    effekte = baue_effekte(defs, schema)
-
     with (BASIS / "arxiv_2512.01431" / "daten" / "effects_raw.csv").open(
             encoding="utf-8", newline="") as f:
         gold = {f"{z['Study_ID']}/{z['Report_ID']}": z
                 for z in csv.DictReader(f, delimiter=";") if z.get("Study_ID")}
 
+    effekte = baue_effekte(defs, schema)
     bilanz = {}
-    for st in ("vollstaendig", "teilweise", "unresolvable_reference", "quelle_fehlt", "offen"):
+    for st in ("vollstaendig", "vollstaendig_zitiert", "teilweise",
+               "unresolvable_reference", "quelle_fehlt", "offen"):
         bilanz[st] = [i for i, e in effekte.items() if e["status"] == st]
+
+    # Gold-Defekt S001: Mittelwert als Anteil, SD der Kontrolle in Prozent.
+    s001 = gold["S001/R001"]
+    gold_defekt = ("S001/R001 mischt Einheiten: M_treatment "
+                   f"{s001['M_treatment']} und SD_treatment {s001['SD_treatment']} in "
+                   f"Anteilen, SD_control {s001['SD_control']} in Prozent.")
 
     v3_nachher = sha(v3)
     ergebnis = {
@@ -295,10 +382,11 @@ def main() -> int:
         "v3": {"datei": str(v3.relative_to(ROOT)), "sha256_vorher": v3_vorher,
                "sha256_nachher": v3_nachher, "unveraendert": v3_vorher == v3_nachher},
         "koordinaten_schema": ["dokument", "pdf_seite", "element_id", "tabelle",
-                               "zeile", "spalte", "zitat"],
-        "hinweis_koordinaten": "PDF-Seiten nur, wo ein PDF im Bestand liegt und die "
-                               "Tabelle im Textlayer auffindbar ist; sonst Sektion und "
-                               "Element-ID der XML. Keine erfundenen Seitenzahlen.",
+                               "zeile", "spalte", "zellbereich", "zitat"],
+        "hinweis_koordinaten": "PDF-Seiten nur, wo ein PDF im Bestand liegt und Caption "
+                               "und Datenwert gemeinsam auf der Seite stehen; sonst "
+                               "Sektion und Element-ID der XML. Keine erfundenen Seiten.",
+        "gold_defekte": [gold_defekt],
         "effekte": effekte,
         "goldwerte": {i: {k: v for k, v in gold[i].items()
                           if k in ("M_diff", "SE_diff", "M_treatment", "SD_treatment",
@@ -307,9 +395,9 @@ def main() -> int:
         "bilanz": bilanz,
         "zaehlung": {k: len(v) for k, v in bilanz.items()},
         "dimensionen": {
-            "A_extraction": dimension_a(lauf, defs),
+            "A_extraction": dimension_a(lauf),
             "B_source_attribution": dimension_b(),
-            "C_statistical_interpretation": dimension_c(lauf, defs, schema),
+            "C_statistical_interpretation": dimension_c(lauf, schema, gold),
         },
     }
     (ZIEL / "referenz_v4.json").write_text(
@@ -319,11 +407,15 @@ def main() -> int:
     for i, e in effekte.items():
         print(f"  {i:<12} {e['belegt']}/7  {e['status']}")
     print("Bilanz:", ergebnis["zaehlung"])
-    a, c = ergebnis["dimensionen"]["A_extraction"], ergebnis["dimensionen"]["C_statistical_interpretation"]
-    print(f"A Extraction: {a['gefunden']}/{a['geprueft']} woertlich (Quote {a['quote']})")
-    print(f"C Interpretation: richtig {c['richtig']}, teilweise {c['teilweise']}, falsch {c['falsch']}")
+    a = ergebnis["dimensionen"]["A_extraction"]
+    c = ergebnis["dimensionen"]["C_statistical_interpretation"]
     b = ergebnis["dimensionen"]["B_source_attribution"]
-    print(f"B Attribution: {b['komponenten']}")
+    print(f"A: {a['gefunden']}/{a['geprueft']} woertlich")
+    print(f"B: vollstaendig {b['identitaet_vollstaendig']}/{b['n']}, ohne Falschangabe "
+          f"{b['ohne_falschangabe']}/{b['n']} | "
+          f"kontrast {b['komponenten']['kontrast']} | spalte {b['komponenten']['spalte']}")
+    print(f"C: richtig {c['richtig']}, teilweise {c['teilweise']}, falsch {c['falsch']}")
+    print(f"C wiederholte Schaetzung: {c['gleiche_schaetzung_fuer_mehrere_effekte']}")
     return 0
 
 

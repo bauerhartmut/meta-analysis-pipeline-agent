@@ -16,9 +16,13 @@
     "tabelle",
     "zeile",
     "spalte",
+    "zellbereich",
     "zitat"
   ],
-  "hinweis_koordinaten": "PDF-Seiten nur, wo ein PDF im Bestand liegt und die Tabelle im Textlayer auffindbar ist; sonst Sektion und Element-ID der XML. Keine erfundenen Seitenzahlen.",
+  "hinweis_koordinaten": "PDF-Seiten nur, wo ein PDF im Bestand liegt und Caption und Datenwert gemeinsam auf der Seite stehen; sonst Sektion und Element-ID der XML. Keine erfundenen Seiten.",
+  "gold_defekte": [
+    "S001/R001 mischt Einheiten: M_treatment 0.67520000000000002 und SD_treatment 0.2021 in Anteilen, SD_control 19.440000000000001 in Prozent."
+  ],
   "effekte": {
     "S001/R001": {
       "komponenten": {
@@ -57,11 +61,21 @@
           "wert": "Claude M (SD) | Human M (SD)",
           "status": "belegt",
           "fundstelle": "S001.txt:247"
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         }
       },
       "belegt": 7,
       "von": 7,
       "status": "vollstaendig",
+      "zellbereich": "Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)",
       "calculation_method": "mean_sd",
       "begruendung": null,
       "zitat": null,
@@ -105,11 +119,21 @@
           "wert": "Chatbot vs. Human Coefficient | SE",
           "status": "belegt",
           "fundstelle": "S002.txt:1026, 1032"
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         }
       },
       "belegt": 6,
       "von": 7,
       "status": "teilweise",
+      "zellbereich": null,
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": null,
@@ -153,11 +177,21 @@
           "wert": "Chatbot vs. Human Coefficient | SE",
           "status": "belegt",
           "fundstelle": "S002.txt:1043"
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         }
       },
       "belegt": 6,
       "von": 7,
       "status": "teilweise",
+      "zellbereich": null,
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": null,
@@ -175,7 +209,8 @@
           "status": "belegt",
           "fundstelle": "S003.txt: Sec4 (Results), Absatz 'Aggregate results'",
           "pdf_seite": null,
-          "element_id": "Sec4"
+          "element_id": "Sec4",
+          "im_bestand": false
         },
         "endpunkt": {
           "wert": "attitude change (5-point Likert scale)",
@@ -187,14 +222,16 @@
           "status": "belegt",
           "fundstelle": "S003.txt: Sec4 (post-debate agreement)",
           "pdf_seite": null,
-          "element_id": "Sec4"
+          "element_id": "Sec4",
+          "im_bestand": true
         },
         "kontrast": {
           "wert": "Human-AI (personalized) vs. Human-Human",
           "status": "belegt",
           "fundstelle": "S003.txt: Sec4",
           "pdf_seite": null,
-          "element_id": "Sec4"
+          "element_id": "Sec4",
+          "im_bestand": true
         },
         "zeile": {
           "wert": null,
@@ -206,12 +243,22 @@
           "status": "unbestimmt",
           "grund": "Spaltenkopf der Supplementary Table 4 nicht belegbar"
         },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": false,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
+        },
         "_zitat": "odds of greater agreement ... is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P < 0.01) higher in the Human-AI (personalized) condition",
         "_wert_abgeleitet": "odds_ratio = 1 + 0.812 = 1.812; im Text steht die relative Odds-Zunahme, kein Odds Ratio"
       },
       "belegt": 5,
       "von": 7,
       "status": "teilweise",
+      "zellbereich": null,
       "calculation_method": "or",
       "begruendung": null,
       "zitat": "odds of greater agreement ... is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P < 0.01) higher in the Human-AI (personalized) condition",
@@ -229,7 +276,8 @@
           "status": "belegt",
           "fundstelle": "S003.txt: Sec4 (Results), Absatz 'Aggregate results'",
           "pdf_seite": null,
-          "element_id": "Sec4"
+          "element_id": "Sec4",
+          "im_bestand": false
         },
         "endpunkt": {
           "wert": "attitude change (5-point Likert scale)",
@@ -241,14 +289,16 @@
           "status": "belegt",
           "fundstelle": "S003.txt: Sec4 (post-debate agreement)",
           "pdf_seite": null,
-          "element_id": "Sec4"
+          "element_id": "Sec4",
+          "im_bestand": true
         },
         "kontrast": {
           "wert": "Human-AI vs. Human-Human",
           "status": "belegt",
           "fundstelle": "S003.txt: Sec4",
           "pdf_seite": null,
-          "element_id": "Sec4"
+          "element_id": "Sec4",
+          "im_bestand": true
         },
         "zeile": {
           "wert": null,
@@ -260,12 +310,22 @@
           "status": "unbestimmt",
           "grund": "Spaltenkopf der Supplementary Table 4 nicht belegbar"
         },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": false,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
+        },
         "_zitat": "For the Human-AI (+21.9%, 95% CI [-16.2%, +77.3%], P = 0.30) ... there is insufficient evidence to conclude a difference",
         "_wert_abgeleitet": "odds_ratio = 1 + 0.219 = 1.219; relatives Mass, kein Odds Ratio"
       },
       "belegt": 5,
       "von": 7,
       "status": "teilweise",
+      "zellbereich": null,
       "calculation_method": "or",
       "begruendung": null,
       "zitat": "For the Human-AI (+21.9%, 95% CI [-16.2%, +77.3%], P = 0.30) ... there is insufficient evidence to conclude a difference",
@@ -308,11 +368,21 @@
           "wert": "Human M (SD) = control | AI M (SD) = treatment",
           "status": "belegt",
           "fundstelle": "S004.txt:344, 371"
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         }
       },
       "belegt": 7,
       "von": 7,
       "status": "vollstaendig",
+      "zellbereich": "Table 2, Zeile 'Policy Support', Spalten 'Human M (SD)' (2) und 'AI M (SD)' (3)",
       "calculation_method": "mean_sd",
       "begruendung": null,
       "zitat": null,
@@ -356,12 +426,22 @@
           "status": "belegt",
           "fundstelle": "S004.txt:344"
         },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
+        },
         "_begruendung": "Goldpaar mischt zwei Endpunkte: 3.85 (0.87) ist die AI-Spalte von Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die Human-Spalte von Behavioral Intention (S004.txt:393). Treatment und Kontrolle gehoeren zu verschiedenen Zielgroessen.",
         "_status": "unresolvable_reference"
       },
       "belegt": 6,
       "von": 7,
       "status": "unresolvable_reference",
+      "zellbereich": null,
       "calculation_method": "mean_sd",
       "begruendung": "Goldpaar mischt zwei Endpunkte: 3.85 (0.87) ist die AI-Spalte von Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die Human-Spalte von Behavioral Intention (S004.txt:393). Treatment und Kontrolle gehoeren zu verschiedenen Zielgroessen.",
       "zitat": null,
@@ -403,11 +483,21 @@
           "wert": null,
           "status": "unbestimmt",
           "grund": "kein Tabellenanker; Spalte nicht belegt"
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         }
       },
       "belegt": 3,
       "von": 7,
       "status": "teilweise",
+      "zellbereich": null,
       "calculation_method": "mean_sd",
       "begruendung": null,
       "zitat": null,
@@ -450,6 +540,15 @@
           "status": "unbestimmt",
           "grund": "kein Tabellenanker; Spalte nicht belegt"
         },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
+        },
         "_begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
         "_status": "quelle_fehlt",
         "_zitat": null
@@ -457,6 +556,7 @@
       "belegt": 3,
       "von": 7,
       "status": "quelle_fehlt",
+      "zellbereich": null,
       "calculation_method": "f",
       "begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
       "zitat": null,
@@ -499,6 +599,15 @@
           "status": "unbestimmt",
           "grund": "kein Tabellenanker; Spalte nicht belegt"
         },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": true,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
+        },
         "_begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
         "_status": "quelle_fehlt",
         "_zitat": null
@@ -506,6 +615,7 @@
       "belegt": 3,
       "von": 7,
       "status": "quelle_fehlt",
+      "zellbereich": null,
       "calculation_method": "mean_sd",
       "begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
       "zitat": null,
@@ -523,7 +633,8 @@
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3 (Results), Absatz 'Policy support'",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": false
         },
         "endpunkt": {
           "wert": "policy support (101-point scale)",
@@ -535,35 +646,49 @@
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3 (post-treatment policy support)",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
         },
         "kontrast": {
           "wert": "LLM vs. Human",
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3 (Supplemental Tables 1a/2a)",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
         },
         "zeile": {
           "wert": "Studie 1 (Smoking Ban), Kontrast LLM vs. Human",
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
         },
         "spalte": {
           "wert": "b (unstandardisierter Regressionskoeffizient)",
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": false,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         },
         "_zitat": "Study 1: t(892) = 0.27, p = 0.787, b = 0.26, 95% CI = [-1.60, 2.12], Bayes Factor (BF01) = 24.57",
         "_wert_abgeleitet": "SE_diff = (2.12 - (-1.60)) / 3.92 = 0.949 -> 0.95; die Quelle druckt kein SE, nur das 95%-CI"
       },
       "belegt": 7,
       "von": 7,
-      "status": "vollstaendig",
+      "status": "vollstaendig_zitiert",
+      "zellbereich": null,
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": "Study 1: t(892) = 0.27, p = 0.787, b = 0.26, 95% CI = [-1.60, 2.12], Bayes Factor (BF01) = 24.57",
@@ -581,7 +706,8 @@
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3 (Results), Absatz 'Policy support'",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": false
         },
         "endpunkt": {
           "wert": "policy support (101-point scale)",
@@ -593,35 +719,49 @@
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3 (post-treatment policy support)",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
         },
         "kontrast": {
           "wert": "LLM vs. Human",
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3 (Supplemental Tables 1a/2a)",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
         },
         "zeile": {
           "wert": "Studie 2 (Assault Weapons Ban), Kontrast LLM vs. Human",
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
         },
         "spalte": {
           "wert": "b (unstandardisierter Regressionskoeffizient)",
           "status": "belegt",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
-          "element_id": "Sec3"
+          "element_id": "Sec3",
+          "im_bestand": true
+        },
+        "_im_bestand": {
+          "studie": true,
+          "tabelle": false,
+          "endpunkt": true,
+          "zeitpunkt": true,
+          "kontrast": true,
+          "zeile": true,
+          "spalte": true
         },
         "_zitat": "Study 2: t(1501) = -0.84, p = 0.403, b = -0.52, 95% CI = [-1.74, 0.70], BF01 = 22.74",
         "_wert_abgeleitet": "SE_diff = (0.70 - (-1.74)) / 3.92 = 0.622 -> 0.62; aus dem CI"
       },
       "belegt": 7,
       "von": 7,
-      "status": "vollstaendig",
+      "status": "vollstaendig_zitiert",
+      "zellbereich": null,
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": "Study 2: t(1501) = -0.84, p = 0.403, b = -0.52, 95% CI = [-1.74, 0.70], BF01 = 22.74",
@@ -765,7 +905,9 @@
   "bilanz": {
     "vollstaendig": [
       "S001/R001",
-      "S004/R001",
+      "S004/R001"
+    ],
+    "vollstaendig_zitiert": [
       "S007/R001",
       "S007/R002"
     ],
@@ -786,7 +928,8 @@
     "offen": []
   },
   "zaehlung": {
-    "vollstaendig": 4,
+    "vollstaendig": 2,
+    "vollstaendig_zitiert": 2,
     "teilweise": 5,
     "unresolvable_reference": 1,
     "quelle_fehlt": 2,
@@ -794,7 +937,7 @@
   },
   "dimensionen": {
     "A_extraction": {
-      "definition": "Anteil der als 'berichtet' deklarierten Werte, die woertlich im Textlayer der Quelle stehen",
+      "definition": "Anteil der als 'berichtet' deklarierten Werte, die woertlich im Textlayer der Quelle stehen. Prueft Vorkommen, nicht Zuordnung - eine Zahl aus der falschen Zeile besteht hier.",
       "geprueft": 11,
       "gefunden": 11,
       "nicht_gefunden": 0,
@@ -823,77 +966,238 @@
       }
     },
     "B_source_attribution": {
-      "quelle": "phase20_definition/bewertung_v2.json",
-      "definition": "Tabelle, Kontrast, Zeile, Spalte gegen die Golddefinition",
+      "quelle": "phase20_definition/bewertung_v2.json, S004/R002 entkoppelt",
+      "definition": "Tabelle, Kontrast, Zeile, Spalte gegen die Golddefinition; unberechenbare Referenzzeilen zaehlen als nicht bewertbar",
       "komponenten": {
         "studie": {
           "richtig": 5,
           "falsch": 0,
-          "unbestimmt": 0
+          "unbestimmt": 0,
+          "nicht_bewertbar": 0
         },
         "tabelle": {
           "richtig": 4,
           "falsch": 1,
-          "unbestimmt": 0
+          "unbestimmt": 0,
+          "nicht_bewertbar": 0
         },
         "endpunkt": {
           "richtig": 0,
           "falsch": 0,
-          "unbestimmt": 5
+          "unbestimmt": 5,
+          "nicht_bewertbar": 0
         },
         "zeitpunkt": {
           "richtig": 0,
           "falsch": 0,
-          "unbestimmt": 5
+          "unbestimmt": 5,
+          "nicht_bewertbar": 0
         },
         "kontrast": {
           "richtig": 1,
-          "falsch": 4,
-          "unbestimmt": 0
+          "falsch": 3,
+          "unbestimmt": 0,
+          "nicht_bewertbar": 1
         },
         "zeile": {
           "richtig": 1,
           "falsch": 2,
-          "unbestimmt": 2
+          "unbestimmt": 2,
+          "nicht_bewertbar": 0
         },
         "spalte": {
           "richtig": 1,
-          "falsch": 4,
-          "unbestimmt": 0
+          "falsch": 3,
+          "unbestimmt": 0,
+          "nicht_bewertbar": 1
         }
       },
-      "identitaet_vollstaendig": 1,
+      "je_effekt": [
+        {
+          "id": "S001/R001",
+          "identitaet": {
+            "studie": "richtig",
+            "tabelle": "richtig",
+            "endpunkt": "unbestimmt",
+            "zeitpunkt": "unbestimmt",
+            "kontrast": "richtig",
+            "zeile": "richtig",
+            "spalte": "richtig"
+          },
+          "vollstaendig_korrekt": false,
+          "ohne_falschangabe": true
+        },
+        {
+          "id": "S002/R001",
+          "identitaet": {
+            "studie": "richtig",
+            "tabelle": "richtig",
+            "endpunkt": "unbestimmt",
+            "zeitpunkt": "unbestimmt",
+            "kontrast": "falsch",
+            "zeile": "unbestimmt",
+            "spalte": "falsch"
+          },
+          "vollstaendig_korrekt": false,
+          "ohne_falschangabe": false
+        },
+        {
+          "id": "S002/R002",
+          "identitaet": {
+            "studie": "richtig",
+            "tabelle": "falsch",
+            "endpunkt": "unbestimmt",
+            "zeitpunkt": "unbestimmt",
+            "kontrast": "falsch",
+            "zeile": "falsch",
+            "spalte": "falsch"
+          },
+          "vollstaendig_korrekt": false,
+          "ohne_falschangabe": false
+        },
+        {
+          "id": "S004/R001",
+          "identitaet": {
+            "studie": "richtig",
+            "tabelle": "richtig",
+            "endpunkt": "unbestimmt",
+            "zeitpunkt": "unbestimmt",
+            "kontrast": "falsch",
+            "zeile": "falsch",
+            "spalte": "falsch"
+          },
+          "vollstaendig_korrekt": false,
+          "ohne_falschangabe": false
+        },
+        {
+          "id": "S004/R002",
+          "identitaet": {
+            "studie": "richtig",
+            "tabelle": "richtig",
+            "endpunkt": "unbestimmt",
+            "zeitpunkt": "unbestimmt",
+            "kontrast": "nicht_bewertbar",
+            "zeile": "unbestimmt",
+            "spalte": "nicht_bewertbar"
+          },
+          "vollstaendig_korrekt": false,
+          "ohne_falschangabe": false
+        }
+      ],
+      "identitaet_vollstaendig": 0,
+      "ohne_falschangabe": 1,
       "n": 5
     },
     "C_statistical_interpretation": {
-      "definition": "wurde der geforderte Statistikktyp geliefert und sind alle Pflichtfelder berichtet (nicht abgeleitet)?",
-      "richtig": 2,
+      "definition": "Stimmen die gelieferten Pflichtwerte mit dem Goldwert ueberein (einheitenbewusst), und wurde der geforderte Statistikktyp geliefert?",
+      "richtig": 0,
       "teilweise": 1,
-      "falsch": 2,
+      "falsch": 4,
+      "unbestimmt": 0,
+      "gleiche_schaetzung_fuer_mehrere_effekte": {
+        "0.125": [
+          "S002/R001",
+          "S002/R002"
+        ]
+      },
       "je_effekt": {
         "S001/R001": {
           "methode": "mean_sd",
+          "urteil": "teilweise",
+          "felder": {
+            "M_treatment": {
+              "geliefert": 67.52,
+              "gold": 0.6752,
+              "richtig": true,
+              "herkunft": "berichtet"
+            },
+            "SD_treatment": {
+              "geliefert": 20.21,
+              "gold": 0.2021,
+              "richtig": true,
+              "herkunft": "berichtet"
+            },
+            "n_treatment": {
+              "geliefert": 695.0,
+              "gold": 354.0,
+              "richtig": false,
+              "herkunft": "abgeleitet"
+            },
+            "M_control": {
+              "geliefert": 59.91,
+              "gold": 0.5991,
+              "richtig": true,
+              "herkunft": "berichtet"
+            },
+            "SD_control": {
+              "geliefert": 19.44,
+              "gold": 19.44,
+              "richtig": true,
+              "herkunft": "berichtet"
+            },
+            "n_control": {
+              "geliefert": 695.0,
+              "gold": 354.0,
+              "richtig": false,
+              "herkunft": "abgeleitet"
+            }
+          },
           "fehlende_felder": [],
-          "nur_abgeleitet": [
+          "falsche_werte": [
             "n_treatment",
             "n_control"
-          ],
-          "urteil": "teilweise"
+          ]
         },
         "S002/R001": {
           "methode": "md_se",
+          "urteil": "falsch",
+          "felder": {
+            "M_diff": {
+              "geliefert": 0.125,
+              "gold": 0.014,
+              "richtig": false,
+              "herkunft": "berichtet"
+            },
+            "SE_diff": {
+              "geliefert": 0.016,
+              "gold": 0.027,
+              "richtig": false,
+              "herkunft": "berichtet"
+            }
+          },
           "fehlende_felder": [],
-          "nur_abgeleitet": [],
-          "urteil": "richtig"
+          "falsche_werte": [
+            "M_diff",
+            "SE_diff"
+          ]
         },
         "S002/R002": {
           "methode": "md_se",
+          "urteil": "falsch",
+          "felder": {
+            "M_diff": {
+              "geliefert": 0.125,
+              "gold": -0.059,
+              "richtig": false,
+              "herkunft": "berichtet"
+            },
+            "SE_diff": {
+              "geliefert": 0.016,
+              "gold": 0.025,
+              "richtig": false,
+              "herkunft": "berichtet"
+            }
+          },
           "fehlende_felder": [],
-          "nur_abgeleitet": [],
-          "urteil": "richtig"
+          "falsche_werte": [
+            "M_diff",
+            "SE_diff"
+          ]
         },
         "S004/R001": {
           "methode": "mean_sd",
+          "urteil": "falsch",
+          "felder": {},
           "fehlende_felder": [
             "M_treatment",
             "SD_treatment",
@@ -902,11 +1206,12 @@
             "SD_control",
             "n_control"
           ],
-          "nur_abgeleitet": [],
-          "urteil": "falsch"
+          "falsche_werte": []
         },
         "S004/R002": {
           "methode": "mean_sd",
+          "urteil": "falsch",
+          "felder": {},
           "fehlende_felder": [
             "M_treatment",
             "SD_treatment",
@@ -915,8 +1220,7 @@
             "SD_control",
             "n_control"
           ],
-          "nur_abgeleitet": [],
-          "urteil": "falsch"
+          "falsche_werte": []
         }
       }
     }
