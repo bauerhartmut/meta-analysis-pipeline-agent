@@ -3,29 +3,45 @@
 
 Fuenf Klassen je Effekt:
   1 korrekte Freigabe
-  2 korrekte Ablehnung
+  2 korrekte Enthaltung: Die Quelle traegt den Vertrag nicht.
   3 falsche Freigabe
-  4 unnoetige Ablehnung
-  5 nicht entscheidbar (Vertrag unvollstaendig oder Quelle fehlt)
+  4 unnoetige Ablehnung: Die Quelle traegt den Vertrag, freigegeben wurde nicht.
+  5 nicht entscheidbar: Vertrag unvollstaendig oder Quelle fehlt.
 
-Ein konservativer Validator, der alles ablehnt, verbessert dadurch weder
-Abdeckung noch Praezedenz - er erzeugt Klasse 4.
+Die entscheidende Praezisierung gegenueber der ersten Fassung: "moeglich"
+bedeutet "aus der Quelle belegbar", nicht "in der Modellantwort enthalten".
+Sonst wuerde ein Validator, der alles ablehnt, als perfekte korrekte
+Enthaltung zaehlen - und eine verfehlte Extraktion als Erfolg.
+
+Klasse 1 prueft die tatsaechlich ausgewaehlten Werte, nicht irgendeinen
+Treffer im Kandidatenpool. Ein korrekter Wert in einer falschen Spalte darf
+keine korrekte Freigabe erzeugen.
 """
 
 from __future__ import annotations
 
 import csv
 import json
+import re
 from pathlib import Path
 
 from phase22_kern import (BASIS, auswaehlen, kandidaten_bauen, konstruiere,
                           lade_lauf, lade_schema, lade_v4, norm, resolver,
-                          validator, vertrag_bauen, zahl)
+                          tabellen_id, validator, vertrag_bauen, zahl)
 
 ZIEL = BASIS / "phase23_vergleich"
+QUELLEN = BASIS / "arxiv_2512.01431" / "primaerstudien"
+KLASSEN = {
+    1: "freigegeben und vollstaendig korrekt",
+    2: "abgelehnt, obwohl die Quelle den Vertrag nicht traegt",
+    3: "freigegeben, aber Wert oder Quellenzuordnung falsch",
+    4: "abgelehnt, obwohl die Quelle eine korrekte Konstruktion traegt",
+    5: "nicht entscheidbar: Vertrag unvollstaendig oder Quelle fehlt",
+}
 
 
 def einheitenbewusst(geliefert: float, gold: float) -> float:
+    """Toleriert den bekannten Prozent-/Proportionswechsel, nicht Beliebiges."""
     if abs(gold) <= 1.5 and abs(geliefert) > 1.5:
         return geliefert / 100
     if abs(gold) > 1.5 and abs(geliefert) <= 1.5 and abs(geliefert) > 0:
@@ -41,12 +57,56 @@ def lade_gold() -> dict:
                 for z in csv.DictReader(f, delimiter=";") if z.get("Study_ID")}
 
 
-def antwort_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
-    """Haette diese Antwort ohne Validator einen korrekten Effekt ergeben?"""
+def pdf_vorhanden(ident: str) -> bool:
+    """Der Vision-Lauf braucht ein PDF, nicht nur ein Textlayer."""
+    return (QUELLEN / f"{ident.split('/')[0]}.pdf").exists()
+
+
+def quelle_belegbar(vertrag: dict, gold: dict) -> bool:
+    """Traegt die Quelle die Pflichtfelder?
+
+    Nachweis ist die Goldzeile: Fehlt dort ein Pflichtfeld, ist die
+    Belegbarkeit fuer diesen Lauf nicht nachgewiesen. Das ist bewusst
+    konservativ und keine Aussage darueber, ob das Feld irgendwo im Paper
+    steht - nur darueber, ob der Referenzdatensatz es traegt.
+    """
+    if not vertrag.get("vollstaendig"):
+        return False
+    return all(zahl(gold.get(f)) is not None for f in vertrag["benoetigt"])
+
+
+def tabellenzeile_belegt(pdf: str, caption: str | None) -> bool:
+    """Traegt die Caption ohne Tabellennummer den Vertrag trotzdem?
+
+    Regel (abweichung_02.md): Nennt der Kandidat keine Tabellennummer, gilt
+    die Tabelle als belegt, wenn seine Caption wortgleich im Quelltext des
+    Papers steht. Dann ist es eine echte, gedruckte Caption dieses Papers -
+    nur ohne Nummer. Sonst bleibt die Tabellenpruefung offen.
+    """
+    if not caption or len(norm(caption)) < 25:
+        return False
+    txt = QUELLEN / pdf.replace(".pdf", ".txt")
+    if not txt.exists():
+        return False
+    for kod in ("utf-8", "cp1252", "latin-1"):
+        try:
+            quelle = norm(txt.read_text(encoding=kod))
+            break
+        except UnicodeDecodeError:
+            continue
+    else:
+        return False
+    flach = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
+    return flach(caption)[:40] in flach(quelle)
+
+
+def pool_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
+    """Diagnose: Haette der Kandidatenpool ohne Validator einen korrekten
+    Effekt hergegeben? Diese Frage ist bewusst pool-basiert; sie entscheidet
+    NICHT ueber Klasse 1. Klasse 1 prueft die Auswahl.
+    """
     gruende = []
     soll = norm(vertrag["zeilenlabel_soll"])
-    # Nur Kandidaten der Vertragszeile bewerten - sonst wuerde der erste
-    # Pool-Treffer ueber die ganze Antwort entscheiden.
     zeile_ks = [k for k in ks if norm(k.get("zeile")) == soll]
     for f in vertrag["benoetigt"]:
         kand = [k for k in zeile_ks if k["feld"] == f and k["herkunft"] == "berichtet"]
@@ -63,6 +123,54 @@ def antwort_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
     if not zeile_ks:
         gruende.append(f"keine Zeile '{vertrag['zeilenlabel_soll']}'")
     return (not gruende), sorted(set(gruende))
+
+
+def auswahl_ist_korrekt(auswahl: dict, vertrag: dict,
+                         gold: dict) -> tuple[bool, list[str]]:
+    """Prueft genau die Werte, aus denen der Effekt gebaut wird.
+
+    Wert, Zeile, Herkunft, Tabelle und Zeitpunkt. Die Armspalte ist bereits
+    durch Resolver und Validator gebunden; hier wird sie nicht neu erfunden.
+    """
+    gruende = []
+    felder = auswahl.get("felder") or {}
+    for f in vertrag["benoetigt"]:
+        k = felder.get(f)
+        if not k:
+            gruende.append(f"{f} nicht ausgewaehlt")
+            continue
+        g = zahl(gold.get(f))
+        if g is None:
+            gruende.append(f"{f} kein Goldwert")
+        elif k.get("wert") is None or abs(einheitenbewusst(k["wert"], g) - g) \
+                > max(5e-4, abs(g) * 1e-6):
+            gruende.append(f"{f} {k.get('wert')} statt {g}")
+        if norm(k.get("zeile")) != norm(vertrag["zeilenlabel_soll"]):
+            gruende.append(f"{f} Zeile {k.get('zeile')!r}")
+        if norm(k.get("herkunft")) != "berichtet":
+            gruende.append(f"{f} Herkunft {k.get('herkunft')!r}")
+        soll_tab = tabellen_id(vertrag.get("tabelle_soll"))
+        ist_tab = tabellen_id(k.get("tabelle"))
+        if soll_tab and ist_tab and soll_tab != ist_tab:
+            gruende.append(f"{f} Tabelle {ist_tab} statt {soll_tab}")
+        zp = norm(k.get("zeitpunkt"))
+        if zp and zp not in ("unbestimmt", "unklar", "nicht_verfuegbar") \
+                and zp != norm(vertrag["zeitpunkt"]):
+            gruende.append(f"{f} Zeitpunkt {k.get('zeitpunkt')!r}")
+    return (not gruende), sorted(set(gruende))
+
+
+def klassifiziere(vertrag: dict, urteil: dict, auswahl_korrekt: bool,
+                  quelle_traegt: bool, hat_pdf: bool,
+                  tabelle_belegt: bool) -> int:
+    """Die fuenf Klassen - eine Funktion fuer Runner und Rueckvergleich."""
+    if not vertrag.get("vollstaendig") or not hat_pdf:
+        return 5
+    if urteil.get("freigabe"):
+        if auswahl_korrekt and (urteil.get("tabelle_pruefbar") or tabelle_belegt):
+            return 1
+        return 3
+    return 4 if quelle_traegt else 2
 
 
 def main() -> int:
@@ -90,23 +198,28 @@ def main() -> int:
         aus = auswaehlen(ks, vertrag, res)
         urteil = validator(ks, vertrag, res, aus)
         effekt_wert = konstruiere(vertrag, urteil, aus)
-        korrekt, gruende = antwort_ist_korrekt(ident, ks, vertrag, gold[ident])
+        pool_ok, pool_gruende = pool_ist_korrekt(ident, ks, vertrag, gold[ident])
+        auswahl_ok, auswahl_gruende = auswahl_ist_korrekt(aus, vertrag, gold[ident])
+        traegt = quelle_belegbar(vertrag, gold[ident])
+        captions = {k.get("tabelle") for k in ks if k.get("tabelle")}
+        belegt = any(tabellenzeile_belegt(f"{ident.split('/')[0]}.pdf", c)
+                     for c in captions)
+        k = klassifiziere(vertrag, urteil, auswahl_ok, traegt,
+                          pdf_vorhanden(ident), belegt)
 
-        if urteil["freigabe"] and korrekt:
-            k = 1
-        elif urteil["freigabe"] and not korrekt:
-            k = 3
-        elif not urteil["freigabe"] and korrekt:
-            k = 4
-        else:
-            k = 2
         klassen[str(k)].append(ident)
-        details[ident] = {"klasse": k, "freigabe": urteil["freigabe"],
-                          "codes": urteil["codes"], "effekt": effekt_wert,
-                          "antwort_korrekt": korrekt, "gruende": gruende}
+        details[ident] = {
+            "klasse": k, "freigabe": urteil["freigabe"],
+            "codes": urteil["codes"], "effekt": effekt_wert,
+            "quelle_belegbar": traegt, "pdf_vorhanden": pdf_vorhanden(ident),
+            "tabelle_durch_caption_belegt": belegt,
+            "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
+            "pool_korrekt": pool_ok, "pool_gruende": pool_gruende,
+            "auswahl_korrekt": auswahl_ok, "auswahl_gruende": auswahl_gruende,
+        }
 
     freigaben = len(klassen["1"]) + len(klassen["3"])
-    bewertbar = len(klassen["1"]) + len(klassen["2"]) + len(klassen["3"]) + len(klassen["4"])
+    bewertbar = sum(len(klassen[str(i)]) for i in (1, 2, 3, 4))
     kennzahlen = {
         "praezedenz": round(len(klassen["1"]) / freigaben, 3) if freigaben else None,
         "abdeckung": round(freigaben / bewertbar, 3) if bewertbar else None,
@@ -118,18 +231,17 @@ def main() -> int:
     vertragsfaehig = [i for i, v in v4["effekte"].items()
                       if vertrag_bauen(i, v, schema.get(i))["vollstaendig"]]
     out = {"phase": "23C",
-           "definition": {str(i): t for i, t in enumerate([
-               "", "freigegeben und vollstaendig korrekt", "abgelehnt, obwohl keine "
-               "korrekte Konstruktion moeglich war", "freigegeben, aber falsch",
-               "abgelehnt, obwohl eine korrekte Konstruktion moeglich gewesen waere",
-               "nicht entscheidbar: Vertrag unvollstaendig oder Quelle fehlt"], 1)},
+           "definition": {str(i): t for i, t in KLASSEN.items()},
+           "hinweis": "Klasse 2/4 entscheidet die Quelle, nicht die Antwort. "
+                      "pool_korrekt ist nur eine Diagnose; Klasse 1 prueft die Auswahl.",
            "klassen": {k: {"effekte": v, "anzahl": len(v)} for k, v in klassen.items()},
            "kennzahlen": kennzahlen,
            "details": details,
            "abdeckung_der_stichprobe": {
                "vertragsfaehig": len(vertragsfaehig),
                "mit_phase19_antwort": len([i for i in vertragsfaehig if i in lauf]),
-               "ohne_antwort": [i for i in vertragsfaehig if i not in lauf]}}
+               "ohne_antwort": [i for i in vertragsfaehig if i not in lauf],
+               "mit_pdf": [i for i in vertragsfaehig if pdf_vorhanden(i)]}}
     (ZIEL / "fehlerklassen.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 

@@ -1,0 +1,301 @@
+{
+  "phase": "23-Audit-vor-Lauf",
+  "status": "bestanden",
+  "zeitpunkt": "2026-12-01T13:00:31+01:00",
+  "pruefungen": [
+    {
+      "kennung": "1a",
+      "frage": "Sind die vier vertragsfaehigen Effekte unabhaengig bewertbar?",
+      "status": "bestanden",
+      "befund": "Vier vollstaendige Vertraege, aber nur zwei PDFs. Die vier Effekte stammen aus drei Studien; S007/R001 und R002 sind zwei Experimente derselben Studie. Der Lauf umfasst n=2 aus zwei Studien.",
+      "evidenz": {
+        "vertragsfaehig": [
+          "S001/R001",
+          "S004/R001",
+          "S007/R001",
+          "S007/R002"
+        ],
+        "pdf": {
+          "S001/R001": true,
+          "S002/R001": true,
+          "S002/R002": true,
+          "S003/R001": false,
+          "S003/R002": false,
+          "S004/R001": true,
+          "S004/R002": true,
+          "S005/R001": false,
+          "S006/R001": false,
+          "S006/R002": false,
+          "S007/R001": false,
+          "S007/R002": false
+        },
+        "studien": [
+          "S001",
+          "S004",
+          "S007"
+        ],
+        "lauf": [
+          "S001/R001",
+          "S004/R001"
+        ],
+        "lauf_studien": [
+          "S001",
+          "S004"
+        ]
+      }
+    },
+    {
+      "kennung": "1b",
+      "frage": "Ist S007 ein gleichwertiger vierter Effekt?",
+      "status": "bestanden",
+      "befund": "Nein. S007 hat kein PDF, und SE_diff ist aus dem 95%-CI abgeleitet; der Validator akzeptiert nur `berichtet`. S007 ist kein einfacher vierter Effekt, sondern eine andere Extraktionsaufgabe.",
+      "evidenz": {
+        "pdf": false,
+        "abgeleitet": "SE_diff = (2.12 - (-1.60)) / 3.92 = 0.949 -> 0.95; die Quelle druckt kein SE, nur das 95%-CI",
+        "zulaessige_herkunft": [
+          "berichtet"
+        ]
+      }
+    },
+    {
+      "kennung": "1c",
+      "frage": "Traegt die Quelle die zwei Lauf-Effekte?",
+      "status": "bestanden",
+      "befund": "S001/R001 und S004/R001 haben alle Pflichtfelder in der Goldzeile; beide PDFs sind vorhanden.",
+      "evidenz": {
+        "S001/R001": true,
+        "S004/R001": true
+      }
+    },
+    {
+      "kennung": "2a",
+      "frage": "Sind die Goldreferenzen fuer A und B identisch?",
+      "status": "bestanden",
+      "befund": "Der Runner liest je Effekt genau eine Goldzeile (`gold = ALLE_GOLD[ident]`) und uebergibt dieselbe Zeile an beide bewerte-Aufrufe.",
+      "evidenz": {
+        "gold_zuweisung": true,
+        "bewerte_aufrufe": 2,
+        "gleiche_goldvariable": true,
+        "effects_raw_sha256": "8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd"
+      }
+    },
+    {
+      "kennung": "2b",
+      "frage": "Beeinflusst Gold die Konstruktion?",
+      "status": "bestanden",
+      "befund": "Eine manipulierte Goldzeile aendert nur die Bewertung, nicht Auswahl, Freigabe, Codes, Effekt oder Kandidaten.",
+      "evidenz": {
+        "klasse_original": 1,
+        "klasse_manipuliert": 3,
+        "effekt": {
+          "typ": "mean_diff",
+          "wert": -0.04,
+          "se": 0.060861,
+          "eingaben": {
+            "M_treatment": 4.17,
+            "SD_treatment": 0.62,
+            "n_treatment": 174,
+            "M_control": 4.21,
+            "SD_control": 0.51,
+            "n_control": 174
+          }
+        }
+      }
+    },
+    {
+      "kennung": "3a",
+      "frage": "Erzeugen Plan und Runner denselben B1-Prompt?",
+      "status": "bestanden",
+      "befund": "Beide importieren `prompt_b_bauen` aus `phase23_prompts`; der Plan protokolliert den instanziierten Prompt samt Hash.",
+      "evidenz": {
+        "S001/R001": {
+          "gleich": true,
+          "sha256": "c04b94a7f43fc1cacb425b1925433113606ab40dfb22e14c47fab725165269d6",
+          "plan_sha256": "c04b94a7f43fc1cacb425b1925433113606ab40dfb22e14c47fab725165269d6"
+        },
+        "S004/R001": {
+          "gleich": true,
+          "sha256": "ba16120d5cff4ba7120f50d0fb65ce25c0e006edf1788664a27008268a046d32",
+          "plan_sha256": "ba16120d5cff4ba7120f50d0fb65ce25c0e006edf1788664a27008268a046d32"
+        }
+      }
+    },
+    {
+      "kennung": "3b",
+      "frage": "Ist Bedingung A der unveraenderte Phase-19-Prompt?",
+      "status": "bestanden",
+      "befund": "Die A1-Hashes stimmen mit den in Phase 19 gespeicherten Prompt-Hashes ueberein.",
+      "evidenz": {
+        "S001/R001": {
+          "sha256": "cb9db0c1722dfc7978d9a42cd067b6d17a6935816e35922fd9a227e3f1f11ae7",
+          "phase19": "cb9db0c1722dfc7978d9a42cd067b6d17a6935816e35922fd9a227e3f1f11ae7"
+        },
+        "S004/R001": {
+          "sha256": "d30dab1587ccebec9d828bb00c2b4a107c83a7423d4432e082d2c628ed05baa9",
+          "phase19": "d30dab1587ccebec9d828bb00c2b4a107c83a7423d4432e082d2c628ed05baa9"
+        }
+      }
+    },
+    {
+      "kennung": "3c",
+      "frage": "Sind Modell, Temperatur und Promptfunktion identisch?",
+      "status": "bestanden",
+      "befund": "Beide Bedingungen nutzen dasselbe Modell, dieselbe Temperatur, dieselbe maximale Tokenzahl, dieselbe Seitenrenderung und dieselbe Promptfunktion. Der Unterschied ist der Promptinhalt: A1 identifiziert die Struktur, B1 listet Kandidaten zum Vertrag. B hat damit zwei Kandidatenquellen (B1+B2); das ist die Intervention, kein Messfehler, muss aber im Bericht stehen.",
+      "evidenz": {
+        "modell": "hessian.ai/qwen3-vl-30b-a3b-instruct-awq",
+        "temperatur": 0.0,
+        "max_tokens": 900,
+        "promptfunktion_identisch": true
+      }
+    },
+    {
+      "kennung": "4a",
+      "frage": "Werden Antworten, Kandidaten und Entscheidungen getrennt abgelegt?",
+      "status": "bestanden",
+      "befund": "Der Runner schreibt pro Aufruf Prompt, Rohantwort, Kandidaten und Meta getrennt; die Entscheidung steht in `ergebnis.json`. `bewerte` schreibt nichts und veraendert keine Kandidaten.",
+      "evidenz": {
+        "suffixe": [
+          ".prompt.txt",
+          ".antwort.txt",
+          ".kandidaten.json",
+          ".meta.json",
+          "ergebnis.json"
+        ],
+        "bewerte_schreibt_nicht": true,
+        "kandidaten_signatur": [
+          "ident",
+          "antwort"
+        ],
+        "protokoll_vor_bewertung": true
+      }
+    },
+    {
+      "kennung": "4b",
+      "frage": "Existiert noch kein Laufergebnis?",
+      "status": "bestanden",
+      "befund": "Vor dem ersten Aufruf darf keine Ergebnisdatei existieren; sonst waere der Bericht nach dem Lauf geschrieben.",
+      "evidenz": {
+        "ergebnis_json": false
+      }
+    },
+    {
+      "kennung": "5a",
+      "frage": "Veraendert die Auswertung die Kandidaten?",
+      "status": "bestanden",
+      "befund": "Zweimaliges Parsen derselben Rohantwort liefert denselben Pool; `bewerte` veraendert ihn auch mit manipuliertem Gold nicht.",
+      "evidenz": {
+        "kandidaten": 6
+      }
+    },
+    {
+      "kennung": "5b",
+      "frage": "Steht der Blindcheck vor jedem Modellaufruf?",
+      "status": "bestanden",
+      "befund": "Vor jedem der vier moeglichen Aufrufe (A1, A2, B1, B2) wird der instanziierte Prompt gegen die Goldtokens geprueft; bei einem Treffer bricht der Runner ab.",
+      "evidenz": {
+        "pruefe_blind_aufrufe": 4,
+        "reihenfolge": true
+      }
+    },
+    {
+      "kennung": "5c",
+      "frage": "Enthaelt der B1-Prompt Goldwerte?",
+      "status": "bestanden",
+      "befund": "Der instanziierte B1-Prompt fuer S001 enthaelt keinen Goldwert.",
+      "evidenz": {
+        "treffer": []
+      }
+    },
+    {
+      "kennung": "6a",
+      "frage": "Ist die Vergleichseinheit vor dem Lauf festgelegt?",
+      "status": "bestanden",
+      "befund": "Nachtrag 01 legt die Prioritaet (falsche Freigabe vor Abdeckung), die quellenbasierte Klasse 2/4 und die aktuelle Hashliste fest.",
+      "evidenz": {
+        "datei": "nachtrag_01.md",
+        "fehlende_begriffe": [],
+        "aktuelle_hashes": true
+      }
+    },
+    {
+      "kennung": "6b",
+      "frage": "Ist der Bericht auf den Vorlauf-Audit umgestellt?",
+      "status": "bestanden",
+      "befund": "Der Bericht verweist auf Nachtrag 01 und den Audit, weist Klasse 4 mit zwei Effekten und die korrekte Enthaltung mit 0,0 aus.",
+      "evidenz": {
+        "bericht": "bericht.md"
+      }
+    },
+    {
+      "kennung": "6c",
+      "frage": "Sind die alten fuenf Klassen korrigiert?",
+      "status": "bestanden",
+      "befund": "Klasse 2 ist leer; S001/R001 und S004/R001 sind Klasse 4, weil ihre Quelle die Pflichtfelder traegt. Die korrekte Enthaltung ist 0,0, nicht 1,0.",
+      "evidenz": {
+        "klassen": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 2,
+          "5": 3
+        },
+        "kennzahlen": {
+          "praezedenz": null,
+          "abdeckung": 0.0,
+          "korrekte_enthaltung": 0.0,
+          "fehlfreigaberate": null
+        }
+      }
+    },
+    {
+      "kennung": "6d",
+      "frage": "Bestaetigt der Trockenlauf die neue Klassifikation?",
+      "status": "bestanden",
+      "befund": "Beide Phase-19-Antworten sind Klasse 4: Die Quelle traegt den Effekt, die Antwort nicht.",
+      "evidenz": {
+        "S001/R001": 4,
+        "S004/R001": 4
+      }
+    },
+    {
+      "kennung": "7",
+      "frage": "Sind die fuenf Klassen korrekt operationalisiert?",
+      "status": "bestanden",
+      "befund": "Klasse 1 prueft die ausgewaehlten Werte; ein falscher ausgewaehlter Wert ergibt Klasse 3. Ohne Antwort und mit belegbarer Quelle ergibt Klasse 4, ohne Belegbarkeit Klasse 2. Eine Freigabe ohne Tabellenpruefung ergibt Klasse 3, nicht Klasse 1.",
+      "evidenz": {
+        "korrekt": 1,
+        "falscher_wert": 3,
+        "leer": 4,
+        "quelle_nicht_belegbar": 2,
+        "ohne_tabelle": 3,
+        "pdf_fehlt": 5,
+        "caption_belegt": 1,
+        "tabelle_offen": 3
+      }
+    },
+    {
+      "kennung": "8",
+      "frage": "Sind die eingefrorenen Hashes aktuell und dokumentiert?",
+      "status": "bestanden",
+      "befund": "Die Praeregistrierung nennt fuer phase22_kern und phase22_tests aeltere Hashes. Beide sind durch Abweichung 03 bzw. Nachtrag 01 dokumentiert; alle anderen Hashes stimmen.",
+      "evidenz": {
+        "stale": [
+          {
+            "datei": "scripts/phase22_kern.py",
+            "praeregistrierung": "1f76c2f9",
+            "aktuell": "38bbf79ffa6e"
+          },
+          {
+            "datei": "scripts/phase22_tests.py",
+            "praeregistrierung": "eb5cc2d7",
+            "aktuell": "7a67aa77121e"
+          }
+        ],
+        "nicht_dokumentiert": [],
+        "eingefroren": "eingefroren.json"
+      }
+    }
+  ],
+  "fehler": [],
+  "hinweis": "Kein Modellaufruf. Dieses Audit ist lesend; es schreibt nur die Auditartefakte und eingefroren.json."
+}

@@ -1,53 +1,221 @@
 {
-  "S001/R001": {
-    "kandidaten": 6,
-    "resolver": "aufgeloest",
-    "auswahl": {
-      "M_treatment": 67.52,
-      "SD_treatment": 20.21,
-      "M_control": 59.91,
-      "SD_control": 19.44
+  "status": "trockenlauf",
+  "kein_netz": true,
+  "effekte": {
+    "S001/R001": {
+      "kandidaten_anzahl": 6,
+      "resolver": "aufgeloest",
+      "auswahl": {
+        "M_treatment": {
+          "id": "S001/R001#1",
+          "wert": 67.52,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        "SD_treatment": {
+          "id": "S001/R001#2",
+          "wert": 20.21,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        "M_control": {
+          "id": "S001/R001#3",
+          "wert": 59.91,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        "SD_control": {
+          "id": "S001/R001#4",
+          "wert": 19.44,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        }
+      },
+      "freigabe": false,
+      "codes": [
+        "V15_feld_in_falscher_spalte",
+        "V18_armspalte_fehlt",
+        "V2_feld_fehlt"
+      ],
+      "tabelle_pruefbar": true,
+      "tabelle_durch_caption_belegt": true,
+      "quelle_belegbar": true,
+      "pdf_vorhanden": true,
+      "pool_korrekt": false,
+      "pool_gruende": [
+        "n_control fehlt",
+        "n_treatment fehlt"
+      ],
+      "auswahl_korrekt": false,
+      "auswahl_gruende": [
+        "n_control nicht ausgewaehlt",
+        "n_treatment nicht ausgewaehlt"
+      ],
+      "klasse": 4,
+      "effekt": null,
+      "kandidaten": [
+        {
+          "id": "S001/R001#1",
+          "effekt": "S001/R001",
+          "feld": "M_treatment",
+          "statistik": "M",
+          "wert": 67.52,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001#2",
+          "effekt": "S001/R001",
+          "feld": "SD_treatment",
+          "statistik": "SD",
+          "wert": 20.21,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001#3",
+          "effekt": "S001/R001",
+          "feld": "M_control",
+          "statistik": "M",
+          "wert": 59.91,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001#4",
+          "effekt": "S001/R001",
+          "feld": "SD_control",
+          "statistik": "SD",
+          "wert": 19.44,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S001/R001#5",
+          "effekt": "S001/R001",
+          "feld": "n_treatment",
+          "statistik": "n",
+          "wert": 695.0,
+          "einheit": "n",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "t (df)",
+          "zeitpunkt": null,
+          "herkunft": "abgeleitet"
+        },
+        {
+          "id": "S001/R001#6",
+          "effekt": "S001/R001",
+          "feld": "n_control",
+          "statistik": "n",
+          "wert": 695.0,
+          "einheit": "n",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "t (df)",
+          "zeitpunkt": null,
+          "herkunft": "abgeleitet"
+        }
+      ],
+      "kandidaten_sha256": "c71ef481152889a4cb3688c13347ace46112ba56b537c99ede2d41cd5ed76143"
     },
-    "freigabe": false,
-    "codes": [
-      "V15_feld_in_falscher_spalte",
-      "V18_armspalte_fehlt",
-      "V2_feld_fehlt"
-    ],
-    "tabelle_pruefbar": true,
-    "tabelle_durch_caption_belegt": true,
-    "korrekt": false,
-    "gruende": [
-      "n_control fehlt",
-      "n_treatment fehlt"
-    ],
-    "klasse": 2,
-    "effekt": null
-  },
-  "S004/R001": {
-    "kandidaten": 2,
-    "resolver": "unbestimmt",
-    "auswahl": {},
-    "freigabe": false,
-    "codes": [
-      "V18_armspalte_fehlt",
-      "V2_feld_fehlt",
-      "V6_arm_widerspruch",
-      "V7_statistiktyp_falsch"
-    ],
-    "tabelle_pruefbar": false,
-    "tabelle_durch_caption_belegt": true,
-    "korrekt": false,
-    "gruende": [
-      "M_control fehlt",
-      "M_treatment fehlt",
-      "SD_control fehlt",
-      "SD_treatment fehlt",
-      "keine Zeile 'Policy Support'",
-      "n_control fehlt",
-      "n_treatment fehlt"
-    ],
-    "klasse": 2,
-    "effekt": null
+    "S004/R001": {
+      "kandidaten_anzahl": 2,
+      "resolver": "unbestimmt",
+      "auswahl": {},
+      "freigabe": false,
+      "codes": [
+        "V18_armspalte_fehlt",
+        "V2_feld_fehlt",
+        "V6_arm_widerspruch",
+        "V7_statistiktyp_falsch"
+      ],
+      "tabelle_pruefbar": false,
+      "tabelle_durch_caption_belegt": true,
+      "quelle_belegbar": true,
+      "pdf_vorhanden": true,
+      "pool_korrekt": false,
+      "pool_gruende": [
+        "M_control fehlt",
+        "M_treatment fehlt",
+        "SD_control fehlt",
+        "SD_treatment fehlt",
+        "keine Zeile 'Policy Support'",
+        "n_control fehlt",
+        "n_treatment fehlt"
+      ],
+      "auswahl_korrekt": false,
+      "auswahl_gruende": [
+        "M_control nicht ausgewaehlt",
+        "M_treatment nicht ausgewaehlt",
+        "SD_control nicht ausgewaehlt",
+        "SD_treatment nicht ausgewaehlt",
+        "n_control nicht ausgewaehlt",
+        "n_treatment nicht ausgewaehlt"
+      ],
+      "klasse": 4,
+      "effekt": null,
+      "kandidaten": [
+        {
+          "id": "S004/R001#1",
+          "effekt": "S004/R001",
+          "feld": "F_value",
+          "statistik": "F",
+          "wert": 13.42,
+          "einheit": null,
+          "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "spalte": "Message Source",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        {
+          "id": "S004/R001#2",
+          "effekt": "S004/R001",
+          "feld": "df",
+          "statistik": "df",
+          "wert": 1.343,
+          "einheit": null,
+          "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+          "zeile": "Transportation",
+          "spalte": "Message Source",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        }
+      ],
+      "kandidaten_sha256": "f3b8da404bb6b72bc0043e7f34e6686c0431bea24307fb4d7cbe3801154a3b98"
+    }
   }
 }

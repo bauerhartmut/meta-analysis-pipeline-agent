@@ -7,17 +7,20 @@ Aufruf:
 
 Ohne `--go` und ohne gesetzte Freigabe passiert kein Netzzugriff. Der
 Trockenlauf prueft die gesamte Kette (Prompt -> Antwort -> Kandidaten ->
-Resolver -> Validator) mit gespeicherten Antworten.
+Resolver -> Validator -> Konstruktion) mit gespeicherten Antworten.
+
+Vor dem ersten Netzzugriff prueft `--go` die eingefrorenen Hashes und jeden
+instanziierten Prompt gegen die Goldwerte. Rohantwort, Kandidaten und
+Entscheidung liegen getrennt; die Auswertung schreibt nie in die Antwort.
 """
 
 from __future__ import annotations
 
 import argparse
 import asyncio
-import json
 import hashlib
+import json
 import os
-import re
 import sys
 from pathlib import Path
 
@@ -25,52 +28,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase22_kern import (BASIS, auswaehlen, kandidaten_bauen, konstruiere,  # noqa: E402
-                          lade_lauf, lade_schema, lade_v4, norm, resolver,
-                          validator, vertrag_bauen)
-from phase23_auswertung import antwort_ist_korrekt, lade_gold  # noqa: E402
+                          lade_lauf, lade_schema, lade_v4, resolver, validator,
+                          vertrag_bauen)
+from phase23_auswertung import (auswahl_ist_korrekt, klassifiziere, lade_gold,  # noqa: E402
+                                pdf_vorhanden, pool_ist_korrekt, quelle_belegbar,
+                                tabellenzeile_belegt)
+from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
+from phase23_prompts import prompt_b_bauen, sha  # noqa: E402
 import phase19_vision as p19  # noqa: E402
 
 QUELLEN = p19.QUELLEN
 ZIEL = BASIS / "phase23_vergleich"
 ROH = ZIEL / "rohdaten"
 EFFEKTE = [("S001/R001", "S001.pdf", 7), ("S004/R001", "S004.pdf", 7)]
-
-PROMPT_B = """You see one page of an academic paper. A meta-analysis needs exactly one
-effect with this contract:
-
-- target outcome: {zielgroesse}
-- timepoint: {zeitpunkt}
-- treatment arm: {treatment}
-- control arm: {control}
-- required statistics: {benoetigt}
-- calculation method: {methode}
-
-List every candidate cell on this page that could serve this contract.
-Do not compute anything. Do not choose a "best" value.
-
-Answer ONLY with one JSON object per line, no wrapper, no commentary:
-{{"id":"{ident}","feld":"<M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control|M_diff|SE_diff|odds_ratio|F_value|df>","wert":"<value exactly as printed>","einheit":"<unit as printed>","tabelle":"<caption exactly as printed>","zeile":"<row label exactly as printed>","spalte":"<column header exactly as printed>","zeitpunkt":"<pre|post|unbestimmt>","herkunft":"<berichtet|abgeleitet|nicht_verfuegbar>"}}
-
-Rules: `berichtet` only if the number is printed in that cell. If a required
-statistic does not appear on the page, answer
-{{"id":"{ident}","nicht_verfuegbar":true,"grund":"<one sentence>"}}.
-Never infer a unit from the size of a number."""
-
-
-def sha(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
-
-
-def zielgroesse_sauber(text: str | None) -> str:
-    """'compliance rate (Compliance rate)' -> 'compliance rate'."""
-    if not text:
-        return ""
-    t = text.strip()
-    if t.endswith(")") and "(" in t:
-        vor, klammer = t.rsplit("(", 1)
-        if klammer.rstrip(")").strip().lower() == vor.strip().lower():
-            return vor.strip()
-    return t
 
 
 def zeilen_parsen(text: str) -> list[dict]:
@@ -100,56 +70,66 @@ def kandidaten_aus_antwort(ident: str, antwort: str) -> list[dict]:
     return kandidaten_bauen(ident, roh)
 
 
-def tabellenzeile_belegt(pdf: str, caption: str | None) -> bool:
-    """Traegt die Caption ohne Tabellennummer den Vertrag trotzdem?
+def kandidaten_hash(ks: list[dict]) -> str:
+    return hashlib.sha256(
+        json.dumps(ks, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
 
-    Regel (abweichung_02.md): Nennt der Kandidat keine Tabellennummer, gilt
-    die Tabelle als belegt, wenn seine Caption wortgleich im Quelltext des
-    Papers steht. Dann ist es eine echte, gedruckte Caption dieses Papers -
-    nur ohne Nummer. Sonst bleibt die Tabellenpruefung offen (Klasse 5).
-    """
-    if not caption or len(norm(caption)) < 25:
-        return False
-    txt = QUELLEN / pdf.replace(".pdf", ".txt")
-    if not txt.exists():
-        return False
-    for kod in ("utf-8", "cp1252", "latin-1"):
-        try:
-            quelle = norm(txt.read_text(encoding=kod))
-            break
-        except UnicodeDecodeError:
+
+def pruefe_eingefroren() -> list[str]:
+    """Der Lauf darf nur gegen den Stand starten, der auditiert wurde."""
+    p = ZIEL / "eingefroren.json"
+    if not p.exists():
+        return [f"{p.name} fehlt - bitte scripts/phase23_audit_vorlauf.py laufen lassen"]
+    soll = json.loads(p.read_text(encoding="utf-8")).get("dateien") or {}
+    probleme = []
+    for rel, h in soll.items():
+        datei = ROOT / rel
+        if not datei.exists():
+            probleme.append(f"{rel} fehlt")
             continue
-    else:
-        return False
-    flach = lambda s: re.sub(r"\s+", "", norm(s))  # noqa: E731
-    return flach(caption)[:40] in flach(quelle)
+        ist = hashlib.sha256(datei.read_bytes()).hexdigest()
+        if ist != h:
+            probleme.append(f"{rel}: {ist[:12]} statt {h[:12]}")
+    return probleme
 
 
-def bewerte(kandidaten: list[dict], vertrag: dict, pdf: str, gold: dict) -> dict:
-    res = resolver(kandidaten, vertrag)
-    aus = auswaehlen(kandidaten, vertrag, res)
-    urteil = validator(kandidaten, vertrag, res, aus)
-    captions = {k.get("tabelle") for k in kandidaten if k.get("tabelle")}
+def pruefe_blind(name: str, prompt: str, gold: dict) -> None:
+    treffer = blind_treffer(prompt, gold_tokens(gold))
+    if treffer:
+        raise RuntimeError(f"Goldwerte im Prompt {name}: {treffer}")
+
+
+def bewerte(ident: str, ks: list[dict], vertrag: dict, pdf: str,
+            gold: dict) -> dict:
+    """Eine Bedingung bewerten - ohne die Kandidaten zu veraendern."""
+    res = resolver(ks, vertrag)
+    aus = auswaehlen(ks, vertrag, res)
+    urteil = validator(ks, vertrag, res, aus)
+    captions = {k.get("tabelle") for k in ks if k.get("tabelle")}
     belegt = any(tabellenzeile_belegt(pdf, c) for c in captions)
-    korrekt, gruende = antwort_ist_korrekt(vertrag["id"], kandidaten, vertrag, gold)
-    tabelle_offen = not urteil.get("tabelle_pruefbar") and not belegt
-    if not vertrag.get("vollstaendig") or tabelle_offen:
-        klasse = 5
-    elif urteil["freigabe"] and korrekt:
-        klasse = 1
-    elif not urteil["freigabe"] and not korrekt:
-        klasse = 2
-    elif urteil["freigabe"] and not korrekt:
-        klasse = 3
-    else:
-        klasse = 4
-    return {"resolver": res["status"],
-            "auswahl": {k: v["wert"] for k, v in aus["felder"].items()},
-            "freigabe": urteil["freigabe"], "codes": urteil["codes"],
-            "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
-            "tabelle_durch_caption_belegt": belegt,
-            "korrekt": korrekt, "gruende": gruende, "klasse": klasse,
-            "effekt": konstruiere(vertrag, urteil, aus)}
+    pool_ok, pool_gruende = pool_ist_korrekt(ident, ks, vertrag, gold)
+    auswahl_ok, auswahl_gruende = auswahl_ist_korrekt(aus, vertrag, gold)
+    traegt = quelle_belegbar(vertrag, gold)
+    hat_pdf = pdf_vorhanden(ident)
+    klasse = klassifiziere(vertrag, urteil, auswahl_ok, traegt, hat_pdf, belegt)
+    return {
+        "resolver": res["status"],
+        "auswahl": {f: {"id": k["id"], "wert": k["wert"], "einheit": k.get("einheit"),
+                         "tabelle": k.get("tabelle"), "zeile": k.get("zeile"),
+                         "spalte": k.get("spalte"), "zeitpunkt": k.get("zeitpunkt"),
+                         "herkunft": k.get("herkunft")}
+                    for f, k in aus["felder"].items()},
+        "freigabe": urteil["freigabe"], "codes": urteil["codes"],
+        "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
+        "tabelle_durch_caption_belegt": belegt,
+        "quelle_belegbar": traegt, "pdf_vorhanden": hat_pdf,
+        "pool_korrekt": pool_ok, "pool_gruende": pool_gruende,
+        "auswahl_korrekt": auswahl_ok, "auswahl_gruende": auswahl_gruende,
+        "klasse": klasse,
+        "effekt": konstruiere(vertrag, urteil, aus),
+        "kandidaten": ks,
+        "kandidaten_sha256": kandidaten_hash(ks),
+    }
 
 
 def trocken() -> int:
@@ -161,13 +141,15 @@ def trocken() -> int:
         vertrag = vertrag_bauen(ident, v4["effekte"][ident], schema[ident])
         roh = (lauf[ident]["stufe_b"] or {}).get("antwort") or ""
         ks = kandidaten_aus_antwort(ident, roh)
-        bericht[ident] = {"kandidaten": len(ks),
-                          **bewerte(ks, vertrag, pdf, gold[ident])}
+        bericht[ident] = {"kandidaten_anzahl": len(ks),
+                          **bewerte(ident, ks, vertrag, pdf, gold[ident])}
     (ZIEL / "trockenlauf.json").write_text(
-        json.dumps(bericht, ensure_ascii=False, indent=2), encoding="utf-8")
+        json.dumps({"status": "trockenlauf", "kein_netz": True, "effekte": bericht},
+                   ensure_ascii=False, indent=2), encoding="utf-8")
     for ident, b in bericht.items():
-        print(f"{ident:<12} kandidaten={b['kandidaten']:<3} freigabe={b['freigabe']!s:<5} "
-              f"klasse={b['klasse']} codes={','.join(b['codes']) or '-'}")
+        print(f"{ident:<12} kandidaten={b['kandidaten_anzahl']:<3} freigabe={b['freigabe']!s:<5} "
+              f"klasse={b['klasse']} codes={','.join(b['codes']) or '-'} "
+              f"pool_korrekt={b['pool_korrekt']}")
     return 0
 
 
@@ -175,57 +157,94 @@ async def echt() -> int:
     if os.environ.get("PHASE23_FREIGABE") != "1":
         print("Kein Lauf: PHASE23_FREIGABE=1 fehlt. Abbruch ohne Netzzugriff.")
         return 2
+
+    probleme = pruefe_eingefroren()
+    if probleme:
+        print("Kein Lauf: eingefrorene Grundlagen weichen ab.")
+        for p in probleme:
+            print("  -", p)
+        return 3
+
     v4, schema = lade_v4(), lade_schema()
     ALLE_GOLD = lade_gold()
     ROH.mkdir(parents=True, exist_ok=True)
-    ergebnis = {}
+    ergebnis = {"status": "laufend", "phase": 23, "effekte": {}}
+
     for ident, pdf, seite in EFFEKTE:
         vertrag = vertrag_bauen(ident, v4["effekte"][ident], schema[ident])
+        if not vertrag["vollstaendig"] or not pdf_vorhanden(ident):
+            grund = ("Vertrag unvollstaendig: " + ", ".join(vertrag["fehlende_angaben"])
+                     if not vertrag["vollstaendig"] else "PDF fehlt")
+            (ZIEL / "abbruch.json").write_text(
+                json.dumps({"status": "abgebrochen", "effekt": ident, "grund": grund},
+                           ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"Kein Lauf: {ident}: {grund}")
+            return 4
+
+        gold = ALLE_GOLD[ident]
         png = p19.seite_als_png(pdf, seite)
         kurz = ident.replace("/", "_")
-        prompts, usage = {}, {}
+        prompts, antwort_hashes, usage = {}, {}, {}
 
-        def protokoll(name, prompt, antwort, u):
+        def protokoll(name, prompt, antwort, u, ks):
             prompts[name] = sha(prompt)
+            antwort_hashes[name] = sha(antwort)
             usage[name] = u
             (ROH / f"{kurz}_{name}.prompt.txt").write_text(prompt, encoding="utf-8")
-            (ROH / f"{kurz}_{name}.txt").write_text(antwort, encoding="utf-8")
+            (ROH / f"{kurz}_{name}.antwort.txt").write_text(antwort, encoding="utf-8")
+            (ROH / f"{kurz}_{name}.kandidaten.json").write_text(
+                json.dumps(ks, ensure_ascii=False, indent=2), encoding="utf-8")
+            (ROH / f"{kurz}_{name}.meta.json").write_text(
+                json.dumps({"prompt_sha256": sha(prompt),
+                            "antwort_sha256": sha(antwort), "usage": u},
+                           ensure_ascii=False, indent=2), encoding="utf-8")
 
         # Bedingung A: Phase-19-Prompts.
         pa = p19.prompt_a(ident)
+        pruefe_blind("A1", pa, gold)
         a1, u = await p19.frage(png, pa)
-        protokoll("A1", pa, a1, u)
+        protokoll("A1", pa, a1, u, kandidaten_aus_antwort(ident, a1))
         kopf = (zeilen_parsen(a1) or [{}])[0]
         struktur = kopf.get("struktur", "")
-        a2 = ""
-        if struktur and norm(struktur) not in ("unbestimmt", "unklar"):
+        a2_ks, a2_uebersprungen = [], True
+        if struktur and struktur.strip().lower() not in ("unbestimmt", "unklar"):
             pb_a = p19.prompt_b(ident, struktur, kopf.get("tabelle", ""), kopf.get("zeile", ""))
+            pruefe_blind("A2", pb_a, gold)
             a2, u = await p19.frage(png, pb_a)
-            protokoll("A2", pb_a, a2, u)
+            a2_ks = kandidaten_aus_antwort(ident, a2)
+            protokoll("A2", pb_a, a2, u, a2_ks)
+            a2_uebersprungen = False
 
         # Bedingung B: Vertragsprompt + Werteprompt zur Vertragsstruktur.
-        pb = PROMPT_B.format(ident=ident,
-                             zielgroesse=zielgroesse_sauber(vertrag["zielgroesse"]),
-                             zeitpunkt=vertrag["zeitpunkt"],
-                             treatment=vertrag["treatment"], control=vertrag["control"],
-                             benoetigt=", ".join(vertrag["benoetigt"]),
-                             methode=vertrag["methode"])
+        pb = prompt_b_bauen(ident, vertrag)
+        pruefe_blind("B1", pb, gold)
         b1, u = await p19.frage(png, pb)
-        protokoll("B1", pb, b1, u)
+        b1_ks = kandidaten_aus_antwort(ident, b1)
+        protokoll("B1", pb, b1, u, b1_ks)
+
         pb_b = p19.prompt_b(ident, vertrag["methode"], vertrag["tabelle_soll"],
                             vertrag["zeilenlabel_soll"])
+        pruefe_blind("B2", pb_b, gold)
         b2, u = await p19.frage(png, pb_b)
-        protokoll("B2", pb_b, b2, u)
+        b2_ks = kandidaten_aus_antwort(ident, b2)
+        protokoll("B2", pb_b, b2, u, b2_ks)
 
-        gold = ALLE_GOLD[ident]
-        ergebnis[ident] = {
-            "A": bewerte(kandidaten_aus_antwort(ident, a2), vertrag, pdf, gold),
-            "B": bewerte(kandidaten_aus_antwort(ident, b1 + "\n" + b2), vertrag, pdf, gold),
-            "struktur_A": struktur, "prompt_sha256": prompts,
+        # Der kombinierte Pool ist ein reiner Parse beider Antworten. Er wird
+        # vor jeder Goldberuehrung geschrieben und danach nicht mehr veraendert.
+        b_ks = kandidaten_aus_antwort(ident, b1 + "\n" + b2)
+        ergebnis["effekte"][ident] = {
+            "A": bewerte(ident, a2_ks, vertrag, pdf, gold),
+            "B": bewerte(ident, b_ks, vertrag, pdf, gold),
+            "struktur_A": struktur, "a2_uebersprungen": a2_uebersprungen,
+            "prompt_sha256": prompts, "antwort_sha256": antwort_hashes,
             "usage": usage, "seite": seite, "pdf": pdf,
         }
-        print(f"{ident}: A klasse={ergebnis[ident]['A']['klasse']} "
-              f"B klasse={ergebnis[ident]['B']['klasse']}")
+        (ZIEL / "ergebnis.json").write_text(
+            json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"{ident}: A klasse={ergebnis['effekte'][ident]['A']['klasse']} "
+              f"B klasse={ergebnis['effekte'][ident]['B']['klasse']}")
+
+    ergebnis["status"] = "abgeschlossen"
     (ZIEL / "ergebnis.json").write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0
@@ -233,8 +252,9 @@ async def echt() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--trocken", action="store_true")
-    ap.add_argument("--go", action="store_true")
+    g = ap.add_mutually_exclusive_group(required=True)
+    g.add_argument("--trocken", action="store_true")
+    g.add_argument("--go", action="store_true")
     a = ap.parse_args()
     if a.go:
         return asyncio.run(echt())

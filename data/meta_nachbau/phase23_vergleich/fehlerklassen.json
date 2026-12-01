@@ -1,32 +1,32 @@
 {
   "phase": "23C",
   "definition": {
-    "1": "",
-    "2": "freigegeben und vollstaendig korrekt",
-    "3": "abgelehnt, obwohl keine korrekte Konstruktion moeglich war",
-    "4": "freigegeben, aber falsch",
-    "5": "abgelehnt, obwohl eine korrekte Konstruktion moeglich gewesen waere",
-    "6": "nicht entscheidbar: Vertrag unvollstaendig oder Quelle fehlt"
+    "1": "freigegeben und vollstaendig korrekt",
+    "2": "abgelehnt, obwohl die Quelle den Vertrag nicht traegt",
+    "3": "freigegeben, aber Wert oder Quellenzuordnung falsch",
+    "4": "abgelehnt, obwohl die Quelle eine korrekte Konstruktion traegt",
+    "5": "nicht entscheidbar: Vertrag unvollstaendig oder Quelle fehlt"
   },
+  "hinweis": "Klasse 2/4 entscheidet die Quelle, nicht die Antwort. pool_korrekt ist nur eine Diagnose; Klasse 1 prueft die Auswahl.",
   "klassen": {
     "1": {
       "effekte": [],
       "anzahl": 0
     },
     "2": {
-      "effekte": [
-        "S001/R001",
-        "S004/R001"
-      ],
-      "anzahl": 2
+      "effekte": [],
+      "anzahl": 0
     },
     "3": {
       "effekte": [],
       "anzahl": 0
     },
     "4": {
-      "effekte": [],
-      "anzahl": 0
+      "effekte": [
+        "S001/R001",
+        "S004/R001"
+      ],
+      "anzahl": 2
     },
     "5": {
       "effekte": [
@@ -40,12 +40,12 @@
   "kennzahlen": {
     "praezedenz": null,
     "abdeckung": 0.0,
-    "korrekte_enthaltung": 1.0,
+    "korrekte_enthaltung": 0.0,
     "fehlfreigaberate": null
   },
   "details": {
     "S001/R001": {
-      "klasse": 2,
+      "klasse": 4,
       "freigabe": false,
       "codes": [
         "V15_feld_in_falscher_spalte",
@@ -53,10 +53,19 @@
         "V2_feld_fehlt"
       ],
       "effekt": null,
-      "antwort_korrekt": false,
-      "gruende": [
+      "quelle_belegbar": true,
+      "pdf_vorhanden": true,
+      "tabelle_durch_caption_belegt": true,
+      "tabelle_pruefbar": true,
+      "pool_korrekt": false,
+      "pool_gruende": [
         "n_control fehlt",
         "n_treatment fehlt"
+      ],
+      "auswahl_korrekt": false,
+      "auswahl_gruende": [
+        "n_control nicht ausgewaehlt",
+        "n_treatment nicht ausgewaehlt"
       ]
     },
     "S002/R001": {
@@ -76,7 +85,7 @@
       "grund": "keine Antwort vorhanden"
     },
     "S004/R001": {
-      "klasse": 2,
+      "klasse": 4,
       "freigabe": false,
       "codes": [
         "V18_armspalte_fehlt",
@@ -85,8 +94,12 @@
         "V7_statistiktyp_falsch"
       ],
       "effekt": null,
-      "antwort_korrekt": false,
-      "gruende": [
+      "quelle_belegbar": true,
+      "pdf_vorhanden": true,
+      "tabelle_durch_caption_belegt": true,
+      "tabelle_pruefbar": false,
+      "pool_korrekt": false,
+      "pool_gruende": [
         "M_control fehlt",
         "M_treatment fehlt",
         "SD_control fehlt",
@@ -94,6 +107,15 @@
         "keine Zeile 'Policy Support'",
         "n_control fehlt",
         "n_treatment fehlt"
+      ],
+      "auswahl_korrekt": false,
+      "auswahl_gruende": [
+        "M_control nicht ausgewaehlt",
+        "M_treatment nicht ausgewaehlt",
+        "SD_control nicht ausgewaehlt",
+        "SD_treatment nicht ausgewaehlt",
+        "n_control nicht ausgewaehlt",
+        "n_treatment nicht ausgewaehlt"
       ]
     },
     "S004/R002": {
@@ -127,6 +149,10 @@
     "ohne_antwort": [
       "S007/R001",
       "S007/R002"
+    ],
+    "mit_pdf": [
+      "S001/R001",
+      "S004/R001"
     ]
   }
 }

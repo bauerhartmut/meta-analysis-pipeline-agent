@@ -1,0 +1,19 @@
+{
+  "phase": 23,
+  "status": "vor dem ersten Modellaufruf",
+  "dateien": {
+    "scripts/phase22_kern.py": "38bbf79ffa6e5c829bd21fe005f16a9b9b7901f526af85363defa0b6f058f31e",
+    "scripts/phase22_lauf.py": "181250f17561000fe5caeb4a026443f7a449d16446108182752ed87178cf046f",
+    "scripts/phase22_tests.py": "7a67aa77121eb9070829ba260e58051d07e468b192a995acf7b800ff1f571c25",
+    "scripts/phase19_vision.py": "434251e0967571ff6db5c80201f8755d9731931de706bc763d38c9993a77fe65",
+    "scripts/phase23_prompts.py": "d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc",
+    "scripts/phase23_auswertung.py": "bf3d0876aa9d853510dda48a80824a183bf66211b8e6d74a04ab1b68afcfb5be",
+    "scripts/phase23_lauf.py": "315ab40c6defc8e19fe5a7134ba63ed30ffbf9623b246861bc195248e8948f9e",
+    "scripts/phase23_plan.py": "4254ad4ec2be59ee73cab9ea45ba297b0e2986fd8c8d3c0d3f1fef9302b61346",
+    "data/meta_nachbau/phase21_gold_v4/referenz_v4.json": "05d160064e403640f815cc44cf098df1e53720c5b1f9d04dd99defb7464131c4",
+    "data/meta_nachbau/phase20_definition/definitionen.json": "7c07c2f100095dc5f8976b23ce351fc2b1b736918f6ad171809615a170dda1fa",
+    "data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv": "8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd",
+    "data/meta_nachbau/phase23_vergleich/praeregistrierung.md": "ae6113b9b1a10e11e589e96755d767c5a41908881b1179fce4f18afa5ac22dd1",
+    "data/meta_nachbau/phase23_vergleich/nachtrag_01.md": "da78c04d7b2aa225f0ba3be2f3a6d34d8fac14a40de6930e153ca5cf7a7d87f3"
+  }
+}

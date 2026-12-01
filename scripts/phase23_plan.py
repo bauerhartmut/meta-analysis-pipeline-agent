@@ -9,7 +9,6 @@ Freigabe und ist hier nicht implementiert.
 from __future__ import annotations
 
 import csv
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -19,38 +18,13 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase22_kern import BASIS, lade_schema, lade_v4, vertrag_bauen  # noqa: E402
 from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
+from phase23_prompts import prompt_b_bauen, sha  # noqa: E402
 import phase19_vision as p19  # noqa: E402
 
 ZIEL = BASIS / "phase23_vergleich"
 QUELLEN = BASIS / "arxiv_2512.01431" / "primaerstudien"
 EFFEKTE = [("S001/R001", "S001.pdf", 7), ("S004/R001", "S004.pdf", 7)]
 MODELL, TEMPERATUR, MAX_TOKENS = p19.MODELL, p19.TEMPERATUR, p19.MAX_TOKENS
-
-PROMPT_B = """You see one page of an academic paper. A meta-analysis needs exactly one
-effect with this contract:
-
-- target outcome: {zielgroesse}
-- timepoint: {zeitpunkt}
-- treatment arm: {treatment}
-- control arm: {control}
-- required statistics: {benoetigt}
-- calculation method: {methode}
-
-List every candidate cell on this page that could serve this contract.
-Do not compute anything. Do not choose a "best" value.
-
-Answer ONLY with one JSON object per line, no wrapper, no commentary:
-{{"id":"{ident}","feld":"<M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control|M_diff|SE_diff|odds_ratio|F_value|df>","wert":"<value exactly as printed>","einheit":"<unit as printed>","tabelle":"<caption exactly as printed>","zeile":"<row label exactly as printed>","spalte":"<column header exactly as printed>","zeitpunkt":"<pre|post|unbestimmt>","herkunft":"<berichtet|abgeleitet|nicht_verfuegbar>"}}
-
-Rules: `berichtet` only if the number is printed in that cell. If a required
-statistic does not appear on the page, answer
-{{"id":"{ident}","nicht_verfuegbar":true,"grund":"<one sentence>"}}.
-Never infer a unit from the size of a number."""
-
-
-def sha(s: str) -> str:
-    return hashlib.sha256(s.encode()).hexdigest()
-
 
 def main() -> int:
     ZIEL.mkdir(parents=True, exist_ok=True)
@@ -75,11 +49,7 @@ def main() -> int:
             probleme.append(f"{ident}: Render fehlgeschlagen ({e})")
             png_info = None
 
-        pb = PROMPT_B.format(ident=ident, zielgroesse=v["zielgroesse"],
-                             zeitpunkt=v["zeitpunkt"], treatment=v["treatment"],
-                             control=v["control"],
-                             benoetigt=", ".join(v["benoetigt"]),
-                             methode=v["methode"])
+        pb = prompt_b_bauen(ident, v)
         tokens = gold_tokens(gold[ident])
         treffer = blind_treffer(pb, tokens)
         if treffer:
