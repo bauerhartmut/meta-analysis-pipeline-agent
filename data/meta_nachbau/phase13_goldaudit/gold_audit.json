@@ -1,0 +1,274 @@
+{
+  "zeilen": [
+    {
+      "id": "S001/R001",
+      "art": "mean_sd",
+      "n": [
+        354.0,
+        354.0
+      ],
+      "gold_g": 0.005529911,
+      "nachgerechnet_g": 0.005529911,
+      "rechnungen": {
+        "goldfelder": {
+          "sp": 13.74689864,
+          "d": 0.005535794,
+          "j": 0.998937301,
+          "g": 0.005529911
+        },
+        "einheiten_korrigiert": {
+          "sp": 19.828737983,
+          "d": 0.383786402,
+          "j": 0.998937301,
+          "g": 0.383378552
+        },
+        "anteile_normiert": {
+          "sp": 0.19828738,
+          "d": 0.383786402,
+          "j": 0.998937301,
+          "g": 0.383378552
+        }
+      },
+      "einheit_urteil": "inkonsistent: SD_control in Prozent, alle anderen in Anteilen",
+      "paper_abgleich": true,
+      "paper_hinweis": "S001.txt:251"
+    },
+    {
+      "id": "S002/R001",
+      "art": "md_se",
+      "n": [
+        2600.0,
+        1300.0
+      ],
+      "gold_g": 0.017609809,
+      "nachgerechnet_g": 0.017609809,
+      "rechnungen": {
+        "aus_m_diff": {
+          "t": 0.518518519,
+          "d": 0.017613198,
+          "j": 0.999807581,
+          "g": 0.017609809
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": true,
+      "paper_hinweis": "S002.txt:356"
+    },
+    {
+      "id": "S002/R002",
+      "art": "md_se",
+      "n": [
+        2235.0,
+        2276.0
+      ],
+      "gold_g": -0.070266978,
+      "nachgerechnet_g": -0.070266978,
+      "rechnungen": {
+        "aus_m_diff": {
+          "t": -2.36,
+          "d": -0.070278668,
+          "j": 0.999833657,
+          "g": -0.070266978
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": true,
+      "paper_hinweis": "S002.txt:357"
+    },
+    {
+      "id": "S003/R001",
+      "art": "or",
+      "n": [
+        150.0,
+        150.0
+      ],
+      "gold_g": 0.326901592,
+      "nachgerechnet_g": 0.326901592,
+      "rechnungen": {
+        "aus_or": {
+          "d": 0.327727101,
+          "j": 0.997481108,
+          "g": 0.326901592
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": true,
+      "paper_hinweis": "S003.txt"
+    },
+    {
+      "id": "S003/R002",
+      "art": "or",
+      "n": [
+        150.0,
+        150.0
+      ],
+      "gold_g": 0.108905117,
+      "nachgerechnet_g": 0.108905117,
+      "rechnungen": {
+        "aus_or": {
+          "d": 0.10918013,
+          "j": 0.997481108,
+          "g": 0.108905117
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": true,
+      "paper_hinweis": "S003.txt"
+    },
+    {
+      "id": "S004/R001",
+      "art": "mean_sd",
+      "n": [
+        174.0,
+        174.0
+      ],
+      "gold_g": -0.07031054,
+      "nachgerechnet_g": -0.07031054,
+      "rechnungen": {
+        "goldfelder": {
+          "sp": 0.567670679,
+          "d": -0.070463389,
+          "j": 0.997830803,
+          "g": -0.07031054
+        }
+      },
+      "einheit_urteil": "konsistent",
+      "paper_abgleich": true,
+      "paper_hinweis": "S004.pdf Tab. 2"
+    },
+    {
+      "id": "S004/R002",
+      "art": "mean_sd",
+      "n": [
+        193.0,
+        193.0
+      ],
+      "gold_g": -0.035621775,
+      "nachgerechnet_g": -0.035621775,
+      "rechnungen": {
+        "goldfelder": {
+          "sp": 0.840535544,
+          "d": -0.035691531,
+          "j": 0.998045603,
+          "g": -0.035621775
+        }
+      },
+      "einheit_urteil": "konsistent",
+      "paper_abgleich": true,
+      "paper_hinweis": "S004.pdf Tab. 2"
+    },
+    {
+      "id": "S005/R001",
+      "art": "mean_sd",
+      "n": [
+        1395.0,
+        2721.0
+      ],
+      "gold_g": -0.131359413,
+      "nachgerechnet_g": -0.131359413,
+      "rechnungen": {
+        "goldfelder": {
+          "sp": 29.760236172,
+          "d": -0.131383366,
+          "j": 0.999817685,
+          "g": -0.131359413
+        }
+      },
+      "einheit_urteil": "konsistent (alle Prozent)",
+      "paper_abgleich": null,
+      "paper_hinweis": "Gold nicht am Primaertext pruefbar"
+    },
+    {
+      "id": "S006/R001",
+      "art": "f",
+      "n": [
+        401.0,
+        401.0
+      ],
+      "gold_g": 0.148503676,
+      "nachgerechnet_g": 0.146868077,
+      "rechnungen": {
+        "aus_f": {
+          "d": 0.147002572,
+          "j": 0.999085087,
+          "g": 0.146868077
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": null,
+      "paper_hinweis": "kein Dokument im Arbeitsverzeichnis"
+    },
+    {
+      "id": "S006/R002",
+      "art": "mean_sd",
+      "n": [
+        222.0,
+        221.0
+      ],
+      "gold_g": 0.195395169,
+      "nachgerechnet_g": 0.195395169,
+      "rechnungen": {
+        "goldfelder": {
+          "sp": 0.970733762,
+          "d": 0.195728229,
+          "j": 0.998298355,
+          "g": 0.195395169
+        }
+      },
+      "einheit_urteil": "konsistent",
+      "paper_abgleich": null,
+      "paper_hinweis": "kein Dokument"
+    },
+    {
+      "id": "S007/R001",
+      "art": "md_se",
+      "n": [
+        300.0,
+        300.0
+      ],
+      "gold_g": 0.022318184,
+      "nachgerechnet_g": 0.022318184,
+      "rechnungen": {
+        "aus_m_diff": {
+          "t": 0.273684211,
+          "d": 0.022346222,
+          "j": 0.998745295,
+          "g": 0.022318184
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": true,
+      "paper_hinweis": "S007.txt"
+    },
+    {
+      "id": "S007/R002",
+      "art": "md_se",
+      "n": [
+        504.0,
+        504.0
+      ],
+      "gold_g": -0.052794345,
+      "nachgerechnet_g": -0.052794345,
+      "rechnungen": {
+        "aus_m_diff": {
+          "t": -0.838709677,
+          "d": -0.052833744,
+          "j": 0.999254288,
+          "g": -0.052794345
+        }
+      },
+      "einheit_urteil": "keine Armwerte (Kontrast/Test)",
+      "paper_abgleich": true,
+      "paper_hinweis": "S007.txt"
+    }
+  ],
+  "korrigiert": [
+    {
+      "id": "S001/R001",
+      "grund": "Einheitenmix: SD_control in Prozent, uebrige Felder in Anteilen",
+      "gold_g_alt": 0.005529911,
+      "gold_g_neu": 0.383378552,
+      "SD_control_neu": 0.1944
+    }
+  ]
+}
