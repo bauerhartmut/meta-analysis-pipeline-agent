@@ -86,9 +86,12 @@ Ursache der Klasse 4):
 - **S001/R001, A und B:** Die ausgewählten Werte `67.52 (20.21)` und
   `59.91 (19.44)` stehen so in Table 1, Zeile `Overall`
   (`S001.txt`, Zeile 251). Table 1 druckt aber **keine Arm-n**; die `695` in
-  den Antworten sind `t(df)`, nicht `n`, und wurden als `abgeleitet`
-  gekennzeichnet. Das Gold-n ist 354. Damit fehlt das Pflichtfeld `n`; das
-  ist ein Vertrags-/Quellenproblem, kein Beweis für eine falsche Zeile.
+  den Antworten sind `t(df)`, nicht `n`. A2 und B2 kennzeichnen sie als
+  `abgeleitet`; B1 führt sie dagegen im Sammelfeld mit
+  `herkunft: berichtet` und der Spalte `Claude M (SD)|Human M (SD)` und
+  etikettiert eine `t(df)`-Zahl als Arm-n. Auch das ist ein B1-Modellfehler.
+  Das Gold-n ist 354. Damit fehlt das Pflichtfeld `n`; das ist ein
+  Vertrags-/Quellenproblem, kein Beweis für eine falsche Zeile.
 - **S004/R001, B:** B nennt die Vertragszeile `Policy Support`, nimmt aber
   `3.98 (1.07)` aus der Zeile `Individual Solution` (`S004.txt`, Zeile 368)
   und `381` aus `F(1,381)` (Zeile 372), nicht aus einem Arm-n; `4.21` wird
