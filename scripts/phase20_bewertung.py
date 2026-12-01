@@ -87,6 +87,7 @@ def main() -> int:
         ("studie", "tabelle", "endpunkt", "zeitpunkt", "kontrast", "zeile", "spalte")}
     treu = treu_n = treu_un = 0
     derived_als_present = 0
+    einheit_geprueft = 0
     gruende: dict[str, int] = {}
 
     for e in lauf:
@@ -189,6 +190,7 @@ def main() -> int:
                 continue
             treu_n += 1
             einheit = norm(z.get("einheit") or "").lower()
+            einheit_geprueft += 1
             if einheit not in EINHEIT.get(ident, set()):
                 gruende["einheit_falsch"] = gruende.get("einheit_falsch", 0) + 1
             w = norm(z.get("wert") or "")
@@ -217,6 +219,7 @@ def main() -> int:
         "werttreu": treu, "pruefbar": treu_n, "unscorable": treu_un,
         "derived_als_present": derived_als_present,
         "werttreue_gruende": gruende,
+        "einheit_geprueft": einheit_geprueft,
         "v1_reproduzierbar": repro,
     }
     (ZIEL / "bewertung_v2.json").write_text(

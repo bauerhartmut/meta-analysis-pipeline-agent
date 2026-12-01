@@ -111,6 +111,7 @@
   "unscorable": 5,
   "derived_als_present": 2,
   "werttreue_gruende": {},
+  "einheit_geprueft": 4,
   "v1_reproduzierbar": {
     "hash_vorher": "7039e848249ae1e2c0967e743f69e9bef8cfbc0a9c955bcf4d5a7bfe0169d31a",
     "hash_nachher": "7039e848249ae1e2c0967e743f69e9bef8cfbc0a9c955bcf4d5a7bfe0169d31a",

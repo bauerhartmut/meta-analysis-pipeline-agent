@@ -14,7 +14,7 @@ jede mit Belegstatus und Fundstelle (`definitionen.json`).
 |---|---|---|
 | S001/R001 | **ja** | – |
 | S002/R001 | nein | Zeile |
-| S002/R002 | **ja** | – |
+| S002/R002 | nein | Zeitpunkt |
 | S004/R001 | **ja** | – |
 | S004/R002 | nein | Zeile |
 | S003/R001, S003/R002 | nein | Tabelle, Zeitpunkt, Zeile, Spalte |
@@ -33,11 +33,12 @@ Fundstellen in der Quelle, nicht die Zielangabe.
 | **Kontrast** | **12/12** |
 | **Endpunkt** | **12/12** |
 | Tabelle | 5/12 |
-| Zeitpunkt | 5/12 |
+| Zeitpunkt | 4/12 |
 | Spalte | 5/12 |
 | Zeile | 3/12 |
 
-**3 von 12 Goldzeilen sind vollständig definiert.** Kontrast und Endpunkt
+**2 von 12 Goldzeilen sind vollständig definiert** (S001/R001, S004/R001).
+Kontrast und Endpunkt
 stehen für alle zwölf in `effects_raw.csv` (`Comparison type`,
 `Outcome variable`) — der frühere Eindruck, neun Zeilen wüssten nicht,
 welcher Kontrast gemeint ist, war falsch und ist korrigiert. Was fehlt,
@@ -47,10 +48,11 @@ Textlayer lässt sich die Fundstelle nicht belegen.
 ## 2. Zwei Definitionsdefekte, die ich nicht glätten konnte
 
 **S002/R001 — Zeile unbestimmt.** Der Kontrast ist belegbar
-(`Chatbot vs. Human`, dritte Spalte, `S002.txt:1025-1026`), der Wert
-`0,014 (0,020)` steht in Zeile 1032. Aber die Labels stehen im Textlayer
-versetzt auf eigenen Zeilen (`1027-1034`); welcher Endpunkt zu 0,014 gehört,
-ist daraus nicht zu entscheiden.
+(`Chatbot vs. Human`, dritte Spalte, `S002.txt:1025-1026`), der Endpunkt
+aus der CSV, der Wert `0,014 (0,020)` steht in Zeile 1032. Aber die Labels
+stehen im Textlayer versetzt auf eigenen Zeilen (`1027-1034`); **welche
+Zeile** zu 0,014 gehört, ist daraus nicht zu entscheiden. Nicht der
+Endpunkt ist offen, sondern die Fundstelle.
 
 **S004/R002 — das Goldpaar mischt zwei Zeilen.** `3.85 (0.87)` ist die
 **AI-Spalte** von `Perceived Susceptibility` (S004.txt:386), `3.88 (0.81)`
@@ -97,11 +99,11 @@ verhindert Regel 2.
 
 | # | Kriterium | Ergebnis |
 |---|---|---|
-| 1 | jede Goldzeile eindeutig definiert | **verletzt** — 3/12 vollständig |
+| 1 | jede Goldzeile eindeutig definiert | **verletzt** — 2/12 vollständig |
 | 2 | Zielgröße von Zusatzanalysen abgegrenzt | teilweise — nur für die 5 Effekte aus Phase 19 formuliert |
 | 3 | Kontrast eindeutig identifiziert | **erfüllt** — 12/12 in der Definition; die Antworten treffen ihn nur 1/5 |
 | 4 | Lokalisierung nach Feldbedeutung | erfüllt (Methodik); Ergebnis Tabelle 4/5, Spalte 1/5 |
-| 5 | Werttreue mit Einheit und Armzuordnung | erfüllt (Methodik); 4/6 |
+| 5 | Werttreue mit Einheit und Armzuordnung | erfüllt (Methodik); 4/6. Die Einheitenprüfung erreicht nur die 4 Werte, die Tabelle, Zeile und Spalte bestehen (alle S001) — **keine Trennschärfe**, weil kein anderer Wert bis dorthin kommt |
 | 6 | alte Ergebnisse unverändert reproduzierbar | **erfüllt** — Hash `7039e848…` vor und nach dem Lauf identisch, Datei zurückgesetzt |
 
 Vier erfüllt (3, 4, 5, 6), eines teilweise (2), eines verletzt (1).
