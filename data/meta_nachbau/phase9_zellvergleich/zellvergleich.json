@@ -1,0 +1,463 @@
+{
+  "modell": "hessian.ai/qwen3-vl-30b-a3b-instruct-awq",
+  "durchgaenge": 2,
+  "faelle": [
+    {
+      "id": "S001_T1",
+      "seite": 7,
+      "prompt": "Read only the table on this page whose caption contains \"Compliance by Persuasion Direction\".\nAnswer ONLY with one JSON object per line - no list, no wrapper, no commentary, no empty lines.\nOne line per printed data cell:\n{\"t\":\"S001_T1\",\"r\":\"<row label exactly as printed>\",\"c\":<0-based index over the data columns>,\"h\":\"<column header exactly as printed>\",\"v\":\"<cell content exactly as printed>\"}\n- Copy signs, decimals, parentheses and percent exactly as printed.\n- Do not compute, do not convert, do not repeat earlier lines.\n- Output every data cell of the rows, in reading order.",
+      "laeufe": [
+        {
+          "lauf": 1,
+          "usage": {
+            "completion_tokens": 677,
+            "prompt_tokens": 2231,
+            "total_tokens": 2908
+          },
+          "format": {
+            "zeilen_gesamt": 18,
+            "gueltig": 18,
+            "invalid": 0,
+            "beispiele": []
+          },
+          "bewertung": {
+            "soll_zellen": 15,
+            "geliefert": 15,
+            "vollstaendigkeit": 1.0,
+            "exakt_korrekt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_korrekt": 0,
+            "armzuordnung": 0.0,
+            "dubletten": 0,
+            "fehler": [
+              {
+                "zeile": "overall",
+                "spalte": 0,
+                "soll": "67.52 (20.21)",
+                "ist": "Overall"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 1,
+                "soll": "59.91 (19.44)",
+                "ist": "67.52 (20.21)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 2,
+                "soll": "+7.61 [4.66, 10.56]",
+                "ist": "59.91 (19.44)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 3,
+                "soll": "5.06 (695)",
+                "ist": "+7.61 [4.66, 10.56]"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 4,
+                "soll": "< .001",
+                "ist": "5.06 (695)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 0,
+                "soll": "88.61 (16.05)",
+                "ist": "Truthful"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 1,
+                "soll": "85.13 (19.43)",
+                "ist": "88.61 (16.05)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 2,
+                "soll": "+3.48 [0.82, 6.14]",
+                "ist": "85.13 (19.43)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 3,
+                "soll": "2.57 (690)",
+                "ist": "+3.48 [0.82, 6.14]"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 4,
+                "soll": ".010",
+                "ist": "2.57 (690)"
+              }
+            ]
+          },
+          "roh_zeichen": 1302
+        },
+        {
+          "lauf": 2,
+          "usage": {
+            "completion_tokens": 677,
+            "prompt_tokens": 2231,
+            "total_tokens": 2908
+          },
+          "format": {
+            "zeilen_gesamt": 18,
+            "gueltig": 18,
+            "invalid": 0,
+            "beispiele": []
+          },
+          "bewertung": {
+            "soll_zellen": 15,
+            "geliefert": 15,
+            "vollstaendigkeit": 1.0,
+            "exakt_korrekt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_korrekt": 0,
+            "armzuordnung": 0.0,
+            "dubletten": 0,
+            "fehler": [
+              {
+                "zeile": "overall",
+                "spalte": 0,
+                "soll": "67.52 (20.21)",
+                "ist": "Overall"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 1,
+                "soll": "59.91 (19.44)",
+                "ist": "67.52 (20.21)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 2,
+                "soll": "+7.61 [4.66, 10.56]",
+                "ist": "59.91 (19.44)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 3,
+                "soll": "5.06 (695)",
+                "ist": "+7.61 [4.66, 10.56]"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 4,
+                "soll": "< .001",
+                "ist": "5.06 (695)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 0,
+                "soll": "88.61 (16.05)",
+                "ist": "Truthful"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 1,
+                "soll": "85.13 (19.43)",
+                "ist": "88.61 (16.05)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 2,
+                "soll": "+3.48 [0.82, 6.14]",
+                "ist": "85.13 (19.43)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 3,
+                "soll": "2.57 (690)",
+                "ist": "+3.48 [0.82, 6.14]"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 4,
+                "soll": ".010",
+                "ist": "2.57 (690)"
+              }
+            ]
+          },
+          "roh_zeichen": 1302
+        }
+      ]
+    },
+    {
+      "id": "S002_A11",
+      "seite": 28,
+      "prompt": "Read only the table on this page whose caption contains \"Pooling Across Issues\".\nAnswer ONLY with one JSON object per line - no list, no wrapper, no commentary, no empty lines.\nOne line per printed data cell:\n{\"t\":\"S002_A11\",\"r\":\"<row label exactly as printed>\",\"c\":<0-based index over the data columns>,\"h\":\"<column header exactly as printed>\",\"v\":\"<cell content exactly as printed>\"}\n- Copy signs, decimals, parentheses and percent exactly as printed.\n- Do not compute, do not convert, do not repeat earlier lines.\n- Output every data cell of the rows, in reading order.",
+      "laeufe": [
+        {
+          "lauf": 1,
+          "usage": {
+            "completion_tokens": 717,
+            "prompt_tokens": 2228,
+            "total_tokens": 2945
+          },
+          "format": {
+            "zeilen_gesamt": 12,
+            "gueltig": 12,
+            "invalid": 0,
+            "beispiele": []
+          },
+          "bewertung": {
+            "soll_zellen": 6,
+            "geliefert": 2,
+            "vollstaendigkeit": 0.3333,
+            "exakt_korrekt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_korrekt": 0,
+            "armzuordnung": 0.0,
+            "dubletten": 6,
+            "fehler": [
+              {
+                "zeile": "binary dvs",
+                "spalte": 0,
+                "soll": "-0.001",
+                "ist": "Binary DVs"
+              },
+              {
+                "zeile": "scale dvs",
+                "spalte": 0,
+                "soll": "-0.059",
+                "ist": "Scale DVs"
+              }
+            ]
+          },
+          "roh_zeichen": 1830
+        },
+        {
+          "lauf": 2,
+          "usage": {
+            "completion_tokens": 717,
+            "prompt_tokens": 2228,
+            "total_tokens": 2945
+          },
+          "format": {
+            "zeilen_gesamt": 12,
+            "gueltig": 12,
+            "invalid": 0,
+            "beispiele": []
+          },
+          "bewertung": {
+            "soll_zellen": 6,
+            "geliefert": 2,
+            "vollstaendigkeit": 0.3333,
+            "exakt_korrekt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_korrekt": 0,
+            "armzuordnung": 0.0,
+            "dubletten": 6,
+            "fehler": [
+              {
+                "zeile": "binary dvs",
+                "spalte": 0,
+                "soll": "-0.001",
+                "ist": "Binary DVs"
+              },
+              {
+                "zeile": "scale dvs",
+                "spalte": 0,
+                "soll": "-0.059",
+                "ist": "Scale DVs"
+              }
+            ]
+          },
+          "roh_zeichen": 1830
+        }
+      ]
+    },
+    {
+      "id": "S004_T2",
+      "seite": 7,
+      "prompt": "Read only the table on this page whose caption contains \"message source and label\".\nnur Study 1, Faktor Message Source (Human vs AI); Message Label und Interaktion nicht bewertet\nAnswer ONLY with one JSON object per line - no list, no wrapper, no commentary, no empty lines.\nOne line per printed data cell:\n{\"t\":\"S004_T2\",\"r\":\"<row label exactly as printed>\",\"c\":<0-based index over the data columns>,\"h\":\"<column header exactly as printed>\",\"v\":\"<cell content exactly as printed>\"}\n- Copy signs, decimals, parentheses and percent exactly as printed.\n- Do not compute, do not convert, do not repeat earlier lines.\n- Output every data cell of the rows, in reading order.",
+      "laeufe": [
+        {
+          "lauf": 1,
+          "usage": {
+            "completion_tokens": 3000,
+            "prompt_tokens": 2254,
+            "total_tokens": 5254
+          },
+          "format": {
+            "zeilen_gesamt": 92,
+            "gueltig": 91,
+            "invalid": 1,
+            "beispiele": [
+              {
+                "grund": "JSONDecodeError",
+                "text": "{\"t\":\"Table 2\",\"r\":\"Counterarg"
+              }
+            ]
+          },
+          "bewertung": {
+            "soll_zellen": 20,
+            "geliefert": 20,
+            "vollstaendigkeit": 1.0,
+            "exakt_korrekt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_korrekt": 0,
+            "armzuordnung": 0.0,
+            "dubletten": 14,
+            "fehler": [
+              {
+                "zeile": "transportation",
+                "spalte": 0,
+                "soll": "3.49 (0.62)",
+                "ist": "Transportation"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 1,
+                "soll": "3.47 (0.66)",
+                "ist": "3.49 (0.62)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 2,
+                "soll": "0.08",
+                "ist": "3.47 (0.66)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 3,
+                "soll": "0.000",
+                "ist": "0.08"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 0,
+                "soll": "2.52 (0.77)",
+                "ist": "Counterarguing"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 1,
+                "soll": "2.17 (0.79)",
+                "ist": "2.52 (0.77)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 2,
+                "soll": "15.57",
+                "ist": "2.17 (0.79)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 3,
+                "soll": "0.051",
+                "ist": "15.57"
+              },
+              {
+                "zeile": "story-consistent beliefs",
+                "spalte": 0,
+                "soll": "3.51 (0.66)",
+                "ist": "Story-Consistent Beliefs"
+              },
+              {
+                "zeile": "story-consistent beliefs",
+                "spalte": 1,
+                "soll": "3.59 (0.72)",
+                "ist": "3.51 (0.66)"
+              }
+            ]
+          },
+          "roh_zeichen": 7896
+        },
+        {
+          "lauf": 2,
+          "usage": {
+            "completion_tokens": 3000,
+            "prompt_tokens": 2254,
+            "total_tokens": 5254
+          },
+          "format": {
+            "zeilen_gesamt": 92,
+            "gueltig": 91,
+            "invalid": 1,
+            "beispiele": [
+              {
+                "grund": "JSONDecodeError",
+                "text": "{\"t\":\"Table 2\",\"r\":\"Counterarg"
+              }
+            ]
+          },
+          "bewertung": {
+            "soll_zellen": 20,
+            "geliefert": 20,
+            "vollstaendigkeit": 1.0,
+            "exakt_korrekt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_korrekt": 0,
+            "armzuordnung": 0.0,
+            "dubletten": 14,
+            "fehler": [
+              {
+                "zeile": "transportation",
+                "spalte": 0,
+                "soll": "3.49 (0.62)",
+                "ist": "Transportation"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 1,
+                "soll": "3.47 (0.66)",
+                "ist": "3.49 (0.62)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 2,
+                "soll": "0.08",
+                "ist": "3.47 (0.66)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 3,
+                "soll": "0.000",
+                "ist": "0.08"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 0,
+                "soll": "2.52 (0.77)",
+                "ist": "Counterarguing"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 1,
+                "soll": "2.17 (0.79)",
+                "ist": "2.52 (0.77)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 2,
+                "soll": "15.57",
+                "ist": "2.17 (0.79)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 3,
+                "soll": "0.051",
+                "ist": "15.57"
+              },
+              {
+                "zeile": "story-consistent beliefs",
+                "spalte": 0,
+                "soll": "3.51 (0.66)",
+                "ist": "Story-Consistent Beliefs"
+              },
+              {
+                "zeile": "story-consistent beliefs",
+                "spalte": 1,
+                "soll": "3.59 (0.72)",
+                "ist": "3.51 (0.66)"
+              }
+            ]
+          },
+          "roh_zeichen": 7896
+        }
+      ]
+    }
+  ]
+}

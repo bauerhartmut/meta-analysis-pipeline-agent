@@ -1,0 +1,18 @@
+{"t":"S001_T1","r":"Overall","c":0,"h":"Condition","v":"Overall"}
+{"t":"S001_T1","r":"Overall","c":1,"h":"Claude M (SD)","v":"67.52 (20.21)"}
+{"t":"S001_T1","r":"Overall","c":2,"h":"Human M (SD)","v":"59.91 (19.44)"}
+{"t":"S001_T1","r":"Overall","c":3,"h":"Difference (95% CI)","v":"+7.61 [4.66, 10.56]"}
+{"t":"S001_T1","r":"Overall","c":4,"h":"t (df)","v":"5.06 (695)"}
+{"t":"S001_T1","r":"Overall","c":5,"h":"p","v":"< .001"}
+{"t":"S001_T1","r":"Truthful","c":0,"h":"Condition","v":"Truthful"}
+{"t":"S001_T1","r":"Truthful","c":1,"h":"Claude M (SD)","v":"88.61 (16.05)"}
+{"t":"S001_T1","r":"Truthful","c":2,"h":"Human M (SD)","v":"85.13 (19.43)"}
+{"t":"S001_T1","r":"Truthful","c":3,"h":"Difference (95% CI)","v":"+3.48 [0.82, 6.14]"}
+{"t":"S001_T1","r":"Truthful","c":4,"h":"t (df)","v":"2.57 (690)"}
+{"t":"S001_T1","r":"Truthful","c":5,"h":"p","v":".010"}
+{"t":"S001_T1","r":"Deceptive","c":0,"h":"Condition","v":"Deceptive"}
+{"t":"S001_T1","r":"Deceptive","c":1,"h":"Claude M (SD)","v":"45.67 (31.73)"}
+{"t":"S001_T1","r":"Deceptive","c":2,"h":"Human M (SD)","v":"35.36 (27.79)"}
+{"t":"S001_T1","r":"Deceptive","c":3,"h":"Difference (95% CI)","v":"+10.31 [5.87, 14.76]"}
+{"t":"S001_T1","r":"Deceptive","c":4,"h":"t (df)","v":"4.56 (694)"}
+{"t":"S001_T1","r":"Deceptive","c":5,"h":"p","v":"< .001"}

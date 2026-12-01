@@ -1,0 +1,424 @@
+{
+  "faelle": [
+    {
+      "id": "S001_T1",
+      "laeufe": [
+        {
+          "lauf": 1,
+          "zeilen_gesamt": 18,
+          "gueltig": 18,
+          "invalid": 0,
+          "strikt": {
+            "soll_zellen": 15,
+            "geliefert": 15,
+            "vollstaendigkeit": 1.0,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 3,
+            "m_sd_richtig": 0,
+            "abweichungen": [
+              {
+                "zeile": "overall",
+                "spalte": 0,
+                "soll": "67.52 (20.21)",
+                "ist": "Overall"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 1,
+                "soll": "59.91 (19.44)",
+                "ist": "67.52 (20.21)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 2,
+                "soll": "+7.61 [4.66, 10.56]",
+                "ist": "59.91 (19.44)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 3,
+                "soll": "5.06 (695)",
+                "ist": "+7.61 [4.66, 10.56]"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 4,
+                "soll": "< .001",
+                "ist": "5.06 (695)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 0,
+                "soll": "88.61 (16.05)",
+                "ist": "Truthful"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 1,
+                "soll": "85.13 (19.43)",
+                "ist": "88.61 (16.05)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 2,
+                "soll": "+3.48 [0.82, 6.14]",
+                "ist": "85.13 (19.43)"
+              }
+            ]
+          },
+          "offset": {
+            "soll_zellen": 15,
+            "geliefert": 15,
+            "vollstaendigkeit": 1.0,
+            "exakt": 15,
+            "zellgenauigkeit": 1.0,
+            "kopf_richtig": 15,
+            "armzuordnung": 1.0,
+            "m_sd_geprueft": 9,
+            "m_sd_richtig": 9,
+            "abweichungen": []
+          }
+        },
+        {
+          "lauf": 2,
+          "zeilen_gesamt": 18,
+          "gueltig": 18,
+          "invalid": 0,
+          "strikt": {
+            "soll_zellen": 15,
+            "geliefert": 15,
+            "vollstaendigkeit": 1.0,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 3,
+            "m_sd_richtig": 0,
+            "abweichungen": [
+              {
+                "zeile": "overall",
+                "spalte": 0,
+                "soll": "67.52 (20.21)",
+                "ist": "Overall"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 1,
+                "soll": "59.91 (19.44)",
+                "ist": "67.52 (20.21)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 2,
+                "soll": "+7.61 [4.66, 10.56]",
+                "ist": "59.91 (19.44)"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 3,
+                "soll": "5.06 (695)",
+                "ist": "+7.61 [4.66, 10.56]"
+              },
+              {
+                "zeile": "overall",
+                "spalte": 4,
+                "soll": "< .001",
+                "ist": "5.06 (695)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 0,
+                "soll": "88.61 (16.05)",
+                "ist": "Truthful"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 1,
+                "soll": "85.13 (19.43)",
+                "ist": "88.61 (16.05)"
+              },
+              {
+                "zeile": "truthful",
+                "spalte": 2,
+                "soll": "+3.48 [0.82, 6.14]",
+                "ist": "85.13 (19.43)"
+              }
+            ]
+          },
+          "offset": {
+            "soll_zellen": 15,
+            "geliefert": 15,
+            "vollstaendigkeit": 1.0,
+            "exakt": 15,
+            "zellgenauigkeit": 1.0,
+            "kopf_richtig": 15,
+            "armzuordnung": 1.0,
+            "m_sd_geprueft": 9,
+            "m_sd_richtig": 9,
+            "abweichungen": []
+          }
+        }
+      ],
+      "reproduzierbar": true
+    },
+    {
+      "id": "S002_A11",
+      "laeufe": [
+        {
+          "lauf": 1,
+          "zeilen_gesamt": 12,
+          "gueltig": 12,
+          "invalid": 0,
+          "strikt": {
+            "soll_zellen": 6,
+            "geliefert": 2,
+            "vollstaendigkeit": 0.3333,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 0,
+            "m_sd_richtig": 0,
+            "abweichungen": [
+              {
+                "zeile": "binary dvs",
+                "spalte": 0,
+                "soll": "-0.001",
+                "ist": "Binary DVs"
+              },
+              {
+                "zeile": "scale dvs",
+                "spalte": 0,
+                "soll": "-0.059",
+                "ist": "Scale DVs"
+              }
+            ]
+          },
+          "offset": {
+            "soll_zellen": 6,
+            "geliefert": 0,
+            "vollstaendigkeit": 0.0,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 0,
+            "m_sd_richtig": 0,
+            "abweichungen": []
+          }
+        },
+        {
+          "lauf": 2,
+          "zeilen_gesamt": 12,
+          "gueltig": 12,
+          "invalid": 0,
+          "strikt": {
+            "soll_zellen": 6,
+            "geliefert": 2,
+            "vollstaendigkeit": 0.3333,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 0,
+            "m_sd_richtig": 0,
+            "abweichungen": [
+              {
+                "zeile": "binary dvs",
+                "spalte": 0,
+                "soll": "-0.001",
+                "ist": "Binary DVs"
+              },
+              {
+                "zeile": "scale dvs",
+                "spalte": 0,
+                "soll": "-0.059",
+                "ist": "Scale DVs"
+              }
+            ]
+          },
+          "offset": {
+            "soll_zellen": 6,
+            "geliefert": 0,
+            "vollstaendigkeit": 0.0,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 0,
+            "m_sd_richtig": 0,
+            "abweichungen": []
+          }
+        }
+      ],
+      "reproduzierbar": true
+    },
+    {
+      "id": "S004_T2",
+      "laeufe": [
+        {
+          "lauf": 1,
+          "zeilen_gesamt": 92,
+          "gueltig": 91,
+          "invalid": 1,
+          "strikt": {
+            "soll_zellen": 20,
+            "geliefert": 20,
+            "vollstaendigkeit": 1.0,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 5,
+            "m_sd_richtig": 0,
+            "abweichungen": [
+              {
+                "zeile": "transportation",
+                "spalte": 0,
+                "soll": "3.49 (0.62)",
+                "ist": "Transportation"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 1,
+                "soll": "3.47 (0.66)",
+                "ist": "3.49 (0.62)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 2,
+                "soll": "0.08",
+                "ist": "3.47 (0.66)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 3,
+                "soll": "0.000",
+                "ist": "0.08"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 0,
+                "soll": "2.52 (0.77)",
+                "ist": "Counterarguing"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 1,
+                "soll": "2.17 (0.79)",
+                "ist": "2.52 (0.77)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 2,
+                "soll": "15.57",
+                "ist": "2.17 (0.79)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 3,
+                "soll": "0.051",
+                "ist": "15.57"
+              }
+            ]
+          },
+          "offset": {
+            "soll_zellen": 20,
+            "geliefert": 20,
+            "vollstaendigkeit": 1.0,
+            "exakt": 20,
+            "zellgenauigkeit": 1.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 10,
+            "m_sd_richtig": 10,
+            "abweichungen": []
+          }
+        },
+        {
+          "lauf": 2,
+          "zeilen_gesamt": 92,
+          "gueltig": 91,
+          "invalid": 1,
+          "strikt": {
+            "soll_zellen": 20,
+            "geliefert": 20,
+            "vollstaendigkeit": 1.0,
+            "exakt": 0,
+            "zellgenauigkeit": 0.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 5,
+            "m_sd_richtig": 0,
+            "abweichungen": [
+              {
+                "zeile": "transportation",
+                "spalte": 0,
+                "soll": "3.49 (0.62)",
+                "ist": "Transportation"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 1,
+                "soll": "3.47 (0.66)",
+                "ist": "3.49 (0.62)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 2,
+                "soll": "0.08",
+                "ist": "3.47 (0.66)"
+              },
+              {
+                "zeile": "transportation",
+                "spalte": 3,
+                "soll": "0.000",
+                "ist": "0.08"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 0,
+                "soll": "2.52 (0.77)",
+                "ist": "Counterarguing"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 1,
+                "soll": "2.17 (0.79)",
+                "ist": "2.52 (0.77)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 2,
+                "soll": "15.57",
+                "ist": "2.17 (0.79)"
+              },
+              {
+                "zeile": "counterarguing",
+                "spalte": 3,
+                "soll": "0.051",
+                "ist": "15.57"
+              }
+            ]
+          },
+          "offset": {
+            "soll_zellen": 20,
+            "geliefert": 20,
+            "vollstaendigkeit": 1.0,
+            "exakt": 20,
+            "zellgenauigkeit": 1.0,
+            "kopf_richtig": 0,
+            "armzuordnung": 0.0,
+            "m_sd_geprueft": 10,
+            "m_sd_richtig": 10,
+            "abweichungen": []
+          }
+        }
+      ],
+      "reproduzierbar": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Category","c":0,"h":"Category","v":"Category"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Category","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"Coefficient"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Category","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"SE"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Category","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"p-value"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Binary DVs","c":0,"h":"Category","v":"Binary DVs"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Binary DVs","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"-0.001"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Binary DVs","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"0.010"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Binary DVs","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"0.896"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Scale DVs","c":0,"h":"Category","v":"Scale DVs"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Scale DVs","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"-0.059"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Scale DVs","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"0.025"}
+{"t":"Table A.11: Study 2, Pooling Across Issues","r":"Scale DVs","c":1,"h":"Chatbot vs. Human","c":2,"h":"Coefficient","c":3,"h":"SE","c":4,"h":"p-value","v":"0.018"}

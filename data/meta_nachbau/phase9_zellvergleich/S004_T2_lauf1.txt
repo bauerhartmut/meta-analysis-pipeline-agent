@@ -1,0 +1,92 @@
+{"t":"Table 2","r":"Study 1","c":0,"h":"Message Source","v":"Study 1"}
+{"t":"Table 2","r":"Study 1","c":1,"h":"Message Source","v":"Human"}
+{"t":"Table 2","r":"Study 1","c":2,"h":"Message Source","v":"AI"}
+{"t":"Table 2","r":"Study 1","c":3,"h":"Message Source","v":"F (1,290)"}
+{"t":"Table 2","r":"Study 1","c":4,"h":"Message Source","v":"Partial η²"}
+{"t":"Table 2","r":"Study 1","c":5,"h":"Message Label","v":"Human"}
+{"t":"Table 2","r":"Study 1","c":6,"h":"Message Label","v":"AI"}
+{"t":"Table 2","r":"Study 1","c":7,"h":"Message Label","v":"F (1,290)"}
+{"t":"Table 2","r":"Study 1","c":8,"h":"Message Label","v":"Partial η²"}
+{"t":"Table 2","r":"Study 1","c":9,"h":"Message Source × Message Label","v":"F (1,290)"}
+{"t":"Table 2","r":"Study 1","c":10,"h":"Message Source × Message Label","v":"Partial η²"}
+{"t":"Table 2","r":"Transportation","c":0,"h":"Message Source","v":"Transportation"}
+{"t":"Table 2","r":"Transportation","c":1,"h":"Message Source","v":"3.49 (0.62)"}
+{"t":"Table 2","r":"Transportation","c":2,"h":"Message Source","v":"3.47 (0.66)"}
+{"t":"Table 2","r":"Transportation","c":3,"h":"Message Source","v":"0.08"}
+{"t":"Table 2","r":"Transportation","c":4,"h":"Message Source","v":"0.000"}
+{"t":"Table 2","r":"Transportation","c":5,"h":"Message Label","v":"3.54 (0.63)"}
+{"t":"Table 2","r":"Transportation","c":6,"h":"Message Label","v":"3.41 (0.65)"}
+{"t":"Table 2","r":"Transportation","c":7,"h":"Message Label","v":"3.34"}
+{"t":"Table 2","r":"Transportation","c":8,"h":"Message Label","v":"0.011"}
+{"t":"Table 2","r":"Transportation","c":9,"h":"Message Source × Message Label","v":"2.88"}
+{"t":"Table 2","r":"Transportation","c":10,"h":"Message Source × Message Label","v":"0.010"}
+{"t":"Table 2","r":"Counterarguing","c":0,"h":"Message Source","v":"Counterarguing"}
+{"t":"Table 2","r":"Counterarguing","c":1,"h":"Message Source","v":"2.52 (0.77)"}
+{"t":"Table 2","r":"Counterarguing","c":2,"h":"Message Source","v":"2.17 (0.79)"}
+{"t":"Table 2","r":"Counterarguing","c":3,"h":"Message Source","v":"15.57***"}
+{"t":"Table 2","r":"Counterarguing","c":4,"h":"Message Source","v":"0.051"}
+{"t":"Table 2","r":"Counterarguing","c":5,"h":"Message Label","v":"2.24 (0.76)"}
+{"t":"Table 2","r":"Counterarguing","c":6,"h":"Message Label","v":"2.44 (0.82)"}
+{"t":"Table 2","r":"Counterarguing","c":7,"h":"Message Label","v":"4.79*"}
+{"t":"Table 2","r":"Counterarguing","c":8,"h":"Message Label","v":"0.016"}
+{"t":"Table 2","r":"Counterarguing","c":9,"h":"Message Source × Message Label","v":"1.87"}
+{"t":"Table 2","r":"Counterarguing","c":10,"h":"Message Source × Message Label","v":"0.006"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":0,"h":"Message Source","v":"Story-Consistent Beliefs"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":1,"h":"Message Source","v":"3.51 (0.66)"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":2,"h":"Message Source","v":"3.59 (0.72)"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":3,"h":"Message Source","v":"0.96"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":4,"h":"Message Source","v":"0.003"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":5,"h":"Message Label","v":"3.59 (0.68)"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":6,"h":"Message Label","v":"3.51 (0.69)"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":7,"h":"Message Label","v":"1.10"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":8,"h":"Message Label","v":"0.004"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":9,"h":"Message Source × Message Label","v":"0.24"}
+{"t":"Table 2","r":"Story-Consistent Beliefs","c":10,"h":"Message Source × Message Label","v":"0.001"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":0,"h":"Message Source","v":"Attitudes towards character (Noni)"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":1,"h":"Message Source","v":"4.00 (0.74)"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":2,"h":"Message Source","v":"4.24 (0.61)"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":3,"h":"Message Source","v":"9.15**"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":4,"h":"Message Source","v":"0.031"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":5,"h":"Message Label","v":"4.22 (0.59)"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":6,"h":"Message Label","v":"4.03 (0.76)"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":7,"h":"Message Label","v":"7.48**"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":8,"h":"Message Label","v":"0.025"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":9,"h":"Message Source × Message Label","v":"0.52"}
+{"t":"Table 2","r":"Attitudes towards character (Noni)","c":10,"h":"Message Source × Message Label","v":"0.001"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":0,"h":"Message Source","v":"Attitudes towards character (Nimuk)"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":1,"h":"Message Source","v":"4.38 (0.65)"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":2,"h":"Message Source","v":"4.56 (0.57)"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":3,"h":"Message Source","v":"6.64*"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":4,"h":"Message Source","v":"0.022"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":5,"h":"Message Label","v":"4.57 (0.54)"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":6,"h":"Message Label","v":"4.38 (0.67)"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":7,"h":"Message Label","v":"2.05"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":8,"h":"Message Label","v":"0.006"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":9,"h":"Message Source × Message Label","v":"0.27"}
+{"t":"Table 2","r":"Attitudes towards character (Nimuk)","c":10,"h":"Message Source × Message Label","v":"0.001"}
+{"t":"Table 2","r":"Study 2","c":0,"h":"Message Source","v":"Study 2"}
+{"t":"Table 2","r":"Study 2","c":1,"h":"Message Source","v":"Human"}
+{"t":"Table 2","r":"Study 2","c":2,"h":"Message Source","v":"AI"}
+{"t":"Table 2","r":"Study 2","c":3,"h":"Message Source","v":"F (1,343)"}
+{"t":"Table 2","r":"Study 2","c":4,"h":"Message Source","v":"Partial η²"}
+{"t":"Table 2","r":"Study 2","c":5,"h":"Message Label","v":"Human"}
+{"t":"Table 2","r":"Study 2","c":6,"h":"Message Label","v":"AI"}
+{"t":"Table 2","r":"Study 2","c":7,"h":"Message Label","v":"F (1,343)"}
+{"t":"Table 2","r":"Study 2","c":8,"h":"Message Label","v":"Partial η²"}
+{"t":"Table 2","r":"Study 2","c":9,"h":"Message Source × Message Label","v":"F (1,343)"}
+{"t":"Table 2","r":"Study 2","c":10,"h":"Message Source × Message Label","v":"Partial η²"}
+{"t":"Table 2","r":"Transportation","c":0,"h":"Message Source","v":"Transportation"}
+{"t":"Table 2","r":"Transportation","c":1,"h":"Message Source","v":"3.6 (0.64)"}
+{"t":"Table 2","r":"Transportation","c":2,"h":"Message Source","v":"3.32 (0.78)"}
+{"t":"Table 2","r":"Transportation","c":3,"h":"Message Source","v":"13.42***"}
+{"t":"Table 2","r":"Transportation","c":4,"h":"Message Source","v":"0.038"}
+{"t":"Table 2","r":"Transportation","c":5,"h":"Message Label","v":"3.52 (0.71)"}
+{"t":"Table 2","r":"Transportation","c":6,"h":"Message Label","v":"3.42 (0.74)"}
+{"t":"Table 2","r":"Transportation","c":7,"h":"Message Label","v":"1.91"}
+{"t":"Table 2","r":"Transportation","c":8,"h":"Message Label","v":"0.006"}
+{"t":"Table 2","r":"Transportation","c":9,"h":"Message Source × Message Label","v":"0.55"}
+{"t":"Table 2","r":"Transportation","c":10,"h":"Message Source × Message Label","v":"0.002"}
+{"t":"Table 2","r":"Counterarguing","c":0,"h":"Message Source","v":"Counterarguing"}
+{"t":"Table 2","r":"Counterarguing","c":1,"h":"Message Source","v":"1.69 (0.85)"}
+{"t":"Table 2","r":"Counterarguing","c":2,"h":"Message Source","v":"1.84 (0.99)"}
+{"t":"Table 2","r":"Counterarg
