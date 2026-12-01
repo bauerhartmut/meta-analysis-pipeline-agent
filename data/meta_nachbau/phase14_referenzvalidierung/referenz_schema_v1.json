@@ -1,0 +1,311 @@
+{
+  "version": "referenz-schema/1",
+  "zweck": "Trennt rechnerische Reproduzierbarkeit von Quellen- und Methodenbeleg.",
+  "feldschema": [
+    "value",
+    "unit",
+    "source_location",
+    "source_quote",
+    "verification_status"
+  ],
+  "effektschema": [
+    "effect_measure",
+    "effect_direction",
+    "calculation_method",
+    "formula_verified",
+    "source_verified",
+    "method_verified"
+  ],
+  "status_werte": [
+    "confirmed",
+    "unit_conflict",
+    "inconsistent",
+    "unbelegt"
+  ],
+  "effekte": [
+    {
+      "id": "S001/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "mean_sd",
+      "formula_verified": true,
+      "source_verified": false,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_treatment",
+          "value": 0.6752,
+          "unit": "proportion",
+          "source_location": "S001.txt:251",
+          "source_quote": "M = 67.52%, SD = 20.21",
+          "verification_status": "confirmed"
+        },
+        {
+          "feld": "SD_treatment",
+          "value": 0.2021,
+          "unit": "proportion",
+          "source_location": "S001.txt:251",
+          "source_quote": "SD = 20.21",
+          "verification_status": "confirmed"
+        },
+        {
+          "feld": "M_control",
+          "value": 0.5991,
+          "unit": "proportion",
+          "source_location": "S001.txt:251",
+          "source_quote": "M = 59.91%, SD = 19.44",
+          "verification_status": "confirmed"
+        },
+        {
+          "feld": "SD_control",
+          "value": 19.44,
+          "unit": "percent",
+          "source_location": "S001.txt:251",
+          "source_quote": "SD = 19.44",
+          "verification_status": "unit_conflict"
+        }
+      ],
+      "gold_g": 0.005529911,
+      "nachgerechnet_g": 0.005529911
+    },
+    {
+      "id": "S002/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "md_se",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_diff",
+          "value": 0.014,
+          "unit": "scale",
+          "source_location": "S002.txt:356",
+          "source_quote": "0.014 (0.020)",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": 0.017609809,
+      "nachgerechnet_g": 0.017609809
+    },
+    {
+      "id": "S002/R002",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "md_se",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_diff",
+          "value": -0.059,
+          "unit": "scale",
+          "source_location": "S002.txt:357",
+          "source_quote": "0.059 scale points, SE 0.025",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": -0.070266978,
+      "nachgerechnet_g": -0.070266978
+    },
+    {
+      "id": "S003/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "or",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "odds_ratio",
+          "value": 1.812,
+          "unit": "odds_ratio",
+          "source_location": "S003.txt",
+          "source_quote": "OR 1.812 [1.26, 2.607]",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": 0.326901592,
+      "nachgerechnet_g": 0.326901592
+    },
+    {
+      "id": "S003/R002",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "or",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "odds_ratio",
+          "value": 1.219,
+          "unit": "odds_ratio",
+          "source_location": "S003.txt",
+          "source_quote": "OR 1.219 [0.838, 1.773]",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": 0.108905117,
+      "nachgerechnet_g": 0.108905117
+    },
+    {
+      "id": "S004/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "mean_sd",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_treatment",
+          "value": 4.17,
+          "unit": "scale_5",
+          "source_location": "S004.pdf Tab. 2",
+          "source_quote": "4.17 (0.62)",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": -0.07031054,
+      "nachgerechnet_g": -0.07031054
+    },
+    {
+      "id": "S004/R002",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "mean_sd",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_treatment",
+          "value": 3.85,
+          "unit": "scale_5",
+          "source_location": "S004.pdf Tab. 2",
+          "source_quote": "3.85 (0.87)",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": -0.035621775,
+      "nachgerechnet_g": -0.035621775
+    },
+    {
+      "id": "S005/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "mean_sd",
+      "formula_verified": true,
+      "source_verified": false,
+      "method_verified": false,
+      "werte": [
+        {
+          "feld": "M_treatment",
+          "value": 51.72,
+          "unit": "percent",
+          "source_location": "-",
+          "source_quote": "",
+          "verification_status": "unbelegt"
+        }
+      ],
+      "gold_g": -0.131359413,
+      "nachgerechnet_g": -0.131359413
+    },
+    {
+      "id": "S006/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "f",
+      "formula_verified": true,
+      "source_verified": false,
+      "method_verified": false,
+      "werte": [
+        {
+          "feld": "F_value",
+          "value": 4.43,
+          "unit": "F",
+          "source_location": "-",
+          "source_quote": "",
+          "verification_status": "unbelegt"
+        },
+        {
+          "feld": "df",
+          "value": 820,
+          "unit": "df",
+          "source_location": "effects_raw.csv",
+          "source_quote": "820",
+          "verification_status": "inconsistent"
+        }
+      ],
+      "gold_g": 0.148503676,
+      "nachgerechnet_g": 0.148504024
+    },
+    {
+      "id": "S006/R002",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "mean_sd",
+      "formula_verified": true,
+      "source_verified": false,
+      "method_verified": false,
+      "werte": [
+        {
+          "feld": "M_treatment",
+          "value": 3.61,
+          "unit": "scale_5",
+          "source_location": "-",
+          "source_quote": "",
+          "verification_status": "unbelegt"
+        }
+      ],
+      "gold_g": 0.195395169,
+      "nachgerechnet_g": 0.195395169
+    },
+    {
+      "id": "S007/R001",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "md_se",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_diff",
+          "value": 0.26,
+          "unit": "scale_101",
+          "source_location": "S007.txt",
+          "source_quote": "b = 0.26, 95% KI [-1.60, 2.12]",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": 0.022318184,
+      "nachgerechnet_g": 0.022318184
+    },
+    {
+      "id": "S007/R002",
+      "effect_measure": "Hedges g",
+      "effect_direction": "intervention minus comparator",
+      "calculation_method": "md_se",
+      "formula_verified": true,
+      "source_verified": true,
+      "method_verified": true,
+      "werte": [
+        {
+          "feld": "M_diff",
+          "value": -0.52,
+          "unit": "scale_101",
+          "source_location": "S007.txt",
+          "source_quote": "b = -0.52, 95% KI [-1.74, 0.70]",
+          "verification_status": "confirmed"
+        }
+      ],
+      "gold_g": -0.052794345,
+      "nachgerechnet_g": -0.052794345
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "version": "referenz-v3",
+  "hinweis": "Nur belegte Korrekturen. Offene Faelle bleiben offen und werden NICHT uebernommen.",
+  "korrigiert": [
+    {
+      "id": "S001/R001",
+      "feld": "SD_control",
+      "alt": 19.44,
+      "neu": 0.1944,
+      "unit": "proportion",
+      "gold_g_alt": 0.005529911,
+      "gold_g_neu": 0.383378552,
+      "beleg": "Variante C trifft den alten Wert auf 0.000000; Paper druckt 19.44 in Prozent"
+    }
+  ],
+  "offen": [
+    {
+      "id": "S006/R001",
+      "feld": "df",
+      "gespeichert": 820,
+      "rekonstruiert": 802,
+      "beleg": "g mit df=802 auf 3.5e-7 reproduzierbar; 820 passt nicht",
+      "status": "unresolved",
+      "keine_korrektur": true
+    }
+  ],
+  "unveraendert_nicht_quellenvalidiert": [
+    {
+      "id": "S005/R001",
+      "grund": "kein Primaertext / Werte nicht im Volltext"
+    },
+    {
+      "id": "S006/R001",
+      "grund": "kein Primaertext / Werte nicht im Volltext"
+    },
+    {
+      "id": "S006/R002",
+      "grund": "kein Primaertext / Werte nicht im Volltext"
+    }
+  ],
+  "unveraendert_validiert": [
+    "S002/R001",
+    "S002/R002",
+    "S003/R001",
+    "S003/R002",
+    "S004/R001",
+    "S004/R002",
+    "S007/R001",
+    "S007/R002"
+  ],
+  "zaehlung": {
+    "formula_verified": 12,
+    "source_verified": 8,
+    "method_verified": 9,
+    "effekte": 12
+  }
+}
