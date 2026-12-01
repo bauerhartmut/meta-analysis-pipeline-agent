@@ -43,7 +43,7 @@ Antwort aus Stufe A.
 
 **Die 13/13 sind kein Lokalisierungserfolg.** Gezählt wurde, ob die drei
 Felder *vorhanden* sind — der Prompt verlangt sie. Die tatsächliche Trefferquote
-liegt bei 9/13 für die Tabelle und 6/9 für die Zeile. Kriterium 3 ist damit
+liegt bei 9/13 fuer die Tabelle und 6/13 fuer die Zeile. Kriterium 3 ist damit
 formal erfüllt, aber aussagelos; das ist im Urteil so vermerkt.
 
 ## Urteil: Phase 19 nicht bestanden
