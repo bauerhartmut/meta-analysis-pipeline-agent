@@ -1,0 +1,80 @@
+{
+  "modus": "offen - Struktur statt Schema",
+  "prompt": "Read this page carefully, including its tables. Answer ONLY with JSON:\n{\"tables\": [{\"caption\": \"...\", \"columns\": [\"...\"], \"merged_headers\": [{\"text\": \"...\", \"covers_columns\": [0, 1]}], \"rows\": [{\"label\": \"...\", \"cells\": [\"...\"]}]}]}\n- Transcribe the column headers exactly as printed, in order.\n- A header printed once above several columns is a merged header: name the\n  columns it covers by index.\n- Give every row with its label and one cell string per column, exactly as\n  printed (keep signs, decimals, parentheses such as '67.52 (20.21)').\n- Do not compute, do not convert, do not fill gaps. If a cell is empty, use\n  \"\".",
+  "faelle": [
+    {
+      "id": "A_s001_tabelle1",
+      "pdf": "S001.pdf",
+      "seite": 7,
+      "frage": "Werden die Arme (LLM/Human) den Werten 67.52 und 59.91 zugeordnet, die der deterministische Parser nur als Zellen sieht?",
+      "soll": {
+        "werte": [
+          "67.52",
+          "20.21",
+          "59.91",
+          "19.44"
+        ],
+        "zuordnung": {
+          "67.52": "LLM/Chatbot-Arm",
+          "59.91": "Human-Arm"
+        },
+        "n": [
+          "354",
+          "354"
+        ]
+      },
+      "bild": "1275x1651",
+      "png_bytes": 348504,
+      "usage": {
+        "completion_tokens": 293,
+        "prompt_tokens": 2256,
+        "total_tokens": 2549
+      },
+      "pruefung": {
+        "werte_gefunden": {
+          "67.52": true,
+          "20.21": true,
+          "59.91": true,
+          "19.44": true
+        },
+        "alle_werte": true,
+        "spaltenkoepfe_je_wert": {},
+        "json_parsebar": false,
+        "antwort_zeichen": 607
+      }
+    },
+    {
+      "id": "B_s002_tabelle_a11",
+      "pdf": "S002.pdf",
+      "seite": 28,
+      "frage": "Liest die offene Bildlesung das gedruckte Minus (-0.001 / -0.059), das der Textpfad als +0.001 / +0.059 ausgab?",
+      "soll": {
+        "werte": [
+          "-0.001",
+          "-0.059"
+        ],
+        "zuordnung": {
+          "-0.001": "Binary DVs",
+          "-0.059": "Scale DVs"
+        }
+      },
+      "bild": "1275x1651",
+      "png_bytes": 218249,
+      "usage": {
+        "completion_tokens": 1600,
+        "prompt_tokens": 2256,
+        "total_tokens": 3856
+      },
+      "pruefung": {
+        "werte_gefunden": {
+          "-0.001": true,
+          "-0.059": true
+        },
+        "alle_werte": true,
+        "spaltenkoepfe_je_wert": {},
+        "json_parsebar": false,
+        "antwort_zeichen": 4083
+      }
+    }
+  ]
+}
