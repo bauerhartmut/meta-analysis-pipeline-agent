@@ -80,6 +80,14 @@ der Befund ist die Statusverteilung: **kein einziges** `unverified`,
 `unresolved` oder `not_applicable` — obwohl S004 die falsche Struktur wählte
 und S001 einen Wert errechnete.
 
+## Sensitivität der Zählentscheidung
+
+Die zehn geborgenen Felder des alten Laufs werden **nicht** gewertet: Ein
+kaputtes Ausgabeformat ist ein Formatdefekt, kein Extraktionserfolg. Würde man
+sie werten, ergäbe sich für `alt` TP 4, FP 6, FN 18 — Precision 0,40,
+Recall 0,18, F1 0,25. Das Urteil ändert sich dadurch nicht, es wird nur
+deutlicher: Kriterium 1 und 3 bleiben in beiden Rechnungen verletzt.
+
 ## Urteil: Phase 18 nicht bestanden
 
 | # | Kriterium | Ergebnis |
