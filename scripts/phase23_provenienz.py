@@ -14,8 +14,9 @@ from __future__ import annotations
 
 import csv
 import json
-import re
 from pathlib import Path
+
+from phase23_blind import gold_tokens, treffer as blind_treffer
 
 ROOT = Path(__file__).resolve().parents[1]
 BASIS = ROOT / "data" / "meta_nachbau"
@@ -25,11 +26,6 @@ QUELLEN = BASIS / "arxiv_2512.01431" / "primaerstudien"
 PROTOKOLL = ["methode", "benoetigt", "erlaubte_statistik", "zulaessige_herkunft"]
 QUELLE = ["zielgroesse", "zeitpunkt", "treatment", "control", "kontrast",
           "zeilenlabel_soll", "tabelle_soll"]
-
-GOLD_SPALTEN = ["M_treatment", "SD_treatment", "n_treatment", "M_control",
-                "SD_control", "n_control", "M_diff", "SE_diff", "odds_ratio",
-                "CI_lower_or", "CI_upper_or", "F_value", "df"]
-
 
 def main() -> int:
     ZIEL.mkdir(parents=True, exist_ok=True)
@@ -66,16 +62,8 @@ def main() -> int:
 
         # Blindcheck: Goldwerte duerfen im Vertrag nicht auftauchen.
         text = json.dumps(v, ensure_ascii=False)
-        tokens = set()
-        for spalte in GOLD_SPALTEN:
-            roh = str(gold[ident].get(spalte) or "").strip()
-            if not roh:
-                continue
-            for t in re.findall(r"-?\d+[.,]\d+", roh):
-                t = t.replace(",", ".")
-                if len(t.replace(".", "").replace("-", "")) >= 3:
-                    tokens.add(t)
-        treffer = sorted(t for t in tokens if t in text)
+        tokens = gold_tokens(gold[ident])
+        treffer = blind_treffer(text, tokens)
         treffer_gesamt += [{"effekt": ident, "wert": t} for t in treffer]
 
         ergebnis[ident] = {"anforderungen": anf, "zaehlung": zaehl,
@@ -93,8 +81,9 @@ def main() -> int:
         "summe": gesamt,
         "blindcheck": {"goldwerte_im_vertrag": treffer_gesamt,
                        "sauber": not treffer_gesamt},
-        "hinweis": "Der Blindcheck prueft nur Ziffernfolgen mit mindestens drei "
-                   "Stellen; kurze Zahlen wie Tabellennummern sind ausgenommen.",
+        "hinweis": "Der Blindcheck prueft ganze Zahlen und Dezimalzahlen mit "
+                   "mindestens drei Stellen - n = 354 also auch. Ein- und "
+                   "zweistellige Zahlen (Tabellennummern) sind ausgenommen.",
     }
     (ZIEL / "vertragsprovenienz.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")

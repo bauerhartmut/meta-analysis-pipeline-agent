@@ -74,7 +74,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 4,
+        "geprueft": 6,
         "treffer": []
       },
       "hat_pdf": true,
@@ -142,7 +142,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 0,
+        "geprueft": 2,
         "treffer": []
       },
       "hat_pdf": true,
@@ -210,7 +210,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 2,
+        "geprueft": 4,
         "treffer": []
       },
       "hat_pdf": true,
@@ -279,7 +279,7 @@
         "nur_originalpublikation": 1
       },
       "blindcheck": {
-        "geprueft": 3,
+        "geprueft": 4,
         "treffer": []
       },
       "hat_pdf": false,
@@ -348,7 +348,7 @@
         "nur_originalpublikation": 1
       },
       "blindcheck": {
-        "geprueft": 3,
+        "geprueft": 4,
         "treffer": []
       },
       "hat_pdf": false,
@@ -421,7 +421,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 5,
+        "geprueft": 6,
         "treffer": []
       },
       "hat_pdf": true,
@@ -494,7 +494,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 5,
+        "geprueft": 6,
         "treffer": []
       },
       "hat_pdf": true,
@@ -567,7 +567,7 @@
         "nur_originalpublikation": 3
       },
       "blindcheck": {
-        "geprueft": 4,
+        "geprueft": 6,
         "treffer": []
       },
       "hat_pdf": false,
@@ -635,7 +635,7 @@
         "nur_originalpublikation": 3
       },
       "blindcheck": {
-        "geprueft": 1,
+        "geprueft": 3,
         "treffer": []
       },
       "hat_pdf": false,
@@ -708,7 +708,7 @@
         "nur_originalpublikation": 3
       },
       "blindcheck": {
-        "geprueft": 4,
+        "geprueft": 6,
         "treffer": []
       },
       "hat_pdf": false,
@@ -776,7 +776,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 2,
+        "geprueft": 3,
         "treffer": []
       },
       "hat_pdf": false,
@@ -844,7 +844,7 @@
         "nur_originalpublikation": 0
       },
       "blindcheck": {
-        "geprueft": 2,
+        "geprueft": 3,
         "treffer": []
       },
       "hat_pdf": false,
@@ -861,5 +861,5 @@
     "goldwerte_im_vertrag": [],
     "sauber": true
   },
-  "hinweis": "Der Blindcheck prueft nur Ziffernfolgen mit mindestens drei Stellen; kurze Zahlen wie Tabellennummern sind ausgenommen."
+  "hinweis": "Der Blindcheck prueft ganze Zahlen und Dezimalzahlen mit mindestens drei Stellen - n = 354 also auch. Ein- und zweistellige Zahlen (Tabellennummern) sind ausgenommen."
 }

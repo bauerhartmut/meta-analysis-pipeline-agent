@@ -1,7 +1,7 @@
 {
   "phase": "23B",
-  "faelle": 6,
-  "bestanden": 6,
+  "faelle": 7,
+  "bestanden": 7,
   "fehlgeschlagen": 0,
   "ergebnisse": [
     {
@@ -56,14 +56,36 @@
       "resolver": "aufgeloest"
     },
     {
-      "fall": "B5a zwei kohaerente Saetze, nur einer passt",
+      "fall": "B5a zwei kohaerente Saetze, Zeile entscheidet",
+      "erwartet": "freigabe",
+      "eingetreten": "freigabe",
+      "erwarteter_code": null,
+      "codes": [],
+      "bestanden": true,
+      "effekt": {
+        "typ": "mean_diff",
+        "wert": 0.04,
+        "se": 0.043348,
+        "eingaben": {
+          "M_treatment": 4.21,
+          "SD_treatment": 0.51,
+          "n_treatment": 343,
+          "M_control": 4.17,
+          "SD_control": 0.62,
+          "n_control": 343
+        }
+      },
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "B5c zwei kohaerente Saetze ohne Zeilenlabel",
       "erwartet": "ablehnung",
       "eingetreten": "ablehnung",
-      "erwarteter_code": "V14_mehrdeutig",
+      "erwarteter_code": "V4_endpunkt_widerspruch",
       "codes": [
-        "V14_mehrdeutig",
         "V15_feld_in_falscher_spalte",
-        "V2_feld_fehlt"
+        "V2_feld_fehlt",
+        "V4_endpunkt_widerspruch"
       ],
       "bestanden": true,
       "effekt": null,

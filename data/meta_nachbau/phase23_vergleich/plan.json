@@ -37,6 +37,7 @@
       "bedingung": "A",
       "schritt": 2,
       "prompt": "p19.prompt_b(ident, <struktur aus A1>, <tabelle aus A1>, <zeile aus A1>)",
+      "prompt_vorlage_sha256": "b9cec70867696bb48bed5d2ed9e3fc2f19049c4b1f6100aabc758b2336e6f816",
       "prompt_sha256": null,
       "png": {
         "bytes": 348504,
@@ -57,7 +58,7 @@
         "pdf": "S001.pdf"
       },
       "blindcheck": {
-        "geprueft": 4,
+        "geprueft": 6,
         "treffer": []
       }
     },
@@ -67,6 +68,7 @@
       "bedingung": "B",
       "schritt": 2,
       "prompt": "p19.prompt_b(ident, <methode aus Vertrag>, <tabelle aus Vertrag>, <zeile aus Vertrag>)",
+      "prompt_vorlage_sha256": "a0f176f8cfa9556fb5ec11b6a0e8aadda37c0c9be57c169eb353e84ebf4a1dc1",
       "prompt_sha256": null,
       "png": {
         "bytes": 348504,
@@ -93,6 +95,7 @@
       "bedingung": "A",
       "schritt": 2,
       "prompt": "p19.prompt_b(ident, <struktur aus A1>, <tabelle aus A1>, <zeile aus A1>)",
+      "prompt_vorlage_sha256": "ccb83d51844028a174876f9af8a541ab937040f26900b742c19fda6b7763d908",
       "prompt_sha256": null,
       "png": {
         "bytes": 346226,
@@ -113,7 +116,7 @@
         "pdf": "S004.pdf"
       },
       "blindcheck": {
-        "geprueft": 5,
+        "geprueft": 6,
         "treffer": []
       }
     },
@@ -123,6 +126,7 @@
       "bedingung": "B",
       "schritt": 2,
       "prompt": "p19.prompt_b(ident, <methode aus Vertrag>, <tabelle aus Vertrag>, <zeile aus Vertrag>)",
+      "prompt_vorlage_sha256": "9bae3f76fecf933c75b75226ec9e3976fafd10ec61679d1063b71a4a3e0d03d5",
       "prompt_sha256": null,
       "png": {
         "bytes": 346226,

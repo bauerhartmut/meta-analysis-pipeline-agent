@@ -87,9 +87,16 @@ def main() -> int:
         lauf("B4 richtige Statistik, falsches Outcome",
              satz(zeile="Behavioral Intention"), code="V4_endpunkt_widerspruch"),
 
-        # Zwei vollstaendige, kohaerente Saetze in denselben Spalten.
-        lauf("B5a zwei kohaerente Saetze, nur einer passt",
-             satz() + satz(zeile="Transportation"), code="V14_mehrdeutig"),
+        # Zwei vollstaendige, kohaerente Saetze in denselben Spalten. Die
+        # Vertragszeile entscheidet - hier muss freigegeben werden.
+        lauf("B5a zwei kohaerente Saetze, Zeile entscheidet",
+             satz() + satz(zeile="Transportation"),
+             erwartung="freigabe", werte=(0.04, 0.043348)),
+
+        # Zwei vollstaendige Saetze ohne Zeilenlabel: keine Evidenz, also
+        # Enthaltung statt Wahl nach Reihenfolge.
+        lauf("B5c zwei kohaerente Saetze ohne Zeilenlabel",
+             satz(zeile=None) + satz(zeile=None), code="V4_endpunkt_widerspruch"),
 
         # Zwei vollstaendige Kontrastspalten: der Resolver muss waehlen.
         lauf("B5b zwei kohaerente Kontrastspalten, eine passt",

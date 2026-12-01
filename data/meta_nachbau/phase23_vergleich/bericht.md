@@ -2,7 +2,10 @@
 
 **Kein Modellaufruf.** Die Präregistrierung liegt als eigener Commit vor
 (`data/meta_nachbau/phase23_vergleich/praeregistrierung.md`), die Architektur
-ist über Hashes eingefroren. Dieses Dokument berichtet die drei
+ist über Hashes eingefroren. Eine Änderung vor dem ersten Aufruf ist als
+Abweichung dokumentiert (`abweichung_01.md`): Die Auswahl musste die
+Vertragszeile berücksichtigen, sonst hätte Bedingung B auf realen Tabellen
+mechanisch versagt. Dieses Dokument berichtet die drei
 Absicherungen und den Aufrufplan — nicht ein Ergebnis.
 
 ## Die Stichprobe ist kleiner als geplant — und das ist ein Befund
@@ -39,9 +42,10 @@ Vertrag, unabhängig vom Paper. Die 70 Quellenangaben verteilen sich
 unterschiedlich — S001 und S004/R001 haben je sieben, S005 und S006 je vier.
 
 **Blindcheck: sauber.** Für jede Zeile wurden alle Goldwerte mit mindestens
-drei Stellen (M, SD, n, F, OR, CI, df) gegen den Vertragstext geprüft —
-**kein Treffer**. Die Verträge enthalten keine Zielwerte. Das ist maschinell
-geprüft, nicht behauptet.
+drei Stellen gegen den Vertragstext geprüft — ganze Zahlen wie `n = 354`
+eingeschlossen, nicht nur Dezimalzahlen. **Kein Treffer.** Die Verträge
+enthalten keine Zielwerte; maschinell geprüft, nicht behauptet. Die Funktion
+liegt einmal in `scripts/phase23_blind.py`.
 
 Drei Anforderungen bleiben `unbekannt`: S002/R001 (Zeile), S002/R002
 (Zeitpunkt), S004/R002 (Zeile). Elf sind nur am Original klärbar — das sind
@@ -49,7 +53,7 @@ die Zeilen ohne PDF.
 
 ## B — Kandidatenauswahl gegen plausible Alternativen
 
-Sechs Gegenbeispiele, **6/6 bestanden**. Jedes ist ein vollständiger,
+Sieben Gegenbeispiele, **7/7 bestanden**. Jedes ist ein vollständiger,
 kohärenter Kandidatensatz, der nur an einem Merkmal scheitert:
 
 | Fall | Erwartet | Ergebnis |
@@ -58,23 +62,27 @@ kohärenter Kandidatensatz, der nur an einem Merkmal scheitert:
 | B2 richtige Zeile, falscher Zeitpunkt | Ablehnung | V5 |
 | B3 richtige Arme, falscher Kontrast | Ablehnung | V6, V15, V18 |
 | B4 richtige Statistik, falsches Outcome | Ablehnung | V4 |
-| **B5a zwei kohärente Sätze, nur einer passt** | Enthaltung | **V14** |
+| **B5a zwei kohärente Sätze, Zeile entscheidet** | Freigabe der richtigen | **0,04 / 0,0433** |
 | **B5b zwei kohärente Kontrastspalten, eine passt** | Freigabe der richtigen | **0,014 / 0,020** |
+| **B5c zwei Sätze ohne Zeilenlabel** | Enthaltung | **V4** |
 
-B5 ist der entscheidende Fall, den du genannt hast. Er zerfällt in zwei
+B5 ist der entscheidende Fall, den du genannt hast. Er zerfällt in drei
 Situationen:
 
-- **B5a**: Zwei vollständige Paare (Policy Support und Transportation) liegen
-  in denselben Armspalten. Der Validator wählt nicht das erste, sondern
-  **enthält sich** (`V14_mehrdeutig`). Das ist die gewünschte Antwort, wenn
-  die Evidenz nicht reicht.
+- **B5a**: Zwei vollständige Paare (`Policy Support` und `Transportation`)
+  liegen in denselben Armspalten. Die Vertragszeile entscheidet eindeutig:
+  Der Validator gibt das richtige Paar frei — `0,04 / 0,0433`.
 - **B5b**: Zwei vollständige Kontrastspalten (`Chatbot vs. Human` und
-  `Chatbot vs. Placebo`). Hier reicht die Evidenz: Der Resolver erkennt das
-  Vertragspaar, die Placebo-Spalte wird verworfen, und der Effekt entsteht
-  aus `0,014 / 0,020` — nicht aus `0,125 / 0,016`.
+  `Chatbot vs. Placebo`). Der Resolver erkennt das Vertragspaar, verwirft die
+  Placebo-Spalte und konstruiert aus `0,014 / 0,020` — nicht aus
+  `0,125 / 0,016`.
+- **B5c**: Zwei vollständige Paare ohne Zeilenlabel. Hier gibt es keine
+  Evidenz für eine Wahl, also **enthält sich** der Validator (`V4`).
 
-Damit ist gezeigt, dass der Validator **nicht nur ablehnt**: Er entscheidet,
-wenn die Evidenz eindeutig ist, und enthält sich, wenn nicht.
+Damit ist beides gezeigt: Er entscheidet, wenn die Evidenz reicht, und
+enthält sich, wenn nicht. Die erste Fassung von B5a hat noch die Enthaltung
+als Erfolg gewertet — das war die schwächere Anforderung und ist korrigiert
+(siehe `abweichung_01.md`).
 
 ## C — Fehler nicht nur als Ablehnung zählen
 
@@ -97,7 +105,10 @@ Ablehnung** heißt: Er hat nicht aus Vorsicht alles verworfen — die zwei
 Ablehnungen sind inhaltlich begründet (`n` aus df; F statt Mittelwerten).
 
 Klasse 5 ist keine Modellschuld: Dort fehlt die Quelleninformation, nicht die
-Leistung.
+Leistung. Sie verdeckt aber etwas — zwei der drei Fälle (S002/R001 und
+S002/R002) sind nachweislich falsche Spaltenwahlen des Modells. Sie bleiben
+in Phase 20/21 dokumentiert, zählen hier aber nicht als Fehler, weil der
+Vertrag die Zielzeile nicht hergibt.
 
 **Abdeckung der Stichprobe:** Von den vier vertragsfähigen Zeilen haben zwei
 eine Phase-19-Antwort. S007 wurde nie extrahiert. Der Rückvergleich deckt
@@ -121,7 +132,11 @@ Voraussetzungen, ohne Netz:
 
 Der Hash `cb9db0c1…` stimmt **exakt** mit dem in Phase 19 gespeicherten
 `prompt_sha256` überein. Bedingung A ist damit nachweislich der alte Prompt,
-keine Rekonstruktion.
+keine Rekonstruktion. Für die Aufrufe A2 und B2 ist der Prompt erst zur
+Laufzeit vollständig (er übernimmt Tabelle und Zeile aus Schritt 1); deshalb
+steht dort der Hash der **Vorlage** — `b9cec708…` bzw. `a0f176f8…` — und der
+instanziierte Prompt wird beim Lauf mitgeschrieben. Alle acht Aufrufe sind
+damit prüfbar, keiner ist prose.
 
 Acht Aufrufe, Obergrenze zehn. Der Blindcheck der B-Prompts ist im Plan
 enthalten und leer.

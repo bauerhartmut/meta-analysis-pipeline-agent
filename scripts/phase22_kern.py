@@ -175,7 +175,8 @@ def auswaehlen(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
     """
     passende = set(resolution["treatment_spalten"]) | set(resolution["control_spalten"]) \
         | set(resolution["passende_kontrastspalten"])
-    felder, mehrdeutig, arm_fehlt = {}, [], []
+    soll_zeile = norm(vertrag.get("zeilenlabel_soll"))
+    felder, mehrdeutig, arm_fehlt, zeile_fehlt = {}, [], [], {}
     for f in vertrag["benoetigt"]:
         # Der Feldname traegt den Arm. M_treatment darf nur aus einer
         # Treatment-Spalte kommen, sonst tauscht ein vertauschtes Paar
@@ -195,11 +196,19 @@ def auswaehlen(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
         if len(kand) == 1:
             felder[f] = kand[0]
         elif len(kand) > 1:
-            mehrdeutig.append(f)
+            # Mehrere Zellen in derselben Spalte: die Vertragszeile
+            # entscheidet. Ohne eindeutigen Zeilentreffer wird nicht geraten.
+            treffer = [k for k in kand if soll_zeile and norm(k.get("zeile")) == soll_zeile]
+            if len(treffer) == 1:
+                felder[f] = treffer[0]
+            elif len(treffer) > 1:
+                mehrdeutig.append(f)
+            else:
+                zeile_fehlt[f] = sorted({str(k.get("zeile")) for k in kand})
         else:
             arm_fehlt.append(f)
     return {"felder": felder, "mehrdeutig": mehrdeutig, "arm_fehlt": arm_fehlt,
-            "passende_spalten": sorted(passende)}
+            "zeile_fehlt": zeile_fehlt, "passende_spalten": sorted(passende)}
 
 
 # --- 4. Kohaerenzvalidator --------------------------------------------------
@@ -226,6 +235,11 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict,
     # V18 Feld nicht aus der Spalte seines eigenen Arms
     for f in auswahl["arm_fehlt"]:
         v("V18_armspalte_fehlt", f"{f}: keine Kandidatenspalte fuer diesen Arm")
+
+    # V4b mehrere Zellen in der Spalte, aber keine traegt die Vertragszeile
+    for f, zeilen in auswahl["zeile_fehlt"].items():
+        v("V4_endpunkt_widerspruch",
+          f"{f}: Zeilen {zeilen} statt '{vertrag['zeilenlabel_soll']}'")
 
     # V2 Pflichtfelder vorhanden (in der Auswahl)
     for f in vertrag["benoetigt"]:

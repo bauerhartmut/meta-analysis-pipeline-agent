@@ -19,16 +19,13 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase22_kern import BASIS, lade_schema, lade_v4, vertrag_bauen  # noqa: E402
+from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
 import phase19_vision as p19  # noqa: E402
 
 ZIEL = BASIS / "phase23_vergleich"
 QUELLEN = BASIS / "arxiv_2512.01431" / "primaerstudien"
 EFFEKTE = [("S001/R001", "S001.pdf", 7), ("S004/R001", "S004.pdf", 7)]
 MODELL, TEMPERATUR, MAX_TOKENS = p19.MODELL, p19.TEMPERATUR, p19.MAX_TOKENS
-
-GOLD_SPALTEN = ["M_treatment", "SD_treatment", "n_treatment", "M_control",
-                "SD_control", "n_control", "M_diff", "SE_diff", "odds_ratio",
-                "CI_lower_or", "CI_upper_or", "F_value", "df"]
 
 PROMPT_B = """You see one page of an academic paper. A meta-analysis needs exactly one
 effect with this contract:
@@ -54,16 +51,6 @@ Never infer a unit from the size of a number."""
 
 def sha(s: str) -> str:
     return hashlib.sha256(s.encode()).hexdigest()
-
-
-def gold_tokens(ident: str, gold: dict) -> set[str]:
-    out = set()
-    for spalte in GOLD_SPALTEN:
-        for t in re.findall(r"-?\d+[.,]\d+", str(gold[ident].get(spalte) or "")):
-            t = t.replace(",", ".")
-            if len(t.replace(".", "").replace("-", "")) >= 3:
-                out.add(t)
-    return out
 
 
 def main() -> int:
@@ -94,7 +81,8 @@ def main() -> int:
                              control=v["control"],
                              benoetigt=", ".join(v["benoetigt"]),
                              methode=v["methode"])
-        treffer = sorted(t for t in gold_tokens(ident, gold) if t in pb)
+        tokens = gold_tokens(gold[ident])
+        treffer = blind_treffer(pb, tokens)
         if treffer:
             probleme.append(f"{ident}: Goldwerte im Prompt {treffer}")
 
@@ -105,15 +93,20 @@ def main() -> int:
         aufrufe.append({
             "id": f"{ident}#A2", "effekt": ident, "bedingung": "A", "schritt": 2,
             "prompt": "p19.prompt_b(ident, <struktur aus A1>, <tabelle aus A1>, "
-                      "<zeile aus A1>)", "prompt_sha256": None, "png": png_info})
+                      "<zeile aus A1>)",
+            "prompt_vorlage_sha256": sha(p19.prompt_b(ident, "<struktur>",
+                                                      "<tabelle>", "<zeile>")),
+            "prompt_sha256": None, "png": png_info})
         aufrufe.append({
             "id": f"{ident}#B1", "effekt": ident, "bedingung": "B", "schritt": 1,
             "prompt": pb, "prompt_sha256": sha(pb), "png": png_info,
-            "blindcheck": {"geprueft": len(gold_tokens(ident, gold)), "treffer": treffer}})
+            "blindcheck": {"geprueft": len(tokens), "treffer": treffer}})
         aufrufe.append({
             "id": f"{ident}#B2", "effekt": ident, "bedingung": "B", "schritt": 2,
             "prompt": "p19.prompt_b(ident, <methode aus Vertrag>, "
                       "<tabelle aus Vertrag>, <zeile aus Vertrag>)",
+            "prompt_vorlage_sha256": sha(p19.prompt_b(ident, "<methode>",
+                                                      "<tabelle>", "<zeile>")),
             "prompt_sha256": None, "png": png_info})
 
     plan = {
