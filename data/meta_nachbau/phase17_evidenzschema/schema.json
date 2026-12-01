@@ -1,0 +1,189 @@
+{
+  "pflichtfelder": {
+    "mean_sd": [
+      "M_treatment",
+      "SD_treatment",
+      "M_control",
+      "SD_control",
+      "n_treatment",
+      "n_control"
+    ],
+    "md_se": [
+      "M_diff",
+      "SE_diff"
+    ],
+    "or": [
+      "odds_ratio",
+      "CI_lower_or",
+      "CI_upper_or"
+    ],
+    "f": [
+      "F_value",
+      "df"
+    ]
+  },
+  "effekte": [
+    {
+      "id": "S001/R001",
+      "struktur": "mean_sd",
+      "arm": "intervention",
+      "pflichtfelder": 6,
+      "status_zaehlung": {
+        "present": 6
+      },
+      "fehler": [
+        "widerspruechliche Einheiten in mean_sd: ['percent', 'proportion']"
+      ]
+    },
+    {
+      "id": "S002/R001",
+      "struktur": "md_se",
+      "arm": "not_applicable",
+      "pflichtfelder": 2,
+      "status_zaehlung": {
+        "present": 2
+      },
+      "fehler": []
+    },
+    {
+      "id": "S002/R002",
+      "struktur": "md_se",
+      "arm": "not_applicable",
+      "pflichtfelder": 2,
+      "status_zaehlung": {
+        "present": 2
+      },
+      "fehler": []
+    },
+    {
+      "id": "S003/R001",
+      "struktur": "or",
+      "arm": "not_applicable",
+      "pflichtfelder": 3,
+      "status_zaehlung": {
+        "present": 3
+      },
+      "fehler": []
+    },
+    {
+      "id": "S003/R002",
+      "struktur": "or",
+      "arm": "not_applicable",
+      "pflichtfelder": 3,
+      "status_zaehlung": {
+        "present": 3
+      },
+      "fehler": []
+    },
+    {
+      "id": "S004/R001",
+      "struktur": "mean_sd",
+      "arm": "intervention",
+      "pflichtfelder": 6,
+      "status_zaehlung": {
+        "present": 6
+      },
+      "fehler": []
+    },
+    {
+      "id": "S004/R002",
+      "struktur": "mean_sd",
+      "arm": "intervention",
+      "pflichtfelder": 6,
+      "status_zaehlung": {
+        "present": 6
+      },
+      "fehler": []
+    },
+    {
+      "id": "S005/R001",
+      "struktur": "mean_sd",
+      "arm": "intervention",
+      "pflichtfelder": 6,
+      "status_zaehlung": {
+        "unverified": 6
+      },
+      "fehler": []
+    },
+    {
+      "id": "S006/R001",
+      "struktur": "f",
+      "arm": "not_applicable",
+      "pflichtfelder": 2,
+      "status_zaehlung": {
+        "unverified": 1,
+        "unresolved": 1
+      },
+      "fehler": []
+    },
+    {
+      "id": "S006/R002",
+      "struktur": "mean_sd",
+      "arm": "intervention",
+      "pflichtfelder": 6,
+      "status_zaehlung": {
+        "unverified": 6
+      },
+      "fehler": []
+    },
+    {
+      "id": "S007/R001",
+      "struktur": "md_se",
+      "arm": "not_applicable",
+      "pflichtfelder": 2,
+      "status_zaehlung": {
+        "present": 2
+      },
+      "fehler": []
+    },
+    {
+      "id": "S007/R002",
+      "struktur": "md_se",
+      "arm": "not_applicable",
+      "pflichtfelder": 2,
+      "status_zaehlung": {
+        "present": 2
+      },
+      "fehler": []
+    }
+  ],
+  "status_gesamt": {
+    "present": 32,
+    "unverified": 13,
+    "unresolved": 1
+  },
+  "tests": [
+    {
+      "name": "1 vollstaendiger gruppenbasierter Effekt",
+      "ok": true
+    },
+    {
+      "name": "2 Kontrast ohne Armzuordnung",
+      "ok": true
+    },
+    {
+      "name": "3 fehlende Einheit",
+      "ok": true
+    },
+    {
+      "name": "4 Pflichtfeld nicht anwendbar",
+      "ok": true
+    },
+    {
+      "name": "5 ungeklaerte Armzuordnung",
+      "ok": true
+    },
+    {
+      "name": "6 fehlende Quelle",
+      "ok": true
+    },
+    {
+      "name": "7 widersprechende Einheiten",
+      "ok": true
+    },
+    {
+      "name": "8 falsche Effektstruktur",
+      "ok": true
+    }
+  ]
+}
