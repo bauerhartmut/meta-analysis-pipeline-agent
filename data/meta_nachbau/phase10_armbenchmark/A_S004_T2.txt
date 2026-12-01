@@ -1,0 +1,44 @@
+{"t":"S004_T2","kind":"header","c":0,"path":["Message Source","Human","M (SD)"]}
+{"t":"S004_T2","kind":"header","c":1,"path":["Message Source","AI","M (SD)"]}
+{"t":"S004_T2","kind":"header","c":2,"path":["Message Source","F (1,290)","F"]}
+{"t":"S004_T2","kind":"header","c":3,"path":["Message Source","Partial η²","Partial η²"]}
+{"t":"S004_T2","kind":"header","c":4,"path":["Message Label","Human","M (SD)"]}
+{"t":"S004_T2","kind":"header","c":5,"path":["Message Label","AI","M (SD)"]}
+{"t":"S004_T2","kind":"header","c":6,"path":["Message Label","F (1,290)","F"]}
+{"t":"S004_T2","kind":"header","c":7,"path":["Message Label","Partial η²","Partial η²"]}
+{"t":"S004_T2","kind":"header","c":8,"path":["Message Source × Message Label","F (2,88)","F"]}
+{"t":"S004_T2","kind":"header","c":9,"path":["Message Source × Message Label","Partial η²","Partial η²"]}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":0,"v":"3.49 (0.62)"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":1,"v":"3.47 (0.66)"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":2,"v":"0.08"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":3,"v":"0.000"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":4,"v":"3.54 (0.63)"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":5,"v":"3.41 (0.65)"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":6,"v":"3.34"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":7,"v":"0.011"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":8,"v":"2.88"}
+{"t":"S004_T2","kind":"cell","r":"Transportation","c":9,"v":"0.010"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":0,"v":"2.52 (0.77)"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":1,"v":"2.17 (0.79)"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":2,"v":"15.57***"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":3,"v":"0.051"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":4,"v":"2.24 (0.76)"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":5,"v":"2.44 (0.82)"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":6,"v":"4.79*"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":7,"v":"0.016"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":8,"v":"1.87"}
+{"t":"S004_T2","kind":"cell","r":"Counterarguing","c":9,"v":"0.006"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":0,"v":"3.51 (0.66)"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":1,"v":"3.59 (0.72)"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":2,"v":"0.96"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":3,"v":"0.003"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":4,"v":"3.59 (0.68)"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":5,"v":"3.51 (0.69)"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":6,"v":"1.10"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":7,"v":"0.018"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":8,"v":"0.24"}
+{"t":"S004_T2","kind":"cell","r":"Story-Consistent Beliefs","c":9,"v":"0.001"}
+{"t":"S004_T2","kind":"cell","r":"Attitudes towards character (Noni)","c":0,"v":"4.00 (0.74)"}
+{"t":"S004_T2","kind":"cell","r":"Attitudes towards character (Noni)","c":1,"v":"4.24 (0.61)"}
+{"t":"S004_T2","kind":"cell","r":"Attitudes towards character (Noni)","c":2,"v":"9.15**"}
+{"t":"S004_T2","kind":"cell","r":"Attitudes towards character (Noni)","c

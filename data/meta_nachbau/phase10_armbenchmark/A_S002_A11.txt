@@ -1,0 +1,10 @@
+{"t":"S002_A11","kind":"header","c":0,"path":["Category"]}
+{"t":"S002_A11","kind":"header","c":1,"path":["Chatbot vs. Human Coefficient"]}
+{"t":"S002_A11","kind":"header","c":2,"path":["SE"]}
+{"t":"S002_A11","kind":"header","c":3,"path":["p-value"]}
+{"t":"S002_A11","kind":"cell","r":"Binary DVs","c":1,"v":"-0.001"}
+{"t":"S002_A11","kind":"cell","r":"Binary DVs","c":2,"v":"0.010"}
+{"t":"S002_A11","kind":"cell","r":"Binary DVs","c":3,"v":"0.896"}
+{"t":"S002_A11","kind":"cell","r":"Scale DVs","c":1,"v":"-0.059"}
+{"t":"S002_A11","kind":"cell","r":"Scale DVs","c":2,"v":"0.025"}
+{"t":"S002_A11","kind":"cell","r":"Scale DVs","c":3,"v":"0.018"}

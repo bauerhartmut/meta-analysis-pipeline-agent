@@ -1,0 +1,7 @@
+{"label":"Placebo condition","canonical_arm":"comparator","evidence":"Participants watched a video unrelated to immigration."}
+{"label":"Human persuasion","canonical_arm":"comparator","evidence":"Participants viewed a video featuring a human advocate presenting pro-immigration arguments."}
+{"label":"AI chatbot (as human)","canonical_arm":"intervention","evidence":"Participants engaged in interactive, text-based conversations with an AI chatbot (using Claude 3.5 Sonnet (20241022-v2)) that presented pro-immigration arguments while identifying itself as a human."}
+{"label":"AI chatbot","canonical_arm":"intervention","evidence":"Participants engaged in interactive, text-based conversations with an AI chatbot (using Claude 3.5 Sonnet (20241022-v2)) that presented pro-immigration arguments while identifying itself as an AI."}
+{"label":"Placebo","canonical_arm":"comparator","evidence":"Participants were randomly assigned to one of four experimental conditions: Placebo condition, Human persuasion, AI chatbot (as human), AI chatbot."}
+{"label":"Human persuasion","canonical_arm":"comparator","evidence":"Participants were randomly assigned to a policy and then within each policy, participants were randomly assigned to a placebo, a human persuasion, or an AI chatbot condition."}
+{"label":"AI chatbot","canonical_arm":"intervention","evidence":"Participants were randomly assigned to a policy and then within each policy, participants were randomly assigned to a placebo, a human persuasion, or an AI chatbot condition."}

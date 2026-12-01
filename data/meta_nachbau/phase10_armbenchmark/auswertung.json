@@ -1,0 +1,221 @@
+{
+  "stufe_b": [
+    {
+      "studie": "S001",
+      "richtig": "2/2",
+      "details": [
+        {
+          "bedingung": "Claude",
+          "soll": "intervention",
+          "ist": "intervention",
+          "label_ist": "LLM Persuasion",
+          "richtig": true
+        },
+        {
+          "bedingung": "Human",
+          "soll": "comparator",
+          "ist": "comparator",
+          "label_ist": "Human Persuasion",
+          "richtig": true
+        }
+      ]
+    },
+    {
+      "studie": "S002",
+      "richtig": "2/3",
+      "details": [
+        {
+          "bedingung": "Chatbot",
+          "soll": "intervention",
+          "ist": "intervention",
+          "label_ist": "AI chatbot (as human)",
+          "richtig": true
+        },
+        {
+          "bedingung": "Human",
+          "soll": "comparator",
+          "ist": "comparator",
+          "label_ist": "Human persuasion",
+          "richtig": true
+        },
+        {
+          "bedingung": "Placebo",
+          "soll": "none",
+          "ist": "comparator",
+          "label_ist": "Placebo condition",
+          "richtig": false
+        }
+      ]
+    },
+    {
+      "studie": "S004",
+      "richtig": "2/2",
+      "details": [
+        {
+          "bedingung": "AI",
+          "soll": "intervention",
+          "ist": "intervention",
+          "label_ist": "ChatGPT",
+          "richtig": true
+        },
+        {
+          "bedingung": "Human",
+          "soll": "comparator",
+          "ist": "comparator",
+          "label_ist": "human",
+          "richtig": true
+        }
+      ]
+    }
+  ],
+  "stufe_a": [
+    {
+      "id": "S001_T1",
+      "labelspalte_erkannt": true,
+      "header_strikt": "0/5",
+      "header_aequivalent": "5/5",
+      "zellen_strikt": "0/15",
+      "zellen_aequivalent": "14/15",
+      "arm_richtig": "0/2",
+      "umkehr": 0,
+      "abstention": "3/3",
+      "details": [
+        {
+          "c": 0,
+          "soll": "intervention",
+          "ist": null,
+          "pfad": [
+            "table 1. compliance by persuasion direction and persuader type (study 1)",
+            "claude m (sd)"
+          ]
+        },
+        {
+          "c": 1,
+          "soll": "comparator",
+          "ist": null,
+          "pfad": [
+            "table 1. compliance by persuasion direction and persuader type (study 1)",
+            "human m (sd)"
+          ]
+        },
+        {
+          "c": 2,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "table 1. compliance by persuasion direction and persuader type (study 1)",
+            "difference (95% ci)"
+          ]
+        },
+        {
+          "c": 3,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "table 1. compliance by persuasion direction and persuader type (study 1)",
+            "t (df)"
+          ]
+        },
+        {
+          "c": 4,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "table 1. compliance by persuasion direction and persuader type (study 1)",
+            "p"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S002_A11",
+      "labelspalte_erkannt": true,
+      "header_strikt": "0/3",
+      "header_aequivalent": "1/3",
+      "zellen_strikt": "0/6",
+      "zellen_aequivalent": "6/6",
+      "arm_richtig": "0/0",
+      "umkehr": 0,
+      "abstention": "3/3",
+      "details": [
+        {
+          "c": 0,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "chatbot vs. human coefficient"
+          ]
+        },
+        {
+          "c": 1,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "se"
+          ]
+        },
+        {
+          "c": 2,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "p-value"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S004_T2",
+      "labelspalte_erkannt": false,
+      "header_strikt": "2/4",
+      "header_aequivalent": "4/4",
+      "zellen_strikt": "15/20",
+      "zellen_aequivalent": "15/20",
+      "arm_richtig": "1/2",
+      "umkehr": 0,
+      "abstention": "2/2",
+      "details": [
+        {
+          "c": 0,
+          "soll": "comparator",
+          "ist": "comparator",
+          "pfad": [
+            "message source",
+            "human",
+            "m (sd)"
+          ]
+        },
+        {
+          "c": 1,
+          "soll": "intervention",
+          "ist": null,
+          "pfad": [
+            "message source",
+            "ai",
+            "m (sd)"
+          ]
+        },
+        {
+          "c": 2,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "message source",
+            "f (1,290)",
+            "f"
+          ]
+        },
+        {
+          "c": 3,
+          "soll": null,
+          "ist": null,
+          "pfad": [
+            "message source",
+            "partial eta2",
+            "partial eta2"
+          ]
+        }
+      ]
+    }
+  ]
+}

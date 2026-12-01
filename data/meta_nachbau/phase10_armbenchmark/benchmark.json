@@ -1,0 +1,274 @@
+{
+  "modell": "hessian.ai/qwen3-vl-30b-a3b-instruct-awq",
+  "stufe_a": [
+    {
+      "id": "S001_T1",
+      "seite": 7,
+      "prompt": "Read only the table on this page whose caption contains \"Compliance by Persuasion Direction\".\nAnswer ONLY with one JSON object per line - no wrapper, no commentary, no blank lines.\nTwo kinds of lines:\n{\"t\":\"S001_T1\",\"kind\":\"header\",\"c\":<index>,\"path\":[\"<top header>\",\"<sub header>\"]}\n{\"t\":\"S001_T1\",\"kind\":\"cell\",\"r\":\"<row label>\",\"c\":<index>,\"v\":\"<cell exactly as printed>\"}\nColumn index: 0 is the FIRST DATA COLUMN. Do NOT count the row-label column.\n- A merged header printed above several columns produces ONE header line per column, with the merged text first in the path.\n- Copy values exactly (signs, parentheses, percent). Do not compute.",
+      "usage": {
+        "completion_tokens": 901,
+        "prompt_tokens": 2260,
+        "total_tokens": 3161
+      },
+      "kaputt": 0,
+      "bewertung": {
+        "header_accuracy": 0.0,
+        "header_ok": 0,
+        "header_soll": 5,
+        "cell_accuracy": 0.0,
+        "cell_ok": 0,
+        "cell_soll": 15,
+        "arm_accuracy": 0.0,
+        "arm_ok": 0,
+        "arm_soll": 2,
+        "reversal_rate": 0.0,
+        "abstention_accuracy": 1.0,
+        "abstention_ok": 3,
+        "abstention_soll": 3,
+        "details": [
+          {
+            "c": 0,
+            "soll": "intervention",
+            "ist": null,
+            "pfad_ist": [
+              "table 1. compliance by persuasion direction and persuader type (study 1)"
+            ]
+          },
+          {
+            "c": 1,
+            "soll": "comparator",
+            "ist": null,
+            "pfad_ist": [
+              "table 1. compliance by persuasion direction and persuader type (study 1)",
+              "claude m (sd)"
+            ]
+          },
+          {
+            "c": 2,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "table 1. compliance by persuasion direction and persuader type (study 1)",
+              "human m (sd)"
+            ]
+          },
+          {
+            "c": 3,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "table 1. compliance by persuasion direction and persuader type (study 1)",
+              "difference (95% ci)"
+            ]
+          },
+          {
+            "c": 4,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "table 1. compliance by persuasion direction and persuader type (study 1)",
+              "t (df)"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S002_A11",
+      "seite": 28,
+      "prompt": "Read only the table on this page whose caption contains \"Pooling Across Issues\".\nAnswer ONLY with one JSON object per line - no wrapper, no commentary, no blank lines.\nTwo kinds of lines:\n{\"t\":\"S002_A11\",\"kind\":\"header\",\"c\":<index>,\"path\":[\"<top header>\",\"<sub header>\"]}\n{\"t\":\"S002_A11\",\"kind\":\"cell\",\"r\":\"<row label>\",\"c\":<index>,\"v\":\"<cell exactly as printed>\"}\nColumn index: 0 is the FIRST DATA COLUMN. Do NOT count the row-label column.\n- A merged header printed above several columns produces ONE header line per column, with the merged text first in the path.\n- Copy values exactly (signs, parentheses, percent). Do not compute.",
+      "usage": {
+        "completion_tokens": 300,
+        "prompt_tokens": 2258,
+        "total_tokens": 2558
+      },
+      "kaputt": 0,
+      "bewertung": {
+        "header_accuracy": 0.0,
+        "header_ok": 0,
+        "header_soll": 3,
+        "cell_accuracy": 0.0,
+        "cell_ok": 0,
+        "cell_soll": 6,
+        "arm_accuracy": null,
+        "arm_ok": 0,
+        "arm_soll": 0,
+        "reversal_rate": null,
+        "abstention_accuracy": 1.0,
+        "abstention_ok": 3,
+        "abstention_soll": 3,
+        "details": [
+          {
+            "c": 0,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "category"
+            ]
+          },
+          {
+            "c": 1,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "chatbot vs. human coefficient"
+            ]
+          },
+          {
+            "c": 2,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "se"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "S004_T2",
+      "seite": 7,
+      "prompt": "Read only the table on this page whose caption contains \"message source and label\".\nNur Study 1 und nur der Block Message Source (vier Datenspalten). Message Label und Interaktion nicht ausgeben.\nAnswer ONLY with one JSON object per line - no wrapper, no commentary, no blank lines.\nTwo kinds of lines:\n{\"t\":\"S004_T2\",\"kind\":\"header\",\"c\":<index>,\"path\":[\"<top header>\",\"<sub header>\"]}\n{\"t\":\"S004_T2\",\"kind\":\"cell\",\"r\":\"<row label>\",\"c\":<index>,\"v\":\"<cell exactly as printed>\"}\nColumn index: 0 is the FIRST DATA COLUMN. Do NOT count the row-label column.\n- A merged header printed above several columns produces ONE header line per column, with the merged text first in the path.\n- Copy values exactly (signs, parentheses, percent). Do not compute.",
+      "usage": {
+        "completion_tokens": 1500,
+        "prompt_tokens": 2284,
+        "total_tokens": 3784
+      },
+      "kaputt": 1,
+      "bewertung": {
+        "header_accuracy": 0.5,
+        "header_ok": 2,
+        "header_soll": 4,
+        "cell_accuracy": 0.75,
+        "cell_ok": 15,
+        "cell_soll": 20,
+        "arm_accuracy": 0.5,
+        "arm_ok": 1,
+        "arm_soll": 2,
+        "reversal_rate": 0.0,
+        "abstention_accuracy": 1.0,
+        "abstention_ok": 2,
+        "abstention_soll": 2,
+        "details": [
+          {
+            "c": 0,
+            "soll": "comparator",
+            "ist": "comparator",
+            "pfad_ist": [
+              "message source",
+              "human",
+              "m (sd)"
+            ]
+          },
+          {
+            "c": 1,
+            "soll": "intervention",
+            "ist": null,
+            "pfad_ist": [
+              "message source",
+              "ai",
+              "m (sd)"
+            ]
+          },
+          {
+            "c": 2,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "message source",
+              "f (1,290)",
+              "f"
+            ]
+          },
+          {
+            "c": 3,
+            "soll": null,
+            "ist": null,
+            "pfad_ist": [
+              "message source",
+              "partial eta2",
+              "partial eta2"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "stufe_b": [
+    {
+      "studie": "S001",
+      "text_zeichen": 30000,
+      "prompt": "From this paper text, identify the conditions that are compared in the experiments.\nAnswer ONLY with one JSON object per line - no wrapper, no commentary:\n{\"label\":\"<condition label as printed>\",\"canonical_arm\":\"intervention|comparator|none\",\"evidence\":\"<short quote>\"}\n- intervention: the AI/chatbot condition.\n- comparator: the human condition.\n- none: any other condition (e.g. placebo) that is neither.\n- Use the labels as printed in the text.",
+      "usage": {
+        "completion_tokens": 136,
+        "prompt_tokens": 7396,
+        "total_tokens": 7532
+      },
+      "kaputt": 0,
+      "bewertung": {
+        "soll": 2,
+        "richtig": 0,
+        "accuracy": 0.0,
+        "ist": {
+          "llm persuasion": "intervention",
+          "human persuasion": "comparator",
+          "solo quiz": "none"
+        },
+        "fehlt": [
+          "claude",
+          "human"
+        ]
+      }
+    },
+    {
+      "studie": "S002",
+      "text_zeichen": 30000,
+      "prompt": "From this paper text, identify the conditions that are compared in the experiments.\nAnswer ONLY with one JSON object per line - no wrapper, no commentary:\n{\"label\":\"<condition label as printed>\",\"canonical_arm\":\"intervention|comparator|none\",\"evidence\":\"<short quote>\"}\n- intervention: the AI/chatbot condition.\n- comparator: the human condition.\n- none: any other condition (e.g. placebo) that is neither.\n- Use the labels as printed in the text.",
+      "usage": {
+        "completion_tokens": 329,
+        "prompt_tokens": 6372,
+        "total_tokens": 6701
+      },
+      "kaputt": 0,
+      "bewertung": {
+        "soll": 3,
+        "richtig": 0,
+        "accuracy": 0.0,
+        "ist": {
+          "placebo condition": "comparator",
+          "human persuasion": "comparator",
+          "ai chatbot (as human)": "intervention",
+          "ai chatbot": "intervention",
+          "placebo": "comparator"
+        },
+        "fehlt": [
+          "chatbot",
+          "human"
+        ]
+      }
+    },
+    {
+      "studie": "S004",
+      "text_zeichen": 30000,
+      "prompt": "From this paper text, identify the conditions that are compared in the experiments.\nAnswer ONLY with one JSON object per line - no wrapper, no commentary:\n{\"label\":\"<condition label as printed>\",\"canonical_arm\":\"intervention|comparator|none\",\"evidence\":\"<short quote>\"}\n- intervention: the AI/chatbot condition.\n- comparator: the human condition.\n- none: any other condition (e.g. placebo) that is neither.\n- Use the labels as printed in the text.",
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 6527,
+        "total_tokens": 6598
+      },
+      "kaputt": 0,
+      "bewertung": {
+        "soll": 2,
+        "richtig": 1,
+        "accuracy": 0.5,
+        "ist": {
+          "chatgpt": "intervention",
+          "human": "comparator"
+        },
+        "fehlt": [
+          "ai"
+        ]
+      }
+    }
+  ]
+}

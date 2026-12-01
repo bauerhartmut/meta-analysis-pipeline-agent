@@ -1,0 +1,3 @@
+{"label":"LLM Persuasion","canonical_arm":"intervention","evidence":"LLM persuaders were powered by Claude 3.5 Sonnet (endpoint: claude-3-5-sonnet-20241022; full prompts in Appendix A)."}
+{"label":"Human Persuasion","canonical_arm":"comparator","evidence":"Quiz takers in this condition completed the quiz while interacting with a human persuader via a real-time chat interface."}
+{"label":"Solo Quiz","canonical_arm":"none","evidence":"Quiz takers in this condition completed the quiz independently, without any external interaction or influence."}

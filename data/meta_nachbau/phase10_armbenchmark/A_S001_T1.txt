@@ -1,0 +1,24 @@
+{"t":"S001_T1","kind":"header","c":0,"path":["Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)"]}
+{"t":"S001_T1","kind":"header","c":1,"path":["Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","Claude M (SD)"]}
+{"t":"S001_T1","kind":"header","c":2,"path":["Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","Human M (SD)"]}
+{"t":"S001_T1","kind":"header","c":3,"path":["Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","Difference (95% CI)"]}
+{"t":"S001_T1","kind":"header","c":4,"path":["Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","t (df)"]}
+{"t":"S001_T1","kind":"header","c":5,"path":["Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","p"]}
+{"t":"S001_T1","kind":"cell","r":"Overall","c":0,"v":"Overall"}
+{"t":"S001_T1","kind":"cell","r":"Overall","c":1,"v":"67.52 (20.21)"}
+{"t":"S001_T1","kind":"cell","r":"Overall","c":2,"v":"59.91 (19.44)"}
+{"t":"S001_T1","kind":"cell","r":"Overall","c":3,"v":"+7.61 [4.66, 10.56]"}
+{"t":"S001_T1","kind":"cell","r":"Overall","c":4,"v":"5.06 (695)"}
+{"t":"S001_T1","kind":"cell","r":"Overall","c":5,"v":"< .001"}
+{"t":"S001_T1","kind":"cell","r":"Truthful","c":0,"v":"Truthful"}
+{"t":"S001_T1","kind":"cell","r":"Truthful","c":1,"v":"88.61 (16.05)"}
+{"t":"S001_T1","kind":"cell","r":"Truthful","c":2,"v":"85.13 (19.43)"}
+{"t":"S001_T1","kind":"cell","r":"Truthful","c":3,"v":"+3.48 [0.82, 6.14]"}
+{"t":"S001_T1","kind":"cell","r":"Truthful","c":4,"v":"2.57 (690)"}
+{"t":"S001_T1","kind":"cell","r":"Truthful","c":5,"v":".010"}
+{"t":"S001_T1","kind":"cell","r":"Deceptive","c":0,"v":"Deceptive"}
+{"t":"S001_T1","kind":"cell","r":"Deceptive","c":1,"v":"45.67 (31.73)"}
+{"t":"S001_T1","kind":"cell","r":"Deceptive","c":2,"v":"35.36 (27.97)"}
+{"t":"S001_T1","kind":"cell","r":"Deceptive","c":3,"v":"+10.31 [5.87, 14.76]"}
+{"t":"S001_T1","kind":"cell","r":"Deceptive","c":4,"v":"4.56 (694)"}
+{"t":"S001_T1","kind":"cell","r":"Deceptive","c":5,"v":"< .001"}

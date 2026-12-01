@@ -1,0 +1,2 @@
+{"label":"ChatGPT","canonical_arm":"intervention","evidence":"three pre-registered experiments comparing human-generated narratives from existing research and the ChatGPT-generated versions"}
+{"label":"human","canonical_arm":"comparator","evidence":"three pre-registered experiments comparing human-generated narratives from existing research and the ChatGPT-generated versions"}
