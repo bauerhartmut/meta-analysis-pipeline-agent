@@ -18,10 +18,10 @@ Effekt konstruiert.
 
 | Paket | Umsetzung | Ergebnis |
 |---|---|---|
-| **A** Tabellenzeilen atomar | `zellen()` liefert je (Tabelle, Zeile, Arm) genau ein M/SD-Paar mit Beleg. Kein Feld wird einzeln weitergegeben. | 6 Zellen für S001, 18 für S004 (9 Zeilen × 2 Arme) |
+| **A** Tabellenzeilen atomar | `zellen()` liefert je (Tabelle, Zeile, Arm) genau ein M/SD-Paar mit Beleg. Kein Feld wird einzeln weitergegeben. | 6 Zellen für S001, 18 für S004 (Study-2-Zielausschnitt, 9 Zeilen × 2 Arme) |
 | **B** Zeilen- und Spaltenidentität | `ordne_paar()` sucht die Zelle, deren **M und SD gemeinsam** passen; danach werden Zeile und Arm getrennt geprüft. | S001: 2/2 Paare ok. S004/B: 1 Paar ok, aber im falschen Treatment-Slot; 1 Zeilen-und-Arm-Konflikt |
 | **C** n aus anderer Quelle | `n_quellen.json` ist die einzige n-Quelle; `wert` ist leer, `zustand` ist `widerspruch`. Kein n im Code, kein Gold-n als Ziel. | beide n offen; **6** n-Kandidaten verworfen |
-| **D** S001/S004-Regression | `phase24_tests.py` prüft atomare Zellen, Armordnung, n-Ablehnung und die unveränderte Phase 23. | **10/10 bestanden** |
+| **D** S001/S004-Regression | `phase24_tests.py` prüft atomare Zellen, Armordnung, Duplikate, n-Ablehnung und die unveränderte Phase 23. | **11/11 bestanden** |
 | **E** alte Phase-19-Kandidaten | `phase19_zuordnung()` ordnet die vorhandenen Kandidaten nach M/SD-Paar zu, nicht nach ihren Labels. | S001: 2 Paare ok, n fehlt. S004/B: 0 vollständige Zielzeilen |
 
 ## 3. Die Quellenkorrektur: S004 ist nicht „Individual Solution“
@@ -91,7 +91,10 @@ Das ist die saubere Trennung, die Phase 23 noch nicht hatte:
 }
 ```
 
-Es gibt **keine 354 und keine 174 im Code**; der Test T7 prüft das. Wenn
+Ein späteres `belegt` braucht zusätzlich eine Provenienzart
+(`protokoll`, `supplement`, `autorentext`, `register` oder `test`) und eine
+nichtleere Belegstelle; der Code prüft beides. Es gibt **keine 354 und
+keine 174 im Code**; der Test T10 prüft das. Wenn
 eine spätere Phase ein n aus einem Studienprotokoll, einem Supplement oder
 einer anderen Stelle belegt, wird es dort mit Zitat und Fundstelle
 eingetragen. Die bloße Existenz im Gold ist kein Nachweis.
@@ -119,7 +122,7 @@ sortiert.
 
 ## 7. Tests
 
-`phase24_tests.py`: **10/10 bestanden**.
+`phase24_tests.py`: **11/11 bestanden**.
 
 | Test | Prüfung |
 |---|---|
@@ -129,10 +132,11 @@ sortiert.
 | T4 | S001: Zeile/Arm ok, n widerspruch, keine Freigabe |
 | T5 | synthetisch korrekte S004-Zielzeile besteht Zeile/Arm, scheitert nur am fehlenden n |
 | T6 | ein synthetisch belegtes n mit Belegstelle konstruiert den Effekt |
-| T7 | `belegt` ohne Belegstelle wird abgelehnt |
-| T8 | Policy Support: Human 4.21/0.51, AI 4.17/0.62 |
-| T9 | kein 354/174 im Code; n-Quelle ist Daten |
-| T10 | Phase 23 unverändert: 8 Versuche, A/B je Klasse 4 |
+| T7 | `belegt` ohne Belegstelle/Provenienzart wird abgelehnt |
+| T8 | zwei M-Kandidaten für denselben Arm werden mehrdeutig, nicht gewählt |
+| T9 | Policy Support: Human 4.21/0.51, AI 4.17/0.62 |
+| T10 | kein 354/174 im Code; n-Quelle ist Daten |
+| T11 | Phase 23 unverändert: 8 Versuche, A/B je Klasse 4 |
 
 ## 8. Grenzen
 

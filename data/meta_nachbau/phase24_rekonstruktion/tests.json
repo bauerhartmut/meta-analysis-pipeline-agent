@@ -1,7 +1,7 @@
 {
   "phase": 24,
-  "faelle": 10,
-  "bestanden": 10,
+  "faelle": 11,
+  "bestanden": 11,
   "fehlgeschlagen": 0,
   "ergebnisse": [
     {
@@ -81,12 +81,27 @@
       "bestanden": true,
       "detail": {
         "gruende": [
+          "n: belegt ohne Provenienzart",
           "n: belegt ohne Belegstelle"
         ]
       }
     },
     {
-      "fall": "T8 Policy-Support-Arme",
+      "fall": "T8 doppeltes M wird mehrdeutig",
+      "bestanden": true,
+      "detail": {
+        "paare": [
+          "mehrdeutig",
+          "ok"
+        ],
+        "gruende": [
+          "treatment: mehrdeutig",
+          "n: widerspruch - F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+        ]
+      }
+    },
+    {
+      "fall": "T9 Policy-Support-Arme",
       "bestanden": true,
       "detail": {
         "Human": {
@@ -102,7 +117,7 @@
       }
     },
     {
-      "fall": "T9 kein Gold-n im Code",
+      "fall": "T10 kein Gold-n im Code",
       "bestanden": true,
       "detail": {
         "n": {
@@ -112,7 +127,7 @@
       }
     },
     {
-      "fall": "T10 Phase 23 unveraendert",
+      "fall": "T11 Phase 23 unveraendert",
       "bestanden": true,
       "detail": {
         "status": "abgeschlossen",

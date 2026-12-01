@@ -144,19 +144,27 @@ def arm_aus_spalte(spalte: str | None) -> str | None:
 
 
 def paare(kandidaten: list[dict]) -> list[dict]:
-    """Bildet M/SD-Paare je Arm; einzelne Felder sind kein Paar."""
-    roh = {"treatment": {}, "control": {}}
+    """Bildet M/SD-Paare je Arm; Duplikate werden mehrdeutig, nicht gewaehlt."""
+    roh = {"treatment": {"M": [], "SD": []},
+           "control": {"M": [], "SD": []}}
     for k in kandidaten:
         f = k.get("feld")
         for rolle in ("treatment", "control"):
             for prefix in ("M", "SD"):
                 if f == f"{prefix}_{rolle}":
-                    roh[rolle][prefix] = k
+                    roh[rolle][prefix].append(k)
     out = []
     for rolle, d in roh.items():
-        if "M" not in d or "SD" not in d:
+        if not d["M"] or not d["SD"]:
             continue
-        m, sd = d["M"], d["SD"]
+        if len(d["M"]) != 1 or len(d["SD"]) != 1:
+            out.append({"rolle": rolle, "M": None, "SD": None,
+                        "ids": [k.get("id") for k in d["M"] + d["SD"]],
+                        "stated_zeile": None, "stated_arm": None,
+                        "status": "mehrdeutig", "matched": None,
+                        "felder": {"M": d["M"], "SD": d["SD"]}})
+            continue
+        m, sd = d["M"][0], d["SD"][0]
         z_m, z_sd = m.get("zeile"), sd.get("zeile")
         a_m, a_sd = arm_aus_spalte(m.get("spalte")), arm_aus_spalte(sd.get("spalte"))
         out.append({
@@ -172,6 +180,8 @@ def paare(kandidaten: list[dict]) -> list[dict]:
 
 def ordne_paar(ident: str, p: dict) -> dict:
     """Sucht die eine Zelle, deren M UND SD beide passen."""
+    if p.get("status") == "mehrdeutig":
+        return p
     treffer = [z for z in zellen(ident) if nah(z["M"], p["M"]) and nah(z["SD"], p["SD"])]
     p = dict(p)
     if len(treffer) != 1:
@@ -228,6 +238,9 @@ def rekonstruiere(ident: str, kandidaten: list[dict], n_daten: dict | None = Non
             gruende.append(f"{rolle}: falscher Arm")
     n_quelle_daten = n_daten or n_quelle(ident)
     if n_quelle_daten.get("zustand") == "belegt":
+        if n_quelle_daten.get("art") not in ("protokoll", "supplement",
+                                             "autorentext", "register", "test"):
+            gruende.append("n: belegt ohne Provenienzart")
         if not str(n_quelle_daten.get("beleg") or "").strip():
             gruende.append("n: belegt ohne Belegstelle")
         if not isinstance(n_quelle_daten.get("wert"), (int, float)) \
