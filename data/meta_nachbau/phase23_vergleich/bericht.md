@@ -138,7 +138,9 @@ steht dort der Hash der **Vorlage** — `b9cec708…` bzw. `a0f176f8…` — und
 instanziierte Prompt wird beim Lauf mitgeschrieben. Alle acht Aufrufe sind
 damit prüfbar, keiner ist prose.
 
-Acht Aufrufe, Obergrenze zehn. Der Blindcheck der B-Prompts ist im Plan
+Acht Aufrufe, Obergrenze zehn. Der Trockenlauf (gespeicherte Antworten,
+ohne Netz) lehnt beide Effekte mit denselben Codes ab wie Phase 22 — die
+Kette ist damit geprüft, nicht nur beschrieben. Der Blindcheck der B-Prompts ist im Plan
 enthalten und leer.
 
 ## Was jetzt bewiesen ist — und was nicht
@@ -158,9 +160,13 @@ Architekturprototyp, kein Wirksamkeitsnachweis.
 
 ## Empfehlung
 
-Der Vergleich ist bereit und kostet acht Aufrufe. **Ich habe ihn nicht
-gestartet** — die Präregistrierung verlangt eine ausdrückliche Freigabe, und
-die Regel des Repos ist: kein Netzlauf ohne sie.
+Der Runner existiert (`scripts/phase23_lauf.py`), der Trockenlauf fährt die
+ganze Kette ohne Netz, und der Aufruf kostet acht Aufrufe. **Ich habe ihn
+nicht gestartet** — die Präregistrierung verlangt eine ausdrückliche Freigabe,
+und die Regel des Repos ist: kein Netzlauf ohne sie.
+
+`--go` läuft nur mit `PHASE23_FREIGABE=1`. Ein versehentlicher Start ist damit
+ausgeschlossen, nicht nur durch Disziplin.
 
 Zwei sinnvolle Reihenfolgen:
 

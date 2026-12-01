@@ -76,6 +76,7 @@
         "n_treatment",
         "n_control"
       ],
+      "zeile_fehlt": {},
       "passende_spalten": [
         "claude m (sd)",
         "human m (sd)"
@@ -139,6 +140,7 @@
         "M_diff",
         "SE_diff"
       ],
+      "zeile_fehlt": {},
       "passende_spalten": []
     },
     "urteil": {
@@ -177,6 +179,7 @@
         "M_diff",
         "SE_diff"
       ],
+      "zeile_fehlt": {},
       "passende_spalten": []
     },
     "urteil": {
@@ -217,6 +220,7 @@
         "SD_control",
         "n_control"
       ],
+      "zeile_fehlt": {},
       "passende_spalten": []
     },
     "urteil": {
@@ -312,6 +316,7 @@
         "SD_control",
         "n_control"
       ],
+      "zeile_fehlt": {},
       "passende_spalten": []
     },
     "urteil": {

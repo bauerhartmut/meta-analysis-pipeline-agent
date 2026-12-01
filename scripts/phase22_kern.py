@@ -270,7 +270,11 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict,
         ist = norm(k.get("zeile"))
         if ist and soll and ist != soll:
             v("V4_endpunkt_widerspruch", f"{f}: '{ist}' statt '{soll}'")
-        if k.get("zeitpunkt") is not None and norm(k["zeitpunkt"]) != norm(vertrag["zeitpunkt"]):
+        # 'unbestimmt' ist keine Aussage gegen den Vertrag, sondern eine
+        # fehlende Angabe. Nur ein bestimmter, abweichender Wert widerspricht.
+        zp = norm(k.get("zeitpunkt"))
+        if zp and zp not in ("unbestimmt", "unklar", "nicht_verfuegbar") \
+                and zp != norm(vertrag["zeitpunkt"]):
             v("V5_zeitpunkt_widerspruch", f"{f}: {k['zeitpunkt']}")
         if k["wert"] is None:
             v("V17_wert_unlesbar", f"{f}: Wert nicht als Zahl lesbar")

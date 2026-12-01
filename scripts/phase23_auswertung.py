@@ -36,24 +36,24 @@ def einheitenbewusst(geliefert: float, gold: float) -> float:
 def antwort_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
     """Haette diese Antwort ohne Validator einen korrekten Effekt ergeben?"""
     gruende = []
+    soll = norm(vertrag["zeilenlabel_soll"])
+    # Nur Kandidaten der Vertragszeile bewerten - sonst wuerde der erste
+    # Pool-Treffer ueber die ganze Antwort entscheiden.
+    zeile_ks = [k for k in ks if norm(k.get("zeile")) == soll]
     for f in vertrag["benoetigt"]:
-        kand = [k for k in ks if k["feld"] == f and k["herkunft"] == "berichtet"]
+        kand = [k for k in zeile_ks if k["feld"] == f and k["herkunft"] == "berichtet"]
         if not kand:
             gruende.append(f"{f} fehlt")
             continue
         g = zahl(gold.get(f))
-        v = kand[0]["wert"]
-        if g is None or v is None:
+        werte = [k["wert"] for k in kand if k["wert"] is not None]
+        if g is None or not werte:
             gruende.append(f"{f} unlesbar")
-        elif abs(einheitenbewusst(v, g) - g) > max(5e-4, abs(g) * 1e-6):
-            gruende.append(f"{f} {v} statt {g}")
-    soll = norm(vertrag["zeilenlabel_soll"])
-    for k in ks:
-        if k["herkunft"] != "berichtet":
-            continue
-        if norm(k.get("zeile")) != soll:
-            gruende.append(f"Zeile '{k.get('zeile')}' statt '{soll}'")
-            break
+        elif not any(abs(einheitenbewusst(v, g) - g) <= max(5e-4, abs(g) * 1e-6)
+                     for v in werte):
+            gruende.append(f"{f} {werte[0]} statt {g}")
+    if not zeile_ks:
+        gruende.append(f"keine Zeile '{vertrag['zeilenlabel_soll']}'")
     return (not gruende), sorted(set(gruende))
 
 
