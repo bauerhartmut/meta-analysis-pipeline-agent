@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Phase 22: Testsatz mit bekannten Fehlerfaellen.
+
+Jeder Fall ist ein kleiner Kandidatensatz zu einem festen Vertrag. Geprueft
+wird, ob der Validator den Fehler mit dem erwarteten Code abweist - und ob
+die Positivkontrolle durchgeht.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from phase22_kern import BASIS, STATISTIK, konstruiere, resolver, validator
+
+ZIEL = BASIS / "phase22_architektur"
+
+VERTRAG = {
+    "id": "TEST", "zielgroesse": "policy support", "zeitpunkt": "post",
+    "treatment": "AI", "control": "Human", "kontrast": "AI vs. Human",
+    "zeilenlabel_soll": "Policy Support", "spalte": "Human M (SD) | AI M (SD)",
+    "methode": "mean_sd",
+    "benoetigt": ["M_treatment", "SD_treatment", "n_treatment",
+                  "M_control", "SD_control", "n_control"],
+    "erlaubte_statistik": ["M", "SD", "n"],
+    "zulaessige_herkunft": ["berichtet"],
+    "vollstaendig": True, "fehlende_angaben": [],
+}
+
+
+def k(feld, wert, spalte, zeile="Policy Support", zeitpunkt="post",
+      herkunft="berichtet", einheit="1-5"):
+    return {"id": "TEST#", "effekt": "TEST", "feld": feld,
+            "statistik": STATISTIK.get(feld, "unbekannt"),
+            "wert": wert, "einheit": einheit, "tabelle": "Table 2",
+            "zeile": zeile, "spalte": spalte, "zeitpunkt": zeitpunkt,
+            "herkunft": herkunft}
+
+
+def vollstaendig(**abweichung):
+    """Kohaerentes Paar; Abweichungen werden je Feld ueberschrieben."""
+    basis = {
+        "M_treatment": k("M_treatment", 4.21, "AI M (SD)"),
+        "SD_treatment": k("SD_treatment", 0.51, "AI M (SD)"),
+        "n_treatment": k("n_treatment", 343, "AI M (SD)", einheit="n"),
+        "M_control": k("M_control", 4.17, "Human M (SD)"),
+        "SD_control": k("SD_control", 0.62, "Human M (SD)"),
+        "n_control": k("n_control", 343, "Human M (SD)", einheit="n"),
+    }
+    basis.update(abweichung)
+    return list(basis.values())
+
+
+def prüfe(name, kandidaten, erwartet, muss_freigeben=False):
+    res = resolver(kandidaten, VERTRAG)
+    urteil = validator(kandidaten, VERTRAG, res)
+    effekt = konstruiere(kandidaten, VERTRAG, urteil)
+    ok = (urteil["freigabe"] is True) if muss_freigeben else (
+        urteil["freigabe"] is False and erwartet in urteil["codes"])
+    return {"fall": name, "erwartet": "freigabe" if muss_freigeben else erwartet,
+            "bestanden": ok, "freigabe": urteil["freigabe"],
+            "codes": urteil["codes"], "effekt": effekt,
+            "resolver": res["status"]}
+
+
+def main() -> int:
+    ZIEL.mkdir(parents=True, exist_ok=True)
+    faelle = [
+        prüfe("T0 Positivkontrolle: kohaerentes Paar", vollstaendig(), "", True),
+
+        prüfe("T1 richtige Zahl, falscher Endpunkt",
+              vollstaendig(M_treatment=k("M_treatment", 4.21, "AI M (SD)",
+                                         zeile="Transportation"),
+                           SD_treatment=k("SD_treatment", 0.51, "AI M (SD)",
+                                          zeile="Transportation")),
+              "V4_endpunkt_widerspruch"),
+
+        prüfe("T2 richtige Zahl, falscher Arm",
+              vollstaendig(M_treatment=k("M_treatment", 4.21, "Human M (SD)"),
+                           SD_treatment=k("SD_treatment", 0.51, "Human M (SD)"),
+                           n_treatment=k("n_treatment", 343, "Human M (SD)", einheit="n")),
+              "V6_arm_widerspruch"),
+
+        prüfe("T3 richtige Tabelle, falscher Kontrast",
+              vollstaendig(M_treatment=k("M_treatment", 4.21, "Chatbot vs. Placebo"),
+                           SD_treatment=k("SD_treatment", 0.51, "Chatbot vs. Placebo"),
+                           n_treatment=k("n_treatment", 343, "Chatbot vs. Placebo",
+                                         einheit="n")),
+              "V6_arm_widerspruch"),
+
+        prüfe("T4 richtiger Statistiktyp, falscher Zeitpunkt",
+              vollstaendig(M_treatment=k("M_treatment", 4.21, "AI M (SD)", zeitpunkt="pre")),
+              "V5_zeitpunkt_widerspruch"),
+
+        prüfe("T5 richtige Mittelwerte, SD aus anderer Zeile",
+              vollstaendig(SD_treatment=k("SD_treatment", 0.51, "AI M (SD)",
+                                          zeile="Transportation")),
+              "V8_zeilen_inkohaerent"),
+
+        prüfe("T6 F-Wert vorhanden, obwohl mean_sd noetig",
+              [k("F_value", 13.42, "Message Source", zeile="Counterarguing", einheit=None),
+               k("df", "1,343", "Message Source", zeile="Counterarguing", einheit=None)],
+              "V7_statistiktyp_falsch"),
+
+        prüfe("T7 SE abgeleitet, obwohl nur berichtet zulaessig",
+              vollstaendig(SD_treatment=k("SD_treatment", 0.51, "AI M (SD)",
+                                          herkunft="abgeleitet")),
+              "V3_herkunft_nicht_berichtet"),
+    ]
+
+    # T8 prueft den Resolver selbst, nicht den Validator: die drei echten
+    # Spaltenkoepfe aus S002 Tabelle A.10 (S002.txt:1025-1026).
+    s002_vertrag = dict(VERTRAG, treatment="Chatbot", control="Human",
+                        kontrast="Chatbot vs. Human", methode="md_se",
+                        benoetigt=["M_diff", "SE_diff"],
+                        erlaubte_statistik=["diff", "SE"],
+                        zeilenlabel_soll="Scale DVs")
+    kopfzeilen = [{"spalte": s} for s in
+                  ("Chatbot vs. Placebo", "Human vs. Placebo", "Chatbot vs. Human")]
+    r = resolver(kopfzeilen, s002_vertrag)
+    t8 = {"fall": "T8 Resolver: Kontrastspalte statt Placebo",
+          "erwartet": "aufgeloest + Chatbot vs. Human",
+          "bestanden": (r["status"] == "aufgeloest"
+                        and r["passende_kontrastspalten"] == ["chatbot vs. human"]
+                        and "chatbot vs. placebo" in r["fremde_kontraste"]),
+          "freigabe": None, "codes": [r["status"]], "effekt": None,
+          "resolver": r["status"],
+          "zuordnung": r["zuordnung"], "fremde_kontraste": r["fremde_kontraste"],
+          "passende_kontrastspalten": r["passende_kontrastspalten"]}
+    faelle.append(t8)
+
+    bestanden = sum(1 for f in faelle if f["bestanden"])
+    ergebnis = {"phase": 22, "tests": len(faelle), "bestanden": bestanden,
+                "fehlgeschlagen": len(faelle) - bestanden, "faelle": faelle}
+    (ZIEL / "tests.json").write_text(json.dumps(ergebnis, ensure_ascii=False, indent=2),
+                                     encoding="utf-8")
+
+    for f in faelle:
+        print(f"{'OK ' if f['bestanden'] else 'FEHL'} {f['fall']:<52} "
+              f"erwartet={f['erwartet']:<30} codes={','.join(f['codes']) or '-'}")
+    print(f"\n{bestanden}/{len(faelle)} bestanden")
+    return 0 if bestanden == len(faelle) else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

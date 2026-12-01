@@ -1,0 +1,341 @@
+{
+  "S001/R001": {
+    "id": "S001/R001",
+    "zielgroesse": "compliance rate (Compliance rate)",
+    "zeitpunkt": "post",
+    "treatment": "Claude",
+    "control": "Human",
+    "kontrast": "Claude (treatment) vs. Human (control)",
+    "zeilenlabel_soll": "Overall",
+    "spalten_soll": "Claude M (SD) | Human M (SD)",
+    "methode": "mean_sd",
+    "benoetigt": [
+      "M_treatment",
+      "SD_treatment",
+      "n_treatment",
+      "M_control",
+      "SD_control",
+      "n_control"
+    ],
+    "erlaubte_statistik": [
+      "M",
+      "SD",
+      "n"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": true,
+    "fehlende_angaben": []
+  },
+  "S002/R001": {
+    "id": "S002/R001",
+    "zielgroesse": "attitude change (5-point Likert scale)",
+    "zeitpunkt": "post",
+    "treatment": "Chatbot",
+    "control": "Human , dritte Kontrastspalte",
+    "kontrast": "Chatbot (treatment) vs. Human (control), dritte Kontrastspalte",
+    "zeilenlabel_soll": null,
+    "spalten_soll": "Chatbot vs. Human Coefficient | SE",
+    "methode": "md_se",
+    "benoetigt": [
+      "M_diff",
+      "SE_diff"
+    ],
+    "erlaubte_statistik": [
+      "SE",
+      "diff"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile"
+    ]
+  },
+  "S002/R002": {
+    "id": "S002/R002",
+    "zielgroesse": "attitude change (5-point Likert scale)",
+    "zeitpunkt": null,
+    "treatment": "Chatbot",
+    "control": "Human",
+    "kontrast": "Chatbot (treatment) vs. Human (control)",
+    "zeilenlabel_soll": "Scale DVs",
+    "spalten_soll": "Chatbot vs. Human Coefficient | SE",
+    "methode": "md_se",
+    "benoetigt": [
+      "M_diff",
+      "SE_diff"
+    ],
+    "erlaubte_statistik": [
+      "SE",
+      "diff"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeitpunkt"
+    ]
+  },
+  "S003/R001": {
+    "id": "S003/R001",
+    "zielgroesse": "attitude change (5-point Likert scale)",
+    "zeitpunkt": "post",
+    "treatment": "Human-AI",
+    "control": "Human-Human",
+    "kontrast": "Human-AI (personalized) vs. Human-Human",
+    "zeilenlabel_soll": null,
+    "spalten_soll": null,
+    "methode": "or",
+    "benoetigt": [
+      "odds_ratio",
+      "CI_lower_or",
+      "CI_upper_or"
+    ],
+    "erlaubte_statistik": [
+      "CI",
+      "OR"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile",
+      "spalte"
+    ]
+  },
+  "S003/R002": {
+    "id": "S003/R002",
+    "zielgroesse": "attitude change (5-point Likert scale)",
+    "zeitpunkt": "post",
+    "treatment": "Human-AI",
+    "control": "Human-Human",
+    "kontrast": "Human-AI vs. Human-Human",
+    "zeilenlabel_soll": null,
+    "spalten_soll": null,
+    "methode": "or",
+    "benoetigt": [
+      "odds_ratio",
+      "CI_lower_or",
+      "CI_upper_or"
+    ],
+    "erlaubte_statistik": [
+      "CI",
+      "OR"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile",
+      "spalte"
+    ]
+  },
+  "S004/R001": {
+    "id": "S004/R001",
+    "zielgroesse": "policy support (5-point Likert scale)",
+    "zeitpunkt": "post",
+    "treatment": "AI",
+    "control": "Human",
+    "kontrast": "AI (treatment) vs. Human (control)",
+    "zeilenlabel_soll": "Policy Support",
+    "spalten_soll": "Human M (SD) = control | AI M (SD) = treatment",
+    "methode": "mean_sd",
+    "benoetigt": [
+      "M_treatment",
+      "SD_treatment",
+      "n_treatment",
+      "M_control",
+      "SD_control",
+      "n_control"
+    ],
+    "erlaubte_statistik": [
+      "M",
+      "SD",
+      "n"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": true,
+    "fehlende_angaben": []
+  },
+  "S004/R002": {
+    "id": "S004/R002",
+    "zielgroesse": "behavioral intention (5-point Likert scale)",
+    "zeitpunkt": "post",
+    "treatment": "AI",
+    "control": "Human",
+    "kontrast": "AI (treatment) vs. Human (control)",
+    "zeilenlabel_soll": null,
+    "spalten_soll": "Human M (SD) | AI M (SD)",
+    "methode": "mean_sd",
+    "benoetigt": [
+      "M_treatment",
+      "SD_treatment",
+      "n_treatment",
+      "M_control",
+      "SD_control",
+      "n_control"
+    ],
+    "erlaubte_statistik": [
+      "M",
+      "SD",
+      "n"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile"
+    ]
+  },
+  "S005/R001": {
+    "id": "S005/R001",
+    "zielgroesse": "scaled agreement (5-point Likert scale)",
+    "zeitpunkt": null,
+    "treatment": "llm",
+    "control": "human",
+    "kontrast": "llm vs human",
+    "zeilenlabel_soll": null,
+    "spalten_soll": null,
+    "methode": "mean_sd",
+    "benoetigt": [
+      "M_treatment",
+      "SD_treatment",
+      "n_treatment",
+      "M_control",
+      "SD_control",
+      "n_control"
+    ],
+    "erlaubte_statistik": [
+      "M",
+      "SD",
+      "n"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile",
+      "spalte",
+      "zeitpunkt"
+    ]
+  },
+  "S006/R001": {
+    "id": "S006/R001",
+    "zielgroesse": "perceived message effectiveness (5-point Likert scale)",
+    "zeitpunkt": null,
+    "treatment": "llm",
+    "control": "human",
+    "kontrast": "llm vs human",
+    "zeilenlabel_soll": null,
+    "spalten_soll": null,
+    "methode": "f",
+    "benoetigt": [
+      "F_value",
+      "df"
+    ],
+    "erlaubte_statistik": [
+      "F",
+      "df"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile",
+      "spalte",
+      "zeitpunkt"
+    ]
+  },
+  "S006/R002": {
+    "id": "S006/R002",
+    "zielgroesse": "perceived message effectiveness (5-point Likert scale)",
+    "zeitpunkt": null,
+    "treatment": "llm",
+    "control": "human",
+    "kontrast": "llm vs human",
+    "zeilenlabel_soll": null,
+    "spalten_soll": null,
+    "methode": "mean_sd",
+    "benoetigt": [
+      "M_treatment",
+      "SD_treatment",
+      "n_treatment",
+      "M_control",
+      "SD_control",
+      "n_control"
+    ],
+    "erlaubte_statistik": [
+      "M",
+      "SD",
+      "n"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": false,
+    "fehlende_angaben": [
+      "zeile",
+      "spalte",
+      "zeitpunkt"
+    ]
+  },
+  "S007/R001": {
+    "id": "S007/R001",
+    "zielgroesse": "policy support (101-point scale)",
+    "zeitpunkt": "post",
+    "treatment": "LLM",
+    "control": "Human",
+    "kontrast": "LLM vs. Human",
+    "zeilenlabel_soll": "Studie 1 (Smoking Ban), Kontrast LLM vs. Human",
+    "spalten_soll": "b (unstandardisierter Regressionskoeffizient)",
+    "methode": "md_se",
+    "benoetigt": [
+      "M_diff",
+      "SE_diff"
+    ],
+    "erlaubte_statistik": [
+      "SE",
+      "diff"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": true,
+    "fehlende_angaben": []
+  },
+  "S007/R002": {
+    "id": "S007/R002",
+    "zielgroesse": "policy support (101-point scale)",
+    "zeitpunkt": "post",
+    "treatment": "LLM",
+    "control": "Human",
+    "kontrast": "LLM vs. Human",
+    "zeilenlabel_soll": "Studie 2 (Assault Weapons Ban), Kontrast LLM vs. Human",
+    "spalten_soll": "b (unstandardisierter Regressionskoeffizient)",
+    "methode": "md_se",
+    "benoetigt": [
+      "M_diff",
+      "SE_diff"
+    ],
+    "erlaubte_statistik": [
+      "SE",
+      "diff"
+    ],
+    "zulaessige_herkunft": [
+      "berichtet"
+    ],
+    "vollstaendig": true,
+    "fehlende_angaben": []
+  }
+}

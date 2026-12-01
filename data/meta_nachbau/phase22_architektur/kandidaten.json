@@ -1,0 +1,181 @@
+{
+  "S001/R001": [
+    {
+      "id": "S001/R001#1",
+      "effekt": "S001/R001",
+      "feld": "M_treatment",
+      "statistik": "M",
+      "wert": 67.52,
+      "einheit": "%",
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "zeile": "Overall",
+      "spalte": "Claude M (SD)",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S001/R001#2",
+      "effekt": "S001/R001",
+      "feld": "SD_treatment",
+      "statistik": "SD",
+      "wert": 20.21,
+      "einheit": "%",
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "zeile": "Overall",
+      "spalte": "Claude M (SD)",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S001/R001#3",
+      "effekt": "S001/R001",
+      "feld": "M_control",
+      "statistik": "M",
+      "wert": 59.91,
+      "einheit": "%",
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "zeile": "Overall",
+      "spalte": "Human M (SD)",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S001/R001#4",
+      "effekt": "S001/R001",
+      "feld": "SD_control",
+      "statistik": "SD",
+      "wert": 19.44,
+      "einheit": "%",
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "zeile": "Overall",
+      "spalte": "Human M (SD)",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S001/R001#5",
+      "effekt": "S001/R001",
+      "feld": "n_treatment",
+      "statistik": "n",
+      "wert": 695.0,
+      "einheit": "n",
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "zeile": "Overall",
+      "spalte": "t (df)",
+      "zeitpunkt": null,
+      "herkunft": "abgeleitet"
+    },
+    {
+      "id": "S001/R001#6",
+      "effekt": "S001/R001",
+      "feld": "n_control",
+      "statistik": "n",
+      "wert": 695.0,
+      "einheit": "n",
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "zeile": "Overall",
+      "spalte": "t (df)",
+      "zeitpunkt": null,
+      "herkunft": "abgeleitet"
+    }
+  ],
+  "S002/R001": [
+    {
+      "id": "S002/R001#1",
+      "effekt": "S002/R001",
+      "feld": "M_diff",
+      "statistik": "diff",
+      "wert": 0.125,
+      "einheit": null,
+      "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+      "zeile": "outcome_var",
+      "spalte": "Chatbot vs. Placebo",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S002/R001#2",
+      "effekt": "S002/R001",
+      "feld": "SE_diff",
+      "statistik": "SE",
+      "wert": 0.016,
+      "einheit": null,
+      "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+      "zeile": "outcome_var",
+      "spalte": "Chatbot vs. Placebo",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    }
+  ],
+  "S002/R002": [
+    {
+      "id": "S002/R002#1",
+      "effekt": "S002/R002",
+      "feld": "M_diff",
+      "statistik": "diff",
+      "wert": 0.125,
+      "einheit": null,
+      "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+      "zeile": "outcome_var",
+      "spalte": "Chatbot vs. Placebo",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S002/R002#2",
+      "effekt": "S002/R002",
+      "feld": "SE_diff",
+      "statistik": "SE",
+      "wert": 0.016,
+      "einheit": null,
+      "tabelle": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+      "zeile": "outcome_var",
+      "spalte": "Chatbot vs. Placebo",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    }
+  ],
+  "S004/R001": [
+    {
+      "id": "S004/R001#1",
+      "effekt": "S004/R001",
+      "feld": "F_value",
+      "statistik": "F",
+      "wert": 13.42,
+      "einheit": null,
+      "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+      "zeile": "Transportation",
+      "spalte": "Message Source",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    },
+    {
+      "id": "S004/R001#2",
+      "effekt": "S004/R001",
+      "feld": "df",
+      "statistik": "df",
+      "wert": 1.343,
+      "einheit": null,
+      "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+      "zeile": "Transportation",
+      "spalte": "Message Source",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    }
+  ],
+  "S004/R002": [
+    {
+      "id": "S004/R002#1",
+      "effekt": "S004/R002",
+      "feld": "F_value",
+      "statistik": "F",
+      "wert": 13.42,
+      "einheit": null,
+      "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+      "zeile": "Transportation",
+      "spalte": "Message Source",
+      "zeitpunkt": null,
+      "herkunft": "berichtet"
+    }
+  ]
+}

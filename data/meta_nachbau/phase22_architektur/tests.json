@@ -1,0 +1,134 @@
+{
+  "phase": 22,
+  "tests": 9,
+  "bestanden": 9,
+  "fehlgeschlagen": 0,
+  "faelle": [
+    {
+      "fall": "T0 Positivkontrolle: kohaerentes Paar",
+      "erwartet": "freigabe",
+      "bestanden": true,
+      "freigabe": true,
+      "codes": [],
+      "effekt": {
+        "typ": "mean_diff",
+        "wert": 0.04,
+        "se": 0.043348,
+        "eingaben": {
+          "M_treatment": 4.21,
+          "SD_treatment": 0.51,
+          "n_treatment": 343,
+          "M_control": 4.17,
+          "SD_control": 0.62,
+          "n_control": 343
+        }
+      },
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T1 richtige Zahl, falscher Endpunkt",
+      "erwartet": "V4_endpunkt_widerspruch",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V4_endpunkt_widerspruch",
+        "V8_zeilen_inkohaerent"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T2 richtige Zahl, falscher Arm",
+      "erwartet": "V6_arm_widerspruch",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V6_arm_widerspruch"
+      ],
+      "effekt": null,
+      "resolver": "mehrdeutig"
+    },
+    {
+      "fall": "T3 richtige Tabelle, falscher Kontrast",
+      "erwartet": "V6_arm_widerspruch",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V6_arm_widerspruch"
+      ],
+      "effekt": null,
+      "resolver": "mehrdeutig"
+    },
+    {
+      "fall": "T4 richtiger Statistiktyp, falscher Zeitpunkt",
+      "erwartet": "V5_zeitpunkt_widerspruch",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V5_zeitpunkt_widerspruch"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T5 richtige Mittelwerte, SD aus anderer Zeile",
+      "erwartet": "V8_zeilen_inkohaerent",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V4_endpunkt_widerspruch",
+        "V8_zeilen_inkohaerent"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T6 F-Wert vorhanden, obwohl mean_sd noetig",
+      "erwartet": "V7_statistiktyp_falsch",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V2_feld_fehlt",
+        "V4_endpunkt_widerspruch",
+        "V6_arm_widerspruch",
+        "V7_statistiktyp_falsch"
+      ],
+      "effekt": null,
+      "resolver": "unbestimmt"
+    },
+    {
+      "fall": "T7 SE abgeleitet, obwohl nur berichtet zulaessig",
+      "erwartet": "V3_herkunft_nicht_berichtet",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V3_herkunft_nicht_berichtet"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T8 Resolver: Kontrastspalte statt Placebo",
+      "erwartet": "aufgeloest + Chatbot vs. Human",
+      "bestanden": true,
+      "freigabe": null,
+      "codes": [
+        "aufgeloest"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest",
+      "zuordnung": {
+        "chatbot vs. human": "kontrast_passend",
+        "chatbot vs. placebo": "fremder_kontrast",
+        "human vs. placebo": "fremder_kontrast"
+      },
+      "fremde_kontraste": [
+        "chatbot vs. placebo",
+        "human vs. placebo"
+      ],
+      "passende_kontrastspalten": [
+        "chatbot vs. human"
+      ]
+    }
+  ]
+}

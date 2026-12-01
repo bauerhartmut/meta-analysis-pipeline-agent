@@ -1,0 +1,223 @@
+{
+  "S001/R001": {
+    "resolver": {
+      "status": "aufgeloest",
+      "zuordnung": {
+        "claude m (sd)": "treatment",
+        "human m (sd)": "control",
+        "t (df)": "fremd"
+      },
+      "fremde_kontraste": [],
+      "passende_kontrastspalten": [],
+      "treatment_spalten": [
+        "claude m (sd)"
+      ],
+      "control_spalten": [
+        "human m (sd)"
+      ]
+    },
+    "urteil": {
+      "freigabe": false,
+      "verstoesse": [
+        {
+          "code": "V3_herkunft_nicht_berichtet",
+          "detail": "n_treatment: abgeleitet"
+        },
+        {
+          "code": "V3_herkunft_nicht_berichtet",
+          "detail": "n_control: abgeleitet"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "M_treatment"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "SD_treatment"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "M_control"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "SD_control"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "n_treatment"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "n_control"
+        }
+      ],
+      "codes": [
+        "V3_herkunft_nicht_berichtet",
+        "V5_zeitpunkt_nicht_belegt"
+      ]
+    },
+    "effekt": null,
+    "freigabe": false
+  },
+  "S002/R001": {
+    "resolver": {
+      "status": "widerspruch",
+      "zuordnung": {
+        "chatbot vs. placebo": "fremder_kontrast"
+      },
+      "fremde_kontraste": [
+        "chatbot vs. placebo"
+      ],
+      "passende_kontrastspalten": [],
+      "treatment_spalten": [],
+      "control_spalten": []
+    },
+    "urteil": {
+      "freigabe": false,
+      "verstoesse": [
+        {
+          "code": "V1_vertrag_unvollstaendig",
+          "detail": "fehlende Angaben: zeile"
+        }
+      ],
+      "codes": [
+        "V1_vertrag_unvollstaendig"
+      ]
+    },
+    "effekt": null,
+    "freigabe": false
+  },
+  "S002/R002": {
+    "resolver": {
+      "status": "widerspruch",
+      "zuordnung": {
+        "chatbot vs. placebo": "fremder_kontrast"
+      },
+      "fremde_kontraste": [
+        "chatbot vs. placebo"
+      ],
+      "passende_kontrastspalten": [],
+      "treatment_spalten": [],
+      "control_spalten": []
+    },
+    "urteil": {
+      "freigabe": false,
+      "verstoesse": [
+        {
+          "code": "V1_vertrag_unvollstaendig",
+          "detail": "fehlende Angaben: zeitpunkt"
+        }
+      ],
+      "codes": [
+        "V1_vertrag_unvollstaendig"
+      ]
+    },
+    "effekt": null,
+    "freigabe": false
+  },
+  "S004/R001": {
+    "resolver": {
+      "status": "unbestimmt",
+      "zuordnung": {
+        "message source": "fremd"
+      },
+      "fremde_kontraste": [],
+      "passende_kontrastspalten": [],
+      "treatment_spalten": [],
+      "control_spalten": []
+    },
+    "urteil": {
+      "freigabe": false,
+      "verstoesse": [
+        {
+          "code": "V2_feld_fehlt",
+          "detail": "M_treatment"
+        },
+        {
+          "code": "V2_feld_fehlt",
+          "detail": "SD_treatment"
+        },
+        {
+          "code": "V2_feld_fehlt",
+          "detail": "n_treatment"
+        },
+        {
+          "code": "V2_feld_fehlt",
+          "detail": "M_control"
+        },
+        {
+          "code": "V2_feld_fehlt",
+          "detail": "SD_control"
+        },
+        {
+          "code": "V2_feld_fehlt",
+          "detail": "n_control"
+        },
+        {
+          "code": "V7_statistiktyp_falsch",
+          "detail": "F_value = F, Methode mean_sd"
+        },
+        {
+          "code": "V7_statistiktyp_falsch",
+          "detail": "df = df, Methode mean_sd"
+        },
+        {
+          "code": "V4_endpunkt_widerspruch",
+          "detail": "F_value: 'transportation' statt 'policy support'"
+        },
+        {
+          "code": "V4_endpunkt_widerspruch",
+          "detail": "df: 'transportation' statt 'policy support'"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "F_value"
+        },
+        {
+          "code": "V5_zeitpunkt_nicht_belegt",
+          "detail": "df"
+        },
+        {
+          "code": "V6_arm_widerspruch",
+          "detail": "Resolver: unbestimmt, passend: [], fremd: []"
+        }
+      ],
+      "codes": [
+        "V2_feld_fehlt",
+        "V4_endpunkt_widerspruch",
+        "V5_zeitpunkt_nicht_belegt",
+        "V6_arm_widerspruch",
+        "V7_statistiktyp_falsch"
+      ]
+    },
+    "effekt": null,
+    "freigabe": false
+  },
+  "S004/R002": {
+    "resolver": {
+      "status": "unbestimmt",
+      "zuordnung": {
+        "message source": "fremd"
+      },
+      "fremde_kontraste": [],
+      "passende_kontrastspalten": [],
+      "treatment_spalten": [],
+      "control_spalten": []
+    },
+    "urteil": {
+      "freigabe": false,
+      "verstoesse": [
+        {
+          "code": "V1_vertrag_unvollstaendig",
+          "detail": "fehlende Angaben: zeile"
+        }
+      ],
+      "codes": [
+        "V1_vertrag_unvollstaendig"
+      ]
+    },
+    "effekt": null,
+    "freigabe": false
+  }
+}
