@@ -5,9 +5,9 @@
 **Neue Hashes:** `scripts/phase23_prompts.py`
 `d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc`;
 `scripts/phase23_auswertung.py`
-`a38b61bb7a2a6eb4e07b4cb5f9c2fd634b8b4ea6c647c1e2d0542e628f96a8a8`;
+`d8d2af07ee279a921ebfef45821193c4f63467d0addeed5ba14e0d8085cd85b4`;
 `scripts/phase23_lauf.py`
-`3304cadc06cb6686e250443d9543fd601a380efa28d45a07121dfbc6b9c60632`;
+`6a89f178821cc3b050281bfd726a88e0d672c0fe4d330fdcf800c8f5ee3424cf`;
 `scripts/phase23_plan.py`
 `4254ad4ec2be59ee73cab9ea45ba297b0e2986fd8c8d3c0d3f1fef9302b61346`;
 `scripts/phase22_tests.py`
@@ -99,8 +99,11 @@ denselben Stellen scheitert wie in Phase 22.
   dokumentierte Ausnahme.
 - **Caption-Form:** `Table 2 shows...` trägt die richtige Nummer, ist aber
   keine gedruckte Caption und ergibt Klasse 3.
+- **Exakte Tabellen-ID:** `Table 2.1` ist nicht `Table 2`; die Untertabelle
+  bleibt in der ID erhalten und ergibt Klasse 3.
 - **Pflichtliste:** Der Runner verlangt eine feste Liste; eine Teilmenge der
-  Hashliste besteht den Preflight nicht.
+  Hashliste besteht den Preflight nicht. Ein defektes `eingefroren.json`
+  ergibt einen Befund statt eines Absturzes.
 
 ## 5. Warum das keine nachträgliche Ergebnisanpassung ist
 

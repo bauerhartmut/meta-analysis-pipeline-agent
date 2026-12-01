@@ -64,6 +64,11 @@ druckt `post`; `None` und `unbestimmt` sind dort Klasse 3. S001 ist
 quellenstill (Table 1 druckt keinen Zeitpunkt) und bleibt die dokumentierte
 Ausnahme: Dort ist ein fehlender Zeitpunkt kein Fehler.
 
+Die Tabellen-ID wird **exakt** verglichen: `Table 2.1` ist nicht `Table 2`,
+auch wenn die Hauptnummer stimmt. Eine Untertabelle ist eine andere Tabelle.
+Eine Caption ohne Nummer braucht nach `Table`/`Tabelle` ein Satzzeichen oder
+einen großgeschriebenen Anfang; `Table shows...` ist keine Caption.
+
 **Konsequenz für Phase 23C:** S001/R001 und S004/R001 sind **Klasse 4**,
 nicht Klasse 2. Ihre Quelle trägt die Pflichtfelder; die Phase-19-Antworten
 taten es nicht. Die frühere „korrekte Enthaltung 1,0“ war ein Artefakt der
@@ -164,8 +169,8 @@ höchstens zehn Versuche erlaubt.
 | `data/meta_nachbau/phase20_definition/definitionen.json` | `7c07c2f100095dc5f8976b23ce351fc2b1b736918f6ad171809615a170dda1fa` | unverändert |
 | `data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv` | `8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd` | unverändert |
 | `scripts/phase23_prompts.py` | `d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc` | neu, ein Prompt für Plan und Runner |
-| `scripts/phase23_auswertung.py` | `a38b61bb7a2a6eb4e07b4cb5f9c2fd634b8b4ea6c647c1e2d0542e628f96a8a8` | ein Bewertungspfad, Tabelle und Zeitpunkt |
-| `scripts/phase23_lauf.py` | `3304cadc06cb6686e250443d9543fd601a380efa28d45a07121dfbc6b9c60632` | Ablage, Retry, Pflichtliste |
+| `scripts/phase23_auswertung.py` | `d8d2af07ee279a921ebfef45821193c4f63467d0addeed5ba14e0d8085cd85b4` | ein Bewertungspfad, exakte Tabelle und Zeitpunkt |
+| `scripts/phase23_lauf.py` | `6a89f178821cc3b050281bfd726a88e0d672c0fe4d330fdcf800c8f5ee3424cf` | Ablage, Retry, Pflichtliste, robuster Preflight |
 | `scripts/phase23_blind.py` | `64e62baddc7dccaab1d54846646e3ea5693504d1e86b4e202daa193f30e25dd7` | Blindcheck, eingefroren |
 | `data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json` | `7f981c3474f67848beb532f663e85b8037b6fd502d5bd2cd224d2d2448d6a67b` | Vertragsmethode |
 | `data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.pdf` | `cafb8b865dcdf5c2891752881de60949f0b7e724fc89d46e91c236efa8ae400c` | Eingabeseite |

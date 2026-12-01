@@ -1,7 +1,7 @@
 {
   "phase": "23-Audit-vor-Lauf",
   "status": "bestanden",
-  "zeitpunkt": "2026-12-01T13:19:17+01:00",
+  "zeitpunkt": "2026-12-01T13:23:49+01:00",
   "pruefungen": [
     {
       "kennung": "1a",
@@ -316,6 +316,17 @@
       }
     },
     {
+      "kennung": "7e",
+      "frage": "Wird `Table 2.1` als `Table 2` akzeptiert?",
+      "status": "bestanden",
+      "befund": "Die Untertabelle bleibt in der ID erhalten; `Table 2.1` ist nicht `Table 2`. `Table shows...` ist ohne Nummer/Punkt keine Caption.",
+      "evidenz": {
+        "id": "2.1",
+        "klasse": 3,
+        "caption_ohne_nummer": false
+      }
+    },
+    {
       "kennung": "8",
       "frage": "Sind die eingefrorenen Hashes aktuell und dokumentiert?",
       "status": "bestanden",
@@ -346,6 +357,17 @@
         "dateien": 19,
         "preflight": [],
         "teilmenge_abgelehnt": true
+      }
+    },
+    {
+      "kennung": "8c",
+      "frage": "Bricht der Preflight bei kaputtem JSON sauber ab?",
+      "status": "bestanden",
+      "befund": "Ein defektes `eingefroren.json` ergibt einen Befund statt eines Absturzes.",
+      "evidenz": {
+        "befund": [
+          "_tmp_eingefroren_kaputt.json nicht lesbar: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+        ]
       }
     }
   ],

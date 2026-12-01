@@ -28,7 +28,7 @@ from pathlib import Path
 
 from phase22_kern import (BASIS, auswaehlen, kandidaten_bauen, konstruiere,
                           lade_lauf, lade_schema, lade_v4, norm, resolver,
-                          tabellen_id, validator, vertrag_bauen, zahl)
+                          validator, vertrag_bauen, zahl)
 
 ZIEL = BASIS / "phase23_vergleich"
 QUELLEN = BASIS / "arxiv_2512.01431" / "primaerstudien"
@@ -84,14 +84,31 @@ def quelle_belegbar(vertrag: dict, gold: dict) -> bool:
     return all(zahl(gold.get(f)) is not None for f in vertrag["benoetigt"])
 
 
+def tabellen_id_exakt(text: str | None) -> str | None:
+    """'Table 2.1' -> '2.1', 'Table A.10' -> 'a.10', 'Table 2' -> '2'.
+
+    `phase22_kern.tabellen_id` liest nur die Hauptnummer und wuerde `2.1`
+    als `2` akzeptieren. Fuer die Quellenzuordnung muss die Untertabelle
+    erhalten bleiben.
+    """
+    m = re.search(r"table\s*([a-z]?\.?\s*\d+(?:\.\d+)?)", norm(text))
+    return m.group(1).replace(" ", "") if m else None
+
+
 def caption_ist_tabellenreferenz(caption: str | None) -> bool:
     """Sieht der Text wie eine Tabellen-Caption aus?
 
-    Ein beliebiger Satz aus dem Paper ist keine Caption. Ohne Tabellennummer
-    muss der Text mit `Table`/`Tabelle` beginnen; sonst ist er kein Beleg.
+    Ein beliebiger Satz aus dem Paper ist keine Caption. Nach `Table`/
+    `Tabelle` muss eine Nummer, ein Satzzeichen oder ein grossgeschriebener
+    Caption-Anfang stehen; `Table shows...` ist keine Caption.
     """
     t = norm(caption)
-    return len(t) >= 25 and bool(re.match(r"^(table|tabelle)\b", t))
+    m = re.match(r"^(table|tabelle)\b(.*)$", t)
+    if not m or len(t) < 25:
+        return False
+    rest = m.group(2).strip()
+    return bool(rest) and (rest[0] in ".:;(-–—" or rest[0].isupper()
+                               or rest[0].isdigit())
 
 
 def tabellen_caption_form(text: str | None) -> bool:
@@ -101,7 +118,7 @@ def tabellen_caption_form(text: str | None) -> bool:
     ein Satz. Die Nummer allein reicht fuer die Quellenzuordnung nicht.
     """
     t = norm(text)
-    m = re.match(r"^(table|tabelle)\s*([a-z]?\.?\s*\d+)\s*(.*)$", t)
+    m = re.match(r"^(table|tabelle)\s*([a-z]?\.?\s*\d+(?:\.\d+)?)\s*(.*)$", t)
     if not m:
         return False
     rest = m.group(3).strip()
@@ -185,8 +202,8 @@ def auswahl_ist_korrekt(auswahl: dict, vertrag: dict, gold: dict,
             gruende.append(f"{f} Zeile {k.get('zeile')!r}")
         if norm(k.get("herkunft")) != "berichtet":
             gruende.append(f"{f} Herkunft {k.get('herkunft')!r}")
-        soll_tab = tabellen_id(vertrag.get("tabelle_soll"))
-        ist_tab = tabellen_id(k.get("tabelle"))
+        soll_tab = tabellen_id_exakt(vertrag.get("tabelle_soll"))
+        ist_tab = tabellen_id_exakt(k.get("tabelle"))
         if soll_tab:
             if ist_tab:
                 if ist_tab != soll_tab:

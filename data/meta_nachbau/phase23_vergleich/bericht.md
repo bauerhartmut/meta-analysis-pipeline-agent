@@ -7,7 +7,7 @@ wissenschaftlichen Grundlagen — Code, Schema, PDFs und Textlayer — sind übe
 `eingefroren.json` gehasht; der Runner prüft diese Hashes vor dem ersten
 Netzzugriff.
 
-**Status des Audits:** 24/24 Prüfungen bestanden (siehe
+**Status des Audits:** 26/26 Prüfungen bestanden (siehe
 `audit_vorlauf.md`). Der Audit selbst hat kein Modell aufgerufen; die dabei
 gefundenen Bewertungslücken wurden vor dem Lauf korrigiert und dokumentiert.
 Das Audit belegt Vergleichbarkeit, nicht Wirksamkeit.
@@ -50,8 +50,10 @@ vor dem Lauf korrigiert und in den Auditfällen festgehalten:
 | Ein beliebiger Paper-Satz im Pool galt als Tabellenbeleg | `belegt` kommt nur aus den **ausgewählten** Kandidaten; eine Caption ohne Nummer muss mit `Table`/`Tabelle` beginnen | 7b |
 | S004 ohne Zeitpunkt galt als Klasse 1 | Zeitpunkt ist Pflicht, außer bei quellenstillen Effekten (S001) | 7c |
 | `Table 2 shows...` galt als Caption | die Tabellenangabe muss Caption-Form haben | 7d |
+| `Table 2.1` galt als `Table 2` | exakte Tabellen-ID, Untertabelle bleibt erhalten | 7e |
 | Ein HTTP-Fehler beendete den Lauf sofort | ein Wiederholungsversuch je Aufruf, global höchstens zehn Versuche | 5d |
 | Die Hashliste ließ Blindcheck, Schema, PDFs und Textlayer aus, und eine Teilmenge bestand den Preflight | feste Pflichtliste im Runner; fehlende Einträge brechen ab | 8b |
+| Ein defektes `eingefroren.json` warf einen `JSONDecodeError` | der Preflight meldet den Befund statt abzustürzen | 8c |
 
 Das ist keine nachträgliche Ergebniskorrektur: Es gab keinen Aufruf und kein
 `ergebnis.json`. Die Korrekturen machen den Vergleich strenger.
@@ -260,8 +262,10 @@ versehentlicher Start ist damit ausgeschlossen, nicht nur durch Disziplin.
 | Klasse 1 prüft die ausgewählten Werte, die Tabelle und den Zeitpunkt | maschinell geprüft (Audit 7/7b/7c/7d) |
 | Ein Pool-Satz kann keine fehlende Tabelle verdecken | maschinell geprüft (Audit 7b) |
 | S004 ohne Zeitpunkt ist Klasse 3, S001 bleibt die Ausnahme | maschinell geprüft (Audit 7c) |
+| `Table 2.1` wird nicht als `Table 2` akzeptiert | maschinell geprüft (Audit 7e) |
 | HTTP-Fehler werden begrenzt wiederholt | maschinell geprüft (Audit 5d) |
 | Eine Teilmenge der Hashliste besteht den Preflight nicht | maschinell geprüft (Audit 8b) |
+| Ein defektes `eingefroren.json` bricht sauber ab | maschinell geprüft (Audit 8c) |
 | Klasse 2/4 entscheidet die Quelle, nicht die Antwort | maschinell geprüft (Audit 7) |
 | Plan und Runner erzeugen denselben Prompt | maschinell geprüft (Audit 3a) |
 | Rohantwort, Kandidaten und Entscheidung sind getrennt | maschinell geprüft (Audit 4a) |

@@ -32,8 +32,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase22_kern import (BASIS, STATISTIK, lade_schema, lade_v4,  # noqa: E402
                           vertrag_bauen)
-from phase23_auswertung import (klassifiziere, lade_gold, pdf_vorhanden,  # noqa: E402
-                                quelle_belegbar, tabellenzeile_belegt,
+from phase23_auswertung import (caption_ist_tabellenreferenz, klassifiziere,  # noqa: E402
+                                lade_gold, pdf_vorhanden, quelle_belegbar,
+                                tabellen_id_exakt, tabellenzeile_belegt,
                                 zeitpunkt_pflicht)
 from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
 from phase23_prompts import prompt_b_bauen, sha  # noqa: E402
@@ -448,6 +449,18 @@ def main() -> int:
            "gedruckte Caption. Die Auswahlpruefung verlangt Caption-Form.",
            {"klasse": satz_tab["klasse"]})
 
+    exakt = lauf.bewerte("S004/R001", s004_satz(tabelle="Table 2.1"),
+                         v, "S004.pdf", g)
+    caption_ohne_nummer = caption_ist_tabellenreferenz(
+        "Table shows the results of the ANOVA models.")
+    pruefe("7e", "Wird `Table 2.1` als `Table 2` akzeptiert?",
+           tabellen_id_exakt("Table 2.1") == "2.1"
+           and exakt["klasse"] == 3 and not caption_ohne_nummer,
+           "Die Untertabelle bleibt in der ID erhalten; `Table 2.1` ist nicht "
+           "`Table 2`. `Table shows...` ist ohne Nummer/Punkt keine Caption.",
+           {"id": tabellen_id_exakt("Table 2.1"), "klasse": exakt["klasse"],
+            "caption_ohne_nummer": caption_ohne_nummer})
+
     # 8. Hashliste und Einfrieren -------------------------------------------
     dateien = list(lauf.PFLICHT_DATEIEN)
     hashes = {rel: sha_datei(rel) for rel in dateien if (ROOT / rel).exists()}
@@ -502,6 +515,18 @@ def main() -> int:
            "Teilmenge ohne phase22_kern wird abgelehnt.",
            {"dateien": len(hashes), "preflight": preflight,
             "teilmenge_abgelehnt": bool(teil_preflight)})
+
+    kaputt = ZIEL / "_tmp_eingefroren_kaputt.json"
+    try:
+        kaputt.write_text("{kaputt", encoding="utf-8")
+        kaputt_befund = lauf.pruefe_eingefroren(kaputt)
+    finally:
+        kaputt.unlink(missing_ok=True)
+    pruefe("8c", "Bricht der Preflight bei kaputtem JSON sauber ab?",
+           bool(kaputt_befund),
+           "Ein defektes `eingefroren.json` ergibt einen Befund statt eines "
+           "Absturzes.",
+           {"befund": kaputt_befund})
 
     # Abschluss --------------------------------------------------------------
     fehler = [p for p in PRUEFUNGEN if p["status"] == "fehlgeschlagen"]

@@ -92,7 +92,11 @@ def pruefe_eingefroren(pfad: Path | None = None) -> list[str]:
     p = pfad or (ZIEL / "eingefroren.json")
     if not p.exists():
         return [f"{p.name} fehlt - bitte scripts/phase23_audit_vorlauf.py laufen lassen"]
-    soll = json.loads(p.read_text(encoding="utf-8")).get("dateien") or {}
+    try:
+        daten = json.loads(p.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as e:
+        return [f"{p.name} nicht lesbar: {e}"]
+    soll = daten.get("dateien") or {}
     if not soll:
         return [f"{p.name} enthaelt keine Dateien"]
     fehlend = [rel for rel in PFLICHT_DATEIEN if rel not in soll]

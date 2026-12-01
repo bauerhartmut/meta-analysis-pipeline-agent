@@ -1,6 +1,6 @@
 # Audit vor dem ersten Modellaufruf — Phase 23
 
-**Status: bestanden** (24/24 Prüfungen bestanden)
+**Status: bestanden** (26/26 Prüfungen bestanden)
 
 Kein Modellaufruf. Die Prüfung ist lesend; sie belegt die Vergleichbarkeit, nicht die Wirksamkeit.
 
@@ -28,7 +28,9 @@ Kein Modellaufruf. Die Prüfung ist lesend; sie belegt die Vergleichbarkeit, nic
 | 7b | Kann ein Pool-Satz eine fehlende Tabelle verdecken? | bestanden | Ein beliebiger Paper-Satz ist keine Tabellen-Caption. Sechs korrekte Werte ohne Tabelle plus ein nicht ausgewaehlter Distraktor mit Paper-Satz ergeben Klasse 3, nicht Klasse 1. |
 | 7c | Erzwingt Klasse 1 den gedruckten Zeitpunkt? | bestanden | S004 druckt `post`; ein fehlender oder unbestimmter Zeitpunkt ist dort Klasse 3. S001 ist quellenstill und bleibt die dokumentierte Ausnahme. |
 | 7d | Ist eine Satz-Tabelle mit Nummer eine Caption? | bestanden | `Table 2 shows...` traegt die richtige Nummer, ist aber keine gedruckte Caption. Die Auswahlpruefung verlangt Caption-Form. |
+| 7e | Wird `Table 2.1` als `Table 2` akzeptiert? | bestanden | Die Untertabelle bleibt in der ID erhalten; `Table 2.1` ist nicht `Table 2`. `Table shows...` ist ohne Nummer/Punkt keine Caption. |
 | 8 | Sind die eingefrorenen Hashes aktuell und dokumentiert? | bestanden | Die Praeregistrierung nennt fuer phase22_kern und phase22_tests aeltere Hashes. Beide sind durch Abweichung 03 bzw. Nachtrag 01 dokumentiert; alle anderen Hashes stimmen. |
 | 8b | Prueft der Runner eine vollstaendige Hashliste? | bestanden | Die Hashliste umfasst Code, Schema, PDFs und Textlayer; eine Teilmenge ohne phase22_kern wird abgelehnt. |
+| 8c | Bricht der Preflight bei kaputtem JSON sauber ab? | bestanden | Ein defektes `eingefroren.json` ergibt einen Befund statt eines Absturzes. |
 
 Die Rohdaten stehen in `audit_vorlauf.json`; die Hashliste für den Runner-Preflight in `eingefroren.json`.
