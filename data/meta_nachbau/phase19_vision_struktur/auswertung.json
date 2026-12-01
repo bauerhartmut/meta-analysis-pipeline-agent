@@ -2,10 +2,10 @@
   "struktur_accuracy": 0.6,
   "lokalisierung_praesenz": 1.0,
   "tabelle_korrekt": 0.6923076923076923,
-  "zeile_korrekt_quote": 0.6666666666666666,
+  "zeile_korrekt_quote": 0.46153846153846156,
   "zeile_korrekt": 6,
-  "zeile_pruefbar": 9,
-  "zeile_unscorable": 4,
+  "zeile_pruefbar": 13,
+  "zeile_unscorable": 0,
   "werttreue": 0.5,
   "werttreu": 4,
   "wert_pruefbar": 8,
@@ -13,8 +13,11 @@
   "ebene_a_phase16": {
     "TP": 1,
     "FP": 9,
-    "FN": 0,
-    "UNSCORABLE": 1
+    "UNSCORABLE": 1,
+    "hinweis": "bewertet nur gelieferte Felder; einheitenblind gegen uber den S001-Goldmix"
+  },
+  "werttreue_gruende": {
+    "falsche_tabelle": 4
   },
   "herkunft": {
     "berichtet": 11,

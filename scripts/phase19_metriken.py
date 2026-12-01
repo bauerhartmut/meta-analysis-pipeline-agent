@@ -34,6 +34,11 @@ CAPTION = {"S001/R001": "compliance by persuasion direction",
            "S004/R001": "message source and label", "S004/R002": "message source and label"}
 GOLD_ZEILE = {"S001/R001": "Overall", "S004/R001": "Policy Support",
               "S004/R002": "Policy Support", "S002/R001": None, "S002/R002": None}
+EINHEIT = {"S001/R001": {"%", "percent", "prozent"},
+           "S002/R001": {"", "coefficient", "points", "percentage points"},
+           "S002/R002": {"", "coefficient", "points", "percentage points"},
+           "S004/R001": {"", "scale", "points", "1-5"},
+           "S004/R002": {"", "scale", "points", "1-5"}}
 FELDTYP = {"M_treatment": "mean", "M_control": "mean", "SD_treatment": "sd",
            "SD_control": "sd", "n_treatment": "n", "n_control": "n",
            "M_diff": "md", "SE_diff": "se", "odds_ratio": "or",
@@ -74,7 +79,8 @@ def main() -> int:
     zeile_ok = zeile_pruefbar = zeile_un = 0
     treu = treu_pruefbar = treu_un = 0
     herkunft: dict[str, int] = {}
-    a_tp = a_fp = a_fn = a_un = 0
+    a_tp = a_fp = a_un = 0
+    gruende: dict[str, int] = {}
     validator = []
     prompt_b_ok = True
     goldzahlen = {str(v) for werte in g.values() for v in werte.values()}
@@ -114,24 +120,43 @@ def main() -> int:
             tabelle_ok += tabelle_richtig
 
             gold_zeile = GOLD_ZEILE[ident]
-            if gold_zeile is None:
-                zeile_un += 1
-            else:
+            modell_zeile = norm(z.get("zeile") or "")
+            if gold_zeile is not None:
                 zeile_pruefbar += 1
-                zeile_ok += norm(z.get("zeile") or "") == norm(gold_zeile)
+                zeile_ok += modell_zeile == norm(gold_zeile)
+            elif modell_zeile not in zeilen_gold:
+                # Zeile ist keine Zeile dieser Tabelle -> verifizierbar falsch
+                zeile_pruefbar += 1
+            else:
+                zeile_un += 1               # Zeile existiert, Goldzeile unbekannt
 
             if hk != "berichtet":
                 continue
             if not tabelle_richtig:
                 treu_pruefbar += 1          # falsche Tabelle: Fehlgriff
+                gruende["falsche_tabelle"] = gruende.get("falsche_tabelle", 0) + 1
                 continue
             if gold_zeile is None or norm(gold_zeile) not in zeilen_gold:
                 treu_un += 1                # Zelle im Snapshot nicht vorhanden
                 continue
             treu_pruefbar += 1
-            w = norm(z.get("wert") or "")
             reihe = next((r for r in t["zeilen"] if norm(r["r"]) == norm(gold_zeile)), None)
-            treu += bool(reihe and any(w and w in norm(v) for v in reihe["v"]))
+            spalte = norm(z.get("spalte") or "").lower()
+            idx = next((i for i, c in enumerate(t["spalten"])
+                        if spalte and (spalte in norm(c).lower()
+                                       or norm(c).lower() in spalte)), None)
+            if reihe is None or idx is None:
+                gruende["falsche_spalte"] = gruende.get("falsche_spalte", 0) + 1
+                continue
+            w = norm(z.get("wert") or "")
+            if w and w in norm(reihe["v"][idx]):
+                treu += 1
+            else:
+                gruende["falscher_wert"] = gruende.get("falscher_wert", 0) + 1
+            einheit = norm(z.get("einheit") or "").lower()
+            soll_einheit = EINHEIT[ident]
+            if soll_einheit and einheit not in soll_einheit:
+                gruende["einheit_abweichend"] = gruende.get("einheit_abweichend", 0) + 1
 
         # Phase-16-Scorer (A-Ebene), unveraendert
         for feld, f in felder.items():
@@ -149,7 +174,6 @@ def main() -> int:
             z = bewerte("A", FELDTYP.get(feld, "mean"), wert, soll, True)
             a_tp += z == "TP"
             a_fp += z == "FP"
-            a_fn += z == "FN"
 
         validator.append({"id": ident, "struktur": st,
                           "fehler": validiere({"id": ident, "struktur": st,
@@ -168,7 +192,10 @@ def main() -> int:
         "werttreue": treu / treu_pruefbar if treu_pruefbar else None,
         "werttreu": treu, "wert_pruefbar": treu_pruefbar,
         "wert_unscorable": treu_un,
-        "ebene_a_phase16": {"TP": a_tp, "FP": a_fp, "FN": a_fn, "UNSCORABLE": a_un},
+        "ebene_a_phase16": {"TP": a_tp, "FP": a_fp, "UNSCORABLE": a_un,
+                             "hinweis": "bewertet nur gelieferte Felder; einheitenblind "
+                                        "gegen uber den S001-Goldmix"},
+        "werttreue_gruende": gruende,
         "herkunft": herkunft,
         "prompt_b_verifiziert": prompt_b_ok,
         "validator": validator,

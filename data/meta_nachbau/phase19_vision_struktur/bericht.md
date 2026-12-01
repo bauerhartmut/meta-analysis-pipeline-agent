@@ -21,10 +21,10 @@ Antwort aus Stufe A.
 | Effekt | Struktur | Gold | Tabelle | Zeile/Spalte | Werttreue |
 |---|---|---|---|---:|---:|
 | S001/R001 | `mean_sd` | `mean_sd` | Table 1, Overall | korrekt | 4/4 |
-| S002/R001 | `md_se` | `md_se` | **A.10** statt A.11 | Placebo-Kontrast | 0/2 |
-| S002/R002 | `md_se` | `md_se` | **A.10** statt A.11 | Placebo-Kontrast | 0/2 |
-| S004/R001 | `f` | `mean_sd` | Table 2 | ANOVA-Spalte | 0/2 |
-| S004/R002 | `f` | `mean_sd` | Table 2 | ANOVA-Spalte | 0/1 |
+| S002/R001 | `md_se` | `md_se` | **A.10** statt A.11 | falsche Tabelle, falsche Spalte | 0/2 |
+| S002/R002 | `md_se` | `md_se` | **A.10** statt A.11 | falsche Tabelle, falsche Spalte | 0/2 |
+| S004/R001 | `f` | `mean_sd` | Table 2 | falsche Zeile | UNSCORABLE |
+| S004/R002 | `f` | `mean_sd` | Table 2 | falsche Zeile | UNSCORABLE |
 
 ## Kennzahlen
 
@@ -33,8 +33,9 @@ Antwort aus Stufe A.
 | Strukturidentifikation | **3/5** (Phase 18: 2/5) |
 | Quellenlokalisierung (Tabelle **und** Zeile **und** Spalte vorhanden) | **13/13** — Formatkonformität |
 | Tabelle tatsächlich richtig | 9/13 |
-| Zeile richtig | **6/9** (4 UNSCORABLE) |
-| Werttreue (nur `berichtet`, prüfbar) | **4/8 = 50 %** (3 UNSCORABLE) |
+| Zeile richtig | **6/13** |
+| Werttreue (nur `berichtet`, prüfbar; **Spalte und Einheit geprüft**) | **4/8 = 50 %** (3 UNSCORABLE) |
+| Gründe der Wertfehler | 4 × falsche Tabelle |
 | Herkunft | `berichtet` 11, `abgeleitet` 2 |
 | Phase-16-Scorer, Ebene A | TP 1 / FP 9 / FN 0 / UNSCORABLE 1 |
 | Stufe-B-Prompt nachträglich verifiziert | ja (Hash reproduziert, keine Goldzahl) |
@@ -70,10 +71,16 @@ enthält aber auch Gruppenmittel und SD je Arm — daraus rechnet die Referenz
 `mean_sd`. Die ANOVA-Überschrift schlägt den Tabelleninhalt.
 
 **3. S002 wählt die falsche Tabelle und den falschen Kontrast.** A.10 statt
-A.11, Spalte „Chatbot vs. Placebo" statt des Human-Kontrasts. Die
-Lokalisierungsangaben sind präzise — und präzise falsch: Tabelle 9/13,
-Zeile 6/9. Genau deshalb ist die 13/13-Präsenz kein Erfolg; sie misst nur,
-dass der Prompt eingehalten wurde.
+A.11, Spalte „Chatbot vs. Placebo" statt des Human-Kontrasts, Zeile
+`outcome_var` statt `Scale DVs`. Die Lokalisierungsangaben sind präzise —
+und präzise falsch: Tabelle 9/13, Zeile 6/13. Genau deshalb ist die
+13/13-Präsenz kein Erfolg; sie misst nur, dass der Prompt eingehalten wurde.
+
+**3a. S004 ordnet zusätzlich die falsche Zeile zu.** Das Modell meldet
+`F = 13,42` für die Zeile `Transportation`; im Paper gehört 13,42 zu
+`Counterarguing`, Transportation hat F 0,08 (`S004.txt:363`). Der Wert ist
+also nicht nur die falsche Statistik, sondern auch an die falsche Zeile
+gehängt.
 
 **4. Beide Reports liefern identische Werte.** R001 und R002 bekommen
 dieselben Zahlen (0,125 / 0,016) und dieselbe Tabelle. Das Modell trennt die
