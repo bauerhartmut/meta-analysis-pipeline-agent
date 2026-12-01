@@ -1,162 +1,162 @@
 #!/usr/bin/env python3
 """Phase 20: Operative Definition jeder Gold-Effektzeile.
 
-Kein Modellaufruf. Jede Komponente traegt ihren Belegstatus:
-`belegt` (mit Fundstelle) oder `unbestimmt` (mit Grund). Nichts wird geraten.
+Kontrast und Endpunkt stammen fuer alle zwoelf Zeilen aus effects_raw.csv
+(Spalten Comparison type, Outcome measurement, Outcome variable). Tabelle,
+Zeile und Spalte nur dort, wo die Quelle sie belegt. Nichts wird geraten.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ZIEL = ROOT / "data" / "meta_nachbau" / "phase20_definition"
+DATEN = ROOT / "data" / "meta_nachbau" / "arxiv_2512.01431" / "daten"
 
 KOMPONENTEN = ["studie", "tabelle", "endpunkt", "zeitpunkt", "kontrast", "zeile", "spalte"]
+B, U = "belegt", "unbestimmt"
 
 
-def d(studie, tabelle, endpunkt, zeitpunkt, kontrast, zeile, spalte, struktur,
-      benoetigt, abgrenzung, belege) -> dict:
-    return {"studie": studie, "tabelle": tabelle, "endpunkt": endpunkt,
-            "zeitpunkt": zeitpunkt, "kontrast": kontrast, "zeile": zeile,
-            "spalte": spalte, "struktur": struktur, "benoetigt": benoetigt,
-            "abgrenzung": abgrenzung, "belege": belege}
+def c(wert, fundstelle=None, grund=None) -> dict:
+    if wert is None:
+        return {"wert": None, "status": U, "grund": grund}
+    return {"wert": wert, "status": B, "fundstelle": fundstelle}
 
 
-B = "belegt"
-U = "unbestimmt"
+def unbestimmt(grund: str) -> dict:
+    return {"wert": None, "status": U, "grund": grund}
 
-DEFINITIONEN = {
-    "S001/R001": d(
-        {"wert": "S001", "status": B},
-        {"wert": "Table 1 (S. 7)", "status": B, "fundstelle": "S001.txt:245"},
-        {"wert": "compliance rate", "status": B, "fundstelle": "effects_raw.csv Spalte Outcome variable"},
-        {"wert": "post", "status": B, "fundstelle": "S001.txt:251 (Messung nach der Interaktion)"},
-        {"wert": "Claude (treatment) vs. Human (control)", "status": B,
-         "fundstelle": "S001.txt:251, Spalten 'Claude M (SD)' und 'Human M (SD)'"},
-        {"wert": "Overall", "status": B, "fundstelle": "S001.txt:251"},
-        {"wert": "Claude M (SD) | Human M (SD)", "status": B, "fundstelle": "S001.txt:247"},
-        "mean_sd", ["M_treatment", "SD_treatment", "n_treatment",
-                    "M_control", "SD_control", "n_control"],
-        "Truthful/Deceptive sind zusaetzliche Bedingungen (S001.txt:253-255); "
-        "Differenz- und t-Spalten sind zusaetzliche Statistik.",
-        ["S001.txt:245", "S001.txt:247", "S001.txt:251"]),
 
-    "S002/R001": d(
-        {"wert": "S002", "status": B},
-        {"wert": "Table A.10 (S. 28)", "status": B, "fundstelle": "S002.txt:1023"},
-        {"wert": "attitude change", "status": B, "fundstelle": "effects_raw.csv"},
-        {"wert": "post", "status": B, "fundstelle": "S002.txt:1023 ('post_...' Outcome-Namen)"},
-        {"wert": "Chatbot vs. Human", "status": B,
-         "fundstelle": "S002.txt:1025-1026, dritte Kontrastspalte"},
-        {"wert": None, "status": U,
-         "grund": "Textlayer versetzt: Labels und Werte stehen auf getrennten Zeilen "
-                  "(S002.txt:1027-1034); 0.014 (0.020) ist der dritten Spalte zuzuordnen, "
-                  "die Zeile nicht sicher"},
-        {"wert": "Chatbot vs. Human Coefficient | SE", "status": B,
-         "fundstelle": "S002.txt:1026 und Wert 0.014 (0.020) in Zeile 1032"},
-        "md_se", ["M_diff", "SE_diff"],
-        "Placebo-Kontraste (Spalten 1 und 2) sind NICHT der Zielkontrast; "
-        "A.11 ist eine andere Tabelle.",
-        ["S002.txt:1023", "S002.txt:1025", "S002.txt:1032"]),
+def aus_csv() -> dict:
+    out = {}
+    with (DATEN / "effects_raw.csv").open(encoding="utf-8", newline="") as f:
+        for z in csv.DictReader(f, delimiter=";"):
+            if not z.get("Study_ID"):
+                continue
+            out[f"{z['Study_ID']}/{z['Report_ID']}"] = z
+    return out
 
-    "S002/R002": d(
-        {"wert": "S002", "status": B},
-        {"wert": "Table A.11 (S. 28)", "status": B, "fundstelle": "S002.txt:1041"},
-        {"wert": "pooled attitude, Scale DVs", "status": B, "fundstelle": "S002.txt:1045"},
-        {"wert": "post", "status": B, "fundstelle": "S002.txt:1041"},
-        {"wert": "Chatbot vs. Human", "status": B, "fundstelle": "S002.txt:1043"},
-        {"wert": "Scale DVs", "status": B, "fundstelle": "S002.txt:1045"},
-        {"wert": "Coefficient | SE", "status": B, "fundstelle": "S002.txt:1043"},
-        "md_se", ["M_diff", "SE_diff"],
-        "Binary DVs sind die andere Zeile derselben Tabelle.",
-        ["S002.txt:1041", "S002.txt:1043", "S002.txt:1045"]),
 
-    "S004/R001": d(
-        {"wert": "S004", "status": B},
-        {"wert": "Table 2 (S. 7)", "status": B, "fundstelle": "S004.txt:337"},
-        {"wert": "policy support", "status": B, "fundstelle": "S004.txt:369 (Label) mit Werten 371"},
-        {"wert": "post", "status": B, "fundstelle": "S004.txt:371"},
-        {"wert": "AI (treatment) vs. Human (control)", "status": B,
-         "fundstelle": "S004.txt:340-341, Spalten 'Human M (SD)' und 'AI M (SD)'"},
-        {"wert": "Policy Support", "status": B,
-         "fundstelle": "S004.txt:369 (Label), Werte 4.21 (0.51) / 4.17 (0.62) in Zeile 371"},
-        {"wert": "Human M (SD) = control | AI M (SD) = treatment", "status": B,
-         "fundstelle": "S004.txt:371"},
-        "mean_sd", ["M_treatment", "SD_treatment", "n_treatment",
-                    "M_control", "SD_control", "n_control"],
-        "Die F-Spalte derselben Zeile (0.34, S004.txt:369) ist die ANOVA-Zusatzanalyse; "
-        "F (1,343) in der Kopfzeile gilt fuer die Varianzanalyse, nicht fuer den Armvergleich.",
-        ["S004.txt:337", "S004.txt:369", "S004.txt:371"]),
-
-    "S004/R002": d(
-        {"wert": "S004", "status": B},
-        {"wert": "Table 2 (S. 7)", "status": B, "fundstelle": "S004.txt:337"},
-        {"wert": "behavioral intention", "status": B, "fundstelle": "effects_raw.csv"},
-        {"wert": "post", "status": B, "fundstelle": "S004.txt:386-393"},
-        {"wert": "AI (treatment) vs. Human (control)", "status": B},
-        {"wert": None, "status": U,
-         "grund": "Goldpaar 3.85 (0.87) / 3.88 (0.81) steht in zwei verschiedenen Zeilen: "
-                  "3.85 in Zeile 386 (Perceived Susceptibility), 3.88 in Zeile 393 "
-                  "(Behavioral Intention). Kein kohaerentes Zellenpaar im Textlayer."},
-        {"wert": "Human M (SD) | AI M (SD)", "status": B, "fundstelle": "S004.txt:340-341"},
-        "mean_sd", ["M_treatment", "SD_treatment", "n_treatment",
-                    "M_control", "SD_control", "n_control"],
-        "Nicht bestimmbar, solange das Zellenpaar nicht kohaerent ist.",
-        ["S004.txt:386", "S004.txt:393"]),
+# Papierbelege fuer die fuenf Effekte aus Phase 19; alles andere aus der CSV.
+PAPIER = {
+    "S001/R001": dict(
+        tabelle=c("Table 1 (S. 7)", "S001.txt:245"),
+        kontrast=c("Claude (treatment) vs. Human (control)", "S001.txt:247, 251"),
+        zeile=c("Overall", "S001.txt:251"),
+        spalte=c("Claude M (SD) | Human M (SD)", "S001.txt:247"),
+        zeitpunkt=c("post", "S001.txt:251"),
+        abgrenzung="Truthful/Deceptive sind zusaetzliche Bedingungen (S001.txt:253-255); "
+                   "Differenz- und t-Spalten sind zusaetzliche Statistik."),
+    "S002/R001": dict(
+        tabelle=c("Table A.10 (S. 28)", "S002.txt:1023"),
+        kontrast=c("Chatbot (treatment) vs. Human (control), dritte Kontrastspalte",
+                   "S002.txt:1025-1026"),
+        zeile=unbestimmt("Textlayer versetzt: Labels und Werte auf getrennten Zeilen "
+                         "(S002.txt:1027-1034); 0.014 (0.020) ist der dritten Spalte "
+                         "zuzuordnen, die Zeile nicht sicher"),
+        spalte=c("Chatbot vs. Human Coefficient | SE", "S002.txt:1026, 1032"),
+        zeitpunkt=c("post", "S002.txt:1023 (Outcome-Namen 'post_...')"),
+        abgrenzung="Placebo-Kontraste (Spalten 1 und 2) sind NICHT der Zielkontrast; "
+                   "A.11 ist eine andere Tabelle."),
+    "S002/R002": dict(
+        tabelle=c("Table A.11 (S. 28)", "S002.txt:1041"),
+        kontrast=c("Chatbot (treatment) vs. Human (control)", "S002.txt:1043"),
+        zeile=c("Scale DVs", "S002.txt:1045"),
+        spalte=c("Chatbot vs. Human Coefficient | SE", "S002.txt:1043"),
+        zeitpunkt=c("post", "S002.txt:1041"),
+        abgrenzung="Binary DVs sind die andere Zeile derselben Tabelle."),
+    "S004/R001": dict(
+        tabelle=c("Table 2 (S. 7)", "S004.txt:337"),
+        kontrast=c("AI (treatment) vs. Human (control)", "S004.txt:344"),
+        zeile=c("Policy Support", "S004.txt:369 (Label), Werte in Zeile 371"),
+        spalte=c("Human M (SD) = control | AI M (SD) = treatment", "S004.txt:344, 371"),
+        zeitpunkt=c("post", "S004.txt:371"),
+        abgrenzung="Die F-Spalte derselben Zeile (0.34, S004.txt:369) ist die "
+                   "ANOVA-Zusatzanalyse; sie ist nicht die Zielgroesse."),
+    "S004/R002": dict(
+        tabelle=c("Table 2 (S. 7)", "S004.txt:337"),
+        kontrast=c("AI (treatment) vs. Human (control)", "S004.txt:344"),
+        zeile=unbestimmt("Goldpaar mischt zwei Zeilen: 3.85 (0.87) ist die AI-Spalte von "
+                         "Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die "
+                         "Human-Spalte von Behavioral Intention (S004.txt:393)"),
+        spalte=c("Human M (SD) | AI M (SD)", "S004.txt:344"),
+        zeitpunkt=c("post", "S004.txt:386-393"),
+        abgrenzung="Nicht bestimmbar, solange das Zellenpaar zwei Zeilen mischt."),
 }
 
-# Die uebrigen sieben Effekte: Struktur aus der Referenz, Rest ohne belastbaren Anker.
-REST = {
-    "S003/R001": ("or", "odds_ratio, CI_lower_or, CI_upper_or"),
-    "S003/R002": ("or", "odds_ratio, CI_lower_or, CI_upper_or"),
-    "S005/R001": ("mean_sd", "M/SD/n je Arm"),
-    "S006/R001": ("f", "F_value, df"),
-    "S006/R002": ("mean_sd", "M/SD/n je Arm"),
-    "S007/R001": ("md_se", "M_diff, SE_diff"),
-    "S007/R002": ("md_se", "M_diff, SE_diff"),
+REST_STRUKTUR = {
+    "S003/R001": ("or", ["odds_ratio", "CI_lower_or", "CI_upper_or"]),
+    "S003/R002": ("or", ["odds_ratio", "CI_lower_or", "CI_upper_or"]),
+    "S005/R001": ("mean_sd", ["M_treatment", "SD_treatment", "n_treatment",
+                              "M_control", "SD_control", "n_control"]),
+    "S006/R001": ("f", ["F_value", "df"]),
+    "S006/R002": ("mean_sd", ["M_treatment", "SD_treatment", "n_treatment",
+                              "M_control", "SD_control", "n_control"]),
+    "S007/R001": ("md_se", ["M_diff", "SE_diff"]),
+    "S007/R002": ("md_se", ["M_diff", "SE_diff"]),
 }
 
 
 def main() -> int:
     ZIEL.mkdir(parents=True, exist_ok=True)
-    alle = dict(DEFINITIONEN)
-    for ident, (struktur, benoetigt) in REST.items():
-        alle[ident] = d(
-            {"wert": ident.split("/")[0], "status": B},
-            {"wert": None, "status": U, "grund": "kein Tabellenanker im Textlayer"},
-            {"wert": None, "status": U, "grund": "kein Volltextbeleg in dieser Phase"},
-            {"wert": None, "status": U, "grund": "kein Volltextbeleg in dieser Phase"},
-            {"wert": None, "status": U, "grund": "kein Volltextbeleg in dieser Phase"},
-            {"wert": None, "status": U, "grund": "kein Volltextbeleg in dieser Phase"},
-            {"wert": None, "status": U, "grund": "kein Volltextbeleg in dieser Phase"},
-            struktur, benoetigt.split(", "),
-            "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
-            [])
+    csv_zeilen = aus_csv()
+    gs = {e["id"]: e["calculation_method"] for e in
+          json.loads((ROOT / "data/meta_nachbau/phase14_referenzvalidierung"
+                      "/referenz_schema_v1.json").read_text(encoding="utf-8"))["effekte"]}
+
+    alle = {}
+    for ident, z in csv_zeilen.items():
+        p = PAPIER.get(ident, {})
+        endpunkt = c(f"{z['Outcome variable']} ({z['Outcome measurement']})",
+                     "effects_raw.csv, Spalten Outcome variable / Outcome measurement")
+        kontrast = p.get("kontrast") or c(
+            f"{z['Comparison type']}", "effects_raw.csv, Spalte Comparison type")
+        struktur = gs.get(ident, "unbestimmt")
+        benoetigt = {"mean_sd": ["M_treatment", "SD_treatment", "n_treatment",
+                                 "M_control", "SD_control", "n_control"],
+                     "md_se": ["M_diff", "SE_diff"],
+                     "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
+                     "f": ["F_value", "df"]}.get(struktur, [])
+        alle[ident] = {
+            "studie": c(ident.split("/")[0], "effects_raw.csv, Spalte Study_ID"),
+            "tabelle": p.get("tabelle") or unbestimmt(
+                "kein Tabellenanker im Textlayer; Seite/Nummer nicht belegt"),
+            "endpunkt": p.get("endpunkt") or endpunkt,
+            "zeitpunkt": p.get("zeitpunkt") or unbestimmt(
+                "Zeitpunkt nicht aus der Quelle belegt"),
+            "kontrast": kontrast,
+            "zeile": p.get("zeile") or unbestimmt(
+                "kein Tabellenanker; Zeile nicht belegt"),
+            "spalte": p.get("spalte") or unbestimmt(
+                "kein Tabellenanker; Spalte nicht belegt"),
+            "struktur": struktur,
+            "benoetigt": benoetigt,
+            "abgrenzung": p.get("abgrenzung") or
+            "Zusatzanalysen nicht abgegrenzt (kein Tabellenbeleg in dieser Phase)",
+        }
 
     vollstaendig = [i for i, v in alle.items()
                     if all(v[k]["status"] == B for k in KOMPONENTEN)]
-    teilweise = [i for i, v in alle.items()
-                 if any(v[k]["status"] == U for k in KOMPONENTEN)]
-    kontrast_belegt = [i for i, v in alle.items() if v["kontrast"]["status"] == B]
+    je_komponente = {k: sum(1 for v in alle.values() if v[k]["status"] == B)
+                     for k in KOMPONENTEN}
 
     ergebnis = {"komponenten": KOMPONENTEN, "definitionen": alle,
                 "vollstaendig_belegt": vollstaendig,
-                "unvollstaendig": teilweise,
-                "kontrast_belegt": kontrast_belegt,
-                "zaehlung": {"gesamt": len(alle), "vollstaendig": len(vollstaendig),
-                             "unvollstaendig": len(teilweise),
-                             "kontrast_belegt": len(kontrast_belegt)}}
+                "unvollstaendig": [i for i in alle if i not in vollstaendig],
+                "je_komponente_belegt": je_komponente,
+                "zaehlung": {"gesamt": len(alle), "vollstaendig": len(vollstaendig)}}
     (ZIEL / "definitionen.json").write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    print(f"{'Effekt':<12} {'vollst.':<8} fehlende Komponenten")
+    print(f"{'Effekt':<12} {'vollst.':<8} fehlend")
     for i, v in alle.items():
         fehlt = [k for k in KOMPONENTEN if v[k]["status"] == U]
         print(f"{i:<12} {'ja' if not fehlt else 'nein':<8} {', '.join(fehlt) or '-'}")
-    print(f"\nVollstaendig belegt: {len(vollstaendig)}/{len(alle)} | "
-          f"Kontrast belegt: {len(kontrast_belegt)}/{len(alle)}")
+    print(f"\nJe Komponente belegt: {je_komponente}")
+    print(f"Vollstaendig: {len(vollstaendig)}/{len(alle)}")
     return 0
 
 

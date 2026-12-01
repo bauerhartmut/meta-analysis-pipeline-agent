@@ -22,10 +22,24 @@ jede mit Belegstatus und Fundstelle (`definitionen.json`).
 | S006/R001, S006/R002 | nein | dito |
 | S007/R001, S007/R002 | nein | dito |
 
-**3 von 12 Goldzeilen sind vollständig operativ definiert.** Das ist der
-Befund dieser Phase: Neun Zeilen sagen nicht, welcher Kontrast, welche
-Tabelle oder welcher Endpunkt gemeint ist — fünf davon, weil kein
-Tabellenanker im Textlayer existiert, vier aus Definitionslücken.
+**Je Komponente belegt:**
+
+| Komponente | belegt |
+|---|---:|
+| Studie | 12/12 |
+| **Kontrast** | **12/12** |
+| **Endpunkt** | **12/12** |
+| Tabelle | 5/12 |
+| Zeitpunkt | 5/12 |
+| Spalte | 5/12 |
+| Zeile | 3/12 |
+
+**3 von 12 Goldzeilen sind vollständig definiert.** Kontrast und Endpunkt
+stehen für alle zwölf in `effects_raw.csv` (`Comparison type`,
+`Outcome variable`) — der frühere Eindruck, neun Zeilen wüssten nicht,
+welcher Kontrast gemeint ist, war falsch und ist korrigiert. Was fehlt,
+sind **Tabelle, Zeile, Spalte und Zeitpunkt**: ohne Tabellenanker im
+Textlayer lässt sich die Fundstelle nicht belegen.
 
 ## 2. Zwei Definitionsdefekte, die ich nicht glätten konnte
 
@@ -35,11 +49,12 @@ Tabellenanker im Textlayer existiert, vier aus Definitionslücken.
 versetzt auf eigenen Zeilen (`1027-1034`); welcher Endpunkt zu 0,014 gehört,
 ist daraus nicht zu entscheiden.
 
-**S004/R002 — kein kohärentes Zellenpaar.** Das Goldpaar `3.85 (0.87)` /
-`3.88 (0.81)` steht in **zwei verschiedenen Zeilen**: `3.85` in Zeile 386
-(`Perceived Susceptibility`), `3.88` in Zeile 393 (`Behavioral Intention`).
-Die CSV nennt als Endpunkt `behavioral intention`. Das Paar ist so nicht als
-eine Zelle belegbar.
+**S004/R002 — das Goldpaar mischt zwei Zeilen.** `3.85 (0.87)` ist die
+**AI-Spalte** von `Perceived Susceptibility` (S004.txt:386), `3.88 (0.81)`
+die **Human-Spalte** von `Behavioral Intention` (S004.txt:393). Die CSV nennt
+als Endpunkt `behavioral intention`. Der Treatment-Wert gehört also zu einem
+anderen Endpunkt als der Kontrollwert — das ist kein Messfehler des Agenten,
+sondern ein Defekt der Referenzzeile.
 
 ## 3. Die drei Regeln, umgesetzt
 
@@ -65,6 +80,7 @@ eine Zelle belegbar.
 | Komponente Tabelle | 4 richtig / 1 falsch |
 | Komponente Kontrast | **1 richtig / 4 falsch** |
 | Komponente Zeile | 1 richtig / 2 falsch / 2 unbestimmt |
+| Komponente Spalte | **1 richtig / 4 falsch** |
 | Werttreue v2 (einheitenbewusst, Armspalte geprüft) | 4/6 (5 UNSCORABLE) |
 | `abgeleitet` als `present` | 0 |
 
@@ -78,14 +94,19 @@ verhindert Regel 2.
 
 | # | Kriterium | Ergebnis |
 |---|---|---|
-| 1 | jede Goldzeile eindeutig definiert | **verletzt** — 3/12 |
-| 2 | Zielgröße von Zusatzanalysen abgegrenzt | teilweise — für die 3 definierten belegt (Truthful/Deceptive, Binary/Scale, F 0,34), für 9 nicht |
-| 3 | Kontrast eindeutig identifiziert | **verletzt** — 5/12 definiert, 1/5 in der Antwort richtig |
-| 4 | Lokalisierung nach Feldbedeutung | erfüllt (Methodik); Ergebnis 4/6 |
+| 1 | jede Goldzeile eindeutig definiert | **verletzt** — 3/12 vollständig |
+| 2 | Zielgröße von Zusatzanalysen abgegrenzt | teilweise — nur für die 5 Effekte aus Phase 19 formuliert |
+| 3 | Kontrast eindeutig identifiziert | **erfüllt** — 12/12 in der Definition; die Antworten treffen ihn nur 1/5 |
+| 4 | Lokalisierung nach Feldbedeutung | erfüllt (Methodik); Ergebnis Tabelle 4/5, Spalte 1/5 |
 | 5 | Werttreue mit Einheit und Armzuordnung | erfüllt (Methodik); 4/6 |
-| 6 | alte Ergebnisse unverändert reproduzierbar | **erfüllt** — Hash `7039e848…` vor und nach dem Lauf identisch |
+| 6 | alte Ergebnisse unverändert reproduzierbar | **erfüllt** — Hash `7039e848…` vor und nach dem Lauf identisch, Datei zurückgesetzt |
 
-Drei erfüllt, zwei verletzt, eines teilweise.
+Drei erfüllt, eines teilweise, eines verletzt.
+
+Die Trennung von Kriterium 3 ist wichtig: Die **Definition** ist jetzt
+vollständig, die **Antwort** trifft sie in einem von fünf Fällen. Ein
+richtig definierter Kontrast macht den Fehler sichtbar, statt ihn zu
+verdecken.
 
 ## 6. Interpretation
 

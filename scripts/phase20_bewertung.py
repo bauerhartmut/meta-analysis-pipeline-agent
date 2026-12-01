@@ -51,14 +51,20 @@ def sha(p: Path) -> str:
 
 
 def v1_reproduzierbar() -> dict:
-    """Alte Auswertung neu rechnen und mit dem committeten Stand vergleichen."""
+    """Alte Auswertung neu rechnen und mit dem committeten Stand vergleichen.
+    Die Datei wird gesichert und danach zurueckgeschrieben, damit die Pruefung
+    das Phase-19-Artefakt nicht ersetzen kann."""
     p = P19 / "auswertung.json"
+    sicherung = p.read_bytes()
     vorher = sha(p)
-    subprocess.run([sys.executable, str(ROOT / "scripts" / "phase19_metriken.py")],
-                   capture_output=True, check=True)
-    nachher = sha(p)
+    try:
+        subprocess.run([sys.executable, str(ROOT / "scripts" / "phase19_metriken.py")],
+                       capture_output=True, check=True)
+        nachher = sha(p)
+    finally:
+        p.write_bytes(sicherung)
     return {"hash_vorher": vorher, "hash_nachher": nachher,
-            "identisch": vorher == nachher}
+            "identisch": vorher == nachher, "datei_zurueckgesetzt": True}
 
 
 def main() -> int:
@@ -86,7 +92,9 @@ def main() -> int:
             "tabelle": norm(kopf.get("tabelle") or ""),
             "zeile": norm(kopf.get("zeile") or ""),
             "kontrast": norm(kopf.get("beleg") or ""),
-            "endpunkt": "", "zeitpunkt": "", "spalte": "",
+            "endpunkt": "", "zeitpunkt": "",
+            "spalte": " | ".join(norm(z.get("spalte") or "").lower()
+                                  for z in e["stufe_b"]["zeilen"]),
         }
         zustand = {}
         for k in ("studie", "tabelle", "endpunkt", "zeitpunkt", "kontrast", "zeile", "spalte"):
@@ -112,8 +120,15 @@ def main() -> int:
                 modell["kontrast"] = spalten
             elif k == "zeile":
                 ok = modell["zeile"].lower() == norm(soll["wert"]).lower()
+            elif k == "studie":
+                ok = modell["studie"] == soll["wert"]
+            elif k == "spalte":
+                sp = modell["spalte"]
+                ok = ("claude" in sp and "human" in sp) if ident.startswith("S001") else \
+                     ("coefficient" in sp or "se" in sp) if ident.startswith("S002") else \
+                     (("ai" in sp or "message source" in sp) and "human" in sp)
             else:
-                ok = None                      # im Antwortformat nicht separat gefuehrt
+                ok = None                      # Endpunkt/Zeitpunkt nicht im Antwortformat
             if ok is None:
                 zustand[k] = "unbestimmt"
                 komponenten_bilanz[k]["unbestimmt"] += 1
