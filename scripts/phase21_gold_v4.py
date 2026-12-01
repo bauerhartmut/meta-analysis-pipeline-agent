@@ -104,6 +104,18 @@ S007_BELEG = {
     ),
 }
 
+ZELLBEREICH_GRUND = {
+    "S002/R001": "Zeilenlabel im Textlayer versetzt; Zeile nicht belegbar",
+    "S003/R001": "Koeffiziententabelle (Supplementary Table 4) nicht im Bestand",
+    "S003/R002": "Koeffiziententabelle (Supplementary Table 4) nicht im Bestand",
+    "S004/R002": "Goldpaar mischt zwei Zeilen; keine kohaerente Zelle",
+    "S005/R001": "keine Zahlen im Textlayer, kein PDF im Bestand",
+    "S006/R001": "kein Quelldokument im Bestand",
+    "S006/R002": "kein Quelldokument im Bestand",
+    "S007/R001": "Tabelle nur zitiert (Supplementary Table 1a), nicht im Bestand",
+    "S007/R002": "Tabelle nur zitiert (Supplementary Table 2a), nicht im Bestand",
+}
+
 ZELLBEREICH = {
     "S001/R001": "Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)",
     "S002/R002": "Table A.11, Zeile 'Scale DVs', Spalte 'Chatbot vs. Human Coefficient | SE'",
@@ -197,12 +209,22 @@ def baue_effekte(defs: dict, schema: dict) -> dict:
             status = "teilweise"
         else:
             status = "offen"
+        # Quelldatei mit Hash, damit eine Fundstelle an eine Dokumentversion
+        # gebunden ist und nicht an "irgendein PDF dieses Namens".
+        quelle_datei = pdf if hat_pdf else QUELLEN / f"{studie}.txt"
+        dokument = ({"datei": quelle_datei.name, "sha256": sha(quelle_datei),
+                     "typ": quelle_datei.suffix.lstrip(".")}
+                    if quelle_datei.exists() else None)
+
         out[ident] = {
+            "dokument": dokument,
             "komponenten": e,
             "belegt": belegt,
             "von": len(KOMPONENTEN),
             "status": status,
             "zellbereich": ZELLBEREICH.get(ident),
+            "zellbereich_grund": None if ident in ZELLBEREICH
+            else ZELLBEREICH_GRUND.get(ident, "nicht ableitbar"),
             "calculation_method": schema.get(ident),
             "begruendung": e.get("_begruendung"),
             "zitat": e.get("_zitat"),

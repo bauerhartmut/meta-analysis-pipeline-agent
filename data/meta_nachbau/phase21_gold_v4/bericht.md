@@ -86,7 +86,11 @@ Originalseite nicht belegbar — unbestimmt, nicht falsch.
 
 ## Koordinaten
 
-v4 speichert je Komponente: Dokument, PDF-Seite, XML-Element-ID, Tabellenname,
+v4 bindet jede Zeile an eine **Dokumentversion**: `dokument` nennt Datei,
+Typ und SHA-256 der Quelle (PDF, sonst Textlayer). Eine Fundstelle gilt damit
+für genau diese Datei, nicht für „irgendein PDF dieses Namens".
+
+Je Komponente speichert v4: PDF-Seite, XML-Element-ID, Tabellenname,
 Zeilenlabel, Spaltenkopf, Zellbereich und Zitat. Seitenzahlen werden nur
 gesetzt, wenn Caption **und** Datenwert auf derselben Seite stehen — sonst
 landet man auf der Zitierstelle im Fließtext. Genau dieser Fehler ist beim
@@ -190,7 +194,8 @@ Dimensionen trennen sauber, was ein F1-Score vermischt:
   (C). Der einzige Fall, in dem die Zuordnung trägt.
 
 Damit ist die Ausgangsthese dieser Phase belegt: Lesen gelingt (11/11),
-Zuordnung und statistische Bedeutung nicht (0/5 bzw. 0/5 vollständig).
+Zuordnung und statistische Bedeutung nicht (0 von 5 vollständig richtig und
+0 von 5 richtig in Dimension C).
 
 ## Zwei Defekte im Goldbestand
 
@@ -221,14 +226,14 @@ Zuordnung und statistische Bedeutung nicht (0/5 bzw. 0/5 vollständig).
 | 2 | v4 versioniert, nicht überschreibend | **erfüllt** — eigene Datei, eigenes Verzeichnis |
 | 3 | jede Zeile mit Status statt stillem Weglassen | **erfüllt** — 2/2/5/1/2, keine Zeile gelöscht |
 | 4 | Fehler zeilengenau dokumentiert | **erfüllt** — S004/R002 mit beiden Fundstellen |
-| 5 | Fundstellen unabhängig prüfbar | **teilweise** — 9 Zeilen mit Seite oder Element-ID und Zitat; für S002/R001, S003, S005, S006 keine Zelle, für S007 keine Tabelle im Bestand |
+| 5 | Fundstellen unabhängig prüfbar | **teilweise** — 9 Zeilen mit Seite oder Element-ID, davon 4 mit wörtlichem Zitat; für S002/R001, S003, S005, S006 keine Zelle, für S007 keine Tabelle im Bestand |
 | 6 | drei Dimensionen getrennt | **erfüllt** — A 11/11, B 0/5 (1/5 ohne Falschangabe), C 0/1/4 |
 | 7 | kein Modellaufruf | **erfüllt** — reine Quellen- und Datenarbeit |
 
 Sechs erfüllt, eines teilweise.
 
 **Reproduzierbarkeit:** Zwei aufeinanderfolgende Läufe erzeugen dieselbe
-`referenz_v4.json` (SHA-256 `76f83d1faabc11b6…`). v3 ist danach unverändert —
+`referenz_v4.json` (SHA-256 `05d160064e403640…`). v3 ist danach unverändert —
 `git status` zeigt für `data/meta_nachbau/phase14_referenzvalidierung/` keine
 Änderung (andere, ältere Arbeitsbaumänderungen im Repo bleiben unberührt).
 

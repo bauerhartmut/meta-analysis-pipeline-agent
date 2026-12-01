@@ -25,6 +25,11 @@
   ],
   "effekte": {
     "S001/R001": {
+      "dokument": {
+        "datei": "S001.pdf",
+        "sha256": "cafb8b865dcdf5c2891752881de60949f0b7e724fc89d46e91c236efa8ae400c",
+        "typ": "pdf"
+      },
       "komponenten": {
         "studie": {
           "wert": "S001",
@@ -76,12 +81,18 @@
       "von": 7,
       "status": "vollstaendig",
       "zellbereich": "Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)",
+      "zellbereich_grund": null,
       "calculation_method": "mean_sd",
       "begruendung": null,
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S002/R001": {
+      "dokument": {
+        "datei": "S002.pdf",
+        "sha256": "c0246d5c974f0080afdf59f1685dd6b86fb865d855058193ef914a335c8b5f76",
+        "typ": "pdf"
+      },
       "komponenten": {
         "studie": {
           "wert": "S002",
@@ -134,12 +145,18 @@
       "von": 7,
       "status": "teilweise",
       "zellbereich": null,
+      "zellbereich_grund": "Zeilenlabel im Textlayer versetzt; Zeile nicht belegbar",
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S002/R002": {
+      "dokument": {
+        "datei": "S002.pdf",
+        "sha256": "c0246d5c974f0080afdf59f1685dd6b86fb865d855058193ef914a335c8b5f76",
+        "typ": "pdf"
+      },
       "komponenten": {
         "studie": {
           "wert": "S002",
@@ -192,12 +209,18 @@
       "von": 7,
       "status": "teilweise",
       "zellbereich": "Table A.11, Zeile 'Scale DVs', Spalte 'Chatbot vs. Human Coefficient | SE'",
+      "zellbereich_grund": null,
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S003/R001": {
+      "dokument": {
+        "datei": "S003.txt",
+        "sha256": "231e213570597294e21bed72cb306e4790ed462fe1afc8ccea6ec99ea7190498",
+        "typ": "txt"
+      },
       "komponenten": {
         "studie": {
           "wert": "S003",
@@ -262,12 +285,18 @@
       "von": 7,
       "status": "teilweise",
       "zellbereich": null,
+      "zellbereich_grund": "Koeffiziententabelle (Supplementary Table 4) nicht im Bestand",
       "calculation_method": "or",
       "begruendung": null,
       "zitat": "odds of greater agreement ... is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P < 0.01) higher in the Human-AI (personalized) condition",
       "wert_abgeleitet": "odds_ratio = 1 + 0.812 = 1.812; im Text steht die relative Odds-Zunahme, kein Odds Ratio"
     },
     "S003/R002": {
+      "dokument": {
+        "datei": "S003.txt",
+        "sha256": "231e213570597294e21bed72cb306e4790ed462fe1afc8ccea6ec99ea7190498",
+        "typ": "txt"
+      },
       "komponenten": {
         "studie": {
           "wert": "S003",
@@ -332,12 +361,18 @@
       "von": 7,
       "status": "teilweise",
       "zellbereich": null,
+      "zellbereich_grund": "Koeffiziententabelle (Supplementary Table 4) nicht im Bestand",
       "calculation_method": "or",
       "begruendung": null,
       "zitat": "For the Human-AI (+21.9%, 95% CI [-16.2%, +77.3%], P = 0.30) ... there is insufficient evidence to conclude a difference",
       "wert_abgeleitet": "odds_ratio = 1 + 0.219 = 1.219; relatives Mass, kein Odds Ratio"
     },
     "S004/R001": {
+      "dokument": {
+        "datei": "S004.pdf",
+        "sha256": "f2c4a88ef22a4c54b121a7f6df65f15b16f80f2da0f7d873914bd7a6a7c014f3",
+        "typ": "pdf"
+      },
       "komponenten": {
         "studie": {
           "wert": "S004",
@@ -389,12 +424,18 @@
       "von": 7,
       "status": "vollstaendig",
       "zellbereich": "Table 2, Zeile 'Policy Support', Spalten 'Human M (SD)' (2) und 'AI M (SD)' (3)",
+      "zellbereich_grund": null,
       "calculation_method": "mean_sd",
       "begruendung": null,
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S004/R002": {
+      "dokument": {
+        "datei": "S004.pdf",
+        "sha256": "f2c4a88ef22a4c54b121a7f6df65f15b16f80f2da0f7d873914bd7a6a7c014f3",
+        "typ": "pdf"
+      },
       "komponenten": {
         "studie": {
           "wert": "S004",
@@ -448,12 +489,18 @@
       "von": 7,
       "status": "unresolvable_reference",
       "zellbereich": null,
+      "zellbereich_grund": "Goldpaar mischt zwei Zeilen; keine kohaerente Zelle",
       "calculation_method": "mean_sd",
       "begruendung": "Goldpaar mischt zwei Endpunkte: 3.85 (0.87) ist die AI-Spalte von Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die Human-Spalte von Behavioral Intention (S004.txt:393). Treatment und Kontrolle gehoeren zu verschiedenen Zielgroessen.",
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S005/R001": {
+      "dokument": {
+        "datei": "S005.txt",
+        "sha256": "f371e17fedaa94958bd2303c2495417a4dd0cd2f0cc56c95aaf07b956b7eaa60",
+        "typ": "txt"
+      },
       "komponenten": {
         "studie": {
           "wert": "S005",
@@ -504,12 +551,14 @@
       "von": 7,
       "status": "teilweise",
       "zellbereich": null,
+      "zellbereich_grund": "keine Zahlen im Textlayer, kein PDF im Bestand",
       "calculation_method": "mean_sd",
       "begruendung": null,
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S006/R001": {
+      "dokument": null,
       "komponenten": {
         "studie": {
           "wert": "S006",
@@ -563,12 +612,14 @@
       "von": 7,
       "status": "quelle_fehlt",
       "zellbereich": null,
+      "zellbereich_grund": "kein Quelldokument im Bestand",
       "calculation_method": "f",
       "begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S006/R002": {
+      "dokument": null,
       "komponenten": {
         "studie": {
           "wert": "S006",
@@ -622,12 +673,18 @@
       "von": 7,
       "status": "quelle_fehlt",
       "zellbereich": null,
+      "zellbereich_grund": "kein Quelldokument im Bestand",
       "calculation_method": "mean_sd",
       "begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
       "zitat": null,
       "wert_abgeleitet": null
     },
     "S007/R001": {
+      "dokument": {
+        "datei": "S007.txt",
+        "sha256": "b994a3ba136aaddd017cd7b8319dbfba3e756508323f95d6f0393775e9a240fe",
+        "typ": "txt"
+      },
       "komponenten": {
         "studie": {
           "wert": "S007",
@@ -700,12 +757,18 @@
       "von": 7,
       "status": "vollstaendig_zitiert",
       "zellbereich": null,
+      "zellbereich_grund": "Tabelle nur zitiert (Supplementary Table 1a), nicht im Bestand",
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": "Study 1: t(892) = 0.27, p = 0.787, b = 0.26, 95% CI = [-1.60, 2.12], Bayes Factor (BF01) = 24.57",
       "wert_abgeleitet": "SE_diff = (2.12 - (-1.60)) / 3.92 = 0.949 -> 0.95; die Quelle druckt kein SE, nur das 95%-CI"
     },
     "S007/R002": {
+      "dokument": {
+        "datei": "S007.txt",
+        "sha256": "b994a3ba136aaddd017cd7b8319dbfba3e756508323f95d6f0393775e9a240fe",
+        "typ": "txt"
+      },
       "komponenten": {
         "studie": {
           "wert": "S007",
@@ -778,6 +841,7 @@
       "von": 7,
       "status": "vollstaendig_zitiert",
       "zellbereich": null,
+      "zellbereich_grund": "Tabelle nur zitiert (Supplementary Table 2a), nicht im Bestand",
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": "Study 2: t(1501) = -0.84, p = 0.403, b = -0.52, 95% CI = [-1.74, 0.70], BF01 = 22.74",
