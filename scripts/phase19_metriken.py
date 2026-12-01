@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
-"""Phase 19: Auswertung nach den praeregistrierten Diagnosen."""
+"""Phase 19: Auswertung nach den praeregistrierten Diagnosen.
+
+Regel: Nicht pruefbar ist nicht falsch.
+- Tabelle falsch -> Wert ist ein Fehlgriff (FP), nicht UNSCORABLE.
+- Goldzeile im Snapshot vorhanden -> Wert pruefbar.
+- Goldzeile im Snapshot nicht vorhanden -> Wert UNSCORABLE.
+"""
 
 from __future__ import annotations
 
+import csv
+import hashlib
 import json
 import re
 import sys
@@ -11,25 +19,25 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from phase17_evidenzschema import validiere  # noqa: E402
+from phase16_scorer import bewerte  # noqa: E402
+from phase17_evidenzschema import PFLICHT, validiere  # noqa: E402
 
 ZIEL = ROOT / "data" / "meta_nachbau" / "phase19_vision_struktur"
 REF = ROOT / "data" / "meta_nachbau" / "phase14_referenzvalidierung"
 SOLL = ROOT / "data" / "meta_nachbau" / "phase9_zellvergleich" / "soll_zellen.json"
+DATEN = ROOT / "data" / "meta_nachbau" / "arxiv_2512.01431" / "daten"
 
-TABELLE_JE_EFFEKT = {"S001/R001": "S001_T1", "S002/R001": "S002_A11",
-                     "S002/R002": "S002_A11", "S004/R001": "S004_T2",
-                     "S004/R002": "S004_T2"}
+TABELLE = {"S001/R001": "S001_T1", "S002/R001": "S002_A11", "S002/R002": "S002_A11",
+           "S004/R001": "S004_T2", "S004/R002": "S004_T2"}
 CAPTION = {"S001/R001": "compliance by persuasion direction",
-           "S002/R001": "pooling across issues",
-           "S002/R002": "pooling across issues",
-           "S004/R001": "message source and label",
-           "S004/R002": "message source and label"}
-PFLICHT = {"mean_sd": ["M_treatment", "SD_treatment", "M_control", "SD_control",
-                       "n_treatment", "n_control"],
-           "md_se": ["M_diff", "SE_diff"],
-           "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
-           "f": ["F_value", "df"]}
+           "S002/R001": "pooling across issues", "S002/R002": "pooling across issues",
+           "S004/R001": "message source and label", "S004/R002": "message source and label"}
+GOLD_ZEILE = {"S001/R001": "Overall", "S004/R001": "Policy Support",
+              "S004/R002": "Policy Support", "S002/R001": None, "S002/R002": None}
+FELDTYP = {"M_treatment": "mean", "M_control": "mean", "SD_treatment": "sd",
+           "SD_control": "sd", "n_treatment": "n", "n_control": "n",
+           "M_diff": "md", "SE_diff": "se", "odds_ratio": "or",
+           "CI_lower_or": "or", "CI_upper_or": "or", "F_value": "f", "df": "df"}
 
 
 def norm(s) -> str:
@@ -37,31 +45,57 @@ def norm(s) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+def gold() -> dict:
+    out = {}
+    with (DATEN / "effects_raw.csv").open(encoding="utf-8", newline="") as f:
+        for z in csv.DictReader(f, delimiter=";"):
+            if not z.get("Study_ID"):
+                continue
+            werte = {}
+            for feld in FELDTYP:
+                roh = (z.get(feld) or "").strip().replace(",", ".")
+                if roh:
+                    werte[feld] = float(roh)
+            out[f"{z['Study_ID']}/{z['Report_ID']}"] = werte
+    return out
+
+
 def main() -> int:
     lauf = json.loads((ZIEL / "lauf.json").read_text(encoding="utf-8"))
     gs = {e["id"]: e["calculation_method"] for e in
           json.loads((REF / "referenz_schema_v1.json").read_text(encoding="utf-8"))["effekte"]}
-    soll = json.loads(SOLL.read_text(encoding="utf-8"))["tabellen"]
-    zellen = {t["id"]: t for t in soll}
+    zellen = {t["id"]: t for t in
+              json.loads(SOLL.read_text(encoding="utf-8"))["tabellen"]}
+    g = gold()
 
-    details = []
     struktur_ok = 0
     lok_praesenz = lok_n = 0
-    tabelle_ok = zeile_ok = 0
-    treu = treu_n = 0
+    tabelle_ok = 0
+    zeile_ok = zeile_pruefbar = zeile_un = 0
+    treu = treu_pruefbar = treu_un = 0
     herkunft: dict[str, int] = {}
-    struktur_aus_a = {}
-    validator_fehler = []
+    a_tp = a_fp = a_fn = a_un = 0
+    validator = []
+    prompt_b_ok = True
+    goldzahlen = {str(v) for werte in g.values() for v in werte.values()}
 
     for e in lauf:
         ident = e["id"]
         kopf = e["stufe_a"]["zeilen"][0] if e["stufe_a"]["zeilen"] else {}
         st = (kopf.get("struktur") or "unbestimmt").strip()
-        struktur_aus_a[ident] = st
         if st == gs.get(ident):
             struktur_ok += 1
 
-        t = zellen[TABELLE_JE_EFFEKT[ident]]
+        # Stufe-B-Prompt nachrechnen: gleicher Hash, keine Goldzahl
+        from phase19_vision import prompt_b
+        p_neu = prompt_b(ident, e["stufe_b"].get("struktur_aus_a", st),
+                         kopf.get("tabelle", ""), kopf.get("zeile", ""))
+        if hashlib.sha256(p_neu.encode()).hexdigest() != e["stufe_b"]["prompt_sha256"]:
+            prompt_b_ok = False
+        if any(re.search(rf"(?<![\d.]){re.escape(z)}(?![\d])", p_neu) for z in goldzahlen):
+            prompt_b_ok = False
+
+        t = zellen[TABELLE[ident]]
         zeilen_gold = [norm(z["r"]) for z in t["zeilen"]]
         felder = {}
         for z in e["stufe_b"]["zeilen"]:
@@ -75,51 +109,81 @@ def main() -> int:
                             "quote": z.get("zeile") or "-",
                             "status": "present" if hk == "berichtet" else "unverified"}
             lok_n += 1
-            hat_alle = all(z.get(k) for k in ("tabelle", "zeile", "spalte"))
-            lok_praesenz += hat_alle
-            if CAPTION[ident] in norm(z.get("tabelle") or "").lower():
-                tabelle_ok += 1
-            if norm(z.get("zeile") or "") in zeilen_gold:
-                zeile_ok += 1
-            if hk == "berichtet":
-                treu_n += 1
-                w = norm(z.get("wert") or "")
-                reihe = next((r for r in t["zeilen"]
-                              if norm(r["r"]) == norm(z.get("zeile") or "")), None)
-                if reihe and any(w and w in norm(v) for v in reihe["v"]):
-                    treu += 1
+            lok_praesenz += all(z.get(k) for k in ("tabelle", "zeile", "spalte"))
+            tabelle_richtig = CAPTION[ident] in norm(z.get("tabelle") or "").lower()
+            tabelle_ok += tabelle_richtig
 
-        validator_fehler.append({"id": ident,
-                                 "fehler": validiere({"id": ident, "struktur": st,
-                                                      "arm": "intervention" if st == "mean_sd"
-                                                      else "not_applicable",
-                                                      "felder": felder})})
+            gold_zeile = GOLD_ZEILE[ident]
+            if gold_zeile is None:
+                zeile_un += 1
+            else:
+                zeile_pruefbar += 1
+                zeile_ok += norm(z.get("zeile") or "") == norm(gold_zeile)
+
+            if hk != "berichtet":
+                continue
+            if not tabelle_richtig:
+                treu_pruefbar += 1          # falsche Tabelle: Fehlgriff
+                continue
+            if gold_zeile is None or norm(gold_zeile) not in zeilen_gold:
+                treu_un += 1                # Zelle im Snapshot nicht vorhanden
+                continue
+            treu_pruefbar += 1
+            w = norm(z.get("wert") or "")
+            reihe = next((r for r in t["zeilen"] if norm(r["r"]) == norm(gold_zeile)), None)
+            treu += bool(reihe and any(w and w in norm(v) for v in reihe["v"]))
+
+        # Phase-16-Scorer (A-Ebene), unveraendert
+        for feld, f in felder.items():
+            if f["status"] != "present":
+                continue
+            soll = g.get(ident, {}).get(feld)
+            if soll is None:
+                a_un += 1
+                continue
+            try:
+                wert = float(str(f["value"]).replace(",", ".").replace("%", ""))
+            except Exception:
+                a_un += 1
+                continue
+            z = bewerte("A", FELDTYP.get(feld, "mean"), wert, soll, True)
+            a_tp += z == "TP"
+            a_fp += z == "FP"
+            a_fn += z == "FN"
+
+        validator.append({"id": ident, "struktur": st,
+                          "fehler": validiere({"id": ident, "struktur": st,
+                                               "arm": "intervention" if st == "mean_sd"
+                                               else "not_applicable", "felder": felder})})
         print(f"{ident}: A={st} (gold {gs.get(ident)}) "
-              f"{'OK' if st == gs.get(ident) else 'FALSCH'} | "
-              f"B {len(e['stufe_b']['zeilen'])} Zeilen")
+              f"{'OK' if st == gs.get(ident) else 'FALSCH'}")
 
     ergebnis = {
         "struktur_accuracy": struktur_ok / len(lauf),
-        "struktur_pro_effekt": {k: {"ist": v, "soll": gs.get(k)}
-                                for k, v in struktur_aus_a.items()},
         "lokalisierung_praesenz": lok_praesenz / lok_n if lok_n else None,
         "tabelle_korrekt": tabelle_ok / lok_n if lok_n else None,
-        "zeile_korrekt": zeile_ok / lok_n if lok_n else None,
-        "werttreue": treu / treu_n if treu_n else None,
-        "werte_berichtet": treu_n,
+        "zeile_korrekt_quote": zeile_ok / zeile_pruefbar if zeile_pruefbar else None,
+        "zeile_korrekt": zeile_ok, "zeile_pruefbar": zeile_pruefbar,
+        "zeile_unscorable": zeile_un,
+        "werttreue": treu / treu_pruefbar if treu_pruefbar else None,
+        "werttreu": treu, "wert_pruefbar": treu_pruefbar,
+        "wert_unscorable": treu_un,
+        "ebene_a_phase16": {"TP": a_tp, "FP": a_fp, "FN": a_fn, "UNSCORABLE": a_un},
         "herkunft": herkunft,
-        "validator": validator_fehler,
+        "prompt_b_verifiziert": prompt_b_ok,
+        "validator": validator,
         "tokens": sum((e["stufe_a"]["usage"].get("total_tokens", 0) or 0) +
                       (e["stufe_b"]["usage"].get("total_tokens", 0) or 0) for e in lauf),
     }
     (ZIEL / "auswertung.json").write_text(json.dumps(ergebnis, ensure_ascii=False, indent=2),
                                           encoding="utf-8")
-    print(f"\nStruktur-Accuracy: {struktur_ok}/{len(lauf)}")
-    print(f"Lokalisierung (Tabelle+Zeile+Spalte): {lok_praesenz}/{lok_n}")
-    print(f"Tabelle korrekt: {tabelle_ok}/{lok_n} | Zeile korrekt: {zeile_ok}/{lok_n}")
-    print(f"Werttreue (berichtet): {treu}/{treu_n}")
-    print(f"Herkunft: {herkunft} | Tokens: {ergebnis['tokens']}")
-    for v in validator_fehler:
+    print(f"\nStruktur {struktur_ok}/{len(lauf)} | Lokalisierung praesent "
+          f"{lok_praesenz}/{lok_n} | Tabelle {tabelle_ok}/{lok_n}")
+    print(f"Zeile korrekt {zeile_ok}/{zeile_pruefbar} (UNSCORABLE {zeile_un})")
+    print(f"Werttreue {treu}/{treu_pruefbar} (UNSCORABLE {treu_un})")
+    print(f"Phase-16 A: {ergebnis['ebene_a_phase16']} | Herkunft {herkunft}")
+    print(f"Stufe-B-Prompt verifiziert: {prompt_b_ok}")
+    for v in validator:
         if v["fehler"]:
             print("  Validator:", v["id"], v["fehler"])
     return 0

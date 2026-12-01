@@ -31,12 +31,19 @@ Antwort aus Stufe A.
 | Diagnose | Wert |
 |---|---|
 | Strukturidentifikation | **3/5** (Phase 18: 2/5) |
-| Quellenlokalisierung (Tabelle **und** Zeile **und** Spalte vorhanden) | **13/13** |
-| davon Tabelle tatsächlich richtig | 9/13 (69 %) |
-| davon Zeile tatsächlich richtig | 9/13 (69 %) |
-| Werttreue (nur `berichtet`) | **4/11** (36 %) |
+| Quellenlokalisierung (Tabelle **und** Zeile **und** Spalte vorhanden) | **13/13** — Formatkonformität |
+| Tabelle tatsächlich richtig | 9/13 |
+| Zeile richtig | **6/9** (4 UNSCORABLE) |
+| Werttreue (nur `berichtet`, prüfbar) | **4/8 = 50 %** (3 UNSCORABLE) |
 | Herkunft | `berichtet` 11, `abgeleitet` 2 |
+| Phase-16-Scorer, Ebene A | TP 1 / FP 9 / FN 0 / UNSCORABLE 1 |
+| Stufe-B-Prompt nachträglich verifiziert | ja (Hash reproduziert, keine Goldzahl) |
 | Tokens | 26.421 |
+
+**Die 13/13 sind kein Lokalisierungserfolg.** Gezählt wurde, ob die drei
+Felder *vorhanden* sind — der Prompt verlangt sie. Die tatsächliche Trefferquote
+liegt bei 9/13 für die Tabelle und 6/9 für die Zeile. Kriterium 3 ist damit
+formal erfüllt, aber aussagelos; das ist im Urteil so vermerkt.
 
 ## Urteil: Phase 19 nicht bestanden
 
@@ -44,11 +51,11 @@ Antwort aus Stufe A.
 |---|---|---|
 | 1 | Strukturidentifikation ≥ 4/5 | **verletzt** — 3/5 |
 | 2 | kein `abgeleitet` als Extraktion | eingehalten — beide abgeleiteten Werte sind als solche deklariert |
-| 3 | Lokalisierung ≥ 80 % | **erfüllt** — 13/13 (100 %) |
-| 4 | Werttreue ≥ 80 % | **verletzt** — 36 % |
+| 3 | Lokalisierung ≥ 80 % | **erfüllt, aber aussagelos** — 13/13 Präsenz, 9/13 Tabellen korrekt |
+| 4 | Werttreue ≥ 80 % | **verletzt** — 4/8 = 50 % |
 | 5 | Validator ohne Fehler außer S001-Einheit | **verletzt** — vier Effekte mit fehlender Einheit |
 
-Drei von fünf Kriterien verletzt.
+Drei von fünf Kriterien verletzt, eines nur formal erfüllt.
 
 ## Was die zwei Stufen geleistet haben
 
@@ -64,8 +71,9 @@ enthält aber auch Gruppenmittel und SD je Arm — daraus rechnet die Referenz
 
 **3. S002 wählt die falsche Tabelle und den falschen Kontrast.** A.10 statt
 A.11, Spalte „Chatbot vs. Placebo" statt des Human-Kontrasts. Die
-Lokalisierungsangaben sind präzise — und präzise falsch. Genau deshalb ist
-die 100-%-Präsenz bei nur 69 % Korrektheit kein Erfolg.
+Lokalisierungsangaben sind präzise — und präzise falsch: Tabelle 9/13,
+Zeile 6/9. Genau deshalb ist die 13/13-Präsenz kein Erfolg; sie misst nur,
+dass der Prompt eingehalten wurde.
 
 **4. Beide Reports liefern identische Werte.** R001 und R002 bekommen
 dieselben Zahlen (0,125 / 0,016) und dieselbe Tabelle. Das Modell trennt die
@@ -75,6 +83,24 @@ beiden Report-Einheiten nicht — derselbe Befund wie in Phase 18.
 `abgeleitet` markiert, mit Wert 695 — das ist die **df**, nicht die
 Fallzahl. Das Modell rechnet und sagt es. Damit ist der Wert nicht als
 Extraktion gewertet, und der Fehler ist sichtbar statt still.
+
+## Zwei Messgrenzen, die ich offenlegen muss
+
+**S004 ist nicht bewertbar statt falsch.** Der Zell-Snapshot von Table 2
+(`soll_zellen.json`, Phase 9) enthält fünf Zeilen — die Goldzeile
+**Policy Support** mit `4.17 (0.62)` / `4.21 (0.51)` ist nicht darunter. Die
+drei S004-Werte sind deshalb `UNSCORABLE`, nicht Fehler. Die Zeile selbst ist
+allerdings nachweislich falsch (`Transportation` statt `Policy Support`).
+
+**Der Phase-16-Scorer ist einheitenblind.** Er zählt die vier korrekten
+S001-Werte als FP, weil das Gold `M_treatment = 0,6752` als Anteil führt, das
+Paper aber 67,52 % druckt. Das ist der Gold-Einheitenfehler aus Phase 12/13.
+Die Ebene-A-Zahlen (TP 1, FP 9) sind deshalb **keine** Lesegenauigkeit,
+sondern der alte Einheitenkonflikt.
+
+**Stufe A lieferte für S004 neun Zeilen** — eine je Tabellenzeile, alle mit
+`struktur: f`. Das Harness nimmt die erste; die Wahl ist hier kein Artefakt,
+weil alle neun dieselbe Struktur nennen.
 
 ## Einschränkung der Aussage
 

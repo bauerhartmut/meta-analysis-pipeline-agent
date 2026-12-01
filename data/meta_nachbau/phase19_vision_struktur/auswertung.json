@@ -1,43 +1,35 @@
 {
   "struktur_accuracy": 0.6,
-  "struktur_pro_effekt": {
-    "S001/R001": {
-      "ist": "mean_sd",
-      "soll": "mean_sd"
-    },
-    "S002/R001": {
-      "ist": "md_se",
-      "soll": "md_se"
-    },
-    "S002/R002": {
-      "ist": "md_se",
-      "soll": "md_se"
-    },
-    "S004/R001": {
-      "ist": "f",
-      "soll": "mean_sd"
-    },
-    "S004/R002": {
-      "ist": "f",
-      "soll": "mean_sd"
-    }
-  },
   "lokalisierung_praesenz": 1.0,
   "tabelle_korrekt": 0.6923076923076923,
-  "zeile_korrekt": 0.6923076923076923,
-  "werttreue": 0.36363636363636365,
-  "werte_berichtet": 11,
+  "zeile_korrekt_quote": 0.6666666666666666,
+  "zeile_korrekt": 6,
+  "zeile_pruefbar": 9,
+  "zeile_unscorable": 4,
+  "werttreue": 0.5,
+  "werttreu": 4,
+  "wert_pruefbar": 8,
+  "wert_unscorable": 3,
+  "ebene_a_phase16": {
+    "TP": 1,
+    "FP": 9,
+    "FN": 0,
+    "UNSCORABLE": 1
+  },
   "herkunft": {
     "berichtet": 11,
     "abgeleitet": 2
   },
+  "prompt_b_verifiziert": true,
   "validator": [
     {
       "id": "S001/R001",
+      "struktur": "mean_sd",
       "fehler": []
     },
     {
       "id": "S002/R001",
+      "struktur": "md_se",
       "fehler": [
         "M_diff: numerisches Feld ohne Einheit",
         "SE_diff: numerisches Feld ohne Einheit"
@@ -45,6 +37,7 @@
     },
     {
       "id": "S002/R002",
+      "struktur": "md_se",
       "fehler": [
         "M_diff: numerisches Feld ohne Einheit",
         "SE_diff: numerisches Feld ohne Einheit"
@@ -52,12 +45,14 @@
     },
     {
       "id": "S004/R001",
+      "struktur": "f",
       "fehler": [
         "F_value: numerisches Feld ohne Einheit"
       ]
     },
     {
       "id": "S004/R002",
+      "struktur": "f",
       "fehler": [
         "Pflichtfeld fehlt: df",
         "F_value: numerisches Feld ohne Einheit"
