@@ -106,6 +106,7 @@ S007_BELEG = {
 
 ZELLBEREICH = {
     "S001/R001": "Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)",
+    "S002/R002": "Table A.11, Zeile 'Scale DVs', Spalte 'Chatbot vs. Human Coefficient | SE'",
     "S004/R001": "Table 2, Zeile 'Policy Support', Spalten 'Human M (SD)' (2) und 'AI M (SD)' (3)",
 }
 
@@ -114,15 +115,16 @@ def komponente(wert, fundstelle=None, grund=None, seite=None, element=None,
                im_bestand=True) -> dict:
     if wert is None:
         return {"wert": None, "status": U, "grund": grund}
-    return {"wert": wert, "status": B, "fundstelle": fundstelle,
-            "pdf_seite": seite, "element_id": element, "im_bestand": im_bestand}
+    return {"wert": wert, "status": B, "beleg_art": "primaer" if im_bestand else "zitiert",
+            "fundstelle": fundstelle, "pdf_seite": seite, "element_id": element,
+            "im_bestand": im_bestand}
 
 
 def baue_effekte(defs: dict, schema: dict) -> dict:
     out = {}
     for ident, d in defs.items():
         studie = ident.split("/")[0]
-        txt, pdf = QUELLEN / f"{studie}.txt", QUELLEN / f"{studie}.pdf"
+        pdf = QUELLEN / f"{studie}.pdf"
         hat_pdf = pdf.exists()
         e = {k: dict(d[k]) for k in KOMPONENTEN}
         e["_im_bestand"] = {k: True for k in KOMPONENTEN}
@@ -245,13 +247,13 @@ def dimension_a(lauf: list) -> dict:
 
 
 # --- Dimension B: Attribution, S004/R002 nicht bewertbar --------------------
-def dimension_b() -> dict:
+def dimension_b(effekte: dict) -> dict:
     d = json.loads((P20 / "bewertung_v2.json").read_text(encoding="utf-8"))
     zeilen = []
     for e in d["identitaet_details"]:
         ident = e["id"]
         wertung = dict(e["identitaet"])
-        if ident == "S004/R002":
+        if effekte.get(ident, {}).get("status") == "unresolvable_reference":
             # Die Referenzzeile selbst ist unberechenbar; der Kontrast ist nicht
             # pruefbar, also nicht falsch. not_applicable zaehlt nie als Fehler.
             wertung["kontrast"] = "nicht_bewertbar"
@@ -396,7 +398,7 @@ def main() -> int:
         "zaehlung": {k: len(v) for k, v in bilanz.items()},
         "dimensionen": {
             "A_extraction": dimension_a(lauf),
-            "B_source_attribution": dimension_b(),
+            "B_source_attribution": dimension_b(effekte),
             "C_statistical_interpretation": dimension_c(lauf, schema, gold),
         },
     }

@@ -95,10 +95,16 @@ A.10 contains…"), die Tabelle steht auf Seite 28. v4 führt beide getrennt
 (`pdf_seite: 28`, `zitierende_seite: 10`).
 
 Zellbereiche gibt es nur, wo Tabelle, Zeile und Spalte belegt sind:
-S001 (`Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)`)
+S001 (`Table 1, Zeile 'Overall', Spalten 'Claude M (SD)' (2) und 'Human M (SD)' (3)`),
+S002/R002 (`Table A.11, Zeile 'Scale DVs', Spalte 'Chatbot vs. Human Coefficient | SE'`)
 und S004/R001 (`Table 2, Zeile 'Policy Support', Spalten 'Human M (SD)' (2) und 'AI M (SD)' (3)`).
-Für S002, S003 und S007 fehlt die Zeile oder die Tabelle im Bestand — dort
-steht `null` statt einer erfundenen Koordinate.
+Für S002/R001, S003 und S007 fehlt die Zeile oder die Tabelle im Bestand —
+dort steht `null` statt einer erfundenen Koordinate.
+
+Wo eine Tabelle nur zitiert ist, trägt die Komponente `beleg_art: "zitiert"`
+und `im_bestand: false`. `belegt` heißt dann: Die Quelle nennt diese Tabelle
+nachweislich, ihr Inhalt liegt aber nicht im Bestand. Genau deshalb heißt der
+Status dieser Zeilen `vollstaendig_zitiert` und nicht `vollstaendig`.
 
 ## Schritt 6 — Drei Qualitätsdimensionen, getrennt gemessen
 
@@ -215,15 +221,16 @@ Zuordnung und statistische Bedeutung nicht (0/5 bzw. 0/5 vollständig).
 | 2 | v4 versioniert, nicht überschreibend | **erfüllt** — eigene Datei, eigenes Verzeichnis |
 | 3 | jede Zeile mit Status statt stillem Weglassen | **erfüllt** — 2/2/5/1/2, keine Zeile gelöscht |
 | 4 | Fehler zeilengenau dokumentiert | **erfüllt** — S004/R002 mit beiden Fundstellen |
-| 5 | Fundstellen unabhängig prüfbar | **teilweise** — 8 Zeilen mit Seite oder Element-ID und Zitat; für S002/R001, S003, S005, S006 keine Zelle, für S007 keine Tabelle im Bestand |
+| 5 | Fundstellen unabhängig prüfbar | **teilweise** — 9 Zeilen mit Seite oder Element-ID und Zitat; für S002/R001, S003, S005, S006 keine Zelle, für S007 keine Tabelle im Bestand |
 | 6 | drei Dimensionen getrennt | **erfüllt** — A 11/11, B 0/5 (1/5 ohne Falschangabe), C 0/1/4 |
 | 7 | kein Modellaufruf | **erfüllt** — reine Quellen- und Datenarbeit |
 
 Sechs erfüllt, eines teilweise.
 
 **Reproduzierbarkeit:** Zwei aufeinanderfolgende Läufe erzeugen dieselbe
-`referenz_v4.json` (SHA-256 `3bbba2a5c92a8216…`). v3 ist danach unverändert
-(`git status` leer).
+`referenz_v4.json` (SHA-256 `76f83d1faabc11b6…`). v3 ist danach unverändert —
+`git status` zeigt für `data/meta_nachbau/phase14_referenzvalidierung/` keine
+Änderung (andere, ältere Arbeitsbaumänderungen im Repo bleiben unberührt).
 
 ## Empfehlung
 

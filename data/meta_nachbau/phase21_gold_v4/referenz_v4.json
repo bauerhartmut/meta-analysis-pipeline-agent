@@ -191,7 +191,7 @@
       "belegt": 6,
       "von": 7,
       "status": "teilweise",
-      "zellbereich": null,
+      "zellbereich": "Table A.11, Zeile 'Scale DVs', Spalte 'Chatbot vs. Human Coefficient | SE'",
       "calculation_method": "md_se",
       "begruendung": null,
       "zitat": null,
@@ -207,6 +207,7 @@
         "tabelle": {
           "wert": "Supplementary Table 4 (zitiert als 'Full numerical results', nicht im Bestand)",
           "status": "belegt",
+          "beleg_art": "zitiert",
           "fundstelle": "S003.txt: Sec4 (Results), Absatz 'Aggregate results'",
           "pdf_seite": null,
           "element_id": "Sec4",
@@ -220,6 +221,7 @@
         "zeitpunkt": {
           "wert": "post",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S003.txt: Sec4 (post-debate agreement)",
           "pdf_seite": null,
           "element_id": "Sec4",
@@ -228,6 +230,7 @@
         "kontrast": {
           "wert": "Human-AI (personalized) vs. Human-Human",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S003.txt: Sec4",
           "pdf_seite": null,
           "element_id": "Sec4",
@@ -274,6 +277,7 @@
         "tabelle": {
           "wert": "Supplementary Table 4 (zitiert, nicht im Bestand)",
           "status": "belegt",
+          "beleg_art": "zitiert",
           "fundstelle": "S003.txt: Sec4 (Results), Absatz 'Aggregate results'",
           "pdf_seite": null,
           "element_id": "Sec4",
@@ -287,6 +291,7 @@
         "zeitpunkt": {
           "wert": "post",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S003.txt: Sec4 (post-debate agreement)",
           "pdf_seite": null,
           "element_id": "Sec4",
@@ -295,6 +300,7 @@
         "kontrast": {
           "wert": "Human-AI vs. Human-Human",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S003.txt: Sec4",
           "pdf_seite": null,
           "element_id": "Sec4",
@@ -631,6 +637,7 @@
         "tabelle": {
           "wert": "Supplementary Table 1a (zitiert, nicht im Bestand)",
           "status": "belegt",
+          "beleg_art": "zitiert",
           "fundstelle": "S007.txt: Sec3 (Results), Absatz 'Policy support'",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -644,6 +651,7 @@
         "zeitpunkt": {
           "wert": "post",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3 (post-treatment policy support)",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -652,6 +660,7 @@
         "kontrast": {
           "wert": "LLM vs. Human",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3 (Supplemental Tables 1a/2a)",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -660,6 +669,7 @@
         "zeile": {
           "wert": "Studie 1 (Smoking Ban), Kontrast LLM vs. Human",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -668,6 +678,7 @@
         "spalte": {
           "wert": "b (unstandardisierter Regressionskoeffizient)",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -704,6 +715,7 @@
         "tabelle": {
           "wert": "Supplementary Table 2a (zitiert, nicht im Bestand)",
           "status": "belegt",
+          "beleg_art": "zitiert",
           "fundstelle": "S007.txt: Sec3 (Results), Absatz 'Policy support'",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -717,6 +729,7 @@
         "zeitpunkt": {
           "wert": "post",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3 (post-treatment policy support)",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -725,6 +738,7 @@
         "kontrast": {
           "wert": "LLM vs. Human",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3 (Supplemental Tables 1a/2a)",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -733,6 +747,7 @@
         "zeile": {
           "wert": "Studie 2 (Assault Weapons Ban), Kontrast LLM vs. Human",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
           "element_id": "Sec3",
@@ -741,6 +756,7 @@
         "spalte": {
           "wert": "b (unstandardisierter Regressionskoeffizient)",
           "status": "belegt",
+          "beleg_art": "primaer",
           "fundstelle": "S007.txt: Sec3",
           "pdf_seite": null,
           "element_id": "Sec3",
