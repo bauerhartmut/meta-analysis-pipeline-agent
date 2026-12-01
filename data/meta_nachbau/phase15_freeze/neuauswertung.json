@@ -1,0 +1,129 @@
+{
+  "freeze": {
+    "version": "referenz-v3",
+    "erstellt": "2026-12-01",
+    "sha256_referenz_v3": "ecf901b35b63177ed16f9c1ffd6a7b93d14e1f4215930eebc22c9afcfe693151",
+    "sha256_schema_v1": "7f981c3474f67848beb532f663e85b8037b6fd502d5bd2cd224d2d2448d6a67b",
+    "sha256_effects_raw": "8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd",
+    "sha256_reconstruction": "c754d436bb8fa9b5a255c3a48ae0d42f9ef1bef0960b98129c635e683fcd6c1c",
+    "sha256_pipeline_phase5": "d96bcea9a449916abcb182beb47eb1a8922fc2a1dca0865f6a58647a9c37b229",
+    "effekte_gesamt": 12,
+    "formula_verified": "12/12",
+    "source_verified": "8/12",
+    "method_verified": "9/12",
+    "offene_faelle": [
+      "S006/R001",
+      "S005/R001",
+      "S006/R001",
+      "S006/R002"
+    ],
+    "quellenvalidierte_effekte": [
+      "S002/R001",
+      "S002/R002",
+      "S003/R001",
+      "S003/R002",
+      "S004/R001",
+      "S004/R002",
+      "S007/R001",
+      "S007/R002"
+    ],
+    "s001_korrektur": {
+      "id": "S001/R001",
+      "feld": "SD_control",
+      "alt": 19.44,
+      "neu": 0.1944,
+      "unit": "proportion",
+      "gold_g_alt": 0.005529911,
+      "gold_g_neu": 0.383378552,
+      "beleg": "Variante C trifft den alten Wert auf 0.000000; Paper druckt 19.44 in Prozent"
+    },
+    "s006_csv_fehler": {
+      "id": "S006/R001",
+      "feld": "df",
+      "gespeichert": 820,
+      "rekonstruiert": 802,
+      "beleg": "g mit df=802 auf 3.5e-7 reproduzierbar; 820 passt nicht",
+      "status": "unresolved",
+      "keine_korrektur": true
+    },
+    "regel": "Nach dem Freeze unveraenderlich; jede Korrektur erhaelt eine neue Version."
+  },
+  "pruefungen": [
+    {
+      "nr": 1,
+      "name": "Phase-5-Extraktionsergebnisse vorhanden",
+      "ok": true,
+      "detail": "d96bcea9a449916a…"
+    },
+    {
+      "nr": 2,
+      "name": "Zuordnung Extraktion zu Referenzeffekt eindeutig",
+      "ok": true,
+      "detail": "12 IDs, eindeutig"
+    },
+    {
+      "nr": 3,
+      "name": "Nur belegte Korrekturen in v3",
+      "ok": true,
+      "detail": "genau eine Korrektur (S001), offene Faelle nicht uebernommen"
+    },
+    {
+      "nr": 4,
+      "name": "Offene Faelle wie bisher behandelt",
+      "ok": true,
+      "detail": "S006 nicht korrigiert, S005/S006 unveraendert"
+    },
+    {
+      "nr": 5,
+      "name": "Scorer identisch zur historischen Auswertung",
+      "ok": false,
+      "detail": "kein historischer TP/FP/FN-Scorer vorhanden; Rohwertabgleich mit 0,5 % Toleranz uebernommen aus phase5_rohwert_abgleich.py"
+    }
+  ],
+  "extraktion_mit_g": 1,
+  "alt": {
+    "TP": 0,
+    "FP": 0,
+    "FN": 1,
+    "TN": 0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": null,
+    "bewertbar": 1,
+    "details": [
+      {
+        "id": "S001/R001",
+        "ist": 0.383379,
+        "soll": 0.00553,
+        "rel": 68.328157,
+        "status": "FN"
+      }
+    ]
+  },
+  "neu": {
+    "TP": 1,
+    "FP": 0,
+    "FN": 0,
+    "TN": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "bewertbar": 1,
+    "details": [
+      {
+        "id": "S001/R001",
+        "ist": 0.383379,
+        "soll": 0.383379,
+        "rel": 0.0,
+        "status": "TP"
+      }
+    ]
+  },
+  "rohwert": {
+    "toleranz_relativ": 0.005,
+    "rohwert_pruefbar": 7,
+    "rohwert_gelesen": 4,
+    "arme_nicht_pruefbar": 5,
+    "hinweis": "Der Rohwertabgleich ist von der v3-Korrektur nicht beruehrt: er vergleicht gedruckte Rohwerte, nicht g."
+  }
+}
