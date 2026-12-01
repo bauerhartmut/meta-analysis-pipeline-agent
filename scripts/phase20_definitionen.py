@@ -66,7 +66,8 @@ PAPIER = {
         kontrast=c("Chatbot (treatment) vs. Human (control)", "S002.txt:1043"),
         zeile=c("Scale DVs", "S002.txt:1045"),
         spalte=c("Chatbot vs. Human Coefficient | SE", "S002.txt:1043"),
-        zeitpunkt=c("post", "S002.txt:1041"),
+        zeitpunkt=unbestimmt("Tabellenueberschrift nennt keinen Zeitpunkt; "
+                             "S002.txt:1041 belegt nur 'Pooling Across Issues'"),
         abgrenzung="Binary DVs sind die andere Zeile derselben Tabelle."),
     "S004/R001": dict(
         tabelle=c("Table 2 (S. 7)", "S004.txt:337"),

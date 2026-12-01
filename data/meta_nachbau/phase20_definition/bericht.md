@@ -17,10 +17,13 @@ jede mit Belegstatus und Fundstelle (`definitionen.json`).
 | S002/R002 | **ja** | – |
 | S004/R001 | **ja** | – |
 | S004/R002 | nein | Zeile |
-| S003/R001, S003/R002 | nein | Tabelle, Endpunkt, Zeitpunkt, Kontrast, Zeile, Spalte |
-| S005/R001 | nein | dito |
-| S006/R001, S006/R002 | nein | dito |
-| S007/R001, S007/R002 | nein | dito |
+| S003/R001, S003/R002 | nein | Tabelle, Zeitpunkt, Zeile, Spalte |
+| S005/R001 | nein | Tabelle, Zeitpunkt, Zeile, Spalte |
+| S006/R001, S006/R002 | nein | Tabelle, Zeitpunkt, Zeile, Spalte |
+| S007/R001, S007/R002 | nein | Tabelle, Zeitpunkt, Zeile, Spalte |
+
+Kontrast und Endpunkt sind bei diesen Zeilen belegt (CSV); es fehlen die
+Fundstellen in der Quelle, nicht die Zielangabe.
 
 **Je Komponente belegt:**
 
@@ -62,7 +65,7 @@ sondern ein Defekt der Referenzzeile.
 |---|---|
 | 1 Effektdefinition vor Tabellenwahl | `definitionen.json`: Kontrast, Endpunkt, Zeitpunkt vor der Tabelle |
 | 2 Kontrastidentität ist Quellenidentität | Bewertung komponentenweise; Kontrast aus der **extrahierten Spalte**, nicht aus der Begründung |
-| 3 keine Ableitung als Originalwert | `abgeleitet` zählt nie als `present`; Prüfung: 0 Verstöße |
+| 3 keine Ableitung als Originalwert | `abgeleitet` zählt nie als `present`; Prüfung: **2 Pflichtfelder sind nur durch Ableitung gefüllt** — `n_treatment` und `n_control` bei S001 mit Wert 695, also der df |
 
 ## 4. Neubewertung der Phase-19-Antworten
 
@@ -81,8 +84,8 @@ sondern ein Defekt der Referenzzeile.
 | Komponente Kontrast | **1 richtig / 4 falsch** |
 | Komponente Zeile | 1 richtig / 2 falsch / 2 unbestimmt |
 | Komponente Spalte | **1 richtig / 4 falsch** |
-| Werttreue v2 (einheitenbewusst, Armspalte geprüft) | 4/6 (5 UNSCORABLE) |
-| `abgeleitet` als `present` | 0 |
+| Werttreue v2 (einheitenbewusst, Armspalte und deklarierte Einheit geprüft) | 4/6 (5 UNSCORABLE: 2 aus S002/R001 ohne A.10-Snapshot, 3 aus S004) |
+| Pflichtfelder nur durch Ableitung gefüllt | **2** (S001 `n_treatment`, `n_control` = 695) |
 
 **Der entscheidende Befund:** Die Tabelle ist bei vier von fünf Effekten
 richtig — **der Kontrast nur bei einem**. S002/R001 hatte in Phase 19 die
@@ -101,7 +104,7 @@ verhindert Regel 2.
 | 5 | Werttreue mit Einheit und Armzuordnung | erfüllt (Methodik); 4/6 |
 | 6 | alte Ergebnisse unverändert reproduzierbar | **erfüllt** — Hash `7039e848…` vor und nach dem Lauf identisch, Datei zurückgesetzt |
 
-Drei erfüllt, eines teilweise, eines verletzt.
+Vier erfüllt (3, 4, 5, 6), eines teilweise (2), eines verletzt (1).
 
 Die Trennung von Kriterium 3 ist wichtig: Die **Definition** ist jetzt
 vollständig, die **Antwort** trifft sie in einem von fünf Fällen. Ein

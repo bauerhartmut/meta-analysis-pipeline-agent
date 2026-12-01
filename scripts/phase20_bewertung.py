@@ -30,6 +30,11 @@ ERWARTETE_SPALTE = {
     "S004/R002": {"M_treatment": 1, "SD_treatment": 1, "n_treatment": 1,
                   "M_control": 0, "SD_control": 0, "n_control": 0},
 }
+EINHEIT = {"S001/R001": {"%", "percent", "prozent"},
+           "S002/R001": {"coefficient", "points", "percentage points"},
+           "S002/R002": {"coefficient", "points", "percentage points"},
+           "S004/R001": {"scale", "points", "1-5"},
+           "S004/R002": {"scale", "points", "1-5"}}
 SPALTENNAME = {
     "S001/R001": {"M_treatment": "claude", "SD_treatment": "claude", "n_treatment": "claude",
                   "M_control": "human", "SD_control": "human", "n_control": "human"},
@@ -82,6 +87,7 @@ def main() -> int:
         ("studie", "tabelle", "endpunkt", "zeitpunkt", "kontrast", "zeile", "spalte")}
     treu = treu_n = treu_un = 0
     derived_als_present = 0
+    gruende: dict[str, int] = {}
 
     for e in lauf:
         ident = e["id"]
@@ -148,10 +154,20 @@ def main() -> int:
         t = zellen.get({"S001/R001": "S001_T1", "S002/R001": "S002_A10",
                         "S002/R002": "S002_A11", "S004/R001": "S004_T2",
                         "S004/R002": "S004_T2"}[ident])
+        # Regel 3: Pflichtfelder, die NUR durch Ableitung gefuellt sind.
+        pflicht = {"mean_sd": ["M_treatment", "SD_treatment", "n_treatment",
+                              "M_control", "SD_control", "n_control"],
+                   "md_se": ["M_diff", "SE_diff"],
+                   "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
+                   "f": ["F_value", "df"]}.get(defs[ident]["struktur"], [])
+        for feld in pflicht:
+            zeilen_feld = [z for z in e["stufe_b"]["zeilen"] if z.get("feld") == feld]
+            if zeilen_feld and all((z.get("herkunft") or "").lower() == "abgeleitet"
+                                   for z in zeilen_feld):
+                derived_als_present += 1
+
         for z in e["stufe_b"]["zeilen"]:
             hk = (z.get("herkunft") or "").lower()
-            if hk == "abgeleitet" and (z.get("status") or "") == "present":
-                derived_als_present += 1
             if hk != "berichtet":
                 continue
             feld = z.get("feld")
@@ -172,6 +188,9 @@ def main() -> int:
                 treu_un += 1
                 continue
             treu_n += 1
+            einheit = norm(z.get("einheit") or "").lower()
+            if einheit not in EINHEIT.get(ident, set()):
+                gruende["einheit_falsch"] = gruende.get("einheit_falsch", 0) + 1
             w = norm(z.get("wert") or "")
             if w and w in norm(reihe["v"][erwartet]):
                 treu += 1
@@ -197,6 +216,7 @@ def main() -> int:
         "werttreue_v2": treu / treu_n if treu_n else None,
         "werttreu": treu, "pruefbar": treu_n, "unscorable": treu_un,
         "derived_als_present": derived_als_present,
+        "werttreue_gruende": gruende,
         "v1_reproduzierbar": repro,
     }
     (ZIEL / "bewertung_v2.json").write_text(
