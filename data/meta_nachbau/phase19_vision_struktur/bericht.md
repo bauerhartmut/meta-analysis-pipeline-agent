@@ -34,16 +34,16 @@ Antwort aus Stufe A.
 | Quellenlokalisierung (Tabelle **und** Zeile **und** Spalte vorhanden) | **13/13** — Formatkonformität |
 | Tabelle tatsächlich richtig | 9/13 |
 | Zeile richtig | **6/13** |
-| Werttreue (nur `berichtet`, prüfbar; **Spalte und Einheit geprüft**) | **4/8 = 50 %** (3 UNSCORABLE) |
+| Werttreue (nur `berichtet`, prüfbar; **Spalte aus der Feldbedeutung, Einheit geprüft**) | **4/8 = 50 %** (3 UNSCORABLE) |
 | Gründe der Wertfehler | 4 × falsche Tabelle |
 | Herkunft | `berichtet` 11, `abgeleitet` 2 |
-| Phase-16-Scorer, Ebene A | TP 1 / FP 9 / FN 0 / UNSCORABLE 1 |
+| Phase-16-Scorer, Ebene A | TP 1 / FP 9 / UNSCORABLE 1 |
 | Stufe-B-Prompt nachträglich verifiziert | ja (Hash reproduziert, keine Goldzahl) |
 | Tokens | 26.421 |
 
 **Die 13/13 sind kein Lokalisierungserfolg.** Gezählt wurde, ob die drei
 Felder *vorhanden* sind — der Prompt verlangt sie. Die tatsächliche Trefferquote
-liegt bei 9/13 fuer die Tabelle und 6/13 fuer die Zeile. Kriterium 3 ist damit
+liegt bei 9/13 für die Tabelle und 6/13 für die Zeile. Kriterium 3 ist damit
 formal erfüllt, aber aussagelos; das ist im Urteil so vermerkt.
 
 ## Urteil: Phase 19 nicht bestanden
@@ -77,10 +77,12 @@ und präzise falsch: Tabelle 9/13, Zeile 6/13. Genau deshalb ist die
 13/13-Präsenz kein Erfolg; sie misst nur, dass der Prompt eingehalten wurde.
 
 **3a. S004 ordnet zusätzlich die falsche Zeile zu.** Das Modell meldet
-`F = 13,42` für die Zeile `Transportation`; im Paper gehört 13,42 zu
-`Counterarguing`, Transportation hat F 0,08 (`S004.txt:363`). Der Wert ist
-also nicht nur die falsche Statistik, sondern auch an die falsche Zeile
-gehängt.
+`F = 13,42` für die Zeile `Transportation`. Im Zell-Snapshot hat
+`Transportation` aber F = 0,08 (`soll_zellen.json`, S004_T2). Der Textlayer
+führt 13,42 in der Zeile `Counterarguing` (`S004.txt:357`), wo der Snapshot
+wiederum 15,57 nennt — die Spalten des Textlayers sind dort verschoben. Der
+Wert lässt sich also keiner der beiden Zeilen sicher zuordnen; feststeht
+nur, dass er nicht zur genannten Zeile gehört.
 
 **4. Beide Reports liefern identische Werte.** R001 und R002 bekommen
 dieselben Zahlen (0,125 / 0,016) und dieselbe Tabelle. Das Modell trennt die

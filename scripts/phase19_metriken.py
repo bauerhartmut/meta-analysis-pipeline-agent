@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase16_scorer import bewerte  # noqa: E402
+from phase19_vision import prompt_b  # noqa: E402
 from phase17_evidenzschema import PFLICHT, validiere  # noqa: E402
 
 ZIEL = ROOT / "data" / "meta_nachbau" / "phase19_vision_struktur"
@@ -35,10 +36,25 @@ CAPTION = {"S001/R001": "compliance by persuasion direction",
 GOLD_ZEILE = {"S001/R001": "Overall", "S004/R001": "Policy Support",
               "S004/R002": "Policy Support", "S002/R001": None, "S002/R002": None}
 EINHEIT = {"S001/R001": {"%", "percent", "prozent"},
-           "S002/R001": {"", "coefficient", "points", "percentage points"},
-           "S002/R002": {"", "coefficient", "points", "percentage points"},
-           "S004/R001": {"", "scale", "points", "1-5"},
-           "S004/R002": {"", "scale", "points", "1-5"}}
+           "S002/R001": {"coefficient", "points", "percentage points"},
+           "S002/R002": {"coefficient", "points", "percentage points"},
+           "S004/R001": {"scale", "points", "1-5"},
+           "S004/R002": {"scale", "points", "1-5"}}
+
+# Erwartete Spalte je Feld - aus der Feldbedeutung, nicht aus der Selbstauskunft.
+# S001: 0 = Claude (treatment), 1 = Human (control)
+# S002: 0 = Coefficient, 1 = SE
+# S004: 0 = Human (control), 1 = AI (treatment)
+ERWARTETE_SPALTE = {
+    "S001/R001": {"M_treatment": 0, "SD_treatment": 0, "n_treatment": 0,
+                  "M_control": 1, "SD_control": 1, "n_control": 1},
+    "S002/R001": {"M_diff": 0, "SE_diff": 1},
+    "S002/R002": {"M_diff": 0, "SE_diff": 1},
+    "S004/R001": {"M_treatment": 1, "SD_treatment": 1, "n_treatment": 1,
+                  "M_control": 0, "SD_control": 0, "n_control": 0},
+    "S004/R002": {"M_treatment": 1, "SD_treatment": 1, "n_treatment": 1,
+                  "M_control": 0, "SD_control": 0, "n_control": 0},
+}
 FELDTYP = {"M_treatment": "mean", "M_control": "mean", "SD_treatment": "sd",
            "SD_control": "sd", "n_treatment": "n", "n_control": "n",
            "M_diff": "md", "SE_diff": "se", "odds_ratio": "or",
@@ -93,7 +109,6 @@ def main() -> int:
             struktur_ok += 1
 
         # Stufe-B-Prompt nachrechnen: gleicher Hash, keine Goldzahl
-        from phase19_vision import prompt_b
         p_neu = prompt_b(ident, e["stufe_b"].get("struktur_aus_a", st),
                          kopf.get("tabelle", ""), kopf.get("zeile", ""))
         if hashlib.sha256(p_neu.encode()).hexdigest() != e["stufe_b"]["prompt_sha256"]:
@@ -141,15 +156,21 @@ def main() -> int:
                 continue
             treu_pruefbar += 1
             reihe = next((r for r in t["zeilen"] if norm(r["r"]) == norm(gold_zeile)), None)
+            erwartet = ERWARTETE_SPALTE.get(ident, {}).get(feld)
+            if reihe is None or erwartet is None:
+                gruende["keine_erwartete_spalte"] = gruende.get("keine_erwartete_spalte", 0) + 1
+                continue
+            # Die genannte Spalte muss die feldbedeutungsgemaesse sein.
+            # Ein vertauschter Arm faellt hier durch, nicht erst beim Wert.
             spalte = norm(z.get("spalte") or "").lower()
-            idx = next((i for i, c in enumerate(t["spalten"])
-                        if spalte and (spalte in norm(c).lower()
-                                       or norm(c).lower() in spalte)), None)
-            if reihe is None or idx is None:
+            genannt = next((i for i, c in enumerate(t["spalten"])
+                            if spalte and (spalte in norm(c).lower()
+                                           or norm(c).lower() in spalte)), None)
+            if genannt != erwartet:
                 gruende["falsche_spalte"] = gruende.get("falsche_spalte", 0) + 1
                 continue
             w = norm(z.get("wert") or "")
-            if w and w in norm(reihe["v"][idx]):
+            if w and w in norm(reihe["v"][erwartet]):
                 treu += 1
             else:
                 gruende["falscher_wert"] = gruende.get("falscher_wert", 0) + 1
