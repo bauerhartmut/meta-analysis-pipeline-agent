@@ -1,0 +1,924 @@
+{
+  "version": "v4",
+  "datum": "2026-12-01",
+  "grundlage": "Phase 20 (definitionen.json) + erneute Quellenpruefung S003/S007",
+  "kein_modellaufruf": true,
+  "v3": {
+    "datei": "data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json",
+    "sha256_vorher": "7f981c3474f67848beb532f663e85b8037b6fd502d5bd2cd224d2d2448d6a67b",
+    "sha256_nachher": "7f981c3474f67848beb532f663e85b8037b6fd502d5bd2cd224d2d2448d6a67b",
+    "unveraendert": true
+  },
+  "koordinaten_schema": [
+    "dokument",
+    "pdf_seite",
+    "element_id",
+    "tabelle",
+    "zeile",
+    "spalte",
+    "zitat"
+  ],
+  "hinweis_koordinaten": "PDF-Seiten nur, wo ein PDF im Bestand liegt und die Tabelle im Textlayer auffindbar ist; sonst Sektion und Element-ID der XML. Keine erfundenen Seitenzahlen.",
+  "effekte": {
+    "S001/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S001",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Table 1 (S. 7)",
+          "status": "belegt",
+          "fundstelle": "S001.txt:245",
+          "pdf_seite": 7
+        },
+        "endpunkt": {
+          "wert": "compliance rate (Compliance rate)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S001.txt:251"
+        },
+        "kontrast": {
+          "wert": "Claude (treatment) vs. Human (control)",
+          "status": "belegt",
+          "fundstelle": "S001.txt:247, 251"
+        },
+        "zeile": {
+          "wert": "Overall",
+          "status": "belegt",
+          "fundstelle": "S001.txt:251"
+        },
+        "spalte": {
+          "wert": "Claude M (SD) | Human M (SD)",
+          "status": "belegt",
+          "fundstelle": "S001.txt:247"
+        }
+      },
+      "belegt": 7,
+      "von": 7,
+      "status": "vollstaendig",
+      "calculation_method": "mean_sd",
+      "begruendung": null,
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S002/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S002",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Table A.10 (S. 28)",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1023",
+          "pdf_seite": 28,
+          "zitierende_seite": 10
+        },
+        "endpunkt": {
+          "wert": "attitude change (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1023 (Outcome-Namen 'post_...')"
+        },
+        "kontrast": {
+          "wert": "Chatbot (treatment) vs. Human (control), dritte Kontrastspalte",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1025-1026"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Textlayer versetzt: Labels und Werte auf getrennten Zeilen (S002.txt:1027-1034); 0.014 (0.020) ist der dritten Spalte zuzuordnen, die Zeile nicht sicher"
+        },
+        "spalte": {
+          "wert": "Chatbot vs. Human Coefficient | SE",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1026, 1032"
+        }
+      },
+      "belegt": 6,
+      "von": 7,
+      "status": "teilweise",
+      "calculation_method": "md_se",
+      "begruendung": null,
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S002/R002": {
+      "komponenten": {
+        "studie": {
+          "wert": "S002",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Table A.11 (S. 28)",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1041",
+          "pdf_seite": 28,
+          "zitierende_seite": 10
+        },
+        "endpunkt": {
+          "wert": "attitude change (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Tabellenueberschrift nennt keinen Zeitpunkt; S002.txt:1041 belegt nur 'Pooling Across Issues'"
+        },
+        "kontrast": {
+          "wert": "Chatbot (treatment) vs. Human (control)",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1043"
+        },
+        "zeile": {
+          "wert": "Scale DVs",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1045"
+        },
+        "spalte": {
+          "wert": "Chatbot vs. Human Coefficient | SE",
+          "status": "belegt",
+          "fundstelle": "S002.txt:1043"
+        }
+      },
+      "belegt": 6,
+      "von": 7,
+      "status": "teilweise",
+      "calculation_method": "md_se",
+      "begruendung": null,
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S003/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S003",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Supplementary Table 4 (zitiert als 'Full numerical results', nicht im Bestand)",
+          "status": "belegt",
+          "fundstelle": "S003.txt: Sec4 (Results), Absatz 'Aggregate results'",
+          "pdf_seite": null,
+          "element_id": "Sec4"
+        },
+        "endpunkt": {
+          "wert": "attitude change (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S003.txt: Sec4 (post-debate agreement)",
+          "pdf_seite": null,
+          "element_id": "Sec4"
+        },
+        "kontrast": {
+          "wert": "Human-AI (personalized) vs. Human-Human",
+          "status": "belegt",
+          "fundstelle": "S003.txt: Sec4",
+          "pdf_seite": null,
+          "element_id": "Sec4"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Koeffiziententabelle (Supplementary Table 4) nicht im Bestand; Zeilenlabel nicht belegbar"
+        },
+        "spalte": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Spaltenkopf der Supplementary Table 4 nicht belegbar"
+        },
+        "_zitat": "odds of greater agreement ... is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P < 0.01) higher in the Human-AI (personalized) condition",
+        "_wert_abgeleitet": "odds_ratio = 1 + 0.812 = 1.812; im Text steht die relative Odds-Zunahme, kein Odds Ratio"
+      },
+      "belegt": 5,
+      "von": 7,
+      "status": "teilweise",
+      "calculation_method": "or",
+      "begruendung": null,
+      "zitat": "odds of greater agreement ... is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%], P < 0.01) higher in the Human-AI (personalized) condition",
+      "wert_abgeleitet": "odds_ratio = 1 + 0.812 = 1.812; im Text steht die relative Odds-Zunahme, kein Odds Ratio"
+    },
+    "S003/R002": {
+      "komponenten": {
+        "studie": {
+          "wert": "S003",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Supplementary Table 4 (zitiert, nicht im Bestand)",
+          "status": "belegt",
+          "fundstelle": "S003.txt: Sec4 (Results), Absatz 'Aggregate results'",
+          "pdf_seite": null,
+          "element_id": "Sec4"
+        },
+        "endpunkt": {
+          "wert": "attitude change (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S003.txt: Sec4 (post-debate agreement)",
+          "pdf_seite": null,
+          "element_id": "Sec4"
+        },
+        "kontrast": {
+          "wert": "Human-AI vs. Human-Human",
+          "status": "belegt",
+          "fundstelle": "S003.txt: Sec4",
+          "pdf_seite": null,
+          "element_id": "Sec4"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Koeffiziententabelle (Supplementary Table 4) nicht im Bestand; Zeilenlabel nicht belegbar"
+        },
+        "spalte": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Spaltenkopf der Supplementary Table 4 nicht belegbar"
+        },
+        "_zitat": "For the Human-AI (+21.9%, 95% CI [-16.2%, +77.3%], P = 0.30) ... there is insufficient evidence to conclude a difference",
+        "_wert_abgeleitet": "odds_ratio = 1 + 0.219 = 1.219; relatives Mass, kein Odds Ratio"
+      },
+      "belegt": 5,
+      "von": 7,
+      "status": "teilweise",
+      "calculation_method": "or",
+      "begruendung": null,
+      "zitat": "For the Human-AI (+21.9%, 95% CI [-16.2%, +77.3%], P = 0.30) ... there is insufficient evidence to conclude a difference",
+      "wert_abgeleitet": "odds_ratio = 1 + 0.219 = 1.219; relatives Mass, kein Odds Ratio"
+    },
+    "S004/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S004",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Table 2 (S. 7)",
+          "status": "belegt",
+          "fundstelle": "S004.txt:337",
+          "pdf_seite": 7
+        },
+        "endpunkt": {
+          "wert": "policy support (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S004.txt:371"
+        },
+        "kontrast": {
+          "wert": "AI (treatment) vs. Human (control)",
+          "status": "belegt",
+          "fundstelle": "S004.txt:344"
+        },
+        "zeile": {
+          "wert": "Policy Support",
+          "status": "belegt",
+          "fundstelle": "S004.txt:369 (Label), Werte in Zeile 371"
+        },
+        "spalte": {
+          "wert": "Human M (SD) = control | AI M (SD) = treatment",
+          "status": "belegt",
+          "fundstelle": "S004.txt:344, 371"
+        }
+      },
+      "belegt": 7,
+      "von": 7,
+      "status": "vollstaendig",
+      "calculation_method": "mean_sd",
+      "begruendung": null,
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S004/R002": {
+      "komponenten": {
+        "studie": {
+          "wert": "S004",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Table 2 (S. 7)",
+          "status": "belegt",
+          "fundstelle": "S004.txt:337",
+          "pdf_seite": 7
+        },
+        "endpunkt": {
+          "wert": "behavioral intention (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S004.txt:386-393"
+        },
+        "kontrast": {
+          "wert": "AI (treatment) vs. Human (control)",
+          "status": "belegt",
+          "fundstelle": "S004.txt:344"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Goldpaar mischt zwei Zeilen: 3.85 (0.87) ist die AI-Spalte von Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die Human-Spalte von Behavioral Intention (S004.txt:393)"
+        },
+        "spalte": {
+          "wert": "Human M (SD) | AI M (SD)",
+          "status": "belegt",
+          "fundstelle": "S004.txt:344"
+        },
+        "_begruendung": "Goldpaar mischt zwei Endpunkte: 3.85 (0.87) ist die AI-Spalte von Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die Human-Spalte von Behavioral Intention (S004.txt:393). Treatment und Kontrolle gehoeren zu verschiedenen Zielgroessen.",
+        "_status": "unresolvable_reference"
+      },
+      "belegt": 6,
+      "von": 7,
+      "status": "unresolvable_reference",
+      "calculation_method": "mean_sd",
+      "begruendung": "Goldpaar mischt zwei Endpunkte: 3.85 (0.87) ist die AI-Spalte von Perceived Susceptibility (S004.txt:386), 3.88 (0.81) die Human-Spalte von Behavioral Intention (S004.txt:393). Treatment und Kontrolle gehoeren zu verschiedenen Zielgroessen.",
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S005/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S005",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker im Textlayer; Seite/Nummer nicht belegt"
+        },
+        "endpunkt": {
+          "wert": "scaled agreement (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Zeitpunkt nicht aus der Quelle belegt"
+        },
+        "kontrast": {
+          "wert": "llm vs human",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Comparison type"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker; Zeile nicht belegt"
+        },
+        "spalte": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker; Spalte nicht belegt"
+        }
+      },
+      "belegt": 3,
+      "von": 7,
+      "status": "teilweise",
+      "calculation_method": "mean_sd",
+      "begruendung": null,
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S006/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S006",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker im Textlayer; Seite/Nummer nicht belegt"
+        },
+        "endpunkt": {
+          "wert": "perceived message effectiveness (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Zeitpunkt nicht aus der Quelle belegt"
+        },
+        "kontrast": {
+          "wert": "llm vs human",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Comparison type"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker; Zeile nicht belegt"
+        },
+        "spalte": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker; Spalte nicht belegt"
+        },
+        "_begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
+        "_status": "quelle_fehlt",
+        "_zitat": null
+      },
+      "belegt": 3,
+      "von": 7,
+      "status": "quelle_fehlt",
+      "calculation_method": "f",
+      "begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S006/R002": {
+      "komponenten": {
+        "studie": {
+          "wert": "S006",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker im Textlayer; Seite/Nummer nicht belegt"
+        },
+        "endpunkt": {
+          "wert": "perceived message effectiveness (5-point Likert scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "Zeitpunkt nicht aus der Quelle belegt"
+        },
+        "kontrast": {
+          "wert": "llm vs human",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Comparison type"
+        },
+        "zeile": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker; Zeile nicht belegt"
+        },
+        "spalte": {
+          "wert": null,
+          "status": "unbestimmt",
+          "grund": "kein Tabellenanker; Spalte nicht belegt"
+        },
+        "_begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
+        "_status": "quelle_fehlt",
+        "_zitat": null
+      },
+      "belegt": 3,
+      "von": 7,
+      "status": "quelle_fehlt",
+      "calculation_method": "mean_sd",
+      "begruendung": "Kein Quelldokument im Bestand (weder PDF noch Textlayer); die Fundstelle ist nicht pruefbar, nicht falsch.",
+      "zitat": null,
+      "wert_abgeleitet": null
+    },
+    "S007/R001": {
+      "komponenten": {
+        "studie": {
+          "wert": "S007",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Supplementary Table 1a (zitiert, nicht im Bestand)",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3 (Results), Absatz 'Policy support'",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "endpunkt": {
+          "wert": "policy support (101-point scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3 (post-treatment policy support)",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "kontrast": {
+          "wert": "LLM vs. Human",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3 (Supplemental Tables 1a/2a)",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "zeile": {
+          "wert": "Studie 1 (Smoking Ban), Kontrast LLM vs. Human",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "spalte": {
+          "wert": "b (unstandardisierter Regressionskoeffizient)",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "_zitat": "Study 1: t(892) = 0.27, p = 0.787, b = 0.26, 95% CI = [-1.60, 2.12], Bayes Factor (BF01) = 24.57",
+        "_wert_abgeleitet": "SE_diff = (2.12 - (-1.60)) / 3.92 = 0.949 -> 0.95; die Quelle druckt kein SE, nur das 95%-CI"
+      },
+      "belegt": 7,
+      "von": 7,
+      "status": "vollstaendig",
+      "calculation_method": "md_se",
+      "begruendung": null,
+      "zitat": "Study 1: t(892) = 0.27, p = 0.787, b = 0.26, 95% CI = [-1.60, 2.12], Bayes Factor (BF01) = 24.57",
+      "wert_abgeleitet": "SE_diff = (2.12 - (-1.60)) / 3.92 = 0.949 -> 0.95; die Quelle druckt kein SE, nur das 95%-CI"
+    },
+    "S007/R002": {
+      "komponenten": {
+        "studie": {
+          "wert": "S007",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalte Study_ID"
+        },
+        "tabelle": {
+          "wert": "Supplementary Table 2a (zitiert, nicht im Bestand)",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3 (Results), Absatz 'Policy support'",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "endpunkt": {
+          "wert": "policy support (101-point scale)",
+          "status": "belegt",
+          "fundstelle": "effects_raw.csv, Spalten Outcome variable / Outcome measurement"
+        },
+        "zeitpunkt": {
+          "wert": "post",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3 (post-treatment policy support)",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "kontrast": {
+          "wert": "LLM vs. Human",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3 (Supplemental Tables 1a/2a)",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "zeile": {
+          "wert": "Studie 2 (Assault Weapons Ban), Kontrast LLM vs. Human",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "spalte": {
+          "wert": "b (unstandardisierter Regressionskoeffizient)",
+          "status": "belegt",
+          "fundstelle": "S007.txt: Sec3",
+          "pdf_seite": null,
+          "element_id": "Sec3"
+        },
+        "_zitat": "Study 2: t(1501) = -0.84, p = 0.403, b = -0.52, 95% CI = [-1.74, 0.70], BF01 = 22.74",
+        "_wert_abgeleitet": "SE_diff = (0.70 - (-1.74)) / 3.92 = 0.622 -> 0.62; aus dem CI"
+      },
+      "belegt": 7,
+      "von": 7,
+      "status": "vollstaendig",
+      "calculation_method": "md_se",
+      "begruendung": null,
+      "zitat": "Study 2: t(1501) = -0.84, p = 0.403, b = -0.52, 95% CI = [-1.74, 0.70], BF01 = 22.74",
+      "wert_abgeleitet": "SE_diff = (0.70 - (-1.74)) / 3.92 = 0.622 -> 0.62; aus dem CI"
+    }
+  },
+  "goldwerte": {
+    "S001/R001": {
+      "M_treatment": "0.67520000000000002",
+      "SD_treatment": "0.2021",
+      "M_control": "0.59909999999999997",
+      "df": "695",
+      "SD_control": "19.440000000000001",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S002/R001": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "",
+      "SD_control": "",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "1.4E-2",
+      "SE_diff": "2.7E-2"
+    },
+    "S002/R002": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "",
+      "SD_control": "",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "-5.8999999999999997E-2",
+      "SE_diff": "2.5000000000000001E-2"
+    },
+    "S003/R001": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "",
+      "SD_control": "",
+      "F_value": "",
+      "odds_ratio": "1.8120000000000001",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S003/R002": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "",
+      "SD_control": "",
+      "F_value": "",
+      "odds_ratio": "1.2190000000000001",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S004/R001": {
+      "M_treatment": "4.17",
+      "SD_treatment": "0.62",
+      "M_control": "4.21",
+      "df": "",
+      "SD_control": "0.51",
+      "F_value": "0.34",
+      "odds_ratio": "",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S004/R002": {
+      "M_treatment": "3.85",
+      "SD_treatment": "0.87",
+      "M_control": "3.88",
+      "df": "",
+      "SD_control": "0.81",
+      "F_value": "7.0000000000000007E-2",
+      "odds_ratio": "",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S005/R001": {
+      "M_treatment": "51.72",
+      "SD_treatment": "30.75",
+      "M_control": "55.63",
+      "df": "",
+      "SD_control": "29.24",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "-2.9",
+      "SE_diff": "0.7"
+    },
+    "S006/R001": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "820",
+      "SD_control": "",
+      "F_value": "4.43",
+      "odds_ratio": "",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S006/R002": {
+      "M_treatment": "3.61",
+      "SD_treatment": "0.93",
+      "M_control": "3.42",
+      "df": "",
+      "SD_control": "1.01",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "",
+      "SE_diff": ""
+    },
+    "S007/R001": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "",
+      "SD_control": "",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "0.26",
+      "SE_diff": "0.95"
+    },
+    "S007/R002": {
+      "M_treatment": "",
+      "SD_treatment": "",
+      "M_control": "",
+      "df": "",
+      "SD_control": "",
+      "F_value": "",
+      "odds_ratio": "",
+      "M_diff": "-0.52",
+      "SE_diff": "0.62"
+    }
+  },
+  "bilanz": {
+    "vollstaendig": [
+      "S001/R001",
+      "S004/R001",
+      "S007/R001",
+      "S007/R002"
+    ],
+    "teilweise": [
+      "S002/R001",
+      "S002/R002",
+      "S003/R001",
+      "S003/R002",
+      "S005/R001"
+    ],
+    "unresolvable_reference": [
+      "S004/R002"
+    ],
+    "quelle_fehlt": [
+      "S006/R001",
+      "S006/R002"
+    ],
+    "offen": []
+  },
+  "zaehlung": {
+    "vollstaendig": 4,
+    "teilweise": 5,
+    "unresolvable_reference": 1,
+    "quelle_fehlt": 2,
+    "offen": 0
+  },
+  "dimensionen": {
+    "A_extraction": {
+      "definition": "Anteil der als 'berichtet' deklarierten Werte, die woertlich im Textlayer der Quelle stehen",
+      "geprueft": 11,
+      "gefunden": 11,
+      "nicht_gefunden": 0,
+      "quote": 1.0,
+      "je_effekt": {
+        "S001/R001": {
+          "berichtet": 4,
+          "woertlich_gefunden": 4
+        },
+        "S002/R001": {
+          "berichtet": 2,
+          "woertlich_gefunden": 2
+        },
+        "S002/R002": {
+          "berichtet": 2,
+          "woertlich_gefunden": 2
+        },
+        "S004/R001": {
+          "berichtet": 2,
+          "woertlich_gefunden": 2
+        },
+        "S004/R002": {
+          "berichtet": 1,
+          "woertlich_gefunden": 1
+        }
+      }
+    },
+    "B_source_attribution": {
+      "quelle": "phase20_definition/bewertung_v2.json",
+      "definition": "Tabelle, Kontrast, Zeile, Spalte gegen die Golddefinition",
+      "komponenten": {
+        "studie": {
+          "richtig": 5,
+          "falsch": 0,
+          "unbestimmt": 0
+        },
+        "tabelle": {
+          "richtig": 4,
+          "falsch": 1,
+          "unbestimmt": 0
+        },
+        "endpunkt": {
+          "richtig": 0,
+          "falsch": 0,
+          "unbestimmt": 5
+        },
+        "zeitpunkt": {
+          "richtig": 0,
+          "falsch": 0,
+          "unbestimmt": 5
+        },
+        "kontrast": {
+          "richtig": 1,
+          "falsch": 4,
+          "unbestimmt": 0
+        },
+        "zeile": {
+          "richtig": 1,
+          "falsch": 2,
+          "unbestimmt": 2
+        },
+        "spalte": {
+          "richtig": 1,
+          "falsch": 4,
+          "unbestimmt": 0
+        }
+      },
+      "identitaet_vollstaendig": 1,
+      "n": 5
+    },
+    "C_statistical_interpretation": {
+      "definition": "wurde der geforderte Statistikktyp geliefert und sind alle Pflichtfelder berichtet (nicht abgeleitet)?",
+      "richtig": 2,
+      "teilweise": 1,
+      "falsch": 2,
+      "je_effekt": {
+        "S001/R001": {
+          "methode": "mean_sd",
+          "fehlende_felder": [],
+          "nur_abgeleitet": [
+            "n_treatment",
+            "n_control"
+          ],
+          "urteil": "teilweise"
+        },
+        "S002/R001": {
+          "methode": "md_se",
+          "fehlende_felder": [],
+          "nur_abgeleitet": [],
+          "urteil": "richtig"
+        },
+        "S002/R002": {
+          "methode": "md_se",
+          "fehlende_felder": [],
+          "nur_abgeleitet": [],
+          "urteil": "richtig"
+        },
+        "S004/R001": {
+          "methode": "mean_sd",
+          "fehlende_felder": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ],
+          "nur_abgeleitet": [],
+          "urteil": "falsch"
+        },
+        "S004/R002": {
+          "methode": "mean_sd",
+          "fehlende_felder": [
+            "M_treatment",
+            "SD_treatment",
+            "n_treatment",
+            "M_control",
+            "SD_control",
+            "n_control"
+          ],
+          "nur_abgeleitet": [],
+          "urteil": "falsch"
+        }
+      }
+    }
+  }
+}
