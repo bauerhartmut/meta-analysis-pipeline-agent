@@ -51,6 +51,12 @@ def zahl(s) -> float | None:
         return None
 
 
+def tabellen_id(s) -> str | None:
+    """'Table A.10: ...' -> 'a.10', 'Table 2 (S. 7)' -> '2'."""
+    m = re.search(r"table\s*([a-z]?\.?\s*\d+)", norm(s))
+    return m.group(1).replace(" ", "") if m else None
+
+
 def arm_name(text: str | None) -> str | None:
     """'Human (control), dritte Kontrastspalte' -> 'Human'."""
     if not text:
@@ -87,7 +93,7 @@ def vertrag_bauen(ident: str, effekt: dict, methode: str | None) -> dict:
         "id": ident, "zielgroesse": endpunkt, "zeitpunkt": zeitpunkt,
         "treatment": arme["treatment"], "control": arme["control"],
         "kontrast": kontrast, "zeilenlabel_soll": zeile,
-        "spalten_soll": wert("spalte"),
+        "tabelle_soll": wert("tabelle"),
         "methode": methode, "benoetigt": benoetigt,
         "erlaubte_statistik": sorted(ERLAUBT.get(methode or "", [])),
         "zulaessige_herkunft": ["berichtet"],
@@ -178,9 +184,7 @@ def auswaehlen(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
         elif len(kand) > 1:
             mehrdeutig.append(f)
     return {"felder": felder, "mehrdeutig": mehrdeutig,
-            "passende_spalten": sorted(passende),
-            "nicht_ausgewaehlt": [k["id"] for k in kandidaten
-                                  if k["id"] not in {v["id"] for v in felder.values()}]}
+            "passende_spalten": sorted(passende)}
 
 
 # --- 4. Kohaerenzvalidator --------------------------------------------------
@@ -234,6 +238,12 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict,
             v("V4_endpunkt_widerspruch", f"{f}: '{ist}' statt '{soll}'")
         if k.get("zeitpunkt") is not None and norm(k["zeitpunkt"]) != norm(vertrag["zeitpunkt"]):
             v("V5_zeitpunkt_widerspruch", f"{f}: {k['zeitpunkt']}")
+        if k["wert"] is None:
+            v("V17_wert_unlesbar", f"{f}: Wert nicht als Zahl lesbar")
+        soll_tab = tabellen_id(vertrag.get("tabelle_soll"))
+        ist_tab = tabellen_id(k.get("tabelle"))
+        if soll_tab and ist_tab and soll_tab != ist_tab:
+            v("V16_tabelle_widerspruch", f"{f}: Table {ist_tab} statt {soll_tab}")
 
     if resolution["status"] != "aufgeloest":
         v("V6_arm_widerspruch",
@@ -271,6 +281,8 @@ def konstruiere(vertrag: dict, urteil: dict, auswahl: dict) -> dict | None:
     if not urteil["freigabe"]:
         return None
     f = auswahl["felder"]
+    if any(v["wert"] is None for v in f.values()):
+        return None
     if vertrag["methode"] == "mean_sd":
         mt, mc = f["M_treatment"]["wert"], f["M_control"]["wert"]
         sdt, sdc = f["SD_treatment"]["wert"], f["SD_control"]["wert"]

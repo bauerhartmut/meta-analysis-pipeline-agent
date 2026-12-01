@@ -97,7 +97,7 @@ Das schließt zwei Lücken:
 
 ## Schritt 4 — Kohärenzvalidator
 
-14 Prüfungen je Effekt, jede mit eigenem Code:
+16 Prüfungen je Effekt, jede mit eigenem Code:
 
 | Code | Prüfung |
 |---|---|
@@ -115,6 +115,8 @@ Das schließt zwei Lücken:
 | V12 | Wert unplausibel (SD ≤ 0, n < 2) |
 | V14 | Mehrere Kandidaten für dasselbe Pflichtfeld |
 | V15 | Feld vorhanden, aber in einer Nicht-Vertragsspalte |
+| V16 | Tabelle widerspricht dem Vertrag |
+| V17 | Wert nicht als Zahl lesbar (verweigert statt abzustürzen) |
 
 Dazu eine Querschnittsprüfung **V13**: dieselbe Schätzung für zwei
 verschiedene Effekte. Sie läuft über den ganzen Korpus, nicht je Zeile.
@@ -140,21 +142,25 @@ Validator prüft nur, ob aus **dieser** Antwort ein Effekt gebaut werden darf.
 
 ## Schritt 6 — Die Fehlerfälle als Tests
 
-`scripts/phase22_tests.py`, **10 von 10 bestanden**: sieben bekannte
-Fehlerfälle, eine Positivkontrolle, ein Resolver-Test, ein Bypass-Test.
+`scripts/phase22_tests.py`, **13 von 13 bestanden**: sieben bekannte
+Fehlerfälle, eine Positivkontrolle, ein Resolver-Test, ein Bypass-Test,
+ein Tabellentest, ein Unlesbarkeitstest, ein echter Vertragsbau-Test.
 
 | Fall | Erwartet | Ergebnis |
 |---|---|---|
 | T0 Positivkontrolle: kohärentes Paar | Freigabe | freigegeben, Effekt 0,04 (SE 0,0433) |
 | T1 richtige Zahl, falscher Endpunkt | V4 | V4, V8 |
 | T2 richtige Zahl, falscher Arm | V6 | V6 |
-| T3 richtige Tabelle, falscher Kontrast | V6 | V2, V6 |
+| T3 richtige Tabelle, falscher Kontrast | V6 | V15, V2, V6 |
 | T4 richtiger Typ, falscher Zeitpunkt | V5 | V5 |
 | T5 Mittelwerte richtig, SD aus anderer Zeile | V8 | V4, V8 |
 | T6 F-Wert statt `mean_sd` | V7 | V2, V6, V7 |
 | T7 SE abgeleitet statt berichtet | V3 | V3 |
-| T9 doppelter Wert für dasselbe Pflichtfeld | V14 | V14, V2 |
+| T9 doppelter Wert für dasselbe Pflichtfeld | V14 | V14, V15, V2 |
+| T10 kohärentes Paar aus falscher Tabelle | V16 | V16 |
+| T11 Wert nicht lesbar | V17 | V17, kein Absturz |
 | T8 Resolver: Placebo-Spalte | aufgelöst + `Chatbot vs. Human` | aufgelöst, Placebo verworfen |
+| T12 echter Vertragsbau S002 | `Chatbot | Human` | `Chatbot | Human` |
 
 Die Positivkontrolle ist der wichtigste Test: Sie zeigt, dass der Validator
 nicht einfach alles ablehnt. Ein kohärentes Paar geht durch und erzeugt einen
@@ -162,7 +168,11 @@ Effekt — `M_diff = 4,21 − 4,17 = 0,04`, `SE = 0,0433` aus den berichteten
 SDs und n.
 
 T9 ist der Test, der aus dem Audit entstanden ist: Er hätte vor der
-Auswahlstufe einen Effekt mit dem Wert 5,82 erzeugt.
+Auswahlstufe einen Effekt mit dem Wert 5,82 erzeugt. T10 und T11 schließen
+die beiden Lücken, die der zweite Audit gefunden hat: eine kohärente
+Zahlenmenge aus der falschen Tabelle und ein unlesbarer Wert, der vorher
+abstürzte statt zu verweigern. T12 prüft den echten Vertragsbau statt eines
+handgeschriebenen Test-Dicts.
 
 ## Was die Architektur an den fünf historischen Fehlern ändert
 
@@ -185,7 +195,7 @@ Würde ein Agent die SE als berichtet ausgeben, fiele er unter V3.
 ## Was der Prototyp nicht leistet
 
 - **Er prüft Kohärenz, nicht Wahrheit.** Ein in sich stimmiges, aber falsches
-  Paar besteht alle 14 Prüfungen. Der Goldabgleich bleibt eine separate
+  Paar besteht alle 16 Prüfungen. Der Goldabgleich bleibt eine separate
   Schicht (Phase 21, Dimensionen A/B/C).
 - **Einheiten nur intern.** V10 vergleicht M gegen SD desselben Arms. Der
   Vertrag trägt keine Soll-Einheit, deshalb würde der S001-Einheitenmix aus
@@ -205,9 +215,9 @@ Würde ein Agent die SE als berichtet ausgeben, fiele er unter V3.
 | 1 | Vertrag für alle zwölf Zeilen | **erfüllt** — 12 angelegt, 4 vollständig, 8 mit benannten Lücken |
 | 2 | einheitliches Kandidatenschema | **erfüllt** — 10 Felder je Kandidat |
 | 3 | Kontrast-Resolver | **erfüllt** — Textpaar statt Reihenfolge, T8 |
-| 4 | Kohärenzvalidator in Python | **erfüllt** — 14 Prüfungen + Querschnitt, deterministisch |
+| 4 | Kohärenzvalidator in Python | **erfüllt** — 16 Prüfungen + Querschnitt, deterministisch |
 | 5 | Phase-19-Antworten neu bewertet | **erfüllt** — 0/5 freigegeben, jeder Grund benannt |
-| 6 | Fehlerfälle einzeln ausgewertet | **erfüllt** — 10/10 Tests, inkl. Positivkontrolle und Bypass |
+| 6 | Fehlerfälle einzeln ausgewertet | **erfüllt** — 13/13 Tests, inkl. Positivkontrolle, Bypass und Tabellenbindung |
 | 7 | kein Modellaufruf | **erfüllt** |
 
 Sieben von sieben.

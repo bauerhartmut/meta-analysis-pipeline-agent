@@ -1,7 +1,7 @@
 {
   "phase": 22,
-  "tests": 10,
-  "bestanden": 10,
+  "tests": 13,
+  "bestanden": 13,
   "fehlgeschlagen": 0,
   "faelle": [
     {
@@ -122,6 +122,28 @@
       "resolver": "aufgeloest"
     },
     {
+      "fall": "T10 kohaerentes Paar aus falscher Tabelle",
+      "erwartet": "V16_tabelle_widerspruch",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V16_tabelle_widerspruch"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T11 Wert nicht lesbar statt Absturz",
+      "erwartet": "V17_wert_unlesbar",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V17_wert_unlesbar"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
       "fall": "T8 Resolver: Kontrastspalte statt Placebo",
       "erwartet": "aufgeloest + Chatbot vs. Human",
       "bestanden": true,
@@ -143,6 +165,17 @@
       "passende_kontrastspalten": [
         "chatbot vs. human"
       ]
+    },
+    {
+      "fall": "T12 vertrag_bauen: S002-Arm ohne Fliesstext",
+      "erwartet": "Chatbot | Human",
+      "bestanden": true,
+      "freigabe": null,
+      "codes": [
+        "Chatbot | Human"
+      ],
+      "effekt": null,
+      "resolver": null
     }
   ]
 }

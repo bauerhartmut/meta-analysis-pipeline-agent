@@ -7,7 +7,7 @@
     "control": "Human",
     "kontrast": "Claude (treatment) vs. Human (control)",
     "zeilenlabel_soll": "Overall",
-    "spalten_soll": "Claude M (SD) | Human M (SD)",
+    "tabelle_soll": "Table 1 (S. 7)",
     "methode": "mean_sd",
     "benoetigt": [
       "M_treatment",
@@ -36,7 +36,7 @@
     "control": "Human",
     "kontrast": "Chatbot (treatment) vs. Human (control), dritte Kontrastspalte",
     "zeilenlabel_soll": null,
-    "spalten_soll": "Chatbot vs. Human Coefficient | SE",
+    "tabelle_soll": "Table A.10 (S. 28)",
     "methode": "md_se",
     "benoetigt": [
       "M_diff",
@@ -62,7 +62,7 @@
     "control": "Human",
     "kontrast": "Chatbot (treatment) vs. Human (control)",
     "zeilenlabel_soll": "Scale DVs",
-    "spalten_soll": "Chatbot vs. Human Coefficient | SE",
+    "tabelle_soll": "Table A.11 (S. 28)",
     "methode": "md_se",
     "benoetigt": [
       "M_diff",
@@ -88,7 +88,7 @@
     "control": "Human-Human",
     "kontrast": "Human-AI (personalized) vs. Human-Human",
     "zeilenlabel_soll": null,
-    "spalten_soll": null,
+    "tabelle_soll": "Supplementary Table 4 (zitiert als 'Full numerical results', nicht im Bestand)",
     "methode": "or",
     "benoetigt": [
       "odds_ratio",
@@ -115,7 +115,7 @@
     "control": "Human-Human",
     "kontrast": "Human-AI vs. Human-Human",
     "zeilenlabel_soll": null,
-    "spalten_soll": null,
+    "tabelle_soll": "Supplementary Table 4 (zitiert, nicht im Bestand)",
     "methode": "or",
     "benoetigt": [
       "odds_ratio",
@@ -142,7 +142,7 @@
     "control": "Human",
     "kontrast": "AI (treatment) vs. Human (control)",
     "zeilenlabel_soll": "Policy Support",
-    "spalten_soll": "Human M (SD) = control | AI M (SD) = treatment",
+    "tabelle_soll": "Table 2 (S. 7)",
     "methode": "mean_sd",
     "benoetigt": [
       "M_treatment",
@@ -171,7 +171,7 @@
     "control": "Human",
     "kontrast": "AI (treatment) vs. Human (control)",
     "zeilenlabel_soll": null,
-    "spalten_soll": "Human M (SD) | AI M (SD)",
+    "tabelle_soll": "Table 2 (S. 7)",
     "methode": "mean_sd",
     "benoetigt": [
       "M_treatment",
@@ -202,7 +202,7 @@
     "control": "human",
     "kontrast": "llm vs human",
     "zeilenlabel_soll": null,
-    "spalten_soll": null,
+    "tabelle_soll": null,
     "methode": "mean_sd",
     "benoetigt": [
       "M_treatment",
@@ -234,7 +234,7 @@
     "control": "human",
     "kontrast": "llm vs human",
     "zeilenlabel_soll": null,
-    "spalten_soll": null,
+    "tabelle_soll": null,
     "methode": "f",
     "benoetigt": [
       "F_value",
@@ -261,7 +261,7 @@
     "control": "human",
     "kontrast": "llm vs human",
     "zeilenlabel_soll": null,
-    "spalten_soll": null,
+    "tabelle_soll": null,
     "methode": "mean_sd",
     "benoetigt": [
       "M_treatment",
@@ -293,7 +293,7 @@
     "control": "Human",
     "kontrast": "LLM vs. Human",
     "zeilenlabel_soll": "Studie 1 (Smoking Ban), Kontrast LLM vs. Human",
-    "spalten_soll": "b (unstandardisierter Regressionskoeffizient)",
+    "tabelle_soll": "Supplementary Table 1a (zitiert, nicht im Bestand)",
     "methode": "md_se",
     "benoetigt": [
       "M_diff",
@@ -317,7 +317,7 @@
     "control": "Human",
     "kontrast": "LLM vs. Human",
     "zeilenlabel_soll": "Studie 2 (Assault Weapons Ban), Kontrast LLM vs. Human",
-    "spalten_soll": "b (unstandardisierter Regressionskoeffizient)",
+    "tabelle_soll": "Supplementary Table 2a (zitiert, nicht im Bestand)",
     "methode": "md_se",
     "benoetigt": [
       "M_diff",

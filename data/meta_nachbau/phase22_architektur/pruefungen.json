@@ -75,10 +75,6 @@
       "passende_spalten": [
         "claude m (sd)",
         "human m (sd)"
-      ],
-      "nicht_ausgewaehlt": [
-        "S001/R001#5",
-        "S001/R001#6"
       ]
     },
     "urteil": {
@@ -125,11 +121,7 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
-      "passende_spalten": [],
-      "nicht_ausgewaehlt": [
-        "S002/R001#1",
-        "S002/R001#2"
-      ]
+      "passende_spalten": []
     },
     "urteil": {
       "freigabe": false,
@@ -162,11 +154,7 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
-      "passende_spalten": [],
-      "nicht_ausgewaehlt": [
-        "S002/R002#1",
-        "S002/R002#2"
-      ]
+      "passende_spalten": []
     },
     "urteil": {
       "freigabe": false,
@@ -197,11 +185,7 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
-      "passende_spalten": [],
-      "nicht_ausgewaehlt": [
-        "S004/R001#1",
-        "S004/R001#2"
-      ]
+      "passende_spalten": []
     },
     "urteil": {
       "freigabe": false,
@@ -262,10 +246,7 @@
     "auswahl": {
       "felder": {},
       "mehrdeutig": [],
-      "passende_spalten": [],
-      "nicht_ausgewaehlt": [
-        "S004/R002#1"
-      ]
+      "passende_spalten": []
     },
     "urteil": {
       "freigabe": false,

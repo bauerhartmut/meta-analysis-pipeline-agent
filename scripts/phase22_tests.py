@@ -19,7 +19,7 @@ ZIEL = BASIS / "phase22_architektur"
 VERTRAG = {
     "id": "TEST", "zielgroesse": "policy support", "zeitpunkt": "post",
     "treatment": "AI", "control": "Human", "kontrast": "AI vs. Human",
-    "zeilenlabel_soll": "Policy Support", "spalte": "Human M (SD) | AI M (SD)",
+    "zeilenlabel_soll": "Policy Support", "tabelle_soll": "Table 2 (S. 7)",
     "methode": "mean_sd",
     "benoetigt": ["M_treatment", "SD_treatment", "n_treatment",
                   "M_control", "SD_control", "n_control"],
@@ -63,6 +63,28 @@ def prüfe(name, kandidaten, erwartet, muss_freigeben=False):
             "bestanden": ok, "freigabe": urteil["freigabe"],
             "codes": urteil["codes"], "effekt": effekt,
             "resolver": res["status"]}
+
+
+def t10():
+    """Kohaerentes Paar, aber aus einer anderen Tabelle."""
+    basis = vollstaendig()
+    for x in basis:
+        x["tabelle"] = "Table 3"
+    return prüfe("T10 kohaerentes Paar aus falscher Tabelle", basis,
+                 "V16_tabelle_widerspruch")
+
+
+def t12():
+    """Der echte Vertragsbau fuer S002 muss den Kontrollarm sauber schneiden."""
+    from phase22_kern import lade_schema, lade_v4, vertrag_bauen
+    v4, sch = lade_v4(), lade_schema()
+    v = vertrag_bauen("S002/R001", v4["effekte"]["S002/R001"], sch["S002/R001"])
+    ok = v["treatment"] == "Chatbot" and v["control"] == "Human"
+    return {"fall": "T12 vertrag_bauen: S002-Arm ohne Fliesstext",
+            "erwartet": "Chatbot | Human", "bestanden": ok,
+            "freigabe": None,
+            "codes": [f"{v['treatment']} | {v['control']}"],
+            "effekt": None, "resolver": None}
 
 
 def main() -> int:
@@ -114,6 +136,12 @@ def main() -> int:
         prüfe("T9 doppelter Wert fuer dasselbe Pflichtfeld",
               vollstaendig() + [k("M_treatment", 9.99, "AI M (SD)")],
               "V14_mehrdeutig"),
+
+        t10(),
+
+        prüfe("T11 Wert nicht lesbar statt Absturz",
+              vollstaendig(M_treatment=k("M_treatment", None, "AI M (SD)")),
+              "V17_wert_unlesbar"),
     ]
 
     # T8 prueft den Resolver selbst, nicht den Validator: die drei echten
@@ -126,8 +154,6 @@ def main() -> int:
     kopfzeilen = [{"spalte": s} for s in
                   ("Chatbot vs. Placebo", "Human vs. Placebo", "Chatbot vs. Human")]
     r = resolver(kopfzeilen, s002_vertrag)
-    # Der echte Vertrag darf den Kontrollarm nicht mit Fliesstext verschmutzen.
-    assert s002_vertrag["control"] == "Human", s002_vertrag["control"]
     t8 = {"fall": "T8 Resolver: Kontrastspalte statt Placebo",
           "erwartet": "aufgeloest + Chatbot vs. Human",
           "bestanden": (r["status"] == "aufgeloest"
@@ -138,6 +164,7 @@ def main() -> int:
           "zuordnung": r["zuordnung"], "fremde_kontraste": r["fremde_kontraste"],
           "passende_kontrastspalten": r["passende_kontrastspalten"]}
     faelle.append(t8)
+    faelle.append(t12())
 
     bestanden = sum(1 for f in faelle if f["bestanden"])
     ergebnis = {"phase": 22, "tests": len(faelle), "bestanden": bestanden,
