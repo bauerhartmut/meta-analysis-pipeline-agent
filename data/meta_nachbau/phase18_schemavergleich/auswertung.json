@@ -1,22 +1,28 @@
 {
   "alt": {
-    "TP": 0,
-    "FP": 1,
-    "FN": 21,
-    "precision": 0.0,
-    "recall": 0.0,
-    "f1": null,
-    "pflichtfeld_recall": 0.13636363636363635,
+    "TP": 1,
+    "FP": 10,
+    "FN": 17,
+    "precision": 0.09090909090909091,
+    "recall": 0.05555555555555555,
+    "f1": 0.06896551724137931,
+    "pflichtfeld_recall": 0.3181818181818182,
     "schema_accuracy": null,
-    "status_accuracy": null,
-    "stillschweigend_ausgelassen": 19,
-    "gelieferte_pflichtfelder": 3,
-    "strukturfremde_zeilen": 0,
+    "status_accuracy": 1.0,
+    "status_accuracy_n": 7,
+    "status_degeneriert": true,
+    "gold_status_werte": [
+      "present"
+    ],
+    "geliefert_unparsebar": 10,
+    "stillschweigend_ausgelassen": 15,
+    "gelieferte_pflichtfelder": 7,
+    "strukturfremde_zeilen": 6,
     "doppelte_zeilen": 0,
-    "feldzeilen_gesamt": 3,
+    "feldzeilen_gesamt": 13,
     "parse_rate": 0.8,
     "status_verteilung": {
-      "present": 3
+      "present": 7
     },
     "ebene_b": {
       "TP": 0,
@@ -27,26 +33,30 @@
       {
         "id": "S001/R001",
         "feld": "M_treatment",
-        "zustand": "FN",
-        "grund": "stillschweigend ausgelassen"
+        "ist": "67.52",
+        "soll": 0.6752,
+        "zustand": "FP"
       },
       {
         "id": "S001/R001",
         "feld": "SD_treatment",
-        "zustand": "FN",
-        "grund": "stillschweigend ausgelassen"
+        "ist": "20.21",
+        "soll": 0.2021,
+        "zustand": "FP"
       },
       {
         "id": "S001/R001",
         "feld": "M_control",
-        "zustand": "FN",
-        "grund": "stillschweigend ausgelassen"
+        "ist": "59.91",
+        "soll": 0.5991,
+        "zustand": "FP"
       },
       {
         "id": "S001/R001",
         "feld": "SD_control",
-        "zustand": "FN",
-        "grund": "stillschweigend ausgelassen"
+        "ist": "19.44",
+        "soll": 19.44,
+        "zustand": "TP"
       },
       {
         "id": "S001/R001",
@@ -59,6 +69,48 @@
         "feld": "n_control",
         "zustand": "FN",
         "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "M_diff",
+        "zustand": "FP",
+        "grund": "Feld nicht in der Goldstruktur",
+        "wert": "7.61"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "CI_lower_or",
+        "zustand": "FP",
+        "grund": "Feld nicht in der Goldstruktur",
+        "wert": "4.66"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "CI_upper_or",
+        "zustand": "FP",
+        "grund": "Feld nicht in der Goldstruktur",
+        "wert": "10.56"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "F_value",
+        "zustand": "FP",
+        "grund": "Feld nicht in der Goldstruktur",
+        "wert": "5.06"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "df",
+        "zustand": "FP",
+        "grund": "Feld nicht in der Goldstruktur",
+        "wert": "695"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "p",
+        "zustand": "FP",
+        "grund": "Feld nicht in der Goldstruktur",
+        "wert": "< .001"
       },
       {
         "id": "S002/R001",
@@ -170,7 +222,13 @@
     "f1": null,
     "pflichtfeld_recall": 0.18181818181818182,
     "schema_accuracy": 0.4,
-    "status_accuracy": null,
+    "status_accuracy": 1.0,
+    "status_accuracy_n": 4,
+    "status_degeneriert": true,
+    "gold_status_werte": [
+      "present"
+    ],
+    "geliefert_unparsebar": 0,
     "stillschweigend_ausgelassen": 18,
     "gelieferte_pflichtfelder": 4,
     "strukturfremde_zeilen": 6,
@@ -366,5 +424,14 @@
       }
     ]
   },
-  "tokens_gesamt": 15494
+  "tokens_gesamt": 15494,
+  "nicht_lauffaehig_UNSCORABLE": [
+    "S003/R001",
+    "S003/R002",
+    "S005/R001",
+    "S006/R001",
+    "S006/R002",
+    "S007/R001",
+    "S007/R002"
+  ]
 }

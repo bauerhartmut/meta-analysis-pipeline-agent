@@ -12,6 +12,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -71,10 +72,32 @@ def gold_g(ident: str) -> float | None:
 
 
 def zahl(wert) -> float | None:
+    """Tausendertrennzeichen erkennen, bevor Komma zum Dezimalpunkt wird.
+    `1,290` ist 1290, nicht 1.29."""
+    s = str(wert).replace("%", "").strip()
+    if re.fullmatch(r"-?\d{1,3}(,\d{3})+", s):
+        s = s.replace(",", "")
+    else:
+        s = s.replace(",", ".")
     try:
-        return float(str(wert).replace(",", ".").replace("%", "").strip())
+        return float(s)
     except Exception:
         return None
+
+
+def retten(antwort: str, bereits: list[dict]) -> list[dict]:
+    """Objekte aus einer degenerierten Zeile bergen (`{...},{...}`).
+    Sie gelten als geliefert, aber als unparsebar - nicht als Auslassung."""
+    bekannt = {(z.get("feld"), str(z.get("wert"))) for z in bereits if z.get("feld")}
+    gerettet = []
+    # Paare direkt aus dem Rohtext: das Modell trennt Objekte auch mit `},"id"`
+    for feld, wert in re.findall(
+            r'"feld"\s*:\s*"([^"]+)"[^{}]*?"wert"\s*:\s*"([^"]*)"', antwort):
+        if (feld, wert) in bekannt:
+            continue
+        bekannt.add((feld, wert))
+        gerettet.append({"feld": feld, "wert": wert})
+    return gerettet
 
 
 def hedges(m1, sd1, n1, m2, sd2, n2):
@@ -100,6 +123,20 @@ def zeilen_je_feld(zeilen: list[dict]) -> tuple[str | None, dict[str, list[dict]
     return struktur, felder, doppelt
 
 
+def gold_status() -> set[str]:
+    """Welche Goldstatus kommen bei den lauffaehigen Effekten vor?"""
+    s = json.loads((ZIEL / "schema.json").read_text(encoding="utf-8")) \
+        if (ZIEL / "schema.json").exists() else None
+    quelle = s or json.loads((ROOT / "data/meta_nachbau/phase17_evidenzschema/schema.json")
+                             .read_text(encoding="utf-8"))
+    werte = set()
+    for e in quelle["effekte"]:
+        if e["id"] in NICHT_LAUFFAEHIG:
+            continue
+        werte |= set(e["status_zaehlung"].keys())
+    return werte
+
+
 def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
     details = []
     tp = fp = fn = 0
@@ -111,13 +148,17 @@ def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
     schema_ok = schema_n = 0
     parse_ok = 0
     status_verteilung: dict[str, int] = {}
+    status_hit = status_n = 0
     b_tp = b_fn = b_uns = 0
 
+    unparsebar = 0
     for eintrag in erg:
         ident = eintrag["id"]
         if eintrag["zeilen"]:
             parse_ok += 1
-        struktur, felder, d = zeilen_je_feld(eintrag["zeilen"])
+        gerettet = retten(eintrag.get("antwort") or "", eintrag["zeilen"])
+        unparsebar += len(gerettet)
+        struktur, felder, d = zeilen_je_feld(eintrag["zeilen"] + gerettet)
         doppelt += d
         alle_zeilen += sum(len(v) for v in felder.values())
         soll_struktur = gs.get(ident)
@@ -140,6 +181,9 @@ def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
             for i, z in enumerate(zeilen):
                 st = (z.get("status") or "present").lower()
                 status_verteilung[st] = status_verteilung.get(st, 0) + 1
+                # Goldstatus fuer die lauffaehigen Effekte ist durchgehend `present`
+                status_n += 1
+                status_hit += st == "present"
                 wert = zahl(z.get("wert"))
                 if i > 0:                       # Duplikat: jede weitere Zeile FP
                     fp += 1
@@ -165,13 +209,12 @@ def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
         for feld, zeilen in felder.items():
             if feld in pflicht:
                 continue
-            if feld in soll or True:            # strukturfremd -> jede Zeile FP
-                for z in zeilen:
-                    fremd += 1
-                    fp += 1
-                    details.append({"id": ident, "feld": feld, "zustand": "FP",
-                                    "grund": "Feld nicht in der Goldstruktur",
-                                    "wert": z.get("wert")})
+            for z in zeilen:
+                fremd += 1
+                fp += 1
+                details.append({"id": ident, "feld": feld, "zustand": "FP",
+                                "grund": "Feld nicht in der Goldstruktur",
+                                "wert": z.get("wert")})
 
         if soll_struktur == "mean_sd":
             need = ["M_treatment", "SD_treatment", "n_treatment",
@@ -198,7 +241,12 @@ def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
             "pflichtfeld_recall": (geliefert_pflicht /
                                    (geliefert_pflicht + still)) if (geliefert_pflicht + still) else None,
             "schema_accuracy": (schema_ok / schema_n) if schema_n else None,
-            "status_accuracy": None,
+            "status_accuracy": (status_hit / status_n) if status_n else None,
+            "status_accuracy_n": status_n,
+            # degeneriert, wenn kein Goldfeld einen anderen Status als `present` hat
+            "status_degeneriert": gold_status() == {"present"},
+            "gold_status_werte": sorted(gold_status()),
+            "geliefert_unparsebar": unparsebar,
             "stillschweigend_ausgelassen": still,
             "gelieferte_pflichtfelder": geliefert_pflicht,
             "strukturfremde_zeilen": fremd,
@@ -236,6 +284,7 @@ def main() -> int:
 
     tokens = sum((e.get("usage") or {}).get("total_tokens", 0) or 0 for e in lauf)
     ergebnis["tokens_gesamt"] = tokens
+    ergebnis["nicht_lauffaehig_UNSCORABLE"] = NICHT_LAUFFAEHIG
     (ZIEL / "auswertung.json").write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\nTokens gesamt: {tokens}")

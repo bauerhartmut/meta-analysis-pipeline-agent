@@ -51,23 +51,32 @@ Kosten insgesamt: **14 Aufrufe, 23.864 Tokens**. Im finalen Datensatz:
 
 | Metrik | alt | neu |
 |---|---:|---:|
-| TP / FP / FN | 0 / **1** / 21 | 0 / **10** / 18 |
-| Precision / Recall / F1 | 0 / 0 / – | 0 / 0 / – |
-| Pflichtfeld-Recall | 0,136 | 0,182 |
+| TP / FP / FN | 1 / **10** / 17 | 0 / **10** / 18 |
+| Precision / Recall | 0,091 / 0,056 | 0,00 / 0,00 |
+| F1 | 0,069 | nicht definiert (0 TP) |
+| Pflichtfeld-Recall | **0,318** | **0,182** |
 | Schema-Accuracy | – (keine Deklaration) | **0,40** |
-| Status-Accuracy | **nicht definiert** | **nicht definiert** |
-| Statusverteilung | `present` 3 | `present` 4 |
-| stillschweigend ausgelassen | 19 | 18 |
-| strukturfremde Zeilen (als FP) | 0 | **6** |
+| Status-Accuracy | 1,00 (n = 7) | 1,00 (n = 4) |
+| davon degeneriert | ja (`gold_status_werte = [present]`) | ja |
+| Statusverteilung | `present` 7 | `present` 4 |
+| stillschweigend ausgelassen | 15 | 18 |
+| **geliefert, aber unparsebar** | **10** | 0 |
+| strukturfremde Zeilen (als FP) | 6 | 6 |
 | doppelte Zeilen | 0 | 0 |
-| Feldzeilen gesamt | 3 | 10 |
+| Feldzeilen gesamt | 13 | 10 |
 | Parse-Rate | 0,80 | 1,00 |
 | Ebene B | 0 TP, 5 UNSCORABLE | 0 TP, 5 UNSCORABLE |
 
-**Status-Accuracy ist nicht definiert, nicht 1,00.** Alle lauffähigen
-Goldfelder sind `present`; das Modell hat ausschließlich `present` vergeben.
-Eine Metrik, die nur den trivialen Fall prüft, ist keine Kalibrierungsmessung.
-Der Befund ist die Statusverteilung: **kein einziges** `unverified`,
+**Der eine TP ist ein Einheitenfall.** S001 `SD_control = 19,44` stimmt
+numerisch mit dem Goldwert überein — aber das Goldfeld ist in Prozent
+geführt, der korrekte Wert wäre 0,1944. Die 0,5-%-Toleranz sieht Einheiten
+nicht. Der einzige Treffer des alten Laufs ist also nur scheinbar richtig;
+das ist derselbe Fehler, der in Phase 12/13 als Einheitenmix belegt wurde.
+
+**Status-Accuracy 1,00 ist degeneriert.** Alle lauffähigen Goldfelder sind
+`present`; das Modell hat ausschließlich `present` vergeben. Die Metrik ist
+jetzt implementiert und berechnet, aber sie prüft nur den trivialen Fall.
+der Befund ist die Statusverteilung: **kein einziges** `unverified`,
 `unresolved` oder `not_applicable` — obwohl S004 die falsche Struktur wählte
 und S001 einen Wert errechnete.
 
@@ -75,11 +84,15 @@ und S001 einen Wert errechnete.
 
 | # | Kriterium | Ergebnis |
 |---|---|---|
-| 1 | Vollständigkeit steigt | met, marginal (+1 Feld: 3 → 4) |
+| 1 | Vollständigkeit steigt | **verletzt** — 0,318 (alt) gegen 0,182 (neu), ein Rückgang |
 | 2 | Statusklassifikation korrekt | **nicht messbar** (degeneriert) |
-| 3 | Extraktions-F1 sinkt nicht | **vakuos** (beide 0) |
-| 4 | keine zusätzlichen falschen Werte | **verletzt** — FP 1 → 10 |
+| 3 | Extraktions-F1 sinkt nicht | **verletzt** — 0,069 auf 0 |
+| 4 | keine zusätzlichen falschen Werte | erfüllt — FP 10 → 10, nicht mehr |
 | 5 | `unverified`/`unresolved` nicht als Fehler | eingehalten (keine emittiert) |
+
+Zwei Kriterien verletzt, eines nicht messbar. Das Urteil ist damit deutlicher
+als in der ersten Fassung dieses Berichts, wo der degenerierte alte Lauf
+noch als Auslassung gezählt wurde und Kriterium 1 als „met" erschien.
 
 ## Was tatsächlich passiert ist
 
@@ -100,9 +113,13 @@ hätten in einer Precision ohne Strukturprüfung als „geliefert" gegolten.
 `M_diff = 0,001`; Gold ist 0,014 bzw. −0,059. S004 liefert `3,47 (0,66)` als
 String statt Zahl.
 
-**5. Das alte Format degeneriert.** Ohne Schema schreibt das Modell bei S001
-alle Felder in **eine** Zeile, 0 gültige. Die Parse-Rate 0,80 ist ein
-Formatartefakt, keine Extraktionsleistung.
+**5. Das alte Format degeneriert — liefert aber mehr.** Ohne Schema schreibt
+das Modell bei S001 alle Felder in **eine** Zeile, 0 gültige. Zehn Felder
+stehen dort trotzdem, darunter vier Pflichtfelder mit korrekten Werten; sie
+zählen als „geliefert, aber unparsebar" (Recall 0,318). Das neue Schema
+liefert saubere Zeilen, aber **weniger** davon. Das ist der Grund, warum
+Kriterium 1 verletzt ist: Das Schema hat die Ausbeute nicht erhöht, sondern
+die Form repariert und dabei Felder weggelassen.
 
 ## Wichtige Einschränkung
 
