@@ -1,0 +1,63 @@
+{
+  "gold_rohzeile": {
+    "n_treatment": "354",
+    "M_treatment": "0.67520000000000002",
+    "SD_treatment": "0.2021",
+    "n_control": "354",
+    "M_control": "0.59909999999999997",
+    "SD_control": "19.440000000000001",
+    "t_value": "5.0599999999999996",
+    "df": "695",
+    "M_treatment_perc": "",
+    "M_control_perc": "",
+    "cohens_d": "",
+    "hedges_g": "",
+    "M_diff": "",
+    "SE_treatment": "",
+    "SE_control": ""
+  },
+  "gold_hedge_g_datei": 0.0055299112,
+  "rechnungen": {
+    "A_prozentwerte": {
+      "df": 706,
+      "sp": 19.828737983,
+      "d": 0.383786402,
+      "j": 0.998937301,
+      "g": 0.383378552
+    },
+    "B_anteile_normiert": {
+      "df": 706,
+      "sp": 0.19828738,
+      "d": 0.383786402,
+      "j": 0.998937301,
+      "g": 0.383378552
+    },
+    "C_goldfelder_wie_eingetragen": {
+      "df": 706,
+      "sp": 13.74689864,
+      "d": 0.005535794,
+      "j": 0.998937301,
+      "g": 0.005529911
+    },
+    "D_nur_sd_treatment": {
+      "df": 706,
+      "sp": 20.21,
+      "d": 0.376546264,
+      "j": 0.998937301,
+      "g": 0.376146109
+    }
+  },
+  "kontrolle_t": {
+    "gedruckt": 5.06,
+    "aus_m_diff_und_se": 5.1059,
+    "m_diff": 7.609999999999999,
+    "se_diff": 1.4904
+  },
+  "einheiten": {
+    "M_treatment": 0.6752,
+    "SD_treatment": 0.2021,
+    "M_control": 0.5991,
+    "SD_control": 19.44,
+    "hinweis": "M in Anteilen (0,6752), SD_control in Prozent (19,44)"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seite": 28,
+  "bloecke": [
+    "Category",
+    "Chatbotvs.HumanCoe˚cient",
+    "SE",
+    "p-value"
+  ],
+  "folge": "Category | Chatbotvs.HumanCoe˚cient | SE | p-value",
+  "schwelle": 1000,
+  "beleg": "Kerne zwischen Textfragmenten; >=1000 trennt Spalten",
+  "chatbot_human_ist_eigener_block": false,
+  "kern_human_zu_coefficient": null,
+  "befund": "Die Kopfzeile ist einzeilig: 'Chatbot vs. Human' ist Teil des ersten Spaltenkopfs, kein Oberschluessel ueber drei Spalten."
+}
