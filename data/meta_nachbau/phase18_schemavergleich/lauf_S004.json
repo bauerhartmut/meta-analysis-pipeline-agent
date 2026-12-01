@@ -1,0 +1,128 @@
+[
+  {
+    "id": "S004/R001",
+    "konfiguration": "alt",
+    "antwort": "{\"id\":\"S004/R001\",\"feld\":\"M_treatment\",\"wert\":\"3.47 (0.66)\"}",
+    "zeilen": [
+      {
+        "id": "S004/R001",
+        "feld": "M_treatment",
+        "wert": "3.47 (0.66)"
+      }
+    ],
+    "parse": {
+      "zeilen": 1,
+      "gueltig": 1,
+      "invalid": 0,
+      "beispiele": []
+    },
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 1761,
+      "total_tokens": 1793
+    },
+    "prompt_sha256": "d27f5ac33fe5f5decdc99db7b0b9bfd297b25df1575cf1d8a4fde78a2a7473a4"
+  },
+  {
+    "id": "S004/R001",
+    "konfiguration": "neu",
+    "antwort": "{\"id\":\"S004/R001\",\"struktur\":\"f\"}\n{\"id\":\"S004/R001\",\"feld\":\"F_value\",\"wert\":\"15.57\",\"einheit\":\"\",\"status\":\"present\",\"zitat\":\"F (1,290) = 15.57***\"}\n{\"id\":\"S004/R001\",\"feld\":\"df\",\"wert\":\"1,290\",\"einheit\":\"\",\"status\":\"present\",\"zitat\":\"F (1,290) = 15.57***\"}",
+    "zeilen": [
+      {
+        "id": "S004/R001",
+        "struktur": "f"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "F_value",
+        "wert": "15.57",
+        "einheit": "",
+        "status": "present",
+        "zitat": "F (1,290) = 15.57***"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "df",
+        "wert": "1,290",
+        "einheit": "",
+        "status": "present",
+        "zitat": "F (1,290) = 15.57***"
+      }
+    ],
+    "parse": {
+      "zeilen": 3,
+      "gueltig": 3,
+      "invalid": 0,
+      "beispiele": []
+    },
+    "usage": {
+      "completion_tokens": 121,
+      "prompt_tokens": 1924,
+      "total_tokens": 2045
+    },
+    "prompt_sha256": "52c5b5153722ad8a2b5d81526dd749467cdb16ea6336bee52b2e2b72b0532477"
+  },
+  {
+    "id": "S004/R002",
+    "konfiguration": "alt",
+    "antwort": "{\"id\":\"S004/R002\",\"feld\":\"M_treatment\",\"wert\":\"3.47 (0.66)\"}",
+    "zeilen": [
+      {
+        "id": "S004/R002",
+        "feld": "M_treatment",
+        "wert": "3.47 (0.66)"
+      }
+    ],
+    "parse": {
+      "zeilen": 1,
+      "gueltig": 1,
+      "invalid": 0,
+      "beispiele": []
+    },
+    "usage": {
+      "completion_tokens": 32,
+      "prompt_tokens": 1761,
+      "total_tokens": 1793
+    },
+    "prompt_sha256": "417283c9080cdb7edb707cdc08631036aa19d133b3a73bfcc34566c1c91f1df3"
+  },
+  {
+    "id": "S004/R002",
+    "konfiguration": "neu",
+    "antwort": "{\"id\":\"S004/R002\",\"struktur\":\"f\"}\n{\"id\":\"S004/R002\",\"feld\":\"F_value\",\"wert\":\"15.57\",\"einheit\":\"\",\"status\":\"present\",\"zitat\":\"F (1,290) = 15.57***\"}\n{\"id\":\"S004/R002\",\"feld\":\"df\",\"wert\":\"1,290\",\"einheit\":\"\",\"status\":\"present\",\"zitat\":\"F (1,290) = 15.57***\"}",
+    "zeilen": [
+      {
+        "id": "S004/R002",
+        "struktur": "f"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "F_value",
+        "wert": "15.57",
+        "einheit": "",
+        "status": "present",
+        "zitat": "F (1,290) = 15.57***"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "df",
+        "wert": "1,290",
+        "einheit": "",
+        "status": "present",
+        "zitat": "F (1,290) = 15.57***"
+      }
+    ],
+    "parse": {
+      "zeilen": 3,
+      "gueltig": 3,
+      "invalid": 0,
+      "beispiele": []
+    },
+    "usage": {
+      "completion_tokens": 121,
+      "prompt_tokens": 1924,
+      "total_tokens": 2045
+    },
+    "prompt_sha256": "0bd4ed48be1cef26d3c91f0e3a9a019842979d925fd8253fbd9e222ea77a0aba"
+  }
+]

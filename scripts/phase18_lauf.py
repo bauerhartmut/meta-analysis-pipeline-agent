@@ -106,8 +106,20 @@ def effekte() -> list[dict]:
     return out
 
 
+def lies(pfad: Path) -> str:
+    """Quellen sind teils cp1252, teils UTF-8. Kein errors='replace':
+    Ersatzzeichen wuerden still Text zerstoeren (S004: zwei U+FFFD)."""
+    roh = pfad.read_bytes()
+    for enc in ("utf-8", "cp1252", "latin-1"):
+        try:
+            return roh.decode(enc)
+        except UnicodeDecodeError:
+            continue
+    raise RuntimeError(f"nicht dekodierbar: {pfad}")
+
+
 def fenster(quelle: str, zeile: int) -> str:
-    zeilen = (QUELLEN / quelle).read_text(encoding="utf-8", errors="replace").splitlines()
+    zeilen = lies(QUELLEN / quelle).splitlines()
     a = max(0, zeile - 1 - VOR)
     b = min(len(zeilen), zeile - 1 + NACH)
     return "\n".join(zeilen[a:b])
@@ -202,6 +214,7 @@ def main() -> int:
     g.add_argument("--trocken", action="store_true")
     g.add_argument("--pilot", action="store_true")
     g.add_argument("--voll", action="store_true")
+    ap.add_argument("--nur", default=None, help="nur diese Studie, z.B. S004")
     a = ap.parse_args()
 
     ZIEL.mkdir(parents=True, exist_ok=True)
@@ -223,6 +236,8 @@ def main() -> int:
         return 0
 
     ziel_effekte = bereit[:1] if a.pilot else bereit
+    if a.nur:
+        ziel_effekte = [e for e in bereit if e["id"].startswith(a.nur)]
     async def sammeln():
         ergebnis = []
         for e in ziel_effekte:
@@ -234,7 +249,7 @@ def main() -> int:
         return ergebnis
 
     ergebnis = asyncio.run(sammeln())
-    name = "pilot.json" if a.pilot else "lauf.json"
+    name = "pilot.json" if a.pilot else (f"lauf_{a.nur}.json" if a.nur else "lauf.json")
     (ZIEL / name).write_text(json.dumps(ergebnis, ensure_ascii=False, indent=2),
                              encoding="utf-8")
     print("geschrieben:", ZIEL / name)

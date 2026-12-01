@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Phase 18: Auswertung des Vorher-nachher-Vergleichs.
+"""Phase 18: Auswertung des Vergleichs — mit dem Scorer aus Phase 16.
 
-Metriken wie in der Praeregistrierung festgelegt. `not_applicable`,
-`unverified` und `unresolved` zaehlen als geliefert, nie als FN oder FP.
+Ein Scorer, nicht zwei: `bewerte` und `naehe` kommen aus
+`phase16_scorer.py`. Regeln wie dort: strukturfremde Felder sind FP,
+jede zusätzliche Zeile eines doppelt gelieferten Feldes ist FP,
+`UNSCORABLE` zählt nicht als TP/FP/FN.
 """
 
 from __future__ import annotations
@@ -10,13 +12,17 @@ from __future__ import annotations
 import csv
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from phase16_scorer import bewerte  # noqa: E402
+
 ZIEL = ROOT / "data" / "meta_nachbau" / "phase18_schemavergleich"
 DATEN = ROOT / "data" / "meta_nachbau" / "arxiv_2512.01431" / "daten"
 REF = ROOT / "data" / "meta_nachbau" / "phase14_referenzvalidierung"
-TOL = 0.005
 
 PFLICHT = {
     "mean_sd": ["M_treatment", "SD_treatment", "M_control", "SD_control",
@@ -29,6 +35,8 @@ FELDTYP = {"M_treatment": "mean", "M_control": "mean", "SD_treatment": "sd",
            "SD_control": "sd", "n_treatment": "n", "n_control": "n",
            "M_diff": "md", "SE_diff": "se", "odds_ratio": "or",
            "CI_lower_or": "or", "CI_upper_or": "or", "F_value": "f", "df": "df"}
+NICHT_LAUFFAEHIG = ["S003/R001", "S003/R002", "S005/R001",
+                    "S006/R001", "S006/R002", "S007/R001", "S007/R002"]
 
 
 def gold() -> dict:
@@ -52,10 +60,33 @@ def gold_struktur() -> dict:
     return {e["id"]: e["calculation_method"] for e in s["effekte"]}
 
 
-def parse(zeilen: list[dict]) -> dict:
-    struktur = None
-    felder = {}
-    doppelt = {}
+def gold_g(ident: str) -> float | None:
+    v3 = json.loads((REF / "referenz_v3.json").read_text(encoding="utf-8"))
+    for k in v3.get("korrigiert", []):
+        if k["id"] == ident:
+            return k.get("gold_g_neu")
+    r = json.loads((DATEN / "effect_size_reconstruction.json").read_text(encoding="utf-8"))
+    return next((e["hedge_g"] for e in r["effekte"]
+                 if f"{e['Study_ID']}/{e['Report_ID']}" == ident), None)
+
+
+def zahl(wert) -> float | None:
+    try:
+        return float(str(wert).replace(",", ".").replace("%", "").strip())
+    except Exception:
+        return None
+
+
+def hedges(m1, sd1, n1, m2, sd2, n2):
+    if not all(v and v > 0 for v in (sd1, sd2, n1, n2)):
+        return None
+    sp = math.sqrt(((n1 - 1) * sd1 ** 2 + (n2 - 1) * sd2 ** 2) / (n1 + n2 - 2))
+    return (m1 - m2) / sp * (1 - 3 / (4 * (n1 + n2) - 9))
+
+
+def zeilen_je_feld(zeilen: list[dict]) -> tuple[str | None, dict[str, list[dict]], int]:
+    """Behält jede Zeile. Gibt Struktur, Feld -> Zeilenliste, Duplikatzahl."""
+    struktur, felder, doppelt = None, {}, 0
     for z in zeilen:
         if "struktur" in z:
             struktur = z["struktur"]
@@ -63,158 +94,151 @@ def parse(zeilen: list[dict]) -> dict:
         feld = z.get("feld")
         if not feld:
             continue
-        wert = z.get("wert")
-        try:
-            zahl = float(str(wert).replace(",", ".").replace("%", "").strip())
-        except Exception:
-            zahl = None
         if feld in felder:
-            doppelt[feld] = doppelt.get(feld, 1) + 1
-        felder[feld] = {"wert": zahl, "roh": wert, "einheit": z.get("einheit"),
-                        "status": (z.get("status") or "present").lower(),
-                        "zitat": z.get("zitat")}
-    return {"struktur": struktur, "felder": felder, "doppelt": doppelt}
+            doppelt += 1
+        felder.setdefault(feld, []).append(z)
+    return struktur, felder, doppelt
 
 
-def naehe(ist, soll) -> bool:
-    if ist is None or soll is None:
-        return False
-    typ = "n"
-    if soll == 0:
-        return abs(ist) <= 1e-9
-    return abs(ist - soll) / abs(soll) <= TOL
-
-
-def hedges(m1, sd1, n1, m2, sd2, n2):
-    if not all(v and v > 0 for v in (sd1, sd2, n1, n2)):
-        return None
-    sp = math.sqrt(((n1 - 1) * sd1 ** 2 + (n2 - 1) * sd2 ** 2) / (n1 + n2 - 2))
-    d = (m1 - m2) / sp
-    j = 1 - 3 / (4 * (n1 + n2) - 9)
-    return d * j
-
-
-def kennzahlen(erg: dict, g: dict, gs: dict) -> dict:
+def auswerten(erg: list[dict], g: dict, gs: dict) -> dict:
     details = []
-    tp = fp = fn = uns = 0
-    status_treffer = status_gesamt = 0
+    tp = fp = fn = 0
+    doppelt = 0
+    fremd = 0
     still = 0
-    geliefert = 0
-    alle_geliefert = 0
-    schema_treffer = schema_gesamt = 0
-    b_tp = b_fn = b_uns = 0
-    duplicates = 0
+    geliefert_pflicht = 0
+    alle_zeilen = 0
+    schema_ok = schema_n = 0
     parse_ok = 0
+    status_verteilung: dict[str, int] = {}
+    b_tp = b_fn = b_uns = 0
 
     for eintrag in erg:
+        ident = eintrag["id"]
         if eintrag["zeilen"]:
             parse_ok += 1
-        ident = eintrag["id"]
-        p = parse(eintrag["zeilen"])
+        struktur, felder, d = zeilen_je_feld(eintrag["zeilen"])
+        doppelt += d
+        alle_zeilen += sum(len(v) for v in felder.values())
         soll_struktur = gs.get(ident)
-        soll = g.get(ident, {})
         pflicht = PFLICHT.get(soll_struktur, [])
+        soll = g.get(ident, {})
 
-        duplicates += sum(1 for v in p["doppelt"].values() if v > 1)
-        if p["struktur"] is not None and soll_struktur:
-            schema_gesamt += 1
-            schema_treffer += p["struktur"] == soll_struktur
+        if struktur is not None and soll_struktur:
+            schema_n += 1
+            schema_ok += struktur == soll_struktur
 
         for feld in pflicht:
-            f = p["felder"].get(feld)
-            if f is None:
+            zeilen = felder.get(feld)
+            if not zeilen:
                 still += 1
                 fn += 1
                 details.append({"id": ident, "feld": feld, "zustand": "FN",
                                 "grund": "stillschweigend ausgelassen"})
                 continue
-            geliefert += 1
-            if f["status"] in ("not_applicable", "unverified", "unresolved", "missing"):
-                # Aussage, keine Luecke: kein TP/FP, aber auch kein FN
-                if f["status"] == "missing":
+            geliefert_pflicht += 1
+            for i, z in enumerate(zeilen):
+                st = (z.get("status") or "present").lower()
+                status_verteilung[st] = status_verteilung.get(st, 0) + 1
+                wert = zahl(z.get("wert"))
+                if i > 0:                       # Duplikat: jede weitere Zeile FP
+                    fp += 1
+                    details.append({"id": ident, "feld": feld, "zustand": "FP",
+                                    "grund": "doppelte Extraktion", "wert": z.get("wert")})
+                    continue
+                if st in ("not_applicable", "unverified", "unresolved"):
+                    continue                    # Aussage, keine Lücke
+                if st == "missing":
                     fn += 1
-                uns += 0
-                continue
-            if feld in soll:
-                ok = naehe(f["wert"], soll[feld])
-                tp += ok
-                fp += not ok
-                details.append({"id": ident, "feld": feld,
-                                "ist": f["wert"], "soll": soll[feld],
-                                "zustand": "TP" if ok else "FP"})
-                if f["status"] == "present":
-                    status_treffer += 1
-                status_gesamt += 1
-            else:
-                fp += 1
-                details.append({"id": ident, "feld": feld, "ist": f["wert"],
-                                "soll": None, "zustand": "FP"})
-        alle_geliefert += len(p["felder"])
+                    continue
+                zustand = bewerte("A", FELDTYP.get(feld, "mean"), wert,
+                                  soll.get(feld), ident not in NICHT_LAUFFAEHIG)
+                if zustand == "TP":
+                    tp += 1
+                elif zustand == "FP":
+                    fp += 1
+                else:
+                    fn += 1
+                details.append({"id": ident, "feld": feld, "ist": z.get("wert"),
+                                "soll": soll.get(feld), "zustand": zustand})
 
-        # Ebene B: g aus gelieferten Feldern
+        for feld, zeilen in felder.items():
+            if feld in pflicht:
+                continue
+            if feld in soll or True:            # strukturfremd -> jede Zeile FP
+                for z in zeilen:
+                    fremd += 1
+                    fp += 1
+                    details.append({"id": ident, "feld": feld, "zustand": "FP",
+                                    "grund": "Feld nicht in der Goldstruktur",
+                                    "wert": z.get("wert")})
+
         if soll_struktur == "mean_sd":
             need = ["M_treatment", "SD_treatment", "n_treatment",
                     "M_control", "SD_control", "n_control"]
-            if all(k in p["felder"] and p["felder"][k]["wert"] is not None for k in need):
-                berechnet = hedges(*[p["felder"][k]["wert"] for k in need])
-                soll_g = None
-                v3 = json.loads((REF / "referenz_v3.json").read_text(encoding="utf-8"))
-                for k in v3.get("korrigiert", []):
-                    if k["id"] == ident:
-                        soll_g = k.get("gold_g_neu")
-                if soll_g is None:
-                    soll_g = json.loads((DATEN / "effect_size_reconstruction.json")
-                                        .read_text(encoding="utf-8"))
-                    soll_g = next((e["hedge_g"] for e in soll_g["effekte"]
-                                   if f"{e['Study_ID']}/{e['Report_ID']}" == ident), None)
-                if berechnet is None or soll_g is None:
+            if all(k in felder and zahl(felder[k][0].get("wert")) is not None for k in need):
+                b = hedges(*[zahl(felder[k][0]["wert"]) for k in need])
+                gg = gold_g(ident)
+                if b is None or gg is None:
                     b_uns += 1
+                elif bewerte("B", "g", b, gg, True) == "TP":
+                    b_tp += 1
                 else:
-                    ok = naehe(berechnet, soll_g)
-                    b_tp += ok
-                    b_fn += not ok
-                    details.append({"id": ident, "ebene": "B", "ist": round(berechnet, 6),
-                                    "soll": round(soll_g, 6),
-                                    "zustand": "TP" if ok else "FN"})
+                    b_fn += 1
+            else:
+                b_uns += 1
+        else:
+            b_uns += 1
 
-    p_ = tp / (tp + fp) if (tp + fp) else None
-    r_ = tp / (tp + fn) if (tp + fn) else None
-    return {"TP": tp, "FP": fp, "FN": fn, "UNSCORABLE": uns,
-            "precision": p_, "recall": r_,
-            "f1": (2 * p_ * r_ / (p_ + r_)) if p_ and r_ else None,
-            "pflichtfeld_recall": geliefert / (geliefert + still) if (geliefert + still) else None,
-            "pflichtfeld_precision": (geliefert / alle_geliefert) if alle_geliefert else None,
-            "schema_accuracy": (schema_treffer / schema_gesamt) if schema_gesamt else None,
-            "status_accuracy": (status_treffer / status_gesamt) if status_gesamt else None,
+    p = tp / (tp + fp) if (tp + fp) else None
+    r = tp / (tp + fn) if (tp + fn) else None
+    return {"TP": tp, "FP": fp, "FN": fn,
+            "precision": p, "recall": r,
+            "f1": (2 * p * r / (p + r)) if p and r else None,
+            "pflichtfeld_recall": (geliefert_pflicht /
+                                   (geliefert_pflicht + still)) if (geliefert_pflicht + still) else None,
+            "schema_accuracy": (schema_ok / schema_n) if schema_n else None,
+            "status_accuracy": None,
             "stillschweigend_ausgelassen": still,
-            "gelieferte_pflichtfelder": geliefert,
-            "parse_rate": parse_ok / len(erg) if erg else None,
-            "doppelte_felder": duplicates,
+            "gelieferte_pflichtfelder": geliefert_pflicht,
+            "strukturfremde_zeilen": fremd,
+            "doppelte_zeilen": doppelt,
+            "feldzeilen_gesamt": alle_zeilen,
+            "parse_rate": (parse_ok / len(erg)) if erg else None,
+            "status_verteilung": status_verteilung,
             "ebene_b": {"TP": b_tp, "FN": b_fn, "UNSCORABLE": b_uns},
             "details": details}
 
 
 def main() -> int:
     lauf = json.loads((ZIEL / "lauf.json").read_text(encoding="utf-8"))
+    nach = ZIEL / "lauf_S004.json"
+    if nach.exists():
+        ersetzt = {e["id"] for e in json.loads(nach.read_text(encoding="utf-8"))}
+        neu = json.loads(nach.read_text(encoding="utf-8"))
+        lauf = [e for e in lauf if e["id"] not in ersetzt] + neu
     g, gs = gold(), gold_struktur()
     ergebnis = {}
     for konfig in ("alt", "neu"):
-        teil = [e for e in lauf if e["konfiguration"] == konfig]
-        ergebnis[konfig] = kennzahlen(teil, g, gs)
+        teil = sorted([e for e in lauf if e["konfiguration"] == konfig],
+                      key=lambda x: x["id"])
+        ergebnis[konfig] = auswerten(teil, g, gs)
         k = ergebnis[konfig]
         print(f"\n=== {konfig} ({len(teil)} Effekte) ===")
         print(f"  TP {k['TP']} FP {k['FP']} FN {k['FN']} | P {k['precision']} R {k['recall']}")
-        print(f"  Pflichtfeld-Recall {k['pflichtfeld_recall']}  Precision {k['pflichtfeld_precision']}")
-        print(f"  Schema-Accuracy {k['schema_accuracy']}  Status-Accuracy {k['status_accuracy']}")
-        print(f"  stillschweigend ausgelassen {k['stillschweigend_ausgelassen']}  "
-              f"geliefert {k['gelieferte_pflichtfelder']}")
-        print(f"  Ebene B {k['ebene_b']}")
-        for d in k["details"][:6]:
-            print("   ", d)
+        print(f"  Pflichtfeld-Recall {k['pflichtfeld_recall']}  Schema-Accuracy {k['schema_accuracy']}")
+        print(f"  still {k['stillschweigend_ausgelassen']} | fremd {k['strukturfremde_zeilen']} "
+              f"| doppelt {k['doppelte_zeilen']} | Feldzeilen {k['feldzeilen_gesamt']}")
+        print(f"  Status {k['status_verteilung']}  Parse {k['parse_rate']}  B {k['ebene_b']}")
+        for d in k["details"]:
+            if d["zustand"] == "TP":
+                print("    TP", d["id"], d["feld"], d.get("ist"))
 
+    tokens = sum((e.get("usage") or {}).get("total_tokens", 0) or 0 for e in lauf)
+    ergebnis["tokens_gesamt"] = tokens
     (ZIEL / "auswertung.json").write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
-    print("\ngeschrieben:", ZIEL / "auswertung.json")
+    print(f"\nTokens gesamt: {tokens}")
     return 0
 
 

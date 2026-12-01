@@ -1,111 +1,128 @@
 # Phase 18: Kontrollierter Vorher-nachher-Vergleich — Bericht
 
-Präregistrierung: `801e517b1ed6a12ad54e550404ef284e93975be6f2a40b2dde2144b871fb990c`,
-committet vor dem ersten Aufruf. Nachtrag (Feldnamen-Menü) ebenfalls vor dem
-ersten Aufruf, dokumentiert.
+## Präregistrierung und ein Verfahrensfehler
+
+| Fassung | SHA-256 | Commit |
+|---|---|---|
+| ursprünglich | `801e517b1ed6a12ad54e550404ef284e93975be6f2a40b2dde2144b871fb990c` | `a35bce5` |
+| mit Nachtrag (Feldnamen-Menü) | `833dd4091dab9f283cfe4aaf2cf524185f705dbe0ee30efa5f371f1a78314f2f` | `4a52b35` |
+
+**Der Nachtrag wurde vor dem ersten Aufruf geschrieben, aber erst mit den
+Ergebnissen committet.** Die Git-Historie belegt die Reihenfolge deshalb
+nicht — nur meine Angabe. Das ist ein Verfahrensfehler: Die Präregistrierung
+hätte als eigener Commit vor dem Lauf stehen müssen. Inhaltlich betrifft der
+Nachtrag nur das Feldnamen-Menü, keine Metrik und kein Kriterium.
 
 ## Prüfung A: keine Informationsleckage — bestanden
 
 | Prüfung | Ergebnis |
 |---|---|
-| Textfenster byte-identisch zur Quelle (10 Payloads) | ja |
+| Textfenster identisch mit direkt aus der Quelldatei geschnittenem Fenster (10 Payloads) | ja |
 | Goldzahl im Prompt-Gerüst | keine |
 | Gerüst je Effekt identisch (nach ID-Ersetzung) | ja |
 | `alt`-Prompt ohne Strukturtoken | ja |
 | `neu`-Prompt nennt alle vier Strukturen | ja |
 | `calculation_method`, `gold`, `hedges_g`, `cohens_d` | nicht enthalten |
 
+Die Fensterprüfung schneidet die Quelle jetzt **selbst** (Encoding-Fallback
+utf-8/cp1252/latin-1) und vergleicht nicht mehr gegen die Generatorfunktion.
+
 ## Prüfung B: Unabhängigkeit des Validators — bestanden
 
 Der Phase-17-Validator lief mit blockiertem Zugriff auf `effects_raw.csv`,
 `referenz_v3.json`, `referenz_schema_v1.json` und
-`effect_size_reconstruction.json`: kein Zugriffsversuch, kein Fehler. Er
-bewertet ausschließlich die Agentenausgabe.
+`effect_size_reconstruction.json`: kein Zugriffsversuch, kein Fehler.
 
-## Lauf
+## Ein Datenfehler und seine Folge
 
-5 Effekte × 2 Konfigurationen = 10 Aufrufe, 16.002 Tokens. Gleiches Modell,
-`temperature 0.0`, `max_tokens 1200`, identisches Textfenster.
+S001, S002 und S004 sind **cp1252**, nicht UTF-8. Der erste Lauf las sie mit
+`errors="replace"`; die S004-Payloads enthielten je zwei U+FFFD. Folge: Das
+Modell lieferte für S004/R001 **acht** `F_value`-Zeilen mit je einem `df` —
+scheinbare Duplikate aus zerstörtem Tabellentext.
 
-Ausschlüsse (Quellenverfügbarkeit, nicht Ergebnis): S003/S005 ohne Zahlen im
-Textlayer, S006 ohne Dokument, S007 ohne Tabellenanker — als `UNSCORABLE`,
-nicht als FN.
+Korrektur: Encoding-Fallback, Payloads neu erzeugt (0 Ersatzzeichen), **S004
+neu gelaufen** (4 Aufrufe, gleiche Prompts, gleiche Regeln). Danach liefert
+S004 nur noch 2 Feldzeilen, keine Duplikate. Die Struktur bleibt falsch `f`.
 
-## Ergebnis
+Kosten insgesamt: **14 Aufrufe, 23.864 Tokens**. Im finalen Datensatz:
+10 Aufrufe, 15.494 Tokens (die vier verworfenen S004-Aufrufe: 8.370).
+
+## Ergebnis (finaler Datensatz)
 
 | Metrik | alt | neu |
 |---|---:|---:|
-| TP / FP / FN | 0 / 3 / 19 | 0 / 4 / 18 |
-| Precision / Recall | 0,00 / 0,00 | 0,00 / 0,00 |
+| TP / FP / FN | 0 / **1** / 21 | 0 / **10** / 18 |
+| Precision / Recall / F1 | 0 / 0 / – | 0 / 0 / – |
 | Pflichtfeld-Recall | 0,136 | 0,182 |
-| Pflichtfeld-Precision | 1,00 | 0,40 |
 | Schema-Accuracy | – (keine Deklaration) | **0,40** |
-| Status-Accuracy | 1,00 (degeneriert) | 1,00 (degeneriert) |
+| Status-Accuracy | **nicht definiert** | **nicht definiert** |
+| Statusverteilung | `present` 3 | `present` 4 |
 | stillschweigend ausgelassen | 19 | 18 |
+| strukturfremde Zeilen (als FP) | 0 | **6** |
+| doppelte Zeilen | 0 | 0 |
+| Feldzeilen gesamt | 3 | 10 |
 | Parse-Rate | 0,80 | 1,00 |
-| doppelte Felder | 0 | **2** |
-| Ebene B | 0 TP | 0 TP |
+| Ebene B | 0 TP, 5 UNSCORABLE | 0 TP, 5 UNSCORABLE |
+
+**Status-Accuracy ist nicht definiert, nicht 1,00.** Alle lauffähigen
+Goldfelder sind `present`; das Modell hat ausschließlich `present` vergeben.
+Eine Metrik, die nur den trivialen Fall prüft, ist keine Kalibrierungsmessung.
+Der Befund ist die Statusverteilung: **kein einziges** `unverified`,
+`unresolved` oder `not_applicable` — obwohl S004 die falsche Struktur wählte
+und S001 einen Wert errechnete.
 
 ## Urteil: Phase 18 nicht bestanden
 
 | # | Kriterium | Ergebnis |
 |---|---|---|
-| 1 | Vollständigkeit steigt | **met**, aber marginal (+1 Feld) |
-| 2 | Statusklassifikation korrekt | **nicht aussagekräftig** — 1,00 ist degeneriert: alle lauffähigen Goldfelder sind `present`, kein Feld verlangte `unverified`/`unresolved` |
-| 3 | Extraktions-F1 sinkt nicht | **vakuos** — beide 0,00 |
-| 4 | keine zusätzlichen falschen Werte | **verletzt** — FP 3 → 4 |
+| 1 | Vollständigkeit steigt | met, marginal (+1 Feld: 3 → 4) |
+| 2 | Statusklassifikation korrekt | **nicht messbar** (degeneriert) |
+| 3 | Extraktions-F1 sinkt nicht | **vakuos** (beide 0) |
+| 4 | keine zusätzlichen falschen Werte | **verletzt** — FP 1 → 10 |
 | 5 | `unverified`/`unresolved` nicht als Fehler | eingehalten (keine emittiert) |
-
-Ein Kriterium ist verletzt, zwei sind nicht aussagekräftig. Das ist kein
-Bestanden.
 
 ## Was tatsächlich passiert ist
 
-**1. Das Schema-Prompt erzeugt Konfidenz, nicht Korrektheit.** Beim neuen
-Lauf deklariert das Modell für S001 `md_se` statt `mean_sd` und für S004
-beide Male `f` statt `mean_sd` — Schema-Accuracy 0,40. Es wählt die Struktur,
-die im Text am prominentesten aussieht (F-Tabelle, Mittelwertdifferenz), nicht
-die, aus der der Effekt gerechnet wurde.
+**1. Das Schema-Prompt erzeugt Konfidenz, nicht Korrektheit.** Schema-Accuracy
+0,40: S001 wird `md_se` statt `mean_sd`, S004 beide Male `f` statt `mean_sd`.
+Das Modell wählt die im Text prominenteste Statistik, nicht die, aus der der
+Effekt gerechnet wurde.
 
-**2. Das Modell rechnet, obwohl es ausdrücklich verboten ist.** S001:
-`SE_diff = 1,504` ist exakt 7,61 / 5,06 — aus `M_diff` und `t` zurückgerechnet,
-nicht gelesen.
+**2. Das Modell rechnet, obwohl es verboten ist.** S001: `SE_diff = 1,504` ist
+exakt 7,61 / 5,06 — aus `M_diff` und `t` zurückgerechnet.
 
-**3. Das Modell dupliziert Felder.** S004/R001 liefert acht `F_value`-Zeilen
-mit je einem `df` — genau der Fall „doppelte Extraktion" aus dem
-Phase-16-Test 7. Der Scorer erkennt das (`doppelte_felder: 2`).
+**3. Strukturfremde Felder sind der eigentliche Schaden.** Sechs Zeilen
+gehören nicht zur Goldstruktur und werden als FP gezählt: 2 bei S001
+(`M_diff`, `SE_diff`), 4 bei S004 (`F_value`, `df`). Genau diese Zeilen
+hätten in einer Precision ohne Strukturprüfung als „geliefert" gegolten.
 
-**4. Die Werte stimmen nicht, weil die Quelle sie nicht hergibt.** S002 liefert
-für beide Reports `M_diff = 0,001`; Gold ist 0,014 bzw. −0,059. S004 liefert
-`3,47 (0,66)` als **einen** String statt Zahl — das Textfenster zerlegt die
-Tabelle.
+**4. Die Werte stimmen nicht.** S002 liefert für beide Reports
+`M_diff = 0,001`; Gold ist 0,014 bzw. −0,059. S004 liefert `3,47 (0,66)` als
+String statt Zahl.
 
 **5. Das alte Format degeneriert.** Ohne Schema schreibt das Modell bei S001
-alle Felder in **eine** Zeile (`{...},{...},{...}`), 0 gültige Zeilen. Die
-Parse-Rate 0,80 ist ein Formatartefakt, keine Extraktionsleistung.
+alle Felder in **eine** Zeile, 0 gültige. Die Parse-Rate 0,80 ist ein
+Formatartefakt, keine Extraktionsleistung.
 
-## Wichtige Einschränkung des Designs
+## Wichtige Einschränkung
 
-Die `alt`-Konfiguration ist **nicht der historische Agent**. Sie ist ein
-bewusst nackter Prompt auf demselben Modell. Der Vergleich misst daher
-„nackter Prompt gegen Schema-Prompt", nicht „Phase-5-Agent gegen Phase-18-Agent".
-Der historische Agent hatte ein anderes Ausgabeformat, das parste.
+Die `alt`-Konfiguration ist **nicht der historische Agent**, sondern ein
+bewusst nackter Prompt auf demselben Modell. Der Vergleich misst „nackter
+Prompt gegen Schema-Prompt". Der Phase-5-Agent hatte ein anderes Ausgabeformat,
+das parste.
 
 ## Grenzen
 
-* n = 5 Effekte, ein Modell, ein Durchgang je Konfiguration. Keine
-  Streuungsmessung (Temperatur 0).
-* Textlayer statt Vision: Bei S004 zerlegt der Text die Tabelle. Ein
-  Vision-Lauf könnte anders abschneiden — ist aber nicht gemessen.
-* Status-Accuracy ist strukturell degeneriert und darf nicht als Beleg für
-  kalibrierte Unsicherheit gelesen werden.
+* n = 5 Effekte, ein Modell, ein Durchgang je Konfiguration.
+* Textlayer statt Vision; S004s Tabelle wird im Text zerlegt.
+* Status-Accuracy strukturell degeneriert.
 * Referenz v3 und die Phase-16-Metriken sind unverändert.
 
 ## Konsequenz
 
-Die Vollständigkeitslücke aus Phase 16 ist **nicht** durch ein Prompt-Schema
-zu schließen. Das Modell liefert jetzt Statusangaben, aber es füllt sie mit
-selbstsicheren Fehlern: falsche Struktur, gerechnete Werte, Duplikate. Bevor
-weitere Schemaarbeit Sinn hat, muss die Quelle stimmen — Vision statt
-Textlayer — und die Strukturwahl muss aus der Tabelle belegt werden, nicht
-aus dem Fließtext geraten.
+Die Vollständigkeitslücke aus Phase 16 ist nicht durch ein Prompt-Schema zu
+schließen. Das Modell liefert Statusangaben, füllt sie aber mit
+selbstsicheren Fehlern: falsche Struktur, gerechnete Werte, strukturfremde
+Zeilen. Bevor weitere Schemaarbeit Sinn hat, muss die Quelle stimmen —
+Vision statt Textlayer — und die Strukturwahl aus der Tabelle belegt werden,
+nicht aus dem Fließtext geraten.

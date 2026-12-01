@@ -15,7 +15,7 @@ Stimuli and Procedures                                            Transportation
 two conditions, participants were informed that they          reading it". Participants responded to the items on a
 would read a narrative written by ChatGPT, and in the         five-point scale (1 "Strongly disagree" to 5 "Strongly
 other, they were told that a famous writer wrote the          agree; Alpha = 0.81). Counterarguing was measured
-story. Half of the participants read a story written by       with a four-item scale from Moyer-Gus� and Nabi
+story. Half of the participants read a story written by       with a four-item scale from Moyer-Gusé and Nabi
 ChatGPT, and the other half read a story written by a         (2010). Sample items include "I found myself looking
 human. A short novel, "Two were left" by H. B. Cave,          for flaws in the way information was presented in the
 from Green and Brock (2000), was used as the human-           story". Responses are anchored on the same five-point
@@ -55,7 +55,7 @@ CHATGPT NARRATIVE                                       PREPRINT                
 Table 2
 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables
 
-                                           Message Source                               Message Label                      Message Source �
+                                           Message Source                               Message Label                      Message Source ×
 
                                                                                                                            Message Label
 

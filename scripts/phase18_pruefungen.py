@@ -25,6 +25,7 @@ REF = ROOT / "data" / "meta_nachbau" / "phase14_referenzvalidierung"
 FELDNAMEN = {"M_treatment", "SD_treatment", "M_control", "SD_control",
              "n_treatment", "n_control", "M_diff", "SE_diff", "odds_ratio",
              "CI_lower_or", "CI_upper_or", "F_value", "df"}
+VOR, NACH = 40, 25
 STRUKTUREN = {"mean_sd", "md_se", "or", "f"}
 VERBOTEN = {"calculation_method", "gold", "hedges_g", "cohens_d", "referenz_v3"}
 
@@ -75,8 +76,16 @@ def leckage() -> list[dict]:
         zeile = ANKER[ident][1] if ident in ANKER else None
         erwartet = None
         if quelle:
-            from phase18_lauf import fenster as bau_fenster
-            erwartet = bau_fenster(quelle, zeile)
+            # unabhaengig vom Generator: direkt aus der Quelldatei schneiden
+            roh = (QUELLEN / quelle).read_bytes()
+            for enc in ("utf-8", "cp1252", "latin-1"):
+                try:
+                    text_quelle = roh.decode(enc)
+                    break
+                except UnicodeDecodeError:
+                    continue
+            zl = text_quelle.splitlines()
+            erwartet = "\n".join(zl[max(0, zeile - 1 - VOR):zeile - 1 + NACH])
 
         fenster_ok = erwartet is not None and fenster == erwartet
         gold_im_geruest = sorted(z for z in zahlen if token_enthalten(z, geruest))
