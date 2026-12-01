@@ -1,0 +1,90 @@
+{
+  "kriterien": [
+    {
+      "nr": 1,
+      "name": "S001 Alias Claude -> intervention",
+      "soll": "intervention",
+      "ist": "intervention",
+      "ok": true,
+      "detail": "Pfad ['table 1. compliance by persuasion direction and persuader type (study 1)', 'claude', 'm (sd)'], Alias claude"
+    },
+    {
+      "nr": 2,
+      "name": "S002 Alias vorhanden, Kontrastspalte unresolved",
+      "soll": [
+        true,
+        "unresolved"
+      ],
+      "ist": [
+        true,
+        "unresolved"
+      ],
+      "ok": true,
+      "detail": "Pfad ['chatbot vs. human coefficient']"
+    },
+    {
+      "nr": 3,
+      "name": "S002 Placebo Rolle",
+      "soll": "placebo",
+      "ist": "placebo",
+      "ok": true,
+      "detail": "nicht comparator, nicht intervention"
+    },
+    {
+      "nr": 4,
+      "name": "S002 Header-Pfade",
+      "soll": "3/3",
+      "ist": "0/3",
+      "ok": false,
+      "detail": "ist: [['chatbot vs. human coefficient'], ['se'], ['p-value']]"
+    },
+    {
+      "nr": 5,
+      "name": "S004 Alias AI -> intervention",
+      "soll": "intervention",
+      "ist": "intervention",
+      "ok": true,
+      "detail": "Pfad ['message source', 'ai', 'm (sd)'], Alias ai"
+    },
+    {
+      "nr": 6,
+      "name": "Unbekannter Alias -> keine Zuordnung",
+      "soll": "unresolved",
+      "ist": "unresolved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "nr": 7,
+      "name": "Gleiches Label, andere Rolle",
+      "soll": [
+        "intervention",
+        "active_comparator"
+      ],
+      "ist": [
+        "intervention",
+        "active_comparator"
+      ],
+      "ok": true,
+      "detail": "S004 vs. synthetische Studie S999"
+    }
+  ],
+  "effektzeile": {
+    "studie": "S001",
+    "arm_intervention": "S001_A1",
+    "arm_comparator": "S001_A2",
+    "M_t": 67.52,
+    "SD_t": 20.21,
+    "M_c": 59.91,
+    "SD_c": 19.44,
+    "n": [
+      354,
+      354
+    ],
+    "g": 0.383379,
+    "gold": 0.0554,
+    "abweichung": 0.327979,
+    "relativ": 5.9202
+  },
+  "bestanden": "6/7"
+}

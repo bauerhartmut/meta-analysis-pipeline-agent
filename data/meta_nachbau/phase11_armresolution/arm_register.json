@@ -1,0 +1,105 @@
+{
+  "hinweis": "Aliase nur mit Beleg. Keine globalen Regeln - jede Zuordnung gilt nur fuer ihre Studie. S999 ist synthetisch und als solche markiert.",
+  "studien": [
+    {
+      "study_id": "S001",
+      "arms": [
+        {
+          "arm_id": "S001_A1",
+          "canonical_role": "intervention",
+          "aliases": ["LLM Persuasion", "Claude", "Claude 3.5 Sonnet"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S001.txt", "description": "LLM persuaders were powered by Claude 3.5 Sonnet"},
+            {"source": "table_header", "belegt_in": "A_S001_T1.txt", "description": "Spalte 0 traegt den Kopf 'Claude M (SD)'"}
+          ]
+        },
+        {
+          "arm_id": "S001_A2",
+          "canonical_role": "comparator",
+          "aliases": ["Human Persuasion", "Human"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S001.txt", "description": "Quiz takers interacted with a human persuader"}
+          ]
+        },
+        {
+          "arm_id": "S001_A3",
+          "canonical_role": "none",
+          "aliases": ["Solo Quiz"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S001.txt", "description": "completed the quiz independently, without external interaction"}
+          ]
+        }
+      ]
+    },
+    {
+      "study_id": "S002",
+      "arms": [
+        {
+          "arm_id": "S002_A1",
+          "canonical_role": "intervention",
+          "aliases": ["AI chatbot", "Chatbot"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S002.txt", "description": "text-based conversations with an AI chatbot using Claude 3.5 Sonnet"}
+          ]
+        },
+        {
+          "arm_id": "S002_A2",
+          "canonical_role": "comparator",
+          "aliases": ["Human persuasion", "Human"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S002.txt", "description": "video featuring a human advocate"}
+          ]
+        },
+        {
+          "arm_id": "S002_A3",
+          "canonical_role": "placebo",
+          "aliases": ["Placebo", "Placebo condition"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S002.txt", "description": "Participants watched a video unrelated to immigration"}
+          ],
+          "contrast_note": "Placebo kann in einem Kontrast der Vergleichsarm sein, ist aber kein Comparator im Sinne der Fragestellung."
+        }
+      ]
+    },
+    {
+      "study_id": "S004",
+      "arms": [
+        {
+          "arm_id": "S004_A1",
+          "canonical_role": "intervention",
+          "aliases": ["ChatGPT", "AI"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S004.txt", "description": "ChatGPT-generated versions of human narratives"}
+          ]
+        },
+        {
+          "arm_id": "S004_A2",
+          "canonical_role": "comparator",
+          "aliases": ["human"],
+          "evidence": [
+            {"source": "methods", "belegt_in": "B_S004.txt", "description": "human-generated narratives from existing research"}
+          ]
+        }
+      ]
+    },
+    {
+      "study_id": "S999",
+      "synthetisch": true,
+      "zweck": "Prueft, dass das Register studienspezifisch arbeitet: 'AI' ist hier aktive Vergleichsintervention.",
+      "arms": [
+        {
+          "arm_id": "S999_A1",
+          "canonical_role": "intervention",
+          "aliases": ["Chatbot"],
+          "evidence": [{"source": "synthetisch", "belegt_in": "-", "description": "konstruierter Fall"}]
+        },
+        {
+          "arm_id": "S999_A2",
+          "canonical_role": "active_comparator",
+          "aliases": ["AI"],
+          "evidence": [{"source": "synthetisch", "belegt_in": "-", "description": "konstruierter Fall"}]
+        }
+      ]
+    }
+  ]
+}
