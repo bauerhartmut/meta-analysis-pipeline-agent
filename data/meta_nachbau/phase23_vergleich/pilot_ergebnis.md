@@ -93,13 +93,14 @@ Ursache der Klasse 4):
   Das Gold-n ist 354. Damit fehlt das Pflichtfeld `n`; das ist ein
   Vertrags-/Quellenproblem, kein Beweis für eine falsche Zeile.
 - **S004/R001, B:** B nennt die Vertragszeile `Policy Support`, nimmt aber
-  `3.98 (1.07)` aus der Zeile `Individual Solution` (`S004.txt`, Zeile 368)
-  und `381` aus `F(1,381)` (Zeile 372), nicht aus einem Arm-n; `4.21` wird
-  als `Human` bezeichnet. Die richtige Policy-Support-Zeile trägt
-  `4.21 (0.51)` und `4.17 (0.62)` (`S004.txt`, Zeile 371); `174` ist im
-  Textlayer nicht gedruckt. Das ist eine **falsche Quellenzuordnung im
-  Kandidatenpool**, die der Validator wegen Werten/Armen abgelehnt hat.
-  Wäre sie freigegeben worden, wäre sie Klasse 3.
+  `3.98 (1.07)` aus `Attribution - Social Solution` (Study 2; visuell
+  S. 7; die Textlayer-Zeile 368 ist verschoben) und `381` aus `F(1,381)`
+  (Study 3), nicht aus einem Arm-n. Die Tabelle fuehrt `Human` vor `AI`:
+  Policy Support ist Human `4.21 (0.51)` und AI `4.17 (0.62)`. B legt das
+  Human-Paar in `M_treatment` und das Social-Solution-AI-Paar in
+  `M_control`/`Human`; `174` ist nicht gedruckt. Das ist eine **falsche
+  Zeilen- und Armzuordnung im Kandidatenpool**, die der Validator
+  abgelehnt hat. Wäre sie freigegeben worden, wäre sie Klasse 3.
 - **S004/R001, A:** A1 wählt die Struktur `f` (ANOVA) statt `mean_sd`; A2
   liefert nur `F_value` und `df`, keine Mittelwerte/SDs. Die Ablehnung ist
   ein Strukturfehler, keine korrekte Enthaltung.

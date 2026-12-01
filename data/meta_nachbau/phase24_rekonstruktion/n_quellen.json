@@ -1,0 +1,14 @@
+{
+  "S001/R001": {
+    "zustand": "widerspruch",
+    "wert": null,
+    "beleg": "S001.pdf S. 7, Table 1: keine Arm-n-Spalte; t(695)",
+    "detail": "t(695) impliziert bei gleichen Varianzen 697 Beobachtungen; die Gold-n sind damit nicht vereinbar. Kein Tabellen-n."
+  },
+  "S004/R001": {
+    "zustand": "widerspruch",
+    "wert": null,
+    "beleg": "S004.pdf S. 7, Table 2, Study 2: kein Arm-n; F(1,343)",
+    "detail": "F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+  }
+}

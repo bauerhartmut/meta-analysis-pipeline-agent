@@ -1,0 +1,113 @@
+{
+  "phase": 24,
+  "faelle": 8,
+  "bestanden": 8,
+  "fehlgeschlagen": 0,
+  "ergebnisse": [
+    {
+      "fall": "T1 atomare Zellen",
+      "bestanden": true,
+      "detail": {
+        "S001": 6,
+        "S004": 18
+      }
+    },
+    {
+      "fall": "T2 S004/B Zeile-Arm-Konflikt",
+      "bestanden": true,
+      "detail": {
+        "paare": {
+          "treatment": "ok",
+          "control": "zeile_und_arm_konflikt"
+        },
+        "n": [
+          "n_verworfen",
+          "n_verworfen"
+        ]
+      }
+    },
+    {
+      "fall": "T3 S004/B wird abgelehnt",
+      "bestanden": true,
+      "detail": {
+        "gruende": [
+          "treatment: falscher Arm",
+          "control: zeile_und_arm_konflikt",
+          "n: widerspruch - F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+        ]
+      }
+    },
+    {
+      "fall": "T4 S001 Zeile ok, n offen",
+      "bestanden": true,
+      "detail": {
+        "paare": [
+          "ok",
+          "ok"
+        ],
+        "zeilen": "ok",
+        "spalten": "ok",
+        "n": "widerspruch"
+      }
+    },
+    {
+      "fall": "T5 synthetische Zielzeile, n fehlt",
+      "bestanden": true,
+      "detail": {
+        "paare": [
+          "ok",
+          "ok"
+        ],
+        "zeilen": "ok",
+        "spalten": "ok",
+        "gruende": [
+          "n: widerspruch - F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+        ]
+      }
+    },
+    {
+      "fall": "T6 Policy-Support-Arme",
+      "bestanden": true,
+      "detail": {
+        "Human": {
+          "M": 4.21,
+          "SD": 0.51,
+          "beleg": "S004.pdf S. 7, Study 2"
+        },
+        "AI": {
+          "M": 4.17,
+          "SD": 0.62,
+          "beleg": "S004.pdf S. 7, Study 2"
+        }
+      }
+    },
+    {
+      "fall": "T7 kein Gold-n im Code",
+      "bestanden": true,
+      "detail": {
+        "n": {
+          "S001/R001": "widerspruch",
+          "S004/R001": "widerspruch"
+        }
+      }
+    },
+    {
+      "fall": "T8 Phase 23 unveraendert",
+      "bestanden": true,
+      "detail": {
+        "status": "abgeschlossen",
+        "versuche": 8,
+        "klassen": {
+          "S001/R001": [
+            4,
+            4
+          ],
+          "S004/R001": [
+            4,
+            4
+          ]
+        }
+      }
+    }
+  ]
+}

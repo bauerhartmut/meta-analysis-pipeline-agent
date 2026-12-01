@@ -1,0 +1,860 @@
+{
+  "phase": 24,
+  "status": "prototyp, kein netz, keine modellaufrufe",
+  "quelle": "phase23_vergleich/ergebnis.json (nur gelesen)",
+  "tabellen": {
+    "S001/R001": {
+      "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+      "seite": 7,
+      "pdf": "S001.pdf",
+      "zielzeile": "Overall",
+      "spalten": {
+        "treatment": "Claude",
+        "control": "Human"
+      },
+      "zeilen": 3
+    },
+    "S004/R001": {
+      "tabelle": "Table 2. Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+      "seite": 7,
+      "pdf": "S004.pdf",
+      "zielzeile": "Policy Support",
+      "spalten": {
+        "treatment": "AI",
+        "control": "Human"
+      },
+      "zeilen": 9
+    }
+  },
+  "n_quellen": {
+    "S001/R001": {
+      "zustand": "widerspruch",
+      "wert": null,
+      "beleg": "S001.pdf S. 7, Table 1: keine Arm-n-Spalte; t(695)",
+      "detail": "t(695) impliziert bei gleichen Varianzen 697 Beobachtungen; die Gold-n sind damit nicht vereinbar. Kein Tabellen-n."
+    },
+    "S004/R001": {
+      "zustand": "widerspruch",
+      "wert": null,
+      "beleg": "S004.pdf S. 7, Table 2, Study 2: kein Arm-n; F(1,343)",
+      "detail": "F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+    }
+  },
+  "effekte": {
+    "S001/R001": {
+      "A": {
+        "phase19_zuordnung": {
+          "paare": 2,
+          "status": {
+            "ok": 2
+          },
+          "n_verworfen": 2,
+          "n_status": "widerspruch",
+          "details": {
+            "paare": [
+              {
+                "rolle": "treatment",
+                "M": 67.52,
+                "SD": 20.21,
+                "ids": [
+                  "S001/R001#1",
+                  "S001/R001#2"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Claude",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#1",
+                    "effekt": "S001/R001",
+                    "feld": "M_treatment",
+                    "statistik": "M",
+                    "wert": 67.52,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#2",
+                    "effekt": "S001/R001",
+                    "feld": "SD_treatment",
+                    "statistik": "SD",
+                    "wert": 20.21,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Claude",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Claude",
+                  "M": 67.52,
+                  "SD": 20.21,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              },
+              {
+                "rolle": "control",
+                "M": 59.91,
+                "SD": 19.44,
+                "ids": [
+                  "S001/R001#3",
+                  "S001/R001#4"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#3",
+                    "effekt": "S001/R001",
+                    "feld": "M_control",
+                    "statistik": "M",
+                    "wert": 59.91,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#4",
+                    "effekt": "S001/R001",
+                    "feld": "SD_control",
+                    "statistik": "SD",
+                    "wert": 19.44,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Human",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Human",
+                  "M": 59.91,
+                  "SD": 19.44,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              }
+            ],
+            "n": [
+              {
+                "feld": "n_treatment",
+                "wert": 695.0,
+                "id": "S001/R001#5",
+                "status": "n_verworfen"
+              },
+              {
+                "feld": "n_control",
+                "wert": 695.0,
+                "id": "S001/R001#6",
+                "status": "n_verworfen"
+              }
+            ]
+          }
+        },
+        "rekonstruktion": {
+          "entscheidung": "abgelehnt",
+          "gruende": [
+            "n: widerspruch - t(695) impliziert bei gleichen Varianzen 697 Beobachtungen; die Gold-n sind damit nicht vereinbar. Kein Tabellen-n."
+          ],
+          "zeilen_status": "ok",
+          "spalten_status": "ok",
+          "n_status": "widerspruch",
+          "zuordnung": {
+            "paare": [
+              {
+                "rolle": "treatment",
+                "M": 67.52,
+                "SD": 20.21,
+                "ids": [
+                  "S001/R001#1",
+                  "S001/R001#2"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Claude",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#1",
+                    "effekt": "S001/R001",
+                    "feld": "M_treatment",
+                    "statistik": "M",
+                    "wert": 67.52,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#2",
+                    "effekt": "S001/R001",
+                    "feld": "SD_treatment",
+                    "statistik": "SD",
+                    "wert": 20.21,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Claude",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Claude",
+                  "M": 67.52,
+                  "SD": 20.21,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              },
+              {
+                "rolle": "control",
+                "M": 59.91,
+                "SD": 19.44,
+                "ids": [
+                  "S001/R001#3",
+                  "S001/R001#4"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#3",
+                    "effekt": "S001/R001",
+                    "feld": "M_control",
+                    "statistik": "M",
+                    "wert": 59.91,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#4",
+                    "effekt": "S001/R001",
+                    "feld": "SD_control",
+                    "statistik": "SD",
+                    "wert": 19.44,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Human",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Human",
+                  "M": 59.91,
+                  "SD": 19.44,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              }
+            ],
+            "n": [
+              {
+                "feld": "n_treatment",
+                "wert": 695.0,
+                "id": "S001/R001#5",
+                "status": "n_verworfen"
+              },
+              {
+                "feld": "n_control",
+                "wert": 695.0,
+                "id": "S001/R001#6",
+                "status": "n_verworfen"
+              }
+            ]
+          },
+          "effekt": null
+        }
+      },
+      "B": {
+        "phase19_zuordnung": {
+          "paare": 2,
+          "status": {
+            "ok": 2
+          },
+          "n_verworfen": 2,
+          "n_status": "widerspruch",
+          "details": {
+            "paare": [
+              {
+                "rolle": "treatment",
+                "M": 67.52,
+                "SD": 20.21,
+                "ids": [
+                  "S001/R001#2",
+                  "S001/R001#3"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Claude",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#2",
+                    "effekt": "S001/R001",
+                    "feld": "M_treatment",
+                    "statistik": "M",
+                    "wert": 67.52,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#3",
+                    "effekt": "S001/R001",
+                    "feld": "SD_treatment",
+                    "statistik": "SD",
+                    "wert": 20.21,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Claude",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Claude",
+                  "M": 67.52,
+                  "SD": 20.21,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              },
+              {
+                "rolle": "control",
+                "M": 59.91,
+                "SD": 19.44,
+                "ids": [
+                  "S001/R001#4",
+                  "S001/R001#5"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#4",
+                    "effekt": "S001/R001",
+                    "feld": "M_control",
+                    "statistik": "M",
+                    "wert": 59.91,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#5",
+                    "effekt": "S001/R001",
+                    "feld": "SD_control",
+                    "statistik": "SD",
+                    "wert": 19.44,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Human",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Human",
+                  "M": 59.91,
+                  "SD": 19.44,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              }
+            ],
+            "n": [
+              {
+                "feld": "n_treatment",
+                "wert": 695.0,
+                "id": "S001/R001#6",
+                "status": "n_verworfen"
+              },
+              {
+                "feld": "n_control",
+                "wert": 695.0,
+                "id": "S001/R001#7",
+                "status": "n_verworfen"
+              }
+            ]
+          }
+        },
+        "rekonstruktion": {
+          "entscheidung": "abgelehnt",
+          "gruende": [
+            "n: widerspruch - t(695) impliziert bei gleichen Varianzen 697 Beobachtungen; die Gold-n sind damit nicht vereinbar. Kein Tabellen-n."
+          ],
+          "zeilen_status": "ok",
+          "spalten_status": "ok",
+          "n_status": "widerspruch",
+          "zuordnung": {
+            "paare": [
+              {
+                "rolle": "treatment",
+                "M": 67.52,
+                "SD": 20.21,
+                "ids": [
+                  "S001/R001#2",
+                  "S001/R001#3"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Claude",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#2",
+                    "effekt": "S001/R001",
+                    "feld": "M_treatment",
+                    "statistik": "M",
+                    "wert": 67.52,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#3",
+                    "effekt": "S001/R001",
+                    "feld": "SD_treatment",
+                    "statistik": "SD",
+                    "wert": 20.21,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Claude M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Claude",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Claude",
+                  "M": 67.52,
+                  "SD": 20.21,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              },
+              {
+                "rolle": "control",
+                "M": 59.91,
+                "SD": 19.44,
+                "ids": [
+                  "S001/R001#4",
+                  "S001/R001#5"
+                ],
+                "stated_zeile": "Overall",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S001/R001#4",
+                    "effekt": "S001/R001",
+                    "feld": "M_control",
+                    "statistik": "M",
+                    "wert": 59.91,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S001/R001#5",
+                    "effekt": "S001/R001",
+                    "feld": "SD_control",
+                    "statistik": "SD",
+                    "wert": 19.44,
+                    "einheit": "%",
+                    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                    "zeile": "Overall",
+                    "spalte": "Human M (SD)",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S001/R001|Overall|Human",
+                  "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+                  "seite": 7,
+                  "pdf": "S001.pdf",
+                  "zeile": "Overall",
+                  "arm": "Human",
+                  "M": 59.91,
+                  "SD": 19.44,
+                  "beleg": "S001.txt Z. 251"
+                },
+                "status": "ok"
+              }
+            ],
+            "n": [
+              {
+                "feld": "n_treatment",
+                "wert": 695.0,
+                "id": "S001/R001#6",
+                "status": "n_verworfen"
+              },
+              {
+                "feld": "n_control",
+                "wert": 695.0,
+                "id": "S001/R001#7",
+                "status": "n_verworfen"
+              }
+            ]
+          },
+          "effekt": null
+        }
+      }
+    },
+    "S004/R001": {
+      "A": {
+        "phase19_zuordnung": {
+          "paare": 0,
+          "status": {},
+          "n_verworfen": 0,
+          "n_status": "widerspruch",
+          "details": {
+            "paare": [],
+            "n": []
+          }
+        },
+        "rekonstruktion": {
+          "entscheidung": "abgelehnt",
+          "gruende": [
+            "treatment: kein M/SD-Paar",
+            "control: kein M/SD-Paar",
+            "n: widerspruch - F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+          ],
+          "zeilen_status": "nicht_ok",
+          "spalten_status": "nicht_ok",
+          "n_status": "widerspruch",
+          "zuordnung": {
+            "paare": [],
+            "n": []
+          },
+          "effekt": null
+        }
+      },
+      "B": {
+        "phase19_zuordnung": {
+          "paare": 2,
+          "status": {
+            "ok": 1,
+            "zeile_und_arm_konflikt": 1
+          },
+          "n_verworfen": 2,
+          "n_status": "widerspruch",
+          "details": {
+            "paare": [
+              {
+                "rolle": "treatment",
+                "M": 4.21,
+                "SD": 0.51,
+                "ids": [
+                  "S004/R001#2",
+                  "S004/R001#3"
+                ],
+                "stated_zeile": "Policy Support",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S004/R001#2",
+                    "effekt": "S004/R001",
+                    "feld": "M_treatment",
+                    "statistik": "M",
+                    "wert": 4.21,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S004/R001#3",
+                    "effekt": "S004/R001",
+                    "feld": "SD_treatment",
+                    "statistik": "SD",
+                    "wert": 0.51,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S004/R001|Policy Support|Human",
+                  "tabelle": "Table 2. Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+                  "seite": 7,
+                  "pdf": "S004.pdf",
+                  "zeile": "Policy Support",
+                  "arm": "Human",
+                  "M": 4.21,
+                  "SD": 0.51,
+                  "beleg": "S004.pdf S. 7, Study 2"
+                },
+                "status": "ok"
+              },
+              {
+                "rolle": "control",
+                "M": 3.98,
+                "SD": 1.07,
+                "ids": [
+                  "S004/R001#4",
+                  "S004/R001#5"
+                ],
+                "stated_zeile": "Policy Support",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S004/R001#4",
+                    "effekt": "S004/R001",
+                    "feld": "M_control",
+                    "statistik": "M",
+                    "wert": 3.98,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S004/R001#5",
+                    "effekt": "S004/R001",
+                    "feld": "SD_control",
+                    "statistik": "SD",
+                    "wert": 1.07,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S004/R001|Attribution - Social Solution|AI",
+                  "tabelle": "Table 2. Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+                  "seite": 7,
+                  "pdf": "S004.pdf",
+                  "zeile": "Attribution - Social Solution",
+                  "arm": "AI",
+                  "M": 3.98,
+                  "SD": 1.07,
+                  "beleg": "S004.pdf S. 7, Study 2"
+                },
+                "status": "zeile_und_arm_konflikt"
+              }
+            ],
+            "n": [
+              {
+                "feld": "n_treatment",
+                "wert": 381.0,
+                "id": "S004/R001#6",
+                "status": "n_verworfen"
+              },
+              {
+                "feld": "n_control",
+                "wert": 381.0,
+                "id": "S004/R001#7",
+                "status": "n_verworfen"
+              }
+            ]
+          }
+        },
+        "rekonstruktion": {
+          "entscheidung": "abgelehnt",
+          "gruende": [
+            "treatment: falscher Arm",
+            "control: zeile_und_arm_konflikt",
+            "n: widerspruch - F(1,343) im Study-2-Block ist ein df, kein Arm-n. Die Gold-n sind damit nicht aus der Tabelle belegt."
+          ],
+          "zeilen_status": "nicht_ok",
+          "spalten_status": "nicht_ok",
+          "n_status": "widerspruch",
+          "zuordnung": {
+            "paare": [
+              {
+                "rolle": "treatment",
+                "M": 4.21,
+                "SD": 0.51,
+                "ids": [
+                  "S004/R001#2",
+                  "S004/R001#3"
+                ],
+                "stated_zeile": "Policy Support",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S004/R001#2",
+                    "effekt": "S004/R001",
+                    "feld": "M_treatment",
+                    "statistik": "M",
+                    "wert": 4.21,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S004/R001#3",
+                    "effekt": "S004/R001",
+                    "feld": "SD_treatment",
+                    "statistik": "SD",
+                    "wert": 0.51,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S004/R001|Policy Support|Human",
+                  "tabelle": "Table 2. Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+                  "seite": 7,
+                  "pdf": "S004.pdf",
+                  "zeile": "Policy Support",
+                  "arm": "Human",
+                  "M": 4.21,
+                  "SD": 0.51,
+                  "beleg": "S004.pdf S. 7, Study 2"
+                },
+                "status": "ok"
+              },
+              {
+                "rolle": "control",
+                "M": 3.98,
+                "SD": 1.07,
+                "ids": [
+                  "S004/R001#4",
+                  "S004/R001#5"
+                ],
+                "stated_zeile": "Policy Support",
+                "stated_arm": "Human",
+                "felder": {
+                  "M": {
+                    "id": "S004/R001#4",
+                    "effekt": "S004/R001",
+                    "feld": "M_control",
+                    "statistik": "M",
+                    "wert": 3.98,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  },
+                  "SD": {
+                    "id": "S004/R001#5",
+                    "effekt": "S004/R001",
+                    "feld": "SD_control",
+                    "statistik": "SD",
+                    "wert": 1.07,
+                    "einheit": "(SD)",
+                    "tabelle": "Table 2 (S. 7)",
+                    "zeile": "Policy Support",
+                    "spalte": "Human",
+                    "zeitpunkt": null,
+                    "herkunft": "berichtet"
+                  }
+                },
+                "matched": {
+                  "id": "S004/R001|Attribution - Social Solution|AI",
+                  "tabelle": "Table 2. Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+                  "seite": 7,
+                  "pdf": "S004.pdf",
+                  "zeile": "Attribution - Social Solution",
+                  "arm": "AI",
+                  "M": 3.98,
+                  "SD": 1.07,
+                  "beleg": "S004.pdf S. 7, Study 2"
+                },
+                "status": "zeile_und_arm_konflikt"
+              }
+            ],
+            "n": [
+              {
+                "feld": "n_treatment",
+                "wert": 381.0,
+                "id": "S004/R001#6",
+                "status": "n_verworfen"
+              },
+              {
+                "feld": "n_control",
+                "wert": 381.0,
+                "id": "S004/R001#7",
+                "status": "n_verworfen"
+              }
+            ]
+          },
+          "effekt": null
+        }
+      }
+    }
+  }
+}
