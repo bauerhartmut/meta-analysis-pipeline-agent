@@ -1,0 +1,9 @@
+{
+  "prompt_sha256": "d30dab1587ccebec9d828bb00c2b4a107c83a7423d4432e082d2c628ed05baa9",
+  "antwort_sha256": "9b3c940bd2c548518d7e368fa929c4f8bb377086407d33fef9a47ea2b7bf9d5b",
+  "usage": {
+    "completion_tokens": 900,
+    "prompt_tokens": 2335,
+    "total_tokens": 3235
+  }
+}

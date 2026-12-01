@@ -1,0 +1,28 @@
+[
+  {
+    "id": "S004/R001#1",
+    "effekt": "S004/R001",
+    "feld": "F_value",
+    "statistik": "F",
+    "wert": 13.42,
+    "einheit": null,
+    "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+    "zeile": "Transportation",
+    "spalte": "Message Source",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S004/R001#2",
+    "effekt": "S004/R001",
+    "feld": "df",
+    "statistik": "df",
+    "wert": 1.343,
+    "einheit": null,
+    "tabelle": "Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+    "zeile": "Transportation",
+    "spalte": "Message Source",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  }
+]

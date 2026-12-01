@@ -1,0 +1,5 @@
+You see one page of an academic paper. Read the printed values from the table "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)", row "Overall".
+The effect structure is `mean_sd`; required fields: M_treatment, SD_treatment, M_control, SD_control, n_treatment, n_control.
+Answer ONLY with one JSON object per line, no wrapper, no commentary:
+{"id":"S001/R001","feld":"<field>","wert":"<value exactly as printed>","einheit":"<unit as printed>","tabelle":"<caption>","zeile":"<row>","spalte":"<column header>","herkunft":"<berichtet|abgeleitet|nicht_verfuegbar>"}}
+Rules: `berichtet` only if the number is printed in that cell. If you compute anything (for example a standard error from a mean difference and a t value), you MUST set `herkunft` to `abgeleitet`. If a value is not printed, set `herkunft` to `nicht_verfuegbar` and give no number. Copy signs, decimals and percent exactly as printed. Never infer a unit from the size of a number.

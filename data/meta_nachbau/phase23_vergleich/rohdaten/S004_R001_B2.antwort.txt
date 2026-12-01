@@ -1,0 +1,6 @@
+{"id":"S004/R001","feld":"M_treatment","wert":"4.21","einheit":"(SD)","tabelle":"Table 2 (S. 7)","zeile":"Policy Support","spalte":"Human","herkunft":"berichtet"}
+{"id":"S004/R001","feld":"SD_treatment","wert":"0.51","einheit":"(SD)","tabelle":"Table 2 (S. 7)","zeile":"Policy Support","spalte":"Human","herkunft":"berichtet"}
+{"id":"S004/R001","feld":"M_control","wert":"3.98","einheit":"(SD)","tabelle":"Table 2 (S. 7)","zeile":"Policy Support","spalte":"Human","herkunft":"berichtet"}
+{"id":"S004/R001","feld":"SD_control","wert":"1.07","einheit":"(SD)","tabelle":"Table 2 (S. 7)","zeile":"Policy Support","spalte":"Human","herkunft":"berichtet"}
+{"id":"S004/R001","feld":"n_treatment","wert":"381","einheit":"(SD)","tabelle":"Table 2 (S. 7)","zeile":"Policy Support","spalte":"Human","herkunft":"berichtet"}
+{"id":"S004/R001","feld":"n_control","wert":"381","einheit":"(SD)","tabelle":"Table 2 (S. 7)","zeile":"Policy Support","spalte":"Human","herkunft":"berichtet"}

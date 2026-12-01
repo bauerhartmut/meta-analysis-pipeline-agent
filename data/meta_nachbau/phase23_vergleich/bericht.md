@@ -1,6 +1,12 @@
 # Phase 23 — Audit vor dem ersten Modellaufruf
 
-**Kein Modellaufruf.** Es gibt kein `ergebnis.json`. Die Präregistrierung
+> **Nachtrag nach dem Pilotlauf (2026-12-01):** Der Lauf ist ausgeführt.
+> 8 Aufrufe, A und B je Klasse 4, 0/2 Freigaben. Ergebnis und
+> Quellenprüfung: `pilot_ergebnis.md`. Die folgenden Abschnitte sind der
+> eingefrorene Vorlauf; sie wurden nach dem Lauf nicht verändert.
+
+**Stand vor dem Lauf.** Zum Auditzeitpunkt gab es keinen Modellaufruf und
+kein `ergebnis.json`. Die Präregistrierung
 liegt unverändert vor; die vor dem Lauf nötigen Präzisierungen stehen im
 **Nachtrag 01** (`nachtrag_01.md`) und in `abweichung_04.md`. Die
 wissenschaftlichen Grundlagen — Code, Schema, PDFs und Textlayer — sind über
@@ -270,11 +276,11 @@ versehentlicher Start ist damit ausgeschlossen, nicht nur durch Disziplin.
 | Plan und Runner erzeugen denselben Prompt | maschinell geprüft (Audit 3a) |
 | Rohantwort, Kandidaten und Entscheidung sind getrennt | maschinell geprüft (Audit 4a) |
 | Die richtige Interpretation realer Paper wird zuverlässig gefunden | **nicht belegt** |
-| Die Architektur verbessert die Extraktionsleistung | **nicht getestet** |
+| Die Architektur verbessert die Extraktionsleistung | **nicht belegt; Pilot 0/2** |
 | Die vier Effekte sind vier unabhängige Studien | **nein — drei Studien, zwei PDFs** |
 
-Die letzten drei Zeilen brauchen den Lauf. Bis dahin bleibt Phase 22 ein
-Architekturprototyp, kein Wirksamkeitsnachweis.
+Der Lauf liegt vor: A und B erreichen je 0/2; die Architektur bleibt ein
+Prototyp, kein Wirksamkeitsnachweis. Details: `pilot_ergebnis.md`.
 
 ## Grenzen
 
@@ -294,7 +300,8 @@ Architekturprototyp, kein Wirksamkeitsnachweis.
 - **Zeile, Spalte und Zeitpunkt sind Modellangaben.** Klasse 1 prüft ihre
   Konsistenz mit dem Vertrag; unabhängig gegen das PDF geprüft wird nur die
   Tabelle (Caption/Textlayer). Eine echte externe Zeilen- und Spaltenprüfung
-  bleibt dem Lauf und einer separaten Quellenprüfung vorbehalten.
+  bleibt einer separaten Quellenprüfung vorbehalten; im Pilot gab es 0
+  Freigaben und damit 0 freigabebezogene PDF-Prüfungen.
 - **Die Gegenbeispiele sind synthetisch.** Sie belegen die Regelanwendung,
   nicht die Leistung auf realen Tabellen.
 - **Ein Modell.** Die Aussage gilt für `qwen3-vl-30b-a3b-instruct-awq` bei
@@ -318,3 +325,8 @@ im selben Design.
 Antworten eine Klasse oder Toleranz zu verschieben, ist der eigentliche
 Fehler. `nachtrag_01.md` §8 hält fest: Nach `ergebnis.json` wird berichtet,
 nicht nachjustiert.
+
+**Nachtrag:** Der Lauf ist ausgeführt. Die Empfehlung ist damit erledigt;
+das Ergebnis ist 0/2 (A/B Klasse 4). Aus diesem Pilot folgt keine
+Produktionsfreigabe; der nächste Schritt ist ein unabhängiger Test mit
+weiteren Studien (`pilot_ergebnis.md` §8).

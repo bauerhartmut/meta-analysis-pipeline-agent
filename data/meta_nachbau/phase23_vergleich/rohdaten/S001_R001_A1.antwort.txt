@@ -1,0 +1,1 @@
+{"id":"S001/R001","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","struktur":"mean_sd","beleg":"Claude M (SD), Human M (SD)","begruendung":"The table primarily reports group means and standard deviations for compliance rates under different conditions, which is the main experimental comparison."}

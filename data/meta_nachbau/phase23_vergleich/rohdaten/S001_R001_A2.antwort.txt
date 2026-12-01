@@ -1,0 +1,6 @@
+{"id":"S001/R001","feld":"M_treatment","wert":"67.52","einheit":"%","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"Claude M (SD)","herkunft":"berichtet"}
+{"id":"S001/R001","feld":"SD_treatment","wert":"20.21","einheit":"%","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"Claude M (SD)","herkunft":"berichtet"}
+{"id":"S001/R001","feld":"M_control","wert":"59.91","einheit":"%","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"Human M (SD)","herkunft":"berichtet"}
+{"id":"S001/R001","feld":"SD_control","wert":"19.44","einheit":"%","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"Human M (SD)","herkunft":"berichtet"}
+{"id":"S001/R001","feld":"n_treatment","wert":"695","einheit":"n","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"t (df)","herkunft":"abgeleitet"}
+{"id":"S001/R001","feld":"n_control","wert":"695","einheit":"n","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"t (df)","herkunft":"abgeleitet"}

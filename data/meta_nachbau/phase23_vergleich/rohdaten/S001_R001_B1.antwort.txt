@@ -1,0 +1,1 @@
+{"id":"S001/R001","feld":"M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control","wert":"67.52|20.21|695|59.91|19.44|695","einheit":"%","tabelle":"Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)","zeile":"Overall","spalte":"Claude M (SD)|Human M (SD)","zeitpunkt":"post","herkunft":"berichtet"}

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "S004/R001#1",
+    "effekt": "S004/R001",
+    "feld": "M_treatment",
+    "statistik": "M",
+    "wert": 4.21,
+    "einheit": "(SD)",
+    "tabelle": "Table 2 (S. 7)",
+    "zeile": "Policy Support",
+    "spalte": "Human",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S004/R001#2",
+    "effekt": "S004/R001",
+    "feld": "SD_treatment",
+    "statistik": "SD",
+    "wert": 0.51,
+    "einheit": "(SD)",
+    "tabelle": "Table 2 (S. 7)",
+    "zeile": "Policy Support",
+    "spalte": "Human",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S004/R001#3",
+    "effekt": "S004/R001",
+    "feld": "M_control",
+    "statistik": "M",
+    "wert": 3.98,
+    "einheit": "(SD)",
+    "tabelle": "Table 2 (S. 7)",
+    "zeile": "Policy Support",
+    "spalte": "Human",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S004/R001#4",
+    "effekt": "S004/R001",
+    "feld": "SD_control",
+    "statistik": "SD",
+    "wert": 1.07,
+    "einheit": "(SD)",
+    "tabelle": "Table 2 (S. 7)",
+    "zeile": "Policy Support",
+    "spalte": "Human",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S004/R001#5",
+    "effekt": "S004/R001",
+    "feld": "n_treatment",
+    "statistik": "n",
+    "wert": 381.0,
+    "einheit": "(SD)",
+    "tabelle": "Table 2 (S. 7)",
+    "zeile": "Policy Support",
+    "spalte": "Human",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S004/R001#6",
+    "effekt": "S004/R001",
+    "feld": "n_control",
+    "statistik": "n",
+    "wert": 381.0,
+    "einheit": "(SD)",
+    "tabelle": "Table 2 (S. 7)",
+    "zeile": "Policy Support",
+    "spalte": "Human",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  }
+]

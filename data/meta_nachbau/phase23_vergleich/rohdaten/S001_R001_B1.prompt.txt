@@ -1,0 +1,20 @@
+You see one page of an academic paper. A meta-analysis needs exactly one
+effect with this contract:
+
+- target outcome: compliance rate
+- timepoint: post
+- treatment arm: Claude
+- control arm: Human
+- required statistics: M_treatment, SD_treatment, n_treatment, M_control, SD_control, n_control
+- calculation method: mean_sd
+
+List every candidate cell on this page that could serve this contract.
+Do not compute anything. Do not choose a "best" value.
+
+Answer ONLY with one JSON object per line, no wrapper, no commentary:
+{"id":"S001/R001","feld":"<M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control|M_diff|SE_diff|odds_ratio|F_value|df>","wert":"<value exactly as printed>","einheit":"<unit as printed>","tabelle":"<caption exactly as printed>","zeile":"<row label exactly as printed>","spalte":"<column header exactly as printed>","zeitpunkt":"<pre|post|unbestimmt>","herkunft":"<berichtet|abgeleitet|nicht_verfuegbar>"}
+
+Rules: `berichtet` only if the number is printed in that cell. If a required
+statistic does not appear on the page, answer
+{"id":"S001/R001","nicht_verfuegbar":true,"grund":"<one sentence>"}.
+Never infer a unit from the size of a number.

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "S004/R001#1",
+    "effekt": "S004/R001",
+    "feld": "M_treatment|SD_treatment|n_treatment|M_control|SD_control|n_control",
+    "statistik": "unbekannt",
+    "wert": null,
+    "einheit": "5-point Likert scale",
+    "tabelle": "Table 2 Results of the two-way ANOVA models examining message source and label's effects on the outcome variables",
+    "zeile": "Attitudes towards character (Nimk)",
+    "spalte": "AI|Human",
+    "zeitpunkt": "post",
+    "herkunft": "berichtet"
+  }
+]

@@ -1,0 +1,80 @@
+[
+  {
+    "id": "S001/R001#1",
+    "effekt": "S001/R001",
+    "feld": "M_treatment",
+    "statistik": "M",
+    "wert": 67.52,
+    "einheit": "%",
+    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+    "zeile": "Overall",
+    "spalte": "Claude M (SD)",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S001/R001#2",
+    "effekt": "S001/R001",
+    "feld": "SD_treatment",
+    "statistik": "SD",
+    "wert": 20.21,
+    "einheit": "%",
+    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+    "zeile": "Overall",
+    "spalte": "Claude M (SD)",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S001/R001#3",
+    "effekt": "S001/R001",
+    "feld": "M_control",
+    "statistik": "M",
+    "wert": 59.91,
+    "einheit": "%",
+    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+    "zeile": "Overall",
+    "spalte": "Human M (SD)",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S001/R001#4",
+    "effekt": "S001/R001",
+    "feld": "SD_control",
+    "statistik": "SD",
+    "wert": 19.44,
+    "einheit": "%",
+    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+    "zeile": "Overall",
+    "spalte": "Human M (SD)",
+    "zeitpunkt": null,
+    "herkunft": "berichtet"
+  },
+  {
+    "id": "S001/R001#5",
+    "effekt": "S001/R001",
+    "feld": "n_treatment",
+    "statistik": "n",
+    "wert": 695.0,
+    "einheit": "n",
+    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+    "zeile": "Overall",
+    "spalte": "t (df)",
+    "zeitpunkt": null,
+    "herkunft": "abgeleitet"
+  },
+  {
+    "id": "S001/R001#6",
+    "effekt": "S001/R001",
+    "feld": "n_control",
+    "statistik": "n",
+    "wert": 695.0,
+    "einheit": "n",
+    "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+    "zeile": "Overall",
+    "spalte": "t (df)",
+    "zeitpunkt": null,
+    "herkunft": "abgeleitet"
+  }
+]
