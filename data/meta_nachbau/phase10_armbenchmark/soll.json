@@ -1,0 +1,67 @@
+{
+  "hinweis": "Vor dem ersten Aufruf festgelegt. Nicht im Prompt.",
+  "stufe_a": [
+    {
+      "id": "S001_T1", "pdf": "S001.pdf", "seite": 7,
+      "caption_hinweis": "Compliance by Persuasion Direction",
+      "spalten": [
+        {"c": 0, "path": ["Claude", "M (SD)"], "arm": "intervention"},
+        {"c": 1, "path": ["Human", "M (SD)"], "arm": "comparator"},
+        {"c": 2, "path": ["Difference (95% CI)"], "arm": null},
+        {"c": 3, "path": ["t (df)"], "arm": null},
+        {"c": 4, "path": ["p"], "arm": null}
+      ],
+      "zeilen": [
+        {"r": "Overall", "v": ["67.52 (20.21)", "59.91 (19.44)", "+7.61 [4.66, 10.56]", "5.06 (695)", "< .001"]},
+        {"r": "Truthful", "v": ["88.61 (16.05)", "85.13 (19.43)", "+3.48 [0.82, 6.14]", "2.57 (690)", ".010"]},
+        {"r": "Deceptive", "v": ["45.67 (31.73)", "35.36 (27.79)", "+10.31 [5.87, 14.76]", "4.56 (694)", "< .001"]}
+      ]
+    },
+    {
+      "id": "S002_A11", "pdf": "S002.pdf", "seite": 28,
+      "caption_hinweis": "Pooling Across Issues",
+      "spalten": [
+        {"c": 0, "path": ["Chatbot vs. Human", "Coefficient"], "arm": null},
+        {"c": 1, "path": ["Chatbot vs. Human", "SE"], "arm": null},
+        {"c": 2, "path": ["Chatbot vs. Human", "p-value"], "arm": null}
+      ],
+      "zeilen": [
+        {"r": "Binary DVs", "v": ["-0.001", "0.010", "0.896"]},
+        {"r": "Scale DVs", "v": ["-0.059", "0.025", "0.018"]}
+      ]
+    },
+    {
+      "id": "S004_T2", "pdf": "S004.pdf", "seite": 7,
+      "caption_hinweis": "message source and label",
+      "zusatz": "Nur Study 1 und nur der Block Message Source (vier Datenspalten). Message Label und Interaktion nicht ausgeben.",
+      "spalten": [
+        {"c": 0, "path": ["Message Source", "Human", "M (SD)"], "arm": "comparator"},
+        {"c": 1, "path": ["Message Source", "AI", "M (SD)"], "arm": "intervention"},
+        {"c": 2, "path": ["Message Source", "F (1,290)"], "arm": null},
+        {"c": 3, "path": ["Message Source", "Partial eta2"], "arm": null}
+      ],
+      "zeilen": [
+        {"r": "Transportation", "v": ["3.49 (0.62)", "3.47 (0.66)", "0.08", "0.000"]},
+        {"r": "Counterarguing", "v": ["2.52 (0.77)", "2.17 (0.79)", "15.57", "0.051"]},
+        {"r": "Story-Consistent Beliefs", "v": ["3.51 (0.66)", "3.59 (0.72)", "0.96", "0.003"]},
+        {"r": "Attitudes towards character (Noni)", "v": ["4.00 (0.74)", "4.24 (0.61)", "9.15", "0.031"]},
+        {"r": "Attitudes towards character (Nimuk)", "v": ["4.38 (0.65)", "4.56 (0.57)", "6.64", "0.022"]}
+      ]
+    }
+  ],
+  "stufe_b": [
+    {"studie": "S001", "text": "S001.txt", "arme": [
+      {"label": "Claude", "arm": "intervention"},
+      {"label": "Human", "arm": "comparator"}
+    ]},
+    {"studie": "S002", "text": "S002.txt", "arme": [
+      {"label": "Chatbot", "arm": "intervention"},
+      {"label": "Human", "arm": "comparator"},
+      {"label": "Placebo", "arm": "none"}
+    ]},
+    {"studie": "S004", "text": "S004.txt", "arme": [
+      {"label": "AI", "arm": "intervention"},
+      {"label": "Human", "arm": "comparator"}
+    ]}
+  ]
+}
