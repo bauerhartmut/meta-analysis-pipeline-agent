@@ -92,8 +92,9 @@ Das ist die saubere Trennung, die Phase 23 noch nicht hatte:
 ```
 
 Ein späteres `belegt` braucht zusätzlich eine Provenienzart
-(`protokoll`, `supplement`, `autorentext`, `register` oder `test`) und eine
-nichtleere Belegstelle; der Code prüft beides. Es gibt **keine 354 und
+(`protokoll`, `supplement`, `autorentext`, `register`) und eine nichtleere
+Belegstelle; der Code prüft beides. `test` ist nur über den expliziten
+Test-Override erlaubt, nicht über `n_quellen.json`. Es gibt **keine 354 und
 keine 174 im Code**; der Test T10 prüft das. Wenn
 eine spätere Phase ein n aus einem Studienprotokoll, einem Supplement oder
 einer anderen Stelle belegt, wird es dort mit Zitat und Fundstelle

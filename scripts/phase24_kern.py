@@ -238,8 +238,10 @@ def rekonstruiere(ident: str, kandidaten: list[dict], n_daten: dict | None = Non
             gruende.append(f"{rolle}: falscher Arm")
     n_quelle_daten = n_daten or n_quelle(ident)
     if n_quelle_daten.get("zustand") == "belegt":
-        if n_quelle_daten.get("art") not in ("protokoll", "supplement",
-                                             "autorentext", "register", "test"):
+        arten = {"protokoll", "supplement", "autorentext", "register"}
+        if n_daten is not None:
+            arten.add("test")
+        if n_quelle_daten.get("art") not in arten:
             gruende.append("n: belegt ohne Provenienzart")
         if not str(n_quelle_daten.get("beleg") or "").strip():
             gruende.append("n: belegt ohne Belegstelle")
