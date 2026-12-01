@@ -5,9 +5,9 @@
 **Neue Hashes:** `scripts/phase23_prompts.py`
 `d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc`;
 `scripts/phase23_auswertung.py`
-`72a0192ec84a4c83b102eabcbb345e349eba95ac59e32846c48493edeee0a286`;
+`a38b61bb7a2a6eb4e07b4cb5f9c2fd634b8b4ea6c647c1e2d0542e628f96a8a8`;
 `scripts/phase23_lauf.py`
-`df2bedcc4a66f98fcead0b621f6183ad8d5062a4aad593d67bb7b00793ff27a0`;
+`3304cadc06cb6686e250443d9543fd601a380efa28d45a07121dfbc6b9c60632`;
 `scripts/phase23_plan.py`
 `4254ad4ec2be59ee73cab9ea45ba297b0e2986fd8c8d3c0d3f1fef9302b61346`;
 `scripts/phase22_tests.py`
@@ -94,6 +94,13 @@ denselben Stellen scheitert wie in Phase 22.
   wortgleich im Quelltext stehen; ein beliebiger Satz ist keine Caption.
 - **Retry:** Ein HTTP-Fehler wird einmal wiederholt; global höchstens zehn
   Versuche. Das ist die Obergrenze aus der Präregistrierung §8.
+- **Zeitpunkt:** S004 druckt `post`; ein fehlender oder unbestimmter
+  Zeitpunkt ist dort Klasse 3. S001 ist quellenstill und bleibt die
+  dokumentierte Ausnahme.
+- **Caption-Form:** `Table 2 shows...` trägt die richtige Nummer, ist aber
+  keine gedruckte Caption und ergibt Klasse 3.
+- **Pflichtliste:** Der Runner verlangt eine feste Liste; eine Teilmenge der
+  Hashliste besteht den Preflight nicht.
 
 ## 5. Warum das keine nachträgliche Ergebnisanpassung ist
 

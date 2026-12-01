@@ -1,7 +1,7 @@
 {
   "phase": "23-Audit-vor-Lauf",
   "status": "bestanden",
-  "zeitpunkt": "2026-12-01T13:13:07+01:00",
+  "zeitpunkt": "2026-12-01T13:19:17+01:00",
   "pruefungen": [
     {
       "kennung": "1a",
@@ -295,6 +295,27 @@
       }
     },
     {
+      "kennung": "7c",
+      "frage": "Erzwingt Klasse 1 den gedruckten Zeitpunkt?",
+      "status": "bestanden",
+      "befund": "S004 druckt `post`; ein fehlender oder unbestimmter Zeitpunkt ist dort Klasse 3. S001 ist quellenstill und bleibt die dokumentierte Ausnahme.",
+      "evidenz": {
+        "ohne": 3,
+        "unbestimmt": 3,
+        "s001_pflicht": false,
+        "s004_pflicht": true
+      }
+    },
+    {
+      "kennung": "7d",
+      "frage": "Ist eine Satz-Tabelle mit Nummer eine Caption?",
+      "status": "bestanden",
+      "befund": "`Table 2 shows...` traegt die richtige Nummer, ist aber keine gedruckte Caption. Die Auswahlpruefung verlangt Caption-Form.",
+      "evidenz": {
+        "klasse": 3
+      }
+    },
+    {
       "kennung": "8",
       "frage": "Sind die eingefrorenen Hashes aktuell und dokumentiert?",
       "status": "bestanden",
@@ -320,10 +341,11 @@
       "kennung": "8b",
       "frage": "Prueft der Runner eine vollstaendige Hashliste?",
       "status": "bestanden",
-      "befund": "Die Hashliste umfasst Code, Schema, PDFs und Textlayer; der Runner lehnt eine leere oder abweichende Liste ab.",
+      "befund": "Die Hashliste umfasst Code, Schema, PDFs und Textlayer; eine Teilmenge ohne phase22_kern wird abgelehnt.",
       "evidenz": {
         "dateien": 19,
-        "preflight": []
+        "preflight": [],
+        "teilmenge_abgelehnt": true
       }
     }
   ],

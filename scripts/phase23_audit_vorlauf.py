@@ -33,7 +33,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from phase22_kern import (BASIS, STATISTIK, lade_schema, lade_v4,  # noqa: E402
                           vertrag_bauen)
 from phase23_auswertung import (klassifiziere, lade_gold, pdf_vorhanden,  # noqa: E402
-                                quelle_belegbar, tabellenzeile_belegt)
+                                quelle_belegbar, tabellenzeile_belegt,
+                                zeitpunkt_pflicht)
 from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
 from phase23_prompts import prompt_b_bauen, sha  # noqa: E402
 import phase23_lauf as lauf  # noqa: E402
@@ -60,22 +61,29 @@ def sha_datei(rel: str) -> str:
 
 def kand(feld: str, wert, spalte: str, einheit: str = "1-5",
          tabelle: str | None = "Table 2", zeile: str = "Policy Support",
-         zeitpunkt: str = "post", herkunft: str = "berichtet") -> dict:
+         zeitpunkt: str | None = "post", herkunft: str = "berichtet") -> dict:
     return {"id": f"S004#{feld}#{spalte}", "effekt": "S004/R001", "feld": feld,
             "statistik": STATISTIK.get(feld, "unbekannt"), "wert": wert,
             "einheit": einheit, "tabelle": tabelle, "zeile": zeile,
             "spalte": spalte, "zeitpunkt": zeitpunkt, "herkunft": herkunft}
 
 
-def s004_satz(m_treatment: float = 4.17, tabelle: str | None = "Table 2") -> list[dict]:
+def s004_satz(m_treatment: float = 4.17, tabelle: str | None = "Table 2",
+              zeitpunkt: str | None = "post") -> list[dict]:
     """Ein vollstaendiger, kohaerenter S004/R001-Satz mit den Goldwerten."""
     return [
-        kand("M_treatment", m_treatment, "AI M (SD)", tabelle=tabelle),
-        kand("SD_treatment", 0.62, "AI M (SD)", tabelle=tabelle),
-        kand("n_treatment", 174, "AI M (SD)", einheit="n", tabelle=tabelle),
-        kand("M_control", 4.21, "Human M (SD)", tabelle=tabelle),
-        kand("SD_control", 0.51, "Human M (SD)", tabelle=tabelle),
-        kand("n_control", 174, "Human M (SD)", einheit="n", tabelle=tabelle),
+        kand("M_treatment", m_treatment, "AI M (SD)", tabelle=tabelle,
+             zeitpunkt=zeitpunkt),
+        kand("SD_treatment", 0.62, "AI M (SD)", tabelle=tabelle,
+             zeitpunkt=zeitpunkt),
+        kand("n_treatment", 174, "AI M (SD)", einheit="n", tabelle=tabelle,
+             zeitpunkt=zeitpunkt),
+        kand("M_control", 4.21, "Human M (SD)", tabelle=tabelle,
+             zeitpunkt=zeitpunkt),
+        kand("SD_control", 0.51, "Human M (SD)", tabelle=tabelle,
+             zeitpunkt=zeitpunkt),
+        kand("n_control", 174, "Human M (SD)", einheit="n", tabelle=tabelle,
+             zeitpunkt=zeitpunkt),
     ]
 
 
@@ -416,24 +424,32 @@ def main() -> int:
             "klasse": pool_trick["klasse"],
             "tabelle_belegt": pool_trick["tabelle_durch_caption_belegt"]})
 
+    ohne_zeit = lauf.bewerte("S004/R001", s004_satz(zeitpunkt=None),
+                             v, "S004.pdf", g)
+    unbestimmt = lauf.bewerte("S004/R001", s004_satz(zeitpunkt="unbestimmt"),
+                              v, "S004.pdf", g)
+    pruefe("7c", "Erzwingt Klasse 1 den gedruckten Zeitpunkt?",
+           ohne_zeit["klasse"] == 3 and unbestimmt["klasse"] == 3
+           and not zeitpunkt_pflicht("S001/R001")
+           and zeitpunkt_pflicht("S004/R001"),
+           "S004 druckt `post`; ein fehlender oder unbestimmter Zeitpunkt ist "
+           "dort Klasse 3. S001 ist quellenstill und bleibt die dokumentierte "
+           "Ausnahme.",
+           {"ohne": ohne_zeit["klasse"], "unbestimmt": unbestimmt["klasse"],
+            "s001_pflicht": zeitpunkt_pflicht("S001/R001"),
+            "s004_pflicht": zeitpunkt_pflicht("S004/R001")})
+
+    satz_tabelle = "Table 2 shows the results of the ANOVA models."
+    satz_tab = lauf.bewerte("S004/R001", s004_satz(tabelle=satz_tabelle),
+                            v, "S004.pdf", g)
+    pruefe("7d", "Ist eine Satz-Tabelle mit Nummer eine Caption?",
+           satz_tab["klasse"] == 3,
+           "`Table 2 shows...` traegt die richtige Nummer, ist aber keine "
+           "gedruckte Caption. Die Auswahlpruefung verlangt Caption-Form.",
+           {"klasse": satz_tab["klasse"]})
+
     # 8. Hashliste und Einfrieren -------------------------------------------
-    dateien = [
-        "scripts/phase22_kern.py", "scripts/phase22_lauf.py",
-        "scripts/phase22_tests.py", "scripts/phase19_vision.py",
-        "scripts/phase23_prompts.py", "scripts/phase23_auswertung.py",
-        "scripts/phase23_lauf.py", "scripts/phase23_plan.py",
-        "scripts/phase23_blind.py",
-        "data/meta_nachbau/phase21_gold_v4/referenz_v4.json",
-        "data/meta_nachbau/phase20_definition/definitionen.json",
-        "data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json",
-        "data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv",
-        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.pdf",
-        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.pdf",
-        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.txt",
-        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.txt",
-        "data/meta_nachbau/phase23_vergleich/praeregistrierung.md",
-        "data/meta_nachbau/phase23_vergleich/nachtrag_01.md",
-    ]
+    dateien = list(lauf.PFLICHT_DATEIEN)
     hashes = {rel: sha_datei(rel) for rel in dateien if (ROOT / rel).exists()}
     (ZIEL / "eingefroren.json").write_text(
         json.dumps({"phase": 23, "status": "vor dem ersten Modellaufruf",
@@ -470,12 +486,22 @@ def main() -> int:
            {"stale": stale, "nicht_dokumentiert": nicht_dokumentiert,
             "eingefroren": "eingefroren.json"})
 
+    teil = ZIEL / "_tmp_eingefroren_teil.json"
+    try:
+        teil.write_text(json.dumps({"dateien": {
+            k: v for k, v in hashes.items() if k != "scripts/phase22_kern.py"}}
+        ), encoding="utf-8")
+        teil_preflight = lauf.pruefe_eingefroren(teil)
+    finally:
+        teil.unlink(missing_ok=True)
     preflight = lauf.pruefe_eingefroren()
     pruefe("8b", "Prueft der Runner eine vollstaendige Hashliste?",
-           (not preflight) and len(hashes) >= 19,
-           "Die Hashliste umfasst Code, Schema, PDFs und Textlayer; der Runner "
-           "lehnt eine leere oder abweichende Liste ab.",
-           {"dateien": len(hashes), "preflight": preflight})
+           (not preflight) and bool(teil_preflight)
+           and set(lauf.PFLICHT_DATEIEN) <= set(hashes),
+           "Die Hashliste umfasst Code, Schema, PDFs und Textlayer; eine "
+           "Teilmenge ohne phase22_kern wird abgelehnt.",
+           {"dateien": len(hashes), "preflight": preflight,
+            "teilmenge_abgelehnt": bool(teil_preflight)})
 
     # Abschluss --------------------------------------------------------------
     fehler = [p for p in PRUEFUNGEN if p["status"] == "fehlgeschlagen"]

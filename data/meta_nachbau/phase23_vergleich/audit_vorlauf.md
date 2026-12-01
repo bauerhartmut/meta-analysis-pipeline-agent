@@ -1,6 +1,6 @@
 # Audit vor dem ersten Modellaufruf — Phase 23
 
-**Status: bestanden** (22/22 Prüfungen bestanden)
+**Status: bestanden** (24/24 Prüfungen bestanden)
 
 Kein Modellaufruf. Die Prüfung ist lesend; sie belegt die Vergleichbarkeit, nicht die Wirksamkeit.
 
@@ -26,7 +26,9 @@ Kein Modellaufruf. Die Prüfung ist lesend; sie belegt die Vergleichbarkeit, nic
 | 6d | Bestaetigt der Trockenlauf die neue Klassifikation? | bestanden | Beide Phase-19-Antworten sind Klasse 4: Die Quelle traegt den Effekt, die Antwort nicht. |
 | 7 | Sind die fuenf Klassen korrekt operationalisiert? | bestanden | Klasse 1 prueft die ausgewaehlten Werte; ein falscher ausgewaehlter Wert ergibt Klasse 3. Ohne Antwort und mit belegbarer Quelle ergibt Klasse 4, ohne Belegbarkeit Klasse 2. Eine Freigabe ohne Tabellenpruefung ergibt Klasse 3, nicht Klasse 1. |
 | 7b | Kann ein Pool-Satz eine fehlende Tabelle verdecken? | bestanden | Ein beliebiger Paper-Satz ist keine Tabellen-Caption. Sechs korrekte Werte ohne Tabelle plus ein nicht ausgewaehlter Distraktor mit Paper-Satz ergeben Klasse 3, nicht Klasse 1. |
+| 7c | Erzwingt Klasse 1 den gedruckten Zeitpunkt? | bestanden | S004 druckt `post`; ein fehlender oder unbestimmter Zeitpunkt ist dort Klasse 3. S001 ist quellenstill und bleibt die dokumentierte Ausnahme. |
+| 7d | Ist eine Satz-Tabelle mit Nummer eine Caption? | bestanden | `Table 2 shows...` traegt die richtige Nummer, ist aber keine gedruckte Caption. Die Auswahlpruefung verlangt Caption-Form. |
 | 8 | Sind die eingefrorenen Hashes aktuell und dokumentiert? | bestanden | Die Praeregistrierung nennt fuer phase22_kern und phase22_tests aeltere Hashes. Beide sind durch Abweichung 03 bzw. Nachtrag 01 dokumentiert; alle anderen Hashes stimmen. |
-| 8b | Prueft der Runner eine vollstaendige Hashliste? | bestanden | Die Hashliste umfasst Code, Schema, PDFs und Textlayer; der Runner lehnt eine leere oder abweichende Liste ab. |
+| 8b | Prueft der Runner eine vollstaendige Hashliste? | bestanden | Die Hashliste umfasst Code, Schema, PDFs und Textlayer; eine Teilmenge ohne phase22_kern wird abgelehnt. |
 
 Die Rohdaten stehen in `audit_vorlauf.json`; die Hashliste für den Runner-Preflight in `eingefroren.json`.

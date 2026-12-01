@@ -40,6 +40,14 @@ KLASSEN = {
     5: "nicht entscheidbar: Vertrag unvollstaendig oder Quelle fehlt",
 }
 
+# S001, Table 1 druckt keinen Zeitpunkt; dort ist `unbestimmt` keine Luecke.
+# S004 druckt `post`; ein fehlender Zeitpunkt ist dort eine falsche Zuordnung.
+ZEITPUNKT_STILL = {"S001/R001"}
+
+
+def zeitpunkt_pflicht(ident: str) -> bool:
+    return ident not in ZEITPUNKT_STILL
+
 
 def einheitenbewusst(geliefert: float, gold: float) -> float:
     """Toleriert den bekannten Prozent-/Proportionswechsel, nicht Beliebiges."""
@@ -84,6 +92,20 @@ def caption_ist_tabellenreferenz(caption: str | None) -> bool:
     """
     t = norm(caption)
     return len(t) >= 25 and bool(re.match(r"^(table|tabelle)\b", t))
+
+
+def tabellen_caption_form(text: str | None) -> bool:
+    """Ist die Tabellenangabe eine Caption, kein Satz ueber die Tabelle?
+
+    `Table 2` und `Table 2. Means...` sind Captions; `Table 2 shows...` ist
+    ein Satz. Die Nummer allein reicht fuer die Quellenzuordnung nicht.
+    """
+    t = norm(text)
+    m = re.match(r"^(table|tabelle)\s*([a-z]?\.?\s*\d+)\s*(.*)$", t)
+    if not m:
+        return False
+    rest = m.group(3).strip()
+    return not rest or rest[0] in ".:;(-–—" or rest[0].isupper()
 
 
 def tabellenzeile_belegt(pdf: str, caption: str | None) -> bool:
@@ -137,7 +159,8 @@ def pool_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
 
 
 def auswahl_ist_korrekt(auswahl: dict, vertrag: dict, gold: dict,
-                        tabelle_belegt: bool = False) -> tuple[bool, list[str]]:
+                        tabelle_belegt: bool = False,
+                        zeitpunkt_erforderlich: bool = True) -> tuple[bool, list[str]]:
     """Prueft genau die Werte, aus denen der Effekt gebaut wird.
 
     Wert, Zeile, Herkunft, Tabelle und Zeitpunkt. Die Armspalte ist bereits
@@ -168,10 +191,15 @@ def auswahl_ist_korrekt(auswahl: dict, vertrag: dict, gold: dict,
             if ist_tab:
                 if ist_tab != soll_tab:
                     gruende.append(f"{f} Tabelle {ist_tab} statt {soll_tab}")
+                elif not tabellen_caption_form(k.get("tabelle")):
+                    gruende.append(f"{f} Tabelle keine Caption-Form")
             elif not (tabelle_belegt and caption_ist_tabellenreferenz(k.get("tabelle"))):
                 gruende.append(f"{f} Tabelle fehlt oder ist nicht belegt")
         zp = norm(k.get("zeitpunkt"))
-        if zp and zp not in ("unbestimmt", "unklar", "nicht_verfuegbar") \
+        if zeitpunkt_erforderlich:
+            if zp not in ("pre", "post") or zp != norm(vertrag["zeitpunkt"]):
+                gruende.append(f"{f} Zeitpunkt {k.get('zeitpunkt')!r}")
+        elif zp and zp not in ("unbestimmt", "unklar", "nicht_verfuegbar") \
                 and zp != norm(vertrag["zeitpunkt"]):
             gruende.append(f"{f} Zeitpunkt {k.get('zeitpunkt')!r}")
     return (not gruende), sorted(set(gruende))
@@ -210,7 +238,8 @@ def bewerte(ident: str, ks: list[dict], vertrag: dict, pdf: str,
     belegt = any(tabellenzeile_belegt(pdf, k.get("tabelle")) for k in ausgewaehlt)
     pool_ok, pool_gruende = pool_ist_korrekt(ident, ks, vertrag, gold)
     auswahl_ok, auswahl_gruende = auswahl_ist_korrekt(
-        aus, vertrag, gold, tabelle_belegt=belegt)
+        aus, vertrag, gold, tabelle_belegt=belegt,
+        zeitpunkt_erforderlich=zeitpunkt_pflicht(ident))
     traegt = quelle_belegbar(vertrag, gold)
     hat_pdf = pdf_vorhanden(ident)
     klasse = klassifiziere(vertrag, urteil, auswahl_ok, traegt, hat_pdf, belegt)

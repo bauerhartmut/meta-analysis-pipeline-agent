@@ -57,7 +57,12 @@ Tabelle des ausgewählten Kandidaten**, nicht irgendeinen Treffer im Pool. Ein
 korrekter Wert in einer falschen Spalte ist keine korrekte Freigabe; ein
 Beleg an einem nicht ausgewählten Kandidaten zählt nicht. Ein beliebiger
 Paper-Satz ist keine Tabellen-Caption, auch wenn er wortgleich im Quelltext
-steht.
+steht; `Table 2 shows...` trägt zwar die Nummer, ist aber keine Caption.
+
+Klasse 1 verlangt außerdem einen **gedruckten, passenden Zeitpunkt**. S004
+druckt `post`; `None` und `unbestimmt` sind dort Klasse 3. S001 ist
+quellenstill (Table 1 druckt keinen Zeitpunkt) und bleibt die dokumentierte
+Ausnahme: Dort ist ein fehlender Zeitpunkt kein Fehler.
 
 **Konsequenz für Phase 23C:** S001/R001 und S004/R001 sind **Klasse 4**,
 nicht Klasse 2. Ihre Quelle trägt die Pflichtfelder; die Phase-19-Antworten
@@ -159,8 +164,8 @@ höchstens zehn Versuche erlaubt.
 | `data/meta_nachbau/phase20_definition/definitionen.json` | `7c07c2f100095dc5f8976b23ce351fc2b1b736918f6ad171809615a170dda1fa` | unverändert |
 | `data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv` | `8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd` | unverändert |
 | `scripts/phase23_prompts.py` | `d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc` | neu, ein Prompt für Plan und Runner |
-| `scripts/phase23_auswertung.py` | `72a0192ec84a4c83b102eabcbb345e349eba95ac59e32846c48493edeee0a286` | ein Bewertungspfad, Tabellenloch geschlossen |
-| `scripts/phase23_lauf.py` | `df2bedcc4a66f98fcead0b621f6183ad8d5062a4aad593d67bb7b00793ff27a0` | getrennte Ablage, Retry, Preflight |
+| `scripts/phase23_auswertung.py` | `a38b61bb7a2a6eb4e07b4cb5f9c2fd634b8b4ea6c647c1e2d0542e628f96a8a8` | ein Bewertungspfad, Tabelle und Zeitpunkt |
+| `scripts/phase23_lauf.py` | `3304cadc06cb6686e250443d9543fd601a380efa28d45a07121dfbc6b9c60632` | Ablage, Retry, Pflichtliste |
 | `scripts/phase23_blind.py` | `64e62baddc7dccaab1d54846646e3ea5693504d1e86b4e202daa193f30e25dd7` | Blindcheck, eingefroren |
 | `data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json` | `7f981c3474f67848beb532f663e85b8037b6fd502d5bd2cd224d2d2448d6a67b` | Vertragsmethode |
 | `data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.pdf` | `cafb8b865dcdf5c2891752881de60949f0b7e724fc89d46e91c236efa8ae400c` | Eingabeseite |

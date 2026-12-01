@@ -7,7 +7,7 @@ wissenschaftlichen Grundlagen — Code, Schema, PDFs und Textlayer — sind übe
 `eingefroren.json` gehasht; der Runner prüft diese Hashes vor dem ersten
 Netzzugriff.
 
-**Status des Audits:** 22/22 Prüfungen bestanden (siehe
+**Status des Audits:** 24/24 Prüfungen bestanden (siehe
 `audit_vorlauf.md`). Der Audit selbst hat kein Modell aufgerufen; die dabei
 gefundenen Bewertungslücken wurden vor dem Lauf korrigiert und dokumentiert.
 Das Audit belegt Vergleichbarkeit, nicht Wirksamkeit.
@@ -48,8 +48,10 @@ vor dem Lauf korrigiert und in den Auditfällen festgehalten:
 | Lücke | Korrektur | Prüfung |
 |---|---|---|
 | Ein beliebiger Paper-Satz im Pool galt als Tabellenbeleg | `belegt` kommt nur aus den **ausgewählten** Kandidaten; eine Caption ohne Nummer muss mit `Table`/`Tabelle` beginnen | 7b |
+| S004 ohne Zeitpunkt galt als Klasse 1 | Zeitpunkt ist Pflicht, außer bei quellenstillen Effekten (S001) | 7c |
+| `Table 2 shows...` galt als Caption | die Tabellenangabe muss Caption-Form haben | 7d |
 | Ein HTTP-Fehler beendete den Lauf sofort | ein Wiederholungsversuch je Aufruf, global höchstens zehn Versuche | 5d |
-| Die Hashliste ließ Blindcheck, Schema, PDFs und Textlayer aus | `eingefroren.json` umfasst jetzt Code, Schema, Eingabeseiten und Textlayer | 8b |
+| Die Hashliste ließ Blindcheck, Schema, PDFs und Textlayer aus, und eine Teilmenge bestand den Preflight | feste Pflichtliste im Runner; fehlende Einträge brechen ab | 8b |
 
 Das ist keine nachträgliche Ergebniskorrektur: Es gab keinen Aufruf und kein
 `ergebnis.json`. Die Korrekturen machen den Vergleich strenger.
@@ -255,9 +257,11 @@ versehentlicher Start ist damit ausgeschlossen, nicht nur durch Disziplin.
 | Unpassende Kontrastspalten werden ausgeschlossen | durch Tests gestützt (B3, B5b) |
 | Bei zwei kohärenten Kandidaten wird entschieden oder abgestanden | gestützt (B5a/B5b/B5c) |
 | Verträge enthalten keine Goldwerte | maschinell geprüft |
-| Klasse 1 prüft die ausgewählten Werte und die Tabelle des ausgewählten Kandidaten | maschinell geprüft (Audit 7/7b) |
+| Klasse 1 prüft die ausgewählten Werte, die Tabelle und den Zeitpunkt | maschinell geprüft (Audit 7/7b/7c/7d) |
 | Ein Pool-Satz kann keine fehlende Tabelle verdecken | maschinell geprüft (Audit 7b) |
+| S004 ohne Zeitpunkt ist Klasse 3, S001 bleibt die Ausnahme | maschinell geprüft (Audit 7c) |
 | HTTP-Fehler werden begrenzt wiederholt | maschinell geprüft (Audit 5d) |
+| Eine Teilmenge der Hashliste besteht den Preflight nicht | maschinell geprüft (Audit 8b) |
 | Klasse 2/4 entscheidet die Quelle, nicht die Antwort | maschinell geprüft (Audit 7) |
 | Plan und Runner erzeugen denselben Prompt | maschinell geprüft (Audit 3a) |
 | Rohantwort, Kandidaten und Entscheidung sind getrennt | maschinell geprüft (Audit 4a) |
@@ -283,6 +287,10 @@ Architekturprototyp, kein Wirksamkeitsnachweis.
 - **Klasse 4 mischt zwei Ursachen:** Extraktionsfehler (Pool ohne Werte) und
   Validatorfehler (Pool mit Werten, trotzdem abgelehnt). `pool_korrekt`
   trennt sie im Ergebnisbericht.
+- **Zeile, Spalte und Zeitpunkt sind Modellangaben.** Klasse 1 prüft ihre
+  Konsistenz mit dem Vertrag; unabhängig gegen das PDF geprüft wird nur die
+  Tabelle (Caption/Textlayer). Eine echte externe Zeilen- und Spaltenprüfung
+  bleibt dem Lauf und einer separaten Quellenprüfung vorbehalten.
 - **Die Gegenbeispiele sind synthetisch.** Sie belegen die Regelanwendung,
   nicht die Leistung auf realen Tabellen.
 - **Ein Modell.** Die Aussage gilt für `qwen3-vl-30b-a3b-instruct-awq` bei

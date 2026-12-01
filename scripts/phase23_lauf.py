@@ -39,6 +39,26 @@ ZIEL = BASIS / "phase23_vergleich"
 ROH = ZIEL / "rohdaten"
 EFFEKTE = [("S001/R001", "S001.pdf", 7), ("S004/R001", "S004.pdf", 7)]
 
+# Ein Eigentuemer fuer die Pflichtliste: der Runner. Das Audit schreibt genau
+# diese Liste nach eingefroren.json; eine Teilmenge besteht den Preflight nicht.
+PFLICHT_DATEIEN = (
+    "scripts/phase22_kern.py", "scripts/phase22_lauf.py",
+    "scripts/phase22_tests.py", "scripts/phase19_vision.py",
+    "scripts/phase23_prompts.py", "scripts/phase23_auswertung.py",
+    "scripts/phase23_lauf.py", "scripts/phase23_plan.py",
+    "scripts/phase23_blind.py",
+    "data/meta_nachbau/phase21_gold_v4/referenz_v4.json",
+    "data/meta_nachbau/phase20_definition/definitionen.json",
+    "data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json",
+    "data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv",
+    "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.pdf",
+    "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.pdf",
+    "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.txt",
+    "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.txt",
+    "data/meta_nachbau/phase23_vergleich/praeregistrierung.md",
+    "data/meta_nachbau/phase23_vergleich/nachtrag_01.md",
+)
+
 
 def zeilen_parsen(text: str) -> list[dict]:
     out = []
@@ -67,14 +87,17 @@ def kandidaten_aus_antwort(ident: str, antwort: str) -> list[dict]:
     return kandidaten_bauen(ident, roh)
 
 
-def pruefe_eingefroren() -> list[str]:
+def pruefe_eingefroren(pfad: Path | None = None) -> list[str]:
     """Der Lauf darf nur gegen den Stand starten, der auditiert wurde."""
-    p = ZIEL / "eingefroren.json"
+    p = pfad or (ZIEL / "eingefroren.json")
     if not p.exists():
         return [f"{p.name} fehlt - bitte scripts/phase23_audit_vorlauf.py laufen lassen"]
     soll = json.loads(p.read_text(encoding="utf-8")).get("dateien") or {}
     if not soll:
         return [f"{p.name} enthaelt keine Dateien"]
+    fehlend = [rel for rel in PFLICHT_DATEIEN if rel not in soll]
+    if fehlend:
+        return [f"{rel} fehlt in {p.name}" for rel in fehlend]
     probleme = []
     for rel, h in soll.items():
         datei = ROOT / rel
