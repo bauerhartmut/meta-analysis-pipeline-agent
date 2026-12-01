@@ -27,12 +27,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from phase22_kern import (BASIS, auswaehlen, kandidaten_bauen, konstruiere,  # noqa: E402
-                          lade_lauf, lade_schema, lade_v4, resolver, validator,
-                          vertrag_bauen)
-from phase23_auswertung import (auswahl_ist_korrekt, klassifiziere, lade_gold,  # noqa: E402
-                                pdf_vorhanden, pool_ist_korrekt, quelle_belegbar,
-                                tabellenzeile_belegt)
+from phase22_kern import (BASIS, kandidaten_bauen, lade_lauf, lade_schema,  # noqa: E402
+                          lade_v4, vertrag_bauen)
+from phase23_auswertung import bewerte, lade_gold, pdf_vorhanden  # noqa: E402
 from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
 from phase23_prompts import prompt_b_bauen, sha  # noqa: E402
 import phase19_vision as p19  # noqa: E402
@@ -70,17 +67,14 @@ def kandidaten_aus_antwort(ident: str, antwort: str) -> list[dict]:
     return kandidaten_bauen(ident, roh)
 
 
-def kandidaten_hash(ks: list[dict]) -> str:
-    return hashlib.sha256(
-        json.dumps(ks, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
-
-
 def pruefe_eingefroren() -> list[str]:
     """Der Lauf darf nur gegen den Stand starten, der auditiert wurde."""
     p = ZIEL / "eingefroren.json"
     if not p.exists():
         return [f"{p.name} fehlt - bitte scripts/phase23_audit_vorlauf.py laufen lassen"]
     soll = json.loads(p.read_text(encoding="utf-8")).get("dateien") or {}
+    if not soll:
+        return [f"{p.name} enthaelt keine Dateien"]
     probleme = []
     for rel, h in soll.items():
         datei = ROOT / rel
@@ -99,37 +93,27 @@ def pruefe_blind(name: str, prompt: str, gold: dict) -> None:
         raise RuntimeError(f"Goldwerte im Prompt {name}: {treffer}")
 
 
-def bewerte(ident: str, ks: list[dict], vertrag: dict, pdf: str,
-            gold: dict) -> dict:
-    """Eine Bedingung bewerten - ohne die Kandidaten zu veraendern."""
-    res = resolver(ks, vertrag)
-    aus = auswaehlen(ks, vertrag, res)
-    urteil = validator(ks, vertrag, res, aus)
-    captions = {k.get("tabelle") for k in ks if k.get("tabelle")}
-    belegt = any(tabellenzeile_belegt(pdf, c) for c in captions)
-    pool_ok, pool_gruende = pool_ist_korrekt(ident, ks, vertrag, gold)
-    auswahl_ok, auswahl_gruende = auswahl_ist_korrekt(aus, vertrag, gold)
-    traegt = quelle_belegbar(vertrag, gold)
-    hat_pdf = pdf_vorhanden(ident)
-    klasse = klassifiziere(vertrag, urteil, auswahl_ok, traegt, hat_pdf, belegt)
-    return {
-        "resolver": res["status"],
-        "auswahl": {f: {"id": k["id"], "wert": k["wert"], "einheit": k.get("einheit"),
-                         "tabelle": k.get("tabelle"), "zeile": k.get("zeile"),
-                         "spalte": k.get("spalte"), "zeitpunkt": k.get("zeitpunkt"),
-                         "herkunft": k.get("herkunft")}
-                    for f, k in aus["felder"].items()},
-        "freigabe": urteil["freigabe"], "codes": urteil["codes"],
-        "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
-        "tabelle_durch_caption_belegt": belegt,
-        "quelle_belegbar": traegt, "pdf_vorhanden": hat_pdf,
-        "pool_korrekt": pool_ok, "pool_gruende": pool_gruende,
-        "auswahl_korrekt": auswahl_ok, "auswahl_gruende": auswahl_gruende,
-        "klasse": klasse,
-        "effekt": konstruiere(vertrag, urteil, aus),
-        "kandidaten": ks,
-        "kandidaten_sha256": kandidaten_hash(ks),
-    }
+async def frage_mit_wiederholung(png: bytes, prompt: str, name: str,
+                                 zaehler: dict, max_versuche: int = 10):
+    """Ein HTTP-Fehler darf einen bezahlten Lauf nicht sofort beenden.
+
+    Hoechstens ein Wiederholungsversuch je Aufruf, global hoechstens
+    `max_versuche` Versuche (die Praeregistrierung nennt zehn).
+    """
+    letzter = None
+    for versuch in (1, 2):
+        if zaehler["versuche"] >= max_versuche:
+            raise RuntimeError(f"Obergrenze {max_versuche} Versuche erreicht")
+        zaehler["versuche"] += 1
+        try:
+            return await p19.frage(png, prompt)
+        except Exception as e:  # noqa: BLE001 - HTTP/Netzfehler
+            letzter = e
+            if versuch == 2 or zaehler["versuche"] >= max_versuche:
+                raise
+            print(f"{name}: Fehler, Wiederholung ({e})")
+            await asyncio.sleep(2)
+    raise RuntimeError(f"{name}: kein Ergebnis") from letzter
 
 
 def trocken() -> int:
@@ -169,6 +153,7 @@ async def echt() -> int:
     ALLE_GOLD = lade_gold()
     ROH.mkdir(parents=True, exist_ok=True)
     ergebnis = {"status": "laufend", "phase": 23, "effekte": {}}
+    zaehler = {"versuche": 0}
 
     for ident, pdf, seite in EFFEKTE:
         vertrag = vertrag_bauen(ident, v4["effekte"][ident], schema[ident])
@@ -202,7 +187,7 @@ async def echt() -> int:
         # Bedingung A: Phase-19-Prompts.
         pa = p19.prompt_a(ident)
         pruefe_blind("A1", pa, gold)
-        a1, u = await p19.frage(png, pa)
+        a1, u = await frage_mit_wiederholung(png, pa, "A1", zaehler)
         protokoll("A1", pa, a1, u, kandidaten_aus_antwort(ident, a1))
         kopf = (zeilen_parsen(a1) or [{}])[0]
         struktur = kopf.get("struktur", "")
@@ -210,7 +195,7 @@ async def echt() -> int:
         if struktur and struktur.strip().lower() not in ("unbestimmt", "unklar"):
             pb_a = p19.prompt_b(ident, struktur, kopf.get("tabelle", ""), kopf.get("zeile", ""))
             pruefe_blind("A2", pb_a, gold)
-            a2, u = await p19.frage(png, pb_a)
+            a2, u = await frage_mit_wiederholung(png, pb_a, "A2", zaehler)
             a2_ks = kandidaten_aus_antwort(ident, a2)
             protokoll("A2", pb_a, a2, u, a2_ks)
             a2_uebersprungen = False
@@ -218,14 +203,14 @@ async def echt() -> int:
         # Bedingung B: Vertragsprompt + Werteprompt zur Vertragsstruktur.
         pb = prompt_b_bauen(ident, vertrag)
         pruefe_blind("B1", pb, gold)
-        b1, u = await p19.frage(png, pb)
+        b1, u = await frage_mit_wiederholung(png, pb, "B1", zaehler)
         b1_ks = kandidaten_aus_antwort(ident, b1)
         protokoll("B1", pb, b1, u, b1_ks)
 
         pb_b = p19.prompt_b(ident, vertrag["methode"], vertrag["tabelle_soll"],
                             vertrag["zeilenlabel_soll"])
         pruefe_blind("B2", pb_b, gold)
-        b2, u = await p19.frage(png, pb_b)
+        b2, u = await frage_mit_wiederholung(png, pb_b, "B2", zaehler)
         b2_ks = kandidaten_aus_antwort(ident, b2)
         protokoll("B2", pb_b, b2, u, b2_ks)
 
@@ -244,6 +229,7 @@ async def echt() -> int:
         print(f"{ident}: A klasse={ergebnis['effekte'][ident]['A']['klasse']} "
               f"B klasse={ergebnis['effekte'][ident]['B']['klasse']}")
 
+    ergebnis["versuche"] = zaehler["versuche"]
     ergebnis["status"] = "abgeschlossen"
     (ZIEL / "ergebnis.json").write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")

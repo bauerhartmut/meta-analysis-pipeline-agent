@@ -1,12 +1,12 @@
 # Audit vor dem ersten Modellaufruf — Phase 23
 
-**Status: bestanden** (19/19 Prüfungen bestanden)
+**Status: bestanden** (22/22 Prüfungen bestanden)
 
 Kein Modellaufruf. Die Prüfung ist lesend; sie belegt die Vergleichbarkeit, nicht die Wirksamkeit.
 
 | # | Frage | Status | Befund |
 |---|---|---|---|
-| 1a | Sind die vier vertragsfaehigen Effekte unabhaengig bewertbar? | bestanden | Vier vollstaendige Vertraege, aber nur zwei PDFs. Die vier Effekte stammen aus drei Studien; S007/R001 und R002 sind zwei Experimente derselben Studie. Der Lauf umfasst n=2 aus zwei Studien. |
+| 1a | Sind die vier vertragsfaehigen Effekte unabhaengig bewertbar? | bestanden | Jeder Effekt hat einen eigenen Vertrag und eine eigene Goldzeile und ist separat bewertbar; S001/S004 im Vision-Lauf, S007 nicht. Die vier Effekte sind aber keine vier unabhaengigen Studien: drei Studien, S007 zweimal. Der Lauf umfasst n=2 aus zwei Studien. |
 | 1b | Ist S007 ein gleichwertiger vierter Effekt? | bestanden | Nein. S007 hat kein PDF, und SE_diff ist aus dem 95%-CI abgeleitet; der Validator akzeptiert nur `berichtet`. S007 ist kein einfacher vierter Effekt, sondern eine andere Extraktionsaufgabe. |
 | 1c | Traegt die Quelle die zwei Lauf-Effekte? | bestanden | S001/R001 und S004/R001 haben alle Pflichtfelder in der Goldzeile; beide PDFs sind vorhanden. |
 | 2a | Sind die Goldreferenzen fuer A und B identisch? | bestanden | Der Runner liest je Effekt genau eine Goldzeile (`gold = ALLE_GOLD[ident]`) und uebergibt dieselbe Zeile an beide bewerte-Aufrufe. |
@@ -19,11 +19,14 @@ Kein Modellaufruf. Die Prüfung ist lesend; sie belegt die Vergleichbarkeit, nic
 | 5a | Veraendert die Auswertung die Kandidaten? | bestanden | Zweimaliges Parsen derselben Rohantwort liefert denselben Pool; `bewerte` veraendert ihn auch mit manipuliertem Gold nicht. |
 | 5b | Steht der Blindcheck vor jedem Modellaufruf? | bestanden | Vor jedem der vier moeglichen Aufrufe (A1, A2, B1, B2) wird der instanziierte Prompt gegen die Goldtokens geprueft; bei einem Treffer bricht der Runner ab. |
 | 5c | Enthaelt der B1-Prompt Goldwerte? | bestanden | Der instanziierte B1-Prompt fuer S001 enthaelt keinen Goldwert. |
+| 5d | Wird ein HTTP-Fehler begrenzt wiederholt? | bestanden | Ein Fehler wird einmal wiederholt; die globale Obergrenze von zehn Versuchen wird eingehalten. |
 | 6a | Ist die Vergleichseinheit vor dem Lauf festgelegt? | bestanden | Nachtrag 01 legt die Prioritaet (falsche Freigabe vor Abdeckung), die quellenbasierte Klasse 2/4 und die aktuelle Hashliste fest. |
 | 6b | Ist der Bericht auf den Vorlauf-Audit umgestellt? | bestanden | Der Bericht verweist auf Nachtrag 01 und den Audit, weist Klasse 4 mit zwei Effekten und die korrekte Enthaltung mit 0,0 aus. |
 | 6c | Sind die alten fuenf Klassen korrigiert? | bestanden | Klasse 2 ist leer; S001/R001 und S004/R001 sind Klasse 4, weil ihre Quelle die Pflichtfelder traegt. Die korrekte Enthaltung ist 0,0, nicht 1,0. |
 | 6d | Bestaetigt der Trockenlauf die neue Klassifikation? | bestanden | Beide Phase-19-Antworten sind Klasse 4: Die Quelle traegt den Effekt, die Antwort nicht. |
 | 7 | Sind die fuenf Klassen korrekt operationalisiert? | bestanden | Klasse 1 prueft die ausgewaehlten Werte; ein falscher ausgewaehlter Wert ergibt Klasse 3. Ohne Antwort und mit belegbarer Quelle ergibt Klasse 4, ohne Belegbarkeit Klasse 2. Eine Freigabe ohne Tabellenpruefung ergibt Klasse 3, nicht Klasse 1. |
+| 7b | Kann ein Pool-Satz eine fehlende Tabelle verdecken? | bestanden | Ein beliebiger Paper-Satz ist keine Tabellen-Caption. Sechs korrekte Werte ohne Tabelle plus ein nicht ausgewaehlter Distraktor mit Paper-Satz ergeben Klasse 3, nicht Klasse 1. |
 | 8 | Sind die eingefrorenen Hashes aktuell und dokumentiert? | bestanden | Die Praeregistrierung nennt fuer phase22_kern und phase22_tests aeltere Hashes. Beide sind durch Abweichung 03 bzw. Nachtrag 01 dokumentiert; alle anderen Hashes stimmen. |
+| 8b | Prueft der Runner eine vollstaendige Hashliste? | bestanden | Die Hashliste umfasst Code, Schema, PDFs und Textlayer; der Runner lehnt eine leere oder abweichende Liste ab. |
 
 Die Rohdaten stehen in `audit_vorlauf.json`; die Hashliste für den Runner-Preflight in `eingefroren.json`.

@@ -2,12 +2,15 @@
 
 **Kein Modellaufruf.** Es gibt kein `ergebnis.json`. Die Präregistrierung
 liegt unverändert vor; die vor dem Lauf nötigen Präzisierungen stehen im
-**Nachtrag 01** (`nachtrag_01.md`) und in `abweichung_04.md`. Die Architektur ist über
+**Nachtrag 01** (`nachtrag_01.md`) und in `abweichung_04.md`. Die
+wissenschaftlichen Grundlagen — Code, Schema, PDFs und Textlayer — sind über
 `eingefroren.json` gehasht; der Runner prüft diese Hashes vor dem ersten
 Netzzugriff.
 
-**Status des Audits:** 19/19 Prüfungen bestanden (siehe
-`audit_vorlauf.md`). Das Audit belegt Vergleichbarkeit, nicht Wirksamkeit.
+**Status des Audits:** 22/22 Prüfungen bestanden (siehe
+`audit_vorlauf.md`). Der Audit selbst hat kein Modell aufgerufen; die dabei
+gefundenen Bewertungslücken wurden vor dem Lauf korrigiert und dokumentiert.
+Das Audit belegt Vergleichbarkeit, nicht Wirksamkeit.
 
 ## Das Wichtigste in fünf Sätzen
 
@@ -30,12 +33,26 @@ Netzzugriff.
 
 | # | Frage | Antwort | Beleg |
 |---:|---|---|---|
-| 1 | Sind die vier Effekte unabhängig bewertbar? | **Nein, nicht als vier Studien.** Vier vollständige Verträge aus drei Studien; nur zwei PDFs. S007/R001 und R002 sind zwei Experimente einer Publikation. Der Lauf nutzt n=2 aus zwei Studien. | `audit_vorlauf.json` 1a/1b, `nachtrag_01.md` §4 |
+| 1 | Sind die vier Effekte unabhängig bewertbar? | **Separat bewertbar, aber nicht vier unabhängige Studien.** Jeder Effekt hat einen eigenen Vertrag und eine eigene Goldzeile; S001/S004 sind im Vision-Lauf bewertbar, S007 nicht. Vier Verträge aus drei Studien; S007/R001 und R002 sind zwei Experimente einer Publikation. Der Lauf nutzt n=2 aus zwei Studien. | `audit_vorlauf.json` 1a/1b, `nachtrag_01.md` §4 |
 | 2 | Sind die Goldreferenzen für A und B identisch? | **Ja.** Eine Goldzeile je Effekt aus `effects_raw.csv`, dieselbe Variable an beide `bewerte`-Aufrufe. Eine manipulierte Goldzeile ändert nur die Bewertung, nicht Auswahl, Freigabe, Codes oder Effekt. | 2a/2b |
 | 3 | Sind die Bedingungen bis auf Prompt und Vertragsinformation identisch? | **Ja für Modell, Temperatur, Renderung und Prüfung.** Der Prompt ist die Intervention: A1 identifiziert die Struktur, B1 listet Kandidaten. B hat zwei Kandidatenquellen (B1+B2), A eine (A2). Das ist ein auszuweisender Confounder. | 3a–3c, §5 |
 | 4 | Werden Antworten, Kandidaten und Entscheidungen getrennt gespeichert? | **Ja.** Pro Aufruf: Prompt, Rohantwort, Kandidaten, Meta; die Entscheidung steht in `ergebnis.json`. Die Kandidatendatei ist ein reiner Parse der Antwort und wird vor jeder Goldberührung geschrieben. | 4a/4b |
 | 5 | Kann die Auswertung Gold in Modellantworten einschleusen? | **Nein.** Jeder instanziierte Prompt wird vor dem Aufruf blind geprüft; `bewerte` schreibt nicht und verändert keine Kandidaten. Gold wird nur beim Bewerten gelesen. | 5a–5c |
 | 6 | Ist der Bericht gegen nachträgliche Regeländerungen abgesichert? | **Ja, soweit vor dem Lauf möglich.** `nachtrag_01.md` legt Vergleichseinheit, Klassen und Entscheidungsregel fest; `eingefroren.json` friert die Grundlagen ein; nach `ergebnis.json` wird keine Regel geändert. | 6a–6d, 8 |
+
+## Was der Audit geändert hat
+
+Der Audit hat kein Modell aufgerufen, aber drei Lücken gefunden. Sie wurden
+vor dem Lauf korrigiert und in den Auditfällen festgehalten:
+
+| Lücke | Korrektur | Prüfung |
+|---|---|---|
+| Ein beliebiger Paper-Satz im Pool galt als Tabellenbeleg | `belegt` kommt nur aus den **ausgewählten** Kandidaten; eine Caption ohne Nummer muss mit `Table`/`Tabelle` beginnen | 7b |
+| Ein HTTP-Fehler beendete den Lauf sofort | ein Wiederholungsversuch je Aufruf, global höchstens zehn Versuche | 5d |
+| Die Hashliste ließ Blindcheck, Schema, PDFs und Textlayer aus | `eingefroren.json` umfasst jetzt Code, Schema, Eingabeseiten und Textlayer | 8b |
+
+Das ist keine nachträgliche Ergebniskorrektur: Es gab keinen Aufruf und kein
+`ergebnis.json`. Die Korrekturen machen den Vergleich strenger.
 
 ## A — Vertragsqualität unabhängig vom Modell
 
@@ -200,9 +217,10 @@ normalisiert. Beide nutzen jetzt `phase23_prompts.prompt_b_bauen`; S004
 bleibt bei `ba16120d…`. Der Grund steht in `abweichung_04.md`.
 
 Der Blindcheck der B1-Prompts ist leer (je 6 Goldtokens geprüft, 0 Treffer).
-Acht Aufrufe, Obergrenze zehn. Der Trockenlauf (gespeicherte Antworten, ohne
-Netz) lehnt beide Effekte mit denselben Codes ab wie Phase 22 — die Kette ist
-damit geprüft, nicht nur beschrieben.
+Acht Aufrufe, Obergrenze zehn Versuche: ein Wiederholungsversuch je Aufruf,
+global höchstens zehn. Der Trockenlauf (gespeicherte Antworten, ohne Netz)
+lehnt beide Effekte mit denselben Codes ab wie Phase 22 — die Kette ist damit
+geprüft, nicht nur beschrieben.
 
 ## Ablage, Blindheit und Einfrieren
 
@@ -222,10 +240,11 @@ Vor dem ersten Netzzugriff prüft `--go`:
 
 1. `PHASE23_FREIGABE=1` ist gesetzt,
 2. `eingefroren.json` stimmt mit den aktuellen Dateien überein,
-3. jeder instanziierte Prompt enthält keinen Goldwert.
+3. jeder instanzierte Prompt enthält keinen Goldwert.
 
-Bei einem Fehler bricht der Lauf **vor** dem Netz ab. Ein versehentlicher
-Start ist damit ausgeschlossen, nicht nur durch Disziplin.
+Ein HTTP-Fehler wird einmal wiederholt; global sind höchstens zehn Versuche
+erlaubt. Bei einem Fehler bricht der Lauf **vor** dem Netz ab. Ein
+versehentlicher Start ist damit ausgeschlossen, nicht nur durch Disziplin.
 
 ## Was jetzt bewiesen ist — und was nicht
 
@@ -236,7 +255,9 @@ Start ist damit ausgeschlossen, nicht nur durch Disziplin.
 | Unpassende Kontrastspalten werden ausgeschlossen | durch Tests gestützt (B3, B5b) |
 | Bei zwei kohärenten Kandidaten wird entschieden oder abgestanden | gestützt (B5a/B5b/B5c) |
 | Verträge enthalten keine Goldwerte | maschinell geprüft |
-| Klasse 1 prüft die ausgewählten Werte, nicht den Pool | maschinell geprüft (Audit 7) |
+| Klasse 1 prüft die ausgewählten Werte und die Tabelle des ausgewählten Kandidaten | maschinell geprüft (Audit 7/7b) |
+| Ein Pool-Satz kann keine fehlende Tabelle verdecken | maschinell geprüft (Audit 7b) |
+| HTTP-Fehler werden begrenzt wiederholt | maschinell geprüft (Audit 5d) |
 | Klasse 2/4 entscheidet die Quelle, nicht die Antwort | maschinell geprüft (Audit 7) |
 | Plan und Runner erzeugen denselben Prompt | maschinell geprüft (Audit 3a) |
 | Rohantwort, Kandidaten und Entscheidung sind getrennt | maschinell geprüft (Audit 4a) |

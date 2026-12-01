@@ -4,8 +4,10 @@
 **Betroffen:** B1-Prompt, gemeinsame Promptfunktion, Ablage und Preflight.
 **Neue Hashes:** `scripts/phase23_prompts.py`
 `d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc`;
+`scripts/phase23_auswertung.py`
+`72a0192ec84a4c83b102eabcbb345e349eba95ac59e32846c48493edeee0a286`;
 `scripts/phase23_lauf.py`
-`315ab40c6defc8e19fe5a7134ba63ed30ffbf9623b246861bc195248e8948f9e`;
+`df2bedcc4a66f98fcead0b621f6183ad8d5062a4aad593d67bb7b00793ff27a0`;
 `scripts/phase23_plan.py`
 `4254ad4ec2be59ee73cab9ea45ba297b0e2986fd8c8d3c0d3f1fef9302b61346`;
 `scripts/phase22_tests.py`
@@ -86,6 +88,12 @@ denselben Stellen scheitert wie in Phase 22.
   Abweichung vor dem Netz ab.
 - **Quellenbasierte Klasse 2/4:** Siehe `nachtrag_01.md`. Das ist eine
   Präzisierung der Auswertung, keine neue Validatorregel.
+- **Tabellenbeleg nur aus der Auswahl:** Ein nicht ausgewählter Kandidat mit
+  einer Paper-Zeile als `tabelle` darf keine fehlende Tabellenzuordnung
+  verdecken. Eine Caption ohne Nummer muss mit `Table`/`Tabelle` beginnen und
+  wortgleich im Quelltext stehen; ein beliebiger Satz ist keine Caption.
+- **Retry:** Ein HTTP-Fehler wird einmal wiederholt; global höchstens zehn
+  Versuche. Das ist die Obergrenze aus der Präregistrierung §8.
 
 ## 5. Warum das keine nachträgliche Ergebnisanpassung ist
 

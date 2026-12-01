@@ -52,9 +52,12 @@ Quelle belegbar**, nicht „in der Modellantwort enthalten“.
     **Validatorfehler**.
 
 Die Diagnose `pool_korrekt` trennt beide Fälle. Sie entscheidet **nicht**
-über die Klasse: Klasse 1 prüft die tatsächlich ausgewählten Werte, nicht
-irgendeinen Treffer im Pool. Ein korrekter Wert in einer falschen Spalte ist
-keine korrekte Freigabe.
+über die Klasse: Klasse 1 prüft die tatsächlich ausgewählten Werte **und die
+Tabelle des ausgewählten Kandidaten**, nicht irgendeinen Treffer im Pool. Ein
+korrekter Wert in einer falschen Spalte ist keine korrekte Freigabe; ein
+Beleg an einem nicht ausgewählten Kandidaten zählt nicht. Ein beliebiger
+Paper-Satz ist keine Tabellen-Caption, auch wenn er wortgleich im Quelltext
+steht.
 
 **Konsequenz für Phase 23C:** S001/R001 und S004/R001 sind **Klasse 4**,
 nicht Klasse 2. Ihre Quelle trägt die Pflichtfelder; die Phase-19-Antworten
@@ -78,7 +81,8 @@ entscheidbar“ retten.
 
 ## 4. Stichprobe: vier Effekte, drei Studien, zwei PDFs
 
-Vier Zeilen haben einen vollständigen Vertrag:
+Jeder der vier Effekte ist separat bewertbar: eigener Vertrag, eigene
+Goldzeile. Vier Zeilen haben einen vollständigen Vertrag:
 
 | Effekt | PDF | Gold | im Lauf |
 |---|---|---|---|
@@ -140,7 +144,8 @@ B-Pool ist ein reiner Parse von B1+B2 und wird mit eigenem Hash abgelegt.
 
 `--go` prüft zuerst `eingefroren.json`; bei einer Hashabweichung bricht der
 Lauf **vor** dem Netz ab. Zusätzlich gilt weiterhin
-`PHASE23_FREIGABE=1`.
+`PHASE23_FREIGABE=1`. Ein HTTP-Fehler wird einmal wiederholt; global sind
+höchstens zehn Versuche erlaubt.
 
 ## 7. Aktuelle Hashes (ersetzen die veralteten Zeilen in §9)
 
@@ -154,13 +159,20 @@ Lauf **vor** dem Netz ab. Zusätzlich gilt weiterhin
 | `data/meta_nachbau/phase20_definition/definitionen.json` | `7c07c2f100095dc5f8976b23ce351fc2b1b736918f6ad171809615a170dda1fa` | unverändert |
 | `data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv` | `8f28e8e0bfdea628580dc0cb998867be86110ae3a892cd202c60e3bcac09cfcd` | unverändert |
 | `scripts/phase23_prompts.py` | `d96397f51bdc21d22a29448693a007c7f9d24c08471c307471723281765c21cc` | neu, ein Prompt für Plan und Runner |
-| `scripts/phase23_auswertung.py` | `bf3d0876aa9d853510dda48a80824a183bf66211b8e6d74a04ab1b68afcfb5be` | quellenbasierte Klassen |
-| `scripts/phase23_lauf.py` | `315ab40c6defc8e19fe5a7134ba63ed30ffbf9623b246861bc195248e8948f9e` | Runner mit getrennter Ablage |
+| `scripts/phase23_auswertung.py` | `72a0192ec84a4c83b102eabcbb345e349eba95ac59e32846c48493edeee0a286` | ein Bewertungspfad, Tabellenloch geschlossen |
+| `scripts/phase23_lauf.py` | `df2bedcc4a66f98fcead0b621f6183ad8d5062a4aad593d67bb7b00793ff27a0` | getrennte Ablage, Retry, Preflight |
+| `scripts/phase23_blind.py` | `64e62baddc7dccaab1d54846646e3ea5693504d1e86b4e202daa193f30e25dd7` | Blindcheck, eingefroren |
+| `data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json` | `7f981c3474f67848beb532f663e85b8037b6fd502d5bd2cd224d2d2448d6a67b` | Vertragsmethode |
+| `data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.pdf` | `cafb8b865dcdf5c2891752881de60949f0b7e724fc89d46e91c236efa8ae400c` | Eingabeseite |
+| `data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.pdf` | `f2c4a88ef22a4c54b121a7f6df65f15b16f80f2da0f7d873914bd7a6a7c014f3` | Eingabeseite |
+| `data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.txt` | `2fca086ea37e110d89591337c7bcc24e0f5e88d54c9916848a25bb1a29826ef2` | Caption-Beleg |
+| `data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.txt` | `052935588fb529f771928103b8a2d0aba32ebc467bdd3f578c0bd9ad360b286b` | Caption-Beleg |
 | `scripts/phase23_plan.py` | `4254ad4ec2be59ee73cab9ea45ba297b0e2986fd8c8d3c0d3f1fef9302b61346` | nutzt dieselbe Promptfunktion |
 | `data/meta_nachbau/phase23_vergleich/praeregistrierung.md` | `ae6113b9b1a10e11e589e96755d767c5a41908881b1179fce4f18afa5ac22dd1` | unverändert |
 
-`eingefroren.json` enthält dieselbe Liste maschinenlesbar. Der Runner prüft
-sie vor dem ersten Aufruf.
+`eingefroren.json` enthält dieselbe Liste maschinenlesbar; sie umfasst Code,
+Schema, PDFs und Textlayer. Der Runner prüft sie vor dem ersten Aufruf und
+lehnt eine leere oder abweichende Liste ab.
 
 ## 8. Keine Regeländerung nach dem Lauf
 

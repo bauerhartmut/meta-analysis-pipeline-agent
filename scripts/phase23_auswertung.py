@@ -21,6 +21,7 @@ keine korrekte Freigabe erzeugen.
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -75,6 +76,16 @@ def quelle_belegbar(vertrag: dict, gold: dict) -> bool:
     return all(zahl(gold.get(f)) is not None for f in vertrag["benoetigt"])
 
 
+def caption_ist_tabellenreferenz(caption: str | None) -> bool:
+    """Sieht der Text wie eine Tabellen-Caption aus?
+
+    Ein beliebiger Satz aus dem Paper ist keine Caption. Ohne Tabellennummer
+    muss der Text mit `Table`/`Tabelle` beginnen; sonst ist er kein Beleg.
+    """
+    t = norm(caption)
+    return len(t) >= 25 and bool(re.match(r"^(table|tabelle)\b", t))
+
+
 def tabellenzeile_belegt(pdf: str, caption: str | None) -> bool:
     """Traegt die Caption ohne Tabellennummer den Vertrag trotzdem?
 
@@ -83,7 +94,7 @@ def tabellenzeile_belegt(pdf: str, caption: str | None) -> bool:
     Papers steht. Dann ist es eine echte, gedruckte Caption dieses Papers -
     nur ohne Nummer. Sonst bleibt die Tabellenpruefung offen.
     """
-    if not caption or len(norm(caption)) < 25:
+    if not caption_ist_tabellenreferenz(caption):
         return False
     txt = QUELLEN / pdf.replace(".pdf", ".txt")
     if not txt.exists():
@@ -125,12 +136,14 @@ def pool_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
     return (not gruende), sorted(set(gruende))
 
 
-def auswahl_ist_korrekt(auswahl: dict, vertrag: dict,
-                         gold: dict) -> tuple[bool, list[str]]:
+def auswahl_ist_korrekt(auswahl: dict, vertrag: dict, gold: dict,
+                        tabelle_belegt: bool = False) -> tuple[bool, list[str]]:
     """Prueft genau die Werte, aus denen der Effekt gebaut wird.
 
     Wert, Zeile, Herkunft, Tabelle und Zeitpunkt. Die Armspalte ist bereits
     durch Resolver und Validator gebunden; hier wird sie nicht neu erfunden.
+    Die Tabelle muss zum **ausgewaehlten** Kandidaten gehoeren. Ein Beleg an
+    einem nicht ausgewaehlten Poolkandidaten zaehlt nicht.
     """
     gruende = []
     felder = auswahl.get("felder") or {}
@@ -151,8 +164,12 @@ def auswahl_ist_korrekt(auswahl: dict, vertrag: dict,
             gruende.append(f"{f} Herkunft {k.get('herkunft')!r}")
         soll_tab = tabellen_id(vertrag.get("tabelle_soll"))
         ist_tab = tabellen_id(k.get("tabelle"))
-        if soll_tab and ist_tab and soll_tab != ist_tab:
-            gruende.append(f"{f} Tabelle {ist_tab} statt {soll_tab}")
+        if soll_tab:
+            if ist_tab:
+                if ist_tab != soll_tab:
+                    gruende.append(f"{f} Tabelle {ist_tab} statt {soll_tab}")
+            elif not (tabelle_belegt and caption_ist_tabellenreferenz(k.get("tabelle"))):
+                gruende.append(f"{f} Tabelle fehlt oder ist nicht belegt")
         zp = norm(k.get("zeitpunkt"))
         if zp and zp not in ("unbestimmt", "unklar", "nicht_verfuegbar") \
                 and zp != norm(vertrag["zeitpunkt"]):
@@ -171,6 +188,50 @@ def klassifiziere(vertrag: dict, urteil: dict, auswahl_korrekt: bool,
             return 1
         return 3
     return 4 if quelle_traegt else 2
+
+
+def kandidaten_hash(ks: list[dict]) -> str:
+    return hashlib.sha256(
+        json.dumps(ks, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def bewerte(ident: str, ks: list[dict], vertrag: dict, pdf: str,
+            gold: dict) -> dict:
+    """Der einzige Bewertungspfad fuer Runner und Rueckvergleich.
+
+    Die Tabelle wird nur aus den **ausgewaehlten** Kandidaten belegt. Ein
+    nicht ausgewaehlter Kandidat mit einer Paper-Zeile als `tabelle` darf
+    keine fehlende Tabellenzuordnung verdecken.
+    """
+    res = resolver(ks, vertrag)
+    aus = auswaehlen(ks, vertrag, res)
+    urteil = validator(ks, vertrag, res, aus)
+    ausgewaehlt = list(aus["felder"].values())
+    belegt = any(tabellenzeile_belegt(pdf, k.get("tabelle")) for k in ausgewaehlt)
+    pool_ok, pool_gruende = pool_ist_korrekt(ident, ks, vertrag, gold)
+    auswahl_ok, auswahl_gruende = auswahl_ist_korrekt(
+        aus, vertrag, gold, tabelle_belegt=belegt)
+    traegt = quelle_belegbar(vertrag, gold)
+    hat_pdf = pdf_vorhanden(ident)
+    klasse = klassifiziere(vertrag, urteil, auswahl_ok, traegt, hat_pdf, belegt)
+    return {
+        "resolver": res["status"],
+        "auswahl": {f: {"id": k["id"], "wert": k["wert"], "einheit": k.get("einheit"),
+                         "tabelle": k.get("tabelle"), "zeile": k.get("zeile"),
+                         "spalte": k.get("spalte"), "zeitpunkt": k.get("zeitpunkt"),
+                         "herkunft": k.get("herkunft")}
+                    for f, k in aus["felder"].items()},
+        "freigabe": urteil["freigabe"], "codes": urteil["codes"],
+        "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
+        "tabelle_durch_caption_belegt": belegt,
+        "quelle_belegbar": traegt, "pdf_vorhanden": hat_pdf,
+        "pool_korrekt": pool_ok, "pool_gruende": pool_gruende,
+        "auswahl_korrekt": auswahl_ok, "auswahl_gruende": auswahl_gruende,
+        "klasse": klasse,
+        "effekt": konstruiere(vertrag, urteil, aus),
+        "kandidaten": ks,
+        "kandidaten_sha256": kandidaten_hash(ks),
+    }
 
 
 def main() -> int:
@@ -194,28 +255,23 @@ def main() -> int:
             continue
 
         ks = kandidaten_bauen(ident, (lauf[ident].get("stufe_b") or {}).get("zeilen") or [])
-        res = resolver(ks, vertrag)
-        aus = auswaehlen(ks, vertrag, res)
-        urteil = validator(ks, vertrag, res, aus)
-        effekt_wert = konstruiere(vertrag, urteil, aus)
-        pool_ok, pool_gruende = pool_ist_korrekt(ident, ks, vertrag, gold[ident])
-        auswahl_ok, auswahl_gruende = auswahl_ist_korrekt(aus, vertrag, gold[ident])
-        traegt = quelle_belegbar(vertrag, gold[ident])
-        captions = {k.get("tabelle") for k in ks if k.get("tabelle")}
-        belegt = any(tabellenzeile_belegt(f"{ident.split('/')[0]}.pdf", c)
-                     for c in captions)
-        k = klassifiziere(vertrag, urteil, auswahl_ok, traegt,
-                          pdf_vorhanden(ident), belegt)
+        erg = bewerte(ident, ks, vertrag, f"{ident.split('/')[0]}.pdf", gold[ident])
+        k = erg["klasse"]
 
         klassen[str(k)].append(ident)
         details[ident] = {
-            "klasse": k, "freigabe": urteil["freigabe"],
-            "codes": urteil["codes"], "effekt": effekt_wert,
-            "quelle_belegbar": traegt, "pdf_vorhanden": pdf_vorhanden(ident),
-            "tabelle_durch_caption_belegt": belegt,
-            "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
-            "pool_korrekt": pool_ok, "pool_gruende": pool_gruende,
-            "auswahl_korrekt": auswahl_ok, "auswahl_gruende": auswahl_gruende,
+            "klasse": k, "freigabe": erg["freigabe"],
+            "codes": erg["codes"], "effekt": erg["effekt"],
+            "quelle_belegbar": erg["quelle_belegbar"],
+            "pdf_vorhanden": erg["pdf_vorhanden"],
+            "tabelle_durch_caption_belegt": erg["tabelle_durch_caption_belegt"],
+            "tabelle_pruefbar": erg["tabelle_pruefbar"],
+            "pool_korrekt": erg["pool_korrekt"],
+            "pool_gruende": erg["pool_gruende"],
+            "auswahl_korrekt": erg["auswahl_korrekt"],
+            "auswahl_gruende": erg["auswahl_gruende"],
+            "kandidaten_anzahl": len(ks),
+            "kandidaten_sha256": erg["kandidaten_sha256"],
         }
 
     freigaben = len(klassen["1"]) + len(klassen["3"])

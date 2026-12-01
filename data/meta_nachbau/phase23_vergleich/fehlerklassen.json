@@ -66,7 +66,9 @@
       "auswahl_gruende": [
         "n_control nicht ausgewaehlt",
         "n_treatment nicht ausgewaehlt"
-      ]
+      ],
+      "kandidaten_anzahl": 6,
+      "kandidaten_sha256": "c71ef481152889a4cb3688c13347ace46112ba56b537c99ede2d41cd5ed76143"
     },
     "S002/R001": {
       "klasse": 5,
@@ -96,7 +98,7 @@
       "effekt": null,
       "quelle_belegbar": true,
       "pdf_vorhanden": true,
-      "tabelle_durch_caption_belegt": true,
+      "tabelle_durch_caption_belegt": false,
       "tabelle_pruefbar": false,
       "pool_korrekt": false,
       "pool_gruende": [
@@ -116,7 +118,9 @@
         "SD_treatment nicht ausgewaehlt",
         "n_control nicht ausgewaehlt",
         "n_treatment nicht ausgewaehlt"
-      ]
+      ],
+      "kandidaten_anzahl": 2,
+      "kandidaten_sha256": "f3b8da404bb6b72bc0043e7f34e6686c0431bea24307fb4d7cbe3801154a3b98"
     },
     "S004/R002": {
       "klasse": 5,

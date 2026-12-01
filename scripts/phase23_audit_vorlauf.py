@@ -17,6 +17,7 @@ fuer den Runner-Preflight), `audit_vorlauf.json` und `audit_vorlauf.md`.
 from __future__ import annotations
 
 import ast
+import asyncio
 import copy
 import hashlib
 import inspect
@@ -31,9 +32,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from phase22_kern import (BASIS, STATISTIK, lade_schema, lade_v4,  # noqa: E402
                           vertrag_bauen)
-from phase23_auswertung import lade_gold, pdf_vorhanden, quelle_belegbar  # noqa: E402
+from phase23_auswertung import (klassifiziere, lade_gold, pdf_vorhanden,  # noqa: E402
+                                quelle_belegbar, tabellenzeile_belegt)
 from phase23_blind import gold_tokens, treffer as blind_treffer  # noqa: E402
-from phase23_prompts import PROMPT_B, prompt_b_bauen, sha  # noqa: E402
+from phase23_prompts import prompt_b_bauen, sha  # noqa: E402
 import phase23_lauf as lauf  # noqa: E402
 import phase23_plan as plan  # noqa: E402
 import phase19_vision as p19  # noqa: E402
@@ -43,10 +45,10 @@ PRUEFUNGEN: list[dict] = []
 
 
 def pruefe(kennung: str, frage: str, ok: bool, befund: str,
-           evidenz=None, status: str | None = None) -> bool:
+           evidenz=None) -> bool:
     PRUEFUNGEN.append({
         "kennung": kennung, "frage": frage,
-        "status": status or ("bestanden" if ok else "fehlgeschlagen"),
+        "status": "bestanden" if ok else "fehlgeschlagen",
         "befund": befund, "evidenz": evidenz,
     })
     return ok
@@ -113,9 +115,10 @@ def main() -> int:
           and len(studien) == 3 and len(run_studien) == 2)
     pruefe("1a", "Sind die vier vertragsfaehigen Effekte unabhaengig bewertbar?",
            ok,
-           "Vier vollstaendige Vertraege, aber nur zwei PDFs. Die vier Effekte "
-           "stammen aus drei Studien; S007/R001 und R002 sind zwei Experimente "
-           "derselben Studie. Der Lauf umfasst n=2 aus zwei Studien.",
+           "Jeder Effekt hat einen eigenen Vertrag und eine eigene Goldzeile und "
+           "ist separat bewertbar; S001/S004 im Vision-Lauf, S007 nicht. Die vier "
+           "Effekte sind aber keine vier unabhaengigen Studien: drei Studien, "
+           "S007 zweimal. Der Lauf umfasst n=2 aus zwei Studien.",
            {"vertragsfaehig": vertragsfaehig, "pdf": pdfs, "studien": studien,
             "lauf": run_effekte, "lauf_studien": run_studien})
 
@@ -262,7 +265,7 @@ def main() -> int:
     zeilen = quelle.splitlines()
     blind_vor_frage = True
     for i, zeile in enumerate(zeilen):
-        if "await p19.frage" in zeile:
+        if "await frage_mit_wiederholung" in zeile:
             fenster = "\n".join(zeilen[max(0, i - 3):i])
             blind_vor_frage = blind_vor_frage and "pruefe_blind" in fenster
     blind_aufrufe = sum(1 for z in zeilen if z.strip().startswith("pruefe_blind("))
@@ -280,6 +283,48 @@ def main() -> int:
            "Der instanziierte B1-Prompt fuer S001 enthaelt keinen Goldwert.",
            {"treffer": blind_prompt})
 
+    async def retry_probe():
+        original = lauf.p19.frage
+        calls = {"n": 0}
+
+        async def fake(png, prompt):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                raise RuntimeError("HTTP 429")
+            return "ok", {"total_tokens": 1}
+
+        lauf.p19.frage = fake
+        try:
+            ergebnis = await lauf.frage_mit_wiederholung(
+                b"", "prompt", "T", {"versuche": 0}, max_versuche=10)
+        finally:
+            lauf.p19.frage = original
+        return ergebnis, calls["n"]
+
+    async def cap_probe():
+        original = lauf.p19.frage
+
+        async def fake(png, prompt):
+            raise RuntimeError("HTTP 500")
+
+        lauf.p19.frage = fake
+        try:
+            await lauf.frage_mit_wiederholung(
+                b"", "prompt", "T", {"versuche": 9}, max_versuche=10)
+        except RuntimeError:
+            return True
+        finally:
+            lauf.p19.frage = original
+        return False
+
+    retry_ergebnis, retry_calls = asyncio.run(retry_probe())
+    cap_ok = asyncio.run(cap_probe())
+    pruefe("5d", "Wird ein HTTP-Fehler begrenzt wiederholt?",
+           retry_ergebnis[0] == "ok" and retry_calls == 2 and cap_ok,
+           "Ein Fehler wird einmal wiederholt; die globale Obergrenze von zehn "
+           "Versuchen wird eingehalten.",
+           {"versuche": retry_calls, "obergrenze_ok": cap_ok})
+
     # 6. Bericht und Einfrieren ---------------------------------------------
     nachtrag_pfad = ZIEL / "nachtrag_01.md"
     nachtrag = nachtrag_pfad.read_text(encoding="utf-8") if nachtrag_pfad.exists() else ""
@@ -287,8 +332,9 @@ def main() -> int:
                "Abdeckung", "Konstruktion", "Klasse 3", "Klasse 1",
                "S007", "drei Studien", "n = 2", "Quelle", "nicht die Antwort"]
     fehlend = [p for p in pflicht if p.lower() not in nachtrag.lower()]
-    hash_ok = (sha_datei("scripts/phase22_kern.py") in nachtrag
-               and sha_datei("scripts/phase22_tests.py") in nachtrag)
+    hash_ok = all(sha_datei(f) in nachtrag for f in
+                  ("scripts/phase22_kern.py", "scripts/phase22_tests.py",
+                   "scripts/phase23_blind.py"))
     pruefe("6a", "Ist die Vergleichseinheit vor dem Lauf festgelegt?",
            bool(nachtrag) and not fehlend and hash_ok,
            "Nachtrag 01 legt die Prioritaet (falsche Freigabe vor Abdeckung), "
@@ -336,10 +382,10 @@ def main() -> int:
     g_ohne["SD_control"] = ""
     leer_ohne = lauf.bewerte("S004/R001", [], v, "S004.pdf", g_ohne)
     ohne_tabelle = lauf.bewerte("S004/R001", s004_satz(tabelle=None), v, "S004.pdf", g)
-    klasse_5 = lauf.klassifiziere(v, {"freigabe": False}, False, True, False, False)
-    klasse_1_belegt = lauf.klassifiziere(
+    klasse_5 = klassifiziere(v, {"freigabe": False}, False, True, False, False)
+    klasse_1_belegt = klassifiziere(
         v, {"freigabe": True, "tabelle_pruefbar": False}, True, True, True, True)
-    klasse_3_offen = lauf.klassifiziere(
+    klasse_3_offen = klassifiziere(
         v, {"freigabe": True, "tabelle_pruefbar": False}, True, True, True, False)
     klassen_ok = (korrekt["klasse"] == 1 and falsch["klasse"] == 3
                   and leer["klasse"] == 4 and leer_ohne["klasse"] == 2
@@ -356,15 +402,35 @@ def main() -> int:
             "ohne_tabelle": ohne_tabelle["klasse"], "pdf_fehlt": klasse_5,
             "caption_belegt": klasse_1_belegt, "tabelle_offen": klasse_3_offen})
 
+    paper_satz = "Correspondingly, we did not measure psychological"
+    satz_ist_caption = tabellenzeile_belegt("S004.pdf", paper_satz)
+    distraktor = s004_satz(tabelle=None) + [
+        kand("F_value", 0.34, "AI M (SD)", tabelle=paper_satz)]
+    pool_trick = lauf.bewerte("S004/R001", distraktor, v, "S004.pdf", g)
+    pruefe("7b", "Kann ein Pool-Satz eine fehlende Tabelle verdecken?",
+           (not satz_ist_caption) and pool_trick["klasse"] == 3,
+           "Ein beliebiger Paper-Satz ist keine Tabellen-Caption. Sechs korrekte "
+           "Werte ohne Tabelle plus ein nicht ausgewaehlter Distraktor mit "
+           "Paper-Satz ergeben Klasse 3, nicht Klasse 1.",
+           {"satz_ist_caption": satz_ist_caption,
+            "klasse": pool_trick["klasse"],
+            "tabelle_belegt": pool_trick["tabelle_durch_caption_belegt"]})
+
     # 8. Hashliste und Einfrieren -------------------------------------------
     dateien = [
         "scripts/phase22_kern.py", "scripts/phase22_lauf.py",
         "scripts/phase22_tests.py", "scripts/phase19_vision.py",
         "scripts/phase23_prompts.py", "scripts/phase23_auswertung.py",
         "scripts/phase23_lauf.py", "scripts/phase23_plan.py",
+        "scripts/phase23_blind.py",
         "data/meta_nachbau/phase21_gold_v4/referenz_v4.json",
         "data/meta_nachbau/phase20_definition/definitionen.json",
+        "data/meta_nachbau/phase14_referenzvalidierung/referenz_schema_v1.json",
         "data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv",
+        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.pdf",
+        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.pdf",
+        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S001.txt",
+        "data/meta_nachbau/arxiv_2512.01431/primaerstudien/S004.txt",
         "data/meta_nachbau/phase23_vergleich/praeregistrierung.md",
         "data/meta_nachbau/phase23_vergleich/nachtrag_01.md",
     ]
@@ -403,6 +469,13 @@ def main() -> int:
            "dokumentiert; alle anderen Hashes stimmen.",
            {"stale": stale, "nicht_dokumentiert": nicht_dokumentiert,
             "eingefroren": "eingefroren.json"})
+
+    preflight = lauf.pruefe_eingefroren()
+    pruefe("8b", "Prueft der Runner eine vollstaendige Hashliste?",
+           (not preflight) and len(hashes) >= 19,
+           "Die Hashliste umfasst Code, Schema, PDFs und Textlayer; der Runner "
+           "lehnt eine leere oder abweichende Liste ab.",
+           {"dateien": len(hashes), "preflight": preflight})
 
     # Abschluss --------------------------------------------------------------
     fehler = [p for p in PRUEFUNGEN if p["status"] == "fehlgeschlagen"]

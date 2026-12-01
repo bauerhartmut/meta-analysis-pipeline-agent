@@ -1,13 +1,13 @@
 {
   "phase": "23-Audit-vor-Lauf",
   "status": "bestanden",
-  "zeitpunkt": "2026-12-01T13:00:31+01:00",
+  "zeitpunkt": "2026-12-01T13:13:07+01:00",
   "pruefungen": [
     {
       "kennung": "1a",
       "frage": "Sind die vier vertragsfaehigen Effekte unabhaengig bewertbar?",
       "status": "bestanden",
-      "befund": "Vier vollstaendige Vertraege, aber nur zwei PDFs. Die vier Effekte stammen aus drei Studien; S007/R001 und R002 sind zwei Experimente derselben Studie. Der Lauf umfasst n=2 aus zwei Studien.",
+      "befund": "Jeder Effekt hat einen eigenen Vertrag und eine eigene Goldzeile und ist separat bewertbar; S001/S004 im Vision-Lauf, S007 nicht. Die vier Effekte sind aber keine vier unabhaengigen Studien: drei Studien, S007 zweimal. Der Lauf umfasst n=2 aus zwei Studien.",
       "evidenz": {
         "vertragsfaehig": [
           "S001/R001",
@@ -207,6 +207,16 @@
       }
     },
     {
+      "kennung": "5d",
+      "frage": "Wird ein HTTP-Fehler begrenzt wiederholt?",
+      "status": "bestanden",
+      "befund": "Ein Fehler wird einmal wiederholt; die globale Obergrenze von zehn Versuchen wird eingehalten.",
+      "evidenz": {
+        "versuche": 2,
+        "obergrenze_ok": true
+      }
+    },
+    {
       "kennung": "6a",
       "frage": "Ist die Vergleichseinheit vor dem Lauf festgelegt?",
       "status": "bestanden",
@@ -274,6 +284,17 @@
       }
     },
     {
+      "kennung": "7b",
+      "frage": "Kann ein Pool-Satz eine fehlende Tabelle verdecken?",
+      "status": "bestanden",
+      "befund": "Ein beliebiger Paper-Satz ist keine Tabellen-Caption. Sechs korrekte Werte ohne Tabelle plus ein nicht ausgewaehlter Distraktor mit Paper-Satz ergeben Klasse 3, nicht Klasse 1.",
+      "evidenz": {
+        "satz_ist_caption": false,
+        "klasse": 3,
+        "tabelle_belegt": false
+      }
+    },
+    {
       "kennung": "8",
       "frage": "Sind die eingefrorenen Hashes aktuell und dokumentiert?",
       "status": "bestanden",
@@ -293,6 +314,16 @@
         ],
         "nicht_dokumentiert": [],
         "eingefroren": "eingefroren.json"
+      }
+    },
+    {
+      "kennung": "8b",
+      "frage": "Prueft der Runner eine vollstaendige Hashliste?",
+      "status": "bestanden",
+      "befund": "Die Hashliste umfasst Code, Schema, PDFs und Textlayer; der Runner lehnt eine leere oder abweichende Liste ab.",
+      "evidenz": {
+        "dateien": 19,
+        "preflight": []
       }
     }
   ],

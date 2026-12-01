@@ -163,7 +163,7 @@
         "V7_statistiktyp_falsch"
       ],
       "tabelle_pruefbar": false,
-      "tabelle_durch_caption_belegt": true,
+      "tabelle_durch_caption_belegt": false,
       "quelle_belegbar": true,
       "pdf_vorhanden": true,
       "pool_korrekt": false,
