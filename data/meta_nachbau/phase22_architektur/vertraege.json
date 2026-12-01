@@ -33,7 +33,7 @@
     "zielgroesse": "attitude change (5-point Likert scale)",
     "zeitpunkt": "post",
     "treatment": "Chatbot",
-    "control": "Human , dritte Kontrastspalte",
+    "control": "Human",
     "kontrast": "Chatbot (treatment) vs. Human (control), dritte Kontrastspalte",
     "zeilenlabel_soll": null,
     "spalten_soll": "Chatbot vs. Human Coefficient | SE",
@@ -104,8 +104,7 @@
     ],
     "vollstaendig": false,
     "fehlende_angaben": [
-      "zeile",
-      "spalte"
+      "zeile"
     ]
   },
   "S003/R002": {
@@ -132,8 +131,7 @@
     ],
     "vollstaendig": false,
     "fehlende_angaben": [
-      "zeile",
-      "spalte"
+      "zeile"
     ]
   },
   "S004/R001": {
@@ -225,7 +223,6 @@
     "vollstaendig": false,
     "fehlende_angaben": [
       "zeile",
-      "spalte",
       "zeitpunkt"
     ]
   },
@@ -253,7 +250,6 @@
     "vollstaendig": false,
     "fehlende_angaben": [
       "zeile",
-      "spalte",
       "zeitpunkt"
     ]
   },
@@ -286,7 +282,6 @@
     "vollstaendig": false,
     "fehlende_angaben": [
       "zeile",
-      "spalte",
       "zeitpunkt"
     ]
   },

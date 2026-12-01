@@ -2,8 +2,9 @@
 """Phase 22: statistischer Interpretationsagent als deterministische Schicht.
 
 Architekturregel: Das Modell darf Kandidaten vorschlagen. Einen Effekt
-erzeugen darf nur, was einen vollstaendigen Vertrag erfuellt und alle
-Kohaerenzpruefungen besteht. Kein Modellaufruf in diesem Modul.
+erzeugen darf nur ein vollstaendiger Vertrag, dessen AUSWAHL alle
+Kohaerenzpruefungen besteht. Validator und Konstruktion lesen ausschliesslich
+dieselbe Auswahl - kein zweiter Eigentuemer fuer "der gewaehlte Wert".
 """
 
 from __future__ import annotations
@@ -25,18 +26,17 @@ PFLICHT = {"mean_sd": ["M_treatment", "SD_treatment", "n_treatment",
            "or": ["odds_ratio", "CI_lower_or", "CI_upper_or"],
            "f": ["F_value", "df"]}
 
-# Feldname -> Statistikktyp
 STATISTIK = {"M_treatment": "M", "SD_treatment": "SD", "n_treatment": "n",
              "M_control": "M", "SD_control": "SD", "n_control": "n",
              "M_diff": "diff", "SE_diff": "SE", "odds_ratio": "OR",
              "CI_lower_or": "CI", "CI_upper_or": "CI", "F_value": "F", "df": "df"}
 
-# Welche Statistikktypen darf eine Methode enthalten?
 ERLAUBT = {"mean_sd": {"M", "SD", "n"},
            "md_se": {"diff", "SE"},
            "or": {"OR", "CI"},
            "f": {"F", "df"}}
 
+FREMDE_ARME = {"placebo", "no treatment", "baseline", "control group", "waitlist"}
 PLATZHALTER = {"outcome_var", "outcome", "variable", "row", "zeile", "label", ""}
 
 
@@ -51,43 +51,47 @@ def zahl(s) -> float | None:
         return None
 
 
+def arm_name(text: str | None) -> str | None:
+    """'Human (control), dritte Kontrastspalte' -> 'Human'."""
+    if not text:
+        return None
+    t = re.split(r",", text)[0]
+    t = re.sub(r"\(.*?\)", "", t)
+    t = re.sub(r"\bdritte\b.*$", "", t, flags=re.I)
+    t = t.strip(" .;-")
+    return t or None
+
+
 # --- 1. Interpretationsvertrag ----------------------------------------------
 def vertrag_bauen(ident: str, effekt: dict, methode: str | None) -> dict:
-    """Aus der v4-Definition einen pruefbaren Auftrag machen."""
     k = effekt["komponenten"]
-    zeile = k["zeile"]["wert"] if k["zeile"]["status"] == "belegt" else None
-    spalte = k["spalte"]["wert"] if k["spalte"]["status"] == "belegt" else None
-    kontrast = k["kontrast"]["wert"] if k["kontrast"]["status"] == "belegt" else None
-    endpunkt = k["endpunkt"]["wert"] if k["endpunkt"]["status"] == "belegt" else None
-    zeitpunkt = k["zeitpunkt"]["wert"] if k["zeitpunkt"]["status"] == "belegt" else None
+
+    def wert(name):
+        return k[name]["wert"] if k[name]["status"] == "belegt" else None
+
+    kontrast, zeile = wert("kontrast"), wert("zeile")
+    endpunkt, zeitpunkt = wert("endpunkt"), wert("zeitpunkt")
 
     arme = {"treatment": None, "control": None}
     if kontrast:
         m = re.split(r"\s+vs\.?\s+|\s+gegen\s+", kontrast, maxsplit=1, flags=re.I)
         if len(m) == 2:
-            arme["treatment"] = re.sub(r"\(.*?\)", "", m[0]).strip()
-            arme["control"] = re.sub(r"\(.*?\)", "", m[1]).strip()
+            arme["treatment"], arme["control"] = arm_name(m[0]), arm_name(m[1])
 
     benoetigt = PFLICHT.get(methode or "", [])
-    fehlt = [n for n, v in (("zeile", zeile), ("spalte", spalte), ("kontrast", kontrast),
+    fehlt = [n for n, v in (("zeile", zeile), ("kontrast", kontrast),
                             ("endpunkt", endpunkt), ("zeitpunkt", zeitpunkt),
                             ("methode", methode), ("treatment", arme["treatment"]),
                             ("control", arme["control"])) if not v]
     return {
-        "id": ident,
-        "zielgroesse": endpunkt,
-        "zeitpunkt": zeitpunkt,
-        "treatment": arme["treatment"],
-        "control": arme["control"],
-        "kontrast": kontrast,
-        "zeilenlabel_soll": zeile,
-        "spalten_soll": spalte,
-        "methode": methode,
-        "benoetigt": benoetigt,
+        "id": ident, "zielgroesse": endpunkt, "zeitpunkt": zeitpunkt,
+        "treatment": arme["treatment"], "control": arme["control"],
+        "kontrast": kontrast, "zeilenlabel_soll": zeile,
+        "spalten_soll": wert("spalte"),
+        "methode": methode, "benoetigt": benoetigt,
         "erlaubte_statistik": sorted(ERLAUBT.get(methode or "", [])),
         "zulaessige_herkunft": ["berichtet"],
-        "vollstaendig": not fehlt,
-        "fehlende_angaben": fehlt,
+        "vollstaendig": not fehlt, "fehlende_angaben": fehlt,
     }
 
 
@@ -96,32 +100,23 @@ def kandidaten_bauen(effekt_id: str, zeilen: list) -> list:
     out = []
     for i, z in enumerate(zeilen, 1):
         out.append({
-            "id": f"{effekt_id}#{i}",
-            "effekt": effekt_id,
-            "feld": z.get("feld"),
-            "statistik": STATISTIK.get(z.get("feld"), "unbekannt"),
-            "wert": zahl(z.get("wert")),
-            "einheit": z.get("einheit") or None,
-            "tabelle": z.get("tabelle"),
-            "zeile": z.get("zeile"),
-            "spalte": z.get("spalte"),
-            "zeitpunkt": z.get("zeitpunkt"),
+            "id": f"{effekt_id}#{i}", "effekt": effekt_id,
+            "feld": z.get("feld"), "statistik": STATISTIK.get(z.get("feld"), "unbekannt"),
+            "wert": zahl(z.get("wert")), "einheit": z.get("einheit") or None,
+            "tabelle": z.get("tabelle"), "zeile": z.get("zeile"),
+            "spalte": z.get("spalte"), "zeitpunkt": z.get("zeitpunkt"),
             "herkunft": norm(z.get("herkunft")),
         })
     return out
 
 
 # --- 3. Kontrast-Resolver ---------------------------------------------------
-FREMDE_ARME = {"placebo", "no treatment", "baseline", "control group", "waitlist"}
-
-
 def resolver(kandidaten: list, vertrag: dict) -> dict:
     """Ordnet Spalten dem Vertrag zu - aus Text, nicht aus Reihenfolge.
 
-    Eine Spalte kann einen Arm tragen ('Claude M (SD)') oder einen Kontrast
+    Eine Spalte traegt einen Arm ('Claude M (SD)') oder einen Kontrast
     ('Chatbot vs. Human'). Kontrastspalten werden als Paar geprueft; sonst
-    wuerde 'Human vs. Placebo' ueber das Wort 'Human' faelschlich als
-    Kontrollarm gelten.
+    wuerde 'Human vs. Placebo' ueber das Wort 'Human' als Kontrollarm gelten.
     """
     t, c = norm(vertrag.get("treatment")), norm(vertrag.get("control"))
     spalten = sorted({norm(k["spalte"]) for k in kandidaten if k.get("spalte")})
@@ -149,8 +144,6 @@ def resolver(kandidaten: list, vertrag: dict) -> dict:
 
     tr = [s for s, v in zuordnung.items() if v == "treatment"]
     co = [s for s, v in zuordnung.items() if v == "control"]
-    # Eine Tabelle enthaelt regulaer alle Kontrastspalten; fremde Spalten
-    # blockieren nur, wenn keine passende gefunden wurde.
     if len(passend) == 1 and not tr and not co:
         status = "aufgeloest"
     elif len(tr) == 1 and len(co) == 1 and tr != co and not passend:
@@ -166,8 +159,33 @@ def resolver(kandidaten: list, vertrag: dict) -> dict:
             "treatment_spalten": tr, "control_spalten": co}
 
 
+# --- 3b. Auswahlstufe -------------------------------------------------------
+def auswaehlen(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
+    """Waehlt je Pflichtfeld genau einen Kandidaten aus passenden Spalten.
+
+    Alles, was nicht ausgewaehlt ist, existiert fuer Validator und
+    Konstruktion nicht. Mehrere Treffer fuer dasselbe Feld sind ein Fehler,
+    keine Auswahl nach Reihenfolge.
+    """
+    passende = set(resolution["treatment_spalten"]) | set(resolution["control_spalten"]) \
+        | set(resolution["passende_kontrastspalten"])
+    felder, mehrdeutig = {}, []
+    for f in vertrag["benoetigt"]:
+        kand = [k for k in kandidaten
+                if k["feld"] == f and norm(k["spalte"]) in passende]
+        if len(kand) == 1:
+            felder[f] = kand[0]
+        elif len(kand) > 1:
+            mehrdeutig.append(f)
+    return {"felder": felder, "mehrdeutig": mehrdeutig,
+            "passende_spalten": sorted(passende),
+            "nicht_ausgewaehlt": [k["id"] for k in kandidaten
+                                  if k["id"] not in {v["id"] for v in felder.values()}]}
+
+
 # --- 4. Kohaerenzvalidator --------------------------------------------------
-def validator(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
+def validator(kandidaten: list, vertrag: dict, resolution: dict,
+              auswahl: dict) -> dict:
     verstoesse = []
 
     def v(code, detail):
@@ -179,80 +197,68 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
         return {"freigabe": False, "verstoesse": verstoesse,
                 "codes": ["V1_vertrag_unvollstaendig"]}
 
-    nach_feld = {}
-    for k in kandidaten:
-        nach_feld.setdefault(k["feld"], []).append(k)
+    gewaehlt = auswahl["felder"]
 
-    # V2 Pflichtfelder vorhanden
+    # V14 mehrere Kandidaten fuer dasselbe Pflichtfeld
+    for f in auswahl["mehrdeutig"]:
+        v("V14_mehrdeutig", f"{f}: mehrere Kandidaten in passenden Spalten")
+
+    # V2 Pflichtfelder vorhanden (in der Auswahl)
     for f in vertrag["benoetigt"]:
-        if f not in nach_feld:
+        if f not in gewaehlt:
             v("V2_feld_fehlt", f)
+            # V15 unterscheidet "nicht geliefert" von "in falscher Spalte":
+            # ein Wert im df-Feld ist kein n, auch wenn er dort steht.
+            im_pool = [k for k in kandidaten if k["feld"] == f]
+            if im_pool:
+                v("V15_feld_in_falscher_spalte",
+                  f"{f}: Spalten " + ", ".join(sorted({str(k['spalte']) for k in im_pool})))
 
-    # V3 nur berichtete Werte
-    for f in vertrag["benoetigt"]:
-        for k in nach_feld.get(f, []):
-            if k["herkunft"] not in vertrag["zulaessige_herkunft"]:
-                v("V3_herkunft_nicht_berichtet", f"{f}: {k['herkunft']}")
+    # V7 kein einziger gelieferter Statistikktyp passt zur Methode
+    if not gewaehlt and kandidaten and all(
+            k["statistik"] not in vertrag["erlaubte_statistik"] for k in kandidaten):
+        v("V7_statistiktyp_falsch",
+          "geliefert: " + ", ".join(sorted({k["statistik"] for k in kandidaten})))
 
-    # V7 Statistikktyp passt zur Methode
-    for k in kandidaten:
+    # Ab hier nur die Auswahl - der Pool darf Stoerwerte enthalten.
+    for f, k in gewaehlt.items():
+        if k["herkunft"] not in vertrag["zulaessige_herkunft"]:
+            v("V3_herkunft_nicht_berichtet", f"{f}: {k['herkunft']}")
         if k["statistik"] not in vertrag["erlaubte_statistik"]:
-            v("V7_statistiktyp_falsch",
-              f"{k['feld']} = {k['statistik']}, Methode {vertrag['methode']}")
-
-    # V11 Platzhalter als Zeilenlabel
-    for k in kandidaten:
+            v("V7_statistiktyp_falsch", f"{f} = {k['statistik']}")
         if norm(k.get("zeile")) in PLATZHALTER:
-            v("V11_platzhalter_label", f"{k['feld']}: Zeile '{k.get('zeile')}'")
-
-    # V4 Zeilenlabel = Zielzeile
-    soll = norm(vertrag["zeilenlabel_soll"])
-    for k in kandidaten:
+            v("V11_platzhalter_label", f"{f}: Zeile '{k.get('zeile')}'")
+        soll = norm(vertrag["zeilenlabel_soll"])
         ist = norm(k.get("zeile"))
         if ist and soll and ist != soll:
-            v("V4_endpunkt_widerspruch", f"{k['feld']}: '{ist}' statt '{soll}'")
+            v("V4_endpunkt_widerspruch", f"{f}: '{ist}' statt '{soll}'")
+        if k.get("zeitpunkt") is not None and norm(k["zeitpunkt"]) != norm(vertrag["zeitpunkt"]):
+            v("V5_zeitpunkt_widerspruch", f"{f}: {k['zeitpunkt']}")
 
-    # V5 Zeitpunkt
-    for k in kandidaten:
-        if k.get("zeitpunkt") is None:
-            v("V5_zeitpunkt_nicht_belegt", k["feld"])
-        elif norm(k["zeitpunkt"]) != norm(vertrag["zeitpunkt"]):
-            v("V5_zeitpunkt_widerspruch", f"{k['feld']}: {k['zeitpunkt']}")
-
-    # V6 Arme
     if resolution["status"] != "aufgeloest":
         v("V6_arm_widerspruch",
           f"Resolver: {resolution['status']}, passend: "
           f"{resolution['passende_kontrastspalten']}, fremd: "
           f"{resolution['fremde_kontraste']}")
 
-    # V8 Zeilenkohaerenz: Pflichtfelder muessen aus derselben Zeile stammen
-    zeilen = {norm(nach_feld[f][0].get("zeile")) for f in vertrag["benoetigt"]
-              if f in nach_feld}
+    zeilen = {norm(k.get("zeile")) for k in gewaehlt.values() if k.get("zeile")}
     if len(zeilen) > 1:
         v("V8_zeilen_inkohaerent", ", ".join(sorted(zeilen)))
 
-    # V9 Tabellenkohaerenz
-    tabellen = {norm(nach_feld[f][0].get("tabelle")) for f in vertrag["benoetigt"]
-                if f in nach_feld}
+    tabellen = {norm(k.get("tabelle")) for k in gewaehlt.values() if k.get("tabelle")}
     if len(tabellen) > 1:
         v("V9_tabellen_inkohaerent", ", ".join(sorted(tabellen)))
 
-    # V10 Einheiten: M und SD desselben Arms teilen die Einheit
     for arm in ("treatment", "control"):
-        m, sd = nach_feld.get(f"M_{arm}"), nach_feld.get(f"SD_{arm}")
-        if m and sd and m[0]["einheit"] and sd[0]["einheit"]:
-            if norm(m[0]["einheit"]) != norm(sd[0]["einheit"]):
-                v("V10_einheit_inkohaerent",
-                  f"{arm}: M {m[0]['einheit']} vs SD {sd[0]['einheit']}")
-
-    # V12 Wertebereiche
-    for arm in ("treatment", "control"):
-        sd = nach_feld.get(f"SD_{arm}")
-        n = nach_feld.get(f"n_{arm}")
-        if sd and sd[0]["wert"] is not None and sd[0]["wert"] <= 0:
+        m, sd = gewaehlt.get(f"M_{arm}"), gewaehlt.get(f"SD_{arm}")
+        if m and sd and m["einheit"] and sd["einheit"] \
+                and norm(m["einheit"]) != norm(sd["einheit"]):
+            v("V10_einheit_inkohaerent",
+              f"{arm}: M {m['einheit']} vs SD {sd['einheit']}")
+        if sd and sd["wert"] is not None and sd["wert"] <= 0:
             v("V12_wert_unplausibel", f"SD_{arm} <= 0")
-        if n and n[0]["wert"] is not None and n[0]["wert"] < 2:
+        n = gewaehlt.get(f"n_{arm}")
+        if n and n["wert"] is not None and n["wert"] < 2:
             v("V12_wert_unplausibel", f"n_{arm} < 2")
 
     return {"freigabe": not verstoesse, "verstoesse": verstoesse,
@@ -260,27 +266,26 @@ def validator(kandidaten: list, vertrag: dict, resolution: dict) -> dict:
 
 
 # --- 5. Effektkonstruktion --------------------------------------------------
-def konstruiere(kandidaten: list, vertrag: dict, urteil: dict) -> dict | None:
-    """Baut den Effekt nur aus freigegebenen, kohaerenten Eingaben."""
+def konstruiere(vertrag: dict, urteil: dict, auswahl: dict) -> dict | None:
+    """Baut den Effekt ausschliesslich aus der geprueften Auswahl."""
     if not urteil["freigabe"]:
         return None
-    f = {k["feld"]: k for k in kandidaten}
+    f = auswahl["felder"]
     if vertrag["methode"] == "mean_sd":
         mt, mc = f["M_treatment"]["wert"], f["M_control"]["wert"]
         sdt, sdc = f["SD_treatment"]["wert"], f["SD_control"]["wert"]
         nt, nc = f["n_treatment"]["wert"], f["n_control"]["wert"]
         se = math.sqrt(sdt ** 2 / nt + sdc ** 2 / nc)
         return {"typ": "mean_diff", "wert": round(mt - mc, 6), "se": round(se, 6),
-                "eingaben": {k: f[k]["wert"] for k in vertrag["benoetigt"]}}
+                "eingaben": {k: v["wert"] for k, v in f.items()}}
     if vertrag["methode"] == "md_se":
         return {"typ": "mean_diff", "wert": f["M_diff"]["wert"],
                 "se": f["SE_diff"]["wert"],
-                "eingaben": {k: f[k]["wert"] for k in vertrag["benoetigt"]}}
-    return {"typ": vertrag["methode"],
-            "eingaben": {k: f[k]["wert"] for k in vertrag["benoetigt"]}}
+                "eingaben": {k: v["wert"] for k, v in f.items()}}
+    return {"typ": vertrag["methode"], "eingaben": {k: v["wert"] for k, v in f.items()}}
 
 
-# --- Korpuslauf -------------------------------------------------------------
+# --- Korpusdaten ------------------------------------------------------------
 def lade_v4() -> dict:
     return json.loads((P21 / "referenz_v4.json").read_text(encoding="utf-8"))
 

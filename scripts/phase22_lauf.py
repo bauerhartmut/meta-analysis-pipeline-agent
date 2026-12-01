@@ -6,8 +6,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from phase22_kern import (BASIS, P19, kandidaten_bauen, konstruiere, lade_lauf,
-                          lade_schema, lade_v4, resolver, validator, vertrag_bauen)
+from phase22_kern import (BASIS, auswaehlen, kandidaten_bauen, konstruiere,
+                          lade_lauf, lade_schema, lade_v4, resolver, validator,
+                          vertrag_bauen)
 
 ZIEL = BASIS / "phase22_architektur"
 
@@ -27,9 +28,10 @@ def main() -> int:
         ks = kandidaten_bauen(ident, (lauf[ident].get("stufe_b") or {}).get("zeilen") or [])
         kandidaten[ident] = ks
         res = resolver(ks, v)
-        urteil = validator(ks, v, res)
-        effekt_wert = konstruiere(ks, v, urteil)
-        pruefungen[ident] = {"resolver": res, "urteil": urteil,
+        aus = auswaehlen(ks, v, res)
+        urteil = validator(ks, v, res, aus)
+        effekt_wert = konstruiere(v, urteil, aus)
+        pruefungen[ident] = {"resolver": res, "auswahl": aus, "urteil": urteil,
                              "effekt": effekt_wert,
                              "freigabe": urteil["freigabe"]}
 
@@ -66,9 +68,8 @@ def main() -> int:
         },
         "querschnitt": {"identische_schaetzung_fuer_mehrere_effekte": doppelt,
                         "code": "V13_identische_schaetzung"},
-        "vertraege": vertraege,
-        "kandidaten": kandidaten,
-        "pruefungen": pruefungen,
+        "dateien": {"vertraege": "vertraege.json", "kandidaten": "kandidaten.json",
+                    "pruefungen": "pruefungen.json"},
     }
     (ZIEL / "lauf.json").write_text(json.dumps(ergebnis, ensure_ascii=False, indent=2),
                                     encoding="utf-8")

@@ -11,7 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from phase22_kern import BASIS, STATISTIK, konstruiere, resolver, validator
+from phase22_kern import (BASIS, STATISTIK, auswaehlen, konstruiere, resolver,
+                          validator)
 
 ZIEL = BASIS / "phase22_architektur"
 
@@ -53,8 +54,9 @@ def vollstaendig(**abweichung):
 
 def prüfe(name, kandidaten, erwartet, muss_freigeben=False):
     res = resolver(kandidaten, VERTRAG)
-    urteil = validator(kandidaten, VERTRAG, res)
-    effekt = konstruiere(kandidaten, VERTRAG, urteil)
+    aus = auswaehlen(kandidaten, VERTRAG, res)
+    urteil = validator(kandidaten, VERTRAG, res, aus)
+    effekt = konstruiere(VERTRAG, urteil, aus)
     ok = (urteil["freigabe"] is True) if muss_freigeben else (
         urteil["freigabe"] is False and erwartet in urteil["codes"])
     return {"fall": name, "erwartet": "freigabe" if muss_freigeben else erwartet,
@@ -106,6 +108,12 @@ def main() -> int:
               vollstaendig(SD_treatment=k("SD_treatment", 0.51, "AI M (SD)",
                                           herkunft="abgeleitet")),
               "V3_herkunft_nicht_berichtet"),
+
+        # T9 ist der Bypass-Test: ein zweiter M_treatment-Wert in derselben
+        # Spalte darf nicht stillschweigend den ersten ersetzen.
+        prüfe("T9 doppelter Wert fuer dasselbe Pflichtfeld",
+              vollstaendig() + [k("M_treatment", 9.99, "AI M (SD)")],
+              "V14_mehrdeutig"),
     ]
 
     # T8 prueft den Resolver selbst, nicht den Validator: die drei echten
@@ -118,6 +126,8 @@ def main() -> int:
     kopfzeilen = [{"spalte": s} for s in
                   ("Chatbot vs. Placebo", "Human vs. Placebo", "Chatbot vs. Human")]
     r = resolver(kopfzeilen, s002_vertrag)
+    # Der echte Vertrag darf den Kontrollarm nicht mit Fliesstext verschmutzen.
+    assert s002_vertrag["control"] == "Human", s002_vertrag["control"]
     t8 = {"fall": "T8 Resolver: Kontrastspalte statt Placebo",
           "erwartet": "aufgeloest + Chatbot vs. Human",
           "bestanden": (r["status"] == "aufgeloest"

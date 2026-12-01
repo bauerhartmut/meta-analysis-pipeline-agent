@@ -16,45 +16,94 @@
         "human m (sd)"
       ]
     },
+    "auswahl": {
+      "felder": {
+        "M_treatment": {
+          "id": "S001/R001#1",
+          "effekt": "S001/R001",
+          "feld": "M_treatment",
+          "statistik": "M",
+          "wert": 67.52,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        "SD_treatment": {
+          "id": "S001/R001#2",
+          "effekt": "S001/R001",
+          "feld": "SD_treatment",
+          "statistik": "SD",
+          "wert": 20.21,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Claude M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        "M_control": {
+          "id": "S001/R001#3",
+          "effekt": "S001/R001",
+          "feld": "M_control",
+          "statistik": "M",
+          "wert": 59.91,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        },
+        "SD_control": {
+          "id": "S001/R001#4",
+          "effekt": "S001/R001",
+          "feld": "SD_control",
+          "statistik": "SD",
+          "wert": 19.44,
+          "einheit": "%",
+          "tabelle": "Table 1. Compliance by Persuasion Direction and Persuader Type (Study 1)",
+          "zeile": "Overall",
+          "spalte": "Human M (SD)",
+          "zeitpunkt": null,
+          "herkunft": "berichtet"
+        }
+      },
+      "mehrdeutig": [],
+      "passende_spalten": [
+        "claude m (sd)",
+        "human m (sd)"
+      ],
+      "nicht_ausgewaehlt": [
+        "S001/R001#5",
+        "S001/R001#6"
+      ]
+    },
     "urteil": {
       "freigabe": false,
       "verstoesse": [
         {
-          "code": "V3_herkunft_nicht_berichtet",
-          "detail": "n_treatment: abgeleitet"
-        },
-        {
-          "code": "V3_herkunft_nicht_berichtet",
-          "detail": "n_control: abgeleitet"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
-          "detail": "M_treatment"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
-          "detail": "SD_treatment"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
-          "detail": "M_control"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
-          "detail": "SD_control"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
+          "code": "V2_feld_fehlt",
           "detail": "n_treatment"
         },
         {
-          "code": "V5_zeitpunkt_nicht_belegt",
+          "code": "V15_feld_in_falscher_spalte",
+          "detail": "n_treatment: Spalten t (df)"
+        },
+        {
+          "code": "V2_feld_fehlt",
           "detail": "n_control"
+        },
+        {
+          "code": "V15_feld_in_falscher_spalte",
+          "detail": "n_control: Spalten t (df)"
         }
       ],
       "codes": [
-        "V3_herkunft_nicht_berichtet",
-        "V5_zeitpunkt_nicht_belegt"
+        "V15_feld_in_falscher_spalte",
+        "V2_feld_fehlt"
       ]
     },
     "effekt": null,
@@ -72,6 +121,15 @@
       "passende_kontrastspalten": [],
       "treatment_spalten": [],
       "control_spalten": []
+    },
+    "auswahl": {
+      "felder": {},
+      "mehrdeutig": [],
+      "passende_spalten": [],
+      "nicht_ausgewaehlt": [
+        "S002/R001#1",
+        "S002/R001#2"
+      ]
     },
     "urteil": {
       "freigabe": false,
@@ -101,6 +159,15 @@
       "treatment_spalten": [],
       "control_spalten": []
     },
+    "auswahl": {
+      "felder": {},
+      "mehrdeutig": [],
+      "passende_spalten": [],
+      "nicht_ausgewaehlt": [
+        "S002/R002#1",
+        "S002/R002#2"
+      ]
+    },
     "urteil": {
       "freigabe": false,
       "verstoesse": [
@@ -126,6 +193,15 @@
       "passende_kontrastspalten": [],
       "treatment_spalten": [],
       "control_spalten": []
+    },
+    "auswahl": {
+      "felder": {},
+      "mehrdeutig": [],
+      "passende_spalten": [],
+      "nicht_ausgewaehlt": [
+        "S004/R001#1",
+        "S004/R001#2"
+      ]
     },
     "urteil": {
       "freigabe": false,
@@ -156,27 +232,7 @@
         },
         {
           "code": "V7_statistiktyp_falsch",
-          "detail": "F_value = F, Methode mean_sd"
-        },
-        {
-          "code": "V7_statistiktyp_falsch",
-          "detail": "df = df, Methode mean_sd"
-        },
-        {
-          "code": "V4_endpunkt_widerspruch",
-          "detail": "F_value: 'transportation' statt 'policy support'"
-        },
-        {
-          "code": "V4_endpunkt_widerspruch",
-          "detail": "df: 'transportation' statt 'policy support'"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
-          "detail": "F_value"
-        },
-        {
-          "code": "V5_zeitpunkt_nicht_belegt",
-          "detail": "df"
+          "detail": "geliefert: F, df"
         },
         {
           "code": "V6_arm_widerspruch",
@@ -185,8 +241,6 @@
       ],
       "codes": [
         "V2_feld_fehlt",
-        "V4_endpunkt_widerspruch",
-        "V5_zeitpunkt_nicht_belegt",
         "V6_arm_widerspruch",
         "V7_statistiktyp_falsch"
       ]
@@ -204,6 +258,14 @@
       "passende_kontrastspalten": [],
       "treatment_spalten": [],
       "control_spalten": []
+    },
+    "auswahl": {
+      "felder": {},
+      "mehrdeutig": [],
+      "passende_spalten": [],
+      "nicht_ausgewaehlt": [
+        "S004/R002#1"
+      ]
     },
     "urteil": {
       "freigabe": false,

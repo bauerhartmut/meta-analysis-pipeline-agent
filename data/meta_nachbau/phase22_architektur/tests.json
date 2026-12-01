@@ -1,7 +1,7 @@
 {
   "phase": 22,
-  "tests": 9,
-  "bestanden": 9,
+  "tests": 10,
+  "bestanden": 10,
   "fehlgeschlagen": 0,
   "faelle": [
     {
@@ -54,6 +54,8 @@
       "bestanden": true,
       "freigabe": false,
       "codes": [
+        "V15_feld_in_falscher_spalte",
+        "V2_feld_fehlt",
         "V6_arm_widerspruch"
       ],
       "effekt": null,
@@ -89,7 +91,6 @@
       "freigabe": false,
       "codes": [
         "V2_feld_fehlt",
-        "V4_endpunkt_widerspruch",
         "V6_arm_widerspruch",
         "V7_statistiktyp_falsch"
       ],
@@ -103,6 +104,19 @@
       "freigabe": false,
       "codes": [
         "V3_herkunft_nicht_berichtet"
+      ],
+      "effekt": null,
+      "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T9 doppelter Wert fuer dasselbe Pflichtfeld",
+      "erwartet": "V14_mehrdeutig",
+      "bestanden": true,
+      "freigabe": false,
+      "codes": [
+        "V14_mehrdeutig",
+        "V15_feld_in_falscher_spalte",
+        "V2_feld_fehlt"
       ],
       "effekt": null,
       "resolver": "aufgeloest"
