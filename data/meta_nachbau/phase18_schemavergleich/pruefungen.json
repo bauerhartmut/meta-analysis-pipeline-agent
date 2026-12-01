@@ -1,0 +1,149 @@
+{
+  "leckage": [
+    {
+      "payload": "payload_alt_S001_R001.txt",
+      "konfiguration": "alt",
+      "id": "S001/R001",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_alt_S002_R001.txt",
+      "konfiguration": "alt",
+      "id": "S002/R001",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_alt_S002_R002.txt",
+      "konfiguration": "alt",
+      "id": "S002/R002",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_alt_S004_R001.txt",
+      "konfiguration": "alt",
+      "id": "S004/R001",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_alt_S004_R002.txt",
+      "konfiguration": "alt",
+      "id": "S004/R002",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_neu_S001_R001.txt",
+      "konfiguration": "neu",
+      "id": "S001/R001",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [
+        "f",
+        "md_se",
+        "mean_sd",
+        "or"
+      ],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_neu_S002_R001.txt",
+      "konfiguration": "neu",
+      "id": "S002/R001",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [
+        "f",
+        "md_se",
+        "mean_sd",
+        "or"
+      ],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_neu_S002_R002.txt",
+      "konfiguration": "neu",
+      "id": "S002/R002",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [
+        "f",
+        "md_se",
+        "mean_sd",
+        "or"
+      ],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_neu_S004_R001.txt",
+      "konfiguration": "neu",
+      "id": "S004/R001",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [
+        "f",
+        "md_se",
+        "mean_sd",
+        "or"
+      ],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    },
+    {
+      "payload": "payload_neu_S004_R002.txt",
+      "konfiguration": "neu",
+      "id": "S004/R002",
+      "fenster_unverfaelscht": true,
+      "goldzahlen_im_geruest": [],
+      "strukturen": [
+        "f",
+        "md_se",
+        "mean_sd",
+        "or"
+      ],
+      "struktur_ok": true,
+      "verbotene_bezeichner": [],
+      "ok": true
+    }
+  ],
+  "geruest_je_effekt_identisch": true,
+  "unabhaengigkeit": {
+    "gelaufen_ohne_gold": true,
+    "goldzugriffe": [],
+    "validierungsfehler": [],
+    "ok": true
+  },
+  "praeregistrierung_sha256": "833dd4091dab9f283cfe4aaf2cf524185f705dbe0ee30efa5f371f1a78314f2f",
+  "alle_strukturen_im_neuen_prompt": true,
+  "ok": true
+}
