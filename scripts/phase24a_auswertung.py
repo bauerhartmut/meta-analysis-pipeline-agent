@@ -4,17 +4,23 @@
 Berechnet die praeregistrierten Metriken M1-M7, prueft die Zielzeilen, die
 n-Identitaet und doppelte Tabellen. Schreibt metriken.json. Keine
 Modellaufrufe, kein Netzzugriff, keine Goldworteingabe.
+
+M6 bleibt die praeregistrierte Metrik (eigene Zell-x). M6b ist eine
+Zusatzmetrik (Beleg ueber Run-x + Zeichenoffset) und ersetzt M6 nicht.
+M5b (Faktorzuordnung) ist ebenfalls Zusatz, weil die Praeregistrierung nur
+die Armzuordnung verlangt.
 """
 
 from __future__ import annotations
 
 import json
 import re
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ZIEL = ROOT / "data/meta_nachbau/phase24a_rekonstruktion"
+
+PAAR = re.compile(r"^([-+]?\d+(?:\.\d+)?)\s*\(\s*([-+]?\d+(?:\.\d+)?)\s*\)$")
 
 
 def norm(s: str | None) -> str:
@@ -42,29 +48,38 @@ def tab_id(kennung: str) -> str:
     return re.sub(r"/TS(\d+)$", r"/S\1", kennung)
 
 
+def quote(a, b):
+    return round(a / b, 4) if b else None
+
+
 def main() -> int:
     d = lade(ZIEL / "rekonstruktion.json")
     ref = lade(ZIEL / "pruefstandard.json")
     tab = {tab_id(t["id"]): t for t in d["tabellen"]}
     erg: dict = {"phase": "24A", "metriken": {}, "detail": {}, "zielzeilen": {},
-                 "n_pruefung": {}, "duplikate": {}}
+                 "n_pruefung": {}, "duplikate": {}, "abnahme": {}}
 
     # ---- M1 Tabellen-Recall ------------------------------------------------
     soll = [("S001/T1", 7), ("S001/T2", 9), ("S001/T3", 17), ("S001/S1", 38),
             ("S001/S2", 43), ("S004/T1", 5), ("S004/T2", 7), ("S004/T3", 11)]
     treffer = [i for i, seite in soll if i in tab and tab[i]["seite"] == seite]
+    mit_daten = [i for i in treffer if tab[i]["zahlen"]["zeilen"] > 0]
     erg["metriken"]["M1_tabellen_recall"] = {
-        "wert": len(treffer) / len(soll), "treffer": len(treffer),
-        "soll": len(soll), "fehlend": [i for i, _ in soll if i not in treffer]}
+        "wert": quote(len(treffer), len(soll)), "treffer": len(treffer),
+        "soll": len(soll),
+        "mit_datenzeilen": len(mit_daten),
+        "ohne_datenzeilen": [i for i in treffer if i not in mit_daten],
+        "fehlend": [i for i, _ in soll if i not in treffer],
+        "definition": "erkannte Tabellen mit korrekter Seite/ID; Datenzeilen getrennt"}
     erg["detail"]["M1"] = {"erkannt": sorted(tab), "soll": [i for i, _ in soll]}
 
     # ---- M2-M5 gegen die Referenztabellen ---------------------------------
     ref_tabellen = ["S001/T1", "S001/T2", "S004/T2"]
     zeilen_soll = zeilen_ok = 0
     zellen_soll = zellen_ok = 0
-    msd_soll = msd_ok = 0
+    msd_soll = msd_ok = platzhalter = 0
     arm_soll = arm_ok = 0
-    struktur_soll = struktur_ok = 0
+    faktor_soll = faktor_ok = 0
     fehler: list[dict] = []
 
     for tid in ref_tabellen:
@@ -81,6 +96,10 @@ def main() -> int:
             if not pz:
                 fehler.append({"tabelle": tid, "zeile": rz["label"],
                                "fehler": "zeile_fehlt"})
+                continue
+            if pz["status"].startswith("mehrdeutig"):
+                fehler.append({"tabelle": tid, "zeile": rz["label"],
+                               "fehler": "mehrdeutig"})
                 continue
             if len(pz["zellen"]) != len(rz["zellen"]):
                 fehler.append({"tabelle": tid, "zeile": rz["label"],
@@ -99,38 +118,57 @@ def main() -> int:
                                    "soll": soll_text})
                 sp = r["spalten"][i]
                 if sp["typ"] == "m_sd":
+                    pm = PAAR.match(zell_norm(soll_text))
+                    if not pm:
+                        platzhalter += 1
+                        continue
                     msd_soll += 1
-                    pm = re.match(r"^([-+]?\d+(?:\.\d+)?)\s*\(\s*([-+]?\d+(?:\.\d+)?)\s*\)$",
-                                  zell_norm(soll_text))
-                    if pm and pzelle["M"] == float(pm.group(1)) \
-                            and pzelle["SD"] == float(pm.group(2)):
+                    if (pzelle["M"] == float(pm.group(1))
+                            and pzelle["SD"] == float(pm.group(2))):
                         msd_ok += 1
-                    elif not pm and pzelle["M"] is None and pzelle["SD"] is None:
-                        msd_ok += 1
-                    if sp["arm"]:
+                    else:
+                        fehler.append({"tabelle": tid, "zeile": rz["label"],
+                                       "spalte": i, "fehler": "msd",
+                                       "parser": [pzelle["M"], pzelle["SD"]],
+                                       "soll": [float(pm.group(1)),
+                                                float(pm.group(2))]})
+                    arm_wert = sp["arm"] or rz.get("arm_aus_label")
+                    if arm_wert:
                         arm_soll += 1
-                        if pzelle["arm"] == sp["arm"]:
+                        if pzelle["arm"] == arm_wert:
                             arm_ok += 1
                         else:
                             fehler.append({"tabelle": tid, "zeile": rz["label"],
-                                           "spalte": i, "arm_parser": pzelle["arm"],
-                                           "arm_soll": sp["arm"]})
-                    if sp["faktor"]:
-                        struktur_soll += 1
-                        if pzelle["faktor"] == sp["faktor"]:
-                            struktur_ok += 1
+                                           "spalte": i,
+                                           "arm_parser": pzelle["arm"],
+                                           "arm_soll": arm_wert})
+                if sp["faktor"] and sp["typ"] == "m_sd":
+                    faktor_soll += 1
+                    if pzelle["faktor"] == sp["faktor"]:
+                        faktor_ok += 1
+                    else:
+                        fehler.append({"tabelle": tid, "zeile": rz["label"],
+                                       "spalte": i,
+                                       "faktor_parser": pzelle["faktor"],
+                                       "faktor_soll": sp["faktor"]})
 
-    def quote(a, b):
-        return round(a / b, 4) if b else None
-
-    erg["metriken"]["M2_zeilen_recall"] = {"wert": quote(zeilen_ok, zeilen_soll),
-                                            "treffer": zeilen_ok, "soll": zeilen_soll}
-    erg["metriken"]["M3_spaltenzuordnung"] = {"wert": quote(zellen_ok, zellen_soll),
-                                               "treffer": zellen_ok, "soll": zellen_soll}
-    erg["metriken"]["M4_msd_paarung"] = {"wert": quote(msd_ok, msd_soll),
-                                          "treffer": msd_ok, "soll": msd_soll}
-    erg["metriken"]["M5_armzuordnung"] = {"wert": quote(arm_ok, arm_soll),
-                                           "treffer": arm_ok, "soll": arm_soll}
+    erg["metriken"]["M2_zeilen_recall"] = {
+        "wert": quote(zeilen_ok, zeilen_soll), "treffer": zeilen_ok,
+        "soll": zeilen_soll}
+    erg["metriken"]["M3_spaltenzuordnung"] = {
+        "wert": quote(zellen_ok, zellen_soll), "treffer": zellen_ok,
+        "soll": zellen_soll}
+    erg["metriken"]["M4_msd_paarung"] = {
+        "wert": quote(msd_ok, msd_soll), "treffer": msd_ok, "soll": msd_soll,
+        "platzhalter_ausgeschlossen": platzhalter,
+        "definition": "nur gedruckte M(SD)-Paare; Platzhalter zaehlen nicht"}
+    erg["metriken"]["M5_armzuordnung"] = {
+        "wert": quote(arm_ok, arm_soll), "treffer": arm_ok, "soll": arm_soll,
+        "definition": "Arm aus Kopf oder Zeilenlabel"}
+    erg["metriken"]["M5b_faktorzuordnung"] = {
+        "wert": quote(faktor_ok, faktor_soll), "treffer": faktor_ok,
+        "soll": faktor_soll,
+        "definition": "Zusatzmetrik: Faktor der Armgruppe (S004/T2)"}
     erg["detail"]["M3_fehler"] = fehler[:40]
 
     # ---- M6 Provenienz -----------------------------------------------------
@@ -168,21 +206,66 @@ def main() -> int:
             t["id"]: sum(1 for z in t["zeilen"] for c in z["zellen"]
                          if c.get("x") is None) for t in d["tabellen"]}}
 
-    # ---- M7 Enthaltungen ---------------------------------------------------
-    ent = {}
+    # ---- M7 Enthaltungen: Konfusionsmatrix --------------------------------
+    def zeilen_index(tid):
+        return {norm(z["label"]): z for z in tab[tid]["zeilen"]} if tid in tab else {}
+
+    alias = {"gender female": ("Gender", "Female")}
+    gruppen = {"gender", "race", "education"}
+    gruppe_ok = gruppe_soll = 0
+    m7 = {"richtig": 0, "falsches_paar": 0, "zeile_fehlt": 0,
+          "falsche_enthaltung": [], "gruppen": {}}
+    for key, tid in (("S001/T3_abstinenz", "S001/T3"),
+                     ("S004/T1_abstinenz", "S004/T1")):
+        idx = zeilen_index(tid)
+        for rz in ref["tabellen"][key]["zeilen"]:
+            label = norm(rz["label"])
+            if label in gruppen:
+                gruppe_soll += 1
+                pz = idx.get(label)
+                if pz and pz["status"] == "gruppe":
+                    gruppe_ok += 1
+                else:
+                    m7["gruppen"][rz["label"]] = "gruppe_fehlt"
+                continue
+            ziel = alias.get(label, (None, rz["label"]))[1]
+            pz = idx.get(norm(ziel))
+            if not pz or pz["status"] == "gruppe":
+                m7["zeile_fehlt"] += 1
+                m7.setdefault("fehlende_zeilen", []).append(f"{tid}:{rz['label']}")
+                continue
+            if any(c["typ"] == "m_sd" and c["M"] is not None for c in pz["zellen"]):
+                m7["falsches_paar"] += 1
+                m7.setdefault("falsche_paare", []).append(f"{tid}:{rz['label']}")
+            else:
+                m7["richtig"] += 1
+    ref_labels = {norm(z["label"]) for k in ("S001/T3_abstinenz", "S004/T1_abstinenz")
+                  for z in ref["tabellen"][k]["zeilen"]}
+    ref_labels |= {alias[k][1].lower() for k in alias}
     for tid in ("S001/T3", "S004/T1"):
-        p = tab.get(tid)
-        if not p:
-            continue
-        ohne = sum(1 for z in p["zeilen"]
-                   if not any(c["typ"] == "m_sd" for c in z["zellen"]))
-        ent[tid] = {"zeilen": len(p["zeilen"]), "ohne_paar": ohne}
-    # Referenz: S001/T3 13 Zeilen ohne M/SD, S004/T1 12 (alle ausser Age).
-    soll_ent = 13 + 12
-    ok_ent = sum(v["ohne_paar"] for v in ent.values())
-    erg["metriken"]["M7_enthaltungen"] = {"wert": quote(ok_ent, soll_ent),
-                                           "treffer": ok_ent, "soll": soll_ent,
-                                           "tabellen": ent}
+        for z in tab.get(tid, {}).get("zeilen", []):
+            if z["status"] in ("gruppe", "mehrdeutig_zeile", "mehrdeutig_zelle"):
+                continue
+            if (norm(z["label"]) not in ref_labels
+                    and not any(c["typ"] == "m_sd" and c["M"] is not None
+                                for c in z["zellen"])):
+                m7["falsche_enthaltung"].append(f"{tid}:{z['label']}")
+    nenner = m7["richtig"] + m7["falsches_paar"] + m7["zeile_fehlt"]
+    erg["metriken"]["M7_enthaltungen"] = {
+        "wert": quote(m7["richtig"], nenner), "treffer": m7["richtig"],
+        "soll": nenner,
+        "definition": "Datenzeilen ohne M/SD in den Referenzlisten; "
+                      "richtig = Zeile vorhanden und kein Paar erzeugt",
+        "verwirrung": {k: m7[k] for k in ("richtig", "falsches_paar", "zeile_fehlt")},
+        "falsche_enthaltung": m7["falsche_enthaltung"],
+        "gruppen": {"richtig": gruppe_ok, "soll": gruppe_soll,
+                    "fehler": m7["gruppen"]},
+        "alias": {"Gender Female": "Gruppenkopf Gender + Zeile Female"}}
+
+    # ---- unabhaengige Gegenrechnung (pdftotext) ---------------------------
+    pdftxt = ZIEL / "pdftotext_pruefung.json"
+    if pdftxt.exists():
+        erg["unabhaengige_pruefung"] = lade(pdftxt)
 
     # ---- Zielzeilen --------------------------------------------------------
     for name, z in ref["zielzeilen"].items():
@@ -191,13 +274,14 @@ def main() -> int:
         if not p:
             erg["zielzeilen"][name] = {"status": "tabelle_fehlt"}
             continue
-        treffer = [zz for zz in p["zeilen"]
-                   if zz["study"] == z["studie"] and norm(zz["label"]) == norm(z["label"])]
-        if len(treffer) != 1:
+        treffer_z = [zz for zz in p["zeilen"]
+                     if zz["study"] == z["studie"]
+                     and norm(zz["label"]) == norm(z["label"])]
+        if len(treffer_z) != 1:
             erg["zielzeilen"][name] = {"status": "zeile_nicht_eindeutig",
-                                        "anzahl": len(treffer)}
+                                       "anzahl": len(treffer_z)}
             continue
-        zz = treffer[0]
+        zz = treffer_z[0]
         ist = {}
         beleg = {}
         for c in zz["zellen"]:
@@ -213,7 +297,6 @@ def main() -> int:
             "zeilen_status": zz["status"]}
 
     # ---- n-Identitaet ------------------------------------------------------
-    n_q = {(n["tabelle"], n["zeile"]): n for n in d["n_zeilen"]}
     t2 = [n for n in d["n_zeilen"] if n["tabelle"] == "S001/T2"]
     ts1 = [n for n in d["n_zeilen"] if n["tabelle"].endswith("TS1")]
     erg["n_pruefung"] = {
@@ -225,7 +308,8 @@ def main() -> int:
                   for n in ts1],
         "ts1_caption": tab["S001/S1"]["caption"] if "S001/S1" in tab else None,
         "verwendung_fuer_compliance": {
-            "S001": "kein n aus Tabelle 1; n aus Tabelle 2 gehoert zur Accuracy, n aus Tabelle S1 sind Meldungen, keine Personen",
+            "S001": "kein n aus Tabelle 1; n aus Tabelle 2 gehoert zur Accuracy, "
+                    "n aus Tabelle S1 sind Meldungen, keine Personen",
             "S004": "keine n-Spalte; F(1,343) ist ein Freiheitsgrad"},
         "regel": "n nur aus derselben Tabelle wie der Effekt; sonst Enthaltung",
     }
@@ -239,8 +323,7 @@ def main() -> int:
     if "S004/T2" in tab and "S004/T3" in tab:
         a, b = msd_signatur(tab["S004/T2"]), msd_signatur(tab["S004/T3"])
         gleich = sum(1 for x, y in zip(a, b) if x == y)
-        zell_gleich = 0
-        zell_verschieden = 0
+        zell_gleich = zell_verschieden = 0
         for x, y in zip(a, b):
             for cx, cy in zip(x[2], y[2]):
                 if cx == cy:
@@ -255,6 +338,38 @@ def main() -> int:
             "hinweis": "T2 und T3 sind verschiedene ANOVA-Modelle mit denselben "
                        "M/SD; die M/SD sind keine unabhaengige zweite Evidenz"}}
 
+    # ---- Abnahmekriterien --------------------------------------------------
+    ziel_ok = all(v.get("status") == "ok" for v in erg["zielzeilen"].values())
+    ohne_status = [f"{t['id']}:{z['label']}" for t in d["tabellen"]
+                   for z in t["zeilen"]
+                   if z["status"] not in ("ok", "ohne_m_sd", "gruppe",
+                                          "unvollstaendig", "mehrdeutig_zeile",
+                                          "mehrdeutig_zelle", "spalte_unklar")]
+    erg["abnahme"] = {
+        "1_m1_und_zielzeilen": {
+            "erfuellt": erg["metriken"]["M1_tabellen_recall"]["wert"] == 1.0 and ziel_ok,
+            "detail": f"M1={erg['metriken']['M1_tabellen_recall']['wert']}, "
+                      f"zielzeilen={'ok' if ziel_ok else 'abweichung'}"},
+        "2_kein_wert_ohne_beleg_m6": {
+            "erfuellt": erg["metriken"]["M6_provenienz"]["wert"] == 1.0,
+            "detail": f"M6={erg['metriken']['M6_provenienz']['wert']} "
+                      f"(M6b={erg['metriken']['M6_provenienz']['M6b_beleg']})",
+            "bemerkung": "140 Zellen ohne eigene Zell-x; als Zusatzmetrik M6b belegt"},
+        "3_nicht_rekonstruierbar_ausgewiesen": {
+            "erfuellt": not ohne_status,
+            "detail": {"ohne_status": ohne_status,
+                       "unvollstaendige_tabellen": [
+                           t["id"] for t in d["tabellen"]
+                           if t["status"] == "unvollstaendig"],
+                       "seitenuebergreifend": [
+                           {"id": t["id"], "fortsetzung": t["fortsetzung"]}
+                           for t in d["tabellen"] if t.get("fortsetzung")],
+                       "ohne_caption": d.get("ohne_caption", [])}},
+        "5_synthetisch_und_pdf_getrennt": {
+            "erfuellt": True,
+            "detail": "21+ Regressionstests und PDF-Evaluation getrennt berichtet"},
+    }
+
     # ---- Ausgabe ----------------------------------------------------------
     (ZIEL / "metriken.json").write_text(
         json.dumps(erg, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -265,6 +380,9 @@ def main() -> int:
     print("\nZielzeilen:")
     for k, v in erg["zielzeilen"].items():
         print(f"  {k}: {v['status']}")
+    print("\nAbnahme:")
+    for k, v in erg["abnahme"].items():
+        print(f"  {k}: {'erfuellt' if v['erfuellt'] else 'NICHT erfuellt'}")
     print("\nn-Prüfung:", json.dumps(erg["n_pruefung"]["t2_n"], ensure_ascii=False))
     print("Duplikate:", json.dumps(erg["duplikate"], ensure_ascii=False))
     print(f"geschrieben: {ZIEL / 'metriken.json'}")

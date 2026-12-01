@@ -1,7 +1,7 @@
 {
   "phase": "24A",
-  "faelle": 21,
-  "bestanden": 21,
+  "faelle": 30,
+  "bestanden": 30,
   "fehlgeschlagen": 0,
   "ergebnisse": [
     {
@@ -18,16 +18,10 @@
           "S004/T2": 7,
           "S004/T3": 11
         },
-        "soll": {
-          "S001/T1": 7,
-          "S001/T2": 9,
-          "S001/T3": 17,
-          "S001/S1": 38,
-          "S001/S2": 43,
-          "S004/T1": 5,
-          "S004/T2": 7,
-          "S004/T3": 11
-        }
+        "mit_datenzeilen": 7,
+        "ohne_datenzeilen": [
+          "S001/S2"
+        ]
       }
     },
     {
@@ -212,7 +206,10 @@
       "bestanden": true,
       "detail": {
         "status": "ohne_m_sd",
-        "zeilen": 13
+        "zeilen": 13,
+        "zeilenstatus": [
+          "ohne_m_sd"
+        ]
       }
     },
     {
@@ -232,6 +229,7 @@
           "M3_spaltenzuordnung": 1.0,
           "M4_msd_paarung": 1.0,
           "M5_armzuordnung": 1.0,
+          "M5b_faktorzuordnung": 1.0,
           "M6_provenienz": 0.7557,
           "M7_enthaltungen": 1.0
         },
@@ -242,14 +240,22 @@
       "fall": "A18 kein Gold-n und kein Zielwert im Parser",
       "bestanden": true,
       "detail": {
-        "laenge": 26327
+        "laenge": 32655
       }
     },
     {
       "fall": "A19 Phase 23/24 und Gold unverändert",
       "bestanden": true,
       "detail": {
-        "git_status": ""
+        "git_diff_exit": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "fall": "A20 Determinismus",
+      "bestanden": true,
+      "detail": {
+        "hash": "ee963890b5abd9f3"
       }
     },
     {
@@ -259,15 +265,155 @@
         "status": "seitenuebergreifend",
         "fortsetzung": {
           "seite": 6,
-          "zeilen": 11
+          "zeilen": 11,
+          "rohzeilen": [
+            "4 - year College Degree 113 (38.4%) 180 (41.4%) 227 (39.2%)",
+            "Master's Degree 36 (12.2%) 60 (13.8%) 61 (10.5%)",
+            "Doctoral/Professional Degree 10 (3.4%) 25 (5.7%) 13 (2.2%)",
+            "Below $15,000 32 (10.9%) 40 (9.2%) 52 (9%)",
+            "$15,000 - $24,999 31 (10.5%) 40 (9.2%) 38 (6.6%)",
+            "$25,000 - $34,999 25 (8.5%) 42 (9.7%) 56 (9.7%)",
+            "$35,000 - $49,999 34 (11.6%) 55 (12.6%) 79 (13.6%)",
+            "$50,000 - $74,999 67 (22.8%) 100 (23.0%) 121 (20.9%)",
+            "$75,000 - $99,999 34 (11.6%) 61 (14.0%) 90 (15.5%)",
+            "$100,000 - $149,999 42 (14.3%) 62 (14.3%) 83 (14.3%)",
+            "$150,000 or more 28 (9.5%) 35 (8.0%) 60 (10.4%)"
+          ],
+          "hinweis": "Fortsetzung im Textlayer verschoben; Zeilen nicht zugeordnet"
         }
       }
     },
     {
-      "fall": "A20 Determinismus",
+      "fall": "A22 Mehrdeutigkeit markiert, nicht gewählt",
       "bestanden": true,
       "detail": {
-        "hash": "6ef9e265d24aa403"
+        "zellen": [
+          [
+            "A",
+            "mehrdeutig_zelle"
+          ],
+          [
+            "B",
+            "mehrdeutig_zelle"
+          ]
+        ],
+        "zeilen": [
+          [
+            "Same",
+            "mehrdeutig_zeile"
+          ],
+          [
+            "Same",
+            "mehrdeutig_zeile"
+          ]
+        ]
+      }
+    },
+    {
+      "fall": "A23 Gruppenköpfe S004/T1",
+      "bestanden": true,
+      "detail": {
+        "labels": [
+          "Age",
+          "Gender",
+          "Female",
+          "Male",
+          "Other",
+          "Race",
+          "White or Caucasian (not Hispanic or Latino)",
+          "Black or African American",
+          "Hispanic or Latino",
+          "Asian, Pacific Islander, or Native American",
+          "Other races or ethnicities",
+          "Education",
+          "Less than High School",
+          "High School / GED",
+          "Some College",
+          "2 - year College Degree"
+        ]
+      }
+    },
+    {
+      "fall": "A24 n(%)-Zeilen S004/T1",
+      "bestanden": true,
+      "detail": {
+        "zeilen": 16,
+        "zellen": 39,
+        "zeilen_ok": 1,
+        "zeilen_ohne_m_sd": 12,
+        "zeilen_gruppe": 3,
+        "zeilen_unvollstaendig": 0,
+        "text_integritaet_ok": 16,
+        "m_sd_spalten": 3
+      }
+    },
+    {
+      "fall": "A25 M7 Konfusionsmatrix",
+      "bestanden": true,
+      "detail": {
+        "verwirrung": {
+          "richtig": 25,
+          "falsches_paar": 0,
+          "zeile_fehlt": 0
+        },
+        "gruppen": {
+          "richtig": 3,
+          "soll": 3,
+          "fehler": {}
+        }
+      }
+    },
+    {
+      "fall": "A26 Spaltentoleranz",
+      "bestanden": true,
+      "detail": {
+        "max_abw": 7.44,
+        "zellen": 433
+      }
+    },
+    {
+      "fall": "A27 Textintegrität je Zeile",
+      "bestanden": true,
+      "detail": {
+        "zeilen": 81,
+        "ok": 81
+      }
+    },
+    {
+      "fall": "A28 pdftotext-Gegenrechnung",
+      "bestanden": true,
+      "detail": {
+        "treffer": 299,
+        "soll": 299
+      }
+    },
+    {
+      "fall": "A29 Faktorzuordnung S004/T2",
+      "bestanden": true,
+      "detail": {
+        "wert": 1.0,
+        "treffer": 88,
+        "soll": 88,
+        "definition": "Zusatzmetrik: Faktor der Armgruppe (S004/T2)"
+      }
+    },
+    {
+      "fall": "A30 ohne_caption erkannt",
+      "bestanden": true,
+      "detail": {
+        "scan": [
+          {
+            "id": "SYN/OC1_0",
+            "pdf": "SYN",
+            "seite": 1,
+            "status": "ohne_caption",
+            "y": 100,
+            "erste_zeile": "A 1.0 2.0 3.0",
+            "zeilen": 2,
+            "hinweis": "zahlenblock ohne Unterschrift; nicht als Tabelle rekonstruiert"
+          }
+        ],
+        "belegt": []
       }
     }
   ]

@@ -8,7 +8,9 @@ werden getrennt berichtet. Keine Modellaufrufe, kein Netzzugriff.
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
+import io
 import json
 import subprocess
 import sys
@@ -64,28 +66,35 @@ def main() -> int:
     d = lade()
     faelle: list[dict] = []
 
-    # A1: Tabelleninventar
+    # A1: Tabelleninventar (Identitaet und Datenzeilen getrennt)
     soll = {"S001/T1": 7, "S001/T2": 9, "S001/T3": 17, "S001/S1": 38,
             "S001/S2": 43, "S004/T1": 5, "S004/T2": 7, "S004/T3": 11}
     ist = {p.re.sub(r"/TS(\d+)$", r"/S\1", t["id"]): t["seite"] for t in d["tabellen"]}
-    faelle.append(fall("A1 Tabelleninventar", ist == soll,
-                       {"ist": ist, "soll": soll}))
+    mit = sorted(i for i in ist if tab(d, i)["zahlen"]["zeilen"] > 0)
+    ohne = sorted(i for i in ist if tab(d, i)["zahlen"]["zeilen"] == 0)
+    faelle.append(fall(
+        "A1 Tabelleninventar",
+        ist == soll and len(mit) == 7 and ohne == ["S001/S2"],
+        {"ist": ist, "mit_datenzeilen": len(mit),
+         "ohne_datenzeilen": ohne}))
 
     # A2: Studienblöcke und Zeilenzahl S004/T2
     t2 = tab(d, "S004/T2")
     pro_studie = {s: sum(1 for z in t2["zeilen"] if z["study"] == s)
                   for s in ("1", "2", "3")}
-    faelle.append(fall("A2 Studienblöcke S004/T2",
-                       t2["studien"] == ["1", "2", "3"]
-                       and pro_studie == {"1": 5, "2": 9, "3": 8},
-                       {"studien": t2["studien"], "zeilen": pro_studie}))
+    faelle.append(fall(
+        "A2 Studienblöcke S004/T2",
+        t2["studien"] == ["1", "2", "3"]
+        and pro_studie == {"1": 5, "2": 9, "3": 8}
+        and len(t2["zeilen"]) == 22,
+        {"studien": t2["studien"], "zeilen": pro_studie}))
 
     # A3: Zielzeile S001/T1 Overall
     z = zeile(d, "S001/T1", None, "Overall")
     ms = {c["arm"]: (c["M"], c["SD"]) for c in z["zellen"] if c["typ"] == "m_sd"}
-    faelle.append(fall("A3 S001 Overall",
-                       ms == {"Claude": (67.52, 20.21), "Human": (59.91, 19.44)},
-                       ms))
+    faelle.append(fall(
+        "A3 S001 Overall",
+        ms == {"Claude": (67.52, 20.21), "Human": (59.91, 19.44)}, ms))
 
     # A4: Zielzeile S004/T2 Study 2 Policy Support, Faktor Message Source
     z = zeile(d, "S004/T2", "2", "Policy Support")
@@ -101,19 +110,19 @@ def main() -> int:
     human = [c for c in z["zellen"] if c["typ"] == "m_sd" and c["arm"] == "Human"]
     faelle.append(fall(
         "A5 Faktor trennt gleiche Armnamen",
-        len(human) == 2 and {(c["M"], c["SD"]) for c in human}
-        == {(4.21, 0.51), (4.22, 0.53)},
+        len(human) == 2
+        and {c["faktor"] for c in human} == {"Message Source", "Message Label"}
+        and {(c["faktor"], c["M"], c["SD"]) for c in human}
+        == {("Message Source", 4.21, 0.51), ("Message Label", 4.22, 0.53)},
         [(c["faktor"], c["M"], c["SD"]) for c in human]))
 
     # A6: n-Spalte S001/T2
-    t = tab(d, "S001/T2")
     ns = [(n["zeile"], n["wert"]) for n in d["n_zeilen"] if n["tabelle"] == "S001/T2"]
     faelle.append(fall(
         "A6 n-Spalte S001/T2",
-        [v for _, v in ns] == [180, 354, 353, 354, 353],
-        ns))
+        [v for _, v in ns] == [180, 354, 353, 354, 353], ns))
 
-    # A7: n-Identität: Tabelle 1 hat keine n-Spalte, Tabelle 2 ist einander
+    # A7: n-Identität: Tabelle 1 hat keine n-Spalte, Tabelle 2 ist ein anderes
     # Outcome; S1 zählt Meldungen.
     t1 = tab(d, "S001/T1")
     ts1 = tab(d, "S001/S1")
@@ -144,7 +153,8 @@ def main() -> int:
     zweit = p._label_runs(z)
     faelle.append(fall(
         "A9 Idempotenz der Zeilenlektüre",
-        [r["text"] for r in erst[0] + erst[1]] == [r["text"] for r in zweit[0] + zweit[1]]
+        [r["text"] for r in erst[0] + erst[1]]
+        == [r["text"] for r in zweit[0] + zweit[1]]
         and [r["text"] for r in z["runs"]] == vorher,
         {"label": [r["text"] for r in erst[0]], "zahlen": len(erst[1])}))
 
@@ -175,19 +185,19 @@ def main() -> int:
     z = page_line("S004", 7, 307.92)
     faelle.append(fall(
         "A13 Gedankenstrich ist kein Datenanfang",
-        p._label_runs(z)[1] == [],
-        [r["text"] for r in z["runs"]]))
+        p._label_runs(z)[1] == [], [r["text"] for r in z["runs"]]))
 
     # A14: Jede Zelle hat eine Textlayerstelle.
     alle = [c for t in d["tabellen"] for z in t["zeilen"] for c in z["zellen"]]
+
     def belegt(c):
         return (c.get("seite") is not None and c.get("y") is not None
                 and bool(c.get("rohtext"))
                 and (c.get("x") is not None
-                     or (c.get("run_x") is not None and c.get("offset") is not None)))
+                     or (c.get("run_x") is not None
+                         and c.get("offset") is not None)))
     faelle.append(fall(
-        "A14 Provenienz je Zelle",
-        all(belegt(c) for c in alle),
+        "A14 Provenienz je Zelle", all(belegt(c) for c in alle),
         {"zellen": len(alle),
          "ohne_x": sum(1 for c in alle if c.get("x") is None)}))
 
@@ -198,8 +208,9 @@ def main() -> int:
         t3["status"] == "ohne_m_sd"
         and not any(s["typ"] == "m_sd" for s in t3["spalten"])
         and len(t3["zeilen"]) == 13
-        and all(not any(c["typ"] == "m_sd" for c in z["zellen"]) for z in t3["zeilen"]),
-        {"status": t3["status"], "zeilen": len(t3["zeilen"])}))
+        and all(z["status"] == "ohne_m_sd" for z in t3["zeilen"]),
+        {"status": t3["status"], "zeilen": len(t3["zeilen"]),
+         "zeilenstatus": sorted({z["status"] for z in t3["zeilen"]})}))
 
     # A16: Fließtext "Table 2 shows..." ist keine Unterschrift.
     zeilen = [{"text": "Table 2 shows the results of the ANOVA models.",
@@ -211,37 +222,48 @@ def main() -> int:
         and p._caption(zeilen, 1, 7, "S004")["kennung"] == "2",
         {"text": p._caption(zeilen, 0, 7, "S004")}))
 
-    # A17: Metriken
-    met = json.loads(MET.read_text(encoding="utf-8")) if MET.exists() else {}
-    werte = {k: v["wert"] for k, v in met.get("metriken", {}).items()}
-    m6 = met.get("metriken", {}).get("M6_provenienz", {})
+    # A17: Metriken (Evaluator neu ausführen, nicht alte Datei lesen)
+    import phase24a_auswertung as a
+    with contextlib.redirect_stdout(io.StringIO()):
+        a.main()
+    met = json.loads(MET.read_text(encoding="utf-8"))
+    werte = {k: v["wert"] for k, v in met["metriken"].items()}
+    m6 = met["metriken"]["M6_provenienz"]
     faelle.append(fall(
         "A17 M1-M7 (M6 praeregistriert streng)",
-        len(werte) == 7
-        and all(v == 1.0 for k, v in werte.items() if k != "M6_provenienz")
-        and abs(werte.get("M6_provenienz", 0) - 0.7557) < 1e-3
-        and m6.get("M6b_beleg") == 1.0,
-        {"werte": werte, "M6b_beleg": m6.get("M6b_beleg")}))
+        len(werte) == 8
+        and all(v == 1.0 for k, v in werte.items()
+                if k not in ("M6_provenienz",))
+        and abs(werte["M6_provenienz"] - 0.7557) < 1e-3
+        and m6["M6b_beleg"] == 1.0
+        and met["abnahme"]["2_kein_wert_ohne_beleg_m6"]["erfuellt"] is False,
+        {"werte": werte, "M6b_beleg": m6["M6b_beleg"]}))
 
     # A18: Keine Goldwerte im Parser
     src = (ROOT / "scripts/phase24a_parser.py").read_text(encoding="utf-8")
     faelle.append(fall(
         "A18 kein Gold-n und kein Zielwert im Parser",
         "354" not in src and "174" not in src and "4.17" not in src
-        and "4.21" not in src,
-        {"laenge": len(src)}))
+        and "4.21" not in src, {"laenge": len(src)}))
 
-    # A19: Unveränderlichkeit von Phase 23/24 und Gold
+    # A19: Unveränderlichkeit von Phase 23/24 und Gold (committet + Worktree)
     pfade = ["data/meta_nachbau/phase23_vergleich",
              "data/meta_nachbau/phase24_rekonstruktion",
              "data/meta_nachbau/arxiv_2512.01431/daten/effects_raw.csv",
              "data/meta_nachbau/phase21_gold_v4"]
-    status = subprocess.run(["git", "status", "--porcelain", "--", *pfade],
-                            cwd=ROOT, capture_output=True, text=True)
+    diff = subprocess.run(["git", "diff", "--quiet", "6bd0201", "--", *pfade],
+                          cwd=ROOT, capture_output=True, text=True)
     faelle.append(fall(
         "A19 Phase 23/24 und Gold unverändert",
-        status.returncode == 0 and not status.stdout.strip(),
-        {"git_status": status.stdout.strip()[:300]}))
+        diff.returncode == 0,
+        {"git_diff_exit": diff.returncode, "stderr": diff.stderr[:200]}))
+
+    # A20: Determinismus
+    h1 = hashlib.sha256(REK.read_bytes()).hexdigest()
+    with contextlib.redirect_stdout(io.StringIO()):
+        p.main()
+    h2 = hashlib.sha256(REK.read_bytes()).hexdigest()
+    faelle.append(fall("A20 Determinismus", h1 == h2, {"hash": h1[:16]}))
 
     # A21: Fortsetzung auf der Folgeseite wird ausgewiesen, nicht gekuerzt.
     t1 = tab(d, "S004/T1")
@@ -249,14 +271,122 @@ def main() -> int:
         "A21 seitenuebergreifende Tabelle",
         t1["status"] == "seitenuebergreifend"
         and t1.get("fortsetzung", {}).get("seite") == 6
-        and t1["fortsetzung"].get("zeilen", 0) > 0,
+                and t1["fortsetzung"].get("zeilen") == 11
+        and len(t1["fortsetzung"].get("rohzeilen", [])) == 11,
         {"status": t1["status"], "fortsetzung": t1.get("fortsetzung")}))
 
-    # A20: Determinismus
-    h1 = hashlib.sha256(REK.read_bytes()).hexdigest()
-    p.main()
-    h2 = hashlib.sha256(REK.read_bytes()).hexdigest()
-    faelle.append(fall("A20 Determinismus", h1 == h2, {"hash": h1[:16]}))
+    # A22: Mehrdeutigkeit ist ein Zustand (synthetisch).
+    rows = [
+        {"study": "1", "label": "A", "fehler": [], "status": "ok",
+         "zellen": [{"typ": "m_sd", "M": 1.0, "SD": 0.2, "arm": "Human"}]},
+        {"study": "1", "label": "B", "fehler": [], "status": "ok",
+         "zellen": [{"typ": "m_sd", "M": 1.0, "SD": 0.2, "arm": "Human"}]},
+    ]
+    p._mehrdeutigkeiten(rows)
+    rows2 = [
+        {"study": "1", "label": "Same", "fehler": [], "status": "ok",
+         "zellen": [{"typ": "m_sd", "M": 2.0, "SD": 0.3, "arm": "AI"}]},
+        {"study": "1", "label": "Same", "fehler": [], "status": "ok",
+         "zellen": [{"typ": "m_sd", "M": 3.0, "SD": 0.4, "arm": "AI"}]},
+    ]
+    p._mehrdeutigkeiten(rows2)
+    faelle.append(fall(
+        "A22 Mehrdeutigkeit markiert, nicht gewählt",
+        all(r["status"] == "mehrdeutig_zelle" for r in rows)
+        and all(r["zellen"][0].get("duplikat") is True for r in rows)
+        and all(r["status"] == "mehrdeutig_zeile" for r in rows2),
+        {"zellen": [(r["label"], r["status"]) for r in rows],
+         "zeilen": [(r["label"], r["status"]) for r in rows2]}))
+
+    # A23: Gruppenköpfe S004/T1 sind eigene Zeilen, keine Labelpräfixe.
+    t1_labels = {z["label"]: z["status"] for z in t1["zeilen"]}
+    faelle.append(fall(
+        "A23 Gruppenköpfe S004/T1",
+        all(t1_labels.get(g) == "gruppe" for g in ("Gender", "Race", "Education"))
+        and t1_labels.get("Female") == "ohne_m_sd"
+        and not any("Gender Female" in k for k in t1_labels),
+        {"labels": list(t1_labels)}))
+
+    # A24: n(%)-Zeilen sind ohne_m_sd, nicht unvollstaendig.
+    faelle.append(fall(
+        "A24 n(%)-Zeilen S004/T1",
+        t1["zahlen"]["zeilen_unvollstaendig"] == 0
+        and t1["zahlen"]["zeilen_ohne_m_sd"] == 12
+        and t1["zahlen"]["zeilen_gruppe"] == 3
+        and t1["zahlen"]["zeilen_ok"] == 1,
+        t1["zahlen"]))
+
+    # A25: M7 ist eine gemessene Konfusionsmatrix.
+    m7 = met["metriken"]["M7_enthaltungen"]
+    faelle.append(fall(
+        "A25 M7 Konfusionsmatrix",
+        m7["wert"] == 1.0 and m7["soll"] == 25
+        and m7["verwirrung"] == {"richtig": 25, "falsches_paar": 0,
+                                 "zeile_fehlt": 0}
+        and m7["falsche_enthaltung"] == []
+        and m7["gruppen"] == {"richtig": 3, "soll": 3, "fehler": {}},
+        {"verwirrung": m7["verwirrung"], "gruppen": m7["gruppen"]}))
+
+    # A26: Spaltentoleranz 14 pt, keine verschobene Zelle bleibt unentdeckt.
+    devs = []
+    for t in d["tabellen"]:
+        xs = {s["index"]: s["x"] for s in t["spalten"]}
+        for z in t["zeilen"]:
+            for c in z["zellen"]:
+                if c["x"] is not None and c["spalte"] in xs:
+                    devs.append(abs(c["x"] - xs[c["spalte"]]))
+    faelle.append(fall(
+        "A26 Spaltentoleranz",
+        d["toleranzen"]["spalten_tol"] == 14.0
+        and max(devs, default=0) <= 14.0
+        and not any(z["status"] == "spalte_unklar"
+                    for t in d["tabellen"] for z in t["zeilen"]),
+        {"max_abw": round(max(devs, default=0), 2), "zellen": len(devs)}))
+
+    # A27: Label + Zellen ergeben die Zahlenzeile exakt.
+    rows_all = [z for t in d["tabellen"] for z in t["zeilen"]
+                if z["status"] != "gruppe"]
+    faelle.append(fall(
+        "A27 Textintegrität je Zeile",
+        all(z.get("text_integritaet") for z in rows_all)
+        and len(rows_all) == 81,
+        {"zeilen": len(rows_all),
+         "ok": sum(1 for z in rows_all if z.get("text_integritaet"))}))
+
+    # A28: Unabhängige pdftotext-Gegenrechnung
+    pdfj = ZIEL / "pdftotext_pruefung.json"
+    if not pdfj.exists():
+        subprocess.run([sys.executable, str(ROOT / "scripts/phase24a_pdftotext_pruefung.py")],
+                       cwd=ROOT, capture_output=True)
+    pt = json.loads(pdfj.read_text(encoding="utf-8")) if pdfj.exists() else {}
+    faelle.append(fall(
+        "A28 pdftotext-Gegenrechnung",
+        pt.get("gesamt", {}).get("treffer") == 299
+        and pt.get("gesamt", {}).get("soll") == 299,
+        pt.get("gesamt", {})))
+
+    # A29: Faktorzuordnung ist gemessen (Zusatzmetrik).
+    m5b = met["metriken"]["M5b_faktorzuordnung"]
+    faelle.append(fall(
+        "A29 Faktorzuordnung S004/T2",
+        m5b["wert"] == 1.0 and m5b["soll"] == 88, m5b))
+
+    # A30: Unbenannte Zahlenblöcke werden erkannt, nicht verworfen.
+    def syn(y, text):
+        runs = []
+        x = 100
+        for t in text.split():
+            runs.append({"text": t, "x": x, "y": y, "w": 12, "size": 10})
+            x += 40
+        return {"text": text, "y": y, "runs": runs, "x0": 100}
+    seite_syn = {1: [syn(100, "A 1.0 2.0 3.0"), syn(90, "B 4.0 5.0 6.0")]}
+    scan = p._ohne_caption_scan({"SYN": seite_syn}, {}, set())
+    leer = p._ohne_caption_scan({"SYN": seite_syn}, {("SYN", 1): {0, 1}}, set())
+    faelle.append(fall(
+        "A30 ohne_caption erkannt",
+        len(scan) == 1 and scan[0]["status"] == "ohne_caption"
+        and scan[0]["zeilen"] == 2 and leer == [],
+        {"scan": scan, "belegt": leer}))
 
     bestanden = sum(1 for f in faelle if f["bestanden"])
     out = {"phase": "24A", "faelle": len(faelle), "bestanden": bestanden,

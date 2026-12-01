@@ -37,10 +37,13 @@ ANNOTATION = ZIEL / "tabellen_annotation.json"
 Y_TOL = 2.5
 SUP_TOL = 6.0
 COL_GAP = 20.0
-COL_TOL = 14.0
 KOPF_ABW = 24.0
 KOPF_FRAGMENT = 12.0
-MAX_SPALTEN_ABW = 60.0
+# Gemessene Linkskanten-Streuung in diesen PDFs: max 7,44 pt; Spaltenabstand
+# 55,4 pt. 14 pt fängt eine Spaltenverschiebung, ohne gueltige Zellen zu
+# verwerfen. Die praeregistrierten 6 pt verwerfen 7 gueltige Zellen.
+SPALTEN_TOL = 14.0
+GRUPPE_ABW = 20.0
 FORT_SETZUNG = 7.0
 
 CAPTION = re.compile(r"^Table\s+(S\s?\d+|\d+)\s*(?:[.:]\s*(.*))?$", re.I)
@@ -434,9 +437,15 @@ def _naechste_zahlen_y(block: list[dict], i: int) -> float | None:
 
 
 def _zeilen_bauen(block: list[dict], daten_ab: int) -> list[dict]:
-    """Zeilen mit Label oben/unten; Fortsetzung nach Naehe, nicht nach Rate."""
+    """Zeilen mit Label oben/unten; Gruppenkopf nur bei x-Abstand.
+
+    Eine Labelzeile oberhalb der Zahlenzeile ist nur dann Teil des Labels,
+    wenn sie an derselben Labelkante steht. Steht sie deutlich anders
+    (S004/T1: "Gender" 147,2 vs "Female" 235,2), ist sie ein Gruppenkopf
+    und wird als eigene Zeile ohne Zahlen ausgewiesen.
+    """
     zeilen: list[dict] = []
-    pending: list[str] = []
+    pending: list[dict] = []
     i = daten_ab
     while i < len(block):
         z = block[i]
@@ -446,15 +455,30 @@ def _zeilen_bauen(block: list[dict], daten_ab: int) -> list[dict]:
         label, zahlen = _label_runs(z)
         text = " ".join(r["text"].strip() for r in label).strip()
         if zahlen:
-            teile = pending + ([text] if text else [])
+            lx = next((r["x"] for r in label if r["x"] is not None), z["x0"])
+            gruppen, rest = [], []
+            for p in pending:
+                if (text and lx is not None and p["x0"] is not None
+                        and abs(p["x0"] - lx) > GRUPPE_ABW):
+                    gruppen.append(p)
+                else:
+                    rest.append(p)
+            for g in gruppen:
+                zeilen.append({"label": g["text"], "label_teile": [g["text"]],
+                               "label_inline": "", "y": g["y"],
+                               "y_oben": g["y"], "y_unten": g["y"],
+                               "zahlen": [], "gruppe": True,
+                               "rohzeile": g["text"]})
             pending = []
+            teile = [p["text"] for p in rest] + ([text] if text else [])
             if not teile:
                 i += 1
                 continue
             zeilen.append({"label": " ".join(teile).strip(),
-                           "label_teile": teile, "y": z["y"],
-                           "y_oben": z["y"], "y_unten": z["y"],
-                           "zahlen": zahlen, "rohzeile": z["text"].strip()})
+                           "label_teile": teile, "label_inline": text,
+                           "y": z["y"], "y_oben": z["y"], "y_unten": z["y"],
+                           "zahlen": zahlen, "gruppe": False,
+                           "rohzeile": z["text"].strip()})
             # Label-Fortsetzung unter der Zahlenzeile
             j = i + 1
             while j < len(block):
@@ -480,7 +504,7 @@ def _zeilen_bauen(block: list[dict], daten_ab: int) -> list[dict]:
             i = j
             continue
         if text:
-            pending.append(text)
+            pending.append({"text": text, "x0": z["x0"], "y": z["y"]})
         i += 1
     return zeilen
 
@@ -493,15 +517,23 @@ def _zellen(zeile: dict, spalten: list[dict], seite: int) -> tuple[list[dict], l
         return [], fehler
     zellen = []
     for r, s in zip(zahlen, spalten):
-        if r["x"] is not None and abs(r["x"] - s["x"]) > MAX_SPALTEN_ABW:
+        abstand = (sorted(abs(r["x"] - x["x"]) for x in spalten)[:2]
+                   if r["x"] is not None else [])
+        if r["x"] is not None and abstand and abstand[0] > SPALTEN_TOL:
             fehler.append(f"spalte_unklar: x={r['x']} vs {s['x']}")
         roh = r["text"].strip()
         text = kern(roh)
+        arm = s["arm"] or _arm(zeile["label"])
         zelle = {"seite": seite, "spalte": s["index"], "spaltentext": s["text"],
-                 "faktor": s["faktor"], "arm": s["arm"], "typ": s["typ"],
+                 "faktor": s["faktor"], "arm": arm,
+                 "arm_quelle": ("kopf" if s["arm"] else
+                                ("zeile" if arm else None)),
+                 "typ": s["typ"],
                  "rohtext": roh, "x": r["x"], "y": r["y"],
                  "run_x": r.get("run_x", r["x"]),
                  "offset": r.get("offset", 0),
+                 "spalt_abstand": (round(abstand[1] - abstand[0], 2)
+                                   if len(abstand) > 1 else None),
                  "spaltenpruefung": "geometrie" if r["x"] is not None
                  else "reihenfolge",
                  "M": None, "SD": None, "wert": None}
@@ -532,6 +564,34 @@ def _zahl(text: str):
 # Tabelle zusammensetzen
 # --------------------------------------------------------------------------
 
+def _mehrdeutigkeiten(zeilen_out: list[dict]) -> None:
+    """Doppelte Labels und doppelte (M,SD,Arm,Study) markieren, nie waehlen."""
+    seen: dict[tuple, list[int]] = {}
+    for k, z in enumerate(zeilen_out):
+        seen.setdefault((z["study"], norm(z["label"])), []).append(k)
+    for ks in seen.values():
+        if len(ks) > 1:
+            for k in ks:
+                zeilen_out[k]["status"] = "mehrdeutig_zeile"
+                if "mehrdeutig_zeile" not in zeilen_out[k]["fehler"]:
+                    zeilen_out[k]["fehler"].append("mehrdeutig_zeile")
+
+    werte: dict[tuple, list[tuple[int, int]]] = {}
+    for k, z in enumerate(zeilen_out):
+        for j, c in enumerate(z["zellen"]):
+            if c["typ"] == "m_sd" and c["M"] is not None:
+                werte.setdefault((c["M"], c["SD"], c["arm"], z["study"]),
+                                 []).append((k, j))
+    for orte in werte.values():
+        if len(orte) > 1:
+            for k, j in orte:
+                zeilen_out[k]["zellen"][j]["duplikat"] = True
+                if zeilen_out[k]["status"] not in ("gruppe", "mehrdeutig_zeile"):
+                    zeilen_out[k]["status"] = "mehrdeutig_zelle"
+                if "mehrdeutig_zelle" not in zeilen_out[k]["fehler"]:
+                    zeilen_out[k]["fehler"].append("mehrdeutig_zelle")
+
+
 def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
             annotation: dict | None) -> dict:
     block = zeilen[cap["start"]:]
@@ -551,52 +611,58 @@ def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
     else:
         spalten = _kopf_spalten(kopf, annotation)
 
+    m_sd_spalten = [s for s in spalten if s["typ"] == "m_sd"]
     zeilen_out: list[dict] = []
     for z in _zeilen_bauen(block, daten_ab):
         stud = None
         for i, s in studien:
             if block[i]["y"] >= z["y_oben"] - 0.01:
                 stud = s
+        if z.get("gruppe"):
+            z.update({"study": stud, "seite": seite, "zellen": [], "fehler": [],
+                      "status": "gruppe", "text_integritaet": True})
+            z.pop("zahlen", None)
+            zeilen_out.append(z)
+            continue
         zellen, fehler = _zellen(z, spalten, seite)
-        if not any(c["typ"] == "m_sd" for c in zellen) and not fehler:
+        hat_paar = any(c["typ"] == "m_sd" and c["M"] is not None for c in zellen)
+        hat_npct = any(c["typ"] == "n_pct" for c in zellen)
+        platzhalter = any(c["typ"] == "m_sd" and c["M"] is None
+                          and c["rohtext"].strip() in FEHLT for c in zellen)
+        if not m_sd_spalten:
+            status = "ohne_m_sd"
+        elif any(f.startswith("spalte") for f in fehler):
+            status = "spalte_unklar"
+        elif any(f.startswith("zellenzahl") for f in fehler):
+            status = "unvollstaendig"
+        elif hat_paar:
+            status = "ok"
+        elif hat_npct or platzhalter:
+            status = "ohne_m_sd"
+        else:
+            status = "unvollstaendig"
             fehler.append("kein_m_sd_paar")
+        teile = ([z["label_inline"]] if z["label_inline"] else []) \
+            + [c["rohtext"] for c in zellen]
         z.update({"study": stud, "seite": seite, "zellen": zellen,
-                  "fehler": fehler})
-        z["status"] = ("ok" if not fehler else
-                       "spalte_unklar" if any(f.startswith("spalte") for f in fehler)
-                       else "unvollstaendig")
+                  "fehler": fehler, "status": status,
+                  "text_integritaet": norm(" ".join(teile)) == norm(z["rohzeile"])})
         z.pop("zahlen", None)
         zeilen_out.append(z)
 
-    seen: dict[tuple, list[int]] = {}
-    for k, z in enumerate(zeilen_out):
-        seen.setdefault((z["study"], norm(z["label"])), []).append(k)
-    for ks in seen.values():
-        if len(ks) > 1:
-            for k in ks:
-                zeilen_out[k]["status"] = "mehrdeutig_zeile"
-                zeilen_out[k]["fehler"].append("mehrdeutig_zeile")
+    _mehrdeutigkeiten(zeilen_out)
 
-    werte: dict[tuple, list[tuple[int, int]]] = {}
-    for k, z in enumerate(zeilen_out):
-        for j, c in enumerate(z["zellen"]):
-            if c["typ"] == "m_sd" and c["M"] is not None:
-                werte.setdefault((c["M"], c["SD"], c["arm"], z["study"]),
-                                 []).append((k, j))
-    for orte in werte.values():
-        if len(orte) > 1:
-            for k, j in orte:
-                zeilen_out[k]["zellen"][j]["duplikat"] = True
-
-    m_sd_spalten = [s for s in spalten if s["typ"] == "m_sd"]
     vollstaendig = sum(1 for z in zeilen_out if z["status"] == "ok")
+    ohne_msd = sum(1 for z in zeilen_out if z["status"] == "ohne_m_sd")
+    gruppen = sum(1 for z in zeilen_out if z["status"] == "gruppe")
     hinweis = None
     if not zeilen_out:
         status = "unvollstaendig"
         hinweis = "keine_zahlenzeilen"
     elif not m_sd_spalten:
         status = "ohne_m_sd"
-    elif vollstaendig == len(zeilen_out):
+    elif (vollstaendig and all(z["status"] in ("ok", "gruppe", "ohne_m_sd")
+                               for z in zeilen_out)):
         status = "ok"
     else:
         status = "unvollstaendig"
@@ -612,6 +678,13 @@ def tabelle(pdf: str, seite: int, zeilen: list[dict], cap: dict,
         "zahlen": {"zeilen": len(zeilen_out), "zellen":
                    sum(len(z["zellen"]) for z in zeilen_out),
                    "zeilen_ok": vollstaendig,
+                   "zeilen_ohne_m_sd": ohne_msd,
+                   "zeilen_gruppe": gruppen,
+                   "zeilen_unvollstaendig": sum(
+                       1 for z in zeilen_out
+                       if z["status"] not in ("ok", "ohne_m_sd", "gruppe")),
+                   "text_integritaet_ok": sum(
+                       1 for z in zeilen_out if z["text_integritaet"]),
                    "m_sd_spalten": len(m_sd_spalten)},
         "kopfzeilen": [z["text"] for z in kopf],
         "block_ende": ende, "hinweis": hinweis,
@@ -651,17 +724,55 @@ def n_zeilen(tab: dict) -> list[dict]:
     return out
 
 
+def _ohne_caption_scan(seiten: dict, belegt_map: dict,
+                       cont_seiten: set) -> list[dict]:
+    """Zahlenbloecke ohne Unterschrift sammeln, statt sie zu verwerfen."""
+    out: list[dict] = []
+    for pdf in seiten:
+        for nr, zeilen in seiten[pdf].items():
+            belegt = belegt_map.get((pdf, nr), set())
+            i = 0
+            while i < len(zeilen):
+                z = zeilen[i]
+                if (i in belegt or len(z["text"]) >= 140 or z["x0"] <= 60
+                        or not _datenzeile(z)
+                        or len(_label_runs(z)[1]) < 3):
+                    i += 1
+                    continue
+                j = i
+                block: list[int] = []
+                while (j < len(zeilen) and j not in belegt
+                       and len(zeilen[j]["text"]) < 140
+                       and _datenzeile(zeilen[j])
+                       and len(_label_runs(zeilen[j])[1]) >= 3):
+                    block.append(j)
+                    j += 1
+                if len(block) >= 2 and not (
+                        (pdf, nr) in cont_seiten
+                        and zeilen[block[0]]["y"] > 500):
+                    out.append({
+                        "id": f"{pdf}/OC{nr}_{i}", "pdf": pdf, "seite": nr,
+                        "status": "ohne_caption", "y": zeilen[block[0]]["y"],
+                        "erste_zeile": zeilen[block[0]]["text"].strip(),
+                        "zeilen": len(block),
+                        "hinweis": "zahlenblock ohne Unterschrift; nicht als "
+                                   "Tabelle rekonstruiert"})
+                i = j
+    return out
+
+
 def main() -> int:
     dump = "--dump" in sys.argv
     annotation = json.loads(ANNOTATION.read_text(encoding="utf-8")) \
         if ANNOTATION.exists() else {}
     out = {"phase": "24A", "status": "parser, kein netz, keine modellaufrufe",
            "toleranzen": {"y": Y_TOL, "sup": SUP_TOL, "col_gap": COL_GAP,
-                          "col_tol": COL_TOL, "kopf_abw": KOPF_ABW,
-                          "kopf_fragment": KOPF_FRAGMENT,
-                          "max_abw": MAX_SPALTEN_ABW},
-           "pdfs": {}, "tabellen": [], "n_zeilen": []}
+                          "spalten_tol": SPALTEN_TOL, "gruppe_abw": GRUPPE_ABW,
+                          "kopf_abw": KOPF_ABW,
+                          "kopf_fragment": KOPF_FRAGMENT},
+           "pdfs": {}, "tabellen": [], "ohne_caption": [], "n_zeilen": []}
     seiten: dict[str, dict[int, list[dict]]] = {}
+    belegt_map: dict[tuple[str, int], set[int]] = {}
     for pdf, pfad in PDFS.items():
         reader = PdfReader(str(pfad))
         out["pdfs"][pdf] = {"pfad": str(pfad.relative_to(ROOT)),
@@ -670,10 +781,12 @@ def main() -> int:
         for nr, page in enumerate(reader.pages, start=1):
             zeilen = _zeilen(_seiten_runs(page))
             seiten[pdf][nr] = zeilen
-            for i, _ in enumerate(zeilen):
-                cap = _caption(zeilen, i, nr, pdf)
-                if not cap:
-                    continue
+            caps = [(i, c) for i, _ in enumerate(zeilen)
+                    if (c := _caption(zeilen, i, nr, pdf))]
+            belegt: set[int] = set()
+            for k, (i, cap) in enumerate(caps):
+                ende = caps[k + 1][0] if k + 1 < len(caps) else len(zeilen)
+                belegt.update(range(i, ende))
                 tab = tabelle(pdf, nr, zeilen, cap, annotation.get(pdf))
                 out["tabellen"].append(tab)
                 out["n_zeilen"].extend(n_zeilen(tab))
@@ -687,6 +800,7 @@ def main() -> int:
                     for zz in tab["zeilen"]:
                         print(f"   [{zz['study']}] {zz['label'][:42]:<42} "
                               f"{zz['status']:<15} {str(zz['fehler'])[:70]}")
+            belegt_map[(pdf, nr)] = belegt
     # Fortsetzung auf der Folgeseite: Tabellenblock endet am Seitenfuss und
     # die naechste Seite beginnt mit Datenzeilen vor jeder neuen Unterschrift.
     for t in out["tabellen"]:
@@ -694,15 +808,25 @@ def main() -> int:
             continue
         nxt = seiten[t["pdf"]].get(t["seite"] + 1) or []
         cont = 0
+        roh: list[str] = []
         for z in nxt:
             text = z["text"].strip()
             if CAPTION.match(text) or NOTE.match(text):
                 break
             if _datenzeile(z):
                 cont += 1
+                roh.append(text)
         if cont:
             t["status"] = "seitenuebergreifend"
-            t["fortsetzung"] = {"seite": t["seite"] + 1, "zeilen": cont}
+            t["fortsetzung"] = {"seite": t["seite"] + 1, "zeilen": cont,
+                                "rohzeilen": roh,
+                                "hinweis": "Fortsetzung im Textlayer verschoben; "
+                                           "Zeilen nicht zugeordnet"}
+
+    # Zahlenbloecke ohne Unterschrift: nicht stillschweigend verwerfen.
+    cont_seiten = {(t["pdf"], t["fortsetzung"]["seite"])
+                   for t in out["tabellen"] if t.get("fortsetzung")}
+    out["ohne_caption"] = _ohne_caption_scan(seiten, belegt_map, cont_seiten)
 
     ZIEL.mkdir(parents=True, exist_ok=True)
     (ZIEL / "rekonstruktion.json").write_text(

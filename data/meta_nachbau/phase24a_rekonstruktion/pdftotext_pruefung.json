@@ -1,0 +1,69 @@
+{
+  "zweck": "Unabhaengige Gegenrechnung des Pruefstandards mit pdftotext -layout",
+  "werkzeug": "pdftotext 4.06 (xpdf), -layout, eine Seite je Aufruf",
+  "unabhaengig_von": "pypdf und phase24a_parser.py",
+  "gesamt": {
+    "treffer": 299,
+    "soll": 299
+  },
+  "pro_tabelle": {
+    "S001/T1": {
+      "treffer": 15,
+      "soll": 15,
+      "seite": 7,
+      "pdf": "S001"
+    },
+    "S001/T2": {
+      "treffer": 22,
+      "soll": 22,
+      "seite": 9,
+      "pdf": "S001"
+    },
+    "S004/T2": {
+      "treffer": 220,
+      "soll": 220,
+      "seite": 7,
+      "pdf": "S004"
+    },
+    "S004/T1": {
+      "treffer": 3,
+      "soll": 3,
+      "seite": 5,
+      "pdf": "S004"
+    },
+    "S001/T3": {
+      "treffer": 39,
+      "soll": 39,
+      "seite": 17,
+      "pdf": "S001"
+    }
+  },
+  "fehlend": [],
+  "zielzeilen": {
+    "S001_T1_Overall": {
+      "Claude": {
+        "M": "67.52",
+        "SD": "20.21",
+        "im_pdftotext": true
+      },
+      "Human": {
+        "M": "59.91",
+        "SD": "19.44",
+        "im_pdftotext": true
+      }
+    },
+    "S004_T2_Study2_PolicySupport": {
+      "Human": {
+        "M": "4.21",
+        "SD": "0.51",
+        "im_pdftotext": true
+      },
+      "AI": {
+        "M": "4.17",
+        "SD": "0.62",
+        "im_pdftotext": true
+      }
+    }
+  },
+  "grenze": "belegt die Transkription der Werte, nicht die Auswahl der Zellen"
+}

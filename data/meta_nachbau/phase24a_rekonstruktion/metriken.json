@@ -5,7 +5,12 @@
       "wert": 1.0,
       "treffer": 8,
       "soll": 8,
-      "fehlend": []
+      "mit_datenzeilen": 7,
+      "ohne_datenzeilen": [
+        "S001/S2"
+      ],
+      "fehlend": [],
+      "definition": "erkannte Tabellen mit korrekter Seite/ID; Datenzeilen getrennt"
     },
     "M2_zeilen_recall": {
       "wert": 1.0,
@@ -20,12 +25,21 @@
     "M4_msd_paarung": {
       "wert": 1.0,
       "treffer": 99,
-      "soll": 99
+      "soll": 99,
+      "platzhalter_ausgeschlossen": 0,
+      "definition": "nur gedruckte M(SD)-Paare; Platzhalter zaehlen nicht"
     },
     "M5_armzuordnung": {
       "wert": 1.0,
-      "treffer": 94,
-      "soll": 94
+      "treffer": 98,
+      "soll": 98,
+      "definition": "Arm aus Kopf oder Zeilenlabel"
+    },
+    "M5b_faktorzuordnung": {
+      "wert": 1.0,
+      "treffer": 88,
+      "soll": 88,
+      "definition": "Zusatzmetrik: Faktor der Armgruppe (S004/T2)"
     },
     "M6_provenienz": {
       "wert": 0.7557,
@@ -43,15 +57,20 @@
       "wert": 1.0,
       "treffer": 25,
       "soll": 25,
-      "tabellen": {
-        "S001/T3": {
-          "zeilen": 13,
-          "ohne_paar": 13
-        },
-        "S004/T1": {
-          "zeilen": 13,
-          "ohne_paar": 12
-        }
+      "definition": "Datenzeilen ohne M/SD in den Referenzlisten; richtig = Zeile vorhanden und kein Paar erzeugt",
+      "verwirrung": {
+        "richtig": 25,
+        "falsches_paar": 0,
+        "zeile_fehlt": 0
+      },
+      "falsche_enthaltung": [],
+      "gruppen": {
+        "richtig": 3,
+        "soll": 3,
+        "fehler": {}
+      },
+      "alias": {
+        "Gender Female": "Gruppenkopf Gender + Zeile Female"
       }
     }
   },
@@ -238,5 +257,122 @@
       "identische_msd": true,
       "hinweis": "T2 und T3 sind verschiedene ANOVA-Modelle mit denselben M/SD; die M/SD sind keine unabhaengige zweite Evidenz"
     }
+  },
+  "abnahme": {
+    "1_m1_und_zielzeilen": {
+      "erfuellt": true,
+      "detail": "M1=1.0, zielzeilen=ok"
+    },
+    "2_kein_wert_ohne_beleg_m6": {
+      "erfuellt": false,
+      "detail": "M6=0.7557 (M6b=1.0)",
+      "bemerkung": "140 Zellen ohne eigene Zell-x; als Zusatzmetrik M6b belegt"
+    },
+    "3_nicht_rekonstruierbar_ausgewiesen": {
+      "erfuellt": true,
+      "detail": {
+        "ohne_status": [],
+        "unvollstaendige_tabellen": [
+          "S001/TS2"
+        ],
+        "seitenuebergreifend": [
+          {
+            "id": "S004/T1",
+            "fortsetzung": {
+              "seite": 6,
+              "zeilen": 11,
+              "rohzeilen": [
+                "4 - year College Degree 113 (38.4%) 180 (41.4%) 227 (39.2%)",
+                "Master's Degree 36 (12.2%) 60 (13.8%) 61 (10.5%)",
+                "Doctoral/Professional Degree 10 (3.4%) 25 (5.7%) 13 (2.2%)",
+                "Below $15,000 32 (10.9%) 40 (9.2%) 52 (9%)",
+                "$15,000 - $24,999 31 (10.5%) 40 (9.2%) 38 (6.6%)",
+                "$25,000 - $34,999 25 (8.5%) 42 (9.7%) 56 (9.7%)",
+                "$35,000 - $49,999 34 (11.6%) 55 (12.6%) 79 (13.6%)",
+                "$50,000 - $74,999 67 (22.8%) 100 (23.0%) 121 (20.9%)",
+                "$75,000 - $99,999 34 (11.6%) 61 (14.0%) 90 (15.5%)",
+                "$100,000 - $149,999 42 (14.3%) 62 (14.3%) 83 (14.3%)",
+                "$150,000 or more 28 (9.5%) 35 (8.0%) 60 (10.4%)"
+              ],
+              "hinweis": "Fortsetzung im Textlayer verschoben; Zeilen nicht zugeordnet"
+            }
+          }
+        ],
+        "ohne_caption": []
+      }
+    },
+    "5_synthetisch_und_pdf_getrennt": {
+      "erfuellt": true,
+      "detail": "21+ Regressionstests und PDF-Evaluation getrennt berichtet"
+    }
+  },
+  "unabhaengige_pruefung": {
+    "zweck": "Unabhaengige Gegenrechnung des Pruefstandards mit pdftotext -layout",
+    "werkzeug": "pdftotext 4.06 (xpdf), -layout, eine Seite je Aufruf",
+    "unabhaengig_von": "pypdf und phase24a_parser.py",
+    "gesamt": {
+      "treffer": 299,
+      "soll": 299
+    },
+    "pro_tabelle": {
+      "S001/T1": {
+        "treffer": 15,
+        "soll": 15,
+        "seite": 7,
+        "pdf": "S001"
+      },
+      "S001/T2": {
+        "treffer": 22,
+        "soll": 22,
+        "seite": 9,
+        "pdf": "S001"
+      },
+      "S004/T2": {
+        "treffer": 220,
+        "soll": 220,
+        "seite": 7,
+        "pdf": "S004"
+      },
+      "S004/T1": {
+        "treffer": 3,
+        "soll": 3,
+        "seite": 5,
+        "pdf": "S004"
+      },
+      "S001/T3": {
+        "treffer": 39,
+        "soll": 39,
+        "seite": 17,
+        "pdf": "S001"
+      }
+    },
+    "fehlend": [],
+    "zielzeilen": {
+      "S001_T1_Overall": {
+        "Claude": {
+          "M": "67.52",
+          "SD": "20.21",
+          "im_pdftotext": true
+        },
+        "Human": {
+          "M": "59.91",
+          "SD": "19.44",
+          "im_pdftotext": true
+        }
+      },
+      "S004_T2_Study2_PolicySupport": {
+        "Human": {
+          "M": "4.21",
+          "SD": "0.51",
+          "im_pdftotext": true
+        },
+        "AI": {
+          "M": "4.17",
+          "SD": "0.62",
+          "im_pdftotext": true
+        }
+      }
+    },
+    "grenze": "belegt die Transkription der Werte, nicht die Auswahl der Zellen"
   }
 }

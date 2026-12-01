@@ -1,7 +1,13 @@
 {
   "_zweck": "Manueller Pruefstandard fuer Phase 24A. Gelesen aus dem Textlayer der Original-PDFs und der gerenderten Seite (seiten/*.png), nicht aus Parserausgaben. Keine Goldwerte aus effects_raw.csv. Rohtexte exakt wie gedruckt, nur Leerzeichen normalisiert.",
   "_normierung": "Mehrfache Leerzeichen zu einem; Vorzeichen wird mit der Zahl verbunden ('- 15.1' -> '-15.1'); Signifikanzsterne bleiben im Rohtext.",
-  "tabellen": {
+  "_korrektur": {
+    "nach_parserlauf": true,
+    "gegenstand": "S004/T1_abstinenz, Label 'Gender Female'",
+    "befund": "Der Textlayer trennt 'Gender' (x=147,24) und 'Female' (x=235,20); der Referenzeintrag ist ein zusammengezogenes Label.",
+    "behandlung": "Das Label bleibt unveraendert. Der Evaluator loest 'Gender Female' explizit in Gruppenkopf 'Gender' + Zeile 'Female' auf (Alias), statt die Referenz an die Parserausgabe anzupassen.",
+    "grund": "Werte und Auswahl der Referenz bleiben unangetastet; nur die Zuordnung des gedruckten Labels wird offengelegt."
+  },  "tabellen": {
     "S001/T1": {
       "seite": 7,
       "caption": "Compliance by Persuasion Direction and Persuader Type (Study 1)",
