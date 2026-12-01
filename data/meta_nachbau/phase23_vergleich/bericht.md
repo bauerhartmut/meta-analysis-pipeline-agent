@@ -158,6 +158,27 @@ enthalten und leer.
 Die letzten zwei Zeilen brauchen den Lauf. Bis dahin bleibt Phase 22 ein
 Architekturprototyp, kein Wirksamkeitsnachweis.
 
+## Was vor dem Lauf geprüft wurde
+
+| Prüfung | Ergebnis |
+|---|---|
+| Phase 22, T1–T15 | **16/16** |
+| Phase 23, Gegenbeispiele | **7/7** |
+| Provenienz + Blindcheck | sauber, 0 Treffer |
+| Trockenlauf (gespeicherte Antworten) | 2 × Klasse 2, keine Freigabe |
+| `--go` ohne Freigabe | Abbruch, Exit 2 |
+| Duplikate (B1 + B2) | 6 Kandidaten, Freigabe, Effekt 0,04 / 0,043348 |
+
+Der Duplikatfall war der letzte echte Fehler: Zwei Prompts nennen dieselben
+Zellen, ohne Dedupe kippte ein **perfekter** Satz in `V14`. Behoben in
+`kandidaten_bauen`, festgehalten in T15 (`abweichung_03.md`).
+
+**Grenze der Primärmetrik:** Sie misst die Eingaben (einheitenbewusst) plus
+bestandene Konstruktion, nicht die Gleichheit mit dem Gold-Effekt. Grund:
+S001 trägt im Gold den bekannten Einheitenfehler (`SD_control = 19,44` in
+Prozent), ein SE-Vergleich würde dort auch eine perfekte Extraktion
+bestrafen. Der Fehler bleibt dokumentiert, nicht korrigiert.
+
 ## Empfehlung
 
 Der Runner existiert (`scripts/phase23_lauf.py`), der Trockenlauf fährt die

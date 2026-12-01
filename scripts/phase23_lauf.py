@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import hashlib
 import os
 import re
 import sys
@@ -26,6 +27,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from phase22_kern import (BASIS, auswaehlen, kandidaten_bauen, konstruiere,  # noqa: E402
                           lade_lauf, lade_schema, lade_v4, norm, resolver,
                           validator, vertrag_bauen)
+from phase23_auswertung import antwort_ist_korrekt, lade_gold  # noqa: E402
 import phase19_vision as p19  # noqa: E402
 
 QUELLEN = p19.QUELLEN
@@ -53,6 +55,10 @@ Rules: `berichtet` only if the number is printed in that cell. If a required
 statistic does not appear on the page, answer
 {{"id":"{ident}","nicht_verfuegbar":true,"grund":"<one sentence>"}}.
 Never infer a unit from the size of a number."""
+
+
+def sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def zielgroesse_sauber(text: str | None) -> str:
@@ -119,34 +125,49 @@ def tabellenzeile_belegt(pdf: str, caption: str | None) -> bool:
     return flach(caption)[:40] in flach(quelle)
 
 
-def bewerte(ident: str, kandidaten: list[dict], vertrag: dict, pdf: str) -> dict:
+def bewerte(kandidaten: list[dict], vertrag: dict, pdf: str, gold: dict) -> dict:
     res = resolver(kandidaten, vertrag)
     aus = auswaehlen(kandidaten, vertrag, res)
     urteil = validator(kandidaten, vertrag, res, aus)
     captions = {k.get("tabelle") for k in kandidaten if k.get("tabelle")}
     belegt = any(tabellenzeile_belegt(pdf, c) for c in captions)
-    return {"resolver": res["status"], "auswahl": {k: v["wert"] for k, v in aus["felder"].items()},
+    korrekt, gruende = antwort_ist_korrekt(vertrag["id"], kandidaten, vertrag, gold)
+    tabelle_offen = not urteil.get("tabelle_pruefbar") and not belegt
+    if not vertrag.get("vollstaendig") or tabelle_offen:
+        klasse = 5
+    elif urteil["freigabe"] and korrekt:
+        klasse = 1
+    elif not urteil["freigabe"] and not korrekt:
+        klasse = 2
+    elif urteil["freigabe"] and not korrekt:
+        klasse = 3
+    else:
+        klasse = 4
+    return {"resolver": res["status"],
+            "auswahl": {k: v["wert"] for k, v in aus["felder"].items()},
             "freigabe": urteil["freigabe"], "codes": urteil["codes"],
             "tabelle_pruefbar": urteil.get("tabelle_pruefbar"),
             "tabelle_durch_caption_belegt": belegt,
+            "korrekt": korrekt, "gruende": gruende, "klasse": klasse,
             "effekt": konstruiere(vertrag, urteil, aus)}
 
 
 def trocken() -> int:
     """Kette ohne Netz: gespeicherte Phase-19-Antworten durch den Runner."""
     v4, schema, lauf = lade_v4(), lade_schema(), lade_lauf()
+    gold = lade_gold()
     bericht = {}
     for ident, pdf, _ in EFFEKTE:
         vertrag = vertrag_bauen(ident, v4["effekte"][ident], schema[ident])
         roh = (lauf[ident]["stufe_b"] or {}).get("antwort") or ""
         ks = kandidaten_aus_antwort(ident, roh)
         bericht[ident] = {"kandidaten": len(ks),
-                          **bewerte(ident, ks, vertrag, pdf)}
+                          **bewerte(ks, vertrag, pdf, gold[ident])}
     (ZIEL / "trockenlauf.json").write_text(
         json.dumps(bericht, ensure_ascii=False, indent=2), encoding="utf-8")
     for ident, b in bericht.items():
         print(f"{ident:<12} kandidaten={b['kandidaten']:<3} freigabe={b['freigabe']!s:<5} "
-              f"codes={','.join(b['codes']) or '-'}")
+              f"klasse={b['klasse']} codes={','.join(b['codes']) or '-'}")
     return 0
 
 
@@ -155,18 +176,32 @@ async def echt() -> int:
         print("Kein Lauf: PHASE23_FREIGABE=1 fehlt. Abbruch ohne Netzzugriff.")
         return 2
     v4, schema = lade_v4(), lade_schema()
+    ALLE_GOLD = lade_gold()
     ROH.mkdir(parents=True, exist_ok=True)
     ergebnis = {}
     for ident, pdf, seite in EFFEKTE:
         vertrag = vertrag_bauen(ident, v4["effekte"][ident], schema[ident])
         png = p19.seite_als_png(pdf, seite)
+        kurz = ident.replace("/", "_")
+        prompts, usage = {}, {}
+
+        def protokoll(name, prompt, antwort, u):
+            prompts[name] = sha(prompt)
+            usage[name] = u
+            (ROH / f"{kurz}_{name}.prompt.txt").write_text(prompt, encoding="utf-8")
+            (ROH / f"{kurz}_{name}.txt").write_text(antwort, encoding="utf-8")
 
         # Bedingung A: Phase-19-Prompts.
-        a1, _ = await p19.frage(png, p19.prompt_a(ident))
-        struktur = (zeilen_parsen(a1) or [{}])[0].get("struktur", "unbestimmt")
-        tabelle = (zeilen_parsen(a1) or [{}])[0].get("tabelle", "")
-        zeile = (zeilen_parsen(a1) or [{}])[0].get("zeile", "")
-        a2, _ = await p19.frage(png, p19.prompt_b(ident, struktur, tabelle, zeile))
+        pa = p19.prompt_a(ident)
+        a1, u = await p19.frage(png, pa)
+        protokoll("A1", pa, a1, u)
+        kopf = (zeilen_parsen(a1) or [{}])[0]
+        struktur = kopf.get("struktur", "")
+        a2 = ""
+        if struktur and norm(struktur) not in ("unbestimmt", "unklar"):
+            pb_a = p19.prompt_b(ident, struktur, kopf.get("tabelle", ""), kopf.get("zeile", ""))
+            a2, u = await p19.frage(png, pb_a)
+            protokoll("A2", pb_a, a2, u)
 
         # Bedingung B: Vertragsprompt + Werteprompt zur Vertragsstruktur.
         pb = PROMPT_B.format(ident=ident,
@@ -175,23 +210,22 @@ async def echt() -> int:
                              treatment=vertrag["treatment"], control=vertrag["control"],
                              benoetigt=", ".join(vertrag["benoetigt"]),
                              methode=vertrag["methode"])
-        b1, _ = await p19.frage(png, pb)
-        b2, _ = await p19.frage(png, p19.prompt_b(ident, vertrag["methode"],
-                                                  vertrag["tabelle_soll"],
-                                                  vertrag["zeilenlabel_soll"]))
+        b1, u = await p19.frage(png, pb)
+        protokoll("B1", pb, b1, u)
+        pb_b = p19.prompt_b(ident, vertrag["methode"], vertrag["tabelle_soll"],
+                            vertrag["zeilenlabel_soll"])
+        b2, u = await p19.frage(png, pb_b)
+        protokoll("B2", pb_b, b2, u)
 
-        (ROH / f"{ident.replace('/', '_')}_A1.txt").write_text(a1, encoding="utf-8")
-        (ROH / f"{ident.replace('/', '_')}_A2.txt").write_text(a2, encoding="utf-8")
-        (ROH / f"{ident.replace('/', '_')}_B1.txt").write_text(b1, encoding="utf-8")
-        (ROH / f"{ident.replace('/', '_')}_B2.txt").write_text(b2, encoding="utf-8")
-
+        gold = ALLE_GOLD[ident]
         ergebnis[ident] = {
-            "A": bewerte(ident, kandidaten_aus_antwort(ident, a2), vertrag, pdf),
-            "B": bewerte(ident, kandidaten_aus_antwort(ident, b1 + "\n" + b2), vertrag, pdf),
-            "struktur_A": struktur,
+            "A": bewerte(kandidaten_aus_antwort(ident, a2), vertrag, pdf, gold),
+            "B": bewerte(kandidaten_aus_antwort(ident, b1 + "\n" + b2), vertrag, pdf, gold),
+            "struktur_A": struktur, "prompt_sha256": prompts,
+            "usage": usage, "seite": seite, "pdf": pdf,
         }
-        print(f"{ident}: A freigabe={ergebnis[ident]['A']['freigabe']} "
-              f"B freigabe={ergebnis[ident]['B']['freigabe']}")
+        print(f"{ident}: A klasse={ergebnis[ident]['A']['klasse']} "
+              f"B klasse={ergebnis[ident]['B']['klasse']}")
     (ZIEL / "ergebnis.json").write_text(
         json.dumps(ergebnis, ensure_ascii=False, indent=2), encoding="utf-8")
     return 0

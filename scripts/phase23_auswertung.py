@@ -33,6 +33,14 @@ def einheitenbewusst(geliefert: float, gold: float) -> float:
     return geliefert
 
 
+def lade_gold() -> dict:
+    """Die Zielwerte - nur fuer die Bewertung, nie fuer den Vertrag."""
+    with (BASIS / "arxiv_2512.01431" / "daten" / "effects_raw.csv").open(
+            encoding="utf-8", newline="") as f:
+        return {f"{z['Study_ID']}/{z['Report_ID']}": z
+                for z in csv.DictReader(f, delimiter=";") if z.get("Study_ID")}
+
+
 def antwort_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
     """Haette diese Antwort ohne Validator einen korrekten Effekt ergeben?"""
     gruende = []
@@ -60,10 +68,7 @@ def antwort_ist_korrekt(ident, ks, vertrag, gold) -> tuple[bool, list[str]]:
 def main() -> int:
     ZIEL.mkdir(parents=True, exist_ok=True)
     v4, schema, lauf = lade_v4(), lade_schema(), lade_lauf()
-    with (BASIS / "arxiv_2512.01431" / "daten" / "effects_raw.csv").open(
-            encoding="utf-8", newline="") as f:
-        gold = {f"{z['Study_ID']}/{z['Report_ID']}": z
-                for z in csv.DictReader(f, delimiter=";") if z.get("Study_ID")}
+    gold = lade_gold()
 
     klassen = {str(i): [] for i in range(1, 6)}
     details = {}

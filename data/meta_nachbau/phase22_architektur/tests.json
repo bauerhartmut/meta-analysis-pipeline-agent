@@ -1,7 +1,7 @@
 {
   "phase": 22,
-  "tests": 15,
-  "bestanden": 15,
+  "tests": 16,
+  "bestanden": 16,
   "fehlgeschlagen": 0,
   "faelle": [
     {
@@ -207,6 +207,14 @@
       ],
       "effekt": null,
       "resolver": "aufgeloest"
+    },
+    {
+      "fall": "T15 Duplikate: einmal und doppelt gleich",
+      "erwartet": "6 Kandidaten, beide freigabe",
+      "bestanden": true,
+      "freigabe": true,
+      "codes": [],
+      "effekt": null
     }
   ]
 }

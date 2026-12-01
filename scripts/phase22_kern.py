@@ -103,8 +103,20 @@ def vertrag_bauen(ident: str, effekt: dict, methode: str | None) -> dict:
 
 # --- 2. Einheitliches Kandidatenschema --------------------------------------
 def kandidaten_bauen(effekt_id: str, zeilen: list) -> list:
-    out = []
+    """Kandidaten aus Rohzeilen - identische Zellen nur einmal.
+
+    Zwei Prompts (Struktur, Werte) nennen dieselben Zellen. Ohne Dedupe
+    saehe die Auswahl jede Zelle doppelt und meldete V14 fuer einen
+    perfekten Satz.
+    """
+    out, gesehen = [], set()
     for i, z in enumerate(zeilen, 1):
+        schluessel = (norm(z.get("feld")), norm(z.get("spalte")),
+                      norm(z.get("zeile")), zahl(z.get("wert")),
+                      norm(z.get("herkunft")))
+        if schluessel in gesehen:
+            continue
+        gesehen.add(schluessel)
         out.append({
             "id": f"{effekt_id}#{i}", "effekt": effekt_id,
             "feld": z.get("feld"), "statistik": STATISTIK.get(z.get("feld"), "unbekannt"),

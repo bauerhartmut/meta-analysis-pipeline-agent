@@ -16,6 +16,12 @@
     ],
     "tabelle_pruefbar": true,
     "tabelle_durch_caption_belegt": true,
+    "korrekt": false,
+    "gruende": [
+      "n_control fehlt",
+      "n_treatment fehlt"
+    ],
+    "klasse": 2,
     "effekt": null
   },
   "S004/R001": {
@@ -31,6 +37,17 @@
     ],
     "tabelle_pruefbar": false,
     "tabelle_durch_caption_belegt": true,
+    "korrekt": false,
+    "gruende": [
+      "M_control fehlt",
+      "M_treatment fehlt",
+      "SD_control fehlt",
+      "SD_treatment fehlt",
+      "keine Zeile 'Policy Support'",
+      "n_control fehlt",
+      "n_treatment fehlt"
+    ],
+    "klasse": 2,
     "effekt": null
   }
 }

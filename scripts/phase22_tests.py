@@ -11,8 +11,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from phase22_kern import (BASIS, STATISTIK, auswaehlen, konstruiere, resolver,
-                          validator)
+from phase22_kern import (BASIS, STATISTIK, auswaehlen, kandidaten_bauen,
+                          konstruiere, resolver, validator)
 
 ZIEL = BASIS / "phase22_architektur"
 
@@ -193,6 +193,35 @@ def main() -> int:
     faelle.append(t8)
     faelle.append(t12())
     faelle.append(t14())
+
+    # T15: derselbe Kandidatensatz einmal und doppelt muss gleich entscheiden.
+    # Zwei Prompts (Struktur, Werte) nennen dieselben Zellen; ohne Dedupe
+    # kippt ein perfekter Satz in V14.
+    roh = [
+        {"feld": "M_treatment", "wert": "4.21", "spalte": "AI", "zeile": "Policy Support",
+         "einheit": "Skala", "tabelle": "Table 2", "zeitpunkt": "post", "herkunft": "berichtet"},
+        {"feld": "SD_treatment", "wert": "0.51", "spalte": "AI", "zeile": "Policy Support",
+         "einheit": "Skala", "tabelle": "Table 2", "zeitpunkt": "post", "herkunft": "berichtet"},
+        {"feld": "n_treatment", "wert": "343", "spalte": "AI", "zeile": "Policy Support",
+         "einheit": "n", "tabelle": "Table 2", "zeitpunkt": "post", "herkunft": "berichtet"},
+        {"feld": "M_control", "wert": "4.17", "spalte": "Human", "zeile": "Policy Support",
+         "einheit": "Skala", "tabelle": "Table 2", "zeitpunkt": "post", "herkunft": "berichtet"},
+        {"feld": "SD_control", "wert": "0.62", "spalte": "Human", "zeile": "Policy Support",
+         "einheit": "Skala", "tabelle": "Table 2", "zeitpunkt": "post", "herkunft": "berichtet"},
+        {"feld": "n_control", "wert": "343", "spalte": "Human", "zeile": "Policy Support",
+         "einheit": "n", "tabelle": "Table 2", "zeitpunkt": "post", "herkunft": "berichtet"},
+    ]
+    einzeln = kandidaten_bauen("T15", roh)
+    doppelt = kandidaten_bauen("T15", roh + roh)
+    u1 = validator(einzeln, VERTRAG, resolver(einzeln, VERTRAG),
+                   auswaehlen(einzeln, VERTRAG, resolver(einzeln, VERTRAG)))
+    u2 = validator(doppelt, VERTRAG, resolver(doppelt, VERTRAG),
+                   auswaehlen(doppelt, VERTRAG, resolver(doppelt, VERTRAG)))
+    faelle.append({"fall": "T15 Duplikate: einmal und doppelt gleich",
+                   "erwartet": "6 Kandidaten, beide freigabe",
+                   "bestanden": (len(einzeln) == 6 and len(doppelt) == 6
+                                 and u1["freigabe"] and u2["freigabe"]),
+                   "freigabe": u2["freigabe"], "codes": u2["codes"], "effekt": None})
 
     bestanden = sum(1 for f in faelle if f["bestanden"])
     ergebnis = {"phase": 22, "tests": len(faelle), "bestanden": bestanden,
