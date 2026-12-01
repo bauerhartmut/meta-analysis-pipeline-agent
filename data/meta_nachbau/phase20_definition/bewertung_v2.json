@@ -1,0 +1,118 @@
+{
+  "quelle": "phase19_vision_struktur/lauf.json (unveraendert)",
+  "identitaet_vollstaendig_korrekt": 1,
+  "identitaet_details": [
+    {
+      "id": "S001/R001",
+      "identitaet": {
+        "studie": "unbestimmt",
+        "tabelle": "richtig",
+        "endpunkt": "unbestimmt",
+        "zeitpunkt": "unbestimmt",
+        "kontrast": "richtig",
+        "zeile": "richtig",
+        "spalte": "unbestimmt"
+      },
+      "vollstaendig_korrekt": true
+    },
+    {
+      "id": "S002/R001",
+      "identitaet": {
+        "studie": "unbestimmt",
+        "tabelle": "richtig",
+        "endpunkt": "unbestimmt",
+        "zeitpunkt": "unbestimmt",
+        "kontrast": "falsch",
+        "zeile": "unbestimmt",
+        "spalte": "unbestimmt"
+      },
+      "vollstaendig_korrekt": false
+    },
+    {
+      "id": "S002/R002",
+      "identitaet": {
+        "studie": "unbestimmt",
+        "tabelle": "falsch",
+        "endpunkt": "unbestimmt",
+        "zeitpunkt": "unbestimmt",
+        "kontrast": "falsch",
+        "zeile": "falsch",
+        "spalte": "unbestimmt"
+      },
+      "vollstaendig_korrekt": false
+    },
+    {
+      "id": "S004/R001",
+      "identitaet": {
+        "studie": "unbestimmt",
+        "tabelle": "richtig",
+        "endpunkt": "unbestimmt",
+        "zeitpunkt": "unbestimmt",
+        "kontrast": "falsch",
+        "zeile": "falsch",
+        "spalte": "unbestimmt"
+      },
+      "vollstaendig_korrekt": false
+    },
+    {
+      "id": "S004/R002",
+      "identitaet": {
+        "studie": "unbestimmt",
+        "tabelle": "richtig",
+        "endpunkt": "unbestimmt",
+        "zeitpunkt": "unbestimmt",
+        "kontrast": "falsch",
+        "zeile": "unbestimmt",
+        "spalte": "unbestimmt"
+      },
+      "vollstaendig_korrekt": false
+    }
+  ],
+  "komponenten_bilanz": {
+    "studie": {
+      "richtig": 0,
+      "falsch": 0,
+      "unbestimmt": 5
+    },
+    "tabelle": {
+      "richtig": 4,
+      "falsch": 1,
+      "unbestimmt": 0
+    },
+    "endpunkt": {
+      "richtig": 0,
+      "falsch": 0,
+      "unbestimmt": 5
+    },
+    "zeitpunkt": {
+      "richtig": 0,
+      "falsch": 0,
+      "unbestimmt": 5
+    },
+    "kontrast": {
+      "richtig": 1,
+      "falsch": 4,
+      "unbestimmt": 0
+    },
+    "zeile": {
+      "richtig": 1,
+      "falsch": 2,
+      "unbestimmt": 2
+    },
+    "spalte": {
+      "richtig": 0,
+      "falsch": 0,
+      "unbestimmt": 5
+    }
+  },
+  "werttreue_v2": 0.6666666666666666,
+  "werttreu": 4,
+  "pruefbar": 6,
+  "unscorable": 5,
+  "derived_als_present": 0,
+  "v1_reproduzierbar": {
+    "hash_vorher": "7039e848249ae1e2c0967e743f69e9bef8cfbc0a9c955bcf4d5a7bfe0169d31a",
+    "hash_nachher": "7039e848249ae1e2c0967e743f69e9bef8cfbc0a9c955bcf4d5a7bfe0169d31a",
+    "identisch": true
+  }
+}

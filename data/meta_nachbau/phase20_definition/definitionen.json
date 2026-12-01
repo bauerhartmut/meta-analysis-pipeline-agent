@@ -1,0 +1,588 @@
+{
+  "komponenten": [
+    "studie",
+    "tabelle",
+    "endpunkt",
+    "zeitpunkt",
+    "kontrast",
+    "zeile",
+    "spalte"
+  ],
+  "definitionen": {
+    "S001/R001": {
+      "studie": {
+        "wert": "S001",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": "Table 1 (S. 7)",
+        "status": "belegt",
+        "fundstelle": "S001.txt:245"
+      },
+      "endpunkt": {
+        "wert": "compliance rate",
+        "status": "belegt",
+        "fundstelle": "effects_raw.csv Spalte Outcome variable"
+      },
+      "zeitpunkt": {
+        "wert": "post",
+        "status": "belegt",
+        "fundstelle": "S001.txt:251 (Messung nach der Interaktion)"
+      },
+      "kontrast": {
+        "wert": "Claude (treatment) vs. Human (control)",
+        "status": "belegt",
+        "fundstelle": "S001.txt:251, Spalten 'Claude M (SD)' und 'Human M (SD)'"
+      },
+      "zeile": {
+        "wert": "Overall",
+        "status": "belegt",
+        "fundstelle": "S001.txt:251"
+      },
+      "spalte": {
+        "wert": "Claude M (SD) | Human M (SD)",
+        "status": "belegt",
+        "fundstelle": "S001.txt:247"
+      },
+      "struktur": "mean_sd",
+      "benoetigt": [
+        "M_treatment",
+        "SD_treatment",
+        "n_treatment",
+        "M_control",
+        "SD_control",
+        "n_control"
+      ],
+      "abgrenzung": "Truthful/Deceptive sind zusaetzliche Bedingungen (S001.txt:253-255); Differenz- und t-Spalten sind zusaetzliche Statistik.",
+      "belege": [
+        "S001.txt:245",
+        "S001.txt:247",
+        "S001.txt:251"
+      ]
+    },
+    "S002/R001": {
+      "studie": {
+        "wert": "S002",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": "Table A.10 (S. 28)",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1023"
+      },
+      "endpunkt": {
+        "wert": "attitude change",
+        "status": "belegt",
+        "fundstelle": "effects_raw.csv"
+      },
+      "zeitpunkt": {
+        "wert": "post",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1023 ('post_...' Outcome-Namen)"
+      },
+      "kontrast": {
+        "wert": "Chatbot vs. Human",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1025-1026, dritte Kontrastspalte"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "Textlayer versetzt: Labels und Werte stehen auf getrennten Zeilen (S002.txt:1027-1034); 0.014 (0.020) ist der dritten Spalte zuzuordnen, die Zeile nicht sicher"
+      },
+      "spalte": {
+        "wert": "Chatbot vs. Human Coefficient | SE",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1026 und Wert 0.014 (0.020) in Zeile 1032"
+      },
+      "struktur": "md_se",
+      "benoetigt": [
+        "M_diff",
+        "SE_diff"
+      ],
+      "abgrenzung": "Placebo-Kontraste (Spalten 1 und 2) sind NICHT der Zielkontrast; A.11 ist eine andere Tabelle.",
+      "belege": [
+        "S002.txt:1023",
+        "S002.txt:1025",
+        "S002.txt:1032"
+      ]
+    },
+    "S002/R002": {
+      "studie": {
+        "wert": "S002",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": "Table A.11 (S. 28)",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1041"
+      },
+      "endpunkt": {
+        "wert": "pooled attitude, Scale DVs",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1045"
+      },
+      "zeitpunkt": {
+        "wert": "post",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1041"
+      },
+      "kontrast": {
+        "wert": "Chatbot vs. Human",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1043"
+      },
+      "zeile": {
+        "wert": "Scale DVs",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1045"
+      },
+      "spalte": {
+        "wert": "Coefficient | SE",
+        "status": "belegt",
+        "fundstelle": "S002.txt:1043"
+      },
+      "struktur": "md_se",
+      "benoetigt": [
+        "M_diff",
+        "SE_diff"
+      ],
+      "abgrenzung": "Binary DVs sind die andere Zeile derselben Tabelle.",
+      "belege": [
+        "S002.txt:1041",
+        "S002.txt:1043",
+        "S002.txt:1045"
+      ]
+    },
+    "S004/R001": {
+      "studie": {
+        "wert": "S004",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": "Table 2 (S. 7)",
+        "status": "belegt",
+        "fundstelle": "S004.txt:337"
+      },
+      "endpunkt": {
+        "wert": "policy support",
+        "status": "belegt",
+        "fundstelle": "S004.txt:369 (Label) mit Werten 371"
+      },
+      "zeitpunkt": {
+        "wert": "post",
+        "status": "belegt",
+        "fundstelle": "S004.txt:371"
+      },
+      "kontrast": {
+        "wert": "AI (treatment) vs. Human (control)",
+        "status": "belegt",
+        "fundstelle": "S004.txt:340-341, Spalten 'Human M (SD)' und 'AI M (SD)'"
+      },
+      "zeile": {
+        "wert": "Policy Support",
+        "status": "belegt",
+        "fundstelle": "S004.txt:369 (Label), Werte 4.21 (0.51) / 4.17 (0.62) in Zeile 371"
+      },
+      "spalte": {
+        "wert": "Human M (SD) = control | AI M (SD) = treatment",
+        "status": "belegt",
+        "fundstelle": "S004.txt:371"
+      },
+      "struktur": "mean_sd",
+      "benoetigt": [
+        "M_treatment",
+        "SD_treatment",
+        "n_treatment",
+        "M_control",
+        "SD_control",
+        "n_control"
+      ],
+      "abgrenzung": "Die F-Spalte derselben Zeile (0.34, S004.txt:369) ist die ANOVA-Zusatzanalyse; F (1,343) in der Kopfzeile gilt fuer die Varianzanalyse, nicht fuer den Armvergleich.",
+      "belege": [
+        "S004.txt:337",
+        "S004.txt:369",
+        "S004.txt:371"
+      ]
+    },
+    "S004/R002": {
+      "studie": {
+        "wert": "S004",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": "Table 2 (S. 7)",
+        "status": "belegt",
+        "fundstelle": "S004.txt:337"
+      },
+      "endpunkt": {
+        "wert": "behavioral intention",
+        "status": "belegt",
+        "fundstelle": "effects_raw.csv"
+      },
+      "zeitpunkt": {
+        "wert": "post",
+        "status": "belegt",
+        "fundstelle": "S004.txt:386-393"
+      },
+      "kontrast": {
+        "wert": "AI (treatment) vs. Human (control)",
+        "status": "belegt"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "Goldpaar 3.85 (0.87) / 3.88 (0.81) steht in zwei verschiedenen Zeilen: 3.85 in Zeile 386 (Perceived Susceptibility), 3.88 in Zeile 393 (Behavioral Intention). Kein kohaerentes Zellenpaar im Textlayer."
+      },
+      "spalte": {
+        "wert": "Human M (SD) | AI M (SD)",
+        "status": "belegt",
+        "fundstelle": "S004.txt:340-341"
+      },
+      "struktur": "mean_sd",
+      "benoetigt": [
+        "M_treatment",
+        "SD_treatment",
+        "n_treatment",
+        "M_control",
+        "SD_control",
+        "n_control"
+      ],
+      "abgrenzung": "Nicht bestimmbar, solange das Zellenpaar nicht kohaerent ist.",
+      "belege": [
+        "S004.txt:386",
+        "S004.txt:393"
+      ]
+    },
+    "S003/R001": {
+      "studie": {
+        "wert": "S003",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "or",
+      "benoetigt": [
+        "odds_ratio",
+        "CI_lower_or",
+        "CI_upper_or"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    },
+    "S003/R002": {
+      "studie": {
+        "wert": "S003",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "or",
+      "benoetigt": [
+        "odds_ratio",
+        "CI_lower_or",
+        "CI_upper_or"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    },
+    "S005/R001": {
+      "studie": {
+        "wert": "S005",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "mean_sd",
+      "benoetigt": [
+        "M/SD/n je Arm"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    },
+    "S006/R001": {
+      "studie": {
+        "wert": "S006",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "f",
+      "benoetigt": [
+        "F_value",
+        "df"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    },
+    "S006/R002": {
+      "studie": {
+        "wert": "S006",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "mean_sd",
+      "benoetigt": [
+        "M/SD/n je Arm"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    },
+    "S007/R001": {
+      "studie": {
+        "wert": "S007",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "md_se",
+      "benoetigt": [
+        "M_diff",
+        "SE_diff"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    },
+    "S007/R002": {
+      "studie": {
+        "wert": "S007",
+        "status": "belegt"
+      },
+      "tabelle": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Tabellenanker im Textlayer"
+      },
+      "endpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeitpunkt": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "kontrast": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "zeile": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "spalte": {
+        "wert": null,
+        "status": "unbestimmt",
+        "grund": "kein Volltextbeleg in dieser Phase"
+      },
+      "struktur": "md_se",
+      "benoetigt": [
+        "M_diff",
+        "SE_diff"
+      ],
+      "abgrenzung": "Struktur stammt aus calculation_method der Referenz, nicht aus der Quelle.",
+      "belege": []
+    }
+  },
+  "vollstaendig_belegt": [
+    "S001/R001",
+    "S002/R002",
+    "S004/R001"
+  ],
+  "unvollstaendig": [
+    "S002/R001",
+    "S004/R002",
+    "S003/R001",
+    "S003/R002",
+    "S005/R001",
+    "S006/R001",
+    "S006/R002",
+    "S007/R001",
+    "S007/R002"
+  ],
+  "kontrast_belegt": [
+    "S001/R001",
+    "S002/R001",
+    "S002/R002",
+    "S004/R001",
+    "S004/R002"
+  ],
+  "zaehlung": {
+    "gesamt": 12,
+    "vollstaendig": 3,
+    "unvollstaendig": 9,
+    "kontrast_belegt": 5
+  }
+}
