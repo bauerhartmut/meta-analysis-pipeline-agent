@@ -1,0 +1,73 @@
+Extract the effect data of the main result for this study from the text below.
+Answer ONLY with one JSON object per line - no list, no wrapper, no commentary.
+{"id":"S002/R001","feld":"<field name>","wert":"<value exactly as printed>"}
+Use field names such as M_treatment, SD_treatment, M_control, SD_control, n_treatment, n_control, M_diff, SE_diff, odds_ratio, CI_lower_or, CI_upper_or, F_value, df - whichever are present.
+Copy signs, decimals, percent signs and parentheses exactly as printed.
+Do not compute, do not convert, do not invent values.
+
+TEXT:
+a 30-60 second campaign advertisement, a scenario closely aligned with real-world political ads.
+
+The AI chatbot condition used in this study employed similar prompts to those in Study 1 and
+
+was powered by Claude 3.7 Sonnet (version 20250219-v1), which outperforms Claude 3.5 Son-
+
+net in advanced reasoning and real-world task execution (Anthropic 2025). The full prompts are
+
+presented in Online Appendix Section 4. Across the three chatbot conversations, the median con-
+
+versation involved 4 turns and 89 words typed by the participant and 5 turns and 281 words typed
+
+by the chatbot. Tables A.8 and A.9 present tests of covariate balance and differential attrition.
+
+We measured outcomes immediately post-treatment using a single issue-specific policy item
+
+rated on five-point Likert agreement scale: whether illegal immigrants should be eligible for in-
+
+state college tuition at state colleges; whether transgender people should be allowed to use the re-
+
+stroom that matches the gender they live every day; or whether the federal minimum wage should
+
+be increased from the current $7.25 per hour to $15 per hour. We also re-code the individual items
+
+as binary measures, where 1 indicates any support for the policy position advocated in the treat-
+
+ment, and 0 represents either opposition or indifference for improved interpretability. To estimate
+
+average treatment effects, we use linear regression with pre-registered pre-treatment covariates.8
+
+Figure 2 shows the results. Online Appendix Table A.10 contains full numerical point esti-
+
+mates and standard errors for each outcome. Online Appendix Table A.11 presents the point esti-
+
+mates, standard errors, and p-values comparing the AI persuasion and human persuasion, pooled
+
+across the three issues. Across all issues, we find no consistent evidence that the AI chatbot is
+
+more persuasive than the human persuasion. If anything, when pooling across the three issues,
+
+the human persuasion condition shows slightly larger persuasive effects than the AI chatbot. We
+
+estimate that the human persuasion is 0.001 percentage points more persuasive than the chatbot
+
+8This  study  was  pre-registered     at  https://osf.io/q8wc7/?view_only=
+
+58d610172888450f8253528d51e0f2ec.
+
+                                   9
+
+(SE = 0.010; p = 0.896) for the pooled binary outcome and 0.059 scale points more persuasive
+(0.025; p = 0.018) for the pooled continuous outcome. As a robustness check, Tables A.12-A.13
+present estimates of the treatment effects among participants who, in the pre-treatment survey,
+opposed the position advocated in the treatment condition, finding similar effects.
+
+    To conclude, even when (1) the human persuasion condition is limited to a 30-60 second
+campaign video, (2) a more powerful language model--Claude 3.7 Sonnet--is used, and (3) the
+persuasion topics span both sides of partisan political issues, we find no evidence that AI chatbots
+outperform human persuasion.
+
+Real-World Cost-Efficacy Analysis
+
+While both AI-based and standard campaign persuasion efforts were comparably effective in shift-
+ing policy attitudes under conditions of forced exposure--for example, in Study 1, both conditions
+led to a 13-percentage-point increase in support for the statement "illegal immigrants should be

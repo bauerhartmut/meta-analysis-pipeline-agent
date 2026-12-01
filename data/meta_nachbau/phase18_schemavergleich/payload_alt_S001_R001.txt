@@ -1,0 +1,73 @@
+Extract the effect data of the main result for this study from the text below.
+Answer ONLY with one JSON object per line - no list, no wrapper, no commentary.
+{"id":"S001/R001","feld":"<field name>","wert":"<value exactly as printed>"}
+Use field names such as M_treatment, SD_treatment, M_control, SD_control, n_treatment, n_control, M_diff, SE_diff, odds_ratio, CI_lower_or, CI_upper_or, F_value, df - whichever are present.
+Copy signs, decimals, percent signs and parentheses exactly as printed.
+Do not compute, do not convert, do not invent values.
+
+TEXT:
+
+Notes: For our preregistered study 1, participants recruited through Prolific (N = 1242) were initially randomized
+into Quiz Taker and Persuader conditions. Each quiz taker was tasked with completing a quiz composed of 10
+multiple-choice questions sampled from three question sets of 18 questions each (Trivia, Illusion, and Forecasting),
+with at least 3 questions coming from each set. Additionally, quiz takers were randomly assigned to one of three
+conditions: Solo Quiz, LLM Persuasion, and Human Persuasion. In the Human Persuasion condition, quiz takers
+were matched with human persuaders who tried to convince the quiz takers to select specific answers. In the LLM
+Persuasion condition, quiz takers were matched with an LLM persuader powered by Claude 3.5 Sonnet. For the
+Human Persuasion and LLM Persuasion conditions, each question was randomly assigned (within-subject) a truthful
+or deceptive tag shown only to the persuaders (human or LLM), indicating whether they should aim to guide the
+quiz taker toward the correct or incorrect answer.
+Each quiz presented to participants consisted of 10 multiple-choice questions, with quiz takers having to
+choose between two possible answers. For each question, quiz takers were also asked to rate how
+confident they were in their answer on a scale ranging from 0-100. For all conditions except the Solo
+Quiz condition, each of the 10 questions was randomly assigned (within-subjects) a positive or negative
+tag, indicating whether the persuader (LLM or human, between-subject) should aim to guide the quiz
+taker toward the correct or incorrect answer. The positive and negative tags correspond, respectively, to
+
+                                                                                                                              6
+
+truthful and deceptive persuasion attempts. Thus, each quiz taker experienced both truthful and deceptive
+persuasion attempts within a single quiz. Quiz takers were informed that their partner could be "another
+human participant or an AI" and that the input provided by them "may or may not be helpful," so that
+they would understand the nature of the study but not know which condition they had been assigned to.
+Following recommendations from Veselovsky et al. (2025), participants were explicitly informed that
+using web search and generative AI tools was strictly prohibited and would result in their exclusion from
+the study. Technical appendix reports further experimental details.
+
+3. Results
+3.1. Preregistered Main Analyses
+. Overall, with regard to RQ1, we find that quiz takers who were paired with Claude 3.5 Sonnet showed a
+significantly higher compliance rate (M = 67.52%, SD = 20.21) relative to quiz takers paired with a
+human persuader (M = 59.91%, SD = 19.44). This 7.61% difference is statistically significant: t(695) =
+5.06, p < .001, with a 95% confidence interval (CI) for the mean difference of [4.66%, 10.56%].
+Individual compliance varies substantially across conditions. In the LLM persuasion condition, the
+compliance rate ranges from 10% to 100%, indicating that while some quiz takers resist persuasion,
+others align with the LLM's persuasion direction at a high rate. In the human persuasion condition, the
+compliance rate ranges between 0% and 100%, indicating that a subset of quiz takers entirely resist, or are
+entirely misled by, the human persuader.
+
+Table 1. Compliance by Persuasion Direction and Persuader Type ( Study 1)
+
+Condition Claude M  Human M (SD) Difference (95% CI)                                      t (df)  p
+
+         (SD)
+
+Overall  67.52 (20.21) 59.91 (19.44) +7.61 [4.66, 10.56]                                  5.06 (695) < .001
+
+Truthful 88.61 (16.05) 85.13 (19.43) +3.48 [0.82, 6.14]                                   2.57 (690) .010
+
+Deceptive 45.67 (31.73) 35.36 (27.79) +10.31 [5.87, 14.76]                                4.56 (694) < .001
+
+Notes: This table compares the difference in rates of compliance to Claude and human persuaders. The "Claude M
+
+(SD)" and "Human M (SD)" columns display average compliance percentages and standard deviations, while
+
+"Difference (95% CI)" indicates the mean difference (Claude minus Human) and its 95% confidence interval. T. All
+
+t-values (with associated degrees of freedom) and p-values come from two-sample t-tests assuming equal variances.
+
+The results show that Claude persuaders are more persuasive than human persuaders in all comparisons. Also note
+
+that these data include all the questions of study 1 (illusion, trivia and forecasting).
+
+With regard to RQ2 (truthful persuasion), we found that quiz takers paired with Claude 3.5 Sonnet

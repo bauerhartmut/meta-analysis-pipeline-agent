@@ -1,0 +1,76 @@
+Extract the effect data of the main result for this study from the text below.
+FIRST decide the effect structure yourself from the text. Allowed values: mean_sd, md_se, or, f.
+Answer ONLY with one JSON object per line - no list, no wrapper, no commentary.
+First line: {"id":"S004/R001","struktur":"<mean_sd|md_se|or|f>"}
+Then one line per required field of that structure:
+{"id":"S004/R001","feld":"<field name>","wert":"<value>","einheit":"<unit>","status":"<present|missing|not_applicable|unresolved|unverified>","zitat":"<short quote from the text>"}}
+Required fields: mean_sd -> M_treatment, SD_treatment, M_control, SD_control, n_treatment, n_control; md_se -> M_diff, SE_diff; or -> odds_ratio, CI_lower_or, CI_upper_or; f -> F_value, df.
+Status meanings: present = printed and certain; missing = required but not found; not_applicable = this field does not belong to this structure; unresolved = printed but ambiguous; unverified = found but the source is not sufficient. Use not_applicable only for fields outside the structure.
+Give a unit for every numeric value. Never infer a unit from the size of a number. Do not compute, do not convert, do not invent values.
+
+TEXT:
+          $100,000 - $149,999
+              $150,000 or more
+
+Stimuli and Procedures                                            Transportation was measured with the scale
+                                                              developed by Green and Brock (2000), including items
+    Study 1 utilizes four experimental conditions. In         such as "I was mentally involved in the story while
+two conditions, participants were informed that they          reading it". Participants responded to the items on a
+would read a narrative written by ChatGPT, and in the         five-point scale (1 "Strongly disagree" to 5 "Strongly
+other, they were told that a famous writer wrote the          agree; Alpha = 0.81). Counterarguing was measured
+story. Half of the participants read a story written by       with a four-item scale from Moyer-Gus� and Nabi
+ChatGPT, and the other half read a story written by a         (2010). Sample items include "I found myself looking
+human. A short novel, "Two were left" by H. B. Cave,          for flaws in the way information was presented in the
+from Green and Brock (2000), was used as the human-           story". Responses are anchored on the same five-point
+generated narrative. The story describes the adventure        scale. Notably, the reliability of this scale was low
+of a young Inuit boy and his dog, who were stranded on        (alpha = 0.63), possibly due to the inclusion of two
+an iceberg without food or supply. The boy considered         reverse-worded items. We addressed this issue in Study
+killing the dog for food but was unable to bring himself      2. To ensure consistency, we also report results related
+to kill his friend. The dog, despite being hungry, did not    to counterarguing with a composite not including the
+attack the boy either. In the end, they were both rescued     reversed items. We measured participants' story-
+by a pilot. We utilized this article due to its adequate      consistent beliefs with three items, including "A
+quality and transporting potential. Additionally, as the      starving person may betray friends in order to obtain
+story took place in a distant setting, our audience is        food", "a person should lay down their life for their best
+unlikely to be influenced by personal experience when         friend", and "life is not worth living without sticking to
+reading it, thus isolating the effects of narrative quality.  one's values". However, responses to the reverse-
+Of note, this story does not have a strong persuasive         worded question did not correlate well with the other
+intent, which sets a baseline for the next two studies        two variables (r1 = 0.21, p < .001; r2 = 0.09, p = 0.29),
+investigating ChatGPT-generated persuasive narratives.        which correlated better with one another (r = 0.34, p <
+Correspondingly, we did not measure psychological             0.001). We thus only retained the means of the other
+reactance and self-referencing as the persuasive intent       two items as the outcome variable. We also asked
+of the experimental narratives was not salient. The AI-       participants to report attitudes towards the main
+generated version of the story was created using the          character and his dog, with two sets of three semantic
+story's description in Green and Brock (2000), which          differentials (e.g., 1 "Bad" to 5 "Good"). The scales
+provides sufficient detail related to the development         were reliable (alpha = 0.79 for the boy, alpha = 0.76 for
+and moral of the story. We asked ChatGPT to create a          the dog). These two measures were adopted from Green
+narrative of a similar length to the human version (i.e.,     and Brock (2000) to ensure comparability between
+480 words). Based on the authors' evaluation, the two         studies. In addition, the literary narrative, unlike the
+narratives convey similar messages of friendship and          persuasive narratives used in subsequent studies, was
+loyalty as the main characters are portrayed positively       not created to promote a particular belief or behavior.
+and rewarded for their kindness and loyalty to friends.       We thus used different belief and attitude measures in
+The prompt we used to create the narrative and the            Study 2 and 3.
+stimuli are available at bit.ly/ChatGPTNarrative.
+
+Measurement
+
+CHATGPT NARRATIVE                                       PREPRINT                                                                 7
+
+Table 2
+Results of the two-way ANOVA models examining message source and label's effects on the outcome variables
+
+                                           Message Source                               Message Label                      Message Source �
+
+                                                                                                                           Message Label
+
+                          Human            AI           F          Partial 2 Human      AI                 F    Partial 2  F          Partial 2
+                                                                          Study 1
+     Transportation         M (SD)           M (SD)     F (1,290)                         M (SD)     F (1,290)  Partial 2  F (1,290)  Partial 2
+     Counterarguing       3.49 (0.62)      3.47 (0.66)     0.08    Partial 2 M (SD)     3.41 (0.65)     3.34      0.011      2.88       0.010
+Story-Consistent Beliefs  2.52 (0.77)      2.17 (0.79)               0.000 3.54 (0.63)  2.44 (0.82)    4.79*      0.016      0.06       0.000
+    Attitudes towards     3.51 (0.66)      3.59 (0.72)  15.57***     0.051 2.24 (0.76)  3.51 (0.69)     1.10      0.004      1.87       0.006
+    character (Noni)                                       0.96      0.003 3.59 (0.68)                            0.018
+    Attitudes towards     4.00 (0.74)      4.24 (0.61)                                  4.03 (0.76)    5.27*                 0.02       0.000
+   character (Nimuk)                                      9.15**     0.031 4.22 (0.59)                            0.025
+
+                          4.38 (0.65) 4.56 (0.57)         6.64*      0.022 4.57 (0.54)  4.38 (0.67)    7.48**   Partial 2  0.24       0.001
+                                                                                                                  0.006
