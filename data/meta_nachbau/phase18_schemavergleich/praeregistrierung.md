@@ -60,6 +60,19 @@ dass im Prompt-Payload **nicht** vorkommen:
 Der neue Prompt nennt das Auswahlmenü der Strukturen, aber **keine** Zuordnung
 eines Effekts zu einer Struktur.
 
+### Nachtrag vor dem ersten Aufruf
+
+Die Fassung oben verbietet Feldnamen im Payload. Der neue Prompt muss sie
+aber nennen, sonst kann das Modell die Antwortform nicht treffen. Präzisierung
+(kein Datenkontakt, kein Aufruf dazwischen):
+
+* Erlaubt ist ein **Menü aller Felder aller Strukturen** — es verrät keine
+  Zuordnung, weil jeder Effekt dieselbe Liste sieht.
+* Verboten bleibt jede **effektspezifische** Vorauswahl: kein Prompt darf nur
+  die Felder der Goldstruktur dieses Effekts enthalten.
+* Geprüft wird das mechanisch: Beide Prompts enthalten denselben Feldsatz,
+  und der neue Prompt enthält **alle vier** Strukturen.
+
 ## Unabhängigkeits-Regel (Prüfung B)
 
 Der Schema-Validator (`validiere` aus Phase 17) darf keine Goldwerte

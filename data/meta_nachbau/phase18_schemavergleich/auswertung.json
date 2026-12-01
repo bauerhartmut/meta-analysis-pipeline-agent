@@ -1,0 +1,321 @@
+{
+  "alt": {
+    "TP": 0,
+    "FP": 3,
+    "FN": 19,
+    "UNSCORABLE": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": null,
+    "pflichtfeld_recall": 0.13636363636363635,
+    "pflichtfeld_precision": 1.0,
+    "schema_accuracy": null,
+    "status_accuracy": 1.0,
+    "stillschweigend_ausgelassen": 19,
+    "gelieferte_pflichtfelder": 3,
+    "parse_rate": 0.8,
+    "doppelte_felder": 0,
+    "ebene_b": {
+      "TP": 0,
+      "FN": 0,
+      "UNSCORABLE": 0
+    },
+    "details": [
+      {
+        "id": "S001/R001",
+        "feld": "M_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "SD_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "M_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "SD_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "n_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "n_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S002/R001",
+        "feld": "M_diff",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S002/R001",
+        "feld": "SE_diff",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S002/R002",
+        "feld": "M_diff",
+        "ist": 0.001,
+        "soll": -0.059,
+        "zustand": "FP"
+      },
+      {
+        "id": "S002/R002",
+        "feld": "SE_diff",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "M_treatment",
+        "ist": null,
+        "soll": 4.17,
+        "zustand": "FP"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "SD_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "M_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "SD_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "n_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "n_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "M_treatment",
+        "ist": null,
+        "soll": 3.85,
+        "zustand": "FP"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "SD_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "M_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "SD_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "n_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "n_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      }
+    ]
+  },
+  "neu": {
+    "TP": 0,
+    "FP": 4,
+    "FN": 18,
+    "UNSCORABLE": 0,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": null,
+    "pflichtfeld_recall": 0.18181818181818182,
+    "pflichtfeld_precision": 0.4,
+    "schema_accuracy": 0.4,
+    "status_accuracy": 1.0,
+    "stillschweigend_ausgelassen": 18,
+    "gelieferte_pflichtfelder": 4,
+    "parse_rate": 1.0,
+    "doppelte_felder": 2,
+    "ebene_b": {
+      "TP": 0,
+      "FN": 0,
+      "UNSCORABLE": 0
+    },
+    "details": [
+      {
+        "id": "S001/R001",
+        "feld": "M_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "SD_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "M_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "SD_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "n_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "n_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S002/R001",
+        "feld": "M_diff",
+        "ist": 0.001,
+        "soll": 0.014,
+        "zustand": "FP"
+      },
+      {
+        "id": "S002/R001",
+        "feld": "SE_diff",
+        "ist": 0.01,
+        "soll": 0.027,
+        "zustand": "FP"
+      },
+      {
+        "id": "S002/R002",
+        "feld": "M_diff",
+        "ist": 0.001,
+        "soll": -0.059,
+        "zustand": "FP"
+      },
+      {
+        "id": "S002/R002",
+        "feld": "SE_diff",
+        "ist": 0.01,
+        "soll": 0.025,
+        "zustand": "FP"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "M_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "SD_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "M_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "SD_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "n_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R001",
+        "feld": "n_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "M_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "SD_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "M_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "SD_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "n_treatment",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      },
+      {
+        "id": "S004/R002",
+        "feld": "n_control",
+        "zustand": "FN",
+        "grund": "stillschweigend ausgelassen"
+      }
+    ]
+  }
+}

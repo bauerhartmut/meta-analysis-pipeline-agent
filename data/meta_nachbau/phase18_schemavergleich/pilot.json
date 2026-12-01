@@ -1,0 +1,61 @@
+[
+  {
+    "id": "S001/R001",
+    "konfiguration": "alt",
+    "antwort": "{\"id\":\"S001/R001\",\"feld\":\"M_treatment\",\"wert\":\"67.52\"},\"id\":\"S001/R001\",\"feld\":\"SD_treatment\",\"wert\":\"20.21\"},\"id\":\"S001/R001\",\"feld\":\"M_control\",\"wert\":\"59.91\"},\"id\":\"S001/R001\",\"feld\":\"SD_control\",\"wert\":\"19.44\"},\"id\":\"S001/R001\",\"feld\":\"M_diff\",\"wert\":\"7.61\"},\"id\":\"S001/R001\",\"feld\":\"CI_lower_or\",\"wert\":\"4.66\"},\"id\":\"S001/R001\",\"feld\":\"CI_upper_or\",\"wert\":\"10.56\"},\"id\":\"S001/R001\",\"feld\":\"F_value\",\"wert\":\"5.06\"},\"id\":\"S001/R001\",\"feld\":\"df\",\"wert\":\"695\"},\"id\":\"S001/R001\",\"feld\":\"p\",\"wert\":\"< .001\"}",
+    "zeilen": [],
+    "parse": {
+      "zeilen": 1,
+      "gueltig": 0,
+      "invalid": 1,
+      "beispiele": [
+        "{\"id\":\"S001/R001\",\"feld\":\"M_treatment\",\"wert\":\"67.52\"},\"id\":\"S001/R001\",\"feld\":\""
+      ]
+    },
+    "usage": {
+      "completion_tokens": 239,
+      "prompt_tokens": 1334,
+      "total_tokens": 1573
+    },
+    "prompt_sha256": "a32626908f565141e8d3c887e7c068860dd71e1d4f6ebd31a4b3068a3f41ee18"
+  },
+  {
+    "id": "S001/R001",
+    "konfiguration": "neu",
+    "antwort": "{\"id\":\"S001/R001\",\"struktur\":\"md_se\"}\n{\"id\":\"S001/R001\",\"feld\":\"M_diff\",\"wert\":\"7.61\",\"einheit\":\"%\",\"status\":\"present\",\"zitat\":\"we find that quiz takers who were paired with Claude 3.5 Sonnet showed a significantly higher compliance rate (M = 67.52%, SD = 20.21) relative to quiz takers paired with a human persuader (M = 59.91%, SD = 19.44). This 7.61% difference is statistically significant\"}\n{\"id\":\"S001/R001\",\"feld\":\"SE_diff\",\"wert\":\"1.504\",\"einheit\":\"%\",\"status\":\"present\",\"zitat\":\"t(695) = 5.06, p < .001, with a 95% confidence interval (CI) for the mean difference of [4.66%, 10.56%]\"}",
+    "zeilen": [
+      {
+        "id": "S001/R001",
+        "struktur": "md_se"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "M_diff",
+        "wert": "7.61",
+        "einheit": "%",
+        "status": "present",
+        "zitat": "we find that quiz takers who were paired with Claude 3.5 Sonnet showed a significantly higher compliance rate (M = 67.52%, SD = 20.21) relative to quiz takers paired with a human persuader (M = 59.91%, SD = 19.44). This 7.61% difference is statistically significant"
+      },
+      {
+        "id": "S001/R001",
+        "feld": "SE_diff",
+        "wert": "1.504",
+        "einheit": "%",
+        "status": "present",
+        "zitat": "t(695) = 5.06, p < .001, with a 95% confidence interval (CI) for the mean difference of [4.66%, 10.56%]"
+      }
+    ],
+    "parse": {
+      "zeilen": 3,
+      "gueltig": 3,
+      "invalid": 0,
+      "beispiele": []
+    },
+    "usage": {
+      "completion_tokens": 227,
+      "prompt_tokens": 1497,
+      "total_tokens": 1724
+    },
+    "prompt_sha256": "ad77ff6caf4afb8d3d467a0e0062965f07774de2274cf71407f7ed05f6b887b9"
+  }
+]
