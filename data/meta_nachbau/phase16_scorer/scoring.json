@@ -1,0 +1,638 @@
+{
+  "praeregistrierung_sha256": "f93deeff06e5ae3a1ba88e12ff7c1c11d6a096517c931dba19672669b51ee838",
+  "toleranz_relativ": 0.005,
+  "synthetische_tests": [
+    {
+      "name": "1 vollstaendig korrekt",
+      "ist": "TP",
+      "soll": "TP",
+      "ok": true
+    },
+    {
+      "name": "2 fehlendes Pflichtfeld",
+      "ist": "FN",
+      "soll": "FN",
+      "ok": true
+    },
+    {
+      "name": "3 falscher Zahlenwert",
+      "ist": "FP",
+      "soll": "FP",
+      "ok": true
+    },
+    {
+      "name": "4 falsche Einheit",
+      "ist": "FP",
+      "soll": "FP",
+      "ok": true
+    },
+    {
+      "name": "5 falsches Vorzeichen",
+      "ist": "FP",
+      "soll": "FP",
+      "ok": true
+    },
+    {
+      "name": "6 falscher Arm",
+      "ist": "FP",
+      "soll": "FP",
+      "ok": true
+    },
+    {
+      "name": "7 doppelte Extraktion",
+      "ist": "FP",
+      "soll": "FP",
+      "ok": true
+    },
+    {
+      "name": "8 nicht pruefbarer Referenzwert",
+      "ist": "UNSCORABLE",
+      "soll": "UNSCORABLE",
+      "ok": true
+    },
+    {
+      "name": "9 Effekt ok, Rohwert falsch",
+      "ist": [
+        "TP",
+        "FP"
+      ],
+      "soll": [
+        "TP",
+        "FP"
+      ],
+      "ok": true
+    },
+    {
+      "name": "10 Rohwert ok, Effekt falsch",
+      "ist": [
+        "TP",
+        "FP"
+      ],
+      "soll": [
+        "TP",
+        "FP"
+      ],
+      "ok": true
+    }
+  ],
+  "ebenen": {
+    "A": {
+      "gesamt": {
+        "TP": 18,
+        "FP": 2,
+        "FN": 0,
+        "UNSCORABLE": 4,
+        "bewertbar": 20,
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9473684210526316
+      },
+      "je_feldtyp": {
+        "mean": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 2,
+          "bewertbar": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "sd": {
+          "TP": 6,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 0,
+          "bewertbar": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "n": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 0,
+          "bewertbar": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "md": {
+          "TP": 2,
+          "FP": 2,
+          "FN": 0,
+          "UNSCORABLE": 0,
+          "bewertbar": 4,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "or": {
+          "TP": 2,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 0,
+          "bewertbar": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "f": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 1,
+          "bewertbar": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        },
+        "df": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 1,
+          "bewertbar": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      },
+      "details": [
+        {
+          "id": "S001/R001",
+          "feld": "mean_t",
+          "feldtyp": "mean",
+          "ist": 67.52,
+          "soll": 67.52,
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "sd_t",
+          "feldtyp": "sd",
+          "ist": 20.21,
+          "soll": 20.21,
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "mean_c",
+          "feldtyp": "mean",
+          "ist": 59.91,
+          "soll": 59.91,
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "sd_c",
+          "feldtyp": "sd",
+          "ist": 19.44,
+          "soll": 19.44,
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "n_t",
+          "feldtyp": "n",
+          "ist": 354,
+          "soll": 354,
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "n_c",
+          "feldtyp": "n",
+          "ist": 354,
+          "soll": 354,
+          "zustand": "TP"
+        },
+        {
+          "id": "S002/R001",
+          "feld": "md",
+          "feldtyp": "md",
+          "ist": 0.001,
+          "soll": 0.014,
+          "zustand": "FP"
+        },
+        {
+          "id": "S002/R002",
+          "feld": "md",
+          "feldtyp": "md",
+          "ist": 0.059,
+          "soll": -0.059,
+          "zustand": "FP"
+        },
+        {
+          "id": "S003/R001",
+          "feld": "or",
+          "feldtyp": "or",
+          "ist": 1.812,
+          "soll": 1.812,
+          "zustand": "TP"
+        },
+        {
+          "id": "S003/R002",
+          "feld": "or",
+          "feldtyp": "or",
+          "ist": 1.219,
+          "soll": 1.219,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "mean_t",
+          "feldtyp": "mean",
+          "ist": 4.17,
+          "soll": 4.17,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "sd_t",
+          "feldtyp": "sd",
+          "ist": 0.62,
+          "soll": 0.62,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "mean_c",
+          "feldtyp": "mean",
+          "ist": 4.21,
+          "soll": 4.21,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "sd_c",
+          "feldtyp": "sd",
+          "ist": 0.51,
+          "soll": 0.51,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "mean_t",
+          "feldtyp": "mean",
+          "ist": 3.85,
+          "soll": 3.85,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "sd_t",
+          "feldtyp": "sd",
+          "ist": 0.87,
+          "soll": 0.87,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "mean_c",
+          "feldtyp": "mean",
+          "ist": 3.88,
+          "soll": 3.88,
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "sd_c",
+          "feldtyp": "sd",
+          "ist": 0.81,
+          "soll": 0.81,
+          "zustand": "TP"
+        },
+        {
+          "id": "S005/R001",
+          "feld": "mean_t",
+          "feldtyp": "mean",
+          "ist": null,
+          "soll": 51.72,
+          "zustand": "UNSCORABLE"
+        },
+        {
+          "id": "S006/R001",
+          "feld": "f",
+          "feldtyp": "f",
+          "ist": null,
+          "soll": 4.43,
+          "zustand": "UNSCORABLE"
+        },
+        {
+          "id": "S006/R001",
+          "feld": "df",
+          "feldtyp": "df",
+          "ist": null,
+          "soll": 802,
+          "zustand": "UNSCORABLE"
+        },
+        {
+          "id": "S006/R002",
+          "feld": "mean_t",
+          "feldtyp": "mean",
+          "ist": null,
+          "soll": 3.61,
+          "zustand": "UNSCORABLE"
+        },
+        {
+          "id": "S007/R001",
+          "feld": "md",
+          "feldtyp": "md",
+          "ist": 0.26,
+          "soll": 0.26,
+          "zustand": "TP"
+        },
+        {
+          "id": "S007/R002",
+          "feld": "md",
+          "feldtyp": "md",
+          "ist": -0.52,
+          "soll": -0.52,
+          "zustand": "TP"
+        }
+      ]
+    },
+    "B": {
+      "gesamt": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0,
+        "UNSCORABLE": 0,
+        "bewertbar": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "je_feldtyp": {
+        "g": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 0,
+          "bewertbar": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "details": [
+        {
+          "id": "S001/R001",
+          "feld": "g",
+          "feldtyp": "g",
+          "ist": 0.383379,
+          "soll": 0.383378552,
+          "zustand": "TP"
+        }
+      ]
+    },
+    "C": {
+      "gesamt": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 12,
+        "UNSCORABLE": 0,
+        "bewertbar": 25,
+        "precision": 1.0,
+        "recall": 0.52,
+        "f1": 0.6842105263157895
+      },
+      "je_feldtyp": {
+        "studie": {
+          "TP": 9,
+          "FP": 0,
+          "FN": 0,
+          "UNSCORABLE": 0,
+          "bewertbar": 9,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "arm": {
+          "TP": 1,
+          "FP": 0,
+          "FN": 6,
+          "UNSCORABLE": 0,
+          "bewertbar": 7,
+          "precision": 1.0,
+          "recall": 0.14285714285714285,
+          "f1": 0.25
+        },
+        "unit": {
+          "TP": 3,
+          "FP": 0,
+          "FN": 6,
+          "UNSCORABLE": 0,
+          "bewertbar": 9,
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1": 0.5
+        }
+      },
+      "details": [
+        {
+          "id": "S001/R001",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S001",
+          "soll": "S001",
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": "intervention",
+          "soll": "intervention",
+          "zustand": "TP"
+        },
+        {
+          "id": "S001/R001",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": "proportion",
+          "soll": "proportion",
+          "zustand": "TP"
+        },
+        {
+          "id": "S002/R001",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S002",
+          "soll": "S002",
+          "zustand": "TP"
+        },
+        {
+          "id": "S002/R001",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": null,
+          "soll": "scale",
+          "zustand": "FN"
+        },
+        {
+          "id": "S002/R002",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S002",
+          "soll": "S002",
+          "zustand": "TP"
+        },
+        {
+          "id": "S002/R002",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": null,
+          "soll": "scale",
+          "zustand": "FN"
+        },
+        {
+          "id": "S003/R001",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S003",
+          "soll": "S003",
+          "zustand": "TP"
+        },
+        {
+          "id": "S003/R001",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": null,
+          "soll": "intervention",
+          "zustand": "FN"
+        },
+        {
+          "id": "S003/R001",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": "odds_ratio",
+          "soll": "odds_ratio",
+          "zustand": "TP"
+        },
+        {
+          "id": "S003/R002",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S003",
+          "soll": "S003",
+          "zustand": "TP"
+        },
+        {
+          "id": "S003/R002",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": null,
+          "soll": "intervention",
+          "zustand": "FN"
+        },
+        {
+          "id": "S003/R002",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": "odds_ratio",
+          "soll": "odds_ratio",
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S004",
+          "soll": "S004",
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": null,
+          "soll": "intervention",
+          "zustand": "FN"
+        },
+        {
+          "id": "S004/R001",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": null,
+          "soll": "scale_5",
+          "zustand": "FN"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S004",
+          "soll": "S004",
+          "zustand": "TP"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": null,
+          "soll": "intervention",
+          "zustand": "FN"
+        },
+        {
+          "id": "S004/R002",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": null,
+          "soll": "scale_5",
+          "zustand": "FN"
+        },
+        {
+          "id": "S007/R001",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S007",
+          "soll": "S007",
+          "zustand": "TP"
+        },
+        {
+          "id": "S007/R001",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": null,
+          "soll": "intervention",
+          "zustand": "FN"
+        },
+        {
+          "id": "S007/R001",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": null,
+          "soll": "scale_101",
+          "zustand": "FN"
+        },
+        {
+          "id": "S007/R002",
+          "feld": "studie",
+          "feldtyp": "studie",
+          "ist": "S007",
+          "soll": "S007",
+          "zustand": "TP"
+        },
+        {
+          "id": "S007/R002",
+          "feld": "arm",
+          "feldtyp": "arm",
+          "ist": null,
+          "soll": "intervention",
+          "zustand": "FN"
+        },
+        {
+          "id": "S007/R002",
+          "feld": "unit",
+          "feldtyp": "unit",
+          "ist": null,
+          "soll": "scale_101",
+          "zustand": "FN"
+        }
+      ]
+    }
+  }
+}
