@@ -1073,6 +1073,13 @@ def main() -> int:
         row["nct_id"]: row
         for row in read_jsonl(DIRS["ctgov_cache"].parent / "record_manifest.jsonl")
     }
+    linker_refs: dict[str, list[dict]] = {}
+    linker_path = DIRS["pmc"].parent / "linker.jsonl"
+    if linker_path.exists():
+        for row in read_jsonl(linker_path):
+            linker_refs.setdefault(row["nct_id"], []).append(
+                {"pmcid": row["pmcid"], "pmid": None, "type": "PMC_LINKER"}
+            )
 
     clean_rows: list[dict] = []
     challenge_rows: list[dict] = []
@@ -1090,7 +1097,9 @@ def main() -> int:
     cache_files = {p.name.split(".")[0]: p for p in DIRS["ctgov_cache"].glob("NCT*.json.gz")}
     progress(f"Records im Cache: {len(cache_files)}")
 
-    for nct in sorted(cache_files):
+    for study_no, nct in enumerate(sorted(cache_files), 1):
+        if study_no % 25 == 0 or study_no == len(cache_files):
+            progress(f"  Studie {study_no}/{len(cache_files)}: {nct}")
         record = read_gz_json(cache_files[nct])
         protocol = record.get("protocolSection", {})
         results = record.get("resultsSection", {})
@@ -1102,7 +1111,8 @@ def main() -> int:
 
         pubs: list[dict] = []
         seen_pmcid: set[str] = set()
-        for ref in candidates.get(nct, {}).get("refs", []):
+        refs_all = list(candidates.get(nct, {}).get("refs", [])) + linker_refs.get(nct, [])
+        for ref in refs_all:
             pmcid = ref.get("pmcid")
             if not pmcid or pmcid in seen_pmcid:
                 continue

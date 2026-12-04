@@ -345,8 +345,12 @@ def main() -> int:
                 err(f"{path}: Zeilenzeiger ungueltig")
                 continue
             row_tokens = table["rows"][ri]["tokens"]
-            if loc["tier"] == "table_arm_rows" and loc["second_row_index"] is not None:
-                row_tokens = row_tokens + table["rows"][loc["second_row_index"]]["tokens"]
+            second = loc.get("second_row_index")
+            if second is not None:
+                if second >= len(table["rows"]):
+                    err(f"{path}: zweiter Zeilenzeiger ungueltig")
+                    continue
+                row_tokens = row_tokens + table["rows"][second]["tokens"]
             label_cols = label_columns(table)
             cited = table["rows"][ri]
             if len(cited.get("cell_tokens", [])) > 2 and re.search(

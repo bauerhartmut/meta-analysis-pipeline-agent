@@ -70,6 +70,12 @@ def main() -> int:
     # PMCID -> PMIDs (ein PMCID kann von mehreren Records referenziert werden)
     wanted: dict[str, set[str]] = {}
     per_study: dict[str, list[str]] = {}
+    linker_path = DIRS["pmc"].parent / "linker.jsonl"
+    linked: dict[str, list[str]] = {}
+    if linker_path.exists():
+        for row in read_jsonl(linker_path):
+            linked.setdefault(row["nct_id"], []).append(row["pmcid"])
+
     for rec_path in records:
         nct = rec_path.name.split(".")[0]
         ids: list[str] = []
@@ -81,6 +87,9 @@ def main() -> int:
         for ref in candidates.get(nct, {}).get("refs", []):
             if ref.get("pmcid") and ref["pmcid"] not in ids:
                 ids.append(ref["pmcid"])
+        for pmcid in linked.get(nct, []):
+            if pmcid not in ids:
+                ids.append(pmcid)
         per_study[nct] = ids
         for pmcid in ids:
             wanted.setdefault(pmcid, set())

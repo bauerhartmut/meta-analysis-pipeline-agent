@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import math
 import random
 import re
 import xml.etree.ElementTree as ET
@@ -141,7 +142,7 @@ def main() -> int:
     sample: list[dict] = []
     for dataset in ("clean_gold", "challenge_set"):
         subset = sorted([r for r in rows if r["dataset"] == dataset], key=lambda r: r["row_id"])
-        take = max(1, round(len(subset) * 0.10))
+        take = max(1, math.ceil(len(subset) * 0.10))
         sample.extend(rng.sample(subset, min(take, len(subset))))
     sample.sort(key=lambda r: r["row_id"])
 

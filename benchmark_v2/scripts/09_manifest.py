@@ -7,7 +7,7 @@ from pathlib import Path
 
 from common import DIRS, now_utc, read_jsonl, write_json
 
-VERSION = "2.0.0"
+VERSION = "2.1.0"
 ROOT = Path(__file__).resolve().parents[1]
 
 

@@ -49,6 +49,36 @@ def parse_jats(data: bytes) -> dict[str, Any]:
             if title:
                 break
 
+    year = ""
+    for el in root.iter():
+        if localname(el.tag) == "pub-date":
+            for child in el.iter():
+                if localname(child.tag) == "year" and text_of(child):
+                    year = text_of(child)
+                    break
+            if year:
+                break
+
+    supplements: list[dict[str, str]] = []
+    for el in root.iter():
+        if localname(el.tag) != "supplementary-material":
+            continue
+        href = el.get("{http://www.w3.org/1999/xlink}href") or ""
+        label = ""
+        caption = ""
+        for child in el.iter():
+            name = localname(child.tag)
+            if name == "label" and not label:
+                label = text_of(child)
+            elif name == "caption" and not caption:
+                caption = text_of(child)
+        supplements.append({"label": label, "caption": caption, "href": href})
+
+    n_figures = 0
+    for el in root.iter():
+        if localname(el.tag) == "fig":
+            n_figures += 1
+
     doi = ""
     for el in root.iter():
         if localname(el.tag) == "article-id" and el.get("pub-id-type") == "doi":
@@ -116,6 +146,9 @@ def parse_jats(data: bytes) -> dict[str, Any]:
 
     return {
         "title": title,
+        "year": year,
+        "supplements": supplements,
+        "n_figures": n_figures,
         "doi": doi,
         "pmid": pmid,
         "journal": first_text("journal-title"),
