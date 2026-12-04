@@ -124,3 +124,15 @@ Mehrfachmeldung tragen; die Stichprobe ist davon nicht abhängig.
 4. `phase2_bericht.md` schreiben, mit Falltabelle und Grenzen.
 5. Stopp. Keine Modellaufrufe, kein Benchmark, keine Architekturänderung ohne
    Freigabe.
+
+## Nachtrag 1 (2026-12-04, vor jeder Sichtung)
+
+Die erste Ziehung umfasste in Gruppe A auch Zellen aus Records ohne nutzbare
+Antwort. Diese 116 Zellen sind in Phase 1 bereits als technische Ausfälle
+erklärt; sie beantworten die Frage „warum wird vorhandene Evidenz ausgelassen?“
+nicht. Gruppe A wird deshalb auf die **273 nie genannten Zellen in Records der
+Gruppe `vollstaendig`** begrenzt. B und C sind unverändert definiert (sie
+setzen eine Antwort mit Zellen voraus). Seed, Rangverfahren und die
+Ein-Record-Regel bleiben gleich. Die erste Ziehung ist damit ungültig; die
+neue Ziehung ersetzt sie vollständig. Zu diesem Zeitpunkt wurde noch kein
+Dokumenttext und kein Fall gesichtet.
