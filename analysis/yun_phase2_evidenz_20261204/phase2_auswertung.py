@@ -34,6 +34,7 @@ ERSATZ = {
     "Fliesstext": "Fließtext",
     "Veraenderung": "Veränderung",
     "Aenderungs": "Änderungs",
+    "Aenderung": "Änderung",
     "uebernahm": "übernahm",
     " ueber ": " über ",
     "naechste": "nächste",
@@ -199,12 +200,13 @@ Korpusproblem, kein Extraktionsproblem.
 - **B1 — falscher Arm ({cb.get('B1', 0)}):** yun2024:115 und yun2024:113
   verwechseln die Basisgruppe (n=456) mit der Plus-Gruppe (n=459);
   yun2024:657 nimmt 7,40 (Buprenorphin) statt 7,28 (Bupivacain).
+- **B2 — falscher Zeitpunkt ({cb.get('B2', 0)}):** yun2024:669 nimmt die
+  Änderungs-SD 36,9 statt der Baseline-SD 55,9 derselben Pioglitazon-Gruppe.
 - **B3 — anderes Outcome / andere Kennzahl ({cb.get('B3', 0)}):** Der
   Modellwert ist eine andere Größe, nicht nur ein anderer Arm. Beispiele:
   SD des Composite-z-Scores statt SD der spatial span (yun2024:240),
-  BMI-SD statt Triglycerid-SD (yun2024:667), Änderungs-SD statt
-  Baseline-SD (yun2024:669), PONV-Anteil über 24 h statt totaler PONV-Zahl
-  (yun2024:128).
+  BMI-SD statt Triglycerid-SD (yun2024:667), PONV-Anteil über 24 h statt
+  totaler PONV-Zahl (yun2024:128).
 - **B4 — falsche Tabellenzeile oder -spalte ({cb.get('B4', 0)}):** Der
   Modellwert steht in derselben Tabelle, aber in der Nachbarzeile oder
   -spalte: 6,29 statt 5,71 (yun2024:355), 1,39 statt 1,08 (yun2024:196),
@@ -219,10 +221,9 @@ Korpusproblem, kein Extraktionsproblem.
   Fälle sind keine belegten Fehlzuordnungen; sie sind ohne Quelle nicht
   auflösbar.
 
-Bemerkenswert: B2 (falscher Zeitpunkt) kommt in der Stichprobe nicht vor.
-Das ist kein Gegenbeweis für Zeitpunktfehler — V2 trägt keine
-Zeitpunktannotation, ein falscher Zeitpunkt erscheint daher als falsche
-Kennzahl (B3). Die frühere v7-Zeitpunktdiagnose lässt sich auf V2 nicht
+Der B2-Fall wird erst über die Zeilenbeschriftung der Tabelle sichtbar: V2
+trägt keine Zeitpunktannotation. Die frühere v7-Zeitpunktdiagnose (248 von
+281 falschen Zellen mit Zeitpunkt) lässt sich deshalb nicht direkt auf V2
 übertragen.
 
 {tabelle(b, True)}

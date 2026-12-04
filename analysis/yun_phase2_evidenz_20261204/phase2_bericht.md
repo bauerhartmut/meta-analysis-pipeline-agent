@@ -14,10 +14,10 @@ der Wert im vorliegenden Text nicht steht. Bei diesen Zellen kann weder eine
 Auslassung noch eine Fehlzuordnung des Modells gegen die Quelle geprüft
 werden.
 
-Die 20 falschen Werte verteilen sich auf B1 3, B3 4, B4 5, B5 1, B6 7. Der einfache
+Die 20 falschen Werte verteilen sich auf B1 3, B2 1, B3 3, B4 5, B5 1, B6 7. Der einfache
 Arm-Swap ist mit 3 von 20 Fällen eine Nebenursache, nicht das
 Muster. Häufiger sind Tabellenbindung (5) und eine andere
-Kennzahl als die verlangte (4).
+Kennzahl als die verlangte (3).
 
 ## 1. Protokoll und Auswahl
 
@@ -97,17 +97,18 @@ Korpusproblem, kein Extraktionsproblem.
 
 ## 4. Gruppe B — falsch (20 Zellen)
 
-B1 3, B3 4, B4 5, B5 1, B6 7
+B1 3, B2 1, B3 3, B4 5, B5 1, B6 7
 
 - **B1 — falscher Arm (3):** yun2024:115 und yun2024:113
   verwechseln die Basisgruppe (n=456) mit der Plus-Gruppe (n=459);
   yun2024:657 nimmt 7,40 (Buprenorphin) statt 7,28 (Bupivacain).
-- **B3 — anderes Outcome / andere Kennzahl (4):** Der
+- **B2 — falscher Zeitpunkt (1):** yun2024:669 nimmt die
+  Änderungs-SD 36,9 statt der Baseline-SD 55,9 derselben Pioglitazon-Gruppe.
+- **B3 — anderes Outcome / andere Kennzahl (3):** Der
   Modellwert ist eine andere Größe, nicht nur ein anderer Arm. Beispiele:
   SD des Composite-z-Scores statt SD der spatial span (yun2024:240),
-  BMI-SD statt Triglycerid-SD (yun2024:667), Änderungs-SD statt
-  Baseline-SD (yun2024:669), PONV-Anteil über 24 h statt totaler PONV-Zahl
-  (yun2024:128).
+  BMI-SD statt Triglycerid-SD (yun2024:667), PONV-Anteil über 24 h statt
+  totaler PONV-Zahl (yun2024:128).
 - **B4 — falsche Tabellenzeile oder -spalte (5):** Der
   Modellwert steht in derselben Tabelle, aber in der Nachbarzeile oder
   -spalte: 6,29 statt 5,71 (yun2024:355), 1,39 statt 1,08 (yun2024:196),
@@ -122,10 +123,9 @@ B1 3, B3 4, B4 5, B5 1, B6 7
   Fälle sind keine belegten Fehlzuordnungen; sie sind ohne Quelle nicht
   auflösbar.
 
-Bemerkenswert: B2 (falscher Zeitpunkt) kommt in der Stichprobe nicht vor.
-Das ist kein Gegenbeweis für Zeitpunktfehler — V2 trägt keine
-Zeitpunktannotation, ein falscher Zeitpunkt erscheint daher als falsche
-Kennzahl (B3). Die frühere v7-Zeitpunktdiagnose lässt sich auf V2 nicht
+Der B2-Fall wird erst über die Zeilenbeschriftung der Tabelle sichtbar: V2
+trägt keine Zeitpunktannotation. Die frühere v7-Zeitpunktdiagnose (248 von
+281 falschen Zellen mit Zeitpunkt) lässt sich deshalb nicht direkt auf V2
 übertragen.
 
 | Record | Feld | Gold | Modell | Code | Beleg | Begründung |
@@ -133,10 +133,10 @@ Kennzahl (B3). Die frühere v7-Zeitpunktdiagnose lässt sich auf V2 nicht
 | yun2024:113 | intervention_group_size | 456 | 459 | B1 | Z15, Z51 | Text: basic n=456, plus n=459. Modell nahm die Plus-Gruppe statt der Basisgruppe. |
 | yun2024:115 | comparator_group_size | 459 | 456 | B1 | Z15, Z51 | Text: basic n=456, plus n=459, control n=434. Modell nahm die Basisgruppe statt der Plus-Gruppe. |
 | yun2024:657 | comparator_mean | 7,28 | 7,4 | B1 | Z65 | Text: 7,40 Buprenorphin-Gruppe, 7,28 Bupivacain-Gruppe. Modell nahm den anderen Arm. |
+| yun2024:669 | intervention_standard_deviation | 55,9 | 36,9 | B2 | Z63, Z67 | Gold: Baseline-SD Triglyceride 200,1 (±55,9) in der Pioglitazon-Gruppe. Modell: Änderungs-SD 53,3 ± 36,9 derselben Gruppe, also Baseline statt Änderung. |
 | yun2024:128 | comparator_events | 21 | 54 | B3 | Z55, Z15 | Gold: 21 totale PONV in H0 (42 %). Modell: 54 % PONV über 24 h, andere Definition als die Ereigniszahl. |
 | yun2024:240 | intervention_standard_deviation | 0,9 | 0,81 | B3 | Z87 | Gold: SD der spatial span (4,8 (0,9)). Modell: SD des Composite-z-Scores (0,11 (SD 0,81)), anderes Outcome. |
 | yun2024:667 | intervention_standard_deviation | 42,3 | 29,5 | B3 | Z63 | Gold: Triglycerid-SD 42,3. Modell: BMI-SD 29,5, anderes Outcome. |
-| yun2024:669 | intervention_standard_deviation | 55,9 | 36,9 | B3 | Z63, Z67 | Gold: Baseline-SD Triglyceride 200,1 (±55,9). Modell: Änderungs-SD 53,3 ± 36,9, also andere Kennzahl/Zeitpunkt. |
 | yun2024:196 | comparator_mean | 1,08 | 1,39 | B4 | Z176, Z149 | Tabelle: 1,08 in einer Zeile, 1,39 in einer anderen Zeile (Woche 24); falsche Tabellenzeile. |
 | yun2024:215 | intervention_standard_deviation | 0,4 | 0,3 | B4 | Z97, Z128 | Tabelle: 0,4±0,1 in Gruppe D, 0,3 in Gruppe C; falsche Tabellenspalte. |
 | yun2024:291 | comparator_standard_deviation | 9,8 | 12,8 | B4 | Z175, Z170 | Tabelle: 9,8 in der Post-Zeile (visuelles Lernen), 12,8 in der FAT-Pre-Zeile; falsche Tabellenzeile. |
