@@ -1,12 +1,12 @@
 # Phase 1: Wo gehen die Goldzellen verloren?
 
-Read-only-Diagnose über alle 699 Records. Keine Modellaufrufe, keine Netzverbindung, keine Änderung an Goldstandard, Predictions oder Scorer. Stand 2026-12-01.
+Read-only-Diagnose über alle 699 Records. Keine Modellaufrufe, keine Netzverbindung, keine Änderung an Goldstandard, Predictions oder Scorer. Stand 2026-12-04.
 
 ## Kernbefund
 
-- v7: 467 von 652 Auslassungen (71,63 %) stecken in den 140 Records ohne nutzbare Antwort.
-- V2: 116 von 389 Auslassungen (29,82 %) stecken in den 51 Records ohne nutzbare Antwort.
-- Der Betriebsanteil hängt also stark am Lauf: 71,63 % bei v7 (8k, kleinerer Korpus), 29,82 % bei V2 (32k, Volltext). Für die Architekturentscheidung zählt V2.
+- v7: 467 von 652 Auslassungen (71,63 %) stecken in den 140 Records ohne nutzbare Antwort; davon 423 im Tokenlimit (64,88 % aller Auslassungen).
+- V2: 116 von 389 Auslassungen (29,82 %) stecken in den 51 Records ohne nutzbare Antwort; davon 66 im Tokenlimit (16,97 %).
+- Der Betriebsanteil hängt also stark am Lauf: 71,63 % bei v7 (8k, kleinerer Korpus), 29,82 % bei V2 (32k, Volltext). Für die Architekturentscheidung zählt V2, weil es das aktuelle System ist — nicht weil der Vergleich den Budgeteffekt isoliert.
 
 ## Datenbasis und Reproduktion
 
@@ -22,13 +22,13 @@ Read-only-Diagnose über alle 699 Records. Keine Modellaufrufe, keine Netzverbin
 | v7 (8k, Lauf 20261117) | 699 | 2773 | 1840 | 281 | 652 | 23,51 % |
 | V2 (32k, Volltext) | 699 | 2773 | 2025 | 359 | 389 | 14,03 % |
 
-Für V2 zählt der Harness 2.027 Treffer und 746 nicht korrekt getroffene Zellen; die Feld-zuerst-Regel kommt auf 2.025, weil zwei Zellen den richtigen Wert an zweiter Stelle einer Doppelmeldung tragen. Die Zahl der nie genannten Zellen ist in beiden Regeln 389. Die 511 FP des Harness zählen auch Vorhersagezellen ohne Goldzelle; die Tabelle oben klassifiziert nur Goldzellen.
+Für V2 zählt der Harness 2.027 Treffer und 746 nicht korrekt getroffene Zellen; die Feld-zuerst-Regel kommt auf 2.025, weil zwei Zellen den richtigen Wert erst an zweiter Stelle derselben Mehrfachmeldung tragen. Die Zahl der nie genannten Zellen ist in beiden Regeln 389. Die 511 FP des Harness zählen auch Vorhersagezellen ohne Goldzelle; die Tabelle oben klassifiziert nur Goldzellen.
 
 Hinweis zur Statusgruppe: Die veröffentlichte Formulierung „104 mit `length`“ ist um eine Zeile ungenau. Die 104 technischen Ausfälle bestehen aus 103 Token-Limit-Abbrüchen und einem Zeitabbruch (300 s, kein JSON); dazu kommen 36 Antworten ohne Zellen.
 
 ## Auslassungen nach Antwortstatus
 
-| Gruppe | Records | Goldzellen | nie genannt | Auslassungsrate | Anteil aller Auslassungen | Tokens |
+| Gruppe | Records | Goldzellen | nie genannt | Auslassungsrate | Anteil aller Auslassungen | Tokens (inkl. Retry/Repair) |
 |---|---:|---:|---:|---:|---:|---:|
 | **v7 (8k, Lauf 20261117)** | | | | | | |
 | vollstaendig | 559 | 2306 | 185 | 8,02 % | 28,37 % | 1.055.068 |
@@ -63,19 +63,20 @@ Die Auslassungsrate ist in Records ohne nutzbare Antwort per Definition 100 %; e
 
 ## Kosten der Ausfälle
 
-| Lauf | Tokens gesamt | Tokens in Records ohne nutzbare Antwort | Anteil |
+| Lauf | Tokens gesamt (inkl. Retry/Repair) | Tokens in Records ohne nutzbare Antwort | Anteil |
 |---|---:|---:|---:|
 | v7 (8k, Lauf 20261117) | 1.934.079 | 879.011 | 45,45 % |
 | V2 (32k, Volltext) | 2.209.727 | 502.837 | 22,76 % |
 
-Diese Tokens haben keinen verwertbaren Output erzeugt. Bei v7 sind es 45,45 % des Antwortbudgets für 0 Zellen.
+Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist eingeschlossen. Bei v7 sind es 45,45 % des Antwortbudgets für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens je Record.
 
 ## Grenzen
 
 - Die Diagnose ist feldbasiert. Sie sagt nicht, ob eine falsche Zahl aus dem richtigen Absatz stammt; dafür braucht es Phase 2.
 - „Nie genannt“ heißt nicht „nicht im Text“. Der v7-Korpus ist kleiner als der Volltext; ein Teil der 652 kann korpusbedingt sein.
 - Die Statusgruppen kommen aus den Laufzeilen. Ein abgeschnittener Record kann vor dem Abbruch Zellen geliefert haben; dann zählt er als vollständig, weil die Zellen nutzbar sind.
-- Keine Aussage über Zeitpunkte: Yun annotiert keine Zeitpunktklassen, und die Predictions tragen sie nicht je Zelle.
+- Zeitpunkte: Yun annotiert keine Zeitpunktklassen. Die v7-Zellen tragen zwar Zeitpunkte (1.649 von 2.254 Zellen, darunter 248 der 281 falschen), aber ohne Gold-Zeitpunkt lässt sich daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.
+- Der Vergleich v7/V2 ist kein Budgetexperiment: Promptversion, Korpusgröße und Tokenbudget ändern sich gemeinsam. Er zeigt die Spannweite des Betriebsanteils, nicht dessen Ursache.
 
 ## Nächster Schritt
 
