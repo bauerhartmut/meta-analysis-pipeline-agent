@@ -176,7 +176,7 @@
 {"nct_id": "NCT00798434", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00802412", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00803049", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT00811395", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 27, "values_only_rows": 114, "gruende": []}
+{"nct_id": "NCT00811395", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 26, "values_only_rows": 115, "gruende": []}
 {"nct_id": "NCT00817414", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00818207", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00819234", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -717,7 +717,7 @@
 {"nct_id": "NCT04848480", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04907032", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT04916470", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT04930744", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
+{"nct_id": "NCT04930744", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT04968912", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT04985942", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04986202", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}

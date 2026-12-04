@@ -503,11 +503,17 @@ def find_evidence(
                 " ".join(raw for _tok, raw in group)
                 for group in row.get("cell_tokens", [])
             ]
+            row_label = row.get("text", "").split("|")[0]
             label_cols = table_label_cols | {
                 ci
                 for ci, text in enumerate(cell_texts)
                 if has_outcome_token(norm_label(text), outcome_tokens)
             }
+            # Zeilenbezogene Regel: Beginnt die Zeile mit einem Textlabel und
+            # hat sie mehr als zwei Zellen, ist Spalte 0 die Labelspalte.
+            # Das faengt Tabellen, deren Spalte 0 ueberwiegend numerisch ist.
+            if len(cell_texts) > 2 and re.search(r"[A-Za-z]", row_label):
+                label_cols.add(0)
             # Je Arm zuerst alle Anforderungen in einer Zelle suchen
             # (Mittelwert und Streuung stehen oft gemeinsam in einer Zelle).
             # Das verhindert, dass eine Streuung aus einer fremden Armspalte
@@ -568,12 +574,11 @@ def find_evidence(
                     seen_cells.add(marker)
                     unique.append(cell)
                 cells[arm_key] = unique
-            row_label = row.get("text", "").split("|")[0]
-            if not re.search(r"[A-Za-z]", row_label):
-                row_label = " ".join(
+            label_text = row_label
+            if not re.search(r"[A-Za-z]", label_text):
+                label_text = " ".join(
                     text for text in cell_texts if re.search(r"[A-Za-z]", text)
                 )
-            label_text = row_label
             header_text = " ".join(
                 r.get("text", "")
                 for r in table.get("rows", [])

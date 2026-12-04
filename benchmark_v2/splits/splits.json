@@ -1,5 +1,5 @@
 {
- "created_at": "2026-12-04T12:18:22Z",
+ "created_at": "2026-12-04T12:25:08Z",
  "seed": 20261204,
  "unit": "study",
  "assignments": {
@@ -57,7 +57,7 @@
   "dev": {
    "studien": 4,
    "clean_zeilen": 3,
-   "challenge_zeilen": 42
+   "challenge_zeilen": 41
   },
   "test": {
    "studien": 4,

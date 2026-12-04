@@ -348,6 +348,11 @@ def main() -> int:
             if loc["tier"] == "table_arm_rows" and loc["second_row_index"] is not None:
                 row_tokens = row_tokens + table["rows"][loc["second_row_index"]]["tokens"]
             label_cols = label_columns(table)
+            cited = table["rows"][ri]
+            if len(cited.get("cell_tokens", [])) > 2 and re.search(
+                r"[A-Za-z]", cited.get("text", "").split("|")[0]
+            ):
+                label_cols.add(0)
             for side in ("intervention", "comparator"):
                 arm = row[side]
                 for key in ("value", "mean", "sd", "spread", "ci_lower", "ci_upper"):
@@ -517,6 +522,13 @@ def main() -> int:
         "studies": len(by_study),
         "clean_studies": len({r["study_id"] for r in all_rows if r["dataset"] == "clean_gold"}),
         "challenge_studies": len({r["study_id"] for r in all_rows if r["dataset"] == "challenge_set"}),
+        "gold_studies": len(
+            {
+                r["study_id"]
+                for r in all_rows
+                if r["dataset"] in ("clean_gold", "challenge_set")
+            }
+        ),
         "values_only_rows": sum(1 for r in all_rows if r["dataset"] == "values_only"),
         "values_only_studies": len({r["study_id"] for r in all_rows if r["dataset"] == "values_only"}),
         "schema_checks": CHECKS,
@@ -533,7 +545,7 @@ def main() -> int:
         f"(Clean {summary['clean_rows']}, Challenge {summary['challenge_rows']})",
         f"- Values-only-Zeilen: {summary['values_only_rows']} (nicht Gold)",
         f"- Studien mit Zeilen: {summary['studies']} "
-        f"(Gold {summary['clean_studies'] + summary['challenge_studies']}, "
+        f"(Gold {summary['gold_studies']}, "
         f"Values-only {summary['values_only_studies']})",
         f"- Schema-Pruefungen: {summary['schema_checks']}",
         f"- Fehler: {summary['errors']}",
