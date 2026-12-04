@@ -136,3 +136,22 @@ setzen eine Antwort mit Zellen voraus). Seed, Rangverfahren und die
 Ein-Record-Regel bleiben gleich. Die erste Ziehung ist damit ungültig; die
 neue Ziehung ersetzt sie vollständig. Zu diesem Zeitpunkt wurde noch kein
 Dokumenttext und kein Fall gesichtet.
+
+## Nachtrag 2 (2026-12-04, nach der Sichtung)
+
+Die Sichtung hat zwei Lücken offengelegt. Beide werden hier ausgewiesen; die
+Stichprobe wird **nicht** neu gezogen.
+
+1. **B8 — falsche Population.** Die vorgegebene Ursachenliste enthält
+   „falsche Population“; das Schema oben nicht. B8 = der Modellwert stammt
+   aus einer anderen (Sub-)Population als der Goldwert. Einziger Fall:
+   yun2024:196 (Gold aus Tabelle 3, MMSE-J 20–23, Woche 28; Modell aus
+   Tabelle 2, alle Patienten, Woche 24). Primärcode B8; B2 und B4 sind
+   Nebenursachen. Die Zählung führt nur den Primärcode.
+2. **Clusterung.** Die Ein-Record-Regel ist erfüllt, aber 50 Zellen stammen
+   aus 35 Dokumenten; 12 Dokumente liefern mehr als eine Zelle. yun2024:372
+   und yun2024:374 sind dieselbe Zelle (PMC1475568,
+   `intervention_group_size` 59). Die Stichprobe bleibt unverändert; der
+   Bericht weist die Clusterung aus und zählt 49 distinkte Zellen.
+
+Die übrigen Codes, die Auswahl und die Auswertungsregeln bleiben unverändert.

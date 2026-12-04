@@ -22,7 +22,7 @@ BERICHT = HERE / "phase2_bericht.md"
 
 ERLAUBT = {
     "nie_genannt": {"A1", "A2", "A3", "A4"},
-    "falsch": {"B1", "B2", "B3", "B4", "B5", "B6", "B7"},
+    "falsch": {"B1", "B2", "B3", "B4", "B5", "B6", "B7", "B8"},
     "korrekt": {"C1", "C2", "C3", "C4"},
 }
 
@@ -104,6 +104,45 @@ def code_zeile(counter: Counter) -> str:
     return ", ".join(f"{code} {counter[code]}" for code in sorted(counter))
 
 
+def anhang(faelle: list[dict], evidenz: dict) -> str:
+    zeilen = [
+        "## Anhang: Belegstellen je Fall",
+        "",
+        "Datei ist der Dateiname unter "
+        "`public_benchmark/raw_data/yun_volltexte_20261121/markdown_v2/`; Zeile "
+        "und Ausschnitt beziehen sich auf diese Datei. Bei A3 und B6 gibt es "
+        "keine Goldfundstelle.",
+        "",
+        "| Record | Feld | Gruppe | Code | Datei | Zeile | Ausschnitt |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for fall in sorted(faelle, key=lambda x: (x["gruppe"], x["code"], x["record_id"])):
+        eintrag = evidenz[(fall["record_id"], fall["field"])]
+        treffer = eintrag["gold_treffer"]
+        datei = Path(eintrag["dokument"]).name
+        ziel = None
+        marke = re.search(r"Z(\d+)", fall.get("beleg", ""))
+        if marke and treffer:
+            ziel = next(
+                (t for t in treffer if t["zeile_nr"] == int(marke.group(1))), None
+            )
+        ort = ziel or (treffer[0] if treffer else None)
+        if ort:
+            zeile = str(ort["zeile_nr"])
+            ausschnitt = ort.get("ausschnitt") or ort["zeile"]
+            if ort.get("tabellen_titel"):
+                ausschnitt = ort["tabellen_titel"] + " — " + ausschnitt
+            ausschnitt = ausschnitt[:200]
+        else:
+            zeile, ausschnitt = "—", "keine Goldfundstelle"
+        zeilen.append(
+            f"| {fall['record_id']} | {fall['field']} | {fall['gruppe']} | "
+            f"{fall['code']} | {datei} | {zeile} | "
+            f"{ausschnitt.replace('|', '/')} |"
+        )
+    return "\n".join(zeilen)
+
+
 def main() -> int:
     faelle = json.loads(KLASS.read_text(encoding="utf-8"))
     with STICHPROBE.open(encoding="utf-8", newline="") as handle:
@@ -116,11 +155,24 @@ def main() -> int:
     c = [f for f in faelle if f["gruppe"] == "korrekt"]
     ca, cb, cc = zaehle(faelle, "nie_genannt"), zaehle(faelle, "falsch"), zaehle(faelle, "korrekt")
     unbelegt = ca.get("A3", 0) + cb.get("B6", 0)
+    code_map = {(f["record_id"], f["field"]): f["code"] for f in faelle}
+    doc_counts = Counter(e["dokument"] for e in evidenz.values())
+    dokumente = len(doc_counts)
+    mehrfach = sum(1 for anzahl in doc_counts.values() if anzahl > 1)
+    distinkt = len({(e["dokument"], e["field"], e["gold"]) for e in evidenz.values()})
+    unbelegt_docs = len({
+        e["dokument"] for e in evidenz.values()
+        if code_map[(e["record_id"], e["field"])] in ("A3", "B6")
+    })
+    c1_distinkt = len({
+        (e["dokument"], e["field"], e["gold"]) for e in evidenz.values()
+        if e["gruppe"] == "korrekt" and code_map[(e["record_id"], e["field"])] == "C1"
+    })
 
     bericht = f"""# Phase 2 — Evidenzdiagnose der V2-Fehler
 
 Stichprobe 20/20/10, gezogen vor der Sichtung mit Seed `20261204` aus 50
-verschiedenen Records. Gold- und Modellwerte stammen aus der eingefrorenen
+verschiedenen Records ({dokumente} Dokumenten). Gold- und Modellwerte stammen aus der eingefrorenen
 V2-Baseline; die Dokumenttexte aus `yun699_volltext_v2.jsonl`. Keine
 Modellaufrufe, keine Netzverbindung, keine Änderung an Scorer oder Gold.
 
@@ -128,7 +180,7 @@ Modellaufrufe, keine Netzverbindung, keine Änderung an Scorer oder Gold.
 
 **{unbelegt} von 50 Zellen haben im bereitgestellten Markdown keinen
 belegbaren Goldwert** ({ca.get('A3', 0)} in Gruppe A, {cb.get('B6', 0)} in
-Gruppe B). Das heißt nicht, dass der Goldstandard falsch ist — es heißt, dass
+Gruppe B; {unbelegt_docs} Dokumente). Das heißt nicht, dass der Goldstandard falsch ist — es heißt, dass
 der Wert im vorliegenden Text nicht steht. Bei diesen Zellen kann weder eine
 Auslassung noch eine Fehlzuordnung des Modells gegen die Quelle geprüft
 werden.
@@ -136,7 +188,8 @@ werden.
 Die 20 falschen Werte verteilen sich auf {code_zeile(cb)}. Der einfache
 Arm-Swap ist mit {cb.get('B1', 0)} von 20 Fällen eine Nebenursache, nicht das
 Muster. Häufiger sind Tabellenbindung ({cb.get('B4', 0)}) und eine andere
-Kennzahl als die verlangte ({cb.get('B3', 0)}).
+Kennzahl als die verlangte ({cb.get('B3', 0)}); dazu kommt ein
+Populationswechsel ({cb.get('B8', 0)}).
 
 ## 1. Protokoll und Auswahl
 
@@ -148,6 +201,11 @@ Kennzahl als die verlangte ({cb.get('B3', 0)}).
   bereits in Phase 1 behandelt.
 - Ziehung: `ziehe_stichprobe.py`, SHA-256-Rang mit Seed `20261204`, Gruppen
   A→B→C, höchstens eine Zelle pro Record. Ergebnis: `stichprobe.csv`.
+- Clusterung: Die 50 Zellen stammen aus 50 Records, aber {dokumente}
+  Dokumenten; {mehrfach} Dokumente liefern mehr als eine Zelle. yun2024:372
+  und yun2024:374 sind dieselbe Zelle (PMC1475568,
+  `intervention_group_size` 59). Die Stichprobe bleibt unverändert; für
+  unabhängige Beobachtungen zählt sie {distinkt} distinkte Zellen.
 - Keine Häufigkeitsschätzung für den Gesamtkorpus. Die Zahlen unten gelten
   für die 50 gezogenen Zellen.
 
@@ -176,20 +234,22 @@ keine Ursache vergeben.
   (yun2024:619).
 - **A2 ({ca.get('A2', 0)}):** Der Wert steht in einer Tabelle, die das Modell
   nicht als Quelle nutzt. Beispiel yun2024:233: `Cardiorespiratory endurance |
-  36.39±3.20 (37.99±2.24)`, Kontrollgruppe vor der Intervention.
+  36.39±3.20 (37.99±2.24)`, Kontrollgruppe vor der Intervention. A2 ist ein
+  Ortscode: Bei yun2024:446 ist 0,30 ein Mean Change, kein Mittelwert.
 - **A1 ({ca.get('A1', 0)}):** Der Wert steht im Fließtext, der eine
   abgeflachte Tabelle enthält (yun2024:336, yun2024:331), oder er steht dort
   mit anderer Bedeutung (yun2024:334: 0,40 als Mittelwertsdifferenz statt SD).
 - **A4 ({ca.get('A4', 0)}):** Die Zahl kommt an mehreren Stellen mit
   unterschiedlicher Bedeutung vor, ohne eindeutige Stelle: 20 als
   Stichprobengröße und Stundenangabe (yun2024:459, yun2024:460), 8 als
-  Literaturverweis und Tubusdurchmesser (yun2024:223).
+  Literaturverweis und Tubusdurchmesser (yun2024:223), 19 als Zitat und
+  Prozentwert (yun2024:380).
 
-Für Gruppe A heißt das: Bei 10 der 20 Zellen fehlt die Evidenz ganz. Vier
-stehen in einer Markdown-Tabelle, drei im Fließtext (zwei davon in
-abgeflachter Tabelle), drei an mehreren Stellen ohne eindeutige Zuordnung.
-Die 273 nie genannten Zellen sind damit mindestens teilweise ein
-Korpusproblem, kein Extraktionsproblem.
+Für Gruppe A heißt das: Bei {ca.get('A3', 0)} der 20 Zellen fehlt die Evidenz
+ganz. {ca.get('A2', 0)} stehen in einer Markdown-Tabelle, {ca.get('A1', 0)} im
+Fließtext (zwei davon in abgeflachter Tabelle), {ca.get('A4', 0)} an mehreren
+Stellen ohne eindeutige Zuordnung. Die 273 nie genannten Zellen sind damit
+mindestens teilweise ein Korpusproblem, kein Extraktionsproblem.
 
 {tabelle(a, False)}
 
@@ -205,13 +265,12 @@ Korpusproblem, kein Extraktionsproblem.
 - **B3 — anderes Outcome / andere Kennzahl ({cb.get('B3', 0)}):** Der
   Modellwert ist eine andere Größe, nicht nur ein anderer Arm. Beispiele:
   SD des Composite-z-Scores statt SD der spatial span (yun2024:240),
-  BMI-SD statt Triglycerid-SD (yun2024:667), PONV-Anteil über 24 h statt
-  totaler PONV-Zahl (yun2024:128).
+  Gesamtcholesterin-SD statt BMI-SD (yun2024:667), PONV-Anteil über 24 h
+  statt totaler PONV-Zahl (yun2024:128).
 - **B4 — falsche Tabellenzeile oder -spalte ({cb.get('B4', 0)}):** Der
   Modellwert steht in derselben Tabelle, aber in der Nachbarzeile oder
-  -spalte: 6,29 statt 5,71 (yun2024:355), 1,39 statt 1,08 (yun2024:196),
-  0,3 statt 0,4 (yun2024:215), 12,8 statt 9,8 (yun2024:291), 7 statt 23
-  (yun2024:505).
+  -spalte: 6,29 statt 5,71 (yun2024:355), 0,3 statt 0,4 (yun2024:215),
+  12,8 statt 9,8 (yun2024:291), 7 statt 23 (yun2024:505).
 - **B5 — falsche Einheit ({cb.get('B5', 0)}):** yun2024:246: 0,74 g/l und
   74 mg/dl sind derselbe Wert; das Modell übernahm die mg/dl-Zahl.
 - **B6 — Goldwert im Text nicht belegt ({cb.get('B6', 0)}):** Der Modellwert
@@ -220,6 +279,12 @@ Korpusproblem, kein Extraktionsproblem.
   (8 weeks), während das Modell einen Prozentwert aus dem Text nimmt. Diese
   Fälle sind keine belegten Fehlzuordnungen; sie sind ohne Quelle nicht
   auflösbar.
+- **B8 — falsche Population ({cb.get('B8', 0)}):** yun2024:196: Gold 1,08 aus
+  Tabelle 3 (MMSE-J 20–23, Woche 28), Modell 1,39 aus Tabelle 2 (alle
+  Patienten, Woche 24).
+
+Drei Fälle haben Nebenursachen (196: B2/B4, 291: B1/B2, 215: B1/B3); gezählt
+wird der Primärcode.
 
 Der B2-Fall wird erst über die Zeilenbeschriftung der Tabelle sichtbar: V2
 trägt keine Zeitpunktannotation. Die frühere v7-Zeitpunktdiagnose (248 von
@@ -232,8 +297,9 @@ trägt keine Zeitpunktannotation. Die frühere v7-Zeitpunktdiagnose (248 von
 
 {code_zeile(cc)}
 
-{cc.get('C1', 0)} von 10 Fällen stehen wörtlich im Fließtext, einer in einer
-Tabelle, einer ist nur als Prozentwert auffindbar. Die Kontrollgruppe zeigt:
+{cc.get('C1', 0)} von 10 Zellen stehen wörtlich im Fließtext ({c1_distinkt}
+distinkte; yun2024:372 und yun2024:374 sind dieselbe Zelle), eine in einer
+Tabelle, eine ist nur als Prozentwert auffindbar. Die Kontrollgruppe zeigt:
 Einfache Gruppengrößen und SD-Angaben aus dem Fließtext funktionieren
 zuverlässig. Der Bruch entsteht dort, wo Arm, Tabellenposition und Kennzahl
 zusammentreffen.
@@ -251,11 +317,11 @@ zusammentreffen.
    20 falschen Werten stammen aus der Nachbarzeile oder -spalte. Ein
    Evidence-Mapping, das Zeilenlabel, Armspalte und Kopfhierarchie bindet,
    adressiert diese Fälle direkt — nicht ein weiterer Prompt.
-3. **Arm und Gruppengröße getrennt auflösen.** Die drei B1-Fälle sind
+3. **Arm und Gruppengröße getrennt auflösen.** Die {cb.get('B1', 0)} B1-Fälle sind
    Gruppenverwechslungen; zwei davon sind Zahlengrößen (456/459), einer ein
    Mittelwert (7,28/7,40). Ein Gruppengrößen-Resolver mit expliziten Armnamen
    ist billiger und präziser als ein Arm-Swap-Postprozessor.
-4. **Einheiten normalisieren.** Ein klarer Fall (g/l gegen mg/dl) reicht als
+4. **Einheiten normalisieren.** {cb.get('B5', 0)} klarer Fall (g/l gegen mg/dl) reicht als
    Beleg, dass die Extraktion die Einheit mitführen muss. Das ist eine
    kleine, deterministische Regel.
 5. **Keine Recovery auf den 357 falschen Zellen, bevor die B6-Fälle geprüft
@@ -263,8 +329,11 @@ zusammentreffen.
 
 ## 7. Grenzen
 
-- 50 Zellen aus 50 Records; keine Prävalenzschätzung. Die Verteilung ist
-  explorativ.
+- 50 Zellen aus 50 Records, aber {dokumente} Dokumenten und {distinkt}
+  distinkten Zellen; keine Prävalenzschätzung. Die Verteilung ist explorativ.
+- Die Stichprobe ist auf Zellebene gezogen, nicht auf Studienebene.
+  {mehrfach} Dokumente liefern mehr als eine Zelle; die 50 Fälle sind keine
+  50 unabhängigen Studien.
 - Die Evidenzsuche ist numerisch, nicht semantisch. Sie findet Zahlen, keine
   Aussagen. Die Sichtung stützte sich auf die ersten zwei bis drei
   Fundstellen je Wert; die Volldatei enthält alle Treffer. Weitere
@@ -273,7 +342,8 @@ zusammentreffen.
   Korpus. A3 und B6 bedeuten „im bereitgestellten Text nicht belegt", nicht
   „Goldstandard falsch".
 - Ein Bearbeiter, keine Doppelkodierung. Die Konfidenz je Fall steht in
-  `phase2_klassifikation.json`; niedrige Konfidenz betrifft vor allem B6.
+  `phase2_klassifikation.json`; niedrige Konfidenz betrifft die B6-Fälle und
+  yun2024:380.
 - Die Stichprobe enthält nur Zellen aus vollständigen Antworten. Für
   Ausfallrecords gilt weiter Phase 1.
 
@@ -287,6 +357,8 @@ Architektur gegen einen teilweise nicht belegbaren Goldstandard gebaut.
 
 Die eingefrorene V2-Baseline bleibt unverändert. Kein Scorer-Eingriff, keine
 Gold-Anpassung.
+
+{anhang(faelle, evidenz)}
 """
     BERICHT.write_text(bericht, encoding="utf-8")
     print(f"Bericht geschrieben: {BERICHT.name}")

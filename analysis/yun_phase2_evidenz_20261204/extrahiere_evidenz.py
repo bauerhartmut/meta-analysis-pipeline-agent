@@ -47,9 +47,25 @@ def zahl_formen(roh: str) -> list[str]:
         formen.add(form.replace(".", ","))
     wert = float(text)
     if abs(wert) >= 1000:
-        for trenner in (".", ",", ""):
-            formen.add(f"{wert:,.0f}".replace(",", trenner).replace(".", trenner))
+        gruppiert = f"{int(ganz):,}"
+        if dez:
+            for tausend, punkt in ((",", "."), (".", ",")):
+                formen.add(gruppiert.replace(",", tausend) + punkt + dez)
+        else:
+            for trenner in (".", ",", ""):
+                formen.add(gruppiert.replace(",", trenner))
     return sorted(formen, key=len, reverse=True)
+
+
+def selbsttest() -> None:
+    """Sichert die Fallen ab, die die Evidenzsuche verzerren wuerden."""
+    assert "1.210,9" in zahl_formen("1210.9")
+    assert "1,210.9" in zahl_formen("1210.9")
+    assert "1.211" not in zahl_formen("1210.9"), "keine gerundeten Tausender"
+    assert "2.63" in zahl_formen("2.63")
+    assert "2.6" not in zahl_formen("2.63"), "keine gerundete Form"
+    assert "6.953" in zahl_formen("6953")
+    assert "6,953" in zahl_formen("6953")
 
 
 def treffer(text: str, roh: str) -> list[dict]:
@@ -85,6 +101,7 @@ def treffer(text: str, roh: str) -> list[dict]:
                 "abschnitt": abschnitt(text, start),
                 "kontext": text[max(0, start - 200):min(len(text), ende + 200)].replace("\n", " ")[:420],
                 "tabellen_block": tabellen_block(text, zeile_start) if "|" in zeile else [],
+                "tabellen_titel": tabellen_titel(text, zeile_start) if "|" in zeile else "",
             })
     return gefunden
 
@@ -95,6 +112,23 @@ def abschnitt(text: str, position: int) -> str:
         if zeile.lstrip().startswith("#"):
             kopf = zeile.strip("# ").strip()
     return kopf
+
+
+def tabellen_titel(text: str, zeile_start: int) -> str:
+    """Tabellentitel direkt ueber dem Block, falls vorhanden."""
+    zeilen = text.splitlines()
+    index = text.count("\n", 0, zeile_start)
+    while index > 0 and "|" in zeilen[index - 1]:
+        index -= 1
+    i = index - 1
+    while i >= 0 and not zeilen[i].strip():
+        i -= 1
+    teile: list[str] = []
+    while i >= 0 and len(teile) < 2 and zeilen[i].strip() and "|" not in zeilen[i]:
+        teile.insert(0, zeilen[i].strip()[:200])
+        i -= 1
+    titel = " ".join(teile)
+    return titel if "table" in titel.lower() else ""
 
 
 def tabellen_block(text: str, zeile_start: int) -> list[str]:
@@ -112,6 +146,7 @@ def tabellen_block(text: str, zeile_start: int) -> list[str]:
 
 
 def main() -> int:
+    selbsttest()
     with STICHPROBE.open(encoding="utf-8", newline="") as handle:
         stichprobe = list(csv.DictReader(handle, delimiter=";"))
 
@@ -179,6 +214,8 @@ def main() -> int:
                 kopf = t["tabellen_block"][0][:160] if t["tabellen_block"] else ""
                 kompakt.append(f"- {name} Z{t['zeile_nr']} {ort} [{t['abschnitt'][:40]}]: "
                                f"{t['ausschnitt'][:260]}")
+                if t["tabellen_titel"]:
+                    kompakt.append(f"  Titel: {t['tabellen_titel'][:160]}")
                 if kopf and kopf != t["zeile"][:len(kopf)]:
                     kompakt.append(f"  Kopf: {kopf}")
         kompakt.append("")

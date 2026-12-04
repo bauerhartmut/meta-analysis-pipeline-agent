@@ -7,8 +7,10 @@
 
 ## nie_genannt · yun2024:233 · comparator_mean · Gold 37.99 · Modell None
 - G Z179 Tabelle [Tabellen]:  | 13.21±1.44 (13.80±1.14) | <0.001 (>0.05) | | Cardiorespiratory endurance | 36.39±3.20 (37.99±2.24) | - | 39.10±2.76 (37.99±2.14) | <0.001 (>0.05) | | Total Physical activity (Met-min
+  Titel: **Table 2** Comparison of SDT Components, Physical fitness tests, total PA and sedentary behaviors during the assessment process.
   Kopf: | Variables | Mean±SD of Pre-test; Intervention (control) | Mean±SD of Post-test; Intervention (control) | Mean±SD of Follow up after 4 months; Intervention (co
 - G Z179 Tabelle [Tabellen]: 0.001 (>0.05) | | Cardiorespiratory endurance | 36.39±3.20 (37.99±2.24) | - | 39.10±2.76 (37.99±2.14) | <0.001 (>0.05) | | Total Physical activity (Met-min/Week) | 361.33±98.11 (477.85±
+  Titel: **Table 2** Comparison of SDT Components, Physical fitness tests, total PA and sedentary behaviors during the assessment process.
   Kopf: | Variables | Mean±SD of Pre-test; Intervention (control) | Mean±SD of Post-test; Intervention (control) | Mean±SD of Follow up after 4 months; Intervention (co
 - M: —
 
@@ -18,6 +20,7 @@
 
 ## nie_genannt · yun2024:446 · comparator_mean · Gold 0.3 · Modell None
 - G Z210 Tabelle [Costs of Intervention Delivery Results]:  |  | Weight (kg) | 1 kg | I | − 0.89 (−1.53, −0.25) b | .007 | Improved | |  |  |  | C | 0.30 (−0.35, 0.95) | .357 | Maintained | |  | Waist circumferencec(cm) | 1 cm | I | − 1.34 (−2
+  Titel: **Table 2** Mean changes within the ‘Get Healthy, Stay Healthy’ (GHSH) intervention group (I; n=104) and the control group (C; n=114)
   Kopf: |  |  | MDI | Group | Mean Change (6 months – baseline)a | Within−group interpretation |  |
 - M: —
 
@@ -38,6 +41,7 @@
 
 ## nie_genannt · yun2024:179 · comparator_standard_deviation · Gold 4.85 · Modell None
 - G Z315 Tabelle [Associations Between Changes in Intuitiv]: 0.87) | −0.23, 0.49 | .45 | | BMIh (kg/m2) |  |  |  |  |  | |  | Preintervention | 32.93 (4.85) | — | — | — | |  | Postintervention | 32.81 (5.31) | −0.13 (0.88) | −0.48, 0.23 | .46 | 
+  Titel: **Table 4** Changes from pre- (n=26) to postintervention (n=26) and from postintervention to 3-month follow-up (n=25).
   Kopf: | Characteristic | Mean (SD) | Change (SD)a | 95% CI | P valueb |  |
 - M: —
 
@@ -62,6 +66,7 @@
 ## nie_genannt · yun2024:380 · comparator_events · Gold 19.0 · Modell None
 - G Z63 Text [Measures]:  instrument with a 6-point Likert scale response option and scores ranging from 0 to 105 [19]. In pilot testing of the MLHF, we found that low literacy patients had trouble answering
 - G Z201 Tabelle [Figures and Tables]:  % |  |  |  | | ACEI or ARB | 69 | 78 | 0.25 | | β-blocker | 72 | 54 | 0.04 | | Digoxin | 19 | 25 | 0.39 | | Knowledge, mean percent | 57 | 55 | 0.67 | | Self-efficacy, mean score | 
+  Titel: **Table 1** Baseline characteristics.
   Kopf: | Variable | Control (n = 64) | Intervention (n = 59) | P value |
 - M: —
 
@@ -113,6 +118,7 @@
 - G Z89 Text [Study population and sampling strategy]:  the facility managers and family physicians of the four facilities. There was a total of 23 HCPs who attended the training programme. Convenience sampling of HCPs was done. There we
 - G Z105 Text [Results]: .  ### Results  Approximately 6–10 HCPs participated at these different sites. There were 23 study participants (Table 1) who attended the phlebotomy training session across all the 
 - M Z119 Tabelle [Results]: tor | 3 (13) | | Sex |  | | Male | 1 (5) | | Female | 22 (95) | | Age |  | | < 30 years | 7 (30) | | 30–50 years | 9 (39) | | > 50 years | 5 (22) | | Unknown | 2 (9) | | Phlebotomy 
+  Titel: **TABLE 1** Demographic data of study participants across all four clinics.
   Kopf: | Category | Participants n (%) |
 - M Z132 Text [Results]: r facilities. Only 8 of 589 blood samples (1.36%) were rejected pre-training at CDC D and 7 of 630 blood samples (1.11%) post-training (p = 0.696). CDC D is the smallest of the four
 
@@ -124,10 +130,13 @@
 
 ## falsch · yun2024:355 · intervention_mean · Gold 5.71 · Modell 6.29
 - G Z92 Tabelle [Within-group changes]: * | 5.8 (1.7; 10.0) | 0.65 (0.20; 1.10) | 95/5/0% | Likely | | HC3Jnd (m) | 5.49 ± 0.47 | 5.71 ± 0.71 | 4.0 (−0.8; 9.1) | 0.39 (−0.08; 0.87) | 76/21/2% | Likely | 5.28 ± 0.56 | 5.70 ± 
+  Titel: **Table 2** Changes in athletic performance following bilateral combined plyometric and strength training (n = 9) or unilateral combined plyometric and strength
   Kopf: |  | Bilateral (n = 9) | Unilateral (n = 9) |  |  |  |  |  |  |  |  |  |  |
 - M Z89 Tabelle [Within-group changes]: .62 ± 0.31* | 7.1 (3.7; 10.5) | 1.21 (0.64; 1.78) | 99/0/0% | Very Likely | | H3Jnd (m) | 6.29 ± 0.30 | 6.29 ± 0.31 | 0.0 (−0.4; 0.3) | −0.01 (−0.07; 0.05) | 0/100/0% | Most Likely tri
+  Titel: **Table 2** Changes in athletic performance following bilateral combined plyometric and strength training (n = 9) or unilateral combined plyometric and strength
   Kopf: |  | Bilateral (n = 9) | Unilateral (n = 9) |  |  |  |  |  |  |  |  |  |  |
 - M Z89 Tabelle [Within-group changes]: 7.1 (3.7; 10.5) | 1.21 (0.64; 1.78) | 99/0/0% | Very Likely | | H3Jnd (m) | 6.29 ± 0.30 | 6.29 ± 0.31 | 0.0 (−0.4; 0.3) | −0.01 (−0.07; 0.05) | 0/100/0% | Most Likely trivial | 5.97 ± 
+  Titel: **Table 2** Changes in athletic performance following bilateral combined plyometric and strength training (n = 9) or unilateral combined plyometric and strength
   Kopf: |  | Bilateral (n = 9) | Unilateral (n = 9) |  |  |  |  |  |  |  |  |  |  |
 
 ## falsch · yun2024:361 · comparator_events · Gold 169.0 · Modell 24.8
@@ -137,15 +146,19 @@
 
 ## falsch · yun2024:196 · comparator_mean · Gold 1.08 · Modell 1.39
 - G Z176 Tabelle [Tabellen]: 9; 1.99) | 47 | 0.30 | (− 0.39; 0.99) | 0.067 |  | | 28 | 24 | 1.29 | (0.04; 2.55) | 24 | 1.08 | (0.46; 1.70) | 0.76 |  | | WMS-R (30 min) | 12 | 55 | 0.47 | (− 0.02; 0.96) | 48 | 0.13
+  Titel: **Table 3** Mean difference from the baseline, in patients with MMSE-J score 20 to 23.
   Kopf: | Variable | Week | Pls group | Placebo group | P value |  |  |  |  |
 - G Z189 Tabelle [Tabellen]: 1.52 | (0.35; 2.69) | 29 | 0.48 | (− 0.47; 1.43) | 0.16 |  | | WMS-R (30 min) | 24 | 25 | 1.08 | (0.06; 2.10) | 29 | − 0.21 | (− 0.68; 0.26) | 0.02 |  | | Male | WMS-R (0 min) | 12 | 2
+  Titel: **Table 4** Mean difference from the baseline, by gender and age, in patients with MMSE-J score 20 to 23.
   Kopf: | Gender/age | Week | Pls group | Placebo group | P value |  |  |  |  |  |
 - M Z149 Tabelle [Tabellen]: 0.21; 1.20) | 139 | 0.86 | (0.36; 1.36) | 0.55 | | 24 | 140 | 1.41 | (0.91; 1.92) | 135 | 1.39 | (0.87; 1.92) | 0.95 |  | | 28 | 80 | 2.30 | (1.48; 3.12) | 78 | 2.46 | (1.67; 3.25) | 0
+  Titel: **Table 2** Mean difference from the baseline.
   Kopf: | Variable | Week | Pls group | Placebo group | P value |  |  |  |  |
 
 ## falsch · yun2024:158 · comparator_standard_deviation · Gold 14.76 · Modell 12.6
 - G: —
 - M Z170 Tabelle [Tabellen]: (9.40) | 167.02 (7.88) | | Weighti | Mean (s.d.) | 50.01 (12.05) | 49.43 (11.05) | 55.96 (12.60) | 55.22 (12.51) | 61.50 (13.23) | 60.52 (12.72) | | BMIj | Mean (s.d.) | 20.19 (3.81) | 
+  Titel: **Table 1** Sample characteristics at baseline, 12 and 24 months for students who provided adiposity outcome measures
   Kopf: | Variable | Subgroup | Baseline | Mid-point (12 months) | Follow-up (24 months) |  |  |  |
 
 ## falsch · yun2024:667 · intervention_standard_deviation · Gold 42.3 · Modell 29.5
@@ -187,10 +200,13 @@
 
 ## falsch · yun2024:215 · intervention_standard_deviation · Gold 0.4 · Modell 0.3
 - G Z97 Tabelle [Biomechanical results of the different p]: --| | C2-4 (in Degrees) |  |  |  |  | | Flexion-Extension | 4.0±0.6 | 3.9±0.6 | 4.0±0.3 | 0.4±0.1a,b | | Lateral bending | 5.9±0.7 | 5.6±0.8 | 5.8±0.5 | 1.3±0.3a,b | | Rotation | 7.2±
+  Titel: **Table 2** Ranges of motion profiles of the cervical segments of the four groups before the fatigue test in all directions.
   Kopf: |  | Group A(Control group) | Group B(ACVC group) | Group C(ACVC-HA group) | Group D(ACCF group) |
 - G Z102 Tabelle [Biomechanical results of the different p]:  | 1.3±0.2 | 1.5±0.3 | 1.4±0.3 | 2.2±0.3a,b | | Lateral bending | 1.8±0.2 | 2.0±0.3 | 2.0±0.4 | 2.9±0.3a,b | | Rotation | 2.2±0.3 | 1.2±0.3a | 1.4±0.2a | 3.4±0.2a,b | | C5-6 (in Degre
+  Titel: **Table 2** Ranges of motion profiles of the cervical segments of the four groups before the fatigue test in all directions.
   Kopf: |  | Group A(Control group) | Group B(ACVC group) | Group C(ACVC-HA group) | Group D(ACCF group) |
 - M Z128 Tabelle [Biomechanical results of the different p]: | 0.5±0.2a,b | | Stiffness (in Nm/Degree) |  |  |  |  | | Flexion-Extension | 0.63±0.10 | 0.30±0.07a | 0.33±0.11a | 7.20±1.33a,b | | Lateral bending | 0.13±0.03 | 0.05±0.02a | 0.05±0.0
+  Titel: **Table 3** Ranges of motion, neutral zones, and stiffness profiles of the C2-4 segments of the four groups before the fatigue test in all directions.
   Kopf: | Motion | Group A(Control group) | Group B(ACVC group) | Group C(ACVC-HA group) | Group D(ACCF group) |
 - M Z39 Text [Artificial cervical joint implantations ]: ls were given 0.04 mg/kg of atropine subcutaneously, followed by 10 mg/kg of ketamine and 0.3 mg/kg of xylazine intramuscularly. 6 mg/kg of 2.5% thiamylal sodium solution was administ
 
@@ -198,13 +214,16 @@
 - G Z33 Text [Atopic Dermatitis (AD) in Infancy]: e been found between CCL17 and CCL22 and AD severity in infants as well as in adults (12, 13). Recently, immune activation in non-lesional skin in pediatric patients with AD has been
 - G Z33 Text [Atopic Dermatitis (AD) in Infancy]:  skin barrier function may occur during the early-onset phase of AD. For instance, Th2 (IL13, IL31, and CCL17), Th22 (IL22 and S100As), and some Th1-skewing mediators [interferon (IF
 - M Z121 Tabelle [Infant Characteristics]: ) | 2 (12.5) |  | | Sensitization to food allergens | 0.65 |  |  | | Negative, n (%) | 3 (20.0) | 2 (12.5) |  | | Positive, n (%) | 12 (80.0) | 14 (87.5) |  | | Parental allergies: at 
+  Titel: **Table 1** Baseline characteristics of the clinical study (n = 31).
   Kopf: | Characteristic | Control group (n = 15) | Active group (n = 16) | p Values |
 - M Z19 Text [Results]: ## Results  31 Infants up to 11 months of age, with an objective-SCORAD score (oSCORAD) ≥ 20 and elevated total-IgE and/or specific-IgE levels were included. In time, the median oSCO
 
 ## falsch · yun2024:291 · comparator_standard_deviation · Gold 9.8 · Modell 12.8
 - G Z175 Tabelle [Tabellen]: 3 | 39.9 ± 12.3 | | Post | 48.2 ± 12.3 | 41.3 ± 10.1 | 50.8 ± 12.1 | 47.3 ± 10.4 | 46.5 ± 9.8 | 45.4 ± 7.7 | 42.8 ± 11.7 | 43.3 ± 10.8 |  | | Time F1,56 | 33.56** | 15.82** | n.s. | <
+  Titel: **Table 2** MATRICS consensus cognitive battery (MCCB) test scores (means ± standard deviation of normative T-scores) for the seven MCCB domains before (pre) an
   Kopf: |  |  | Processing speed | Attentional vigilance | Working memory | Verbal learning | Visual learning | Reasoning | Social cognition | Overall composite |
 - M Z170 Tabelle [Tabellen]: |---|---|---| | FAT | Pre | 39.5 ± 10.6 | 33.6 ± 11.5 | 44.6 ± 10.2 | 46.2 ± 9.9 | 42.8 ± 12.8 | 44.5 ± 10.7 | 39.3 ± 11.1 | 36.1 ± 10.5 | | Post | 44.6 ± 12.2 | 38.5 ± 11.8 | 48.2 ± 9
+  Titel: **Table 2** MATRICS consensus cognitive battery (MCCB) test scores (means ± standard deviation of normative T-scores) for the seven MCCB domains before (pre) an
   Kopf: |  |  | Processing speed | Attentional vigilance | Working memory | Verbal learning | Visual learning | Reasoning | Social cognition | Overall composite |
 
 ## falsch · yun2024:657 · comparator_mean · Gold 7.28 · Modell 7.4
@@ -216,8 +235,10 @@
 ## korrekt · yun2024:374 · intervention_group_size · Gold 59.0 · Modell 59.0
 - G Z15 Text [Results]: eath, and heart failure-related quality of life.  #### Results  123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention gro
 - G Z179 Tabelle [Figures and Tables]:  **Table 1** Baseline characteristics.  | Variable | Control (n = 64) | Intervention (n = 59) | P value | |---|---|---|---| | Mean Age, years (SD) | 62 (11) | 63 (9) | 0.37 | | Afric
+  Titel: **Table 1** Baseline characteristics.
 - M Z15 Text [Results]: eath, and heart failure-related quality of life.  #### Results  123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention gro
 - M Z179 Tabelle [Figures and Tables]:  **Table 1** Baseline characteristics.  | Variable | Control (n = 64) | Intervention (n = 59) | P value | |---|---|---|---| | Mean Age, years (SD) | 62 (11) | 63 (9) | 0.37 | | Afric
+  Titel: **Table 1** Baseline characteristics.
 
 ## korrekt · yun2024:91 · comparator_group_size · Gold 10.0 · Modell 10.0
 - G Z11 Text [METHOD:]: ided into a group of 19 firefighters exposed to occupational noise and a control group of 10 adults who were not exposed to such noise. All subjects were assigned a sound localizatio
@@ -245,8 +266,10 @@
 
 ## korrekt · yun2024:383 · comparator_mean · Gold 0.79 · Modell 0.79
 - G Z79 Tabelle [RSA results]: (0.12–3.25) | 0.57 (0.16–1.87) | 0.92 (0.06–3.40) | 0.65 (0.18–2.12) | 0.98 (0.16–3.11) | 0.79 (0.06–2.16) | 0.9 | | Lateral/medial translation (SD) | –0.02 (0.13) | 0.01 (0.14) | –0.0
+  Titel: **Table 2.** Summary of radiostereometric analysis (RSA) data by group and follow-up
   Kopf: |  | 6-month follow-up | 12-month follow-up | 24-month follow-up | 60-month follow-up | p-valuea |  |  |  |  |
 - M Z79 Tabelle [RSA results]: (0.12–3.25) | 0.57 (0.16–1.87) | 0.92 (0.06–3.40) | 0.65 (0.18–2.12) | 0.98 (0.16–3.11) | 0.79 (0.06–2.16) | 0.9 | | Lateral/medial translation (SD) | –0.02 (0.13) | 0.01 (0.14) | –0.0
+  Titel: **Table 2.** Summary of radiostereometric analysis (RSA) data by group and follow-up
   Kopf: |  | 6-month follow-up | 12-month follow-up | 24-month follow-up | 60-month follow-up | p-valuea |  |  |  |  |
 
 ## korrekt · yun2024:184 · comparator_standard_deviation · Gold 0.5 · Modell 0.5
@@ -256,9 +279,11 @@
 ## korrekt · yun2024:5 · comparator_standard_deviation · Gold 1.63 · Modell 1.63
 - G Z5 Text [Abstract]:  0.001); the mean ± SD fecal excretion in g/kg/h was 3.94 ± 2.35, 3.59 ± 2.35, and 2.19 ± 1.63 in AJ, WGJ and WA respectively. The stool output was highest during the first day of trea
 - G Z114 Tabelle [Results]:  | 4.13** | 2.90 | | White Grape Juice | 3.59 | 2.35 | 3.28** | 2.39 | | Waterx | 2.19* | 1.63 | 1.78*** | 1.80 |  The stool excretion data were treated for possible confounding and co
+  Titel: **Table 6** Fecal losses throughout the study and on the first day after randomization
   Kopf: |  | Total Losses (g/kg/hr) | First Day Losses g/kg/hr |  |  |
 - M Z5 Text [Abstract]:  0.001); the mean ± SD fecal excretion in g/kg/h was 3.94 ± 2.35, 3.59 ± 2.35, and 2.19 ± 1.63 in AJ, WGJ and WA respectively. The stool output was highest during the first day of trea
 - M Z114 Tabelle [Results]:  | 4.13** | 2.90 | | White Grape Juice | 3.59 | 2.35 | 3.28** | 2.39 | | Waterx | 2.19* | 1.63 | 1.78*** | 1.80 |  The stool excretion data were treated for possible confounding and co
+  Titel: **Table 6** Fecal losses throughout the study and on the first day after randomization
   Kopf: |  | Total Losses (g/kg/hr) | First Day Losses g/kg/hr |  |  |
 
 ## korrekt · yun2024:360 · comparator_standard_deviation · Gold 13.2 · Modell 13.2
@@ -268,6 +293,8 @@
 ## korrekt · yun2024:372 · intervention_group_size · Gold 59.0 · Modell 59.0
 - G Z15 Text [Results]: eath, and heart failure-related quality of life.  #### Results  123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention gro
 - G Z179 Tabelle [Figures and Tables]:  **Table 1** Baseline characteristics.  | Variable | Control (n = 64) | Intervention (n = 59) | P value | |---|---|---|---| | Mean Age, years (SD) | 62 (11) | 63 (9) | 0.37 | | Afric
+  Titel: **Table 1** Baseline characteristics.
 - M Z15 Text [Results]: eath, and heart failure-related quality of life.  #### Results  123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention gro
 - M Z179 Tabelle [Figures and Tables]:  **Table 1** Baseline characteristics.  | Variable | Control (n = 64) | Intervention (n = 59) | P value | |---|---|---|---| | Mean Age, years (SD) | 62 (11) | 63 (9) | 0.37 | | Afric
+  Titel: **Table 1** Baseline characteristics.
 
