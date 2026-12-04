@@ -110,8 +110,9 @@ def anhang(faelle: list[dict], evidenz: dict) -> str:
         "",
         "Datei ist der Dateiname unter "
         "`public_benchmark/raw_data/yun_volltexte_20261121/markdown_v2/`; Zeile "
-        "und Ausschnitt beziehen sich auf diese Datei. Bei A3 und B6 gibt es "
-        "keine Goldfundstelle.",
+        "und Ausschnitt beziehen sich auf diese Datei. Bei A3 gibt es keine "
+        "Goldfundstelle; bei B6 zeigt die Zeile die Stelle, an der der Goldwert "
+        "nur als Zitat, Dosis oder Zeitangabe erscheint.",
         "",
         "| Record | Feld | Gruppe | Code | Datei | Zeile | Ausschnitt |",
         "|---|---|---|---|---|---|---|",
@@ -120,19 +121,19 @@ def anhang(faelle: list[dict], evidenz: dict) -> str:
         eintrag = evidenz[(fall["record_id"], fall["field"])]
         treffer = eintrag["gold_treffer"]
         datei = Path(eintrag["dokument"]).name
-        ziel = None
-        marke = re.search(r"Z(\d+)", fall.get("beleg", ""))
-        if marke and treffer:
-            ziel = next(
-                (t for t in treffer if t["zeile_nr"] == int(marke.group(1))), None
-            )
+        zahlen = [int(z) for z in re.findall(r"Z(\d+)", fall.get("beleg", ""))]
+        kandidaten = [t for t in treffer if t["zeile_nr"] in zahlen]
+        ziel = next((t for t in kandidaten if t["tabelle"]), None)
+        if ziel is None and kandidaten:
+            ziel = kandidaten[0]
         ort = ziel or (treffer[0] if treffer else None)
         if ort:
             zeile = str(ort["zeile_nr"])
             ausschnitt = ort.get("ausschnitt") or ort["zeile"]
-            if ort.get("tabellen_titel"):
-                ausschnitt = ort["tabellen_titel"] + " — " + ausschnitt
-            ausschnitt = ausschnitt[:200]
+            titel = (ort.get("tabellen_titel") or "")[:60]
+            if titel:
+                ausschnitt = titel + " […] " + ausschnitt
+            ausschnitt = ausschnitt[:240]
         else:
             zeile, ausschnitt = "—", "keine Goldfundstelle"
         zeilen.append(
@@ -155,6 +156,7 @@ def main() -> int:
     c = [f for f in faelle if f["gruppe"] == "korrekt"]
     ca, cb, cc = zaehle(faelle, "nie_genannt"), zaehle(faelle, "falsch"), zaehle(faelle, "korrekt")
     unbelegt = ca.get("A3", 0) + cb.get("B6", 0)
+    neben = sum(1 for f in b if f.get("nebenursache"))
     code_map = {(f["record_id"], f["field"]): f["code"] for f in faelle}
     doc_counts = Counter(e["dokument"] for e in evidenz.values())
     dokumente = len(doc_counts)
@@ -274,17 +276,17 @@ mindestens teilweise ein Korpusproblem, kein Extraktionsproblem.
 - **B5 — falsche Einheit ({cb.get('B5', 0)}):** yun2024:246: 0,74 g/l und
   74 mg/dl sind derselbe Wert; das Modell übernahm die mg/dl-Zahl.
 - **B6 — Goldwert im Text nicht belegt ({cb.get('B6', 0)}):** Der Modellwert
-  ist belegt, der Goldwert nicht. Auffällig: Die Goldzahlen erscheinen nur
-  als Literaturzitat (20, 14, 13), als Dosis (90 mg) oder als Zeitangabe
-  (8 weeks), während das Modell einen Prozentwert aus dem Text nimmt. Diese
-  Fälle sind keine belegten Fehlzuordnungen; sie sind ohne Quelle nicht
-  auflösbar.
+  ist belegt, der Goldwert nicht. Von {cb.get('B6', 0)} Fällen erscheint der
+  Goldwert bei {cb.get('B6', 0) - 2} nur als Literaturzitat (20, 14, 13), als
+  Dosis (90 mg) oder als Zeitangabe (8 weeks); bei zwei (158, 361) gar nicht.
+  Das Modell nimmt stattdessen einen anderen belegten Wert. Diese Fälle sind
+  keine belegten Fehlzuordnungen; sie sind ohne Quelle nicht auflösbar.
 - **B8 — falsche Population ({cb.get('B8', 0)}):** yun2024:196: Gold 1,08 aus
   Tabelle 3 (MMSE-J 20–23, Woche 28), Modell 1,39 aus Tabelle 2 (alle
   Patienten, Woche 24).
 
-Drei Fälle haben Nebenursachen (196: B2/B4, 291: B1/B2, 215: B1/B3); gezählt
-wird der Primärcode.
+{neben} Fälle haben Nebenursachen (196: B2/B4, 291: B1/B2, 215: B1/B3, 505:
+B8); gezählt wird der Primärcode.
 
 Der B2-Fall wird erst über die Zeilenbeschriftung der Tabelle sichtbar: V2
 trägt keine Zeitpunktannotation. Die frühere v7-Zeitpunktdiagnose (248 von
