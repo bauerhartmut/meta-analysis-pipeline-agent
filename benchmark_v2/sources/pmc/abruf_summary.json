@@ -1,0 +1,10 @@
+{
+ "finished_at": "2026-12-04T10:22:52Z",
+ "records_checked": 743,
+ "pmcids_wanted": 1357,
+ "pmcids_requested": 1258,
+ "articles_returned": 1258,
+ "manifest_rows": 1357,
+ "studies_with_selected_publication": 580,
+ "seconds": 94.4
+}

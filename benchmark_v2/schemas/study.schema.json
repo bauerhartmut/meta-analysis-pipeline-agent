@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/benchmark_v2/study.schema.json",
+  "title": "Benchmark v2 study record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["study_id", "title", "acronym", "registry", "publication", "rows", "challenge_tags"],
+  "properties": {
+    "study_id": {"type": "string", "pattern": "^NCT[0-9]{8}$"},
+    "title": {"type": "string"},
+    "acronym": {"type": "string"},
+    "registry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nct_id",
+        "phase",
+        "enrollment",
+        "sponsor",
+        "conditions",
+        "interventions",
+        "allocation",
+        "intervention_model",
+        "results_first_posted",
+        "last_update_posted",
+        "record_sha256",
+        "derived_references"
+      ],
+      "properties": {
+        "nct_id": {"type": "string", "pattern": "^NCT[0-9]{8}$"},
+        "phase": {"type": "array", "items": {"type": "string"}},
+        "enrollment": {"type": ["integer", "null"]},
+        "sponsor": {"type": ["string", "null"]},
+        "conditions": {"type": "array", "items": {"type": "string"}},
+        "interventions": {"type": "array", "items": {"type": ["string", "null"]}},
+        "allocation": {"type": ["string", "null"]},
+        "intervention_model": {"type": ["string", "null"]},
+        "results_first_posted": {"type": ["string", "null"]},
+        "last_update_posted": {"type": ["string", "null"]},
+        "record_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "derived_references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["pmid", "pmcid"],
+            "properties": {
+              "pmid": {"type": ["string", "null"]},
+              "pmcid": {"type": ["string", "null"]}
+            }
+          }
+        }
+      }
+    },
+    "publication": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pmid", "pmcid", "doi", "journal", "license_class", "xml_sha256"],
+      "properties": {
+        "pmid": {"type": ["string", "null"]},
+        "pmcid": {"type": "string", "pattern": "^PMC[0-9]+$"},
+        "doi": {"type": "string"},
+        "journal": {"type": "string"},
+        "license_class": {"type": "string", "enum": ["cc", "pmc_text_mining"]},
+        "xml_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "rows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["clean_gold", "challenge_set"],
+      "properties": {
+        "clean_gold": {"type": "integer", "minimum": 0},
+        "challenge_set": {"type": "integer", "minimum": 0}
+      }
+    },
+    "challenge_tags": {"type": "array", "items": {"type": "string"}}
+  }
+}

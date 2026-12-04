@@ -1,0 +1,178 @@
+{
+ "retrieved_at": "2026-12-04T10:13:29Z",
+ "registry": {
+  "apiVersion": "2.0.5",
+  "dataTimestamp": "2026-12-03T10:00:05"
+ },
+ "filter": "AREA[HasResults]true AND AREA[StudyType]INTERVENTIONAL AND AREA[DesignAllocation]RANDOMIZED AND AREA[OverallStatus]COMPLETED AND AREA[Phase](PHASE2 OR PHASE3 OR PHASE4)",
+ "fields": "NCTId,BriefTitle,Acronym,OverallStatus,HasResults,Phase,EnrollmentCount,Condition,InterventionName,LeadSponsorName,StartDate,CompletionDate,ResultsFirstPostDate,LastUpdatePostDate,ReferencePMID,ReferenceType,ReferenceCitation",
+ "page_size": 100,
+ "areas": {
+  "typ2_diabetes": {
+   "term": "type 2 diabetes",
+   "total_count": 1131,
+   "returned": 100,
+   "new": 100,
+   "with_pmid": 61,
+   "with_pmcid": 45
+  },
+  "hypertonie": {
+   "term": "hypertension",
+   "total_count": 642,
+   "returned": 100,
+   "new": 96,
+   "with_pmid": 36,
+   "with_pmcid": 23
+  },
+  "depression": {
+   "term": "major depressive disorder",
+   "total_count": 359,
+   "returned": 100,
+   "new": 100,
+   "with_pmid": 59,
+   "with_pmcid": 36
+  },
+  "asthma": {
+   "term": "asthma",
+   "total_count": 537,
+   "returned": 100,
+   "new": 100,
+   "with_pmid": 56,
+   "with_pmcid": 41
+  },
+  "adipositas": {
+   "term": "obesity",
+   "total_count": 416,
+   "returned": 100,
+   "new": 90,
+   "with_pmid": 45,
+   "with_pmcid": 37
+  },
+  "rueckenschmerz": {
+   "term": "chronic low back pain",
+   "total_count": 74,
+   "returned": 74,
+   "new": 74,
+   "with_pmid": 34,
+   "with_pmcid": 20
+  },
+  "knie_arthrose": {
+   "term": "knee osteoarthritis",
+   "total_count": 201,
+   "returned": 100,
+   "new": 98,
+   "with_pmid": 33,
+   "with_pmcid": 24
+  },
+  "migraene": {
+   "term": "migraine",
+   "total_count": 219,
+   "returned": 100,
+   "new": 100,
+   "with_pmid": 53,
+   "with_pmcid": 40
+  },
+  "schizophrenie": {
+   "term": "schizophrenia",
+   "total_count": 346,
+   "returned": 100,
+   "new": 93,
+   "with_pmid": 51,
+   "with_pmcid": 31
+  },
+  "herzinsuffizienz": {
+   "term": "heart failure",
+   "total_count": 308,
+   "returned": 100,
+   "new": 94,
+   "with_pmid": 66,
+   "with_pmcid": 50
+  },
+  "copd": {
+   "term": "chronic obstructive pulmonary disease",
+   "total_count": 557,
+   "returned": 100,
+   "new": 93,
+   "with_pmid": 59,
+   "with_pmcid": 42
+  },
+  "brustkrebs": {
+   "term": "breast cancer",
+   "total_count": 541,
+   "returned": 100,
+   "new": 99,
+   "with_pmid": 47,
+   "with_pmcid": 39
+  },
+  "hiv": {
+   "term": "HIV infection",
+   "total_count": 576,
+   "returned": 100,
+   "new": 99,
+   "with_pmid": 66,
+   "with_pmcid": 51
+  },
+  "insomnie": {
+   "term": "insomnia",
+   "total_count": 118,
+   "returned": 100,
+   "new": 98,
+   "with_pmid": 40,
+   "with_pmcid": 31
+  },
+  "rauchstopp": {
+   "term": "smoking cessation",
+   "total_count": 223,
+   "returned": 100,
+   "new": 87,
+   "with_pmid": 57,
+   "with_pmcid": 56
+  },
+  "reizdarm": {
+   "term": "irritable bowel syndrome",
+   "total_count": 63,
+   "returned": 63,
+   "new": 61,
+   "with_pmid": 24,
+   "with_pmcid": 14
+  },
+  "rheuma": {
+   "term": "rheumatoid arthritis",
+   "total_count": 360,
+   "returned": 100,
+   "new": 98,
+   "with_pmid": 70,
+   "with_pmcid": 48
+  },
+  "multiple_sklerose": {
+   "term": "multiple sclerosis",
+   "total_count": 227,
+   "returned": 100,
+   "new": 99,
+   "with_pmid": 65,
+   "with_pmcid": 48
+  },
+  "epilepsie": {
+   "term": "epilepsy",
+   "total_count": 143,
+   "returned": 100,
+   "new": 93,
+   "with_pmid": 52,
+   "with_pmcid": 29
+  },
+  "ueberaktive_blase": {
+   "term": "overactive bladder",
+   "total_count": 87,
+   "returned": 87,
+   "new": 85,
+   "with_pmid": 48,
+   "with_pmcid": 38
+  }
+ },
+ "total_unique_studies": 1857,
+ "with_derived_pmid": 1022,
+ "with_pmcid": 743,
+ "idconv_requests": 22,
+ "pmids_checked": 2199,
+ "pmids_with_pmcid": 1357
+}

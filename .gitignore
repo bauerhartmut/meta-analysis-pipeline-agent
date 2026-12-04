@@ -225,3 +225,8 @@ data/meta_nachbau/s003_debategpt/debategpt.csv
 data/meta_nachbau/s003_debategpt/process_data.py
 data/meta_nachbau/s003_debategpt/regressionAnalysisR.ipynb
 data/meta_nachbau/s001_schoenegger/osf/
+
+# benchmark_v2: lokale Rohdaten mit artikelabhaengiger Lizenz
+benchmark_v2/sources/pmc/fulltext/
+# Alle geladenen Registry-Records; versioniert werden nur die tragenden in raw/
+benchmark_v2/sources/ctgov/cache/

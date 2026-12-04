@@ -1,0 +1,772 @@
+{
+ "NCT00286182": {
+  "pmcid": "PMC3606881",
+  "pmid": "23258574",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT00490139": {
+  "pmcid": "PMC8103014",
+  "pmid": "33765513",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   8
+  ]
+ },
+ "NCT00770809": {
+  "pmcid": "PMC12208316",
+  "pmid": "40480221",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   7
+  ]
+ },
+ "NCT00771030": {
+  "pmcid": "PMC3979125",
+  "pmid": "24286136",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   47
+  ]
+ },
+ "NCT00811395": {
+  "pmcid": "PMC5433345",
+  "pmid": "28607708",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   127
+  ]
+ },
+ "NCT00883051": {
+  "pmcid": "PMC10641788",
+  "pmid": "37965170",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT00883337": {
+  "pmcid": "PMC7539502",
+  "pmid": "33023488",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   4
+  ]
+ },
+ "NCT00894387": {
+  "pmcid": "PMC6676477",
+  "pmid": "29143416",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT00941798": {
+  "pmcid": "PMC4322191",
+  "pmid": "25649209",
+  "license_class": "cc",
+  "score": [
+   1,
+   1,
+   6
+  ]
+ },
+ "NCT01027754": {
+  "pmcid": "PMC4300953",
+  "pmid": "24862167",
+  "license_class": "pmc_text_mining",
+  "score": [
+   2,
+   2,
+   39
+  ]
+ },
+ "NCT01034137": {
+  "pmcid": "PMC6235217",
+  "pmid": "30322408",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   123
+  ]
+ },
+ "NCT01166438": {
+  "pmcid": "PMC3543828",
+  "pmid": "23036134",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT01355159": {
+  "pmcid": "PMC6133042",
+  "pmid": "30209050",
+  "license_class": "cc",
+  "score": [
+   22,
+   22,
+   23
+  ]
+ },
+ "NCT01412333": {
+  "pmcid": "PMC13639811",
+  "pmid": "42832215",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT01558271": {
+  "pmcid": "PMC5468988",
+  "pmid": "28606095",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   8
+  ]
+ },
+ "NCT01559454": {
+  "pmcid": "PMC7082187",
+  "pmid": "31774028",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT01565707": {
+  "pmcid": "PMC7685239",
+  "pmid": "33231929",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   6
+  ]
+ },
+ "NCT01568528": {
+  "pmcid": "PMC8186294",
+  "pmid": "33587397",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT01610284": {
+  "pmcid": "PMC5549667",
+  "pmid": "28576675",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   8
+  ]
+ },
+ "NCT01617096": {
+  "pmcid": "PMC4993693",
+  "pmid": "26900902",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT01635218": {
+  "pmcid": "PMC4359147",
+  "pmid": "25768800",
+  "license_class": "cc",
+  "score": [
+   2,
+   2,
+   6
+  ]
+ },
+ "NCT01648322": {
+  "pmcid": "PMC10776461",
+  "pmid": "38194162",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT01648582": {
+  "pmcid": "PMC6612357",
+  "pmid": "31228090",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   62
+  ]
+ },
+ "NCT01656733": {
+  "pmcid": "PMC6677278",
+  "pmid": "31380506",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT01698320": {
+  "pmcid": "PMC4819808",
+  "pmid": "26369589",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   11
+  ]
+ },
+ "NCT01710358": {
+  "pmcid": "PMC5705852",
+  "pmid": "28798049",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT01725126": {
+  "pmcid": "PMC4836696",
+  "pmid": "27093610",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   44
+  ]
+ },
+ "NCT01791244": {
+  "pmcid": "PMC6611587",
+  "pmid": "31276502",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT01803555": {
+  "pmcid": "PMC4794916",
+  "pmid": "26987997",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   8
+  ]
+ },
+ "NCT01855919": {
+  "pmcid": "PMC6903819",
+  "pmid": "31875196",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT01952574": {
+  "pmcid": "PMC8689443",
+  "pmid": "34928306",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT01970501": {
+  "pmcid": "PMC13531951",
+  "pmid": "39570238",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT02075541": {
+  "pmcid": "PMC11057560",
+  "pmid": "38655676",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   46
+  ]
+ },
+ "NCT02079805": {
+  "pmcid": "PMC6447197",
+  "pmid": "30943275",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT02091375": {
+  "pmcid": "PMC8456817",
+  "pmid": "34265088",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   21
+  ]
+ },
+ "NCT02148445": {
+  "pmcid": "PMC6324503",
+  "pmid": "30646142",
+  "license_class": "cc",
+  "score": [
+   1,
+   1,
+   10
+  ]
+ },
+ "NCT02216214": {
+  "pmcid": "PMC7473960",
+  "pmid": "32725584",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   4
+  ]
+ },
+ "NCT02224560": {
+  "pmcid": "PMC8252057",
+  "pmid": "33797076",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   6
+  ]
+ },
+ "NCT02224690": {
+  "pmcid": "PMC12423233",
+  "pmid": "40775196",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT02224703": {
+  "pmcid": "PMC7052786",
+  "pmid": "32119035",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   9
+  ]
+ },
+ "NCT02284568": {
+  "pmcid": "PMC9512913",
+  "pmid": "36163349",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   4
+  ]
+ },
+ "NCT02361944": {
+  "pmcid": "PMC12450019",
+  "pmid": "40673571",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT02378714": {
+  "pmcid": "PMC12281422",
+  "pmid": "37069490",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   6
+  ]
+ },
+ "NCT02501265": {
+  "pmcid": "PMC10492187",
+  "pmid": "37682573",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT02574455": {
+  "pmcid": "PMC11045722",
+  "pmid": "38664404",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT02629861": {
+  "pmcid": "PMC8903616",
+  "pmid": "34819017",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   84
+  ]
+ },
+ "NCT02638259": {
+  "pmcid": "PMC6540397",
+  "pmid": "31138316",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   31
+  ]
+ },
+ "NCT02639429": {
+  "pmcid": "PMC10061553",
+  "pmid": "36996264",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   10
+  ]
+ },
+ "NCT02710214": {
+  "pmcid": "PMC10580672",
+  "pmid": "37715710",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   4
+  ]
+ },
+ "NCT02736474": {
+  "pmcid": "PMC5850123",
+  "pmid": "29563871",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT02742129": {
+  "pmcid": "PMC5484533",
+  "pmid": "28476756",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT02750306": {
+  "pmcid": "PMC7984350",
+  "pmid": "31944580",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT02760433": {
+  "pmcid": "PMC9664111",
+  "pmid": "36109142",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT02835339": {
+  "pmcid": "PMC7680383",
+  "pmid": "33156201",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT03083665": {
+  "pmcid": "PMC11145603",
+  "pmid": "38576178",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT03175029": {
+  "pmcid": "PMC9617838",
+  "pmid": "36205739",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   56
+  ]
+ },
+ "NCT03190369": {
+  "pmcid": "PMC8106861",
+  "pmid": "33964907",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT03290391": {
+  "pmcid": "PMC10653654",
+  "pmid": "37659841",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT03292588": {
+  "pmcid": "PMC9623810",
+  "pmid": "35964610",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT03378076": {
+  "pmcid": "PMC6796206",
+  "pmid": "31662801",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT03423121": {
+  "pmcid": "PMC11911100",
+  "pmid": "39447576",
+  "license_class": "pmc_text_mining",
+  "score": [
+   2,
+   2,
+   2
+  ]
+ },
+ "NCT03433339": {
+  "pmcid": "PMC11153138",
+  "pmid": "38123726",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   6
+  ]
+ },
+ "NCT03596450": {
+  "pmcid": "PMC12530410",
+  "pmid": "41093600",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT03603496": {
+  "pmcid": "PMC9237801",
+  "pmid": "35759282",
+  "license_class": "cc",
+  "score": [
+   1,
+   1,
+   4
+  ]
+ },
+ "NCT03697252": {
+  "pmcid": "PMC7610870",
+  "pmid": "33626254",
+  "license_class": "pmc_text_mining",
+  "score": [
+   0,
+   0,
+   8
+  ]
+ },
+ "NCT03700320": {
+  "pmcid": "PMC10926658",
+  "pmid": "38462625",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   5
+  ]
+ },
+ "NCT03897439": {
+  "pmcid": "PMC10282892",
+  "pmid": "37338906",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT04003103": {
+  "pmcid": "PMC12187151",
+  "pmid": "40260892",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   10
+  ]
+ },
+ "NCT04476030": {
+  "pmcid": "PMC10724299",
+  "pmid": "37875578",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT04633460": {
+  "pmcid": "PMC12622771",
+  "pmid": "40243975",
+  "license_class": "pmc_text_mining",
+  "score": [
+   2,
+   2,
+   2
+  ]
+ },
+ "NCT04737265": {
+  "pmcid": "PMC12676363",
+  "pmid": "41335439",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   8
+  ]
+ },
+ "NCT04907032": {
+  "pmcid": "PMC11380641",
+  "pmid": "39101958",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ },
+ "NCT04930744": {
+  "pmcid": "PMC13712770",
+  "pmid": "42560062",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT05121441": {
+  "pmcid": "PMC12990342",
+  "pmid": "41833222",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   3
+  ]
+ },
+ "NCT05367492": {
+  "pmcid": "PMC12701513",
+  "pmid": "41385228",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   1
+  ]
+ },
+ "NCT05399485": {
+  "pmcid": "PMC12455392",
+  "pmid": "40542538",
+  "license_class": "cc",
+  "score": [
+   2,
+   2,
+   10
+  ]
+ },
+ "NCT05908526": {
+  "pmcid": "PMC12771224",
+  "pmid": "41490112",
+  "license_class": "cc",
+  "score": [
+   0,
+   0,
+   2
+  ]
+ }
+}

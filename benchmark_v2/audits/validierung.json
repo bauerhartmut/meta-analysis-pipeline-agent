@@ -1,0 +1,13 @@
+{
+ "rows": 967,
+ "clean_rows": 35,
+ "challenge_rows": 932,
+ "studies": 77,
+ "clean_studies": 9,
+ "challenge_studies": 75,
+ "schema_checks": 105731,
+ "errors": 0,
+ "warnings": 0,
+ "error_examples": [],
+ "warning_examples": []
+}
