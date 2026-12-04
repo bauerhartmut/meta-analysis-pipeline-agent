@@ -1,0 +1,1399 @@
+lauf;record_id;gruppe;gold_zellen;korrekt;falsch;nie_genannt;ohne_gold;tokens;sekunden;finish_reason;fehlerklasse;parse_error
+v7 (8k, Lauf 20261117);yun2024:2;vollstaendig;0;0;0;0;2;1582;60.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:4;vollstaendig;6;6;0;0;0;711;4.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:5;vollstaendig;6;6;0;0;0;1189;6.89;stop;;
+v7 (8k, Lauf 20261117);yun2024:17;vollstaendig;0;0;0;0;1;2135;16.02;stop;;
+v7 (8k, Lauf 20261117);yun2024:3;vollstaendig;4;3;1;0;0;1337;10.5;stop;;
+v7 (8k, Lauf 20261117);yun2024:1;vollstaendig;0;0;0;0;2;2171;17.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:8;leer;2;0;0;2;0;135;1.5;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:7;vollstaendig;6;4;0;2;0;1400;40.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:9;leer;2;0;0;2;0;389;33.91;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:19;leer;0;0;0;0;0;1375;41.09;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:55;vollstaendig;2;2;0;0;0;1231;37.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:18;vollstaendig;0;0;0;0;1;4369;62.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:57;vollstaendig;2;2;0;0;0;1060;67.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:6;token_limit;6;0;0;6;0;8000;125.28;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:10;vollstaendig;4;1;0;3;0;2511;111.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:58;vollstaendig;2;2;0;0;0;2685;91.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:56;vollstaendig;2;2;0;0;0;2701;110.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:12;vollstaendig;6;5;1;0;0;549;40.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:13;vollstaendig;4;4;0;0;0;644;4.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:14;vollstaendig;4;3;1;0;0;623;4.02;stop;;
+v7 (8k, Lauf 20261117);yun2024:15;vollstaendig;4;4;0;0;0;946;5.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:16;vollstaendig;4;4;0;0;0;662;3.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:60;vollstaendig;2;2;0;0;0;1667;10.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:59;vollstaendig;2;2;0;0;0;1898;51.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:11;vollstaendig;4;2;0;2;0;4641;124.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:83;vollstaendig;6;4;0;2;0;2320;13.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:186;vollstaendig;2;2;0;0;0;1028;7.77;stop;;
+v7 (8k, Lauf 20261117);yun2024:88;vollstaendig;6;6;0;0;0;2507;14.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:188;vollstaendig;2;2;0;0;0;661;4.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:20;vollstaendig;4;4;0;0;0;1258;8.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:187;vollstaendig;2;2;0;0;2;2004;17.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:21;vollstaendig;6;6;0;0;0;599;6.94;stop;;
+v7 (8k, Lauf 20261117);yun2024:189;vollstaendig;2;2;0;0;0;1095;11.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:190;vollstaendig;4;2;2;0;0;584;3.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:22;vollstaendig;6;2;4;0;0;777;8.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:191;vollstaendig;4;2;2;0;0;734;6.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:192;vollstaendig;4;4;0;0;0;516;6.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:24;vollstaendig;6;6;0;0;0;776;7.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:225;vollstaendig;6;6;0;0;0;831;4.74;stop;;
+v7 (8k, Lauf 20261117);yun2024:25;vollstaendig;6;6;0;0;0;784;9.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:224;vollstaendig;6;6;0;0;0;1338;13.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:26;vollstaendig;6;6;0;0;0;673;3.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:27;vollstaendig;6;6;0;0;0;752;4.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:23;leer;2;0;0;2;0;2608;28.33;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:226;vollstaendig;6;6;0;0;0;1957;16.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:227;vollstaendig;6;6;0;0;0;1642;9.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:28;vollstaendig;6;6;0;0;0;612;3.26;stop;;
+v7 (8k, Lauf 20261117);yun2024:29;vollstaendig;6;6;0;0;0;651;3.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:120;token_limit;4;0;0;4;0;8000;65.14;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:229;vollstaendig;6;6;0;0;0;1031;5.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:31;vollstaendig;6;2;2;2;0;1811;17.02;stop;;
+v7 (8k, Lauf 20261117);yun2024:33;vollstaendig;6;2;2;2;0;3939;33.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:230;vollstaendig;6;6;0;0;0;6687;59.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:30;token_limit;6;0;0;6;0;8000;68.2;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:228;token_limit;6;0;0;6;0;8000;71.47;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:231;vollstaendig;6;6;0;0;0;7720;67.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:35;vollstaendig;2;2;0;0;2;1136;7.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:36;vollstaendig;4;4;0;0;0;607;3.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:32;token_limit;6;0;0;6;0;8000;63.19;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:37;vollstaendig;4;4;0;0;0;669;4.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:38;vollstaendig;4;4;0;0;0;933;6.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:39;vollstaendig;4;4;0;0;0;805;5.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:34;vollstaendig;6;2;2;2;0;1571;11.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:40;vollstaendig;4;4;0;0;0;759;4.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:42;vollstaendig;4;4;0;0;0;731;4.73;stop;;
+v7 (8k, Lauf 20261117);yun2024:43;vollstaendig;4;4;0;0;0;819;4.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:45;vollstaendig;4;4;0;0;0;418;2.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:41;vollstaendig;4;4;0;0;0;1716;11.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:44;vollstaendig;2;2;0;0;0;1030;5.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:46;vollstaendig;4;4;0;0;0;596;3.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:47;vollstaendig;4;4;0;0;0;446;2.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:48;vollstaendig;4;4;0;0;0;423;2.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:49;vollstaendig;4;4;0;0;0;401;2.5;stop;;
+v7 (8k, Lauf 20261117);yun2024:50;vollstaendig;4;4;0;0;0;445;2.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:53;vollstaendig;6;6;0;0;0;1208;10.89;stop;;
+v7 (8k, Lauf 20261117);yun2024:51;vollstaendig;6;6;0;0;0;2392;18.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:61;vollstaendig;4;2;0;2;0;4018;28.81;stop;;
+v7 (8k, Lauf 20261117);yun2024:52;token_limit;6;0;0;6;0;8000;53.5;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:54;token_limit;4;0;0;4;0;8000;72.23;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:64;vollstaendig;4;2;2;0;0;2678;30.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:62;vollstaendig;4;2;2;0;0;7290;82.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:63;vollstaendig;4;2;2;0;0;7063;87.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:67;vollstaendig;2;2;0;0;0;1245;8.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:65;vollstaendig;4;2;2;0;0;6491;49.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:69;vollstaendig;2;2;0;0;0;822;4.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:70;vollstaendig;2;2;0;0;0;958;8.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:66;vollstaendig;4;2;2;0;0;6205;51.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:71;vollstaendig;4;4;0;0;0;767;3.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:73;vollstaendig;6;5;1;0;0;1837;8.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:72;vollstaendig;2;2;0;0;0;1983;12.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:75;vollstaendig;6;2;4;0;0;1046;5.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:74;vollstaendig;6;6;0;0;0;1613;8.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:77;vollstaendig;6;6;0;0;0;1100;5.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:78;vollstaendig;6;6;0;0;0;765;3.98;stop;;
+v7 (8k, Lauf 20261117);yun2024:68;token_limit;2;0;0;2;0;8000;62.24;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:79;vollstaendig;6;6;0;0;0;797;3.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:81;vollstaendig;6;6;0;0;0;1083;5.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:80;vollstaendig;6;6;0;0;0;1346;6.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:76;vollstaendig;6;2;4;0;0;5266;38.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:82;vollstaendig;6;6;0;0;0;3157;28.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:84;token_limit;4;0;0;4;0;8000;125.25;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:85;token_limit;4;0;0;4;0;8000;151.38;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:86;token_limit;4;0;0;4;0;8000;168.77;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:89;vollstaendig;2;2;0;0;1;834;49.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:90;vollstaendig;2;2;0;0;1;955;56.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:91;vollstaendig;2;2;0;0;1;1065;33.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:92;leer;2;0;0;2;0;372;28.98;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:94;vollstaendig;4;2;0;2;0;743;81.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:93;vollstaendig;4;2;0;2;0;1625;111.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:95;vollstaendig;6;4;0;2;0;718;3.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:97;leer;2;0;0;2;0;102;1.28;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:96;leer;2;0;0;2;0;432;3.27;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:99;vollstaendig;6;4;2;0;0;1792;196.26;stop;;
+v7 (8k, Lauf 20261117);yun2024:98;vollstaendig;6;4;2;0;0;5878;5.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:87;technischer_fehler;4;0;0;4;0;0;300.03;;json_kaputt;kein_json
+v7 (8k, Lauf 20261117);yun2024:101;vollstaendig;2;2;0;0;0;580;60.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:102;vollstaendig;2;2;0;0;0;1077;45.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:104;vollstaendig;2;2;0;0;0;852;7.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:103;vollstaendig;2;2;0;0;0;1336;17.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:100;vollstaendig;6;4;2;0;0;4601;230.31;stop;;
+v7 (8k, Lauf 20261117);yun2024:107;vollstaendig;4;4;0;0;0;682;200.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:108;vollstaendig;4;4;0;0;0;802;5.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:105;vollstaendig;2;2;0;0;0;1320;222.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:109;vollstaendig;4;4;0;0;0;631;4.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:106;vollstaendig;2;2;0;0;0;4689;253.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:111;vollstaendig;6;1;3;2;0;4159;36.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:112;vollstaendig;6;1;3;2;0;2205;16.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:110;token_limit;6;0;0;6;0;8000;59.25;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:113;token_limit;6;0;0;6;0;8000;190.49;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:114;token_limit;6;0;0;6;0;8000;249.59;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:116;vollstaendig;3;2;0;1;0;2481;78.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:118;vollstaendig;2;1;1;0;0;2361;12.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:115;vollstaendig;6;0;4;2;0;7657;264.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:121;vollstaendig;4;0;4;0;0;1103;5.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:122;vollstaendig;4;4;0;0;0;551;2.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:123;vollstaendig;4;4;0;0;0;623;3.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:124;vollstaendig;4;4;0;0;0;997;4.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:125;vollstaendig;2;2;0;0;0;691;3.51;stop;;
+v7 (8k, Lauf 20261117);yun2024:117;token_limit;3;0;0;3;0;8000;44.25;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:126;vollstaendig;2;2;0;0;0;1443;7.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:119;token_limit;4;0;0;4;0;8000;40.99;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:129;vollstaendig;2;2;0;0;0;1259;5.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:127;vollstaendig;4;2;2;0;0;7909;39.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:131;vollstaendig;4;4;0;0;0;682;3.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:128;token_limit;4;0;0;4;0;8000;39.98;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:132;vollstaendig;4;4;0;0;0;1384;6.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:134;vollstaendig;6;2;0;4;0;1075;4.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:135;vollstaendig;6;2;0;4;0;905;3.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:130;token_limit;4;0;0;4;0;8000;58.17;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:133;token_limit;4;0;0;4;0;8000;36.95;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:138;vollstaendig;4;4;0;0;0;618;4.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:136;token_limit;2;0;0;2;0;8000;41.11;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:140;vollstaendig;2;2;0;0;0;1548;8.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:141;vollstaendig;2;2;0;0;0;1422;6.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:139;vollstaendig;2;0;2;0;2;4559;26.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:142;vollstaendig;2;2;0;0;0;661;2.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:143;vollstaendig;2;2;0;0;0;704;3.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:145;vollstaendig;2;2;0;0;0;697;3.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:144;vollstaendig;2;2;0;0;0;1268;7.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:137;token_limit;2;0;0;2;0;8000;39.95;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:146;vollstaendig;2;2;0;0;0;513;2.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:148;vollstaendig;2;2;0;0;0;796;3.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:147;vollstaendig;2;2;0;0;0;1393;6.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:150;vollstaendig;4;3;1;0;0;3548;16.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:149;token_limit;4;0;0;4;0;8000;42.51;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:151;token_limit;4;0;0;4;0;8000;41.7;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:153;vollstaendig;4;2;2;0;0;2408;10.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:152;token_limit;4;0;0;4;0;8000;37.3;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:156;vollstaendig;6;6;0;0;0;832;3.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:157;vollstaendig;2;2;0;0;0;807;3.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:155;vollstaendig;2;2;0;0;0;2801;11.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:154;token_limit;2;0;0;2;0;8000;27.67;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:158;token_limit;6;0;0;6;0;8000;33.91;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:159;token_limit;6;0;0;6;0;8000;34.17;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:160;token_limit;6;0;0;6;0;8000;37.03;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:162;token_limit;6;0;0;6;0;8000;32.78;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:161;token_limit;6;0;0;6;0;8000;34.58;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:165;vollstaendig;6;4;0;2;0;925;3.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:166;vollstaendig;4;2;0;2;0;824;3.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:163;token_limit;6;0;0;6;0;8000;37.84;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:168;vollstaendig;2;2;0;0;0;1811;9.27;stop;;
+v7 (8k, Lauf 20261117);yun2024:167;vollstaendig;2;2;0;0;0;1663;21.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:170;vollstaendig;2;2;0;0;2;4269;21.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:164;token_limit;2;0;0;2;0;8000;59.23;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:169;token_limit;2;0;0;2;0;8000;45.38;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:172;vollstaendig;2;0;0;2;2;5463;29.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:171;token_limit;4;0;0;4;0;8000;45.7;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:175;vollstaendig;6;3;0;3;0;1249;5.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:176;vollstaendig;6;3;0;3;0;3021;12.81;stop;;
+v7 (8k, Lauf 20261117);yun2024:173;token_limit;4;0;0;4;0;8000;42.97;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:174;token_limit;4;0;0;4;0;8000;38.03;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:177;vollstaendig;6;3;0;3;0;2932;12.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:179;vollstaendig;6;3;0;3;0;1244;5.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:180;vollstaendig;6;3;0;3;0;1301;5.19;stop;;
+v7 (8k, Lauf 20261117);yun2024:182;vollstaendig;4;2;2;0;0;661;3.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:181;vollstaendig;6;6;0;0;0;866;4.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:184;vollstaendig;6;6;0;0;0;932;4.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:185;vollstaendig;6;6;0;0;0;787;3.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:178;token_limit;4;0;0;4;0;8000;42.0;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:193;vollstaendig;6;0;4;2;0;2244;14.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:195;vollstaendig;6;4;0;2;0;1073;3.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:196;vollstaendig;6;0;4;2;0;851;2.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:197;vollstaendig;2;2;0;0;0;1199;3.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:194;vollstaendig;4;2;0;2;0;2771;12.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:198;vollstaendig;2;2;0;0;0;643;2.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:200;vollstaendig;2;2;0;0;0;564;2.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:199;vollstaendig;2;2;0;0;0;1408;6.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:183;token_limit;6;0;0;6;0;8000;45.62;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:202;vollstaendig;6;4;0;2;0;2343;10.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:201;vollstaendig;2;2;0;0;0;3699;17.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:203;token_limit;6;0;0;6;0;8000;62.16;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:206;vollstaendig;6;4;0;2;0;1813;8.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:207;vollstaendig;6;4;0;2;0;1744;7.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:208;vollstaendig;6;4;0;2;0;4083;18.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:209;vollstaendig;6;4;0;2;0;5755;25.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:210;vollstaendig;6;4;0;2;0;1921;7.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:211;vollstaendig;6;4;0;2;0;7872;33.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:205;vollstaendig;6;4;0;2;0;2317;190.99;stop;;
+v7 (8k, Lauf 20261117);yun2024:212;token_limit;6;0;0;6;0;8000;49.12;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:204;token_limit;2;0;0;2;0;8000;247.88;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:213;token_limit;6;0;0;6;0;8000;70.38;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:214;token_limit;6;0;0;6;0;8000;61.45;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:216;leer;2;0;0;2;0;758;3.62;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:217;vollstaendig;6;4;0;2;0;769;4.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:219;vollstaendig;6;4;0;2;0;694;3.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:220;vollstaendig;6;4;0;2;0;748;3.51;stop;;
+v7 (8k, Lauf 20261117);yun2024:218;vollstaendig;6;4;0;2;0;1870;10.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:221;vollstaendig;6;0;4;2;0;1451;6.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:215;token_limit;6;0;0;6;0;8000;41.03;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:223;vollstaendig;6;2;2;2;0;2056;9.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:222;vollstaendig;6;1;3;2;0;5138;23.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:234;vollstaendig;6;6;0;0;0;820;16.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:235;vollstaendig;6;6;0;0;0;866;3.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:232;token_limit;6;0;0;6;0;8000;34.84;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:236;vollstaendig;6;6;0;0;0;1158;4.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:237;vollstaendig;6;6;0;0;0;1624;6.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:238;vollstaendig;6;6;0;0;0;1752;7.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:239;vollstaendig;6;6;0;0;0;2087;7.19;stop;;
+v7 (8k, Lauf 20261117);yun2024:240;vollstaendig;6;2;4;0;0;1505;4.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:241;vollstaendig;6;2;4;0;0;1591;5.49;stop;;
+v7 (8k, Lauf 20261117);yun2024:233;token_limit;6;0;0;6;0;8000;57.0;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:242;vollstaendig;6;2;4;0;0;3538;14.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:243;vollstaendig;6;6;0;0;0;3148;12.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:246;vollstaendig;6;2;4;0;0;1440;5.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:244;vollstaendig;6;2;4;0;0;4092;14.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:248;leer;2;0;0;2;0;611;2.51;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:245;vollstaendig;6;6;0;0;0;3968;16.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:247;vollstaendig;2;2;0;0;0;2660;12.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:250;vollstaendig;4;4;0;0;0;1060;8.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:249;vollstaendig;2;2;0;0;4;1966;11.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:253;vollstaendig;4;4;0;0;0;718;2.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:254;vollstaendig;4;4;0;0;0;917;17.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:255;vollstaendig;6;6;0;0;0;652;2.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:256;vollstaendig;4;4;0;0;0;1182;4.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:257;vollstaendig;4;4;0;0;0;512;2.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:258;vollstaendig;4;4;0;0;0;1101;4.51;stop;;
+v7 (8k, Lauf 20261117);yun2024:259;vollstaendig;4;4;0;0;0;814;3.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:260;vollstaendig;4;4;0;0;0;679;3.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:261;vollstaendig;4;4;0;0;0;602;2.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:251;token_limit;4;0;0;4;0;8000;49.72;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:263;vollstaendig;4;4;0;0;0;607;2.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:262;vollstaendig;4;4;0;0;0;603;2.89;stop;;
+v7 (8k, Lauf 20261117);yun2024:264;vollstaendig;4;2;2;0;0;374;1.74;stop;;
+v7 (8k, Lauf 20261117);yun2024:252;token_limit;2;0;0;2;0;8000;50.5;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:267;vollstaendig;4;2;2;0;0;2094;9.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:265;vollstaendig;4;4;0;0;0;2733;12.02;stop;;
+v7 (8k, Lauf 20261117);yun2024:266;vollstaendig;4;4;0;0;0;2492;11.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:269;token_limit;2;0;0;2;0;8000;32.31;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:268;token_limit;2;0;0;2;0;8000;41.59;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:270;token_limit;2;0;0;2;0;8000;40.78;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:272;leer;2;0;0;2;0;2642;12.08;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:274;vollstaendig;6;6;0;0;0;1224;5.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:275;vollstaendig;6;6;0;0;0;1687;7.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:271;leer;2;0;0;2;0;4563;43.86;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:276;vollstaendig;6;6;0;0;0;2644;11.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:277;vollstaendig;6;6;0;0;0;1019;4.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:273;token_limit;2;0;0;2;0;8000;41.95;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:280;vollstaendig;6;6;0;0;0;584;2.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:281;vollstaendig;6;6;0;0;0;607;2.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:279;vollstaendig;6;6;0;0;0;1747;8.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:283;vollstaendig;6;6;0;0;0;586;2.51;stop;;
+v7 (8k, Lauf 20261117);yun2024:284;vollstaendig;2;2;0;0;0;915;4.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:282;vollstaendig;6;6;0;0;0;2498;10.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:285;vollstaendig;2;2;0;0;0;894;4.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:278;vollstaendig;6;6;0;0;0;4162;26.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:286;vollstaendig;3;2;0;1;0;987;5.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:289;vollstaendig;6;4;2;0;0;991;4.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:288;vollstaendig;2;2;0;0;0;1575;7.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:287;vollstaendig;2;2;0;0;0;2704;11.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:292;vollstaendig;6;4;2;0;0;1098;4.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:293;vollstaendig;6;4;2;0;0;1912;7.27;stop;;
+v7 (8k, Lauf 20261117);yun2024:294;vollstaendig;6;4;2;0;0;2347;8.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:295;vollstaendig;6;3;3;0;0;1077;3.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:290;vollstaendig;6;4;2;0;0;7859;31.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:296;vollstaendig;4;4;0;0;0;1395;5.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:297;vollstaendig;4;4;0;0;0;1084;4.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:291;token_limit;6;0;0;6;0;8000;34.81;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:299;vollstaendig;4;4;0;0;0;756;3.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:298;vollstaendig;4;4;0;0;0;2748;10.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:300;vollstaendig;4;4;0;0;0;1504;6.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:301;vollstaendig;4;4;0;0;0;1951;8.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:303;vollstaendig;6;2;2;2;0;2633;10.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:302;vollstaendig;6;2;2;2;0;4049;19.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:306;vollstaendig;6;6;0;0;0;1721;6.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:307;vollstaendig;6;6;0;0;0;1300;5.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:308;vollstaendig;6;6;0;0;0;1958;7.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:309;vollstaendig;6;6;0;0;0;821;3.19;stop;;
+v7 (8k, Lauf 20261117);yun2024:310;vollstaendig;6;6;0;0;0;1816;7.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:305;vollstaendig;4;2;2;0;0;5414;39.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:304;token_limit;4;0;0;4;0;8000;49.94;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:311;vollstaendig;2;2;0;0;0;1559;7.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:312;vollstaendig;2;2;0;0;0;1678;8.48;stop;;
+v7 (8k, Lauf 20261117);yun2024:314;vollstaendig;6;5;1;0;0;1195;5.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:316;vollstaendig;6;2;4;0;0;989;3.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:315;vollstaendig;4;4;0;0;0;841;8.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:318;vollstaendig;6;6;0;0;0;799;2.48;stop;;
+v7 (8k, Lauf 20261117);yun2024:317;vollstaendig;6;6;0;0;0;1001;4.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:320;leer;0;0;0;0;0;3749;18.33;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:321;leer;0;0;0;0;0;973;4.38;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:322;leer;0;0;0;0;0;1004;5.08;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:313;token_limit;4;0;0;4;0;8000;46.38;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:319;leer;0;0;0;0;0;7176;32.95;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:323;leer;0;0;0;0;0;1038;5.17;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:324;leer;0;0;0;0;0;925;4.84;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:325;vollstaendig;2;1;0;1;0;1240;6.48;stop;;
+v7 (8k, Lauf 20261117);yun2024:327;vollstaendig;2;1;0;1;0;1353;7.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:328;vollstaendig;2;2;0;0;0;1093;5.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:326;vollstaendig;2;1;0;1;0;2430;11.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:329;vollstaendig;2;2;0;0;0;679;3.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:330;vollstaendig;2;2;0;0;0;791;3.73;stop;;
+v7 (8k, Lauf 20261117);yun2024:332;vollstaendig;6;3;1;2;0;686;3.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:333;vollstaendig;4;4;0;0;0;412;2.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:331;vollstaendig;6;2;2;2;0;1402;6.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:334;vollstaendig;6;2;2;2;0;2205;8.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:336;vollstaendig;6;0;4;2;0;1990;7.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:337;vollstaendig;2;2;0;0;0;1566;5.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:335;vollstaendig;6;0;4;2;0;3028;15.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:339;vollstaendig;2;2;0;0;0;2061;10.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:338;vollstaendig;2;2;0;0;0;4034;17.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:340;vollstaendig;2;2;0;0;0;2568;10.94;stop;;
+v7 (8k, Lauf 20261117);yun2024:341;vollstaendig;2;2;0;0;0;2234;12.31;stop;;
+v7 (8k, Lauf 20261117);yun2024:343;vollstaendig;2;2;0;0;0;3350;17.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:342;vollstaendig;2;2;0;0;0;4189;21.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:346;vollstaendig;6;4;2;0;0;1658;8.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:345;vollstaendig;6;3;1;2;0;5540;25.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:344;token_limit;2;0;0;2;0;8000;40.89;length;length_ohne_ergebnis;json_fehler: Expecting ',' delimiter: line 1 column 110 (char 109)
+v7 (8k, Lauf 20261117);yun2024:348;vollstaendig;2;2;0;0;0;4467;19.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:350;vollstaendig;6;6;0;0;0;602;1.98;stop;;
+v7 (8k, Lauf 20261117);yun2024:347;token_limit;6;0;0;6;0;8000;37.3;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:351;vollstaendig;6;6;0;0;0;628;2.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:352;vollstaendig;6;6;0;0;0;497;2.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:353;vollstaendig;6;6;0;0;0;587;2.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:354;vollstaendig;6;6;0;0;0;553;2.5;stop;;
+v7 (8k, Lauf 20261117);yun2024:355;vollstaendig;6;2;4;0;0;626;2.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:349;token_limit;2;0;0;2;0;8000;39.11;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:356;token_limit;2;0;0;2;0;8000;30.25;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:357;token_limit;2;0;0;2;0;8000;33.64;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:359;vollstaendig;6;4;2;0;0;1438;5.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:360;vollstaendig;6;6;0;0;0;668;2.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:358;vollstaendig;4;0;2;2;0;4254;19.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:363;vollstaendig;6;6;0;0;0;1401;22.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:364;vollstaendig;6;6;0;0;0;2836;8.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:365;vollstaendig;4;3;1;0;2;1728;5.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:366;vollstaendig;6;6;0;0;0;686;1.94;stop;;
+v7 (8k, Lauf 20261117);yun2024:361;vollstaendig;4;0;4;0;0;6460;55.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:368;vollstaendig;4;4;0;0;0;1341;5.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:367;token_limit;4;0;0;4;0;8000;40.09;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:369;vollstaendig;4;2;2;0;0;4072;27.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:370;vollstaendig;4;2;2;0;0;1861;13.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:371;vollstaendig;4;4;0;0;0;1922;12.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:372;vollstaendig;2;2;0;0;0;2118;11.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:373;vollstaendig;4;2;2;0;0;2268;12.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:374;vollstaendig;2;2;0;0;0;3535;18.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:375;vollstaendig;4;2;2;0;0;4141;22.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:377;vollstaendig;4;4;0;0;0;2026;9.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:378;vollstaendig;2;2;0;0;2;2146;12.02;stop;;
+v7 (8k, Lauf 20261117);yun2024:362;token_limit;4;0;0;4;0;8000;177.98;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:376;token_limit;2;0;0;2;0;8000;71.56;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:381;vollstaendig;4;2;0;2;2;3336;15.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:380;token_limit;4;0;0;4;0;8000;34.77;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:382;vollstaendig;4;4;0;0;0;676;2.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:383;vollstaendig;6;4;0;2;0;1393;5.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:379;vollstaendig;4;2;2;0;0;7710;64.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:385;vollstaendig;4;4;0;0;0;1011;3.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:387;leer;0;0;0;0;0;600;2.31;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:386;vollstaendig;4;4;0;0;0;1266;5.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:388;leer;0;0;0;0;0;813;3.14;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:389;vollstaendig;4;2;2;0;0;4536;17.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:384;token_limit;2;0;0;2;0;8000;30.91;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:391;vollstaendig;4;4;0;0;0;509;1.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:392;leer;0;0;0;0;0;687;2.89;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:390;vollstaendig;6;6;0;0;0;5212;20.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:393;leer;0;0;0;0;0;1378;4.8;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:394;leer;0;0;0;0;0;1001;3.8;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:396;leer;0;0;0;0;0;761;6.45;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:398;vollstaendig;6;4;0;2;0;636;2.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:397;vollstaendig;2;2;0;0;4;1935;11.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:400;vollstaendig;4;2;0;2;0;1900;8.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:395;leer;0;0;0;0;0;1757;25.0;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:401;vollstaendig;6;6;0;0;0;888;3.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:403;vollstaendig;2;2;0;0;0;1879;7.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:402;vollstaendig;2;2;0;0;0;2117;9.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:405;token_limit;2;0;0;2;0;8000;42.98;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:406;vollstaendig;2;2;0;0;0;2227;10.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:404;vollstaendig;2;2;0;0;0;1590;55.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:399;vollstaendig;4;4;0;0;0;7494;79.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:408;vollstaendig;6;6;0;0;0;1050;4.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:409;vollstaendig;6;6;0;0;0;936;3.73;stop;;
+v7 (8k, Lauf 20261117);yun2024:410;vollstaendig;6;6;0;0;0;1006;3.99;stop;;
+v7 (8k, Lauf 20261117);yun2024:411;vollstaendig;6;6;0;0;0;1058;3.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:412;vollstaendig;6;6;0;0;0;820;3.19;stop;;
+v7 (8k, Lauf 20261117);yun2024:413;vollstaendig;6;6;0;0;0;710;2.53;stop;;
+v7 (8k, Lauf 20261117);yun2024:414;vollstaendig;6;6;0;0;0;513;2.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:415;vollstaendig;6;6;0;0;0;488;2.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:407;vollstaendig;2;2;0;0;0;3263;15.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:417;vollstaendig;6;5;1;0;0;1975;7.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:416;vollstaendig;6;6;0;0;0;2017;8.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:418;vollstaendig;6;6;0;0;0;2839;11.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:419;vollstaendig;6;6;0;0;0;2155;15.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:422;vollstaendig;6;6;0;0;0;813;3.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:423;vollstaendig;6;6;0;0;0;1065;4.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:424;vollstaendig;6;6;0;0;0;948;3.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:420;token_limit;6;0;0;6;0;8000;29.24;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:425;vollstaendig;6;6;0;0;0;810;3.27;stop;;
+v7 (8k, Lauf 20261117);yun2024:421;token_limit;6;0;0;6;0;8000;29.59;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:428;vollstaendig;6;6;0;0;0;717;2.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:429;vollstaendig;6;6;0;0;0;753;2.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:430;vollstaendig;6;6;0;0;0;626;1.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:426;vollstaendig;6;0;6;0;0;2982;12.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:431;vollstaendig;6;6;0;0;0;641;2.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:432;vollstaendig;6;6;0;0;0;818;2.99;stop;;
+v7 (8k, Lauf 20261117);yun2024:434;vollstaendig;6;6;0;0;0;667;2.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:435;vollstaendig;6;6;0;0;0;800;2.89;stop;;
+v7 (8k, Lauf 20261117);yun2024:436;vollstaendig;6;6;0;0;0;663;3.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:433;vollstaendig;6;6;0;0;0;715;11.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:437;vollstaendig;6;6;0;0;0;625;3.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:438;vollstaendig;6;6;0;0;0;966;4.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:440;vollstaendig;6;6;0;0;0;914;2.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:439;vollstaendig;6;6;0;0;0;476;7.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:442;vollstaendig;2;2;0;0;0;1882;7.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:441;vollstaendig;6;2;4;0;0;2366;11.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:443;vollstaendig;2;2;0;0;0;1247;5.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:445;vollstaendig;4;2;2;0;0;712;2.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:444;vollstaendig;2;2;0;0;0;2837;10.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:427;token_limit;6;0;0;6;0;8000;52.59;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:447;token_limit;6;0;0;6;0;8000;30.31;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:446;token_limit;6;0;0;6;0;8000;45.67;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:448;token_limit;6;0;0;6;0;8000;45.75;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:449;token_limit;6;0;0;6;0;8000;41.3;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:452;vollstaendig;6;4;0;2;0;1179;5.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:450;token_limit;6;0;0;6;0;8000;41.28;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:451;token_limit;6;0;0;6;0;8000;39.78;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:455;leer;2;0;0;2;0;919;3.45;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:456;leer;2;0;0;2;0;909;3.33;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:453;vollstaendig;2;2;0;0;0;4434;18.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:457;leer;2;0;0;2;0;636;2.59;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:458;leer;2;0;0;2;0;826;3.06;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:459;leer;2;0;0;2;0;928;3.69;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:460;leer;2;0;0;2;0;501;2.14;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:462;vollstaendig;2;2;0;0;0;3129;12.73;stop;;
+v7 (8k, Lauf 20261117);yun2024:461;vollstaendig;2;2;0;0;2;4117;15.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:454;vollstaendig;2;2;0;0;0;6807;32.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:463;vollstaendig;2;2;0;0;0;1832;7.5;stop;;
+v7 (8k, Lauf 20261117);yun2024:464;vollstaendig;2;2;0;0;0;1720;6.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:465;vollstaendig;2;2;0;0;0;2437;10.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:467;vollstaendig;4;4;0;0;0;1517;5.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:468;vollstaendig;4;4;0;0;0;533;2.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:469;vollstaendig;4;4;0;0;0;526;1.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:470;vollstaendig;4;4;0;0;0;486;1.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:471;vollstaendig;4;4;0;0;0;567;1.81;stop;;
+v7 (8k, Lauf 20261117);yun2024:472;vollstaendig;0;0;0;0;2;644;2.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:473;leer;0;0;0;0;0;422;1.84;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:475;vollstaendig;4;2;0;2;2;649;2.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:476;vollstaendig;4;2;0;2;2;940;2.99;stop;;
+v7 (8k, Lauf 20261117);yun2024:474;vollstaendig;4;2;0;2;2;2161;8.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:477;vollstaendig;4;2;0;2;2;810;2.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:479;vollstaendig;4;2;0;2;2;1174;4.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:478;vollstaendig;4;2;0;2;2;1126;4.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:480;vollstaendig;4;4;0;0;0;524;1.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:481;vollstaendig;4;2;0;2;2;1449;5.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:466;vollstaendig;2;2;0;0;2;7635;30.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:482;vollstaendig;4;4;0;0;2;1269;4.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:484;vollstaendig;0;0;0;0;2;2878;12.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:486;vollstaendig;6;6;0;0;0;1221;4.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:485;vollstaendig;0;0;0;0;4;4658;19.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:487;vollstaendig;6;4;0;2;0;1278;4.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:489;vollstaendig;6;4;0;2;0;815;3.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:488;vollstaendig;6;4;0;2;0;1979;8.89;stop;;
+v7 (8k, Lauf 20261117);yun2024:490;vollstaendig;6;4;0;2;0;1092;4.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:483;vollstaendig;2;2;0;0;0;7877;33.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:492;vollstaendig;4;4;0;0;0;1367;4.19;stop;;
+v7 (8k, Lauf 20261117);yun2024:493;vollstaendig;4;4;0;0;0;986;3.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:491;vollstaendig;4;4;0;0;0;2844;10.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:495;vollstaendig;4;4;0;0;0;1359;5.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:496;vollstaendig;4;4;0;0;0;2131;8.49;stop;;
+v7 (8k, Lauf 20261117);yun2024:497;vollstaendig;4;4;0;0;0;1712;6.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:499;vollstaendig;4;2;2;0;0;3262;12.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:498;vollstaendig;4;4;0;0;0;3556;13.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:494;vollstaendig;4;4;0;0;0;6647;27.73;stop;;
+v7 (8k, Lauf 20261117);yun2024:500;vollstaendig;4;2;2;0;0;2987;9.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:502;vollstaendig;4;2;2;0;0;4064;13.49;stop;;
+v7 (8k, Lauf 20261117);yun2024:503;vollstaendig;6;2;0;4;0;1488;5.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:501;vollstaendig;4;2;2;0;0;4831;19.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:505;vollstaendig;6;2;0;4;0;3086;12.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:506;vollstaendig;6;2;0;4;0;2050;8.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:504;vollstaendig;6;2;0;4;0;3749;16.19;stop;;
+v7 (8k, Lauf 20261117);yun2024:509;vollstaendig;4;4;0;0;0;1108;3.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:508;vollstaendig;4;4;0;0;0;2122;6.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:507;vollstaendig;4;4;0;0;0;2661;10.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:510;vollstaendig;4;4;0;0;0;1469;6.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:512;vollstaendig;4;2;2;0;0;932;4.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:514;vollstaendig;2;2;0;0;0;656;4.02;stop;;
+v7 (8k, Lauf 20261117);yun2024:511;vollstaendig;4;4;0;0;0;2444;12.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:513;vollstaendig;4;4;0;0;0;1731;8.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:515;vollstaendig;2;2;0;0;0;613;3.94;stop;;
+v7 (8k, Lauf 20261117);yun2024:517;vollstaendig;6;6;0;0;0;688;4.11;stop;;
+v7 (8k, Lauf 20261117);yun2024:518;vollstaendig;6;5;1;0;0;686;3.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:519;vollstaendig;6;5;1;0;0;476;1.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:516;vollstaendig;4;4;0;0;0;866;7.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:520;vollstaendig;6;5;1;0;0;509;2.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:521;vollstaendig;6;5;1;0;0;517;2.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:522;vollstaendig;6;5;1;0;0;795;8.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:524;vollstaendig;6;2;2;2;0;5603;34.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:523;token_limit;6;0;0;6;0;8000;34.86;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:527;vollstaendig;2;2;0;0;0;725;4.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:526;vollstaendig;6;6;0;0;0;934;4.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:528;vollstaendig;2;2;0;0;0;1943;8.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:529;vollstaendig;6;6;0;0;0;2660;10.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:525;token_limit;6;0;0;6;0;8000;44.05;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:532;vollstaendig;6;4;0;2;0;841;3.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:531;vollstaendig;6;4;0;2;0;1257;5.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:534;vollstaendig;6;6;0;0;0;1473;7.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:535;vollstaendig;4;4;0;0;0;474;2.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:530;vollstaendig;2;2;0;0;0;3959;17.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:537;vollstaendig;4;4;0;0;0;681;2.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:536;vollstaendig;6;6;0;0;0;993;3.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:538;vollstaendig;4;4;0;0;0;654;3.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:539;vollstaendig;4;4;0;0;0;579;3.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:540;vollstaendig;4;4;0;0;0;693;3.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:541;vollstaendig;4;4;0;0;0;565;2.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:542;vollstaendig;4;4;0;0;0;561;4.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:543;vollstaendig;4;4;0;0;0;1099;4.27;stop;;
+v7 (8k, Lauf 20261117);yun2024:544;vollstaendig;6;6;0;0;0;579;2.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:546;vollstaendig;4;2;2;0;0;972;4.88;stop;;
+v7 (8k, Lauf 20261117);yun2024:545;vollstaendig;6;6;0;0;0;1759;7.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:548;vollstaendig;4;2;2;0;0;792;3.5;stop;;
+v7 (8k, Lauf 20261117);yun2024:533;token_limit;2;0;0;2;0;8000;35.55;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:547;vollstaendig;4;2;2;0;0;951;4.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:549;leer;2;0;0;2;0;754;4.09;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:550;vollstaendig;6;6;0;0;0;1526;6.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:551;vollstaendig;6;6;0;0;0;1521;7.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:552;vollstaendig;6;6;0;0;0;1396;5.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:553;vollstaendig;6;6;0;0;0;1211;4.47;stop;;
+v7 (8k, Lauf 20261117);yun2024:554;vollstaendig;6;6;0;0;0;1099;4.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:555;vollstaendig;6;6;0;0;0;1384;6.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:557;token_limit;6;0;0;6;0;8000;37.58;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:556;token_limit;6;0;0;6;0;8000;39.66;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:560;vollstaendig;2;2;0;0;0;1542;7.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:558;token_limit;6;0;0;6;0;8000;47.36;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:562;vollstaendig;2;2;0;0;0;961;5.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:561;vollstaendig;2;2;0;0;0;3144;16.91;stop;;
+v7 (8k, Lauf 20261117);yun2024:564;vollstaendig;2;2;0;0;0;903;4.77;stop;;
+v7 (8k, Lauf 20261117);yun2024:565;vollstaendig;2;2;0;0;0;1243;6.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:559;token_limit;6;0;0;6;0;8000;42.45;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:566;vollstaendig;2;2;0;0;0;1684;8.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:563;vollstaendig;2;2;0;0;0;4807;27.06;stop;;
+v7 (8k, Lauf 20261117);yun2024:568;vollstaendig;4;4;0;0;0;701;3.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:567;vollstaendig;6;2;4;0;0;1592;6.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:569;vollstaendig;2;2;0;0;0;838;4.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:570;vollstaendig;2;2;0;0;0;1188;5.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:572;vollstaendig;6;2;4;0;0;2237;10.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:573;vollstaendig;6;2;4;0;0;1536;6.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:571;vollstaendig;2;2;0;0;0;3247;17.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:574;vollstaendig;2;2;0;0;0;1299;7.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:575;vollstaendig;2;2;0;0;0;1991;9.95;stop;;
+v7 (8k, Lauf 20261117);yun2024:576;vollstaendig;2;2;0;0;0;922;4.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:579;vollstaendig;2;2;0;0;0;1047;5.5;stop;;
+v7 (8k, Lauf 20261117);yun2024:577;vollstaendig;2;2;0;0;0;1504;8.77;stop;;
+v7 (8k, Lauf 20261117);yun2024:578;vollstaendig;2;2;0;0;0;1775;10.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:580;vollstaendig;2;2;0;0;0;1314;7.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:581;vollstaendig;2;2;0;0;2;1975;10.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:584;vollstaendig;2;2;0;0;0;3494;17.25;stop;;
+v7 (8k, Lauf 20261117);yun2024:585;vollstaendig;2;2;0;0;0;919;4.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:583;vollstaendig;2;2;0;0;0;5825;30.51;stop;;
+v7 (8k, Lauf 20261117);yun2024:587;vollstaendig;4;2;2;0;0;1933;10.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:582;token_limit;2;0;0;2;0;8000;45.64;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:588;vollstaendig;4;2;2;0;0;1472;9.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:589;vollstaendig;2;2;0;0;0;2375;8.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:590;vollstaendig;2;2;0;0;0;1679;7.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:586;vollstaendig;6;6;0;0;0;6409;36.36;stop;;
+v7 (8k, Lauf 20261117);yun2024:591;vollstaendig;2;2;0;0;0;3409;14.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:593;vollstaendig;2;2;0;0;0;1825;8.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:592;vollstaendig;2;2;0;0;0;4677;22.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:595;vollstaendig;2;2;0;0;0;2317;12.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:596;vollstaendig;2;2;0;0;2;768;3.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:594;vollstaendig;2;2;0;0;0;3666;17.83;stop;;
+v7 (8k, Lauf 20261117);yun2024:597;vollstaendig;2;2;0;0;2;1346;6.16;stop;;
+v7 (8k, Lauf 20261117);yun2024:600;vollstaendig;2;2;0;0;0;1857;8.52;stop;;
+v7 (8k, Lauf 20261117);yun2024:598;vollstaendig;2;2;0;0;0;3794;17.23;stop;;
+v7 (8k, Lauf 20261117);yun2024:599;vollstaendig;2;2;0;0;0;4177;20.75;stop;;
+v7 (8k, Lauf 20261117);yun2024:603;vollstaendig;2;2;0;0;0;3482;18.84;stop;;
+v7 (8k, Lauf 20261117);yun2024:604;vollstaendig;2;2;0;0;0;3017;12.2;stop;;
+v7 (8k, Lauf 20261117);yun2024:601;token_limit;2;0;0;2;0;8000;42.86;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:605;vollstaendig;2;2;0;0;2;1196;4.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:602;token_limit;2;0;0;2;0;8000;41.73;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:606;vollstaendig;2;2;0;0;2;1842;7.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:607;vollstaendig;2;2;0;0;0;2714;11.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:608;vollstaendig;2;2;0;0;0;3259;14.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:609;vollstaendig;2;2;0;0;0;2344;10.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:610;vollstaendig;2;2;0;0;0;3241;14.14;stop;;
+v7 (8k, Lauf 20261117);yun2024:613;vollstaendig;2;2;0;0;0;1984;8.55;stop;;
+v7 (8k, Lauf 20261117);yun2024:612;vollstaendig;2;2;0;0;0;4640;21.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:611;vollstaendig;2;2;0;0;0;5797;26.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:614;vollstaendig;2;2;0;0;2;5678;34.94;stop;;
+v7 (8k, Lauf 20261117);yun2024:616;token_limit;4;0;0;4;0;8000;35.52;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:615;token_limit;4;0;0;4;0;8000;46.08;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:619;vollstaendig;4;0;2;2;0;4813;29.01;stop;;
+v7 (8k, Lauf 20261117);yun2024:618;vollstaendig;4;0;2;2;0;3806;56.26;stop;;
+v7 (8k, Lauf 20261117);yun2024:621;vollstaendig;4;4;0;0;0;750;4.26;stop;;
+v7 (8k, Lauf 20261117);yun2024:620;vollstaendig;4;0;2;2;0;4551;29.09;stop;;
+v7 (8k, Lauf 20261117);yun2024:622;vollstaendig;4;4;0;0;0;1216;6.34;stop;;
+v7 (8k, Lauf 20261117);yun2024:623;vollstaendig;4;4;0;0;0;691;3.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:617;token_limit;4;0;0;4;0;8000;78.86;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:624;token_limit;2;0;0;2;0;8000;43.95;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:626;token_limit;2;0;0;2;0;8000;44.14;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:628;vollstaendig;4;4;0;0;0;620;2.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:627;vollstaendig;4;4;0;0;0;1078;5.78;stop;;
+v7 (8k, Lauf 20261117);yun2024:625;token_limit;2;0;0;2;0;8000;53.94;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:631;vollstaendig;4;4;0;0;0;645;7.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:630;vollstaendig;4;2;0;2;0;2491;11.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:632;vollstaendig;4;4;0;0;0;668;2.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:633;vollstaendig;4;4;0;0;0;798;3.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:629;vollstaendig;4;4;0;0;2;3608;15.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:636;vollstaendig;4;4;0;0;2;953;3.59;stop;;
+v7 (8k, Lauf 20261117);yun2024:635;vollstaendig;4;4;0;0;2;1105;4.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:638;vollstaendig;2;2;0;0;2;1043;4.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:634;vollstaendig;6;4;2;0;0;2861;14.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:637;vollstaendig;2;2;0;0;0;2203;9.48;stop;;
+v7 (8k, Lauf 20261117);yun2024:641;vollstaendig;4;4;0;0;0;671;3.05;stop;;
+v7 (8k, Lauf 20261117);yun2024:642;vollstaendig;4;4;0;0;0;389;2.27;stop;;
+v7 (8k, Lauf 20261117);yun2024:640;vollstaendig;2;2;0;0;0;1079;5.66;stop;;
+v7 (8k, Lauf 20261117);yun2024:644;vollstaendig;2;1;1;0;4;1589;7.61;stop;;
+v7 (8k, Lauf 20261117);yun2024:639;vollstaendig;2;2;0;0;0;3759;17.7;stop;;
+v7 (8k, Lauf 20261117);yun2024:646;vollstaendig;6;6;0;0;0;595;2.64;stop;;
+v7 (8k, Lauf 20261117);yun2024:647;vollstaendig;6;6;0;0;0;644;2.72;stop;;
+v7 (8k, Lauf 20261117);yun2024:645;vollstaendig;6;6;0;0;0;579;5.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:643;vollstaendig;2;0;2;0;4;3220;13.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:649;vollstaendig;0;0;0;0;2;352;1.73;stop;;
+v7 (8k, Lauf 20261117);yun2024:650;vollstaendig;0;0;0;0;2;431;1.86;stop;;
+v7 (8k, Lauf 20261117);yun2024:652;vollstaendig;0;0;0;0;4;582;2.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:648;vollstaendig;0;0;0;0;2;1264;25.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:651;vollstaendig;0;0;0;0;4;5268;24.17;stop;;
+v7 (8k, Lauf 20261117);yun2024:654;vollstaendig;0;0;0;0;4;1587;10.56;stop;;
+v7 (8k, Lauf 20261117);yun2024:655;vollstaendig;4;4;0;0;0;2715;15.03;stop;;
+v7 (8k, Lauf 20261117);yun2024:656;vollstaendig;4;4;0;0;0;1109;5.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:658;leer;0;0;0;0;0;1156;4.86;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:657;vollstaendig;4;0;4;0;0;1179;5.44;stop;;
+v7 (8k, Lauf 20261117);yun2024:653;token_limit;0;0;0;0;0;8000;43.36;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:659;vollstaendig;4;4;0;0;0;761;2.92;stop;;
+v7 (8k, Lauf 20261117);yun2024:660;vollstaendig;0;0;0;0;4;1375;5.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:661;vollstaendig;4;3;1;0;0;3952;16.12;stop;;
+v7 (8k, Lauf 20261117);yun2024:664;vollstaendig;6;2;4;0;0;2574;17.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:662;token_limit;2;0;0;2;0;8000;31.55;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:666;vollstaendig;6;2;4;0;0;2817;10.39;stop;;
+v7 (8k, Lauf 20261117);yun2024:663;leer;2;0;0;2;0;7718;39.48;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:665;vollstaendig;6;2;4;0;0;3066;18.33;stop;;
+v7 (8k, Lauf 20261117);yun2024:667;vollstaendig;6;2;4;0;0;3011;15.38;stop;;
+v7 (8k, Lauf 20261117);yun2024:669;vollstaendig;6;2;4;0;0;1869;7.62;stop;;
+v7 (8k, Lauf 20261117);yun2024:670;leer;2;0;0;2;0;999;14.34;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:668;token_limit;6;0;0;6;0;8000;29.73;length;length_ohne_ergebnis;json_fehler: Expecting ',' delimiter: line 1 column 204 (char 203)
+v7 (8k, Lauf 20261117);yun2024:672;token_limit;2;0;0;2;0;8000;40.01;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:673;token_limit;6;0;0;6;0;8000;39.98;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:671;token_limit;2;0;0;2;0;8000;55.84;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:676;vollstaendig;6;4;2;0;2;2033;8.58;stop;;
+v7 (8k, Lauf 20261117);yun2024:675;vollstaendig;6;4;2;0;2;3048;36.41;stop;;
+v7 (8k, Lauf 20261117);yun2024:674;token_limit;6;0;0;6;0;8000;36.41;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:679;vollstaendig;6;5;1;0;0;1708;7.97;stop;;
+v7 (8k, Lauf 20261117);yun2024:677;token_limit;2;0;0;2;0;8000;39.0;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:680;vollstaendig;6;3;3;0;0;1367;6.3;stop;;
+v7 (8k, Lauf 20261117);yun2024:681;vollstaendig;6;2;4;0;0;476;5.31;stop;;
+v7 (8k, Lauf 20261117);yun2024:683;vollstaendig;6;3;3;0;0;936;3.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:684;vollstaendig;6;2;4;0;0;1244;5.31;stop;;
+v7 (8k, Lauf 20261117);yun2024:682;vollstaendig;6;4;2;0;0;3093;14.8;stop;;
+v7 (8k, Lauf 20261117);yun2024:678;token_limit;2;0;0;2;0;8000;41.11;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:686;token_limit;2;0;0;2;0;8000;37.03;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:685;token_limit;2;0;0;2;0;8000;39.86;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:689;vollstaendig;4;4;0;0;0;1988;10.08;stop;;
+v7 (8k, Lauf 20261117);yun2024:690;vollstaendig;4;4;0;0;0;758;3.28;stop;;
+v7 (8k, Lauf 20261117);yun2024:687;token_limit;2;0;0;2;0;8000;41.45;length;length_ohne_ergebnis;kein_json
+v7 (8k, Lauf 20261117);yun2024:688;leer;2;0;0;2;0;3394;19.09;stop;;keine_verwertbaren_zellen
+v7 (8k, Lauf 20261117);yun2024:691;vollstaendig;4;4;0;0;0;1206;6.67;stop;;
+v7 (8k, Lauf 20261117);yun2024:692;vollstaendig;2;2;0;0;0;946;7.76;stop;;
+v7 (8k, Lauf 20261117);yun2024:693;vollstaendig;4;2;0;2;0;1322;8.22;stop;;
+v7 (8k, Lauf 20261117);yun2024:696;vollstaendig;2;2;0;0;0;988;5.0;stop;;
+v7 (8k, Lauf 20261117);yun2024:697;vollstaendig;2;2;0;0;0;676;5.26;stop;;
+v7 (8k, Lauf 20261117);yun2024:698;vollstaendig;2;2;0;0;0;443;2.42;stop;;
+v7 (8k, Lauf 20261117);yun2024:695;vollstaendig;2;2;0;0;0;777;17.69;stop;;
+v7 (8k, Lauf 20261117);yun2024:694;vollstaendig;4;2;0;2;0;4176;25.45;stop;;
+v7 (8k, Lauf 20261117);yun2024:699;vollstaendig;2;2;0;0;0;1131;6.53;stop;;
+V2 (32k, Volltext);yun2024:3;vollstaendig;4;3;1;0;0;1343;5.22;stop;;
+V2 (32k, Volltext);yun2024:4;vollstaendig;6;6;0;0;0;689;2.33;stop;;
+V2 (32k, Volltext);yun2024:5;vollstaendig;6;6;0;0;0;621;1.97;stop;;
+V2 (32k, Volltext);yun2024:2;vollstaendig;0;0;0;0;2;3032;11.61;stop;;
+V2 (32k, Volltext);yun2024:7;vollstaendig;6;4;0;2;0;1342;4.7;stop;;
+V2 (32k, Volltext);yun2024:8;leer;2;0;0;2;0;295;1.19;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:9;leer;2;0;0;2;0;314;1.14;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:6;vollstaendig;6;4;0;2;0;4592;21.0;stop;;
+V2 (32k, Volltext);yun2024:10;vollstaendig;4;1;1;2;0;5921;23.23;stop;;
+V2 (32k, Volltext);yun2024:12;vollstaendig;6;5;1;0;0;310;1.39;stop;;
+V2 (32k, Volltext);yun2024:13;vollstaendig;4;4;0;0;0;198;0.86;stop;;
+V2 (32k, Volltext);yun2024:14;vollstaendig;4;3;1;0;0;294;1.17;stop;;
+V2 (32k, Volltext);yun2024:11;vollstaendig;4;2;0;2;0;4011;16.03;stop;;
+V2 (32k, Volltext);yun2024:15;vollstaendig;4;4;0;0;0;377;1.26;stop;;
+V2 (32k, Volltext);yun2024:16;vollstaendig;4;4;0;0;0;494;1.88;stop;;
+V2 (32k, Volltext);yun2024:1;leer;0;0;0;0;0;17946;94.05;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:19;vollstaendig;0;0;0;0;2;7168;40.66;stop;;
+V2 (32k, Volltext);yun2024:20;vollstaendig;4;4;0;0;0;876;3.86;stop;;
+V2 (32k, Volltext);yun2024:21;vollstaendig;6;6;0;0;0;303;8.97;stop;;
+V2 (32k, Volltext);yun2024:22;vollstaendig;6;2;4;0;0;581;2.0;stop;;
+V2 (32k, Volltext);yun2024:17;vollstaendig;0;0;0;0;2;29563;104.75;stop;;
+V2 (32k, Volltext);yun2024:23;vollstaendig;2;2;0;0;0;612;2.83;stop;;
+V2 (32k, Volltext);yun2024:24;vollstaendig;6;6;0;0;0;349;1.28;stop;;
+V2 (32k, Volltext);yun2024:26;vollstaendig;6;6;0;0;0;302;0.99;stop;;
+V2 (32k, Volltext);yun2024:25;vollstaendig;6;6;0;0;0;467;1.5;stop;;
+V2 (32k, Volltext);yun2024:28;vollstaendig;6;6;0;0;0;471;1.55;stop;;
+V2 (32k, Volltext);yun2024:27;vollstaendig;6;6;0;0;0;521;1.83;stop;;
+V2 (32k, Volltext);yun2024:29;vollstaendig;6;6;0;0;0;463;1.56;stop;;
+V2 (32k, Volltext);yun2024:18;vollstaendig;0;0;0;0;1;3373;25.17;stop;;
+V2 (32k, Volltext);yun2024:32;vollstaendig;6;6;0;0;0;4779;17.81;stop;;
+V2 (32k, Volltext);yun2024:31;vollstaendig;6;2;2;2;0;16476;67.14;stop;;
+V2 (32k, Volltext);yun2024:30;vollstaendig;6;2;2;2;0;8784;59.03;length;;
+V2 (32k, Volltext);yun2024:34;vollstaendig;6;2;2;2;0;6356;81.91;stop;;
+V2 (32k, Volltext);yun2024:35;vollstaendig;2;2;0;0;2;1076;3.98;stop;;
+V2 (32k, Volltext);yun2024:36;vollstaendig;4;4;0;0;0;682;3.02;stop;;
+V2 (32k, Volltext);yun2024:38;vollstaendig;4;4;0;0;0;586;2.55;stop;;
+V2 (32k, Volltext);yun2024:39;vollstaendig;4;4;0;0;0;536;2.5;stop;;
+V2 (32k, Volltext);yun2024:37;vollstaendig;4;3;1;0;0;1868;9.55;stop;;
+V2 (32k, Volltext);yun2024:41;vollstaendig;4;4;0;0;0;589;2.66;stop;;
+V2 (32k, Volltext);yun2024:40;vollstaendig;4;4;0;0;0;1679;6.91;stop;;
+V2 (32k, Volltext);yun2024:43;vollstaendig;4;4;0;0;0;552;2.62;stop;;
+V2 (32k, Volltext);yun2024:42;vollstaendig;4;4;0;0;0;560;2.69;stop;;
+V2 (32k, Volltext);yun2024:45;vollstaendig;4;4;0;0;0;320;1.66;stop;;
+V2 (32k, Volltext);yun2024:46;vollstaendig;4;4;0;0;0;608;2.36;stop;;
+V2 (32k, Volltext);yun2024:44;vollstaendig;2;2;0;0;0;939;4.62;stop;;
+V2 (32k, Volltext);yun2024:47;vollstaendig;4;4;0;0;0;506;2.19;stop;;
+V2 (32k, Volltext);yun2024:48;vollstaendig;4;4;0;0;0;414;1.8;stop;;
+V2 (32k, Volltext);yun2024:49;vollstaendig;4;4;0;0;0;618;2.49;stop;;
+V2 (32k, Volltext);yun2024:50;vollstaendig;4;4;0;0;0;977;3.74;stop;;
+V2 (32k, Volltext);yun2024:51;vollstaendig;6;6;0;0;0;956;3.67;stop;;
+V2 (32k, Volltext);yun2024:53;vollstaendig;6;6;0;0;0;680;2.27;stop;;
+V2 (32k, Volltext);yun2024:54;vollstaendig;4;2;0;2;0;1318;5.17;stop;;
+V2 (32k, Volltext);yun2024:55;vollstaendig;2;2;0;0;0;2033;9.72;stop;;
+V2 (32k, Volltext);yun2024:56;vollstaendig;2;2;0;0;0;2252;11.48;stop;;
+V2 (32k, Volltext);yun2024:57;vollstaendig;2;2;0;0;0;727;3.5;stop;;
+V2 (32k, Volltext);yun2024:58;vollstaendig;2;2;0;0;0;1589;7.16;stop;;
+V2 (32k, Volltext);yun2024:59;vollstaendig;2;2;0;0;0;729;3.25;stop;;
+V2 (32k, Volltext);yun2024:60;vollstaendig;2;2;0;0;0;949;4.19;stop;;
+V2 (32k, Volltext);yun2024:52;vollstaendig;6;4;0;2;0;22356;84.86;stop;;
+V2 (32k, Volltext);yun2024:33;vollstaendig;6;2;2;2;0;9642;60.53;length;;
+V2 (32k, Volltext);yun2024:62;vollstaendig;4;4;0;0;0;24197;109.06;stop;;
+V2 (32k, Volltext);yun2024:64;vollstaendig;4;2;0;2;0;10344;41.95;stop;;
+V2 (32k, Volltext);yun2024:61;vollstaendig;4;2;2;0;0;9506;59.12;length;;
+V2 (32k, Volltext);yun2024:63;token_limit;4;0;0;4;0;32000;138.95;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:67;vollstaendig;2;2;0;0;0;460;1.72;stop;;
+V2 (32k, Volltext);yun2024:68;vollstaendig;2;2;0;0;0;806;2.88;stop;;
+V2 (32k, Volltext);yun2024:69;vollstaendig;2;2;0;0;0;565;1.83;stop;;
+V2 (32k, Volltext);yun2024:70;vollstaendig;2;2;0;0;0;779;2.76;stop;;
+V2 (32k, Volltext);yun2024:71;vollstaendig;4;4;0;0;0;595;1.56;stop;;
+V2 (32k, Volltext);yun2024:72;vollstaendig;2;2;0;0;0;1464;5.38;stop;;
+V2 (32k, Volltext);yun2024:73;vollstaendig;6;5;1;0;0;973;3.74;stop;;
+V2 (32k, Volltext);yun2024:74;vollstaendig;6;6;0;0;0;622;1.61;stop;;
+V2 (32k, Volltext);yun2024:75;vollstaendig;6;2;4;0;0;1177;3.25;stop;;
+V2 (32k, Volltext);yun2024:76;vollstaendig;6;2;4;0;0;1004;2.88;stop;;
+V2 (32k, Volltext);yun2024:77;vollstaendig;6;6;0;0;0;568;1.52;stop;;
+V2 (32k, Volltext);yun2024:78;vollstaendig;6;6;0;0;0;1000;2.99;stop;;
+V2 (32k, Volltext);yun2024:79;vollstaendig;6;6;0;0;0;1004;2.8;stop;;
+V2 (32k, Volltext);yun2024:80;vollstaendig;6;6;0;0;0;426;1.5;stop;;
+V2 (32k, Volltext);yun2024:81;vollstaendig;6;6;0;0;0;1725;4.81;stop;;
+V2 (32k, Volltext);yun2024:82;vollstaendig;6;6;0;0;0;1962;4.7;stop;;
+V2 (32k, Volltext);yun2024:83;vollstaendig;6;4;0;2;0;771;2.44;stop;;
+V2 (32k, Volltext);yun2024:84;vollstaendig;4;2;0;2;0;1731;5.83;stop;;
+V2 (32k, Volltext);yun2024:85;vollstaendig;4;2;0;2;2;1535;5.09;stop;;
+V2 (32k, Volltext);yun2024:65;token_limit;4;0;0;4;0;32000;163.3;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:66;token_limit;4;0;0;4;0;32000;156.36;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:88;vollstaendig;6;6;0;0;0;2234;8.2;stop;;
+V2 (32k, Volltext);yun2024:89;vollstaendig;2;2;0;0;1;878;3.33;stop;;
+V2 (32k, Volltext);yun2024:90;vollstaendig;2;2;0;0;1;880;3.77;stop;;
+V2 (32k, Volltext);yun2024:91;vollstaendig;2;2;0;0;1;669;2.53;stop;;
+V2 (32k, Volltext);yun2024:92;vollstaendig;2;2;0;0;0;716;2.94;stop;;
+V2 (32k, Volltext);yun2024:93;vollstaendig;4;4;0;0;0;451;2.05;stop;;
+V2 (32k, Volltext);yun2024:94;vollstaendig;4;4;0;0;0;419;1.7;stop;;
+V2 (32k, Volltext);yun2024:87;vollstaendig;4;2;0;2;0;15790;59.67;stop;;
+V2 (32k, Volltext);yun2024:96;vollstaendig;2;2;0;0;0;683;2.8;stop;;
+V2 (32k, Volltext);yun2024:95;vollstaendig;6;6;0;0;0;350;2.83;stop;;
+V2 (32k, Volltext);yun2024:97;vollstaendig;2;2;0;0;0;600;2.56;stop;;
+V2 (32k, Volltext);yun2024:98;vollstaendig;6;6;0;0;0;1251;5.41;stop;;
+V2 (32k, Volltext);yun2024:100;vollstaendig;6;6;0;0;0;782;3.75;stop;;
+V2 (32k, Volltext);yun2024:101;vollstaendig;2;2;0;0;0;453;2.06;stop;;
+V2 (32k, Volltext);yun2024:102;vollstaendig;2;2;0;0;0;388;1.81;stop;;
+V2 (32k, Volltext);yun2024:103;vollstaendig;2;2;0;0;0;749;3.5;stop;;
+V2 (32k, Volltext);yun2024:104;vollstaendig;2;2;0;0;0;635;3.11;stop;;
+V2 (32k, Volltext);yun2024:99;vollstaendig;6;4;2;0;0;3625;17.16;stop;;
+V2 (32k, Volltext);yun2024:105;vollstaendig;2;2;0;0;0;368;4.08;stop;;
+V2 (32k, Volltext);yun2024:86;vollstaendig;4;2;0;2;2;1647;10.75;stop;;
+V2 (32k, Volltext);yun2024:108;vollstaendig;4;4;0;0;0;256;0.95;stop;;
+V2 (32k, Volltext);yun2024:107;vollstaendig;4;4;0;0;0;335;1.22;stop;;
+V2 (32k, Volltext);yun2024:106;vollstaendig;2;2;0;0;0;1286;5.38;stop;;
+V2 (32k, Volltext);yun2024:109;vollstaendig;4;4;0;0;0;302;1.81;stop;;
+V2 (32k, Volltext);yun2024:110;vollstaendig;6;1;3;2;0;2735;10.3;stop;;
+V2 (32k, Volltext);yun2024:112;vollstaendig;6;1;3;2;0;3017;11.03;stop;;
+V2 (32k, Volltext);yun2024:111;vollstaendig;6;1;3;2;0;3489;12.67;stop;;
+V2 (32k, Volltext);yun2024:115;vollstaendig;6;0;4;2;0;4622;17.11;stop;;
+V2 (32k, Volltext);yun2024:114;vollstaendig;6;1;3;2;0;4893;19.33;stop;;
+V2 (32k, Volltext);yun2024:113;vollstaendig;6;0;4;2;0;7188;27.38;stop;;
+V2 (32k, Volltext);yun2024:116;vollstaendig;3;2;0;1;0;2174;9.88;stop;;
+V2 (32k, Volltext);yun2024:117;vollstaendig;3;2;0;1;1;3227;13.81;stop;;
+V2 (32k, Volltext);yun2024:118;vollstaendig;2;1;1;0;0;2374;10.86;stop;;
+V2 (32k, Volltext);yun2024:120;vollstaendig;4;4;0;0;0;1040;4.09;stop;;
+V2 (32k, Volltext);yun2024:122;vollstaendig;4;4;0;0;0;225;1.17;stop;;
+V2 (32k, Volltext);yun2024:123;vollstaendig;4;4;0;0;0;231;0.89;stop;;
+V2 (32k, Volltext);yun2024:124;vollstaendig;4;4;0;0;0;315;1.39;stop;;
+V2 (32k, Volltext);yun2024:125;vollstaendig;2;2;0;0;0;553;2.69;stop;;
+V2 (32k, Volltext);yun2024:126;vollstaendig;2;2;0;0;0;573;2.62;stop;;
+V2 (32k, Volltext);yun2024:121;vollstaendig;4;4;0;0;0;15668;65.0;stop;;
+V2 (32k, Volltext);yun2024:128;vollstaendig;4;2;2;0;0;5355;21.52;stop;;
+V2 (32k, Volltext);yun2024:129;vollstaendig;2;2;0;0;0;585;2.5;stop;;
+V2 (32k, Volltext);yun2024:119;vollstaendig;4;2;0;2;1;10558;54.77;length;;
+V2 (32k, Volltext);yun2024:131;vollstaendig;4;4;0;0;0;379;1.97;stop;;
+V2 (32k, Volltext);yun2024:127;vollstaendig;4;2;2;0;0;12038;51.14;length;;
+V2 (32k, Volltext);yun2024:132;vollstaendig;4;4;0;0;0;1022;4.25;stop;;
+V2 (32k, Volltext);yun2024:134;vollstaendig;6;2;0;4;0;809;2.83;stop;;
+V2 (32k, Volltext);yun2024:135;vollstaendig;6;2;0;4;0;902;3.38;stop;;
+V2 (32k, Volltext);yun2024:136;vollstaendig;2;2;0;0;0;8169;85.59;stop;;
+V2 (32k, Volltext);yun2024:130;token_limit;4;0;0;4;0;32000;145.11;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:137;leer;2;0;0;2;0;1052;4.48;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:138;vollstaendig;4;4;0;0;0;1503;6.42;stop;;
+V2 (32k, Volltext);yun2024:140;vollstaendig;2;2;0;0;0;435;1.84;stop;;
+V2 (32k, Volltext);yun2024:141;vollstaendig;2;2;0;0;0;314;1.34;stop;;
+V2 (32k, Volltext);yun2024:142;vollstaendig;2;2;0;0;0;417;1.74;stop;;
+V2 (32k, Volltext);yun2024:143;vollstaendig;2;2;0;0;0;380;1.83;stop;;
+V2 (32k, Volltext);yun2024:139;vollstaendig;2;0;2;0;2;2584;11.22;stop;;
+V2 (32k, Volltext);yun2024:144;vollstaendig;2;2;0;0;0;464;1.83;stop;;
+V2 (32k, Volltext);yun2024:145;vollstaendig;2;2;0;0;0;350;1.44;stop;;
+V2 (32k, Volltext);yun2024:146;vollstaendig;2;2;0;0;0;371;1.55;stop;;
+V2 (32k, Volltext);yun2024:147;vollstaendig;2;2;0;0;0;520;2.16;stop;;
+V2 (32k, Volltext);yun2024:148;vollstaendig;2;2;0;0;0;386;1.47;stop;;
+V2 (32k, Volltext);yun2024:133;vollstaendig;4;4;0;0;0;6722;41.16;stop;;
+V2 (32k, Volltext);yun2024:150;vollstaendig;4;3;1;0;0;11773;54.11;stop;;
+V2 (32k, Volltext);yun2024:151;vollstaendig;4;3;1;0;0;15145;70.33;stop;;
+V2 (32k, Volltext);yun2024:149;vollstaendig;4;2;0;2;0;7253;51.22;stop;;
+V2 (32k, Volltext);yun2024:154;vollstaendig;2;2;0;0;2;5645;37.03;stop;;
+V2 (32k, Volltext);yun2024:155;vollstaendig;2;2;0;0;0;1712;7.8;stop;;
+V2 (32k, Volltext);yun2024:156;vollstaendig;6;6;0;0;0;554;1.99;stop;;
+V2 (32k, Volltext);yun2024:157;vollstaendig;2;2;0;0;0;915;3.86;stop;;
+V2 (32k, Volltext);yun2024:152;vollstaendig;4;2;2;0;0;5797;35.11;stop;;
+V2 (32k, Volltext);yun2024:158;vollstaendig;6;2;4;0;0;24790;105.12;stop;;
+V2 (32k, Volltext);yun2024:160;vollstaendig;6;4;0;2;0;644;2.16;stop;;
+V2 (32k, Volltext);yun2024:153;vollstaendig;4;2;0;2;2;30395;169.83;stop;;
+V2 (32k, Volltext);yun2024:159;token_limit;6;0;0;6;0;32000;133.42;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:163;vollstaendig;6;4;0;2;0;513;2.01;stop;;
+V2 (32k, Volltext);yun2024:164;vollstaendig;2;2;0;0;0;1554;7.92;stop;;
+V2 (32k, Volltext);yun2024:165;vollstaendig;6;6;0;0;0;340;1.75;stop;;
+V2 (32k, Volltext);yun2024:166;vollstaendig;4;4;0;0;0;402;1.89;stop;;
+V2 (32k, Volltext);yun2024:167;leer;2;0;0;2;0;361;2.09;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:168;leer;2;0;0;2;0;462;2.36;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:162;vollstaendig;6;4;2;0;0;7239;62.19;stop;;
+V2 (32k, Volltext);yun2024:170;vollstaendig;2;2;0;0;0;611;3.23;stop;;
+V2 (32k, Volltext);yun2024:171;vollstaendig;4;3;0;1;0;5378;28.91;stop;;
+V2 (32k, Volltext);yun2024:172;vollstaendig;2;1;0;1;2;1578;12.89;stop;;
+V2 (32k, Volltext);yun2024:161;vollstaendig;6;2;4;0;0;28801;165.0;stop;;
+V2 (32k, Volltext);yun2024:169;vollstaendig;2;2;0;0;0;862;171.05;stop;;
+V2 (32k, Volltext);yun2024:175;vollstaendig;6;3;0;3;0;798;3.48;stop;;
+V2 (32k, Volltext);yun2024:173;vollstaendig;4;1;1;2;0;14411;65.28;stop;;
+V2 (32k, Volltext);yun2024:176;vollstaendig;6;3;0;3;0;681;2.3;stop;;
+V2 (32k, Volltext);yun2024:177;vollstaendig;6;3;0;3;0;582;2.55;stop;;
+V2 (32k, Volltext);yun2024:179;vollstaendig;6;3;0;3;0;537;1.89;stop;;
+V2 (32k, Volltext);yun2024:180;vollstaendig;6;3;0;3;0;647;2.12;stop;;
+V2 (32k, Volltext);yun2024:181;vollstaendig;6;6;0;0;0;617;2.25;stop;;
+V2 (32k, Volltext);yun2024:178;vollstaendig;4;2;0;2;0;1831;7.14;stop;;
+V2 (32k, Volltext);yun2024:182;vollstaendig;4;2;2;0;0;537;2.44;stop;;
+V2 (32k, Volltext);yun2024:184;vollstaendig;6;6;0;0;0;568;2.11;stop;;
+V2 (32k, Volltext);yun2024:185;vollstaendig;6;6;0;0;0;739;2.39;stop;;
+V2 (32k, Volltext);yun2024:186;vollstaendig;2;2;0;0;0;1215;5.38;stop;;
+V2 (32k, Volltext);yun2024:187;vollstaendig;2;2;0;0;2;4328;17.44;stop;;
+V2 (32k, Volltext);yun2024:188;vollstaendig;2;2;0;0;0;853;3.44;stop;;
+V2 (32k, Volltext);yun2024:189;vollstaendig;2;2;0;0;0;1921;8.33;stop;;
+V2 (32k, Volltext);yun2024:190;vollstaendig;4;2;2;0;0;519;1.94;stop;;
+V2 (32k, Volltext);yun2024:191;vollstaendig;4;2;2;0;0;693;2.41;stop;;
+V2 (32k, Volltext);yun2024:174;vollstaendig;4;1;1;2;0;15777;65.44;stop;;
+V2 (32k, Volltext);yun2024:192;vollstaendig;4;4;0;0;0;470;2.03;stop;;
+V2 (32k, Volltext);yun2024:193;vollstaendig;6;0;4;2;0;1313;4.98;stop;;
+V2 (32k, Volltext);yun2024:195;vollstaendig;6;4;0;2;0;813;3.02;stop;;
+V2 (32k, Volltext);yun2024:196;vollstaendig;6;0;4;2;0;1103;4.31;stop;;
+V2 (32k, Volltext);yun2024:197;vollstaendig;2;2;0;0;0;449;1.88;stop;;
+V2 (32k, Volltext);yun2024:198;vollstaendig;2;2;0;0;0;512;2.02;stop;;
+V2 (32k, Volltext);yun2024:194;vollstaendig;4;2;0;2;0;1429;6.83;stop;;
+V2 (32k, Volltext);yun2024:199;vollstaendig;2;2;0;0;0;946;3.42;stop;;
+V2 (32k, Volltext);yun2024:201;vollstaendig;2;2;0;0;0;485;1.64;stop;;
+V2 (32k, Volltext);yun2024:200;vollstaendig;2;2;0;0;0;585;2.34;stop;;
+V2 (32k, Volltext);yun2024:183;vollstaendig;6;6;0;0;0;3668;16.62;stop;;
+V2 (32k, Volltext);yun2024:203;vollstaendig;6;4;0;2;0;484;8.27;stop;;
+V2 (32k, Volltext);yun2024:202;vollstaendig;6;4;0;2;0;848;9.84;stop;;
+V2 (32k, Volltext);yun2024:205;vollstaendig;6;4;0;2;0;933;3.49;stop;;
+V2 (32k, Volltext);yun2024:206;vollstaendig;6;4;0;2;0;1100;3.75;stop;;
+V2 (32k, Volltext);yun2024:207;vollstaendig;6;4;0;2;0;649;2.75;stop;;
+V2 (32k, Volltext);yun2024:204;vollstaendig;2;2;0;0;0;1948;7.92;stop;;
+V2 (32k, Volltext);yun2024:210;vollstaendig;6;4;0;2;0;1839;7.38;stop;;
+V2 (32k, Volltext);yun2024:211;vollstaendig;6;4;0;2;0;1715;6.56;stop;;
+V2 (32k, Volltext);yun2024:212;vollstaendig;6;4;0;2;0;6090;24.59;stop;;
+V2 (32k, Volltext);yun2024:209;token_limit;6;0;0;6;0;32000;118.7;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:208;vollstaendig;6;4;0;2;0;5424;34.52;stop;;
+V2 (32k, Volltext);yun2024:214;vollstaendig;6;4;0;2;0;6504;28.03;stop;;
+V2 (32k, Volltext);yun2024:216;leer;2;0;0;2;0;1122;4.61;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:217;vollstaendig;6;4;0;2;0;4408;16.98;stop;;
+V2 (32k, Volltext);yun2024:218;vollstaendig;6;4;0;2;0;2519;9.41;stop;;
+V2 (32k, Volltext);yun2024:213;token_limit;6;0;0;6;0;32000;139.8;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:220;vollstaendig;6;4;0;2;0;1083;3.86;stop;;
+V2 (32k, Volltext);yun2024:221;vollstaendig;6;0;4;2;0;3895;14.33;stop;;
+V2 (32k, Volltext);yun2024:219;vollstaendig;6;4;0;2;0;5314;20.76;stop;;
+V2 (32k, Volltext);yun2024:215;vollstaendig;6;2;2;2;0;17756;67.47;stop;;
+V2 (32k, Volltext);yun2024:222;vollstaendig;6;1;3;2;0;1368;4.67;stop;;
+V2 (32k, Volltext);yun2024:224;vollstaendig;6;6;0;0;0;824;3.19;stop;;
+V2 (32k, Volltext);yun2024:225;vollstaendig;6;6;0;0;0;1018;3.52;stop;;
+V2 (32k, Volltext);yun2024:223;vollstaendig;6;2;2;2;0;2323;8.23;stop;;
+V2 (32k, Volltext);yun2024:227;vollstaendig;6;4;0;2;0;555;1.7;stop;;
+V2 (32k, Volltext);yun2024:229;vollstaendig;6;6;0;0;0;1131;3.92;stop;;
+V2 (32k, Volltext);yun2024:230;vollstaendig;6;4;0;2;0;2665;10.53;stop;;
+V2 (32k, Volltext);yun2024:228;vollstaendig;6;2;0;4;0;8717;35.59;stop;;
+V2 (32k, Volltext);yun2024:226;vollstaendig;6;6;0;0;0;1182;44.33;stop;;
+V2 (32k, Volltext);yun2024:232;vollstaendig;6;6;0;0;0;6257;24.73;stop;;
+V2 (32k, Volltext);yun2024:234;vollstaendig;6;6;0;0;0;1582;6.0;stop;;
+V2 (32k, Volltext);yun2024:235;vollstaendig;6;4;0;2;0;622;2.47;stop;;
+V2 (32k, Volltext);yun2024:236;vollstaendig;6;4;0;2;0;718;2.58;stop;;
+V2 (32k, Volltext);yun2024:233;vollstaendig;6;2;0;4;0;7834;33.42;stop;;
+V2 (32k, Volltext);yun2024:237;vollstaendig;6;4;0;2;0;598;2.08;stop;;
+V2 (32k, Volltext);yun2024:238;vollstaendig;6;4;0;2;0;529;1.86;stop;;
+V2 (32k, Volltext);yun2024:239;vollstaendig;6;6;0;0;0;786;3.08;stop;;
+V2 (32k, Volltext);yun2024:240;vollstaendig;6;2;4;0;0;612;2.53;stop;;
+V2 (32k, Volltext);yun2024:241;vollstaendig;6;2;4;0;0;658;2.56;stop;;
+V2 (32k, Volltext);yun2024:242;vollstaendig;6;2;4;0;0;653;2.25;stop;;
+V2 (32k, Volltext);yun2024:243;vollstaendig;6;6;0;0;0;881;2.98;stop;;
+V2 (32k, Volltext);yun2024:244;vollstaendig;6;2;4;0;0;1479;4.75;stop;;
+V2 (32k, Volltext);yun2024:246;vollstaendig;6;2;4;0;0;1233;3.5;stop;;
+V2 (32k, Volltext);yun2024:247;leer;2;0;0;2;0;167;0.61;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:245;vollstaendig;6;2;4;0;0;2317;7.25;stop;;
+V2 (32k, Volltext);yun2024:249;vollstaendig;2;2;0;0;4;1399;4.81;stop;;
+V2 (32k, Volltext);yun2024:250;vollstaendig;4;4;0;0;0;437;2.14;stop;;
+V2 (32k, Volltext);yun2024:231;vollstaendig;6;6;0;0;0;4121;54.12;stop;;
+V2 (32k, Volltext);yun2024:248;vollstaendig;2;2;0;0;0;4137;18.5;stop;;
+V2 (32k, Volltext);yun2024:253;vollstaendig;4;4;0;0;0;307;1.2;stop;;
+V2 (32k, Volltext);yun2024:254;vollstaendig;4;4;0;0;0;433;1.69;stop;;
+V2 (32k, Volltext);yun2024:255;vollstaendig;6;6;0;0;0;455;1.77;stop;;
+V2 (32k, Volltext);yun2024:256;vollstaendig;4;4;0;0;0;352;1.22;stop;;
+V2 (32k, Volltext);yun2024:257;vollstaendig;4;4;0;0;0;425;1.45;stop;;
+V2 (32k, Volltext);yun2024:258;vollstaendig;4;4;0;0;0;226;0.88;stop;;
+V2 (32k, Volltext);yun2024:259;vollstaendig;4;4;0;0;0;363;1.27;stop;;
+V2 (32k, Volltext);yun2024:260;vollstaendig;4;4;0;0;0;352;1.77;stop;;
+V2 (32k, Volltext);yun2024:261;vollstaendig;4;4;0;0;0;705;2.86;stop;;
+V2 (32k, Volltext);yun2024:262;vollstaendig;4;4;0;0;0;535;1.83;stop;;
+V2 (32k, Volltext);yun2024:263;vollstaendig;4;4;0;0;0;568;1.89;stop;;
+V2 (32k, Volltext);yun2024:264;vollstaendig;4;2;2;0;0;860;3.0;stop;;
+V2 (32k, Volltext);yun2024:265;vollstaendig;4;4;0;0;0;2258;7.39;stop;;
+V2 (32k, Volltext);yun2024:266;vollstaendig;4;4;0;0;0;1057;3.58;stop;;
+V2 (32k, Volltext);yun2024:267;vollstaendig;4;2;2;0;0;746;2.64;stop;;
+V2 (32k, Volltext);yun2024:268;leer;2;0;0;2;0;787;3.27;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:269;leer;2;0;0;2;0;8144;32.3;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:270;leer;2;0;0;2;0;1074;4.08;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:271;leer;2;0;0;2;0;2676;9.91;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:252;vollstaendig;2;0;2;0;0;9803;63.73;length;;
+V2 (32k, Volltext);yun2024:273;leer;2;0;0;2;0;1466;5.33;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:274;vollstaendig;6;6;0;0;0;781;2.84;stop;;
+V2 (32k, Volltext);yun2024:275;vollstaendig;6;6;0;0;0;830;2.5;stop;;
+V2 (32k, Volltext);yun2024:276;vollstaendig;6;6;0;0;0;682;1.91;stop;;
+V2 (32k, Volltext);yun2024:277;vollstaendig;6;6;0;0;0;367;1.47;stop;;
+V2 (32k, Volltext);yun2024:251;vollstaendig;4;2;0;2;0;7258;74.25;stop;;
+V2 (32k, Volltext);yun2024:278;vollstaendig;6;6;0;0;0;460;1.67;stop;;
+V2 (32k, Volltext);yun2024:279;vollstaendig;6;6;0;0;0;697;2.94;stop;;
+V2 (32k, Volltext);yun2024:281;vollstaendig;6;6;0;0;0;415;1.5;stop;;
+V2 (32k, Volltext);yun2024:280;vollstaendig;6;6;0;0;0;1422;5.0;stop;;
+V2 (32k, Volltext);yun2024:282;vollstaendig;6;6;0;0;0;415;1.69;stop;;
+V2 (32k, Volltext);yun2024:283;vollstaendig;6;6;0;0;0;584;1.99;stop;;
+V2 (32k, Volltext);yun2024:284;vollstaendig;2;2;0;0;0;942;3.62;stop;;
+V2 (32k, Volltext);yun2024:285;vollstaendig;2;2;0;0;0;508;2.0;stop;;
+V2 (32k, Volltext);yun2024:286;vollstaendig;3;2;0;1;0;1841;7.44;stop;;
+V2 (32k, Volltext);yun2024:287;vollstaendig;2;2;0;0;0;1976;7.5;stop;;
+V2 (32k, Volltext);yun2024:289;vollstaendig;6;4;2;0;0;1106;4.14;stop;;
+V2 (32k, Volltext);yun2024:288;vollstaendig;2;2;0;0;0;1317;4.38;stop;;
+V2 (32k, Volltext);yun2024:272;vollstaendig;2;1;1;0;0;15456;71.91;stop;;
+V2 (32k, Volltext);yun2024:290;vollstaendig;6;4;2;0;0;1122;3.72;stop;;
+V2 (32k, Volltext);yun2024:291;vollstaendig;6;3;3;0;0;1595;5.58;stop;;
+V2 (32k, Volltext);yun2024:292;vollstaendig;6;4;2;0;0;1189;3.94;stop;;
+V2 (32k, Volltext);yun2024:293;vollstaendig;6;4;2;0;0;1493;4.53;stop;;
+V2 (32k, Volltext);yun2024:294;vollstaendig;6;4;2;0;0;949;3.55;stop;;
+V2 (32k, Volltext);yun2024:295;vollstaendig;6;3;3;0;0;985;3.72;stop;;
+V2 (32k, Volltext);yun2024:296;vollstaendig;4;4;0;0;0;1987;8.05;stop;;
+V2 (32k, Volltext);yun2024:299;vollstaendig;4;4;0;0;0;562;1.86;stop;;
+V2 (32k, Volltext);yun2024:298;vollstaendig;4;4;0;0;0;2218;11.33;stop;;
+V2 (32k, Volltext);yun2024:300;vollstaendig;4;4;0;0;0;1136;6.97;stop;;
+V2 (32k, Volltext);yun2024:301;vollstaendig;4;4;0;0;0;1315;4.7;stop;;
+V2 (32k, Volltext);yun2024:303;vollstaendig;6;2;2;2;0;1772;6.88;stop;;
+V2 (32k, Volltext);yun2024:302;vollstaendig;6;2;2;2;0;5238;22.41;stop;;
+V2 (32k, Volltext);yun2024:305;vollstaendig;4;4;0;0;0;915;3.09;stop;;
+V2 (32k, Volltext);yun2024:306;vollstaendig;6;6;0;0;0;863;3.92;stop;;
+V2 (32k, Volltext);yun2024:307;vollstaendig;6;6;0;0;0;1577;7.03;stop;;
+V2 (32k, Volltext);yun2024:308;vollstaendig;6;6;0;0;0;862;3.17;stop;;
+V2 (32k, Volltext);yun2024:309;vollstaendig;6;6;0;0;0;876;3.47;stop;;
+V2 (32k, Volltext);yun2024:297;vollstaendig;4;4;0;0;0;3930;61.23;stop;;
+V2 (32k, Volltext);yun2024:310;vollstaendig;6;6;0;0;0;587;2.2;stop;;
+V2 (32k, Volltext);yun2024:312;vollstaendig;2;2;0;0;0;883;4.22;stop;;
+V2 (32k, Volltext);yun2024:311;vollstaendig;2;2;0;0;0;1600;8.59;stop;;
+V2 (32k, Volltext);yun2024:314;vollstaendig;6;5;1;0;0;589;2.41;stop;;
+V2 (32k, Volltext);yun2024:315;vollstaendig;4;4;0;0;0;397;1.67;stop;;
+V2 (32k, Volltext);yun2024:316;vollstaendig;6;2;4;0;0;676;2.61;stop;;
+V2 (32k, Volltext);yun2024:313;vollstaendig;4;4;0;0;0;2352;11.45;stop;;
+V2 (32k, Volltext);yun2024:317;vollstaendig;6;6;0;0;0;322;1.27;stop;;
+V2 (32k, Volltext);yun2024:318;vollstaendig;6;6;0;0;0;341;1.58;stop;;
+V2 (32k, Volltext);yun2024:319;leer;0;0;0;0;0;1379;6.06;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:321;leer;0;0;0;0;0;774;3.28;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:322;leer;0;0;0;0;0;1002;4.72;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:320;leer;0;0;0;0;0;2964;14.84;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:323;leer;0;0;0;0;0;725;3.28;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:324;leer;0;0;0;0;0;473;2.34;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:325;vollstaendig;2;1;0;1;0;637;3.08;stop;;
+V2 (32k, Volltext);yun2024:326;vollstaendig;2;1;0;1;0;843;3.91;stop;;
+V2 (32k, Volltext);yun2024:327;vollstaendig;2;1;0;1;0;799;3.86;stop;;
+V2 (32k, Volltext);yun2024:328;vollstaendig;2;2;0;0;0;573;2.59;stop;;
+V2 (32k, Volltext);yun2024:329;vollstaendig;2;2;0;0;0;592;2.61;stop;;
+V2 (32k, Volltext);yun2024:330;vollstaendig;2;2;0;0;0;690;2.83;stop;;
+V2 (32k, Volltext);yun2024:332;vollstaendig;6;3;1;2;0;703;3.06;stop;;
+V2 (32k, Volltext);yun2024:331;vollstaendig;6;2;2;2;0;840;3.92;stop;;
+V2 (32k, Volltext);yun2024:333;vollstaendig;4;4;0;0;0;372;1.41;stop;;
+V2 (32k, Volltext);yun2024:335;vollstaendig;6;0;4;2;0;1266;4.75;stop;;
+V2 (32k, Volltext);yun2024:334;vollstaendig;6;2;2;2;0;1084;6.8;stop;;
+V2 (32k, Volltext);yun2024:337;vollstaendig;2;2;0;0;0;720;2.8;stop;;
+V2 (32k, Volltext);yun2024:336;vollstaendig;6;0;4;2;0;1162;4.33;stop;;
+V2 (32k, Volltext);yun2024:339;vollstaendig;2;2;0;0;0;1340;5.38;stop;;
+V2 (32k, Volltext);yun2024:338;vollstaendig;2;2;0;0;0;6029;27.91;stop;;
+V2 (32k, Volltext);yun2024:341;vollstaendig;2;2;0;0;0;2590;8.83;stop;;
+V2 (32k, Volltext);yun2024:342;vollstaendig;2;2;0;0;0;1628;5.47;stop;;
+V2 (32k, Volltext);yun2024:343;vollstaendig;2;2;0;0;0;1493;4.55;stop;;
+V2 (32k, Volltext);yun2024:344;vollstaendig;2;2;0;0;0;1912;5.34;stop;;
+V2 (32k, Volltext);yun2024:340;vollstaendig;2;2;0;0;0;9276;50.17;stop;;
+V2 (32k, Volltext);yun2024:346;vollstaendig;6;4;2;0;0;771;3.69;stop;;
+V2 (32k, Volltext);yun2024:304;token_limit;4;0;0;4;0;32000;155.92;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:348;vollstaendig;2;2;0;0;0;1928;7.78;stop;;
+V2 (32k, Volltext);yun2024:345;vollstaendig;6;3;1;2;0;4810;23.75;stop;;
+V2 (32k, Volltext);yun2024:350;vollstaendig;6;6;0;0;0;541;2.22;stop;;
+V2 (32k, Volltext);yun2024:351;vollstaendig;6;6;0;0;0;586;2.33;stop;;
+V2 (32k, Volltext);yun2024:352;vollstaendig;6;6;0;0;0;926;3.06;stop;;
+V2 (32k, Volltext);yun2024:353;vollstaendig;6;6;0;0;0;458;1.56;stop;;
+V2 (32k, Volltext);yun2024:354;vollstaendig;6;6;0;0;0;497;1.58;stop;;
+V2 (32k, Volltext);yun2024:355;vollstaendig;6;2;4;0;0;533;1.73;stop;;
+V2 (32k, Volltext);yun2024:347;vollstaendig;6;4;2;0;0;27449;96.99;stop;;
+V2 (32k, Volltext);yun2024:357;vollstaendig;2;0;2;0;0;2192;7.86;stop;;
+V2 (32k, Volltext);yun2024:349;vollstaendig;2;2;0;0;2;19474;111.78;stop;;
+V2 (32k, Volltext);yun2024:359;vollstaendig;6;4;2;0;0;1081;3.67;stop;;
+V2 (32k, Volltext);yun2024:360;vollstaendig;6;6;0;0;0;467;1.48;stop;;
+V2 (32k, Volltext);yun2024:361;vollstaendig;4;0;4;0;0;2318;8.89;stop;;
+V2 (32k, Volltext);yun2024:358;vollstaendig;4;2;2;0;0;4461;42.38;stop;;
+V2 (32k, Volltext);yun2024:356;vollstaendig;2;0;2;0;0;9169;80.55;length;;
+V2 (32k, Volltext);yun2024:362;vollstaendig;4;0;4;0;0;6952;27.14;stop;;
+V2 (32k, Volltext);yun2024:365;vollstaendig;4;3;1;0;2;1476;4.47;stop;;
+V2 (32k, Volltext);yun2024:366;vollstaendig;6;6;0;0;0;610;1.61;stop;;
+V2 (32k, Volltext);yun2024:363;vollstaendig;6;6;0;0;0;7569;26.09;stop;;
+V2 (32k, Volltext);yun2024:367;vollstaendig;4;4;0;0;0;4781;18.02;stop;;
+V2 (32k, Volltext);yun2024:369;vollstaendig;4;2;2;0;0;1599;6.19;stop;;
+V2 (32k, Volltext);yun2024:368;vollstaendig;4;4;0;0;0;6372;24.7;stop;;
+V2 (32k, Volltext);yun2024:371;vollstaendig;4;4;0;0;0;802;2.33;stop;;
+V2 (32k, Volltext);yun2024:372;vollstaendig;2;2;0;0;0;1093;3.44;stop;;
+V2 (32k, Volltext);yun2024:373;vollstaendig;4;2;2;0;0;1742;5.53;stop;;
+V2 (32k, Volltext);yun2024:374;vollstaendig;2;2;0;0;0;3362;10.22;stop;;
+V2 (32k, Volltext);yun2024:364;vollstaendig;6;2;4;0;0;19808;67.5;stop;;
+V2 (32k, Volltext);yun2024:370;vollstaendig;4;2;0;2;2;9375;39.08;stop;;
+V2 (32k, Volltext);yun2024:377;vollstaendig;4;2;0;2;2;1568;5.3;stop;;
+V2 (32k, Volltext);yun2024:378;vollstaendig;2;2;0;0;2;2434;8.17;stop;;
+V2 (32k, Volltext);yun2024:375;vollstaendig;4;2;2;0;0;7873;29.75;stop;;
+V2 (32k, Volltext);yun2024:380;vollstaendig;4;2;0;2;2;1316;4.59;stop;;
+V2 (32k, Volltext);yun2024:381;vollstaendig;4;2;2;0;0;3127;12.91;stop;;
+V2 (32k, Volltext);yun2024:382;vollstaendig;4;4;0;0;0;378;4.52;stop;;
+V2 (32k, Volltext);yun2024:383;vollstaendig;6;4;0;2;0;1888;7.34;stop;;
+V2 (32k, Volltext);yun2024:384;vollstaendig;2;2;0;0;2;1608;5.92;stop;;
+V2 (32k, Volltext);yun2024:385;vollstaendig;4;4;0;0;0;674;7.03;stop;;
+V2 (32k, Volltext);yun2024:386;vollstaendig;4;4;0;0;0;572;2.38;stop;;
+V2 (32k, Volltext);yun2024:376;vollstaendig;2;2;0;0;2;15269;75.16;stop;;
+V2 (32k, Volltext);yun2024:388;leer;0;0;0;0;0;514;2.27;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:387;leer;0;0;0;0;0;740;5.27;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:390;vollstaendig;6;6;0;0;0;1310;13.84;stop;;
+V2 (32k, Volltext);yun2024:391;vollstaendig;4;4;0;0;0;291;1.5;stop;;
+V2 (32k, Volltext);yun2024:379;vollstaendig;4;2;2;0;0;17166;68.97;stop;;
+V2 (32k, Volltext);yun2024:392;leer;0;0;0;0;0;818;4.16;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:394;leer;0;0;0;0;0;476;2.44;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:393;leer;0;0;0;0;0;1583;5.98;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:395;leer;0;0;0;0;0;948;4.55;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:397;vollstaendig;2;2;0;0;4;712;2.8;stop;;
+V2 (32k, Volltext);yun2024:398;vollstaendig;6;4;0;2;0;1402;5.52;stop;;
+V2 (32k, Volltext);yun2024:396;vollstaendig;0;0;0;0;2;5123;19.0;stop;;
+V2 (32k, Volltext);yun2024:400;vollstaendig;4;2;0;2;0;757;2.53;stop;;
+V2 (32k, Volltext);yun2024:401;vollstaendig;6;6;0;0;0;369;1.5;stop;;
+V2 (32k, Volltext);yun2024:402;leer;2;0;0;2;0;591;2.44;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:403;vollstaendig;2;2;0;0;2;3481;14.75;stop;;
+V2 (32k, Volltext);yun2024:389;vollstaendig;4;2;0;2;2;16952;64.95;stop;;
+V2 (32k, Volltext);yun2024:399;vollstaendig;4;4;0;0;0;6504;31.41;stop;;
+V2 (32k, Volltext);yun2024:404;leer;2;0;0;2;0;1219;4.41;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:407;leer;2;0;0;2;0;736;2.78;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:408;vollstaendig;6;6;0;0;0;472;1.53;stop;;
+V2 (32k, Volltext);yun2024:409;vollstaendig;6;6;0;0;0;298;1.17;stop;;
+V2 (32k, Volltext);yun2024:410;vollstaendig;6;6;0;0;0;300;0.89;stop;;
+V2 (32k, Volltext);yun2024:411;vollstaendig;6;6;0;0;0;313;0.95;stop;;
+V2 (32k, Volltext);yun2024:406;leer;2;0;0;2;0;2158;9.03;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:412;vollstaendig;6;6;0;0;0;519;1.42;stop;;
+V2 (32k, Volltext);yun2024:414;vollstaendig;6;6;0;0;0;570;1.45;stop;;
+V2 (32k, Volltext);yun2024:413;vollstaendig;6;6;0;0;0;482;1.86;stop;;
+V2 (32k, Volltext);yun2024:415;vollstaendig;6;6;0;0;0;481;1.28;stop;;
+V2 (32k, Volltext);yun2024:417;vollstaendig;6;5;1;0;0;912;2.91;stop;;
+V2 (32k, Volltext);yun2024:416;vollstaendig;6;6;0;0;0;1231;4.38;stop;;
+V2 (32k, Volltext);yun2024:418;vollstaendig;6;6;0;0;0;966;2.77;stop;;
+V2 (32k, Volltext);yun2024:419;vollstaendig;6;6;0;0;0;1287;4.52;stop;;
+V2 (32k, Volltext);yun2024:420;vollstaendig;6;2;4;0;0;9573;37.88;stop;;
+V2 (32k, Volltext);yun2024:422;vollstaendig;6;6;0;0;0;773;2.73;stop;;
+V2 (32k, Volltext);yun2024:423;vollstaendig;6;6;0;0;0;578;1.81;stop;;
+V2 (32k, Volltext);yun2024:424;vollstaendig;6;6;0;0;0;561;1.81;stop;;
+V2 (32k, Volltext);yun2024:425;vollstaendig;6;6;0;0;0;933;2.98;stop;;
+V2 (32k, Volltext);yun2024:426;vollstaendig;6;0;6;0;0;827;3.45;stop;;
+V2 (32k, Volltext);yun2024:427;vollstaendig;6;4;0;2;0;1384;5.7;stop;;
+V2 (32k, Volltext);yun2024:428;vollstaendig;6;6;0;0;0;536;1.73;stop;;
+V2 (32k, Volltext);yun2024:429;vollstaendig;6;6;0;0;0;304;1.09;stop;;
+V2 (32k, Volltext);yun2024:430;vollstaendig;6;6;0;0;0;383;1.27;stop;;
+V2 (32k, Volltext);yun2024:431;vollstaendig;6;6;0;0;0;526;1.62;stop;;
+V2 (32k, Volltext);yun2024:432;vollstaendig;6;6;0;0;0;300;1.03;stop;;
+V2 (32k, Volltext);yun2024:433;vollstaendig;6;6;0;0;0;302;1.3;stop;;
+V2 (32k, Volltext);yun2024:434;vollstaendig;6;6;0;0;0;491;1.86;stop;;
+V2 (32k, Volltext);yun2024:435;vollstaendig;6;6;0;0;0;333;1.33;stop;;
+V2 (32k, Volltext);yun2024:436;vollstaendig;6;6;0;0;0;294;1.25;stop;;
+V2 (32k, Volltext);yun2024:437;vollstaendig;6;6;0;0;0;307;1.28;stop;;
+V2 (32k, Volltext);yun2024:438;vollstaendig;6;6;0;0;0;503;1.78;stop;;
+V2 (32k, Volltext);yun2024:439;vollstaendig;6;6;0;0;0;480;1.8;stop;;
+V2 (32k, Volltext);yun2024:440;vollstaendig;6;6;0;0;0;554;2.34;stop;;
+V2 (32k, Volltext);yun2024:441;vollstaendig;6;2;4;0;0;744;2.91;stop;;
+V2 (32k, Volltext);yun2024:442;vollstaendig;2;2;0;0;0;1266;5.16;stop;;
+V2 (32k, Volltext);yun2024:443;vollstaendig;2;2;0;0;0;668;2.84;stop;;
+V2 (32k, Volltext);yun2024:444;vollstaendig;2;2;0;0;0;717;2.75;stop;;
+V2 (32k, Volltext);yun2024:445;vollstaendig;4;2;2;0;0;488;2.08;stop;;
+V2 (32k, Volltext);yun2024:421;vollstaendig;6;0;2;4;0;9516;48.81;length;;
+V2 (32k, Volltext);yun2024:405;vollstaendig;2;2;0;0;0;3979;60.67;stop;;
+V2 (32k, Volltext);yun2024:447;vollstaendig;6;4;0;2;0;3418;13.11;stop;;
+V2 (32k, Volltext);yun2024:446;vollstaendig;6;1;1;4;0;16036;148.05;stop;;
+V2 (32k, Volltext);yun2024:450;vollstaendig;6;4;0;2;0;8237;32.09;stop;;
+V2 (32k, Volltext);yun2024:449;vollstaendig;6;4;0;2;0;18011;69.12;stop;;
+V2 (32k, Volltext);yun2024:452;vollstaendig;6;4;0;2;0;1980;7.81;stop;;
+V2 (32k, Volltext);yun2024:453;vollstaendig;2;2;0;0;0;770;3.55;stop;;
+V2 (32k, Volltext);yun2024:454;vollstaendig;2;2;0;0;0;756;3.0;stop;;
+V2 (32k, Volltext);yun2024:451;vollstaendig;6;2;2;2;0;10421;42.27;stop;;
+V2 (32k, Volltext);yun2024:455;vollstaendig;2;0;0;2;2;4756;22.22;stop;;
+V2 (32k, Volltext);yun2024:448;vollstaendig;6;4;0;2;0;29975;114.59;stop;;
+V2 (32k, Volltext);yun2024:456;vollstaendig;2;0;0;2;2;3116;14.69;stop;;
+V2 (32k, Volltext);yun2024:458;vollstaendig;2;0;0;2;2;1271;5.42;stop;;
+V2 (32k, Volltext);yun2024:459;vollstaendig;2;0;0;2;2;751;2.83;stop;;
+V2 (32k, Volltext);yun2024:457;vollstaendig;2;0;0;2;2;2431;9.38;stop;;
+V2 (32k, Volltext);yun2024:460;vollstaendig;2;0;0;2;2;1586;6.16;stop;;
+V2 (32k, Volltext);yun2024:463;vollstaendig;2;2;0;0;0;1147;4.73;stop;;
+V2 (32k, Volltext);yun2024:464;vollstaendig;2;2;0;0;0;1314;5.08;stop;;
+V2 (32k, Volltext);yun2024:465;vollstaendig;2;2;0;0;0;732;2.88;stop;;
+V2 (32k, Volltext);yun2024:466;vollstaendig;2;2;0;0;0;1255;4.91;stop;;
+V2 (32k, Volltext);yun2024:462;vollstaendig;2;2;0;0;2;5375;23.41;stop;;
+V2 (32k, Volltext);yun2024:467;vollstaendig;4;4;0;0;0;680;2.48;stop;;
+V2 (32k, Volltext);yun2024:469;vollstaendig;4;4;0;0;2;472;1.8;stop;;
+V2 (32k, Volltext);yun2024:470;vollstaendig;4;4;0;0;2;717;2.73;stop;;
+V2 (32k, Volltext);yun2024:468;vollstaendig;4;4;0;0;2;1254;5.19;stop;;
+V2 (32k, Volltext);yun2024:471;vollstaendig;4;4;0;0;2;482;1.56;stop;;
+V2 (32k, Volltext);yun2024:472;vollstaendig;0;0;0;0;2;709;3.22;stop;;
+V2 (32k, Volltext);yun2024:473;leer;0;0;0;0;0;459;1.94;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:475;vollstaendig;4;2;0;2;2;505;2.7;stop;;
+V2 (32k, Volltext);yun2024:476;vollstaendig;4;2;0;2;2;478;1.91;stop;;
+V2 (32k, Volltext);yun2024:474;vollstaendig;4;2;0;2;2;1391;5.7;stop;;
+V2 (32k, Volltext);yun2024:477;vollstaendig;4;2;0;2;2;590;2.39;stop;;
+V2 (32k, Volltext);yun2024:478;vollstaendig;4;2;0;2;2;672;2.34;stop;;
+V2 (32k, Volltext);yun2024:480;vollstaendig;4;4;0;0;2;639;2.08;stop;;
+V2 (32k, Volltext);yun2024:479;vollstaendig;4;2;0;2;2;1120;4.55;stop;;
+V2 (32k, Volltext);yun2024:482;vollstaendig;4;4;0;0;2;1116;3.92;stop;;
+V2 (32k, Volltext);yun2024:483;vollstaendig;2;2;0;0;0;2419;12.34;stop;;
+V2 (32k, Volltext);yun2024:481;vollstaendig;4;3;1;0;2;4238;17.8;stop;;
+V2 (32k, Volltext);yun2024:461;vollstaendig;2;2;0;0;2;15050;64.27;stop;;
+V2 (32k, Volltext);yun2024:484;vollstaendig;0;0;0;0;4;897;3.34;stop;;
+V2 (32k, Volltext);yun2024:486;vollstaendig;6;6;0;0;0;702;2.41;stop;;
+V2 (32k, Volltext);yun2024:487;vollstaendig;6;4;0;2;0;1055;4.06;stop;;
+V2 (32k, Volltext);yun2024:489;vollstaendig;6;4;0;2;0;910;3.3;stop;;
+V2 (32k, Volltext);yun2024:488;vollstaendig;6;6;0;0;0;2102;8.41;stop;;
+V2 (32k, Volltext);yun2024:491;vollstaendig;4;4;0;0;0;634;2.39;stop;;
+V2 (32k, Volltext);yun2024:490;vollstaendig;6;6;0;0;0;1487;5.78;stop;;
+V2 (32k, Volltext);yun2024:493;vollstaendig;4;4;0;0;0;802;2.92;stop;;
+V2 (32k, Volltext);yun2024:492;vollstaendig;4;4;0;0;0;1324;4.44;stop;;
+V2 (32k, Volltext);yun2024:495;vollstaendig;4;4;0;0;0;1162;4.69;stop;;
+V2 (32k, Volltext);yun2024:494;vollstaendig;4;4;0;0;0;2386;9.2;stop;;
+V2 (32k, Volltext);yun2024:496;vollstaendig;4;4;0;0;0;973;3.55;stop;;
+V2 (32k, Volltext);yun2024:497;vollstaendig;4;4;0;0;0;867;3.28;stop;;
+V2 (32k, Volltext);yun2024:498;vollstaendig;4;4;0;0;0;1138;4.42;stop;;
+V2 (32k, Volltext);yun2024:500;vollstaendig;4;2;2;0;0;1059;3.83;stop;;
+V2 (32k, Volltext);yun2024:499;vollstaendig;4;2;2;0;0;1958;7.3;stop;;
+V2 (32k, Volltext);yun2024:501;vollstaendig;4;2;2;0;0;1999;6.61;stop;;
+V2 (32k, Volltext);yun2024:503;vollstaendig;6;2;2;2;0;1774;6.55;stop;;
+V2 (32k, Volltext);yun2024:485;vollstaendig;0;0;0;0;2;12333;54.61;stop;;
+V2 (32k, Volltext);yun2024:502;vollstaendig;4;2;2;0;0;4249;15.92;stop;;
+V2 (32k, Volltext);yun2024:504;vollstaendig;6;2;2;2;0;2315;7.98;stop;;
+V2 (32k, Volltext);yun2024:507;vollstaendig;4;4;0;0;0;866;3.11;stop;;
+V2 (32k, Volltext);yun2024:505;vollstaendig;6;2;2;2;0;3178;10.44;stop;;
+V2 (32k, Volltext);yun2024:508;vollstaendig;4;4;0;0;0;1169;4.06;stop;;
+V2 (32k, Volltext);yun2024:510;vollstaendig;4;4;0;0;0;628;2.52;stop;;
+V2 (32k, Volltext);yun2024:509;vollstaendig;4;4;0;0;0;1557;6.45;stop;;
+V2 (32k, Volltext);yun2024:511;vollstaendig;4;4;0;0;0;1363;5.11;stop;;
+V2 (32k, Volltext);yun2024:512;vollstaendig;4;2;2;0;0;559;2.39;stop;;
+V2 (32k, Volltext);yun2024:513;vollstaendig;4;3;1;0;0;2165;7.09;stop;;
+V2 (32k, Volltext);yun2024:514;vollstaendig;2;2;0;0;0;2417;14.08;stop;;
+V2 (32k, Volltext);yun2024:516;vollstaendig;4;4;0;0;0;523;3.3;stop;;
+V2 (32k, Volltext);yun2024:517;vollstaendig;6;6;0;0;0;339;1.47;stop;;
+V2 (32k, Volltext);yun2024:518;vollstaendig;6;5;1;0;0;317;1.31;stop;;
+V2 (32k, Volltext);yun2024:519;vollstaendig;6;5;1;0;0;448;1.97;stop;;
+V2 (32k, Volltext);yun2024:520;vollstaendig;6;5;1;0;0;355;1.47;stop;;
+V2 (32k, Volltext);yun2024:521;vollstaendig;6;5;1;0;0;314;1.25;stop;;
+V2 (32k, Volltext);yun2024:522;vollstaendig;6;5;1;0;0;369;1.47;stop;;
+V2 (32k, Volltext);yun2024:515;vollstaendig;2;2;0;0;1;3688;20.45;stop;;
+V2 (32k, Volltext);yun2024:524;vollstaendig;6;6;0;0;0;8912;39.67;stop;;
+V2 (32k, Volltext);yun2024:523;vollstaendig;6;2;4;0;0;22816;94.25;stop;;
+V2 (32k, Volltext);yun2024:506;vollstaendig;6;2;2;2;0;1027;6.64;stop;;
+V2 (32k, Volltext);yun2024:527;leer;2;0;0;2;0;446;2.11;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:528;vollstaendig;2;2;0;0;0;569;2.14;stop;;
+V2 (32k, Volltext);yun2024:529;vollstaendig;6;6;0;0;0;868;2.92;stop;;
+V2 (32k, Volltext);yun2024:526;vollstaendig;6;6;0;0;0;3015;15.56;stop;;
+V2 (32k, Volltext);yun2024:531;vollstaendig;6;4;0;2;0;858;3.77;stop;;
+V2 (32k, Volltext);yun2024:530;vollstaendig;2;2;0;0;2;1639;6.52;stop;;
+V2 (32k, Volltext);yun2024:532;vollstaendig;6;4;0;2;0;641;3.19;stop;;
+V2 (32k, Volltext);yun2024:534;vollstaendig;6;6;0;0;0;1004;3.64;stop;;
+V2 (32k, Volltext);yun2024:533;vollstaendig;2;0;2;0;0;1082;4.83;stop;;
+V2 (32k, Volltext);yun2024:535;vollstaendig;4;4;0;0;0;406;1.89;stop;;
+V2 (32k, Volltext);yun2024:536;vollstaendig;6;6;0;0;0;548;3.11;stop;;
+V2 (32k, Volltext);yun2024:537;vollstaendig;4;4;0;0;0;515;1.81;stop;;
+V2 (32k, Volltext);yun2024:539;vollstaendig;4;4;0;0;0;388;1.61;stop;;
+V2 (32k, Volltext);yun2024:538;vollstaendig;4;4;0;0;0;493;1.73;stop;;
+V2 (32k, Volltext);yun2024:525;token_limit;6;0;0;6;0;32000;86.19;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:540;vollstaendig;4;4;0;0;0;319;1.28;stop;;
+V2 (32k, Volltext);yun2024:541;vollstaendig;4;4;0;0;0;471;2.06;stop;;
+V2 (32k, Volltext);yun2024:542;vollstaendig;4;4;0;0;0;586;2.8;stop;;
+V2 (32k, Volltext);yun2024:543;vollstaendig;4;4;0;0;0;587;1.94;stop;;
+V2 (32k, Volltext);yun2024:544;vollstaendig;6;6;0;0;0;469;1.75;stop;;
+V2 (32k, Volltext);yun2024:547;vollstaendig;4;2;2;0;0;596;2.06;stop;;
+V2 (32k, Volltext);yun2024:546;vollstaendig;4;2;2;0;0;778;2.98;stop;;
+V2 (32k, Volltext);yun2024:548;vollstaendig;4;2;2;0;0;722;4.25;stop;;
+V2 (32k, Volltext);yun2024:550;vollstaendig;6;6;0;0;0;740;2.88;stop;;
+V2 (32k, Volltext);yun2024:551;vollstaendig;6;6;0;0;0;634;2.23;stop;;
+V2 (32k, Volltext);yun2024:552;vollstaendig;6;6;0;0;0;629;2.17;stop;;
+V2 (32k, Volltext);yun2024:553;vollstaendig;6;6;0;0;0;706;2.5;stop;;
+V2 (32k, Volltext);yun2024:554;vollstaendig;6;6;0;0;0;487;1.59;stop;;
+V2 (32k, Volltext);yun2024:545;vollstaendig;6;6;0;0;0;4333;20.72;stop;;
+V2 (32k, Volltext);yun2024:555;vollstaendig;6;6;0;0;0;715;2.66;stop;;
+V2 (32k, Volltext);yun2024:549;vollstaendig;2;2;0;0;0;6668;27.91;stop;;
+V2 (32k, Volltext);yun2024:556;token_limit;6;0;0;6;0;32000;178.2;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:557;token_limit;6;0;0;6;0;32000;179.83;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:560;vollstaendig;2;2;0;0;1;859;3.97;stop;;
+V2 (32k, Volltext);yun2024:561;vollstaendig;2;2;0;0;0;1478;6.83;stop;;
+V2 (32k, Volltext);yun2024:562;vollstaendig;2;2;0;0;0;1004;4.8;stop;;
+V2 (32k, Volltext);yun2024:559;vollstaendig;6;2;0;4;0;5406;30.58;stop;;
+V2 (32k, Volltext);yun2024:563;vollstaendig;2;2;0;0;0;2003;17.05;stop;;
+V2 (32k, Volltext);yun2024:564;vollstaendig;2;2;0;0;0;1162;6.66;stop;;
+V2 (32k, Volltext);yun2024:565;vollstaendig;2;2;0;0;0;1072;6.16;stop;;
+V2 (32k, Volltext);yun2024:566;vollstaendig;2;2;0;0;0;1774;9.14;stop;;
+V2 (32k, Volltext);yun2024:568;vollstaendig;4;4;0;0;0;519;2.41;stop;;
+V2 (32k, Volltext);yun2024:567;vollstaendig;6;2;4;0;0;1956;9.72;stop;;
+V2 (32k, Volltext);yun2024:569;vollstaendig;2;2;0;0;0;1813;8.48;stop;;
+V2 (32k, Volltext);yun2024:571;vollstaendig;2;2;0;0;0;1399;6.17;stop;;
+V2 (32k, Volltext);yun2024:570;vollstaendig;2;2;0;0;0;2687;13.66;stop;;
+V2 (32k, Volltext);yun2024:572;vollstaendig;6;2;4;0;0;2902;49.0;stop;;
+V2 (32k, Volltext);yun2024:574;vollstaendig;2;2;0;0;0;517;3.08;stop;;
+V2 (32k, Volltext);yun2024:575;vollstaendig;2;2;0;0;0;525;2.92;stop;;
+V2 (32k, Volltext);yun2024:576;vollstaendig;2;2;0;0;0;506;3.12;stop;;
+V2 (32k, Volltext);yun2024:577;vollstaendig;2;2;0;0;0;629;3.12;stop;;
+V2 (32k, Volltext);yun2024:558;token_limit;6;0;0;6;0;32000;294.17;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:579;vollstaendig;2;2;0;0;0;463;2.14;stop;;
+V2 (32k, Volltext);yun2024:580;vollstaendig;2;2;0;0;0;1545;7.41;stop;;
+V2 (32k, Volltext);yun2024:581;vollstaendig;2;2;0;0;2;1057;4.17;stop;;
+V2 (32k, Volltext);yun2024:578;vollstaendig;2;2;0;0;0;631;17.89;stop;;
+V2 (32k, Volltext);yun2024:573;vollstaendig;6;2;4;0;0;9827;80.38;stop;;
+V2 (32k, Volltext);yun2024:584;vollstaendig;2;2;0;0;0;1422;6.48;stop;;
+V2 (32k, Volltext);yun2024:585;vollstaendig;2;2;0;0;0;1267;6.19;stop;;
+V2 (32k, Volltext);yun2024:583;vollstaendig;2;2;0;0;0;2616;15.26;stop;;
+V2 (32k, Volltext);yun2024:586;vollstaendig;6;6;0;0;0;1655;8.33;stop;;
+V2 (32k, Volltext);yun2024:587;vollstaendig;4;2;2;0;0;5585;28.84;stop;;
+V2 (32k, Volltext);yun2024:589;vollstaendig;2;2;0;0;0;1298;5.78;stop;;
+V2 (32k, Volltext);yun2024:588;vollstaendig;4;2;2;0;0;5190;28.61;stop;;
+V2 (32k, Volltext);yun2024:590;vollstaendig;2;2;0;0;0;1356;5.42;stop;;
+V2 (32k, Volltext);yun2024:591;vollstaendig;2;2;0;0;0;1399;6.2;stop;;
+V2 (32k, Volltext);yun2024:592;vollstaendig;2;2;0;0;0;1194;5.28;stop;;
+V2 (32k, Volltext);yun2024:593;vollstaendig;2;2;0;0;0;1316;5.51;stop;;
+V2 (32k, Volltext);yun2024:594;vollstaendig;2;2;0;0;0;992;4.52;stop;;
+V2 (32k, Volltext);yun2024:595;vollstaendig;2;2;0;0;0;1541;7.64;stop;;
+V2 (32k, Volltext);yun2024:597;vollstaendig;2;2;0;0;2;1689;8.12;stop;;
+V2 (32k, Volltext);yun2024:596;vollstaendig;2;2;0;0;2;2902;14.48;stop;;
+V2 (32k, Volltext);yun2024:598;vollstaendig;2;2;0;0;0;1129;5.34;stop;;
+V2 (32k, Volltext);yun2024:599;vollstaendig;2;2;0;0;0;1304;6.25;stop;;
+V2 (32k, Volltext);yun2024:601;vollstaendig;2;2;0;0;0;697;3.53;stop;;
+V2 (32k, Volltext);yun2024:600;vollstaendig;2;2;0;0;0;1847;10.11;stop;;
+V2 (32k, Volltext);yun2024:603;vollstaendig;2;2;0;0;0;974;6.49;stop;;
+V2 (32k, Volltext);yun2024:604;vollstaendig;2;2;0;0;0;1146;4.98;stop;;
+V2 (32k, Volltext);yun2024:605;vollstaendig;2;2;0;0;2;1400;5.7;stop;;
+V2 (32k, Volltext);yun2024:606;vollstaendig;2;2;0;0;2;1374;5.78;stop;;
+V2 (32k, Volltext);yun2024:607;vollstaendig;2;2;0;0;0;1895;9.3;stop;;
+V2 (32k, Volltext);yun2024:608;vollstaendig;2;2;0;0;0;1196;5.56;stop;;
+V2 (32k, Volltext);yun2024:609;vollstaendig;2;2;0;0;0;1027;4.62;stop;;
+V2 (32k, Volltext);yun2024:610;vollstaendig;2;2;0;0;0;1819;8.2;stop;;
+V2 (32k, Volltext);yun2024:611;vollstaendig;2;2;0;0;0;1274;6.08;stop;;
+V2 (32k, Volltext);yun2024:612;vollstaendig;2;2;0;0;0;1006;4.77;stop;;
+V2 (32k, Volltext);yun2024:613;vollstaendig;2;2;0;0;0;1146;5.31;stop;;
+V2 (32k, Volltext);yun2024:602;vollstaendig;2;2;0;0;0;1344;73.33;stop;;
+V2 (32k, Volltext);yun2024:614;vollstaendig;2;2;0;0;2;2200;10.08;stop;;
+V2 (32k, Volltext);yun2024:615;vollstaendig;4;0;2;2;0;2619;12.33;stop;;
+V2 (32k, Volltext);yun2024:617;vollstaendig;4;0;2;2;0;3418;16.2;stop;;
+V2 (32k, Volltext);yun2024:616;vollstaendig;4;0;2;2;0;4498;22.5;stop;;
+V2 (32k, Volltext);yun2024:618;vollstaendig;4;0;2;2;0;1727;7.94;stop;;
+V2 (32k, Volltext);yun2024:619;vollstaendig;4;0;2;2;0;4614;21.17;stop;;
+V2 (32k, Volltext);yun2024:620;vollstaendig;4;0;2;2;0;3780;16.49;stop;;
+V2 (32k, Volltext);yun2024:621;vollstaendig;4;4;0;0;0;249;1.2;stop;;
+V2 (32k, Volltext);yun2024:622;vollstaendig;4;4;0;0;0;336;1.36;stop;;
+V2 (32k, Volltext);yun2024:623;vollstaendig;4;4;0;0;0;417;1.75;stop;;
+V2 (32k, Volltext);yun2024:582;token_limit;2;0;0;2;0;32000;262.38;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:626;vollstaendig;2;0;0;2;4;15293;74.92;stop;;
+V2 (32k, Volltext);yun2024:627;vollstaendig;4;4;0;0;0;1250;5.01;stop;;
+V2 (32k, Volltext);yun2024:628;vollstaendig;4;4;0;0;0;2095;7.0;stop;;
+V2 (32k, Volltext);yun2024:625;vollstaendig;2;0;2;0;2;24756;128.58;stop;;
+V2 (32k, Volltext);yun2024:624;token_limit;2;0;0;2;0;32000;236.42;length;length_ohne_ergebnis;kein_json
+V2 (32k, Volltext);yun2024:631;vollstaendig;4;4;0;0;0;484;2.05;stop;;
+V2 (32k, Volltext);yun2024:632;vollstaendig;4;4;0;0;0;573;2.22;stop;;
+V2 (32k, Volltext);yun2024:633;vollstaendig;4;4;0;0;0;537;1.98;stop;;
+V2 (32k, Volltext);yun2024:634;vollstaendig;6;4;2;0;0;2537;11.06;stop;;
+V2 (32k, Volltext);yun2024:635;vollstaendig;4;4;0;0;2;814;3.19;stop;;
+V2 (32k, Volltext);yun2024:636;vollstaendig;4;4;0;0;2;1222;6.2;stop;;
+V2 (32k, Volltext);yun2024:630;vollstaendig;4;4;0;0;2;12376;137.28;stop;;
+V2 (32k, Volltext);yun2024:638;vollstaendig;2;0;0;2;2;1301;7.12;stop;;
+V2 (32k, Volltext);yun2024:639;vollstaendig;2;2;0;0;0;869;4.86;stop;;
+V2 (32k, Volltext);yun2024:640;vollstaendig;2;2;0;0;0;749;4.25;stop;;
+V2 (32k, Volltext);yun2024:641;vollstaendig;4;4;0;0;0;395;2.3;stop;;
+V2 (32k, Volltext);yun2024:637;vollstaendig;2;1;1;0;0;1917;22.72;stop;;
+V2 (32k, Volltext);yun2024:642;vollstaendig;4;4;0;0;0;643;3.12;stop;;
+V2 (32k, Volltext);yun2024:644;vollstaendig;2;1;1;0;4;2412;12.61;stop;;
+V2 (32k, Volltext);yun2024:629;vollstaendig;4;4;0;0;0;5426;173.0;stop;;
+V2 (32k, Volltext);yun2024:643;vollstaendig;2;0;2;0;4;3059;16.7;stop;;
+V2 (32k, Volltext);yun2024:645;vollstaendig;6;6;0;0;0;292;1.56;stop;;
+V2 (32k, Volltext);yun2024:646;vollstaendig;6;6;0;0;0;327;1.66;stop;;
+V2 (32k, Volltext);yun2024:647;vollstaendig;6;6;0;0;0;320;1.67;stop;;
+V2 (32k, Volltext);yun2024:648;vollstaendig;0;0;0;0;2;438;2.27;stop;;
+V2 (32k, Volltext);yun2024:649;vollstaendig;0;0;0;0;2;477;2.22;stop;;
+V2 (32k, Volltext);yun2024:652;vollstaendig;0;0;0;0;4;254;2.31;stop;;
+V2 (32k, Volltext);yun2024:653;vollstaendig;0;0;0;0;2;703;6.86;stop;;
+V2 (32k, Volltext);yun2024:654;vollstaendig;0;0;0;0;4;1220;6.0;stop;;
+V2 (32k, Volltext);yun2024:655;vollstaendig;4;4;0;0;2;529;2.49;stop;;
+V2 (32k, Volltext);yun2024:656;vollstaendig;4;4;0;0;2;735;3.11;stop;;
+V2 (32k, Volltext);yun2024:657;vollstaendig;4;0;4;0;2;1040;4.23;stop;;
+V2 (32k, Volltext);yun2024:650;vollstaendig;0;0;0;0;2;531;2.55;stop;;
+V2 (32k, Volltext);yun2024:658;vollstaendig;0;0;0;0;2;834;93.25;stop;;
+V2 (32k, Volltext);yun2024:659;vollstaendig;4;4;0;0;2;896;193.48;stop;;
+V2 (32k, Volltext);yun2024:660;vollstaendig;0;0;0;0;6;591;157.84;stop;;
+V2 (32k, Volltext);yun2024:651;vollstaendig;0;0;0;0;2;1762;91.5;stop;;
+V2 (32k, Volltext);yun2024:661;vollstaendig;4;3;1;0;0;2334;180.08;stop;;
+V2 (32k, Volltext);yun2024:664;vollstaendig;6;2;4;0;0;2207;266.99;stop;;
+V2 (32k, Volltext);yun2024:662;technischer_fehler;2;0;0;2;0;0;300.05;;json_kaputt;kein_json
+V2 (32k, Volltext);yun2024:665;vollstaendig;6;2;4;0;0;8238;2.2;stop;;
+V2 (32k, Volltext);yun2024:663;vollstaendig;2;1;1;0;0;8382;269.03;stop;;
+V2 (32k, Volltext);yun2024:666;vollstaendig;6;2;4;0;0;2338;145.69;stop;;
+V2 (32k, Volltext);yun2024:668;vollstaendig;6;2;4;0;0;3657;181.52;stop;;
+V2 (32k, Volltext);yun2024:667;vollstaendig;6;2;4;0;0;4507;202.59;stop;;
+V2 (32k, Volltext);yun2024:669;vollstaendig;6;2;4;0;0;1785;252.36;stop;;
+V2 (32k, Volltext);yun2024:671;technischer_fehler;2;0;0;2;0;0;300.06;;json_kaputt;kein_json
+V2 (32k, Volltext);yun2024:670;technischer_fehler;2;0;0;2;0;0;300.05;;json_kaputt;kein_json
+V2 (32k, Volltext);yun2024:672;technischer_fehler;2;0;0;2;0;0;300.03;;json_kaputt;kein_json
+V2 (32k, Volltext);yun2024:673;vollstaendig;6;6;0;0;0;2344;282.95;stop;;
+V2 (32k, Volltext);yun2024:676;vollstaendig;6;4;2;0;2;4267;204.7;stop;;
+V2 (32k, Volltext);yun2024:677;vollstaendig;2;2;0;0;0;1517;10.03;stop;;
+V2 (32k, Volltext);yun2024:678;vollstaendig;2;2;0;0;0;5458;44.3;stop;;
+V2 (32k, Volltext);yun2024:679;vollstaendig;6;5;1;0;0;4204;79.0;stop;;
+V2 (32k, Volltext);yun2024:674;technischer_fehler;6;0;0;6;0;0;300.02;;json_kaputt;kein_json
+V2 (32k, Volltext);yun2024:681;vollstaendig;6;2;4;0;0;618;3.56;stop;;
+V2 (32k, Volltext);yun2024:680;vollstaendig;6;3;3;0;0;1509;9.89;stop;;
+V2 (32k, Volltext);yun2024:683;vollstaendig;6;3;3;0;0;1800;10.0;stop;;
+V2 (32k, Volltext);yun2024:684;vollstaendig;6;2;4;0;0;907;4.75;stop;;
+V2 (32k, Volltext);yun2024:682;vollstaendig;6;4;2;0;0;6138;42.34;stop;;
+V2 (32k, Volltext);yun2024:685;vollstaendig;2;0;2;0;4;5625;35.3;stop;;
+V2 (32k, Volltext);yun2024:687;vollstaendig;2;0;2;0;0;3807;22.97;stop;;
+V2 (32k, Volltext);yun2024:686;vollstaendig;2;0;2;0;4;6150;33.19;stop;;
+V2 (32k, Volltext);yun2024:688;leer;2;0;0;2;0;966;6.05;stop;;keine_verwertbaren_zellen
+V2 (32k, Volltext);yun2024:689;vollstaendig;4;4;0;0;0;1052;5.64;stop;;
+V2 (32k, Volltext);yun2024:690;vollstaendig;4;4;0;0;0;514;2.83;stop;;
+V2 (32k, Volltext);yun2024:691;vollstaendig;4;4;0;0;0;475;2.67;stop;;
+V2 (32k, Volltext);yun2024:692;vollstaendig;2;2;0;0;0;565;3.83;stop;;
+V2 (32k, Volltext);yun2024:694;vollstaendig;4;2;0;2;0;737;4.83;stop;;
+V2 (32k, Volltext);yun2024:695;vollstaendig;2;2;0;0;0;486;2.83;stop;;
+V2 (32k, Volltext);yun2024:696;vollstaendig;2;2;0;0;0;457;2.69;stop;;
+V2 (32k, Volltext);yun2024:693;vollstaendig;4;2;0;2;0;2203;15.08;stop;;
+V2 (32k, Volltext);yun2024:697;vollstaendig;2;2;0;0;0;730;4.09;stop;;
+V2 (32k, Volltext);yun2024:698;vollstaendig;2;2;0;0;0;502;3.03;stop;;
+V2 (32k, Volltext);yun2024:699;vollstaendig;2;2;0;0;0;575;2.98;stop;;
+V2 (32k, Volltext);yun2024:675;vollstaendig;6;4;2;0;0;36542;193.48;stop;;

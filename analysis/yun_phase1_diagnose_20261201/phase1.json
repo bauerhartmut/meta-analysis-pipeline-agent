@@ -1,0 +1,153 @@
+{
+  "v7": {
+    "label": "v7 (8k, Lauf 20261117)",
+    "predictions": "public_benchmark/extended_benchmark/runs/glm_auswertung_20261117/predictions.jsonl",
+    "records": "public_benchmark/extended_benchmark/yun_full/records/yun699.jsonl",
+    "text_chars_median": 14179,
+    "gesamt": {
+      "records": 699,
+      "gold": 2773,
+      "korrekt": 1840,
+      "falsch": 281,
+      "nie_genannt": 652,
+      "ohne_gold": 115,
+      "auslassungsrate": 0.235124,
+      "tokens": 1934079,
+      "sekunden": 14631.4
+    },
+    "gruppen": {
+      "vollstaendig": {
+        "records": 559,
+        "gold": 2306,
+        "korrekt": 1840,
+        "falsch": 281,
+        "nie_genannt": 185,
+        "ohne_gold": 115,
+        "auslassungsrate": 0.080225,
+        "anteil_aller_auslassungen": 0.283742,
+        "tokens": 1055068,
+        "sekunden": 8267.7,
+        "tokens_je_record": 1887.0
+      },
+      "token_limit": {
+        "records": 103,
+        "gold": 423,
+        "korrekt": 0,
+        "falsch": 0,
+        "nie_genannt": 423,
+        "ohne_gold": 0,
+        "auslassungsrate": 1.0,
+        "anteil_aller_auslassungen": 0.648773,
+        "tokens": 824000,
+        "sekunden": 5642.2,
+        "tokens_je_record": 8000.0
+      },
+      "technischer_fehler": {
+        "records": 1,
+        "gold": 4,
+        "korrekt": 0,
+        "falsch": 0,
+        "nie_genannt": 4,
+        "ohne_gold": 0,
+        "auslassungsrate": 1.0,
+        "anteil_aller_auslassungen": 0.006135,
+        "tokens": 0,
+        "sekunden": 300.0,
+        "tokens_je_record": 0.0
+      },
+      "leer": {
+        "records": 36,
+        "gold": 40,
+        "korrekt": 0,
+        "falsch": 0,
+        "nie_genannt": 40,
+        "ohne_gold": 0,
+        "auslassungsrate": 1.0,
+        "anteil_aller_auslassungen": 0.06135,
+        "tokens": 55011,
+        "sekunden": 421.5,
+        "tokens_je_record": 1528.0
+      }
+    },
+    "falsch_profil": {
+      "sonstiges": 249,
+      "anderer_arm": 31,
+      "anderes_feld": 1
+    }
+  },
+  "v2": {
+    "label": "V2 (32k, Volltext)",
+    "predictions": "public_benchmark/extended_benchmark/runs/glm_volltext699_v2_20261121/predictions.jsonl",
+    "records": "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl",
+    "text_chars_median": 29181,
+    "gesamt": {
+      "records": 699,
+      "gold": 2773,
+      "korrekt": 2025,
+      "falsch": 359,
+      "nie_genannt": 389,
+      "ohne_gold": 190,
+      "auslassungsrate": 0.140281,
+      "tokens": 2209727,
+      "sekunden": 15222.2
+    },
+    "gruppen": {
+      "vollstaendig": {
+        "records": 648,
+        "gold": 2657,
+        "korrekt": 2025,
+        "falsch": 359,
+        "nie_genannt": 273,
+        "ohne_gold": 190,
+        "auslassungsrate": 0.102747,
+        "anteil_aller_auslassungen": 0.701799,
+        "tokens": 1706890,
+        "sekunden": 11079.9,
+        "tokens_je_record": 2634.0
+      },
+      "token_limit": {
+        "records": 14,
+        "gold": 66,
+        "korrekt": 0,
+        "falsch": 0,
+        "nie_genannt": 66,
+        "ohne_gold": 0,
+        "auslassungsrate": 1.0,
+        "anteil_aller_auslassungen": 0.169666,
+        "tokens": 448000,
+        "sekunden": 2388.8,
+        "tokens_je_record": 32000.0
+      },
+      "technischer_fehler": {
+        "records": 5,
+        "gold": 14,
+        "korrekt": 0,
+        "falsch": 0,
+        "nie_genannt": 14,
+        "ohne_gold": 0,
+        "auslassungsrate": 1.0,
+        "anteil_aller_auslassungen": 0.03599,
+        "tokens": 0,
+        "sekunden": 1500.2,
+        "tokens_je_record": 0.0
+      },
+      "leer": {
+        "records": 32,
+        "gold": 36,
+        "korrekt": 0,
+        "falsch": 0,
+        "nie_genannt": 36,
+        "ohne_gold": 0,
+        "auslassungsrate": 1.0,
+        "anteil_aller_auslassungen": 0.092545,
+        "tokens": 54837,
+        "sekunden": 253.4,
+        "tokens_je_record": 1714.0
+      }
+    },
+    "falsch_profil": {
+      "sonstiges": 322,
+      "anderer_arm": 37
+    }
+  }
+}
