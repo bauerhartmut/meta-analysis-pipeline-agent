@@ -10,18 +10,21 @@ Status: erster Datensatz, eingefroren am 2026-12-04, Version 2.0.0.
 | Kennzahl | Wert |
 | --- | ---: |
 | Gold-Studien (Clean + Challenge) | 18 |
-| Gold-Zeilen | 155 |
+| Gold-Zeilen | 135 |
 | Clean Gold (Studien / Zeilen) | 6 / 28 |
-| Challenge Set (Studien / Zeilen) | 15 / 127 |
-| Studien mit mindestens einer dokumentierten Zeile | 77 |
-| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 806 |
-| Quarantaene (Studien) | 666 |
+| Challenge Set (Studien / Zeilen) | 15 / 107 |
+| Studien in beiden Datensaetzen | 3 |
+| Studien mit mindestens einer dokumentierten Zeile | 79 |
+| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 851 |
+| Quarantaene (Studien) | 664 |
 
 **Die 50-Studien-Zielmarke ist unter der strengen Bindungsregel nicht
-erreicht.** Frueher standen 77 Studien im Datensatz; davon hatten 616
-Challenge-Zeilen keine belegte Armidentitaet oder Gruppengroesse. Diese
-Zeilen sind jetzt als `values_only` aus dem Gold ausgeschlossen. Die Gruende
-und der naechste Hebel stehen in `reports/datenbericht.md`.
+erreicht, und die 70/30-Verteilung ist mit 28/135 = 20,7 % Clean und
+79,3 % Challenge invertiert.** Frueher standen 77 Studien im Datensatz; 825
+Challenge-Zeilen hatten keine belegte Armidentitaet, Gruppengroesse oder
+Zeitpunkt. Diese Zeilen sind jetzt als `values_only` aus dem Gold
+geschlossen. Die Gruende und der naechste Hebel stehen in
+`reports/datenbericht.md`.
 
 ## Struktur
 

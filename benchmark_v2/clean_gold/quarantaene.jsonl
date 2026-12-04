@@ -309,7 +309,6 @@
 {"study_id": "NCT01490502", "reasons": ["kein_vergleichsarm"], "outcomes": 13, "rows": 0}
 {"study_id": "NCT01502956", "reasons": ["kein_vergleichsarm"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT01509547", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 5, "rows": 0}
-{"study_id": "NCT01513590", "reasons": ["publikation_ohne_werte"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT01516346", "reasons": ["kein_vergleichsarm"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT01526356", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT01527513", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
@@ -655,7 +654,6 @@
 {"study_id": "NCT05139030", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT05232825", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT05233761", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT05308979", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT05350969", "reasons": ["arm_bindung_unklar"], "outcomes": 41, "rows": 0}
 {"study_id": "NCT05396014", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT05452239", "reasons": ["arm_bindung_unklar"], "outcomes": 54, "rows": 0}

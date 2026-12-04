@@ -1,10 +1,10 @@
 {
- "created_at": "2026-12-04T11:50:24Z",
+ "created_at": "2026-12-04T12:19:40Z",
  "seed": 20261204,
- "rows_total": 155,
- "sample_size": 16,
+ "rows_total": 135,
+ "sample_size": 14,
  "sample_clean": 3,
- "sample_challenge": 13,
+ "sample_challenge": 11,
  "rows_with_problems": 0,
  "problems_total": 0,
  "problems": []

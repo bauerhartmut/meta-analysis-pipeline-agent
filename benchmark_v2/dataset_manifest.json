@@ -1,16 +1,16 @@
 {
  "version": "2.0.0",
- "built_at": "2026-12-04T11:50:25Z",
+ "built_at": "2026-12-04T12:19:40Z",
  "gold": {
   "studies": 18,
-  "rows": 155,
+  "rows": 135,
   "clean_gold": {
    "studies": 6,
    "rows": 28
   },
   "challenge_set": {
    "studies": 15,
-   "rows": 127
+   "rows": 107
   },
   "study_ids": [
    "NCT00286182",
@@ -34,55 +34,55 @@
   ]
  },
  "values_only": {
-  "studies": 73,
-  "rows": 806
+  "studies": 75,
+  "rows": 851
  },
  "files": [
   {
    "file": "clean_gold/effects.jsonl",
-   "sha256": "7c07ad0d97d367b41804dbf044c9496bc60c08e7ccb5d797ceac6d8b0d6a7972",
+   "sha256": "9dbde8e201b156f9cc6cf307b218ff56527933b50f47b536de9a0a4fe491f1a9",
    "rows": 28,
    "studies": 6,
    "dataset": "clean_gold"
   },
   {
    "file": "challenge_set/effects.jsonl",
-   "sha256": "a85d27f6707c14e2b2c643ea781ac04861c2a9b17d3c570c7e29c67e8f55344d",
-   "rows": 127,
+   "sha256": "58e268219a16559ef874c66629df47ea993682fc7b61c4e04bcef4cdb0a95874",
+   "rows": 107,
    "studies": 15,
    "dataset": "challenge_set"
   },
   {
    "file": "challenge_set/values_only.jsonl",
-   "sha256": "9b6b96da5e7d28cb00dab8153022672319737b5212087ddbaf88b6a110c5a108",
-   "rows": 806,
-   "studies": 73,
+   "sha256": "2a0201a59c9202b9f3005bf7a2949f83408d0de1be0dc7ef786606a3c2ebb6cd",
+   "rows": 851,
+   "studies": 75,
    "dataset": "values_only"
   },
   {
    "file": "clean_gold/studies.jsonl",
-   "sha256": "296226902fe2c8246774e3411cf8015069874bb08a46c704ddfc8cd220417772",
+   "sha256": "a191e7b842d79bf9fed9241bfbfcbc2f935b0ce790a83045efa1c91eb5986497",
    "rows": 6,
    "studies": 6,
    "dataset": "clean_gold"
   },
   {
    "file": "challenge_set/studies.jsonl",
-   "sha256": "9be74f0d2987ab923540d0d44f3c5451e355bfefe8df56a3757d46c9a3dce288",
+   "sha256": "6a839d157169c92e007c779861517e9c82402de858f1d267a04099bd50270765",
    "rows": 15,
    "studies": 15,
    "dataset": "challenge_set"
   },
   {
    "file": "challenge_set/values_only_studies.jsonl",
-   "sha256": "42ecd74fc670fdf9a4de60d3c07234b09b8a27bb7d5d68a9d735fe23227ce3b6",
-   "rows": 73,
-   "studies": 73,
+   "sha256": "3b6931084590d7e778c5d4f15700e365aa158e915a3b7cf3d76fce09dbf519be",
+   "rows": 75,
+   "studies": 75,
    "dataset": "values_only"
   },
   {
    "file": "splits/splits.json",
-   "sha256": "7fd74f48c4e77dd6a704839aa4f251faa2d397b203d7f49657ede8abb88c7688",
+   "sha256": "1d72a7d35e436f56b12a72b52464862583092d7b260affc93ac8e4d611fd8810",
    "rows": null,
    "studies": null,
    "dataset": "splits"

@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import argparse
 import gzip
+import hashlib
+import json
 import re
 import shutil
 from decimal import Decimal
@@ -225,6 +227,8 @@ def match_requirements(tokens: list[tuple[str, str]], reqs: list[dict]) -> list[
 
 
 def req_for(value: Decimal, kind: str, integer_only: bool, allow_zero: bool) -> dict:
+    if not isinstance(value, Decimal):
+        value = Decimal(str(value))
     return {
         "kind": kind,
         "value": value,
@@ -474,6 +478,19 @@ def find_evidence(
         labels_in_table = label_present(table_norm, exp, comp) and label_present(
             table_norm, comp, exp
         )
+        column_texts: dict[int, list[str]] = {}
+        for other_row in table.get("rows", []):
+            for ci, group in enumerate(other_row.get("cell_tokens", [])):
+                text = " ".join(raw for _tok, raw in group)
+                if text.strip():
+                    column_texts.setdefault(ci, []).append(text)
+        table_label_cols = {
+            ci
+            for ci, texts in column_texts.items()
+            if texts
+            and sum(1 for text in texts if re.search(r"[A-Za-z]", text)) / len(texts)
+            >= 0.6
+        }
         table_outcome = has_outcome_token(table_norm, outcome_tokens)
         table_n = n_in_table(table, exp, comp)
         for row in table.get("rows", []):
@@ -486,20 +503,47 @@ def find_evidence(
                 " ".join(raw for _tok, raw in group)
                 for group in row.get("cell_tokens", [])
             ]
-            label_cols = {
+            label_cols = table_label_cols | {
                 ci
                 for ci, text in enumerate(cell_texts)
                 if has_outcome_token(norm_label(text), outcome_tokens)
             }
-            flat: list[tuple[str, str]] = []
-            cell_of: list[int] = []
-            for ci, group in enumerate(row.get("cell_tokens", [])):
-                if ci in label_cols:
-                    continue
-                for tok in group:
-                    flat.append(tok)
-                    cell_of.append(ci)
-            hits = match_requirements(flat, reqs)
+            # Je Arm zuerst alle Anforderungen in einer Zelle suchen
+            # (Mittelwert und Streuung stehen oft gemeinsam in einer Zelle).
+            # Das verhindert, dass eine Streuung aus einer fremden Armspalte
+            # gezogen wird.
+            exp_reqs = requirement_list(exp)
+            comp_reqs = requirement_list(comp)
+
+            def single_cell(
+                arm_reqs: list[dict],
+            ) -> tuple[int, list[tuple[str, str]], list[int]] | None:
+                for ci, group in enumerate(row.get("cell_tokens", [])):
+                    if ci in label_cols:
+                        continue
+                    local_hits = match_requirements(group, arm_reqs)
+                    if local_hits is not None:
+                        return ci, group, local_hits
+                return None
+
+            exp_single = single_cell(exp_reqs)
+            comp_single = single_cell(comp_reqs)
+            if exp_single is not None and comp_single is not None:
+                exp_ci, exp_group, exp_hits = exp_single
+                comp_ci, comp_group, comp_hits = comp_single
+                flat = exp_group + comp_group
+                cell_of = [exp_ci] * len(exp_group) + [comp_ci] * len(comp_group)
+                hits = exp_hits + [len(exp_group) + i for i in comp_hits]
+            else:
+                flat = []
+                cell_of = []
+                for ci, group in enumerate(row.get("cell_tokens", [])):
+                    if ci in label_cols:
+                        continue
+                    for tok in group:
+                        flat.append(tok)
+                        cell_of.append(ci)
+                hits = match_requirements(flat, reqs)
             if hits is None:
                 continue
             columns = sorted(
@@ -514,6 +558,16 @@ def find_evidence(
                     if 0 <= cell_of[hit] < len(cell_texts)
                     else {"column": column, "text": ""}
                 )
+            for arm_key, arm_cells in cells.items():
+                unique: list[dict] = []
+                seen_cells: set[tuple[int, str]] = set()
+                for cell in arm_cells:
+                    marker = (cell["column"], cell["text"])
+                    if marker in seen_cells:
+                        continue
+                    seen_cells.add(marker)
+                    unique.append(cell)
+                cells[arm_key] = unique
             row_label = row.get("text", "").split("|")[0]
             if not re.search(r"[A-Za-z]", row_label):
                 row_label = " ".join(
@@ -914,9 +968,13 @@ def build_rows_for_pub(
                         comp["printed"]["value"],
                         comp["printed"]["sd"],
                     )
+                    row_key = hashlib.sha256(
+                        json.dumps(key, ensure_ascii=False, sort_keys=True).encode("utf-8")
+                    ).hexdigest()[:16]
                     rows.append(
                         {
                             "_key": key,
+                            "row_key": row_key,
                             "_clean_structure": clean_structure,
                             "_clean_evidence": clean_evidence,
                             "dataset": "clean_gold" if clean_ok else "challenge_set",

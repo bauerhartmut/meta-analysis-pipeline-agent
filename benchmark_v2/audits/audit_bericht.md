@@ -6,16 +6,16 @@ nur strukturell geprueft.
 
 ## 1. Verfahren
 
-1. **Automatische Validierung** (`scripts/05_validate.py`): 114.433
+1. **Automatische Validierung** (`scripts/05_validate.py`): 118.243
    Schema-Pruefungen, Re-Derivation jeder Goldzeile aus der Registry-Rohdatei,
    SHA-256-Abgleich, Pruefung der zitierten Tabellenzeile, der
    Publikationszellen und der Split-Abdeckung. Ergebnis: 0 Fehler, 0
    Warnungen.
-2. **Unabhaengige 10-%-Stichprobe** (`scripts/08_audit.py`): 16 von 155
+2. **Unabhaengige 10-%-Stichprobe** (`scripts/08_audit.py`): 14 von 135
    Goldzeilen, geschichtet nach Datensatz, Seed 20261204. Zweiter
    Parser-Pfad (stdlib-ElementTree, eigener Zahlenausdruck, keine
    rowspan-Logik), damit ein Fehler im Produktionsparser auffaellt statt
-   bestaetigt zu werden. Ergebnis: 0 Wertabweichungen (3 Clean, 13
+   bestaetigt zu werden. Ergebnis: 0 Wertabweichungen (3 Clean, 11
    Challenge).
 3. **Manuelle Sicht**: drei Clean-Zeilen und mehrere Challenge-Zeilen wurden
    gegen die gedruckte Tabellenzeile gelesen.
@@ -27,19 +27,25 @@ nicht umgangen:
 
 | Befund | Behebung | Pruefung |
 | --- | --- | --- |
-| CG-0028 zitierte die 6-Monats-Zeile fuer den 6-12-Monats-Endpunkt | Zeitpunkt wird jetzt aus Zeilenlabel/Header abgeleitet; abweichender Zeitpunkt -> `values_only` | CG-0028 ist nicht mehr im Gold |
-| CG-0026/27 banden den Wert 7 an die Label-Spalte "7 or less" | Label-Zellen werden vom Zahlenmatching ausgeschlossen; Publikationszellen je Arm gespeichert | Spalten sind [2,3], nicht [0,3] |
-| 616 Challenge-Zeilen ohne Armidentitaet oder N | aus dem Gold entfernt, nach `values_only.jsonl` verschoben, `verification.status = unbound` | Challenge 127 statt 932 Zeilen |
-| Abdeckungsmatrix zaehlte `parallel` doppelt (1.930 Zeilen bei 967) | Platzhalter entfernt, Interventionsmodell genau einmal gezaehlt | `parallel` 154, `crossover` 1, Summe 155 |
+| Die Zeile aus NCT05399485 mit `timeFrame = "Month 6 through Month 12"` zitierte die 6-Monats-Zeile | Zeitpunkt wird jetzt aus Zeilenlabel/Header abgeleitet; abweichender Zeitpunkt -> `values_only` | Die Zeile ist nicht mehr im Gold |
+| Zwei Zeilen aus NCT01635218 banden den Wert 7 an die Label-Spalte "7 or less" | Label-Zellen werden vom Zahlenmatching ausgeschlossen; Publikationszellen je Arm gespeichert | Keine Goldzelle liegt in einer Label-Spalte |
+| 825 Challenge-Zeilen ohne vollstaendige Arm-/N-/Zeitpunktbindung (davon 616 ohne Arm oder N) | aus dem Gold entfernt, nach `values_only.jsonl` verschoben, `verification.status = unbound` | Challenge 107 statt 932 Zeilen |
+| Abdeckungsmatrix zaehlte `parallel` doppelt (1.930 Zeilen bei 967) | Platzhalter entfernt, Interventionsmodell genau einmal gezaehlt | `parallel` 134, `crossover` 1, Summe 135 |
 | Berichte nannten die falsche Reproduktionsreihenfolge | 04 -> 07 -> 06 -> 05 -> 08 -> 09 | README und Datenbericht korrigiert |
 | Quellenbericht behauptete Einzelfallpruefung fuer Text-Mining | Formulierung korrigiert: Text-Mining verwendet, Unknown ausgeschlossen | Abschnitt 4 |
 | SHA-256-Vergleich in der Validierung war ein No-op | echter Vergleich gegen das Manifest | 0 Fehler |
 | Kein Datensatzmanifest | `scripts/09_manifest.py`, `dataset_manifest.json` mit SHA-256 je Datei | Version 2.0.0 |
 
+Der zweite Audit fand eine weitere Label-Spalten-Bindung: In NCT00811395
+wurde der Wert 3 aus der Label-Zelle "ALT > 3 µL" gelesen. Die Bindung
+bestimmt jetzt Tabellen-Labelspalten (Spalten, in denen mehr als 60 % der
+Zellen Buchstaben enthalten) und schliesst sie vom Zahlenmatching aus. Der
+Fall steht in `values_only`; keine Goldzelle liegt in einer Label-Spalte.
+
 Zusaetzlich wurde die Text-Evidenz aus dem Gold entfernt. Der Ausloeser war
 NCT00771030: In einem Satz ueber Dosierungen und Kohorten wurden die
 Kohortennummern 5 und 4 als TEAE-Ereigniszahlen 5 und 4 gelesen. Solche
-Saetze sind kein Gold. Die 583 Textzeilen stehen jetzt in `values_only`.
+Saetze sind kein Gold. Die 575 Textzeilen stehen jetzt in `values_only`.
 
 ## 3. Manuelle Befunde
 
@@ -65,7 +71,7 @@ Fall ist im Gold nicht mehr enthalten.
 
 ## 4. Diskordanzen
 
-626 vollstaendige Registry-Outcomes hatten in der besten geladenen
+632 vollstaendige Registry-Outcomes hatten in der besten geladenen
 Publikation keine Fundstelle. Sie stehen in `audits/diskordanzen.jsonl` und
 sind nicht als Goldzeile verwendet. Das ist die wichtigste offene Luecke:
 Ein Teil dieser Faelle ist vermutlich in der Primaerpublikation belegt, die
@@ -77,7 +83,7 @@ nicht unter den DERIVED-Referenzen der Registry stand.
   stehen. Sie prueft nicht vollstaendig, ob die Zeile zum richtigen Outcome
   gehoert. Der Outcome-Anker, der Zeitpunktcheck und die manuelle Sicht
   reduzieren dieses Risiko, beseitigen es aber nicht.
-- 583 Wertezeilen mit Fliesstext-Evidenz sind ausgeschlossen; sie sind nicht
+- 575 Wertezeilen mit Fliesstext-Evidenz sind ausgeschlossen; sie sind nicht
   Teil des Goldes und werden nicht als solches gezaehlt.
 - Die Stichprobe ist keine vollstaendige Doppelannotation. Fuer eine
   Veroeffentlichung waere eine unabhaengige zweite Annotation von mindestens

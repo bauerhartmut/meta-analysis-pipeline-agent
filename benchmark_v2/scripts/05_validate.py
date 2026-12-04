@@ -177,6 +177,21 @@ def find_token(tokens: list[tuple[str, str]], value: Decimal, integer_only: bool
     return any(token_matches(tok, value, integer_only, allow_zero) for tok, _raw in tokens)
 
 
+def label_columns(table: dict) -> set[int]:
+    column_texts: dict[int, list[str]] = {}
+    for row in table.get("rows", []):
+        for ci, group in enumerate(row.get("cell_tokens", [])):
+            text = " ".join(raw for _tok, raw in group)
+            if text.strip():
+                column_texts.setdefault(ci, []).append(text)
+    return {
+        ci
+        for ci, texts in column_texts.items()
+        if texts
+        and sum(1 for text in texts if re.search(r"[A-Za-z]", text)) / len(texts) >= 0.6
+    }
+
+
 def main() -> int:
     global CHECKS
     schema_row = read_json(DIRS["schemas"] / "effect_row.schema.json")
@@ -193,6 +208,7 @@ def main() -> int:
     }
     all_rows: list[dict] = []
     seen_ids: set[str] = set()
+    seen_row_keys: set[str] = set()
     seen_keys: set[str] = set()
     for name, folder in datasets.items():
         row_file = "values_only.jsonl" if name == "values_only" else "effects.jsonl"
@@ -206,6 +222,10 @@ def main() -> int:
             if rid in seen_ids:
                 err(f"{path}: doppelte row_id {rid}")
             seen_ids.add(rid)
+            row_key = row.get("row_key")
+            if row_key in seen_row_keys:
+                err(f"{path}: doppelter row_key {row_key}")
+            seen_row_keys.add(row_key)
             all_rows.append(row)
 
     by_study: dict[str, dict[str, int]] = {}
@@ -327,6 +347,7 @@ def main() -> int:
             row_tokens = table["rows"][ri]["tokens"]
             if loc["tier"] == "table_arm_rows" and loc["second_row_index"] is not None:
                 row_tokens = row_tokens + table["rows"][loc["second_row_index"]]["tokens"]
+            label_cols = label_columns(table)
             for side in ("intervention", "comparator"):
                 arm = row[side]
                 for key in ("value", "mean", "sd", "spread", "ci_lower", "ci_upper"):
@@ -342,6 +363,28 @@ def main() -> int:
                     table_tokens = [tok for r in table["rows"] for tok in r["tokens"]]
                     if not find_token(table_tokens, dec(arm["n"]), True, True):
                         err(f"{path}: {side}.n nicht in der Tabelle")
+                for cell in loc["cells"][side]:
+                    if cell["column"] in label_cols:
+                        err(f"{path}: {side} bindet an Label-Spalte {cell['column']}")
+                    cell_tokens = number_tokens(cell["text"])
+                    expected = [
+                        value
+                        for value in (
+                            arm["value"],
+                            arm["mean"],
+                            arm["sd"],
+                            arm["events"],
+                            arm["spread"],
+                            arm["ci_lower"],
+                            arm["ci_upper"],
+                        )
+                        if value is not None
+                    ]
+                    if not any(
+                        find_token(cell_tokens, dec(value), False, True)
+                        for value in expected
+                    ):
+                        err(f"{path}: {side} Zelltext ohne Armwert")
             if loc["columns"]:
                 row_cols = table["rows"][ri]["cols"]
                 if any(c not in row_cols and c not in range(min(row_cols), max(row_cols) + 1) for c in loc["columns"]):
@@ -486,8 +529,12 @@ def main() -> int:
     lines = [
         "# Validierung",
         "",
-        f"- Zeilen: {summary['rows']} (Clean {summary['clean_rows']}, Challenge {summary['challenge_rows']})",
-        f"- Studien: {summary['studies']} (Clean {summary['clean_studies']}, Challenge {summary['challenge_studies']})",
+        f"- Gold-Zeilen: {summary['clean_rows'] + summary['challenge_rows']} "
+        f"(Clean {summary['clean_rows']}, Challenge {summary['challenge_rows']})",
+        f"- Values-only-Zeilen: {summary['values_only_rows']} (nicht Gold)",
+        f"- Studien mit Zeilen: {summary['studies']} "
+        f"(Gold {summary['clean_studies'] + summary['challenge_studies']}, "
+        f"Values-only {summary['values_only_studies']})",
         f"- Schema-Pruefungen: {summary['schema_checks']}",
         f"- Fehler: {summary['errors']}",
         f"- Warnungen: {summary['warnings']}",

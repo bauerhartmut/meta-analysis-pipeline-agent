@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "required": [
     "row_id",
+    "row_key",
     "dataset",
     "study_id",
     "identification",
@@ -20,6 +21,7 @@
   ],
   "properties": {
     "row_id": {"type": "string", "pattern": "^(CG|CH|VO)-[0-9]{4}$"},
+    "row_key": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
     "dataset": {"type": "string", "enum": ["clean_gold", "challenge_set", "values_only"]},
     "study_id": {"type": "string", "pattern": "^NCT[0-9]{8}$"},
     "identification": {
