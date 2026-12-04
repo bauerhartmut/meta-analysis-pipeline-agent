@@ -7,7 +7,7 @@
 {"study_id": "NCT00050778", "reasons": ["arm_bindung_unklar"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT00053703", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT00074581", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
-{"study_id": "NCT00082433", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
+{"study_id": "NCT00082433", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00086385", "reasons": ["messwert_unvollstaendig"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT00087529", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00089661", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
@@ -15,7 +15,8 @@
 {"study_id": "NCT00097773", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00098293", "reasons": ["arm_bindung_unklar"], "outcomes": 18, "rows": 0}
 {"study_id": "NCT00099359", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
-{"study_id": "NCT00103857", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
+{"study_id": "NCT00100165", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
+{"study_id": "NCT00103857", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT00105196", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT00108550", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00113087", "reasons": ["kein_vergleichsarm"], "outcomes": 29, "rows": 0}
@@ -31,13 +32,13 @@
 {"study_id": "NCT00156910", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT00168428", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT00175825", "reasons": ["messwert_unvollstaendig"], "outcomes": 11, "rows": 0}
-{"study_id": "NCT00183092", "reasons": ["publikation_ohne_werte"], "outcomes": 8, "rows": 0}
+{"study_id": "NCT00183092", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT00191282", "reasons": ["arm_bindung_unklar"], "outcomes": 27, "rows": 0}
 {"study_id": "NCT00195663", "reasons": ["arm_bindung_unklar", "kein_vergleichsarm"], "outcomes": 34, "rows": 0}
 {"study_id": "NCT00200902", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00204490", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00213135", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT00213980", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
+{"study_id": "NCT00213980", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00223080", "reasons": ["kein_vergleichsarm"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00233480", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT00234832", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
@@ -49,7 +50,7 @@
 {"study_id": "NCT00271024", "reasons": ["arm_bindung_unklar"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT00282984", "reasons": ["arm_bindung_unklar"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT00285012", "reasons": ["publikation_ohne_werte"], "outcomes": 10, "rows": 0}
-{"study_id": "NCT00289848", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
+{"study_id": "NCT00289848", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00289978", "reasons": ["publikation_ohne_werte"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00293540", "reasons": ["arm_bindung_unklar"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT00296647", "reasons": ["arm_bindung_unklar"], "outcomes": 1, "rows": 0}
@@ -57,7 +58,7 @@
 {"study_id": "NCT00307151", "reasons": ["kein_vergleichsarm"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT00308997", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT00311376", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT00334958", "reasons": ["kein_vergleichsarm"], "outcomes": 4, "rows": 0}
+{"study_id": "NCT00334958", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00344682", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00346216", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00350636", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
@@ -73,7 +74,7 @@
 {"study_id": "NCT00404079", "reasons": ["publikation_ohne_werte"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00404352", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00405821", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
-{"study_id": "NCT00405912", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
+{"study_id": "NCT00405912", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00413660", "reasons": ["arm_bindung_unklar"], "outcomes": 31, "rows": 0}
 {"study_id": "NCT00414167", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00419757", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 16, "rows": 0}
@@ -101,6 +102,7 @@
 {"study_id": "NCT00486811", "reasons": ["arm_bindung_unklar"], "outcomes": 12, "rows": 0}
 {"study_id": "NCT00492336", "reasons": ["kein_vergleichsarm"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT00492349", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
+{"study_id": "NCT00504881", "reasons": ["publikation_ohne_werte"], "outcomes": 23, "rows": 0}
 {"study_id": "NCT00505076", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00515827", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT00518323", "reasons": ["arm_bindung_unklar"], "outcomes": 5, "rows": 0}
@@ -109,7 +111,7 @@
 {"study_id": "NCT00530777", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00536484", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 13, "rows": 0}
 {"study_id": "NCT00537082", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT00537940", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
+{"study_id": "NCT00537940", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT00538590", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT00542178", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00548405", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
@@ -119,7 +121,7 @@
 {"study_id": "NCT00562159", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00565266", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00580840", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 41, "rows": 0}
-{"study_id": "NCT00581256", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
+{"study_id": "NCT00581256", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT00590863", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00594880", "reasons": ["publikation_ohne_werte"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00595868", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
@@ -127,23 +129,26 @@
 {"study_id": "NCT00611026", "reasons": ["arm_bindung_unklar"], "outcomes": 20, "rows": 0}
 {"study_id": "NCT00615459", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00621777", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
-{"study_id": "NCT00623636", "reasons": ["kein_vergleichsarm"], "outcomes": 8, "rows": 0}
+{"study_id": "NCT00623636", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT00631657", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 11, "rows": 0}
-{"study_id": "NCT00642174", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
+{"study_id": "NCT00642174", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT00647348", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT00654368", "reasons": ["arm_bindung_unklar"], "outcomes": 13, "rows": 0}
 {"study_id": "NCT00661362", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
-{"study_id": "NCT00673387", "reasons": ["arm_bindung_unklar"], "outcomes": 27, "rows": 0}
+{"study_id": "NCT00673387", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 27, "rows": 0}
+{"study_id": "NCT00676338", "reasons": ["publikation_ohne_werte"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT00680706", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00702325", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 24, "rows": 0}
+{"study_id": "NCT00702468", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT00718718", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
-{"study_id": "NCT00724126", "reasons": ["publikation_ohne_werte"], "outcomes": 2, "rows": 0}
+{"study_id": "NCT00724126", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00727597", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
-{"study_id": "NCT00731679", "reasons": ["publikation_ohne_werte"], "outcomes": 2, "rows": 0}
+{"study_id": "NCT00731679", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00734617", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT00735072", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT00739596", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT00755716", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
+{"study_id": "NCT00758524", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 15, "rows": 0}
 {"study_id": "NCT00763867", "reasons": ["publikation_ohne_werte"], "outcomes": 45, "rows": 0}
 {"study_id": "NCT00766090", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00767624", "reasons": ["publikation_ohne_werte"], "outcomes": 2, "rows": 0}
@@ -156,12 +161,12 @@
 {"study_id": "NCT00795717", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT00797862", "reasons": ["kein_vergleichsarm"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00798161", "reasons": ["arm_bindung_unklar"], "outcomes": 18, "rows": 0}
-{"study_id": "NCT00798434", "reasons": ["arm_bindung_unklar", "kein_vergleichsarm"], "outcomes": 37, "rows": 0}
+{"study_id": "NCT00798434", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 37, "rows": 0}
 {"study_id": "NCT00802412", "reasons": ["publikation_ohne_werte"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00803049", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
-{"study_id": "NCT00817414", "reasons": ["arm_bindung_unklar", "kein_vergleichsarm"], "outcomes": 11, "rows": 0}
+{"study_id": "NCT00817414", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT00818207", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
-{"study_id": "NCT00819234", "reasons": ["arm_bindung_unklar"], "outcomes": 20, "rows": 0}
+{"study_id": "NCT00819234", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 20, "rows": 0}
 {"study_id": "NCT00824291", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT00824382", "reasons": ["arm_bindung_unklar"], "outcomes": 18, "rows": 0}
 {"study_id": "NCT00835770", "reasons": ["arm_bindung_unklar"], "outcomes": 16, "rows": 0}
@@ -181,7 +186,7 @@
 {"study_id": "NCT00911937", "reasons": ["messwert_unvollstaendig"], "outcomes": 28, "rows": 0}
 {"study_id": "NCT00923091", "reasons": ["arm_bindung_unklar"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT00927394", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 12, "rows": 0}
-{"study_id": "NCT00928070", "reasons": ["publikation_ohne_werte"], "outcomes": 26, "rows": 0}
+{"study_id": "NCT00928070", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 26, "rows": 0}
 {"study_id": "NCT00929110", "reasons": ["publikation_ohne_werte"], "outcomes": 20, "rows": 0}
 {"study_id": "NCT00929864", "reasons": ["publikation_ohne_werte"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT00943618", "reasons": ["arm_bindung_unklar"], "outcomes": 1, "rows": 0}
@@ -199,7 +204,7 @@
 {"study_id": "NCT00988156", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT00989833", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT01003639", "reasons": ["kein_vergleichsarm"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT01008410", "reasons": ["publikation_ohne_werte"], "outcomes": 10, "rows": 0}
+{"study_id": "NCT01008410", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT01009463", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT01010204", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT01011218", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
@@ -238,6 +243,7 @@
 {"study_id": "NCT01193842", "reasons": ["arm_bindung_unklar"], "outcomes": 13, "rows": 0}
 {"study_id": "NCT01194414", "reasons": ["kein_vergleichsarm"], "outcomes": 19, "rows": 0}
 {"study_id": "NCT01194570", "reasons": ["arm_bindung_unklar", "messwert_unvollstaendig"], "outcomes": 7, "rows": 0}
+{"study_id": "NCT01198132", "reasons": ["arm_bindung_unklar"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT01202903", "reasons": ["publikation_ohne_werte"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT01207453", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT01216072", "reasons": ["arm_bindung_unklar"], "outcomes": 10, "rows": 0}
@@ -252,15 +258,15 @@
 {"study_id": "NCT01306032", "reasons": ["arm_bindung_unklar", "kein_vergleichsarm"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01309204", "reasons": ["arm_bindung_unklar"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT01309737", "reasons": ["arm_bindung_unklar"], "outcomes": 53, "rows": 0}
-{"study_id": "NCT01314443", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
+{"study_id": "NCT01314443", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT01334554", "reasons": ["publikation_ohne_werte"], "outcomes": 2, "rows": 0}
-{"study_id": "NCT01335191", "reasons": ["publikation_ohne_werte"], "outcomes": 1, "rows": 0}
+{"study_id": "NCT01335191", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT01340027", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 30, "rows": 0}
 {"study_id": "NCT01344161", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT01350128", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT01354145", "reasons": ["arm_bindung_unklar"], "outcomes": 14, "rows": 0}
 {"study_id": "NCT01370356", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
-{"study_id": "NCT01376557", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
+{"study_id": "NCT01376557", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01377012", "reasons": ["publikation_ohne_werte"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT01377194", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT01382303", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
@@ -268,17 +274,17 @@
 {"study_id": "NCT01392625", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01400477", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT01414244", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT01419535", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
+{"study_id": "NCT01419535", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01422876", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
 {"study_id": "NCT01437397", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT01441245", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT01441440", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01443728", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 14, "rows": 0}
 {"study_id": "NCT01443845", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
-{"study_id": "NCT01452919", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
+{"study_id": "NCT01452919", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT01456936", "reasons": ["arm_bindung_unklar"], "outcomes": 25, "rows": 0}
 {"study_id": "NCT01457924", "reasons": ["arm_bindung_unklar"], "outcomes": 11, "rows": 0}
-{"study_id": "NCT01472185", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
+{"study_id": "NCT01472185", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT01481740", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01490502", "reasons": ["kein_vergleichsarm"], "outcomes": 13, "rows": 0}
 {"study_id": "NCT01502956", "reasons": ["kein_vergleichsarm"], "outcomes": 10, "rows": 0}
@@ -294,7 +300,7 @@
 {"study_id": "NCT01569451", "reasons": ["arm_bindung_unklar"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT01571362", "reasons": ["arm_bindung_unklar"], "outcomes": 101, "rows": 0}
 {"study_id": "NCT01578850", "reasons": ["arm_bindung_unklar"], "outcomes": 29, "rows": 0}
-{"study_id": "NCT01599234", "reasons": ["publikation_ohne_werte"], "outcomes": 9, "rows": 0}
+{"study_id": "NCT01599234", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT01602380", "reasons": ["arm_bindung_unklar"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT01606306", "reasons": ["publikation_ohne_werte"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT01618305", "reasons": ["kein_vergleichsarm"], "outcomes": 18, "rows": 0}
@@ -325,7 +331,7 @@
 {"study_id": "NCT01821378", "reasons": ["arm_bindung_unklar"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT01822899", "reasons": ["arm_bindung_unklar"], "outcomes": 2, "rows": 0}
 {"study_id": "NCT01825941", "reasons": ["kein_vergleichsarm"], "outcomes": 1, "rows": 0}
-{"study_id": "NCT01830595", "reasons": ["kein_vergleichsarm"], "outcomes": 5, "rows": 0}
+{"study_id": "NCT01830595", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT01856309", "reasons": ["arm_bindung_unklar"], "outcomes": 23, "rows": 0}
 {"study_id": "NCT01859793", "reasons": ["kein_vergleichsarm"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT01864746", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
@@ -338,7 +344,7 @@
 {"study_id": "NCT01898013", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01906866", "reasons": ["arm_bindung_unklar", "kein_vergleichsarm"], "outcomes": 14, "rows": 0}
 {"study_id": "NCT01913470", "reasons": ["arm_bindung_unklar"], "outcomes": 7, "rows": 0}
-{"study_id": "NCT01915940", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
+{"study_id": "NCT01915940", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01919216", "reasons": ["arm_bindung_unklar"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT01922089", "reasons": ["kein_vergleichsarm"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT01922115", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
@@ -346,11 +352,11 @@
 {"study_id": "NCT01932996", "reasons": ["kein_vergleichsarm"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT01939197", "reasons": ["publikation_ohne_werte"], "outcomes": 14, "rows": 0}
 {"study_id": "NCT01945489", "reasons": ["kein_vergleichsarm"], "outcomes": 6, "rows": 0}
-{"study_id": "NCT01964547", "reasons": ["kein_vergleichsarm"], "outcomes": 10, "rows": 0}
+{"study_id": "NCT01964547", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 10, "rows": 0}
 {"study_id": "NCT01966107", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT01967173", "reasons": ["publikation_ohne_werte"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT01970878", "reasons": ["arm_bindung_unklar"], "outcomes": 5, "rows": 0}
-{"study_id": "NCT01972841", "reasons": ["arm_bindung_unklar"], "outcomes": 70, "rows": 0}
+{"study_id": "NCT01972841", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 70, "rows": 0}
 {"study_id": "NCT01982812", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT01982942", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT01995838", "reasons": ["arm_bindung_unklar"], "outcomes": 13, "rows": 0}
@@ -463,6 +469,7 @@
 {"study_id": "NCT02792231", "reasons": ["arm_bindung_unklar"], "outcomes": 30, "rows": 0}
 {"study_id": "NCT02796677", "reasons": ["arm_bindung_unklar"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT02804594", "reasons": ["kein_vergleichsarm"], "outcomes": 4, "rows": 0}
+{"study_id": "NCT02819518", "reasons": ["messwert_unvollstaendig"], "outcomes": 25, "rows": 0}
 {"study_id": "NCT02820844", "reasons": ["arm_bindung_unklar"], "outcomes": 119, "rows": 0}
 {"study_id": "NCT02848326", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT02856802", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
@@ -497,11 +504,11 @@
 {"study_id": "NCT03120949", "reasons": ["arm_bindung_unklar", "kein_vergleichsarm"], "outcomes": 21, "rows": 0}
 {"study_id": "NCT03122223", "reasons": ["arm_bindung_unklar"], "outcomes": 21, "rows": 0}
 {"study_id": "NCT03133793", "reasons": ["arm_bindung_unklar"], "outcomes": 8, "rows": 0}
-{"study_id": "NCT03149809", "reasons": ["kein_vergleichsarm"], "outcomes": 3, "rows": 0}
+{"study_id": "NCT03149809", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT03153111", "reasons": ["kein_vergleichsarm"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT03161093", "reasons": ["arm_bindung_unklar"], "outcomes": 49, "rows": 0}
 {"study_id": "NCT03168295", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
-{"study_id": "NCT03185065", "reasons": ["arm_bindung_unklar"], "outcomes": 4, "rows": 0}
+{"study_id": "NCT03185065", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT03196791", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT03205150", "reasons": ["kein_vergleichsarm"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT03227224", "reasons": ["arm_bindung_unklar"], "outcomes": 42, "rows": 0}
@@ -524,7 +531,7 @@
 {"study_id": "NCT03411902", "reasons": ["kein_vergleichsarm"], "outcomes": 7, "rows": 0}
 {"study_id": "NCT03416621", "reasons": ["arm_bindung_unklar"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT03448419", "reasons": ["arm_bindung_unklar"], "outcomes": 10, "rows": 0}
-{"study_id": "NCT03449199", "reasons": ["arm_bindung_unklar"], "outcomes": 11, "rows": 0}
+{"study_id": "NCT03449199", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 11, "rows": 0}
 {"study_id": "NCT03478982", "reasons": ["publikation_ohne_werte"], "outcomes": 4, "rows": 0}
 {"study_id": "NCT03487666", "reasons": ["arm_bindung_unklar"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT03490513", "reasons": ["publikation_ohne_werte"], "outcomes": 20, "rows": 0}
@@ -576,6 +583,7 @@
 {"study_id": "NCT04094870", "reasons": ["kein_vergleichsarm"], "outcomes": 12, "rows": 0}
 {"study_id": "NCT04112823", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT04113109", "reasons": ["arm_bindung_unklar"], "outcomes": 6, "rows": 0}
+{"study_id": "NCT04129944", "reasons": ["publikation_ohne_werte"], "outcomes": 5, "rows": 0}
 {"study_id": "NCT04143945", "reasons": ["keine_publikation_mit_tabellen_und_lizenz"], "outcomes": 1, "rows": 0}
 {"study_id": "NCT04202133", "reasons": ["kein_vergleichsarm"], "outcomes": 12, "rows": 0}
 {"study_id": "NCT04207840", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
@@ -590,6 +598,7 @@
 {"study_id": "NCT04620135", "reasons": ["publikation_ohne_werte"], "outcomes": 3, "rows": 0}
 {"study_id": "NCT04627922", "reasons": ["publikation_ohne_werte"], "outcomes": 9, "rows": 0}
 {"study_id": "NCT04657016", "reasons": ["publikation_ohne_werte"], "outcomes": 22, "rows": 0}
+{"study_id": "NCT04659161", "reasons": ["publikation_ohne_werte"], "outcomes": 6, "rows": 0}
 {"study_id": "NCT04740827", "reasons": ["kein_vergleichsarm"], "outcomes": 14, "rows": 0}
 {"study_id": "NCT04747314", "reasons": ["kein_vergleichsarm"], "outcomes": 13, "rows": 0}
 {"study_id": "NCT04848480", "reasons": ["publikation_ohne_werte"], "outcomes": 18, "rows": 0}

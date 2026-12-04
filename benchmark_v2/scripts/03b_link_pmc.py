@@ -112,10 +112,15 @@ def search(limit: int, resume: bool) -> int:
     return 0
 
 
-def role_of(title: str) -> str:
+def role_of(title: str, sections: list[str] | None = None) -> str:
     text = re.sub(r"\s+", " ", title.lower())
     if re.search(r"\b(protocol|study design|design and rationale|rationale and design)\b", text):
         return "protokoll"
+    if re.search(
+        r"\b(systematic review|meta-analysis|meta analysis|scoping review|literature review|review|overview)\b",
+        text,
+    ):
+        return "review"
     if re.search(
         r"\b(subgroup|sub-group|post hoc|post-hoc|secondary analysis|exploratory|pooled analysis)\b",
         text,
@@ -123,6 +128,9 @@ def role_of(title: str) -> str:
         return "subgruppe"
     if re.search(r"\b(follow-up|follow up|extension|long-term|long term|final results)\b", text):
         return "folgepublikation"
+    section_text = " ".join(sections or []).lower()
+    if section_text and not re.search(r"result|finding|method|outcome", section_text):
+        return "review"
     return "primaerpublikation_vermutet"
 
 
@@ -140,6 +148,7 @@ def classify() -> int:
         title = ""
         journal = mrow.get("journal", "")
         year = ""
+        sections: list[str] = []
         n_supplements = 0
         n_figures = 0
         if path.exists():
@@ -148,6 +157,7 @@ def classify() -> int:
                 title = jats.get("title", "")
                 journal = jats.get("journal", "") or journal
                 year = jats.get("year", "")
+                sections = jats.get("section_titles", [])
                 n_supplements = len(jats.get("supplements", []))
                 n_figures = jats.get("n_figures", 0)
             except Exception:  # noqa: BLE001
@@ -158,7 +168,7 @@ def classify() -> int:
                 "title": title,
                 "journal": journal,
                 "year": year,
-                "role": role_of(title) if title else "unklar",
+                "role": role_of(title, sections) if title else "unklar",
                 "has_fulltext": bool(mrow.get("has_body")),
                 "n_tables": mrow.get("n_tables", 0),
                 "license_class": mrow.get("license_class", "unbekannt"),

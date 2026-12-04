@@ -102,6 +102,16 @@ def parse_jats(data: bytes) -> dict[str, Any]:
         license_type = el.get("license-type") or ""
         break
 
+    section_titles: list[str] = []
+    for sec in root.iter():
+        if localname(sec.tag) != "sec":
+            continue
+        for child in sec:
+            if localname(child.tag) == "title":
+                value = text_of(child)
+                if value and value not in section_titles:
+                    section_titles.append(value)
+
     paragraphs: list[str] = []
     for el in root.iter():
         if localname(el.tag) == "body":
@@ -149,6 +159,7 @@ def parse_jats(data: bytes) -> dict[str, Any]:
         "year": year,
         "supplements": supplements,
         "n_figures": n_figures,
+        "section_titles": section_titles,
         "doi": doi,
         "pmid": pmid,
         "journal": first_text("journal-title"),

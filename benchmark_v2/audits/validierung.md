@@ -1,9 +1,9 @@
 # Validierung
 
-- Gold-Zeilen: 258 (Clean 33, Challenge 225)
-- Values-only-Zeilen: 1969 (nicht Gold)
-- Studien mit Zeilen: 129 (Gold 33, Values-only 124)
-- Schema-Pruefungen: 265712
+- Gold-Zeilen: 236 (Clean 33, Challenge 203)
+- Values-only-Zeilen: 2041 (nicht Gold)
+- Studien mit Zeilen: 120 (Gold 27, Values-only 116)
+- Schema-Pruefungen: 271142
 - Fehler: 0
 - Warnungen: 0
 

@@ -1,103 +1,91 @@
 {
- "created_at": "2026-12-04T13:40:59Z",
+ "created_at": "2026-12-04T14:50:39Z",
  "seed": 20261204,
  "unit": "study",
  "assignments": {
   "NCT00941798": "train",
   "NCT01027754": "dev",
   "NCT05399485": "test",
-  "NCT00883051": "train",
-  "NCT02216214": "train",
-  "NCT02629861": "train",
-  "NCT02091375": "train",
+  "NCT03290391": "train",
+  "NCT01952574": "train",
+  "NCT03175029": "train",
+  "NCT04907032": "train",
+  "NCT01791244": "train",
+  "NCT02148445": "train",
+  "NCT01166438": "train",
   "NCT02638259": "train",
   "NCT01568528": "train",
-  "NCT02148445": "train",
-  "NCT01791244": "train",
-  "NCT00662909": "train",
-  "NCT02224560": "train",
-  "NCT04907032": "train",
-  "NCT03175029": "train",
-  "NCT01855919": "train",
-  "NCT01648582": "train",
-  "NCT03423121": "train",
+  "NCT00912964": "train",
   "NCT04737265": "train",
-  "NCT03290391": "train",
-  "NCT02224703": "dev",
-  "NCT02224690": "dev",
-  "NCT00811395": "dev",
-  "NCT00912964": "dev",
-  "NCT01166438": "test",
-  "NCT00689104": "test",
-  "NCT01952574": "test",
+  "NCT01855919": "train",
+  "NCT00662909": "train",
+  "NCT03423121": "dev",
+  "NCT02629861": "dev",
+  "NCT01648582": "dev",
+  "NCT00811395": "test",
+  "NCT02216214": "test",
   "NCT00286182": "test",
   "NCT04415658": "train",
-  "NCT04633460": "train",
-  "NCT03603496": "train",
-  "NCT01355159": "dev",
-  "NCT02447991": "test"
+  "NCT02447991": "train",
+  "NCT01355159": "train",
+  "NCT03603496": "dev",
+  "NCT04633460": "test"
  },
  "studies": {
   "train": [
    "NCT00662909",
-   "NCT00883051",
+   "NCT00912964",
    "NCT00941798",
+   "NCT01166438",
+   "NCT01355159",
    "NCT01568528",
-   "NCT01648582",
    "NCT01791244",
    "NCT01855919",
-   "NCT02091375",
+   "NCT01952574",
    "NCT02148445",
-   "NCT02216214",
-   "NCT02224560",
-   "NCT02629861",
+   "NCT02447991",
    "NCT02638259",
    "NCT03175029",
    "NCT03290391",
-   "NCT03423121",
-   "NCT03603496",
    "NCT04415658",
-   "NCT04633460",
    "NCT04737265",
    "NCT04907032"
   ],
   "dev": [
-   "NCT00811395",
-   "NCT00912964",
    "NCT01027754",
-   "NCT01355159",
-   "NCT02224690",
-   "NCT02224703"
+   "NCT01648582",
+   "NCT02629861",
+   "NCT03423121",
+   "NCT03603496"
   ],
   "test": [
    "NCT00286182",
-   "NCT00689104",
-   "NCT01166438",
-   "NCT01952574",
-   "NCT02447991",
+   "NCT00811395",
+   "NCT02216214",
+   "NCT04633460",
    "NCT05399485"
   ]
  },
  "summary": {
   "train": {
-   "studien": 21,
-   "clean_zeilen": 5,
-   "challenge_zeilen": 154
+   "studien": 17,
+   "clean_zeilen": 27,
+   "challenge_zeilen": 110
   },
   "dev": {
-   "studien": 6,
-   "clean_zeilen": 23,
-   "challenge_zeilen": 59
+   "studien": 5,
+   "clean_zeilen": 3,
+   "challenge_zeilen": 60
   },
   "test": {
-   "studien": 6,
-   "clean_zeilen": 5,
-   "challenge_zeilen": 12
+   "studien": 5,
+   "clean_zeilen": 3,
+   "challenge_zeilen": 33
   }
  },
  "strata": {
   "beide": 3,
-  "challenge_set": 25,
+  "challenge_set": 19,
   "clean_gold": 5
  }
 }

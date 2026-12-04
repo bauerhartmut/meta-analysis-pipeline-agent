@@ -1,6 +1,6 @@
 {
  "stage": "classify",
- "finished_at": "2026-12-04T12:52:26Z",
+ "finished_at": "2026-12-04T14:31:27Z",
  "publications_total": 7754,
  "unique_pmcids": 5495,
  "with_fulltext": 6745,
@@ -8,9 +8,10 @@
  "with_supplements": 2841,
  "with_figures": 6045,
  "roles": {
-  "primaerpublikation_vermutet": 7098,
-  "folgepublikation": 226,
-  "subgruppe": 362,
+  "primaerpublikation_vermutet": 3990,
+  "folgepublikation": 209,
+  "review": 3127,
+  "subgruppe": 360,
   "protokoll": 68
  },
  "licenses": {

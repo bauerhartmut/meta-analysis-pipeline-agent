@@ -53,7 +53,22 @@ DISPERSION_MAP = {
     "FULL RANGE": "range",
     "NONE": "none",
 }
-CLEAN_EVIDENCE_TIERS = {"table_row_bound", "table_row", "table_arm_rows"}
+CLEAN_EVIDENCE_TIERS = {"table_row_bound", "table_row"}
+REVIEW_TITLE = re.compile(
+    r"\b(systematic review|meta-analysis|meta analysis|scoping review|literature review|review|overview)\b",
+    re.IGNORECASE,
+)
+
+
+def is_review_title(title: str) -> bool:
+    """Review-/Meta-Analyse-Titel sind kein Primaerbeleg fuer Gold."""
+    return bool(REVIEW_TITLE.search(title or ""))
+
+
+def is_review_sections(sections: list[str]) -> bool:
+    """Narrative Reviews haben keine Ergebnis- oder Methodensektion."""
+    text = " ".join(sections or []).lower()
+    return bool(text) and not re.search(r"result|finding|method|outcome", text)
 GENERIC_OUTCOME_TOKENS = {
     "change",
     "baseline",
@@ -762,8 +777,9 @@ def row_is_bound(row: dict) -> bool:
         # lassen sich nicht zuverlaessig von Dosis-, Kohorten- oder
         # Zeitangaben trennen (Beleg: NCT00771030).
         return False
+    # Arm-als-Zeile ohne belegte Arm-zu-Zeile-Identitaet ist kein Gold.
     if loc["tier"] == "table_arm_rows":
-        return True
+        return False
     return loc["tier"] in ("table_row", "table_row_bound") and len(
         set(loc["columns"])
     ) >= 2
@@ -922,10 +938,7 @@ def build_rows_for_pub(
                         and (evidence["labels_in_pub"] or evidence["labels_in_table"])
                         and (evidence["n_in_pub"] or evidence["n_in_table"])
                         and timepoint_ok
-                        and (
-                            evidence["tier"] == "table_arm_rows"
-                            or len(set(evidence["columns"])) in (2, 4)
-                        )
+                        and len(set(evidence["columns"])) in (2, 4)
                         and (outcome_type == "continuous" or evidence["n_in_table"])
                     )
                     clean_ok = clean_structure and clean_evidence
@@ -1074,12 +1087,17 @@ def main() -> int:
         for row in read_jsonl(DIRS["ctgov_cache"].parent / "record_manifest.jsonl")
     }
     linker_refs: dict[str, list[dict]] = {}
+    linker_roles: dict[str, str] = {}
     linker_path = DIRS["pmc"].parent / "linker.jsonl"
     if linker_path.exists():
         for row in read_jsonl(linker_path):
             linker_refs.setdefault(row["nct_id"], []).append(
                 {"pmcid": row["pmcid"], "pmid": None, "type": "PMC_LINKER"}
             )
+    roles_path = DIRS["pmc"].parent / "linker_publikationen.jsonl"
+    if roles_path.exists():
+        for row in read_jsonl(roles_path):
+            linker_roles[row["pmcid"]] = row.get("role", "")
 
     clean_rows: list[dict] = []
     challenge_rows: list[dict] = []
@@ -1115,6 +1133,8 @@ def main() -> int:
         for ref in refs_all:
             pmcid = ref.get("pmcid")
             if not pmcid or pmcid in seen_pmcid:
+                continue
+            if linker_roles.get(pmcid) == "review":
                 continue
             row = manifest.get(pmcid)
             if not row or not row.get("has_body") or row.get("n_tables", 0) == 0:
@@ -1196,6 +1216,10 @@ def main() -> int:
             jats = parse_jats(xml)
             pub["doi"] = jats.get("doi", "")
             pub["publication_title"] = jats.get("title", "")
+            if is_review_title(pub["publication_title"]) or is_review_sections(
+                jats.get("section_titles", [])
+            ):
+                continue
             rows, reasons, missing = build_rows_for_pub(
                 nct=nct,
                 record_sha=record_sha,

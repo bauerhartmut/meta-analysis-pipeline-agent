@@ -6,16 +6,16 @@ nur strukturell geprueft.
 
 ## 1. Verfahren
 
-1. **Automatische Validierung** (`scripts/05_validate.py`): 265.712
+1. **Automatische Validierung** (`scripts/05_validate.py`): 271.142
    Schema-Pruefungen, Re-Derivation jeder Goldzeile aus der Registry-Rohdatei,
    SHA-256-Abgleich, Pruefung der zitierten Tabellenzeile, der
    Publikationszellen und der Split-Abdeckung. Ergebnis: 0 Fehler, 0
    Warnungen.
-2. **Unabhaengige 10-%-Stichprobe** (`scripts/08_audit.py`): 27 von 258
-   Goldzeilen (10,5 %), geschichtet nach Datensatz, Seed 20261204. Zweiter
+2. **Unabhaengige 10-%-Stichprobe** (`scripts/08_audit.py`): 25 von 236
+   Goldzeilen (10,6 %), geschichtet nach Datensatz, Seed 20261204. Zweiter
    Parser-Pfad (stdlib-ElementTree, eigener Zahlenausdruck, keine
    rowspan-Logik), damit ein Fehler im Produktionsparser auffaellt statt
-   bestaetigt zu werden. Ergebnis: 0 Wertabweichungen (4 Clean, 23
+   bestaetigt zu werden. Ergebnis: 0 Wertabweichungen (4 Clean, 21
    Challenge).
 3. **Manuelle Sicht**: drei Clean-Zeilen und mehrere Challenge-Zeilen wurden
    gegen die gedruckte Tabellenzeile gelesen.
@@ -74,7 +74,7 @@ Fall ist im Gold nicht mehr enthalten.
 
 ## 4. Diskordanzen
 
-1.035 vollstaendige Registry-Outcomes hatten in der besten geladenen
+977 vollstaendige Registry-Outcomes hatten in der besten geladenen
 Publikation keine Fundstelle. Sie stehen in `audits/diskordanzen.jsonl` und
 sind nicht als Goldzeile verwendet. Das ist die wichtigste offene Luecke:
 Ein Teil dieser Faelle ist vermutlich in Supplementen, Abbildungen oder einer
@@ -87,33 +87,52 @@ Publikationen stark erhoeht, aber nicht jede Nichtfundstelle aufgeloest.
   stehen. Sie prueft nicht vollstaendig, ob die Zeile zum richtigen Outcome
   gehoert. Der Outcome-Anker, der Zeitpunktcheck und die manuelle Sicht
   reduzieren dieses Risiko, beseitigen es aber nicht.
-- 1.234 Wertezeilen mit Fliesstext-Evidenz sind ausgeschlossen; sie sind
+- 1.246 Wertezeilen mit Fliesstext-Evidenz sind ausgeschlossen; sie sind
   nicht Teil des Goldes und werden nicht als solches gezaehlt.
 - Die Stichprobe ist keine vollstaendige Doppelannotation. Fuer eine
   Veroeffentlichung waere eine unabhaengige zweite Annotation von mindestens
   10 % durch eine Person noetig.
-- Die starke Clusterung (21 von 33 Clean-Zeilen aus einer Studie, 96 von 225
+- Die starke Clusterung (21 von 33 Clean-Zeilen aus einer Studie, 96 von 203
   Challenge-Zeilen aus drei Studien) ist kein Auditfehler, aber ein
   Validitaetsproblem fuer Modellvergleiche.
 
-## 6. Linker-Audit
+## 6. Review-Korrektur
 
-Der PMC-Linker hat 7.754 Publikationslinks zu 5.495 PMCIDs geprueft und
-15 Gold-Studien sowie 124 Gold-Zeilen hinzugefuegt, ohne eine Goldzeile zu
-verlieren. Die Validierung lief nach dem Rebuild mit 265.712 Pruefungen und
-0 Fehlern; die neue 10,5-%-Stichprobe umfasst 27 Zeilen und findet
+Der erste Audit des Linker-Stands fand zwei Fehler, die vor dem Einfrieren
+behoben wurden:
+
+1. Fuenf `table_arm_rows`-Zeilen (CH-0146, CH-0148, CH-0150, CH-0151,
+   CH-0153) verbanden Armzeilen aus Review-Tabellen mit der falschen Studie.
+   Die Evidenzstufe wird nicht mehr als Gold verwendet; Arm-zu-Zeile-Identitaet
+   ist ohne explizite Zeilenzuordnung nicht belegt.
+2. Zwei Reviews (PMC6181111, PMC8140818) und weitere Review-Tabellen trugen
+   Zeilen bei, obwohl sie keine Primaerpublikationen sind. Review-,
+   Meta-Analyse- und Protokolltitel werden jetzt aus dem Gold ausgeschlossen.
+
+Der Zwischenstand von 258 Zeilen/33 Studien reduzierte sich dadurch auf
+236 Zeilen/27 Studien; 0 Goldzeilen stammen aus den identifizierten Reviews,
+0 aus `table_arm_rows`. Die Validierung und die Stichprobe liefen danach
+erneut.
+
+## 7. Linker-Audit
+
+Der PMC-Linker hat 7.754 Publikationslinks zu 5.495 PMCIDs geprueft. Nach
+Ausschluss von Review-/Meta-Analyse- und Protokolltiteln sowie von Armzeilen
+ohne belegte Arm-zu-Zeile-Identitaet bleiben 9 neue Gold-Studien und 102
+Gold-Zeilen. Die Validierung lief nach dem Rebuild mit 271.142 Pruefungen und
+0 Fehlern; die neue 10,6-%-Stichprobe umfasst 25 Zeilen und findet
 0 Wertabweichungen. Die Stichprobe wurde nach der Korrektur der
 Rundung (`ceil` statt `round`) auf mindestens 10 % je Datensatz gezogen.
 
-Der Linker hat auch die Schwaeche sichtbar gemacht: 1.035 Diskordanzen und
+Der Linker hat auch die Schwaeche sichtbar gemacht: 977 Diskordanzen und
 1.969 Wertezeilen ohne vollstaendige Bindung. Die Rollen-Heuristik ist keine
 Goldentscheidung; jede neue Publikation durchlaeuft dieselbe Bindung.
 
-## 7. Fazit
+## 8. Fazit
 
 Der Golddatensatz ist formal konsistent, und die Clean-Gold-Zeilen sind in
 der Sichtprobe korrekt. Die groesste inhaltliche Luecke bleibt die
-**Abdeckung**: 33 Gold-Studien sind zu wenig fuer die Zielmarke 50, und der
-Clean-Anteil ist mit 12,8 % weit vom 70-%-Ziel entfernt. Der naechste Schritt
+**Abdeckung**: 27 Gold-Studien sind zu wenig fuer die Zielmarke 50, und der
+Clean-Anteil ist mit 14,0 % weit vom 70-%-Ziel entfernt. Der naechste Schritt
 ist die Supplement- und Abbildungsextraktion, nicht eine Lockerung der
 Evidenzregel.
