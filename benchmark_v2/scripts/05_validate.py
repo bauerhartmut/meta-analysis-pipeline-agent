@@ -23,6 +23,7 @@ from common import (
     decimals_of,
     read_gz_json,
     read_json,
+    number_tokens,
     read_jsonl,
     sha256_bytes,
     token_value,
@@ -188,12 +189,14 @@ def main() -> int:
     datasets = {
         "clean_gold": DIRS["clean"],
         "challenge_set": DIRS["challenge"],
+        "values_only": DIRS["challenge"],
     }
     all_rows: list[dict] = []
     seen_ids: set[str] = set()
     seen_keys: set[str] = set()
     for name, folder in datasets.items():
-        rows = list(read_jsonl(folder / "effects.jsonl"))
+        row_file = "values_only.jsonl" if name == "values_only" else "effects.jsonl"
+        rows = list(read_jsonl(folder / row_file))
         for i, row in enumerate(rows):
             path = f"{name}[{i}]"
             validate_schema(row, schema_row, schema_row, path)
@@ -213,7 +216,9 @@ def main() -> int:
             err(f"{path}: source.reference != study_id")
         if not re.search(r"^NCT[0-9]{8}$", nct):
             continue
-        by_study.setdefault(nct, {"clean_gold": 0, "challenge_set": 0})
+        by_study.setdefault(
+            nct, {"clean_gold": 0, "challenge_set": 0, "values_only": 0}
+        )
         by_study[nct][row["dataset"]] += 1
 
         check_arm_consistency(row["intervention"], f"{path}.intervention")
@@ -306,8 +311,8 @@ def main() -> int:
         xml = gzip.decompress(xml_path.read_bytes())
         if sha256_bytes(xml) != man.get("sha256_uncompressed"):
             err(f"{path}: PMC-SHA256 stimmt nicht")
-        if man.get("sha256_uncompressed") != row["identification"].get("xml_sha256", man.get("sha256_uncompressed")):
-            pass
+        if man.get("sha256_uncompressed") != row["identification"].get("xml_sha256"):
+            err(f"{path}: Identifikations-SHA256 != Manifest")
         jats = parse_jats(xml)
         if loc["tier"] in ("table_row_bound", "table_row", "table_arm_rows", "table_row_values_only"):
             ti = loc["table_index"]
@@ -347,11 +352,48 @@ def main() -> int:
         else:
             err(f"{path}: unbekannte Evidenzstufe {loc['tier']!r}")
 
-        expected_status = (
-            "text_verified" if loc["tier"] == "text_values_only" else "table_verified"
-        )
+        if row["dataset"] == "values_only":
+            expected_status = "unbound"
+        else:
+            expected_status = (
+                "text_verified"
+                if loc["tier"] == "text_values_only"
+                else "table_verified"
+            )
         if row["verification"]["status"] != expected_status:
             err(f"{path}: Verifikationsstatus != Evidenzstufe")
+
+        if row["dataset"] != "values_only" and not loc["timepoint_ok"]:
+            err(f"{path}: Zeitpunkt nicht in Zeile oder Caption belegt")
+
+        # Publikationszellen: je Arm genau eine Spalte, Werte in den Zellen.
+        if row["dataset"] != "values_only" and loc["tier"] in (
+            "table_row_bound",
+            "table_row",
+            "table_row_values_only",
+        ):
+            cell_cols = []
+            arm_cols: dict[str, set[int]] = {}
+            for side in ("intervention", "comparator"):
+                cells = loc["cells"][side]
+                if not cells:
+                    err(f"{path}: {side} ohne Publikationszelle")
+                    continue
+                cols = {c["column"] for c in cells}
+                if not 1 <= len(cols) <= 2:
+                    err(f"{path}: {side} ueber {len(cols)} Datenspalten")
+                arm_cols[side] = cols
+                cell_cols.extend(cols)
+            if len(set(cell_cols)) < 2:
+                err(f"{path}: Arme teilen sich eine Datenspalte")
+            if arm_cols.get("intervention", set()) & arm_cols.get("comparator", set()):
+                err(f"{path}: Arme teilen sich eine Spalte")
+            if set(cell_cols) != set(loc["columns"]):
+                err(f"{path}: Zellspalten {sorted(set(cell_cols))} != columns {loc['columns']}")
+
+        if row["dataset"] != "values_only" and loc["tier"] == "text_values_only":
+            if not loc.get("text_excerpt"):
+                err(f"{path}: Text-Evidenz ohne Textausschnitt")
 
         if row["dataset"] == "clean_gold":
             if loc["tier"] not in ("table_row_bound", "table_row", "table_arm_rows"):
@@ -360,12 +402,18 @@ def main() -> int:
                 err(f"{path}: Clean Gold ohne Endpunkt")
             if "subgruppe" in row["challenge_tags"]:
                 err(f"{path}: Clean Gold mit Subgruppe")
-            if not loc["labels_in_pub"]:
+            if not (loc["labels_in_pub"] or loc["labels_in_table"]):
                 err(f"{path}: Clean Gold ohne Armidentitaet")
-            if not loc["n_in_pub"]:
+            if not (loc["n_in_pub"] or loc["n_in_table"]):
                 err(f"{path}: Clean Gold ohne N in der Publikation")
             if not loc["outcome_anchor"]:
                 err(f"{path}: Clean Gold ohne Outcome-Anker")
+            if not loc["timepoint_ok"]:
+                err(f"{path}: Clean Gold ohne Zeitpunktbeleg")
+            if "multi_arm" in row["challenge_tags"]:
+                err(f"{path}: Clean Gold mit mehr als zwei Armen")
+            if loc["tier"] != "table_arm_rows" and len(set(loc["columns"])) not in (2, 4):
+                err(f"{path}: Clean Gold ohne getrennte Datenspalten")
             if row["outcome"]["type"] == "binary" and not loc["n_in_table"]:
                 err(f"{path}: Clean Gold binaer ohne N in der Tabelle")
             if row["outcome"]["type"] == "continuous":
@@ -376,20 +424,27 @@ def main() -> int:
 
     # Studienrecords
     for name, folder in datasets.items():
-        studies = list(read_jsonl(folder / "studies.jsonl"))
+        study_file = "values_only_studies.jsonl" if name == "values_only" else "studies.jsonl"
+        studies = list(read_jsonl(folder / study_file))
         for i, study in enumerate(studies):
             path = f"{name}.studies[{i}]"
             validate_schema(study, schema_study, schema_study, path)
             nct = study.get("study_id")
-            expected = by_study.get(nct, {"clean_gold": 0, "challenge_set": 0})
+            expected = by_study.get(
+                nct, {"clean_gold": 0, "challenge_set": 0, "values_only": 0}
+            )
             if study["rows"]["clean_gold"] != expected["clean_gold"]:
                 err(f"{path}: clean_rows {study['rows']['clean_gold']} != {expected['clean_gold']}")
             if study["rows"]["challenge_set"] != expected["challenge_set"]:
                 err(f"{path}: challenge_rows {study['rows']['challenge_set']} != {expected['challenge_set']}")
+            if study["rows"].get("values_only", 0) != expected["values_only"]:
+                err(f"{path}: values_only_rows != {expected['values_only']}")
             if name == "clean_gold" and expected["clean_gold"] == 0:
                 err(f"{path}: Studie ohne Clean-Zeilen in Clean-Gold-Liste")
             if name == "challenge_set" and expected["challenge_set"] == 0:
                 err(f"{path}: Studie ohne Challenge-Zeilen in Challenge-Liste")
+            if name == "values_only" and expected["values_only"] == 0:
+                err(f"{path}: Studie ohne Values-only-Zeilen")
             raw = DIRS["ctgov_raw"] / f"{nct}.json.gz"
             if raw.exists():
                 if sha256_bytes(gzip.decompress(raw.read_bytes())) != study["registry"]["record_sha256"]:
@@ -400,7 +455,9 @@ def main() -> int:
     if split_path.exists():
         splits = read_json(split_path)
         assignment = splits.get("assignments", {})
-        studies_all = {row["study_id"] for row in all_rows}
+        studies_all = {
+            row["study_id"] for row in all_rows if row["dataset"] != "values_only"
+        }
         if set(assignment) != studies_all:
             err("Splits: Studienmenge != Datensatzstudien")
         for split in ("train", "dev", "test"):
@@ -417,6 +474,8 @@ def main() -> int:
         "studies": len(by_study),
         "clean_studies": len({r["study_id"] for r in all_rows if r["dataset"] == "clean_gold"}),
         "challenge_studies": len({r["study_id"] for r in all_rows if r["dataset"] == "challenge_set"}),
+        "values_only_rows": sum(1 for r in all_rows if r["dataset"] == "values_only"),
+        "values_only_studies": len({r["study_id"] for r in all_rows if r["dataset"] == "values_only"}),
         "schema_checks": CHECKS,
         "errors": len(ERRORS),
         "warnings": len(WARNINGS),

@@ -68,10 +68,11 @@
     "rows": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["clean_gold", "challenge_set"],
+      "required": ["clean_gold", "challenge_set", "values_only"],
       "properties": {
         "clean_gold": {"type": "integer", "minimum": 0},
-        "challenge_set": {"type": "integer", "minimum": 0}
+        "challenge_set": {"type": "integer", "minimum": 0},
+        "values_only": {"type": "integer", "minimum": 0}
       }
     },
     "challenge_tags": {"type": "array", "items": {"type": "string"}}

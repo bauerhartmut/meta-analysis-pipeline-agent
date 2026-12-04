@@ -61,7 +61,6 @@ def main() -> int:
             "daten": "events" if row["outcome"]["type"] == "binary" else "mean_sd",
             "streuung": row["intervention"]["spread_type"],
             "darstellung": "text" if row["publication_location"]["tier"] == "text_values_only" else ("tabelle_label" if row["publication_location"]["labels_in_table"] else "tabelle_ohne_armlabel"),
-            "komplexitaet": "crossover" if (candidates.get(sid, {}).get("phase") and False) else "parallel",
         }
         if row["outcome"]["param_type"] == "MEDIAN" or row["intervention"]["spread_type"] == "iqr":
             cats["daten"] = "median_iqr"
@@ -81,10 +80,9 @@ def main() -> int:
             continue
         rec = json.loads(gzip.decompress(raw.read_bytes()).decode("utf-8"))
         model = (rec.get("protocolSection", {}).get("designModule", {}).get("designInfo", {}) or {}).get("interventionModel") or ""
-        if model:
-            key = "crossover" if "CROSSOVER" in model.upper() else ("cluster" if "CLUSTER" in model.upper() else "parallel")
-            categories["komplexitaet"][key].add(row["study_id"])
-            row_counts["komplexitaet"][key] += 1
+        key = "crossover" if "CROSSOVER" in model.upper() else ("cluster" if "CLUSTER" in model.upper() else "parallel")
+        categories["komplexitaet"][key].add(row["study_id"])
+        row_counts["komplexitaet"][key] += 1
 
     matrix = {}
     for axis, values in categories.items():

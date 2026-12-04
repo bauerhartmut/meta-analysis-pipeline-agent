@@ -5,20 +5,23 @@ Ergebnisse aus randomisierten kontrollierten Studien. Gold ist die
 strukturierte `resultsSection` von ClinicalTrials.gov; Extraktionsinput ist
 der PMC-JATS-Volltext der zugehoerigen Publikation.
 
-Status: erster Datensatz, eingefroren am 2026-12-04.
+Status: erster Datensatz, eingefroren am 2026-12-04, Version 2.0.0.
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Studien | 77 |
-| Effektzeilen | 967 |
-| Clean Gold (Studien / Zeilen) | 9 / 35 |
-| Challenge Set (Studien / Zeilen) | 75 / 932 |
+| Gold-Studien (Clean + Challenge) | 18 |
+| Gold-Zeilen | 155 |
+| Clean Gold (Studien / Zeilen) | 6 / 28 |
+| Challenge Set (Studien / Zeilen) | 15 / 127 |
+| Studien mit mindestens einer dokumentierten Zeile | 77 |
+| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 806 |
 | Quarantaene (Studien) | 666 |
 
-Die Zielverteilung 70/30 ist nicht erreicht. Clean Gold ist bewusst streng:
-exakte Registry-Publikations-Gleichheit, Tabellenzeile mit Armbezug,
-Gruppengroesse und Outcome-Anker in der Publikation. Die Gruende und der
-naechste Hebel stehen in `reports/datenbericht.md`.
+**Die 50-Studien-Zielmarke ist unter der strengen Bindungsregel nicht
+erreicht.** Frueher standen 77 Studien im Datensatz; davon hatten 616
+Challenge-Zeilen keine belegte Armidentitaet oder Gruppengroesse. Diese
+Zeilen sind jetzt als `values_only` aus dem Gold ausgeschlossen. Die Gruende
+und der naechste Hebel stehen in `reports/datenbericht.md`.
 
 ## Struktur
 
@@ -27,12 +30,13 @@ benchmark_v2/
   sources/            Abrufmanifeste, Pruefsummen, Registry-Rohrecords
   candidate_studies/  bewertete Kandidaten und Entscheidungen
   clean_gold/         Clean-Gold-Zeilen, Studien, Quarantaene
-  challenge_set/      Challenge-Zeilen und Studien
+  challenge_set/      Challenge-Zeilen, Studien, values_only
   schemas/            JSON-Schema und Datenwoerterbuch
   scripts/            reproduzierbare Pipeline
   splits/             studienbasierte Train/Dev/Test-Aufteilung
   audits/             Validierung, 10-%-Stichprobe, Diskordanzen
   reports/            Quellen-, Daten- und Abdeckungsbericht
+  dataset_manifest.json  Version, Pruefsummen, Studien-IDs
 ```
 
 ## Schnellstart
@@ -44,29 +48,31 @@ PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/08_audit.py
 ```
 
 Die Validierung braucht die Registry-Rohrecords in `sources/ctgov/raw/` und
-die PMC-XML in `sources/pmc/fulltext/`. Letztere sind aus
-Lizenzgruenden nicht versioniert; sie werden mit
-`scripts/03_fetch_publications.py` reproduceiert.
+die PMC-XML in `sources/pmc/fulltext/`. Letztere sind aus Lizenzgruenden
+nicht versioniert; sie werden mit `scripts/03_fetch_publications.py`
+reproduziert.
 
-Vollstaendiger Lauf:
+Vollstaendiger Lauf (Reihenfolge wichtig: Splits vor Validierung):
 
 ```bash
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/01_fetch_candidates.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/02_fetch_records.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/03_fetch_publications.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/04_build_gold.py
-PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/05_validate.py
-PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/06_coverage.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/07_splits.py
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/06_coverage.py
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/05_validate.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/08_audit.py
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/09_manifest.py
 ```
 
 ## Goldregel in einem Satz
 
 Der Goldwert ist der Registry-Wert; die Publikation muss ihn in einer
-Tabellenzeile (oder einem Satz) drucken, die Armidentitaet erkennen lassen und
-die Gruppengroesse enthalten. Keine Aehnlichkeitsheuristik, keine gerundeten
-Werte, kein stilles Harmonieren von Diskordanzen.
+Tabellenzeile drucken, die Armidentitaet in Tabelle oder Text erkennen lassen,
+die Gruppengroesse enthalten und den Zeitpunkt in Zeile oder Header belegen.
+Text-only-Zeilen sind kein Gold. Keine Aehnlichkeitsheuristik, keine
+gerundeten Werte, kein stilles Harmonieren von Diskordanzen.
 
 ## Daten- und Lizenzpolitik
 
@@ -74,7 +80,8 @@ Werte, kein stilles Harmonieren von Diskordanzen.
   Quellenangabe, Datenstand und Kennzeichnung von Aenderungen.
 - PMC-XML bleibt lokal und gitignoriert. Versioniert werden Manifest,
   SHA-256, PMCID/PMID und Lizenzklasse.
-- 223 PMC-Artikel ohne klare Lizenz wurden nicht verwendet.
+- 223 PMC-Artikel ohne klare Lizenz wurden nicht verwendet; 206 Artikel mit
+  PMC-Text-Mining-Erlaubnis wurden verwendet und gekennzeichnet.
 - Die Goldzeilen enthalten abgeleitete Fakten und kurze Fundstellen, keine
   Volltexte.
 
@@ -85,3 +92,4 @@ Werte, kein stilles Harmonieren von Diskordanzen.
 - `reports/abdeckung.md`: Abdeckungsmatrix.
 - `audits/audit_bericht.md`: 10-%-Stichprobe und manuelle Befunde.
 - `schemas/README.md`: Datenwoerterbuch.
+- `dataset_manifest.json`: Version 2.0.0 mit SHA-256 je Datendatei.

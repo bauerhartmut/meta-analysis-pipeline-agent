@@ -1,0 +1,91 @@
+{
+ "version": "2.0.0",
+ "built_at": "2026-12-04T11:50:25Z",
+ "gold": {
+  "studies": 18,
+  "rows": 155,
+  "clean_gold": {
+   "studies": 6,
+   "rows": 28
+  },
+  "challenge_set": {
+   "studies": 15,
+   "rows": 127
+  },
+  "study_ids": [
+   "NCT00286182",
+   "NCT00811395",
+   "NCT00941798",
+   "NCT01027754",
+   "NCT01166438",
+   "NCT01355159",
+   "NCT01568528",
+   "NCT01791244",
+   "NCT02148445",
+   "NCT02216214",
+   "NCT02638259",
+   "NCT03175029",
+   "NCT03290391",
+   "NCT03603496",
+   "NCT04633460",
+   "NCT04737265",
+   "NCT04907032",
+   "NCT05399485"
+  ]
+ },
+ "values_only": {
+  "studies": 73,
+  "rows": 806
+ },
+ "files": [
+  {
+   "file": "clean_gold/effects.jsonl",
+   "sha256": "7c07ad0d97d367b41804dbf044c9496bc60c08e7ccb5d797ceac6d8b0d6a7972",
+   "rows": 28,
+   "studies": 6,
+   "dataset": "clean_gold"
+  },
+  {
+   "file": "challenge_set/effects.jsonl",
+   "sha256": "a85d27f6707c14e2b2c643ea781ac04861c2a9b17d3c570c7e29c67e8f55344d",
+   "rows": 127,
+   "studies": 15,
+   "dataset": "challenge_set"
+  },
+  {
+   "file": "challenge_set/values_only.jsonl",
+   "sha256": "9b6b96da5e7d28cb00dab8153022672319737b5212087ddbaf88b6a110c5a108",
+   "rows": 806,
+   "studies": 73,
+   "dataset": "values_only"
+  },
+  {
+   "file": "clean_gold/studies.jsonl",
+   "sha256": "296226902fe2c8246774e3411cf8015069874bb08a46c704ddfc8cd220417772",
+   "rows": 6,
+   "studies": 6,
+   "dataset": "clean_gold"
+  },
+  {
+   "file": "challenge_set/studies.jsonl",
+   "sha256": "9be74f0d2987ab923540d0d44f3c5451e355bfefe8df56a3757d46c9a3dce288",
+   "rows": 15,
+   "studies": 15,
+   "dataset": "challenge_set"
+  },
+  {
+   "file": "challenge_set/values_only_studies.jsonl",
+   "sha256": "42ecd74fc670fdf9a4de60d3c07234b09b8a27bb7d5d68a9d735fe23227ce3b6",
+   "rows": 73,
+   "studies": 73,
+   "dataset": "values_only"
+  },
+  {
+   "file": "splits/splits.json",
+   "sha256": "7fd74f48c4e77dd6a704839aa4f251faa2d397b203d7f49657ede8abb88c7688",
+   "rows": null,
+   "studies": null,
+   "dataset": "splits"
+  }
+ ]
+}

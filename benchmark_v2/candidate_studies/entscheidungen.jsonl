@@ -52,7 +52,7 @@
 {"nct_id": "NCT00271024", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00282984", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00285012", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT00286182", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT00286182", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "values_only_rows": 0, "gruende": []}
 {"nct_id": "NCT00289848", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00289978", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00293540", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -104,7 +104,7 @@
 {"nct_id": "NCT00485953", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00486811", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00490035", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT00490139", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 8, "gruende": []}
+{"nct_id": "NCT00490139", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 8, "gruende": []}
 {"nct_id": "NCT00492336", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00492349", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00504881", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -163,8 +163,8 @@
 {"nct_id": "NCT00766090", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00767624", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00770692", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT00770809", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 7, "gruende": []}
-{"nct_id": "NCT00771030", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 47, "gruende": ["kein_vergleichsarm"]}
+{"nct_id": "NCT00770809", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 7, "gruende": []}
+{"nct_id": "NCT00771030", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 47, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT00772538", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00789828", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00790192", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -176,7 +176,7 @@
 {"nct_id": "NCT00798434", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00802412", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00803049", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT00811395", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 127, "gruende": []}
+{"nct_id": "NCT00811395", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 39, "values_only_rows": 88, "gruende": []}
 {"nct_id": "NCT00817414", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00818207", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00819234", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -193,11 +193,11 @@
 {"nct_id": "NCT00870467", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT00870740", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00880698", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT00883051", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
-{"nct_id": "NCT00883337", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 4, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT00883051", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
+{"nct_id": "NCT00883337", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 4, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00887588", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00891462", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT00894387", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": []}
+{"nct_id": "NCT00894387", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": []}
 {"nct_id": "NCT00902486", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar", "kein_vergleichsarm", "messwert_unvollstaendig"]}
 {"nct_id": "NCT00910520", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT00910689", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -209,7 +209,7 @@
 {"nct_id": "NCT00928070", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00929110", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00929864", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT00941798", "status": "beide", "clean_rows": 1, "challenge_rows": 5, "gruende": []}
+{"nct_id": "NCT00941798", "status": "beide", "clean_rows": 1, "challenge_rows": 5, "values_only_rows": 0, "gruende": []}
 {"nct_id": "NCT00943618", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT00949975", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT00950248", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
@@ -232,9 +232,9 @@
 {"nct_id": "NCT01011218", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01017952", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01027143", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT01027754", "status": "beide", "clean_rows": 2, "challenge_rows": 37, "gruende": []}
+{"nct_id": "NCT01027754", "status": "beide", "clean_rows": 2, "challenge_rows": 14, "values_only_rows": 23, "gruende": []}
 {"nct_id": "NCT01028560", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT01034137", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 123, "gruende": ["messwert_unvollstaendig"]}
+{"nct_id": "NCT01034137", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 123, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT01039688", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01047527", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01053988", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -261,7 +261,7 @@
 {"nct_id": "NCT01161524", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01164579", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01165138", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT01166438", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": []}
+{"nct_id": "NCT01166438", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT01172821", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01173874", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01175018", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -296,7 +296,7 @@
 {"nct_id": "NCT01344161", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01350128", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01354145", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT01355159", "status": "beide", "clean_rows": 22, "challenge_rows": 1, "gruende": ["nicht_klassifizierbar"]}
+{"nct_id": "NCT01355159", "status": "clean_gold", "clean_rows": 21, "challenge_rows": 0, "values_only_rows": 2, "gruende": ["nicht_klassifizierbar"]}
 {"nct_id": "NCT01370356", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT01376557", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01377012", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
@@ -305,7 +305,7 @@
 {"nct_id": "NCT01383499", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01392625", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01400477", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT01412333", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": ["arm_bindung_unklar", "messwert_unvollstaendig"]}
+{"nct_id": "NCT01412333", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": ["arm_bindung_unklar", "messwert_unvollstaendig"]}
 {"nct_id": "NCT01414244", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01419535", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01422876", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -333,26 +333,26 @@
 {"nct_id": "NCT01543178", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT01544998", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01551758", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT01558271", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 4, "gruende": ["arm_bindung_unklar", "messwert_unvollstaendig"]}
-{"nct_id": "NCT01559454", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": []}
-{"nct_id": "NCT01565707", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 6, "gruende": ["arm_bindung_unklar", "kein_vergleichsarm"]}
-{"nct_id": "NCT01568528", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT01558271", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 4, "gruende": ["arm_bindung_unklar", "messwert_unvollstaendig"]}
+{"nct_id": "NCT01559454", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": []}
+{"nct_id": "NCT01565707", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 6, "gruende": ["arm_bindung_unklar", "kein_vergleichsarm"]}
+{"nct_id": "NCT01568528", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "values_only_rows": 0, "gruende": []}
 {"nct_id": "NCT01569451", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01571362", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01578850", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01599234", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01602380", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01606306", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT01610284", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 8, "gruende": ["messwert_unvollstaendig"]}
-{"nct_id": "NCT01617096", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT01610284", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 8, "gruende": ["messwert_unvollstaendig"]}
+{"nct_id": "NCT01617096", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT01618305", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01618695", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01621009", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT01635218", "status": "beide", "clean_rows": 2, "challenge_rows": 4, "gruende": []}
+{"nct_id": "NCT01635218", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 6, "gruende": []}
 {"nct_id": "NCT01645280", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT01648322", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT01648582", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 62, "gruende": ["kein_vergleichsarm", "messwert_unvollstaendig"]}
-{"nct_id": "NCT01656733", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT01648322", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT01648582", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 62, "gruende": ["kein_vergleichsarm", "messwert_unvollstaendig"]}
+{"nct_id": "NCT01656733", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT01680341", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01682356", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01685073", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
@@ -360,12 +360,12 @@
 {"nct_id": "NCT01685996", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01689532", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01689909", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar", "kein_vergleichsarm"]}
-{"nct_id": "NCT01698320", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 11, "gruende": []}
+{"nct_id": "NCT01698320", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 11, "gruende": []}
 {"nct_id": "NCT01709708", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01710137", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT01710358", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": ["messwert_unvollstaendig"]}
+{"nct_id": "NCT01710358", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT01711359", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT01725126", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 42, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT01725126", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 42, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01740427", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01742208", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01747915", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -373,11 +373,11 @@
 {"nct_id": "NCT01767519", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01775995", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01786512", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT01791244", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT01791244", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "values_only_rows": 3, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01795547", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01799213", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01802385", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT01803555", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 7, "gruende": []}
+{"nct_id": "NCT01803555", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 7, "gruende": []}
 {"nct_id": "NCT01806779", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01807871", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01814137", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
@@ -385,7 +385,7 @@
 {"nct_id": "NCT01822899", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01825941", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01830595", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT01855919", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT01855919", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT01856309", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01859793", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT01864746", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -408,11 +408,11 @@
 {"nct_id": "NCT01933594", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01939197", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT01945489", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT01952574", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT01952574", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 5, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01964547", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01966107", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT01967173", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT01970501", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT01970501", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT01970878", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT01972841", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT01982812", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -430,9 +430,9 @@
 {"nct_id": "NCT02057250", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02066298", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02066389", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT02075541", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 46, "gruende": []}
-{"nct_id": "NCT02079805", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
-{"nct_id": "NCT02091375", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 21, "gruende": []}
+{"nct_id": "NCT02075541", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 46, "gruende": []}
+{"nct_id": "NCT02079805", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
+{"nct_id": "NCT02091375", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 21, "gruende": []}
 {"nct_id": "NCT02101385", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02111564", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02115984", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
@@ -442,7 +442,7 @@
 {"nct_id": "NCT02139540", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02141997", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02147587", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02148445", "status": "beide", "clean_rows": 1, "challenge_rows": 9, "gruende": []}
+{"nct_id": "NCT02148445", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "values_only_rows": 9, "gruende": []}
 {"nct_id": "NCT02149121", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02149199", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02153983", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -457,16 +457,16 @@
 {"nct_id": "NCT02199743", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02209597", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02214550", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02216214", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 4, "gruende": []}
-{"nct_id": "NCT02224560", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 6, "gruende": []}
-{"nct_id": "NCT02224690", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
-{"nct_id": "NCT02224703", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 9, "gruende": []}
+{"nct_id": "NCT02216214", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "values_only_rows": 2, "gruende": []}
+{"nct_id": "NCT02224560", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 6, "gruende": []}
+{"nct_id": "NCT02224690", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
+{"nct_id": "NCT02224703", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 9, "gruende": []}
 {"nct_id": "NCT02226003", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02228408", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02229383", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02229396", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02235077", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT02284568", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 4, "gruende": ["messwert_unvollstaendig"]}
+{"nct_id": "NCT02284568", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 4, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT02301403", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02319005", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02332291", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar", "kein_vergleichsarm"]}
@@ -474,11 +474,11 @@
 {"nct_id": "NCT02347072", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02357459", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02360631", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT02361944", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": ["messwert_unvollstaendig", "nicht_klassifizierbar"]}
+{"nct_id": "NCT02361944", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": ["messwert_unvollstaendig", "nicht_klassifizierbar"]}
 {"nct_id": "NCT02365285", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02367105", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02374021", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT02378714", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 6, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT02378714", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 6, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02387359", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02389829", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02403674", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -497,7 +497,7 @@
 {"nct_id": "NCT02491983", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT02493452", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02497001", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02501265", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": []}
+{"nct_id": "NCT02501265", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 5, "gruende": []}
 {"nct_id": "NCT02528253", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02543658", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02544763", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -509,7 +509,7 @@
 {"nct_id": "NCT02564523", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02565186", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02571777", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT02574455", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": ["messwert_unvollstaendig"]}
+{"nct_id": "NCT02574455", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT02577016", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02583048", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02596711", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -521,12 +521,12 @@
 {"nct_id": "NCT02614547", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02621892", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02626156", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02629861", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 84, "gruende": []}
+{"nct_id": "NCT02629861", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 84, "gruende": []}
 {"nct_id": "NCT02632747", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02634983", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02636946", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT02638259", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 30, "gruende": []}
-{"nct_id": "NCT02639429", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 10, "gruende": []}
+{"nct_id": "NCT02638259", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "values_only_rows": 23, "gruende": []}
+{"nct_id": "NCT02639429", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 10, "gruende": []}
 {"nct_id": "NCT02653482", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02656173", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02675231", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["messwert_unvollstaendig"]}
@@ -539,27 +539,27 @@
 {"nct_id": "NCT02688985", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02706847", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02709655", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02710214", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 4, "gruende": []}
+{"nct_id": "NCT02710214", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 4, "gruende": []}
 {"nct_id": "NCT02729051", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02731300", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT02736474", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": []}
+{"nct_id": "NCT02736474", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 5, "gruende": []}
 {"nct_id": "NCT02737358", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT02740231", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02741128", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02741518", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT02742129", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT02742129", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT02744755", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02748213", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT02750306", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT02750306", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT02760368", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02760433", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT02760433", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 5, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02783729", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02792231", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02796677", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02804594", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT02819518", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT02820844", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT02835339", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT02835339", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT02848326", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT02856802", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT02859142", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -585,7 +585,7 @@
 {"nct_id": "NCT03043560", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03045341", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03057977", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT03083665", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": ["messwert_unvollstaendig"]}
+{"nct_id": "NCT03083665", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT03084237", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03086343", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03093324", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -600,9 +600,9 @@
 {"nct_id": "NCT03153111", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03161093", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03168295", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT03175029", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 56, "gruende": []}
+{"nct_id": "NCT03175029", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 48, "values_only_rows": 8, "gruende": []}
 {"nct_id": "NCT03185065", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT03190369", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT03190369", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT03196791", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03205150", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT03227224", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -614,8 +614,8 @@
 {"nct_id": "NCT03283371", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03283670", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03289416", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
-{"nct_id": "NCT03290391", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
-{"nct_id": "NCT03292588", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": []}
+{"nct_id": "NCT03290391", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "values_only_rows": 0, "gruende": []}
+{"nct_id": "NCT03292588", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": []}
 {"nct_id": "NCT03303092", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03303105", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT03304379", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
@@ -624,12 +624,12 @@
 {"nct_id": "NCT03373201", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03374956", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03375203", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT03378076", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": []}
+{"nct_id": "NCT03378076", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": []}
 {"nct_id": "NCT03403712", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03411902", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT03416621", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT03423121", "status": "clean_gold", "clean_rows": 2, "challenge_rows": 0, "gruende": []}
-{"nct_id": "NCT03433339", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 6, "gruende": []}
+{"nct_id": "NCT03423121", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
+{"nct_id": "NCT03433339", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 6, "gruende": []}
 {"nct_id": "NCT03448419", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03449199", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03478982", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
@@ -643,8 +643,8 @@
 {"nct_id": "NCT03574363", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT03575104", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03581123", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT03596450", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": []}
-{"nct_id": "NCT03603496", "status": "beide", "clean_rows": 1, "challenge_rows": 3, "gruende": []}
+{"nct_id": "NCT03596450", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 5, "gruende": []}
+{"nct_id": "NCT03603496", "status": "clean_gold", "clean_rows": 1, "challenge_rows": 0, "values_only_rows": 3, "gruende": []}
 {"nct_id": "NCT03611881", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT03650452", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT03678753", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
@@ -652,8 +652,8 @@
 {"nct_id": "NCT03683576", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["messwert_unvollstaendig"]}
 {"nct_id": "NCT03689972", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar", "kein_vergleichsarm"]}
 {"nct_id": "NCT03693430", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT03697252", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 8, "gruende": []}
-{"nct_id": "NCT03700320", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 5, "gruende": []}
+{"nct_id": "NCT03697252", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 8, "gruende": []}
+{"nct_id": "NCT03700320", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 5, "gruende": []}
 {"nct_id": "NCT03717194", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03734029", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03751280", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
@@ -675,13 +675,13 @@
 {"nct_id": "NCT03878589", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03893825", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT03894969", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT03897439", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT03897439", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT03901339", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03902080", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03937713", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03952286", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT03984188", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
-{"nct_id": "NCT04003103", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 10, "gruende": []}
+{"nct_id": "NCT04003103", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 10, "gruende": []}
 {"nct_id": "NCT04021290", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT04023227", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT04026113", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
@@ -698,7 +698,7 @@
 {"nct_id": "NCT04207840", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04233216", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04415658", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT04476030", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT04476030", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT04518306", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04525755", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04529096", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
@@ -708,37 +708,37 @@
 {"nct_id": "NCT04609904", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT04620135", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04627922", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT04633460", "status": "clean_gold", "clean_rows": 2, "challenge_rows": 0, "gruende": []}
+{"nct_id": "NCT04633460", "status": "clean_gold", "clean_rows": 1, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT04657016", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04659161", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT04737265", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 8, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT04737265", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "values_only_rows": 6, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT04740827", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT04747314", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT04848480", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
-{"nct_id": "NCT04907032", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT04907032", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT04916470", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT04930744", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT04930744", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT04968912", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT04985942", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT04986202", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT04998305", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT05057858", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT05062759", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT05121441", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 3, "gruende": []}
+{"nct_id": "NCT05121441", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 3, "gruende": []}
 {"nct_id": "NCT05126836", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_vergleichsarm"]}
 {"nct_id": "NCT05139030", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT05232825", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT05233761", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT05308979", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT05350969", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT05367492", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 1, "gruende": []}
+{"nct_id": "NCT05367492", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 1, "gruende": []}
 {"nct_id": "NCT05396014", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT05399485", "status": "beide", "clean_rows": 2, "challenge_rows": 8, "gruende": ["arm_bindung_unklar"]}
+{"nct_id": "NCT05399485", "status": "beide", "clean_rows": 2, "challenge_rows": 5, "values_only_rows": 3, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT05452239", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT05573464", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT05597020", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
 {"nct_id": "NCT05660850", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["arm_bindung_unklar"]}
-{"nct_id": "NCT05908526", "status": "challenge_set", "clean_rows": 0, "challenge_rows": 2, "gruende": []}
+{"nct_id": "NCT05908526", "status": "values_only", "clean_rows": 0, "challenge_rows": 0, "values_only_rows": 2, "gruende": []}
 {"nct_id": "NCT05952297", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["keine_publikation_mit_tabellen_und_lizenz"]}
 {"nct_id": "NCT06854952", "status": "quarantaene", "clean_rows": 0, "challenge_rows": 0, "gruende": ["publikation_ohne_werte"]}
 {"nct_id": "NCT00004092", "pmcid": null, "status": "kein_pmcid", "clean_rows": 0, "challenge_rows": 0, "gruende": ["kein_pmcid"]}

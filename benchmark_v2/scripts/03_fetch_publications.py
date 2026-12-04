@@ -216,7 +216,6 @@ def main() -> int:
                 }
                 break
 
-    write_json(DIRS["pmc"].parent / "auswahl.json", auswahl)
     summary = {
         "finished_at": now_utc(),
         "records_checked": len(records),

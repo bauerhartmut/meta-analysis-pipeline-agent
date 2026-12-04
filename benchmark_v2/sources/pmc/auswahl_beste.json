@@ -4,7 +4,7 @@
   "pmid": "23258574",
   "license_class": "pmc_text_mining",
   "score": [
-   0,
+   1,
    0,
    1
   ]
@@ -44,7 +44,7 @@
   "pmid": "28607708",
   "license_class": "cc",
   "score": [
-   0,
+   39,
    0,
    127
   ]
@@ -84,7 +84,7 @@
   "pmid": "25649209",
   "license_class": "cc",
   "score": [
-   1,
+   6,
    1,
    6
   ]
@@ -94,7 +94,7 @@
   "pmid": "24862167",
   "license_class": "pmc_text_mining",
   "score": [
-   2,
+   16,
    2,
    39
   ]
@@ -114,7 +114,7 @@
   "pmid": "23036134",
   "license_class": "pmc_text_mining",
   "score": [
-   0,
+   3,
    0,
    5
   ]
@@ -124,8 +124,8 @@
   "pmid": "30209050",
   "license_class": "cc",
   "score": [
-   22,
-   22,
+   21,
+   21,
    23
   ]
  },
@@ -174,7 +174,7 @@
   "pmid": "33587397",
   "license_class": "pmc_text_mining",
   "score": [
-   0,
+   2,
    0,
    2
   ]
@@ -204,8 +204,8 @@
   "pmid": "25768800",
   "license_class": "cc",
   "score": [
-   2,
-   2,
+   0,
+   0,
    6
   ]
  },
@@ -274,7 +274,7 @@
   "pmid": "31276502",
   "license_class": "cc",
   "score": [
-   0,
+   2,
    0,
    5
   ]
@@ -355,7 +355,7 @@
   "license_class": "cc",
   "score": [
    1,
-   1,
+   0,
    10
   ]
  },
@@ -364,7 +364,7 @@
   "pmid": "32725584",
   "license_class": "cc",
   "score": [
-   0,
+   2,
    0,
    4
   ]
@@ -460,13 +460,13 @@
   ]
  },
  "NCT02638259": {
-  "pmcid": "PMC6540397",
-  "pmid": "31138316",
+  "pmcid": "PMC6242015",
+  "pmid": "30487998",
   "license_class": "cc",
   "score": [
+   1,
    0,
-   0,
-   31
+   24
   ]
  },
  "NCT02639429": {
@@ -554,7 +554,7 @@
   "pmid": "36205739",
   "license_class": "cc",
   "score": [
-   0,
+   48,
    0,
    56
   ]
@@ -574,7 +574,7 @@
   "pmid": "37659841",
   "license_class": "pmc_text_mining",
   "score": [
-   0,
+   1,
    0,
    1
   ]
@@ -604,8 +604,8 @@
   "pmid": "39447576",
   "license_class": "pmc_text_mining",
   "score": [
-   2,
-   2,
+   0,
+   0,
    2
   ]
  },
@@ -694,8 +694,8 @@
   "pmid": "40243975",
   "license_class": "pmc_text_mining",
   "score": [
-   2,
-   2,
+   1,
+   1,
    2
   ]
  },
@@ -704,7 +704,7 @@
   "pmid": "41335439",
   "license_class": "cc",
   "score": [
-   0,
+   2,
    0,
    8
   ]
@@ -714,7 +714,7 @@
   "pmid": "39101958",
   "license_class": "cc",
   "score": [
-   0,
+   1,
    0,
    2
   ]
@@ -754,7 +754,7 @@
   "pmid": "40542538",
   "license_class": "cc",
   "score": [
-   2,
+   7,
    2,
    10
   ]

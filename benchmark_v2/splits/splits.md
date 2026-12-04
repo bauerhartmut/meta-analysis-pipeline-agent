@@ -4,14 +4,14 @@ Seed: 20261204. Einheit: Studie. Keine Studie liegt in zwei Splits.
 
 | Split | Studien | Clean-Zeilen | Challenge-Zeilen |
 | --- | ---: | ---: | ---: |
-| train | 55 | 32 | 569 |
-| dev | 11 | 2 | 254 |
-| test | 11 | 1 | 109 |
+| train | 10 | 22 | 65 |
+| dev | 4 | 3 | 55 |
+| test | 4 | 3 | 7 |
 
 ## Stratifizierung
 
 | Schicht | Studien |
 | --- | ---: |
-| beide | 7 |
-| challenge_set | 68 |
-| clean_gold | 2 |
+| beide | 3 |
+| challenge_set | 12 |
+| clean_gold | 3 |

@@ -51,7 +51,6 @@ DISPERSION_MAP = {
     "FULL RANGE": "range",
     "NONE": "none",
 }
-CLEAN_TIERS = {"table_row_bound", "table_row", "table_arm_rows"}
 CLEAN_EVIDENCE_TIERS = {"table_row_bound", "table_row", "table_arm_rows"}
 GENERIC_OUTCOME_TOKENS = {
     "change",
@@ -384,6 +383,17 @@ def label_tokens(arm: dict, other: dict) -> list[str]:
 
     mine = toks(arm["label"]) | toks(arm["arm_label"])
     theirs = toks(other["label"]) | toks(other["arm_label"])
+    # Klammer-Alias aus dem Registry-Label, z. B. "Arm I (THL)" -> "thl".
+    # Nur Abkuerzungen ab drei Zeichen, damit kurze Tokens nicht zufaellig
+    # in Fliesstext treffen; die Alias-Menge wird um das andere Arm-Label
+    # bereinigt.
+    alias_text = f"{arm['label']} {arm['arm_label']}"
+    for alias in re.findall(r"\(([^)]+)\)", alias_text):
+        mine |= {
+            w
+            for w in norm_label(alias).split()
+            if len(w) >= 3 and w not in GENERIC_LABEL_TOKENS and not w.isdigit()
+        }
     return sorted(mine - theirs)
 
 
@@ -414,13 +424,49 @@ def number_in_text(jats: dict, value: Decimal, integer_only: bool) -> bool:
     return False
 
 
+def timepoint_matches(
+    time_frame: str, qualifier: str, label_text: str, table_text: str
+) -> bool:
+    """Zeitpunkt muss belegt sein, ohne Zahlen aus Wertspalten zu nutzen.
+
+    Steht im Zeilenlabel ein Zeitpunkt, muss er zum letzten Zeitpunkt des
+    timeFrame passen (faengt die 6-vs-12-Monats-Verwechslung). Steht dort
+    keiner, reicht der Beleg in Caption/Kopf. Reine Dauerangaben ("up to",
+    "followed until") werden nicht erzwungen, weil sie keinen Endpunkt
+    benennen.
+    """
+    label_norm = norm_label(label_text)
+    table_norm = norm_label(table_text)
+    if qualifier and norm_label(qualifier) in f"{label_norm} {table_norm}":
+        return True
+    numbers = re.findall(r"\b(\d{1,3})\b", time_frame or "")
+    if not numbers:
+        return True
+    last = numbers[-1]
+    label_numbers = re.findall(r"\b(\d{1,3})\b", label_norm)
+    if label_numbers:
+        return last in label_numbers
+    if re.search(r"\b(up to|followed|until|from)\b", (time_frame or "").lower()):
+        return True
+    header_numbers = re.findall(r"\b(\d{1,3})\b", table_norm)
+    if not header_numbers:
+        return True
+    return last in header_numbers
+
+
 def find_evidence(
-    jats: dict, exp: dict, comp: dict, outcome_tokens: list[str], qualifier: str
+    jats: dict,
+    exp: dict,
+    comp: dict,
+    outcome_tokens: list[str],
+    qualifier: str,
+    time_frame: str,
 ) -> dict:
     reqs = requirement_list(exp) + requirement_list(comp)
     n_ok = number_in_text(jats, exp["n"], True) and number_in_text(jats, comp["n"], True)
     full_text = norm_label(pub_text(jats))
     labels_in_pub = label_present(full_text, exp, comp) and label_present(full_text, comp, exp)
+    n_exp_reqs = len(requirement_list(exp))
 
     best: dict | None = None
     for table in jats.get("tables", []):
@@ -436,9 +482,20 @@ def find_evidence(
             qualifier_ok = bool(qualifier) and norm_label(qualifier) in row_norm
             if not row_outcome and not (table_outcome and qualifier_ok):
                 continue
+            cell_texts = [
+                " ".join(raw for _tok, raw in group)
+                for group in row.get("cell_tokens", [])
+            ]
+            label_cols = {
+                ci
+                for ci, text in enumerate(cell_texts)
+                if has_outcome_token(norm_label(text), outcome_tokens)
+            }
             flat: list[tuple[str, str]] = []
             cell_of: list[int] = []
             for ci, group in enumerate(row.get("cell_tokens", [])):
+                if ci in label_cols:
+                    continue
                 for tok in group:
                     flat.append(tok)
                     cell_of.append(ci)
@@ -448,6 +505,32 @@ def find_evidence(
             columns = sorted(
                 {row["cols"][cell_of[i]] for i in hits if cell_of[i] < len(row["cols"])}
             )
+            cells = {"intervention": [], "comparator": []}
+            for j, hit in enumerate(hits):
+                column = row["cols"][cell_of[hit]] if cell_of[hit] < len(row["cols"]) else -1
+                arm_key = "intervention" if j < n_exp_reqs else "comparator"
+                cells[arm_key].append(
+                    {"column": column, "text": cell_texts[cell_of[hit]]}
+                    if 0 <= cell_of[hit] < len(cell_texts)
+                    else {"column": column, "text": ""}
+                )
+            row_label = row.get("text", "").split("|")[0]
+            if not re.search(r"[A-Za-z]", row_label):
+                row_label = " ".join(
+                    text for text in cell_texts if re.search(r"[A-Za-z]", text)
+                )
+            label_text = row_label
+            header_text = " ".join(
+                r.get("text", "")
+                for r in table.get("rows", [])
+                if r["row"] < row["row"]
+            )
+            timepoint_ok = timepoint_matches(
+                time_frame,
+                qualifier,
+                label_text,
+                f"{header_text} {table.get('label', '')}",
+            )
             if labels_in_table:
                 tier = "table_row_bound"
             elif labels_in_pub:
@@ -455,6 +538,7 @@ def find_evidence(
             else:
                 tier = "table_row_values_only"
             score = (
+                1 if timepoint_ok else 0,
                 1 if labels_in_table else 0,
                 1 if labels_in_pub else 0,
                 1 if n_ok else 0,
@@ -475,6 +559,9 @@ def find_evidence(
                     "labels_in_pub": labels_in_pub,
                     "n_in_pub": n_ok,
                     "n_in_table": table_n,
+                    "cells": cells,
+                    "labels_in_sentence": False,
+                    "timepoint_ok": timepoint_ok,
                     "outcome_anchor": True,
                     "match_kind": "zeile_alle_werte",
                 }
@@ -494,8 +581,39 @@ def find_evidence(
         if exp_row is None or comp_row is None:
             continue
         tier = "table_arm_rows" if n_ok else "table_row_values_only"
+        exp_text = next(
+            (
+                row.get("text", "")
+                for row in table.get("rows", [])
+                if row["row"] == exp_row
+            ),
+            "",
+        )
+        comp_text = next(
+            (
+                row.get("text", "")
+                for row in table.get("rows", [])
+                if row["row"] == comp_row
+            ),
+            "",
+        )
+        def label_only(text: str) -> str:
+            first = text.split("|")[0]
+            return first if re.search(r"[A-Za-z]", first) else ""
+
+        header_text = " ".join(
+            r.get("text", "")
+            for r in table.get("rows", [])
+            if r["row"] < min(exp_row, comp_row)
+        )
+        timepoint_ok = timepoint_matches(
+            time_frame,
+            qualifier,
+            label_only(exp_text) + " " + label_only(comp_text),
+            f"{header_text} {table.get('label', '')}",
+        )
         return {
-            "score": (0, 1, 1 if n_ok else 0, 0, -table["index"], 0),
+            "score": (1 if timepoint_ok else 0, 1, 1 if n_ok else 0, 0, -table["index"], 0),
             "tier": tier,
             "table_index": table["index"],
             "table_label": table.get("label", ""),
@@ -506,24 +624,35 @@ def find_evidence(
             "labels_in_pub": labels_in_pub,
             "n_in_pub": n_ok,
             "n_in_table": n_in_table(table, exp, comp),
+            "cells": {"intervention": [], "comparator": []},
+            "labels_in_sentence": False,
+            "timepoint_ok": timepoint_ok,
             "outcome_anchor": True,
             "match_kind": "arm_zeilen",
         }
 
     for paragraph in jats.get("paragraphs", []):
         for sentence in re.split(r"(?<=[.!?])\s+", paragraph):
-            if not has_outcome_token(norm_label(sentence), outcome_tokens):
+            sentence_norm = norm_label(sentence)
+            if not has_outcome_token(sentence_norm, outcome_tokens):
                 continue
             if match_requirements(number_tokens(sentence), reqs) is not None:
+                labels_in_sentence = label_present(
+                    sentence_norm, exp, comp
+                ) and label_present(sentence_norm, comp, exp)
                 return {
                     "score": (0, 0, 1 if n_ok else 0, 0, 0, 0),
-                    "tier": "text_values_only" if labels_in_pub else "text_values_only",
+                    "tier": "text_values_only",
                     "table_index": None,
                     "table_label": "",
                     "row_index": None,
                     "columns": [],
                     "labels_in_table": False,
                     "labels_in_pub": labels_in_pub,
+                    "labels_in_sentence": labels_in_sentence,
+                    "timepoint_ok": timepoint_matches(time_frame, qualifier, "", sentence),
+                    "cells": {"intervention": [], "comparator": []},
+                    "text_excerpt": sentence[:500],
                     "n_in_pub": n_ok,
                     "n_in_table": False,
                     "outcome_anchor": True,
@@ -541,6 +670,9 @@ def find_evidence(
         "labels_in_pub": labels_in_pub,
         "n_in_pub": n_ok,
         "n_in_table": False,
+        "cells": {"intervention": [], "comparator": []},
+        "labels_in_sentence": False,
+        "timepoint_ok": False,
         "outcome_anchor": False,
         "match_kind": "keine",
     }
@@ -558,6 +690,24 @@ def find_arm_row(table: dict, arm: dict, other: dict, outcome_tokens: list[str])
         if match_requirements(flat, reqs) is not None:
             return row["row"]
     return None
+
+
+def row_is_bound(row: dict) -> bool:
+    loc = row["publication_location"]
+    identity_ok = loc["labels_in_pub"] or loc["labels_in_table"]
+    n_ok = loc["n_in_pub"] or loc["n_in_table"]
+    if not (identity_ok and n_ok and loc["timepoint_ok"]):
+        return False
+    if loc["tier"] == "text_values_only":
+        # Text-only-Zeilen bleiben Wertebeleg, nicht Gold: Zahlen in Saetzen
+        # lassen sich nicht zuverlaessig von Dosis-, Kohorten- oder
+        # Zeitangaben trennen (Beleg: NCT00771030).
+        return False
+    if loc["tier"] == "table_arm_rows":
+        return True
+    return loc["tier"] in ("table_row", "table_row_bound") and len(
+        set(loc["columns"])
+    ) >= 2
 
 
 def build_rows_for_pub(
@@ -653,6 +803,7 @@ def build_rows_for_pub(
                         comp,
                         outcome_token_list(title_om, description),
                         class_title or category_title,
+                        time_frame,
                     )
                     if evidence["tier"] == "not_found":
                         missing.append(
@@ -684,24 +835,19 @@ def build_rows_for_pub(
                         tags.append("mehrere_messpunkte")
                     if category_title:
                         tags.append("mehrere_kategorien")
-                    table_norm = norm_label(
-                        jats["tables"][evidence["table_index"]].get("text", "")
-                        if evidence["table_index"] is not None
-                        else ""
-                    )
-                    timepoint_in_table = not class_title or norm_label(class_title) in table_norm
-                    if class_title and not timepoint_in_table:
-                        tags.append("zeitpunkt_nicht_in_tabelle")
+                    timepoint_ok = evidence["timepoint_ok"]
+                    if not timepoint_ok:
+                        tags.append("zeitpunkt_nicht_belegt")
                     if subgroup:
                         tags.append("subgruppe")
-                    if comp_arm.get("type") not in COMPARATOR_TYPES:
-                        tags.append("vergleichsarm_typ_other")
                     if not evidence["labels_in_table"]:
                         tags.append("label_nicht_in_tabelle")
 
                     clean_structure = (
                         num_sets == 1
-                        and timepoint_in_table
+                        and timepoint_ok
+                        and len(experimental) == 1
+                        and len(comparators) == 1
                         and not category_title
                         and assessment == "endpoint"
                         and not subgroup
@@ -714,8 +860,13 @@ def build_rows_for_pub(
                     )
                     clean_evidence = (
                         evidence["tier"] in CLEAN_EVIDENCE_TIERS
-                        and evidence["labels_in_pub"]
-                        and evidence["n_in_pub"]
+                        and (evidence["labels_in_pub"] or evidence["labels_in_table"])
+                        and (evidence["n_in_pub"] or evidence["n_in_table"])
+                        and timepoint_ok
+                        and (
+                            evidence["tier"] == "table_arm_rows"
+                            or len(set(evidence["columns"])) in (2, 4)
+                        )
                         and (outcome_type == "continuous" or evidence["n_in_table"])
                     )
                     clean_ok = clean_structure and clean_evidence
@@ -734,9 +885,8 @@ def build_rows_for_pub(
                                 "baseline",
                                 "mehrere_messpunkte",
                                 "mehrere_kategorien",
-                                "zeitpunkt_nicht_in_tabelle",
+                                "zeitpunkt_nicht_belegt",
                                 "subgruppe",
-                                "vergleichsarm_typ_other",
                             }
                         )
                         if not (
@@ -777,6 +927,7 @@ def build_rows_for_pub(
                                 "doi": pub.get("doi", ""),
                                 "journal": pub.get("journal", ""),
                                 "license_class": pub.get("license_class", "unknown"),
+                                "xml_sha256": pub.get("xml_sha256", ""),
                                 "publication_title": pub.get("publication_title", ""),
                             },
                             "population": population,
@@ -821,9 +972,13 @@ def build_rows_for_pub(
                                 "row_index": evidence["row_index"],
                                 "second_row_index": evidence.get("second_row_index"),
                                 "columns": evidence["columns"],
+                                "cells": evidence["cells"],
+                                "text_excerpt": evidence.get("text_excerpt", ""),
                                 "match_kind": evidence["match_kind"],
                                 "labels_in_table": evidence["labels_in_table"],
                                 "labels_in_pub": evidence["labels_in_pub"],
+                                "labels_in_sentence": evidence["labels_in_sentence"],
+                                "timepoint_ok": evidence["timepoint_ok"],
                                 "n_in_pub": evidence["n_in_pub"],
                                 "n_in_table": evidence["n_in_table"],
                                 "outcome_anchor": evidence["outcome_anchor"],
@@ -864,6 +1019,7 @@ def main() -> int:
     selected_raw: set[str] = set()
     seen_keys: set[tuple] = set()
     duplicate_count = 0
+    values_only_rows: list[dict] = []
     discrepancies: list[dict] = []
     pub_choices: dict[str, dict] = {}
     studies_with_publication = 0
@@ -976,7 +1132,11 @@ def main() -> int:
                 results=results,
             )
             score = (
-                sum(1 for r in rows if r["_clean_structure"] and r["_clean_evidence"]),
+                sum(
+                    1
+                    for r in rows
+                    if r["dataset"] == "clean_gold" or row_is_bound(r)
+                ),
                 sum(1 for r in rows if r["dataset"] == "clean_gold"),
                 len(rows),
             )
@@ -1032,6 +1192,7 @@ def main() -> int:
         }
         study_clean = 0
         study_challenge = 0
+        study_values_only = 0
         study_tags: set[str] = set()
         for row in best["rows"]:
             key = row.pop("_key")
@@ -1045,20 +1206,35 @@ def main() -> int:
                 clean_rows.append(row)
                 study_clean += 1
             else:
-                challenge_rows.append(row)
-                study_challenge += 1
+                if row_is_bound(row):
+                    challenge_rows.append(row)
+                    study_challenge += 1
+                else:
+                    row["dataset"] = "values_only"
+                    row["verification"]["status"] = "unbound"
+                    values_only_rows.append(row)
+                    study_values_only += 1
             study_tags.update(row["challenge_tags"])
             selected_raw.add(nct)
-        study_meta[nct]["rows"] = {"clean_gold": study_clean, "challenge_set": study_challenge}
+        study_meta[nct]["rows"] = {
+            "clean_gold": study_clean,
+            "challenge_set": study_challenge,
+            "values_only": study_values_only,
+        }
         study_meta[nct]["challenge_tags"] = sorted(study_tags)
         decisions.append(
             {
                 "nct_id": nct,
                 "status": "beide"
                 if study_clean and study_challenge
-                else ("clean_gold" if study_clean else "challenge_set"),
+                else (
+                    "clean_gold"
+                    if study_clean
+                    else ("challenge_set" if study_challenge else "values_only")
+                ),
                 "clean_rows": study_clean,
                 "challenge_rows": study_challenge,
+                "values_only_rows": study_values_only,
                 "gruende": sorted(set(best["reasons"])),
             }
         )
@@ -1080,10 +1256,13 @@ def main() -> int:
 
     clean_rows.sort(key=row_sort_key)
     challenge_rows.sort(key=row_sort_key)
+    values_only_rows.sort(key=row_sort_key)
     for i, row in enumerate(clean_rows, 1):
         row["row_id"] = f"CG-{i:04d}"
     for i, row in enumerate(challenge_rows, 1):
         row["row_id"] = f"CH-{i:04d}"
+    for i, row in enumerate(values_only_rows, 1):
+        row["row_id"] = f"VO-{i:04d}"
 
     DIRS["ctgov_raw"].mkdir(parents=True, exist_ok=True)
     auswahl_manifest = []
@@ -1106,6 +1285,7 @@ def main() -> int:
 
     write_jsonl(DIRS["clean"] / "effects.jsonl", clean_rows)
     write_jsonl(DIRS["challenge"] / "effects.jsonl", challenge_rows)
+    write_jsonl(DIRS["challenge"] / "values_only.jsonl", values_only_rows)
     write_jsonl(
         DIRS["clean"] / "studies.jsonl",
         [study_meta[s] for s in sorted({r["study_id"] for r in clean_rows})],
@@ -1113,6 +1293,10 @@ def main() -> int:
     write_jsonl(
         DIRS["challenge"] / "studies.jsonl",
         [study_meta[s] for s in sorted({r["study_id"] for r in challenge_rows})],
+    )
+    write_jsonl(
+        DIRS["challenge"] / "values_only_studies.jsonl",
+        [study_meta[s] for s in sorted({r["study_id"] for r in values_only_rows})],
     )
     write_jsonl(DIRS["clean"] / "quarantaene.jsonl", quarantine)
     write_jsonl(DIRS["candidates"] / "entscheidungen.jsonl", decisions)
@@ -1130,6 +1314,10 @@ def main() -> int:
     for row in clean_rows + challenge_rows:
         tier = row["publication_location"]["tier"]
         tier_counts[tier] = tier_counts.get(tier, 0) + 1
+    values_tier_counts: dict[str, int] = {}
+    for row in values_only_rows:
+        tier = row["publication_location"]["tier"]
+        values_tier_counts[tier] = values_tier_counts.get(tier, 0) + 1
     reasons: dict[str, int] = {}
     for rec in quarantine:
         for reason in rec["reasons"]:
@@ -1142,6 +1330,9 @@ def main() -> int:
         "records_available": len(cache_files),
         "studies_with_publication": studies_with_publication,
         "studies_with_rows": len(selected_raw),
+        "studies_with_gold_rows": len(
+            {r["study_id"] for r in clean_rows + challenge_rows}
+        ),
         "clean_gold": {
             "studies": len({r["study_id"] for r in clean_rows}),
             "rows": len(clean_rows),
@@ -1150,8 +1341,13 @@ def main() -> int:
             "studies": len({r["study_id"] for r in challenge_rows}),
             "rows": len(challenge_rows),
         },
+        "values_only": {
+            "studies": len({r["study_id"] for r in values_only_rows}),
+            "rows": len(values_only_rows),
+        },
         "quarantine_studies": len(quarantine),
         "publication_tiers": tier_counts,
+        "values_only_tiers": values_tier_counts,
         "quarantine_reasons": dict(sorted(reasons.items())),
         "duplicates_skipped": duplicate_count,
         "discrepancy_rows": len(unique_disc),
@@ -1160,7 +1356,7 @@ def main() -> int:
     progress(
         f"Fertig: Clean {funnel['clean_gold']['studies']} Studien / {len(clean_rows)} Zeilen; "
         f"Challenge {funnel['challenge_set']['studies']} Studien / {len(challenge_rows)} Zeilen; "
-        f"Quarantaene {len(quarantine)}"
+        f"Values-only {len(values_only_rows)} Zeilen; Quarantaene {len(quarantine)}"
     )
     progress(f"Evidenzstufen: {tier_counts}")
     return 0
