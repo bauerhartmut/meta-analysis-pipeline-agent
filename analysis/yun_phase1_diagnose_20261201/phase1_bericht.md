@@ -14,6 +14,7 @@ Read-only-Diagnose über alle 699 Records. Keine Modellaufrufe, keine Netzverbin
 - V2 (32k, Volltext): `public_benchmark/extended_benchmark/runs/glm_volltext699_v2_20261121/predictions.jsonl`, Records `public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl`. Retries je Record zusammengeführt (letzte Zeile mit Zellen).
 - Zustand je Goldzelle: `korrekt` (Feld genannt, Wert exakt), `falsch` (Feld genannt, Wert abweichend), `nie_genannt` (Feld fehlt). Feld-zuerst-Regel wie in `auswerte_yun699.py`; sie reproduziert für v7 1.840/281/652/115 exakt.
 - Statusgruppe je Record: `vollstaendig`, `token_limit`, `technischer_fehler`, `leer`.
+- Status, Tokens und Abbruchgrund kommen aus den Laufzeilen (`predictions.jsonl`); die Konsolen- und Nachzugslogs wurden nicht gejoint, weil sie dieselben Felder nur unstrukturiert wiederholen.
 
 ## Gesamtbilanz
 
@@ -68,7 +69,7 @@ Die Auslassungsrate ist in Records ohne nutzbare Antwort per Definition 100 %; e
 | v7 (8k, Lauf 20261117) | 1.934.079 | 879.011 | 45,45 % |
 | V2 (32k, Volltext) | 2.209.727 | 502.837 | 22,76 % |
 
-Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist eingeschlossen. Bei v7 sind es 45,45 % der Completion-Tokens für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens je Record.
+Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist eingeschlossen. Bei v7 sind es 45,45 % der Completion- plus Retry-/Repair-Tokens.
 
 ## Grenzen
 
@@ -77,7 +78,7 @@ Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen i
 - Die Statusgruppen kommen aus den Laufzeilen. Ein abgeschnittener Record kann vor dem Abbruch Zellen geliefert haben; dann zählt er als vollständig, weil die Zellen nutzbar sind.
 - Zeitpunkte: Yun annotiert keine Zeitpunktklassen. Von den 2.254 v7-Vorhersagezellen tragen 1.649 einen Zeitpunkt, darunter 248 der 281 falschen Zellen. Ohne Gold-Zeitpunkt lässt sich daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.
 - Der Vergleich v7/V2 ist kein Budgetexperiment: Promptversion, Korpusgröße und Tokenbudget ändern sich gemeinsam. Er zeigt die Spannweite des Betriebsanteils, nicht dessen Ursache.
-- Evidenzstellen fehlen: v2 trägt keine Evidence-IDs je Zelle. Belegzitate sind in Phase 1 deshalb nicht verfügbar, sondern Gegenstand von Phase 2.
+- Evidenzstellen fehlen: keine Zelle beider Läufe trägt Evidence-IDs (2.254 v7- und 2.581 V2-Zellen geprüft). Belegzitate sind deshalb erst in Phase 2 verfügbar.
 
 ## Nächster Schritt
 

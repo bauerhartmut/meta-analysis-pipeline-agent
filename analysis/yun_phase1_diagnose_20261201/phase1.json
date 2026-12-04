@@ -72,6 +72,7 @@
         "tokens_je_record": 1528.0
       }
     },
+    "ohne_gold_hinweis": "feldbasiert gezaehlt; die FP des Harness zaehlen Zellen",
     "falsch_profil": {
       "sonstiges": 249,
       "anderer_arm": 31,
@@ -151,6 +152,7 @@
         "tokens_je_record": 1714.0
       }
     },
+    "ohne_gold_hinweis": "feldbasiert gezaehlt; die FP des Harness zaehlen Zellen",
     "falsch_profil": {
       "sonstiges": 322,
       "anderer_arm": 37

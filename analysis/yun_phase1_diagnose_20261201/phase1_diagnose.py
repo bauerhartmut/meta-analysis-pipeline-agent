@@ -245,6 +245,7 @@ def analysiere(config: dict) -> dict:
             "falsch_mit_zeitpunkt": gesamt["falsch_mit_zeitpunkt"],
         },
         "gruppen": gruppen,
+        "ohne_gold_hinweis": "feldbasiert gezaehlt; die FP des Harness zaehlen Zellen",
         "falsch_profil": dict(falsch_profil),
         "zellen": zellen,
         "je_record": je_record,
@@ -338,7 +339,10 @@ def bericht(ergebnis: dict) -> str:
     z.append("- Zustand je Goldzelle: `korrekt` (Feld genannt, Wert exakt), `falsch` (Feld genannt, "
              "Wert abweichend), `nie_genannt` (Feld fehlt). Feld-zuerst-Regel wie in `auswerte_yun699.py`; "
              "sie reproduziert für v7 1.840/281/652/115 exakt.")
-    z.append("- Statusgruppe je Record: `vollstaendig`, `token_limit`, `technischer_fehler`, `leer`.\n")
+    z.append("- Statusgruppe je Record: `vollstaendig`, `token_limit`, `technischer_fehler`, `leer`.")
+    z.append("- Status, Tokens und Abbruchgrund kommen aus den Laufzeilen (`predictions.jsonl`); "
+             "die Konsolen- und Nachzugslogs wurden nicht gejoint, weil sie dieselben Felder nur "
+             "unstrukturiert wiederholen.\n")
 
     z.append("## Gesamtbilanz\n")
     z.append("| Lauf | Records | Goldzellen | korrekt | falsch | nie genannt | Auslassungsrate |")
@@ -372,9 +376,12 @@ def bericht(ergebnis: dict) -> str:
     z.append("")
     z.append("Die Auslassungsrate ist in Records ohne nutzbare Antwort per Definition 100 %; "
              "entscheidend ist der Anteil an allen Auslassungen und die Rate in den vollständigen Records.\n")
-    z.append("`leer` ist die Runner-Klasse „leere Antwort“ und heißt: keine verwertbaren Zellen. Die 36 "
-             "v7-Records dieser Gruppe haben zusammen 55.011 Tokens verbraucht, also Text produziert, aber "
-             "keine Zelle geliefert. Die 5 technischen Fehler in V2 sind Zeitabbrüche (300 s, kein Output).\n")
+    leer = v7["gruppen"]["leer"]
+    z.append(f"`leer` ist die Runner-Klasse „leere Antwort“ und heißt: keine verwertbaren Zellen. Die "
+             f"{leer['records']} v7-Records dieser Gruppe haben zusammen {zahl_de(leer['tokens'])} Tokens "
+             f"verbraucht, also Text produziert, aber keine Zelle geliefert. Die "
+             f"{v2['gruppen']['technischer_fehler']['records']} technischen Fehler in V2 sind Zeitabbrüche "
+             "(300 s, kein Output).\n")
 
     z.append("## Befund\n")
     z.append(f"- **v7:** {zahl_de(v7_fail)} von {zahl_de(v7['gesamt']['nie_genannt'])} Auslassungen "
@@ -418,9 +425,8 @@ def bericht(ergebnis: dict) -> str:
     z.append("")
     fail_v7 = sum(v7["gruppen"][n]["tokens"] for n in ("token_limit", "technischer_fehler", "leer"))
     z.append(f"Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist "
-             f"eingeschlossen. Bei v7 sind es {pct(fail_v7 / v7['gesamt']['tokens'])} der "
-             f"Completion-Tokens für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens "
-             f"je Record.\n")
+             f"eingeschlossen. Bei v7 sind es {pct(fail_v7 / v7['gesamt']['tokens'])} der Completion- plus "
+             f"Retry-/Repair-Tokens.\n")
 
     z.append("## Grenzen\n")
     z.append("- Die Diagnose ist feldbasiert. Sie sagt nicht, ob eine falsche Zahl aus dem richtigen "
@@ -436,8 +442,9 @@ def bericht(ergebnis: dict) -> str:
              "Gold-Zeitpunkt lässt sich daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.")
     z.append("- Der Vergleich v7/V2 ist kein Budgetexperiment: Promptversion, Korpusgröße und Tokenbudget "
              "ändern sich gemeinsam. Er zeigt die Spannweite des Betriebsanteils, nicht dessen Ursache.")
-    z.append("- Evidenzstellen fehlen: v2 trägt keine Evidence-IDs je Zelle. Belegzitate sind in Phase 1 "
-             "deshalb nicht verfügbar, sondern Gegenstand von Phase 2.\n")
+    z.append(f"- Evidenzstellen fehlen: keine Zelle beider Läufe trägt Evidence-IDs "
+             f"({zahl_de(v7['gesamt']['vorhersagezellen'])} v7- und {zahl_de(v2['gesamt']['vorhersagezellen'])} "
+             "V2-Zellen geprüft). Belegzitate sind deshalb erst in Phase 2 verfügbar.\n")
 
     z.append("## Nächster Schritt\n")
     z.append("Phase 2: 50 nie genannte Zellen, vorab per Seed und Kriterien ausgewählt und committet, "
