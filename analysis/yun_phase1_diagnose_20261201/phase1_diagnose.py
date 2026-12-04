@@ -58,6 +58,9 @@ V2 = {
 
 GRUPPEN = ("vollstaendig", "token_limit", "technischer_fehler", "leer")
 
+# Veroeffentlichter Harness-Stand fuer V2 (Selbsttest unten bindet daran).
+HARNESS_V2 = {"tp": 2027, "fp": 511, "fn": 746}
+
 
 def load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -144,6 +147,8 @@ def analysiere(config: dict) -> dict:
                 else:
                     falsch_profil["sonstiges"] += 1
             zaehler[status] += 1
+            if status == "falsch" and zeitpunkt.get(feld):
+                zaehler["falsch_mit_zeitpunkt"] += 1
             zellen.append({
                 "lauf": config["label"],
                 "record_id": row["record_id"],
@@ -190,6 +195,12 @@ def analysiere(config: dict) -> dict:
         g["ohne_gold"] += ohne_gold
         g["tokens"] += tokens
         g["sekunden"] += seconds
+        g["vorhersagezellen"] += len(row.get("rows") or [])
+        g["zellen_mit_zeitpunkt"] += sum(
+            1 for cell in (row.get("rows") or [])
+            if str(cell.get("timepoint") or "").strip()
+        )
+        g["falsch_mit_zeitpunkt"] += zaehler["falsch_mit_zeitpunkt"]
 
     gesamt = Counter()
     for counter in je_gruppe.values():
@@ -229,6 +240,9 @@ def analysiere(config: dict) -> dict:
             "auslassungsrate": round(nie / gesamt["gold"], 6),
             "tokens": gesamt["tokens"],
             "sekunden": round(gesamt["sekunden"], 1),
+            "vorhersagezellen": gesamt["vorhersagezellen"],
+            "zellen_mit_zeitpunkt": gesamt["zellen_mit_zeitpunkt"],
+            "falsch_mit_zeitpunkt": gesamt["falsch_mit_zeitpunkt"],
         },
         "gruppen": gruppen,
         "falsch_profil": dict(falsch_profil),
@@ -252,8 +266,9 @@ def harness_selftest() -> None:
     predictions = merge_predictions(harness_load(V2["predictions"]))
     block = score_cells(records, predictions)["end_to_end"]
     ist = (block["tp"], block["fp"], block["fn"])
-    if ist != (2027, 511, 746):
-        raise SystemExit(f"Harness-Selbsttest V2 fehlgeschlagen: {ist} != (2027, 511, 746)")
+    erwartet = (HARNESS_V2["tp"], HARNESS_V2["fp"], HARNESS_V2["fn"])
+    if ist != erwartet:
+        raise SystemExit(f"Harness-Selbsttest V2 fehlgeschlagen: {ist} != {erwartet}")
 
 
 def selbsttest(ergebnis: dict) -> None:
@@ -274,6 +289,8 @@ def selbsttest(ergebnis: dict) -> None:
 
 
 def schreibe_csv(pfad: Path, zeilen: list[dict]) -> None:
+    if not zeilen:
+        return
     pfad.parent.mkdir(parents=True, exist_ok=True)
     with pfad.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(zeilen[0].keys()), delimiter=";")
@@ -331,9 +348,10 @@ def bericht(ergebnis: dict) -> str:
         z.append(f"| {e['label']} | {g['records']} | {g['gold']} | {g['korrekt']} | {g['falsch']} | "
                  f"{g['nie_genannt']} | {pct(g['auslassungsrate'])} |")
     z.append("")
-    z.append("Für V2 zählt der Harness 2.027 Treffer und 746 nicht korrekt getroffene Zellen; die "
-             "Feld-zuerst-Regel kommt auf 2.025, weil zwei Zellen den richtigen Wert erst an zweiter Stelle "
-             "derselben Mehrfachmeldung tragen. Die Zahl der nie genannten Zellen ist in beiden Regeln 389. "
+    z.append(f"Für V2 zählt der Harness {zahl_de(HARNESS_V2['tp'])} Treffer und {zahl_de(HARNESS_V2['fn'])} "
+             f"nicht korrekt getroffene Zellen; die Feld-zuerst-Regel kommt auf {zahl_de(v2['gesamt']['korrekt'])}, "
+             "weil zwei Zellen den richtigen Wert erst an zweiter Stelle derselben Mehrfachmeldung tragen. "
+             f"Die Zahl der nie genannten Zellen ist in beiden Regeln {zahl_de(v2['gesamt']['nie_genannt'])}. "
              "Die 511 FP des Harness zählen auch Vorhersagezellen ohne Goldzelle; die Tabelle oben "
              "klassifiziert nur Goldzellen.\n")
     z.append("Hinweis zur Statusgruppe: Die veröffentlichte Formulierung „104 mit `length`“ ist um eine "
@@ -370,8 +388,9 @@ def bericht(ergebnis: dict) -> str:
              f"{v2['gruppen']['vollstaendig']['nie_genannt']} Zellen "
              f"({pct(v2['gruppen']['vollstaendig']['auslassungsrate'])}).")
     # Nenner sind die veroeffentlichten FN-Zahlen (933 fuer v7, 746 fuer V2).
-    z.append(f"- Bezogen auf alle nicht korrekt getroffenen Zellen: v7 {pct(v7_fail / 933)}, "
-             f"V2 {pct(v2_fail / 746)} aus Records ohne nutzbare Antwort.")
+    v7_fn = v7["gesamt"]["falsch"] + v7["gesamt"]["nie_genannt"]
+    z.append(f"- Bezogen auf alle nicht korrekt getroffenen Zellen: v7 {pct(v7_fail / v7_fn)}, "
+             f"V2 {pct(v2_fail / HARNESS_V2['fn'])} aus Records ohne nutzbare Antwort.")
     z.append(f"- Der Unterschied zwischen den Läufen ist Budget **und** Korpus: v7 lief mit 8.000 Tokens auf "
              f"dem kleineren Korpus (Median {zahl_de(v7['text_chars_median'])} Zeichen), V2 mit 32.000 Tokens "
              f"auf dem Volltext (Median {zahl_de(v2['text_chars_median'])} Zeichen). Ein kontrollierter "
@@ -399,8 +418,9 @@ def bericht(ergebnis: dict) -> str:
     z.append("")
     fail_v7 = sum(v7["gruppen"][n]["tokens"] for n in ("token_limit", "technischer_fehler", "leer"))
     z.append(f"Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist "
-             f"eingeschlossen. Bei v7 sind es {pct(fail_v7 / v7['gesamt']['tokens'])} des Antwortbudgets "
-             f"für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens je Record.\n")
+             f"eingeschlossen. Bei v7 sind es {pct(fail_v7 / v7['gesamt']['tokens'])} der "
+             f"Completion-Tokens für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens "
+             f"je Record.\n")
 
     z.append("## Grenzen\n")
     z.append("- Die Diagnose ist feldbasiert. Sie sagt nicht, ob eine falsche Zahl aus dem richtigen "
@@ -409,11 +429,15 @@ def bericht(ergebnis: dict) -> str:
              "ein Teil der 652 kann korpusbedingt sein.")
     z.append("- Die Statusgruppen kommen aus den Laufzeilen. Ein abgeschnittener Record kann vor dem "
              "Abbruch Zellen geliefert haben; dann zählt er als vollständig, weil die Zellen nutzbar sind.")
-    z.append("- Zeitpunkte: Yun annotiert keine Zeitpunktklassen. Die v7-Zellen tragen zwar Zeitpunkte "
-             "(1.649 von 2.254 Zellen, darunter 248 der 281 falschen), aber ohne Gold-Zeitpunkt lässt sich "
-             "daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.")
+    z.append(f"- Zeitpunkte: Yun annotiert keine Zeitpunktklassen. Von den "
+             f"{zahl_de(v7['gesamt']['vorhersagezellen'])} v7-Vorhersagezellen tragen "
+             f"{zahl_de(v7['gesamt']['zellen_mit_zeitpunkt'])} einen Zeitpunkt, darunter "
+             f"{v7['gesamt']['falsch_mit_zeitpunkt']} der {v7['gesamt']['falsch']} falschen Zellen. Ohne "
+             "Gold-Zeitpunkt lässt sich daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.")
     z.append("- Der Vergleich v7/V2 ist kein Budgetexperiment: Promptversion, Korpusgröße und Tokenbudget "
-             "ändern sich gemeinsam. Er zeigt die Spannweite des Betriebsanteils, nicht dessen Ursache.\n")
+             "ändern sich gemeinsam. Er zeigt die Spannweite des Betriebsanteils, nicht dessen Ursache.")
+    z.append("- Evidenzstellen fehlen: v2 trägt keine Evidence-IDs je Zelle. Belegzitate sind in Phase 1 "
+             "deshalb nicht verfügbar, sondern Gegenstand von Phase 2.\n")
 
     z.append("## Nächster Schritt\n")
     z.append("Phase 2: 50 nie genannte Zellen, vorab per Seed und Kriterien ausgewählt und committet, "

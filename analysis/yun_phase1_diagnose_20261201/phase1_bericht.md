@@ -68,15 +68,16 @@ Die Auslassungsrate ist in Records ohne nutzbare Antwort per Definition 100 %; e
 | v7 (8k, Lauf 20261117) | 1.934.079 | 879.011 | 45,45 % |
 | V2 (32k, Volltext) | 2.209.727 | 502.837 | 22,76 % |
 
-Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist eingeschlossen. Bei v7 sind es 45,45 % des Antwortbudgets für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens je Record.
+Diese Tokens haben keine verwertbare Zelle erzeugt; Text ohne parsebare Zellen ist eingeschlossen. Bei v7 sind es 45,45 % der Completion-Tokens für 0 Zellen. Die Spalte enthält Completion- plus Retry-/Repair-Tokens je Record.
 
 ## Grenzen
 
 - Die Diagnose ist feldbasiert. Sie sagt nicht, ob eine falsche Zahl aus dem richtigen Absatz stammt; dafür braucht es Phase 2.
 - „Nie genannt“ heißt nicht „nicht im Text“. Der v7-Korpus ist kleiner als der Volltext; ein Teil der 652 kann korpusbedingt sein.
 - Die Statusgruppen kommen aus den Laufzeilen. Ein abgeschnittener Record kann vor dem Abbruch Zellen geliefert haben; dann zählt er als vollständig, weil die Zellen nutzbar sind.
-- Zeitpunkte: Yun annotiert keine Zeitpunktklassen. Die v7-Zellen tragen zwar Zeitpunkte (1.649 von 2.254 Zellen, darunter 248 der 281 falschen), aber ohne Gold-Zeitpunkt lässt sich daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.
+- Zeitpunkte: Yun annotiert keine Zeitpunktklassen. Von den 2.254 v7-Vorhersagezellen tragen 1.649 einen Zeitpunkt, darunter 248 der 281 falschen Zellen. Ohne Gold-Zeitpunkt lässt sich daraus keine Genauigkeit ableiten. V2 trägt keinen Zeitpunkt je Zelle.
 - Der Vergleich v7/V2 ist kein Budgetexperiment: Promptversion, Korpusgröße und Tokenbudget ändern sich gemeinsam. Er zeigt die Spannweite des Betriebsanteils, nicht dessen Ursache.
+- Evidenzstellen fehlen: v2 trägt keine Evidence-IDs je Zelle. Belegzitate sind in Phase 1 deshalb nicht verfügbar, sondern Gegenstand von Phase 2.
 
 ## Nächster Schritt
 

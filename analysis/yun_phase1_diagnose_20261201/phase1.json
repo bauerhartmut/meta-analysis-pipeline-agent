@@ -13,7 +13,10 @@
       "ohne_gold": 115,
       "auslassungsrate": 0.235124,
       "tokens": 1934079,
-      "sekunden": 14631.4
+      "sekunden": 14631.4,
+      "vorhersagezellen": 2254,
+      "zellen_mit_zeitpunkt": 1649,
+      "falsch_mit_zeitpunkt": 248
     },
     "gruppen": {
       "vollstaendig": {
@@ -89,7 +92,10 @@
       "ohne_gold": 190,
       "auslassungsrate": 0.140281,
       "tokens": 2209727,
-      "sekunden": 15222.2
+      "sekunden": 15222.2,
+      "vorhersagezellen": 2581,
+      "zellen_mit_zeitpunkt": 0,
+      "falsch_mit_zeitpunkt": 0
     },
     "gruppen": {
       "vollstaendig": {
