@@ -112,7 +112,7 @@ def anhang(faelle: list[dict], evidenz: dict) -> str:
         "`public_benchmark/raw_data/yun_volltexte_20261121/markdown_v2/`; Zeile "
         "und Ausschnitt beziehen sich auf diese Datei. Bei A3 gibt es keine "
         "Goldfundstelle; bei B6 zeigt die Zeile die Stelle, an der der Goldwert "
-        "nur als Zitat, Dosis oder Zeitangabe erscheint.",
+        "nur als Zitat, Dosis oder Zeitangabe erscheint, bei 158 und 361 gar keine.",
         "",
         "| Record | Feld | Gruppe | Code | Datei | Zeile | Ausschnitt |",
         "|---|---|---|---|---|---|---|",
@@ -123,7 +123,8 @@ def anhang(faelle: list[dict], evidenz: dict) -> str:
         datei = Path(eintrag["dokument"]).name
         zahlen = [int(z) for z in re.findall(r"Z(\d+)", fall.get("beleg", ""))]
         kandidaten = [t for t in treffer if t["zeile_nr"] in zahlen]
-        ziel = next((t for t in kandidaten if t["tabelle"]), None)
+        wunsch_tabelle = fall["code"] not in ("A1", "C1")
+        ziel = next((t for t in kandidaten if t["tabelle"] == wunsch_tabelle), None)
         if ziel is None and kandidaten:
             ziel = kandidaten[0]
         ort = ziel or (treffer[0] if treffer else None)
@@ -237,10 +238,10 @@ keine Ursache vergeben.
 - **A2 ({ca.get('A2', 0)}):** Der Wert steht in einer Tabelle, die das Modell
   nicht als Quelle nutzt. Beispiel yun2024:233: `Cardiorespiratory endurance |
   36.39±3.20 (37.99±2.24)`, Kontrollgruppe vor der Intervention. A2 ist ein
-  Ortscode: Bei yun2024:446 ist 0,30 ein Mean Change, kein Mittelwert.
+  Ortscode: Bei yun2024:446 ist 0,30 ein Mittelwert der Veränderung, kein Ausgangsniveau.
 - **A1 ({ca.get('A1', 0)}):** Der Wert steht im Fließtext, der eine
   abgeflachte Tabelle enthält (yun2024:336, yun2024:331), oder er steht dort
-  mit anderer Bedeutung (yun2024:334: 0,40 als Mittelwertsdifferenz statt SD).
+  mit anderer Bedeutung (yun2024:334: 0,40 als Gruppenmittel der Änderung statt SD).
 - **A4 ({ca.get('A4', 0)}):** Die Zahl kommt an mehreren Stellen mit
   unterschiedlicher Bedeutung vor, ohne eindeutige Stelle: 20 als
   Stichprobengröße und Stundenangabe (yun2024:459, yun2024:460), 8 als

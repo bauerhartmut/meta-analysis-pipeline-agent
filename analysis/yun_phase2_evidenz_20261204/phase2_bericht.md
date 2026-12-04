@@ -64,10 +64,10 @@ A1 3, A2 3, A3 10, A4 4
 - **A2 (3):** Der Wert steht in einer Tabelle, die das Modell
   nicht als Quelle nutzt. Beispiel yun2024:233: `Cardiorespiratory endurance |
   36.39±3.20 (37.99±2.24)`, Kontrollgruppe vor der Intervention. A2 ist ein
-  Ortscode: Bei yun2024:446 ist 0,30 ein Mean Change, kein Mittelwert.
+  Ortscode: Bei yun2024:446 ist 0,30 ein Mittelwert der Veränderung, kein Ausgangsniveau.
 - **A1 (3):** Der Wert steht im Fließtext, der eine
   abgeflachte Tabelle enthält (yun2024:336, yun2024:331), oder er steht dort
-  mit anderer Bedeutung (yun2024:334: 0,40 als Mittelwertsdifferenz statt SD).
+  mit anderer Bedeutung (yun2024:334: 0,40 als Gruppenmittel der Änderung statt SD).
 - **A4 (4):** Die Zahl kommt an mehreren Stellen mit
   unterschiedlicher Bedeutung vor, ohne eindeutige Stelle: 20 als
   Stichprobengröße und Stundenangabe (yun2024:459, yun2024:460), 8 als
@@ -83,11 +83,11 @@ mindestens teilweise ein Korpusproblem, kein Extraktionsproblem.
 | Record | Feld | Gold | Code | Beleg | Begründung |
 |---|---|---|---|---|---|
 | yun2024:331 | intervention_standard_deviation | 1,3 | A1 | Z77 | Abgeflachte Tabelle im Fließtext: -11,4 (1,3), Standardabweichung in Klammern. |
-| yun2024:334 | comparator_standard_deviation | 0,4 | A1 | Z93, Z101 | 0,40 steht im Fließtext, ist aber eine Mittelwertsdifferenz beim BMI (0,40 versus 0,03), keine Standardabweichung. |
+| yun2024:334 | comparator_standard_deviation | 0,4 | A1 | Z93, Z101 | 0,40 ist ein Gruppenmittel der BMI-Änderung (0,40 versus 0,03 kg/m2), keine Standardabweichung. |
 | yun2024:336 | intervention_standard_deviation | 0,5 | A1 | Z77 | Fundstelle im Fließtext, der eine abgeflachte Tabelle enthält: 7,6 (0,5), Standardabweichung in Klammern. |
 | yun2024:179 | comparator_standard_deviation | 4,85 | A2 | Z315 | Tabelle BMI Preintervention 32,93 (4,85), Mittelwert mit SD in Klammern. |
 | yun2024:233 | comparator_mean | 37,99 | A2 | Z179 | Tabellenzeile Cardiorespiratory endurance, Kontrollgruppe vor der Intervention: 37,99 als Kontrollmittelwert im Klammerausdruck (Mittelwert ± SD). |
-| yun2024:446 | comparator_mean | 0,3 | A2 | Z210 | Tabelle Mean Change: Gruppe C 0,30 (-0,35, 0,95); 0,30 ist eine mittlere Veränderung, kein Mittelwert. |
+| yun2024:446 | comparator_mean | 0,3 | A2 | Z210 | Tabelle Mean Change: Gruppe C 0,30 (-0,35, 0,95); 0,30 ist ein Mittelwert der Veränderung, kein Ausgangsniveau. |
 | yun2024:110 | intervention_standard_deviation | 2,79 | A3 | - | Keine exakte numerische Fundstelle im Volltext (0 Treffer). |
 | yun2024:160 | comparator_standard_deviation | 1,69 | A3 | - | Keine exakte numerische Fundstelle im Volltext (0 Treffer). |
 | yun2024:207 | comparator_standard_deviation | 1.210,9 | A3 | - | Keine exakte numerische Fundstelle im Volltext (0 Treffer). |
@@ -99,7 +99,7 @@ mindestens teilweise ein Korpusproblem, kein Extraktionsproblem.
 | yun2024:85 | intervention_events | 6.953 | A3 | - | Keine exakte numerische Fundstelle im Volltext (0 Treffer). |
 | yun2024:87 | intervention_events | 131 | A3 | - | Keine exakte numerische Fundstelle im Volltext (0 Treffer). |
 | yun2024:223 | intervention_group_size | 8 | A4 | Z13, Z39 | 8 nur als Literaturverweis [8] und als 8-mm-Tubus; keine Gruppengröße. |
-| yun2024:380 | comparator_events | 19 | A4 | Z63, Z201 | 19 nur als Zitat [19] (Z63) und als Prozentwert in Tabelle 1, Zeile Medications, % (Z201); keine Ereigniszahl. |
+| yun2024:380 | comparator_events | 19 | A4 | Z63, Z198, Z201 | 19 nur als Zitat [19] (Z63) und als Prozentwert in Tabelle 1, Kopfzeile Medications, % (Z198), Zeile Digoxin (Z201); keine Ereigniszahl. |
 | yun2024:459 | intervention_mean | 20 | A4 | Z37, Z71 | 20 nur als Stichprobengröße (20 samples) und als Stundenangabe (20 h); keine Mittelwert-Fundstelle. |
 | yun2024:460 | comparator_events | 20 | A4 | Z37, Z71 | 20 nur als Stichprobengröße und Stundenangabe; keine Ereigniszahl. |
 
@@ -242,7 +242,7 @@ Gold-Anpassung.
 
 ## Anhang: Belegstellen je Fall
 
-Datei ist der Dateiname unter `public_benchmark/raw_data/yun_volltexte_20261121/markdown_v2/`; Zeile und Ausschnitt beziehen sich auf diese Datei. Bei A3 gibt es keine Goldfundstelle; bei B6 zeigt die Zeile die Stelle, an der der Goldwert nur als Zitat, Dosis oder Zeitangabe erscheint.
+Datei ist der Dateiname unter `public_benchmark/raw_data/yun_volltexte_20261121/markdown_v2/`; Zeile und Ausschnitt beziehen sich auf diese Datei. Bei A3 gibt es keine Goldfundstelle; bei B6 zeigt die Zeile die Stelle, an der der Goldwert nur als Zitat, Dosis oder Zeitangabe erscheint, bei 158 und 361 gar keine.
 
 | Record | Feld | Gruppe | Code | Datei | Zeile | Ausschnitt |
 |---|---|---|---|---|---|---|
@@ -269,9 +269,9 @@ Datei ist der Dateiname unter `public_benchmark/raw_data/yun_volltexte_20261121/
 | yun2024:157 | intervention_group_size | korrekt | C1 | PMC5055753.md | 75 | cant.  ### 4. Results  In a randomized clinical, trial 80 patients enrolled in the study, 40 in the clonidine group and 40 in the midazolam group. All demographic variables, includin |
 | yun2024:184 | comparator_standard_deviation | korrekt | C1 | PMC5122613.md | 89 | 4 ± 1.0*n.s. (Δ)(0.3 ± 1.0)(0.3 ± 1.2)(0.6 ± 0.8) Placebo2.8 ± 0.83.2 ± 0.83.2 ± 0.73.2 ± 0.5 (Δ)(0.4 ± 1.0)(0.4 ± 0.9)(0.4 ± 0.8)Values expressed as mean ± SD (standard deviation Δ:  |
 | yun2024:360 | comparator_standard_deviation | korrekt | C1 | PMC5971365.md | 73 | ported previously (Figure 1).18 This effect was sustained at week 144 (6.3 (12.6) vs 3.1 (13.2); p = 0.0024) in a limited number of patients completing 144 weeks of treatment with avai |
-| yun2024:372 | intervention_group_size | korrekt | C1 | PMC1475568.md | 179 | **Table 1** Baseline characteristics. […]  **Table 1** Baseline characteristics.  / Variable / Control (n = 64) / Intervention (n = 59) / P value / /---/---/---/---/ / Mean Age, years (SD) / 62 (11) / 63 (9) / 0.37 / / Afric |
-| yun2024:374 | intervention_group_size | korrekt | C1 | PMC1475568.md | 179 | **Table 1** Baseline characteristics. […]  **Table 1** Baseline characteristics.  / Variable / Control (n = 64) / Intervention (n = 59) / P value / /---/---/---/---/ / Mean Age, years (SD) / 62 (11) / 63 (9) / 0.37 / / Afric |
-| yun2024:5 | comparator_standard_deviation | korrekt | C1 | PMC1216327.md | 114 | **Table 6** Fecal losses throughout the study and on the fir […]  / 4.13** / 2.90 / / White Grape Juice / 3.59 / 2.35 / 3.28** / 2.39 / / Waterx / 2.19* / 1.63 / 1.78*** / 1.80 /  The stool excretion data were treated for possible confoundi |
+| yun2024:372 | intervention_group_size | korrekt | C1 | PMC1475568.md | 15 | eath, and heart failure-related quality of life.  #### Results  123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention gro |
+| yun2024:374 | intervention_group_size | korrekt | C1 | PMC1475568.md | 15 | eath, and heart failure-related quality of life.  #### Results  123 patients (64 control, 59 intervention) participated; 41% had inadequate literacy. Patients in the intervention gro |
+| yun2024:5 | comparator_standard_deviation | korrekt | C1 | PMC1216327.md | 5 |  0.001); the mean ± SD fecal excretion in g/kg/h was 3.94 ± 2.35, 3.59 ± 2.35, and 2.19 ± 1.63 in AJ, WGJ and WA respectively. The stool output was highest during the first day of trea |
 | yun2024:692 | comparator_group_size | korrekt | C1 | PMC5712123.md | 11 | lled with age between 18 and 70 years. Patients were divided randomly into four groups of 30 patients: group P received placebo, group E received etoricoxib 120 mg, group D received  |
 | yun2024:91 | comparator_group_size | korrekt | C1 | PMC3912320.md | 11 | ided into a group of 19 firefighters exposed to occupational noise and a control group of 10 adults who were not exposed to such noise. All subjects were assigned a sound localizatio |
 | yun2024:383 | comparator_mean | korrekt | C2 | PMC3278655.md | 79 | **Table 2.** Summary of radiostereometric analysis (RSA) dat […] (0.12–3.25) / 0.57 (0.16–1.87) / 0.92 (0.06–3.40) / 0.65 (0.18–2.12) / 0.98 (0.16–3.11) / 0.79 (0.06–2.16) / 0.9 / / Lateral/medial translation (SD) / –0.02 (0.13) / 0.01 (0.1 |
