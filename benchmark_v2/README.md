@@ -5,25 +5,26 @@ Ergebnisse aus randomisierten kontrollierten Studien. Gold ist die
 strukturierte `resultsSection` von ClinicalTrials.gov; Extraktionsinput ist
 der PMC-JATS-Volltext der zugehoerigen Publikation.
 
-Status: erster Datensatz, eingefroren am 2026-12-04, Version 2.0.0.
+Status: Datensatz nach PMC-Linker, eingefroren am 2026-12-04, Version 2.1.0.
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Gold-Studien (Clean + Challenge) | 18 |
-| Gold-Zeilen | 134 |
-| Clean Gold (Studien / Zeilen) | 6 / 28 |
-| Challenge Set (Studien / Zeilen) | 15 / 106 |
+| Gold-Studien (Clean + Challenge) | 33 |
+| Gold-Zeilen | 258 |
+| Clean Gold (Studien / Zeilen) | 8 / 33 |
+| Challenge Set (Studien / Zeilen) | 28 / 225 |
 | Studien in beiden Datensaetzen | 3 |
-| Studien mit mindestens einer dokumentierten Zeile | 79 |
-| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 851 |
-| Quarantaene (Studien) | 664 |
+| Studien mit mindestens einer dokumentierten Zeile | 129 |
+| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 1969 |
+| Quarantaene (Studien) | 614 |
 
 **Die 50-Studien-Zielmarke ist unter der strengen Bindungsregel nicht
-erreicht, und die 70/30-Verteilung ist mit 28/134 = 20,9 % Clean und
-79,1 % Challenge invertiert.** Frueher standen 77 Studien im Datensatz; 826
-Challenge-Zeilen hatten keine belegte Armidentitaet, Gruppengroesse oder
-Zeitpunkt. Diese Zeilen sind jetzt als `values_only` aus dem Gold
-geschlossen. Die Gruende und der naechste Hebel stehen in
+erreicht: 33 Studien, 17 fehlen. Die 70/30-Verteilung ist mit 33/258 = 12,8 %
+Clean und 87,2 % Challenge invertiert.** Der PMC-Linker hat 15 Gold-Studien
+und 124 Gold-Zeilen hinzugefuegt, ohne eine Zeile zu verlieren. 1.969
+Zeilen mit Werten, aber ohne belegte Armidentitaet, Gruppengroesse oder
+Zeitpunkt, sind als `values_only` aus dem Gold geschlossen. Die Gruende und
+der naechste Hebel stehen in `reports/linker_bericht.md` und
 `reports/datenbericht.md`.
 
 ## Struktur
@@ -60,13 +61,16 @@ Vollstaendiger Lauf (Reihenfolge wichtig: Splits vor Validierung):
 ```bash
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/01_fetch_candidates.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/02_fetch_records.py
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/03b_link_pmc.py --search
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/03_fetch_publications.py
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/03b_link_pmc.py --classify
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/04_build_gold.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/07_splits.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/06_coverage.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/05_validate.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/08_audit.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/09_manifest.py
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/09b_linker_report.py
 ```
 
 ## Goldregel in einem Satz
@@ -83,8 +87,9 @@ gerundeten Werte, kein stilles Harmonieren von Diskordanzen.
   Quellenangabe, Datenstand und Kennzeichnung von Aenderungen.
 - PMC-XML bleibt lokal und gitignoriert. Versioniert werden Manifest,
   SHA-256, PMCID/PMID und Lizenzklasse.
-- 223 PMC-Artikel ohne klare Lizenz wurden nicht verwendet; 206 Artikel mit
-  PMC-Text-Mining-Erlaubnis wurden verwendet und gekennzeichnet.
+- 867 PMC-Artikel ohne klare Lizenz wurden nicht verwendet; 747 Artikel mit
+  PMC-Text-Mining-Erlaubnis und 3.903 mit CC-Lizenz wurden verwendet und
+  gekennzeichnet. 4.163 Artikel haben Volltext, Tabelle und Lizenz.
 - Die Goldzeilen enthalten abgeleitete Fakten und kurze Fundstellen, keine
   Volltexte.
 
@@ -95,4 +100,4 @@ gerundeten Werte, kein stilles Harmonieren von Diskordanzen.
 - `reports/abdeckung.md`: Abdeckungsmatrix.
 - `audits/audit_bericht.md`: 10-%-Stichprobe und manuelle Befunde.
 - `schemas/README.md`: Datenwoerterbuch.
-- `dataset_manifest.json`: Version 2.0.0 mit SHA-256 je Datendatei.
+- `dataset_manifest.json`: Version 2.1.0 mit SHA-256 je Datendatei.
