@@ -1,0 +1,12 @@
+{
+  "stand": "2026-12-04",
+  "zweck": "V2-Referenz und Scorer sind ab Phase 2 unveraenderlich; jede Abweichung bricht die Reproduktion.",
+  "seed": "20261204",
+  "dateien": {
+    "public_benchmark/extended_benchmark/records/yun699_volltext_v2.jsonl": "2359112a4e046d95c367991b01b4e52a4b5d6cc958d744e8ce59061a3d00c59d",
+    "public_benchmark/extended_benchmark/runs/glm_volltext699_v2_20261121/predictions.jsonl": "cd27894bfd46be032384714e756b444ca80d358b3d9d6422e3d2c04a775c5913",
+    "research_agent/harness_v3/evaluation.py": "8cb03aff52964694256f90fb2a1cb497361e13739351136d6676b2c3db83f217",
+    "public_benchmark/extended_benchmark/yun_full/auswerte_yun699.py": "088d027d9c2d7804a6808f7e7ba4edfffef85662c630b6c1350b09919d006b15",
+    "analysis/yun_phase1_diagnose_20261201/phase1_zellen.csv": "b48c1136a826b00d83ef8d1a253af036e9ee75c45128a6694acc6ec7ab249fcb"
+  }
+}
