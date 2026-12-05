@@ -22,58 +22,56 @@ Bei 10 Zeilen kommt ein vierter Fall dazu: die Registry sagt
 sich zwei Quellen, und ein Schema ohne Provenienz kann diesen Widerspruch nicht
 ausdruecken.
 
-## Felder
+## Felder (abgestimmte Namen)
 
-Je Arm einer Zeile:
-
-| Feld | Typ | Bedeutung |
-| --- | --- | --- |
-| `mean` | Zahl | arithmetischer Mittelwert |
-| `least_squares_mean` | Zahl | adjustierter Mittelwert (LS-Mean) |
-| `median` | Zahl | Median |
-| `standard_deviation` | Zahl | SD |
-| `standard_error` | Zahl | SE |
-| `ci_lower` / `ci_upper` | Zahl | Grenzen des 95-%-KI |
-| `range_lower` / `range_upper` | Zahl | Spannweite (bei Median) |
-| `n_randomisiert` | Ganzzahl | randomisierte Gruppe |
-| `n_analysiert` | Ganzzahl | Fallzahl der Analyse, wie am Wert gedruckt |
-| `analysis_method` | Text | `MMRM`, `LOCF`, `BOCF`, `m-BOCF`, `observed`, … |
-
-Regeln:
-
-- Genau eines von `mean`, `least_squares_mean`, `median` ist gesetzt.
-- Streuung nur, wenn sie gedruckt ist: SE nie in `standard_deviation` ablegen.
-- `n_analysiert` nur, wenn die Zahl in derselben Zelle oder Spalte steht wie
-  der Wert. Sonst bleibt das Feld leer und `n_randomisiert` traegt die
-  Gruppengroesse.
-- `analysis_method` ist Pflicht, sobald eine Tabelle mehrere Methoden fuehrt
-  (NCT01855919: MMRM, LOCF, BOCF, m-BOCF mit vier verschiedenen Werten).
-
-## Provenienz
-
-Zusaetzlich je Wert, nicht je Zeile:
+Ein Wert ist ein Objekt, nicht eine Zahl in einer Spalte:
 
 ```json
 {
-  "value": -2.43,
-  "statistic": "least_squares_mean",
-  "spread": {"type": "se", "value": 0.11},
-  "n_analysiert": 209,
-  "analysis_method": "MMRM",
+  "value": -5.53,
+  "statistic_type": "mean",
+  "dispersion_type": "standard_deviation",
+  "dispersion_value": 12.037,
+  "sample_size": 258,
+  "analysis_population": "safety_population",
+  "timepoint": "week_26",
+  "analysis_method": "observed",
   "provenance": {
     "source": "publication",
-    "table": "Table 2",
-    "row": "MMRM",
-    "column": "Week 14 LS Mean Change ± SE (n)",
-    "quote": "-2.43 ± 0.11 (209)",
-    "verified": "manual"
+    "table": 2,
+    "row": "Systolic Δ",
+    "column": "Dulaglutide 1.5 mg, Week 26",
+    "quote": "Mean (SD) vital signs | -5.53 (12.037)",
+    "verified": true
   }
 }
 ```
 
-`source` unterscheidet `publication`, `supplement`, `registry`. `verified` steht
-auf `manual`, sobald ein Mensch die Stelle gelesen hat; nur solche Werte duerfen
-als Gold gelten, gegen die bewertet wird.
+Wertebereiche:
+
+| Feld | Werte |
+| --- | --- |
+| `statistic_type` | `mean`, `least_squares_mean`, `median`, `events` |
+| `dispersion_type` | `standard_deviation`, `standard_error`, `ci95`, `range`, `none` |
+| `analysis_population` | `randomised`, `full_analysis_set`, `safety_population`, `per_protocol`, `mitt`, `analysed` |
+| `timepoint` | studieeigener Zeitpunkt, z. B. `week_26`, `final_visit` |
+| `analysis_method` | `MMRM`, `LOCF`, `BOCF`, `m-BOCF`, `observed`, `unbekannt` |
+| `provenance.source` | `publication`, `supplement`, `registry` |
+| `provenance.verified` | boolesch; `true` nur nach menschlicher Sichtpruefung |
+
+Regeln:
+
+- Genau ein `statistic_type` je Wert; ein LS-Mean ist nie ein `mean`.
+- `dispersion_type` beschreibt das Gedruckte. Eine Zahl aus `Mean (SD)` wird
+  `standard_deviation`, auch wenn die Registry `se` behauptet (siehe
+  `typkonflikt_pruefung.md`, zehn Zeilen aus NCT01648582).
+- `sample_size` ist die Fallzahl, die zum Wert gehoert (die Zahl am Wert). Die
+  randomisierte Gruppengroesse bleibt als eigenes Feld erhalten, damit beide
+  Populationen unterscheidbar sind.
+- `analysis_method` ist Pflicht, sobald eine Tabelle mehrere Methoden fuehrt
+  (NCT01855919: MMRM, LOCF, BOCF, m-BOCF mit vier verschiedenen Werten).
+- Nur Werte mit `verified: true` duerfen als Gold gelten, gegen das bewertet
+  wird.
 
 ## Bewertung
 

@@ -108,6 +108,31 @@ def kopf_und_label(block: dict, ziel_nummer: int) -> tuple[str, str]:
     return " ⏎ ".join(kopf_zeilen)[:4000], label
 
 
+def spalten_kopf(block: dict, ziel_nummer: int, index: int, n_zellen: int) -> tuple[str, str]:
+    """Kopfzellen der Spalte, in der der Wert steht (und der Spalte daneben).
+
+    Zugeordnet wird ueber den Zellindex, nicht ueber Textsuche: in einer
+    Tabelle stehen mehrere Statistikbegriffe (``LS mean``, ``SE``, ``95% CI``),
+    und nur die Spalte der Zelle entscheidet, welcher gilt. Gesucht wird die
+    naechste Kopfzeile mit gleicher Zellenzahl.
+    """
+    muster = re.compile(r"mean|median|\bLS\b|\bSE\b|\bSD\b|\bCI\b", re.I)
+    for nummer, zeile in reversed(block["zeilen"]):
+        if nummer >= ziel_nummer:
+            continue
+        zellen = [z.strip() for z in zeile.split("|")]
+        if len(zellen) != n_zellen:
+            continue
+        spalte = zellen[index] if index < len(zellen) else ""
+        # Geschwisterzeilen haben in derselben Spalte Zahlen, keine
+        # Statistikwoerter; nur echte Kopfzeilen werden akzeptiert.
+        if not muster.search(spalte):
+            continue
+        daneben = zellen[index + 1] if index + 1 < len(zellen) else ""
+        return spalte, daneben
+    return "", ""
+
+
 def beleg(record: dict, gold: dict, text: str) -> dict:
     exp = gold.get("intervention") or {}
     comp = gold.get("comparator") or {}
@@ -127,6 +152,12 @@ def beleg(record: dict, gold: dict, text: str) -> dict:
                     if not wert_in_zelle(zelle, float(wert)):
                         continue
                     kopf, label = kopf_und_label(block, nummer)
+                    kopf_spalte, kopf_daneben = spalten_kopf(
+                        block, nummer, index, len(zellen)
+                    )
+                    zelle_daneben = (
+                        zellen[index + 1] if index + 1 < len(zellen) else ""
+                    )
                     klammer = re.search(r"\(\s*(\d{1,5})\s*\)", zelle)
                     streuung = re.search(
                         r"±\s*(-?\d+(?:[.,]\d+)?)", zelle
@@ -142,6 +173,9 @@ def beleg(record: dict, gold: dict, text: str) -> dict:
                             "zelle": zelle[:120],
                             "label": label,
                             "kopf": kopf[:4000],
+                            "kopf_spalte": kopf_spalte[:120],
+                            "kopf_daneben": kopf_daneben[:120],
+                            "zelle_daneben": zelle_daneben[:60],
                             "n_gedruckt": int(klammer.group(1)) if klammer else None,
                             "streuung_gedruckt": streuung.group(1) if streuung else "",
                         }
