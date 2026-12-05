@@ -65,6 +65,19 @@ Die 426 vorhergesagten Zellen bei 364 Goldzellen sind der eigentliche Befund:
 85 Zellen sind ueberzaehlig oder falsch, 23 Goldzellen fehlen. Der Recall ist
 hoch, die Precision ist der Ansatzpunkt.
 
+## Zum Kontingent
+
+Das Limit ist anfragebasiert und stuendlich, nicht tokenbasiert:
+`user hourly request limit reached (3000 of 3000)`. Das Fenster ist fest und
+springt zur vollen Stunde um: 21:57 abgelehnt, 22:02 dieselbe Anfrage
+angenommen (Schreibvorgang in `predictions.jsonl`).
+
+Eigene Last am 2026-12-05 laut `data/tudagpt_tokens.jsonl`: 192 erfolgreiche
+Aufrufe (19h 124, 20h 65, 21h 3) plus 140 protokollierte abgewiesene Versuche,
+also rund 330 Anfragen. Frueher waren 467 Aufrufe in einer Stunde moeglich
+(2026-11-22 10h) und 456 (2026-11-21 22h), ohne Limit. Die 3000 sind deshalb
+nicht durch diesen Lauf allein gefuellt; der Schluessel wird geteilt.
+
 ## Zwei Blocker
 
 1. **Stundenkontingent.** Das Gateway antwortet mit
