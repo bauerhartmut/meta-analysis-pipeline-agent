@@ -183,6 +183,22 @@ def main() -> int:
         for dataset in ("clean_gold", "challenge_set")
         if any(r["dataset"] == dataset for r in records)
     }
+    # Pro Studie: bei 25 Studien kann eine schwierige Studie die Gesamtmetrik
+    # stark ziehen. Die Aufschluesselung steht nur im Bericht, nicht in jeder
+    # Kennzahl, damit metrics.json lesbar bleibt.
+    by_study: dict[str, dict] = {}
+    for study in sorted({r["provenance"]["study_id"] for r in records}):
+        sub = [r for r in records if r["provenance"]["study_id"] == study]
+        value = score(sub, latest)
+        by_study[study] = {
+            "split": sub[0]["document"]["split"],
+            "gold_rows": value["gold_rows"],
+            "gold_cells": value["gold_cells"],
+            "exact_rows": value["exact_rows"],
+            "cell_precision": value["cell_precision"],
+            "cell_recall": value["cell_recall"],
+            "cell_f1": value["cell_f1"],
+        }
 
     config_path = run_dir / "run_config.json"
     config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
@@ -201,6 +217,7 @@ def main() -> int:
         "gesamt": overall["gesamt"],
         "splits": by_split,
         "datasets": by_dataset,
+        "studien": by_study,
     }
     (run_dir / "metrics.json").write_text(
         json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
@@ -226,6 +243,19 @@ def main() -> int:
     lines.extend(table("Gesamt", overall))
     lines.extend(table("Je Split", by_split))
     lines.extend(table("Je Datensatz", by_dataset))
+    lines.append("### Je Studie")
+    lines.append("")
+    lines.append("| Studie | Split | Zeilen | Gold-Zellen | Zell-P | Zell-R | Zell-F1 | Exakt |")
+    lines.append("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    for study, value in sorted(
+        by_study.items(), key=lambda item: (-item[1]["gold_rows"], item[0])
+    ):
+        lines.append(
+            f"| {study} | {value['split']} | {value['gold_rows']} | {value['gold_cells']} | "
+            f"{value['cell_precision']:.3f} | {value['cell_recall']:.3f} | "
+            f"{value['cell_f1']:.3f} | {value['exact_rows']}/{value['gold_rows']} |"
+        )
+    lines.append("")
     lines.append("### Abdeckung des Laufs")
     lines.append("")
     lines.append(f"- Verwertbare Antworten: {verwertbar}")
