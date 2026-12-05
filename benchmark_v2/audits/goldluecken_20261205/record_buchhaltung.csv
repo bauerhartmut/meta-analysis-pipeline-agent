@@ -1,0 +1,210 @@
+record_id,study_id,split,dataset,status_snapshot,subtyp_snapshot,status_aktuell,subtyp_aktuell,zeilen_snapshot,zeilen_aktuell,http_status,fehlerklasse,zellen_snapshot,zellen_aktuell,beleg
+bmv2:45f838d6ea5821ab,NCT00941798,train,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:416c59d8b2d41a43,NCT01027754,dev,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:f5b15caa96aa3baf,NCT01027754,dev,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:cb0b2c4461efe3e3,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:ba5e7af300cf22ea,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:0a5b16e336573a49,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:a2603f3b27e848ea,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:ba87cb0cb4bd5dac,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:6902d74ad022d12c,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:68030ed1fd3b5930,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:af1fbbf4be4bc697,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:d96476415bd8fe66,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:d85f687fece098e3,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e5058d7653403265,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:bfba83ee12677311,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:73803a738957e797,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:4d9caee3cef01bd4,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:eeff0c3a13aef219,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:8441859d54c68526,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:6181d74f3ccbab20,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:41dda1fb60886da6,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:9618bd1dd8c74a53,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:c2bd8570b0383380,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:9f2a503b8c6d9ef5,NCT01355159,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:8ed5e4bc61bfffb0,NCT02447991,train,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:7e1d2cee44d71ce9,NCT02447991,train,clean_gold,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:167c9daea5af0535,NCT02447991,train,clean_gold,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:4b4997cbab0f3dda,NCT03603496,dev,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:19db156b22296cde,NCT04415658,train,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:4fde4e4e815f988d,NCT04415658,train,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:9cab297f5d27b60d,NCT04633460,train,clean_gold,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:9a827458a94e729b,NCT05399485,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:63f14014d19bcf22,NCT05399485,test,clean_gold,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e7e4d98fac433191,NCT00286182,test,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:b225655b663094b6,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:83e6365d06a5575e,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:78332d3e06f61c24,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:64331571c636daab,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:f236cfd3081df6a7,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:05803bb175f87c26,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e37c812f841e8089,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:c45378835fa6aa2d,NCT00811395,test,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:95ffbbca61154630,NCT00811395,test,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:a3d715016e28119d,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:7904803d6f0bff0a,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:a5f9277c237161a8,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:c5c7396012f79edc,NCT00811395,test,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:4e961ceb6d525e2e,NCT00811395,test,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:b77946a6d889ebb7,NCT00811395,test,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:af343be1284ddecb,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,2,2,"http 200; fehlerklasse (leer); 2 Zellen"
+bmv2:e66d026395b7c4ec,NCT00811395,test,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:174aca340fd66fa0,NCT00811395,test,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:4148ba7e39c8710c,NCT00811395,test,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:0172dc0d5b5942b0,NCT00811395,test,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:14021ed76c058dfc,NCT00811395,test,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:f19d15db63ddf4b6,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:9a3778d42cbd14ff,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e5d52a4763ee1702,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:cae1c1dcaa21b1f9,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e7112d51af549414,NCT00811395,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:10531c24f730f552,NCT00941798,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:36cd40e65c199243,NCT00941798,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:846a886537986d36,NCT00941798,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:b6a87f96cb7e06e5,NCT00941798,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:ed1c18d8891f1a2d,NCT00941798,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:7ca3bfef5fd6607d,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:af236efd7403cc20,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:0a76ccdfbaa29093,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:14866cb4bb5de6ba,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:a58c274d4c7acc69,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:1ea11daddd61dce5,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:dc018e95cd6a8927,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:5194c85f2e0f9dfe,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:3ad5fa38a20d1c59,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:153bb8f440be938c,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:3398d13eabc23135,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:0a39310d91fa597c,NCT01027754,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:6a9a43c623838ebc,NCT01027754,dev,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:ef2c5e3855fa776a,NCT01166438,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:973394858795cef7,NCT01166438,dev,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:9f2ed9bd2b5fb0e3,NCT01166438,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:a0ad4d70868c3023,NCT01568528,dev,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:60c9b27eeb7a6610,NCT01568528,dev,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:47e7544e26f70c0d,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:85546ae999a5e8e9,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:a76edd037f61f206,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:e73d7b0af6ca0737,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:defd714bda0015d7,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:67d937b559c4e694,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:403ba41adda4ee8e,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:cf6c2a5c86a6fc8a,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:e1203dba3eb468bc,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:718b4a9599593322,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:69ca6197c0099cf3,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:9134e16d438f6dac,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:08d962d404b2a772,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:0e0be4ea9cabdb79,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:f5f69359e27fde69,NCT01648582,train,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:334e1977ac7d1136,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:a02dc00860c85cc4,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:bb871190a30ab8e2,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:fe2805abae9a5242,NCT01648582,train,challenge_set,processing_error,gateway_429,processing_error,nicht_parsebar,1,2,429,kein_json,0,0,"http 429; fehlerklasse kein_json; 0 Zellen"
+bmv2:861041ebe7c0aed6,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:ca1bad2786875b78,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:26ade308ed8fbd5c,NCT01648582,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:0673cf824e5d5999,NCT01648582,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:819faceceddbbd4a,NCT01648582,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,"json_fehler: Expecting ';' delimiter: line 1 column 840 (char 839)",0,0,"http 200; fehlerklasse json_fehler: Expecting ';' delimiter: line 1 column 840 (char 839); 0 Zellen"
+bmv2:b7fa4bed83917c3b,NCT01648582,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:e63048f0433c0a83,NCT01648582,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:2a1c4e2abc42aeeb,NCT01648582,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:08b955adb0f51df0,NCT01648582,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:32146e46ea9d2821,NCT01791244,train,challenge_set,processing_error,gateway_503,predicted,,1,2,503,kein_json,0,6,"http 503; fehlerklasse kein_json; 0 Zellen"
+bmv2:6f90871230869353,NCT01791244,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:836f892be73e6513,NCT01855919,train,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:5aa94f6ede9c5218,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:eefb37b2c23ad1dc,NCT01855919,train,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,6,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:7ebeb160caa1c976,NCT01855919,train,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:ccbdbc59a1453963,NCT01855919,train,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:e833f51c1abdba9a,NCT01855919,train,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:e19b4d00dbec8add,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:0e3875453af159ff,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:3c7bbcb5a031db27,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:5770c34bd8c3e745,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:c7d5f013c2cc0e1f,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:a7fa54f63c9cc436,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:b1c9a7fe776bab55,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e79fd3f6e32b5ac6,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:430d5fa7f9568ad3,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:2a7880cca65eb681,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:740f0e90010a2851,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:3f7ea88798422fe8,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:199b4a50d1c5b4ad,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:cfaa4b16beb7896b,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:5c541f799d9a448d,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:d5d974512a42bd6f,NCT01855919,train,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:83c6f356dc628902,NCT01855919,train,challenge_set,predicted,,predicted,,1,1,200,,6,6,"http 200; fehlerklasse (leer); 6 Zellen"
+bmv2:bb83e4b82bc09e28,NCT01952574,train,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:999f9202c85bb447,NCT02148445,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:34283456ea0bbd42,NCT02216214,train,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:0242120b319f3c82,NCT02629861,train,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:953fb786cea7ffe4,NCT02629861,train,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:77b3c81d10dfb9a0,NCT02629861,train,challenge_set,explicit_abstention,antwort_ohne_zellen,explicit_abstention,antwort_ohne_zellen,1,1,200,keine_verwertbaren_zellen,0,0,"http 200; fehlerklasse keine_verwertbaren_zellen; 0 Zellen"
+bmv2:8f67b371634ec31e,NCT02638259,test,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:7ac60874c0240686,NCT03175029,dev,challenge_set,processing_error,gateway_429,predicted,,1,2,429,kein_json,0,4,"http 429; fehlerklasse kein_json; 0 Zellen"
+bmv2:d5a2e615c1d91f50,NCT03175029,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:9b87d2014d10b142,NCT03175029,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:94e53874512112c3,NCT03175029,dev,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:68d0c7abb37ac884,NCT03175029,dev,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:d17a8150e81a4a56,NCT03175029,dev,challenge_set,predicted,,predicted,,1,1,200,,4,4,"http 200; fehlerklasse (leer); 4 Zellen"
+bmv2:e56f34cdeeeee83a,NCT03175029,dev,challenge_set,processing_error,gateway_0,predicted,,1,2,0,kein_json,0,4,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:2ab00d93a877029d,NCT03175029,dev,challenge_set,processing_error,gateway_0,processing_error,nicht_parsebar,1,2,0,kein_json,0,0,"http 0; fehlerklasse kein_json; 0 Zellen"
+bmv2:287bec523de21571,NCT03175029,dev,challenge_set,processing_error,gateway_429,predicted,,1,2,429,kein_json,0,4,"http 429; fehlerklasse kein_json; 0 Zellen"
+bmv2:03ff69e02bd2c080,NCT03175029,dev,challenge_set,processing_error,nicht_parsebar,processing_error,nicht_parsebar,1,1,200,kein_json,0,0,"http 200; fehlerklasse kein_json; 0 Zellen"
+bmv2:136a9ac0ba509938,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,2,,,0,4,keine Zeile in predictions.jsonl
+bmv2:4b72bf77854101be,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:9eff40b3dcbbdb68,NCT03175029,dev,challenge_set,not_started,keine_zeile,processing_error,nicht_parsebar,0,1,,,0,0,keine Zeile in predictions.jsonl
+bmv2:437b63e43f05d2a8,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:392e310326433929,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:8f0a8606dc2c6d2f,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:4cf12dbdb9e703d3,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:26948de3bc55f8dc,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:0d35abbe4cf093af,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:d48b279f2be89e26,NCT03175029,dev,challenge_set,not_started,keine_zeile,predicted,,0,1,,,0,4,keine Zeile in predictions.jsonl
+bmv2:964da1855d629ee4,NCT03175029,dev,challenge_set,not_started,keine_zeile,processing_error,nicht_parsebar,0,1,,,0,0,keine Zeile in predictions.jsonl
+bmv2:3f0ca0b0d6452b4f,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:00164a66efc234f6,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:4154cabd837ed05b,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:990334b8892dcbd7,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:241451d09e87059d,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:a8459ed8380c1b5b,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:4e23b4586590f211,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:b4594d4ed13d49aa,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:dcdfe321730ba785,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:a2185c5e5ed19c78,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:2107d10efbf5fab5,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:9776f7ba47e0769e,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:8871318d026245e0,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:b3eeb163da1ae39c,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:da17b599a0118f8f,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:4bc6c09b0c4681d0,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:85f17332a3442a71,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:c990cf2c32182e3d,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:04469bd23b88609f,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:22c9957d4dc0b2cc,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:790682794ef9893d,NCT03175029,dev,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:e5b022ac34ba0f28,NCT03290391,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:a46dff163c00e813,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:66029af4389a20bb,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:064c5c47b1c11913,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:d73f0d0486112f45,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:839c55b1b58d69c5,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:25038915a2b5a680,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:824020b9ad11266c,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:d8f6e34ad1033aca,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:e7c6eb98a52a520a,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:a826d6492842291f,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:22df18de3918ba0d,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:de77f36adc984517,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:3169775d755b3bc3,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:acaae14b01973c8a,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:1b695a7ef9f6b709,NCT03423121,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:2de51f4c46f4023d,NCT04737265,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:9b3666a307c88716,NCT04737265,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:32c59b082729b740,NCT04907032,train,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:6f0ccdf30ffa3cb7,NCT05399485,test,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:b9fb5789f440c929,NCT05399485,test,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:0f2b65f63e32b943,NCT05399485,test,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:9a84bc37d376f536,NCT05399485,test,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl
+bmv2:0187c87ae78751d6,NCT05399485,test,challenge_set,not_started,keine_zeile,not_started,keine_zeile,0,0,,,0,0,keine Zeile in predictions.jsonl

@@ -1,0 +1,152 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "wiederherstellung": "PASS",
+ "gesamt": {
+  "predicted": [
+   426,
+   426
+  ],
+  "matched": [
+   341,
+   341
+  ],
+  "rows": [
+   95,
+   95
+  ],
+  "missing": [
+   56,
+   56
+  ]
+ },
+ "felder": [
+  {
+   "feld": "comparator_events",
+   "gold": [
+    126,
+    126
+   ],
+   "predicted": [
+    62,
+    62
+   ],
+   "matched": [
+    61,
+    61
+   ],
+   "ok": true
+  },
+  {
+   "feld": "comparator_group_size",
+   "gold": [
+    209,
+    209
+   ],
+   "predicted": [
+    95,
+    95
+   ],
+   "matched": [
+    90,
+    90
+   ],
+   "ok": true
+  },
+  {
+   "feld": "comparator_mean",
+   "gold": [
+    43,
+    43
+   ],
+   "predicted": [
+    32,
+    32
+   ],
+   "matched": [
+    12,
+    12
+   ],
+   "ok": true
+  },
+  {
+   "feld": "comparator_standard_deviation",
+   "gold": [
+    27,
+    27
+   ],
+   "predicted": [
+    24,
+    24
+   ],
+   "matched": [
+    11,
+    11
+   ],
+   "ok": true
+  },
+  {
+   "feld": "intervention_events",
+   "gold": [
+    126,
+    126
+   ],
+   "predicted": [
+    62,
+    62
+   ],
+   "matched": [
+    58,
+    58
+   ],
+   "ok": true
+  },
+  {
+   "feld": "intervention_group_size",
+   "gold": [
+    209,
+    209
+   ],
+   "predicted": [
+    95,
+    95
+   ],
+   "matched": [
+    86,
+    86
+   ],
+   "ok": true
+  },
+  {
+   "feld": "intervention_mean",
+   "gold": [
+    43,
+    43
+   ],
+   "predicted": [
+    32,
+    32
+   ],
+   "matched": [
+    12,
+    12
+   ],
+   "ok": true
+  },
+  {
+   "feld": "intervention_standard_deviation",
+   "gold": [
+    27,
+    27
+   ],
+   "predicted": [
+    24,
+    24
+   ],
+   "matched": [
+    11,
+    11
+   ],
+   "ok": true
+  }
+ ]
+}

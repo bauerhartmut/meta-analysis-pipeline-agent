@@ -1,0 +1,90 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "run_id": "bm_v2_20261205_glm",
+ "status_snapshot": {
+  "predicted": 95,
+  "explicit_abstention": 9,
+  "processing_error": 49,
+  "not_started": 56
+ },
+ "subtyp_snapshot": {
+  "antwort_ohne_zellen": 9,
+  "nicht_parsebar": 15,
+  "gateway_0": 30,
+  "gateway_429": 3,
+  "gateway_503": 1,
+  "keine_zeile": 56
+ },
+ "status_aktuell": {
+  "predicted": 125,
+  "explicit_abstention": 9,
+  "processing_error": 30,
+  "not_started": 45
+ },
+ "subtyp_aktuell": {
+  "antwort_ohne_zellen": 9,
+  "nicht_parsebar": 30,
+  "keine_zeile": 45
+ },
+ "pruefungen": [
+  {
+   "invariante": "Summe Snapshot-Status = 209",
+   "status": "PASS",
+   "detail": "209 vs 209"
+  },
+  {
+   "invariante": "Summe aktueller Status = 209",
+   "status": "PASS",
+   "detail": "209 vs 209"
+  },
+  {
+   "invariante": "Genau ein Status je Record",
+   "status": "PASS",
+   "detail": "209 unique bei 209 Zeilen"
+  },
+  {
+   "invariante": "Record-IDs deckungsgleich mit Gold",
+   "status": "PASS",
+   "detail": "209 vs 209"
+  },
+  {
+   "invariante": "Nur erlaubte Statuswerte",
+   "status": "PASS",
+   "detail": "['explicit_abstention', 'not_started', 'predicted', 'processing_error']"
+  },
+  {
+   "invariante": "Snapshot: predicted = metrics.rows_with_prediction",
+   "status": "PASS",
+   "detail": "95 vs 95"
+  },
+  {
+   "invariante": "Snapshot: not_started = metrics.records_ohne_vorhersage",
+   "status": "PASS",
+   "detail": "56 vs 56"
+  },
+  {
+   "invariante": "Snapshot: predicted + not_started + Rest = 209",
+   "status": "PASS",
+   "detail": "95 + 56 = 151"
+  },
+  {
+   "invariante": "Snapshot: Gateway-Ausfaelle 34, nicht parsebar 15",
+   "status": "PASS",
+   "detail": "gateway 34, nicht_parsebar 15"
+  },
+  {
+   "invariante": "filtered = 0 belegt",
+   "status": "PASS",
+   "detail": "filtered 0; selection {'split': 'all', 'records': 209, 'per_split': {'train': 90, 'dev': 63, 'test': 56}, 'limit': None}"
+  },
+  {
+   "invariante": "unknown ausgewiesen statt verteilt",
+   "status": "PASS",
+   "detail": "snapshot 0, aktuell 0"
+  }
+ ],
+ "zusammenfassung": {
+  "bestanden": 11,
+  "gesamt": 11
+ }
+}

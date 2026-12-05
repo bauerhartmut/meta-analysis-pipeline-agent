@@ -1,0 +1,51 @@
+{
+ "run_id": "bm_v2_20261205_glm",
+ "created_at": "2026-12-05T18:13:37Z",
+ "dataset": {
+  "name": "benchmark_v2",
+  "version": "2.1.0",
+  "built_at": "2026-12-05T16:09:17Z",
+  "files": {
+   "clean_gold/effects.jsonl": "bee57d9f775b8f995d0a06351dfa628e45d3126c12aa56bdc07914d8d344dde8",
+   "challenge_set/effects.jsonl": "9d2bf6f5e75ae9a07df931363afafb235bc1e1085a6d737983998a6970ef7c1b",
+   "challenge_set/values_only.jsonl": "e0b848a3b721507e6d9f3d42f15207160f870adb4359c24723d0dd2bbac92e59",
+   "clean_gold/studies.jsonl": "e1ef25abe1419eb57aa27488aa9d8f87db4a1a860c5681502c8b4cd6d60f9a0b",
+   "challenge_set/studies.jsonl": "ad3de147e7065f9499dd2b5b0c5a09fe414f653404af99e35faa3b519739197b",
+   "challenge_set/values_only_studies.jsonl": "8ca2b43853b9750503dea1c1a95d18c6d90d8e76882f67c44ad042f7e9e2039a",
+   "splits/splits.json": "901742c838242900250cda50e0358920be4adbb462a7e33ad60293a07f2d02f9"
+  }
+ },
+ "git": {
+  "head": "d492833bbccc820c6192d47c267d43f8ce07bc7e",
+  "head_subject": "Audit #3: Rollenlogik vereinheitlicht, Rolle im Gold und Berichtsfehler behoben.",
+  "benchmark_v2_commits": [
+   "d492833 Audit #3: Rollenlogik vereinheitlicht, Rolle im Gold und Berichtsfehler behoben.",
+   "a7341d4 Goldstand nach Ausschluss gepoolter Analysen auf 25 Studien/209 Zeilen korrigiert.",
+   "03d8167 Benchmark v2: Reviews und nicht belegte Armzeilen ausschliessen"
+  ]
+ },
+ "model": {
+  "gateway": "tudagpt",
+  "id": "gwdg/glm-5.3",
+  "max_tokens": 24000
+ },
+ "prompt": {
+  "version": "v6_target_fallback",
+  "source": "public_benchmark/extended_benchmark/run_extended_extraction.py",
+  "target_mode": "target_timepoint_mit_rueckfall",
+  "character_limit": 60000,
+  "temperature": 0.0,
+  "system_prompt": "siehe SYSTEM in run_extended_extraction.py"
+ },
+ "selection": {
+  "split": "all",
+  "records": 209,
+  "per_split": {
+   "train": 90,
+   "dev": 63,
+   "test": 56
+  },
+  "limit": null
+ },
+ "workers": 6
+}

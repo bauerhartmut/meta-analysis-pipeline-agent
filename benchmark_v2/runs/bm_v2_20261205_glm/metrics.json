@@ -755,5 +755,8 @@
    "cell_recall": 0.2857,
    "cell_f1": 0.4444
   }
- }
+ },
+ "snapshot_id": "2026-12-05_2134",
+ "snapshot_dir": "benchmark_v2/snapshots/2026-12-05_2134",
+ "snapshot_hinweis": "Zaehler unveraendert; der Snapshot haelt die Fassung vor dieser Ergaenzung."
 }
