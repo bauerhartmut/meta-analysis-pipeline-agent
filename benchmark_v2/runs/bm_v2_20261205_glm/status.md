@@ -1,8 +1,9 @@
 # Status des Laufs `bm_v2_20261205_glm`
 
-Stand: 2026-12-05T21:50Z. Der Lauf ist **unvollstaendig** und als solcher
+Stand: 2026-12-05T22:00Z. Der Lauf ist **unvollstaendig** und als solcher
 gekennzeichnet. Ursache ist das Anfragekontingent des Gateways, nicht das
-Modell.
+Modell: auch der Durchgang um 21:57 mit Cache-Buster und zwei Threads erhielt
+nur 429 und 503 und schrieb keine Zeile.
 
 ## Festschreibung
 
@@ -80,6 +81,13 @@ hoch, die Precision ist der Ansatzpunkt.
    demselben Prompt konnten diese Zeilen deshalb nicht reparieren. Der Runner
    hat dafuer jetzt `--cache-buster` (Session-Tag im Systemprompt, Label `_cb`),
    wie der Referenzrunner in `public_benchmark/extended_benchmark/`.
+
+## Metadaten je Antwort
+
+Jede Zeile in `predictions.jsonl` traegt seit Commit `4e0a6d3` `request_id`,
+`cache_buster`, `response_time_s`, `finish_reason`, `response_empty`,
+`json_valid` und `attempt`. Zeilen aus dem ersten Durchgang haben diese Felder
+noch nicht; sie bleiben auswertbar, tragen aber leere Metadaten.
 
 ## Fortsetzen
 

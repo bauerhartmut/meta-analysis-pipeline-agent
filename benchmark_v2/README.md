@@ -86,8 +86,20 @@ PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/12_evaluate_benchma
 
 Bei Wiederholungen `--cache-buster` setzen: das Gateway liefert fuer einen
 identischen Prompt die gecachte Antwort zurueck, auch wenn sie leer oder
-kaputt war. Der Tag aendert nur den Systemprompt und wird als `_cb` im
-Versionslabel der Zeile sichtbar.
+kaputt war. Der Session-Tag ist eine Zeile `Session tag: <12 Hexzeichen>`, die
+**nach** dem Instruktionsblock angehaengt wird; er enthaelt keine Anweisung
+und aendert nur den Cache-Schluessel. Der Instruktionstext selbst bleibt
+byteweise unveraendert. Gespeichert wird der Tag je Zeile in `cache_buster`
+und als `_cb` im Versionslabel; damit ist der Cache-Buster Teil der
+dokumentierten Laufkonfiguration. Fuer einen neuen Lauf immer einen neuen Tag
+verwenden (Standard), sonst greift wieder der Cache.
+
+Jede Zeile in `predictions.jsonl` traegt die Metadaten der Antwort:
+`request_id` (Kennung des Gateways, leer wenn nicht geliefert),
+`cache_buster`, `response_time_s`, `finish_reason`, `response_empty`,
+`json_valid`, `attempt` und `http_status`. Damit sind Gateway-Ausfaelle
+(429, 503), abgeschnittene (`finish_reason=length`), leere und nicht lesbare
+Antworten unterscheidbar.
 
 `10` legt je Goldzeile einen Record an und schreibt den JATS-Volltext nach
 `runs/<lauf>/texts/` (nicht versioniert). `11` ruft das Modell auf und
