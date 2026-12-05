@@ -594,11 +594,19 @@ def _call_once(
         method="POST",
     )
     started = time.monotonic()
+    # Kennung des Gateways fuer die Zuordnung Log <-> Zeile; fehlt sie, bleibt
+    # das Feld leer und die Zeile ist trotzdem auswertbar.
+    antwort_id = ""
     try:
         with urllib.request.urlopen(request, timeout=timeout) as response:
             body = response.read().decode("utf-8", errors="replace")
             status = response.status
             retry_after = _retry_after(response.headers)
+            antwort_id = (
+                response.headers.get("x-request-id")
+                or response.headers.get("x-litellm-request-id")
+                or ""
+            )
     except urllib.error.HTTPError as exc:
         return {
             "http_status": exc.code,
@@ -644,6 +652,7 @@ def _call_once(
             "reasoning_chars": len((choice.get("message") or {}).get("reasoning_content") or ""),
             "reasoning_tokens": usage.get("reasoning_tokens", details.get("reasoning_tokens")),
             "retry_after": retry_after,
+            "request_id": antwort_id,
         }
         # Opt-in: der Denktext wird nur mit Flag mitgefuehrt. Ohne Flag ist das
         # Ergebnis dict unveraendert, der Request-Payload ohnehin.

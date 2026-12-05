@@ -142,6 +142,7 @@ def rufe_auf(
     letzte: dict = {"http_status": 0, "content": "", "error": "kein Versuch"}
     for versuch in range(1, attempts + 1):
         letzte = _call_once(spec, prompt, key, base, timeout=timeout)
+        letzte["attempt"] = versuch
         status = letzte.get("http_status")
         if status == 200 and letzte.get("content"):
             return letzte
@@ -317,6 +318,7 @@ def main() -> int:
             fehlerklasse = parse_error or "keine_zellen"
         else:
             fehlerklasse = ""
+        inhalt = response.get("content") or ""
         row = {
             "record_id": record["record_id"],
             "model": args.model,
@@ -324,8 +326,15 @@ def main() -> int:
             "split": record["document"]["split"],
             "dataset": record["dataset"],
             "http_status": status,
-            "elapsed_s": response.get("elapsed_s"),
+            # Metadaten je Antwort: damit lassen sich Gateway-Fehler von
+            # Modellfehlern trennen (leer, unlesbar, abgeschnitten, gecacht).
+            "request_id": response.get("request_id") or "",
+            "cache_buster": extraktion.SESSION_TAG,
+            "response_time_s": response.get("elapsed_s"),
             "finish_reason": response.get("finish_reason"),
+            "response_empty": not inhalt.strip(),
+            "json_valid": bool(inhalt.strip()) and not json_kaputt(parse_error),
+            "attempt": response.get("attempt"),
             "fehlerklasse": fehlerklasse,
             "predicted": {
                 "cells": cells,

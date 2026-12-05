@@ -113,3 +113,27 @@ def test_score_zusatzzeile_verhindert_exaktheit():
     assert ergebnis["matched_cells"] == 1
     assert ergebnis["cell_precision"] == 0.5
     assert ergebnis["exact_rows"] == 0
+
+
+lauf = importlib.import_module("11_run_benchmark")
+
+
+def test_wiederholung_zaehlt_den_versuch(monkeypatch):
+    """Der Versuch muss in der Zeile stehen, sonst ist 429 nicht von Modellfehler
+    zu trennen."""
+    aufrufe = {"n": 0}
+
+    def fake(spec, prompt, key, base, timeout=600.0):
+        aufrufe["n"] += 1
+        if aufrufe["n"] == 1:
+            return {"http_status": 429, "content": "", "elapsed_s": 1.0, "finish_reason": ""}
+        return {"http_status": 200, "content": "{}", "elapsed_s": 2.0, "finish_reason": "stop"}
+
+    monkeypatch.setattr(lauf, "_call_once", fake)
+    monkeypatch.setattr(lauf.time, "sleep", lambda _sekunden: None)
+
+    antwort = lauf.rufe_auf({"id": "test/modell"}, "prompt", "key", "http://x", attempts=3)
+
+    assert antwort["http_status"] == 200
+    assert antwort["attempt"] == 2
+    assert antwort["elapsed_s"] == 2.0
