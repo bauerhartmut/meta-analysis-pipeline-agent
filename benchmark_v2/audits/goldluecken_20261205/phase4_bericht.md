@@ -26,14 +26,54 @@ Antwortabdeckung aus dem vorhandenen `metrics.json`, unveraendert:
 | ohne Aufruf | 56 |
 | Gateway-Fehler | 34 |
 
-Damit ist die Grenze der frueher berichteten 0.942 benannt: sie gilt hoechstens
-auf 169 von 209 Zeilen und zusaetzlich nur auf den beantworteten. Eine
-Genauigkeit ohne diese beiden Nenner ist keine Aussage ueber den Benchmark.
+### Record- und Zellabdeckung
+
+| Begriff | Definition | Wert |
+| --- | --- | ---: |
+| Record Coverage | Zeilen mit Vorhersage / Goldzeilen | 95/209 = 0.455 |
+| Cell Prediction Coverage | vorhergesagte Zellen / Goldzellen | 426/810 = 0.526 |
+| Cell Match Coverage | Treffer / Goldzellen | 341/810 = 0.447 |
+
+Die drei Zahlen sind nicht austauschbar: 45,5 % der Zeilen haben eine Vorhersage,
+52,6 % der Goldzellen werden vorhergesagt, 44,7 % treffen.
+
+### Abdeckung je Feld
+
+Ein aggregierter Wert verdeckt, wo das System scheitert:
+
+| Feld | Gold | Vorhersage | Treffer | Feldabdeckung | Recall | Precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `group_size` (beide Arme) | 418 | 190 | 190 | 0.455 | 0.411–0.431 | 0.905–0.947 |
+| `events` (beide Arme) | 252 | 124 | 122 | 0.492 | 0.460–0.484 | 0.935–0.984 |
+| `mean` (beide Arme) | 86 | 64 | 26 | 0.744 | 0.279 | 0.375 |
+| `standard_deviation` (beide Arme) | 54 | 48 | 24 | 0.889 | 0.407 | 0.458 |
+
+Das Muster ist gegenlaeufig: bei `mean` und `standard_deviation` existiert fast
+immer eine Vorhersage, aber nur jede vierte bis jede zweite trifft — dort ist
+nicht die Abdeckung das Problem, sondern die gewaehlte Zahl oder Spalte. Bei
+`events` und `group_size` ist es umgekehrt: knapp die Haelfte wird
+vorhergesagt, aber was kommt, trifft fast immer.
 
 `Selective Accuracy` ist definiert (Genauigkeit auf den bewertbaren Zeilen) und
 wird bei der Auswertung aus derselben Matrix gezogen wie die bisherige Kennzahl.
 Hier steht sie bewusst nicht: der Lauf ist nicht abgeschlossen, eine
 Teilauswertung waere eine neue Messung.
+
+### Korrektur zur 0,942
+
+Die Zahl ist **kein** Accuracy-Wert auf 169 Zeilen. Sie stammt aus einer
+Teilauswertung auf Zellebene ueber die beantworteten Zeilen ohne die 40
+Konfliktzeilen (85 Zeilen, 376 Goldzellen), dort sind Zell-Precision,
+Zell-Recall und Zell-F1 je 0.942 (`bericht.md`). Zwei Einschraenkungen:
+
+1. Die zugehoerigen TP, FP und FN sind nicht gespeichert und aus gerundeten
+   Werten nicht rekonstruierbar (0.942 · 376 ist keine ganze Zahl). Deshalb wird
+   die Zahl nicht als Accuracy ausgegeben.
+2. Ihr Nenner ist die Teilmenge der 85 beantworteten Zeilen — nicht die 169
+   bewertbaren und nicht die 209 Goldzeilen.
+
+Bei der Auswertung werden TP, FP, FN, Coverage (0.809) und Antwortabdeckung im
+selben Bericht mitgeliefert.
 
 ## 2. Abstention-Qualitaet
 
@@ -106,7 +146,14 @@ unbekannte Goldprobleme», nicht «wie hoch ist die Quote».
 5. **Keine Aussage ueber den Test-Split** — unangetastet, zwei Zeilen als
    `audit_exposed` markiert.
 
-## 6. Freigabe
+## 6. Code-Freeze
+
+Die Extraktionspipeline ist ab `bc4e305` eingefroren: keine Aenderungen an
+Prompt, Scorer, Gold oder Test-Split, kein weiterer Modellaufruf. Erlaubt sind
+nur Auswertungs- und Dokumentationsskripte, die keine neuen Zahlen erzeugen.
+Der naechste Schritt ist menschliche Validierung, nicht Code.
+
+## 7. Freigabe
 
 Schema 2.2.0 bleibt Vorschlag. Migration erst nach abgeschlossener
 Zweitpruefung und ausdruecklicher Freigabe; die zehn NCT01648582-Zeilen bleiben
