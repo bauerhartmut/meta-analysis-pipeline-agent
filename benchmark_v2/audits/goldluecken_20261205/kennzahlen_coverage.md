@@ -27,18 +27,20 @@ die Haelfte trifft.
 ## Abdeckung je Feld
 
 `Feldabdeckung` ist der Anteil der Goldzellen eines Feldes, fuer den ueberhaupt
-eine Vorhersage existiert; `Recall` der Anteil, der inhaltlich trifft.
+eine Vorhersage existiert; `Recall` der Anteil, der inhaltlich trifft. `TP` ist
+`matched`, nicht `covered`: eine Goldzelle kann eine Vorhersage haben und trotzdem
+falsch sein. Exakte Zaehler in `kennzahlen_verbindlich.md`.
 
-| Feld | Gold | Vorhersage | Treffer | Feldabdeckung | Recall | Precision |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `comparator_events` | 126 | 62 | 61 | 0.492 | 0.484 | 0.984 |
-| `comparator_group_size` | 209 | 95 | 95 | 0.455 | 0.431 | 0.947 |
-| `comparator_mean` | 43 | 32 | 13 | 0.744 | 0.279 | 0.375 |
-| `comparator_standard_deviation` | 27 | 24 | 12 | 0.889 | 0.407 | 0.458 |
-| `intervention_events` | 126 | 62 | 61 | 0.492 | 0.460 | 0.935 |
-| `intervention_group_size` | 209 | 95 | 95 | 0.455 | 0.411 | 0.905 |
-| `intervention_mean` | 43 | 32 | 13 | 0.744 | 0.279 | 0.375 |
-| `intervention_standard_deviation` | 27 | 24 | 12 | 0.889 | 0.407 | 0.458 |
+| Feld | Gold | Vorhersage | Goldzellen mit Vorhersage | davon TP | Feldabdeckung | Recall | Precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `comparator_events` | 126 | 62 | 61 | 61 | 0.492 | 0.484 | 0.984 |
+| `comparator_group_size` | 209 | 95 | 95 | 90 | 0.455 | 0.431 | 0.947 |
+| `comparator_mean` | 43 | 32 | 13 | 12 | 0.744 | 0.279 | 0.375 |
+| `comparator_standard_deviation` | 27 | 24 | 12 | 11 | 0.889 | 0.407 | 0.458 |
+| `intervention_events` | 126 | 62 | 61 | 58 | 0.492 | 0.460 | 0.935 |
+| `intervention_group_size` | 209 | 95 | 95 | 86 | 0.455 | 0.411 | 0.905 |
+| `intervention_mean` | 43 | 32 | 13 | 12 | 0.744 | 0.279 | 0.375 |
+| `intervention_standard_deviation` | 27 | 24 | 12 | 11 | 0.889 | 0.407 | 0.458 |
 
 Bemerkenswert: bei `mean` und `standard_deviation` ist die Feldabdeckung hoch
 (32 von 43 bzw. 24 von 27), aber Precision und Recall liegen unter 0.5. Dort

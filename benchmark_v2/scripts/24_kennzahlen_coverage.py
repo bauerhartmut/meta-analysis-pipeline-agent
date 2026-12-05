@@ -80,17 +80,20 @@ def main() -> int:
         "## Abdeckung je Feld",
         "",
         "`Feldabdeckung` ist der Anteil der Goldzellen eines Feldes, fuer den ueberhaupt",
-        "eine Vorhersage existiert; `Recall` der Anteil, der inhaltlich trifft.",
+        "eine Vorhersage existiert; `Recall` der Anteil, der inhaltlich trifft. `TP` ist",
+        "`matched`, nicht `covered`: eine Goldzelle kann eine Vorhersage haben und trotzdem",
+        "falsch sein. Exakte Zaehler in `kennzahlen_verbindlich.md`.",
         "",
-        "| Feld | Gold | Vorhersage | Treffer | Feldabdeckung | Recall | Precision |",
-        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Feld | Gold | Vorhersage | Goldzellen mit Vorhersage | davon TP | Feldabdeckung | Recall | Precision |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for name, werte in sorted(g["fields"].items()):
         gold_n = werte["gold"]
         abdeckung = werte["predicted"] / gold_n if gold_n else 0.0
         t.append(
             f"| `{name}` | {gold_n} | {werte['predicted']} | {werte['covered']} "
-            f"| {abdeckung:.3f} | {werte['recall']:.3f} | {werte['precision']:.3f} |"
+            f"| {werte['matched']} | {abdeckung:.3f} | {werte['recall']:.3f} "
+            f"| {werte['precision']:.3f} |"
         )
 
     t += [

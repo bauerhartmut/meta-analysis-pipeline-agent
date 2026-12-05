@@ -41,12 +41,16 @@ Die drei Zahlen sind nicht austauschbar: 45,5 % der Zeilen haben eine Vorhersage
 
 Ein aggregierter Wert verdeckt, wo das System scheitert:
 
-| Feld | Gold | Vorhersage | Treffer | Feldabdeckung | Recall | Precision |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `group_size` (beide Arme) | 418 | 190 | 190 | 0.455 | 0.411–0.431 | 0.905–0.947 |
-| `events` (beide Arme) | 252 | 124 | 122 | 0.492 | 0.460–0.484 | 0.935–0.984 |
-| `mean` (beide Arme) | 86 | 64 | 26 | 0.744 | 0.279 | 0.375 |
-| `standard_deviation` (beide Arme) | 54 | 48 | 24 | 0.889 | 0.407 | 0.458 |
+| Feld | Gold | Vorhersage | TP | FP | FN | Feldabdeckung | Recall | Precision |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `group_size` (beide Arme) | 418 | 190 | 176 | 14 | 242 | 0.455 | 0.411–0.431 | 0.905–0.947 |
+| `events` (beide Arme) | 252 | 124 | 119 | 5 | 133 | 0.492 | 0.460–0.484 | 0.935–0.984 |
+| `mean` (beide Arme) | 86 | 64 | 24 | 40 | 62 | 0.744 | 0.279 | 0.375 |
+| `standard_deviation` (beide Arme) | 54 | 48 | 22 | 26 | 32 | 0.889 | 0.407 | 0.458 |
+
+Die Zaehler stehen exakt und nachgerechnet in `kennzahlen_verbindlich.md`;
+TP ist `matched`, nicht `covered`. Bei `mean` sind 40 der 64 Vorhersagen falsch,
+bei `standard_deviation` 26 von 48.
 
 Das Muster ist gegenlaeufig: bei `mean` und `standard_deviation` existiert fast
 immer eine Vorhersage, aber nur jede vierte bis jede zweite trifft — dort ist
