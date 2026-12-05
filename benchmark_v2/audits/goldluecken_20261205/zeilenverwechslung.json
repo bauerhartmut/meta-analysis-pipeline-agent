@@ -1,0 +1,839 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "faelle": 11,
+ "nach_studie": {
+  "NCT00811395": 9,
+  "NCT00941798": 2
+ },
+ "zahl_mehrfach_im_text": 11,
+ "konkurrenz_gleiches_outcome": 8,
+ "ziel_feld_nicht_im_gold": 2,
+ "dossiers": [
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 41.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of Adverse Events [AE]",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "ziel_gold": [
+    38.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:4e961ceb6d525e2e",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 5,
+     "text": "| Initial 24-week study (n = 41) | 24-week extension (n = 29) | Initial 24-week study (n = 42) | 24-week extension (n = 30) | Initial 24-week study (n = 40) | 2"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 9,
+     "text": "Caucasian, n (%) | 40 (97.6) | 29 (100.0) | 41 (97.6) | 29 (96.7) | 40 (100.0) | 37 (100.0) | 121 (98.4) | 95 (99.0)"
+    },
+    {
+     "zeile": 27,
+     "text": "Adverse event | 24 week (n = 40) | 48 week (n = 41) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 40)"
+    },
+    {
+     "zeile": 54,
+     "text": "MRI outcome | 24 week (n = 40) | 48 week (n = 40) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 41)"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "wert": 2.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of Adverse Events [AE]",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "ziel_gold": [
+    1.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:4e961ceb6d525e2e",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:b77946a6d889ebb7",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:174aca340fd66fa0",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Psychiatric disorder AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:0172dc0d5b5942b0",
+     "arm": "intervention",
+     "outcome": "Overview of 12-week Sustained Disability Progression",
+     "zeitpunkt": "48 weeks | Disability progression",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 13,
+     "text": "Secondary progressive | 3 (7.3) | 1 (3.4) | 2 (4.8) | 2 (6.7) | 2 (5.0) | 2 (5.4) | 7 (5.7) | 5 (5.2)"
+    },
+    {
+     "zeile": 19,
+     "text": "Mean (SD) | 2.6 (1.3) | 2.3 (1.1) | 2.4 (1.2) | 2.5 (1.3) | 2.6 (1.1) | 2.6 (1.1) | 2.5 (1.2) | 2.5 (1.2)"
+    },
+    {
+     "zeile": 20,
+     "text": "Median (range) | 2.00 (1.0:5.5) | 2.00 (1.0:4.5) | 2.00 (1.0:5.5) | 2.00 (1.0:5.5) | 2.50 (1.0:5.5) | 2.50 (1.0:5.5) | 2.00 (1.0:5.5) | 2.00 (1.0:5.5)"
+    },
+    {
+     "zeile": 25,
+     "text": "[Table 2.] Overview of treatment-emergent adverse events (safety population)."
+    },
+    {
+     "zeile": 30,
+     "text": "Any adverse event leading to discontinuation of study drug | 4 (10.0) | 5 (12.2) | 3 (7.1) | 3 (7.1) | 0 | 2 (5.0)"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 41.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of Adverse Events [AE]",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "ziel_gold": [
+    38.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:4e961ceb6d525e2e",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 5,
+     "text": "| Initial 24-week study (n = 41) | 24-week extension (n = 29) | Initial 24-week study (n = 42) | 24-week extension (n = 30) | Initial 24-week study (n = 40) | 2"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 9,
+     "text": "Caucasian, n (%) | 40 (97.6) | 29 (100.0) | 41 (97.6) | 29 (96.7) | 40 (100.0) | 37 (100.0) | 121 (98.4) | 95 (99.0)"
+    },
+    {
+     "zeile": 27,
+     "text": "Adverse event | 24 week (n = 40) | 48 week (n = 41) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 40)"
+    },
+    {
+     "zeile": 54,
+     "text": "MRI outcome | 24 week (n = 40) | 48 week (n = 40) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 41)"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "wert": 5.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of Adverse Events [AE]",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "ziel_gold": [
+    3.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:95ffbbca61154630",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Pancreatic disorder AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 13,
+     "text": "Secondary progressive | 3 (7.3) | 1 (3.4) | 2 (4.8) | 2 (6.7) | 2 (5.0) | 2 (5.4) | 7 (5.7) | 5 (5.2)"
+    },
+    {
+     "zeile": 14,
+     "text": "Time since first diagnosis of MS, y, mean (SD) | 7.6 (6.0) | 8.2 (6.5) | 8.8 (5.9) | 8.8 (5.8) | 7.6 (6.1) | 7.5 (6.3) | 8.0 (6.0) | 8.1 (6.2)"
+    },
+    {
+     "zeile": 20,
+     "text": "Median (range) | 2.00 (1.0:5.5) | 2.00 (1.0:4.5) | 2.00 (1.0:5.5) | 2.00 (1.0:5.5) | 2.50 (1.0:5.5) | 2.50 (1.0:5.5) | 2.00 (1.0:5.5) | 2.00 (1.0:5.5)"
+    },
+    {
+     "zeile": 30,
+     "text": "Any adverse event leading to discontinuation of study drug | 4 (10.0) | 5 (12.2) | 3 (7.1) | 3 (7.1) | 0 | 2 (5.0)"
+    },
+    {
+     "zeile": 31,
+     "text": "Any serious adverse event | 1 (2.5) | 2 (4.9) | 3 (7.1) | 5 (11.9) | 3 (7.3) | 6 (15.0)"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:e37c812f841e8089",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 42.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of Adverse Events [AE]",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "ziel_gold": [
+    37.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:05803bb175f87c26",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:c45378835fa6aa2d",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hepatic disorder AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:c5c7396012f79edc",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Pulmonary disorder AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:b77946a6d889ebb7",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:4148ba7e39c8710c",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypersensitivity AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "arm": "intervention",
+     "outcome": "Cerebral Magnetic Resonance Imaging [MRI] Assessment: Change From Baseline in Total Lesion Volume (Burden of Disease)",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:e5d52a4763ee1702",
+     "arm": "intervention",
+     "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:cae1c1dcaa21b1f9",
+     "arm": "intervention",
+     "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 5,
+     "text": "| Initial 24-week study (n = 41) | 24-week extension (n = 29) | Initial 24-week study (n = 42) | 24-week extension (n = 30) | Initial 24-week study (n = 40) | 2"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 27,
+     "text": "Adverse event | 24 week (n = 40) | 48 week (n = 41) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 40)"
+    },
+    {
+     "zeile": 54,
+     "text": "MRI outcome | 24 week (n = 40) | 48 week (n = 40) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 41)"
+    },
+    {
+     "zeile": 93,
+     "text": "Between April 2007 and December 2008, 148 patients were screened and 123 were randomized (teriflunomide 14 mg, 40; teriflunomide 7 mg, 42; placebo, 41) at 24 ce"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 41.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of AE With Potential Risk of Occurence",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "ziel_gold": [
+    38.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:4e961ceb6d525e2e",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 5,
+     "text": "| Initial 24-week study (n = 41) | 24-week extension (n = 29) | Initial 24-week study (n = 42) | 24-week extension (n = 30) | Initial 24-week study (n = 40) | 2"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 9,
+     "text": "Caucasian, n (%) | 40 (97.6) | 29 (100.0) | 41 (97.6) | 29 (96.7) | 40 (100.0) | 37 (100.0) | 121 (98.4) | 95 (99.0)"
+    },
+    {
+     "zeile": 27,
+     "text": "Adverse event | 24 week (n = 40) | 48 week (n = 41) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 40)"
+    },
+    {
+     "zeile": 54,
+     "text": "MRI outcome | 24 week (n = 40) | 48 week (n = 40) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 41)"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "wert": 7.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Overview of AE With Potential Risk of Occurence",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "ziel_gold": [
+    4.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 4,
+     "text": "| Teriflunomide 14 mg + GA | Teriflunomide 7 mg + GA | Placebo + GA | All"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 13,
+     "text": "Secondary progressive | 3 (7.3) | 1 (3.4) | 2 (4.8) | 2 (6.7) | 2 (5.0) | 2 (5.4) | 7 (5.7) | 5 (5.2)"
+    },
+    {
+     "zeile": 14,
+     "text": "Time since first diagnosis of MS, y, mean (SD) | 7.6 (6.0) | 8.2 (6.5) | 8.8 (5.9) | 8.8 (5.8) | 7.6 (6.1) | 7.5 (6.3) | 8.0 (6.0) | 8.1 (6.2)"
+    },
+    {
+     "zeile": 26,
+     "text": "| Teriflunomide 14 mg + GA | Teriflunomide 7 mg + GA | Placebo + GA"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:af343be1284ddecb",
+   "feld": "comparator_group_size",
+   "arm": "comparator",
+   "wert": 41.0,
+   "vorhersage_zeitpunkt": "",
+   "ziel_outcome": "Overview of AE With Potential Risk of Occurence",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE",
+   "ziel_gold": [
+    40.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:0172dc0d5b5942b0",
+     "arm": "comparator",
+     "outcome": "Overview of 12-week Sustained Disability Progression",
+     "zeitpunkt": "48 weeks | Disability progression",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:14021ed76c058dfc",
+     "arm": "comparator",
+     "outcome": "Overview of 12-week Sustained Disability Progression",
+     "zeitpunkt": "48 weeks | Disability progression",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:f19d15db63ddf4b6",
+     "arm": "comparator",
+     "outcome": "Cerebral Magnetic Resonance Imaging [MRI] Assessment: Change From Baseline in Total Lesion Volume (Burden of Disease)",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "arm": "comparator",
+     "outcome": "Cerebral Magnetic Resonance Imaging [MRI] Assessment: Change From Baseline in Total Lesion Volume (Burden of Disease)",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 5,
+     "text": "| Initial 24-week study (n = 41) | 24-week extension (n = 29) | Initial 24-week study (n = 42) | 24-week extension (n = 30) | Initial 24-week study (n = 40) | 2"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 9,
+     "text": "Caucasian, n (%) | 40 (97.6) | 29 (100.0) | 41 (97.6) | 29 (96.7) | 40 (100.0) | 37 (100.0) | 121 (98.4) | 95 (99.0)"
+    },
+    {
+     "zeile": 27,
+     "text": "Adverse event | 24 week (n = 40) | 48 week (n = 41) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 40)"
+    },
+    {
+     "zeile": 54,
+     "text": "MRI outcome | 24 week (n = 40) | 48 week (n = 40) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 41)"
+    }
+   ],
+   "outcome_gleich": false,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00811395",
+   "record_id": "bmv2:e7112d51af549414",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 42.0,
+   "vorhersage_zeitpunkt": "48 week",
+   "ziel_outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+   "ziel_gold": [
+    37.0
+   ],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:05803bb175f87c26",
+     "arm": "intervention",
+     "outcome": "Overview of Adverse Events [AE]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:c45378835fa6aa2d",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hepatic disorder AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:c5c7396012f79edc",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Pulmonary disorder AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:b77946a6d889ebb7",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypertension-related AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:4148ba7e39c8710c",
+     "arm": "intervention",
+     "outcome": "Overview of AE With Potential Risk of Occurence",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hypersensitivity AE",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "arm": "intervention",
+     "outcome": "Cerebral Magnetic Resonance Imaging [MRI] Assessment: Change From Baseline in Total Lesion Volume (Burden of Disease)",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:e5d52a4763ee1702",
+     "arm": "intervention",
+     "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN",
+     "split": "test"
+    },
+    {
+     "record_id": "bmv2:cae1c1dcaa21b1f9",
+     "arm": "intervention",
+     "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+     "split": "test"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: BackgroundTeriflunomide is a once-daily oral immunomodulator for the treatment of relapsing−remitting MS.ObjectiveTo evaluate the safety and tolerabil"
+    },
+    {
+     "zeile": 5,
+     "text": "| Initial 24-week study (n = 41) | 24-week extension (n = 29) | Initial 24-week study (n = 42) | 24-week extension (n = 30) | Initial 24-week study (n = 40) | 2"
+    },
+    {
+     "zeile": 7,
+     "text": "Age, y, mean (SD) | 40.3 (7.4) | 40.3 (8.4) | 42.1 (7.8) | 42.6 (7.6) | 41.8 (8.6) | 41.9 (8.7) | 41.4 (7.9) | 41.6 (8.3)"
+    },
+    {
+     "zeile": 27,
+     "text": "Adverse event | 24 week (n = 40) | 48 week (n = 41) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 40)"
+    },
+    {
+     "zeile": 54,
+     "text": "MRI outcome | 24 week (n = 40) | 48 week (n = 40) | 24 week (n = 42) | 48 week (n = 42) | 24 week (n = 41) | 48 week (n = 41)"
+    },
+    {
+     "zeile": 93,
+     "text": "Between April 2007 and December 2008, 148 patients were screened and 123 were randomized (teriflunomide 14 mg, 40; teriflunomide 7 mg, 42; placebo, 41) at 24 ce"
+    }
+   ],
+   "outcome_gleich": true,
+   "ziel_feld_im_gold": true
+  },
+  {
+   "study_id": "NCT00941798",
+   "record_id": "bmv2:10531c24f730f552",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "wert": 2.0,
+   "vorhersage_zeitpunkt": "Up to 21 months",
+   "ziel_outcome": "Time to First Serious Asthma Exacerbation",
+   "ziel_zeitpunkt": "Up to 21 months",
+   "ziel_gold": [],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:45f838d6ea5821ab",
+     "arm": "intervention",
+     "outcome": "Cumulative Incidence of the First Serious Asthma Exacerbation Resulting in Hospitalization, Intubation or Death.",
+     "zeitpunkt": "up to 21 months",
+     "split": "train"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: ObjectiveTo investigate the safety and efficacy of QMF149, a once-daily, fixed-dose combination of the long-acting β2-agonist (LABA) indacaterol malea"
+    },
+    {
+     "zeile": 18,
+     "text": "BMI (kg/m2) | 27.4 (6.33) | 27.5 (6.37) | 27.5 (6.35)"
+    },
+    {
+     "zeile": 22,
+     "text": "FEV1 before inhalation of SABA (L) | 2.29 (0.773) | 2.30 (0.755) | 2.29 (0.764)"
+    },
+    {
+     "zeile": 26,
+     "text": "[Table 2] Time to first serious exacerbation — summary statistical and Cox regression analysis"
+    },
+    {
+     "zeile": 28,
+     "text": "Patients with serious asthma exacerbation | 2 (0.3%) | 6 (0.8%)"
+    },
+    {
+     "zeile": 58,
+     "text": "Morning | 730 | 22.3 | 2.17 | 746 | 18.4 | 2.17 | 3.9*** | 1.20 | (1.5 to 6.3)"
+    }
+   ],
+   "outcome_gleich": false,
+   "ziel_feld_im_gold": false
+  },
+  {
+   "study_id": "NCT00941798",
+   "record_id": "bmv2:10531c24f730f552",
+   "feld": "comparator_events",
+   "arm": "comparator",
+   "wert": 6.0,
+   "vorhersage_zeitpunkt": "Up to 21 months",
+   "ziel_outcome": "Time to First Serious Asthma Exacerbation",
+   "ziel_zeitpunkt": "Up to 21 months",
+   "ziel_gold": [],
+   "konkurrenz": [
+    {
+     "record_id": "bmv2:45f838d6ea5821ab",
+     "arm": "comparator",
+     "outcome": "Cumulative Incidence of the First Serious Asthma Exacerbation Resulting in Hospitalization, Intubation or Death.",
+     "zeitpunkt": "up to 21 months",
+     "split": "train"
+    }
+   ],
+   "fundstellen": [
+    {
+     "zeile": 2,
+     "text": "ABSTRACT: ObjectiveTo investigate the safety and efficacy of QMF149, a once-daily, fixed-dose combination of the long-acting β2-agonist (LABA) indacaterol malea"
+    },
+    {
+     "zeile": 18,
+     "text": "BMI (kg/m2) | 27.4 (6.33) | 27.5 (6.37) | 27.5 (6.35)"
+    },
+    {
+     "zeile": 28,
+     "text": "Patients with serious asthma exacerbation | 2 (0.3%) | 6 (0.8%)"
+    },
+    {
+     "zeile": 32,
+     "text": "6 months | 99.7 (98.8 to 99.9) | 99.7 (98.9 to 99.9)"
+    },
+    {
+     "zeile": 58,
+     "text": "Morning | 730 | 22.3 | 2.17 | 746 | 18.4 | 2.17 | 3.9*** | 1.20 | (1.5 to 6.3)"
+    },
+    {
+     "zeile": 60,
+     "text": "Night-time | 730 | 23.6 | 2.69 | 746 | 17.3 | 2.68 | 6.3*** | 1.49 | (3.4 to 9.2)"
+    }
+   ],
+   "outcome_gleich": false,
+   "ziel_feld_im_gold": false
+  }
+ ]
+}
