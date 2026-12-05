@@ -43,6 +43,7 @@ SPALTEN = (
     "streuung_tabelle",
     "n_am_wert",
     "analysis_population",
+    "evidenz_situation",
     "urteil",
     "kommentar",
 )
@@ -102,6 +103,7 @@ def main() -> int:
                 "streuung_tabelle": "",
                 "n_am_wert": "",
                 "analysis_population": "",
+                "evidenz_situation": "",
                 "urteil": "",
                 "kommentar": "",
             }

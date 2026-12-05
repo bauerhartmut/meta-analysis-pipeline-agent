@@ -52,6 +52,7 @@ SPALTEN = (
     "dispersion_type",
     "sample_size",
     "analysis_population",
+    "evidenz_situation",
     "urteil",
     "kommentar",
 )
@@ -105,6 +106,7 @@ def vorlage(ziel: Path) -> None:
                     "dispersion_type": "",
                     "sample_size": "",
                     "analysis_population": "",
+                    "evidenz_situation": "",
                     "urteil": "",
                     "kommentar": "",
                 }
