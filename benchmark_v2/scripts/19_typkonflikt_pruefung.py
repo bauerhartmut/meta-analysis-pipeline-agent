@@ -183,6 +183,7 @@ def pruefe(z: dict) -> dict:
         "gedruckt": {
             "banner": banner[:300],
             "zelle": zelle[:120],
+            "kopf_stat": (treffer.get("kopf_stat") or "")[:160],
             "typ": typ_gedruckt,
         },
         "identitaet": beleg,

@@ -60,15 +60,8 @@ def main() -> int:
             # Zelle. Ohne diesen Kopf ist der Fall nicht beurteilbar.
             teile = (e["gedruckt"]["banner"] or "").split(" ⏎ ")
             caption = teile[0][:70] if teile else ""
-            stat = next(
-                (
-                    z
-                    for z in reversed(teile)
-                    if re.search(r"mean|median|\bLS\b|\bSE\b|\bSD\b", z, re.I)
-                ),
-                "",
-            )
-            beleg = f"{caption} | {stat[:120]} ⇢ {e['gedruckt']['zelle']}"
+            stat = re.sub(r"(\s*/\s*)+", " | ", e["gedruckt"].get("kopf_stat") or "")
+            beleg = f"{caption} | {stat.strip(' |')[:120]} ⇢ {e['gedruckt']['zelle']}"
         beleg = beleg.replace("|", "/")[:230]
         t.append(
             f"| {nummer} | `{e['record_id']}` | {e['studie']} "

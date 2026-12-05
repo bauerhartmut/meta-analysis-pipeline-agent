@@ -16,6 +16,12 @@ Die frueheren A/B-Zuordnungen aus Schritt 16 sind damit ersetzt: jene
 Heuristik suchte Zeilen ueber einen Suchwert und griff mehrfach daneben
 (Zeichenfenster statt Zeile, Fallzahl am Wert, Goldzahlen als Suchwerte).
 
+> **Ueberholt durch Phase 3:** `phase3_bericht.md` ordnet die zehn
+> `B_typ_widerspruch`-Zeilen als **Quellenkonflikt** ein (`D`): die Streuung ist
+> dort belegt die gedruckte SD, der Statistiktyp bleibt zwischen Publikation
+> (`Mean (SD)`) und Registry (`LS means ... MMRM`) offen. Die Kategorie `B`
+> bezeichnet hier also keinen Goldfehler, sondern einen ungeloesten Konflikt.
+
 ## Kategorien
 
 | Kategorie | Bedeutung | Zeilen |

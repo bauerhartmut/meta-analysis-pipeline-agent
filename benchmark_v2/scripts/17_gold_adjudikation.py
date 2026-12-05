@@ -152,6 +152,13 @@ def beleg(record: dict, gold: dict, text: str) -> dict:
                     if not wert_in_zelle(zelle, float(wert)):
                         continue
                     kopf, label = kopf_und_label(block, nummer)
+                    # Naechste Kopfzeile oberhalb, die eine Statistik nennt.
+                    kopf_stat = ""
+                    for _n, _z in block["zeilen"]:
+                        if _n >= nummer:
+                            break
+                        if re.search(r"mean|median|\bLS\b|\bSE\b|\bSD\b", _z, re.I):
+                            kopf_stat = _z
                     kopf_spalte, kopf_daneben = spalten_kopf(
                         block, nummer, index, len(zellen)
                     )
@@ -173,6 +180,7 @@ def beleg(record: dict, gold: dict, text: str) -> dict:
                             "zelle": zelle[:120],
                             "label": label,
                             "kopf": kopf[:4000],
+                            "kopf_stat": kopf_stat[:160],
                             "kopf_spalte": kopf_spalte[:120],
                             "kopf_daneben": kopf_daneben[:120],
                             "zelle_daneben": zelle_daneben[:60],
