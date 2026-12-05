@@ -1,4 +1,9 @@
 {
+ "abdeckung": {
+  "ohne_aufruf": 57,
+  "gateway_fehler": 35,
+  "verwertbar": 94
+ },
  "run_id": "bm_v2_20261205_glm",
  "model": "glm",
  "prompt_version": "v6_target_fallback",

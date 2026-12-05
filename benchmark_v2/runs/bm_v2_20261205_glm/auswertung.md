@@ -33,6 +33,14 @@ selben Feld und Arm, unabhaengig vom Wert.
 | clean_gold | 33 | 138 | 0.985 | 0.927 | 0.955 | 0.968 | 0.909 | 0.938 | 0.942 | 30/33 |
 | challenge_set | 176 | 672 | 0.728 | 0.314 | 0.439 | 0.571 | 0.204 | 0.301 | 0.339 | 36/176 |
 
+### Abdeckung des Laufs
+
+- Verwertbare Antworten: 94
+- Gateway-Fehlzeilen (kein HTTP 200): 35
+- Goldzeilen ohne Aufruf: 57
+
+**Achtung: Der Lauf ist unvollstaendig.** Fehlende Zeilen zaehlen als Fehlzeile; Recall und Zeilen-Recall sind dadurch nach unten verzerrt.
+
 ### Fehlerklassen
 
 - `ok`: 94

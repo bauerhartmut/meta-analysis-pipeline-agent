@@ -186,7 +186,13 @@ def main() -> int:
 
     config_path = run_dir / "run_config.json"
     config = json.loads(config_path.read_text(encoding="utf-8")) if config_path.exists() else {}
-    result = {
+    fehlend = overall["gesamt"]["records_ohne_vorhersage"]
+    gateway = sum(1 for row in latest.values() if row.get("http_status") != 200)
+    verwertbar = sum(
+        1 for row in latest.values() if (row.get("predicted") or {}).get("cells")
+    )
+    result = {"abdeckung": {"ohne_aufruf": fehlend, "gateway_fehler": gateway, "verwertbar": verwertbar},
+    
         "run_id": args.run_id,
         "model": args.model,
         "prompt_version": config.get("prompt", {}).get("version", ""),
@@ -220,6 +226,18 @@ def main() -> int:
     lines.extend(table("Gesamt", overall))
     lines.extend(table("Je Split", by_split))
     lines.extend(table("Je Datensatz", by_dataset))
+    lines.append("### Abdeckung des Laufs")
+    lines.append("")
+    lines.append(f"- Verwertbare Antworten: {verwertbar}")
+    lines.append(f"- Gateway-Fehlzeilen (kein HTTP 200): {gateway}")
+    lines.append(f"- Goldzeilen ohne Aufruf: {fehlend}")
+    if gateway or fehlend:
+        lines.append("")
+        lines.append(
+            "**Achtung: Der Lauf ist unvollstaendig.** Fehlende Zeilen zaehlen als "
+            "Fehlzeile; Recall und Zeilen-Recall sind dadurch nach unten verzerrt."
+        )
+    lines.append("")
     fehler = defaultdict(int)
     for row in latest.values():
         fehler[row.get("fehlerklasse") or "ok"] += 1
