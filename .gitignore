@@ -230,3 +230,5 @@ data/meta_nachbau/s001_schoenegger/osf/
 benchmark_v2/sources/pmc/fulltext/
 # Alle geladenen Registry-Records; versioniert werden nur die tragenden in raw/
 benchmark_v2/sources/ctgov/cache/
+# Aus PMC-JATS abgeleitete Lauftexte: gleiche Lizenzlage wie der Volltext
+benchmark_v2/runs/*/texts/
