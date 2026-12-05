@@ -52,7 +52,14 @@ def main() -> int:
     ]
     for nummer, e in enumerate(zeilen, start=1):
         r = e["registry"]
-        beleg = (e.get("zitat") or e["gedruckt"]["zelle"] or "").replace("|", "/")[:90]
+        if e.get("zitat"):
+            beleg = e["zitat"]
+        else:
+            # Ohne Tabellenkopf ist der Beleg nicht beurteilbar: erst die
+            # naechsten Kopfzeilen, dann die Zelle mit dem Wert.
+            kopf = (e["gedruckt"]["banner"] or "").replace(" ⏎ ", " | ")[-150:]
+            beleg = f"{kopf} ⇢ {e['gedruckt']['zelle']}"
+        beleg = beleg.replace("|", "/")[:230]
         t.append(
             f"| {nummer} | `{e['record_id']}` | {e['studie']} "
             f"| {r['value_type']} / {r['spread_type']} / {r['n']} | {beleg} "

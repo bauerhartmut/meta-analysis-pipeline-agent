@@ -9,8 +9,10 @@ sondern ueber belegbare Identitaeten geprueft:
    derselben Zelle (``-5.53 (12.037)``)?
 2. **Plus-Minus-Zahl**: steht sie hinter ``±`` (``-2.43 ± 0.11 (209)``)?
 3. **Nachbarzelle**: steht sie in der Zelle direkt daneben (``22.3 | 2.17``)?
-4. **Rechenprobe**: ein SE ``S`` bei ``n`` bedeutet SD ``S * sqrt(n)``. Ist
-   dieser Wert fuer die Groesse unmoeglich, war die Zahl kein SE.
+4. **Rechenprobe**: ein SE ``S`` bei ``n`` bedeutet SD ``S * sqrt(n)``. Das
+   gilt fuer einen einfachen Mittelwert mit unabhaengigen Beobachtungen, nicht
+   fuer einen MMRM-Schaetzer mit Kovariaten. Die Probe ist deshalb ein
+   Plausibilitaetsargument, kein Beweis.
 5. **Banner**: nennt der Tabellenanfang ``Mean (SD)`` oder ``LS mean``?
 
 Keine Gold-, Prompt- oder Test-Aenderung.
@@ -239,10 +241,15 @@ def main() -> int:
 
     t += [
         "",
-        "## Rechenprobe (unabhaengig von der Lesart)",
+        "## Rechenprobe (Plausibilitaet, kein Beweis)",
         "",
-        "Ein SE `S` bei Fallzahl `n` bedeutet SD `S * sqrt(n)`. Die Tabelle zeigt,",
-        "welche SD folgen wuerde:",
+        "Ein SE `S` bei Fallzahl `n` bedeutet SD `S * sqrt(n)` — fuer einen einfachen",
+        "Mittelwert mit unabhaengigen Beobachtungen. Bei einem MMRM mit Kovariaten und",
+        "unstrukturierter Kovarianz ist der Standardfehler anders definiert; die Probe",
+        "kann eine SE-Angabe daher stuetzen, aber nicht widerlegen. Die tragenden",
+        "Belege sind der gedruckte Banner und die Zahlenidentitaet.",
+        "",
+        "Die Tabelle zeigt, welche SD aus einer SE-Annahme folgen wuerde:",
         "",
         "| Zeile | Registry-Wert ± Streuung | n | SD bei SE-Annahme | plausibel |",
         "| --- | --- | ---: | ---: | --- |",
@@ -258,8 +265,9 @@ def main() -> int:
     t += [
         "",
         "Bei den zehn Vitalzeichen-Zeilen aus NCT01648582 waere die SD rund 121 bis",
-        "193 mmHg (Faktor sqrt 257 = 16,03) — fuer eine Blutdruckaenderung unmoeglich.",
-        "Die Zahl kann dort kein Standardfehler sein.",
+        "193 mmHg (Faktor sqrt 257 = 16,03) — fuer eine Blutdruckaenderung",
+        "unplausibel. Das spricht gegen einen Standardfehler, entscheidet es aber",
+        "nicht allein.",
         "",
         "## Je Zeile",
         "",
@@ -286,11 +294,12 @@ def main() -> int:
         "",
         "Die Registry fuehrt die Zahl aus der Klammer (`12.037`, `11.134`, …) als",
         "Streuung mit Typ `se`. Dieselbe Zahl steht in einer Tabelle, deren Banner",
-        "`Mean (SD) vital signs` lautet, und die Rechenprobe schliesst einen SE aus.",
-        "Damit ist belegt: die Zahl ist die gedruckte SD, `spread_type: se` ist",
-        "falsch. Der Statistiktyp bleibt strittig, weil die Registry",
-        "`least_squares_mean` fuehrt und die Tabelle einen einfachen Mittelwert",
-        "druckt — das ist die eine offene inhaltliche Entscheidung.",
+        "`Mean (SD) vital signs` lautet. Die Identitaet der Zahl mit dem gedruckten",
+        "Klammerwert und der Banner sind die tragenden Belege; die Rechenprobe stuetzt",
+        "sie. Belegt ist damit die Streuung (SD), nicht der Statistiktyp: die Registry",
+        "beschreibt ihr Outcome als `LS means ... MMRM`, die Tabelle druckt einen",
+        "Mittelwert. Das ist ein Quellenkonflikt und bleibt offen",
+        "(siehe `phase3_bericht.md`).",
         "",
         "## Was das fuer die 23 Fallzahl-Zeilen bedeutet",
         "",

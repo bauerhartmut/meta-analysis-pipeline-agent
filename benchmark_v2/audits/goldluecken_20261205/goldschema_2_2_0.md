@@ -73,6 +73,64 @@ Regeln:
 - Nur Werte mit `verified: true` duerfen als Gold gelten, gegen das bewertet
   wird.
 
+## Mehrere Schaetzer, drei Fallzahlen, Quellenkonflikt
+
+Eine Zeile ist nicht ein Wert, sondern eine Menge von Schaetzungen zu einem
+Outcome und Zeitpunkt. NCT01855919 fuehrt in einer Tabelle vier Methoden mit
+vier verschiedenen Werten:
+
+```json
+{
+  "outcome": "BPI average pain change from baseline",
+  "timepoint": "week_14",
+  "estimates": [
+    {"analysis_method": "MMRM", "value": -2.43, "statistic_type": "least_squares_mean",
+     "dispersion": [{"type": "standard_error", "value": 0.11}],
+     "n_randomized": 232, "n_analyzed": 209, "n_in_cell": 209},
+    {"analysis_method": "LOCF", "value": -2.29, "statistic_type": "least_squares_mean",
+     "dispersion": [{"type": "standard_error", "value": 0.11}],
+     "n_randomized": 232, "n_analyzed": 230, "n_in_cell": 230}
+  ]
+}
+```
+
+Die drei Fallzahlen bedeuten Verschiedenes und duerfen nicht in einem Feld
+verschwinden:
+
+| Feld | Bedeutung | NCT01855919 Duloxetin |
+| --- | --- | ---: |
+| `n_randomized` | randomisierte Gruppe | 232 |
+| `n_analyzed` | Population der Analyse (hier FAS) | 230 |
+| `n_in_cell` | Fallzahl in der Zelle hinter dem Wert | 209 (MMRM), 230 (LOCF) |
+
+`dispersion` ist eine Liste, weil eine Zeile mehrere Streuungsmasse drucken kann
+(SE und 95-%-KI, SD und Spanne).
+
+## Quellenkonflikt
+
+Wenn zwei Quellen denselben Wert mit verschiedenen Labels fuehren, wird das
+dokumentiert statt aufgeloest:
+
+```json
+{
+  "conflict": {
+    "type": "statistic_type",
+    "sources": [
+      {"source": "publication", "claim": "mean", "quote": "Mean (SD) vital signs", "table": 2},
+      {"source": "registry", "claim": "least_squares_mean",
+       "quote": "LS means of change from baseline were calculated using a MMRM"}
+    ],
+    "resolution": "open"
+  }
+}
+```
+
+`conflict.type` kennt `statistic_type`, `dispersion`, `sample_size` und `value`.
+`resolution` ist `open` oder `decided` mit Begruendung. Ein offener Konflikt wird
+im Scorer **nicht** als Extraktionsfehler gewertet, sondern separat ausgewiesen —
+sonst muss das Modell einen Widerspruch erraten, den die Quellen selbst nicht
+aufloesen.
+
 ## Bewertung
 
 Zwei Kennzahlen getrennt ausweisen:
