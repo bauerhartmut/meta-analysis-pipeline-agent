@@ -205,6 +205,23 @@ def main() -> int:
         "Die Split-Werte sind wegen der ungleichen Ausfaelle nicht repraesentativ;",
         "`dev` hat die niedrigste Reliability und ist am staerksten betroffen.",
         "",
+        "## Szenario: nur die Reliability verbessern",
+        "",
+        "Bedingte Erfolgsquote konstant bei "
+        f"{g['model_quality_records']:.4f} (95 / {g['verarbeitet']}):",
+        "",
+        "| System Reliability | End-to-End | Differenz zu jetzt |",
+        "| ---: | ---: | ---: |",
+        *[
+            f"| {r:.2f} | {r * g['model_quality_records']:.4f} | "
+            f"{r * g['model_quality_records'] - g['end_to_end']:+.4f} |"
+            for r in (0.60, 0.70, 0.80, 0.90, 0.95, 1.00)
+        ],
+        "",
+        "Szenario, keine Prognose: es unterstellt, dass die zusaetzlich verarbeiteten",
+        "Records dieselbe bedingte Erfolgsquote erreichen. Genau das ist offen — die 56",
+        "nicht gestarteten Records sind ungemessen, nicht leicht.",
+        "",
         "## Grenzen",
         "",
         "Model Quality ist eine Trefferquote gegen das vorhandene Gold. Ob ein Treffer",

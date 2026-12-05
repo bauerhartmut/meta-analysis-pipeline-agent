@@ -39,6 +39,23 @@ genauso wirksam wie eine Verbesserung der Model Quality bei gleicher Reliability
 Die Split-Werte sind wegen der ungleichen Ausfaelle nicht repraesentativ;
 `dev` hat die niedrigste Reliability und ist am staerksten betroffen.
 
+## Szenario: nur die Reliability verbessern
+
+Bedingte Erfolgsquote konstant bei 0.7983 (95 / 119):
+
+| System Reliability | End-to-End | Differenz zu jetzt |
+| ---: | ---: | ---: |
+| 0.60 | 0.4790 | +0.0244 |
+| 0.70 | 0.5588 | +0.1043 |
+| 0.80 | 0.6387 | +0.1841 |
+| 0.90 | 0.7185 | +0.2639 |
+| 0.95 | 0.7584 | +0.3039 |
+| 1.00 | 0.7983 | +0.3438 |
+
+Szenario, keine Prognose: es unterstellt, dass die zusaetzlich verarbeiteten
+Records dieselbe bedingte Erfolgsquote erreichen. Genau das ist offen — die 56
+nicht gestarteten Records sind ungemessen, nicht leicht.
+
 ## Grenzen
 
 Model Quality ist eine Trefferquote gegen das vorhandene Gold. Ob ein Treffer
