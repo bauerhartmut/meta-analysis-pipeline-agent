@@ -1,0 +1,86 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "stand": "rekonstruiert, zeitlich durch Dateimetadaten gestuetzt",
+ "definitionen": {
+  "operational_coverage": "(predicted + abstention + unparseable) / records; technisch verarbeitet = HTTP-Antwort erhalten",
+  "extraction_coverage": "vorhergesagte Zellen / Goldzellen",
+  "selective_precision": "TP / vorhergesagte Zellen",
+  "end_to_end_success": "Records mit verwertbarem Ergebnis / Records"
+ },
+ "gesamt": {
+  "records": 209,
+  "status": {
+   "predicted": 95,
+   "abstention": 9,
+   "unparseable": 15,
+   "gateway": 34,
+   "not_started": 56
+  },
+  "gold_zellen": 810,
+  "pred_zellen": 426,
+  "treffer": 341,
+  "operational_coverage": 0.569377990430622,
+  "extraction_coverage_zellen": 0.5259259259259259,
+  "selective_precision": 0.8004694835680751,
+  "end_to_end_success": 0.45454545454545453,
+  "erfolg_unter_verarbeiteten": 0.7983193277310925,
+  "technisch_verarbeitet": 119
+ },
+ "splits": {
+  "train": {
+   "records": 90,
+   "status": {
+    "predicted": 32,
+    "abstention": 5,
+    "unparseable": 14,
+    "gateway": 20,
+    "not_started": 19
+   },
+   "gold_zellen": 330,
+   "pred_zellen": 166,
+   "treffer": 98,
+   "operational_coverage": 0.5666666666666667,
+   "extraction_coverage_zellen": 0.503030303030303,
+   "selective_precision": 0.5903614457831325,
+   "end_to_end_success": 0.35555555555555557,
+   "erfolg_unter_verarbeiteten": 0.6274509803921569,
+   "technisch_verarbeitet": 51
+  },
+  "dev": {
+   "records": 63,
+   "status": {
+    "predicted": 22,
+    "gateway": 8,
+    "unparseable": 1,
+    "not_started": 32
+   },
+   "gold_zellen": 256,
+   "pred_zellen": 92,
+   "treffer": 92,
+   "operational_coverage": 0.36507936507936506,
+   "extraction_coverage_zellen": 0.359375,
+   "selective_precision": 1.0,
+   "end_to_end_success": 0.3492063492063492,
+   "erfolg_unter_verarbeiteten": 0.9565217391304348,
+   "technisch_verarbeitet": 23
+  },
+  "test": {
+   "records": 56,
+   "status": {
+    "predicted": 41,
+    "gateway": 6,
+    "abstention": 4,
+    "not_started": 5
+   },
+   "gold_zellen": 224,
+   "pred_zellen": 168,
+   "treffer": 151,
+   "operational_coverage": 0.8035714285714286,
+   "extraction_coverage_zellen": 0.75,
+   "selective_precision": 0.8988095238095238,
+   "end_to_end_success": 0.7321428571428571,
+   "erfolg_unter_verarbeiteten": 0.9111111111111111,
+   "technisch_verarbeitet": 45
+  }
+ }
+}
