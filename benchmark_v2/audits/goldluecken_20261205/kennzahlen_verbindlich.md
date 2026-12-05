@@ -4,6 +4,11 @@ Lauf `bm_v2_20261205_glm`, Toleranz 1e-06 absolut (wie im Scorer).
 Alle Werte sind aus ganzzahligen Zaehlern gerechnet und gegen die
 gespeicherten Werte geprueft.
 
+> **Stand:** `metrics.json` vom 2026-12-05 21:34, 95 von 209 Records mit Vorhersage.
+> `predictions.jsonl` kann inzwischen weiter sein; dann gelten diese Zahlen fuer
+> den aelteren Stand und nicht fuer den aktuellen Rohdatenbestand
+> (`kennzahlen_konsistenz.md` zeigt die Differenz). Keine Hochrechnung.
+
 ## Gesamt (Zellebene)
 
 | Kennzahl | Wert | Herleitung |

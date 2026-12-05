@@ -37,6 +37,9 @@ def main() -> int:
 
     run = ROOT / "runs" / args.run_id
     metrics = json.loads((run / "metrics.json").read_text(encoding="utf-8"))
+    from datetime import datetime
+
+    stamp = datetime.fromtimestamp((run / "metrics.json").stat().st_mtime).strftime("%Y-%m-%d %H:%M")
     g = metrics["gesamt"]
 
     zeilen = []
@@ -65,6 +68,12 @@ def main() -> int:
         f"Lauf `{args.run_id}`, Toleranz {TOLERANZ} absolut (wie im Scorer).",
         "Alle Werte sind aus ganzzahligen Zaehlern gerechnet und gegen die",
         "gespeicherten Werte geprueft.",
+        "",
+        f"> **Stand:** `metrics.json` vom {stamp}, {g['rows_with_prediction']} von "
+        f"{g['gold_rows']} Records mit Vorhersage.",
+        "> `predictions.jsonl` kann inzwischen weiter sein; dann gelten diese Zahlen fuer",
+        "> den aelteren Stand und nicht fuer den aktuellen Rohdatenbestand",
+        "> (`kennzahlen_konsistenz.md` zeigt die Differenz). Keine Hochrechnung.",
         "",
         "## Gesamt (Zellebene)",
         "",

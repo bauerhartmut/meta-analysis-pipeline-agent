@@ -1,6 +1,7 @@
 # Fehlerursachen nach Feld und Fehlertyp — Protokoll und Bogen
 
-Status: Bogen angelegt, **nicht ausgefuellt**. Die Zahlen entstehen erst in der
+Status: Bogen angelegt, **nicht ausgefuellt**. Alle Kennzahlen beziehen sich auf den
+Snapshot `metrics.json` (95/209 Records), nicht auf den laufenden Rohdatenbestand. Die Zahlen entstehen erst in der
 unabhaengigen Zweitpruefung; hier stehen nur Definitionen, Auswahl und
 Auswertungsregel.
 

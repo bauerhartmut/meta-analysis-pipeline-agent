@@ -1,0 +1,420 @@
+{
+ "run_id": "bm_v2_20261205_glm",
+ "modell": "glm",
+ "stand": "Zwischenstand",
+ "records_mit_vorhersage": 95,
+ "gold_records": 209,
+ "toleranz": 1e-06,
+ "formeln": {
+  "TP": "matched",
+  "FP": "predicted - matched",
+  "FN": "gold - matched",
+  "Precision": "TP / (TP + FP)",
+  "Recall": "TP / (TP + FN)",
+  "F1": "2PR / (P + R) aus ungerundeten Werten",
+  "Cell Prediction Coverage": "predicted / gold",
+  "Record Coverage": "rows_with_prediction / gold_rows"
+ },
+ "rohzaehler": {
+  "gesamt": {
+   "gold": 810,
+   "predicted": 570,
+   "covered": 482,
+   "matched": 450
+  },
+  "per_field": {
+   "intervention_group_size": {
+    "gold": 209,
+    "predicted": 125,
+    "covered": 125,
+    "matched": 113
+   },
+   "intervention_events": {
+    "gold": 126,
+    "predicted": 78,
+    "covered": 77,
+    "matched": 73
+   },
+   "comparator_group_size": {
+    "gold": 209,
+    "predicted": 125,
+    "covered": 125,
+    "matched": 118
+   },
+   "comparator_events": {
+    "gold": 126,
+    "predicted": 78,
+    "covered": 77,
+    "matched": 76
+   },
+   "intervention_mean": {
+    "gold": 43,
+    "predicted": 46,
+    "covered": 20,
+    "matched": 18
+   },
+   "intervention_standard_deviation": {
+    "gold": 27,
+    "predicted": 36,
+    "covered": 19,
+    "matched": 17
+   },
+   "comparator_mean": {
+    "gold": 43,
+    "predicted": 46,
+    "covered": 20,
+    "matched": 18
+   },
+   "comparator_standard_deviation": {
+    "gold": 27,
+    "predicted": 36,
+    "covered": 19,
+    "matched": 17
+   }
+  },
+  "rows_with_prediction": 125
+ },
+ "pruefungen": [
+  {
+   "invariante": "Rohzaehlung comparator_events",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 126/78/76/77 vs gespeichert 126/62/61/61",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung comparator_group_size",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 209/125/118/125 vs gespeichert 209/95/90/95",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung comparator_mean",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 43/46/18/20 vs gespeichert 43/32/12/13",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung comparator_standard_deviation",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 27/36/17/19 vs gespeichert 27/24/11/12",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung intervention_events",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 126/78/73/77 vs gespeichert 126/62/58/61",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung intervention_group_size",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 209/125/113/125 vs gespeichert 209/95/86/95",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung intervention_mean",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 43/46/18/20 vs gespeichert 43/32/12/13",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung intervention_standard_deviation",
+   "status": "FAIL",
+   "detail": "roh g/p/m/c 27/36/17/19 vs gespeichert 27/24/11/12",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "Rohzaehlung gesamt",
+   "status": "FAIL",
+   "detail": "roh g/p/m 810/570/450 vs gespeichert 810/426/341",
+   "gruppe": "snapshot"
+  },
+  {
+   "invariante": "gesamt: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "341+85=426",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "gesamt: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "341+469=810",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "gesamt: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.8005 vs 0.8005",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "gesamt: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4210 vs 0.421",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "gesamt: F1 aus ungerundetem P,R",
+   "status": "PASS",
+   "detail": "0.5518 vs 0.5518",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_events: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "61+1=62",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_events: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "61+65=126",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_events: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.9839 vs 0.9839",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_events: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4841 vs 0.4841",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_group_size: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "90+5=95",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_group_size: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "90+119=209",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_group_size: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.9474 vs 0.9474",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_group_size: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4306 vs 0.4306",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_mean: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "12+20=32",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_mean: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "12+31=43",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_mean: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.3750 vs 0.375",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_mean: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.2791 vs 0.2791",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_standard_deviation: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "11+13=24",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_standard_deviation: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "11+16=27",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_standard_deviation: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.4583 vs 0.4583",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "comparator_standard_deviation: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4074 vs 0.4074",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_events: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "58+4=62",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_events: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "58+68=126",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_events: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.9355 vs 0.9355",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_events: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4603 vs 0.4603",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_group_size: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "86+9=95",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_group_size: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "86+123=209",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_group_size: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.9053 vs 0.9053",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_group_size: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4115 vs 0.4115",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_mean: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "12+20=32",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_mean: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "12+31=43",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_mean: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.3750 vs 0.375",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_mean: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.2791 vs 0.2791",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_standard_deviation: TP+FP=Vorhersagen",
+   "status": "PASS",
+   "detail": "11+13=24",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_standard_deviation: TP+FN=Goldzellen",
+   "status": "PASS",
+   "detail": "11+16=27",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_standard_deviation: Precision=TP/(TP+FP)",
+   "status": "PASS",
+   "detail": "0.4583 vs 0.4583",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "intervention_standard_deviation: Recall=TP/(TP+FN)",
+   "status": "PASS",
+   "detail": "0.4074 vs 0.4074",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Summe Feld-Goldzellen = gesamt",
+   "status": "PASS",
+   "detail": "810=810",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Summe Feld-Vorhersagen = gesamt",
+   "status": "PASS",
+   "detail": "426=426",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Summe Feld-Treffer = gesamt",
+   "status": "PASS",
+   "detail": "341=341",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Summe Feld TP/FP/FN = Gesamt",
+   "status": "PASS",
+   "detail": "TP 341, FP 85, FN 469",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Keine doppelte Goldzelle je Zeile",
+   "status": "PASS",
+   "detail": "0 Zeilen",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Keine doppelte Vorhersagezelle (Feld, Arm)",
+   "status": "PASS",
+   "detail": "0 Zeilen",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Toleranz und Matching wie im Scorer",
+   "status": "PASS",
+   "detail": "1e-6 absolut, Greedy je Zeile, nur gleiches Feld, Zelle nur einmal verwendbar",
+   "gruppe": "arithmetik"
+  },
+  {
+   "invariante": "Record-Buchhaltung: mit Vorhersage + ohne = Goldzeilen",
+   "status": "FAIL",
+   "detail": "95 + 56 = 151 vs 209 Goldzeilen (58 Records in keiner Kategorie)",
+   "gruppe": "abdeckung"
+  },
+  {
+   "invariante": "Zwischenstand markiert",
+   "status": "PASS",
+   "detail": "95/209 Records mit Vorhersage",
+   "gruppe": "arithmetik"
+  }
+ ],
+ "zusammenfassung": {
+  "bestanden": 45,
+  "gesamt": 55,
+  "arithmetik_bestanden": 45,
+  "arithmetik_gesamt": 45,
+  "snapshot_bestanden": 0,
+  "snapshot_gesamt": 9,
+  "abdeckung_bestanden": 0,
+  "abdeckung_gesamt": 1
+ },
+ "hinweis": "Rohzaehlung weicht von metrics.json ab, wenn predictions.jsonl seit der letzten Auswertung gewachsen ist. Die Rohwerte sind dann ein aktueller Stand und keine freigegebene Kennzahl."
+}
