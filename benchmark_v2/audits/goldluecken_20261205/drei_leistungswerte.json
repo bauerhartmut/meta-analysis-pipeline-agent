@@ -1,0 +1,118 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "definitionen": {
+  "system_reliability": "Records mit technischer Antwort / Records (predicted + abstention + unparseable)",
+  "model_quality": "Treffer / ausgegebene Zellen; zusaetzlich verwertbare Records / verarbeitete Records",
+  "end_to_end": "Records mit verwertbarem Ergebnis / Records",
+  "zerlegung": "end_to_end = system_reliability * model_quality_records"
+ },
+ "gesamt": {
+  "records": 209,
+  "status": {
+   "predicted": 95,
+   "abstention": 9,
+   "unparseable": 15,
+   "gateway": 34,
+   "not_started": 56
+  },
+  "gold_zellen": 810,
+  "pred_zellen": 426,
+  "treffer": 341,
+  "verarbeitet": 119,
+  "ohne_antwort": 90,
+  "ohne_verwertbares_ergebnis": 114,
+  "system_reliability": 0.569377990430622,
+  "model_quality_zellen": 0.8004694835680751,
+  "model_quality_records": 0.7983193277310925,
+  "end_to_end": 0.45454545454545453
+ },
+ "splits": {
+  "train": {
+   "records": 90,
+   "status": {
+    "predicted": 32,
+    "abstention": 5,
+    "unparseable": 14,
+    "gateway": 20,
+    "not_started": 19
+   },
+   "gold_zellen": 330,
+   "pred_zellen": 166,
+   "treffer": 98,
+   "verarbeitet": 51,
+   "ohne_antwort": 39,
+   "ohne_verwertbares_ergebnis": 58,
+   "system_reliability": 0.5666666666666667,
+   "model_quality_zellen": 0.5903614457831325,
+   "model_quality_records": 0.6274509803921569,
+   "end_to_end": 0.35555555555555557
+  },
+  "dev": {
+   "records": 63,
+   "status": {
+    "predicted": 22,
+    "gateway": 8,
+    "unparseable": 1,
+    "not_started": 32
+   },
+   "gold_zellen": 256,
+   "pred_zellen": 92,
+   "treffer": 92,
+   "verarbeitet": 23,
+   "ohne_antwort": 40,
+   "ohne_verwertbares_ergebnis": 41,
+   "system_reliability": 0.36507936507936506,
+   "model_quality_zellen": 1.0,
+   "model_quality_records": 0.9565217391304348,
+   "end_to_end": 0.3492063492063492
+  },
+  "test": {
+   "records": 56,
+   "status": {
+    "predicted": 41,
+    "gateway": 6,
+    "abstention": 4,
+    "not_started": 5
+   },
+   "gold_zellen": 224,
+   "pred_zellen": 168,
+   "treffer": 151,
+   "verarbeitet": 45,
+   "ohne_antwort": 11,
+   "ohne_verwertbares_ergebnis": 15,
+   "system_reliability": 0.8035714285714286,
+   "model_quality_zellen": 0.8988095238095238,
+   "model_quality_records": 0.9111111111111111,
+   "end_to_end": 0.7321428571428571
+  }
+ },
+ "zerlegung": {
+  "system_reliability": 0.569377990430622,
+  "erfolg_unter_verarbeiteten": 0.7983193277310925,
+  "produkt": 0.45454545454545453,
+  "end_to_end": 0.45454545454545453,
+  "identisch": true
+ },
+ "pruefungen": [
+  {
+   "invariante": "Summe Status = Records",
+   "status": "PASS",
+   "detail": "209 vs 209"
+  },
+  {
+   "invariante": "Treffer <= ausgegebene Zellen <= Goldzellen",
+   "status": "PASS",
+   "detail": "341 <= 426 <= 810"
+  },
+  {
+   "invariante": "Zerlegung E2E = Reliability * Erfolg unter verarbeiteten",
+   "status": "PASS",
+   "detail": "0.569378 * 0.798319 = 0.454545 vs 0.454545"
+  },
+  {
+   "invariante": "ohne Antwort + mit Antwort = Records",
+   "status": "PASS",
+   "detail": "90 + 119 = 209"
+  }
+ ]
+}
