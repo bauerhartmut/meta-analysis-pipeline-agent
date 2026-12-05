@@ -1,8 +1,15 @@
 # Status des Laufs `bm_v2_20261205_glm`
 
-Stand: 2026-12-05T21:10Z. Der Lauf ist **unvollstaendig** und als solcher
+Stand: 2026-12-05T21:40Z. Der Lauf ist **unvollstaendig** und als solcher
 gekennzeichnet. Ursache ist das Anfragekontingent des Gateways, nicht das
 Modell.
+
+Zweiter Befund: Das Gateway liefert identische Prompts aus dem Cache. 76 von
+117 Antworten mit HTTP 200 kamen in unter einer Sekunde zurueck, darunter 14
+gespeicherte `length`-Antworten mit leerem Inhalt. Wiederholungen mit
+demselben Prompt konnten diese Zeilen deshalb nicht reparieren. Der Runner
+hat dafuer jetzt `--cache-buster` (Session-Tag im Systemprompt, Versionslabel
+`_cb`), wie der Referenzrunner in `public_benchmark/extended_benchmark/`.
 
 ## Festschreibung
 
@@ -82,7 +89,7 @@ Reparaturpfad fuer `finish_reason=length` ist implementiert
 ```bash
 cd /d/daswu/AIResearch
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/11_run_benchmark.py \
-  --run-id bm_v2_20261205_glm --workers 2 --attempts 8 --retry-failed
+  --run-id bm_v2_20261205_glm --workers 2 --attempts 8 --retry-failed --cache-buster
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/12_evaluate_benchmark.py \
   --run-id bm_v2_20261205_glm
 ```

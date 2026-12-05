@@ -84,6 +84,11 @@ PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/11_run_benchmark.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/12_evaluate_benchmark.py --run-id <lauf>
 ```
 
+Bei Wiederholungen `--cache-buster` setzen: das Gateway liefert fuer einen
+identischen Prompt die gecachte Antwort zurueck, auch wenn sie leer oder
+kaputt war. Der Tag aendert nur den Systemprompt und wird als `_cb` im
+Versionslabel der Zeile sichtbar.
+
 `10` legt je Goldzeile einen Record an und schreibt den JATS-Volltext nach
 `runs/<lauf>/texts/` (nicht versioniert). `11` ruft das Modell auf und
 schreibt `run_config.json` mit Modell-ID, Prompt-Version, Datensatzversion,

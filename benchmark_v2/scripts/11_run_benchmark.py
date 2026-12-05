@@ -20,6 +20,7 @@ import subprocess
 import sys
 import threading
 import time
+import uuid
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
@@ -40,6 +41,7 @@ from run_extended_extraction import (  # noqa: E402
     parse_timepoints,
 )
 
+import run_extended_extraction as extraktion  # noqa: E402
 from research_agent.config import get_config  # noqa: E402
 
 RUNS = ROOT / "runs"
@@ -172,6 +174,15 @@ def main() -> int:
         help="Zeilen ohne HTTP 200 erneut versuchen (Gateway-Fehler, Timeouts)",
     )
     parser.add_argument(
+        "--cache-buster",
+        action="store_true",
+        help=(
+            "Session-Tag in den Systemprompt haengen: das Gateway liefert sonst die "
+            "gecachte Antwort einer identischen Anfrage zurueck, auch eine leere"
+        ),
+    )
+    parser.add_argument("--session-tag", default="", help="fester Session-Tag fuer --cache-buster")
+    parser.add_argument(
         "--repair-length",
         action="store_true",
         help="nur Zeilen mit finish_reason length mit dem kurzen Reparaturprompt erneut fragen",
@@ -239,6 +250,11 @@ def main() -> int:
                 return 2
         return 0
 
+    if args.cache_buster:
+        # Der Tag aendert den Systemprompt und damit den Cache-Schluessel.
+        extraktion.SESSION_TAG = args.session_tag or uuid.uuid4().hex[:12]
+        print("Cache-Buster aktiv: neuer Session-Tag", flush=True)
+
     config = get_config()
     key = config.tudagpt_api_key
     base = config.tudagpt_api_base.rstrip("/")
@@ -280,6 +296,8 @@ def main() -> int:
                 fallback=True,
             )
             label = bestimme_version(fallback=True, target=target)
+        if args.cache_buster:
+            label = f"{label}_cb"
         response = rufe_auf(spec, prompt, key, base, attempts=args.attempts)
         cells, parse_error = parse_cells(response.get("content") or "")
         # Strukturell kaputtes JSON bekommt genau einen zweiten Versuch, wie im
