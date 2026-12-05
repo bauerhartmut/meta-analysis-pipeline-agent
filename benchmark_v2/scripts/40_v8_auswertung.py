@@ -1,6 +1,6 @@
-"""Schritt 40: v8 gegen v6 auswerten (laesst sich erst nach dem Lauf nutzen).
+"""Schritt 40: v7 gegen v8 auswerten (setzt den Lauf aus Schritt 41 voraus).
 
-Liest den v8-Lauf und vergleicht ihn mit dem kanonischen Snapshot (v6).
+Liest den Lauf aus Schritt 41 und vergleicht die beiden Arme (Kontrolle gegen Variante).
 Berechnet TP/FP/FN, Precision, Recall, F1 gesamt und je Feld, dazu die
 Label-Verifikation: ist `source.row_label` woertlicher Teilstring des
 Quelldokuments? Leere Labels zaehlen getrennt, nicht als Treffer.
@@ -74,19 +74,23 @@ def bewerte(records: list[dict], preds: dict[str, dict]) -> dict:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--v8-run", default="bm_v2_20261206_v8")
     parser.add_argument("--snapshot-id", default="2026-12-05_2134")
-    parser.add_argument("--model", default="glm")
+    parser.add_argument("--antworten", default=str(ROOT / "experiments" / "v8" / "run_190" / "antworten.jsonl"))
+    parser.add_argument("--basis-arm", default="v7")
+    parser.add_argument("--variante-arm", default="v8")
     args = parser.parse_args()
 
     snap = ROOT / "snapshots" / args.snapshot_id
-    v8_dir = ROOT.parent / "public_benchmark" / "extended_benchmark" / "runs" / args.v8_run
     records = read_jsonl(snap / "records.jsonl")
-    basis = {r["record_id"]: r for r in read_jsonl(snap / "predictions.jsonl") if r.get("model") == args.model}
-    v8_rows = [r for r in read_jsonl(v8_dir / "predictions.jsonl") if r.get("model") == args.model]
+    alle = read_jsonl(Path(args.antworten))
+    basis = {r["record_id"]: r for r in alle if r.get("arm") == args.basis_arm}
+    v8_rows = [r for r in alle if r.get("arm") == args.variante_arm]
 
-    if not v8_rows:
-        print(f"ABBRUCH: keine v8-Zeilen in {v8_dir}/predictions.jsonl - Lauf noch nicht fertig?")
+    if not v8_rows or not basis:
+        print(
+            f"ABBRUCH: nur {len(basis)} Zeilen {args.basis_arm} und {len(v8_rows)} Zeilen "
+            f"{args.variante_arm} in {args.antworten} - Lauf noch nicht fertig?"
+        )
         return 2
 
     v8 = {r["record_id"]: r for r in v8_rows}
@@ -140,11 +144,13 @@ def main() -> int:
             verloren.append({"record_id": rid, "feld": feld, "wert": wert})
 
     bericht = {
-        "v8_run": args.v8_run,
+        "quelle": args.antworten,
+        "basis_arm": args.basis_arm,
+        "variante_arm": args.variante_arm,
         "snapshot_id": args.snapshot_id,
         "records_verglichen": len(ids),
-        "v6": ergebnis_v6,
-        "v8": ergebnis_v8,
+        "basis": ergebnis_v6,
+        "variante": ergebnis_v8,
         "delta": {
             "tp": ergebnis_v8["tp"] - ergebnis_v6["tp"],
             "fp": ergebnis_v8["fp"] - ergebnis_v6["fp"],
@@ -164,12 +170,11 @@ def main() -> int:
     )
 
     md = [
-        "# v8 gegen v6 — Auswertung",
+        f"# {args.variante_arm} gegen {args.basis_arm} — Auswertung",
         "",
-        f"Lauf `{args.v8_run}` gegen Snapshot `{args.snapshot_id}`, "
-        f"{len(ids)} Records.",
+        f"Quelle `{Path(args.antworten).name}`, {len(ids)} Records mit Zeile in beiden Armen.",
         "",
-        "| Kennzahl | v6 | v8 | Delta |",
+        f"| Kennzahl | {args.basis_arm} | {args.variante_arm} | Delta |",
         "| --- | ---: | ---: | ---: |",
         f"| TP | {ergebnis_v6['tp']} | {ergebnis_v8['tp']} | {bericht['delta']['tp']:+d} |",
         f"| FP | {ergebnis_v6['fp']} | {ergebnis_v8['fp']} | {bericht['delta']['fp']:+d} |",
@@ -184,11 +189,11 @@ def main() -> int:
         "| --- | ---: |",
         *[f"| {k} | {v} |" for k, v in sorted(labels.items())],
         "",
-        f"Zellen gegenueber v6 gewonnen: {len(gewonnen)}, verloren: {len(verloren)}.",
+        f"Zellen gegenueber {args.basis_arm} gewonnen: {len(gewonnen)}, verloren: {len(verloren)}.",
         "",
         "## Je Feld",
         "",
-        "| Feld | Gold | v6 P | v8 P | v6 R | v8 R |",
+        f"| Feld | Gold | {args.basis_arm} P | {args.variante_arm} P | {args.basis_arm} R | {args.variante_arm} R |",
         "| --- | ---: | ---: | ---: | ---: | ---: |",
     ]
     for feld in sorted(set(ergebnis_v6["per_field"]) | set(ergebnis_v8["per_field"])):
@@ -211,8 +216,9 @@ def main() -> int:
     (out / "v8_auswertung.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
     print(
-        f"Records {len(ids)} | v6 F1 {ergebnis_v6['f1']:.4f} -> v8 F1 {ergebnis_v8['f1']:.4f} "
-        f"| TP {ergebnis_v6['tp']}->{ergebnis_v8['tp']} FP {ergebnis_v6['fp']}->{ergebnis_v8['fp']}"
+        f"Records {len(ids)} | {args.basis_arm} F1 {ergebnis_v6['f1']:.4f} -> "
+        f"{args.variante_arm} F1 {ergebnis_v8['f1']:.4f} | "
+        f"TP {ergebnis_v6['tp']}->{ergebnis_v8['tp']} FP {ergebnis_v6['fp']}->{ergebnis_v8['fp']}"
     )
     print("Labels:", dict(labels), "| gewonnen", len(gewonnen), "| verloren", len(verloren))
     return 0
