@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import random
 import subprocess
 import sys
 import threading
@@ -31,9 +32,10 @@ sys.path.insert(0, str(REPO))
 
 from run_extended_extraction import (  # noqa: E402
     MODELS,
+    _call_once,
+    _prompt_repair,
     bestimme_version,
     build_prompt,
-    call,
     parse_cells,
     parse_timepoints,
 )
@@ -101,7 +103,13 @@ def run_config(run_id: str, args: argparse.Namespace, records: list[dict]) -> di
     }
 
 
-def done_keys(path: Path) -> set[tuple[str, str]]:
+def done_keys(path: Path, *, retry_failed: bool = False) -> set[tuple[str, str]]:
+    """Erledigte (record_id, model)-Paare.
+
+    Mit ``retry_failed`` zaehlen nur Zeilen mit HTTP 200 als erledigt; eine
+    Gateway-Fehlzeile (429/503/Timeout) wird dann erneut versucht. Leere
+    Zelllisten bleiben erledigt: das ist eine Modellantwort, kein Ausfall.
+    """
     keys: set[tuple[str, str]] = set()
     if not path.exists():
         return keys
@@ -112,9 +120,40 @@ def done_keys(path: Path) -> set[tuple[str, str]]:
             row = json.loads(line)
         except json.JSONDecodeError:
             continue
-        if row.get("record_id") and row.get("model"):
-            keys.add((str(row["record_id"]), str(row["model"])))
+        if not (row.get("record_id") and row.get("model")):
+            continue
+        if retry_failed and row.get("http_status") != 200:
+            continue
+        keys.add((str(row["record_id"]), str(row["model"])))
     return keys
+
+
+def rufe_auf(
+    spec: dict, prompt: str, key: str, base: str, *, attempts: int = 5, timeout: float = 600.0
+) -> dict:
+    """Ein Aufruf mit eigenem Zeitlimit und Wiederholung.
+
+    Das Standardlimit von 300 s reichte bei langen Volltexten nicht: im ersten
+    Durchgang liefen 54 von 209 Auftraegen in einen Read-Timeout. Wiederholt
+    werden 0 (Timeout/Verbindung), 429, 500, 502, 503 und 504.
+    """
+    letzte: dict = {"http_status": 0, "content": "", "error": "kein Versuch"}
+    for versuch in range(1, attempts + 1):
+        letzte = _call_once(spec, prompt, key, base, timeout=timeout)
+        status = letzte.get("http_status")
+        if status == 200 and letzte.get("content"):
+            return letzte
+        if status in (0, 429, 500, 502, 503, 504) and versuch < attempts:
+            warte = min(120.0, 20.0 * versuch) + random.uniform(0, 5)
+            print(f"  {spec['id']} {status}, warte {warte:.1f}s (Versuch {versuch})", flush=True)
+            time.sleep(warte)
+            continue
+        return letzte
+    return letzte
+
+
+def json_kaputt(fehler: str) -> bool:
+    return fehler in ("kein_json", "kein_objet") or fehler.startswith("json_fehler")
 
 
 def main() -> int:
@@ -127,6 +166,22 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--prompt-limit", type=int, default=PROMPT_LIMIT)
     parser.add_argument("--ids", default=None, help="Komma-getrennte record_ids")
+    parser.add_argument(
+        "--retry-failed",
+        action="store_true",
+        help="Zeilen ohne HTTP 200 erneut versuchen (Gateway-Fehler, Timeouts)",
+    )
+    parser.add_argument(
+        "--repair-length",
+        action="store_true",
+        help="nur Zeilen mit finish_reason length mit dem kurzen Reparaturprompt erneut fragen",
+    )
+    parser.add_argument(
+        "--attempts",
+        type=int,
+        default=8,
+        help="Wiederholungen je Auftrag bei Timeout, 429 und 5xx (Gateway ist oft ueberlastet)",
+    )
     parser.add_argument("--dry-run", action="store_true", help="nur Auswahl zeigen, kein Aufruf")
     args = parser.parse_args()
 
@@ -146,8 +201,28 @@ def main() -> int:
         records = records[: args.limit]
 
     out_path = run_dir / "predictions.jsonl"
-    done = done_keys(out_path)
-    jobs = [record for record in records if (record["record_id"], args.model) not in done]
+    letzte: dict[str, dict] = {}
+    if out_path.exists():
+        for line in out_path.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            letzte[str(row.get("record_id"))] = row
+    if args.repair_length:
+        # Nur Zeilen, die am Tokenlimit haengen geblieben sind: der Inhalt ist
+        # leer, weil das Reasoning das Budget verbraucht hat.
+        jobs = [
+            record
+            for record in records
+            if letzte.get(record["record_id"], {}).get("finish_reason") == "length"
+        ]
+        records = jobs
+    else:
+        done = done_keys(out_path, retry_failed=args.retry_failed)
+        jobs = [record for record in records if (record["record_id"], args.model) not in done]
     print(
         f"{len(records)} Records, {len(jobs)} offene Auftraege, Modell {MODELS[args.model]['id']}, "
         f"Prompt {PROMPT_VERSION}, {args.workers} Threads",
@@ -159,7 +234,7 @@ def main() -> int:
             target = record["timepoint"]["target"]
             label = bestimme_version(fallback=True, target=target)
             print(f"  {record['record_id']} split={record['document']['split']} version={label}")
-            if label != PROMPT_VERSION:
+            if not args.repair_length and label != PROMPT_VERSION:
                 print(f"FEHLER: Versionslabel {label} weicht von {PROMPT_VERSION} ab", flush=True)
                 return 2
         return 0
@@ -187,19 +262,43 @@ def main() -> int:
         text_path = REPO / str(record["document"].get("path") or "")
         text = text_path.read_text(encoding="utf-8", errors="replace") if text_path.exists() else ""
         target = str(record["timepoint"].get("target") or "")
-        prompt = build_prompt(
-            record,
-            text,
-            limit=args.prompt_limit,
-            target_timepoint=target or None,
-            fallback=True,
-        )
-        label = bestimme_version(fallback=True, target=target)
-        response = call(MODELS[args.model], prompt, key, base)
+        spec = dict(MODELS[args.model])
+        if args.repair_length:
+            # Kurzer Reparaturauftrag wie im Referenzrunner: kleines Budget,
+            # kurzer Text, hoechstens sechs Zellen.
+            prompt = _prompt_repair(
+                record, text, target or "not applicable", limit=15000
+            )
+            label = f"{PROMPT_VERSION}_repair"
+            spec["max_tokens"] = 6000
+        else:
+            prompt = build_prompt(
+                record,
+                text,
+                limit=args.prompt_limit,
+                target_timepoint=target or None,
+                fallback=True,
+            )
+            label = bestimme_version(fallback=True, target=target)
+        response = rufe_auf(spec, prompt, key, base, attempts=args.attempts)
         cells, parse_error = parse_cells(response.get("content") or "")
+        # Strukturell kaputtes JSON bekommt genau einen zweiten Versuch, wie im
+        # Referenzrunner; Reasoning-Ausfaelle (length) werden nicht wiederholt.
+        if json_kaputt(parse_error):
+            zweite = rufe_auf(spec, prompt, key, base)
+            zweite_cells, zweite_fehler = parse_cells(zweite.get("content") or "")
+            if zweite.get("content") and not json_kaputt(zweite_fehler):
+                response, cells, parse_error = zweite, zweite_cells, zweite_fehler
         timepoints, _ = parse_timepoints(response.get("content") or "")
         status = response.get("http_status")
-        fehlerklasse = "" if status == 200 and cells else (parse_error or f"http_{status}")
+        # Ausfaelle des Gateways zuerst benennen; eine leere Antwort ist kein
+        # Parserfehler, sondern ein fehlender Aufruf.
+        if status != 200:
+            fehlerklasse = "timeout" if status == 0 else f"http_{status}"
+        elif not cells:
+            fehlerklasse = parse_error or "keine_zellen"
+        else:
+            fehlerklasse = ""
         row = {
             "record_id": record["record_id"],
             "model": args.model,

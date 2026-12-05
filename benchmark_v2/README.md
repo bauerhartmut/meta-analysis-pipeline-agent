@@ -74,6 +74,35 @@ PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/09_manifest.py
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/09b_linker_report.py
 ```
 
+## Benchmark-Lauf
+
+Drei Schritte bauen aus dem eingefrorenen Gold einen ausfuehrbaren Lauf:
+
+```bash
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/10_benchmark_records.py --run-id <lauf>
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/11_run_benchmark.py --run-id <lauf> --workers 3
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/12_evaluate_benchmark.py --run-id <lauf>
+```
+
+`10` legt je Goldzeile einen Record an und schreibt den JATS-Volltext nach
+`runs/<lauf>/texts/` (nicht versioniert). `11` ruft das Modell auf und
+schreibt `run_config.json` mit Modell-ID, Prompt-Version, Datensatzversion,
+Pruefsummen und Commit-Hash, danach `predictions.jsonl`. `12` schreibt
+`metrics.json` und `auswertung.md`.
+
+Metriken (Zelle und Zeile getrennt):
+
+- **Zelle**: Identitaet ist (Feld, Arm), Treffer nur bei exaktem Wert
+  (Toleranz 1e-6 absolut).
+- **Zeile exakt**: alle Goldzellen getroffen und keine zusaetzliche Zelle.
+  Zeilen-Precision = exakte Zeilen / Zeilen mit Vorhersage, Zeilen-Recall =
+  exakte Zeilen / Goldzeilen.
+- **Coverage**: Anteil der Goldzellen bzw. Goldzeilen mit irgendeiner
+  Vorhersage am selben Feld und Arm, unabhaengig vom Wert.
+- Goldzeilen ohne Vorhersage bleiben im Nenner; sie zaehlen als Fehlzeile.
+
+Der Test-Split wird nur ausgewertet, nie zur Promptwahl benutzt.
+
 ## Goldregel in einem Satz
 
 Der Goldwert ist der Registry-Wert; die Publikation muss ihn in einer

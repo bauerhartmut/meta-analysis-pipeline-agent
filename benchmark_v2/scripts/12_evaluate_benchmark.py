@@ -166,7 +166,9 @@ def main() -> int:
     for row in rows:
         if row.get("model") == args.model:
             latest[row["record_id"]] = row
-    records = [record for record in records if record["record_id"] in latest]
+    # Alle Goldzeilen bleiben in der Auswertung. Eine Zeile ohne Vorhersage
+    # zaehlt als Fehlzeile und drueckt den Recall; sie darf nicht stillschweigend
+    # aus dem Nenner fallen.
 
     overall = {"gesamt": score(records, latest)}
     by_split = {
