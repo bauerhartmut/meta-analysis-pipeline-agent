@@ -67,13 +67,13 @@ selben Feld und Arm, unabhaengig vom Wert.
 
 - Verwertbare Antworten: 95
 - Gateway-Fehlzeilen (kein HTTP 200): 34
-- Goldzeilen ohne Aufruf: 57
+- Goldzeilen ohne Aufruf: 56
 
 **Achtung: Der Lauf ist unvollstaendig.** Fehlende Zeilen zaehlen als Fehlzeile; Recall und Zeilen-Recall sind dadurch nach unten verzerrt.
 
 ### Fehlerklassen
 
 - `ok`: 95
-- `kein_json`: 47
+- `kein_json`: 48
 - `keine_verwertbaren_zellen`: 9
 - `json_fehler: Expecting ',' delimiter: line 1 column 840 (char 839)`: 1

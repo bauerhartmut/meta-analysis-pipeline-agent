@@ -1,6 +1,6 @@
 {
  "abdeckung": {
-  "ohne_aufruf": 57,
+  "ohne_aufruf": 56,
   "gateway_fehler": 34,
   "verwertbar": 95
  },
@@ -11,7 +11,7 @@
  "dataset_version": "2.1.0",
  "gesamt": {
   "records": 209,
-  "records_ohne_vorhersage": 57,
+  "records_ohne_vorhersage": 56,
   "gold_cells": 810,
   "predicted_cells": 426,
   "matched_cells": 341,
@@ -184,7 +184,7 @@
   },
   "dev": {
    "records": 63,
-   "records_ohne_vorhersage": 33,
+   "records_ohne_vorhersage": 32,
    "gold_cells": 256,
    "predicted_cells": 92,
    "matched_cells": 92,
@@ -444,7 +444,7 @@
   },
   "challenge_set": {
    "records": 176,
-   "records_ohne_vorhersage": 57,
+   "records_ohne_vorhersage": 56,
    "gold_cells": 672,
    "predicted_cells": 296,
    "matched_cells": 213,
