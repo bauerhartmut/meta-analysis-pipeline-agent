@@ -1,22 +1,20 @@
 {
  "version": "2.1.0",
- "built_at": "2026-12-04T14:53:03Z",
+ "built_at": "2026-12-04T16:32:43Z",
  "gold": {
-  "studies": 27,
-  "rows": 236,
+  "studies": 25,
+  "rows": 209,
   "clean_gold": {
    "studies": 8,
    "rows": 33
   },
   "challenge_set": {
-   "studies": 22,
-   "rows": 203
+   "studies": 20,
+   "rows": 176
   },
   "study_ids": [
    "NCT00286182",
-   "NCT00662909",
    "NCT00811395",
-   "NCT00912964",
    "NCT00941798",
    "NCT01027754",
    "NCT01166438",
@@ -43,8 +41,8 @@
   ]
  },
  "values_only": {
-  "studies": 116,
-  "rows": 2041
+  "studies": 112,
+  "rows": 1441
  },
  "files": [
   {
@@ -56,16 +54,16 @@
   },
   {
    "file": "challenge_set/effects.jsonl",
-   "sha256": "b2e691d8862ea71ae591b84551f663f9be8f4ab73c52e735b3f97a7c4a22d178",
-   "rows": 203,
-   "studies": 22,
+   "sha256": "3d9f3de4181bcbcf53172b04bb851d277b7f1308df065f525cc5130001061171",
+   "rows": 176,
+   "studies": 20,
    "dataset": "challenge_set"
   },
   {
    "file": "challenge_set/values_only.jsonl",
-   "sha256": "49663df9a8f1b2988f5557e73b68d1a204e1a20a2199f4dbd33a04512fc0e202",
-   "rows": 2041,
-   "studies": 116,
+   "sha256": "3539cdb699bb4a82140fee57770381b71e54d8d3da5053999090d6f1035cc10a",
+   "rows": 1441,
+   "studies": 112,
    "dataset": "values_only"
   },
   {
@@ -77,21 +75,21 @@
   },
   {
    "file": "challenge_set/studies.jsonl",
-   "sha256": "f9fccee86fc2a990fdb7986ac968f5184343f09a4e996fb9096c076755c191ce",
-   "rows": 22,
-   "studies": 22,
+   "sha256": "ad3de147e7065f9499dd2b5b0c5a09fe414f653404af99e35faa3b519739197b",
+   "rows": 20,
+   "studies": 20,
    "dataset": "challenge_set"
   },
   {
    "file": "challenge_set/values_only_studies.jsonl",
-   "sha256": "1df7a360f064691af471690f13c4db0b71f5a6fb020abd95c1b5039a0fd209a5",
-   "rows": 116,
-   "studies": 116,
+   "sha256": "8ca2b43853b9750503dea1c1a95d18c6d90d8e76882f67c44ad042f7e9e2039a",
+   "rows": 112,
+   "studies": 112,
    "dataset": "values_only"
   },
   {
    "file": "splits/splits.json",
-   "sha256": "2a18df024c7df54f1605d8ed9e8a3d4507580e5b7df341842bfa25eb065c7875",
+   "sha256": "7bf4bf6d572c809fe6c7a1693fe66e802307e3ed8609a3113e01e145f938d512",
    "rows": null,
    "studies": null,
    "dataset": "splits"

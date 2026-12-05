@@ -124,9 +124,11 @@ def role_of(title: str, sections: list[str] | None = None) -> str:
     if re.search(
         r"\b(subgroup|sub-group|post hoc|post-hoc|secondary analysis|exploratory|pooled analysis)\b",
         text,
+    ) or any("pooled analysis" in section.lower() for section in sections or []):
+        return "sekundaeranalyse"
+    if re.search(
+        r"\b(follow-up|follow up|extension|long-term|long term|final results)\b", text
     ):
-        return "subgruppe"
-    if re.search(r"\b(follow-up|follow up|extension|long-term|long term|final results)\b", text):
         return "folgepublikation"
     section_text = " ".join(sections or []).lower()
     if section_text and not re.search(r"result|finding|method|outcome", section_text):

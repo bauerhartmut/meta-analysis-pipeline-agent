@@ -54,21 +54,48 @@ DISPERSION_MAP = {
     "NONE": "none",
 }
 CLEAN_EVIDENCE_TIERS = {"table_row_bound", "table_row"}
-REVIEW_TITLE = re.compile(
-    r"\b(systematic review|meta-analysis|meta analysis|scoping review|literature review|review|overview)\b",
+REVIEW_RE = re.compile(
+    r"\b(systematic review|meta-analysis|meta analysis|scoping review|literature review|"
+    r"review|overview)\b",
+    re.IGNORECASE,
+)
+PROTOCOL_RE = re.compile(
+    r"\b(protocol|study design|design and rationale|rationale and design)\b",
+    re.IGNORECASE,
+)
+SECONDARY_RE = re.compile(
+    r"\b(subgroup|sub-group|post hoc|post-hoc|secondary analysis|exploratory|pooled analysis)\b",
+    re.IGNORECASE,
+)
+FOLLOWUP_RE = re.compile(
+    r"\b(follow-up|follow up|extension|long-term|long term|final results)\b",
     re.IGNORECASE,
 )
 
 
-def is_review_title(title: str) -> bool:
-    """Review-/Meta-Analyse-Titel sind kein Primaerbeleg fuer Gold."""
-    return bool(REVIEW_TITLE.search(title or ""))
+def publication_role(title: str, sections: list[str]) -> str:
+    if REVIEW_RE.search(title or ""):
+        return "review"
+    if PROTOCOL_RE.search(title or ""):
+        return "protokoll"
+    if is_review_sections(sections):
+        return "review"
+    if SECONDARY_RE.search(title) or any(
+        "pooled analysis" in section.lower() for section in sections or []
+    ):
+        return "sekundaeranalyse"
+    if FOLLOWUP_RE.search(title):
+        return "folgepublikation"
+    return "primaerpublikation_vermutet"
 
 
 def is_review_sections(sections: list[str]) -> bool:
     """Narrative Reviews haben keine Ergebnis- oder Methodensektion."""
     text = " ".join(sections or []).lower()
     return bool(text) and not re.search(r"result|finding|method|outcome", text)
+
+
+
 GENERIC_OUTCOME_TOKENS = {
     "change",
     "baseline",
@@ -1134,7 +1161,7 @@ def main() -> int:
             pmcid = ref.get("pmcid")
             if not pmcid or pmcid in seen_pmcid:
                 continue
-            if linker_roles.get(pmcid) == "review":
+            if linker_roles.get(pmcid) in ("review", "protokoll", "sekundaeranalyse"):
                 continue
             row = manifest.get(pmcid)
             if not row or not row.get("has_body") or row.get("n_tables", 0) == 0:
@@ -1148,6 +1175,7 @@ def main() -> int:
             pubs.append(
                 {
                     "pmcid": pmcid,
+                    "role": linker_roles.get(pmcid, "primaerpublikation_vermutet"),
                     "pmid": row.get("pmid") or ref.get("pmid"),
                     "license_class": row["license_class"],
                     "journal": row.get("journal", ""),
@@ -1216,9 +1244,11 @@ def main() -> int:
             jats = parse_jats(xml)
             pub["doi"] = jats.get("doi", "")
             pub["publication_title"] = jats.get("title", "")
-            if is_review_title(pub["publication_title"]) or is_review_sections(
-                jats.get("section_titles", [])
-            ):
+            if pmcid not in linker_roles:
+                pub["role"] = publication_role(
+                    pub["publication_title"], jats.get("section_titles", [])
+                )
+            if pub.get("role") in ("review", "protokoll", "sekundaeranalyse"):
                 continue
             rows, reasons, missing = build_rows_for_pub(
                 nct=nct,

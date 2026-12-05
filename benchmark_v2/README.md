@@ -9,24 +9,24 @@ Status: Datensatz nach PMC-Linker, eingefroren am 2026-12-04, Version 2.1.0.
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Gold-Studien (Clean + Challenge) | 27 |
-| Gold-Zeilen | 236 |
+| Gold-Studien (Clean + Challenge) | 25 |
+| Gold-Zeilen | 209 |
 | Clean Gold (Studien / Zeilen) | 8 / 33 |
-| Challenge Set (Studien / Zeilen) | 22 / 203 |
+| Challenge Set (Studien / Zeilen) | 20 / 176 |
 | Studien in beiden Datensaetzen | 3 |
-| Studien mit mindestens einer dokumentierten Zeile | 120 |
-| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 2041 |
-| Quarantaene (Studien) | 623 |
+| Studien mit mindestens einer dokumentierten Zeile | 116 |
+| Wertezeilen ohne vollstaendige Bindung (`values_only`) | 1441 |
+| Quarantaene (Studien) | 627 |
 
 **Die 50-Studien-Zielmarke ist unter der strengen Bindungsregel nicht
-erreicht: 27 Studien, 23 fehlen. Die 70/30-Verteilung ist mit 33/236 = 14,0 %
-Clean und 86,0 % Challenge invertiert.** Der PMC-Linker hat 9 Gold-Studien
-und 102 Gold-Zeilen hinzugefuegt, ohne eine Zeile zu verlieren; Reviews und
-Armzeilen ohne belegte Arm-zu-Zeile-Identitaet sind ausgeschlossen. 2.041
-Zeilen mit Werten, aber ohne belegte Armidentitaet, Gruppengroesse oder
-Zeitpunkt, sind als `values_only` aus dem Gold geschlossen. Die Gruende und
-der naechste Hebel stehen in `reports/linker_bericht.md` und
-`reports/datenbericht.md`.
+erreicht: 25 Studien, 25 fehlen. Die 70/30-Verteilung ist mit 33/209 = 15,8 %
+Clean und 84,2 % Challenge invertiert.** Der PMC-Linker hat 7 Gold-Studien
+und 75 Gold-Zeilen hinzugefuegt, ohne eine Zeile zu verlieren; Reviews,
+Protokolle, gepoolte/Sekundaeranalysen und Armzeilen ohne belegte
+Arm-zu-Zeile-Identitaet sind ausgeschlossen. 1.441 Zeilen mit Werten, aber
+ohne belegte Armidentitaet, Gruppengroesse oder Zeitpunkt, sind als
+`values_only` aus dem Gold geschlossen. Die Gruende und der naechste Hebel
+stehen in `reports/linker_bericht.md` und `reports/datenbericht.md`.
 
 ## Struktur
 
