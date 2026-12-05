@@ -11,7 +11,8 @@
    "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 25,
    "comparator_group_size,comparator_mean,intervention_group_size,intervention_mean": 15
   },
-  "extra_im_text": 90,
+  "rekorde_mit_extra": 26,
+  "rekorde_mit_nachbar": 26,
   "fehlend": 344
  },
  "extra_arten": {
@@ -117,13 +118,10 @@
   "zeitpunkt_gleich": 68,
   "zeitpunkt_abweichend": 3
  },
- "extra_im_text_je_art": {
-  "extra_wert_sonstig": 12,
-  "extra_gesamt": 90,
-  "rekorde_mit_nachbar": 26,
-  "rekorde_mit_extra": 26,
-  "extra_wert_aus_anderer_zeile": 3,
-  "extra_feld_ohne_goldwert": 75
+ "extra_mit_nachbar_je_art": {
+  "wert_sonstig": 12,
+  "wert_aus_anderer_zeile": 3,
+  "feld_ohne_goldwert": 75
  },
  "beispiele": [
   {
@@ -1929,7 +1927,8 @@
     "comparator_group_size,intervention_group_size": 24,
     "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 15
    },
-   "extra_im_text": 90,
+   "rekorde_mit_extra": 26,
+   "rekorde_mit_nachbar": 26,
    "fehlend": 12
   },
   "extra_arten": {
@@ -2008,13 +2007,10 @@
    "zeitpunkt_gleich": 63,
    "zeitpunkt_abweichend": 3
   },
-  "extra_im_text_je_art": {
-   "extra_wert_sonstig": 12,
-   "extra_gesamt": 90,
-   "rekorde_mit_nachbar": 26,
-   "rekorde_mit_extra": 26,
-   "extra_wert_aus_anderer_zeile": 2,
-   "extra_feld_ohne_goldwert": 76
+  "extra_mit_nachbar_je_art": {
+   "wert_sonstig": 12,
+   "wert_aus_anderer_zeile": 2,
+   "feld_ohne_goldwert": 76
   },
   "beispiele": [
    {
@@ -3822,7 +3818,8 @@
      "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 13,
      "comparator_events,comparator_group_size,intervention_events,intervention_group_size": 6
     },
-    "extra_im_text": 90,
+    "rekorde_mit_extra": 26,
+    "rekorde_mit_nachbar": 26,
     "fehlend": 12
    },
    "extra_arten": {
@@ -3901,13 +3898,10 @@
     "zeitpunkt_gleich": 39,
     "zeitpunkt_abweichend": 2
    },
-   "extra_im_text_je_art": {
-    "extra_wert_sonstig": 12,
-    "extra_gesamt": 90,
-    "rekorde_mit_nachbar": 26,
-    "rekorde_mit_extra": 26,
-    "extra_wert_aus_anderer_zeile": 2,
-    "extra_feld_ohne_goldwert": 76
+   "extra_mit_nachbar_je_art": {
+    "wert_sonstig": 12,
+    "wert_aus_anderer_zeile": 2,
+    "feld_ohne_goldwert": 76
    },
    "beispiele": [
     {
@@ -5713,7 +5707,8 @@
      "comparator_events,comparator_group_size,intervention_events,intervention_group_size": 23,
      "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 2
     },
-    "extra_im_text": 0,
+    "rekorde_mit_extra": 0,
+    "rekorde_mit_nachbar": 0,
     "fehlend": 0
    },
    "extra_arten": {},
@@ -5749,7 +5744,7 @@
     "zeitpunkt_gleich": 24,
     "zeitpunkt_abweichend": 1
    },
-   "extra_im_text_je_art": {},
+   "extra_mit_nachbar_je_art": {},
    "beispiele": []
   }
  },

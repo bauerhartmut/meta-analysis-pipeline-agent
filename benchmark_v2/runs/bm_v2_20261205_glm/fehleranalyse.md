@@ -38,18 +38,15 @@ Zeilen 68, Goldzellen 254, Treffer 242, extra 90, fehlend 12
 | train | 43 | 150 | 138 | 90 | 12 |
 | dev | 25 | 104 | 104 | 0 | 0 |
 
-## Steht der vorhergesagte Wert im Volltext?
+## Tabellenzeilen-Nachweis (Nachbarschaftstest)
 
-Von 90 ueberzaehligen Zellen stehen 90 woertlich im Volltext der Studie (Zahlensuche, 0 bis 3 Nachkommastellen). Das trennt eine Goldluecke von einer erfundenen Zahl; es belegt nicht, dass Arm und Population stimmen.
+In 26 von 26 Records mit ueberzaehligen Zellen stehen mindestens zwei vorhergesagte Werte innerhalb von 200 Zeichen beieinander, also in derselben Tabellenzeile. Eine einzelne Zahl im Volltext wird bewusst nicht gezaehlt: ganze Zahlen wie 257 stehen fast immer irgendwo.
 
-| Ursache | Zellen | davon im Text |
+| Ursache | Zellen | davon in Record mit Nachbarwert |
 | --- | ---: | ---: |
 | `feld_ohne_goldwert` | 75 | 75 |
 | `wert_sonstig` | 12 | 12 |
 | `wert_aus_anderer_zeile` | 3 | 3 |
-
-Strengerer Test: in 26 von 26 Records mit ueberzaehligen Zellen stehen mindestens zwei vorhergesagte Werte innerhalb von 200 Zeichen beieinander, also in derselben Tabellenzeile.
-
 
 ## Zusammensetzung des Goldes
 

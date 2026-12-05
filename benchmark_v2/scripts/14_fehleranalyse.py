@@ -54,20 +54,6 @@ def normalisiere(text: str) -> str:
     return text.replace("\u2212", "-").replace("\u2013", "-").replace("\u2012", "-")
 
 
-def zahl_im_text(wert: float, text: str) -> bool:
-    """Steht der Wert als Zahl im Text? Geprueft werden 0 bis 3 Nachkommastellen."""
-    for stellen in range(0, 4):
-        muster = f"{wert:.{stellen}f}"
-        if str(float(muster)) != str(float(wert)) and stellen > 0:
-            continue
-        treffer = re.search(
-            rf"(?<![\d.]){re.escape(muster)}(?![\d])", text
-        )
-        if treffer:
-            return True
-    return False
-
-
 def nachbar_im_text(werte: list[float], text: str, fenster: int = 200) -> bool:
     """Stehen mindestens zwei der Werte innerhalb eines Fensters von 200 Zeichen?
 
@@ -183,8 +169,12 @@ def analysiere(records: list[dict], predictions: dict[str, dict]) -> dict:
     gesamt = Counter()
     gold_bauform: Counter = Counter()
     texte: dict[str, str] = {}
-    im_text: Counter = Counter()
-    nachbar_geprueft: dict[tuple[str, str], bool] = {}
+    # Nachbarschaftstest je Record: nur er traegt die Aussage im Bericht. Eine
+    # Suche nach einer einzelnen Zahl im Volltext ist wertlos, weil ganze Zahlen
+    # wie 257 irgendwo im Text stehen; deshalb gibt es sie hier nicht mehr.
+    kennzahlen: Counter = Counter()
+    nachbar_je_art: Counter = Counter()
+    nachbar_status: dict[str, bool] = {}
 
     for record in records:
         gold_bauform[",".join(sorted(z["field"] for z in record["gold"]["cells"]))] += 1
@@ -258,18 +248,16 @@ def analysiere(records: list[dict], predictions: dict[str, dict]) -> dict:
                     if datei.exists()
                     else ""
                 )
-            if pfad and zahl_im_text(p["value"], texte.get(pfad, "")):
-                im_text[f"extra_{art}"] += 1
-                im_text["extra_gesamt"] += 1
             if pfad:
-                kennung = (record["record_id"], pfad)
-                if kennung not in nachbar_geprueft:
-                    nachbar_geprueft[kennung] = True
-                    if nachbar_im_text([q["value"] for q in pred], texte.get(pfad, "")):
-                        im_text["rekorde_mit_nachbar"] += 1
-                im_text["rekorde_mit_extra"] = len(
-                    {k[0] for k in nachbar_geprueft}
-                )
+                if record["record_id"] not in nachbar_status:
+                    nachbar_status[record["record_id"]] = nachbar_im_text(
+                        [q["value"] for q in pred], texte.get(pfad, "")
+                    )
+                    kennzahlen["rekorde_mit_extra"] += 1
+                    if nachbar_status[record["record_id"]]:
+                        kennzahlen["rekorde_mit_nachbar"] += 1
+                if nachbar_status[record["record_id"]]:
+                    nachbar_je_art[art] += 1
             if len(beispiele) < 400:
                 beispiele.append(
                     {
@@ -288,8 +276,9 @@ def analysiere(records: list[dict], predictions: dict[str, dict]) -> dict:
 
     gesamt["extra"] = sum(extra_arten.values())
     gesamt["gold_bauformen"] = dict(gold_bauform.most_common(8))
-    gesamt["extra_im_text"] = im_text.get("extra_gesamt", 0)
-    ergebnis_text = dict(im_text)
+    gesamt["rekorde_mit_extra"] = kennzahlen.get("rekorde_mit_extra", 0)
+    gesamt["rekorde_mit_nachbar"] = kennzahlen.get("rekorde_mit_nachbar", 0)
+    ergebnis_text = dict(nachbar_je_art)
     gesamt["fehlend"] = sum(fehl_arten.values())
     return {
         "gesamt": dict(gesamt),
@@ -298,7 +287,7 @@ def analysiere(records: list[dict], predictions: dict[str, dict]) -> dict:
         "je_feld": {k: dict(v) for k, v in sorted(je_feld.items())},
         "je_studie": {k: dict(v) for k, v in sorted(je_studie.items())},
         "zeitpunkt": dict(zeitpunkt),
-        "extra_im_text_je_art": ergebnis_text,
+        "extra_mit_nachbar_je_art": ergebnis_text,
         "beispiele": beispiele,
     }
 
@@ -354,29 +343,21 @@ def bericht(ergebnis: dict, splits: str, run_id: str, zellen: int) -> str:
 
     zeilen += [
         "",
-        "## Steht der vorhergesagte Wert im Volltext?",
+        "## Tabellenzeilen-Nachweis (Nachbarschaftstest)",
         "",
-        f"Von {g.get('extra', 0)} ueberzaehligen Zellen stehen "
-        f"{g.get('extra_im_text', 0)} woertlich im Volltext der Studie "
-        "(Zahlensuche, 0 bis 3 Nachkommastellen). Das trennt eine Goldluecke "
-        "von einer erfundenen Zahl; es belegt nicht, dass Arm und Population "
-        "stimmen.",
+        f"In {g.get('rekorde_mit_nachbar', 0)} von {g.get('rekorde_mit_extra', 0)} "
+        "Records mit ueberzaehligen Zellen stehen mindestens zwei vorhergesagte "
+        "Werte innerhalb von 200 Zeichen beieinander, also in derselben "
+        "Tabellenzeile. Eine einzelne Zahl im Volltext wird bewusst nicht "
+        "gezaehlt: ganze Zahlen wie 257 stehen fast immer irgendwo.",
         "",
-        "| Ursache | Zellen | davon im Text |",
+        "| Ursache | Zellen | davon in Record mit Nachbarwert |",
         "| --- | ---: | ---: |",
     ]
     for art, n in ergebnis["extra_arten"].items():
-        zeilen.append(f"| `{art}` | {n} | {ergebnis['extra_im_text_je_art'].get(f'extra_{art}', 0)} |")
-
-    rekorde = ergebnis["extra_im_text_je_art"].get("rekorde_mit_extra", 0)
-    mit_nachbar = ergebnis["extra_im_text_je_art"].get("rekorde_mit_nachbar", 0)
-    zeilen += [
-        "",
-        f"Strengerer Test: in {mit_nachbar} von {rekorde} Records mit "
-        "ueberzaehligen Zellen stehen mindestens zwei vorhergesagte Werte "
-        "innerhalb von 200 Zeichen beieinander, also in derselben Tabellenzeile.",
-        "",
-    ]
+        zeilen.append(
+            f"| `{art}` | {n} | {ergebnis['extra_mit_nachbar_je_art'].get(art, 0)} |"
+        )
 
     zeilen += ["", "## Zusammensetzung des Goldes", "", "| Goldfelder der Zeile | Zeilen |", "| --- | ---: |"]
     for bauform, n in (g.get("gold_bauformen") or {}).items():
