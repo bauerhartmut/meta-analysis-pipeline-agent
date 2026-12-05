@@ -1,6 +1,6 @@
 {
  "version": "2.1.0",
- "built_at": "2026-12-04T16:32:43Z",
+ "built_at": "2026-12-05T16:09:17Z",
  "gold": {
   "studies": 25,
   "rows": 209,
@@ -47,21 +47,21 @@
  "files": [
   {
    "file": "clean_gold/effects.jsonl",
-   "sha256": "1868f2b9d5917ea8407815bc161467809f605525359c96b70c8299d544f7fb2d",
+   "sha256": "bee57d9f775b8f995d0a06351dfa628e45d3126c12aa56bdc07914d8d344dde8",
    "rows": 33,
    "studies": 8,
    "dataset": "clean_gold"
   },
   {
    "file": "challenge_set/effects.jsonl",
-   "sha256": "3d9f3de4181bcbcf53172b04bb851d277b7f1308df065f525cc5130001061171",
+   "sha256": "9d2bf6f5e75ae9a07df931363afafb235bc1e1085a6d737983998a6970ef7c1b",
    "rows": 176,
    "studies": 20,
    "dataset": "challenge_set"
   },
   {
    "file": "challenge_set/values_only.jsonl",
-   "sha256": "3539cdb699bb4a82140fee57770381b71e54d8d3da5053999090d6f1035cc10a",
+   "sha256": "e0b848a3b721507e6d9f3d42f15207160f870adb4359c24723d0dd2bbac92e59",
    "rows": 1441,
    "studies": 112,
    "dataset": "values_only"
@@ -89,7 +89,7 @@
   },
   {
    "file": "splits/splits.json",
-   "sha256": "7bf4bf6d572c809fe6c7a1693fe66e802307e3ed8609a3113e01e145f938d512",
+   "sha256": "901742c838242900250cda50e0358920be4adbb462a7e33ad60293a07f2d02f9",
    "rows": null,
    "studies": null,
    "dataset": "splits"

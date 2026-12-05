@@ -35,7 +35,11 @@
         "journal": {"type": "string"},
         "license_class": {"type": "string", "enum": ["cc", "pmc_text_mining"]},
         "xml_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
-        "publication_title": {"type": "string"}
+        "publication_title": {"type": "string"},
+        "publication_role": {
+          "type": "string",
+          "enum": ["primaerpublikation_vermutet", "folgepublikation", "review", "sekundaeranalyse", "protokoll", "unklar"]
+        }
       }
     },
     "population": {"type": "string"},

@@ -41,6 +41,7 @@ from common import (
     write_jsonl,
 )
 from jats import classify_license, parse_jats
+from publication_roles import role_of as publication_role
 
 COMPARATOR_TYPES = {"PLACEBO_COMPARATOR", "ACTIVE_COMPARATOR", "SHAM_COMPARATOR", "NO_INTERVENTION"}
 CONTINUOUS_TYPES = {"MEAN", "LEAST_SQUARES_MEAN", "MEDIAN"}
@@ -54,47 +55,6 @@ DISPERSION_MAP = {
     "NONE": "none",
 }
 CLEAN_EVIDENCE_TIERS = {"table_row_bound", "table_row"}
-REVIEW_RE = re.compile(
-    r"\b(systematic review|meta-analysis|meta analysis|scoping review|literature review|"
-    r"review|overview)\b",
-    re.IGNORECASE,
-)
-PROTOCOL_RE = re.compile(
-    r"\b(protocol|study design|design and rationale|rationale and design)\b",
-    re.IGNORECASE,
-)
-SECONDARY_RE = re.compile(
-    r"\b(subgroup|sub-group|post hoc|post-hoc|secondary analysis|exploratory|pooled analysis)\b",
-    re.IGNORECASE,
-)
-FOLLOWUP_RE = re.compile(
-    r"\b(follow-up|follow up|extension|long-term|long term|final results)\b",
-    re.IGNORECASE,
-)
-
-
-def publication_role(title: str, sections: list[str]) -> str:
-    if REVIEW_RE.search(title or ""):
-        return "review"
-    if PROTOCOL_RE.search(title or ""):
-        return "protokoll"
-    if is_review_sections(sections):
-        return "review"
-    if SECONDARY_RE.search(title) or any(
-        "pooled analysis" in section.lower() for section in sections or []
-    ):
-        return "sekundaeranalyse"
-    if FOLLOWUP_RE.search(title):
-        return "folgepublikation"
-    return "primaerpublikation_vermutet"
-
-
-def is_review_sections(sections: list[str]) -> bool:
-    """Narrative Reviews haben keine Ergebnis- oder Methodensektion."""
-    text = " ".join(sections or []).lower()
-    return bool(text) and not re.search(r"result|finding|method|outcome", text)
-
-
 
 GENERIC_OUTCOME_TOKENS = {
     "change",
@@ -1032,6 +992,7 @@ def build_rows_for_pub(
                                 "license_class": pub.get("license_class", "unknown"),
                                 "xml_sha256": pub.get("xml_sha256", ""),
                                 "publication_title": pub.get("publication_title", ""),
+                                "publication_role": pub.get("role", "unklar"),
                             },
                             "population": population,
                             "outcome": {

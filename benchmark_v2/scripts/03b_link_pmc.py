@@ -4,8 +4,8 @@ Die Registry-Referenzen sind unvollstaendig. PMC indexiert den Volltext, daher
 findet eine Suche nach der NCT-ID auch Artikel, die die Studie nur im Text
 nennen. Jeder Treffer wird mit Query, Rang und Abrufzeit protokolliert; die
 Rolle wird anschliessend heuristisch aus dem Titel bestimmt. Die Heuristik
-entscheidet nur ueber die Dokumentation, nie ueber Gold: `04` bewertet jede
-geladene Publikation mit denselben Bindungsregeln.
+entscheidet und ueber die Dokumentation: `04` bewertet jede geladene Publikation
+mit denselben Bindungsregeln und uebernimmt die Rolle eins zu eins.
 
 Aufruf:
   03b_link_pmc.py --search [--limit N] [--resume]
@@ -34,6 +34,7 @@ from common import (
     write_jsonl,
 )
 from jats import parse_jats
+from publication_roles import role_of
 
 ESEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 LINKER = DIRS["pmc"].parent / "linker.jsonl"
@@ -110,30 +111,6 @@ def search(limit: int, resume: bool) -> int:
     )
     progress(f"Linker-Suche fertig: {len(rows)} Zeilen, {len({r['pmcid'] for r in rows})} PMCIDs")
     return 0
-
-
-def role_of(title: str, sections: list[str] | None = None) -> str:
-    text = re.sub(r"\s+", " ", title.lower())
-    if re.search(r"\b(protocol|study design|design and rationale|rationale and design)\b", text):
-        return "protokoll"
-    if re.search(
-        r"\b(systematic review|meta-analysis|meta analysis|scoping review|literature review|review|overview)\b",
-        text,
-    ):
-        return "review"
-    if re.search(
-        r"\b(subgroup|sub-group|post hoc|post-hoc|secondary analysis|exploratory|pooled analysis)\b",
-        text,
-    ) or any("pooled analysis" in section.lower() for section in sections or []):
-        return "sekundaeranalyse"
-    if re.search(
-        r"\b(follow-up|follow up|extension|long-term|long term|final results)\b", text
-    ):
-        return "folgepublikation"
-    section_text = " ".join(sections or []).lower()
-    if section_text and not re.search(r"result|finding|method|outcome", section_text):
-        return "review"
-    return "primaerpublikation_vermutet"
 
 
 def classify() -> int:

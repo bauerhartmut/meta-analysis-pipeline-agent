@@ -6,7 +6,7 @@ nur strukturell geprueft.
 
 ## 1. Verfahren
 
-1. **Automatische Validierung** (`scripts/05_validate.py`): 197.432
+1. **Automatische Validierung** (`scripts/05_validate.py`): 199.082
    Schema-Pruefungen, Re-Derivation jeder Goldzeile aus der Registry-Rohdatei,
    SHA-256-Abgleich, Pruefung der zitierten Tabellenzeile, der
    Publikationszellen und der Split-Abdeckung. Ergebnis: 0 Fehler, 0
@@ -114,9 +114,9 @@ behoben wurden:
    derselben Studie bleiben zulaessig, weil sie eigenstaendige Langzeitdaten
    berichten.
 
-Der Zwischenstand von 258 Zeilen/33 Studien reduzierte sich nach der
-Review-/Armzeilen-Korrektur auf 236 Zeilen/27 Studien und nach dem Ausschluss
-der gepoolten Analyse auf 209 Zeilen/25 Studien. 0 Goldzeilen stammen aus
+Historischer Zwischenstand: 258 Zeilen/33 Studien, nach der
+Review-/Armzeilen-Korrektur 236 Zeilen/27 Studien, nach dem Ausschluss der
+gepoolten Analyse 209 Zeilen/25 Studien (aktueller Stand). 0 Goldzeilen stammen aus
 den identifizierten Reviews, Protokollen oder Sekundaeranalysen, 0 aus
 `table_arm_rows`. Die Validierung und die Stichprobe liefen nach jedem
 Rebuild erneut.
@@ -126,7 +126,7 @@ Rebuild erneut.
 Der PMC-Linker hat 7.754 Publikationslinks zu 5.495 PMCIDs geprueft. Nach
 Ausschluss von Review-, Protokoll- und Sekundaeranalysen sowie von Armzeilen
 ohne belegte Arm-zu-Zeile-Identitaet bleiben 7 neue Gold-Studien und 75
-Gold-Zeilen. Die Validierung lief nach dem Rebuild mit 197.432 Pruefungen und
+Gold-Zeilen. Die Validierung lief nach dem Rebuild mit 199.082 Pruefungen und
 0 Fehlern; die neue 10,5-%-Stichprobe umfasst 22 Zeilen und findet
 0 Wertabweichungen. Die Stichprobe wurde nach der Korrektur der
 Rundung (`ceil` statt `round`) auf mindestens 10 % je Datensatz gezogen.
@@ -135,7 +135,32 @@ Der Linker hat auch die Schwaeche sichtbar gemacht: 952 Diskordanzen und
 1.441 Wertezeilen ohne vollstaendige Bindung. Die Rollen-Heuristik ist keine
 Goldentscheidung; jede neue Publikation durchlaeuft dieselbe Bindung.
 
-## 8. Fazit
+## 8. Audit #3
+
+Der dritte Audit bestaetigte die Daten (199.082 Pruefungen, 0 Fehler; 22/209
+Stichprobe, 0 Abweichungen; 0 Goldzeilen aus Review, Protokoll oder
+Sekundaeranalyse; 0 `table_arm_rows`; 0 verlorene Baseline-Zeilen) und fand
+zwei Berichtsfehler sowie zwei Auditierbarkeitsluecken:
+
+1. Der Datenbericht behauptete, die Rollen-Heuristik beeinflusse die
+   Goldauswahl nicht. Das war falsch: `04_build_gold.py` schliesst Reviews,
+   Protokolle und Sekundaeranalysen vor der Bewertung aus. Die Aussage ist
+   korrigiert.
+2. Der Datenbericht nannte an einer Stelle 296 Quarantaenefaelle mit
+   unklarer Arm-Bindung statt 288. Korrigiert.
+3. Die Rollenklassifikation war in `03b_link_pmc.py` und `04_build_gold.py`
+   doppelt implementiert, mit unterschiedlicher Prioritaet von Protokoll und
+   Review. Sie liegt jetzt in `scripts/publication_roles.py`; beide Skripte
+   importieren dieselbe Funktion.
+4. Die Rolle der Publikation stand nicht in der Goldzeile. Jede Zeile traegt
+   jetzt `identification.publication_role` (Schema und 199.082 Pruefungen
+   decken das Feld ab); damit ist der Ausschluss direkt aus dem Gold
+   pruefbar, ohne Join mit dem Linker.
+
+Der Rebuild nach diesen Aenderungen ist die letzte Datenversion; Validierung
+und Stichprobe laufen danach erneut.
+
+## 9. Fazit
 
 Der Golddatensatz ist formal konsistent, und die Clean-Gold-Zeilen sind in
 der Sichtprobe korrekt. Die groesste inhaltliche Luecke bleibt die
