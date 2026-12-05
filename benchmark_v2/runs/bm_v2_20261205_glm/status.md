@@ -1,22 +1,15 @@
 # Status des Laufs `bm_v2_20261205_glm`
 
-Stand: 2026-12-05T21:40Z. Der Lauf ist **unvollstaendig** und als solcher
+Stand: 2026-12-05T21:50Z. Der Lauf ist **unvollstaendig** und als solcher
 gekennzeichnet. Ursache ist das Anfragekontingent des Gateways, nicht das
 Modell.
-
-Zweiter Befund: Das Gateway liefert identische Prompts aus dem Cache. 76 von
-117 Antworten mit HTTP 200 kamen in unter einer Sekunde zurueck, darunter 14
-gespeicherte `length`-Antworten mit leerem Inhalt. Wiederholungen mit
-demselben Prompt konnten diese Zeilen deshalb nicht reparieren. Der Runner
-hat dafuer jetzt `--cache-buster` (Session-Tag im Systemprompt, Versionslabel
-`_cb`), wie der Referenzrunner in `public_benchmark/extended_benchmark/`.
 
 ## Festschreibung
 
 | Punkt | Wert |
 | --- | --- |
 | Modell | `gwdg/glm-5.3` (Gateway TUDaGPT) |
-| Prompt-Version | `v6_target_fallback` |
+| Prompt-Version | `v6_target_fallback` (Wiederholungen mit Cache-Buster: `_cb`) |
 | Zeichenlimit im Prompt | 60000 |
 | Temperatur | 0.0 |
 | Datensatz | benchmark_v2 2.1.0 (25 Studien, 209 Zeilen) |
@@ -30,15 +23,15 @@ Die Werte stehen maschinenlesbar in `run_config.json`.
 | Gruppe | Zeilen |
 | --- | ---: |
 | Goldzeilen gesamt | 209 |
-| mit verwertbarer Antwort (mindestens eine Zelle) | 94 |
-| Antwort ohne Zellen (Modell laesst aus) | 9 |
-| Antwort nicht als JSON lesbar (Tokenlimit) | 14 |
-| Gateway-Ausfall (31 Timeout, 3 x 429, 1 x 503) | 35 |
-| kein Aufruf mehr (Kontingent erschoepft) | 57 |
+| verwertbare Antwort (mindestens eine Zelle) | 95 |
+| Gateway-Ausfall (30 Timeout, 3 x 429, 1 x 503) | 34 |
+| kein Aufruf mehr (Kontingent erschoepft) | 56 |
+| Antwort ohne Zellen | 9 |
+| Antwort nicht als JSON lesbar (Tokenlimit) | 15 |
 
-Von den 57 Zeilen ohne Aufruf entfallen 33 auf `dev`, 19 auf `train` und 5 auf
-`test`. Die Ausfaelle sind damit **nicht** gleichmaessig ueber die Splits
-verteilt; die Splitwerte in `auswertung.md` sind entsprechend verzerrt.
+Die Ausfaelle sind nicht gleichmaessig ueber die Splits verteilt (33 der 56
+nie aufgerufenen Zeilen liegen in `dev`); die Splitwerte in `auswertung.md`
+sind entsprechend verzerrt.
 
 ## Ergebnisse
 
@@ -46,43 +39,47 @@ Ueber alle 209 Goldzeilen (fehlende Zeilen zaehlen als Fehlzeile):
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Zell-Precision | 0.807 |
-| Zell-Recall | 0.419 |
-| Zell-F1 | 0.551 |
+| Gold-Zellen | 810 |
+| vorhergesagte Zellen | 426 |
+| Treffer | 341 |
+| Zell-Precision | 0.801 |
+| Zell-Recall | 0.421 |
+| Zell-F1 | 0.552 |
 | Zeilen exakt | 66 / 209 = 0.316 |
-| Zeilen-Precision | 0.702 |
-| Zeilen-F1 | 0.436 |
+| Zeilen-Precision | 0.695 |
 
-Nur ueber die 94 Zeilen mit verwertbarer Antwort (Extraktionsqualitaet ohne
-die Kontingentausfaelle):
+Nur ueber die 95 Zeilen mit verwertbarer Antwort:
 
 | Kennzahl | Wert |
 | --- | ---: |
-| Gold-Zellen | 360 |
-| vorhergesagte Zellen | 420 |
-| Treffer | 339 |
-| Zell-Precision | 0.807 |
-| Zell-Recall | 0.942 |
-| Zell-F1 | 0.869 |
-| Zeilen exakt | 66 / 94 = 0.702 |
-| Zeilen-Precision = Zeilen-Recall = Zeilen-F1 | 0.702 |
+| Gold-Zellen | 364 |
+| vorhergesagte Zellen | 426 |
+| Treffer | 341 |
+| Zell-Precision | 0.801 |
+| Zell-Recall | 0.937 |
+| Zell-F1 | 0.863 |
+| Zeilen exakt | 66 / 95 = 0.695 |
 
-Die 420 vorhergesagten Zellen bei 360 Goldzellen zeigen die Ueberextraktion:
-0.807 Precision heisst knapp jede fuenfte Zelle ist zusaetzlich oder falsch.
+Die 426 vorhergesagten Zellen bei 364 Goldzellen sind der eigentliche Befund:
+85 Zellen sind ueberzaehlig oder falsch, 23 Goldzellen fehlen. Der Recall ist
+hoch, die Precision ist der Ansatzpunkt.
 
-## Blocker
+## Zwei Blocker
 
-Das Gateway antwortet mit
+1. **Stundenkontingent.** Das Gateway antwortet mit
 
-```
-RateLimitError: Rate limit exceeded: user hourly request limit reached (3000 of 3000)
-```
+   ```
+   RateLimitError: Rate limit exceeded: user hourly request limit reached (3000 of 3000)
+   ```
 
-Das ist ein Kontingent des Kontos (3000 Anfragen je Stunde), nicht eine
-Qualitaetsaussage des Modells. Zusaetzlich traten 300-s-Timeouts auf; der
-Runner wurde deshalb auf 600 s und sechs Versuche umgestellt, der
-Reparaturpfad fuer `finish_reason=length` ist implementiert
-(`--repair-length`, Prompt-Version `v6_target_fallback_repair`).
+   Das ist ein Kontingent des Kontos, keine Qualitaetsaussage des Modells.
+
+2. **Antwort-Cache.** Identische Prompts liefert das Gateway aus dem Cache; ein
+   Teil der 200er-Antworten kam in unter einer Sekunde zurueck, darunter 14
+   gespeicherte `length`-Antworten mit leerem Inhalt. Wiederholungen mit
+   demselben Prompt konnten diese Zeilen deshalb nicht reparieren. Der Runner
+   hat dafuer jetzt `--cache-buster` (Session-Tag im Systemprompt, Label `_cb`),
+   wie der Referenzrunner in `public_benchmark/extended_benchmark/`.
 
 ## Fortsetzen
 
@@ -90,10 +87,13 @@ Reparaturpfad fuer `finish_reason=length` ist implementiert
 cd /d/daswu/AIResearch
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/11_run_benchmark.py \
   --run-id bm_v2_20261205_glm --workers 2 --attempts 8 --retry-failed --cache-buster
+PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/11_run_benchmark.py \
+  --run-id bm_v2_20261205_glm --workers 2 --repair-length --cache-buster
 PYTHONIOENCODING=utf-8 .venv/bin/python benchmark_v2/scripts/12_evaluate_benchmark.py \
   --run-id bm_v2_20261205_glm
 ```
 
-`--retry-failed` wiederholt nur Zeilen ohne HTTP 200; bereits beantwortete
-Zeilen bleiben unangetastet. Der Test-Split wird dabei nicht zur Promptwahl
+`--retry-failed` wiederholt nur Zeilen ohne HTTP 200; `--repair-length` fragt
+Zeilen mit `finish_reason=length` mit kurzem Prompt erneut. Beide lassen
+beantwortete Zeilen unangetastet. Der Test-Split wird nicht zur Promptwahl
 benutzt.
