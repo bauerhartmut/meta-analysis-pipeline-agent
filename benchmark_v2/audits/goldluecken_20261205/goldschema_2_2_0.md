@@ -125,7 +125,27 @@ dokumentiert statt aufgeloest:
 }
 ```
 
-`conflict.type` kennt `statistic_type`, `dispersion`, `sample_size` und `value`.
+### Konflikttypen
+
+Ein Widerspruch ist nicht automatisch ein Extraktionskonflikt. Drei Situationen
+sind zu unterscheiden, und die vorhandenen Belege entscheiden, welche vorliegt:
+
+| Situation | Bedeutung | `conflict.type` |
+| --- | --- | --- |
+| 1 | beide Quellen meinen denselben Schaetzer, benennen ihn verschieden | `label_disagreement` |
+| 2 | die Quellen meinen verschiedene Schaetzer (anderes Estimand) | `estimand_disagreement` |
+| 3 | eine Quelle hat Wert oder Bezeichnung fehlerhaft uebernommen | `source_transcription_error` |
+| — | verschiedene Populationen | `population_disagreement` |
+| — | verschiedene Zahlen zum selben Schaetzer | `numeric_disagreement` |
+| — | Belege reichen fuer keine der Zeilen | `unresolved` |
+
+Stand NCT01648582 nach Phase 3: `unresolved`. Die Publikation druckt
+`Mean (SD)`, die Registry beschreibt `LS means ... MMRM`, der Zahlenwert ist in
+beiden Quellen derselbe. Damit ist weder `label_disagreement` (dann muesste ein
+Label nachweislich falsch sein) noch `estimand_disagreement` (dann muessten zwei
+verschiedene Zahlen vorliegen) belegt. `source_transcription_error` bleibt eine
+Vermutung ohne Beleg.
+
 `resolution` ist `open` oder `decided` mit Begruendung. Ein offener Konflikt wird
 im Scorer **nicht** als Extraktionsfehler gewertet, sondern separat ausgewiesen —
 sonst muss das Modell einen Widerspruch erraten, den die Quellen selbst nicht
