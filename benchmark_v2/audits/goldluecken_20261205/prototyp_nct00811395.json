@@ -1,0 +1,412 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "studie": "NCT00811395",
+ "text": "benchmark_v2/runs/bm_v2_20261205_glm/texts/PMC5433345.txt",
+ "faelle": 9,
+ "urteile": {
+  "mehrdeutig": 9
+ },
+ "dossiers": [
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_group_size",
+   "wert": 41.0,
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 3,
+   "konkurrierende_records": [
+    "bmv2:b225655b663094b6",
+    "bmv2:64331571c636daab",
+    "bmv2:a3d715016e28119d",
+    "bmv2:4e961ceb6d525e2e"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 5,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 9,
+     "label": "Caucasian, n (%)"
+    },
+    {
+     "zeile": 27,
+     "label": "Adverse event"
+    },
+    {
+     "zeile": 54,
+     "label": "MRI outcome"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_events",
+   "wert": 2.0,
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 3,
+   "konkurrierende_records": [
+    "bmv2:b225655b663094b6",
+    "bmv2:4e961ceb6d525e2e",
+    "bmv2:b77946a6d889ebb7",
+    "bmv2:174aca340fd66fa0",
+    "bmv2:0172dc0d5b5942b0"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 13,
+     "label": "Secondary progressive"
+    },
+    {
+     "zeile": 19,
+     "label": "Mean (SD)"
+    },
+    {
+     "zeile": 20,
+     "label": "Median (range)"
+    },
+    {
+     "zeile": 30,
+     "label": "Any adverse event leading to discontinuation of study drug"
+    },
+    {
+     "zeile": 31,
+     "label": "Any serious adverse event"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_group_size",
+   "wert": 41.0,
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 4,
+   "konkurrierende_records": [
+    "bmv2:b225655b663094b6",
+    "bmv2:64331571c636daab",
+    "bmv2:a3d715016e28119d",
+    "bmv2:4e961ceb6d525e2e"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 5,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 9,
+     "label": "Caucasian, n (%)"
+    },
+    {
+     "zeile": 27,
+     "label": "Adverse event"
+    },
+    {
+     "zeile": 54,
+     "label": "MRI outcome"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_events",
+   "wert": 5.0,
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 4,
+   "konkurrierende_records": [
+    "bmv2:78332d3e06f61c24",
+    "bmv2:64331571c636daab",
+    "bmv2:95ffbbca61154630",
+    "bmv2:a5f9277c237161a8",
+    "bmv2:af343be1284ddecb"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 13,
+     "label": "Secondary progressive"
+    },
+    {
+     "zeile": 14,
+     "label": "Time since first diagnosis of MS, y, mean (SD)"
+    },
+    {
+     "zeile": 20,
+     "label": "Median (range)"
+    },
+    {
+     "zeile": 30,
+     "label": "Any adverse event leading to discontinuation of study drug"
+    },
+    {
+     "zeile": 31,
+     "label": "Any serious adverse event"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "feld": "intervention_group_size",
+   "wert": 42.0,
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 4,
+   "konkurrierende_records": [
+    "bmv2:78332d3e06f61c24",
+    "bmv2:05803bb175f87c26",
+    "bmv2:c45378835fa6aa2d",
+    "bmv2:a5f9277c237161a8",
+    "bmv2:c5c7396012f79edc",
+    "bmv2:b77946a6d889ebb7",
+    "bmv2:af343be1284ddecb",
+    "bmv2:4148ba7e39c8710c",
+    "bmv2:9a3778d42cbd14ff",
+    "bmv2:e5d52a4763ee1702",
+    "bmv2:cae1c1dcaa21b1f9"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 5,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 27,
+     "label": "Adverse event"
+    },
+    {
+     "zeile": 54,
+     "label": "MRI outcome"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_group_size",
+   "wert": 41.0,
+   "outcome": "Overview of AE With Potential Risk of Occurence",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 3,
+   "konkurrierende_records": [
+    "bmv2:b225655b663094b6",
+    "bmv2:64331571c636daab",
+    "bmv2:a3d715016e28119d",
+    "bmv2:4e961ceb6d525e2e"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 5,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 9,
+     "label": "Caucasian, n (%)"
+    },
+    {
+     "zeile": 27,
+     "label": "Adverse event"
+    },
+    {
+     "zeile": 54,
+     "label": "MRI outcome"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_events",
+   "wert": 7.0,
+   "outcome": "Overview of AE With Potential Risk of Occurence",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 3,
+   "konkurrierende_records": [
+    "bmv2:a3d715016e28119d"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 4,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 13,
+     "label": "Secondary progressive"
+    },
+    {
+     "zeile": 14,
+     "label": "Time since first diagnosis of MS, y, mean (SD)"
+    },
+    {
+     "zeile": 26,
+     "label": ""
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "feld": "comparator_group_size",
+   "wert": 41.0,
+   "outcome": "Overview of AE With Potential Risk of Occurence",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 2,
+   "konkurrierende_records": [
+    "bmv2:0172dc0d5b5942b0",
+    "bmv2:14021ed76c058dfc",
+    "bmv2:f19d15db63ddf4b6",
+    "bmv2:9a3778d42cbd14ff"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 5,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 9,
+     "label": "Caucasian, n (%)"
+    },
+    {
+     "zeile": 27,
+     "label": "Adverse event"
+    },
+    {
+     "zeile": 54,
+     "label": "MRI outcome"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "feld": "intervention_group_size",
+   "wert": 42.0,
+   "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+   "records_mit_gleichem_outcome_und_zeitpunkt": 2,
+   "konkurrierende_records": [
+    "bmv2:78332d3e06f61c24",
+    "bmv2:05803bb175f87c26",
+    "bmv2:c45378835fa6aa2d",
+    "bmv2:a5f9277c237161a8",
+    "bmv2:c5c7396012f79edc",
+    "bmv2:b77946a6d889ebb7",
+    "bmv2:af343be1284ddecb",
+    "bmv2:4148ba7e39c8710c",
+    "bmv2:9a3778d42cbd14ff",
+    "bmv2:e5d52a4763ee1702",
+    "bmv2:cae1c1dcaa21b1f9"
+   ],
+   "textzeilen": [
+    {
+     "zeile": 5,
+     "label": ""
+    },
+    {
+     "zeile": 7,
+     "label": "Age, y, mean (SD)"
+    },
+    {
+     "zeile": 27,
+     "label": "Adverse event"
+    },
+    {
+     "zeile": 54,
+     "label": "MRI outcome"
+    }
+   ],
+   "label_trifft_outcome": false,
+   "urteil": "mehrdeutig",
+   "kontext_felder": [
+    "comparator",
+    "intervention",
+    "outcome",
+    "outcome_type"
+   ]
+  }
+ ]
+}
