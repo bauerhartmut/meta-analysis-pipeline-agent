@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,10 +56,19 @@ def main() -> int:
         if e.get("zitat"):
             beleg = e["zitat"]
         else:
-            # Ohne Tabellenkopf ist der Beleg nicht beurteilbar: erst die
-            # naechsten Kopfzeilen, dann die Zelle mit dem Wert.
-            kopf = (e["gedruckt"]["banner"] or "").replace(" ⏎ ", " | ")[-150:]
-            beleg = f"{kopf} ⇢ {e['gedruckt']['zelle']}"
+            # Beleg = Caption, die Kopfzeile mit dem Statistikbegriff, dann die
+            # Zelle. Ohne diesen Kopf ist der Fall nicht beurteilbar.
+            teile = (e["gedruckt"]["banner"] or "").split(" ⏎ ")
+            caption = teile[0][:70] if teile else ""
+            stat = next(
+                (
+                    z
+                    for z in reversed(teile)
+                    if re.search(r"mean|median|\bLS\b|\bSE\b|\bSD\b", z, re.I)
+                ),
+                "",
+            )
+            beleg = f"{caption} | {stat[:120]} ⇢ {e['gedruckt']['zelle']}"
         beleg = beleg.replace("|", "/")[:230]
         t.append(
             f"| {nummer} | `{e['record_id']}` | {e['studie']} "

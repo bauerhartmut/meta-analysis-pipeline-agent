@@ -16,6 +16,7 @@ import argparse
 import csv
 import json
 import random
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -68,8 +69,17 @@ def vorlage(ziel: Path) -> None:
             if e.get("zitat"):
                 beleg = e["zitat"]
             else:
-                kopf = (e["gedruckt"]["banner"] or "").replace(" ⏎ ", " | ")[-150:]
-                beleg = f"{kopf} ⇢ {e['gedruckt']['zelle']}"
+                teile = (e["gedruckt"]["banner"] or "").split(" ⏎ ")
+                caption = teile[0][:70] if teile else ""
+                stat = next(
+                    (
+                        z
+                        for z in reversed(teile)
+                        if re.search(r"mean|median|\bLS\b|\bSE\b|\bSD\b", z, re.I)
+                    ),
+                    "",
+                )
+                beleg = f"{caption} | {stat[:120]} ⇢ {e['gedruckt']['zelle']}"
             beleg = beleg.replace("|", "/")
             schreiber.writerow(
                 {
