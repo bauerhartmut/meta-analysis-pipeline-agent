@@ -1,0 +1,1711 @@
+{
+ "kategorien": {
+  "B_mehrdeutig": 17,
+  "A_eindeutig": 21
+ },
+ "werttypen": {
+  "median": 1,
+  "least_squares_mean": 37
+ },
+ "semantik_labels": {
+  "lsm": 23,
+  "se": 23,
+  "sd": 23
+ },
+ "audit_exposed": [
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "studie": "NCT00811395",
+   "split": "test",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "status": "audit_exposed"
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "studie": "NCT00811395",
+   "split": "test",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "status": "audit_exposed"
+  }
+ ],
+ "zeilen": [
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "studie": "NCT00941798",
+   "split": "train",
+   "outcome": "Time to First Serious Asthma Exacerbation",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Up to 21 months",
+   "werttypen": [
+    "median"
+   ],
+   "adjustiert": false,
+   "registry_werte": {
+    "intervention": 13.3,
+    "comparator": 13.4,
+    "n_intervention": 749,
+    "n_comparator": 759
+   },
+   "streuung": {
+    "spread_type_intervention": "range",
+    "spread_type_comparator": "range",
+    "spread_intervention": null,
+    "spread_comparator": null
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "FEV1 reversibility (%) | 21.6 (13.46) | 21.8 (13.61) | 21.7 (13.53)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 1]",
+   "zeile": "| QMF149(n=749) | MF(n=759) | Total(N=1508)",
+   "fenster": "with QMF149 once daily had a favourable safety/efficacy profile in adolescent and adult patients with persistent asthma.Trial registration numberClinicalTrials.gov; NCT00941798. [Table 1] Baseline demographic and clinical characteristics | QMF149(n=749) | MF(n=759) | Total(N=1508) Age (years) | 42.4 (14.75) | 42.3 (14.",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "studie": "NCT00941798",
+   "split": "train",
+   "outcome": "Change From Baseline in Trough Forced Expiration Volume in 1 Second (FEV1) at Final Visit",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline to the end of treatment (varying durations, up to 21 months)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 0.06,
+    "comparator": -0.07,
+    "n_intervention": 674,
+    "n_comparator": 699
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.025,
+    "spread_comparator": 0.024
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Final visit | 674 (92.7) | 0.06 | 0.025 | 699 (93.7) | -0.07 | 0.024 | 0.12*** | 0.018 | (0.09 to 0.16)",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 3]",
+   "zeile": "Final visit | 674 (92.7) | 0.06 | 0.025 | 699 (93.7) | -0.07 | 0.024 | 0.12*** | 0.018 | (0.09 to 0.16)",
+   "fenster": " | 0.12*** | 0.017 | (0.08 to 0.15) Week 52 | 431 (59.3) | 0.07 | 0.025 | 443 (59.4) | -0.07 | 0.025 | 0.14*** | 0.018 | (0.11 to 0.18) Week 68 | 176 (24.2) | 0.06 | 0.028 | 171 (22.9) | -0.05 | 0.028 | 0.10*** | 0.026 | (0.05 to 0.15) Final visit | 674 (92.7) | 0.06 | 0.025 | 699 (93.7) | -0.07 | 0.024 | 0.12*** | 0.0",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:846a886537986d36",
+   "studie": "NCT00941798",
+   "split": "train",
+   "outcome": "Change From Baseline in Percentage of Days With no Asthma Symptoms During the Morning, Daytime and Nighttime",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 22.3,
+    "comparator": 18.4,
+    "n_intervention": 731,
+    "n_comparator": 749
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 2.17,
+    "spread_comparator": 2.17
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Week 68 | 176 (24.2) | 0.06 | 0.028 | 171 (22.9) | -0.05 | 0.028 | 0.10*** | 0.026 | (0.05 to 0.15)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 3]",
+   "zeile": "Daytime | 731 | 27.1 | 2.96 | 749 | 19.5 | 2.95 | 7.7*** | 1.63 | (4.5 to 10.9)",
+   "fenster": "3) Final visit | 675 (92.7) | -0.55 | 0.052 | 687 (92.2) | -0.32 | 0.052 | -0.22*** | 0.040 | (-0.30 to -0.14) Percentage of days with no asthma symptoms during Morning | 730 | 22.3 | 2.17 | 746 | 18.4 | 2.17 | 3.9*** | 1.20 | (1.5 to 6.3) Daytime | 731 | 27.1 | 2.96 | 749 | 19.5 | 2.95 | 7.7*** | 1.63 | (4.5 to 10.9) ",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:b6a87f96cb7e06e5",
+   "studie": "NCT00941798",
+   "split": "train",
+   "outcome": "Change From Baseline in Percentage of Days With no Asthma Symptoms During the Morning, Daytime and Nighttime",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 27.1,
+    "comparator": 19.5,
+    "n_intervention": 731,
+    "n_comparator": 749
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 2.96,
+    "spread_comparator": 2.95
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Daytime | 731 | 27.1 | 2.96 | 749 | 19.5 | 2.95 | 7.7*** | 1.63 | (4.5 to 10.9)",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 3]",
+   "zeile": "Daytime | 731 | 27.1 | 2.96 | 749 | 19.5 | 2.95 | 7.7*** | 1.63 | (4.5 to 10.9)",
+   "fenster": "3) Final visit | 675 (92.7) | -0.55 | 0.052 | 687 (92.2) | -0.32 | 0.052 | -0.22*** | 0.040 | (-0.30 to -0.14) Percentage of days with no asthma symptoms during Morning | 730 | 22.3 | 2.17 | 746 | 18.4 | 2.17 | 3.9*** | 1.20 | (1.5 to 6.3) Daytime | 731 | 27.1 | 2.96 | 749 | 19.5 | 2.95 | 7.7*** | 1.63 | (4.5 to 10.9) ",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "studie": "NCT00941798",
+   "split": "train",
+   "outcome": "Change From Baseline in Asthma Control Questionnaire (ACQ) at Final Visit",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline to the end of treatment (varying durations, up to 21 months)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.55,
+    "comparator": -0.32,
+    "n_intervention": 675,
+    "n_comparator": 687
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.052,
+    "spread_comparator": 0.052
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Final visit | 675 (92.7) | -0.55 | 0.052 | 687 (92.2) | -0.32 | 0.052 | -0.22*** | 0.040 | (-0.30 to -0.14)",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 3]",
+   "zeile": "Final visit | 675 (92.7) | -0.55 | 0.052 | 687 (92.2) | -0.32 | 0.052 | -0.22*** | 0.040 | (-0.30 to -0.14)",
+   "fenster": " | 0.035 | (-0.20 to -0.06) Week 52 | 432 (59.3) | -0.52 | 0.052 | 447 (60.0) | -0.35 | 0.052 | -0.17*** | 0.038 | (-0.24 to -0.10) Week 68 | 178 (24.5) | -0.55 | 0.056 | 173 (23.2) | -0.32 | 0.057 | -0.23*** | 0.050 | (-0.33 to -0.13) Final visit | 675 (92.7) | -0.55 | 0.052 | 687 (92.2) | -0.32 | 0.052 | -0.22*** | 0",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:e1203dba3eb468bc",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.77,
+    "comparator": -2.22,
+    "n_intervention": 257,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 11.92,
+    "spread_comparator": 12.743
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Lipase Δ | 11.00 (34.134) | 10.67 (39.989) | -2.74 (21.818) | 10.76 (27.360) | 9.64 (33.715) | -3.66 (20.484)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "ly | 11.5 | 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -5.53,
+    "comparator": -2.22,
+    "n_intervention": 258,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 12.037,
+    "spread_comparator": 12.743
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "The LS mean (SE) changes from baseline in HbA1c at the 26‐week primary endpoint were -18.9 (0.73) mmol/mol (-1.73 [0.067]%) for dulaglutide 1.5 mg and -14.5 (0.73) mmol/mol (-1.33 [0.067]%) for dulaglutide 0.75 mg, compared with -12.7 (0.73) mmol/mol (-1.16 [0.067]%) for glargine. Statistical criteria for superiority were met with both dulaglutide 1.5 mg (estimated treatment difference -6.23 mmol/mol, 95% CI -8.09 to -4.37 [-0.57%, 95% CI -0.74 to -0.40]; P < 0.001) and dulaglutide 0.75 mg (estimated treatment difference -1.97 mmol/mol, 95% CI -3.83 to -0.11 [-0.18%, 95% CI -0.35 to -0.01]; P = 0.037 [Figure 2A, Table S2]).",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "| 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (0.0) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.92,
+    "comparator": -1.61,
+    "n_intervention": 257,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 7.898,
+    "spread_comparator": 8.417
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: AimTo compare the efficacy and safety of once‐weekly dulaglutide with that of insulin glargine in combination with metformin and/or a sulphonylurea in mainly Asian patients with type 2 diabetes mellitus (T2DM).Materials and MethodsIn this 52‐week, randomized, parallel‐arm open‐label study, we enrolled patients aged ≥18 years with T2DM for at least 6 months and a glycated haemoglobin (HbA1c) concentration ≥53.0 mmol/mol (7.0%) and ≤96.7 mmol/mol (11.0%). The primary outcome was change in HbA1c from baseline to week 26 to determine non‐inferiority of dulaglutide 1.5 mg versus glargine.ResultsA total of 774 patients from China, South Korea, Mexico and Russia were randomly assigned (1:1:1) to dulaglutide 1.5 mg, dulaglutide 0.75 mg or glargine treatment groups. The patients' mean age was 55 years and the average T2DM duration was ~8 years. The least squares mean (SE) changes from baseline in HbA1c at 26 weeks were - 18.9 (0.73) mmol/mol (-1.73 [0.067]%) for dulaglutide 1.5 mg and -14.5 (0.73) mmol/mol (-1.33 [0.067]%) for dulaglutide 0.75 mg, compared with -12.7 (0.73) mmol/mol (-1.16 [0.067]%) for glargine. Statistical criteria for superiority were met with both dulaglutide 1.5 mg and dulaglutide 0.75 mg. More patients in the dulaglutide 1.5 and 0.75 mg groups achieved HbA1c target <53.0 mmol/mol (<7.0%) than in the glargine group at week 26 (P < 0.001 and P = 0.004, respectively). Body weight decreased with dulaglutide and increased with glargine. The incidence and rate of total hypoglycaemia were lower with dulaglutide versus glargine. Gastrointestinal adverse events, including diarrhoea and nausea, were the most frequently reported for patients taking dulaglutide.ConclusionsOnce‐weekly dulaglutide provides greater improvement in HbA1c, with weight loss and less hypoglycaemia, than once‐daily insulin glargine in a population of mainly Asian patients with T2DM who had failed to achieve optimal glycaemic control on metformin and/or a sulphonylurea.",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "ly | 11.5 | 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:9134e16d438f6dac",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -1.58,
+    "comparator": -1.61,
+    "n_intervention": 258,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 7.842,
+    "spread_comparator": 8.417
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Lipase Δ | 11.00 (34.134) | 10.67 (39.989) | -2.74 (21.818) | 10.76 (27.360) | 9.64 (33.715) | -3.66 (20.484)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "| 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (0.0) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:08d962d404b2a772",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.61,
+    "comparator": -0.25,
+    "n_intervention": 257,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 12.081,
+    "spread_comparator": 11.717
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: AimTo compare the efficacy and safety of once‐weekly dulaglutide with that of insulin glargine in combination with metformin and/or a sulphonylurea in mainly Asian patients with type 2 diabetes mellitus (T2DM).Materials and MethodsIn this 52‐week, randomized, parallel‐arm open‐label study, we enrolled patients aged ≥18 years with T2DM for at least 6 months and a glycated haemoglobin (HbA1c) concentration ≥53.0 mmol/mol (7.0%) and ≤96.7 mmol/mol (11.0%). The primary outcome was change in HbA1c from baseline to week 26 to determine non‐inferiority of dulaglutide 1.5 mg versus glargine.ResultsA total of 774 patients from China, South Korea, Mexico and Russia were randomly assigned (1:1:1) to dulaglutide 1.5 mg, dulaglutide 0.75 mg or glargine treatment groups. The patients' mean age was 55 years and the average T2DM duration was ~8 years. The least squares mean (SE) changes from baseline in HbA1c at 26 weeks were - 18.9 (0.73) mmol/mol (-1.73 [0.067]%) for dulaglutide 1.5 mg and -14.5 (0.73) mmol/mol (-1.33 [0.067]%) for dulaglutide 0.75 mg, compared with -12.7 (0.73) mmol/mol (-1.16 [0.067]%) for glargine. Statistical criteria for superiority were met with both dulaglutide 1.5 mg and dulaglutide 0.75 mg. More patients in the dulaglutide 1.5 and 0.75 mg groups achieved HbA1c target <53.0 mmol/mol (<7.0%) than in the glargine group at week 26 (P < 0.001 and P = 0.004, respectively). Body weight decreased with dulaglutide and increased with glargine. The incidence and rate of total hypoglycaemia were lower with dulaglutide versus glargine. Gastrointestinal adverse events, including diarrhoea and nausea, were the most frequently reported for patients taking dulaglutide.ConclusionsOnce‐weekly dulaglutide provides greater improvement in HbA1c, with weight loss and less hypoglycaemia, than once‐daily insulin glargine in a population of mainly Asian patients with T2DM who had failed to achieve optimal glycaemic control on metformin and/or a sulphonylurea.",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "ly | 11.5 | 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.18,
+    "comparator": -0.25,
+    "n_intervention": 258,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 11.134,
+    "spread_comparator": 11.717
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Lipase Δ | 11.00 (34.134) | 10.67 (39.989) | -2.74 (21.818) | 10.76 (27.360) | 9.64 (33.715) | -3.66 (20.484)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "| 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (0.0) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:f5f69359e27fde69",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 0.44,
+    "comparator": -1.13,
+    "n_intervention": 257,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 7.582,
+    "spread_comparator": 8.81
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: AimTo compare the efficacy and safety of once‐weekly dulaglutide with that of insulin glargine in combination with metformin and/or a sulphonylurea in mainly Asian patients with type 2 diabetes mellitus (T2DM).Materials and MethodsIn this 52‐week, randomized, parallel‐arm open‐label study, we enrolled patients aged ≥18 years with T2DM for at least 6 months and a glycated haemoglobin (HbA1c) concentration ≥53.0 mmol/mol (7.0%) and ≤96.7 mmol/mol (11.0%). The primary outcome was change in HbA1c from baseline to week 26 to determine non‐inferiority of dulaglutide 1.5 mg versus glargine.ResultsA total of 774 patients from China, South Korea, Mexico and Russia were randomly assigned (1:1:1) to dulaglutide 1.5 mg, dulaglutide 0.75 mg or glargine treatment groups. The patients' mean age was 55 years and the average T2DM duration was ~8 years. The least squares mean (SE) changes from baseline in HbA1c at 26 weeks were - 18.9 (0.73) mmol/mol (-1.73 [0.067]%) for dulaglutide 1.5 mg and -14.5 (0.73) mmol/mol (-1.33 [0.067]%) for dulaglutide 0.75 mg, compared with -12.7 (0.73) mmol/mol (-1.16 [0.067]%) for glargine. Statistical criteria for superiority were met with both dulaglutide 1.5 mg and dulaglutide 0.75 mg. More patients in the dulaglutide 1.5 and 0.75 mg groups achieved HbA1c target <53.0 mmol/mol (<7.0%) than in the glargine group at week 26 (P < 0.001 and P = 0.004, respectively). Body weight decreased with dulaglutide and increased with glargine. The incidence and rate of total hypoglycaemia were lower with dulaglutide versus glargine. Gastrointestinal adverse events, including diarrhoea and nausea, were the most frequently reported for patients taking dulaglutide.ConclusionsOnce‐weekly dulaglutide provides greater improvement in HbA1c, with weight loss and less hypoglycaemia, than once‐daily insulin glargine in a population of mainly Asian patients with T2DM who had failed to achieve optimal glycaemic control on metformin and/or a sulphonylurea.",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "ly | 11.5 | 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline to 26 Weeks and 52 Weeks on Blood Pressure (BP)",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.19,
+    "comparator": -1.13,
+    "n_intervention": 258,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 7.542,
+    "spread_comparator": 8.81
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Total amylase Δ | 7.50 (18.755) | 7.54 (22.388) | -0.37 (18.196) | 7.82 (16.250) | 6.42 (20.675) | 0.64 (18.696)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": false,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "| 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (0.0) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline at 26 Weeks and 52 Weeks on Pulse Rate",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 3.18,
+    "comparator": 0.07,
+    "n_intervention": 257,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 8.917,
+    "spread_comparator": 8.205
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Body mass index, kg/m2 | 26.6 (3.7) | 27.0 (3.8) | 26.7 (3.5) | 26.8 (3.7)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "ly | 11.5 | 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:bb871190a30ab8e2",
+   "studie": "NCT01648582",
+   "split": "train",
+   "outcome": "Change From Baseline at 26 Weeks and 52 Weeks on Pulse Rate",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 4.18,
+    "comparator": 0.07,
+    "n_intervention": 258,
+    "n_comparator": 253
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 8.336,
+    "spread_comparator": 8.205
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Duration of diabetes, years | 7.9 (4.8) | 8.1 (5.3) | 8.4 (5.3) | 8.1 (5.1)",
+   "wert_in_n_zeile": false,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "[Table 2]",
+   "zeile": "n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253",
+   "fenster": "| 12.4 | 11.2 | 11.7 Metformin and sulphonylureas | 46.6 | 47.6 | 48.6 | 47.6 [Table 2] Safety assessments Variable | Week 26 | Week 52 Dulaglutide | Glargine | Dulaglutide | Glargine 1.5 mg | 0.75 mg | | 1.5 mg | 0.75 mg | n = 258 | n = 257 | n = 253 | n = 258 | n = 257 | n = 253 Death, n (%) | 1 (0.4) | 0 (0.0) | 0 (",
+   "semantik_labels": {
+    "lsm": false,
+    "se": false,
+    "sd": false,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:836f892be73e6513",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline to Week 14 in Brief Pain Inventory (BPI) 24-Hour Average Pain Severity Item",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.43,
+    "comparator": -1.96,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.11,
+    "spread_comparator": 0.11
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Patient Global Impression of Improvement (PGI-I) at Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Week 14",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 2.46,
+    "comparator": 2.76,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.07,
+    "spread_comparator": 0.07
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:eefb37b2c23ad1dc",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in BPI Pain Severity Items (BPI-S) and Interference Items (BPI-I) Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Worst Pain",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.63,
+    "comparator": -2.33,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.13,
+    "spread_comparator": 0.13
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:7ebeb160caa1c976",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in BPI Pain Severity Items (BPI-S) and Interference Items (BPI-I) Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Least Pain",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -1.69,
+    "comparator": -1.19,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.1,
+    "spread_comparator": 0.11
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:ccbdbc59a1453963",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in BPI Pain Severity Items (BPI-S) and Interference Items (BPI-I) Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Current Pain",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.42,
+    "comparator": -2.03,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.12,
+    "spread_comparator": 0.12
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:e833f51c1abdba9a",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in BPI Pain Severity Items (BPI-S) and Interference Items (BPI-I) Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | General Activity",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.46,
+    "comparator": -2.16,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.13,
+    "spread_comparator": 0.13
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:e19b4d00dbec8add",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in BPI Pain Severity Items (BPI-S) and Interference Items (BPI-I) Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Mood",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.15,
+    "comparator": -1.83,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.11,
+    "spread_comparator": 0.11
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:0e3875453af159ff",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in BPI Pain Severity Items (BPI-S) and Interference Items (BPI-I) Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Sleep",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -1.41,
+    "comparator": -1.4,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.11,
+    "spread_comparator": 0.11
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:3c7bbcb5a031db27",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Weekly Mean of 24 Hour Average Pain and Worst Daily Pain Severity Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Average Pain",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.15,
+    "comparator": -1.73,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.1,
+    "spread_comparator": 0.11
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Weekly Mean of 24 Hour Average Pain and Worst Daily Pain Severity Scores to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Worst Pain",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -2.25,
+    "comparator": -1.91,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.12,
+    "spread_comparator": 0.12
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:c7d5f013c2cc0e1f",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Clinical Global Impression of Severity (CGI-Severity) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -1.46,
+    "comparator": -1.17,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.06,
+    "spread_comparator": 0.06
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Physical Functioning",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 8.47,
+    "comparator": 7.2,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.79,
+    "spread_comparator": 0.8
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Physical functioning | 72.52 ± 19.53 (226) | 7.20 ± 0.80 (226) | 71.87 ± 18.30 (230) | 8.47 ± 0.79 (230) | 0.2581",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    226,
+    230,
+    230
+   ],
+   "n_am_wert_passt": true,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Role (Physical)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 10.58,
+    "comparator": 10.0,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 1.15,
+    "spread_comparator": 1.16
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Bodily pain | 48.96 ± 11.76 (226) | 11.01 ± 0.95 (226) | 49.11 ± 12.24 (230) | 12.56 ± 0.94 (230) | 0.2487",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    226,
+    230,
+    230
+   ],
+   "n_am_wert_passt": true,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:e79fd3f6e32b5ac6",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Bodily Pain",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 12.56,
+    "comparator": 11.01,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.94,
+    "spread_comparator": 0.95
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Bodily pain | 48.96 ± 11.76 (226) | 11.01 ± 0.95 (226) | 49.11 ± 12.24 (230) | 12.56 ± 0.94 (230) | 0.2487",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    226,
+    230,
+    230
+   ],
+   "n_am_wert_passt": true,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | General Health",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 6.72,
+    "comparator": 3.78,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.85,
+    "spread_comparator": 0.86
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Average of 7 questions | 3.20 ± 1.92 (226) | -1.70 ± 0.10 (200) | 3.20 ± 1.90 (230) | -1.83 ± 0.10 (209) | 0.3761",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    200,
+    230,
+    209
+   ],
+   "n_am_wert_passt": false,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Vitality",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 5.56,
+    "comparator": 4.41,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.97,
+    "spread_comparator": 0.97
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Worst pain, MMRM | 6.60 ± 1.26 (226) | -2.33 ± 0.13 (200) | 6.63 ± 1.30 (230) | -2.63 ± 0.13 (209) | 0.1010",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    200,
+    230,
+    209
+   ],
+   "n_am_wert_passt": false,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Social Functioning",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 6.4,
+    "comparator": 4.77,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 1.0,
+    "spread_comparator": 1.01
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Worst pain, MMRM | 6.60 ± 1.26 (226) | -2.33 ± 0.13 (200) | 6.63 ± 1.30 (230) | -2.63 ± 0.13 (209) | 0.1010",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    200,
+    230,
+    209
+   ],
+   "n_am_wert_passt": false,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Role (Emotional)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 5.78,
+    "comparator": 6.18,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 1.13,
+    "spread_comparator": 1.14
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Worst pain, MMRM | 6.60 ± 1.26 (226) | -2.33 ± 0.13 (200) | 6.63 ± 1.30 (230) | -2.63 ± 0.13 (209) | 0.1010",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    200,
+    230,
+    209
+   ],
+   "n_am_wert_passt": false,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in 36-Item Short-Form Health Survey (SF-36) to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Mental Health",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": 5.63,
+    "comparator": 2.42,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.81,
+    "spread_comparator": 0.82
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "Worst pain, MMRM | 6.60 ± 1.26 (226) | -2.33 ± 0.13 (200) | 6.63 ± 1.30 (230) | -2.63 ± 0.13 (209) | 0.1010",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [
+    226,
+    200,
+    230,
+    209
+   ],
+   "n_am_wert_passt": false,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "B_mehrdeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:cfaa4b16beb7896b",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Work Productivity and Activity Impairment (WPAI) Instrument to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Work time missed (n=135, 140)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.01,
+    "comparator": 0.02,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.01,
+    "spread_comparator": 0.01
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:5c541f799d9a448d",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Work Productivity and Activity Impairment (WPAI) Instrument to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Impairment at work (n=136, 140)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.13,
+    "comparator": -0.09,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.02,
+    "spread_comparator": 0.02
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:d5d974512a42bd6f",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Work Productivity and Activity Impairment (WPAI) Instrument to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Work productivity loss (n=135, 140)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.13,
+    "comparator": -0.09,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.02,
+    "spread_comparator": 0.02
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "studie": "NCT01855919",
+   "split": "train",
+   "outcome": "Change From Baseline in Work Productivity and Activity Impairment (WPAI) Instrument to Week 14",
+   "outcome_typ": "continuous",
+   "zeitpunkt": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+   "werttypen": [
+    "least_squares_mean"
+   ],
+   "adjustiert": true,
+   "registry_werte": {
+    "intervention": -0.14,
+    "comparator": -0.12,
+    "n_intervention": 230,
+    "n_comparator": 226
+   },
+   "streuung": {
+    "spread_type_intervention": "se",
+    "spread_type_comparator": "se",
+    "spread_intervention": 0.01,
+    "spread_comparator": 0.01
+   },
+   "wert_im_fenster": true,
+   "wert_zeile": "ABSTRACT: Study Design.A 14-week, randomized, double-blind, multicenter, placebo-controlled study of Japanese patients with chronic low back pain (CLBP) who were randomized to either duloxetine 60 mg once daily or placebo.Objective.This study aimed to assess the efficacy and safety of duloxetine monotherapy in Japanese patients with CLBP.Summary of Background Data.In Japan, duloxetine is approved for the treatment of depression, diabetic neuropathic pain, and pain associated with fibromyalgia; however, no clinical study of duloxetine has been conducted for CLBP.Methods.The primary efficacy measure was the change in the Brief Pain Inventory (BPI) average pain score from baseline to Week 14. Secondary efficacy measures included BPI pain (worst pain, least pain, pain right now), Patient's Global Impression of Improvement, Clinical Global Impressions of Severity, and Roland-Morris Disability Questionnaire, among other measures, and safety and tolerability.Results.In total, 458 patients were randomized to receive either duloxetine (n = 232) or placebo (n = 226). The BPI average pain score improved significantly in the duloxetine group compared with that in the placebo group at Week 14 [-2.43 ± 0.11 vs. -1.96 ± 0.11, respectively; between-group difference (95% confidence interval), - 0.46 [-0.77 to-0.16]; P = 0.0026]. The duloxetine group showed significant improvement in many secondary measures compared with the placebo group, including BPI pain (least pain, pain right now) (between-group difference: -1.69 ± 0.10, P = 0.0009; -2.42 ± 0.12, P P = 0.0230, respectively), Patient's Global Impression of Improvement (2.46 ± 0.07, P = 0.0026), Clinical Global Impressions of Severity (-1.46 ± 0.06, P = 0.0019), and Roland-Morris Disability Questionnaire (-3.86 ± 0.22, P = 0.0439). Adverse events occurring at a significantly higher incidence in the duloxetine group were somnolence, constipation, nausea, dizziness, and dry mouth, most of which were mild or moderate in severity and were resolved or improved.Conclusion.Duloxetine 60 mg was effective and well tolerated in Japanese CLBP patients.Level of Evidence: 2",
+   "wert_in_n_zeile": true,
+   "n_am_wert": [],
+   "n_am_wert_passt": null,
+   "n_beide_in_zeile": true,
+   "zeitpunkt_im_fenster": true,
+   "arm_im_fenster": false,
+   "tabelle": "",
+   "zeile": "LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡",
+   "fenster": ") | Week 14 LS Mean Change ± SE (n) | Baseline Mean ± SD (n) | Week 14 LS Mean Change ± SE (n) BPI-average pain MMRM | 5.09 ± 1.04 (226) | -1.96 ± 0.11 (200) | 5.14 ± 1.11 (230) | -2.43 ± 0.11 (209) | 0.0026‡ LOCF | 5.09 ± 1.04 (226) | -1.83 ± 0.11 (226) | 5.14 ± 1.11 (230) | -2.29 ± 0.11 (230) | 0.0024‡ BOCF | 5.09 ± ",
+   "semantik_labels": {
+    "lsm": true,
+    "se": true,
+    "sd": true,
+    "median": false
+   },
+   "kategorie": "A_eindeutig",
+   "ausserhalb_scope": true
+  }
+ ]
+}
