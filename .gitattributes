@@ -6,3 +6,8 @@ public_benchmark/processed_data/*.jsonl text eol=lf
 public_benchmark/evaluation/c1_pilot/*.jsonl text eol=lf
 public_benchmark/evaluation/c1_pilot/*.sha256 text eol=lf
 public_benchmark/validation/c1_freeze_manifest.json text eol=lf
+
+# Snapshots und Laufartefakte byte-exakt halten; CRLF-Wandlung wuerde die
+# SHA-256-Pruefsummen brechen.
+benchmark_v2/snapshots/** -text
+benchmark_v2/runs/** -text

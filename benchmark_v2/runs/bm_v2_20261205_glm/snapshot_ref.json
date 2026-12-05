@@ -1,0 +1,6 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "snapshot_dir": "benchmark_v2/snapshots/2026-12-05_2134",
+ "metrics_sha256": "5d68030e7ef5dbc5be643ba1fe5a6e870dffa01a598d5c66cfd8320c8f215fc6",
+ "hinweis": "metrics.json selbst bleibt unveraendert; diese Datei verknuepft den Stand mit der Snapshot-ID."
+}

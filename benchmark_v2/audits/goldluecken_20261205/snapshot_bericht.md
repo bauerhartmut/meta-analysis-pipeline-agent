@@ -29,9 +29,17 @@ Wiederherstellung: **PASS**, alle acht Felder mit identischen Zaehlern
 Einschraenkung: belegt ist der Stand der **Zaehler**, nicht die Uhrzeit. Der
 Zeitstempel stammt aus der Datei-Metainformation von `metrics.json`.
 
-Verknuepfung: `metrics.json` im Lauf traegt jetzt `snapshot_id` und
-`snapshot_dir`. Die Zaehler wurden dabei nicht angefasst; der Snapshot haelt die
-Fassung **vor** dieser Ergaenzung.
+Verknuepfung: `runs/<run>/snapshot_ref.json` nennt `snapshot_id`,
+`snapshot_dir` und den SHA-256 von `metrics.json`. `metrics.json` selbst bleibt
+**byte-unveraendert** — ein Schreibzugriff darauf haette die EOL gewandelt und
+die Beweiskette beruehrt. Der erste Snapshot-Commit (`32409a0`) enthielt noch
+eine verfaelschte Kopie (CRLF, Zusatzfeld); er ist durch den Folge-Commit
+korrigiert, die Historie bleibt unangetastet.
+
+Byte-Exaktheit: `.gitattributes` setzt `benchmark_v2/snapshots/** -text` und
+`benchmark_v2/runs/** -text`, sonst wuerde Git beim Auschecken LF nach CRLF
+wandeln und `sha256sum -c` brechen. Geprueft: alle sieben Snapshot-Dateien sind
+im Git-Blob byte-gleich zur Arbeitsdatei.
 
 ## Phase B — Record-Buchhaltung
 
@@ -75,6 +83,7 @@ belegt ueber `split=all`, `limit=null`, 209 von 209).
 
 ## Artefakte
 
-`snapshots/2026-12-05_2134/` (7 Dateien),
+`snapshots/2026-12-05_2134/` (7 Dateien), `runs/<run>/snapshot_ref.json`,
 `record_buchhaltung.csv` (209 Zeilen), `.json`, `.md`,
-`scripts/29_snapshot_einfrieren.py`, `scripts/30_record_buchhaltung.py`.
+`scripts/29_snapshot_einfrieren.py`, `scripts/30_record_buchhaltung.py`,
+`.gitattributes` (`-text` fuer Snapshots und Laeufe).

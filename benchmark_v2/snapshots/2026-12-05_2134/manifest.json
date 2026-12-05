@@ -3,7 +3,7 @@
  "run_id": "bm_v2_20261205_glm",
  "modell": "glm",
  "status": "intermediate",
- "zeitstempel_metrics": "2026-12-05T23:31:32",
+ "zeitstempel_metrics": "2026-12-05T23:32:12",
  "zeitstempel_predictions_datei": "2026-12-05T23:28:50",
  "zaehler": {
   "gold_records": 209,
@@ -27,12 +27,12 @@
   "wertvergleich": "float, keine relative Toleranz"
  },
  "git": {
-  "head_aktuell": "780518777524b606ca70232b8cf6db6c451b4393",
+  "head_aktuell": "32409a01751bac84dcc3f40eb0273b3e18640afd",
   "head_im_lauf": "d492833bbccc820c6192d47c267d43f8ce07bc7e",
   "scorer_commit": "885984bda4c9035f4663e31c9277287e68e1fd5a",
   "kennzahlen_commit": "780518777524b606ca70232b8cf6db6c451b4393",
   "konsistenz_commit": "780518777524b606ca70232b8cf6db6c451b4393",
-  "snapshot_commit": "unbekannt"
+  "snapshot_commit": "32409a01751bac84dcc3f40eb0273b3e18640afd"
  },
  "rekonstruktion": {
   "methode": "eindeutiges Praefix der fortlaufend geschriebenen predictions.jsonl",
@@ -50,8 +50,8 @@
   },
   {
    "name": "metrics.json",
-   "bytes": 16281,
-   "sha256": "f5d360f9900ddbb4cac2601a8f66a0bf5aa7d36a8a277ebb0d0b45b54414244b"
+   "bytes": 15327,
+   "sha256": "5d68030e7ef5dbc5be643ba1fe5a6e870dffa01a598d5c66cfd8320c8f215fc6"
   },
   {
    "name": "records.jsonl",
