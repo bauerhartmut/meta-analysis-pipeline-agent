@@ -1,0 +1,5760 @@
+{
+ "gesamt": {
+  "zeilen": 153,
+  "gold_zellen": 586,
+  "vorhergesagt": 332,
+  "getroffen": 242,
+  "extra": 90,
+  "gold_bauformen": {
+   "comparator_events,comparator_group_size,intervention_events,intervention_group_size": 75,
+   "comparator_group_size,intervention_group_size": 38,
+   "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 25,
+   "comparator_group_size,comparator_mean,intervention_group_size,intervention_mean": 15
+  },
+  "extra_im_text": 90,
+  "fehlend": 344
+ },
+ "extra_arten": {
+  "feld_ohne_goldwert": 75,
+  "wert_sonstig": 12,
+  "wert_aus_anderer_zeile": 3
+ },
+ "fehl_arten": {
+  "zeile_ohne_vorhersage": 332,
+  "wert_falsch": 12
+ },
+ "je_feld": {
+  "comparator_events": {
+   "getroffen": 29,
+   "extra_wert_aus_anderer_zeile": 1
+  },
+  "comparator_group_size": {
+   "getroffen": 64,
+   "fehl_wert_falsch": 4,
+   "extra_wert_sonstig": 4
+  },
+  "comparator_mean": {
+   "getroffen": 14,
+   "extra_feld_ohne_goldwert": 22,
+   "extra_wert_aus_anderer_zeile": 1,
+   "fehl_wert_falsch": 1,
+   "extra_wert_sonstig": 1
+  },
+  "comparator_standard_deviation": {
+   "getroffen": 14,
+   "extra_feld_ohne_goldwert": 15,
+   "fehl_wert_falsch": 1,
+   "extra_wert_sonstig": 1
+  },
+  "intervention_events": {
+   "getroffen": 29,
+   "extra_wert_aus_anderer_zeile": 1
+  },
+  "intervention_group_size": {
+   "getroffen": 64,
+   "fehl_wert_falsch": 4,
+   "extra_wert_sonstig": 4
+  },
+  "intervention_mean": {
+   "getroffen": 14,
+   "extra_feld_ohne_goldwert": 23,
+   "fehl_wert_falsch": 1,
+   "extra_wert_sonstig": 1
+  },
+  "intervention_standard_deviation": {
+   "getroffen": 14,
+   "extra_feld_ohne_goldwert": 15,
+   "fehl_wert_falsch": 1,
+   "extra_wert_sonstig": 1
+  }
+ },
+ "je_studie": {
+  "NCT00941798": {
+   "extra_wert_aus_anderer_zeile": 3,
+   "extra_feld_ohne_goldwert": 7,
+   "extra_wert_sonstig": 2
+  },
+  "NCT01648582": {
+   "extra_feld_ohne_goldwert": 36,
+   "zeile_ohne_vorhersage": 8
+  },
+  "NCT01791244": {
+   "zeile_ohne_vorhersage": 1,
+   "extra_wert_sonstig": 4
+  },
+  "NCT01855919": {
+   "zeile_ohne_vorhersage": 13,
+   "extra_wert_sonstig": 4,
+   "extra_feld_ohne_goldwert": 32
+  },
+  "NCT01952574": {
+   "zeile_ohne_vorhersage": 1
+  },
+  "NCT02447991": {
+   "extra_wert_sonstig": 2,
+   "zeile_ohne_vorhersage": 2
+  },
+  "NCT02629861": {
+   "zeile_ohne_vorhersage": 3
+  },
+  "NCT03175029": {
+   "zeile_ohne_vorhersage": 38
+  },
+  "NCT03290391": {
+   "zeile_ohne_vorhersage": 1
+  },
+  "NCT03423121": {
+   "zeile_ohne_vorhersage": 15
+  },
+  "NCT04737265": {
+   "zeile_ohne_vorhersage": 2
+  },
+  "NCT04907032": {
+   "zeile_ohne_vorhersage": 1
+  }
+ },
+ "zeitpunkt": {
+  "zeitpunkt_gleich": 68,
+  "zeitpunkt_abweichend": 3
+ },
+ "extra_im_text_je_art": {
+  "extra_wert_sonstig": 12,
+  "extra_gesamt": 90,
+  "rekorde_mit_nachbar": 26,
+  "rekorde_mit_extra": 26,
+  "extra_wert_aus_anderer_zeile": 3,
+  "extra_feld_ohne_goldwert": 75
+ },
+ "beispiele": [
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "studie": "NCT02447991",
+   "feld": "intervention_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 151.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 75.0
+    },
+    {
+     "feld": "intervention_events",
+     "wert": 59.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 39.0
+    },
+    {
+     "feld": "comparator_events",
+     "wert": 33.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "up to 2 hours",
+   "zeitpunkt_ziel": "1 hour after taking study medication"
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "studie": "NCT02447991",
+   "feld": "comparator_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 89.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 75.0
+    },
+    {
+     "feld": "intervention_events",
+     "wert": 59.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 39.0
+    },
+    {
+     "feld": "comparator_events",
+     "wert": 33.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "up to 2 hours",
+   "zeitpunkt_ziel": "1 hour after taking study medication"
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "studie": "NCT00941798",
+   "feld": "intervention_events",
+   "kategorie": "wert_aus_anderer_zeile",
+   "wert": 2.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 749.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 759.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Up to 21 months",
+   "zeitpunkt_ziel": "Up to 21 months"
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "studie": "NCT00941798",
+   "feld": "comparator_events",
+   "kategorie": "wert_aus_anderer_zeile",
+   "wert": 6.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 749.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 759.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Up to 21 months",
+   "zeitpunkt_ziel": "Up to 21 months"
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "studie": "NCT00941798",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.06,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 674.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 699.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Final visit",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "studie": "NCT00941798",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.07,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 674.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 699.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Final visit",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+  },
+  {
+   "record_id": "bmv2:846a886537986d36",
+   "studie": "NCT00941798",
+   "feld": "intervention_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 730.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 731.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 749.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+  },
+  {
+   "record_id": "bmv2:846a886537986d36",
+   "studie": "NCT00941798",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 22.3,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 731.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 749.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+  },
+  {
+   "record_id": "bmv2:846a886537986d36",
+   "studie": "NCT00941798",
+   "feld": "comparator_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 746.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 731.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 749.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+  },
+  {
+   "record_id": "bmv2:846a886537986d36",
+   "studie": "NCT00941798",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 18.4,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 731.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 749.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+  },
+  {
+   "record_id": "bmv2:b6a87f96cb7e06e5",
+   "studie": "NCT00941798",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 27.1,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 731.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 749.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)"
+  },
+  {
+   "record_id": "bmv2:b6a87f96cb7e06e5",
+   "studie": "NCT00941798",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 19.5,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 731.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 749.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "studie": "NCT00941798",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.55,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 675.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 687.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Final visit",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "studie": "NCT00941798",
+   "feld": "comparator_mean",
+   "kategorie": "wert_aus_anderer_zeile",
+   "wert": -0.32,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 675.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 687.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Final visit",
+   "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+  },
+  {
+   "record_id": "bmv2:e1203dba3eb468bc",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -2.77,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:e1203dba3eb468bc",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 11.92,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:e1203dba3eb468bc",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -2.22,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:e1203dba3eb468bc",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 12.743,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -5.53,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 12.037,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -2.22,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 12.743,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.92,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 7.898,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -1.61,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.417,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:9134e16d438f6dac",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -1.58,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:9134e16d438f6dac",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 7.842,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:9134e16d438f6dac",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -1.61,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:9134e16d438f6dac",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.417,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:08d962d404b2a772",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.61,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:08d962d404b2a772",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 12.081,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:08d962d404b2a772",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.25,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:08d962d404b2a772",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 11.717,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -2.18,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 11.134,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.25,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 11.717,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.19,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 7.542,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -1.13,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.81,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 3.18,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.917,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.07,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.205,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 257.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:bb871190a30ab8e2",
+   "studie": "NCT01648582",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 4.18,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:bb871190a30ab8e2",
+   "studie": "NCT01648582",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.336,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:bb871190a30ab8e2",
+   "studie": "NCT01648582",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.07,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:bb871190a30ab8e2",
+   "studie": "NCT01648582",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.205,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 258.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 253.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+   "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "studie": "NCT01791244",
+   "feld": "intervention_mean",
+   "kategorie": "wert_sonstig",
+   "wert": -2.44,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 38.0
+    },
+    {
+     "feld": "intervention_mean",
+     "wert": 35.19
+    },
+    {
+     "feld": "intervention_standard_deviation",
+     "wert": 24.38
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 39.0
+    },
+    {
+     "feld": "comparator_mean",
+     "wert": 30.48
+    },
+    {
+     "feld": "comparator_standard_deviation",
+     "wert": 20.94
+    }
+   ],
+   "zeitpunkt_vorhersage": "Change from baseline to month 12",
+   "zeitpunkt_ziel": "Baseline and Month 6"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "studie": "NCT01791244",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "wert_sonstig",
+   "wert": 19.38,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 38.0
+    },
+    {
+     "feld": "intervention_mean",
+     "wert": 35.19
+    },
+    {
+     "feld": "intervention_standard_deviation",
+     "wert": 24.38
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 39.0
+    },
+    {
+     "feld": "comparator_mean",
+     "wert": 30.48
+    },
+    {
+     "feld": "comparator_standard_deviation",
+     "wert": 20.94
+    }
+   ],
+   "zeitpunkt_vorhersage": "Change from baseline to month 12",
+   "zeitpunkt_ziel": "Baseline and Month 6"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "studie": "NCT01791244",
+   "feld": "comparator_mean",
+   "kategorie": "wert_sonstig",
+   "wert": -3.04,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 38.0
+    },
+    {
+     "feld": "intervention_mean",
+     "wert": 35.19
+    },
+    {
+     "feld": "intervention_standard_deviation",
+     "wert": 24.38
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 39.0
+    },
+    {
+     "feld": "comparator_mean",
+     "wert": 30.48
+    },
+    {
+     "feld": "comparator_standard_deviation",
+     "wert": 20.94
+    }
+   ],
+   "zeitpunkt_vorhersage": "Change from baseline to month 12",
+   "zeitpunkt_ziel": "Baseline and Month 6"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "studie": "NCT01791244",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "wert_sonstig",
+   "wert": 19.76,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 38.0
+    },
+    {
+     "feld": "intervention_mean",
+     "wert": 35.19
+    },
+    {
+     "feld": "intervention_standard_deviation",
+     "wert": 24.38
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 39.0
+    },
+    {
+     "feld": "comparator_mean",
+     "wert": 30.48
+    },
+    {
+     "feld": "comparator_standard_deviation",
+     "wert": 20.94
+    }
+   ],
+   "zeitpunkt_vorhersage": "Change from baseline to month 12",
+   "zeitpunkt_ziel": "Baseline and Month 6"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "studie": "NCT01855919",
+   "feld": "intervention_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 209.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 14",
+   "zeitpunkt_ziel": "Week 14"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 2.46,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 14",
+   "zeitpunkt_ziel": "Week 14"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "studie": "NCT01855919",
+   "feld": "comparator_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 200.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 14",
+   "zeitpunkt_ziel": "Week 14"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 2.76,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Week 14",
+   "zeitpunkt_ziel": "Week 14"
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -2.25,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "studie": "NCT01855919",
+   "feld": "intervention_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 210.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -1.91,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "studie": "NCT01855919",
+   "feld": "comparator_group_size",
+   "kategorie": "wert_sonstig",
+   "wert": 202.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 8.47,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "studie": "NCT01855919",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.79,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 7.2,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "studie": "NCT01855919",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.8,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 10.58,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Physical)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Role (Physical)"
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 10.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Physical)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Role (Physical)"
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 6.72,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | General Health",
+   "zeitpunkt_ziel": "Baseline, Week 14 | General Health"
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 3.78,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | General Health",
+   "zeitpunkt_ziel": "Baseline, Week 14 | General Health"
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 5.56,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "studie": "NCT01855919",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.97,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 4.41,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "studie": "NCT01855919",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.97,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 6.4,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "studie": "NCT01855919",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 1.0,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 4.77,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "studie": "NCT01855919",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 1.01,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 5.78,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "studie": "NCT01855919",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 1.13,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 6.18,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "studie": "NCT01855919",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 1.14,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 5.63,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "studie": "NCT01855919",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.81,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 2.42,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "studie": "NCT01855919",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.82,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "studie": "NCT01855919",
+   "feld": "intervention_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.14,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "studie": "NCT01855919",
+   "feld": "intervention_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.01,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "studie": "NCT01855919",
+   "feld": "comparator_mean",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": -0.12,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "studie": "NCT01855919",
+   "feld": "comparator_standard_deviation",
+   "kategorie": "feld_ohne_goldwert",
+   "wert": 0.01,
+   "gold": [
+    {
+     "feld": "intervention_group_size",
+     "wert": 230.0
+    },
+    {
+     "feld": "comparator_group_size",
+     "wert": 226.0
+    }
+   ],
+   "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+   "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+  }
+ ],
+ "nur_beantwortet": {
+  "gesamt": {
+   "zeilen": 68,
+   "gold_zellen": 254,
+   "vorhergesagt": 332,
+   "getroffen": 242,
+   "extra": 90,
+   "gold_bauformen": {
+    "comparator_events,comparator_group_size,intervention_events,intervention_group_size": 29,
+    "comparator_group_size,intervention_group_size": 24,
+    "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 15
+   },
+   "extra_im_text": 90,
+   "fehlend": 12
+  },
+  "extra_arten": {
+   "feld_ohne_goldwert": 76,
+   "wert_sonstig": 12,
+   "wert_aus_anderer_zeile": 2
+  },
+  "fehl_arten": {
+   "wert_falsch": 12
+  },
+  "je_feld": {
+   "comparator_events": {
+    "getroffen": 29,
+    "extra_wert_aus_anderer_zeile": 1
+   },
+   "comparator_group_size": {
+    "getroffen": 64,
+    "fehl_wert_falsch": 4,
+    "extra_wert_sonstig": 4
+   },
+   "comparator_mean": {
+    "getroffen": 14,
+    "extra_feld_ohne_goldwert": 23,
+    "fehl_wert_falsch": 1,
+    "extra_wert_sonstig": 1
+   },
+   "comparator_standard_deviation": {
+    "getroffen": 14,
+    "extra_feld_ohne_goldwert": 15,
+    "fehl_wert_falsch": 1,
+    "extra_wert_sonstig": 1
+   },
+   "intervention_events": {
+    "getroffen": 29,
+    "extra_wert_aus_anderer_zeile": 1
+   },
+   "intervention_group_size": {
+    "getroffen": 64,
+    "fehl_wert_falsch": 4,
+    "extra_wert_sonstig": 4
+   },
+   "intervention_mean": {
+    "getroffen": 14,
+    "extra_feld_ohne_goldwert": 23,
+    "fehl_wert_falsch": 1,
+    "extra_wert_sonstig": 1
+   },
+   "intervention_standard_deviation": {
+    "getroffen": 14,
+    "extra_feld_ohne_goldwert": 15,
+    "fehl_wert_falsch": 1,
+    "extra_wert_sonstig": 1
+   }
+  },
+  "je_studie": {
+   "NCT00941798": {
+    "extra_wert_aus_anderer_zeile": 2,
+    "extra_feld_ohne_goldwert": 8,
+    "extra_wert_sonstig": 2
+   },
+   "NCT01648582": {
+    "extra_feld_ohne_goldwert": 36
+   },
+   "NCT01791244": {
+    "extra_wert_sonstig": 4
+   },
+   "NCT01855919": {
+    "extra_wert_sonstig": 4,
+    "extra_feld_ohne_goldwert": 32
+   },
+   "NCT02447991": {
+    "extra_wert_sonstig": 2
+   }
+  },
+  "zeitpunkt": {
+   "zeitpunkt_gleich": 63,
+   "zeitpunkt_abweichend": 3
+  },
+  "extra_im_text_je_art": {
+   "extra_wert_sonstig": 12,
+   "extra_gesamt": 90,
+   "rekorde_mit_nachbar": 26,
+   "rekorde_mit_extra": 26,
+   "extra_wert_aus_anderer_zeile": 2,
+   "extra_feld_ohne_goldwert": 76
+  },
+  "beispiele": [
+   {
+    "record_id": "bmv2:8ed5e4bc61bfffb0",
+    "studie": "NCT02447991",
+    "feld": "intervention_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 151.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 75.0
+     },
+     {
+      "feld": "intervention_events",
+      "wert": 59.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 39.0
+     },
+     {
+      "feld": "comparator_events",
+      "wert": 33.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "up to 2 hours",
+    "zeitpunkt_ziel": "1 hour after taking study medication"
+   },
+   {
+    "record_id": "bmv2:8ed5e4bc61bfffb0",
+    "studie": "NCT02447991",
+    "feld": "comparator_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 89.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 75.0
+     },
+     {
+      "feld": "intervention_events",
+      "wert": 59.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 39.0
+     },
+     {
+      "feld": "comparator_events",
+      "wert": 33.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "up to 2 hours",
+    "zeitpunkt_ziel": "1 hour after taking study medication"
+   },
+   {
+    "record_id": "bmv2:10531c24f730f552",
+    "studie": "NCT00941798",
+    "feld": "intervention_events",
+    "kategorie": "wert_aus_anderer_zeile",
+    "wert": 2.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 749.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 759.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Up to 21 months",
+    "zeitpunkt_ziel": "Up to 21 months"
+   },
+   {
+    "record_id": "bmv2:10531c24f730f552",
+    "studie": "NCT00941798",
+    "feld": "comparator_events",
+    "kategorie": "wert_aus_anderer_zeile",
+    "wert": 6.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 749.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 759.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Up to 21 months",
+    "zeitpunkt_ziel": "Up to 21 months"
+   },
+   {
+    "record_id": "bmv2:36cd40e65c199243",
+    "studie": "NCT00941798",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.06,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 674.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 699.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Final visit",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+   },
+   {
+    "record_id": "bmv2:36cd40e65c199243",
+    "studie": "NCT00941798",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.07,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 674.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 699.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Final visit",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+   },
+   {
+    "record_id": "bmv2:846a886537986d36",
+    "studie": "NCT00941798",
+    "feld": "intervention_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 730.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 731.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 749.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+   },
+   {
+    "record_id": "bmv2:846a886537986d36",
+    "studie": "NCT00941798",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 22.3,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 731.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 749.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+   },
+   {
+    "record_id": "bmv2:846a886537986d36",
+    "studie": "NCT00941798",
+    "feld": "comparator_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 746.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 731.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 749.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+   },
+   {
+    "record_id": "bmv2:846a886537986d36",
+    "studie": "NCT00941798",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 18.4,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 731.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 749.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+   },
+   {
+    "record_id": "bmv2:b6a87f96cb7e06e5",
+    "studie": "NCT00941798",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 27.1,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 731.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 749.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)"
+   },
+   {
+    "record_id": "bmv2:b6a87f96cb7e06e5",
+    "studie": "NCT00941798",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 19.5,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 731.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 749.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)"
+   },
+   {
+    "record_id": "bmv2:ed1c18d8891f1a2d",
+    "studie": "NCT00941798",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.55,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 675.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 687.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Final visit",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+   },
+   {
+    "record_id": "bmv2:ed1c18d8891f1a2d",
+    "studie": "NCT00941798",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.32,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 675.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 687.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Final visit",
+    "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+   },
+   {
+    "record_id": "bmv2:e1203dba3eb468bc",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -2.77,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:e1203dba3eb468bc",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 11.92,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:e1203dba3eb468bc",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -2.22,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:e1203dba3eb468bc",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 12.743,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:718b4a9599593322",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -5.53,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:718b4a9599593322",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 12.037,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:718b4a9599593322",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -2.22,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:718b4a9599593322",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 12.743,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:69ca6197c0099cf3",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.92,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:69ca6197c0099cf3",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 7.898,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:69ca6197c0099cf3",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -1.61,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:69ca6197c0099cf3",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.417,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:9134e16d438f6dac",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -1.58,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:9134e16d438f6dac",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 7.842,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:9134e16d438f6dac",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -1.61,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:9134e16d438f6dac",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.417,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+   },
+   {
+    "record_id": "bmv2:08d962d404b2a772",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.61,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:08d962d404b2a772",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 12.081,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:08d962d404b2a772",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.25,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:08d962d404b2a772",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 11.717,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:0e0be4ea9cabdb79",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -2.18,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:0e0be4ea9cabdb79",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 11.134,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:0e0be4ea9cabdb79",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.25,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:0e0be4ea9cabdb79",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 11.717,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:334e1977ac7d1136",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.19,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:334e1977ac7d1136",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 7.542,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:334e1977ac7d1136",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -1.13,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:334e1977ac7d1136",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.81,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+   },
+   {
+    "record_id": "bmv2:a02dc00860c85cc4",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 3.18,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:a02dc00860c85cc4",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.917,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:a02dc00860c85cc4",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.07,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:a02dc00860c85cc4",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.205,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 257.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:bb871190a30ab8e2",
+    "studie": "NCT01648582",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 4.18,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:bb871190a30ab8e2",
+    "studie": "NCT01648582",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.336,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:bb871190a30ab8e2",
+    "studie": "NCT01648582",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.07,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:bb871190a30ab8e2",
+    "studie": "NCT01648582",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.205,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 258.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 253.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+    "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+   },
+   {
+    "record_id": "bmv2:6f90871230869353",
+    "studie": "NCT01791244",
+    "feld": "intervention_mean",
+    "kategorie": "wert_sonstig",
+    "wert": -2.44,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 38.0
+     },
+     {
+      "feld": "intervention_mean",
+      "wert": 35.19
+     },
+     {
+      "feld": "intervention_standard_deviation",
+      "wert": 24.38
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 39.0
+     },
+     {
+      "feld": "comparator_mean",
+      "wert": 30.48
+     },
+     {
+      "feld": "comparator_standard_deviation",
+      "wert": 20.94
+     }
+    ],
+    "zeitpunkt_vorhersage": "Change from baseline to month 12",
+    "zeitpunkt_ziel": "Baseline and Month 6"
+   },
+   {
+    "record_id": "bmv2:6f90871230869353",
+    "studie": "NCT01791244",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "wert_sonstig",
+    "wert": 19.38,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 38.0
+     },
+     {
+      "feld": "intervention_mean",
+      "wert": 35.19
+     },
+     {
+      "feld": "intervention_standard_deviation",
+      "wert": 24.38
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 39.0
+     },
+     {
+      "feld": "comparator_mean",
+      "wert": 30.48
+     },
+     {
+      "feld": "comparator_standard_deviation",
+      "wert": 20.94
+     }
+    ],
+    "zeitpunkt_vorhersage": "Change from baseline to month 12",
+    "zeitpunkt_ziel": "Baseline and Month 6"
+   },
+   {
+    "record_id": "bmv2:6f90871230869353",
+    "studie": "NCT01791244",
+    "feld": "comparator_mean",
+    "kategorie": "wert_sonstig",
+    "wert": -3.04,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 38.0
+     },
+     {
+      "feld": "intervention_mean",
+      "wert": 35.19
+     },
+     {
+      "feld": "intervention_standard_deviation",
+      "wert": 24.38
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 39.0
+     },
+     {
+      "feld": "comparator_mean",
+      "wert": 30.48
+     },
+     {
+      "feld": "comparator_standard_deviation",
+      "wert": 20.94
+     }
+    ],
+    "zeitpunkt_vorhersage": "Change from baseline to month 12",
+    "zeitpunkt_ziel": "Baseline and Month 6"
+   },
+   {
+    "record_id": "bmv2:6f90871230869353",
+    "studie": "NCT01791244",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "wert_sonstig",
+    "wert": 19.76,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 38.0
+     },
+     {
+      "feld": "intervention_mean",
+      "wert": 35.19
+     },
+     {
+      "feld": "intervention_standard_deviation",
+      "wert": 24.38
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 39.0
+     },
+     {
+      "feld": "comparator_mean",
+      "wert": 30.48
+     },
+     {
+      "feld": "comparator_standard_deviation",
+      "wert": 20.94
+     }
+    ],
+    "zeitpunkt_vorhersage": "Change from baseline to month 12",
+    "zeitpunkt_ziel": "Baseline and Month 6"
+   },
+   {
+    "record_id": "bmv2:5aa94f6ede9c5218",
+    "studie": "NCT01855919",
+    "feld": "intervention_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 209.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 14",
+    "zeitpunkt_ziel": "Week 14"
+   },
+   {
+    "record_id": "bmv2:5aa94f6ede9c5218",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 2.46,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 14",
+    "zeitpunkt_ziel": "Week 14"
+   },
+   {
+    "record_id": "bmv2:5aa94f6ede9c5218",
+    "studie": "NCT01855919",
+    "feld": "comparator_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 200.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 14",
+    "zeitpunkt_ziel": "Week 14"
+   },
+   {
+    "record_id": "bmv2:5aa94f6ede9c5218",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 2.76,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Week 14",
+    "zeitpunkt_ziel": "Week 14"
+   },
+   {
+    "record_id": "bmv2:5770c34bd8c3e745",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -2.25,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+   },
+   {
+    "record_id": "bmv2:5770c34bd8c3e745",
+    "studie": "NCT01855919",
+    "feld": "intervention_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 210.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+   },
+   {
+    "record_id": "bmv2:5770c34bd8c3e745",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -1.91,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+   },
+   {
+    "record_id": "bmv2:5770c34bd8c3e745",
+    "studie": "NCT01855919",
+    "feld": "comparator_group_size",
+    "kategorie": "wert_sonstig",
+    "wert": 202.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+   },
+   {
+    "record_id": "bmv2:a7fa54f63c9cc436",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 8.47,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+   },
+   {
+    "record_id": "bmv2:a7fa54f63c9cc436",
+    "studie": "NCT01855919",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.79,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+   },
+   {
+    "record_id": "bmv2:a7fa54f63c9cc436",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 7.2,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+   },
+   {
+    "record_id": "bmv2:a7fa54f63c9cc436",
+    "studie": "NCT01855919",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.8,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+   },
+   {
+    "record_id": "bmv2:b1c9a7fe776bab55",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 10.58,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Physical)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Role (Physical)"
+   },
+   {
+    "record_id": "bmv2:b1c9a7fe776bab55",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 10.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Physical)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Role (Physical)"
+   },
+   {
+    "record_id": "bmv2:430d5fa7f9568ad3",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 6.72,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | General Health",
+    "zeitpunkt_ziel": "Baseline, Week 14 | General Health"
+   },
+   {
+    "record_id": "bmv2:430d5fa7f9568ad3",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 3.78,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | General Health",
+    "zeitpunkt_ziel": "Baseline, Week 14 | General Health"
+   },
+   {
+    "record_id": "bmv2:2a7880cca65eb681",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 5.56,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+   },
+   {
+    "record_id": "bmv2:2a7880cca65eb681",
+    "studie": "NCT01855919",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.97,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+   },
+   {
+    "record_id": "bmv2:2a7880cca65eb681",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 4.41,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+   },
+   {
+    "record_id": "bmv2:2a7880cca65eb681",
+    "studie": "NCT01855919",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.97,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+   },
+   {
+    "record_id": "bmv2:740f0e90010a2851",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 6.4,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+   },
+   {
+    "record_id": "bmv2:740f0e90010a2851",
+    "studie": "NCT01855919",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 1.0,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+   },
+   {
+    "record_id": "bmv2:740f0e90010a2851",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 4.77,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+   },
+   {
+    "record_id": "bmv2:740f0e90010a2851",
+    "studie": "NCT01855919",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 1.01,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+   },
+   {
+    "record_id": "bmv2:3f7ea88798422fe8",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 5.78,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+   },
+   {
+    "record_id": "bmv2:3f7ea88798422fe8",
+    "studie": "NCT01855919",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 1.13,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+   },
+   {
+    "record_id": "bmv2:3f7ea88798422fe8",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 6.18,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+   },
+   {
+    "record_id": "bmv2:3f7ea88798422fe8",
+    "studie": "NCT01855919",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 1.14,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+   },
+   {
+    "record_id": "bmv2:199b4a50d1c5b4ad",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 5.63,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+   },
+   {
+    "record_id": "bmv2:199b4a50d1c5b4ad",
+    "studie": "NCT01855919",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.81,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+   },
+   {
+    "record_id": "bmv2:199b4a50d1c5b4ad",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 2.42,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+   },
+   {
+    "record_id": "bmv2:199b4a50d1c5b4ad",
+    "studie": "NCT01855919",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.82,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+   },
+   {
+    "record_id": "bmv2:83c6f356dc628902",
+    "studie": "NCT01855919",
+    "feld": "intervention_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.14,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+   },
+   {
+    "record_id": "bmv2:83c6f356dc628902",
+    "studie": "NCT01855919",
+    "feld": "intervention_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.01,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+   },
+   {
+    "record_id": "bmv2:83c6f356dc628902",
+    "studie": "NCT01855919",
+    "feld": "comparator_mean",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": -0.12,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+   },
+   {
+    "record_id": "bmv2:83c6f356dc628902",
+    "studie": "NCT01855919",
+    "feld": "comparator_standard_deviation",
+    "kategorie": "feld_ohne_goldwert",
+    "wert": 0.01,
+    "gold": [
+     {
+      "feld": "intervention_group_size",
+      "wert": 230.0
+     },
+     {
+      "feld": "comparator_group_size",
+      "wert": 226.0
+     }
+    ],
+    "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+    "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+   }
+  ]
+ },
+ "nach_split": {
+  "train": {
+   "gesamt": {
+    "zeilen": 43,
+    "gold_zellen": 150,
+    "vorhergesagt": 228,
+    "getroffen": 138,
+    "extra": 90,
+    "gold_bauformen": {
+     "comparator_group_size,intervention_group_size": 24,
+     "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 13,
+     "comparator_events,comparator_group_size,intervention_events,intervention_group_size": 6
+    },
+    "extra_im_text": 90,
+    "fehlend": 12
+   },
+   "extra_arten": {
+    "feld_ohne_goldwert": 76,
+    "wert_sonstig": 12,
+    "wert_aus_anderer_zeile": 2
+   },
+   "fehl_arten": {
+    "wert_falsch": 12
+   },
+   "je_feld": {
+    "comparator_events": {
+     "getroffen": 6,
+     "extra_wert_aus_anderer_zeile": 1
+    },
+    "comparator_group_size": {
+     "getroffen": 39,
+     "fehl_wert_falsch": 4,
+     "extra_wert_sonstig": 4
+    },
+    "comparator_mean": {
+     "getroffen": 12,
+     "extra_feld_ohne_goldwert": 23,
+     "fehl_wert_falsch": 1,
+     "extra_wert_sonstig": 1
+    },
+    "comparator_standard_deviation": {
+     "getroffen": 12,
+     "extra_feld_ohne_goldwert": 15,
+     "fehl_wert_falsch": 1,
+     "extra_wert_sonstig": 1
+    },
+    "intervention_events": {
+     "getroffen": 6,
+     "extra_wert_aus_anderer_zeile": 1
+    },
+    "intervention_group_size": {
+     "getroffen": 39,
+     "fehl_wert_falsch": 4,
+     "extra_wert_sonstig": 4
+    },
+    "intervention_mean": {
+     "getroffen": 12,
+     "extra_feld_ohne_goldwert": 23,
+     "fehl_wert_falsch": 1,
+     "extra_wert_sonstig": 1
+    },
+    "intervention_standard_deviation": {
+     "getroffen": 12,
+     "extra_feld_ohne_goldwert": 15,
+     "fehl_wert_falsch": 1,
+     "extra_wert_sonstig": 1
+    }
+   },
+   "je_studie": {
+    "NCT00941798": {
+     "extra_wert_aus_anderer_zeile": 2,
+     "extra_feld_ohne_goldwert": 8,
+     "extra_wert_sonstig": 2
+    },
+    "NCT01648582": {
+     "extra_feld_ohne_goldwert": 36
+    },
+    "NCT01791244": {
+     "extra_wert_sonstig": 4
+    },
+    "NCT01855919": {
+     "extra_wert_sonstig": 4,
+     "extra_feld_ohne_goldwert": 32
+    },
+    "NCT02447991": {
+     "extra_wert_sonstig": 2
+    }
+   },
+   "zeitpunkt": {
+    "zeitpunkt_gleich": 39,
+    "zeitpunkt_abweichend": 2
+   },
+   "extra_im_text_je_art": {
+    "extra_wert_sonstig": 12,
+    "extra_gesamt": 90,
+    "rekorde_mit_nachbar": 26,
+    "rekorde_mit_extra": 26,
+    "extra_wert_aus_anderer_zeile": 2,
+    "extra_feld_ohne_goldwert": 76
+   },
+   "beispiele": [
+    {
+     "record_id": "bmv2:8ed5e4bc61bfffb0",
+     "studie": "NCT02447991",
+     "feld": "intervention_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 151.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 75.0
+      },
+      {
+       "feld": "intervention_events",
+       "wert": 59.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 39.0
+      },
+      {
+       "feld": "comparator_events",
+       "wert": 33.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "up to 2 hours",
+     "zeitpunkt_ziel": "1 hour after taking study medication"
+    },
+    {
+     "record_id": "bmv2:8ed5e4bc61bfffb0",
+     "studie": "NCT02447991",
+     "feld": "comparator_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 89.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 75.0
+      },
+      {
+       "feld": "intervention_events",
+       "wert": 59.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 39.0
+      },
+      {
+       "feld": "comparator_events",
+       "wert": 33.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "up to 2 hours",
+     "zeitpunkt_ziel": "1 hour after taking study medication"
+    },
+    {
+     "record_id": "bmv2:10531c24f730f552",
+     "studie": "NCT00941798",
+     "feld": "intervention_events",
+     "kategorie": "wert_aus_anderer_zeile",
+     "wert": 2.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 749.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 759.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Up to 21 months",
+     "zeitpunkt_ziel": "Up to 21 months"
+    },
+    {
+     "record_id": "bmv2:10531c24f730f552",
+     "studie": "NCT00941798",
+     "feld": "comparator_events",
+     "kategorie": "wert_aus_anderer_zeile",
+     "wert": 6.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 749.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 759.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Up to 21 months",
+     "zeitpunkt_ziel": "Up to 21 months"
+    },
+    {
+     "record_id": "bmv2:36cd40e65c199243",
+     "studie": "NCT00941798",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.06,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 674.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 699.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Final visit",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+    },
+    {
+     "record_id": "bmv2:36cd40e65c199243",
+     "studie": "NCT00941798",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.07,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 674.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 699.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Final visit",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+    },
+    {
+     "record_id": "bmv2:846a886537986d36",
+     "studie": "NCT00941798",
+     "feld": "intervention_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 730.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 731.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 749.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+    },
+    {
+     "record_id": "bmv2:846a886537986d36",
+     "studie": "NCT00941798",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 22.3,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 731.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 749.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+    },
+    {
+     "record_id": "bmv2:846a886537986d36",
+     "studie": "NCT00941798",
+     "feld": "comparator_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 746.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 731.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 749.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+    },
+    {
+     "record_id": "bmv2:846a886537986d36",
+     "studie": "NCT00941798",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 18.4,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 731.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 749.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Morning (n = 730, 746)"
+    },
+    {
+     "record_id": "bmv2:b6a87f96cb7e06e5",
+     "studie": "NCT00941798",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 27.1,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 731.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 749.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)"
+    },
+    {
+     "record_id": "bmv2:b6a87f96cb7e06e5",
+     "studie": "NCT00941798",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 19.5,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 731.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 749.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months) | Daytime (n = 731, 749)"
+    },
+    {
+     "record_id": "bmv2:ed1c18d8891f1a2d",
+     "studie": "NCT00941798",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.55,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 675.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 687.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Final visit",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+    },
+    {
+     "record_id": "bmv2:ed1c18d8891f1a2d",
+     "studie": "NCT00941798",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.32,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 675.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 687.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Final visit",
+     "zeitpunkt_ziel": "Baseline to the end of treatment (varying durations, up to 21 months)"
+    },
+    {
+     "record_id": "bmv2:e1203dba3eb468bc",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -2.77,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:e1203dba3eb468bc",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 11.92,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:e1203dba3eb468bc",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -2.22,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:e1203dba3eb468bc",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 12.743,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:718b4a9599593322",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -5.53,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:718b4a9599593322",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 12.037,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:718b4a9599593322",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -2.22,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:718b4a9599593322",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 12.743,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:69ca6197c0099cf3",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.92,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:69ca6197c0099cf3",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 7.898,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:69ca6197c0099cf3",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -1.61,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:69ca6197c0099cf3",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.417,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:9134e16d438f6dac",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -1.58,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:9134e16d438f6dac",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 7.842,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:9134e16d438f6dac",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -1.61,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:9134e16d438f6dac",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.417,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+    },
+    {
+     "record_id": "bmv2:08d962d404b2a772",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.61,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:08d962d404b2a772",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 12.081,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:08d962d404b2a772",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.25,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:08d962d404b2a772",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 11.717,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:0e0be4ea9cabdb79",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -2.18,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:0e0be4ea9cabdb79",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 11.134,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:0e0be4ea9cabdb79",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.25,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:0e0be4ea9cabdb79",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 11.717,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:334e1977ac7d1136",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.19,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:334e1977ac7d1136",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 7.542,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:334e1977ac7d1136",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -1.13,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:334e1977ac7d1136",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.81,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+    },
+    {
+     "record_id": "bmv2:a02dc00860c85cc4",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 3.18,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:a02dc00860c85cc4",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.917,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:a02dc00860c85cc4",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.07,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:a02dc00860c85cc4",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.205,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 257.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:bb871190a30ab8e2",
+     "studie": "NCT01648582",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 4.18,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:bb871190a30ab8e2",
+     "studie": "NCT01648582",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.336,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:bb871190a30ab8e2",
+     "studie": "NCT01648582",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.07,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:bb871190a30ab8e2",
+     "studie": "NCT01648582",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.205,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 258.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 253.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52",
+     "zeitpunkt_ziel": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+    },
+    {
+     "record_id": "bmv2:6f90871230869353",
+     "studie": "NCT01791244",
+     "feld": "intervention_mean",
+     "kategorie": "wert_sonstig",
+     "wert": -2.44,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 38.0
+      },
+      {
+       "feld": "intervention_mean",
+       "wert": 35.19
+      },
+      {
+       "feld": "intervention_standard_deviation",
+       "wert": 24.38
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 39.0
+      },
+      {
+       "feld": "comparator_mean",
+       "wert": 30.48
+      },
+      {
+       "feld": "comparator_standard_deviation",
+       "wert": 20.94
+      }
+     ],
+     "zeitpunkt_vorhersage": "Change from baseline to month 12",
+     "zeitpunkt_ziel": "Baseline and Month 6"
+    },
+    {
+     "record_id": "bmv2:6f90871230869353",
+     "studie": "NCT01791244",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "wert_sonstig",
+     "wert": 19.38,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 38.0
+      },
+      {
+       "feld": "intervention_mean",
+       "wert": 35.19
+      },
+      {
+       "feld": "intervention_standard_deviation",
+       "wert": 24.38
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 39.0
+      },
+      {
+       "feld": "comparator_mean",
+       "wert": 30.48
+      },
+      {
+       "feld": "comparator_standard_deviation",
+       "wert": 20.94
+      }
+     ],
+     "zeitpunkt_vorhersage": "Change from baseline to month 12",
+     "zeitpunkt_ziel": "Baseline and Month 6"
+    },
+    {
+     "record_id": "bmv2:6f90871230869353",
+     "studie": "NCT01791244",
+     "feld": "comparator_mean",
+     "kategorie": "wert_sonstig",
+     "wert": -3.04,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 38.0
+      },
+      {
+       "feld": "intervention_mean",
+       "wert": 35.19
+      },
+      {
+       "feld": "intervention_standard_deviation",
+       "wert": 24.38
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 39.0
+      },
+      {
+       "feld": "comparator_mean",
+       "wert": 30.48
+      },
+      {
+       "feld": "comparator_standard_deviation",
+       "wert": 20.94
+      }
+     ],
+     "zeitpunkt_vorhersage": "Change from baseline to month 12",
+     "zeitpunkt_ziel": "Baseline and Month 6"
+    },
+    {
+     "record_id": "bmv2:6f90871230869353",
+     "studie": "NCT01791244",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "wert_sonstig",
+     "wert": 19.76,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 38.0
+      },
+      {
+       "feld": "intervention_mean",
+       "wert": 35.19
+      },
+      {
+       "feld": "intervention_standard_deviation",
+       "wert": 24.38
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 39.0
+      },
+      {
+       "feld": "comparator_mean",
+       "wert": 30.48
+      },
+      {
+       "feld": "comparator_standard_deviation",
+       "wert": 20.94
+      }
+     ],
+     "zeitpunkt_vorhersage": "Change from baseline to month 12",
+     "zeitpunkt_ziel": "Baseline and Month 6"
+    },
+    {
+     "record_id": "bmv2:5aa94f6ede9c5218",
+     "studie": "NCT01855919",
+     "feld": "intervention_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 209.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 14",
+     "zeitpunkt_ziel": "Week 14"
+    },
+    {
+     "record_id": "bmv2:5aa94f6ede9c5218",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 2.46,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 14",
+     "zeitpunkt_ziel": "Week 14"
+    },
+    {
+     "record_id": "bmv2:5aa94f6ede9c5218",
+     "studie": "NCT01855919",
+     "feld": "comparator_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 200.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 14",
+     "zeitpunkt_ziel": "Week 14"
+    },
+    {
+     "record_id": "bmv2:5aa94f6ede9c5218",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 2.76,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Week 14",
+     "zeitpunkt_ziel": "Week 14"
+    },
+    {
+     "record_id": "bmv2:5770c34bd8c3e745",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -2.25,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+    },
+    {
+     "record_id": "bmv2:5770c34bd8c3e745",
+     "studie": "NCT01855919",
+     "feld": "intervention_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 210.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+    },
+    {
+     "record_id": "bmv2:5770c34bd8c3e745",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -1.91,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+    },
+    {
+     "record_id": "bmv2:5770c34bd8c3e745",
+     "studie": "NCT01855919",
+     "feld": "comparator_group_size",
+     "kategorie": "wert_sonstig",
+     "wert": 202.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Worst Pain",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Worst Pain"
+    },
+    {
+     "record_id": "bmv2:a7fa54f63c9cc436",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 8.47,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+    },
+    {
+     "record_id": "bmv2:a7fa54f63c9cc436",
+     "studie": "NCT01855919",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.79,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+    },
+    {
+     "record_id": "bmv2:a7fa54f63c9cc436",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 7.2,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+    },
+    {
+     "record_id": "bmv2:a7fa54f63c9cc436",
+     "studie": "NCT01855919",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.8,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Physical Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Physical Functioning"
+    },
+    {
+     "record_id": "bmv2:b1c9a7fe776bab55",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 10.58,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Physical)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Role (Physical)"
+    },
+    {
+     "record_id": "bmv2:b1c9a7fe776bab55",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 10.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Physical)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Role (Physical)"
+    },
+    {
+     "record_id": "bmv2:430d5fa7f9568ad3",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 6.72,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | General Health",
+     "zeitpunkt_ziel": "Baseline, Week 14 | General Health"
+    },
+    {
+     "record_id": "bmv2:430d5fa7f9568ad3",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 3.78,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | General Health",
+     "zeitpunkt_ziel": "Baseline, Week 14 | General Health"
+    },
+    {
+     "record_id": "bmv2:2a7880cca65eb681",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 5.56,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+    },
+    {
+     "record_id": "bmv2:2a7880cca65eb681",
+     "studie": "NCT01855919",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.97,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+    },
+    {
+     "record_id": "bmv2:2a7880cca65eb681",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 4.41,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+    },
+    {
+     "record_id": "bmv2:2a7880cca65eb681",
+     "studie": "NCT01855919",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.97,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Vitality",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Vitality"
+    },
+    {
+     "record_id": "bmv2:740f0e90010a2851",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 6.4,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+    },
+    {
+     "record_id": "bmv2:740f0e90010a2851",
+     "studie": "NCT01855919",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 1.0,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+    },
+    {
+     "record_id": "bmv2:740f0e90010a2851",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 4.77,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+    },
+    {
+     "record_id": "bmv2:740f0e90010a2851",
+     "studie": "NCT01855919",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 1.01,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Social Functioning",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Social Functioning"
+    },
+    {
+     "record_id": "bmv2:3f7ea88798422fe8",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 5.78,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+    },
+    {
+     "record_id": "bmv2:3f7ea88798422fe8",
+     "studie": "NCT01855919",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 1.13,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+    },
+    {
+     "record_id": "bmv2:3f7ea88798422fe8",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 6.18,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+    },
+    {
+     "record_id": "bmv2:3f7ea88798422fe8",
+     "studie": "NCT01855919",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 1.14,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Role (Emotional)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Role (Emotional)"
+    },
+    {
+     "record_id": "bmv2:199b4a50d1c5b4ad",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 5.63,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+    },
+    {
+     "record_id": "bmv2:199b4a50d1c5b4ad",
+     "studie": "NCT01855919",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.81,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+    },
+    {
+     "record_id": "bmv2:199b4a50d1c5b4ad",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 2.42,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+    },
+    {
+     "record_id": "bmv2:199b4a50d1c5b4ad",
+     "studie": "NCT01855919",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.82,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Mental Health",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Mental Health"
+    },
+    {
+     "record_id": "bmv2:83c6f356dc628902",
+     "studie": "NCT01855919",
+     "feld": "intervention_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.14,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+    },
+    {
+     "record_id": "bmv2:83c6f356dc628902",
+     "studie": "NCT01855919",
+     "feld": "intervention_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.01,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+    },
+    {
+     "record_id": "bmv2:83c6f356dc628902",
+     "studie": "NCT01855919",
+     "feld": "comparator_mean",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": -0.12,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+    },
+    {
+     "record_id": "bmv2:83c6f356dc628902",
+     "studie": "NCT01855919",
+     "feld": "comparator_standard_deviation",
+     "kategorie": "feld_ohne_goldwert",
+     "wert": 0.01,
+     "gold": [
+      {
+       "feld": "intervention_group_size",
+       "wert": 230.0
+      },
+      {
+       "feld": "comparator_group_size",
+       "wert": 226.0
+      }
+     ],
+     "zeitpunkt_vorhersage": "Baseline, Week 14 | Work activity impairment (n=230, 226)",
+     "zeitpunkt_ziel": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+    }
+   ]
+  },
+  "dev": {
+   "gesamt": {
+    "zeilen": 25,
+    "gold_zellen": 104,
+    "vorhergesagt": 104,
+    "getroffen": 104,
+    "extra": 0,
+    "gold_bauformen": {
+     "comparator_events,comparator_group_size,intervention_events,intervention_group_size": 23,
+     "comparator_group_size,comparator_mean,comparator_standard_deviation,intervention_group_size,intervention_mean,intervention_standard_deviation": 2
+    },
+    "extra_im_text": 0,
+    "fehlend": 0
+   },
+   "extra_arten": {},
+   "fehl_arten": {},
+   "je_feld": {
+    "comparator_events": {
+     "getroffen": 23
+    },
+    "comparator_group_size": {
+     "getroffen": 25
+    },
+    "comparator_mean": {
+     "getroffen": 2
+    },
+    "comparator_standard_deviation": {
+     "getroffen": 2
+    },
+    "intervention_events": {
+     "getroffen": 23
+    },
+    "intervention_group_size": {
+     "getroffen": 25
+    },
+    "intervention_mean": {
+     "getroffen": 2
+    },
+    "intervention_standard_deviation": {
+     "getroffen": 2
+    }
+   },
+   "je_studie": {},
+   "zeitpunkt": {
+    "zeitpunkt_gleich": 24,
+    "zeitpunkt_abweichend": 1
+   },
+   "extra_im_text_je_art": {},
+   "beispiele": []
+  }
+ },
+ "splits": [
+  "train",
+  "dev"
+ ]
+}
