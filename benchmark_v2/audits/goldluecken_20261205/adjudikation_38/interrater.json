@@ -1,0 +1,38 @@
+{
+ "faelle": 38,
+ "vollstaendig_bewertet_a": 0,
+ "vollstaendig_bewertet_b": 0,
+ "status": "nicht auswertbar",
+ "kriterien": {
+  "vollstaendig": {
+   "bewertete_paare": 0,
+   "nur_eine_seite": 0,
+   "uebereinstimmung": 0.0,
+   "kappa": 0.0,
+   "ungueltige_werte": 0,
+   "verteilung_a": {},
+   "verteilung_b": {}
+  },
+  "korrekt": {
+   "bewertete_paare": 0,
+   "nur_eine_seite": 0,
+   "uebereinstimmung": 0.0,
+   "kappa": 0.0,
+   "ungueltige_werte": 0,
+   "verteilung_a": {},
+   "verteilung_b": {}
+  },
+  "statistiktyp_eindeutig": {
+   "bewertete_paare": 0,
+   "nur_eine_seite": 0,
+   "uebereinstimmung": 0.0,
+   "kappa": 0.0,
+   "ungueltige_werte": 0,
+   "verteilung_a": {},
+   "verteilung_b": {}
+  }
+ },
+ "konflikte": [],
+ "konfliktquote": 0.0,
+ "hinweis": "Kappa auf einer gezielten Typkonflikt-Auswahl beschreibt die Beurteilbarkeit dieser 38 Faelle, nicht des gesamten Goldstandards."
+}

@@ -84,3 +84,12 @@ belegt, die Differenz von eins bleibt offen.
 Unabhaengige Pruefung, in dieser Reihenfolge: 38 Auditfaelle blind, 20
 Kontrollfaelle blind, danach Fehlerursachen. Keine Modelllaeufe, keine
 Prompt-Aenderung, keine Gold-Aenderung bis dahin.
+
+## Keine Hochrechnung aus der Audit-Auswahl
+
+Die 38 Auditfaelle sind gezielte Typkonflikte, keine Zufallsstichprobe der 209
+Records. Aussagen wie „X von 38 Faellen fehlerhaft, also Y Prozent des Goldes“
+sind damit unzulaessig. Zulaessig ist nur: „in dieser gezielten Auswahl sind X
+von 38 Faellen so und so beurteilt“. Repraesentative Aussagen ueber den
+Goldstandard brauchen eine gezogene Stichprobe mit vorab festgelegtem Rahmen,
+Seed und Umfang.

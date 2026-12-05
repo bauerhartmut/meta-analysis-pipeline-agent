@@ -1,0 +1,13 @@
+{
+ "snapshot_id": "2026-12-05_2134",
+ "status": "leer",
+ "korrekturen": 0,
+ "nach_art": {},
+ "nach_status": {},
+ "pruefungen": [],
+ "zusammenfassung": {
+  "bestanden": 0,
+  "gesamt": 0
+ },
+ "hinweis": "Der Snapshot bleibt unveraendert. Korrekturen sind Vorschlaege fuer eine neue Goldversion, keine Aenderung am kanonischen Stand."
+}
