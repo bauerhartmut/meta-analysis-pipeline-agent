@@ -22,6 +22,12 @@ Fehlerklassen statt vier identischer Versuche, Backoff mit Full Jitter,
 adaptive Parallelitaet bei 429/503, und der Prozess endet mit Exit 5, solange
 ein Auftrag aufgegeben wurde. Jeder Aufruf wird in `aufrufe.jsonl` mit
 `finish_reason`, `reasoning_tokens`, Latenz und Klasse protokolliert.
+
+Erledigt ist nur eine Antwort mit **lesbarem** Inhalt: hat die Antwort Text,
+aber kein JSON-Objekt mit Zellenliste, endet der Auftrag als
+`inhalt_unlesbar` (Exit 7). Sonst zaehlt eine unlesbare Antwort als Erfolg und
+das Problem klebt eine Ebene hoeher — genau der Defekt, der die 20 leeren
+Antworten kleben liess.
 """
 
 from __future__ import annotations
@@ -84,6 +90,17 @@ def payload_hash(spec: dict, prompt: str) -> str:
         ensure_ascii=False,
     )
     return hashlib.sha256(roh.encode("utf-8")).hexdigest()
+
+
+def inhalt_lesbar(ergebnis: dict) -> bool:
+    """Hat die Antwort ein JSON-Objekt mit einer Zellenliste?
+
+    Eine leere Zellenliste bleibt lesbar — Felder duerfen ausgelassen werden,
+    das ist ein Ergebnis. Prosa oder abgebrochenes JSON ist es nicht: der
+    Auftrag endet dann als `inhalt_unlesbar` und nicht als `ok`.
+    """
+    _zellen, fehler = R.parse_cells(str(ergebnis.get("content") or ""))
+    return not (R.json_kaputt(fehler) or fehler == "keine_zellen")
 
 
 def lade_records() -> list[dict]:
@@ -207,15 +224,18 @@ def main() -> int:
     plan = reihenfolge(records, args.seed)
 
     kennungen = [f"{rec['record_id']}|{arm}" for rec, arm in plan]
-    zustand = Z.lade_zustand(kennungen, journal=journal, antworten=ziel_datei)
+    zustand = Z.lade_zustand(kennungen, journal=journal, antworten=ziel_datei,
+                             pruefe_inhalt=inhalt_lesbar)
     ausstehend = [
         (rec, arm)
         for (rec, arm), kennung in zip(plan, kennungen)
-        if zustand[kennung]["zustand"] is not Z.Zustand.OK
+        if zustand[kennung]["zustand"] is Z.Zustand.OFFEN
     ]
     fehlschlaege_frueher = [k for k in kennungen if zustand[k]["grund_frueher"]]
+    unlesbar_frueher = [k for k in kennungen if zustand[k]["zustand"] is Z.Zustand.INHALT_UNLESBAR]
     print(
-        f"{len(plan) - len(ausstehend)} erledigt, {len(ausstehend)} offen "
+        f"{len(plan) - len(ausstehend) - len(unlesbar_frueher)} erledigt, "
+        f"{len(unlesbar_frueher)} unlesbar, {len(ausstehend)} offen "
         f"(davon {len(fehlschlaege_frueher)} mit frueherem Fehlschlag), {args.workers} Threads",
         flush=True,
     )
@@ -272,6 +292,7 @@ def main() -> int:
         protokoll=Z.Protokoll(LAUF / "aufrufe.jsonl"),
         bei_erfolg=bei_erfolg,
         parallel=args.workers,
+        pruefe_inhalt=inhalt_lesbar,
     )
     zusammenfassung = bericht.als_dict()
     zusammenfassung.update(
@@ -291,6 +312,8 @@ def main() -> int:
     )
     for f in zusammenfassung["fehlgeschlagen"]:
         print(f"  aufgegeben: {f['kennung']} nach {f['versuche']} Versuchen: {f['grund']}", flush=True)
+    for u in zusammenfassung.get("unlesbar", []):
+        print(f"  unlesbar: {u['kennung']} (Inhalt ohne lesbares JSON)", flush=True)
     return bericht.exit_code
 
 

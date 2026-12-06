@@ -13,8 +13,13 @@ Dieses Modul trennt die Entscheidungen vom Netzzugriff:
 
 - `klassifiziere` ordnet jedem Versuch eine Klasse zu (ok, voruebergehend,
   dauerhaft, leer). `leer` ist der Fall, in dem eine identische Wiederholung
-  nichts bringt: HTTP 200 ohne Inhalt, typisch bei erschoepftem Tokenlimit mit
-  Reasoning-Anteil (`finish_reason == "length"`).
+  nichts bringt: HTTP 200 ohne Inhalt. Der Replay des 190er-Laufs zeigt, dass
+  diese Antworten nach 0,11-0,16 s kamen — das Modell hat nicht gerechnet, also
+  ist weder ein erschoepftes Tokenlimit noch ein Reasoning-Budget die Ursache.
+  `leer` heisst hier: dieselbe Anfrage noch einmal zu senden ist sinnlos.
+- `pruefe_inhalt` trennt "Inhalt da" von "Inhalt lesbar". Eine Antwort mit
+  Inhalt, die der Parser nicht liest, wird `inhalt_unlesbar` — nicht `ok`, sonst
+  gilt sie als erledigt und dasselbe Problem klebt eine Ebene hoeher.
 - `wartezeit` rechnet den Backoff mit Full Jitter und laesst ein laengeres
   `Retry-After` gewinnen.
 - `Drossel` senkt die Parallelitaet bei 429/503 und erholt sie langsam.
@@ -50,11 +55,12 @@ class Klasse(str, Enum):
 class Zustand(str, Enum):
     OFFEN = "offen"
     OK = "ok"
+    INHALT_UNLESBAR = "inhalt_unlesbar"
     VORUEBERGEHEND_FEHLGESCHLAGEN = "voruebergehend_fehlgeschlagen"
     ENDGUELTIG_FEHLGESCHLAGEN = "endgueltig_fehlgeschlagen"
 
 
-ENDGUELTIG = (Zustand.OK, Zustand.ENDGUELTIG_FEHLGESCHLAGEN)
+ENDGUELTIG = (Zustand.OK, Zustand.INHALT_UNLESBAR, Zustand.ENDGUELTIG_FEHLGESCHLAGEN)
 
 # 408 Anfrage-Timeout, 425 Too Early, 429 Rate Limit; 5xx sind Serverfehler.
 VORUEBERGEHEND_HTTP = frozenset({408, 425, 429, 500, 501, 502, 503, 504, 507, 509})
@@ -201,11 +207,18 @@ class Bericht:
 
     @property
     def exit_code(self) -> int:
-        """0 nur, wenn jeder Auftrag mit Inhalt beantwortet wurde."""
+        """0 nur, wenn jeder Auftrag mit lesbarem Inhalt beantwortet wurde.
+
+        6 = ein Auftrag ist nicht terminal (regulaer nicht erreichbar),
+        5 = ein Auftrag wurde aufgegeben,
+        7 = Inhalt vorhanden, aber nicht lesbar (eigener Zustand, kein `ok`).
+        """
         if any(not a.ist_endgueltig for a in self.auftraege):
             return 6
         if any(a.zustand is Zustand.ENDGUELTIG_FEHLGESCHLAGEN for a in self.auftraege):
             return 5
+        if any(a.zustand is Zustand.INHALT_UNLESBAR for a in self.auftraege):
+            return 7
         return 0
 
     def als_dict(self) -> dict:
@@ -221,6 +234,11 @@ class Bericht:
                 {"kennung": a.kennung, "versuche": a.versuche, "klasse": a.letzte_klasse, "grund": a.grund}
                 for a in self.auftraege
                 if a.zustand is Zustand.ENDGUELTIG_FEHLGESCHLAGEN
+            ],
+            "unlesbar": [
+                {"kennung": a.kennung, "versuche": a.versuche, "grund": a.grund}
+                for a in self.auftraege
+                if a.zustand is Zustand.INHALT_UNLESBAR
             ],
         }
 
@@ -246,6 +264,7 @@ class Protokoll:
             "arm": auftrag.arm,
             "versuch": auftrag.versuche,
             "klasse": klasse.value,
+            "zustand": auftrag.zustand.value,
             "grund": grund,
             "http_status": ergebnis.get("http_status"),
             "finish_reason": ergebnis.get("finish_reason"),
@@ -266,8 +285,15 @@ class Protokoll:
 
 def bearbeite(auftrag: Auftrag, ruf, politik: Politik, drossel: Drossel,
               protokoll: Protokoll | None = None, bei_erfolg=None,
-              rnd: random.Random | None = None, schlafe=time.sleep) -> None:
-    """Ein Auftrag bis zum endgueltigen Zustand; wiederholt nach Klasse."""
+              rnd: random.Random | None = None, schlafe=time.sleep,
+              pruefe_inhalt=None) -> None:
+    """Ein Auftrag bis zum endgueltigen Zustand; wiederholt nach Klasse.
+
+    `pruefe_inhalt` bekommt das Ergebnis eines HTTP-200-Aufrufs und sagt, ob der
+    Inhalt lesbar ist. Sagt es nein, endet der Auftrag als `inhalt_unlesbar`:
+    die Antwort ist da, aber unbrauchbar — weder Erfolg noch Netzfehler, und
+    eine identische Wiederholung aendert daran nichts.
+    """
     rnd = rnd or random
     while True:
         auftrag.versuche += 1
@@ -286,6 +312,14 @@ def bearbeite(auftrag: Auftrag, ruf, politik: Politik, drossel: Drossel,
         drossel.melde(klasse, ergebnis.get("http_status"))
         auftrag.letzte_klasse = klasse.value
         auftrag.grund = grund
+
+        if klasse is Klasse.OK and pruefe_inhalt is not None and not pruefe_inhalt(ergebnis):
+            auftrag.zustand = Zustand.INHALT_UNLESBAR
+            auftrag.grund = "Inhalt vorhanden, aber nicht lesbar"
+            if protokoll:
+                protokoll.schreibe(auftrag, ergebnis, klasse, auftrag.grund,
+                                   dauer_s=dauer, parallelitaet=drossel.ziel)
+            return
 
         if klasse is Klasse.OK:
             auftrag.zustand = Zustand.OK
@@ -320,7 +354,8 @@ def bearbeite(auftrag: Auftrag, ruf, politik: Politik, drossel: Drossel,
 def verarbeite(auftraege: list[Auftrag], ruf, politik: Politik | None = None,
                protokoll: Protokoll | None = None, bei_erfolg=None,
                rnd: random.Random | None = None, schlafe=time.sleep,
-               drossel: Drossel | None = None, parallel: int | None = None) -> Bericht:
+               drossel: Drossel | None = None, parallel: int | None = None,
+               pruefe_inhalt=None) -> Bericht:
     """Faehrt alle Auftraege ab, bis jeder endgueltig ist.
 
     Die Anzahl der Threads ist `parallel` (Standard `politik.max_parallel`);
@@ -338,7 +373,8 @@ def verarbeite(auftraege: list[Auftrag], ruf, politik: Politik | None = None,
 
     with cf.ThreadPoolExecutor(max_workers=parallel) as pool:
         futures = {
-            pool.submit(bearbeite, a, ruf, politik, drossel, protokoll, bei_erfolg, rnd, schlafe): a
+            pool.submit(bearbeite, a, ruf, politik, drossel, protokoll, bei_erfolg, rnd,
+                        schlafe, pruefe_inhalt): a
             for a in offen
         }
         for fut in cf.as_completed(futures):
@@ -364,11 +400,13 @@ def _letzte_je_kennung(pfad: Path) -> dict[str, dict]:
 
 
 def lade_zustand(kennungen: list[str], journal: Path | None = None,
-                 antworten: Path | None = None) -> dict[str, dict]:
+                 antworten: Path | None = None, pruefe_inhalt=None) -> dict[str, dict]:
     """Startzustand je Auftrag aus Antwortdatei und Journal.
 
     Regeln:
-    - Antwort mit Inhalt -> `ok` (erledigt, wird nicht wiederholt).
+    - Antwort mit **lesbarem** Inhalt -> `ok` (erledigt, wird nicht wiederholt).
+    - Antwort mit unlesbarem Inhalt -> `inhalt_unlesbar` (terminal, aber nicht
+      `ok`; `pruefe_inhalt` entscheidet, was lesbar heisst).
     - Antwort ohne Inhalt -> `offen`. Ein frueherer Fehlschlag wird also
       **wieder geoeffnet**; genau das verhinderte der alte Runner, weil er
       jede geschriebene Zeile als erledigt ansah.
@@ -383,8 +421,12 @@ def lade_zustand(kennungen: list[str], journal: Path | None = None,
                 continue
             d = json.loads(zeile)
             kennung = f"{d.get('record_id')}|{d.get('arm')}"
-            if kennung in zustand and str(d.get("content") or "").strip():
-                zustand[kennung]["zustand"] = Zustand.OK
+            if kennung not in zustand:
+                continue
+            if not str(d.get("content") or "").strip():
+                continue
+            lesbar = pruefe_inhalt is None or pruefe_inhalt(d)
+            zustand[kennung]["zustand"] = Zustand.OK if lesbar else Zustand.INHALT_UNLESBAR
     if journal:
         for kennung, d in _letzte_je_kennung(journal).items():
             if kennung in zustand:

@@ -153,7 +153,48 @@ def test_protokoll_haelt_finish_reason_und_tokens_fest(tmp_path: Path):
     assert zeile["reasoning_tokens"] == 8000
     assert zeile["completion_tokens"] == 8192
     assert zeile["klasse"] == "leer"
+    assert zeile["zustand"] == "offen"
     assert "content" not in zeile and "prompt" not in zeile
+
+
+def test_inhalt_ohne_lesbares_json_ist_eigener_zustand():
+    """Text da, aber kein JSON mit Zellenliste: weder `ok` noch Netzfehler."""
+    aufrufe = {"n": 0}
+
+    def liesbar(ergebnis):
+        return "{" in str(ergebnis.get("content") or "")
+
+    def ruf(_auftrag):
+        aufrufe["n"] += 1
+        return {"http_status": 200, "content": "Die Werte sind 12,3 mg gegen 9,8 mg."}
+
+    auftrag = Z.Auftrag(kennung="r6|v8", record_id="r6", arm="v8")
+    bericht = Z.verarbeite([auftrag], ruf, politik=SCHNELL, schlafe=ohne_warten,
+                           pruefe_inhalt=liesbar)
+    assert aufrufe["n"] == 1  # keine identische Wiederholung
+    assert auftrag.zustand is Z.Zustand.INHALT_UNLESBAR
+    assert auftrag.ist_endgueltig
+    assert bericht.exit_code == 7
+    zusammenfassung = bericht.als_dict()
+    assert zusammenfassung["zaehler"]["inhalt_unlesbar"] == 1
+    assert zusammenfassung["unlesbar"][0]["kennung"] == "r6|v8"
+    assert zusammenfassung["fehlgeschlagen"] == []
+
+
+def test_unlesbare_antwort_gilt_beim_start_nicht_als_erledigt(tmp_path: Path):
+    antworten = tmp_path / "antworten.jsonl"
+    antworten.write_text(
+        json.dumps({"record_id": "a", "arm": "v7", "content": "12,3 mg"}) + "\n"
+        + json.dumps({"record_id": "b", "arm": "v7", "content": '{"cells": []}'}) + "\n",
+        encoding="utf-8",
+    )
+
+    def liesbar(ergebnis):
+        return "{" in str(ergebnis.get("content") or "")
+
+    zustand = Z.lade_zustand(["a|v7", "b|v7"], antworten=antworten, pruefe_inhalt=liesbar)
+    assert zustand["a|v7"]["zustand"] is Z.Zustand.INHALT_UNLESBAR
+    assert zustand["b|v7"]["zustand"] is Z.Zustand.OK
 
 
 def test_journal_replay_klassifiziert_ohne_netz(tmp_path: Path):
