@@ -151,8 +151,20 @@ Inferenz, sondern eine sofortige leere Antwort — vier identische Versuche
 lieferten viermal dasselbe Nichts. Ein Timeout bei 300 s trat nur bei 3 der 20
 Auftraege auf, und zwar in frueheren Versuchen.
 
-Das ist derselbe Mechanismus, der im Snapshot 34 Gateway-Fehler und 15 nicht
-parsebare Antworten erzeugt.
+Die Zeitmessung schliesst die naechstliegende Erklaerung aus: in 0,11-0,16 s
+hat kein Modell gerechnet, also war kein Reasoning-Budget erschoepft und
+`finish_reason=length` kann diese 20 Faelle nicht erklaeren. Offen sind vier
+Ursachen — Gateway-Cache, Ablehnung als leeres 200 (Eingabegrenze oder Filter),
+ein Antwortfeld, das der Parser nicht liest, oder ein Transportproblem des
+Gateways. Der Rohkoerper dieser Antworten ist nicht gespeichert; Schritt 44
+sichert ihn nach und entscheidet mit vier Varianten je Paar (Regel und
+Trockenlauf in `auftragsstatus.md`). Der Trockenlauf schwaecht die
+Laengenhypothese bereits: die Promptlaengen der betroffenen Paare
+ueberlappen die der Kontrollpaare (26 116-45 344 gegen 31 460-38 030 Zeichen).
+
+Fuer die Bewertung bleibt es bei derselben Buchung: ein verlorener Auftrag ist
+`keine_zellen`, und eine Antwort mit Inhalt ohne lesbares JSON ist neu ein
+eigener Zustand (`inhalt_unlesbar`), kein Erfolg.
 
 ## Befund 7 — Daten: strukturierte Tabellen fehlen fuer 7 Studien
 
