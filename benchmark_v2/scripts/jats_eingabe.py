@@ -88,6 +88,28 @@ def treffer(text: str, begriffen: list[str]) -> int:
     return sum(1 for b in begriffen if b in klein)
 
 
+# Zahlen- und Arm-Signale: eine Ergebnisstelle nennt Zahlen, eine Baseline-Tabelle
+# traegt das randomisierte N ("41 (35 to 48)", "n = 41", "112 patients").
+# Reine Verweise ("see Table 2") sind dagegen keine Ergebnisse und kosten Budget.
+ZAHLIG = re.compile(r"\d")
+ARM_N = re.compile(r"(?:\(\s*n\s*=\s*\d|\bn\s*=\s*\d|\b\d{1,5}\s+(?:patients|participants|women|men|infants|children)\b)", re.I)
+VERWEIS = re.compile(r"\b(?:see|shown in|listed in|reported in)\b[^.]{0,30}\b(?:table|figure|appendix|supplement)", re.I)
+BASELINE_KOPF = re.compile(r"(baseline|demographic|characteristic|randomi[sz]|enrol)", re.I)
+BASELINE_TEXT = re.compile(r"(baseline|demograph|characteristic|mean age|were enrolled|study population)", re.I)
+def absatz_punkte(text: str, begriffen: list[str]) -> int:
+    """Ergebnisabsaetze vor Verweisen und Baseline-Prosa ins Budget heben."""
+    punkte = treffer(text, begriffen)
+    if ZAHLIG.search(text):
+        punkte += 1
+    if ARM_N.search(text):
+        punkte += 2
+    if VERWEIS.search(text):
+        punkte -= 2
+    if BASELINE_TEXT.search(text) and not ARM_N.search(text):
+        punkte -= 1
+    return punkte
+
+
 def absaetze_zerlegen(text: str) -> list[str]:
     """Absaetze aus dem Lauftext; Fallback sind lange Zeilen."""
     teile = [re.sub(r"\s+", " ", t).strip() for t in re.split(r"\n\s*\n", text or "")]
@@ -104,14 +126,24 @@ def waehle_tabellen(tabellen: list[dict], begriffen: list[str], budget: int) -> 
     for t in tabellen:
         kopf = " ".join([t.get("label") or "", t.get("caption") or ""]
                         + [z["label"] for z in t["zeilen"][:80]])
-        bewertet.append((treffer(kopf, begriffen), t))
-    bewertet.sort(key=lambda paare: (-paare[0], paare[1]["index"]))
+        punkte = treffer(kopf, begriffen)
+        # Die Baseline-Tabelle traegt das randomisierte Gruppenn-N; ohne sie
+        # muss das Modell die Fallzahl raten oder im Fliesstext suchen. Sie geht
+        # deshalb vor jeder Outcome-Tabelle ins Budget (N aus Table 1, Wert aus
+        # Table 2 gehoert zusammen); innerhalb der Gruppe zaehlen die Treffer.
+        baseline = bool(BASELINE_KOPF.search(kopf))
+        bewertet.append(((1 if baseline else 0, punkte), t))
+    bewertet.sort(key=lambda paare: (-paare[0][0], -paare[0][1], paare[1]["index"]))
     gewaehlt, ausgelassen, verbraucht = [], [], 0
-    for punkte, t in bewertet:
+    for (baseline, punkte), t in bewertet:
         block = JT.als_text(t)
-        if verbraucht + len(block) > budget and gewaehlt:
+        zu_gross = verbraucht + len(block) > budget
+        # Eine Tabelle, die das Budget mehr als verdoppelt, wird benannt statt
+        # das Budget zu sprengen (Cochrane-GRADE-Profile sind 19 000 Zeichen).
+        if zu_gross and (gewaehlt or len(block) > 2 * budget):
             ausgelassen.append({"index": t["index"], "label": t.get("label") or "",
-                                "treffer": punkte, "zeichen": len(block)})
+                                "treffer": punkte, "baseline": baseline,
+                                "zeichen": len(block)})
             continue
         gewaehlt.append(t)
         verbraucht += len(block)
@@ -159,7 +191,7 @@ def kopfzeile(record: dict, quelle: str = "auftrag") -> str:
 
 
 def baue_eingabe(record: dict, tabellen: list[dict], text: str,
-                 budget: int = 12000, max_absaetze: int = 6,
+                 budget: int = 14000, max_absaetze: int = 16,
                  felder_quelle: str = "auftrag") -> dict:
     """Eingabetext, Budget und Herkunft; ohne Modell und ohne Goldwerte."""
     begriffen = begriffe(record)
@@ -170,11 +202,14 @@ def baue_eingabe(record: dict, tabellen: list[dict], text: str,
     tabellenteil = "\n\n".join(bloecke)
     rest = max(0, budget - len(kopf) - len(tabellenteil))
 
-    kandidaten = [(treffer(p, begriffen), i, p) for i, p in enumerate(absaetze_zerlegen(text))]
+    kandidaten = [(absatz_punkte(p, begriffen), i, p)
+                  for i, p in enumerate(absaetze_zerlegen(text))]
     kandidaten = [k for k in kandidaten if k[0] > 0]
     kandidaten.sort(key=lambda k: (-k[0], k[1]))
     gewaehlte_absaetze, verbraucht = [], 0
-    for punkte, _i, p in kandidaten[:max_absaetze]:
+    for punkte, _i, p in kandidaten:
+        if len(gewaehlte_absaetze) >= max_absaetze:
+            break
         if verbraucht + len(p) > rest:
             continue
         gewaehlte_absaetze.append(p)
@@ -230,12 +265,14 @@ def main() -> int:
     tabellen = JT.alle_tabellen()
     textcache: dict[str, str] = {}
     zeilen: list[dict] = []
+    eingaben: dict[str, str] = {}
     abdeckung: dict[str, int] = defaultdict(int)
     for rec in records:
         pmcid = (rec.get("document") or {}).get("id") or ""
         if pmcid not in tabellen:
             continue
         eingabe = baue_eingabe(rec, tabellen[pmcid], text_von(rec, textcache), args.budget)
+        eingaben[rec["record_id"]] = eingabe["text"]
         zahlen = tab47.zahlen(eingabe["text"])
         gold = [g["value"] for g in rec["gold"]["cells"]]
         drin = sum(1 for w in gold if tab47.trifft(w, zahlen))
@@ -255,6 +292,24 @@ def main() -> int:
     if not zeilen:
         print("kein Record mit XML-Cache")
         return 3
+    # Die 22 False Negatives aus Arm B sind die Zellen, die der naechste Lauf
+    # gewinnen soll; sie muessen im Eingabetext stehen, sonst ist der Lauf
+    # verloren, bevor er startet.
+    fn_gesamt = fn_im_input = 0
+    fn_fehlt: list[dict] = []
+    fn_pfad = AUS / "ab_57_fehlersektion.json"
+    if fn_pfad.is_file():
+        for f in json.loads(fn_pfad.read_text(encoding="utf-8"))["fn"]["faelle"]:
+            text = eingaben.get(f["record_id"])
+            if text is None:
+                continue
+            fn_gesamt += 1
+            if tab47.trifft(float(f["gold"]), tab47.zahlen(text)):
+                fn_im_input += 1
+            else:
+                fn_fehlt.append({"record_id": f["record_id"], "feld": f["feld"],
+                                 "gold": float(f["gold"]), "herkunft": f.get("herkunft")})
+
     groessen = sorted(z["zeichen"] for z in zeilen)
     bericht = {
         "records": len(zeilen),
@@ -267,6 +322,7 @@ def main() -> int:
         "gold_in_eingabe": abdeckung["drin"],
         "goldanteil": round(abdeckung["drin"] / abdeckung["gold"], 4) if abdeckung["gold"] else 0.0,
         "records_mit_voller_abdeckung": sum(1 for z in zeilen if z["gold_in_eingabe"] == z["goldzellen"]),
+        "fn_gesamt": fn_gesamt, "fn_im_input": fn_im_input, "fn_fehlt": fn_fehlt,
         "details": zeilen,
     }
     out = Path(args.out_dir)
@@ -288,6 +344,7 @@ def main() -> int:
         f"| Goldzellen | {bericht['goldzellen']} |",
         f"| davon im Eingabetext | {bericht['gold_in_eingabe']} ({bericht['goldanteil']:.1%}) |",
         f"| Records mit voller Goldabdeckung | {bericht['records_mit_voller_abdeckung']} |",
+        f"| Arm-B-False-Negatives im Eingabetext | {fn_im_input} von {fn_gesamt} |",
         "",
         "## Je Record",
         "",
@@ -308,7 +365,10 @@ def main() -> int:
     (out / "jats_eingabe.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"{bericht['records']} Records: Zeichen {bericht['zeichen_min']}-{bericht['zeichen_max']} "
           f"(median {bericht['zeichen_median']}), Gold {bericht['gold_in_eingabe']}/"
-          f"{bericht['goldzellen']} ({bericht['goldanteil']:.1%}) in der Eingabe")
+          f"{bericht['goldzellen']} ({bericht['goldanteil']:.1%}) in der Eingabe, "
+          f"Arm-B-FN im Input {fn_im_input}/{fn_gesamt}")
+    if fn_fehlt:
+        print(f"  fehlende FN: {fn_fehlt}")
     return 0
 
 

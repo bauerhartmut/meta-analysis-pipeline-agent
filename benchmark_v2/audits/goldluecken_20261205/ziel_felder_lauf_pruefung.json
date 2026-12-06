@@ -1,0 +1,16 @@
+{
+ "records": 57,
+ "zielfelder_ok": 57,
+ "evidence_ok": 57,
+ "abstain_ok": 57,
+ "eingabe_min": 14007,
+ "eingabe_max": 14104,
+ "prompt_min": 17073,
+ "prompt_median": 17169,
+ "prompt_max": 17338,
+ "felder_je_record": [
+  2,
+  4,
+  6
+ ]
+}
