@@ -232,3 +232,6 @@ benchmark_v2/sources/pmc/fulltext/
 benchmark_v2/sources/ctgov/cache/
 # Aus PMC-JATS abgeleitete Lauftexte: gleiche Lizenzlage wie der Volltext
 benchmark_v2/runs/*/texts/
+
+# Aus Europe PMC geladene JATS-Volltexte: artikelabhaengige Lizenz, nur Cache
+benchmark_v2/sources/jats_xml/

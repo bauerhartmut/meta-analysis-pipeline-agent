@@ -1,0 +1,135 @@
+{
+ "endpunkt": "https://www.ebi.ac.uk/europepmc/webservices/rest/<PMCID>/fullTextXML",
+ "studien": 18,
+ "ok": 18,
+ "neu_geladen": 6,
+ "bytes": 3366354,
+ "details": [
+  {
+   "pmcid": "PMC10097606",
+   "status": 200,
+   "bytes": 227756,
+   "sha256": "ba587b277c5708273d09604db218f5670f2efbd2d0a2ad8e4c8451fb9a9ded09",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC10827276",
+   "status": 200,
+   "bytes": 172050,
+   "sha256": "e3d5745d5831744f2088497b77eb9bdca911a3bbb20ef43130c287ffb1f00606",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC11380641",
+   "status": 200,
+   "bytes": 78059,
+   "sha256": "db50537a4dd195b860378fdc13f54da3e0b9caee267c91fcd90b83d5121ac0ec",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC12455392",
+   "status": 200,
+   "bytes": 120973,
+   "sha256": "fdf885c815f8d033ae59146a33b0baafc55827214b70df8e2d7c38056d7f61c6",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC12676363",
+   "status": 200,
+   "bytes": 117006,
+   "sha256": "7870db829ef8758b556e52f04f4170d14fca830d3c6243b68d18adeba9159919",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC4322191",
+   "status": 200,
+   "bytes": 90586,
+   "sha256": "5e8bbcb212a07e135bacafb85c18902b45267c44aea3c179fb5cead6cf7a9324",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC5113250",
+   "status": 200,
+   "bytes": 91153,
+   "sha256": "32a3539b9a3252eb7966a1592c8de39e4e18d4d33de2de8aff8b0f4cec31db1a",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC5433345",
+   "status": 200,
+   "bytes": 80727,
+   "sha256": "e8a9a8fefa5d327335b804a87af2dd0a6059b7ed435a7598890eaca0f2b0874e",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC6133042",
+   "status": 200,
+   "bytes": 108535,
+   "sha256": "134d02ed8fc1f9fdfca33c601bc3b38985972108de95c5d360e14a39045f1b26",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC6242015",
+   "status": 200,
+   "bytes": 84506,
+   "sha256": "3a65bd63c2dd34d3b3ede7eebf2575e096e7c7047ca80384184a834a93f05c37",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC6324503",
+   "status": 200,
+   "bytes": 148097,
+   "sha256": "21a840604f2138f31b003abb9160c27f4c145878bb8b48b4a4f0e34eee1d0882",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC6585712",
+   "status": 200,
+   "bytes": 110160,
+   "sha256": "7268083aa9d43bae27be2bd6872920feaec97bd6d7fa6587713bae38d6b15c71",
+   "quelle": "cache"
+  },
+  {
+   "pmcid": "PMC6611587",
+   "status": 200,
+   "bytes": 91270,
+   "sha256": "c0c28ad92aa67fba4e8ce940d414157b36636110a0a7bae78935437eaff0ba46",
+   "quelle": "europepmc"
+  },
+  {
+   "pmcid": "PMC6888880",
+   "status": 200,
+   "bytes": 1355339,
+   "sha256": "45f07b128ad8c9fc22759e5f7401293ce115f7b5b8795ad5536a87c55ae0231f",
+   "quelle": "europepmc"
+  },
+  {
+   "pmcid": "PMC7473960",
+   "status": 200,
+   "bytes": 124336,
+   "sha256": "ef52c10c20a068948ec87f9e4fb5eeb2c0a72b181512c4b91a0a974029edbb56",
+   "quelle": "europepmc"
+  },
+  {
+   "pmcid": "PMC8547103",
+   "status": 200,
+   "bytes": 160853,
+   "sha256": "d1779e6619fc7c8c7c6228ad255d526f805cbacedd1ba9855073c4961ee0c24b",
+   "quelle": "europepmc"
+  },
+  {
+   "pmcid": "PMC9237801",
+   "status": 200,
+   "bytes": 141994,
+   "sha256": "e86aa28302179fe8bd10d16433d50a2ce8256e3eaa20afeb480cb28227d3bb8c",
+   "quelle": "europepmc"
+  },
+  {
+   "pmcid": "PMC9617838",
+   "status": 200,
+   "bytes": 62954,
+   "sha256": "dbba5bff96454bdcbaa388d8f31679c1f63ce9e4ef03c1299994a1f89dc0198f",
+   "quelle": "europepmc"
+  }
+ ]
+}
