@@ -1,0 +1,230 @@
+{
+ "modus": "vollstaendig",
+ "records": 57,
+ "records_gesamt": 57,
+ "fehlend": [],
+ "arme": {
+  "B_roh": {
+   "tp": 194,
+   "fp": 50,
+   "fn": 22,
+   "precision": 0.7951,
+   "recall": 0.8981,
+   "f1": 0.8435
+  },
+  "B_ziel": {
+   "tp": 194,
+   "fp": 8,
+   "fn": 22,
+   "precision": 0.9604,
+   "recall": 0.8981,
+   "f1": 0.9282
+  },
+  "Z": {
+   "tp": 200,
+   "fp": 8,
+   "fn": 16,
+   "precision": 0.9615,
+   "recall": 0.9259,
+   "f1": 0.9434
+  }
+ },
+ "matrix": {
+  "beide": 194,
+  "keiner": 16,
+  "nur_neu": 6
+ },
+ "mcnemar_p": 0.03125,
+ "bootstrap": {
+  "delta": 0.0155,
+  "ci_unten": 0.0,
+  "ci_oben": 0.0352,
+  "anteil_positiv": 0.9605
+ },
+ "zellen": {
+  "B": 244,
+  "Z": 208
+ },
+ "gatekeeper": {
+  "behalten": 208
+ },
+ "fp_liste": [
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 41.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "wert": 5.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 42.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 41.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "wert": 7.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 42.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "wert": 209.0,
+   "klasse": "wert_im_text"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "feld": "comparator_group_size",
+   "arm": "comparator",
+   "wert": 200.0,
+   "klasse": "wert_im_text"
+  }
+ ],
+ "fn_liste": [
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 75.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "gold": 59.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "feld": "comparator_group_size",
+   "arm": "comparator",
+   "gold": 39.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "feld": "comparator_events",
+   "arm": "comparator",
+   "gold": 33.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 38.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "gold": 3.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 37.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 38.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "gold": 4.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 42.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "feld": "intervention_events",
+   "arm": "intervention",
+   "gold": 5.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "feld": "comparator_group_size",
+   "arm": "comparator",
+   "gold": 40.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "feld": "comparator_events",
+   "arm": "comparator",
+   "gold": 4.0,
+   "klasse": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 37.0,
+   "klasse": "falsche_zeile"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "feld": "intervention_group_size",
+   "arm": "intervention",
+   "gold": 230.0,
+   "klasse": "wert_im_text"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "feld": "comparator_group_size",
+   "arm": "comparator",
+   "gold": 226.0,
+   "klasse": "wert_im_text"
+  }
+ ],
+ "arithmetik_095": {
+  "zusatz_tp": 3,
+  "tp": 203,
+  "fp": 8,
+  "fn": 13,
+  "f1": 0.9508
+ }
+}
