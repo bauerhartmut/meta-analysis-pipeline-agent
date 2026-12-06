@@ -121,7 +121,9 @@ kein Retry, kein Schreiben in `run_190/antworten.jsonl`. Standard umfasst
    der Nachricht nach `experiments/v8/probe_leer/roh/`; dazu die Payload-Felder
    ohne Prompttext. Damit ist die Feldhypothese ohne Modellaufruf entscheidbar.
 2. **Kontrollgruppe.** 8 betroffene Paare plus 4, die im Lauf Inhalt lieferten;
-   die Promptlaenge beider Gruppen steht im Plan.
+   beide Gruppen sind ueber die Arme ausgeglichen (4 + 4 und 2 + 2), sonst waere
+   der Vergleich mit dem 740-Zeichen-Unterschied zwischen den Armen
+   konfundiert. Die Promptlaenge beider Gruppen steht im Plan.
 3. **Varianten**, je eine Aenderung gegenueber dem Lauf: `basis` (identisch),
    `user` (plus `user`-Nonce), `stream` (plus `stream: true`, der Lauf war ohne
    Streaming), `low` (plus `reasoning_effort: low`).
@@ -138,10 +140,11 @@ Entscheidungsregel, **vor** dem Lauf festgelegt und als Code in `deute`:
 | ein Kontrollpaar leer | Muster nicht recordgebunden | Ursache liegt im Zeitpunkt oder im Gateway-Zustand |
 
 Trockenlauf (`--trocken`, ohne Netz) am 2026-12-06: 20 betroffene Paare,
-170 mit Inhalt, Auswahl 8 + 4, 48 Aufrufe. Die Promptlaengen ueberlappen:
-betroffene Paare 26 116 bis 45 344 Zeichen, Kontrollpaare 31 460 bis 38 030.
-Ein betroffenes Paar liegt mit 26 116 Zeichen **unter** jedem Kontrollpaar,
-eines mit 45 344 darueber. Die Laenge allein trennt die Gruppen also nicht —
+170 mit Inhalt, Auswahl 8 + 4 (4 v7 / 4 v8 betroffen, 2 v7 / 2 v8 Kontrolle),
+48 Aufrufe. Die Promptlaengen ueberlappen: betroffene Paare 25 376 bis 38 743
+Zeichen (v7 25 376-30 886, v8 26 116-38 743), Kontrollpaare 31 471 bis 38 770.
+Zwei betroffene Paare liegen **unter** jedem Kontrollpaar, die uebrigen
+innerhalb der Kontrollspanne. Die Laenge allein trennt die Gruppen also nicht —
 das schwaecht die Hypothese „Eingabegrenze" schon vor dem ersten Aufruf.
 
 ## Pruefung

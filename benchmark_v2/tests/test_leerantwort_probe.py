@@ -70,7 +70,21 @@ def test_leeres_kontrollpaar_erzeugt_warnung():
 
 def test_verteilung_ist_deterministisch_und_zieht_je_record_einmal():
     paare = [(f"r{i}", "v7") for i in range(10)] + [(f"r{i}", "v8") for i in range(10)]
-    auswahl = P.verteilte_records(paare, 4)
+    auswahl = P.verteilte_kontrolle(paare, 4)
     assert len(auswahl) == 4
     assert len({record_id for record_id, _ in auswahl}) == 4
-    assert auswahl == P.verteilte_records(list(reversed(paare)), 4)
+    assert auswahl == P.verteilte_kontrolle(list(reversed(paare)), 4)
+
+
+def test_auswahl_ist_ueber_die_arme_ausgeglichen():
+    """Sonst waeren Kontrolle und betroffene Gruppe mit dem Arm konfundiert."""
+    paare = [(f"r{i}", "v7") for i in range(5)] + [(f"r{i}", "v8") for i in range(15)]
+    auswahl = P.verteile_je_arm(paare, 8)
+    assert sum(1 for _, arm in auswahl if arm == "v7") == 4
+    assert sum(1 for _, arm in auswahl if arm == "v8") == 4
+    kontrolle = P.verteilte_kontrolle(paare, 4)
+    assert sum(1 for _, arm in kontrolle if arm == "v7") == 2
+    assert sum(1 for _, arm in kontrolle if arm == "v8") == 2
+    # Fehlt der gewuenschte Arm, wird der vorhandene genommen, nicht der Record verworfen.
+    nur_v7 = P.verteilte_kontrolle([(f"r{i}", "v7") for i in range(6)], 2)
+    assert [arm for _, arm in nur_v7] == ["v7", "v7"]

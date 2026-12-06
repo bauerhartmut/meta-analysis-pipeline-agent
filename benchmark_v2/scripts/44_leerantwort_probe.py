@@ -16,7 +16,9 @@ Was dieses Skript tut — jeder Aufruf genau **einmal**, keine Wiederholung:
    steckt, das `parse_cells` nicht liest.
 2. **Kontrollgruppe.** 8 betroffene (Record, Arm)-Paare plus 4 Paare, die im
    Lauf Inhalt lieferten. Trennt "Muster haengt am Record" von "Muster haengt
-   am Zeitpunkt". Die Promptlaenge beider Gruppen steht im Plan — sie
+   am Zeitpunkt". Beide Gruppen werden ueber die Arme ausgeglichen (4 + 4 bzw.
+   2 + 2), sonst waere der Vergleich mit dem 740-Zeichen-Unterschied zwischen
+   den Armen konfundiert. Die Promptlaenge beider Gruppen steht im Plan — sie
    unterscheidet Eingabegrenze (laengenabhaengig) von Filter (recordunabhaengig).
 3. **Vier Varianten je Paar, je eine Aenderung gegenueber dem Lauf:**
    `basis`  identischer Request (Kontrolle der Reproduzierbarkeit),
@@ -111,12 +113,49 @@ def verteile(paare: list[tuple[str, str]], n: int) -> list[tuple[str, str]]:
     return [eindeutig[int(round(i * schritt))] for i in range(n)]
 
 
-def verteilte_records(paare: list[tuple[str, str]], n: int) -> list[tuple[str, str]]:
-    """Ein Paar je Record, dann verteilt — die Kontrolle soll nicht doppelt ziehen."""
-    je_record: dict[str, tuple[str, str]] = {}
+def verteile_je_arm(paare: list[tuple[str, str]], n: int) -> list[tuple[str, str]]:
+    """Je Arm die Haelfte der Auswahl.
+
+    Sonst zieht die sortierte Liste alle Kontrollpaare aus dem alphabetisch
+    ersten Arm, und der Vergleich betroffene gegen durchgelaufene Paare waere
+    mit dem Arm konfundiert — ausgerechnet mit dem 740-Zeichen-Unterschied, den
+    v8 einfuehrt.
+    """
+    je_arm: dict[str, list[tuple[str, str]]] = {}
     for record_id, arm in sorted(set(paare)):
-        je_record.setdefault(record_id, (record_id, arm))
-    return verteile(list(je_record.values()), n)
+        je_arm.setdefault(arm, []).append((record_id, arm))
+    if not je_arm:
+        return []
+    basis, rest = divmod(n, len(je_arm))
+    auswahl: list[tuple[str, str]] = []
+    for i, arm in enumerate(sorted(je_arm)):
+        auswahl.extend(verteile(je_arm[arm], basis + (1 if i < rest else 0)))
+    return auswahl
+
+
+def verteilte_kontrolle(paare: list[tuple[str, str]], n: int) -> list[tuple[str, str]]:
+    """Records verteilt auswaehlen, Arme abwechselnd zuweisen.
+
+    Jeder Record hoechstens einmal, die Arme trotzdem ausgeglichen: sonst
+    bestuende die Kontrolle nur aus dem alphabetisch ersten Arm.
+    """
+    je_record: dict[str, list[str]] = {}
+    for record_id, arm in sorted(set(paare)):
+        je_record.setdefault(record_id, []).append(arm)
+    records = sorted(je_record)
+    if n >= len(records):
+        ziel = records
+    elif n <= 1:
+        ziel = records[:max(0, n)]
+    else:
+        schritt = (len(records) - 1) / (n - 1)
+        ziel = [records[int(round(i * schritt))] for i in range(n)]
+    auswahl = []
+    for i, record_id in enumerate(ziel):
+        vorhanden = je_record[record_id]
+        wunsch = "v7" if i % 2 == 0 else "v8"
+        auswahl.append((record_id, wunsch if wunsch in vorhanden else vorhanden[0]))
+    return auswahl
 
 
 def payload_fuer(prompt: str, variante: str, spec: dict) -> dict:
@@ -280,7 +319,7 @@ def plane(betroffen: list[tuple[str, str]], mit_inhalt: list[tuple[str, str]],
     plan = []
     for gruppe, paare, anzahl in (("betroffen", betroffen, n_betroffen),
                                   ("kontrolle", mit_inhalt, n_kontrolle)):
-        auswahl = verteilte_records(paare, anzahl) if gruppe == "kontrolle" else verteile(paare, anzahl)
+        auswahl = verteilte_kontrolle(paare, anzahl) if gruppe == "kontrolle" else verteile_je_arm(paare, anzahl)
         for record_id, arm in auswahl:
             rec = records.get(record_id)
             if rec is None:
