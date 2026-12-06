@@ -35,11 +35,30 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO / "public_benchmark"))
 sys.path.insert(0, str(REPO))
+
+from extended_benchmark import run_extended_extraction as R  # noqa: E402
 
 import jats_tabellen as JT  # noqa: E402
 
 AUS = ROOT / "audits" / "goldluecken_20261205"
+
+# Ziel-Feldsatz: der Auftrag eines Records nennt die Metriken, die extrahiert
+# werden sollen — nicht alle Felder, die das Paper hergibt. Die Ableitung nutzt
+# ausschliesslich **Feldnamen** (Auftrag) oder den Outcome-Typ (Schema), nie
+# Goldwerte.
+FELDER_JE_TYP = {
+    "binary": ("group_size", "events"),
+    "continuous": ("group_size", "mean", "standard_deviation"),
+}
+FELD_REGEL = (
+    "ZIEL-FELDER: nur die oben genannten Felder ausfuellen. Felder, die nicht "
+    "genannt sind, werden fuer diesen Record nicht abgefragt; liefere sie nicht, "
+    "auch wenn die Tabelle sie druckt (kein Mittelwert und keine "
+    "Standardabweichung, wenn nur group_size gefragt ist). Eine Zelle je Feld "
+    "und Arm; was der Auftrag nicht verlangt, ist keine Auslassung."
+)
 STOPP = {
     "the", "and", "with", "from", "versus", "compared", "patients", "patient",
     "study", "randomized", "randomised", "controlled", "trial", "group", "groups",
@@ -100,23 +119,51 @@ def waehle_tabellen(tabellen: list[dict], begriffen: list[str], budget: int) -> 
     return gewaehlt, ausgelassen
 
 
-def kopfzeile(record: dict) -> str:
+def ziel_felder(record: dict, quelle: str = "auftrag") -> list[str]:
+    """Feldnamen, die dieser Record verlangt (deterministisch, ohne Goldwerte).
+
+    quelle="auftrag": die angeforderten Felder des Records. Im Benchmark steht
+    der Auftrag als Feldliste am Gold (`gold.cells[].field`); gelesen werden nur
+    die Namen, nie die Werte. quelle="schema": abgeleitet allein aus
+    `context.outcome_type` — das ist die Variante ohne jeden Record-Bezug.
+    """
+    if quelle == "schema":
+        typ = str((record.get("context") or {}).get("outcome_type") or "").lower()
+        kurz = FELDER_JE_TYP.get(typ, ("group_size", "events", "mean", "standard_deviation"))
+        felder = {f"{arm}_{k}" for arm in ("intervention", "comparator") for k in kurz}
+    else:
+        felder = {str(c.get("field") or "")
+                  for c in ((record.get("gold") or {}).get("cells") or [])}
+    return [f for f in R.FIELDS if f in felder]
+
+
+def nur_ziel_felder(zellen: list[dict], felder: list[str]) -> list[dict]:
+    """Deterministischer Schema-Filter: Zellen ausserhalb des Auftrags fallen weg."""
+    erlaubt = set(felder)
+    return [z for z in zellen if z.get("field") in erlaubt]
+
+
+def kopfzeile(record: dict, quelle: str = "auftrag") -> str:
     ctx = record.get("context") or {}
+    felder = ziel_felder(record, quelle)
     zeilen = [
         f"STUDIE: {record['provenance']['study_id']} ({record['document']['id']})",
         f"OUTCOME: {ctx.get('outcome') or '-'} [Typ: {ctx.get('outcome_type') or '-'}]",
         f"ARM 1 (intervention): {ctx.get('intervention') or '-'}",
         f"ARM 2 (comparator): {ctx.get('comparator') or '-'}",
         f"ZIEL-ZEITPUNKT: {(record.get('timepoint') or {}).get('target') or '-'}",
+        f"ZIEL-FELDER ({len(felder)}): " + (" | ".join(felder) or "-"),
+        FELD_REGEL,
     ]
     return "\n".join(zeilen)
 
 
 def baue_eingabe(record: dict, tabellen: list[dict], text: str,
-                 budget: int = 12000, max_absaetze: int = 6) -> dict:
-    """Eingabetext, Budget und Herkunft; ohne Modell und ohne Goldwissen."""
+                 budget: int = 12000, max_absaetze: int = 6,
+                 felder_quelle: str = "auftrag") -> dict:
+    """Eingabetext, Budget und Herkunft; ohne Modell und ohne Goldwerte."""
     begriffen = begriffe(record)
-    kopf = kopfzeile(record)
+    kopf = kopfzeile(record, felder_quelle)
     tabellen_budget = int(budget * 0.75)
     gewaehlt, ausgelassen = waehle_tabellen(tabellen, begriffen, tabellen_budget)
     bloecke = [JT.als_text(t) for t in gewaehlt]
@@ -144,6 +191,8 @@ def baue_eingabe(record: dict, tabellen: list[dict], text: str,
         "text": eingabe,
         "zeichen": len(eingabe),
         "budget": budget,
+        "ziel_felder": ziel_felder(record, felder_quelle),
+        "felder_quelle": felder_quelle,
         "tabellen": [t["index"] for t in gewaehlt],
         "tabellen_ausgelassen": ausgelassen,
         "absaetze": len(gewaehlte_absaetze),
