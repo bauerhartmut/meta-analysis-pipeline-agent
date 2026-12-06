@@ -56,13 +56,16 @@ BUDGET = 12000
 TOL = 1e-6
 RUNDUNG = 0.05
 
-# Zahlen mit typografischem Minus: U+2212, U+2013 zaehlen als Vorzeichen.
-ZAHL = re.compile(r"[-\u2212\u2013]?\d[\d.,\u00a0]*\d|[-\u2212\u2013]?\d")
-ZAHLWORT = {"zero": 0, "no": 0, "none": 0, "one": 1, "two": 2, "three": 3, "four": 4,
-            "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
-            "eleven": 11, "twelve": 12}
-STOPP = {"the", "and", "with", "from", "for", "was", "were", "this", "that", "of", "in",
-         "to", "a", "an", "at", "on", "by", "n", "number", "patients", "patient"}
+# Zahlen mit typografischem Minus — dieselbe Regel wie im Gatekeeper. Die
+# Vorfassung dieses Musters (nur ASCII-Minus) bleibt als `zahlen_alt` erhalten,
+# weil sie den Vorzeichen-Befund belegt.
+ZAHL_ALT = re.compile(r"-?\d[\d.,\u00a0]*\d|-?\d")
+zahlen = EV.zahlen
+zahlenworte = EV.zahlenworte
+spalte_zu_label = EV.spalte_zu_label
+wert_im_spaltenkopf = EV.wert_im_spaltenkopf
+zeile_finden = EV.zeile_finden
+tokens = EV.tokens
 
 
 def lade_modul(name: str, datei: str):
@@ -86,43 +89,18 @@ def normiere(text: str) -> str:
     return re.sub(r"\s+", " ", (text or "")).strip().lower()
 
 
-def als_zahl(token: str) -> float | None:
-    s = token.replace("\u00a0", "").replace(" ", "").replace("\u2212", "-").replace("\u2013", "-")
-    if "," in s and "." in s:
-        s = s.replace(",", "")
-    elif "," in s:
-        s = s.replace(",", "") if re.fullmatch(r"-?[1-9]\d{0,2}(?:,\d{3})+", s) else s.replace(",", ".")
-    try:
-        return float(s)
-    except ValueError:
-        return None
-
-
-def zahlen(text: str, mit_vorzeichen: bool = True) -> list[float]:
+def zahlen_alt(text: str) -> list[float]:
+    """Zahlen mit dem alten Muster (nur ASCII-Minus) — belegt den Vorzeichen-Befund."""
     out = []
-    for m in ZAHL.finditer(text or ""):
-        w = als_zahl(m.group(0))
-        if w is None:
-            continue
-        out.append(w if mit_vorzeichen else abs(w))
+    for m in ZAHL_ALT.finditer(text or ""):
+        w = A._normalisiere(m.group(0))
+        if w is not None:
+            out.append(w)
     return out
 
 
 def trifft(wert: float, kandidaten: list[float], tol: float = TOL) -> bool:
     return any(abs(k - wert) <= tol for k in kandidaten)
-
-
-def worte_als_zahlen(text: str) -> list[float]:
-    out = []
-    for wort in re.findall(r"[A-Za-z]+", (text or "").lower()):
-        if wort in ZAHLWORT:
-            out.append(float(ZAHLWORT[wort]))
-    return out
-
-
-def tokens(text: str) -> set[str]:
-    return {w for w in re.findall(r"[a-z\u00e4\u00f6\u00fc\u00df]{3,}", (text or "").lower())
-            if w not in STOPP}
 
 
 def matching(gold: list[dict], zellen: list[dict]) -> tuple[set[int], list[int], list[int]]:
@@ -152,66 +130,6 @@ def kennzahlen(tp: int, fp: int, fn: int) -> dict:
 def tabelle_finden(tabellen: list[dict], tabelle_id: str) -> dict | None:
     return next((t for t in tabellen
                  if tabelle_id in (str(t.get("id") or ""), str(t.get("label") or ""))), None)
-
-
-def zeile_finden(tabelle: dict, label: str) -> dict | None:
-    ziel = normiere(label)
-    if not ziel:
-        return None
-    exact = [z for z in tabelle["zeilen"] if normiere(z["label"]) == ziel]
-    if exact:
-        return exact[0]
-    nah = [z for z in tabelle["zeilen"] if ziel and ziel in normiere(z["label"])]
-    return nah[0] if nah else None
-
-
-def spalte_zu_label(tabelle: dict, col_label: str) -> int | None:
-    """Spaltenindex zum zitierten Spaltenlabel — nur bei eindeutigem Treffer.
-
-    Wortgleichheit reicht nicht: in Table 2 heissen zwei Spalten
-    "Teriflunomide 14 mg + GA"; erst die Zahlen im Kopf (48 week, n = 41) trennen
-    sie. Bleiben mehrere Kandidaten, wird abgestanden (None), nicht geraten.
-    """
-    ziel = tokens(col_label)
-    ziel_zahlen = set(zahlen(col_label))
-    if not ziel and not ziel_zahlen:
-        return None
-    bewertet = []
-    for i, pfad in enumerate(tabelle.get("spaltenpfade") or []):
-        pfad_zahlen = set(zahlen(pfad))
-        punkte = len(ziel & tokens(pfad))
-        # Exakte Zahlengleichheit ist der staerkere Beleg: "ETN(n=190)n (%)" hat
-        # nur ein Wort-Token, ist aber ueber die Zahl eindeutig.
-        exakt = bool(ziel_zahlen) and pfad_zahlen == ziel_zahlen
-        if ziel and punkte < 2 and not exakt:
-            continue
-        if ziel_zahlen and not pfad_zahlen <= ziel_zahlen:
-            continue
-        if not ziel and not pfad_zahlen:
-            continue
-        bewertet.append((punkte, i))
-    if not bewertet:
-        return None
-    beste = max(p for p, _i in bewertet)
-    kand = [i for p, i in bewertet if p == beste]
-    return kand[0] if len(kand) == 1 else None
-
-
-def wert_im_spaltenkopf(tabelle: dict, zelle: dict) -> str:
-    """Zahl im Kopf der zitierten Spalte (Spaltenpfad oder Kopfzeile)."""
-    wert = zelle["value"]
-    i = spalte_zu_label(tabelle, str(zelle.get("col_label") or ""))
-    if i is None:
-        return ""
-    pfad = (tabelle.get("spaltenpfade") or [""] * (i + 1))[i]
-    if trifft(wert, zahlen(pfad)):
-        return pfad
-    kopf = tabelle.get("kopf_zeilen") or 0
-    for r in range(min(kopf, len(tabelle["raster"]))):
-        text = tabelle["raster"][r][i] if i < len(tabelle["raster"][r]) else ""
-        if text and trifft(wert, zahlen(text)):
-            return text
-    return ""
 
 
 def fundstellen(tabellen: list[dict], wert: float) -> list[dict]:
@@ -271,7 +189,7 @@ def gatekeeper_variante(zelle: dict, tabellen: list[dict], variante: int) -> tup
             return False, "kein verbatim_quote", zelle["value"]
         if trifft(zelle["value"], zahlen(zitat)):
             return True, "", zelle["value"]
-        if variante >= 2 and (trifft(zelle["value"], worte_als_zahlen(zitat))
+        if variante >= 2 and (trifft(zelle["value"], zahlenworte(zitat))
                               or (zelle["value"] == 0 and re.search(r"\bno\b|\bnone\b", zitat, re.I))):
             return True, "", zelle["value"]
         return False, "Zahl steht nicht im Zitat", zelle["value"]
@@ -317,7 +235,7 @@ def gatekeeper_befund(zelle: dict, tabellen: list[dict]) -> dict:
     befund = {"im_zitat": trifft(wert, zahlen(zitat)),
               "im_zeilentext": False, "im_spaltenkopf": "",
               "rundung": any(abs(abs(n) - abs(wert)) <= RUNDUNG for n in zahlen(zitat)),
-              "zahlenwort": trifft(wert, worte_als_zahlen(zitat))
+              "zahlenwort": trifft(wert, zahlenworte(zitat))
                            or (wert == 0 and bool(re.search(r"\bno\b|\bnone\b", zitat, re.I))),
               "andere_tabelle": False}
     if tabelle is not None:
@@ -435,7 +353,7 @@ def main() -> int:
         feldsatz[((rec.get("context") or {}).get("outcome_type") or "-", gold_stellen)] += 1
         volltext = text_von(rec)
         volltext_zahlen = zahlen(volltext)
-        volltext_zahlen_alt = A.zahlen(volltext)
+        volltext_zahlen_alt = zahlen_alt(volltext)
         eingabe = JE.baue_eingabe(rec, tabs, volltext, BUDGET)
         eingabe_zahlen = zahlen(eingabe["text"])
         tabs_drin = set(eingabe["tabellen"])
@@ -451,8 +369,11 @@ def main() -> int:
             gate_varianten[variante][1] += len(f_idx)
             gate_varianten[variante][2] += len(n_idx)
 
+        # Referenz fuer die Autopsie ist die **strikte** Fassung (Stufe 0), also
+        # der Check, der im A/B-Lauf lief. `evidenz.pruefe` ist inzwischen die
+        # erweiterte Fassung (Stufe 2) und verwirft nichts mehr.
         for j, z in enumerate(zellen):
-            ok, grund, _w = EV.pruefe(z, tabs)
+            ok, grund, _w = gatekeeper_variante(z, tabs, 0)
             if ok:
                 continue
             befund = gatekeeper_befund(z, tabs)
@@ -622,8 +543,8 @@ def _md(bericht, varianten, fp_klassen, fp_klassen40, gate_klassen, gate_tp, ver
         "",
         "Zwei der drei vermuteten Fehlerbloecke sind anders, als sie aussehen. Die 15 "
         "Vorzeichen-Faelle sind **kein Modellfehler**: das Modell hat in allen 15 das "
-        "gedruckte Minus uebernommen, die Klasse entsteht aus einem Tokenizer-Artefakt "
-        "(U+2212). Die 40 Mean/SD-FP liegen **alle** in `continuous`-Records, deren Gold "
+        "gedruckte Minus uebernommen, die Klasse entstand aus einem Tokenizer-Artefakt "
+        "(U+2212, inzwischen in `40_v8_auswertung.ZAHL` korrigiert). Die 40 Mean/SD-FP liegen **alle** in `continuous`-Records, deren Gold "
         "nur `group_size` fuehrt — ein Feldsatz-Konflikt mit dem Gold, kein Lesefehler. "
         "Der Gatekeeper verliert seine 15 Treffer, weil die Zahl im **Spaltenkopf** "
         "`(n = 41)` steht und nicht im Zeilenzitat; ein korrigierter Check holt alle 15 "
@@ -657,6 +578,10 @@ def _md(bericht, varianten, fp_klassen, fp_klassen40, gate_klassen, gate_tp, ver
                   f"| {'ja' if z['war_treffer'] else 'nein'} | `{z['klasse']}` "
                   f"| {z['im_spaltenkopf'] or '-'} | {z['zitat'][:50].replace('|', '/')} |")
     md += [
+        "",
+        "Referenz fuer diese Liste ist die strikte Fassung (Stufe 0), also der Check, "
+        "der im A/B-Lauf lief. `evidenz.pruefe` ist inzwischen die erweiterte Fassung "
+        "(Stufe 2).",
         "",
         "### Korrigierte Varianten, gemessen auf allen "
         f"{bericht['zellen_b']} B-Zellen",
@@ -765,12 +690,14 @@ def _md(bericht, varianten, fp_klassen, fp_klassen40, gate_klassen, gate_tp, ver
         "",
         f"In {sum(1 for f in vorzeichen_faelle if f['artefakt'])} von "
         f"{len(vorzeichen_faelle)} Faellen traegt der gedruckte Wert das Vorzeichen, das "
-        "das Modell geliefert hat. Die Klasse `vorzeichen_abweichend` entsteht, weil "
-        "`40_v8_auswertung.ZAHL` nur den ASCII-Bindestrich als Minus kennt: `\u22120.063` "
-        "wird als `0.063` gelesen, der signierte Wert ist im Text also \"nicht vorhanden\", "
-        "sein Betrag schon. Das ist der bekannte Vorzeichen-Artefakt aus Phase 1, hier "
-        "zum ersten Mal zellgenau belegt. Die Folge: **kein Vorzeichen-Problem im "
-        "Modell, sondern im Scorer** — und die Klasse zaehlt derzeit 15 FP, die keine sind.",
+        "das Modell geliefert hat. Die Klasse `vorzeichen_abweichend` entstand, weil "
+        "`40_v8_auswertung.ZAHL` nur den ASCII-Bindestrich als Minus kannte: `\u22120.063` "
+        "wurde als `0.063` gelesen, der signierte Wert war im Text also \"nicht vorhanden\", "
+        "sein Betrag schon. Das Muster ist inzwischen korrigiert; das alte bleibt hier "
+        "als `zahlen_alt` erhalten, damit der Befund nachpruefbar ist. Mit dem neuen "
+        "Muster wandern alle 15 Zellen nach `wert_im_text`, die Klasse faellt auf 0. "
+        "**Kein Vorzeichen-Problem im Modell, sondern im Scorer** — F1 aendert sich "
+        "dadurch nicht, nur das Klassenlabel.",
         "",
         "## 4. Die 22 False Negatives",
         "",

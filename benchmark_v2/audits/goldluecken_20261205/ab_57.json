@@ -36,21 +36,18 @@
  },
  "fp_klassen": {
   "A": {
-   "wert_im_text": 35,
+   "wert_im_text": 48,
    "falsche_zeile": 7,
-   "vorzeichen_abweichend": 13,
    "rundung_oder_format": 1
   },
   "B": {
    "falsche_zeile": 6,
-   "vorzeichen_abweichend": 15,
-   "wert_im_text": 29
+   "wert_im_text": 44
   }
  },
  "gatekeeper": {
   "gruende": {
-   "behalten": 226,
-   "Zahl steht nicht im Zitat": 18
+   "behalten": 244
   },
   "ohne_herkunft": {
    "zellen": 244,
@@ -66,12 +63,12 @@
     "f1": 0.8435
    },
    "B_mit_gatekeeper": {
-    "tp": 179,
-    "fp": 47,
-    "fn": 37,
-    "precision": 0.792,
-    "recall": 0.8287,
-    "f1": 0.81
+    "tp": 194,
+    "fp": 50,
+    "fn": 22,
+    "precision": 0.7951,
+    "recall": 0.8981,
+    "f1": 0.8435
    }
   }
  }

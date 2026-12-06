@@ -6,7 +6,7 @@ Jede Ursache ist mechanisch belegt (Fundstelle, gedruckter Wert, Vorhandensein i
 
 ## Ergebnis in einem Absatz
 
-Zwei der drei vermuteten Fehlerbloecke sind anders, als sie aussehen. Die 15 Vorzeichen-Faelle sind **kein Modellfehler**: das Modell hat in allen 15 das gedruckte Minus uebernommen, die Klasse entsteht aus einem Tokenizer-Artefakt (U+2212). Die 40 Mean/SD-FP liegen **alle** in `continuous`-Records, deren Gold nur `group_size` fuehrt — ein Feldsatz-Konflikt mit dem Gold, kein Lesefehler. Der Gatekeeper verliert seine 15 Treffer, weil die Zahl im **Spaltenkopf** `(n = 41)` steht und nicht im Zeilenzitat; ein korrigierter Check holt alle 15 zurueck und stellt F1 exakt auf den Stand ohne Gatekeeper.
+Zwei der drei vermuteten Fehlerbloecke sind anders, als sie aussehen. Die 15 Vorzeichen-Faelle sind **kein Modellfehler**: das Modell hat in allen 15 das gedruckte Minus uebernommen, die Klasse entstand aus einem Tokenizer-Artefakt (U+2212, inzwischen in `40_v8_auswertung.ZAHL` korrigiert). Die 40 Mean/SD-FP liegen **alle** in `continuous`-Records, deren Gold nur `group_size` fuehrt — ein Feldsatz-Konflikt mit dem Gold, kein Lesefehler. Der Gatekeeper verliert seine 15 Treffer, weil die Zahl im **Spaltenkopf** `(n = 41)` steht und nicht im Zeilenzitat; ein korrigierter Check holt alle 15 zurueck und stellt F1 exakt auf den Stand ohne Gatekeeper.
 
 Nur beim dritten Verdacht bleibt ein Rest: falsche Population und falscher Zeitpunkt existieren, aber klein — 2 Zellen nehmen das analysierte n einer MMRM-Analyse statt des randomisierten n (der ITT/PP-Fall), und das Modell deklariert bei **keinem** der 50 FP einen Zeitpunkt, weshalb eine Zeitpunkt-Abweichung hier nicht belegbar ist. Was bleibt, ist nicht Zuordnung, sondern Vollstaendigkeit: 14 der 22 FN sind Felder, die das Modell gar nicht ausgegeben hat.
 
@@ -39,6 +39,8 @@ Verworfen 18, davon **15 Treffer** und 3 bereits falsch.
 | `ea0bbd42` | `comparator_events` | 2 | ja | `zahlwort_oder_negation` | - | only two (both in the placebo group) were consider |
 | `634ec31e` | `intervention_group_size` | 186 | ja | `zahl_im_spaltenkopf` | GP2015(n=186)n (%) | Injection-site reaction / 13 (7.0) / 35 (18.4) |
 | `634ec31e` | `comparator_group_size` | 190 | ja | `zahl_im_spaltenkopf` | ETN(n=190)n (%) | Injection-site reaction / 13 (7.0) / 35 (18.4) |
+
+Referenz fuer diese Liste ist die strikte Fassung (Stufe 0), also der Check, der im A/B-Lauf lief. `evidenz.pruefe` ist inzwischen die erweiterte Fassung (Stufe 2).
 
 ### Korrigierte Varianten, gemessen auf allen 244 B-Zellen
 
@@ -117,7 +119,7 @@ Alle 40 Mean/SD-FP sitzen in `continuous`-Records und stammen aus 13 Records, de
 | `dc628902` | `intervention_mean` | -0.14 | −0.14 ± 0.01 (230) | Work activity impairment |
 | `dc628902` | `comparator_mean` | -0.12 | −0.12 ± 0.01 (226) | Work activity impairment |
 
-In 15 von 15 Faellen traegt der gedruckte Wert das Vorzeichen, das das Modell geliefert hat. Die Klasse `vorzeichen_abweichend` entsteht, weil `40_v8_auswertung.ZAHL` nur den ASCII-Bindestrich als Minus kennt: `−0.063` wird als `0.063` gelesen, der signierte Wert ist im Text also "nicht vorhanden", sein Betrag schon. Das ist der bekannte Vorzeichen-Artefakt aus Phase 1, hier zum ersten Mal zellgenau belegt. Die Folge: **kein Vorzeichen-Problem im Modell, sondern im Scorer** — und die Klasse zaehlt derzeit 15 FP, die keine sind.
+In 15 von 15 Faellen traegt der gedruckte Wert das Vorzeichen, das das Modell geliefert hat. Die Klasse `vorzeichen_abweichend` entstand, weil `40_v8_auswertung.ZAHL` nur den ASCII-Bindestrich als Minus kannte: `−0.063` wurde als `0.063` gelesen, der signierte Wert war im Text also "nicht vorhanden", sein Betrag schon. Das Muster ist inzwischen korrigiert; das alte bleibt hier als `zahlen_alt` erhalten, damit der Befund nachpruefbar ist. Mit dem neuen Muster wandern alle 15 Zellen nach `wert_im_text`, die Klasse faellt auf 0. **Kein Vorzeichen-Problem im Modell, sondern im Scorer** — F1 aendert sich dadurch nicht, nur das Klassenlabel.
 
 ## 4. Die 22 False Negatives
 

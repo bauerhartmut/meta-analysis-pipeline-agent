@@ -39,7 +39,11 @@ sys.path.insert(0, str(REPO))
 from run_extended_extraction import parse_cells  # noqa: E402
 
 TOL = 1e-6
-ZAHL = re.compile(r"-?\d[\d.,\u00a0]*\d|-?\d")
+# Typografisches Minus (U+2212, U+2013) zaehlt als Vorzeichen. Vorher fehlte es
+# im Muster: `\u22120.063` wurde als `0.063` gelesen, der signierte Wert galt als
+# "nicht im Text", und 15 korrekte Zellen landeten in `vorzeichen_abweichend`.
+# Befund und Messung: audits/goldluecken_20261205/ab_57_fehlersektion.md.
+ZAHL = re.compile(r"[-\u2212\u2013]?\d[\d.,\u00a0]*\d|[-\u2212\u2013]?\d")
 BOOTSTRAP_N = 10000
 BOOTSTRAP_SEED = 42
 

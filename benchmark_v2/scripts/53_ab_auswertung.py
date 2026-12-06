@@ -224,6 +224,11 @@ def main() -> int:
         md.append(f"| `{k}` | {fp_klassen['A'].get(k, 0)} | {fp_klassen['B'].get(k, 0)} |")
     md += [
         "",
+        "Die Klasse `vorzeichen_abweichend` fehlt in dieser Tabelle: `40_v8_auswertung.ZAHL` "
+        "kennt seit dem Fix das typografische Minus (U+2212/U+2013). Die 13 Zellen in A und "
+        "15 in B sind nach `wert_im_text` gewandert; TP, FP, FN und F1 aendern sich dadurch "
+        "nicht. Befund und Belege: `ab_57_fehlersektion.md`.",
+        "",
         "## Trockenlauf Zitat-Gatekeeper auf Arm B",
         "",
         "Baseline-Blocker aus (Begruendung: Schritt 50, 13 FP gegen 13 TP).",
@@ -235,9 +240,17 @@ def main() -> int:
     ]
     for k, v in sorted(gruende.items()):
         md.append(f"| {k} | {v} |")
+    verworfen = sum(v for k, v in gruende.items() if k != "behalten")
     md += ["", "| Stand | TP | FP | FN | Precision | Recall | F1 |",
            "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
            zeile("B", summen["B"]), zeile("B mit Gatekeeper", summe_gate), ""]
+    if verworfen == 0:
+        md += ["Der Check verwirft keine Zelle: er prueft die Herkunft (Zitat, Kopf der "
+               "zitierten Spalte, Zeilentext) und laesst TP wie FP stehen. Die F1-Zahl "
+               "aendert sich dadurch nicht; die frueher strikte Fassung kostete 15 TP "
+               "(Befund in `ab_57_fehlersektion.md`, Schritt 54).", ""]
+    else:
+        md += [f"Der Check verwirft {verworfen} Zellen; die F1-Zahl steht oben.", ""]
     if bericht["fehlend"]:
         md += ["## Fehlende Antworten", "",
                *[f"- `{rid}`" for rid in bericht["fehlend"]], ""]
