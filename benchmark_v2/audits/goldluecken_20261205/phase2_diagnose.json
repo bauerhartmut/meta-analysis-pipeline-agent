@@ -1,0 +1,302 @@
+{
+ "ausfall_paare": 20,
+ "records_betroffen": 16,
+ "beantwortet": 20,
+ "mit_zellen": 19,
+ "ohne_zellen": 1,
+ "leer_geblieben": 0,
+ "unlesbar": 0,
+ "aufrufe_mit_low": 20,
+ "elapsed_median_s": 63.35,
+ "elapsed_max_s": 124.09,
+ "completion_tokens_median": 256.5,
+ "reasoning_tokens_median": 81.0,
+ "kern": {
+  "records": 79,
+  "arme": {
+   "v7": {
+    "tp": 290,
+    "fp": 54,
+    "fn": 20,
+    "precision": 0.843,
+    "recall": 0.9355,
+    "f1": 0.8869,
+    "records": 79
+   },
+   "v8": {
+    "tp": 288,
+    "fp": 54,
+    "fn": 22,
+    "precision": 0.8421,
+    "recall": 0.929,
+    "f1": 0.8834,
+    "records": 79
+   }
+  }
+ },
+ "alle": {
+  "records": 95,
+  "arme": {
+   "v7": {
+    "tp": 332,
+    "fp": 82,
+    "fn": 32,
+    "precision": 0.8019,
+    "recall": 0.9121,
+    "f1": 0.8535,
+    "records": 95
+   },
+   "v8": {
+    "tp": 334,
+    "fp": 84,
+    "fn": 30,
+    "precision": 0.799,
+    "recall": 0.9176,
+    "f1": 0.8542,
+    "records": 95
+   }
+  }
+ },
+ "details": [
+  {
+   "kennung": "bmv2:199b4a50d1c5b4ad|v8",
+   "inhalt": true,
+   "zeichen": 680,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 56.12,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:2a7880cca65eb681|v7",
+   "inhalt": true,
+   "zeichen": 389,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 44.34,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:3f7ea88798422fe8|v7",
+   "inhalt": true,
+   "zeichen": 571,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 124.09,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:3f7ea88798422fe8|v8",
+   "inhalt": true,
+   "zeichen": 774,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 36.47,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:45f838d6ea5821ab|v8",
+   "inhalt": true,
+   "zeichen": 530,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 46.17,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:4b4997cbab0f3dda|v8",
+   "inhalt": true,
+   "zeichen": 499,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 51.81,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:5770c34bd8c3e745|v7",
+   "inhalt": true,
+   "zeichen": 386,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 84.94,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:5770c34bd8c3e745|v8",
+   "inhalt": true,
+   "zeichen": 785,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 65.41,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:63f14014d19bcf22|v8",
+   "inhalt": true,
+   "zeichen": 535,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 100.49,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:6f90871230869353|v7",
+   "inhalt": true,
+   "zeichen": 534,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 47.45,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:73803a738957e797|v7",
+   "inhalt": true,
+   "zeichen": 145,
+   "unlesbar": false,
+   "ohne_zellen": true,
+   "zellen": 0,
+   "finish_reason": "stop",
+   "elapsed_s": 61.3,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:73803a738957e797|v8",
+   "inhalt": true,
+   "zeichen": 561,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 39.39,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:83e6365d06a5575e|v8",
+   "inhalt": true,
+   "zeichen": 502,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 19.2,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:9b87d2014d10b142|v8",
+   "inhalt": true,
+   "zeichen": 626,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 79.14,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:a7fa54f63c9cc436|v7",
+   "inhalt": true,
+   "zeichen": 577,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 29.12,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:b1c9a7fe776bab55|v8",
+   "inhalt": true,
+   "zeichen": 798,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 6,
+   "finish_reason": "stop",
+   "elapsed_s": 69.03,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:c2bd8570b0383380|v8",
+   "inhalt": true,
+   "zeichen": 623,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 87.23,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:d17a8150e81a4a56|v7",
+   "inhalt": true,
+   "zeichen": 465,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 70.69,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:d5a2e615c1d91f50|v7",
+   "inhalt": true,
+   "zeichen": 460,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 95.44,
+   "reasoning_effort": "low",
+   "versuche": 1
+  },
+  {
+   "kennung": "bmv2:d5a2e615c1d91f50|v8",
+   "inhalt": true,
+   "zeichen": 612,
+   "unlesbar": false,
+   "ohne_zellen": false,
+   "zellen": 4,
+   "finish_reason": "stop",
+   "elapsed_s": 76.61,
+   "reasoning_effort": "low",
+   "versuche": 1
+  }
+ ]
+}

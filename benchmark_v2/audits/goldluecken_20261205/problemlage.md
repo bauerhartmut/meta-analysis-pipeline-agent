@@ -258,25 +258,40 @@ Outcome), kein TP geht verloren. **Der Typfehler ist also nicht die Ursache der
 erlaubten Typs aus der falschen Zeile oder dem falschen Zeitpunkt. Der Filter
 bleibt sinnvoll (er ist gratis und schadet nicht), aber er ist kein Hebel.
 
+## Befund 10 — Phase 2: der Ausfall ist der Reasoning-Aufwand, nicht das Gateway
+
+Zwanzig Ausfall-Paare (16 Records), ein Aufruf je Paar, `--workers 1`,
+`--leer-retry-effort low --effort-ab 1`: **20 von 20 mit Inhalt**, davon 19 mit
+Extraktionszellen und 1 mit gueltigem JSON und `cells: []`. Keine leere
+HTTP-200-Antwort, kein unlesbares JSON. Laufzeit je Aufruf 63,4 s im Median
+(max 124 s), `completion_tokens` 256,5, `reasoning_tokens` 81 im Median
+(`phase2_diagnose.md`).
+
+Der 190er-Lauf hatte genau diese Paare mit 0,11-0,16 s und leerem Rumpf
+beendet. **Das ist kein Gateway-Problem, sondern eine Folge des Aufwands:** mit
+voller Denkstufe bricht die Antwort ab, mit `low` kommt Inhalt. Der Preis ist
+messbar: die 16 Records fuellen den Lauf auf 95 Records, und dort liegt F1 bei
+0,8535 (v7) bzw. 0,8542 (v8) — 42 bzw. 46 TP, aber 28 bzw. 30 FP. Die Ausfaelle
+waren also keine Zufallsstichprobe: es sind die duennen, FP-anfaelligen
+Records. Der feste 79er-Kern (`paarweise_kern.json`) bleibt die
+Vergleichsbasis, weil die neuen Antworten mit gesenktem Aufwand entstanden und
+damit nicht armgleich sind.
+
 ## Reihenfolge fuer den naechsten Schritt
 
-1. **Reliability zuerst** (Hebel 0.57 -> 0.80 = +0.18 End-to-End, ohne
-   Modellaenderung): die 56 nie aufgerufenen Records verarbeiten und die
-   Gateway-Ausfaelle wiederholen. Kostet Modellaufrufe, braucht Freigabe.
-2. **Ausfaelle als Messgroesse fuehren**, nicht wegdefinieren: jeder Vergleich
-   muss die paarweise Basis mitliefern, sonst misst er Datenverlust.
-3. **Zeilen- und Zeitpunktbindung** statt Typfilter: die 18 Zeilenfehler sind
-   18-mal der Goldwert eines anderen Records **mit demselben Ziel-Zeitpunkt**
-   (`fehlerursachen_detail.md`), also eine falsche Zeile in derselben
-   Armtabelle. Die `mean`/`SD`-Ueberproduktion ist derselbe Mechanismus. Der
-   Hebel ist eine Zielzelle (Feld, Arm, Zeitpunkt, Zeilenlabel) im Prompt oder
-   Tabelle, nicht ein Typfilter (Befund 9).
-4. **JATS-Tabellen** sind gerechtfertigt (84 % der Goldzellen stehen dort,
-   Befund 7); der Renderer liegt in `jats_tabellen.py`, die Aktivierung im
-   Prompt ist der naechste Schritt — ein Faktor pro Lauf.
-5. **Gold-Adjudikation** abschliessen, bevor Verortungsregeln gebaut werden.
+1. **Stufe 1 messen — JATS-Eingabe als einziger Faktor.** 57 Kern-Records mit
+   XML, v8-Prompt, neuer Eingabetext (`jats_eingabe.py`, 8 431-12 078 Zeichen,
+   268 von 270 Goldzellen enthalten), paarweise gegen die vorhandene
+   v8-Antwort je Record, McNemar. Kostet 57 Modellaufrufe, braucht Freigabe.
+2. **Stufe 3 getrennt danach:** Belegpflicht im Schema plus Gatekeeper
+   (`50_gatekeeper.py`) auf derselben Basis, wieder ein Faktor. Der
+   wertbasierte Baseline-Blocker ist gemessen und **verworfen**: er entfernt 13
+   FP und kostet 13 TP (F1 -0,0047 im v7-Arm) — er raet die Herkunft aus dem
+   Zahlenwert.
+3. **Stufe 2 (Dekomposition)** erst, wenn Stufe 1 steht: sie aendert die
+   Aufrufzahl und damit die Kosten jedes weiteren Vergleichs.
+4. **Gold-Adjudikation** abschliessen, bevor Werte ueber 0,92 als Ergebnis
+   gelten: bei 0,89 F1 ist ein fehlerhaftes Gold-Label ein kuenstlicher Deckel.
 
-Nicht empfohlen: eine weitere Promptvariante gegen die Vorzeichen- und
-Zeilenfehler. Zwei Arme mit 95 Records und 310 Zellen haben einen Effekt dieser
-Groesse nicht sichtbar gemacht; ein dritter Arm derselben Bauart wird es auch
-nicht.
+Nicht empfohlen: weitere Promptvarianten gegen Vorzeichen- und Zeilenfehler,
+und Filter, die die Herkunft einer Zelle aus ihrem Zahlenwert raten.

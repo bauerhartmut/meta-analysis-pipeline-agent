@@ -193,6 +193,9 @@ def main() -> int:
     parser.add_argument("--leer-retry-effort", default="",
                         help="optional: Reasoning-Aufwand fuer Wiederholungen (z. B. low);"
                              " leer = unveraendert, damit die Arme vergleichbar bleiben")
+    parser.add_argument("--effort-ab", type=int, default=2,
+                        help="ab welchem Versuch --leer-retry-effort gilt; 1 = auch der erste"
+                             " (Diagnoselauf: jeder Aufruf mit gesenktem Aufwand)")
     args = parser.parse_args()
 
     records = lade_records()
@@ -249,7 +252,8 @@ def main() -> int:
 
     def ruf(auftrag: Z.Auftrag) -> dict:
         rec, arm = nach_kennung[auftrag.kennung]
-        effort = args.leer_retry_effort if (args.leer_retry_effort and auftrag.versuche > 1) else None
+        effort = (args.leer_retry_effort
+                  if (args.leer_retry_effort and auftrag.versuche >= args.effort_ab) else None)
         ergebnis = dict(
             R._call_once(
                 spec, prompt_fuer(rec, text_von(rec), arm), key, base,
@@ -300,6 +304,7 @@ def main() -> int:
             "auftraege_gesamt": len(plan),
             "erledigt_vorher": len(plan) - len(ausstehend),
             "leer_retry_effort": args.leer_retry_effort or None,
+            "effort_ab": args.effort_ab,
         }
     )
     (LAUF / "lauf_bericht.json").write_text(
