@@ -11,6 +11,12 @@ Berechnet TP/FP/FN, Precision, Recall, F1 gesamt und je Feld, dazu
 4. die statistische Unsicherheit des F1-Unterschieds (Record-Bootstrap und
    exakter McNemar-Test auf Zellebene).
 
+Die Fehlerklasse einer Goldzelle sagt, **was an ihrer Stelle steht** (die
+naechste Vorhersage im selben Feld), nicht ob die Zahl irgendwo im Rohtext
+fehlt. Auf dem kanonischen Snapshot reproduziert die Klassifikation die
+publizierte Diagnose exakt: TP 341, FP 85 (`wert_im_text` 57,
+`vorzeichen_abweichend` 17, `falsche_zeile` 11), FN 469.
+
 Keine Modellaufrufe, keine Aenderung an Gold oder Scorer.
 """
 
@@ -577,6 +583,12 @@ def main() -> int:
         "  die richtige Zeile fuer diesen Record ist.",
         "- Die Fehlerklassen sind mechanisch und ueberschneiden sich in der Bedeutung:",
         "  `wert_im_text` sagt nur, dass die Zahl irgendwo im Dokument steht.",
+        "- Die Klassen der Matrix sind **zellbezogen**: sie zeigen, welche falsche",
+        "  Vorhersage an der Stelle der Goldzelle steht. `fehlerdiagnose.md` klassiert",
+        "  FN dagegen ueber den Rohtext; deshalb sind die Einzelklassen nicht",
+        "  deckungsgleich, die Summen (TP + FP + FN) aber schon.",
+        "- Ueberzaehlige Vorhersagen ohne zugehoerige offene Goldzelle gehen nicht in",
+        "  die Matrix ein; sie erscheinen im FP-Delta.",
         "- Der Bootstrap zieht Records, nicht Studien. Mehrere Records derselben Studie sind",
         "  nicht unabhaengig; das Intervall ist dadurch eher zu schmal als zu breit.",
         "- McNemar prueft nur Richtung und Groesse der Uebereinstimmung, nicht semantische",
