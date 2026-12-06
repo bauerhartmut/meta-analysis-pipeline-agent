@@ -1,0 +1,666 @@
+{
+ "zusammenfassung": {
+  "faelle": 30,
+  "urteile": {
+   "unicode_minus_in_quelle": 28,
+   "kein_minus_in_quelle": 2
+  },
+  "ohne_fundstelle": 0,
+  "ohne_goldzelle": 30,
+  "vorzeichen_verloren": 28
+ },
+ "faelle": [
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "study_id": "NCT00811395",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -0.063,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "hange from baseline (SE) | −0.036 (0.037) | −0.063 (0.039) | −0.0"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "study_id": "NCT00811395",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -0.01,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "(0.037) | −0.063 (0.039) | −0.030 (0.036) | −0.010 (0.037) | −0.0"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "study_id": "NCT00941798",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -0.07,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 3,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "| 431 (59.3) | 0.07 | 0.025 | 443 (59.4) | −0.07 | 0.025 | 0.14"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "study_id": "NCT00941798",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -0.55,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 3,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "8 | (−0.24 to −0.10) Week 68 | 178 (24.5) | −0.55 | 0.056 | 173"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "study_id": "NCT00941798",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -0.32,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "| 178 (24.5) | −0.55 | 0.056 | 173 (23.2) | −0.32 | 0.057 | −0.2"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -5.53,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": ".36 (12.642) | 131.42 (14.313) Systolic Δ | −5.53 (12.037) | −2."
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -2.22,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "tolic Δ | −5.53 (12.037) | −2.77 (11.920) | −2.22 (12.743) | −2."
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -0.92,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "79.15 (8.690) Diastolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.6"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -1.61,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "astolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.1"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -2.18,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "12.037) | −2.77 (11.920) | −2.22 (12.743) | −2.18 (11.134) | −0."
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -0.25,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "12.743) | −2.18 (11.134) | −0.61 (12.081) | −0.25 (11.717) Diast"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -0.19,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "8 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.19 (7.542) | 0.44"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "study_id": "NCT01648582",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -1.13,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "61 (8.417) | −0.19 (7.542) | 0.44 (7.582) | −1.13 (8.810) Sittin"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "study_id": "NCT01855919",
+   "arm": "v7",
+   "feld": "intervention_mean",
+   "vorhersage": -0.14,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "| −0.12 ± 0.01 (226) | 0.34 ± 0.23 (230) | −0.14 ± 0.01 (230) |"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "study_id": "NCT01855919",
+   "arm": "v7",
+   "feld": "comparator_mean",
+   "vorhersage": -0.12,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 3,
+   "minus_arten": [],
+   "beleg": {
+    "art": "'±'",
+    "zeichen": "±",
+    "kontext": "ifference: −1.69 ± 0.10, P = 0.0009; −2.42 ± 0.12, P P = 0.0230,"
+   },
+   "vorzeichen_verloren": false,
+   "urteil": "kein_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "study_id": "NCT00811395",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -0.063,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "hange from baseline (SE) | −0.036 (0.037) | −0.063 (0.039) | −0.0"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "study_id": "NCT00811395",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -0.01,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "(0.037) | −0.063 (0.039) | −0.030 (0.036) | −0.010 (0.037) | −0.0"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "study_id": "NCT00941798",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -0.07,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 3,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "| 431 (59.3) | 0.07 | 0.025 | 443 (59.4) | −0.07 | 0.025 | 0.14"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "study_id": "NCT00941798",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -0.55,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 3,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "8 | (−0.24 to −0.10) Week 68 | 178 (24.5) | −0.55 | 0.056 | 173"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "study_id": "NCT00941798",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -0.32,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "| 178 (24.5) | −0.55 | 0.056 | 173 (23.2) | −0.32 | 0.057 | −0.2"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -5.53,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": ".36 (12.642) | 131.42 (14.313) Systolic Δ | −5.53 (12.037) | −2."
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -2.22,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "tolic Δ | −5.53 (12.037) | −2.77 (11.920) | −2.22 (12.743) | −2."
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -0.92,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "79.15 (8.690) Diastolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.6"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -1.61,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "astolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.1"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -2.18,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "12.037) | −2.77 (11.920) | −2.22 (12.743) | −2.18 (11.134) | −0."
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -0.25,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "12.743) | −2.18 (11.134) | −0.61 (12.081) | −0.25 (11.717) Diast"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -0.19,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 2,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "8 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.19 (7.542) | 0.44"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "study_id": "NCT01648582",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -1.13,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "61 (8.417) | −0.19 (7.542) | 0.44 (7.582) | −1.13 (8.810) Sittin"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "study_id": "NCT01855919",
+   "arm": "v8",
+   "feld": "intervention_mean",
+   "vorhersage": -0.14,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 1,
+   "minus_arten": [
+    "U+2212 minus"
+   ],
+   "beleg": {
+    "art": "U+2212 minus",
+    "zeichen": "−",
+    "kontext": "| −0.12 ± 0.01 (226) | 0.34 ± 0.23 (230) | −0.14 ± 0.01 (230) |"
+   },
+   "vorzeichen_verloren": true,
+   "urteil": "unicode_minus_in_quelle"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "study_id": "NCT01855919",
+   "arm": "v8",
+   "feld": "comparator_mean",
+   "vorhersage": -0.12,
+   "gold_feld_arm": [],
+   "gold_naechster": null,
+   "fundstellen": 3,
+   "minus_arten": [],
+   "beleg": {
+    "art": "'±'",
+    "zeichen": "±",
+    "kontext": "ifference: −1.69 ± 0.10, P = 0.0009; −2.42 ± 0.12, P P = 0.0230,"
+   },
+   "vorzeichen_verloren": false,
+   "urteil": "kein_minus_in_quelle"
+  }
+ ],
+ "gegenprobe": {
+  "arme": {
+   "v7": {
+    "fp_vorher": {
+     "wert_im_text": 39,
+     "falsche_zeile": 10,
+     "vorzeichen_abweichend": 15
+    },
+    "fp_nachher": {
+     "wert_im_text": 54,
+     "falsche_zeile": 10
+    },
+    "fn_vorher": {
+     "wert_im_text": 6,
+     "keine_zellen": 8,
+     "falsche_zeile": 8
+    },
+    "fn_nachher": {
+     "wert_im_text": 6,
+     "keine_zellen": 8,
+     "falsche_zeile": 8
+    }
+   },
+   "v8": {
+    "fp_vorher": {
+     "wert_im_text": 41,
+     "falsche_zeile": 8,
+     "vorzeichen_abweichend": 15
+    },
+    "fp_nachher": {
+     "wert_im_text": 56,
+     "falsche_zeile": 8
+    },
+    "fn_vorher": {
+     "wert_im_text": 10,
+     "keine_zellen": 8,
+     "falsche_zeile": 6,
+     "nicht_zelle": 2
+    },
+    "fn_nachher": {
+     "wert_im_text": 10,
+     "keine_zellen": 8,
+     "falsche_zeile": 6,
+     "nicht_zelle": 2
+    }
+   }
+  },
+  "wechsel": {
+   "v7": {
+    "vorzeichen_abweichend -> wert_im_text": 15
+   },
+   "v8": {
+    "vorzeichen_abweichend -> wert_im_text": 15
+   }
+  }
+ }
+}

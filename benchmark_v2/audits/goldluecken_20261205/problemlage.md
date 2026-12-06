@@ -4,7 +4,7 @@ Stand: 2026-12-06. Kanonischer Snapshot `2026-12-05_2134` (209 Records,
 810 Goldzellen) plus abgeschlossener 190er-Lauf (`run_190`, 95 Records,
 beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
 `drei_leistungswerte.md`, `v8_auswertung.md`, `v8_paarvergleich.md`,
-`xml_verfuegbarkeit.md`.
+`vorzeichen_faelle.md`, `xml_verfuegbarkeit.md`.
 
 ## Kurzfazit
 
@@ -16,9 +16,13 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
    Kern 0 gewonnene und 2 verlorene Zellen; Vorzeichenfehler unveraendert 15,
    Zeilenfehler unveraendert 8. Die Hypothese „Verortung" ist damit fuer diese
    Promptvariante widerlegt — jedenfalls bei diesem Modell und Temperatur 0.
-3. **Die 17 Vorzeichen- und 11 Zeilenfehler sind nicht das Hauptproblem, aber
-   das hartnaeckigste.** Zusammen 28 von 85 FP (33 %), konzentriert auf wenige
-   Studien (9 der 11 Zeilenfaelle in NCT00811395).
+   Die 15 „Vorzeichenfehler" sind nach Schritt 45 ueberhaupt keine
+   Modellfehler, sondern ein Artefakt des Zahlindex (Befund 4a).
+3. **Von den 28 Verortungs-FP bleiben die 11 Zeilenfehler uebrig.** Die 17
+   Vorzeichenfehler des Snapshots entfallen als Kategorie; sie waren
+   Betragstreffer an einem Textindex, der das Unicode-Minus nicht liest. Die
+   Zeilenfehler konzentrieren sich auf wenige Studien (9 der 11 in
+   NCT00811395).
 4. **`mean`/`standard_deviation` ist das schwaechste Feld**: Precision 0.48
    bzw. 0.61 bei Recall 1.00 im paarweisen Kern. Der Agent liefert die richtige
    Zahl, aber zu viele zusaetzliche — ein Ueberproduktionsproblem.
@@ -34,12 +38,14 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
 | 2 | Gateway-Fehler (0/429/503) | 34 von 209 | `drei_leistungswerte.md` |
 | 3 | Antwort nicht parsebar | 15 von 209 | `drei_leistungswerte.md` |
 | 4 | Wert im Text, falsches Feld/Arm/Zeitpunkt | 57 von 85 FP | `fehlerdiagnose.md` |
-| 5 | Betrag richtig, Vorzeichen falsch | 17 von 85 FP | `fehlerdiagnose.md` |
+| 5 | Betrag richtig, Vorzeichen falsch | 17 von 85 FP, davon nach Schritt 45 voraussichtlich 0 echte | `vorzeichen_faelle.md` |
 | 6 | Goldwert aus falscher Tabellenzeile | 11 von 85 FP | `zeilenverwechslung.md` |
 | 7 | ausdrueckliche Abstention | 9 von 209 | `drei_leistungswerte.md` |
 | 8 | Zahl in Rohantwort, nicht als Zelle uebernommen | 1 FN-Zelle | `fehlerdiagnose.md` |
 
-Die Raenge 1-3 sind Abdeckung, 4-6 sind Verortung, 7-8 sind Randfaelle.
+Die Raenge 1-3 sind Abdeckung, 4-6 sind Verortung, 7-8 sind Randfaelle. Rang 5
+ist im 190er-Lauf vollstaendig als Artefakt aufgeloest (Befund 4a); die
+Snapshot-Zahl 17 ist nicht neu gerechnet, weil der Scorer unveraendert bleibt.
 
 ## Befund 1 — Abdeckung ist der dominante Hebel
 
@@ -106,12 +112,50 @@ FP-Klassen im paarweisen Kern, in **beiden** Armen identisch:
 
 - Die Zahl steht in 31 von 54 Faellen im Dokument — es wird nicht halluziniert,
   sondern falsch zugeordnet.
-- Die Vorzeichenfehler sind Betragstreffer: der Betrag steht im Text, das
-  Vorzeichen nicht. 15 Zellen, unveraendert durch v8.
+- Die Vorzeichenfehler sind **kein Modellfehler**, sondern ein Artefakt des
+  Zahlindex; 15 Zellen, unveraendert durch v8, weil beide Arme dasselbe
+  Dokument und denselben Index haben. Siehe Befund 4a.
 - Die Zeilenverwechslungen liegen fast vollstaendig in einer Studie
   (9 von 11 im Snapshot, NCT00811395): mehrere Tabellen tragen denselben Wert
   in verschiedenen Zeilen, und der Zeitpunkt trennt sie nicht
   (`zeilenverwechslung.md`).
+
+### Befund 4a — die 15 „Vorzeichenfehler" sind ein Artefakt des Zahlindex
+
+`vorzeichen_faelle.md` (Schritt 45, ohne Netz) prueft die 30 Zellen, die im
+190er-Lauf als `vorzeichen_abweichend` klassifiziert sind — 15 je Arm,
+dieselben Records und Felder:
+
+| Beobachtung | Wert |
+| --- | ---: |
+| Zellen | 30 |
+| Betrag an mindestens einer Fundstelle mit Unicode-Minus davor (U+2212, U+2013) | 28 |
+| Betrag ohne jede Minus-Fundstelle | 2 |
+| Zellen ohne Goldzelle im selben Feld und Arm | 30 |
+
+Die Ursache steht im Zahlindex: `ZAHL` in Schritt 40 kennt nur den
+ASCII-Bindestrich, die Quelltabellen schreiben „−0.063" mit U+2212. Der Index
+liest daraus +0.063, findet die Vorhersage −0.063 also nicht im Text und nennt
+sie einen Vorzeichenfehler, obwohl das Vorzeichen stimmt. Gegenprobe mit einem
+Index, der U+2212/U+2013 als Minus liest (nur Diagnose, der Scorer bleibt
+unveraendert), ueber alle Records mit Antwort im Lauf 41:
+
+| Arm | FP-Klassen vorher | FP-Klassen nachher |
+| --- | --- | --- |
+| v7 | 39 `wert_im_text`, 10 `falsche_zeile`, 15 `vorzeichen_abweichend` | 54 `wert_im_text`, 10 `falsche_zeile` |
+| v8 | 41 `wert_im_text`, 8 `falsche_zeile`, 15 `vorzeichen_abweichend` | 56 `wert_im_text`, 8 `falsche_zeile` |
+
+Alle 15 Zellen je Arm wechseln zu `wert_im_text`, keine FN-Klasse aendert
+sich, F1 bleibt unberuehrt. **Die Kategorie „Vorzeichenfehler" verschwindet
+vollstaendig** — sie hat den Textindex gemessen, nicht das Modell. Fuer die
+Entwicklung heisst das: keine Promptarbeit am Vorzeichen, und die Rangfolge in
+der Uebersicht aendert sich (Rang 5 entfaellt, Rang 4 waechst).
+
+Alle 30 Zellen treffen zugleich ein Feld, fuer das das Gold dieses Records
+**keine** Zelle fuehrt. Der Fehler ist also Ueberproduktion beziehungsweise ein
+falscher Zeitpunkt gegen ein Gold, das je Feld nur die Zielzelle fuehrt —
+dieselbe Beobachtung wie Befund 3, kein Vorzeichenproblem. Ob das Gold an
+diesen Stellen zu eng ist, entscheidet die Zweitpruefung (Befund 8).
 
 ## Befund 5 — das v8-Experiment: Hypothese widerlegt
 
@@ -130,9 +174,10 @@ ausgefallen ist. McNemar im paarweisen Kern: p = 0.5 bei 2 diskordanten
 Paaren; Bootstrap-Intervall `[-0.0139, +0.0056]` schliesst die Null ein.
 
 Fazit: **v8 ist nicht schlechter, aber wirkungslos.** Die beiden
-hypothesennahen Fehlerarten (Vorzeichen, Zeile) bleiben exakt gleich. Wer den
-Effekt trotzdem pruefen will, braucht mehr Power oder ein anderes Modell — nicht
-eine dritte Variante desselben Prompts.
+hypothesennahen Fehlerarten (Vorzeichen, Zeile) bleiben exakt gleich — wobei die
+Vorzeichenklasse nach Befund 4a gar keinen Modellfehler misst. Wer den Effekt
+trotzdem pruefen will, braucht mehr Power oder ein anderes Modell — nicht eine
+dritte Variante desselben Prompts.
 
 ## Befund 6 — Technik und Ausfaelle
 
