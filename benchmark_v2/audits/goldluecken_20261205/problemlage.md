@@ -144,11 +144,15 @@ eine dritte Variante desselben Prompts.
 | Records ohne Antwort in mindestens einem Arm | 16 von 95 |
 | Records ohne Antwort in beiden Armen | 4 |
 
-Fehlerbild in `journal.jsonl`: `TimeoutError` bei 300 s, danach teils HTTP 200
-mit leerem Inhalt; bis zu 4 Versuche, eine Anfrage brauchte 263 s. Ein
-Wiederholungsversuch mit denselben Bedingungen hat die Ausfaelle nicht
-beseitigt. Das ist derselbe Mechanismus, der im Snapshot 34 Gateway-Fehler und
-15 unparsebare Antworten erzeugt.
+Fehlerbild in `journal.jsonl`, nachgezaehlt in `auftragsstatus.md`: **20 von 20
+Ausfaellen endeten mit HTTP 200 ohne Inhalt**, 17 davon ohne jeden Timeout, und
+der letzte Versuch kam in 0,11-0,16 s zurueck. Das ist keine abgebrochene
+Inferenz, sondern eine sofortige leere Antwort — vier identische Versuche
+lieferten viermal dasselbe Nichts. Ein Timeout bei 300 s trat nur bei 3 der 20
+Auftraege auf, und zwar in frueheren Versuchen.
+
+Das ist derselbe Mechanismus, der im Snapshot 34 Gateway-Fehler und 15 nicht
+parsebare Antworten erzeugt.
 
 ## Befund 7 — Daten: strukturierte Tabellen fehlen fuer 7 Studien
 
