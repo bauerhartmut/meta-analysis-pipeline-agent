@@ -4,7 +4,8 @@ Stand: 2026-12-06. Kanonischer Snapshot `2026-12-05_2134` (209 Records,
 810 Goldzellen) plus abgeschlossener 190er-Lauf (`run_190`, 95 Records,
 beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
 `drei_leistungswerte.md`, `v8_auswertung.md`, `v8_paarvergleich.md`,
-`vorzeichen_faelle.md`, `xml_verfuegbarkeit.md`.
+`vorzeichen_faelle.md`, `fehlerursachen_detail.md`, `goldzellen_in_tabellen.md`,
+`schema_filter.md`, `xml_verfuegbarkeit.md`.
 
 ## Kurzfazit
 
@@ -25,7 +26,9 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
    NCT00811395).
 4. **`mean`/`standard_deviation` ist das schwaechste Feld**: Precision 0.48
    bzw. 0.61 bei Recall 1.00 im paarweisen Kern. Der Agent liefert die richtige
-   Zahl, aber zu viele zusaetzliche — ein Ueberproduktionsproblem.
+   Zahl, aber zu viele zusaetzliche — ein Ueberproduktionsproblem. Ein
+   Typfilter je Outcome behebt es nicht (Befund 9), die Zeilenbindung schon
+   eher (Befund 4).
 5. **Die Technik kostet mehr als das Modell.** 20 von 190 Auftraegen (10.5 %)
    gingen endgueltig verloren; im Snapshot fehlen 114 von 209 Records ohne
    verwertbares Ergebnis.
@@ -39,7 +42,7 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
 | 3 | Antwort nicht parsebar | 15 von 209 | `drei_leistungswerte.md` |
 | 4 | Wert im Text, falsches Feld/Arm/Zeitpunkt | 57 von 85 FP | `fehlerdiagnose.md` |
 | 5 | Betrag richtig, Vorzeichen falsch | 17 von 85 FP, davon nach Schritt 45 voraussichtlich 0 echte | `vorzeichen_faelle.md` |
-| 6 | Goldwert aus falscher Tabellenzeile | 11 von 85 FP | `zeilenverwechslung.md` |
+| 6 | Goldwert aus falscher Tabellenzeile | 11 von 85 FP; 18 von 18 Zellen mit gleichem Ziel-Zeitpunkt, 0 mit rowspan/colspan | `zeilenverwechslung.md`, `fehlerursachen_detail.md` |
 | 7 | ausdrueckliche Abstention | 9 von 209 | `drei_leistungswerte.md` |
 | 8 | Zahl in Rohantwort, nicht als Zelle uebernommen | 1 FN-Zelle | `fehlerdiagnose.md` |
 
@@ -205,7 +208,8 @@ Gateways. Der Rohkoerper dieser Antworten ist nicht gespeichert; Schritt 44
 sichert ihn nach und entscheidet mit vier Varianten je Paar (Regel und
 Trockenlauf in `auftragsstatus.md`). Der Trockenlauf schwaecht die
 Laengenhypothese bereits: die Promptlaengen der betroffenen Paare
-ueberlappen die der Kontrollpaare (26 116-45 344 gegen 31 460-38 030 Zeichen).
+ueberlappen die der Kontrollpaare (25 376-38 743 gegen 31 471-38 770 Zeichen,
+arme-ausgeglichene Auswahl 4 v7 + 4 v8 gegen 2 + 2).
 
 Fuer die Bewertung bleibt es bei derselben Buchung: ein verlorener Auftrag ist
 `keine_zellen`, und eine Antwort mit Inhalt ohne lesbares JSON ist neu ein
@@ -219,9 +223,13 @@ PMC10752368, PMC12622771, PMC3543828, PMC3606881, PMC4300953, PMC8186294
 (22 Records). Der NCBI-OA-Endpunkt antwortete von diesem Rechner fuer alle 25
 IDs mit 404 — die Spalte ist uninformativ, kein Beleg gegen OA-Pakete.
 
-Ob die JATS-Integration ueberhaupt greift, ist ungemessen: es ist noch nicht
-gezaehlt, wie viele der 310 Goldzellen im paarweisen Kern tatsaechlich in
-`<table-wrap>`-Tabellen stehen.
+**Gemessen** (`goldzellen_in_tabellen.md`, Schritt 47; XML-Cache aus Schritt 46):
+Von den Goldzellen der Studien mit XML stehen **226 von 270 (83.7 %)** in einer
+`<table-wrap>`-Zelle, 44 nur im Fliesstext, 0 nirgends. Bei den Zellen, die der
+Agent verfehlt, ist der Anteil noch hoeher: v7 15 von 16 FN, v8 17 von 20.
+Damit ist die Go/No-Go-Frage beantwortet — der Inhalt ist in den Tabellen
+vorhanden. „In Tabelle" heisst dabei: derselbe Zahlenwert steht in irgendeiner
+Zelle des Dokuments, nicht zwingend in der richtigen Zeile.
 
 ## Befund 8 — das Gold selbst ist nicht gegengeprueft
 
@@ -230,6 +238,26 @@ sie vorliegt, ist jede Praezisionszahl eine Aussage gegen ein ungeprueftes
 Gold; die 2 der 11 Zeilenfaelle, in denen das Ziel-Record das Feld gar nicht
 im Gold hat, sind ein Hinweis darauf, dass ein Teil der FP Goldfragen sind.
 
+## Befund 9 — der Schema-Filter je Outcome-Typ ist fast wirkungslos
+
+`schema_filter.md` (Schritt 48) filtert die Zellen deterministisch nach
+`context.outcome_type`: `binary` behaelt `group_size`/`events`, `continuous`
+behaelt `group_size`/`mean`/`standard_deviation`. Trockenlauf auf den 79
+paarweisen Records:
+
+| Arm | Precision | Recall | F1 | FP | verworfene Zellen |
+| --- | --- | --- | --- | ---: | ---: |
+| v7 vorher | 0.8430 | 0.9355 | 0.8869 | 54 | — |
+| v7 nachher | 0.8480 | 0.9355 | 0.8896 | 52 | 2 |
+| v8 vorher | 0.8421 | 0.9290 | 0.8834 | 54 | — |
+| v8 nachher | 0.8471 | 0.9290 | 0.8862 | 52 | 2 |
+
+Verworfen werden nur 4 Zellen (2 je Arm: `*_events` in Records mit stetigem
+Outcome), kein TP geht verloren. **Der Typfehler ist also nicht die Ursache der
+`mean`/`SD`-Ueberproduktion** — die zusaetzlichen Zellen sind Werte des
+erlaubten Typs aus der falschen Zeile oder dem falschen Zeitpunkt. Der Filter
+bleibt sinnvoll (er ist gratis und schadet nicht), aber er ist kein Hebel.
+
 ## Reihenfolge fuer den naechsten Schritt
 
 1. **Reliability zuerst** (Hebel 0.57 -> 0.80 = +0.18 End-to-End, ohne
@@ -237,10 +265,16 @@ im Gold hat, sind ein Hinweis darauf, dass ein Teil der FP Goldfragen sind.
    Gateway-Ausfaelle wiederholen. Kostet Modellaufrufe, braucht Freigabe.
 2. **Ausfaelle als Messgroesse fuehren**, nicht wegdefinieren: jeder Vergleich
    muss die paarweise Basis mitliefern, sonst misst er Datenverlust.
-3. **`mean`/`SD`-Ueberproduktion** angehen (Precision 0.48 bei Recall 1.00) —
-   das ist die einzige Stelle, an der der Agent nachweislich zu viel liefert.
-4. **Gold-Adjudikation** abschliessen, bevor Verortungsregeln gebaut werden.
-5. **JATS** erst zaehlen (Goldzellen in `<table-wrap>`), dann entscheiden.
+3. **Zeilen- und Zeitpunktbindung** statt Typfilter: die 18 Zeilenfehler sind
+   18-mal der Goldwert eines anderen Records **mit demselben Ziel-Zeitpunkt**
+   (`fehlerursachen_detail.md`), also eine falsche Zeile in derselben
+   Armtabelle. Die `mean`/`SD`-Ueberproduktion ist derselbe Mechanismus. Der
+   Hebel ist eine Zielzelle (Feld, Arm, Zeitpunkt, Zeilenlabel) im Prompt oder
+   Tabelle, nicht ein Typfilter (Befund 9).
+4. **JATS-Tabellen** sind gerechtfertigt (84 % der Goldzellen stehen dort,
+   Befund 7); der Renderer liegt in `jats_tabellen.py`, die Aktivierung im
+   Prompt ist der naechste Schritt — ein Faktor pro Lauf.
+5. **Gold-Adjudikation** abschliessen, bevor Verortungsregeln gebaut werden.
 
 Nicht empfohlen: eine weitere Promptvariante gegen die Vorzeichen- und
 Zeilenfehler. Zwei Arme mit 95 Records und 310 Zellen haben einen Effekt dieser

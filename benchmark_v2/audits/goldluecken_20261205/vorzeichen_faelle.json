@@ -7,7 +7,8 @@
   },
   "ohne_fundstelle": 0,
   "ohne_goldzelle": 30,
-  "vorzeichen_verloren": 28
+  "vorzeichen_verloren": 28,
+  "klammer_notaton": 0
  },
  "faelle": [
   {
@@ -25,8 +26,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "hange from baseline (SE) | −0.036 (0.037) | −0.063 (0.039) | −0.0"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -45,8 +48,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "(0.037) | −0.063 (0.039) | −0.030 (0.036) | −0.010 (0.037) | −0.0"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -65,8 +70,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "| 431 (59.3) | 0.07 | 0.025 | 443 (59.4) | −0.07 | 0.025 | 0.14"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -85,8 +92,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "8 | (−0.24 to −0.10) Week 68 | 178 (24.5) | −0.55 | 0.056 | 173"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -105,8 +114,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "| 178 (24.5) | −0.55 | 0.056 | 173 (23.2) | −0.32 | 0.057 | −0.2"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -125,8 +136,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": ".36 (12.642) | 131.42 (14.313) Systolic Δ | −5.53 (12.037) | −2."
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -145,8 +158,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "tolic Δ | −5.53 (12.037) | −2.77 (11.920) | −2.22 (12.743) | −2."
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -165,8 +180,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "79.15 (8.690) Diastolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.6"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -185,8 +202,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "astolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.1"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -205,8 +224,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "12.037) | −2.77 (11.920) | −2.22 (12.743) | −2.18 (11.134) | −0."
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -225,8 +246,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "12.743) | −2.18 (11.134) | −0.61 (12.081) | −0.25 (11.717) Diast"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -245,8 +268,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "8 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.19 (7.542) | 0.44"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -265,8 +290,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "61 (8.417) | −0.19 (7.542) | 0.44 (7.582) | −1.13 (8.810) Sittin"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -285,8 +312,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "| −0.12 ± 0.01 (226) | 0.34 ± 0.23 (230) | −0.14 ± 0.01 (230) |"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -303,8 +332,10 @@
    "beleg": {
     "art": "'±'",
     "zeichen": "±",
+    "klammer": false,
     "kontext": "ifference: −1.69 ± 0.10, P = 0.0009; −2.42 ± 0.12, P P = 0.0230,"
    },
+   "klammer": false,
    "vorzeichen_verloren": false,
    "urteil": "kein_minus_in_quelle"
   },
@@ -323,8 +354,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "hange from baseline (SE) | −0.036 (0.037) | −0.063 (0.039) | −0.0"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -343,8 +376,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "(0.037) | −0.063 (0.039) | −0.030 (0.036) | −0.010 (0.037) | −0.0"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -363,8 +398,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "| 431 (59.3) | 0.07 | 0.025 | 443 (59.4) | −0.07 | 0.025 | 0.14"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -383,8 +420,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "8 | (−0.24 to −0.10) Week 68 | 178 (24.5) | −0.55 | 0.056 | 173"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -403,8 +442,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "| 178 (24.5) | −0.55 | 0.056 | 173 (23.2) | −0.32 | 0.057 | −0.2"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -423,8 +464,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": ".36 (12.642) | 131.42 (14.313) Systolic Δ | −5.53 (12.037) | −2."
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -443,8 +486,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "tolic Δ | −5.53 (12.037) | −2.77 (11.920) | −2.22 (12.743) | −2."
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -463,8 +508,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "79.15 (8.690) Diastolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.6"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -483,8 +530,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "astolic Δ | −1.58 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.1"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -503,8 +552,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "12.037) | −2.77 (11.920) | −2.22 (12.743) | −2.18 (11.134) | −0."
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -523,8 +574,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "12.743) | −2.18 (11.134) | −0.61 (12.081) | −0.25 (11.717) Diast"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -543,8 +596,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "8 (7.842) | −0.92 (7.898) | −1.61 (8.417) | −0.19 (7.542) | 0.44"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -563,8 +618,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "61 (8.417) | −0.19 (7.542) | 0.44 (7.582) | −1.13 (8.810) Sittin"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -583,8 +640,10 @@
    "beleg": {
     "art": "U+2212 minus",
     "zeichen": "−",
+    "klammer": false,
     "kontext": "| −0.12 ± 0.01 (226) | 0.34 ± 0.23 (230) | −0.14 ± 0.01 (230) |"
    },
+   "klammer": false,
    "vorzeichen_verloren": true,
    "urteil": "unicode_minus_in_quelle"
   },
@@ -601,8 +660,10 @@
    "beleg": {
     "art": "'±'",
     "zeichen": "±",
+    "klammer": false,
     "kontext": "ifference: −1.69 ± 0.10, P = 0.0009; −2.42 ± 0.12, P P = 0.0230,"
    },
+   "klammer": false,
    "vorzeichen_verloren": false,
    "urteil": "kein_minus_in_quelle"
   }

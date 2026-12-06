@@ -10,6 +10,7 @@ Schritt 45, ohne Netzzugriff. Alle `vorzeichen_abweichend`-Zellen des Laufs 41 (
 | ohne Fundstelle des Betrags im Text | 0 |
 | ohne Goldzelle im selben Feld und Arm | 30 |
 | Vorzeichen richtig, nur der Index las es nicht (`vorzeichen_verloren`) | 28 |
+| Betrag in Klammer-Notation, z. B. `(−2.4)` | 0 |
 
 ## Je Fall
 

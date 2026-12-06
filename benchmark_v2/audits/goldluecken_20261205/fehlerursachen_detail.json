@@ -1,0 +1,729 @@
+{
+ "zusammenfassung": {
+  "zeilenfehler": 18,
+  "fremder_record": 18,
+  "gleicher_zeitpunkt": 18,
+  "anderer_zeitpunkt": 0,
+  "je_arm": {
+   "v7": 10,
+   "v8": 8
+  },
+  "pred_in_tabelle": 14,
+  "gold_in_tabelle": 14,
+  "mehrzeiliger_kopf": 10,
+  "zelle_mit_span": 0,
+  "label_im_text_nah": 14,
+  "label_im_text_fern": 0,
+  "label_aus_spalte1": 14,
+  "ohne_label": 4,
+  "studien": {
+   "NCT00811395": 14,
+   "NCT00941798": 4
+  }
+ },
+ "zeilenfehler": [
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_group_size",
+   "vorhersage": 41.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "gold_feld_arm": [
+    38.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "zeilenlabel": "Caucasian, n (%)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_events",
+   "vorhersage": 2.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "gold_feld_arm": [
+    1.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "zeilenlabel": "Secondary progressive",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_group_size",
+   "vorhersage": 41.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "gold_feld_arm": [
+    38.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "zeilenlabel": "Caucasian, n (%)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_events",
+   "vorhersage": 5.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "gold_feld_arm": [
+    3.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Placebo + GA > Initial 24-week study (n = 40)",
+   "zeilenlabel": "Secondary progressive",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v8",
+   "field": "intervention_group_size",
+   "vorhersage": 41.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "gold_feld_arm": [
+    38.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "zeilenlabel": "Caucasian, n (%)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v8",
+   "field": "intervention_events",
+   "vorhersage": 5.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "gold_feld_arm": [
+    3.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Placebo + GA > Initial 24-week study (n = 40)",
+   "zeilenlabel": "Secondary progressive",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_group_size",
+   "vorhersage": 42.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "gold_feld_arm": [
+    37.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:05803bb175f87c26",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks"
+    },
+    {
+     "record_id": "bmv2:e5d52a4763ee1702",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN"
+    },
+    {
+     "record_id": "bmv2:cae1c1dcaa21b1f9",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": false,
+   "spaltenpfad": "",
+   "zeilenlabel": "",
+   "label_quelle": "",
+   "tabellen_kopfzeilen": null,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Placebo + GA > 24-week extension (n = 37)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": null
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v8",
+   "field": "intervention_group_size",
+   "vorhersage": 42.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "gold_feld_arm": [
+    37.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:05803bb175f87c26",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks"
+    },
+    {
+     "record_id": "bmv2:e5d52a4763ee1702",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN"
+    },
+    {
+     "record_id": "bmv2:cae1c1dcaa21b1f9",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": false,
+   "spaltenpfad": "",
+   "zeilenlabel": "",
+   "label_quelle": "",
+   "tabellen_kopfzeilen": null,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Placebo + GA > 24-week extension (n = 37)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": null
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_group_size",
+   "vorhersage": 41.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "gold_feld_arm": [
+    38.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "zeilenlabel": "Caucasian, n (%)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_events",
+   "vorhersage": 7.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "gold_feld_arm": [
+    4.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "All > Initial 24-week study (n = 123)",
+   "zeilenlabel": "Secondary progressive",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v8",
+   "field": "intervention_group_size",
+   "vorhersage": 41.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "gold_feld_arm": [
+    38.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:b225655b663094b6",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:64331571c636daab",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "zeilenlabel": "Caucasian, n (%)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v8",
+   "field": "intervention_events",
+   "vorhersage": 7.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "gold_feld_arm": [
+    4.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:a3d715016e28119d",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "All > Initial 24-week study (n = 123)",
+   "zeilenlabel": "Secondary progressive",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 2,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v7",
+   "field": "intervention_group_size",
+   "vorhersage": 42.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+   "gold_feld_arm": [
+    37.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:05803bb175f87c26",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks"
+    },
+    {
+     "record_id": "bmv2:e5d52a4763ee1702",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN"
+    },
+    {
+     "record_id": "bmv2:cae1c1dcaa21b1f9",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": false,
+   "spaltenpfad": "",
+   "zeilenlabel": "",
+   "label_quelle": "",
+   "tabellen_kopfzeilen": null,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Placebo + GA > 24-week extension (n = 37)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": null
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "study_id": "NCT00811395",
+   "pmcid": "PMC5433345",
+   "arm": "v8",
+   "field": "intervention_group_size",
+   "vorhersage": 42.0,
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+   "gold_feld_arm": [
+    37.0
+   ],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:78332d3e06f61c24",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+    },
+    {
+     "record_id": "bmv2:05803bb175f87c26",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+    },
+    {
+     "record_id": "bmv2:a5f9277c237161a8",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+    },
+    {
+     "record_id": "bmv2:af343be1284ddecb",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE"
+    },
+    {
+     "record_id": "bmv2:9a3778d42cbd14ff",
+     "zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks"
+    },
+    {
+     "record_id": "bmv2:e5d52a4763ee1702",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN"
+    },
+    {
+     "record_id": "bmv2:cae1c1dcaa21b1f9",
+     "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": false,
+   "spaltenpfad": "",
+   "zeilenlabel": "",
+   "label_quelle": "",
+   "tabellen_kopfzeilen": null,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": true,
+   "gold_spaltenpfad": "Placebo + GA > 24-week extension (n = 37)",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": null
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "study_id": "NCT00941798",
+   "pmcid": "PMC4322191",
+   "arm": "v7",
+   "field": "intervention_events",
+   "vorhersage": 2.0,
+   "ziel_zeitpunkt": "Up to 21 months",
+   "gold_feld_arm": [],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:45f838d6ea5821ab",
+     "zeitpunkt": "up to 21 months"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "",
+   "zeilenlabel": "BMI (kg/m2)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 1,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": false,
+   "gold_spaltenpfad": "",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "study_id": "NCT00941798",
+   "pmcid": "PMC4322191",
+   "arm": "v7",
+   "field": "comparator_events",
+   "vorhersage": 6.0,
+   "ziel_zeitpunkt": "Up to 21 months",
+   "gold_feld_arm": [],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:45f838d6ea5821ab",
+     "zeitpunkt": "up to 21 months"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "MF(n=759)",
+   "zeilenlabel": "Patients with serious asthma exacerbation",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 1,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": false,
+   "gold_spaltenpfad": "",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "study_id": "NCT00941798",
+   "pmcid": "PMC4322191",
+   "arm": "v8",
+   "field": "intervention_events",
+   "vorhersage": 2.0,
+   "ziel_zeitpunkt": "Up to 21 months",
+   "gold_feld_arm": [],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:45f838d6ea5821ab",
+     "zeitpunkt": "up to 21 months"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "",
+   "zeilenlabel": "BMI (kg/m2)",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 1,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": false,
+   "gold_spaltenpfad": "",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "study_id": "NCT00941798",
+   "pmcid": "PMC4322191",
+   "arm": "v8",
+   "field": "comparator_events",
+   "vorhersage": 6.0,
+   "ziel_zeitpunkt": "Up to 21 months",
+   "gold_feld_arm": [],
+   "wert_gehoert_zu": [
+    {
+     "record_id": "bmv2:45f838d6ea5821ab",
+     "zeitpunkt": "up to 21 months"
+    }
+   ],
+   "fremder_record": true,
+   "gleicher_zeitpunkt": true,
+   "pred_in_tabelle": true,
+   "spaltenpfad": "MF(n=759)",
+   "zeilenlabel": "Patients with serious asthma exacerbation",
+   "label_quelle": "spalte1",
+   "tabellen_kopfzeilen": 1,
+   "zelle_hat_span": false,
+   "gold_in_tabelle": false,
+   "gold_spaltenpfad": "",
+   "gold_zeilenlabel": "",
+   "label_im_text_nah": true
+  }
+ ],
+ "vorzeichen": {
+  "faelle": 30,
+  "urteile": {
+   "unicode_minus_in_quelle": 28,
+   "kein_minus_in_quelle": 2
+  },
+  "ohne_fundstelle": 0,
+  "ohne_goldzelle": 30,
+  "vorzeichen_verloren": 28,
+  "klammer_notaton": 0
+ }
+}

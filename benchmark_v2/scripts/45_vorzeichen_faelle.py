@@ -120,14 +120,17 @@ def kontexte(A, text: str, wert: float) -> list[dict]:
         if zahl is None or abs(abs(zahl) - betrag) > 1e-9:
             continue
         vor = text[max(0, m.start() - UMFELD_VOR):m.start()]
-        zeichen = vor.rstrip()[-1:] if vor.rstrip() else ""
+        rest = vor.rstrip()
+        zeichen = rest[-1:] if rest else ""
+        davor = rest[:-1].rstrip()[-1:] if rest[:-1].strip() else ""
         art = MINUS_ARTEN.get(zeichen, "kein Minus" if not zeichen else f"'{zeichen}'")
         ausschnitt = vor + m.group(0) + text[m.end():m.end() + UMFELD_NACH]
         ausschnitt = re.sub(r"\s+", " ", ausschnitt).strip()
         if ausschnitt in gesehen:
             continue
         gesehen.add(ausschnitt)
-        treffer.append({"art": art, "zeichen": zeichen, "kontext": ausschnitt})
+        treffer.append({"art": art, "zeichen": zeichen,
+                        "klammer": davor in ("(", "["), "kontext": ausschnitt})
         if len(treffer) >= MAX_KONTEXTE:
             break
     return treffer
@@ -179,6 +182,7 @@ def faelle(A, records: list[dict], antworten: dict, gold: dict, arm: str) -> lis
                 "fundstellen": len(treffer),
                 "minus_arten": sorted({t["art"] for t in treffer} & set(MINUS_ARTEN.values())),
                 "beleg": beleg,
+                "klammer": any(t["klammer"] for t in treffer),
                 "vorzeichen_verloren": bool(
                     beleg and beleg["art"] in UNICODE_MINUS and p["value"] < 0
                 ),
@@ -234,6 +238,7 @@ def bericht(liste: list[dict], probe: dict, pfad_md: Path, pfad_json: Path) -> d
         "ohne_fundstelle": sum(1 for f in liste if not f["fundstellen"]),
         "ohne_goldzelle": sum(1 for f in liste if not f["gold_feld_arm"]),
         "vorzeichen_verloren": sum(1 for f in liste if f["vorzeichen_verloren"]),
+        "klammer_notaton": sum(1 for f in liste if f["klammer"]),
     }
     pfad_json.write_text(json.dumps({"zusammenfassung": zahlen, "faelle": liste, "gegenprobe": probe},
                                     ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -248,6 +253,7 @@ def bericht(liste: list[dict], probe: dict, pfad_md: Path, pfad_json: Path) -> d
     z += [f"| ohne Fundstelle des Betrags im Text | {zahlen['ohne_fundstelle']} |",
           f"| ohne Goldzelle im selben Feld und Arm | {zahlen['ohne_goldzelle']} |",
           f"| Vorzeichen richtig, nur der Index las es nicht (`vorzeichen_verloren`) | {zahlen['vorzeichen_verloren']} |",
+          f"| Betrag in Klammer-Notation, z. B. `(−2.4)` | {zahlen['klammer_notaton']} |",
           "", "## Je Fall", "",
           "| Record | Feld | Arm | Vorhersage | Gold (Feld, Arm) | Minus vor dem Betrag | Beleg |",
           "| --- | --- | --- | ---: | --- | --- | --- |"]
