@@ -40,11 +40,13 @@ TABELLE = {
 }
 
 
-def test_bloecke_baut_einen_block_je_tabelle():
+def test_bloecke_baut_einen_block_je_tabelle_plus_textblock():
     bloecke = D.bloecke(RECORD, {"PMC1": [TABELLE]}, {})
-    assert len(bloecke) == 1
-    assert bloecke[0]["kennung"] == "t0"
+    kennungen = [b["kennung"] for b in bloecke]
+    assert "t0" in kennungen
     assert bloecke[0]["tabelle"]["id"] == "T2"
+    # Der Textblock kommt immer dazu; ohne Fliesstext im Testrecord aber nicht.
+    assert kennungen == ["t0"] or kennungen[-1] == "text"
 
 
 def test_prompt_enthaelt_felder_regeln_beleg_und_die_tabelle():
@@ -57,9 +59,34 @@ def test_prompt_enthaelt_felder_regeln_beleg_und_die_tabelle():
     assert "group size" in prompt.lower()
 
 
-def test_ohne_tabelle_entsteht_ein_textblock():
+def test_ohne_tabelle_entsteht_ein_textblock(monkeypatch):
+    monkeypatch.setattr(D, "text_von", lambda rec, cache: "Hair loss was 7 versus 1. " * 4)
     bloecke = D.bloecke(RECORD, {"PMC1": []}, {})
     assert len(bloecke) == 1 and bloecke[0]["kennung"] == "text"
+
+
+def test_felder_ohne_tabelle_nennt_fehlende_felder():
+    # Die Tabelle druckt Zahlen zur Outcome-Zeile: nichts fehlt.
+    assert D.felder_ohne_tabelle(RECORD, [TABELLE]) == []
+    # Ohne Tabelle fehlt jedes Ziel-Feld.
+    assert D.felder_ohne_tabelle(RECORD, []) == [
+        "intervention_group_size", "comparator_group_size"]
+
+
+def test_textblock_waehlt_absaetze_nach_begriffstreffern():
+    text = ("Hair loss was reported in 7 patients on teriflunomide and 1 on placebo. "
+            * 3 + "\n\n" + "Unrelated administrative text without any results. " * 3)
+    block = D.textblock(RECORD, text)
+    assert block["kennung"] == "text" and block["tabelle"] is None
+    assert "Hair loss" in block["text"]
+    assert "administrative" not in block["text"]
+
+
+def test_textblock_prompt_nennt_text_als_quelle():
+    block = {"kennung": "text", "tabelle": None, "text": "Hair loss was 7 versus 1."}
+    prompt = D.prompt_fuer(RECORD, block)
+    assert "ERGEBNIS-ABSCHNITTE" in prompt
+    assert '"source_table_id": "text"' in prompt
 
 
 def test_filtere_antwort_wendet_auftrag_und_gatekeeper_an():

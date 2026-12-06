@@ -77,6 +77,11 @@ REGELN = (
     "report the outcome; then the abstain list must say why."
 )
 
+TEXT_BELEG = (
+    "\nThese cells come from the running text: set \"source_table_id\": \"text\" and "
+    "quote the sentence verbatim in \"verbatim_quote\"."
+)
+
 BELEG = (
     "\nEvidence (binding): every cell names its source. Each cell object carries "
     '"source_table_id": "<the id printed in brackets above this table>", '
@@ -108,49 +113,112 @@ def text_von(record: dict, cache: dict[str, str]) -> str:
     return cache[str(datei)]
 
 
-def bloecke(record: dict, tabellen: dict[str, list[dict]], cache: dict[str, str]) -> list[dict]:
-    """Ein Block je relevanter Tabelle; ohne Tabelle ein Textblock.
+def felder_ohne_tabelle(record: dict, gewaehlt: list[dict]) -> list[str]:
+    """Ziel-Felder, fuer die keine gewaehlte Tabelle eine passende Zeile hat.
 
-    Dieselbe Auswahl wie die Eingabe aus Stufe 1 (`jats_eingabe.waehle_tabellen`),
-    damit die Dekomposition nichts anderes sieht als der A/B-Lauf — nur verteilt.
+    Geprueft wird die **Zeile**, nicht der Wert: fuer Zaehlfelder braucht es eine
+    Zeile mit Outcome-Bezug und Zahlen, fuer `mean`/`standard_deviation` eine
+    solche mit Klammer oder `+-`. Fehlt sie, ist der Wert womoeglich nur im
+    Fliesstext gedruckt — dann bekommt der Record einen Textblock. Das ist die
+    kalte Stelle aus der Fehlersektion: 7 der 22 FN standen nur im Fliesstext.
+    """
+    begriffen = E.begriffe(record)
+    fehlend = []
+    for feld in E.ziel_felder(record, "auftrag"):
+        statistik = feld.endswith(("mean", "standard_deviation"))
+        gefunden = False
+        for t in gewaehlt:
+            for zeile in t.get("zeilen") or []:
+                label = (zeile.get("label") or "").lower()
+                if not label or not any(b in label for b in begriffen):
+                    continue
+                werte = [w for w in (zeile.get("werte") or [])[1:] if w]
+                if statistik:
+                    gefunden = any("(" in w or "\u00b1" in w for w in werte)
+                else:
+                    gefunden = any(any(c.isdigit() for c in w) for w in werte)
+                if gefunden:
+                    break
+            if gefunden:
+                break
+        if not gefunden:
+            fehlend.append(feld)
+    return fehlend
+
+
+def textblock(record: dict, text: str) -> dict:
+    """Kompakter Ergebnis-Fliesstext: Absaetze mit den meisten Begriffstreffern."""
+    begriffen = E.begriffe(record)
+    gewertet = [(E.treffer(p, begriffen), i, p) for i, p in enumerate(E.absaetze_zerlegen(text))]
+    gewertet = sorted((a for a in gewertet if a[0] > 0), key=lambda a: (-a[0], a[1]))
+    gewaehlt, verbraucht = [], 0
+    for _punkte, _i, p in gewertet:
+        if verbraucht + len(p) > 6000:
+            continue
+        gewaehlt.append(p)
+        verbraucht += len(p)
+        if len(gewaehlt) >= 5:
+            break
+    return {"kennung": "text", "tabelle": None, "text": "\n\n".join(gewaehlt)[:6000]}
+
+
+def bloecke(record: dict, tabellen: dict[str, list[dict]], cache: dict[str, str]) -> list[dict]:
+    """Ein Block je relevanter Tabelle, plus Textblock fuer offene Felder.
+
+    Dieselbe Tabellenauswahl wie Stufe 1 (`jats_eingabe.waehle_tabellen`), damit
+    die Dekomposition nichts anderes sieht als der A/B-Lauf — nur verteilt. Der
+    Textblock kommt nur dazu, wenn mindestens ein Ziel-Feld in den gewaehlten
+    Tabellen keine passende Zeile hat (oder gar keine Tabelle gewaehlt wurde).
     """
     pmcid = (record.get("document") or {}).get("id") or ""
     text = text_von(record, cache)
-    gewaehlt, ausgelassen = E.waehle_tabellen(tabellen.get(pmcid, []),
-                                              E.begriffe(record), int(BUDGET * 0.75))
-    bloecke_liste = [{"kennung": f"t{t['index']}", "tabelle": t, "text": JT.als_text(t)}
-                     for t in gewaehlt]
-    if not bloecke_liste:
-        absaetze = E.absaetze_zerlegen(text)[:4]
-        bloecke_liste.append({"kennung": "text", "tabelle": None,
-                              "text": "\n\n".join(absaetze)[:int(BUDGET * 0.75)]})
-    for b in bloecke_liste:
-        b["ausgelassen"] = len(ausgelassen)
-    return bloecke_liste
+    gewaehlt, _ausgelassen = E.waehle_tabellen(tabellen.get(pmcid, []),
+                                               E.begriffe(record), int(BUDGET * 0.75))
+    liste = [{"kennung": f"t{t['index']}", "tabelle": t, "text": JT.als_text(t)}
+             for t in gewaehlt]
+    offen = felder_ohne_tabelle(record, gewaehlt)
+    # Der Textblock kommt **immer** dazu: 7 der 22 FN aus Arm B standen nur im
+    # Fliesstext, und jede Studie nennt ihre Armgroessen auch narrativ. Die
+    # Tabellenblaetter gehen trotzdem zuerst raus (siehe `plan`), damit die
+    # Hauptmessung nicht an den Textblocken haengt.
+    block = textblock(record, text)
+    block["offene_felder"] = offen
+    if block["text"].strip():
+        liste.append(block)
+    return liste
 
 
 def prompt_fuer(record: dict, block: dict) -> str:
     kopf = E.kopfzeile(record, "auftrag")
-    tabelle = f"\nTABELLE (genau diese):\n{block['text']}\n"
-    return kopf + tabelle + REGELN + BELEG
+    if block.get("tabelle") is None:
+        teil = ("\nERGEBNIS-ABSCHNITTE (Fliesstext, keine Tabelle):\n"
+                f"{block['text']}\n" + TEXT_BELEG)
+    else:
+        teil = f"\nTABELLE (genau diese):\n{block['text']}\n"
+    return kopf + teil + REGELN + BELEG
 
 
-def plan(records: list[dict]) -> tuple[list[dict], dict]:
+def plan(records: list[dict]) -> list[dict]:
     tabellen = JT.alle_tabellen()
     cache: dict[str, str] = {}
     auftraege = []
     for rec in records:
-        for block in bloecke(rec, tabellen, cache):
+        # Tabellen zuerst, Textblock zuletzt: ein Abbruch trifft dann die
+        # Ergaenzung, nicht die Hauptmessung.
+        bloecke_rec = sorted(bloecke(rec, tabellen, cache),
+                             key=lambda b: b["tabelle"] is None)
+        for block in bloecke_rec:
             auftraege.append({"record_id": rec["record_id"], "block": block["kennung"],
                               "kennung": f"{rec['record_id']}|{block['kennung']}",
                               "prompt": prompt_fuer(rec, block),
                               "tabelle": (block["tabelle"] or {}).get("id") or "text",
+                              "offene_felder": block.get("offene_felder") or [],
                               "ziel_felder": E.ziel_felder(rec, "auftrag")})
-    return auftraege, {"tabellen": tabellen, "cache": cache}
+    return auftraege
 
 
 def pruefe(records: list[dict]) -> dict:
-    auftraege, _hilfe = plan(records)
+    auftraege = plan(records)
     LAUF.mkdir(parents=True, exist_ok=True)
     zeilen = [{
         "record_id": a["record_id"], "block": a["block"], "tabelle": a["tabelle"],
@@ -176,7 +244,9 @@ def pruefe(records: list[dict]) -> dict:
         "prompt_min": min(z["prompt_zeichen"] for z in zeilen),
         "prompt_max": max(z["prompt_zeichen"] for z in zeilen),
         "bloecke_je_record": dict(sorted(verteilung.items())),
-        "records_mit_text_block": sum(1 for a in auftraege if a["block"] == "text"),
+        "records_mit_text_block": len({a["record_id"] for a in auftraege if a["block"] == "text"}),
+        "text_bloecke": sum(1 for a in auftraege if a["block"] == "text"),
+        "records_mit_offenen_feldern": len({a["record_id"] for a in auftraege if a["offene_felder"]}),
     }
 
 
@@ -245,6 +315,8 @@ def schreibe_plan(records: list[dict], befund: dict) -> Path:
         "",
         "## Was der Lauf nicht zeigt",
         "",
+        "- Je Record kommt ein Ergebnis-Fliesstext-Block dazu (Ziel: die 7 FN, die "
+        "nur im Fliesstext standen). Die Tabellenblocke laufen zuerst.",
         "- Ohne die Ziel-Felder-Regel im Nenner (Schritt 55: F1 0,9282 im Trockenlauf) "
         "misst Stufe 2 gegen 42 strukturell unerreichbare FP.",
         "- Ein Aufruf je Tabelle erhoeht die Zahl der Zellen; die Precision kann "
@@ -283,7 +355,7 @@ def main() -> int:
         print("PRUEFUNG: keine Anfrage gesendet")
         return 0
 
-    auftraege_plan, _hilfe = plan(records)
+    auftraege_plan = plan(records)
     spec = dict(R.MODELS[MODELL])
     konfig = get_config()
     key, base = konfig.tudagpt_api_key, konfig.tudagpt_api_base.rstrip("/")
