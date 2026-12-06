@@ -82,6 +82,36 @@ def test_baseline_tabelle_geht_vor_outcome_tabelle_ins_budget():
     assert [t["index"] for t in knapp] == [0], "Baseline verdraengt die Outcome-Tabelle nicht"
 
 
+def _grosse_tabelle():
+    kopf = ["Outcome", "Drug A (n = 75)", "Placebo (n = 39)"]
+    zeilen = [{"index": 0, "label": "Verbesserung bei HbA1c",
+               "werte": ["Verbesserung bei HbA1c", "59/151", "33/89"]},
+              {"index": 1, "label": "Anderes Outcome",
+               "werte": ["Anderes Outcome", "8/75", "9/39"]}]
+    return {"index": 0, "id": "T0", "label": "Table 1", "caption": "HbA1c bei Woche 12",
+            "fussnoten": [], "spalten": 3, "spaltenpfade": kopf,
+            "raster": [kopf] + [z["werte"] for z in zeilen], "zeilen": zeilen,
+            "markdown": "| a | b | c |\n" * 3000}
+
+
+def test_kuerzung_haelt_kopf_und_ziel_zeile():
+    gross = _grosse_tabelle()
+    kuerzung = E.kuerze_tabelle(gross, E.begriffe(RECORD), budget=4000)
+    assert kuerzung is not None and kuerzung["zeichen"] <= 4000
+    block = kuerzung["text"]
+    assert "n = 75" in block and "59/151" in block, "Kopf und Ziel-Zeile muessen bleiben"
+    assert "Anderes Outcome" not in block
+
+
+def test_kuerzung_ist_nicht_im_produktiven_pfad():
+    """Gemessen und verworfen: die Kuerzung gewinnt keine Goldzelle (Schritt 60)."""
+    gross = _grosse_tabelle()
+    gewaehlt, ausgelassen = E.waehle_tabellen([gross], E.begriffe(RECORD), budget=4000)
+    assert not gewaehlt and [a["index"] for a in ausgelassen] == [0]
+    mit, _a = E.waehle_tabellen([gross], E.begriffe(RECORD), budget=4000, kuerzen=True)
+    assert mit and "n = 75" in mit[0]["text_gekuerzt"]
+
+
 def test_zu_grosse_baseline_tabelle_wird_benannt_statt_verschluckt():
     gross = _tabelle(0, "GRADE profile baseline (n = 75)", "Table 1", ["Zeile"])
     gross["markdown"] = "| Zeile | Wert |\n" * 1200  # rund 18 000 Zeichen

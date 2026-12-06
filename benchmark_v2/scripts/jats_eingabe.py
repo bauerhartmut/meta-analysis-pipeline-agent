@@ -120,8 +120,62 @@ def absaetze_zerlegen(text: str) -> list[str]:
     return teile
 
 
-def waehle_tabellen(tabellen: list[dict], begriffen: list[str], budget: int) -> tuple[list[dict], list[dict]]:
-    """Tabellen nach Begriffstreffern, dann in Dokumentreihenfolge bis zum Budget."""
+def kuerze_tabelle(tabelle: dict, begriffen: list[str], budget: int) -> dict | None:
+    """Riesige Tabelle auf Kopf und Zeilen mit Ziel-Begriffen kuerzen.
+
+    **Nicht im produktiven Pfad** (Schritt 60): der Trockenlauf zeigt 0
+    gewonnene und 3 verlorene Goldzellen gegenueber dem Auslassen, deshalb wird
+    die Tabelle weiterhin benannt statt gekuerzt. Die Funktion bleibt als
+    Messwerkzeug der Diagnose (`60_zeilenbindung_diagnose.py`): sie haelt
+    Spaltenpfade (dort stehen die Armgroessen) und jede Koerperzeile, deren Text
+    einen Ziel-Begriff traegt, bis das Budget reicht; ohne gehaltene Zeile `None`.
+    """
+    if budget <= 0:
+        return None
+    kopf = " ".join(x for x in (tabelle.get("label"), tabelle.get("caption")) if x)
+    breite = int(tabelle.get("spalten") or len(tabelle.get("spaltenpfade") or []))
+    spaltenpfade = (tabelle.get("spaltenpfade") or [])[:breite]
+    teile = [
+        f"[{kopf or 'Tabelle ohne Label'}] (id {tabelle.get('id') or '-'}; "
+        f"gekuerzt: nur Zeilen mit Ziel-Begriffen)",
+        "| " + " | ".join((p or f"Spalte {i + 1}") for i, p in enumerate(spaltenpfade)) + " |",
+        "| " + " | ".join(["---"] * max(1, breite)) + " |",
+    ]
+    verbraucht = sum(len(z) + 1 for z in teile)
+    raster = tabelle.get("raster") or []
+    gehalten = verworfen = 0
+    for zeile in tabelle.get("zeilen") or []:
+        r = zeile.get("index")
+        werte = raster[r] if isinstance(r, int) and r < len(raster) else (zeile.get("werte") or [])
+        text = " ".join(w for w in werte if w)
+        if treffer(text, begriffen) <= 0:
+            verworfen += 1
+            continue
+        zeile_text = "| " + " | ".join(werte[:breite]) + " |"
+        if verbraucht + len(zeile_text) + 1 > budget:
+            verworfen += 1
+            continue
+        teile.append(zeile_text)
+        verbraucht += len(zeile_text) + 1
+        gehalten += 1
+    if not gehalten:
+        return None
+    block = "\n".join(teile)
+    return {"text": block, "zeichen": len(block),
+            "zeilen_behalten": gehalten, "zeilen_verworfen": verworfen}
+
+
+MIN_KUERZUNG = 1200
+
+
+def waehle_tabellen(tabellen: list[dict], begriffen: list[str], budget: int,
+                    kuerzen: bool = False) -> tuple[list[dict], list[dict]]:
+    """Tabellen nach Begriffstreffern, dann in Dokumentreihenfolge bis zum Budget.
+
+    `kuerzen=True` ist der gemessene und **verworfene** Fallback aus Schritt 60
+    (riesige Tabelle auf Ziel-Zeilen kuerzen statt auslassen): er gewinnt keine
+    Goldzelle und verliert drei. Im produktiven Pfad bleibt er aus.
+    """
     bewertet = []
     for t in tabellen:
         kopf = " ".join([t.get("label") or "", t.get("caption") or ""]
@@ -141,6 +195,17 @@ def waehle_tabellen(tabellen: list[dict], begriffen: list[str], budget: int) -> 
         # Eine Tabelle, die das Budget mehr als verdoppelt, wird benannt statt
         # das Budget zu sprengen (Cochrane-GRADE-Profile sind 19 000 Zeichen).
         if zu_gross and (gewaehlt or len(block) > 2 * budget):
+            rest = budget - verbraucht
+            kuerzung = (kuerze_tabelle(t, begriffen, rest)
+                        if kuerzen and punkte > 0 and rest >= MIN_KUERZUNG else None)
+            if kuerzung:
+                kopie = dict(t)
+                kopie["text_gekuerzt"] = kuerzung["text"]
+                kopie["kuerzung"] = {k: kuerzung[k] for k in ("zeichen", "zeilen_behalten",
+                                                              "zeilen_verworfen")}
+                gewaehlt.append(kopie)
+                verbraucht += kuerzung["zeichen"]
+                continue
             ausgelassen.append({"index": t["index"], "label": t.get("label") or "",
                                 "treffer": punkte, "baseline": baseline,
                                 "zeichen": len(block)})
@@ -198,7 +263,7 @@ def baue_eingabe(record: dict, tabellen: list[dict], text: str,
     kopf = kopfzeile(record, felder_quelle)
     tabellen_budget = int(budget * 0.75)
     gewaehlt, ausgelassen = waehle_tabellen(tabellen, begriffen, tabellen_budget)
-    bloecke = [JT.als_text(t) for t in gewaehlt]
+    bloecke = [t.get("text_gekuerzt") or JT.als_text(t) for t in gewaehlt]
     tabellenteil = "\n\n".join(bloecke)
     rest = max(0, budget - len(kopf) - len(tabellenteil))
 

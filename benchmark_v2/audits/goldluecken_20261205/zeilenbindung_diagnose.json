@@ -1,0 +1,674 @@
+{
+ "records_mit_xml": 73,
+ "synthese": {
+  "ifn_records": [
+   "bmv2:f236cfd3081df6a7",
+   "bmv2:e37c812f841e8089",
+   "bmv2:7904803d6f0bff0a",
+   "bmv2:e7112d51af549414"
+  ],
+  "ifn_gold_n_herkunft": [
+   "bmv2:7904803d6",
+   "bmv2:e37c812f8",
+   "bmv2:e7112d51a",
+   "bmv2:f236cfd30"
+  ],
+  "text_record_modell": {
+   "intervention_group_size": 209.0,
+   "comparator_group_size": 200.0
+  },
+  "text_record_gold": {
+   "intervention_group_size": 230.0,
+   "comparator_group_size": 226.0
+  },
+  "paare_in_zeile": {
+   "75+59": 0,
+   "39+33": 1,
+   "75+39": 6
+  },
+  "ae_term": "peripheral neuropathy",
+  "ae_treffer_im_text": 0
+ },
+ "zeilenbindung": {
+  "gesamt": {
+   "kopf": 94,
+   "nirgends": 50,
+   "zeile_bruch": 2
+  },
+  "je_record": {
+   "bmv2:45f838d6ea5821ab": "kopf,kopf",
+   "bmv2:cb0b2c4461efe3e3": "nirgends,nirgends",
+   "bmv2:ba5e7af300cf22ea": "nirgends,nirgends",
+   "bmv2:0a5b16e336573a49": "nirgends,nirgends",
+   "bmv2:a2603f3b27e848ea": "nirgends,nirgends",
+   "bmv2:ba87cb0cb4bd5dac": "nirgends,nirgends",
+   "bmv2:6902d74ad022d12c": "nirgends,nirgends",
+   "bmv2:68030ed1fd3b5930": "nirgends,nirgends",
+   "bmv2:af1fbbf4be4bc697": "nirgends,nirgends",
+   "bmv2:d96476415bd8fe66": "nirgends,nirgends",
+   "bmv2:d85f687fece098e3": "nirgends,nirgends",
+   "bmv2:e5058d7653403265": "nirgends,nirgends",
+   "bmv2:bfba83ee12677311": "nirgends,nirgends",
+   "bmv2:73803a738957e797": "nirgends,nirgends",
+   "bmv2:4d9caee3cef01bd4": "nirgends,nirgends",
+   "bmv2:eeff0c3a13aef219": "nirgends,nirgends",
+   "bmv2:8441859d54c68526": "nirgends,nirgends",
+   "bmv2:6181d74f3ccbab20": "nirgends,kopf",
+   "bmv2:41dda1fb60886da6": "nirgends,nirgends",
+   "bmv2:9618bd1dd8c74a53": "nirgends,nirgends",
+   "bmv2:c2bd8570b0383380": "nirgends,nirgends",
+   "bmv2:9f2a503b8c6d9ef5": "nirgends,nirgends",
+   "bmv2:8ed5e4bc61bfffb0": "nirgends,nirgends",
+   "bmv2:4b4997cbab0f3dda": "kopf,kopf",
+   "bmv2:9a827458a94e729b": "kopf,kopf",
+   "bmv2:63f14014d19bcf22": "kopf,kopf",
+   "bmv2:b225655b663094b6": "kopf,kopf",
+   "bmv2:83e6365d06a5575e": "nirgends,kopf",
+   "bmv2:78332d3e06f61c24": "kopf,kopf",
+   "bmv2:64331571c636daab": "kopf,kopf",
+   "bmv2:f236cfd3081df6a7": "nirgends,kopf",
+   "bmv2:05803bb175f87c26": "kopf,kopf",
+   "bmv2:e37c812f841e8089": "kopf,kopf",
+   "bmv2:a3d715016e28119d": "kopf,kopf",
+   "bmv2:7904803d6f0bff0a": "nirgends,kopf",
+   "bmv2:a5f9277c237161a8": "kopf,kopf",
+   "bmv2:af343be1284ddecb": "kopf,kopf",
+   "bmv2:f19d15db63ddf4b6": "kopf,kopf",
+   "bmv2:9a3778d42cbd14ff": "kopf,kopf",
+   "bmv2:e5d52a4763ee1702": "kopf,kopf",
+   "bmv2:cae1c1dcaa21b1f9": "kopf,kopf",
+   "bmv2:e7112d51af549414": "kopf,kopf",
+   "bmv2:10531c24f730f552": "kopf,kopf",
+   "bmv2:36cd40e65c199243": "nirgends,nirgends",
+   "bmv2:ed1c18d8891f1a2d": "nirgends,nirgends",
+   "bmv2:85546ae999a5e8e9": "kopf,kopf",
+   "bmv2:a76edd037f61f206": "kopf,kopf",
+   "bmv2:67d937b559c4e694": "kopf,kopf",
+   "bmv2:718b4a9599593322": "kopf,kopf",
+   "bmv2:69ca6197c0099cf3": "kopf,kopf",
+   "bmv2:0e0be4ea9cabdb79": "kopf,kopf",
+   "bmv2:334e1977ac7d1136": "kopf,kopf",
+   "bmv2:a02dc00860c85cc4": "kopf,kopf",
+   "bmv2:861041ebe7c0aed6": "kopf,kopf",
+   "bmv2:ca1bad2786875b78": "kopf,kopf",
+   "bmv2:08b955adb0f51df0": "kopf,kopf",
+   "bmv2:6f90871230869353": "zeile_bruch,zeile_bruch",
+   "bmv2:5aa94f6ede9c5218": "kopf,kopf",
+   "bmv2:5770c34bd8c3e745": "kopf,kopf",
+   "bmv2:a7fa54f63c9cc436": "kopf,kopf",
+   "bmv2:b1c9a7fe776bab55": "kopf,kopf",
+   "bmv2:430d5fa7f9568ad3": "kopf,kopf",
+   "bmv2:2a7880cca65eb681": "kopf,kopf",
+   "bmv2:740f0e90010a2851": "kopf,kopf",
+   "bmv2:3f7ea88798422fe8": "kopf,kopf",
+   "bmv2:199b4a50d1c5b4ad": "kopf,kopf",
+   "bmv2:83c6f356dc628902": "kopf,kopf",
+   "bmv2:999f9202c85bb447": "kopf,kopf",
+   "bmv2:34283456ea0bbd42": "kopf,kopf",
+   "bmv2:8f67b371634ec31e": "kopf,kopf",
+   "bmv2:d5a2e615c1d91f50": "kopf,kopf",
+   "bmv2:9b87d2014d10b142": "kopf,kopf",
+   "bmv2:d17a8150e81a4a56": "kopf,kopf"
+  },
+  "faelle": {
+   "bmv2:f236cfd3081df6a7": {
+    "pmcid": "PMC5433345",
+    "outcome": "Overview of Adverse Events [AE]",
+    "intervention": "Teriflunomide 14 mg + IFN-β",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 38.0,
+      "herkunft": "nirgends",
+      "kopf": [],
+      "klammer": [],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 40.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > Initial 24-week study (n = 40)",
+       "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+       "Placebo + GA > 48 week (n = 40)"
+      ],
+      "klammer": [],
+      "bruch": []
+     }
+    ],
+    "antwort": [
+     {
+      "field": "intervention_group_size",
+      "value": 41.0,
+      "col_label": "Teriflunomide 14 mg + GA > 48 week (n = 41)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     },
+     {
+      "field": "intervention_events",
+      "value": 5.0,
+      "col_label": "Teriflunomide 14 mg + GA > 48 week (n = 41)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     },
+     {
+      "field": "comparator_group_size",
+      "value": 40.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     },
+     {
+      "field": "comparator_events",
+      "value": 2.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     }
+    ],
+    "gold": {
+     "intervention_group_size": 38.0,
+     "intervention_events": 3.0,
+     "comparator_group_size": 40.0,
+     "comparator_events": 2.0
+    }
+   },
+   "bmv2:e37c812f841e8089": {
+    "pmcid": "PMC5433345",
+    "outcome": "Overview of Adverse Events [AE]",
+    "intervention": "Teriflunomide 7 mg + IFN-β",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 37.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > 24-week extension (n = 37)"
+      ],
+      "klammer": [],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 40.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > Initial 24-week study (n = 40)",
+       "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+       "Placebo + GA > 48 week (n = 40)"
+      ],
+      "klammer": [],
+      "bruch": []
+     }
+    ],
+    "antwort": [
+     {
+      "field": "intervention_group_size",
+      "value": 42.0,
+      "col_label": "Teriflunomide 7 mg + GA > 48 week (n = 42)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     },
+     {
+      "field": "intervention_events",
+      "value": 3.0,
+      "col_label": "Teriflunomide 7 mg + GA > 48 week (n = 42)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     },
+     {
+      "field": "comparator_group_size",
+      "value": 40.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     },
+     {
+      "field": "comparator_events",
+      "value": 2.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Any adverse event leading to discontinuation of study drug"
+     }
+    ],
+    "gold": {
+     "intervention_group_size": 37.0,
+     "intervention_events": 3.0,
+     "comparator_group_size": 40.0,
+     "comparator_events": 2.0
+    }
+   },
+   "bmv2:7904803d6f0bff0a": {
+    "pmcid": "PMC5433345",
+    "outcome": "Overview of AE With Potential Risk of Occurence",
+    "intervention": "Teriflunomide 14 mg + IFN-β",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 38.0,
+      "herkunft": "nirgends",
+      "kopf": [],
+      "klammer": [],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 40.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > Initial 24-week study (n = 40)",
+       "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+       "Placebo + GA > 48 week (n = 40)"
+      ],
+      "klammer": [],
+      "bruch": []
+     }
+    ],
+    "antwort": [
+     {
+      "field": "intervention_group_size",
+      "value": 41.0,
+      "col_label": "Teriflunomide 14 mg + GA > 48 week (n = 41)",
+      "row_label": "Hair lossb"
+     },
+     {
+      "field": "intervention_events",
+      "value": 7.0,
+      "col_label": "Teriflunomide 14 mg + GA > 48 week (n = 41)",
+      "row_label": "Hair lossb"
+     },
+     {
+      "field": "comparator_group_size",
+      "value": 40.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Hair lossb"
+     },
+     {
+      "field": "comparator_events",
+      "value": 1.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Hair lossb"
+     }
+    ],
+    "gold": {
+     "intervention_group_size": 38.0,
+     "intervention_events": 4.0,
+     "comparator_group_size": 40.0,
+     "comparator_events": 1.0
+    }
+   },
+   "bmv2:e7112d51af549414": {
+    "pmcid": "PMC5433345",
+    "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+    "intervention": "Teriflunomide 7 mg + IFN-β",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 37.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > 24-week extension (n = 37)"
+      ],
+      "klammer": [],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 40.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > Initial 24-week study (n = 40)",
+       "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+       "Placebo + GA > 48 week (n = 40)"
+      ],
+      "klammer": [],
+      "bruch": []
+     }
+    ],
+    "antwort": [
+     {
+      "field": "intervention_group_size",
+      "value": 42.0,
+      "col_label": "Teriflunomide 7 mg + GA > 48 week",
+      "row_label": "ALT > 5 × ULN"
+     },
+     {
+      "field": "intervention_events",
+      "value": 0.0,
+      "col_label": "Teriflunomide 7 mg + GA > 48 week",
+      "row_label": "ALT > 5 × ULN"
+     },
+     {
+      "field": "comparator_group_size",
+      "value": 40.0,
+      "col_label": "Placebo + GA > 48 week",
+      "row_label": "ALT > 5 × ULN"
+     },
+     {
+      "field": "comparator_events",
+      "value": 1.0,
+      "col_label": "Placebo + GA > 48 week",
+      "row_label": "ALT > 5 × ULN"
+     }
+    ],
+    "gold": {
+     "intervention_group_size": 37.0,
+     "intervention_events": 0.0,
+     "comparator_group_size": 40.0,
+     "comparator_events": 1.0
+    }
+   },
+   "bmv2:5aa94f6ede9c5218": {
+    "pmcid": "PMC5113250",
+    "outcome": "Patient Global Impression of Improvement (PGI-I) at Week 14",
+    "intervention": "Duloxetine",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 230.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Duloxetine (n = 230)",
+       "Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+       "Duloxetine N = 230"
+      ],
+      "klammer": [
+       {
+        "zeile": "",
+        "text": "MMRM 5.09 ± 1.04 (226) −1.96 ± 0.11 (200) 5.14 ± 1.11 (230) −2.43 ± 0.11 (209) 0.0026‡"
+       },
+       {
+        "zeile": "",
+        "text": "LOCF 5.09 ± 1.04 (226) −1.83 ± 0.11 (226) 5.14 ± 1.11 (230) −2.29 ± 0.11 (230) 0.0024‡"
+       }
+      ],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 226.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo (n = 226)",
+       "Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+       "Placebo N = 226 > Baseline Mean ± SD (n)"
+      ],
+      "klammer": [
+       {
+        "zeile": "",
+        "text": "MMRM 5.09 ± 1.04 (226) −1.96 ± 0.11 (200) 5.14 ± 1.11 (230) −2.43 ± 0.11 (209) 0.0026‡"
+       },
+       {
+        "zeile": "",
+        "text": "LOCF 5.09 ± 1.04 (226) −1.83 ± 0.11 (226) 5.14 ± 1.11 (230) −2.29 ± 0.11 (230) 0.0024‡"
+       }
+      ],
+      "bruch": []
+     }
+    ],
+    "antwort": [
+     {
+      "field": "intervention_group_size",
+      "value": 209.0,
+      "col_label": "Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+      "row_label": "PGI improvement, MMRM"
+     },
+     {
+      "field": "comparator_group_size",
+      "value": 200.0,
+      "col_label": "Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+      "row_label": "PGI improvement, MMRM"
+     }
+    ],
+    "gold": {
+     "intervention_group_size": 230.0,
+     "comparator_group_size": 226.0
+    }
+   },
+   "bmv2:af343be1284ddecb": {
+    "pmcid": "PMC5433345",
+    "outcome": "Overview of AE With Potential Risk of Occurence",
+    "intervention": "Teriflunomide 7 mg + GA",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 42.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+       "Teriflunomide 7 mg + GA > 24 week (n = 42)",
+       "Teriflunomide 7 mg + GA > 48 week (n = 42)"
+      ],
+      "klammer": [],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 40.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > Initial 24-week study (n = 40)",
+       "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+       "Placebo + GA > 48 week (n = 40)"
+      ],
+      "klammer": [],
+      "bruch": []
+     }
+    ],
+    "antwort": [],
+    "gold": {
+     "intervention_group_size": 42.0,
+     "intervention_events": 5.0,
+     "comparator_group_size": 40.0,
+     "comparator_events": 4.0
+    }
+   },
+   "bmv2:a5f9277c237161a8": {
+    "pmcid": "PMC5433345",
+    "outcome": "Overview of AE With Potential Risk of Occurence",
+    "intervention": "Teriflunomide 7 mg + GA",
+    "zeilenbindung": [
+     {
+      "feld": "intervention_group_size",
+      "gold": 42.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+       "Teriflunomide 7 mg + GA > 24 week (n = 42)",
+       "Teriflunomide 7 mg + GA > 48 week (n = 42)"
+      ],
+      "klammer": [],
+      "bruch": []
+     },
+     {
+      "feld": "comparator_group_size",
+      "gold": 40.0,
+      "herkunft": "kopf",
+      "kopf": [
+       "Placebo + GA > Initial 24-week study (n = 40)",
+       "Teriflunomide 14 mg + GA > 24 week (n = 40)",
+       "Placebo + GA > 48 week (n = 40)"
+      ],
+      "klammer": [],
+      "bruch": []
+     }
+    ],
+    "antwort": [
+     {
+      "field": "intervention_group_size",
+      "value": 42.0,
+      "col_label": "Teriflunomide 7 mg + GA > 48 week (n = 42)",
+      "row_label": "Hair lossb"
+     },
+     {
+      "field": "intervention_events",
+      "value": 5.0,
+      "col_label": "Teriflunomide 7 mg + GA > 48 week (n = 42)",
+      "row_label": "Hair lossb"
+     },
+     {
+      "field": "comparator_group_size",
+      "value": 40.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Hair lossb"
+     },
+     {
+      "field": "comparator_events",
+      "value": 1.0,
+      "col_label": "Placebo + GA > 48 week (n = 40)",
+      "row_label": "Hair lossb"
+     }
+    ],
+    "gold": {
+     "intervention_group_size": 42.0,
+     "intervention_events": 5.0,
+     "comparator_group_size": 40.0,
+     "comparator_events": 1.0
+    }
+   }
+  }
+ },
+ "grosse_tabelle": {
+  "record": "bmv2:8ed5e4bc61bfffb0",
+  "tabellen": [
+   2,
+   3,
+   4,
+   7
+  ],
+  "tabellen_ausgelassen": [
+   {
+    "index": 0,
+    "label": "Summary of findings 1",
+    "treffer": 1,
+    "baseline": 0,
+    "zeichen": 10290
+   },
+   {
+    "index": 1,
+    "label": "1",
+    "treffer": 1,
+    "baseline": 0,
+    "zeichen": 19015
+   },
+   {
+    "index": 5,
+    "label": "",
+    "treffer": 0,
+    "baseline": 0,
+    "zeichen": 10960
+   },
+   {
+    "index": 6,
+    "label": "",
+    "treffer": 0,
+    "baseline": 0,
+    "zeichen": 10893
+   }
+  ],
+  "gold_im_input": {
+   "intervention_group_size": false,
+   "intervention_events": true,
+   "comparator_group_size": true,
+   "comparator_events": true
+  },
+  "zeichen": 14050,
+  "kuerzung_gold": {
+   "intervention_group_size": true,
+   "intervention_events": false,
+   "comparator_group_size": true,
+   "comparator_events": false
+  },
+  "kuerzung_zeichen": 8933,
+  "grade_kopf": "[1 GRADE profile: Triptans versus placebo for acute attacks of vestibular migraine] (id CD015322-tbl-0002; gekuerzt: nur Zeilen mit Ziel-Begriffen)\n| Spalte 1 | Spalte 2 | Spalte 3 | Spalte 4 | Spalte 5 | Spalte 6 | Spalte 7 | Spalte 8 | Spalte 9 | Spalte 10 | Spalte 11 | Spalte 12 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| № of studies | Study design | Risk of b",
+  "abdeckung_ohne_kuerzung": {
+   "gold": 270,
+   "drin": 269
+  },
+  "abdeckung_mit_kuerzung": {
+   "gold": 270,
+   "drin": 266
+  },
+  "unvollstaendig_mit_kuerzung": [
+   {
+    "record_id": "bmv2:8ed5e4bc61bfffb0",
+    "goldzellen": 4,
+    "in_eingabe": 2
+   },
+   {
+    "record_id": "bmv2:4b4997cbab0f3dda",
+    "goldzellen": 4,
+    "in_eingabe": 2
+   }
+  ],
+  "kuerzung_diff": {
+   "gewonnen": [],
+   "verloren": [
+    "bmv2:4b4997cbab0f3dda",
+    "bmv2:8ed5e4bc61bfffb0"
+   ],
+   "zellen_gewonnen": 0,
+   "zellen_verloren": 3
+  }
+ },
+ "goldabdeckung": {
+  "gold": 270,
+  "drin": 269,
+  "anteil": 0.9963,
+  "records_unvollstaendig": [
+   {
+    "record_id": "bmv2:8ed5e4bc61bfffb0",
+    "goldzellen": 4,
+    "in_eingabe": 3
+   }
+  ]
+ },
+ "fn_abdeckung": {
+  "gesamt": 22,
+  "im_input": 21,
+  "fehlt": [
+   {
+    "record_id": "bmv2:8ed5e4bc61bfffb0",
+    "feld": "intervention_group_size",
+    "gold": 75.0
+   }
+  ]
+ },
+ "ohne_zellen": {
+  "gold_im_input": {
+   "intervention_group_size": true,
+   "intervention_events": true,
+   "comparator_group_size": true,
+   "comparator_events": true
+  },
+  "antwort": [],
+  "geschwister": {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "gold": {
+    "intervention_group_size": 42.0,
+    "intervention_events": 5.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 1.0
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 42.0,
+     "col_label": "Teriflunomide 7 mg + GA > 48 week (n = 42)",
+     "row_label": "Hair lossb"
+    },
+    {
+     "field": "intervention_events",
+     "value": 5.0,
+     "col_label": "Teriflunomide 7 mg + GA > 48 week (n = 42)",
+     "row_label": "Hair lossb"
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 40.0,
+     "col_label": "Placebo + GA > 48 week (n = 40)",
+     "row_label": "Hair lossb"
+    },
+    {
+     "field": "comparator_events",
+     "value": 1.0,
+     "col_label": "Placebo + GA > 48 week (n = 40)",
+     "row_label": "Hair lossb"
+    }
+   ]
+  }
+ }
+}
