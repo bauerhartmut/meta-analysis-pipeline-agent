@@ -1,0 +1,1123 @@
+{
+ "quelle": "D:/daswu/AIResearch/benchmark_v2/experiments/v8/run_190/antworten.jsonl",
+ "basis_arm": "v7",
+ "variante_arm": "v8",
+ "snapshot_id": "2026-12-05_2134",
+ "vollstaendig": true,
+ "records_verglichen": 95,
+ "basis": {
+  "tp": 316,
+  "fp": 64,
+  "fn": 48,
+  "precision": 0.8316,
+  "recall": 0.8681,
+  "f1": 0.8495,
+  "per_field": {
+   "comparator_events": {
+    "gold": 62,
+    "pred": 58,
+    "tp": 57,
+    "precision": 0.9828,
+    "recall": 0.9194
+   },
+   "comparator_group_size": {
+    "gold": 95,
+    "pred": 85,
+    "tp": 82,
+    "precision": 0.9647,
+    "recall": 0.8632
+   },
+   "comparator_mean": {
+    "gold": 13,
+    "pred": 27,
+    "tp": 12,
+    "precision": 0.4444,
+    "recall": 0.9231
+   },
+   "comparator_standard_deviation": {
+    "gold": 12,
+    "pred": 20,
+    "tp": 11,
+    "precision": 0.55,
+    "recall": 0.9167
+   },
+   "intervention_events": {
+    "gold": 62,
+    "pred": 58,
+    "tp": 54,
+    "precision": 0.931,
+    "recall": 0.871
+   },
+   "intervention_group_size": {
+    "gold": 95,
+    "pred": 85,
+    "tp": 77,
+    "precision": 0.9059,
+    "recall": 0.8105
+   },
+   "intervention_mean": {
+    "gold": 13,
+    "pred": 27,
+    "tp": 12,
+    "precision": 0.4444,
+    "recall": 0.9231
+   },
+   "intervention_standard_deviation": {
+    "gold": 12,
+    "pred": 20,
+    "tp": 11,
+    "precision": 0.55,
+    "recall": 0.9167
+   }
+  }
+ },
+ "variante": {
+  "tp": 298,
+  "fp": 64,
+  "fn": 66,
+  "precision": 0.8232,
+  "recall": 0.8187,
+  "f1": 0.8209,
+  "per_field": {
+   "comparator_events": {
+    "gold": 62,
+    "pred": 53,
+    "tp": 52,
+    "precision": 0.9811,
+    "recall": 0.8387
+   },
+   "comparator_group_size": {
+    "gold": 95,
+    "pred": 80,
+    "tp": 77,
+    "precision": 0.9625,
+    "recall": 0.8105
+   },
+   "comparator_mean": {
+    "gold": 13,
+    "pred": 28,
+    "tp": 12,
+    "precision": 0.4286,
+    "recall": 0.9231
+   },
+   "comparator_standard_deviation": {
+    "gold": 12,
+    "pred": 20,
+    "tp": 11,
+    "precision": 0.55,
+    "recall": 0.9167
+   },
+   "intervention_events": {
+    "gold": 62,
+    "pred": 53,
+    "tp": 50,
+    "precision": 0.9434,
+    "recall": 0.8065
+   },
+   "intervention_group_size": {
+    "gold": 95,
+    "pred": 80,
+    "tp": 73,
+    "precision": 0.9125,
+    "recall": 0.7684
+   },
+   "intervention_mean": {
+    "gold": 13,
+    "pred": 28,
+    "tp": 12,
+    "precision": 0.4286,
+    "recall": 0.9231
+   },
+   "intervention_standard_deviation": {
+    "gold": 12,
+    "pred": 20,
+    "tp": 11,
+    "precision": 0.55,
+    "recall": 0.9167
+   }
+  }
+ },
+ "referenz": {
+  "tp": 341,
+  "fp": 85,
+  "fn": 23,
+  "precision": 0.8005,
+  "recall": 0.9368,
+  "f1": 0.8633
+ },
+ "delta": {
+  "tp": -18,
+  "fp": 0,
+  "fn": 18,
+  "precision": -0.0084,
+  "recall": -0.0494,
+  "f1": -0.0286
+ },
+ "labels": {
+  "woertlich": 80,
+  "leer": 13,
+  "nicht_belegt": 2
+ },
+ "label_details": [
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "row_label": "Any adverse event leading to discontinuation of study drug",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "row_label": "Lipase Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:0a39310d91fa597c",
+   "row_label": "Irritability",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "row_label": "Premature rupture of membranes | 215 (18), n=1169 | 224 (19), n=1180 | 0.97 (0.82 to 1.15) | 0.71",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:0a76ccdfbaa29093",
+   "row_label": "Change in appetite | 29 (51) | 18 (35) | 0.1",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "row_label": "Systolic Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "row_label": "Patients with serious asthma exacerbation",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:14866cb4bb5de6ba",
+   "row_label": "Nausea | 29 (51) | 14 (27) | 0.01",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:153bb8f440be938c",
+   "row_label": "Insomnia",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:19db156b22296cde",
+   "row_label": "Primary outcome: heart transplanted — no. (%)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:1ea11daddd61dce5",
+   "row_label": "Gas | 19 (33) | 15 (29) | 0.66",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "row_label": "Vitality",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "row_label": "Diastolic Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:3398d13eabc23135",
+   "row_label": "Dizziness",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "row_label": "Serious drug-related TEAEsb",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "row_label": "Final visit | 674 (92.7) | 0.06 | 0.025 | 699 (93.7) | −0.07 | 0.024 | 0.12*** | 0.018 | (0.09 to 0.16)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:3ad5fa38a20d1c59",
+   "row_label": "Fatigue | 15 (26) | 13 (24) | 0.92",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:416c59d8b2d41a43",
+   "row_label": "Primary outcome: CO-verified abstinence at 12 weeks, missing = smoking, % (n)*",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "row_label": "Composite severe adverse fetal or neonatal outcome*",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "row_label": "General health",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "row_label": "Necrotising enterocolitis",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:4fde4e4e815f988d",
+   "row_label": "Weaned off vasopressors at 12 hr — no./total no. (%)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:5194c85f2e0f9dfe",
+   "row_label": "Headache",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "row_label": "PGI improvement, MMRM",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:60c9b27eeb7a6610",
+   "row_label": "Dwell Duration, Face",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "row_label": "Need for oxygen at 28 days",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "row_label": "Any adverse event leading to discontinuation of study drug",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "row_label": "Mean (SD) total hypoglycaemia rate, events/patient/year",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "row_label": "Stillbirth | 15 (1.1), n=1364 | 26 (1.9), n=1374 | 0.60 (0.30 to 1.19) | 0.14",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "row_label": "Mean (SD) antenatal inpatient length of stay (days)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "row_label": "Diastolic Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "row_label": "Change from baseline to month 12",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "row_label": "Systolic Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "row_label": "Social functioning",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "row_label": "Any serious adverse event",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "row_label": "Hair lossb",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:7ca3bfef5fd6607d",
+   "row_label": "Change in taste",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "row_label": "Work activity impairment",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "row_label": "Ventilation",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "row_label": "Mean (SD) total hypoglycaemia rate, events/patient/year",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "row_label": "Total amylase Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "row_label": "Improvement in other migrainous symptoms: photo‐ and phonophobia at up to 2 hours | 1 | Randomised trials | Very seriousa,b | Not serious | Not serious | Very seriousc,e | None | 59/151* (39.1%) | 33/89* (37.1%) | RR 1.05 (0.75 to 1.47) | 19 more per 1000 (from 93 fewer to 174 more) | ⨁◯◯◯ Very low",
+   "status": "nicht_belegt"
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "row_label": "Injection-site reaction | 13 (7.0) | 35 (18.4)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "row_label": "NICU length of stay | 16 (27)†, n=299 | 17 (23)†, n=263 | −1.60 (−5.84 to 2.64)‡ | 0.46",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "row_label": "Biochemically verified abstinence at mo 6a",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "row_label": "LS mean change from baseline (SE)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "row_label": "AE leading to study drug discontinuation",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:9cab297f5d27b60d",
+   "row_label": "Exercise time, min | 9.7 (7.3) | 8.7 (4.3) | 1 (−2.13, 4.13) 3 | 0.51",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "row_label": "NICU admission",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:9f2ed9bd2b5fb0e3",
+   "row_label": "PGI-I — no./total no. (%)** Month 6 | 67/116 (58) | 60/111 (54) | 0.71",
+   "status": "nicht_belegt"
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "row_label": "Pulse rate Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a0ad4d70868c3023",
+   "row_label": "Fixation Count, Face",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "row_label": "HELLP syndrome",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "row_label": "Hair lossb",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a58c274d4c7acc69",
+   "row_label": "Vomiting | 11 (19) | 8 (16) | 0.62",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "row_label": "Hair loss",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "row_label": "Mean (SD) nocturnal hypoglycaemia rate, events/patient/year",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "row_label": "Physical functioning",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "row_label": "Intrauterine growth restriction <3rd centile | 20 (1.4), n=1347 | 25 (1.9), n=1348 | 0.76 (0.41 to 1.39) | 0.37",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:af236efd7403cc20",
+   "row_label": "Dry mouth | 27 (47) | 23 (45) | 0.81",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "row_label": "Any serious adverse event",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "row_label": "Placental abruption | 12 (1.0), n=1169 | 19 (1.6), n=1179 | 0.64 (0.31 to 1.31) | 0.21",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "row_label": "Severe pre-eclampsia | 24 (2.10), n=1144 | 16 (1.4), n=1156 | 1.52 (0.81 to 2.84) | 0.19",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "row_label": "Retinopathy of prematurity | 21 (1.6), n=1342 | 13 (0.97), n=1347 | 1.20 (0.54 to 2.66) | 0.65",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "row_label": "Pancreatic amylase Δ",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "row_label": "ALT > 5 × ULN",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "row_label": "Spontaneous abortion (miscarriage) | 27 (2.3), n=1172 | 21 (1.8), n=1180 | 1.29 (0.74 to 2.28) | 0.37",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "row_label": "Nausea",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "row_label": "",
+   "status": "leer"
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "row_label": "Neonatal death",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "row_label": "Intrauterine growth restriction <10th centile | 151 (11.2), n=1347 | 144 (11), n=1348 | 1.03 (0.81 to 1.30) | 0.82",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:dc018e95cd6a8927",
+   "row_label": "Constipation | 23 (40) | 9 (18) | 0.01",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "row_label": "Any adverse event leading to discontinuation of study drug",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "row_label": "Perinatal mortality | 23 (1.7), n=1364 | 37 (2.7), n=1374 | 0.63 (0.37 to 1.05) | 0.07",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "row_label": "ALT > 3 × ULN",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "row_label": "ALT > 5 × ULN",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:e7e4d98fac433191",
+   "row_label": "LV end diastolic volume (ml) | 27 | 99 (28) | 27 | 0.03 (10) | 23 | −4 (16) | 26 | 98 (32) | 21 | −5 (9) | 20 | −6 (14) | 0.67",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "row_label": "Final visit | 675 (92.7) | −0.55 | 0.052 | 687 (92.2) | −0.32 | 0.052 | −0.22*** | 0.040 | (−0.30 to −0.14)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "row_label": "Intraventricular haemorrhage | 18 (1.3), n=1343 | 19 (1.4), n=1347 | 0.97 (0.47 to 2.00) | 0.94",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:ef2c5e3855fa776a",
+   "row_label": "Complete resolution of all incontinence — no./total no. (%)‡",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "row_label": "LS mean change from baseline (SE)",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "row_label": "Any adverse event leading to discontinuation of study drug",
+   "status": "woertlich"
+  },
+  {
+   "record_id": "bmv2:f5b15caa96aa3baf",
+   "row_label": "Secondary outcome: CO-verified abstinence at 24 weeks, missing = smoking, % (n)‡",
+   "status": "woertlich"
+  }
+ ],
+ "uebergaenge": {
+  "gewinn": 10,
+  "regression": 28,
+  "verlagerung": 6,
+  "gleich_falsch": 32,
+  "stabil_richtig": 288,
+  "matrix": {
+   "falsche_zeile": {
+    "falsche_zeile": 6,
+    "keine_zellen": 2
+   },
+   "keine_zellen": {
+    "keine_zellen": 20,
+    "richtig": 10,
+    "wert_im_text": 4
+   },
+   "richtig": {
+    "richtig": 288,
+    "nicht_zelle": 2,
+    "keine_zellen": 26
+   },
+   "wert_im_text": {
+    "wert_im_text": 6
+   }
+  }
+ },
+ "verlagerung_beispiele": [
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "intervention_mean",
+   "gold": 35.19,
+   "von": "keine_zellen",
+   "nach": "wert_im_text"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "intervention_standard_deviation",
+   "gold": 24.38,
+   "von": "keine_zellen",
+   "nach": "wert_im_text"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "comparator_mean",
+   "gold": 30.48,
+   "von": "keine_zellen",
+   "nach": "wert_im_text"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "comparator_standard_deviation",
+   "gold": 20.94,
+   "von": "keine_zellen",
+   "nach": "wert_im_text"
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_group_size",
+   "gold": 38.0,
+   "von": "falsche_zeile",
+   "nach": "keine_zellen"
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_events",
+   "gold": 1.0,
+   "von": "falsche_zeile",
+   "nach": "keine_zellen"
+  }
+ ],
+ "signalzellen": {
+  "vorzeichen_abweichend": [],
+  "falsche_zeile": [
+   {
+    "record_id": "bmv2:7904803d6f0bff0a",
+    "feld": "intervention_group_size",
+    "gold": 38.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "falsche_zeile"
+   },
+   {
+    "record_id": "bmv2:7904803d6f0bff0a",
+    "feld": "intervention_events",
+    "gold": 4.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "falsche_zeile"
+   },
+   {
+    "record_id": "bmv2:83e6365d06a5575e",
+    "feld": "intervention_group_size",
+    "gold": 38.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "keine_zellen"
+   },
+   {
+    "record_id": "bmv2:83e6365d06a5575e",
+    "feld": "intervention_events",
+    "gold": 1.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "keine_zellen"
+   },
+   {
+    "record_id": "bmv2:af343be1284ddecb",
+    "feld": "comparator_group_size",
+    "gold": 40.0,
+    "referenz": "falsche_zeile",
+    "basis": "keine_zellen",
+    "variante": "keine_zellen"
+   },
+   {
+    "record_id": "bmv2:e37c812f841e8089",
+    "feld": "intervention_group_size",
+    "gold": 37.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "falsche_zeile"
+   },
+   {
+    "record_id": "bmv2:e7112d51af549414",
+    "feld": "intervention_group_size",
+    "gold": 37.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "falsche_zeile"
+   },
+   {
+    "record_id": "bmv2:f236cfd3081df6a7",
+    "feld": "intervention_group_size",
+    "gold": 38.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "falsche_zeile"
+   },
+   {
+    "record_id": "bmv2:f236cfd3081df6a7",
+    "feld": "intervention_events",
+    "gold": 3.0,
+    "referenz": "falsche_zeile",
+    "basis": "falsche_zeile",
+    "variante": "falsche_zeile"
+   }
+  ]
+ },
+ "bootstrap": {
+  "n_resamples": 10000,
+  "seed": 42,
+  "records": 95,
+  "delta_mittel": -0.0288,
+  "ci95": [
+   -0.063,
+   0.002
+  ],
+  "anteil_positiv": 0.0322,
+  "anteil_null_enthalten": true
+ },
+ "mcnemar": {
+  "nur_variante_richtig": 10,
+  "nur_basis_richtig": 28,
+  "paare_diskordant": 38,
+  "p_exakt": 0.005098,
+  "zellen_gesamt": 364
+ },
+ "je_record_f1": {
+  "variante_besser": 5,
+  "variante_schlechter": 9,
+  "gleich": 81
+ },
+ "gewonnene_zellen": [
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "feld": "comparator_group_size",
+   "wert": 226.0
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "feld": "comparator_mean",
+   "wert": 4.41
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "feld": "comparator_standard_deviation",
+   "wert": 0.97
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "feld": "intervention_group_size",
+   "wert": 230.0
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "feld": "intervention_mean",
+   "wert": 5.56
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "feld": "intervention_standard_deviation",
+   "wert": 0.97
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "feld": "comparator_standard_deviation",
+   "wert": 0.07
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "feld": "intervention_standard_deviation",
+   "wert": 0.07
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "comparator_group_size",
+   "wert": 39.0
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "comparator_mean",
+   "wert": -3.04
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "comparator_standard_deviation",
+   "wert": 19.76
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "intervention_group_size",
+   "wert": 38.0
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "intervention_mean",
+   "wert": -2.44
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "feld": "intervention_standard_deviation",
+   "wert": 19.38
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "feld": "comparator_group_size",
+   "wert": 226.0
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "feld": "comparator_mean",
+   "wert": 7.2
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "feld": "intervention_group_size",
+   "wert": 230.0
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "feld": "intervention_mean",
+   "wert": 8.47
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "feld": "comparator_events",
+   "wert": 1.0
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "feld": "comparator_group_size",
+   "wert": 24.0
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "feld": "intervention_events",
+   "wert": 0.0
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "feld": "intervention_group_size",
+   "wert": 52.0
+  }
+ ],
+ "verlorene_zellen": [
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "feld": "comparator_group_size",
+   "wert": 253.0
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "feld": "intervention_group_size",
+   "wert": 258.0
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "feld": "comparator_group_size",
+   "wert": 226.0
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "feld": "comparator_mean",
+   "wert": 2.42
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "feld": "comparator_standard_deviation",
+   "wert": 0.82
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "feld": "intervention_group_size",
+   "wert": 230.0
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "feld": "intervention_mean",
+   "wert": 5.63
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "feld": "intervention_standard_deviation",
+   "wert": 0.81
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "feld": "comparator_events",
+   "wert": 6.0
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "feld": "comparator_group_size",
+   "wert": 759.0
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "feld": "intervention_events",
+   "wert": 2.0
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "feld": "intervention_group_size",
+   "wert": 749.0
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "feld": "comparator_events",
+   "wert": 96.0
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "feld": "comparator_group_size",
+   "wert": 703.0
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "feld": "intervention_events",
+   "wert": 110.0
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "feld": "intervention_group_size",
+   "wert": 706.0
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "feld": "comparator_events",
+   "wert": 4.0
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "feld": "comparator_group_size",
+   "wert": 249.0
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "feld": "intervention_events",
+   "wert": 3.0
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "feld": "intervention_group_size",
+   "wert": 247.0
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "feld": "comparator_standard_deviation",
+   "wert": 1.01
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "feld": "intervention_standard_deviation",
+   "wert": 1.0
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "comparator_events",
+   "wert": 6.0
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "comparator_group_size",
+   "wert": 40.0
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_events",
+   "wert": 2.0
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "feld": "intervention_group_size",
+   "wert": 41.0
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "feld": "comparator_events",
+   "wert": 1.0
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "feld": "comparator_group_size",
+   "wert": 24.0
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "feld": "intervention_events",
+   "wert": 0.0
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "feld": "intervention_group_size",
+   "wert": 52.0
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "feld": "comparator_group_size",
+   "wert": 226.0
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "feld": "comparator_mean",
+   "wert": 10.0
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "feld": "comparator_standard_deviation",
+   "wert": 1.16
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "feld": "intervention_group_size",
+   "wert": 230.0
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "feld": "intervention_mean",
+   "wert": 10.58
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "feld": "intervention_standard_deviation",
+   "wert": 1.15
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "feld": "comparator_events",
+   "wert": 2.0
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "feld": "comparator_group_size",
+   "wert": 1347.0
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "feld": "intervention_events",
+   "wert": 4.0
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "feld": "intervention_group_size",
+   "wert": 1343.0
+  }
+ ]
+}
