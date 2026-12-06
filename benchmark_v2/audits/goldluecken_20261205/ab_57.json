@@ -1,0 +1,78 @@
+{
+ "records": 57,
+ "records_beantwortet": 57,
+ "fehlend": [],
+ "arme": {
+  "A": {
+   "tp": 196,
+   "fp": 56,
+   "fn": 20,
+   "precision": 0.7778,
+   "recall": 0.9074,
+   "f1": 0.8376
+  },
+  "B": {
+   "tp": 194,
+   "fp": 50,
+   "fn": 22,
+   "precision": 0.7951,
+   "recall": 0.8981,
+   "f1": 0.8435
+  }
+ },
+ "matrix": {
+  "beide": 190,
+  "keiner": 16,
+  "nur_a": 6,
+  "nur_b": 4
+ },
+ "mcnemar_p": 0.753906,
+ "boostrap": {
+  "delta": -0.0178,
+  "ci_unten": -0.0332,
+  "ci_oben": 0.0207,
+  "runden": 2000,
+  "anteil_positiv": 0.336
+ },
+ "fp_klassen": {
+  "A": {
+   "wert_im_text": 35,
+   "falsche_zeile": 7,
+   "vorzeichen_abweichend": 13,
+   "rundung_oder_format": 1
+  },
+  "B": {
+   "falsche_zeile": 6,
+   "vorzeichen_abweichend": 15,
+   "wert_im_text": 29
+  }
+ },
+ "gatekeeper": {
+  "gruende": {
+   "behalten": 226,
+   "Zahl steht nicht im Zitat": 18
+  },
+  "ohne_herkunft": {
+   "zellen": 244,
+   "ohne_herkunft": 0
+  },
+  "arme": {
+   "B": {
+    "tp": 194,
+    "fp": 50,
+    "fn": 22,
+    "precision": 0.7951,
+    "recall": 0.8981,
+    "f1": 0.8435
+   },
+   "B_mit_gatekeeper": {
+    "tp": 179,
+    "fp": 47,
+    "fn": 37,
+    "precision": 0.792,
+    "recall": 0.8287,
+    "f1": 0.81
+   }
+  }
+ }
+}
