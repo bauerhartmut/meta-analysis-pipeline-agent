@@ -1,0 +1,744 @@
+{
+ "records": 73,
+ "budget": 12000,
+ "zeichen_min": 8431,
+ "zeichen_median": 11747,
+ "zeichen_max": 12078,
+ "ueber_budget": 16,
+ "goldzellen": 270,
+ "gold_in_eingabe": 268,
+ "goldanteil": 0.9926,
+ "records_mit_voller_abdeckung": 72,
+ "details": [
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "pmcid": "PMC4322191",
+   "zeichen": 11466,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "pmcid": "PMC6133042",
+   "zeichen": 11722,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "pmcid": "PMC6133042",
+   "zeichen": 11559,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "pmcid": "PMC6133042",
+   "zeichen": 11535,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "pmcid": "PMC6133042",
+   "zeichen": 11910,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "pmcid": "PMC6133042",
+   "zeichen": 12013,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "zeichen": 11685,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "pmcid": "PMC6133042",
+   "zeichen": 11708,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "pmcid": "PMC6133042",
+   "zeichen": 11520,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "pmcid": "PMC6133042",
+   "zeichen": 11521,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "pmcid": "PMC6133042",
+   "zeichen": 12016,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "pmcid": "PMC6133042",
+   "zeichen": 12029,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "pmcid": "PMC6133042",
+   "zeichen": 12054,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "pmcid": "PMC6133042",
+   "zeichen": 11702,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "pmcid": "PMC6133042",
+   "zeichen": 11686,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "pmcid": "PMC6133042",
+   "zeichen": 12074,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "pmcid": "PMC6133042",
+   "zeichen": 12041,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "pmcid": "PMC6133042",
+   "zeichen": 12035,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "pmcid": "PMC6133042",
+   "zeichen": 11936,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "zeichen": 11858,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "pmcid": "PMC6133042",
+   "zeichen": 12034,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "pmcid": "PMC6133042",
+   "zeichen": 12078,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "pmcid": "PMC10097606",
+   "zeichen": 11597,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 4,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "pmcid": "PMC9237801",
+   "zeichen": 11778,
+   "tabellen": 1,
+   "tabellen_ausgelassen": 2,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "pmcid": "PMC12455392",
+   "zeichen": 11574,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "pmcid": "PMC12455392",
+   "zeichen": 11553,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 4,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "pmcid": "PMC5433345",
+   "zeichen": 11924,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "pmcid": "PMC5433345",
+   "zeichen": 11927,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "pmcid": "PMC5433345",
+   "zeichen": 11923,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "pmcid": "PMC5433345",
+   "zeichen": 11800,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "pmcid": "PMC5433345",
+   "zeichen": 11803,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "pmcid": "PMC5433345",
+   "zeichen": 11799,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "pmcid": "PMC5433345",
+   "zeichen": 11802,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "pmcid": "PMC5433345",
+   "zeichen": 12037,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "pmcid": "PMC5433345",
+   "zeichen": 12040,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "pmcid": "PMC5433345",
+   "zeichen": 12036,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "pmcid": "PMC5433345",
+   "zeichen": 12032,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "pmcid": "PMC5433345",
+   "zeichen": 11116,
+   "tabellen": 1,
+   "tabellen_ausgelassen": 2,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "pmcid": "PMC5433345",
+   "zeichen": 11115,
+   "tabellen": 1,
+   "tabellen_ausgelassen": 2,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "pmcid": "PMC5433345",
+   "zeichen": 11774,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "pmcid": "PMC5433345",
+   "zeichen": 11776,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "pmcid": "PMC5433345",
+   "zeichen": 11779,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 3,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "pmcid": "PMC4322191",
+   "zeichen": 11855,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "pmcid": "PMC4322191",
+   "zeichen": 11959,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "pmcid": "PMC4322191",
+   "zeichen": 11904,
+   "tabellen": 3,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "zeichen": 11574,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "zeichen": 11569,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "zeichen": 11574,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "pmcid": "PMC6585712",
+   "zeichen": 11695,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "pmcid": "PMC6585712",
+   "zeichen": 11696,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "pmcid": "PMC6585712",
+   "zeichen": 11695,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "pmcid": "PMC6585712",
+   "zeichen": 11695,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "pmcid": "PMC6585712",
+   "zeichen": 11651,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 6,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "zeichen": 12061,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "zeichen": 11397,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 6,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "zeichen": 11377,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 6,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "zeichen": 8431,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 6,
+   "goldzellen": 6,
+   "gold_in_eingabe": 6
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "pmcid": "PMC5113250",
+   "zeichen": 12021,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 2,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "pmcid": "PMC5113250",
+   "zeichen": 11747,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 3,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "pmcid": "PMC5113250",
+   "zeichen": 11285,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "pmcid": "PMC5113250",
+   "zeichen": 11683,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "pmcid": "PMC5113250",
+   "zeichen": 11857,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "pmcid": "PMC5113250",
+   "zeichen": 11513,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "pmcid": "PMC5113250",
+   "zeichen": 11281,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "pmcid": "PMC5113250",
+   "zeichen": 11683,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 4,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "pmcid": "PMC5113250",
+   "zeichen": 11960,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "pmcid": "PMC5113250",
+   "zeichen": 11593,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 2,
+   "gold_in_eingabe": 2
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "pmcid": "PMC6324503",
+   "zeichen": 12009,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 1,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "pmcid": "PMC7473960",
+   "zeichen": 11860,
+   "tabellen": 4,
+   "tabellen_ausgelassen": 2,
+   "absaetze": 2,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "pmcid": "PMC6242015",
+   "zeichen": 10614,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 6,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "pmcid": "PMC9617838",
+   "zeichen": 11246,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "pmcid": "PMC9617838",
+   "zeichen": 11247,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "pmcid": "PMC9617838",
+   "zeichen": 11240,
+   "tabellen": 2,
+   "tabellen_ausgelassen": 0,
+   "absaetze": 5,
+   "goldzellen": 4,
+   "gold_in_eingabe": 4
+  }
+ ]
+}

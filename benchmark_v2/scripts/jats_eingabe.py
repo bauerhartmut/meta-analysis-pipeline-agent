@@ -1,0 +1,267 @@
+"""Stufe 1: strukturierte Eingabe statt Volltext-Monolith.
+
+Der Agent bekommt heute den ganzen Artikel als eine Textwand (25 000-45 000
+Zeichen). Darin sind Tabellen zu Zelltextzeilen zusammengefallen, und die
+Ueberschrift, die eine Baseline-Tabelle von einer Outcome-Tabelle unterscheidet,
+ist weit weg. Diese Eingabe ersetzt das:
+
+    KOPF      Studie, Outcome (Text und Typ), Arme, Ziel-Zeitpunkt
+    TABELLEN  je `<table-wrap>`: Label, Caption, Fussnoten, Spaltenpfade,
+              Zeilenlabels, Raster (aus `jats_tabellen.als_text`)
+    ABSAETZE  nur Fliesstext-Absaetze mit Outcome-/Arm-/Zeitpunktbegriffen
+
+Die Auswahl ist deterministisch und ohne Modell: Tabellen und Absaetze werden
+nach Begriffstreffern gereiht, dann bis zum Zeichenbudget gefuellt. Was nicht
+hineinpasst, steht im Feld `ausgelassen` — nicht stillschweigend weg.
+
+Gemessen wird offline die **Goldabdeckung der neuen Eingabe**: wie viele
+Goldzellen des Records stehen nach dem Umbau noch im Text? Faellt eine Zelle
+heraus, ist die Eingabe zu knapp — das ist die Zahl, die vor einem Netzlauf
+zaehlt.
+
+Kein Netz, keine Modellaufrufe.
+"""
+
+from __future__ import annotations
+
+import argparse
+import importlib.util
+import json
+import re
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO))
+
+import jats_tabellen as JT  # noqa: E402
+
+AUS = ROOT / "audits" / "goldluecken_20261205"
+STOPP = {
+    "the", "and", "with", "from", "versus", "compared", "patients", "patient",
+    "study", "randomized", "randomised", "controlled", "trial", "group", "groups",
+    "were", "was", "for", "after", "during", "into", "among", "between", "this",
+    "that", "their", "using", "used", "efficacy", "safety", "results", "outcome",
+    "outcomes", "primary", "secondary", "change", "baseline", "week", "weeks",
+}
+
+
+def begriffe(record: dict) -> list[str]:
+    """Suchbegriffe aus Outcome, Armen und Zeitpunkt (deterministisch)."""
+    ctx = record.get("context") or {}
+    text = " ".join(str(ctx.get(k) or "") for k in ("outcome", "intervention", "comparator"))
+    text += " " + str((record.get("timepoint") or {}).get("target") or "")
+    woerter = re.findall(r"[A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df][\w\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df-]{3,}", text)
+    out: list[str] = []
+    for w in woerter:
+        klein = w.lower()
+        if klein in STOPP or klein in out:
+            continue
+        out.append(klein)
+    return out
+
+
+def treffer(text: str, begriffen: list[str]) -> int:
+    klein = (text or "").lower()
+    return sum(1 for b in begriffen if b in klein)
+
+
+def absaetze_zerlegen(text: str) -> list[str]:
+    """Absaetze aus dem Lauftext; Fallback sind lange Zeilen."""
+    teile = [re.sub(r"\s+", " ", t).strip() for t in re.split(r"\n\s*\n", text or "")]
+    teile = [t for t in teile if len(t) >= 80]
+    if len(teile) < 3:
+        teile = [re.sub(r"\s+", " ", z).strip() for z in (text or "").splitlines()]
+        teile = [t for t in teile if len(t) >= 80]
+    return teile
+
+
+def waehle_tabellen(tabellen: list[dict], begriffen: list[str], budget: int) -> tuple[list[dict], list[dict]]:
+    """Tabellen nach Begriffstreffern, dann in Dokumentreihenfolge bis zum Budget."""
+    bewertet = []
+    for t in tabellen:
+        kopf = " ".join([t.get("label") or "", t.get("caption") or ""]
+                        + [z["label"] for z in t["zeilen"][:80]])
+        bewertet.append((treffer(kopf, begriffen), t))
+    bewertet.sort(key=lambda paare: (-paare[0], paare[1]["index"]))
+    gewaehlt, ausgelassen, verbraucht = [], [], 0
+    for punkte, t in bewertet:
+        block = JT.als_text(t)
+        if verbraucht + len(block) > budget and gewaehlt:
+            ausgelassen.append({"index": t["index"], "label": t.get("label") or "",
+                                "treffer": punkte, "zeichen": len(block)})
+            continue
+        gewaehlt.append(t)
+        verbraucht += len(block)
+    gewaehlt.sort(key=lambda t: t["index"])
+    return gewaehlt, ausgelassen
+
+
+def kopfzeile(record: dict) -> str:
+    ctx = record.get("context") or {}
+    zeilen = [
+        f"STUDIE: {record['provenance']['study_id']} ({record['document']['id']})",
+        f"OUTCOME: {ctx.get('outcome') or '-'} [Typ: {ctx.get('outcome_type') or '-'}]",
+        f"ARM 1 (intervention): {ctx.get('intervention') or '-'}",
+        f"ARM 2 (comparator): {ctx.get('comparator') or '-'}",
+        f"ZIEL-ZEITPUNKT: {(record.get('timepoint') or {}).get('target') or '-'}",
+    ]
+    return "\n".join(zeilen)
+
+
+def baue_eingabe(record: dict, tabellen: list[dict], text: str,
+                 budget: int = 12000, max_absaetze: int = 6) -> dict:
+    """Eingabetext, Budget und Herkunft; ohne Modell und ohne Goldwissen."""
+    begriffen = begriffe(record)
+    kopf = kopfzeile(record)
+    tabellen_budget = int(budget * 0.75)
+    gewaehlt, ausgelassen = waehle_tabellen(tabellen, begriffen, tabellen_budget)
+    bloecke = [JT.als_text(t) for t in gewaehlt]
+    tabellenteil = "\n\n".join(bloecke)
+    rest = max(0, budget - len(kopf) - len(tabellenteil))
+
+    kandidaten = [(treffer(p, begriffen), i, p) for i, p in enumerate(absaetze_zerlegen(text))]
+    kandidaten = [k for k in kandidaten if k[0] > 0]
+    kandidaten.sort(key=lambda k: (-k[0], k[1]))
+    gewaehlte_absaetze, verbraucht = [], 0
+    for punkte, _i, p in kandidaten[:max_absaetze]:
+        if verbraucht + len(p) > rest:
+            continue
+        gewaehlte_absaetze.append(p)
+        verbraucht += len(p)
+    absatzteil = "\n\n".join(gewaehlte_absaetze)
+
+    teile = [kopf]
+    if tabellenteil:
+        teile.append("TABELLEN (strukturiert, mit Label, Caption, Fussnoten):\n\n" + tabellenteil)
+    if absatzteil:
+        teile.append("RELEVANTE ABSAETZE:\n\n" + absatzteil)
+    eingabe = "\n\n".join(teile)
+    return {
+        "text": eingabe,
+        "zeichen": len(eingabe),
+        "budget": budget,
+        "tabellen": [t["index"] for t in gewaehlt],
+        "tabellen_ausgelassen": ausgelassen,
+        "absaetze": len(gewaehlte_absaetze),
+        "absaetze_verworfen": len(kandidaten) - len(gewaehlte_absaetze),
+        "begriffe": begriffen,
+    }
+
+
+def lade_records() -> list[dict]:
+    pfad = ROOT / "experiments" / "v8" / "records_95.jsonl"
+    return [json.loads(l) for l in pfad.read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
+def text_von(rec: dict, cache: dict[str, str]) -> str:
+    pfad = REPO / ((rec.get("document") or {}).get("path") or "")
+    if str(pfad) not in cache:
+        cache[str(pfad)] = pfad.read_text(encoding="utf-8", errors="replace") if pfad.is_file() else ""
+    return cache[str(pfad)]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--budget", type=int, default=12000)
+    parser.add_argument("--beispiel", help="record_id, dessen Eingabe ausgegeben wird")
+    parser.add_argument("--out-dir", default=str(AUS))
+    args = parser.parse_args()
+
+    sys.path.insert(0, str(SCRIPTS))
+    spez = importlib.util.spec_from_file_location("tab47", SCRIPTS / "47_goldzellen_in_tabellen.py")
+    tab47 = importlib.util.module_from_spec(spez)
+    spez.loader.exec_module(tab47)
+
+    records = lade_records()
+    tabellen = JT.alle_tabellen()
+    textcache: dict[str, str] = {}
+    zeilen: list[dict] = []
+    abdeckung: dict[str, int] = defaultdict(int)
+    for rec in records:
+        pmcid = (rec.get("document") or {}).get("id") or ""
+        if pmcid not in tabellen:
+            continue
+        eingabe = baue_eingabe(rec, tabellen[pmcid], text_von(rec, textcache), args.budget)
+        zahlen = tab47.zahlen(eingabe["text"])
+        gold = [g["value"] for g in rec["gold"]["cells"]]
+        drin = sum(1 for w in gold if tab47.trifft(w, zahlen))
+        zeilen.append({
+            "record_id": rec["record_id"], "pmcid": pmcid,
+            "zeichen": eingabe["zeichen"], "tabellen": len(eingabe["tabellen"]),
+            "tabellen_ausgelassen": len(eingabe["tabellen_ausgelassen"]),
+            "absaetze": eingabe["absaetze"],
+            "goldzellen": len(gold), "gold_in_eingabe": drin,
+        })
+        abdeckung["gold"] += len(gold)
+        abdeckung["drin"] += drin
+        if args.beispiel and rec["record_id"] == args.beispiel:
+            print(eingabe["text"])
+            print("\n--- Zeichen:", eingabe["zeichen"], "| Tabellen:", eingabe["tabellen"])
+
+    if not zeilen:
+        print("kein Record mit XML-Cache")
+        return 3
+    groessen = sorted(z["zeichen"] for z in zeilen)
+    bericht = {
+        "records": len(zeilen),
+        "budget": args.budget,
+        "zeichen_min": groessen[0],
+        "zeichen_median": groessen[len(groessen) // 2],
+        "zeichen_max": groessen[-1],
+        "ueber_budget": sum(1 for g in groessen if g > args.budget),
+        "goldzellen": abdeckung["gold"],
+        "gold_in_eingabe": abdeckung["drin"],
+        "goldanteil": round(abdeckung["drin"] / abdeckung["gold"], 4) if abdeckung["gold"] else 0.0,
+        "records_mit_voller_abdeckung": sum(1 for z in zeilen if z["gold_in_eingabe"] == z["goldzellen"]),
+        "details": zeilen,
+    }
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "jats_eingabe.json").write_text(
+        json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    md = [
+        "# Stufe 1 — strukturierte JATS-Eingabe statt Volltext",
+        "",
+        f"Schritt `jats_eingabe.py`, Budget {args.budget} Zeichen, ohne Netz und ohne",
+        "Modellaufrufe. Gemessen wird die Goldabdeckung: stehen die Goldwerte des",
+        "Records nach dem Umbau noch im Eingabetext?",
+        "",
+        "| Kennzahl | Wert |",
+        "| --- | ---: |",
+        f"| Records mit XML | {bericht['records']} |",
+        f"| Zeichen min / median / max | {bericht['zeichen_min']} / {bericht['zeichen_median']} / {bericht['zeichen_max']} |",
+        f"| Records ueber Budget | {bericht['ueber_budget']} |",
+        f"| Goldzellen | {bericht['goldzellen']} |",
+        f"| davon im Eingabetext | {bericht['gold_in_eingabe']} ({bericht['goldanteil']:.1%}) |",
+        f"| Records mit voller Goldabdeckung | {bericht['records_mit_voller_abdeckung']} |",
+        "",
+        "## Je Record",
+        "",
+        "| Record | PMCID | Zeichen | Tabellen | ausgelassen | Absaetze | Goldzellen | in Eingabe |",
+        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for z in zeilen:
+        md.append(f"| `{z['record_id']}` | {z['pmcid']} | {z['zeichen']} | {z['tabellen']} | "
+                  f"{z['tabellen_ausgelassen']} | {z['absaetze']} | {z['goldzellen']} | "
+                  f"{z['gold_in_eingabe']} |")
+    md += ["", "## Grenzen", "",
+           "- Die Auswahl ist deterministisch (Begriffstreffer), nicht goldgesteuert.",
+           "  Fehlt eine Goldzelle, ist das ein Signal gegen das Budget, kein Beweis",
+           "  fuer einen Modellverlust.",
+           "- Der Text ist noch nicht im Lauf aktiv; Stufe 1 ist gebaut und gemessen,",
+           "  nicht im Modell erprobt. Dafuer braucht es einen Netzlauf.",
+           ""]
+    (out / "jats_eingabe.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"{bericht['records']} Records: Zeichen {bericht['zeichen_min']}-{bericht['zeichen_max']} "
+          f"(median {bericht['zeichen_median']}), Gold {bericht['gold_in_eingabe']}/"
+          f"{bericht['goldzellen']} ({bericht['goldanteil']:.1%}) in der Eingabe")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

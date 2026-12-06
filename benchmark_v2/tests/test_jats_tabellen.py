@@ -90,7 +90,23 @@ def test_ohne_thead_gilt_die_th_zeile_als_kopf():
     tabelle = J.tabellen_aus_xml(OHNE_THEAD)[0]
     assert tabelle["kopf_zeilen"] == 1
     assert tabelle["spaltenpfade"] == ["Arm", "Events", "N"]
-    assert [z["label"] for z in tabelle["zeilen"]] == [""]
+    # Zeilenlabel aus der ersten td: Text plus Zahl in derselben Zeile.
+    assert [z["label"] for z in tabelle["zeilen"]] == ["Drug"]
+    assert tabelle["zeilen"][0]["label_quelle"] == "spalte1"
+
+
+def test_zahlenkolonne_ohne_text_ist_kein_label():
+    """Ohne Buchstaben in der ersten Zelle bleibt das Label leer."""
+    tabelle = J.tabellen_aus_xml(OHNE_KOPF)[0]
+    assert [z["label"] for z in tabelle["zeilen"]] == ["", ""]
+    assert [z["label_quelle"] for z in tabelle["zeilen"]] == ["", ""]
+
+
+def test_als_text_nennt_label_caption_und_fussnote():
+    bloecke = J.als_text(J.tabellen_aus_xml(BEISPIEL)[0]).splitlines()
+    assert "Table 2" in bloecke[0] and "Change from baseline" in bloecke[0]
+    assert any(z.startswith("Fussnoten:") and "Data are mean (SD)" in z for z in bloecke)
+    assert any("Week 12 > Mean (SD)" in z for z in bloecke)
 
 
 def test_ohne_kopfzeile_bleibt_alles_koerper():

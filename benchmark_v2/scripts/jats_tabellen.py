@@ -151,8 +151,22 @@ def raster_bauen(table: Any) -> dict[str, Any]:
     }
 
 
+ZAHL_MUSTER = re.compile(r"^[-\u2212\u2013]?\d[\d.,\u00a0]*$")
+
+
+def ist_zahl(text: str) -> bool:
+    return bool(ZAHL_MUSTER.fullmatch((text or "").strip()))
+
+
 def zeilen_mit_label(raster: dict[str, Any]) -> list[dict[str, Any]]:
-    """Koerperzeilen mit Zeilenpfad (fuehrende th-Zellen) und Werten."""
+    """Koerperzeilen mit Zeilenpfad und Werten.
+
+    Zeilenlabel ist die fuehrende `th`-Zelle. In JATS steht das Label aber
+    haeufig in der ersten `td`. Deshalb gilt zusaetzlich: enthaelt die erste
+    Zelle Text (mindestens ein Buchstabe) und steht in derselben Zeile
+    mindestens eine Zahl, ist sie das Label. Die Herkunft steht in
+    `label_quelle` (`th`, `spalte1` oder leer) — geraten wird nichts.
+    """
     label_spalten = 0
     for z in raster["zellen"]:
         if z["kopf"]:
@@ -163,9 +177,28 @@ def zeilen_mit_label(raster: dict[str, Any]) -> list[dict[str, Any]]:
     for i in range(raster["koerper_start"], len(raster["raster"])):
         werte = raster["raster"][i]
         label = " ".join(w for w in werte[:label_spalten] if w)
-        zeilen.append({"index": i, "label": label, "werte": werte,
-                       "label_spalten": label_spalten})
+        quelle = "th" if label else ""
+        if not label and werte and re.search(r"[A-Za-z]", werte[0] or "") \
+                and any(ist_zahl(w) for w in werte[1:]):
+            label, quelle = werte[0], "spalte1"
+        zeilen.append({"index": i, "label": label, "label_quelle": quelle,
+                       "werte": werte, "label_spalten": label_spalten})
     return zeilen
+
+
+def als_text(tabelle: dict[str, Any]) -> str:
+    """Vollstaendiger Block: Label, Caption, Raster, Fussnoten.
+
+    Das ist die Form, die der Prompt bekommt: die Ueberschrift ordnet die
+    Tabelle ein ("Table 2: primary outcome at Week 12"), die Fussnoten tragen
+    Einheiten und Abkuerzungen.
+    """
+    kopf = " ".join(x for x in (tabelle.get("label"), tabelle.get("caption")) if x)
+    teile = [f"[{kopf or 'Tabelle ohne Label'}] (id {tabelle.get('id') or '-'})"]
+    teile.append(tabelle["markdown"])
+    if tabelle.get("fussnoten"):
+        teile.append("Fussnoten: " + " | ".join(tabelle["fussnoten"]))
+    return "\n".join(teile)
 
 
 def als_markdown(tabelle: dict[str, Any]) -> str:
