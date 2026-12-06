@@ -1,0 +1,299 @@
+{
+ "records_paarweise": 79,
+ "outcome_typen": {
+  "binary": 106,
+  "continuous": 52
+ },
+ "felder_je_typ": {
+  "binary": [
+   "group_size",
+   "events"
+  ],
+  "continuous": [
+   "group_size",
+   "mean",
+   "standard_deviation"
+  ]
+ },
+ "verworfen_je_feld": {
+  "intervention_events": 2,
+  "comparator_events": 2
+ },
+ "tp_verluste": [],
+ "arme": {
+  "v7": {
+   "vorher": {
+    "tp": 290,
+    "fp": 54,
+    "fn": 20,
+    "precision": 0.843,
+    "recall": 0.9355,
+    "f1": 0.8869
+   },
+   "nachher": {
+    "tp": 290,
+    "fp": 52,
+    "fn": 20,
+    "precision": 0.848,
+    "recall": 0.9355,
+    "f1": 0.8896
+   }
+  },
+  "v8": {
+   "vorher": {
+    "tp": 288,
+    "fp": 54,
+    "fn": 22,
+    "precision": 0.8421,
+    "recall": 0.929,
+    "f1": 0.8834
+   },
+   "nachher": {
+    "tp": 288,
+    "fp": 52,
+    "fn": 22,
+    "precision": 0.8471,
+    "recall": 0.929,
+    "f1": 0.8862
+   }
+  }
+ },
+ "je_feld": {
+  "v7": {
+   "vorher": {
+    "comparator_events": {
+     "gold": 53,
+     "pred": 52,
+     "tp": 51,
+     "precision": 0.9808,
+     "recall": 0.9623
+    },
+    "comparator_group_size": {
+     "gold": 79,
+     "pred": 77,
+     "tp": 74,
+     "precision": 0.961,
+     "recall": 0.9367
+    },
+    "comparator_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "comparator_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    },
+    "intervention_events": {
+     "gold": 53,
+     "pred": 52,
+     "tp": 49,
+     "precision": 0.9423,
+     "recall": 0.9245
+    },
+    "intervention_group_size": {
+     "gold": 79,
+     "pred": 77,
+     "tp": 70,
+     "precision": 0.9091,
+     "recall": 0.8861
+    },
+    "intervention_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "intervention_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    }
+   },
+   "nachher": {
+    "comparator_events": {
+     "gold": 53,
+     "pred": 51,
+     "tp": 51,
+     "precision": 1.0,
+     "recall": 0.9623
+    },
+    "comparator_group_size": {
+     "gold": 79,
+     "pred": 77,
+     "tp": 74,
+     "precision": 0.961,
+     "recall": 0.9367
+    },
+    "comparator_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "comparator_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    },
+    "intervention_events": {
+     "gold": 53,
+     "pred": 51,
+     "tp": 49,
+     "precision": 0.9608,
+     "recall": 0.9245
+    },
+    "intervention_group_size": {
+     "gold": 79,
+     "pred": 77,
+     "tp": 70,
+     "precision": 0.9091,
+     "recall": 0.8861
+    },
+    "intervention_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "intervention_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    }
+   }
+  },
+  "v8": {
+   "vorher": {
+    "comparator_events": {
+     "gold": 53,
+     "pred": 52,
+     "tp": 51,
+     "precision": 0.9808,
+     "recall": 0.9623
+    },
+    "comparator_group_size": {
+     "gold": 79,
+     "pred": 76,
+     "tp": 73,
+     "precision": 0.9605,
+     "recall": 0.9241
+    },
+    "comparator_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "comparator_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    },
+    "intervention_events": {
+     "gold": 53,
+     "pred": 52,
+     "tp": 49,
+     "precision": 0.9423,
+     "recall": 0.9245
+    },
+    "intervention_group_size": {
+     "gold": 79,
+     "pred": 76,
+     "tp": 69,
+     "precision": 0.9079,
+     "recall": 0.8734
+    },
+    "intervention_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "intervention_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    }
+   },
+   "nachher": {
+    "comparator_events": {
+     "gold": 53,
+     "pred": 51,
+     "tp": 51,
+     "precision": 1.0,
+     "recall": 0.9623
+    },
+    "comparator_group_size": {
+     "gold": 79,
+     "pred": 76,
+     "tp": 73,
+     "precision": 0.9605,
+     "recall": 0.9241
+    },
+    "comparator_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "comparator_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    },
+    "intervention_events": {
+     "gold": 53,
+     "pred": 51,
+     "tp": 49,
+     "precision": 0.9608,
+     "recall": 0.9245
+    },
+    "intervention_group_size": {
+     "gold": 79,
+     "pred": 76,
+     "tp": 69,
+     "precision": 0.9079,
+     "recall": 0.8734
+    },
+    "intervention_mean": {
+     "gold": 12,
+     "pred": 25,
+     "tp": 12,
+     "precision": 0.48,
+     "recall": 1.0
+    },
+    "intervention_standard_deviation": {
+     "gold": 11,
+     "pred": 18,
+     "tp": 11,
+     "precision": 0.6111,
+     "recall": 1.0
+    }
+   }
+  }
+ }
+}
