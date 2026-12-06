@@ -1,0 +1,429 @@
+{
+ "stufe": 4,
+ "gold_unveraendert": true,
+ "kern_records": 57,
+ "bewertbar": 57,
+ "ausgeschlossen": [
+  "bmv2:7904803d6f0bff0a",
+  "bmv2:8ed5e4bc61bfffb0",
+  "bmv2:af343be1284ddecb",
+  "bmv2:e37c812f841e8089",
+  "bmv2:e7112d51af549414",
+  "bmv2:f236cfd3081df6a7"
+ ],
+ "valid_kern_records": [
+  "bmv2:cb0b2c4461efe3e3",
+  "bmv2:ba5e7af300cf22ea",
+  "bmv2:0a5b16e336573a49",
+  "bmv2:a2603f3b27e848ea",
+  "bmv2:ba87cb0cb4bd5dac",
+  "bmv2:6902d74ad022d12c",
+  "bmv2:68030ed1fd3b5930",
+  "bmv2:af1fbbf4be4bc697",
+  "bmv2:d96476415bd8fe66",
+  "bmv2:d85f687fece098e3",
+  "bmv2:e5058d7653403265",
+  "bmv2:bfba83ee12677311",
+  "bmv2:4d9caee3cef01bd4",
+  "bmv2:eeff0c3a13aef219",
+  "bmv2:8441859d54c68526",
+  "bmv2:6181d74f3ccbab20",
+  "bmv2:41dda1fb60886da6",
+  "bmv2:9618bd1dd8c74a53",
+  "bmv2:9f2a503b8c6d9ef5",
+  "bmv2:9a827458a94e729b",
+  "bmv2:b225655b663094b6",
+  "bmv2:78332d3e06f61c24",
+  "bmv2:64331571c636daab",
+  "bmv2:05803bb175f87c26",
+  "bmv2:a3d715016e28119d",
+  "bmv2:a5f9277c237161a8",
+  "bmv2:f19d15db63ddf4b6",
+  "bmv2:9a3778d42cbd14ff",
+  "bmv2:e5d52a4763ee1702",
+  "bmv2:cae1c1dcaa21b1f9",
+  "bmv2:10531c24f730f552",
+  "bmv2:36cd40e65c199243",
+  "bmv2:ed1c18d8891f1a2d",
+  "bmv2:85546ae999a5e8e9",
+  "bmv2:a76edd037f61f206",
+  "bmv2:67d937b559c4e694",
+  "bmv2:718b4a9599593322",
+  "bmv2:69ca6197c0099cf3",
+  "bmv2:0e0be4ea9cabdb79",
+  "bmv2:334e1977ac7d1136",
+  "bmv2:a02dc00860c85cc4",
+  "bmv2:861041ebe7c0aed6",
+  "bmv2:ca1bad2786875b78",
+  "bmv2:08b955adb0f51df0",
+  "bmv2:5aa94f6ede9c5218",
+  "bmv2:430d5fa7f9568ad3",
+  "bmv2:740f0e90010a2851",
+  "bmv2:83c6f356dc628902",
+  "bmv2:999f9202c85bb447",
+  "bmv2:34283456ea0bbd42",
+  "bmv2:8f67b371634ec31e"
+ ],
+ "valid_kern_records_anzahl": 51,
+ "messung_alle": {
+  "tp": 200,
+  "fp": 8,
+  "fn": 16,
+  "precision": 0.9615,
+  "recall": 0.9259,
+  "f1": 0.9434
+ },
+ "messung_bereinigt": {
+  "tp": 190,
+  "fp": 2,
+  "fn": 2,
+  "precision": 0.9896,
+  "recall": 0.9896,
+  "f1": 0.9896
+ },
+ "je_record": {
+  "bmv2:f236cfd3081df6a7": {
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "intervention": "Teriflunomide 14 mg + IFN-β",
+   "comparator": "Placebo + GA",
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Intervention nennt den IFN-β-Arm, das Paper (PMC5433345) ist die GA-Add-on-Studie; Gold-N 38 steht dort an keiner Stelle als N.",
+   "gold": {
+    "intervention_group_size": 38.0,
+    "intervention_events": 3.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 2.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 11,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "38": [],
+     "40": [
+      "Placebo + GA > Initial 24-week study (n = 40)",
+      "Teriflunomide 14 mg + GA > 24 week (n = 40)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "38": 0,
+     "40": 0
+    }
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 41.0
+    },
+    {
+     "field": "intervention_events",
+     "value": 5.0
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 40.0
+    },
+    {
+     "field": "comparator_events",
+     "value": 2.0
+    }
+   ]
+  },
+  "bmv2:e37c812f841e8089": {
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "intervention": "Teriflunomide 7 mg + IFN-β",
+   "comparator": "Placebo + GA",
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Gold-N 37 ist im Paper nur die Placebo-Extensionsspalte (`Placebo + GA > 24-week extension (n = 37)`), nicht der IFN-β-Arm des Records.",
+   "gold": {
+    "intervention_group_size": 37.0,
+    "intervention_events": 3.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 2.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 11,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "37": [
+      "Placebo + GA > 24-week extension (n = 37)"
+     ],
+     "40": [
+      "Placebo + GA > Initial 24-week study (n = 40)",
+      "Teriflunomide 14 mg + GA > 24 week (n = 40)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "37": 0,
+     "40": 0
+    }
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 42.0
+    },
+    {
+     "field": "intervention_events",
+     "value": 3.0
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 40.0
+    },
+    {
+     "field": "comparator_events",
+     "value": 2.0
+    }
+   ]
+  },
+  "bmv2:7904803d6f0bff0a": {
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "intervention": "Teriflunomide 14 mg + IFN-β",
+   "comparator": "Placebo + GA",
+   "outcome": "Overview of AE With Potential Risk of Occurence",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Wie `081df6a7`: IFN-β-Arm gegen GA-Paper, Gold-N 38 nicht gedruckt.",
+   "gold": {
+    "intervention_group_size": 38.0,
+    "intervention_events": 4.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 1.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 11,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "38": [],
+     "40": [
+      "Placebo + GA > Initial 24-week study (n = 40)",
+      "Teriflunomide 14 mg + GA > 24 week (n = 40)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "38": 0,
+     "40": 0
+    }
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 41.0
+    },
+    {
+     "field": "intervention_events",
+     "value": 7.0
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 40.0
+    },
+    {
+     "field": "comparator_events",
+     "value": 1.0
+    }
+   ]
+  },
+  "bmv2:e7112d51af549414": {
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "intervention": "Teriflunomide 7 mg + IFN-β",
+   "comparator": "Placebo + GA",
+   "outcome": "Liver Function: Number of Participants With Potentially Clinically Significant Abnormalities [PCSA]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Wie `841e8089`: Gold-N 37 ist die Placebo-Extension, nicht der IFN-β-Arm.",
+   "gold": {
+    "intervention_group_size": 37.0,
+    "intervention_events": 0.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 1.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 11,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "37": [
+      "Placebo + GA > 24-week extension (n = 37)"
+     ],
+     "40": [
+      "Placebo + GA > Initial 24-week study (n = 40)",
+      "Teriflunomide 14 mg + GA > 24 week (n = 40)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "37": 0,
+     "40": 0
+    }
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 42.0
+    },
+    {
+     "field": "intervention_events",
+     "value": 0.0
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 40.0
+    },
+    {
+     "field": "comparator_events",
+     "value": 1.0
+    }
+   ]
+  },
+  "bmv2:af343be1284ddecb": {
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "intervention": "Teriflunomide 7 mg + GA",
+   "comparator": "Placebo + GA",
+   "outcome": "Overview of AE With Potential Risk of Occurence",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Peripheral neuropathy AE",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Ziel-Outcome `peripheral neuropathy` kommt im Volltext 0-mal vor; das Paper berichtet diesen AE nicht.",
+   "gold": {
+    "intervention_group_size": 42.0,
+    "intervention_events": 5.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 4.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 11,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "42": [
+      "Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+      "Teriflunomide 7 mg + GA > 24 week (n = 42)"
+     ],
+     "40": [
+      "Placebo + GA > Initial 24-week study (n = 40)",
+      "Teriflunomide 14 mg + GA > 24 week (n = 40)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "42": 0,
+     "40": 0
+    }
+   },
+   "antwort": []
+  },
+  "bmv2:8ed5e4bc61bfffb0": {
+   "pmcid": "PMC10097606",
+   "study_id": "NCT02447991",
+   "intervention": "Rizatriptan",
+   "comparator": "Placebo",
+   "outcome": "Episodes With Photophobia/Phonophobia Reduced From Moderate/Severe to None/Mild",
+   "zeitpunkt": "1 hour after taking study medication",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Gold paart Teilnehmer-N (75/39) mit Episoden-Nennern (59/151, 33/89); keine Datenzeile enthaelt ein Goldpaar.",
+   "gold": {
+    "intervention_group_size": 75.0,
+    "intervention_events": 59.0,
+    "comparator_group_size": 39.0,
+    "comparator_events": 33.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 0,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "75": [],
+     "39": []
+    },
+    "gold_n_als_bruch": {
+     "75": 0,
+     "39": 0
+    },
+    "episoden_nenner": [
+     "33/89*",
+     "59/151*"
+    ]
+   },
+   "antwort": []
+  },
+  "bmv2:5aa94f6ede9c5218": {
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "intervention": "Duloxetine",
+   "comparator": "Placebo",
+   "outcome": "Patient Global Impression of Improvement (PGI-I) at Week 14",
+   "zeitpunkt": "Week 14",
+   "empfehlung": "behalten_gold_belegt",
+   "begruendung": "Gold 230/226 steht im Spaltenkopf der Tabelle; der Gatekeeper akzeptiert den Wert. Das Modell nahm die analysierte Population aus der Zeile (209/200).",
+   "gold": {
+    "intervention_group_size": 230.0,
+    "comparator_group_size": 226.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 0,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "230": [
+      "Duloxetine (n = 230)"
+     ],
+     "226": [
+      "Placebo (n = 226)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "230": 0,
+     "226": 0
+    },
+    "gold_seiten": {
+     "spaltenkopf_vorhanden": true,
+     "zeilen_klammer": [
+      "(200)",
+      "(209)",
+      "(200)",
+      "(209)"
+     ]
+    },
+    "gatekeeper": {
+     "230": {
+      "behalten": true,
+      "grund": "",
+      "wert": 230.0
+     },
+     "209": {
+      "behalten": true,
+      "grund": "",
+      "wert": 209.0
+     }
+    }
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 209.0
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 200.0
+    }
+   ]
+  }
+ }
+}
