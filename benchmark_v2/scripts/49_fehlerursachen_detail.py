@@ -59,7 +59,9 @@ def als_zahl(token: str) -> float | None:
     if "," in s and "." in s:
         s = s.replace(",", "")
     elif "," in s:
-        s = s.replace(",", ".")
+        # "1,508" ist ein Tausenderkomma, "0,063" ein Dezimalkomma: eine
+        # fuehrende Null schliesst Tausendergruppierung aus.
+        s = s.replace(",", "") if re.fullmatch(r"-?[1-9]\d{0,2}(?:,\d{3})+", s) else s.replace(",", ".")
     try:
         return float(s)
     except ValueError:
