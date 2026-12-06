@@ -13,7 +13,15 @@ Sicherungen vor dem ersten Aufruf (--pruefen, ohne Netz):
   4. Fehlerbudget: jeder Versuch wird im Journal gezaehlt, nicht nur die Antwort.
 
 Der Lauf schreibt nur in benchmark_v2/experiments/v8/run_190/ und ist
-wiederaufnehmbar: vorhandene (record_id, arm) werden uebersprungen.
+wiederaufnehmbar. Erledigt ist ein Auftrag nur mit **Inhalt** in
+`antworten.jsonl`; ein frueherer Fehlschlag wird wieder geoeffnet (vorher galt
+jede geschriebene Zeile als erledigt, deshalb blieben 20 Ausfaelle kleben).
+
+Wiederholung, Drosselung und Laufende liegen in `auftragsstatus.py`:
+Fehlerklassen statt vier identischer Versuche, Backoff mit Full Jitter,
+adaptive Parallelitaet bei 429/503, und der Prozess endet mit Exit 5, solange
+ein Auftrag aufgegeben wurde. Jeder Aufruf wird in `aufrufe.jsonl` mit
+`finish_reason`, `reasoning_tokens`, Latenz und Klasse protokolliert.
 """
 
 from __future__ import annotations
@@ -24,7 +32,6 @@ import json
 import random
 import sys
 import threading
-import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,6 +41,8 @@ sys.path.insert(0, str(REPO))
 
 from extended_benchmark import run_extended_extraction as R  # noqa: E402
 from research_agent.config import get_config  # noqa: E402
+
+import auftragsstatus as Z  # noqa: E402  (Modul im selben Verzeichnis)
 
 ARME = ("v7", "v8")
 LAUF = ROOT / "experiments" / "v8" / "run_190"
@@ -155,24 +164,18 @@ def pruefe(records: list[dict], spec: dict, seed: int) -> dict:
     }
 
 
-def laden(pfad: Path) -> dict[tuple[str, str], dict]:
-    if not pfad.exists():
-        return {}
-    out = {}
-    for zeile in pfad.read_text(encoding="utf-8").splitlines():
-        if zeile.strip():
-            d = json.loads(zeile)
-            out[(d["record_id"], d["arm"])] = d
-    return out
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--pruefen", action="store_true", help="nur Sicherungen 1-3, kein Netz")
     parser.add_argument("--seed", type=int, default=20261206)
     parser.add_argument("--workers", type=int, default=2)
-    parser.add_argument("--versuche", type=int, default=4)
-    parser.add_argument("--abbruch-nach-fehler", type=int, default=15)
+    parser.add_argument("--versuche", type=int, default=4,
+                        help="Versuche bei voruebergehenden Fehlern")
+    parser.add_argument("--leer-versuche", type=int, default=2,
+                        help="Versuche bei HTTP 200 ohne Inhalt (identische Wiederholung hilft nicht)")
+    parser.add_argument("--leer-retry-effort", default="",
+                        help="optional: Reasoning-Aufwand fuer Wiederholungen (z. B. low);"
+                             " leer = unveraendert, damit die Arme vergleichbar bleiben")
     args = parser.parse_args()
 
     records = lade_records()
@@ -201,94 +204,94 @@ def main() -> int:
 
     ziel_datei = LAUF / "antworten.jsonl"
     journal = LAUF / "journal.jsonl"
-    fertig = laden(ziel_datei)
     plan = reihenfolge(records, args.seed)
-    offen = [(rec, arm) for rec, arm in plan if (rec["record_id"], arm) not in fertig]
-    print(f"{len(fertig)} vorhanden, {len(offen)} offen, {args.workers} Threads", flush=True)
 
-    sperre = threading.Lock()
-    zaehler = {"ok": 0, "fehler": 0, "versuche": 0, "serie": 0, "abbruch": False}
-
-    def schreibe(pfad: Path, eintrag: dict) -> None:
-        with sperre:
-            with pfad.open("a", encoding="utf-8", newline="\n") as fh:
-                fh.write(json.dumps(eintrag, ensure_ascii=False) + "\n")
-                fh.flush()
-
-    def arbeit(rec: dict, arm: str) -> None:
-        if zaehler["abbruch"]:
-            return
-        prompt = prompt_fuer(rec, text_von(rec), arm)
-        letzte = {}
-        for versuch in range(1, args.versuche + 1):
-            with sperre:
-                if zaehler["abbruch"]:
-                    return
-                zaehler["versuche"] += 1
-            letzte = R._call_once(spec, prompt, key, base, timeout=300.0)
-            ok = letzte.get("http_status") == 200 and bool(letzte.get("content"))
-            schreibe(
-                journal,
-                {
-                    "ts": time.strftime("%Y-%m-%dT%H:%M:%S"),
-                    "record_id": rec["record_id"],
-                    "arm": arm,
-                    "versuch": versuch,
-                    "http_status": letzte.get("http_status"),
-                    "elapsed_s": letzte.get("elapsed_s"),
-                    "error": (letzte.get("error") or "")[:200],
-                    "ok": ok,
-                },
-            )
-            if ok:
-                with sperre:
-                    zaehler["ok"] += 1
-                    zaehler["serie"] = 0
-                break
-            with sperre:
-                zaehler["serie"] += 1
-                if zaehler["serie"] >= args.abbruch_nach_fehler:
-                    zaehler["abbruch"] = True
-            if versuch < args.versuche:
-                warte = letzte.get("retry_after") or min(120, 15 * 2 ** (versuch - 1))
-                time.sleep(float(warte))
-        if not (letzte.get("http_status") == 200 and letzte.get("content")):
-            with sperre:
-                zaehler["fehler"] += 1
-        schreibe(
-            ziel_datei,
-            {
-                "record_id": rec["record_id"],
-                "model": MODELL,
-                "arm": arm,
-                "http_status": letzte.get("http_status"),
-                "content": letzte.get("content") or "",
-                "finish_reason": letzte.get("finish_reason"),
-                "completion_tokens": letzte.get("completion_tokens"),
-                "request_id": letzte.get("request_id"),
-                "versuche": versuch,
-                "elapsed_s": letzte.get("elapsed_s"),
-            },
-        )
-
-    import concurrent.futures as cf
-
-    with cf.ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = [pool.submit(arbeit, rec, arm) for rec, arm in offen]
-        for i, fut in enumerate(cf.as_completed(futures), 1):
-            fut.result()
-            if i % 10 == 0 or i == len(futures):
-                print(
-                    f"{i}/{len(futures)} Auftraege | ok {zaehler['ok']} | "
-                    f"Fehlschlaege {zaehler['fehler']} | Versuche {zaehler['versuche']}",
-                    flush=True,
-                )
+    kennungen = [f"{rec['record_id']}|{arm}" for rec, arm in plan]
+    zustand = Z.lade_zustand(kennungen, journal=journal, antworten=ziel_datei)
+    ausstehend = [
+        (rec, arm)
+        for (rec, arm), kennung in zip(plan, kennungen)
+        if zustand[kennung]["zustand"] is not Z.Zustand.OK
+    ]
+    fehlschlaege_frueher = [k for k in kennungen if zustand[k]["grund_frueher"]]
     print(
-        f"ENDE: ok {zaehler['ok']}, Fehlschlaege {zaehler['fehler']}, "
-        f"Versuche {zaehler['versuche']}, abgebrochen {zaehler['abbruch']}",
+        f"{len(plan) - len(ausstehend)} erledigt, {len(ausstehend)} offen "
+        f"(davon {len(fehlschlaege_frueher)} mit frueherem Fehlschlag), {args.workers} Threads",
         flush=True,
     )
-    return 0 if not zaehler["abbruch"] else 4
+
+    nach_kennung = {f"{rec['record_id']}|{arm}": (rec, arm) for rec, arm in plan}
+    auftraege = [
+        Z.Auftrag(kennung=f"{rec['record_id']}|{arm}", record_id=rec["record_id"], arm=arm)
+        for rec, arm in ausstehend
+    ]
+    schreibsperre = threading.Lock()
+
+    def ruf(auftrag: Z.Auftrag) -> dict:
+        rec, arm = nach_kennung[auftrag.kennung]
+        effort = args.leer_retry_effort if (args.leer_retry_effort and auftrag.versuche > 1) else None
+        ergebnis = dict(
+            R._call_once(
+                spec, prompt_fuer(rec, text_von(rec), arm), key, base,
+                timeout=300.0, reasoning_effort=effort,
+            )
+        )
+        ergebnis["reasoning_effort"] = effort
+        return ergebnis
+
+    def bei_erfolg(auftrag: Z.Auftrag, ergebnis: dict) -> None:
+        zeile = {
+            "record_id": auftrag.record_id,
+            "model": MODELL,
+            "arm": auftrag.arm,
+            "http_status": ergebnis.get("http_status"),
+            "content": ergebnis.get("content") or "",
+            "finish_reason": ergebnis.get("finish_reason"),
+            "completion_tokens": ergebnis.get("completion_tokens"),
+            "reasoning_tokens": ergebnis.get("reasoning_tokens"),
+            "reasoning_effort": ergebnis.get("reasoning_effort"),
+            "request_id": ergebnis.get("request_id"),
+            "versuche": auftrag.versuche,
+            "elapsed_s": ergebnis.get("elapsed_s"),
+        }
+        with schreibsperre:
+            with ziel_datei.open("a", encoding="utf-8", newline="\n") as fh:
+                fh.write(json.dumps(zeile, ensure_ascii=False) + "\n")
+                fh.flush()
+
+    politik = Z.Politik(
+        max_versuche=args.versuche,
+        leer_max_versuche=args.leer_versuche,
+        max_parallel=args.workers,
+        start_parallel=args.workers,
+    )
+    bericht = Z.verarbeite(
+        auftraege,
+        ruf,
+        politik=politik,
+        protokoll=Z.Protokoll(LAUF / "aufrufe.jsonl"),
+        bei_erfolg=bei_erfolg,
+        parallel=args.workers,
+    )
+    zusammenfassung = bericht.als_dict()
+    zusammenfassung.update(
+        {
+            "auftraege_gesamt": len(plan),
+            "erledigt_vorher": len(plan) - len(ausstehend),
+            "leer_retry_effort": args.leer_retry_effort or None,
+        }
+    )
+    (LAUF / "lauf_bericht.json").write_text(
+        json.dumps(zusammenfassung, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+    )
+    print(
+        f"ENDE: {zusammenfassung['zaehler']} | Versuche {zusammenfassung['versuche']} | "
+        f"Dauer {zusammenfassung['dauer_s']:.0f} s | Exit {bericht.exit_code}",
+        flush=True,
+    )
+    for f in zusammenfassung["fehlgeschlagen"]:
+        print(f"  aufgegeben: {f['kennung']} nach {f['versuche']} Versuchen: {f['grund']}", flush=True)
+    return bericht.exit_code
 
 
 if __name__ == "__main__":
