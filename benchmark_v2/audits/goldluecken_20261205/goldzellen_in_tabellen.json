@@ -1,0 +1,4150 @@
+{
+ "studien_mit_xml": 13,
+ "goldzellen": 270,
+ "in_tabelle": 226,
+ "nur_im_text": 44,
+ "nirgends": 0,
+ "anteil_in_tabelle": 0.837,
+ "fn_je_arm": {
+  "v7": {
+   "gesamt": 16,
+   "in_tabelle": 15,
+   "nur_im_text": 1,
+   "nirgends": 0
+  },
+  "v8": {
+   "gesamt": 20,
+   "in_tabelle": 17,
+   "nur_im_text": 3,
+   "nirgends": 0
+  }
+ },
+ "nach_klasse": {
+  "falsche_zeile": {
+   "gesamt": 14,
+   "in_tabelle": 14
+  },
+  "keine_zellen": {
+   "gesamt": 8,
+   "in_tabelle": 6
+  },
+  "nicht_zelle": {
+   "gesamt": 2,
+   "in_tabelle": 0
+  },
+  "richtig": {
+   "gesamt": 438,
+   "in_tabelle": 363
+  },
+  "wert_im_text": {
+   "gesamt": 12,
+   "in_tabelle": 12
+  }
+ },
+ "je_studie": {
+  "PMC10097606": {
+   "gold": 4,
+   "in_tabelle": 4
+  },
+  "PMC12455392": {
+   "gold": 8,
+   "in_tabelle": 4
+  },
+  "PMC4322191": {
+   "gold": 10,
+   "in_tabelle": 8
+  },
+  "PMC5113250": {
+   "gold": 20,
+   "in_tabelle": 20
+  },
+  "PMC5433345": {
+   "gold": 60,
+   "in_tabelle": 53
+  },
+  "PMC6133042": {
+   "gold": 88,
+   "in_tabelle": 88
+  },
+  "PMC6242015": {
+   "gold": 4,
+   "in_tabelle": 2
+  },
+  "PMC6324503": {
+   "gold": 4,
+   "in_tabelle": 4
+  },
+  "PMC6585712": {
+   "gold": 46,
+   "in_tabelle": 24
+  },
+  "PMC6611587": {
+   "gold": 6,
+   "in_tabelle": 6
+  },
+  "PMC7473960": {
+   "gold": 4,
+   "in_tabelle": 2
+  },
+  "PMC9237801": {
+   "gold": 4,
+   "in_tabelle": 2
+  },
+  "PMC9617838": {
+   "gold": 12,
+   "in_tabelle": 9
+  }
+ },
+ "details": [
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "pmcid": "PMC4322191",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 749.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / MF > n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "pmcid": "PMC4322191",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "pmcid": "PMC4322191",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 759.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "pmcid": "PMC4322191",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 6.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / MF(n=759)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1172.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 27.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1180.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 21.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1169.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 12.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1179.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 19.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1169.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 215.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1180.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 224.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1144.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 6.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1156.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 5.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1144.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 24.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1156.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 16.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 221.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 5.6,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 7.7,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 232.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": 5.2,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 6.2,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1364.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 15.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1374.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 26.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 20.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Characteristics",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1348.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 25.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Characteristics",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 151.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1348.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 144.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1343.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 8.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 11.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1364.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 23.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1374.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 37.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Outcomes",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1342.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 21.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 13.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1342.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Outcomes",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 9.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1343.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 8.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Outcomes",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1343.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 18.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 19.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1346.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 49.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1348.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 30.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Characteristics",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1220.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 9.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1227.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Outcomes",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1349.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 63.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1348.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 51.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 299.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 16.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 27.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Placebo group (n=1236)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 263.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": 17.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 23.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Folic acid group (n=1227)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1343.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 4.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Characteristics",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1347.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Characteristics",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "pmcid": "PMC6133042",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 1346.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "pmcid": "PMC6133042",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 299.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Folic acid group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "pmcid": "PMC6133042",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 1348.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "pmcid": "PMC6133042",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 267.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / Placebo group",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "pmcid": "PMC10097606",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 75.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "1 / ",
+   "klasse": {
+    "v7": "wert_im_text",
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "pmcid": "PMC10097606",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 59.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "1 / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "pmcid": "PMC10097606",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 39.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "1 / ",
+   "klasse": {
+    "v7": "wert_im_text",
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "pmcid": "PMC10097606",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 33.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "1 / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "pmcid": "PMC9237801",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 706.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "pmcid": "PMC9237801",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 110.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3. / Assume missing = smokinga > No. (%) > TTCM (n = 706)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "pmcid": "PMC9237801",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 703.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "pmcid": "PMC9237801",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 96.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3. / Assume missing = smokinga > No. (%) > QL (n = 703)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "pmcid": "PMC12455392",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 247.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "pmcid": "PMC12455392",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 4.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Endpoint",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "pmcid": "PMC12455392",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 249.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "pmcid": "PMC12455392",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 1 / Characteristic",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "pmcid": "PMC12455392",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 247.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "pmcid": "PMC12455392",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 1 / Characteristic",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "pmcid": "PMC12455392",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 249.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "pmcid": "PMC12455392",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 4.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Endpoint",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 41.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 6.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 38.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 6.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 5.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Placebo + GA > Initial 24-week study (n = 40)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 6.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 41.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 5.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Placebo + GA > Initial 24-week study (n = 40)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 38.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": "falsche_zeile"
+   }
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": "falsche_zeile"
+   }
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 37.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Placebo + GA > 24-week extension (n = 37)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": "falsche_zeile"
+   }
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 3.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 41.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 7.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / All > Initial 24-week study (n = 123)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 38.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": "falsche_zeile"
+   }
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 4.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2. / Teriflunomide 14 mg + GA > 24 week (n = 40)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": "falsche_zeile"
+   }
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 5.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Placebo + GA > Initial 24-week study (n = 40)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "keine_zellen",
+    "v8": "keine_zellen"
+   }
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 5.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Placebo + GA > Initial 24-week study (n = 40)",
+   "klasse": {
+    "v7": "keine_zellen",
+    "v8": "keine_zellen"
+   }
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "keine_zellen",
+    "v8": "keine_zellen"
+   }
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 4.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2. / Teriflunomide 14 mg + GA > 24 week (n = 40)",
+   "klasse": {
+    "v7": "keine_zellen",
+    "v8": "keine_zellen"
+   }
+  },
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 41.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 41.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 7 mg + GA > Initial 24-week study (n = 42)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 0.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 42.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 0.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "pmcid": "PMC5433345",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 37.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Placebo + GA > 24-week extension (n = 37)",
+   "klasse": {
+    "v7": "falsche_zeile",
+    "v8": "falsche_zeile"
+   }
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "pmcid": "PMC5433345",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 0.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "pmcid": "PMC5433345",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 40.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > Initial 24-week study (n = 41)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "pmcid": "PMC5433345",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1. / Teriflunomide 14 mg + GA > 24-week extension (n = 29)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "pmcid": "PMC4322191",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 749.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / MF > n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "pmcid": "PMC4322191",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 759.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "pmcid": "PMC4322191",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 674.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / QMF149 > n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "pmcid": "PMC4322191",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 699.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / MF > n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "pmcid": "PMC4322191",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 675.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / QMF149(n=749)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "pmcid": "PMC4322191",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 687.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3 / MF > n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 1.27,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 4.485,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": 2.13,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 6.724,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 257.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 0.13,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 0.75 mg > n = 257",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 0.762,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 0.75 mg > n = 257",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": 0.38,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 1.444,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 0.89,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 3.777,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": 1.92,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 6.983,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 257.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "nicht_zelle"
+   }
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "nicht_zelle"
+   }
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 257.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 7.5,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Dulaglutide 0.75 mg n = 252",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 18.755,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": -0.37,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 18.196,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 257.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 5.14,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 0.75 mg > n = 257",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 19.36,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Dulaglutide > 0.75 mg > n = 257",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": -0.21,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 11.287,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 26 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 258.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 10.76,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 27.36,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Dulaglutide > 1.5 mg > n = 258",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 253.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": -3.66,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 20.484,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Week 52 > Glargine > n = 253",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 38.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / MSP",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "field": "intervention_mean",
+   "arm": "intervention",
+   "value": 35.19,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / MSPMean (SD)",
+   "klasse": {
+    "v7": null,
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "field": "intervention_standard_deviation",
+   "arm": "intervention",
+   "value": 24.38,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / MSPMean (SD)",
+   "klasse": {
+    "v7": null,
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 39.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / TS",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "field": "comparator_mean",
+   "arm": "comparator",
+   "value": 30.48,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TSMean (SD)",
+   "klasse": {
+    "v7": null,
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "pmcid": "PMC6611587",
+   "field": "comparator_standard_deviation",
+   "arm": "comparator",
+   "value": 20.94,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TSMean (SD)",
+   "klasse": {
+    "v7": null,
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "wert_im_text",
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "wert_im_text",
+    "v8": "wert_im_text"
+   }
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "pmcid": "PMC5113250",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 230.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Duloxetine N = 230 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "pmcid": "PMC5113250",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 226.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "TABLE 2 / Placebo N = 226 > Week 14 LS Mean Change ± SE (n)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "pmcid": "PMC6324503",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 197.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3. / Baseline > No.",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "pmcid": "PMC6324503",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 19.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2. / Study Arm, No. (%) of Participants > LT-NRT (n = 197)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "pmcid": "PMC6324503",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 197.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 3. / Baseline > No.",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "pmcid": "PMC6324503",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 25.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2. / Study Arm, No. (%) of Participants > SSC (n = 197)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "pmcid": "PMC7473960",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 445.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "pmcid": "PMC7473960",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 0.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo (n = 442) > ≥ 75 years (n = 124)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "pmcid": "PMC7473960",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 442.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "pmcid": "PMC7473960",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / Characteristics",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "pmcid": "PMC6242015",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 186.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "pmcid": "PMC6242015",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 13.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / GP2015(n=186)n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "pmcid": "PMC6242015",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 190.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "pmcid": "PMC6242015",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 35.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / ETN(n=190)n (%)",
+   "klasse": {
+    "v7": "richtig",
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "pmcid": "PMC9617838",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 52.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "pmcid": "PMC9617838",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / ",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "pmcid": "PMC9617838",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 24.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TAC-302, n = 52",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "pmcid": "PMC9617838",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 2.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / Placebo, n = 24",
+   "klasse": {
+    "v7": null,
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "pmcid": "PMC9617838",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 52.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "pmcid": "PMC9617838",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 0.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TAC-302, n = 52",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "pmcid": "PMC9617838",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 24.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TAC-302, n = 52",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "pmcid": "PMC9617838",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / ",
+   "klasse": {
+    "v7": "richtig",
+    "v8": null
+   }
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "pmcid": "PMC9617838",
+   "field": "intervention_group_size",
+   "arm": "intervention",
+   "value": 52.0,
+   "in_tabelle": false,
+   "nur_im_text": true,
+   "nirgends": false,
+   "ort": "",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "pmcid": "PMC9617838",
+   "field": "intervention_events",
+   "arm": "intervention",
+   "value": 0.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TAC-302, n = 52",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "pmcid": "PMC9617838",
+   "field": "comparator_group_size",
+   "arm": "comparator",
+   "value": 24.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 2 / TAC-302, n = 52",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "pmcid": "PMC9617838",
+   "field": "comparator_events",
+   "arm": "comparator",
+   "value": 1.0,
+   "in_tabelle": true,
+   "nur_im_text": false,
+   "nirgends": false,
+   "ort": "Table 1 / ",
+   "klasse": {
+    "v7": null,
+    "v8": "richtig"
+   }
+  }
+ ]
+}
