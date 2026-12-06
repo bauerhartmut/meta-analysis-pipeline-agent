@@ -5,19 +5,19 @@
 | Kennzahl | Wert |
 | --- | ---: |
 | Records | 57 |
-| **Aufrufe (API-Kosten)** | **146** |
-| Records mit Textblock statt Tabelle | 0 |
-| Prompt-Laenge min / max | 3109 / 8510 Zeichen |
-| Ziel-Felder im Prompt | 146/146 |
-| Regeln + Abstinenzpflicht | 146/146 |
-| Belegpflicht | 146/146 |
+| **Aufrufe (API-Kosten)** | **203** |
+| Records mit Textblock statt Tabelle | 57 |
+| Prompt-Laenge min / max | 3109 / 8942 Zeichen |
+| Ziel-Felder im Prompt | 203/203 |
+| Regeln + Abstinenzpflicht | 203/203 |
+| Belegpflicht | 203/203 |
 
 | Tabellen je Record | Records |
 | --- | ---: |
-| 1 | 2 |
-| 2 | 27 |
-| 3 | 22 |
-| 4 | 6 |
+| 2 | 2 |
+| 3 | 27 |
+| 4 | 22 |
+| 5 | 6 |
 
 Zum Vergleich: der A/B-Lauf brauchte 114 Aufrufe (57 Records x 2 Arme) mit 13 733-15 254 Zeichen Prompt in Arm B. Die Dekomposition braucht mehr Aufrufe, aber je Aufruf weniger Kontext.
 
@@ -35,6 +35,7 @@ Die Regel 3 ist bewusst konservativ: sie nimmt das Spaltenkopf-N nur, wenn die Z
 
 ## Was der Lauf nicht zeigt
 
+- Je Record kommt ein Ergebnis-Fliesstext-Block dazu (Ziel: die 7 FN, die nur im Fliesstext standen). Die Tabellenblocke laufen zuerst.
 - Ohne die Ziel-Felder-Regel im Nenner (Schritt 55: F1 0,9282 im Trockenlauf) misst Stufe 2 gegen 42 strukturell unerreichbare FP.
 - Ein Aufruf je Tabelle erhoeht die Zahl der Zellen; die Precision kann sinken, wenn mehrere Tabellen dieselbe Zeile zeigen. Der Nachlauf (`filtere_antwort`) raeumt nur Felder auf, keine Dubletten.
 

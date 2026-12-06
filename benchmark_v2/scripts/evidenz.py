@@ -110,8 +110,15 @@ def parse_zellen(inhalt: str) -> tuple[list[dict], str]:
         if not isinstance(z, dict):
             continue
         feld = str(z.get("field") or "").strip()
+        if feld not in R.FIELDS:
+            continue
         arm = str(z.get("arm") or "").strip()
-        if feld not in R.FIELDS or arm not in ("intervention", "comparator"):
+        if not arm:
+            # Stufe 2 (Schritt 56) fragt je Block nur nach Zellen und nennt den
+            # Arm im Feldnamen; der Monolith-Prompt verlangt `arm` zusaetzlich.
+            # Ohne diese Ableitung verwirft der Parser fast jede Blockantwort.
+            arm = feld.split("_", 1)[0] if feld.startswith(("intervention_", "comparator_")) else ""
+        if arm not in ("intervention", "comparator"):
             continue
         try:
             wert = float(str(z.get("value")).replace(",", "."))

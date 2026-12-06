@@ -1,0 +1,87 @@
+{
+ "modus": "teilmenge",
+ "records": 50,
+ "records_gesamt": 57,
+ "records_unvollstaendig": 7,
+ "fehlende_bloecke": {
+  "bmv2:0a5b16e336573a49": [
+   "text"
+  ],
+  "bmv2:eeff0c3a13aef219": [
+   "t0"
+  ],
+  "bmv2:8441859d54c68526": [
+   "t1"
+  ],
+  "bmv2:41dda1fb60886da6": [
+   "t0"
+  ],
+  "bmv2:861041ebe7c0aed6": [
+   "t0",
+   "t1"
+  ],
+  "bmv2:08b955adb0f51df0": [
+   "t0",
+   "text"
+  ],
+  "bmv2:5aa94f6ede9c5218": [
+   "t0"
+  ]
+ },
+ "arme": {
+  "B_roh": {
+   "tp": 166,
+   "fp": 46,
+   "fn": 20,
+   "precision": 0.783,
+   "recall": 0.8925,
+   "f1": 0.8342
+  },
+  "B_ziel": {
+   "tp": 166,
+   "fp": 6,
+   "fn": 20,
+   "precision": 0.9651,
+   "recall": 0.8925,
+   "f1": 0.9274
+  },
+  "dek": {
+   "tp": 107,
+   "fp": 7,
+   "fn": 79,
+   "precision": 0.9386,
+   "recall": 0.5753,
+   "f1": 0.7133
+  }
+ },
+ "matrix": {
+  "beide": 107,
+  "nur_b": 59,
+  "keiner": 20
+ },
+ "mcnemar_p": 0.0,
+ "bootstrap": {
+  "delta": -0.2164,
+  "ci_unten": -0.3191,
+  "ci_oben": -0.1298,
+  "anteil_positiv": 0.0,
+  "runden": 2000
+ },
+ "fp_klassen": {
+  "falsche_zeile": 5,
+  "wert_im_text": 2
+ },
+ "fn_herkunft": {
+  "tabelle": 79
+ },
+ "zellen": {
+  "roh": 132,
+  "nachher": 114,
+  "dedupliziert": 16,
+  "ausserhalb_auftrag": 0
+ },
+ "gatekeeper": {
+  "behalten": 114,
+  "Zahl steht nicht im Zitat": 2
+ }
+}

@@ -120,7 +120,9 @@ def main() -> int:
     plan = D.plan(records)
     je_record_bloecke: dict[str, list[str]] = defaultdict(list)
     for a in plan:
-        je_record_bloecke[a["record_id"]].append(a["kennung"])
+        # Blockschluessel ist `t0`/`t1`/`text` — genau das Feld `block`, das der
+        # Lauf in `antworten.jsonl` schreibt (nicht die zusammengesetzte Kennung).
+        je_record_bloecke[a["record_id"]].append(a["block"])
     deko: dict[str, dict[str, dict]] = defaultdict(dict)
     for z in lade_zeilen(DEKO / "antworten.jsonl"):
         if str(z.get("content") or "").strip():
@@ -138,10 +140,21 @@ def main() -> int:
             fehlend[rid] = offen
         if not offen and rid in arm_b:
             vollstaendig.append(rid)
-    if fehlend and not args.auch_unvollstaendig:
-        print(f"ABBRUCH: {len(fehlend)} Records unvollstaendig "
-              f"({sum(len(v) for v in fehlend.values())} Bloecke fehlen). "
-              "Mit --auch-unvollstaendig trotzdem auswerten.")
+    # Ein halber Record ist keine Messung: fehlen Bloecke, wird auf der
+    # vollstaendigen Teilmenge bewertet und das im Bericht ausgewiesen. Nur
+    # `--auch-unvollstaendig` nimmt die lueckenhaften Records mit (deren
+    # fehlende Bloecke zaehlen dann als FN und druecken das Ergebnis).
+    if fehlend and args.auch_unvollstaendig:
+        bewertet = [rid for rid in je_record_bloecke if rid in arm_b]
+        modus = "unvollstaendig"
+    elif fehlend:
+        bewertet = list(vollstaendig)
+        modus = "teilmenge"
+    else:
+        bewertet = list(vollstaendig)
+        modus = "vollstaendig"
+    if not bewertet:
+        print("ABBRUCH: keine bewertbaren Records.")
         return 2
 
     tabellen = JT.alle_tabellen()
@@ -158,14 +171,14 @@ def main() -> int:
             textcache[str(p)] = p.read_text(encoding="utf-8", errors="replace") if p.is_file() else ""
         return textcache[str(p)]
 
-    je: dict[str, dict[str, dict]] = {rid: {} for rid in vollstaendig}
+    je: dict[str, dict[str, dict]] = {rid: {} for rid in bewertet}
     zellen_roh = Counter()
     zellen_nachher = Counter()
     gatekeeper = Counter()
     doppelt = 0
     ausserhalb = 0
 
-    for rid in vollstaendig:
+    for rid in bewertet:
         rec = rec_map[rid]
         tabs = tabellen.get((rec.get("document") or {}).get("id") or "", [])
         gj = gold_je_studie[rec["provenance"]["study_id"]]
@@ -173,6 +186,8 @@ def main() -> int:
 
         roh = []
         for block in je_record_bloecke[rid]:
+            if block not in deko.get(rid, {}):
+                continue
             zellen, _fehler = EV.parse_zellen(deko[rid][block].get("content") or "")
             roh.extend(zellen)
         zellen_roh[rid] = len(roh)
@@ -196,11 +211,11 @@ def main() -> int:
         je[rid]["B_ziel"] = A.analysiere(rec, {"predicted": {"cells": b_ziel}}, text, gj)
         je[rid]["dek"] = A.analysiere(rec, {"predicted": {"cells": behalten}}, text, gj)
 
-    ergebnis = {arm: summen({rid: je[rid][arm] for rid in vollstaendig})
+    ergebnis = {arm: summen({rid: je[rid][arm] for rid in bewertet})
                 for arm in ("B_roh", "B_ziel", "dek")}
 
     matrix = Counter()
-    for rid in vollstaendig:
+    for rid in bewertet:
         kb = je[rid]["B_ziel"]["gold_klasse"]
         kd = je[rid]["dek"]["gold_klasse"]
         for x, y in zip(kb, kd):
@@ -209,10 +224,10 @@ def main() -> int:
     p_wert = mcnemar_exakt(matrix["nur_b"], matrix["nur_deko"])
     boot = bootstrap(je, ("B_ziel", "dek"))
 
-    fp_klassen = Counter(p["klasse"] for rid in vollstaendig
+    fp_klassen = Counter(p["klasse"] for rid in bewertet
                          for p in je[rid]["dek"]["fp_liste"])
     fn_herkunft = Counter()
-    for rid in vollstaendig:
+    for rid in bewertet:
         rec = rec_map[rid]
         tabs = tabellen.get((rec.get("document") or {}).get("id") or "", [])
         # Herkunft der verbleibenden FN: steht der Goldwert in den Tabellen?
@@ -224,7 +239,9 @@ def main() -> int:
             fn_herkunft["tabelle" if in_tabelle else "nur_fliessabsatz"] += 1
 
     bericht = {
-        "records": len(vollstaendig), "records_gesamt": len(rec_map),
+        "modus": modus,
+        "records": len(bewertet), "records_gesamt": len(rec_map),
+        "records_unvollstaendig": len(fehlend),
         "fehlende_bloecke": {k: v for k, v in list(fehlend.items())[:20]},
         "arme": ergebnis, "matrix": dict(matrix), "mcnemar_p": round(p_wert, 6),
         "bootstrap": boot, "fp_klassen": dict(fp_klassen),
@@ -244,10 +261,15 @@ def main() -> int:
     md = [
         "# Stufe 2 — Dekomposition gegen Arm B",
         "",
-        f"{len(vollstaendig)} von {len(rec_map)} Kern-Records vollstaendig, "
+        f"Bewertet: {len(bewertet)} von {len(rec_map)} Kern-Records (Modus `{modus}`), "
         f"{sum(zellen_roh.values())} Zellen roh, {sum(zellen_nachher.values())} nach "
         f"Dedupe, Ziel-Feldern und Gatekeeper ({doppelt} Dubletten, {ausserhalb} "
         "ausserhalb des Auftrags).",
+        "",
+        *([f"**Achtung:** {len(fehlend)} Records sind unvollstaendig "
+           f"({sum(len(v) for v in fehlend.values())} Bloecke ohne Antwort) und "
+           "deshalb nicht in dieser Messung. Die Zahlen gelten fuer die "
+           "vollstaendige Teilmenge.", ""] if fehlend else []),
         "",
         "| Stand | TP | FP | FN | Precision | Recall | F1 |",
         "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
