@@ -105,9 +105,15 @@ def main() -> int:
     letzte: dict[str, dict] = {}
     for z in lade(LAUF / "antworten.jsonl"):
         letzte[z["record_id"]] = z
-    if len(letzte) != 662:
-        print(f"ABBRUCH: {len(letzte)} statt 662 Antworten", flush=True)
+    if not letzte:
+        print("ABBRUCH: keine Antworten", flush=True)
         return 2
+    fehlend = [z["record_id"] for z in manifest["records"]
+               if z["record_id"] not in letzte]
+    if fehlend:
+        # Fehlende Records zaehlen als `kein_aufruf`, nicht als Modellfehler.
+        print(f"HINWEIS: {len(fehlend)} Records ohne Antwort: "
+              f"{', '.join(fehlend[:5])}{' …' if len(fehlend) > 5 else ''}", flush=True)
 
     je: dict[str, dict] = {}
     je_m: dict[str, dict] = {}
@@ -180,6 +186,7 @@ def main() -> int:
     bericht = {
         "stand": "2026-12-07", "lauf": LAUF.name, "set": SET.name,
         "antworten_zeilen": len(letzte), "ohne_antwort_ids": sorted(ausfall),
+        "records_ohne_antwort": len(fehlend),
         "stufe1_gesamt": stufe1, "stufe2_material": stufe2,
         "baseline_v2_662": ({k: basis[k] for k in ("records", "goldzellen", "gesamt")}
                             if basis else None),
