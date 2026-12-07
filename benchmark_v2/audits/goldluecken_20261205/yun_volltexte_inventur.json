@@ -1,0 +1,204 @@
+{
+ "stand": "2026-12-07",
+ "pfad": "public_benchmark/raw_data/yun_volltexte_20261121",
+ "dateien": {
+  "xml": 120,
+  "xml_bytes": 10633374,
+  "xml_mit_body": 119,
+  "xml_ohne_body": [
+   "PMC5079604"
+  ],
+  "table_wrap": 682,
+  "md1": 120,
+  "md1_bytes": 3325456,
+  "md2": 120,
+  "md2_bytes": 3468029
+ },
+ "abdeckung": {
+  "records": 699,
+  "pmcids": 120,
+  "fehlende_pmcids": []
+ },
+ "markdown": {
+  "min": 2025,
+  "median": 28641,
+  "max": 68372,
+  "summe": 3450675,
+  "unter_20k": 28,
+  "abschnitte": {
+   "Abstract": 119,
+   "Methods": 117,
+   "Results": 119
+  },
+  "ausreisser": [
+   {
+    "pmcid": "PMC5079604",
+    "md_zeichen": 2025,
+    "quelle_zeichen": 20409,
+    "quelle_bytes": 20896,
+    "quelle_pfad": "public_benchmark/raw_data/yun_llm_meta_analysis/evaluation/data/no_attributes_markdown_files/PMC5079604.md",
+    "xml_ohne_body": true
+   }
+  ]
+ },
+ "ausschluesse": {
+  "abstract_ohne_beleg": 23,
+  "im_volltext_belegt": 17,
+  "weiter_ohne_beleg": [
+   "yun2024:362",
+   "yun2024:514",
+   "yun2024:515",
+   "yun2024:624",
+   "yun2024:8",
+   "yun2024:9"
+  ],
+  "belegt": [
+   {
+    "record_id": "yun2024:164",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:247",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:248",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:249",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:361",
+    "gold_zellen": 4,
+    "belegt": 1
+   },
+   {
+    "record_id": "yun2024:455",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:456",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:457",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:458",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:459",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:460",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:625",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:92",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:93",
+    "gold_zellen": 4,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:94",
+    "gold_zellen": 4,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:96",
+    "gold_zellen": 2,
+    "belegt": 2
+   },
+   {
+    "record_id": "yun2024:97",
+    "gold_zellen": 2,
+    "belegt": 2
+   }
+  ]
+ },
+ "v2": {
+  "ohne_beleg": 11,
+  "schnitt": 6,
+  "differenz": [
+   {
+    "record_id": "yun2024:167",
+    "pmcid": "PMC5079604",
+    "werte": [
+     28.0,
+     20.0
+    ],
+    "quelle_belegt": 3,
+    "md_belegt": 0,
+    "ursache": "xml_ohne_body"
+   },
+   {
+    "record_id": "yun2024:168",
+    "pmcid": "PMC5079604",
+    "werte": [
+     28.0,
+     20.0
+    ],
+    "quelle_belegt": 3,
+    "md_belegt": 0,
+    "ursache": "xml_ohne_body"
+   },
+   {
+    "record_id": "yun2024:442",
+    "pmcid": "PMC4467620",
+    "werte": [
+     8.0,
+     8.0
+    ],
+    "quelle_belegt": 2,
+    "md_belegt": 0,
+    "ursache": "markdown_tabellenverlust"
+   },
+   {
+    "record_id": "yun2024:443",
+    "pmcid": "PMC4467620",
+    "werte": [
+     8.0,
+     8.0
+    ],
+    "quelle_belegt": 2,
+    "md_belegt": 0,
+    "ursache": "markdown_tabellenverlust"
+   },
+   {
+    "record_id": "yun2024:444",
+    "pmcid": "PMC4467620",
+    "werte": [
+     8.0,
+     8.0
+    ],
+    "quelle_belegt": 2,
+    "md_belegt": 0,
+    "ursache": "markdown_tabellenverlust"
+   }
+  ]
+ }
+}
