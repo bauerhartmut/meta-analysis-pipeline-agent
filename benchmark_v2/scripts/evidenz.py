@@ -52,6 +52,23 @@ _spez.loader.exec_module(G)
 
 HERKUNFT = ("source_table_id", "row_label", "col_label", "verbatim_quote")
 
+
+def normalisiere_tabelle_id(wert: str) -> str:
+    """Tabellen-ID ohne typografische Unterschiede: `TABLE 1.` == `Table 1`.
+
+    Die PDF-Volltexte drucken ihre Tabellen als `[Table 1]`, `[Table 1.]`,
+    `[TABLE 1.]` oder `[Table 2:]`; das Modell antwortet in einer dieser
+    Schreibweisen. Verglichen wird deshalb normalisiert — aber nur die
+    Schreibweise, **nicht** die Tabellennummer: `Table 2` bleibt eine andere
+    Tabelle als `Table 1`. IDs ohne `Table`-Praefix (`T2`, `tbl-3`) bleiben
+    unveraendert, damit sich am JATS-Pfad nichts verschiebt.
+    """
+    s = re.sub(r"\s+", " ", str(wert or "")).strip().lower()
+    s = s.rstrip(" .:;,")
+    treffer = re.match(r"^(?:table|tab|tbl)\s*\.?\s*(.+)$", s)
+    return f"table {treffer.group(1).strip()}" if treffer else s
+
+
 # Zahlen mit typografischem Minus. Ohne U+2212/U+2013 im Muster gilt `−4.2` als
 # `4.2`; genau daraus entstand die Scheinklasse `vorzeichen_abweichend`.
 ZAHL = re.compile(r"[-\u2212\u2013]?\d[\d.,\u00a0]*\d|[-\u2212\u2013]?\d")
@@ -219,8 +236,15 @@ def pruefe(zelle: dict, tabellen: list[dict], baseline_pruefen: bool = False) ->
                 or (zelle["value"] == 0 and re.search(r"\bno\b|\bnone\b", zitat, re.IGNORECASE)):
             return True, "", zelle["value"]
         return False, "Zahl steht nicht im Zitat", zelle["value"]
+    # Erst exakt, dann schreibweisen-tolerant: die PDF-Studien drucken
+    # `[TABLE 1.]`, das Modell antwortet `Table 1`.
+    ziel_id = normalisiere_tabelle_id(tabelle_id)
     tabelle = next((t for t in tabellen
                     if tabelle_id in (str(t.get("id") or ""), str(t.get("label") or ""))), None)
+    if tabelle is None:
+        tabelle = next((t for t in tabellen
+                        if ziel_id == normalisiere_tabelle_id(t.get("table_id") or t.get("id"))
+                        or ziel_id == normalisiere_tabelle_id(t.get("label"))), None)
     if tabelle is None:
         return False, "Tabelle nicht im Dokument", zelle["value"]
     zitat = str(zelle.get("verbatim_quote") or "").strip()
