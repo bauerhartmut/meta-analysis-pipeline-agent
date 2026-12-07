@@ -221,6 +221,135 @@ def lese_zellen(content: str) -> tuple[list[dict], str]:
     return aus, fehler
 
 
+# Urteile des Scorers in Klartext. Eine Demo, die nur "Fehler" schreibt, sagt
+# nichts; deshalb wird jede Klasse benannt, die `A.analysiere` vergibt.
+KLASSE_TEXT = {
+    "richtig": "Treffer",
+    "arm_vertauscht": "Arm vertauscht",
+    "feld_vertauscht": "Feld vertauscht",
+    "falsche_zeile": "falsche Zeile der Studie",
+    # Die Klasse prueft nur den Abstand (<=1 %), nicht die Ursache; deshalb
+    # heisst sie hier auch so und nicht "Rundungsfehler".
+    "rundung_oder_format": "knapp daneben (Abstand <= 1 %)",
+    "wert_im_text": "Zahl steht im Text, nicht als Zelle",
+    "vorzeichen_abweichend": "Vorzeichen abweichend",
+    "wert_nicht_im_text": "Wert nirgends im Text",
+    "nicht_zelle": "im Text, nicht als Zelle",
+    "nicht_extrahiert": "Goldzelle nicht extrahiert",
+    "keine_zellen": "Antwort ohne Zellen",
+    "kein_aufruf": "kein Aufruf",
+    "offen": "ohne Urteil",
+}
+
+
+def beweise(rec: dict, zellen: list[dict], material: str) -> dict:
+    """Zellbeweis: Gold-Wert, Modellwert und Urteil des Scorers je Zelle.
+
+    Der Abgleich ist derselbe wie in `79`: `A.analysiere` auf den Zielfeldern,
+    Toleranz `A.TOL`, Gold unveraendert. Der Scorer liefert nur die Klasse je
+    Goldzelle, nicht den zugeordneten Modellwert; die Paarung wird hier
+    nachgezogen und die Trefferzahl gegen `summiere()["tp"]` geprueft, damit
+    die Demo nicht anders zaehlt als die Auswertung.
+    """
+    A = S71.A
+    rec2 = dict(rec)
+    rec2["provenance"] = dict(rec.get("provenance") or {}, study_id=rec["record_id"])
+    ziel = S71.JE.ziel_felder(rec2, "auftrag")
+    gefiltert = S71.JE.nur_ziel_felder(
+        [{"field": c.get("field"), "arm": c.get("arm"), "value": c.get("value")}
+         for c in zellen if c.get("value") is not None], ziel)
+    pred = [{"field": c.get("field"), "arm": c.get("arm") or "",
+             "value": float(c["value"])} for c in gefiltert]
+    gold = [(c["field"], c.get("arm") or "intervention", float(c["value"]))
+            for c in ((rec.get("gold") or {}).get("cells") or [])]
+    res = A.analysiere(rec2, {"predicted": {"cells": gefiltert}}, material, gold)
+
+    zitate: dict[tuple, str] = {}
+    for c in zellen:
+        if c.get("value") is None:
+            continue
+        zitate.setdefault((c.get("field"), c.get("arm") or "",
+                           round(float(c["value"]), 9)), str(c.get("verbatim_quote") or ""))
+
+    zeilen: list[dict] = []
+    benutzt: set[int] = set()
+    treffer = 0
+    for idx, g in enumerate(res["gold"]):
+        klasse = res["gold_klasse"][idx]
+        partner = None
+        nah = [(abs(pred[i]["value"] - g["value"]), i) for i in range(len(pred))
+               if i not in benutzt and pred[i]["field"] == g["field"]]
+        if nah:
+            d, i = min(nah)
+            if d <= A.TOL:
+                benutzt.add(i)
+                partner = i
+        if klasse == "richtig":
+            if partner is None:
+                raise RuntimeError(f"Paarung weicht vom Scorer ab: {rec['record_id']} "
+                                   f"{g['field']}={g['value']:g}")
+            treffer += 1
+        elif partner is None:
+            # Kein Wert im Feld: der naechste verbliebene zeigt, was das Modell
+            # stattdessen lieferte (oder eben nichts).
+            rest = [(abs(pred[i]["value"] - g["value"]), i) for i in range(len(pred))
+                    if i not in benutzt and pred[i]["field"] == g["field"]]
+            if rest:
+                partner = min(rest)[1]
+        p = pred[partner] if partner is not None else None
+        abstand = abs(p["value"] - g["value"]) if p else None
+        zeilen.append({
+            "art": "gold", "field": g["field"], "status": klasse,
+            "status_text": KLASSE_TEXT.get(klasse, klasse),
+            "gold_arm": g["arm"], "gold_value": g["value"],
+            "modell_arm": p["arm"] if p else "",
+            "modell_value": p["value"] if p else None,
+            "abstand": round(abstand, 6) if abstand is not None else None,
+            # Der Scorer vergleicht nur das Feld, nicht den Arm. Wo das Modell
+            # den Arm anders benennt, ist die Zelle trotzdem "richtig"; das
+            # wird hier sichtbar gemacht statt stillschweigend gezaehlt.
+            "arm_hinweis": bool(p and p["arm"] and p["arm"] != g["arm"]
+                                and klasse == "richtig"),
+            # `treffer` liefert die Fundstellen, nicht bool; hier reicht, ob es
+            # eine gibt (Stufe 2 aus `79`: Wert irgendwo im Material).
+            "im_text": bool(S71.treffer(material, f"{g['value']:g}")),
+            "zitat": zitate.get((g["field"], (p or {}).get("arm") or "",
+                                 round(p["value"], 9)), "") if p else "",
+        })
+
+    for fp in res["fp_liste"]:
+        wert = float(fp["value"])
+        doppelt = any(z["field"] == fp["field"] and z["modell_value"] is not None
+                      and round(z["modell_value"], 9) == round(wert, 9) for z in zeilen)
+        if doppelt:
+            continue
+        zeilen.append({
+            "art": "fp", "field": fp["field"], "status": fp["klasse"],
+            "status_text": KLASSE_TEXT.get(fp["klasse"], fp["klasse"]),
+            "gold_arm": "", "gold_value": None,
+            "modell_arm": fp["arm"], "modell_value": wert,
+            "abstand": None, "arm_hinweis": False, "im_text": False,
+            "zitat": zitate.get((fp["field"], fp["arm"], round(wert, 9)), ""),
+        })
+
+    summe = A.summiere({"record": res})
+    if treffer != summe["tp"]:
+        raise RuntimeError(f"Trefferzahl {treffer} != Scorer {summe['tp']} "
+                           f"bei {rec['record_id']}")
+    return {
+        "bilanz": {
+            **summe, "treffer": treffer, "gold": len(res["gold"]),
+            "gold_belegt": sum(1 for z in zeilen
+                               if z["art"] == "gold" and z["im_text"]),
+            "tp_belegt": sum(1 for z in zeilen if z["art"] == "gold"
+                             and z["im_text"] and z["status"] == "richtig"),
+            "modellzellen": len(pred),
+            "zusaetze": len(zeilen) - len(res["gold"]),
+        },
+        "zeilen": zeilen,
+    }
+
+
 def kontext(rec: dict) -> dict:
     c = rec.get("context") or {}
     ziel = str(((rec.get("timepoint") or {}).get("target")) or "").strip()
@@ -285,6 +414,7 @@ def szene(zeile: dict, umgebung: Umgebung) -> dict:
             "content_zeichen": len(str(zeile.get("content") or "")),
         },
         "zellen": zellen,
+        "beweis": beweise(rec, zellen, material),
         "bilanz": {
             "zellen": len(zellen), "felder": len({z["field"] for z in zellen}),
             "quotes_gefunden": quotes, "quotes_gesamt": len(zellen),
@@ -397,7 +527,11 @@ def szene_fuer_unbekannt(rid: str, umgebung: Umgebung) -> dict:
         "antwort": {"dauer_s": None, "completion_tokens": None,
                      "reasoning_tokens": None, "finish_reason": None,
                      "http_status": None, "versuche": 0, "content_zeichen": 0},
-        "zellen": [], "bilanz": {"zellen": 0, "felder": 0, "quotes_gefunden": 0,
+        "zellen": [],
+        "beweis": {"bilanz": {"tp": 0, "fp": 0, "fn": 0, "treffer": 0, "gold": 0,
+                              "gold_belegt": 0, "tp_belegt": 0, "modellzellen": 0,
+                              "zusaetze": 0}, "zeilen": []},
+        "bilanz": {"zellen": 0, "felder": 0, "quotes_gefunden": 0,
                                   "quotes_gesamt": 0, "quote_quote": 0.0,
                                   "arme": [], "fehler": "neu"},
     }
@@ -416,10 +550,16 @@ def main() -> int:
         print(f"ABBRUCH: unbekannter Record {args.record}", flush=True)
         return 2
     gefunden = gesamt = 0
+    b_tp = b_fp = b_fn = b_gold = 0
     for rid in ids:
         daten = szene(letzte[rid], umgebung)
         gefunden += daten["bilanz"]["quotes_gefunden"]
         gesamt += daten["bilanz"]["quotes_gesamt"]
+        b = daten["beweis"]["bilanz"]
+        b_tp += b["tp"]
+        b_fp += b["fp"]
+        b_fn += b["fn"]
+        b_gold += b["gold"]
         if args.record:
             print(json.dumps({k: daten[k] for k in
                               ("id", "record_id", "kontext", "prompt", "antwort",
@@ -429,6 +569,20 @@ def main() -> int:
             for z in daten["zellen"]:
                 print(f"  {z['field']}: {z['value']:g} | {z.get('arm')} | "
                       f"Zitat {'gefunden' if z['gefunden'] else 'NICHT im Text'}")
+            b = daten["beweis"]
+            print(f"Beweis: {b['bilanz']['treffer']}/{b['bilanz']['gold']} Goldzellen "
+                  f"| TP {b['bilanz']['tp']} FP {b['bilanz']['fp']} "
+                  f"FN {b['bilanz']['fn']} | F1 {b['bilanz']['f1']:.4f}")
+            for zl in b["zeilen"]:
+                g = f"{zl['gold_value']:g}" if zl["gold_value"] is not None else "—"
+                m = f"{zl['modell_value']:g}" if zl["modell_value"] is not None else "—"
+                print(f"  {zl['field']}: Gold {g} -> Modell {m} | {zl['status_text']}")
+    if b_gold:
+        p = b_tp / (b_tp + b_fp) if b_tp + b_fp else 0.0
+        r = b_tp / (b_tp + b_fn) if b_tp + b_fn else 0.0
+        f1 = 2 * p * r / (p + r) if p + r else 0.0
+        print(f"Beweis: {b_tp}/{b_gold} Goldzellen getroffen | TP {b_tp} FP {b_fp} "
+              f"FN {b_fn} | P {p:.4f} R {r:.4f} F1 {f1:.4f}", flush=True)
     print(f"{len(ids)} Szenen | Zitate im Text: {gefunden}/{gesamt} "
           f"({gefunden / gesamt:.1%})" if gesamt else "keine Zellen", flush=True)
     return 0

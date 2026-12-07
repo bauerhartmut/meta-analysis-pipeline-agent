@@ -275,6 +275,39 @@ SEITE = r"""<!DOCTYPE html>
            border-radius:3px;padding:0 2px}
   .zitat .fehlt{color:var(--warn)}
   .leer{color:var(--muted);font-size:12.5px;font-style:italic}
+  .tabs{display:flex;gap:6px;margin-bottom:11px}
+  .tab{flex:1;background:var(--panel);border:1px solid var(--linie);border-radius:7px;
+       padding:5px 8px;font-size:11.5px;color:var(--muted);cursor:pointer}
+  .tab:hover{border-color:#33507a}
+  .tab.an{background:#132033;border-color:#2c4a72;color:var(--text);font-weight:600}
+  .bsumme{border:1px solid var(--linie);background:#0f1722;border-radius:8px;
+          padding:9px 11px;font-size:12px;color:var(--muted);margin-bottom:11px}
+  .bsumme b{color:var(--text);font-variant-numeric:tabular-nums}
+  .beweis{border:1px solid var(--linie);background:linear-gradient(180deg,#111925,#0d141d);
+          border-radius:9px;padding:9px 10px;margin-bottom:8px}
+  .beweis.treffer{border-color:#1f5c42}
+  .beweis.fehler{border-color:#5c2a28}
+  .beweis.zusatz{border-style:dashed}
+  .beweis .kopf{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .beweis .status{font-size:10px;font-weight:650;border-radius:5px;padding:2px 6px;
+                  white-space:nowrap}
+  .beweis .status.ok{background:rgba(49,214,143,.16);color:var(--ok)}
+  .beweis .status.nein{background:rgba(240,101,93,.16);color:var(--rot)}
+  .beweis .status.warn{background:rgba(245,196,81,.16);color:var(--warn)}
+  .werte{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+         align-items:end;gap:6px;margin-top:7px}
+  .werte .seite{min-width:0}
+  .werte .seite span{display:block;font-size:9.5px;letter-spacing:.08em;
+                     text-transform:uppercase;color:var(--muted)}
+  .werte .seite b{display:block;font-size:17px;font-variant-numeric:tabular-nums;
+                  letter-spacing:-.2px;overflow-wrap:anywhere}
+  .werte .seite i{display:block;font-size:10.5px;color:var(--muted);font-style:normal}
+  .werte .seite.leer b{color:#4a5768;font-weight:500}
+  .werte .pfeil{color:#33414f;font-size:13px;padding-bottom:4px}
+  .bmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+  .bmeta .tag{font-size:10px;color:var(--muted);border:1px solid var(--linie);
+              border-radius:4px;padding:1px 5px}
+  .bmeta .tag.warn{color:var(--warn);border-color:#4a3d17}
   footer{grid-column:1/-1;border-top:1px solid var(--linie);display:flex;
          align-items:center;gap:14px;padding:0 18px;background:rgba(10,14,20,.9)}
   button{background:var(--panel2);color:var(--text);border:1px solid var(--linie);
@@ -341,8 +374,12 @@ SEITE = r"""<!DOCTYPE html>
   </main>
 
   <div class="rechts">
-    <h3>Extrahierte Zellen</h3>
+    <div class="tabs">
+      <button class="tab an" data-tab="zellen">Extraktion</button>
+      <button class="tab" data-tab="beweis">Beweis</button>
+    </div>
     <div id="zellen"><div class="leer">Noch keine Zellen in dieser Szene.</div></div>
+    <div id="beweis" hidden></div>
   </div>
 
   <footer>
@@ -361,7 +398,24 @@ SEITE = r"""<!DOCTYPE html>
 </div>
 <script>
 const zustand = {liste:null, szene:null, index:0, spielt:false, timer:null,
-                 schrittTimer:[], zellTimer:null, tempo:1.6, fertig:false};
+                 schrittTimer:[], zellTimer:null, tempo:1.6, fertig:false,
+                 ansicht:"zellen"};
+/* Urteile des Scorers, gleiche Klassen wie in 81_demo_szenen.py. */
+const KLASSE = {
+  richtig:["Treffer","ok"],
+  arm_vertauscht:["Arm vertauscht","nein"],
+  feld_vertauscht:["Feld vertauscht","nein"],
+  falsche_zeile:["falsche Zeile","nein"],
+  rundung_oder_format:["knapp daneben (<=1 %)","warn"],
+  wert_im_text:["im Text, nicht als Zelle","warn"],
+  nicht_zelle:["im Text, nicht als Zelle","warn"],
+  vorzeichen_abweichend:["Vorzeichen abweichend","nein"],
+  wert_nicht_im_text:["Wert nirgends im Text","nein"],
+  nicht_extrahiert:["nicht extrahiert","nein"],
+  keine_zellen:["Antwort ohne Zellen","nein"],
+  kein_aufruf:["kein Aufruf","nein"],
+  offen:["ohne Urteil","warn"]
+};
 const $ = id => document.getElementById(id);
 
 function esc(s){return String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
@@ -482,6 +536,7 @@ function zeichneSzene(s, sofort){
 
   zeichneText(s);
   $("zellen").innerHTML = `<div class="leer">Der Agent beginnt …</div>`;
+  if(zustand.ansicht === "beweis"){ zeichneBeweis(s); return ablaufSofort(s); }
   if(sofort) return ablaufSofort(s);
   return ablauf(s);
 }
@@ -506,8 +561,61 @@ function zeichneText(s){
 
 function ablaufSofort(s){
   document.querySelectorAll(".schritt").forEach(e => e.classList.add("fertig"));
-  zeichneZellen(s, (s.zellen||[]).length);
+  if(zustand.ansicht === "zellen") zeichneZellen(s, (s.zellen||[]).length);
   zustand.fertig = true;
+}
+
+function zahlText(v){
+  return Number(v).toLocaleString("de-DE", {maximumFractionDigits: 4});
+}
+
+function zeichneBeweis(s){
+  const box = $("beweis");
+  const b = s.beweis || {};
+  const zeilen = b.zeilen || [];
+  const bil = b.bilanz || {};
+  if(!zeilen.length){
+    box.innerHTML = `<div class="leer">${bil.gold
+      ? "Keine Zellen fuer diesen Auftrag."
+      : "Fuer diesen Record ist keine Goldzelle hinterlegt."}</div>`;
+    return;
+  }
+  const gold = bil.gold || 0, tp = bil.treffer || 0, fp = bil.fp || 0;
+  let kopf = `<b>${tp}</b> von <b>${gold}</b> Goldzellen getroffen`;
+  if(bil.gold_belegt != null && bil.gold_belegt < gold){
+    kopf += ` · <b>${bil.tp_belegt}</b> von <b>${bil.gold_belegt}</b> im Material belegten`;
+  }
+  kopf += ` · <b>${bil.fn}</b> offen`;
+  if(fp) kopf += ` · <b>${fp}</b> Modellwert(e) ohne Treffer`;
+  box.innerHTML = `<div class="bsumme">${kopf}</div>` + zeilen.map(z => {
+    const [txt, art] = KLASSE[z.status] || [z.status_text || "?", "warn"];
+    const istGold = z.art === "gold";
+    const klasse = z.status === "richtig" ? "treffer" : (istGold ? "fehler" : "zusatz");
+    const tags = [];
+    if(z.arm_hinweis) tags.push(`<span class="tag warn">Arm anders benannt (Scorer prueft Arm nicht)</span>`);
+    if(istGold && !z.im_text) tags.push(`<span class="tag warn">Wert steht nicht im Material</span>`);
+    if(z.abstand && z.status !== "richtig") tags.push(`<span class="tag">Abstand ${zahlText(z.abstand)}</span>`);
+    return `<div class="beweis ${klasse}">
+      <div class="kopf">
+        <span class="feld">${esc(z.field)}</span>
+        <span class="status ${art}">${esc(txt)}</span>
+      </div>
+      <div class="werte">
+        <div class="seite ${istGold ? "" : "leer"}">
+          <span>Gold</span>
+          <b>${istGold ? zahlText(z.gold_value) : "—"}</b>
+          <i>${esc(istGold ? (z.gold_arm || "—") : "keine Goldzelle")}</i>
+        </div>
+        <div class="pfeil">→</div>
+        <div class="seite ${z.modell_value == null ? "leer" : ""}">
+          <span>Modell</span>
+          <b>${z.modell_value == null ? "—" : zahlText(z.modell_value)}</b>
+          <i>${esc(z.modell_value == null ? "nicht extrahiert" : (z.modell_arm || "Arm fehlt"))}</i>
+        </div>
+      </div>
+      ${tags.length ? `<div class="bmeta">${tags.join("")}</div>` : ""}
+    </div>`;
+  }).join("");
 }
 
 function ablauf(s){
@@ -621,6 +729,16 @@ function fortschritt(){
   $("spur-i").style.width = (p * 100).toFixed(2) + "%";
   $("zeit").textContent = `${zustand.index + 1} / ${d.szenen.length}`;
 }
+
+document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
+  if(zustand.ansicht === b.dataset.tab) return;
+  zustand.ansicht = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x =>
+    x.classList.toggle("an", x === b));
+  $("zellen").hidden = zustand.ansicht !== "zellen";
+  $("beweis").hidden = zustand.ansicht !== "beweis";
+  if(zustand.szene) zeichneSzene(zustand.szene, true);
+});
 
 setInterval(() => { if(zustand.liste) zeichneListe(zustand.liste); fortschritt(); }, 1000);
 setInterval(holeListe, 4000);
