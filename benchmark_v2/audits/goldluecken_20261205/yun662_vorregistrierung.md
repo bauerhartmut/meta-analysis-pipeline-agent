@@ -76,6 +76,11 @@ Scorer und dem Volltext-Material:
 Modell-Recall 0,7980 (2.023/2.535), 18 technische Ausfälle. Die 5 wieder
 aufgenommenen Records liefern 6 TP und 4 FN; die F1 bleibt praktisch gleich.
 
+## Nachtrag: zellschonende Variante
+
+Die Variante und ihre Vorregistrierung stehen in
+`yun662_variante_vorregistrierung.md`; das Basis-Set bleibt unveraendert.
+
 ## Was ausdrücklich nicht passiert
 
 - Kein Netzlauf in diesem Schritt; `74` enthält keinen HTTP-Aufruf.

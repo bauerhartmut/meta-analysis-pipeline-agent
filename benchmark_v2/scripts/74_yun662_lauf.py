@@ -29,6 +29,7 @@ sys.path.insert(0, str(SCRIPTS))
 from extended_benchmark import run_extended_extraction as R  # noqa: E402
 
 import jats_eingabe as E  # noqa: E402
+import jats_eingabe_variante as V  # noqa: E402
 import jats_tabellen as JT  # noqa: E402
 
 AUS = ROOT / "audits" / "goldluecken_20261205"
@@ -71,11 +72,18 @@ def lade(pfad: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=LAUF)
+    parser.add_argument("--set", type=Path, default=SET,
+                        help="Manifest des 662er-Sets")
+    parser.add_argument("--variante", action="store_true",
+                        help="zellschonende Eingabe-Variante (jats_eingabe_variante)")
     parser.add_argument("--pruefen", action="store_true",
                         help="nur bauen, kein Netz (dieses Skript ruft nie Netz auf)")
     args = parser.parse_args()
 
-    manifest = json.loads(SET.read_text(encoding="utf-8"))
+    if not args.set.exists():
+        print(f"ABBRUCH: Set fehlt: {args.set}", flush=True)
+        return 2
+    manifest = json.loads(args.set.read_text(encoding="utf-8"))
     records = {r["record_id"]: r for r in lade(RECORDS)}
     voll = {r["record_id"]: r for r in lade(VOLL)}
     ids = [z["record_id"] for z in manifest["records"]]
@@ -97,8 +105,12 @@ def main() -> int:
         else:
             text = S68_text(rec, texte)
             tabs = []
-        eingabe = E.baue_eingabe(rec, tabs, text, budget=BUDGET_INTERN,
-                                 felder_quelle="auftrag")
+        if args.variante:
+            eingabe = V.baue_eingabe_variante(rec, tabs, text, budget=BUDGET_INTERN,
+                                              felder_quelle="auftrag")
+        else:
+            eingabe = E.baue_eingabe(rec, tabs, text, budget=BUDGET_INTERN,
+                                     felder_quelle="auftrag")
         basis = dict(limit=PROMPT_LIMIT, absolute_counts=False, last_timepoint=False,
                      target_timepoint=ziel(rec) or None, fallback=True,
                      cell_timepoint=True, group_size_mode="aus", quellenzeile=True,
@@ -139,9 +151,11 @@ def main() -> int:
         "temperature": 0.0, "reasoning_effort": EFFORT,
         "records": len(zeilen), "auftraege": len(zeilen), "eingabe_budget": BUDGET,
         "prompt_limit": PROMPT_LIMIT,
-        "faktor": "662 Volltext-Records: 654 JATS-XML (534 mit ausgewaehlten Tabellen), 8 Markdown",
-        "set": str(SET.relative_to(REPO)).replace("\\", "/"),
-        "set_sha256": sha256(SET),
+        "faktor": ("662 Volltext-Records: 654 JATS-XML (534 mit ausgewaehlten Tabellen), 8 Markdown"
+                    + ("; Eingabe-Variante zellschonend" if args.variante else "")),
+        "set": (str(args.set.relative_to(REPO)).replace("\\", "/")
+                if args.set.is_relative_to(REPO) else str(args.set)),
+        "set_sha256": sha256(args.set),
         "records_sha256": sha256(RECORDS),
         "system_sha256": hashlib.sha256(R.SYSTEM.encode("utf-8")).hexdigest(),
         "beleg_sha256": hashlib.sha256(BELEG.encode("utf-8")).hexdigest(),

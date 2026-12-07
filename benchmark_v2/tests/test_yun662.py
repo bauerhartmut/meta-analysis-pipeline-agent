@@ -82,3 +82,16 @@ def test_73_baut_das_set_aus_den_rohdaten_neu(tmp_path, monkeypatch):
     assert b["zaehler"]["goldzellen_input"] == 2431
     va = b["vergleich_abstract"]["auf_662"]
     assert (va["im_input"], va["gewinn_input"], va["gewinn_material"]) == (2338, 93, 217)
+
+
+def test_77_variante_ist_zellschonend(tmp_path, monkeypatch):
+    s77 = lade("yun77", "77_yun662_variante.py")
+    monkeypatch.setattr(sys, "argv", ["77", "--out-dir", str(tmp_path)])
+    assert s77.main() == 0
+    b = json.loads((tmp_path / "yun662_volltext_set_v2.json").read_text(encoding="utf-8"))
+    assert b["zaehler"]["records"] == 662
+    assert b["zaehler"]["gold_input"] == 2471
+    assert b["zaehler"]["gold_material"] == 2555
+    assert b["zaehler"]["verloren"] == 0
+    assert b["zaehler"]["max_eingabe"] <= 14000
+    assert b["vergleich"]["plus"] == 40

@@ -1,0 +1,4985 @@
+{
+ "records": 662,
+ "gold_input": 2431,
+ "gold_material": 2555,
+ "fehlend": 328,
+ "davon_nicht_im_material": 204,
+ "davon_im_material": 124,
+ "gruende": {
+  "absatz_limit_oder_rest": 185,
+  "nicht_gefunden": 204,
+  "tabelle_budget": 47,
+  "absatz_budget": 1,
+  "absatz_ohne_begriff": 19
+ },
+ "records_mit_luecke": 152,
+ "details": [
+  {
+   "record_id": "yun2024:3",
+   "pmcid": "PMC1216327",
+   "field": "intervention_mean",
+   "wert": 50.6,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13823,
+   "rest_text": 7439
+  },
+  {
+   "record_id": "yun2024:3",
+   "pmcid": "PMC1216327",
+   "field": "comparator_mean",
+   "wert": -0.7,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13823,
+   "rest_text": 7439
+  },
+  {
+   "record_id": "yun2024:6",
+   "pmcid": "PMC1574360",
+   "field": "intervention_group_size",
+   "wert": 251.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13517,
+   "rest_text": 12736
+  },
+  {
+   "record_id": "yun2024:6",
+   "pmcid": "PMC1574360",
+   "field": "intervention_standard_deviation",
+   "wert": 1.37,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13517,
+   "rest_text": 12736
+  },
+  {
+   "record_id": "yun2024:6",
+   "pmcid": "PMC1574360",
+   "field": "comparator_group_size",
+   "wert": 246.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13517,
+   "rest_text": 12736
+  },
+  {
+   "record_id": "yun2024:6",
+   "pmcid": "PMC1574360",
+   "field": "comparator_standard_deviation",
+   "wert": 0.32,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13517,
+   "rest_text": 12736
+  },
+  {
+   "record_id": "yun2024:7",
+   "pmcid": "PMC1574360",
+   "field": "intervention_group_size",
+   "wert": 251.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12226,
+   "rest_text": 12758
+  },
+  {
+   "record_id": "yun2024:7",
+   "pmcid": "PMC1574360",
+   "field": "intervention_standard_deviation",
+   "wert": 0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12226,
+   "rest_text": 12758
+  },
+  {
+   "record_id": "yun2024:7",
+   "pmcid": "PMC1574360",
+   "field": "comparator_group_size",
+   "wert": 246.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12226,
+   "rest_text": 12758
+  },
+  {
+   "record_id": "yun2024:7",
+   "pmcid": "PMC1574360",
+   "field": "comparator_standard_deviation",
+   "wert": 0.36,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12226,
+   "rest_text": 12758
+  },
+  {
+   "record_id": "yun2024:10",
+   "pmcid": "PMC2363753",
+   "field": "intervention_group_size",
+   "wert": 20.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 2,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 3666,
+   "rest_text": 13059
+  },
+  {
+   "record_id": "yun2024:10",
+   "pmcid": "PMC2363753",
+   "field": "comparator_group_size",
+   "wert": 20.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 2,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 3666,
+   "rest_text": 13059
+  },
+  {
+   "record_id": "yun2024:11",
+   "pmcid": "PMC2363753",
+   "field": "intervention_group_size",
+   "wert": 20.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 2,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 3674,
+   "rest_text": 13051
+  },
+  {
+   "record_id": "yun2024:11",
+   "pmcid": "PMC2363753",
+   "field": "comparator_group_size",
+   "wert": 20.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 2,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 3674,
+   "rest_text": 13051
+  },
+  {
+   "record_id": "yun2024:12",
+   "pmcid": "PMC2667135",
+   "field": "intervention_standard_deviation",
+   "wert": 23.34,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13759,
+   "rest_text": 3890
+  },
+  {
+   "record_id": "yun2024:52",
+   "pmcid": "PMC3195393",
+   "field": "intervention_mean",
+   "wert": 13.6,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13766,
+   "rest_text": 4316
+  },
+  {
+   "record_id": "yun2024:61",
+   "pmcid": "PMC3309311",
+   "field": "comparator_events",
+   "wert": 6.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9290,
+   "rest_text": 12791
+  },
+  {
+   "record_id": "yun2024:62",
+   "pmcid": "PMC3309311",
+   "field": "comparator_events",
+   "wert": 9.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9188,
+   "rest_text": 12803
+  },
+  {
+   "record_id": "yun2024:64",
+   "pmcid": "PMC3309311",
+   "field": "intervention_events",
+   "wert": 14.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9188,
+   "rest_text": 12803
+  },
+  {
+   "record_id": "yun2024:66",
+   "pmcid": "PMC3309311",
+   "field": "intervention_events",
+   "wert": 14.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9197,
+   "rest_text": 12794
+  },
+  {
+   "record_id": "yun2024:77",
+   "pmcid": "PMC3546023",
+   "field": "intervention_mean",
+   "wert": 19.03,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13734,
+   "rest_text": 3911
+  },
+  {
+   "record_id": "yun2024:77",
+   "pmcid": "PMC3546023",
+   "field": "intervention_standard_deviation",
+   "wert": 7.82,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13734,
+   "rest_text": 3911
+  },
+  {
+   "record_id": "yun2024:77",
+   "pmcid": "PMC3546023",
+   "field": "comparator_mean",
+   "wert": 24.72,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13734,
+   "rest_text": 3911
+  },
+  {
+   "record_id": "yun2024:77",
+   "pmcid": "PMC3546023",
+   "field": "comparator_standard_deviation",
+   "wert": 8.78,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13734,
+   "rest_text": 3911
+  },
+  {
+   "record_id": "yun2024:82",
+   "pmcid": "PMC3546023",
+   "field": "intervention_mean",
+   "wert": 1.19,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13790,
+   "rest_text": 5351
+  },
+  {
+   "record_id": "yun2024:82",
+   "pmcid": "PMC3546023",
+   "field": "comparator_mean",
+   "wert": 1.03,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13790,
+   "rest_text": 5351
+  },
+  {
+   "record_id": "yun2024:82",
+   "pmcid": "PMC3546023",
+   "field": "comparator_standard_deviation",
+   "wert": 0.53,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 9,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13790,
+   "rest_text": 5351
+  },
+  {
+   "record_id": "yun2024:84",
+   "pmcid": "PMC3687098",
+   "field": "intervention_events",
+   "wert": 178.0,
+   "gruende": [
+    "absatz_budget",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13786,
+   "rest_text": 4657
+  },
+  {
+   "record_id": "yun2024:84",
+   "pmcid": "PMC3687098",
+   "field": "comparator_events",
+   "wert": 124.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13786,
+   "rest_text": 4657
+  },
+  {
+   "record_id": "yun2024:85",
+   "pmcid": "PMC3687098",
+   "field": "intervention_events",
+   "wert": 6953.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13700,
+   "rest_text": 3349
+  },
+  {
+   "record_id": "yun2024:85",
+   "pmcid": "PMC3687098",
+   "field": "comparator_events",
+   "wert": 6403.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13700,
+   "rest_text": 3349
+  },
+  {
+   "record_id": "yun2024:86",
+   "pmcid": "PMC3687098",
+   "field": "intervention_events",
+   "wert": 773.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 13767,
+   "rest_text": 3000
+  },
+  {
+   "record_id": "yun2024:86",
+   "pmcid": "PMC3687098",
+   "field": "comparator_events",
+   "wert": 689.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 13767,
+   "rest_text": 3000
+  },
+  {
+   "record_id": "yun2024:87",
+   "pmcid": "PMC3687098",
+   "field": "intervention_events",
+   "wert": 131.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 13779,
+   "rest_text": 2988
+  },
+  {
+   "record_id": "yun2024:87",
+   "pmcid": "PMC3687098",
+   "field": "comparator_events",
+   "wert": 76.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 13779,
+   "rest_text": 2988
+  },
+  {
+   "record_id": "yun2024:93",
+   "pmcid": "PMC4173437",
+   "field": "intervention_events",
+   "wert": 0.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 27,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10163,
+   "rest_text": 13064
+  },
+  {
+   "record_id": "yun2024:93",
+   "pmcid": "PMC4173437",
+   "field": "comparator_events",
+   "wert": 0.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 27,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10163,
+   "rest_text": 13064
+  },
+  {
+   "record_id": "yun2024:94",
+   "pmcid": "PMC4173437",
+   "field": "intervention_events",
+   "wert": 0.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 27,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10150,
+   "rest_text": 13062
+  },
+  {
+   "record_id": "yun2024:94",
+   "pmcid": "PMC4173437",
+   "field": "comparator_events",
+   "wert": 0.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 27,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10150,
+   "rest_text": 13062
+  },
+  {
+   "record_id": "yun2024:98",
+   "pmcid": "PMC4183415",
+   "field": "intervention_standard_deviation",
+   "wert": 21.6,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13824,
+   "rest_text": 3380
+  },
+  {
+   "record_id": "yun2024:98",
+   "pmcid": "PMC4183415",
+   "field": "comparator_standard_deviation",
+   "wert": 18.4,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13824,
+   "rest_text": 3380
+  },
+  {
+   "record_id": "yun2024:99",
+   "pmcid": "PMC4183415",
+   "field": "intervention_standard_deviation",
+   "wert": 23.4,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13818,
+   "rest_text": 3406
+  },
+  {
+   "record_id": "yun2024:99",
+   "pmcid": "PMC4183415",
+   "field": "comparator_standard_deviation",
+   "wert": 20.9,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13818,
+   "rest_text": 3406
+  },
+  {
+   "record_id": "yun2024:100",
+   "pmcid": "PMC4183415",
+   "field": "intervention_standard_deviation",
+   "wert": 23.4,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13821,
+   "rest_text": 3403
+  },
+  {
+   "record_id": "yun2024:100",
+   "pmcid": "PMC4183415",
+   "field": "comparator_standard_deviation",
+   "wert": 20.9,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13821,
+   "rest_text": 3403
+  },
+  {
+   "record_id": "yun2024:110",
+   "pmcid": "PMC4319071",
+   "field": "intervention_standard_deviation",
+   "wert": 2.79,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13803,
+   "rest_text": 3292
+  },
+  {
+   "record_id": "yun2024:110",
+   "pmcid": "PMC4319071",
+   "field": "comparator_standard_deviation",
+   "wert": 2.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13803,
+   "rest_text": 3292
+  },
+  {
+   "record_id": "yun2024:111",
+   "pmcid": "PMC4319071",
+   "field": "intervention_standard_deviation",
+   "wert": 2.76,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13792,
+   "rest_text": 3303
+  },
+  {
+   "record_id": "yun2024:111",
+   "pmcid": "PMC4319071",
+   "field": "comparator_standard_deviation",
+   "wert": 2.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13792,
+   "rest_text": 3303
+  },
+  {
+   "record_id": "yun2024:112",
+   "pmcid": "PMC4319071",
+   "field": "intervention_standard_deviation",
+   "wert": 83.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13835,
+   "rest_text": 3311
+  },
+  {
+   "record_id": "yun2024:112",
+   "pmcid": "PMC4319071",
+   "field": "comparator_standard_deviation",
+   "wert": 78.33,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13835,
+   "rest_text": 3311
+  },
+  {
+   "record_id": "yun2024:113",
+   "pmcid": "PMC4319071",
+   "field": "intervention_standard_deviation",
+   "wert": 83.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13811,
+   "rest_text": 3255
+  },
+  {
+   "record_id": "yun2024:113",
+   "pmcid": "PMC4319071",
+   "field": "comparator_standard_deviation",
+   "wert": 81.63,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13811,
+   "rest_text": 3255
+  },
+  {
+   "record_id": "yun2024:114",
+   "pmcid": "PMC4319071",
+   "field": "intervention_standard_deviation",
+   "wert": 1.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13762,
+   "rest_text": 3315
+  },
+  {
+   "record_id": "yun2024:115",
+   "pmcid": "PMC4319071",
+   "field": "intervention_standard_deviation",
+   "wert": 1.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13818,
+   "rest_text": 3259
+  },
+  {
+   "record_id": "yun2024:115",
+   "pmcid": "PMC4319071",
+   "field": "comparator_standard_deviation",
+   "wert": 1.71,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 71,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13818,
+   "rest_text": 3259
+  },
+  {
+   "record_id": "yun2024:134",
+   "pmcid": "PMC4574984",
+   "field": "intervention_group_size",
+   "wert": 110.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5251
+  },
+  {
+   "record_id": "yun2024:134",
+   "pmcid": "PMC4574984",
+   "field": "intervention_mean",
+   "wert": 61.07,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5251
+  },
+  {
+   "record_id": "yun2024:134",
+   "pmcid": "PMC4574984",
+   "field": "intervention_standard_deviation",
+   "wert": 30.21,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5251
+  },
+  {
+   "record_id": "yun2024:134",
+   "pmcid": "PMC4574984",
+   "field": "comparator_group_size",
+   "wert": 95.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5251
+  },
+  {
+   "record_id": "yun2024:134",
+   "pmcid": "PMC4574984",
+   "field": "comparator_mean",
+   "wert": 63.27,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5251
+  },
+  {
+   "record_id": "yun2024:134",
+   "pmcid": "PMC4574984",
+   "field": "comparator_standard_deviation",
+   "wert": 24.79,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5251
+  },
+  {
+   "record_id": "yun2024:135",
+   "pmcid": "PMC4574984",
+   "field": "intervention_mean",
+   "wert": 72.49,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5257
+  },
+  {
+   "record_id": "yun2024:135",
+   "pmcid": "PMC4574984",
+   "field": "intervention_standard_deviation",
+   "wert": 23.66,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5257
+  },
+  {
+   "record_id": "yun2024:135",
+   "pmcid": "PMC4574984",
+   "field": "comparator_mean",
+   "wert": 71.71,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5257
+  },
+  {
+   "record_id": "yun2024:135",
+   "pmcid": "PMC4574984",
+   "field": "comparator_standard_deviation",
+   "wert": 27.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 90,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5257
+  },
+  {
+   "record_id": "yun2024:158",
+   "pmcid": "PMC5056957",
+   "field": "intervention_standard_deviation",
+   "wert": 15.64,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13758,
+   "rest_text": 5642
+  },
+  {
+   "record_id": "yun2024:158",
+   "pmcid": "PMC5056957",
+   "field": "comparator_standard_deviation",
+   "wert": 14.76,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13758,
+   "rest_text": 5642
+  },
+  {
+   "record_id": "yun2024:159",
+   "pmcid": "PMC5056957",
+   "field": "intervention_standard_deviation",
+   "wert": 6.39,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13755,
+   "rest_text": 5645
+  },
+  {
+   "record_id": "yun2024:159",
+   "pmcid": "PMC5056957",
+   "field": "comparator_standard_deviation",
+   "wert": 5.9,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13755,
+   "rest_text": 5645
+  },
+  {
+   "record_id": "yun2024:160",
+   "pmcid": "PMC5056957",
+   "field": "intervention_standard_deviation",
+   "wert": 1.8,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5648
+  },
+  {
+   "record_id": "yun2024:160",
+   "pmcid": "PMC5056957",
+   "field": "comparator_standard_deviation",
+   "wert": 1.69,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13774,
+   "rest_text": 5648
+  },
+  {
+   "record_id": "yun2024:161",
+   "pmcid": "PMC5056957",
+   "field": "intervention_standard_deviation",
+   "wert": 15.15,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13758,
+   "rest_text": 5642
+  },
+  {
+   "record_id": "yun2024:161",
+   "pmcid": "PMC5056957",
+   "field": "comparator_standard_deviation",
+   "wert": 14.25,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13758,
+   "rest_text": 5642
+  },
+  {
+   "record_id": "yun2024:162",
+   "pmcid": "PMC5056957",
+   "field": "intervention_standard_deviation",
+   "wert": 6.22,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13755,
+   "rest_text": 5645
+  },
+  {
+   "record_id": "yun2024:162",
+   "pmcid": "PMC5056957",
+   "field": "comparator_standard_deviation",
+   "wert": 5.68,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13755,
+   "rest_text": 5645
+  },
+  {
+   "record_id": "yun2024:163",
+   "pmcid": "PMC5056957",
+   "field": "intervention_standard_deviation",
+   "wert": 1.81,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13775,
+   "rest_text": 5647
+  },
+  {
+   "record_id": "yun2024:163",
+   "pmcid": "PMC5056957",
+   "field": "comparator_standard_deviation",
+   "wert": 1.63,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13775,
+   "rest_text": 5647
+  },
+  {
+   "record_id": "yun2024:171",
+   "pmcid": "PMC5079604",
+   "field": "intervention_group_size",
+   "wert": 33.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 8,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13762,
+   "rest_text": 12992
+  },
+  {
+   "record_id": "yun2024:172",
+   "pmcid": "PMC5079604",
+   "field": "intervention_group_size",
+   "wert": 33.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 8,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13602,
+   "rest_text": 13044
+  },
+  {
+   "record_id": "yun2024:173",
+   "pmcid": "PMC5079604",
+   "field": "intervention_group_size",
+   "wert": 33.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 8,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13628,
+   "rest_text": 13018
+  },
+  {
+   "record_id": "yun2024:174",
+   "pmcid": "PMC5079604",
+   "field": "intervention_group_size",
+   "wert": 33.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 8,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13631,
+   "rest_text": 13015
+  },
+  {
+   "record_id": "yun2024:175",
+   "pmcid": "PMC5086025",
+   "field": "intervention_mean",
+   "wert": 3.45,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13805,
+   "rest_text": 4137
+  },
+  {
+   "record_id": "yun2024:175",
+   "pmcid": "PMC5086025",
+   "field": "intervention_standard_deviation",
+   "wert": 0.55,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13805,
+   "rest_text": 4137
+  },
+  {
+   "record_id": "yun2024:175",
+   "pmcid": "PMC5086025",
+   "field": "comparator_mean",
+   "wert": 2.54,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13805,
+   "rest_text": 4137
+  },
+  {
+   "record_id": "yun2024:175",
+   "pmcid": "PMC5086025",
+   "field": "comparator_standard_deviation",
+   "wert": 0.58,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13805,
+   "rest_text": 4137
+  },
+  {
+   "record_id": "yun2024:176",
+   "pmcid": "PMC5086025",
+   "field": "intervention_mean",
+   "wert": 18.23,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13827,
+   "rest_text": 4140
+  },
+  {
+   "record_id": "yun2024:176",
+   "pmcid": "PMC5086025",
+   "field": "intervention_standard_deviation",
+   "wert": 8.14,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13827,
+   "rest_text": 4140
+  },
+  {
+   "record_id": "yun2024:176",
+   "pmcid": "PMC5086025",
+   "field": "comparator_mean",
+   "wert": 22.46,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13827,
+   "rest_text": 4140
+  },
+  {
+   "record_id": "yun2024:176",
+   "pmcid": "PMC5086025",
+   "field": "comparator_standard_deviation",
+   "wert": 8.67,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13827,
+   "rest_text": 4140
+  },
+  {
+   "record_id": "yun2024:177",
+   "pmcid": "PMC5086025",
+   "field": "intervention_mean",
+   "wert": 50.24,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13775,
+   "rest_text": 4144
+  },
+  {
+   "record_id": "yun2024:177",
+   "pmcid": "PMC5086025",
+   "field": "intervention_standard_deviation",
+   "wert": 7.41,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13775,
+   "rest_text": 4144
+  },
+  {
+   "record_id": "yun2024:177",
+   "pmcid": "PMC5086025",
+   "field": "comparator_mean",
+   "wert": 45.63,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13775,
+   "rest_text": 4144
+  },
+  {
+   "record_id": "yun2024:177",
+   "pmcid": "PMC5086025",
+   "field": "comparator_standard_deviation",
+   "wert": 6.31,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13775,
+   "rest_text": 4144
+  },
+  {
+   "record_id": "yun2024:179",
+   "pmcid": "PMC5086025",
+   "field": "intervention_mean",
+   "wert": 32.81,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4162
+  },
+  {
+   "record_id": "yun2024:179",
+   "pmcid": "PMC5086025",
+   "field": "intervention_standard_deviation",
+   "wert": 5.31,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4162
+  },
+  {
+   "record_id": "yun2024:179",
+   "pmcid": "PMC5086025",
+   "field": "comparator_mean",
+   "wert": 32.93,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4162
+  },
+  {
+   "record_id": "yun2024:179",
+   "pmcid": "PMC5086025",
+   "field": "comparator_standard_deviation",
+   "wert": 4.85,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4162
+  },
+  {
+   "record_id": "yun2024:180",
+   "pmcid": "PMC5086025",
+   "field": "intervention_mean",
+   "wert": 50.87,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13777,
+   "rest_text": 4142
+  },
+  {
+   "record_id": "yun2024:180",
+   "pmcid": "PMC5086025",
+   "field": "intervention_standard_deviation",
+   "wert": 11.02,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13777,
+   "rest_text": 4142
+  },
+  {
+   "record_id": "yun2024:180",
+   "pmcid": "PMC5086025",
+   "field": "comparator_mean",
+   "wert": 50.46,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13777,
+   "rest_text": 4142
+  },
+  {
+   "record_id": "yun2024:180",
+   "pmcid": "PMC5086025",
+   "field": "comparator_standard_deviation",
+   "wert": 7.83,
+   "gruende": [
+    "absatz_ohne_begriff",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 56,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13777,
+   "rest_text": 4142
+  },
+  {
+   "record_id": "yun2024:182",
+   "pmcid": "PMC5122613",
+   "field": "intervention_events",
+   "wert": 0.0,
+   "gruende": [
+    "absatz_ohne_begriff"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 34,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13764,
+   "rest_text": 9963
+  },
+  {
+   "record_id": "yun2024:182",
+   "pmcid": "PMC5122613",
+   "field": "comparator_events",
+   "wert": 0.0,
+   "gruende": [
+    "absatz_ohne_begriff"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 34,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13764,
+   "rest_text": 9963
+  },
+  {
+   "record_id": "yun2024:193",
+   "pmcid": "PMC5360580",
+   "field": "intervention_mean",
+   "wert": -0.59,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13819,
+   "rest_text": 3325
+  },
+  {
+   "record_id": "yun2024:193",
+   "pmcid": "PMC5360580",
+   "field": "intervention_standard_deviation",
+   "wert": 1.11,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13819,
+   "rest_text": 3325
+  },
+  {
+   "record_id": "yun2024:193",
+   "pmcid": "PMC5360580",
+   "field": "comparator_mean",
+   "wert": -0.63,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13819,
+   "rest_text": 3325
+  },
+  {
+   "record_id": "yun2024:195",
+   "pmcid": "PMC5360580",
+   "field": "intervention_standard_deviation",
+   "wert": 3.87,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13804,
+   "rest_text": 3281
+  },
+  {
+   "record_id": "yun2024:196",
+   "pmcid": "PMC5360580",
+   "field": "intervention_standard_deviation",
+   "wert": 3.14,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 6,
+   "tabellen_gewaehlt": 6,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13826,
+   "rest_text": 3324
+  },
+  {
+   "record_id": "yun2024:202",
+   "pmcid": "PMC5380326",
+   "field": "intervention_standard_deviation",
+   "wert": 448.47,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13819,
+   "rest_text": 6848
+  },
+  {
+   "record_id": "yun2024:202",
+   "pmcid": "PMC5380326",
+   "field": "comparator_standard_deviation",
+   "wert": 551.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13819,
+   "rest_text": 6848
+  },
+  {
+   "record_id": "yun2024:203",
+   "pmcid": "PMC5380326",
+   "field": "intervention_standard_deviation",
+   "wert": 15.37,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13780,
+   "rest_text": 6867
+  },
+  {
+   "record_id": "yun2024:203",
+   "pmcid": "PMC5380326",
+   "field": "comparator_standard_deviation",
+   "wert": 5.31,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13780,
+   "rest_text": 6867
+  },
+  {
+   "record_id": "yun2024:205",
+   "pmcid": "PMC5380326",
+   "field": "intervention_standard_deviation",
+   "wert": 13.34,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13842,
+   "rest_text": 6870
+  },
+  {
+   "record_id": "yun2024:205",
+   "pmcid": "PMC5380326",
+   "field": "comparator_standard_deviation",
+   "wert": 103.03,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13842,
+   "rest_text": 6870
+  },
+  {
+   "record_id": "yun2024:206",
+   "pmcid": "PMC5380326",
+   "field": "intervention_standard_deviation",
+   "wert": 1359.15,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13841,
+   "rest_text": 6861
+  },
+  {
+   "record_id": "yun2024:206",
+   "pmcid": "PMC5380326",
+   "field": "comparator_standard_deviation",
+   "wert": 1822.17,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13841,
+   "rest_text": 6861
+  },
+  {
+   "record_id": "yun2024:207",
+   "pmcid": "PMC5380326",
+   "field": "intervention_standard_deviation",
+   "wert": 1890.16,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13808,
+   "rest_text": 6856
+  },
+  {
+   "record_id": "yun2024:207",
+   "pmcid": "PMC5380326",
+   "field": "comparator_standard_deviation",
+   "wert": 1210.9,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13808,
+   "rest_text": 6856
+  },
+  {
+   "record_id": "yun2024:212",
+   "pmcid": "PMC5459456",
+   "field": "intervention_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13782,
+   "rest_text": 5968
+  },
+  {
+   "record_id": "yun2024:212",
+   "pmcid": "PMC5459456",
+   "field": "comparator_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13782,
+   "rest_text": 5968
+  },
+  {
+   "record_id": "yun2024:214",
+   "pmcid": "PMC5459456",
+   "field": "intervention_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13782,
+   "rest_text": 5968
+  },
+  {
+   "record_id": "yun2024:214",
+   "pmcid": "PMC5459456",
+   "field": "comparator_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13782,
+   "rest_text": 5968
+  },
+  {
+   "record_id": "yun2024:215",
+   "pmcid": "PMC5459456",
+   "field": "intervention_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13782,
+   "rest_text": 5968
+  },
+  {
+   "record_id": "yun2024:215",
+   "pmcid": "PMC5459456",
+   "field": "comparator_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13782,
+   "rest_text": 5968
+  },
+  {
+   "record_id": "yun2024:217",
+   "pmcid": "PMC5459456",
+   "field": "intervention_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13791,
+   "rest_text": 5955
+  },
+  {
+   "record_id": "yun2024:217",
+   "pmcid": "PMC5459456",
+   "field": "comparator_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13791,
+   "rest_text": 5955
+  },
+  {
+   "record_id": "yun2024:218",
+   "pmcid": "PMC5459456",
+   "field": "intervention_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13766,
+   "rest_text": 5957
+  },
+  {
+   "record_id": "yun2024:218",
+   "pmcid": "PMC5459456",
+   "field": "comparator_group_size",
+   "wert": 8.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 63,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13766,
+   "rest_text": 5957
+  },
+  {
+   "record_id": "yun2024:239",
+   "pmcid": "PMC5534041",
+   "field": "comparator_mean",
+   "wert": -0.25,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13651,
+   "rest_text": 9788
+  },
+  {
+   "record_id": "yun2024:243",
+   "pmcid": "PMC5534041",
+   "field": "comparator_mean",
+   "wert": -0.25,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13725,
+   "rest_text": 9789
+  },
+  {
+   "record_id": "yun2024:260",
+   "pmcid": "PMC5771543",
+   "field": "comparator_events",
+   "wert": 62.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 55,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13813,
+   "rest_text": 4240
+  },
+  {
+   "record_id": "yun2024:261",
+   "pmcid": "PMC5771543",
+   "field": "comparator_events",
+   "wert": 62.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 55,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13755,
+   "rest_text": 4236
+  },
+  {
+   "record_id": "yun2024:274",
+   "pmcid": "PMC3654355",
+   "field": "intervention_mean",
+   "wert": -17.5,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 7,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13807,
+   "rest_text": 4936
+  },
+  {
+   "record_id": "yun2024:274",
+   "pmcid": "PMC3654355",
+   "field": "comparator_mean",
+   "wert": -0.5,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 7,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13807,
+   "rest_text": 4936
+  },
+  {
+   "record_id": "yun2024:275",
+   "pmcid": "PMC3654355",
+   "field": "intervention_mean",
+   "wert": -15.7,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 7,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13823,
+   "rest_text": 3641
+  },
+  {
+   "record_id": "yun2024:275",
+   "pmcid": "PMC3654355",
+   "field": "comparator_mean",
+   "wert": -0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 7,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13823,
+   "rest_text": 3641
+  },
+  {
+   "record_id": "yun2024:276",
+   "pmcid": "PMC3654355",
+   "field": "intervention_mean",
+   "wert": -82.3,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 8,
+   "tabellen_gewaehlt": 7,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13827,
+   "rest_text": 3637
+  },
+  {
+   "record_id": "yun2024:296",
+   "pmcid": "PMC4355974",
+   "field": "intervention_mean",
+   "wert": -1.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13778,
+   "rest_text": 6974
+  },
+  {
+   "record_id": "yun2024:296",
+   "pmcid": "PMC4355974",
+   "field": "comparator_mean",
+   "wert": -4.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13778,
+   "rest_text": 6974
+  },
+  {
+   "record_id": "yun2024:298",
+   "pmcid": "PMC4355974",
+   "field": "intervention_mean",
+   "wert": -0.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13832,
+   "rest_text": 6955
+  },
+  {
+   "record_id": "yun2024:298",
+   "pmcid": "PMC4355974",
+   "field": "comparator_mean",
+   "wert": -1.8,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13832,
+   "rest_text": 6955
+  },
+  {
+   "record_id": "yun2024:300",
+   "pmcid": "PMC4355974",
+   "field": "intervention_mean",
+   "wert": -0.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13736,
+   "rest_text": 6959
+  },
+  {
+   "record_id": "yun2024:300",
+   "pmcid": "PMC4355974",
+   "field": "comparator_mean",
+   "wert": -0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13736,
+   "rest_text": 6959
+  },
+  {
+   "record_id": "yun2024:301",
+   "pmcid": "PMC4355974",
+   "field": "intervention_mean",
+   "wert": -1.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13752,
+   "rest_text": 6959
+  },
+  {
+   "record_id": "yun2024:301",
+   "pmcid": "PMC4355974",
+   "field": "comparator_mean",
+   "wert": -0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 49,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13752,
+   "rest_text": 6959
+  },
+  {
+   "record_id": "yun2024:302",
+   "pmcid": "PMC4357072",
+   "field": "intervention_mean",
+   "wert": 0.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9971,
+   "rest_text": 12935
+  },
+  {
+   "record_id": "yun2024:302",
+   "pmcid": "PMC4357072",
+   "field": "intervention_standard_deviation",
+   "wert": 0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9971,
+   "rest_text": 12935
+  },
+  {
+   "record_id": "yun2024:302",
+   "pmcid": "PMC4357072",
+   "field": "comparator_mean",
+   "wert": 0.8,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9971,
+   "rest_text": 12935
+  },
+  {
+   "record_id": "yun2024:302",
+   "pmcid": "PMC4357072",
+   "field": "comparator_standard_deviation",
+   "wert": 0.6,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 9971,
+   "rest_text": 12935
+  },
+  {
+   "record_id": "yun2024:303",
+   "pmcid": "PMC4357072",
+   "field": "intervention_standard_deviation",
+   "wert": 2.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10190,
+   "rest_text": 12934
+  },
+  {
+   "record_id": "yun2024:303",
+   "pmcid": "PMC4357072",
+   "field": "comparator_mean",
+   "wert": 5.3,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10190,
+   "rest_text": 12934
+  },
+  {
+   "record_id": "yun2024:303",
+   "pmcid": "PMC4357072",
+   "field": "comparator_standard_deviation",
+   "wert": 6.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10190,
+   "rest_text": 12934
+  },
+  {
+   "record_id": "yun2024:304",
+   "pmcid": "PMC4357072",
+   "field": "intervention_events",
+   "wert": 14.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10386,
+   "rest_text": 13000
+  },
+  {
+   "record_id": "yun2024:313",
+   "pmcid": "PMC4928400",
+   "field": "comparator_events",
+   "wert": 16.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10358,
+   "rest_text": 11593
+  },
+  {
+   "record_id": "yun2024:331",
+   "pmcid": "PMC5617873",
+   "field": "intervention_mean",
+   "wert": -11.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13763,
+   "rest_text": 9125
+  },
+  {
+   "record_id": "yun2024:331",
+   "pmcid": "PMC5617873",
+   "field": "comparator_mean",
+   "wert": -7.5,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13763,
+   "rest_text": 9125
+  },
+  {
+   "record_id": "yun2024:332",
+   "pmcid": "PMC5617873",
+   "field": "intervention_mean",
+   "wert": 2.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13746,
+   "rest_text": 9115
+  },
+  {
+   "record_id": "yun2024:332",
+   "pmcid": "PMC5617873",
+   "field": "comparator_mean",
+   "wert": 3.4,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13746,
+   "rest_text": 9115
+  },
+  {
+   "record_id": "yun2024:334",
+   "pmcid": "PMC5617873",
+   "field": "intervention_mean",
+   "wert": -2.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13761,
+   "rest_text": 9156
+  },
+  {
+   "record_id": "yun2024:334",
+   "pmcid": "PMC5617873",
+   "field": "comparator_mean",
+   "wert": -1.5,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13761,
+   "rest_text": 9156
+  },
+  {
+   "record_id": "yun2024:335",
+   "pmcid": "PMC5617873",
+   "field": "intervention_mean",
+   "wert": -4.7,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13816,
+   "rest_text": 9159
+  },
+  {
+   "record_id": "yun2024:335",
+   "pmcid": "PMC5617873",
+   "field": "comparator_mean",
+   "wert": -5.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13816,
+   "rest_text": 9159
+  },
+  {
+   "record_id": "yun2024:336",
+   "pmcid": "PMC5617873",
+   "field": "intervention_mean",
+   "wert": -1.3,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13758,
+   "rest_text": 9160
+  },
+  {
+   "record_id": "yun2024:336",
+   "pmcid": "PMC5617873",
+   "field": "comparator_mean",
+   "wert": -2.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13758,
+   "rest_text": 9160
+  },
+  {
+   "record_id": "yun2024:345",
+   "pmcid": "PMC5686687",
+   "field": "intervention_standard_deviation",
+   "wert": 2.63,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 15,
+   "eingabe_zeichen": 13854,
+   "rest_text": 10122
+  },
+  {
+   "record_id": "yun2024:345",
+   "pmcid": "PMC5686687",
+   "field": "comparator_standard_deviation",
+   "wert": 3.35,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 45,
+   "absaetze_gewaehlt": 15,
+   "eingabe_zeichen": 13854,
+   "rest_text": 10122
+  },
+  {
+   "record_id": "yun2024:358",
+   "pmcid": "PMC5971365",
+   "field": "intervention_events",
+   "wert": 188.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12341,
+   "rest_text": 12963
+  },
+  {
+   "record_id": "yun2024:359",
+   "pmcid": "PMC5971365",
+   "field": "intervention_group_size",
+   "wert": 720.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13492,
+   "rest_text": 12922
+  },
+  {
+   "record_id": "yun2024:359",
+   "pmcid": "PMC5971365",
+   "field": "comparator_group_size",
+   "wert": 682.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13492,
+   "rest_text": 12922
+  },
+  {
+   "record_id": "yun2024:361",
+   "pmcid": "PMC5971365",
+   "field": "intervention_group_size",
+   "wert": 720.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12338,
+   "rest_text": 12966
+  },
+  {
+   "record_id": "yun2024:361",
+   "pmcid": "PMC5971365",
+   "field": "comparator_group_size",
+   "wert": 682.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12338,
+   "rest_text": 12966
+  },
+  {
+   "record_id": "yun2024:361",
+   "pmcid": "PMC5971365",
+   "field": "comparator_events",
+   "wert": 169.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12338,
+   "rest_text": 12966
+  },
+  {
+   "record_id": "yun2024:365",
+   "pmcid": "PMC5976949",
+   "field": "comparator_group_size",
+   "wert": 45.0,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "absatz_ohne_begriff"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 62,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13816,
+   "rest_text": 9116
+  },
+  {
+   "record_id": "yun2024:370",
+   "pmcid": "PMC1475568",
+   "field": "intervention_events",
+   "wert": 35.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 55,
+   "absaetze_gewaehlt": 14,
+   "eingabe_zeichen": 13832,
+   "rest_text": 10475
+  },
+  {
+   "record_id": "yun2024:373",
+   "pmcid": "PMC1475568",
+   "field": "intervention_events",
+   "wert": 32.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 55,
+   "absaetze_gewaehlt": 15,
+   "eingabe_zeichen": 13822,
+   "rest_text": 10463
+  },
+  {
+   "record_id": "yun2024:375",
+   "pmcid": "PMC1475568",
+   "field": "intervention_events",
+   "wert": 23.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 55,
+   "absaetze_gewaehlt": 15,
+   "eingabe_zeichen": 13822,
+   "rest_text": 10463
+  },
+  {
+   "record_id": "yun2024:383",
+   "pmcid": "PMC3278655",
+   "field": "intervention_standard_deviation",
+   "wert": 3.91,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13847,
+   "rest_text": 10665
+  },
+  {
+   "record_id": "yun2024:383",
+   "pmcid": "PMC3278655",
+   "field": "comparator_standard_deviation",
+   "wert": 2.27,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13847,
+   "rest_text": 10665
+  },
+  {
+   "record_id": "yun2024:390",
+   "pmcid": "PMC3278655",
+   "field": "intervention_mean",
+   "wert": -0.38,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 14,
+   "eingabe_zeichen": 13770,
+   "rest_text": 10688
+  },
+  {
+   "record_id": "yun2024:390",
+   "pmcid": "PMC3278655",
+   "field": "comparator_mean",
+   "wert": -0.04,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 14,
+   "eingabe_zeichen": 13770,
+   "rest_text": 10688
+  },
+  {
+   "record_id": "yun2024:398",
+   "pmcid": "PMC4678179",
+   "field": "intervention_standard_deviation",
+   "wert": 4.09,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 52,
+   "absaetze_gewaehlt": 15,
+   "eingabe_zeichen": 13730,
+   "rest_text": 10442
+  },
+  {
+   "record_id": "yun2024:398",
+   "pmcid": "PMC4678179",
+   "field": "comparator_standard_deviation",
+   "wert": 5.57,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 52,
+   "absaetze_gewaehlt": 15,
+   "eingabe_zeichen": 13730,
+   "rest_text": 10442
+  },
+  {
+   "record_id": "yun2024:420",
+   "pmcid": "PMC3877023",
+   "field": "intervention_mean",
+   "wert": 0.95,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4248
+  },
+  {
+   "record_id": "yun2024:420",
+   "pmcid": "PMC3877023",
+   "field": "intervention_standard_deviation",
+   "wert": 0.24,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4248
+  },
+  {
+   "record_id": "yun2024:420",
+   "pmcid": "PMC3877023",
+   "field": "comparator_mean",
+   "wert": 1.43,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4248
+  },
+  {
+   "record_id": "yun2024:420",
+   "pmcid": "PMC3877023",
+   "field": "comparator_standard_deviation",
+   "wert": 0.48,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13785,
+   "rest_text": 4248
+  },
+  {
+   "record_id": "yun2024:421",
+   "pmcid": "PMC3877023",
+   "field": "intervention_mean",
+   "wert": 0.83,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13783,
+   "rest_text": 4250
+  },
+  {
+   "record_id": "yun2024:421",
+   "pmcid": "PMC3877023",
+   "field": "intervention_standard_deviation",
+   "wert": 0.22,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13783,
+   "rest_text": 4250
+  },
+  {
+   "record_id": "yun2024:421",
+   "pmcid": "PMC3877023",
+   "field": "comparator_mean",
+   "wert": 1.32,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13783,
+   "rest_text": 4250
+  },
+  {
+   "record_id": "yun2024:421",
+   "pmcid": "PMC3877023",
+   "field": "comparator_standard_deviation",
+   "wert": 0.51,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13783,
+   "rest_text": 4250
+  },
+  {
+   "record_id": "yun2024:427",
+   "pmcid": "PMC3877023",
+   "field": "intervention_mean",
+   "wert": 17.97,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13828,
+   "rest_text": 5364
+  },
+  {
+   "record_id": "yun2024:427",
+   "pmcid": "PMC3877023",
+   "field": "intervention_standard_deviation",
+   "wert": 6.58,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13828,
+   "rest_text": 5364
+  },
+  {
+   "record_id": "yun2024:427",
+   "pmcid": "PMC3877023",
+   "field": "comparator_mean",
+   "wert": 11.28,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13828,
+   "rest_text": 5364
+  },
+  {
+   "record_id": "yun2024:427",
+   "pmcid": "PMC3877023",
+   "field": "comparator_standard_deviation",
+   "wert": 4.35,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 41,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13828,
+   "rest_text": 5364
+  },
+  {
+   "record_id": "yun2024:446",
+   "pmcid": "PMC4879328",
+   "field": "intervention_mean",
+   "wert": -0.89,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13824,
+   "rest_text": 5725
+  },
+  {
+   "record_id": "yun2024:446",
+   "pmcid": "PMC4879328",
+   "field": "intervention_standard_deviation",
+   "wert": 3.32,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13824,
+   "rest_text": 5725
+  },
+  {
+   "record_id": "yun2024:446",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 3.54,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13824,
+   "rest_text": 5725
+  },
+  {
+   "record_id": "yun2024:447",
+   "pmcid": "PMC4879328",
+   "field": "intervention_mean",
+   "wert": -0.55,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13824,
+   "rest_text": 5725
+  },
+  {
+   "record_id": "yun2024:447",
+   "pmcid": "PMC4879328",
+   "field": "intervention_standard_deviation",
+   "wert": 2.29,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13824,
+   "rest_text": 5725
+  },
+  {
+   "record_id": "yun2024:447",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 3.84,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13824,
+   "rest_text": 5725
+  },
+  {
+   "record_id": "yun2024:448",
+   "pmcid": "PMC4879328",
+   "field": "comparator_mean",
+   "wert": -0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13828,
+   "rest_text": 5715
+  },
+  {
+   "record_id": "yun2024:448",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 2.48,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13828,
+   "rest_text": 5715
+  },
+  {
+   "record_id": "yun2024:449",
+   "pmcid": "PMC4879328",
+   "field": "intervention_standard_deviation",
+   "wert": 0.26,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13809,
+   "rest_text": 5722
+  },
+  {
+   "record_id": "yun2024:449",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 0.33,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13809,
+   "rest_text": 5722
+  },
+  {
+   "record_id": "yun2024:450",
+   "pmcid": "PMC4879328",
+   "field": "intervention_standard_deviation",
+   "wert": 1.82,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13810,
+   "rest_text": 5702
+  },
+  {
+   "record_id": "yun2024:450",
+   "pmcid": "PMC4879328",
+   "field": "comparator_mean",
+   "wert": -0.68,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13810,
+   "rest_text": 5702
+  },
+  {
+   "record_id": "yun2024:450",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 2.32,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13810,
+   "rest_text": 5702
+  },
+  {
+   "record_id": "yun2024:451",
+   "pmcid": "PMC4879328",
+   "field": "intervention_standard_deviation",
+   "wert": 66.12,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13836,
+   "rest_text": 5676
+  },
+  {
+   "record_id": "yun2024:451",
+   "pmcid": "PMC4879328",
+   "field": "comparator_mean",
+   "wert": -16.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13836,
+   "rest_text": 5676
+  },
+  {
+   "record_id": "yun2024:451",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 66.25,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13836,
+   "rest_text": 5676
+  },
+  {
+   "record_id": "yun2024:452",
+   "pmcid": "PMC4879328",
+   "field": "intervention_mean",
+   "wert": -0.89,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5733
+  },
+  {
+   "record_id": "yun2024:452",
+   "pmcid": "PMC4879328",
+   "field": "intervention_standard_deviation",
+   "wert": 3.33,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5733
+  },
+  {
+   "record_id": "yun2024:452",
+   "pmcid": "PMC4879328",
+   "field": "comparator_standard_deviation",
+   "wert": 3.54,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 53,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13768,
+   "rest_text": 5733
+  },
+  {
+   "record_id": "yun2024:456",
+   "pmcid": "PMC4483334",
+   "field": "intervention_mean",
+   "wert": 20.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12273,
+   "rest_text": 13062
+  },
+  {
+   "record_id": "yun2024:456",
+   "pmcid": "PMC4483334",
+   "field": "comparator_events",
+   "wert": 20.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12273,
+   "rest_text": 13062
+  },
+  {
+   "record_id": "yun2024:459",
+   "pmcid": "PMC4483334",
+   "field": "intervention_mean",
+   "wert": 20.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12275,
+   "rest_text": 13060
+  },
+  {
+   "record_id": "yun2024:459",
+   "pmcid": "PMC4483334",
+   "field": "comparator_events",
+   "wert": 20.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12275,
+   "rest_text": 13060
+  },
+  {
+   "record_id": "yun2024:474",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 673.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13758,
+   "rest_text": 2721
+  },
+  {
+   "record_id": "yun2024:474",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 366.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 5,
+   "eingabe_zeichen": 13758,
+   "rest_text": 2721
+  },
+  {
+   "record_id": "yun2024:475",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 1138.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13797,
+   "rest_text": 2731
+  },
+  {
+   "record_id": "yun2024:475",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 1273.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13797,
+   "rest_text": 2731
+  },
+  {
+   "record_id": "yun2024:476",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 1116.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13799,
+   "rest_text": 2729
+  },
+  {
+   "record_id": "yun2024:476",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 1264.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13799,
+   "rest_text": 2729
+  },
+  {
+   "record_id": "yun2024:477",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 1279.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13796,
+   "rest_text": 2732
+  },
+  {
+   "record_id": "yun2024:477",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 1350.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13796,
+   "rest_text": 2732
+  },
+  {
+   "record_id": "yun2024:478",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 34.0,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13808,
+   "rest_text": 2739
+  },
+  {
+   "record_id": "yun2024:478",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 32.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 7,
+   "eingabe_zeichen": 13808,
+   "rest_text": 2739
+  },
+  {
+   "record_id": "yun2024:479",
+   "pmcid": "PMC4144850",
+   "field": "intervention_group_size",
+   "wert": 1919.0,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13776,
+   "rest_text": 2752
+  },
+  {
+   "record_id": "yun2024:479",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 1078.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13776,
+   "rest_text": 2752
+  },
+  {
+   "record_id": "yun2024:479",
+   "pmcid": "PMC4144850",
+   "field": "comparator_group_size",
+   "wert": 1922.0,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13776,
+   "rest_text": 2752
+  },
+  {
+   "record_id": "yun2024:481",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 630.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13801,
+   "rest_text": 2727
+  },
+  {
+   "record_id": "yun2024:481",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 342.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13801,
+   "rest_text": 2727
+  },
+  {
+   "record_id": "yun2024:482",
+   "pmcid": "PMC4144850",
+   "field": "intervention_events",
+   "wert": 310.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13822,
+   "rest_text": 2732
+  },
+  {
+   "record_id": "yun2024:482",
+   "pmcid": "PMC4144850",
+   "field": "comparator_events",
+   "wert": 331.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 64,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13822,
+   "rest_text": 2732
+  },
+  {
+   "record_id": "yun2024:491",
+   "pmcid": "PMC5419060",
+   "field": "intervention_group_size",
+   "wert": 10218.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 12834,
+   "rest_text": 8776
+  },
+  {
+   "record_id": "yun2024:495",
+   "pmcid": "PMC5419060",
+   "field": "intervention_group_size",
+   "wert": 10218.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13497,
+   "rest_text": 8778
+  },
+  {
+   "record_id": "yun2024:499",
+   "pmcid": "PMC5419060",
+   "field": "intervention_group_size",
+   "wert": 10218.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13812,
+   "rest_text": 8777
+  },
+  {
+   "record_id": "yun2024:503",
+   "pmcid": "PMC5419060",
+   "field": "intervention_standard_deviation",
+   "wert": 3.89,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:503",
+   "pmcid": "PMC5419060",
+   "field": "comparator_standard_deviation",
+   "wert": 12.31,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:504",
+   "pmcid": "PMC5419060",
+   "field": "intervention_standard_deviation",
+   "wert": 1.37,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:504",
+   "pmcid": "PMC5419060",
+   "field": "comparator_standard_deviation",
+   "wert": 7.12,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:505",
+   "pmcid": "PMC5419060",
+   "field": "intervention_standard_deviation",
+   "wert": 3.85,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:505",
+   "pmcid": "PMC5419060",
+   "field": "comparator_standard_deviation",
+   "wert": 5.25,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:506",
+   "pmcid": "PMC5419060",
+   "field": "intervention_standard_deviation",
+   "wert": 1.21,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:506",
+   "pmcid": "PMC5419060",
+   "field": "comparator_standard_deviation",
+   "wert": 4.31,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13774,
+   "rest_text": 8701
+  },
+  {
+   "record_id": "yun2024:507",
+   "pmcid": "PMC5419060",
+   "field": "intervention_group_size",
+   "wert": 10218.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 65,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13804,
+   "rest_text": 8769
+  },
+  {
+   "record_id": "yun2024:511",
+   "pmcid": "PMC4033571",
+   "field": "intervention_group_size",
+   "wert": 111.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 47,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13767,
+   "rest_text": 10295
+  },
+  {
+   "record_id": "yun2024:511",
+   "pmcid": "PMC4033571",
+   "field": "intervention_mean",
+   "wert": -42.9,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 47,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13767,
+   "rest_text": 10295
+  },
+  {
+   "record_id": "yun2024:511",
+   "pmcid": "PMC4033571",
+   "field": "comparator_mean",
+   "wert": -28.7,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 47,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13767,
+   "rest_text": 10295
+  },
+  {
+   "record_id": "yun2024:513",
+   "pmcid": "PMC4033571",
+   "field": "intervention_group_size",
+   "wert": 109.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 47,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13797,
+   "rest_text": 10297
+  },
+  {
+   "record_id": "yun2024:513",
+   "pmcid": "PMC4033571",
+   "field": "intervention_mean",
+   "wert": -38.3,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 47,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13797,
+   "rest_text": 10297
+  },
+  {
+   "record_id": "yun2024:513",
+   "pmcid": "PMC4033571",
+   "field": "comparator_mean",
+   "wert": -28.7,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 2,
+   "tabellen_gewaehlt": 2,
+   "absaetze": 47,
+   "absaetze_gewaehlt": 9,
+   "eingabe_zeichen": 13797,
+   "rest_text": 10297
+  },
+  {
+   "record_id": "yun2024:529",
+   "pmcid": "PMC4411165",
+   "field": "intervention_standard_deviation",
+   "wert": 2.3,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 43,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13632,
+   "rest_text": 12271
+  },
+  {
+   "record_id": "yun2024:529",
+   "pmcid": "PMC4411165",
+   "field": "comparator_mean",
+   "wert": -5.02,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 43,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13632,
+   "rest_text": 12271
+  },
+  {
+   "record_id": "yun2024:529",
+   "pmcid": "PMC4411165",
+   "field": "comparator_standard_deviation",
+   "wert": 1.07,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 43,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13632,
+   "rest_text": 12271
+  },
+  {
+   "record_id": "yun2024:531",
+   "pmcid": "PMC4230312",
+   "field": "intervention_mean",
+   "wert": -14.88,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:531",
+   "pmcid": "PMC4230312",
+   "field": "intervention_standard_deviation",
+   "wert": 10.54,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:531",
+   "pmcid": "PMC4230312",
+   "field": "comparator_mean",
+   "wert": -11.61,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:531",
+   "pmcid": "PMC4230312",
+   "field": "comparator_standard_deviation",
+   "wert": 10.12,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:532",
+   "pmcid": "PMC4230312",
+   "field": "intervention_mean",
+   "wert": -15.58,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:532",
+   "pmcid": "PMC4230312",
+   "field": "intervention_standard_deviation",
+   "wert": 10.43,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:532",
+   "pmcid": "PMC4230312",
+   "field": "comparator_mean",
+   "wert": -11.61,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:532",
+   "pmcid": "PMC4230312",
+   "field": "comparator_standard_deviation",
+   "wert": 10.12,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 42,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13818,
+   "rest_text": 10007
+  },
+  {
+   "record_id": "yun2024:545",
+   "pmcid": "PMC3263860",
+   "field": "intervention_mean",
+   "wert": -0.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 37,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11886,
+   "rest_text": 12971
+  },
+  {
+   "record_id": "yun2024:545",
+   "pmcid": "PMC3263860",
+   "field": "comparator_mean",
+   "wert": -0.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 37,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11886,
+   "rest_text": 12971
+  },
+  {
+   "record_id": "yun2024:546",
+   "pmcid": "PMC3263860",
+   "field": "intervention_group_size",
+   "wert": 73.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 37,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11391,
+   "rest_text": 13033
+  },
+  {
+   "record_id": "yun2024:556",
+   "pmcid": "PMC3136370",
+   "field": "intervention_mean",
+   "wert": -17.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13844,
+   "rest_text": 10169
+  },
+  {
+   "record_id": "yun2024:556",
+   "pmcid": "PMC3136370",
+   "field": "intervention_standard_deviation",
+   "wert": 68.08,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13844,
+   "rest_text": 10169
+  },
+  {
+   "record_id": "yun2024:556",
+   "pmcid": "PMC3136370",
+   "field": "comparator_mean",
+   "wert": -19.57,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13844,
+   "rest_text": 10169
+  },
+  {
+   "record_id": "yun2024:556",
+   "pmcid": "PMC3136370",
+   "field": "comparator_standard_deviation",
+   "wert": 93.53,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 11,
+   "eingabe_zeichen": 13844,
+   "rest_text": 10169
+  },
+  {
+   "record_id": "yun2024:557",
+   "pmcid": "PMC3136370",
+   "field": "intervention_mean",
+   "wert": -17.1,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13777,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:557",
+   "pmcid": "PMC3136370",
+   "field": "intervention_standard_deviation",
+   "wert": 68.08,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13777,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:557",
+   "pmcid": "PMC3136370",
+   "field": "comparator_mean",
+   "wert": -19.57,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13777,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:557",
+   "pmcid": "PMC3136370",
+   "field": "comparator_standard_deviation",
+   "wert": 93.53,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13777,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:558",
+   "pmcid": "PMC3136370",
+   "field": "intervention_mean",
+   "wert": -4.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13783,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:558",
+   "pmcid": "PMC3136370",
+   "field": "intervention_standard_deviation",
+   "wert": 12.35,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13783,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:558",
+   "pmcid": "PMC3136370",
+   "field": "comparator_mean",
+   "wert": -8.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13783,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:558",
+   "pmcid": "PMC3136370",
+   "field": "comparator_standard_deviation",
+   "wert": 65.41,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13783,
+   "rest_text": 10154
+  },
+  {
+   "record_id": "yun2024:559",
+   "pmcid": "PMC3136370",
+   "field": "intervention_mean",
+   "wert": -4.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13806,
+   "rest_text": 10139
+  },
+  {
+   "record_id": "yun2024:559",
+   "pmcid": "PMC3136370",
+   "field": "intervention_standard_deviation",
+   "wert": 12.35,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13806,
+   "rest_text": 10139
+  },
+  {
+   "record_id": "yun2024:559",
+   "pmcid": "PMC3136370",
+   "field": "comparator_mean",
+   "wert": -8.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13806,
+   "rest_text": 10139
+  },
+  {
+   "record_id": "yun2024:559",
+   "pmcid": "PMC3136370",
+   "field": "comparator_standard_deviation",
+   "wert": 65.41,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 29,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13806,
+   "rest_text": 10139
+  },
+  {
+   "record_id": "yun2024:567",
+   "pmcid": "PMC5541727",
+   "field": "intervention_mean",
+   "wert": -0.7,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 2,
+   "eingabe_zeichen": 13818,
+   "rest_text": 3273
+  },
+  {
+   "record_id": "yun2024:572",
+   "pmcid": "PMC5541727",
+   "field": "intervention_mean",
+   "wert": -1.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13824,
+   "rest_text": 3259
+  },
+  {
+   "record_id": "yun2024:572",
+   "pmcid": "PMC5541727",
+   "field": "comparator_mean",
+   "wert": -3.3,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13824,
+   "rest_text": 3259
+  },
+  {
+   "record_id": "yun2024:573",
+   "pmcid": "PMC5541727",
+   "field": "intervention_mean",
+   "wert": -3.7,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13825,
+   "rest_text": 3258
+  },
+  {
+   "record_id": "yun2024:573",
+   "pmcid": "PMC5541727",
+   "field": "comparator_mean",
+   "wert": -0.8,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 5,
+   "absaetze": 40,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13825,
+   "rest_text": 3258
+  },
+  {
+   "record_id": "yun2024:587",
+   "pmcid": "PMC115849",
+   "field": "intervention_events",
+   "wert": 44.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 8,
+   "eingabe_zeichen": 13803,
+   "rest_text": 7358
+  },
+  {
+   "record_id": "yun2024:615",
+   "pmcid": "PMC1863515",
+   "field": "intervention_mean",
+   "wert": -0.4,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10489,
+   "rest_text": 13020
+  },
+  {
+   "record_id": "yun2024:616",
+   "pmcid": "PMC1863515",
+   "field": "intervention_group_size",
+   "wert": 754.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10763,
+   "rest_text": 13022
+  },
+  {
+   "record_id": "yun2024:616",
+   "pmcid": "PMC1863515",
+   "field": "intervention_mean",
+   "wert": -423.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10763,
+   "rest_text": 13022
+  },
+  {
+   "record_id": "yun2024:616",
+   "pmcid": "PMC1863515",
+   "field": "comparator_group_size",
+   "wert": 656.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10763,
+   "rest_text": 13022
+  },
+  {
+   "record_id": "yun2024:617",
+   "pmcid": "PMC1863515",
+   "field": "intervention_group_size",
+   "wert": 754.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10749,
+   "rest_text": 13012
+  },
+  {
+   "record_id": "yun2024:617",
+   "pmcid": "PMC1863515",
+   "field": "intervention_mean",
+   "wert": -485.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10749,
+   "rest_text": 13012
+  },
+  {
+   "record_id": "yun2024:617",
+   "pmcid": "PMC1863515",
+   "field": "comparator_group_size",
+   "wert": 656.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10749,
+   "rest_text": 13012
+  },
+  {
+   "record_id": "yun2024:618",
+   "pmcid": "PMC1863515",
+   "field": "intervention_mean",
+   "wert": 10.7,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10885,
+   "rest_text": 13022
+  },
+  {
+   "record_id": "yun2024:618",
+   "pmcid": "PMC1863515",
+   "field": "comparator_mean",
+   "wert": 11.2,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10885,
+   "rest_text": 13022
+  },
+  {
+   "record_id": "yun2024:619",
+   "pmcid": "PMC1863515",
+   "field": "intervention_group_size",
+   "wert": 754.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11035,
+   "rest_text": 13024
+  },
+  {
+   "record_id": "yun2024:619",
+   "pmcid": "PMC1863515",
+   "field": "intervention_mean",
+   "wert": 8818.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11035,
+   "rest_text": 13024
+  },
+  {
+   "record_id": "yun2024:619",
+   "pmcid": "PMC1863515",
+   "field": "comparator_group_size",
+   "wert": 656.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11035,
+   "rest_text": 13024
+  },
+  {
+   "record_id": "yun2024:619",
+   "pmcid": "PMC1863515",
+   "field": "comparator_mean",
+   "wert": 8362.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 11035,
+   "rest_text": 13024
+  },
+  {
+   "record_id": "yun2024:620",
+   "pmcid": "PMC1863515",
+   "field": "intervention_group_size",
+   "wert": 754.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10550,
+   "rest_text": 13014
+  },
+  {
+   "record_id": "yun2024:620",
+   "pmcid": "PMC1863515",
+   "field": "intervention_mean",
+   "wert": 5639.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10550,
+   "rest_text": 13014
+  },
+  {
+   "record_id": "yun2024:620",
+   "pmcid": "PMC1863515",
+   "field": "comparator_group_size",
+   "wert": 656.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10550,
+   "rest_text": 13014
+  },
+  {
+   "record_id": "yun2024:620",
+   "pmcid": "PMC1863515",
+   "field": "comparator_mean",
+   "wert": 6150.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 0,
+   "tabellen_gewaehlt": 0,
+   "absaetze": 44,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 10550,
+   "rest_text": 13014
+  },
+  {
+   "record_id": "yun2024:634",
+   "pmcid": "PMC5777645",
+   "field": "intervention_mean",
+   "wert": 1.05,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13776,
+   "rest_text": 7969
+  },
+  {
+   "record_id": "yun2024:634",
+   "pmcid": "PMC5777645",
+   "field": "comparator_mean",
+   "wert": 0.15,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13776,
+   "rest_text": 7969
+  },
+  {
+   "record_id": "yun2024:634",
+   "pmcid": "PMC5777645",
+   "field": "comparator_standard_deviation",
+   "wert": 1.7,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 10,
+   "eingabe_zeichen": 13776,
+   "rest_text": 7969
+  },
+  {
+   "record_id": "yun2024:635",
+   "pmcid": "PMC5777645",
+   "field": "intervention_standard_deviation",
+   "wert": 2.5,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13836,
+   "rest_text": 8016
+  },
+  {
+   "record_id": "yun2024:635",
+   "pmcid": "PMC5777645",
+   "field": "comparator_standard_deviation",
+   "wert": 3.2,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 13,
+   "eingabe_zeichen": 13836,
+   "rest_text": 8016
+  },
+  {
+   "record_id": "yun2024:636",
+   "pmcid": "PMC5777645",
+   "field": "comparator_standard_deviation",
+   "wert": 10.3,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 46,
+   "absaetze_gewaehlt": 12,
+   "eingabe_zeichen": 13838,
+   "rest_text": 8007
+  },
+  {
+   "record_id": "yun2024:661",
+   "pmcid": "PMC4458006",
+   "field": "comparator_mean",
+   "wert": 6.9,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 1,
+   "tabellen_gewaehlt": 1,
+   "absaetze": 34,
+   "absaetze_gewaehlt": 16,
+   "eingabe_zeichen": 13187,
+   "rest_text": 12458
+  },
+  {
+   "record_id": "yun2024:662",
+   "pmcid": "PMC4987981",
+   "field": "intervention_group_size",
+   "wert": 37.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 34,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13820,
+   "rest_text": 5933
+  },
+  {
+   "record_id": "yun2024:663",
+   "pmcid": "PMC4987981",
+   "field": "intervention_group_size",
+   "wert": 37.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 34,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13722,
+   "rest_text": 5988
+  },
+  {
+   "record_id": "yun2024:670",
+   "pmcid": "PMC4987981",
+   "field": "intervention_group_size",
+   "wert": 37.0,
+   "gruende": [
+    "nicht_gefunden"
+   ],
+   "tabellen_gesamt": 3,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 34,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13808,
+   "rest_text": 6037
+  },
+  {
+   "record_id": "yun2024:673",
+   "pmcid": "PMC4550271",
+   "field": "intervention_mean",
+   "wert": 36.4,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13827,
+   "rest_text": 3216
+  },
+  {
+   "record_id": "yun2024:673",
+   "pmcid": "PMC4550271",
+   "field": "comparator_mean",
+   "wert": 22.6,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13827,
+   "rest_text": 3216
+  },
+  {
+   "record_id": "yun2024:674",
+   "pmcid": "PMC4550271",
+   "field": "intervention_mean",
+   "wert": 23.5,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13814,
+   "rest_text": 3196
+  },
+  {
+   "record_id": "yun2024:674",
+   "pmcid": "PMC4550271",
+   "field": "comparator_mean",
+   "wert": 22.6,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 4,
+   "eingabe_zeichen": 13814,
+   "rest_text": 3196
+  },
+  {
+   "record_id": "yun2024:675",
+   "pmcid": "PMC4550271",
+   "field": "intervention_mean",
+   "wert": 56.1,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13775,
+   "rest_text": 3162
+  },
+  {
+   "record_id": "yun2024:675",
+   "pmcid": "PMC4550271",
+   "field": "comparator_mean",
+   "wert": 64.2,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13775,
+   "rest_text": 3162
+  },
+  {
+   "record_id": "yun2024:676",
+   "pmcid": "PMC4550271",
+   "field": "intervention_mean",
+   "wert": 56.4,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13742,
+   "rest_text": 3142
+  },
+  {
+   "record_id": "yun2024:676",
+   "pmcid": "PMC4550271",
+   "field": "comparator_mean",
+   "wert": 64.2,
+   "gruende": [
+    "absatz_limit_oder_rest",
+    "tabelle_budget"
+   ],
+   "tabellen_gesamt": 5,
+   "tabellen_gewaehlt": 3,
+   "absaetze": 51,
+   "absaetze_gewaehlt": 3,
+   "eingabe_zeichen": 13742,
+   "rest_text": 3142
+  },
+  {
+   "record_id": "yun2024:689",
+   "pmcid": "PMC4210722",
+   "field": "intervention_events",
+   "wert": 94.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13721,
+   "rest_text": 6660
+  },
+  {
+   "record_id": "yun2024:690",
+   "pmcid": "PMC4210722",
+   "field": "intervention_events",
+   "wert": 94.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13752,
+   "rest_text": 6629
+  },
+  {
+   "record_id": "yun2024:690",
+   "pmcid": "PMC4210722",
+   "field": "comparator_group_size",
+   "wert": 107.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13752,
+   "rest_text": 6629
+  },
+  {
+   "record_id": "yun2024:690",
+   "pmcid": "PMC4210722",
+   "field": "comparator_events",
+   "wert": 91.0,
+   "gruende": [
+    "absatz_limit_oder_rest"
+   ],
+   "tabellen_gesamt": 4,
+   "tabellen_gewaehlt": 4,
+   "absaetze": 35,
+   "absaetze_gewaehlt": 6,
+   "eingabe_zeichen": 13752,
+   "rest_text": 6629
+  }
+ ]
+}
