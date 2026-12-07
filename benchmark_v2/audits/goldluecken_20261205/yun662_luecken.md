@@ -20,6 +20,7 @@ Von den 2.759 Goldzellen stehen 2555 im Material und 2431 im Input; 328 fehlen i
 | davon mit Absatzgrund | 124 |
 | davon mit Tabellengrund | 45 |
 | davon mit beiden Gruenden | 45 |
+| davon nur Absatz | 79 |
 
 ## Records mit Luecke
 

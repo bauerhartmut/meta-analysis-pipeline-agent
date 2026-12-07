@@ -145,6 +145,7 @@ def main() -> int:
         "zellen_absatz": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("absatz") for g in d["gruende"])),
         "zellen_tabelle": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("tabelle") for g in d["gruende"])),
         "zellen_beides": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("absatz") for g in d["gruende"]) and any(g.startswith("tabelle") for g in d["gruende"])),
+        "zellen_nur_absatz": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("absatz") for g in d["gruende"]) and not any(g.startswith("tabelle") for g in d["gruende"])),
         "gruende": dict(gruende),
         "records_mit_luecke": len({d["record_id"] for d in details}),
         "details": details,
@@ -172,7 +173,8 @@ def main() -> int:
            f"| im Material, nicht im Input | {bericht['davon_im_material']} |",
            f"| davon mit Absatzgrund | {bericht['zellen_absatz']} |",
            f"| davon mit Tabellengrund | {bericht['zellen_tabelle']} |",
-           f"| davon mit beiden Gruenden | {bericht['zellen_beides']} |"]
+           f"| davon mit beiden Gruenden | {bericht['zellen_beides']} |",
+           f"| davon nur Absatz | {bericht['zellen_nur_absatz']} |"]
     md += ["", "## Records mit Luecke", "",
            "| Record | PMCID | fehlend | Tabellen gewaehlt/gesamt | Absaetze gewaehlt/gesamt | Zeichen |",
            "| --- | --- | ---: | ---: | ---: | ---: |"]

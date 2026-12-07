@@ -106,3 +106,13 @@ def test_74_trockenlauf_auf_v2_ist_vollstaendig(tmp_path, monkeypatch):
     assert b["budget_ok"] == 662 and b["prompt_limit_ok"] == 662
     assert b["eingabe_wie_manifest"] == 662 and b["tabellen_wie_manifest"] == 662
     assert b["tabellen_records"] == 534 and b["eingabe_max"] <= 14000
+
+
+def test_74_basis_schreibt_in_das_basis_verzeichnis(tmp_path, monkeypatch):
+    s74 = lade("yun74b", "74_yun662_lauf.py")
+    monkeypatch.setattr(s74, "LAUF_BASIS", tmp_path / "basis")
+    monkeypatch.setattr(sys, "argv", ["74", "--basis"])
+    assert s74.main() == 0
+    b = json.loads((tmp_path / "basis" / "pruefung.json").read_text(encoding="utf-8"))["bericht"]
+    assert b["records"] == 662 and b["budget_ok"] == 662
+    assert b["eingabe_wie_manifest"] == 662

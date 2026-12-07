@@ -4,7 +4,8 @@ Liest standardmaessig `yun662_volltext_set_v2.json` und baut die zellschonende
 Variante; `--basis` nimmt das alte v1-Set und `baue_eingabe`. Geroutet wird
 654 x JATS-XML mit Tabellen, 8 x Markdown aus PMC5079604. Geprueft werden: Ziel-Felder, Feldregel, Belegpflicht, Tabellen-IDs, Budget,
 Promptlimit und Abstention. Schreibt `prompt_hashes.jsonl`, `run_config.json`
-und `pruefung.json` in `run_yun662_volltext/`.
+und `pruefung.json` in `run_yun662_volltext_variante/`; `--basis` schreibt
+nach `run_yun662_volltext/`.
 
 Es gibt in diesem Skript **keinen** HTTP-Aufruf. Der Netzlauf folgt spaeter in
 einem eigenen Schritt und nur nach Freigabe.
@@ -39,6 +40,7 @@ RECORDS = REPO / "public_benchmark" / "extended_benchmark" / "yun_full" / "recor
 VOLL = REPO / "public_benchmark" / "extended_benchmark" / "records" / "yun699_volltext_v2.jsonl"
 XML = REPO / "public_benchmark" / "raw_data" / "yun_volltexte_20261121" / "xml"
 LAUF = ROOT / "experiments" / "v8" / "run_yun662_volltext_variante"
+LAUF_BASIS = ROOT / "experiments" / "v8" / "run_yun662_volltext"
 MODELL = "glm"
 EFFORT = "low"
 BUDGET = 14000
@@ -72,7 +74,7 @@ def lade(pfad: Path) -> list[dict]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out-dir", type=Path, default=LAUF)
+    parser.add_argument("--out-dir", type=Path, default=None)
     parser.add_argument("--set", type=Path, default=SET,
                         help="Manifest des 662er-Sets")
     parser.add_argument("--basis", action="store_true",
@@ -80,6 +82,8 @@ def main() -> int:
     parser.add_argument("--pruefen", action="store_true",
                         help="nur bauen, kein Netz (dieses Skript ruft nie Netz auf)")
     args = parser.parse_args()
+    if args.out_dir is None:
+        args.out_dir = LAUF_BASIS if args.basis else LAUF
     if args.basis and args.set == SET:
         args.set = SET_BASIS
     args.variante = not args.basis

@@ -8,6 +8,7 @@
  "zellen_absatz": 124,
  "zellen_tabelle": 45,
  "zellen_beides": 45,
+ "zellen_nur_absatz": 79,
  "gruende": {
   "absatz_limit_oder_rest": 185,
   "nicht_gefunden": 204,
