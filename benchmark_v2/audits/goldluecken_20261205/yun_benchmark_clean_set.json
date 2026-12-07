@@ -93,7 +93,14 @@
  ],
  "ausgeschlossen_anzahl": 7,
  "zellen_ausgeschlossen": [],
- "zellen_begruendung": "Keine Zell-Ausschluesse. `bmv2:5aa94f6ede9c5218` (Spaltenkopf-N 230/226 gegen Zeilen-N 209/200) ist in der Adjudikation mit `behalten_gold_belegt` entschieden: die Goldwerte stehen im Spaltenkopf, der Gatekeeper akzeptiert sie. Die Liste `Offene Punkte vor einer Gold-Aenderung` in `adjudikation.md` ist eine offene Frage, kein Nachweis einer fehlenden Zelle. Ein Zell-Ausschluss waere eine Gold-Aenderung.",
+ "gold_belegt": {
+  "zellen": 336,
+  "in_geparster_tabelle": 336,
+  "ohne_beleg": [],
+  "records_nur_group_size": 20,
+  "definition": "Betrag steht in einer Zelle oder einem Spaltenkopf der geparsten Tabellen des Records; Existenz, nicht Zuordnung."
+ },
+ "zellen_begruendung": "Keine Zell-Ausschluesse. (1) Alle 336 von 336 Goldzahlen der verbleibenden Records stehen in einer Zelle oder einem Spaltenkopf der geparsten Tabellen (`gold_belegt.ohne_beleg` ist leer). (2) 20 Records tragen nur die beiden Gruppengroessen als Gold; auch diese Werte sind gedruckt. (3) `bmv2:5aa94f6ede9c5218` (Spaltenkopf-N 230/226 gegen Zeilen-N 209/200) ist in der Adjudikation mit `behalten_gold_belegt` entschieden: die Goldwerte stehen im Spaltenkopf, der Gatekeeper akzeptiert sie. Die Liste `Offene Punkte vor einer Gold-Aenderung` in `adjudikation.md` ist eine offene Frage, kein Nachweis einer fehlenden Zelle. Ein Zell-Ausschluss waere eine Gold-Aenderung.",
  "verbleibend": 88,
  "verbleibend_je_eingabe": {
   "jats_xml": 66,
@@ -110,7 +117,8 @@
   "alle_ausgeschlossenen_im_95er_set": true,
   "keine_ausgeschlossene_id_in_der_menge": true,
   "summe_stimmt": true,
-  "keine_zell_ausschluesse": true
+  "keine_zell_ausschluesse": true,
+  "zellzahl_stimmt": true
  },
  "records": [
   {

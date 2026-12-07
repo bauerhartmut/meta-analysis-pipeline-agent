@@ -17,12 +17,17 @@ Drei Fragen, drei Abschnitte:
 3. **Fehleranalyse**: jede verbleibende FP und FN einzeln mit Record, Feld,
    Arm, Goldwert, Modellwert und Fehlerklasse.
 
-`--selbsttest` prueft den Scorer gegen zwei veroeffentlichte Zahlen:
+Der Scorer wird vor jedem Bericht gegen drei veroeffentlichte Zahlen geprueft
+(`--selbsttest` allein prueft nur):
 - 95 Records, `run_190` Arm v8, **roh** -> 334/84/30, F1 0,8542
   (`v8_auswertung.json`);
+- 51 adjudizierte XML-Records, `run_ziel_felder`, **nachbearbeitet** ->
+  190/2/2, F1 0,9896 (`adjudikation_6_records.json`);
 - 73 adjudizierte Kern-Records, `run_ziel_felder` + `run_pdf_eingabe`,
   **nachbearbeitet** -> 279/5/7, F1 0,9789 (`abschlussbilanz_79.json`).
-Ohne diese beiden Treffer schreibt das Skript keinen Bericht.
+Fehlt ein Treffer, schreibt das Skript keinen Bericht. Sind die
+Referenzdateien nicht vorhanden, wird der Selbsttest uebersprungen und das
+gesagt (`--ohne-selbsttest` erzwingt das).
 
 Kein Netz, keine Modellaufrufe, keine Aenderung an Gold oder Scorer.
 """
@@ -85,9 +90,13 @@ def lade_records() -> list[dict]:
     return [json.loads(z) for z in RECORDS.read_text(encoding="utf-8").splitlines() if z.strip()]
 
 
-def lade_antworten(pfade: list[Path], arm: str | None = None) -> dict[str, str]:
-    """record_id -> Inhalt; die letzte nicht-leere Zeile gewinnt (Resume-Regel)."""
-    out: dict[str, str] = {}
+def lade_zeilen(pfade: list[Path], arm: str | None = None) -> dict[str, dict]:
+    """record_id -> letzte nicht-leere Antwortzeile, mit Metadaten.
+
+    Der Armfilter muss **vor** dem Ueberschreiben greifen: `run_190` enthaelt v7
+    und v8, und die letzte Zeile je Record ist nicht die des gesuchten Arms.
+    """
+    out: dict[str, dict] = {}
     for pfad in pfade:
         if not pfad.is_file():
             continue
@@ -97,10 +106,55 @@ def lade_antworten(pfade: list[Path], arm: str | None = None) -> dict[str, str]:
             d = json.loads(zeile)
             if arm and d.get("arm") != arm:
                 continue
-            inhalt = str(d.get("content") or "")
-            if inhalt.strip():
-                out[str(d["record_id"])] = inhalt
+            if str(d.get("content") or "").strip():
+                out[str(d["record_id"])] = d
     return out
+
+
+def lade_antworten(pfade: list[Path], arm: str | None = None) -> dict[str, str]:
+    """record_id -> Inhalt; die letzte nicht-leere Zeile gewinnt (Resume-Regel)."""
+    return {rid: str(d["content"]) for rid, d in lade_zeilen(pfade, arm).items()}
+
+
+def pruefe_herkunft(pfade: list[Path], out_dir: str, manifest: dict,
+                    diagnose: bool) -> str:
+    """Leerer String, wenn der Bericht aus dem belegten Lauf stammt; sonst Grund.
+
+    Der offizielle Bericht darf nur aus `run_yun_clean/antworten.jsonl` entstehen
+    und nur, wenn `run_config.json` zum aktuellen Manifest gehoert und jede
+    Antwortzeile `model`/`arm`/`route` traegt. Fremde Dateien (etwa `run_190`) sind
+    ein Diagnoselauf und brauchen `--diagnose` plus ein anderes Ausgabeverzeichnis.
+    """
+    offiziell = (LAUF / "antworten.jsonl").resolve()
+    if not (len(pfade) == 1 and pfade[0].resolve() == offiziell):
+        if Path(out_dir).resolve() == AUS.resolve():
+            return ("Fremde Antwortdateien duerfen den offiziellen Bericht nicht "
+                    "ueberschreiben; bitte --out-dir auf ein temporaeres Verzeichnis setzen.")
+        if not diagnose:
+            return ("Fremde Antwortdateien nur mit --diagnose "
+                    "(Diagnoselauf, kein offizieller Bericht).")
+        return ""
+    konfig = LAUF / "run_config.json"
+    if not konfig.is_file():
+        return f"run_config.json fehlt; der Lauf ist nicht belegt ({konfig})."
+    cfg = json.loads(konfig.read_text(encoding="utf-8"))
+    if cfg.get("manifest_sha256") != sha256(MANIFEST):
+        return "run_config.json gehoert zu einem anderen Manifest."
+    if cfg.get("records") != manifest["verbleibend"]:
+        return (f"run_config.json nennt {cfg.get('records')} Records, "
+                f"das Manifest {manifest['verbleibend']}.")
+    zeilen = lade_zeilen(pfade)
+    for z in manifest["records"]:
+        d = zeilen.get(z["record_id"])
+        if d is None:
+            continue
+        if d.get("model") != "glm" or d.get("arm") != "Y":
+            return (f"Antwortzeile {z['record_id']} stammt nicht aus diesem Lauf "
+                    f"(model={d.get('model')}, arm={d.get('arm')}).")
+        if d.get("route") != z["route"]:
+            return (f"Antwortzeile {z['record_id']} hat route={d.get('route')}, "
+                    f"das Manifest {z['route']}.")
+    return ""
 
 
 def route(record: dict, xml: set[str]) -> str:
@@ -176,19 +230,30 @@ def pred_map(pred: list[dict]) -> dict[str, float]:
 
 
 def vertauschungen(je: dict[str, dict]) -> dict:
-    """Zell- und Paarebene: Wert richtig, Arm falsch."""
+    """Zell- und Paarebene: Wert richtig, Arm falsch.
+
+    Die Zellebene wird **direkt** gegen das Gold des anderen Arms geprueft, nicht
+    ueber die Fehlerklasse des Scorers: `40_v8_auswertung.fp_klasse` kann
+    `arm_vertauscht` nie vergeben, weil das Feld den Arm im Namen traegt und
+    damit `g["arm"] == p["arm"]` fuer dasselbe Feld immer gilt. Genau deshalb
+    steht die Pruefung hier und nicht in der Klasse.
+    """
     zellen = []
     for rid, res in je.items():
-        for p in res["fp_liste"]:
-            if p["klasse"] != "arm_vertauscht":
+        gold = {g["field"]: g["value"] for g in res["gold"]}
+        for p in res["pred"]:
+            feld = str(p["field"])
+            if not feld.startswith(("intervention_", "comparator_")):
                 continue
-            anderer = "comparator" if p["arm"] == "intervention" else "intervention"
-            feld = p["field"]
-            basis = feld.split("_", 1)[1] if "_" in feld else feld
-            gold_anderer = next((g["value"] for g in res["gold"]
-                                 if g["field"] == f"{anderer}_{basis}"), None)
-            zellen.append({"record_id": rid, "feld": feld, "arm": p["arm"],
-                           "modellwert": p["value"], "gold_anderer_arm": gold_anderer})
+            arm, basis = feld.split("_", 1)
+            anderer = "comparator" if arm == "intervention" else "intervention"
+            eigen, fremd = gold.get(feld), gold.get(f"{anderer}_{basis}")
+            if eigen is None or fremd is None or ist_nah(eigen, fremd):
+                continue
+            if ist_nah(p["value"], fremd) and not ist_nah(p["value"], eigen):
+                zellen.append({"record_id": rid, "feld": feld, "arm": arm,
+                               "modellwert": p["value"], "gold_anderer_arm": fremd,
+                               "gold_eigener_arm": eigen})
     paare, halbe = [], []
     for rid, res in je.items():
         gold = {g["field"]: g["value"] for g in res["gold"]}
@@ -402,10 +467,25 @@ def main() -> int:
     parser.add_argument("--manche", default=None, help="nur diese IDs (Diagnose)")
     parser.add_argument("--selbsttest", action="store_true",
                         help="nur den Scorer gegen die veroeffentlichten Zahlen pruefen")
+    parser.add_argument("--ohne-selbsttest", action="store_true",
+                        help="Selbsttest vor dem Bericht ueberspringen")
+    parser.add_argument("--diagnose", action="store_true",
+                        help="fremde Antwortdateien als Diagnoselauf zulassen")
     args = parser.parse_args()
 
     if args.selbsttest:
         return selbsttest()
+    if not args.ohne_selbsttest:
+        refs = [LAUF_XML / "antworten.jsonl", LAUF_PDF / "antworten.jsonl",
+                LAUF_BASE / "antworten.jsonl", AUS / "v8_auswertung.json",
+                AUS / "abschlussbilanz_79.json"]
+        if all(p.is_file() for p in refs):
+            if selbsttest() != 0:
+                print("ABBRUCH: Selbsttest verfehlt; der Bericht wird nicht geschrieben.",
+                      flush=True)
+                return 2
+        else:
+            print("HINWEIS: Selbsttest uebersprungen (Referenzdateien fehlen).", flush=True)
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
     alle = lade_records()
@@ -431,6 +511,10 @@ def main() -> int:
         return 2
     if not records:
         print("ABBRUCH: keine Records ausgewaehlt", flush=True)
+        return 2
+    herkunft = pruefe_herkunft(pfade, args.out_dir, manifest, args.diagnose)
+    if herkunft:
+        print(f"ABBRUCH: {herkunft}", flush=True)
         return 2
 
     gj: dict[str, list[tuple[str, str, float]]] = defaultdict(list)
@@ -535,8 +619,8 @@ def main() -> int:
         "",
         "## 1. Der Lauf",
         "",
-        f"- Antwortdateien: " + (", ".join(f"`{Path(a['pfad']).name}`" for a in bericht["antworten"])
-                                  or "—"),
+        f"- Antwortdateien: " + (", ".join(f"`{Path(a['pfad']).parent.name}/{Path(a['pfad']).name}`"
+                                           for a in bericht["antworten"]) or "—"),
         f"- Auftraege / Versuche / Dauer: {lf.get('auftraege_gesamt', '—')} / "
         f"{lf.get('versuche', '—')} / {lf.get('dauer_s', '—')} s, "
         f"Exit {lf.get('exit_code', '—')}",
@@ -574,8 +658,8 @@ def main() -> int:
         "",
         "### 3.2 Arm-Vertauschungen",
         "",
-        f"- Zellebene (`arm_vertauscht`): **{t['zellvertauschungen_anzahl']}** — der Wert "
-        "steht exakt am anderen Arm desselben Feldes.",
+        f"- Zellebene: **{t['zellvertauschungen_anzahl']}** — der Wert einer behaltenen "
+        "Zelle entspricht dem Gold des anderen Arms und nicht dem eigenen.",
         f"- Paarebene (beide Arme des Feldes vollstaendig vertauscht): "
         f"**{t['paarvertauschungen_anzahl']}**.",
         f"- Einseitig (genau eine Seite gleich dem anderen Arm): "
@@ -585,10 +669,12 @@ def main() -> int:
         "",
     ]
     if t["zellvertauschungen"]:
-        md += ["| Record | Feld | Arm | Modellwert | Gold anderer Arm |",
-               "| --- | --- | --- | ---: | ---: |",
+        md += ["| Record | Feld | Arm | Modellwert | Gold anderer Arm | Gold eigener Arm |",
+               "| --- | --- | --- | ---: | ---: | ---: |",
                *[f"| `{e['record_id'][-8:]}` | `{e['feld']}` | {e['arm']} | "
-                 f"{e['modellwert']:g} | {e['gold_anderer_arm'] if e['gold_anderer_arm'] is not None else '—'} |"
+                 f"{e['modellwert']:g} | "
+                 f"{e['gold_anderer_arm'] if e['gold_anderer_arm'] is not None else '—'} | "
+                 f"{e['gold_eigener_arm'] if e['gold_eigener_arm'] is not None else '—'} |"
                  for e in t["zellvertauschungen"][:20]], ""]
     else:
         md += ["Keine Zellvertauschung: keine behaltene Zelle traegt den exakten Wert "

@@ -79,6 +79,10 @@ def test_paarvertauschung_erkennt_kompletten_tausch():
     assert t["paarvertauschungen_anzahl"] == 1
     assert t["paarvertauschungen"][0]["basis"] == "group_size"
     assert t["halbe_vertauschungen_anzahl"] == 0
+    # Beide behaltenen Zellen tragen den Wert des anderen Arms.
+    assert t["zellvertauschungen_anzahl"] == 2
+    assert {e["feld"] for e in t["zellvertauschungen"]} == {
+        "intervention_group_size", "comparator_group_size"}
 
 
 def test_halbe_vertauschung_wird_nicht_als_paar_gezaehlt():
@@ -97,3 +101,7 @@ def test_halbe_vertauschung_wird_nicht_als_paar_gezaehlt():
     t = W.vertauschungen(je)
     assert t["paarvertauschungen_anzahl"] == 0
     assert t["halbe_vertauschungen_anzahl"] == 1
+    # Genau eine Zelle traegt den Wert des anderen Arms: 40 = Gold comparator.
+    assert t["zellvertauschungen_anzahl"] == 1
+    assert t["zellvertauschungen"][0]["feld"] == "intervention_group_size"
+    assert t["zellvertauschungen"][0]["gold_anderer_arm"] == 40.0

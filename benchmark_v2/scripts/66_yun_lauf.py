@@ -14,9 +14,9 @@ Belege mit `evidenz.filtere` — dieselbe Nachbearbeitung wie im 57er- und
 22er-Lauf.
 
 Die Record-Auswahl kommt **nur** aus dem Manifest; der Runner bricht ab, wenn
-die Liste nicht 88 Records umfasst, eine ausgeschlossene ID enthaelt oder von
-`records_95.jsonl` abweicht. Damit kann kein ausgeschlossener Record
-versehentlich mitlaufen.
+die Liste nicht dem Manifestzaehler entspricht, eine ausgeschlossene ID
+enthaelt oder sich nicht mit `records_95.jsonl` deckt. Damit kann kein
+ausgeschlossener Record versehentlich mitlaufen.
 
 `--pruefen` baut alle 88 Prompts ohne Netz, prueft Ziel-Felder, Feldregel,
 Belegpflicht, Budget und Promptlimit und nennt die exakte Zahl der Auftraege.
