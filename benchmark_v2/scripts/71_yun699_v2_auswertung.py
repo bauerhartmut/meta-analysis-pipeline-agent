@@ -15,7 +15,8 @@ und werden getrennt ausgewiesen.
 
 Die Fortschreibung auf das 662er-Volltext-Set (JATS-Tabellen, 8 Markdown-
 Records) liegt in `75_yun662_v2_baseline.py`; dieses Skript bleibt der
-eingefrorene 657er-Bericht.
+eingefrorene 657er-Bericht. `--set <manifest>` delegiert an `75` und schreibt
+die 662er-Baseline in `--out-dir`.
 
 Aufruf: `.venv/bin/python benchmark_v2/scripts/71_yun699_v2_auswertung.py`
 """
@@ -94,7 +95,13 @@ def zeile_md(name: str, s: dict, n: int) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=AUS)
+    parser.add_argument("--set", type=Path,
+                        help="662er-Volltext-Set: delegiert an 75_yun662_v2_baseline.py")
     args = parser.parse_args()
+    if args.set:
+        s75 = _modul("yun75", "75_yun662_v2_baseline.py")
+        sys.argv = ["75", "--out-dir", str(args.out_dir)]
+        return s75.main()
 
     if S67.selbsttest() != 0:
         print("ABBRUCH: Selbsttest des Scorers nicht bestanden", flush=True)

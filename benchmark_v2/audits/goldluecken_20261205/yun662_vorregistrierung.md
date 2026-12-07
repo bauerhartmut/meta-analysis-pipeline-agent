@@ -45,6 +45,11 @@ Zellausschlüsse.
 
 **Abdeckung im fertigen Input:** 2.431 von 2.759 Goldzellen (88,1 %), davon
 1.768 in den ausgewählten Tabellen. Im vollen Material: 2.555 (92,6 %).
+**Deckel:** Mehr als 92,6 % sind mit diesem Material nicht möglich; 204 der
+2.759 Goldzellen stehen in keinem XML/Markdown, und 59 `<table-wrap>` sind nur
+Bild oder leer (115 mit `graphic`). Die 95,1 % wären erst mit PDF/OCR oder
+einem Gold-Audit erreichbar, nicht durch eine andere 14k-Auswahl.
+
 Dieselbe Rechnung mit der alten Abstract-Eingabe auf denselben 662 Records:
 **2.338 (84,7 %)**. Der Volltext-Input gewinnt **93 Zellen**, das Material
 **217 Zellen**. Die 645er-Basis (2.484/2.719, 91,4 %) ist eine andere Menge

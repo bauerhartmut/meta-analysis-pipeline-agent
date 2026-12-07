@@ -19,6 +19,7 @@ Aufruf: `.venv/bin/python benchmark_v2/scripts/73_yun662_volltext_set.py`
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 import sys
@@ -60,6 +61,10 @@ def lade(pfad: Path) -> list[dict]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=AUS)
+    args = parser.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
     records = lade(RECORDS)
     voll = {r["record_id"]: r for r in lade(VOLL)}
     if len(records) != 699 or len(voll) != 699:
@@ -215,7 +220,7 @@ def main() -> int:
         "records": behalten,
         "ausgeschlossen": ausgeschlossen,
     }
-    (AUS / "yun662_volltext_set.json").write_text(
+    (args.out_dir / "yun662_volltext_set.json").write_text(
         json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     print(f"{zaehler['verbleibend']} Records ({zaehler['je_route']}) | Goldzellen "
@@ -228,7 +233,8 @@ def main() -> int:
           f"Tabellen gesamt {bericht['quelle']['tabellen']} | "
           f"Abstract-Input auf 662: {va['im_input']}/{va['goldzellen']} "
           f"({100 * va['quote']:.1f} %) | Gewinn Input {va['gewinn_input']}, "
-          f"Material {va['gewinn_material']}")
+          f"Material {va['gewinn_material']} | Deckel Material "
+          f"{100 * zaehler['goldzellen_material'] / max(1, zaehler['goldzellen_verbleibend']):.1f} %")
     return 0
 
 

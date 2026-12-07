@@ -70,3 +70,15 @@ def test_v2_baseline_auf_662_ist_buchhalterisch_sauber(tmp_path, monkeypatch):
     assert b["gesamt"]["tp"] + b["gesamt"]["fn"] == 2759
     assert sum(b["fn_klassen"].values()) == 736
     assert b["records"] == 662
+
+
+def test_73_baut_das_set_aus_den_rohdaten_neu(tmp_path, monkeypatch):
+    s73 = lade("yun73", "73_yun662_volltext_set.py")
+    monkeypatch.setattr(sys, "argv", ["73", "--out-dir", str(tmp_path)])
+    assert s73.main() == 0
+    b = json.loads((tmp_path / "yun662_volltext_set.json").read_text(encoding="utf-8"))
+    assert b["zaehler"]["verbleibend"] == 662
+    assert b["zaehler"]["je_route"] == {"jats_xml": 654, "markdown": 8}
+    assert b["zaehler"]["goldzellen_input"] == 2431
+    va = b["vergleich_abstract"]["auf_662"]
+    assert (va["im_input"], va["gewinn_input"], va["gewinn_material"]) == (2338, 93, 217)

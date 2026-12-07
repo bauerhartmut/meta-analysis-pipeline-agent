@@ -38,6 +38,6 @@ FP: {'vorzeichen_abweichend': 3, 'wert_im_text': 336, 'rundung_oder_format': 21}
 ## Grenzen
 
 - V2-Antworten sind vom 21.11.2026; sie messen den alten Prompt, nicht den 662er-JATS-Prompt.
-- Die 8 Markdown-Records haben keine Tabellen; die 654 JATS-Records schon, aber nur 329 der 388 `<table-wrap>` enthalten eine parsebare `<table>`.
+- Die 8 Markdown-Records haben keine Tabellen; die 654 JATS-Records schon, aber nur 329 der 388 `<table-wrap>` enthalten eine parsebare `<table>`. 204 Goldzellen stehen in keinem Material; der Materialdeckel liegt bei 92,6 %, nicht bei 95,1 %.
 - Vollständige FP/FN-Listen stehen in der JSON.
 

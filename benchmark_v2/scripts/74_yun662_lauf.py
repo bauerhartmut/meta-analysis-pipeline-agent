@@ -71,6 +71,8 @@ def lade(pfad: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=LAUF)
+    parser.add_argument("--pruefen", action="store_true",
+                        help="nur bauen, kein Netz (dieses Skript ruft nie Netzerk)")
     args = parser.parse_args()
 
     manifest = json.loads(SET.read_text(encoding="utf-8"))
@@ -156,7 +158,7 @@ def main() -> int:
         "eingabe_wie_manifest": sum(1 for z in zeilen if z["eingabe_wie_manifest"]),
         "tabellen_wie_manifest": sum(1 for z in zeilen if z["tabellen_wie_manifest"]),
         "evidence_ok": sum(1 for z in zeilen if z["hat_evidence"]),
-        "text_quelle_ok": sum(1 for z in zeilen if z["hat_text_quelle"]),
+        "belegpflicht_text": sum(1 for z in zeilen if z["hat_text_quelle"]),
         "tabellenquelle_ok": sum(1 for z in zeilen
                                 if z["tabellen_ids"] and z["hat_tabellenquelle"]),
         "tabellen_records": sum(1 for z in zeilen if z["tabellen_ids"]),
