@@ -1,7 +1,7 @@
 {
  "stand": "2026-12-07",
  "datei": "D:/daswu/AIResearch/benchmark_v2/demo/extraktions_studio_demo.html",
- "bytes": 2420510,
+ "bytes": 2424612,
  "szenen": 40,
  "kern88": 38,
  "yun": 2,
@@ -17,7 +17,7 @@
   "pdf/binary": 11,
   "pdf/continuous": 4
  },
- "sha256": "d560f42f2b35fc860d7afb21bf8e2367c4d5ec35ca210aaa32e6930ad95293e7",
+ "sha256": "e199afbbe045ef4776a67e017441b1b97e91c83fb7c80f4008b2eaacc89cf3af",
  "quellen": [
   "benchmark_v2/experiments/v8/run_yun_clean",
   "benchmark_v2/experiments/v8/run_yun662_volltext_variante"

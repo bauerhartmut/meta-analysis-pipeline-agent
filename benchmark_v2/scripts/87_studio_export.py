@@ -192,6 +192,7 @@ def main() -> int:
     kern_ids = verteile(kern.reihenfolge, info, {rid: rid in fehler_ids for rid in info},
                         args.anzahl_kern)
 
+    kern73 = kern73_ids(kern)
     szenen: dict[str, dict] = {}
     reihenfolge: list[str] = []
     yun = S81.Umgebung()
@@ -199,7 +200,8 @@ def main() -> int:
     for rid in yun_ids():
         daten = S81.szene(yun_antworten[rid], yun)
         daten["id"] = f"demo:{rid}"
-        daten["quelle"] = "demo"
+        daten["quelle"] = "yun"
+        daten["quelle_label"] = "662er-Volltextlauf"
         key = f"demo:{rid}"
         daten["key"] = key
         szenen[key] = daten
@@ -207,7 +209,9 @@ def main() -> int:
     for rid in kern_ids:
         daten = kern.szene(rid)
         daten["id"] = f"kern:{rid}"
-        daten["quelle"] = "demo"
+        daten["quelle"] = "kern"
+        daten["quelle_label"] = ("88er-Kern · adjudiziert" if rid in kern73
+                                 else "88er-Kern")
         key = f"kern:{rid}"
         daten["key"] = key
         szenen[key] = daten
@@ -230,7 +234,8 @@ def main() -> int:
             "modell": kern.config.get("modell_id") or kern.config.get("modell"),
             "effort": kern.config.get("reasoning_effort"),
             "gesamt": len(reihenfolge), "beantwortet": len(reihenfolge),
-            "ordner": f"{len(reihenfolge)} kuratierte Studien",
+            "ordner": f"{len(kern_ids)} Kern + {len(yun_ids())} Yun, offline",
+            "kennzahlen": kennzahlen(kern73),
         },
         "szenen": [],
         "dateien": [],
@@ -238,7 +243,9 @@ def main() -> int:
     for key in reihenfolge:
         s = szenen[key]
         liste["szenen"].append({
-            "key": key, "quelle": "demo", "record_id": s["record_id"],
+            "key": key, "quelle": s["quelle"],
+            "quelle_label": s.get("quelle_label"),
+            "record_id": s["record_id"],
             "pmcid": s["studie"]["pmcid"], "route": s["route"],
             "outcome": s["kontext"]["outcome"], "outcome_type": s["kontext"]["outcome_type"],
             "intervention": s["kontext"]["intervention"],
@@ -290,6 +297,37 @@ def main() -> int:
 
 def yun_ids() -> list[str]:
     return list(YUN_IDS)
+
+
+def kennzahlen(kern73: set[str]) -> list[dict]:
+    """Publizierte Zahlen aus den Audit-Dateien, nicht aus dem Gedaechtnis."""
+    g88 = json.loads(K88_AUSWERTUNG.read_text(encoding="utf-8"))["gesamt"]
+    adv = json.loads((AUS / "abschlussbilanz_79.json")
+                     .read_text(encoding="utf-8"))["staende"]["adv73"]
+    g662 = json.loads((AUS / "yun662_variante_auswertung.json")
+                      .read_text(encoding="utf-8"))["stufe1_gesamt"]["gesamt"]
+
+    def f1(wert: float) -> str:
+        return f"F1 {wert:.4f}".replace(".", ",")
+
+    return [
+        {"label": "88er-Kern (88 Records)",
+         "wert": f"{f1(g88['f1'])} · {g88['tp']}/{g88['fp']}/{g88['fn']}"},
+        {"label": f"Kern {len(kern73)} adjudiziert",
+         "wert": f"{f1(adv['f1'])} · {adv['tp']}/{adv['fp']}/{adv['fn']}"},
+        {"label": "662er-Volltext (662 Records)",
+         "wert": f"{f1(g662['f1'])} · {g662['tp']}/{g662['fp']}/{g662['fn']}"},
+    ]
+
+
+def kern73_ids(kern: "Kern88") -> set[str]:
+    """Die 73 adjudizierten Records: 51 gueltige XML plus 22 PDF."""
+    adj = json.loads((AUS / "adjudikation_6_records.json").read_text(encoding="utf-8"))
+    paar = json.loads((AUS / "paarweise_kern.json").read_text(encoding="utf-8"))["ids"]
+    ids = set(adj.get("valid_kern_records") or [])
+    ids |= {rid for rid in paar
+            if str((kern.records[rid].get("document") or {}).get("id") or "") not in kern._xml}
+    return ids
 
 
 if __name__ == "__main__":

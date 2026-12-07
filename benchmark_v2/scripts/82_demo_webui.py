@@ -212,6 +212,11 @@ SEITE = r"""<!DOCTYPE html>
   .chip{border:1px solid var(--linie);background:var(--panel);border-radius:999px;
         padding:5px 12px;font-size:12px;color:var(--muted);white-space:nowrap}
   .chip b{color:var(--text);font-weight:600}
+  .chip.kennzahlen{max-width:60ch;overflow:hidden;text-overflow:ellipsis}
+  .qbadge{font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#08111d;
+          background:var(--akzent);border-radius:5px;padding:2px 6px;margin-left:9px;
+          vertical-align:3px;font-weight:700;white-space:nowrap}
+  .qbadge.yun{background:var(--warn)}
   aside{border-right:1px solid var(--linie);overflow:auto;background:rgba(9,12,17,.6)}
   aside h3{margin:0;padding:12px 16px 8px;font-size:11px;letter-spacing:.1em;
            text-transform:uppercase;color:var(--muted)}
@@ -351,6 +356,7 @@ SEITE = r"""<!DOCTYPE html>
     <div class="marke"><span class="puls" id="puls"></span>Extraktions-Studio</div>
     <span class="chip" id="c-modell">–</span>
     <span class="chip" id="c-fortschritt">–</span>
+    <span class="chip kennzahlen" id="c-quellen" hidden></span>
     <div class="spacer"></div>
     <span class="chip" id="c-ordner">–</span>
     <span class="chip" id="c-uhr">–</span>
@@ -436,6 +442,12 @@ function nutzeListe(d){
   $("c-ordner").innerHTML =
     `${EINGEBETTET ? "Offline" : "Ordner"} <b>${esc(d.lauf.ordner)}</b>`;
   $("c-uhr").textContent = new Date().toLocaleTimeString("de-DE");
+  const kz = d.lauf.kennzahlen || [], kq = $("c-quellen");
+  if(kq){
+    kq.hidden = !kz.length;
+    if(kz.length) kq.innerHTML = kz.map(k =>
+      `${esc(k.label)} <b>${esc(k.wert)}</b>`).join("  ·  ");
+  }
 }
 
 async function holeListe(){
@@ -475,7 +487,7 @@ function zeichneListe(d){
          data-i="${i}" data-key="${esc(s.key)}">
       <div style="flex:1;min-width:0">
         <div class="rid">${esc(s.record_id)}</div>
-        <div class="sub">${esc(s.outcome || s.route || "")}</div>
+        <div class="sub">${s.quelle_label ? esc(s.quelle_label) + " · " : ""}${esc(s.outcome || s.route || "")}</div>
       </div>
       <span class="n">${s.gold_zellen}</span>
     </div>`).join("");
@@ -532,7 +544,11 @@ function leereTimer(){
 function zeichneSzene(s, sofort){
   leereTimer();
   const k = s.kontext || {};
-  $("titel").textContent = s.record_id + (s.studie && s.studie.pmcid ? "  ·  " + s.studie.pmcid : "");
+  $("titel").innerHTML = esc(s.record_id) +
+    (s.studie && s.studie.pmcid ? "  ·  " + esc(s.studie.pmcid) : "") +
+    (s.quelle_label
+      ? `<span class="qbadge${s.quelle === "yun" ? " yun" : ""}">${esc(s.quelle_label)}</span>`
+      : "");
   const bil = s.bilanz || {};
   $("untertitel").innerHTML =
     `${esc(k.outcome || "–")} · ${esc(k.outcome_type || "–")} · ` +
