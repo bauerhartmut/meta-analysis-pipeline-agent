@@ -11,7 +11,7 @@ Pfad: `public_benchmark/raw_data/yun_volltexte_20261121`. Read-only, erzeugt von
 | Markdown v2 | 120 | 3.468.029 |
 
 - XML mit `<body>`: **119** von 120; ohne Body: PMC5079604
-- `<table-wrap>`: **682**
+- `<table-wrap>`: **388**, davon **329** mit parsebarer `<table>` und **59** nur Bild/leer (115 mit `graphic`)
 - Records: 699, distinkte PMCIDs: 120, fehlende XML: 0
 
 ## 2. Markdown v2

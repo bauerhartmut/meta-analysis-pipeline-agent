@@ -17,6 +17,8 @@ import statistics
 import sys
 from pathlib import Path
 
+from lxml import etree
+
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parent
 AUS = ROOT / "audits" / "goldluecken_20261205"
@@ -52,7 +54,23 @@ def main() -> int:
     md_text = {p.stem: p.read_text(encoding="utf-8", errors="replace") for p in md2}
     koerper = sorted(k for k, t in xml_text.items() if "<body" in t)
     ohne_koerper = sorted(k for k, t in xml_text.items() if "<body" not in t)
-    tabellen = sum(t.count("<table-wrap") for t in xml_text.values())
+    # Elemente zaehlen, nicht Substrings: `<table-wrap-foot>` enthaelt denselben
+    # Anfang und hat die 682 frueher verdoppelt.
+    wraps = mit_table = ohne_table = mit_grafik = 0
+    for p in xml:
+        root = etree.fromstring(p.read_bytes(), etree.XMLParser(
+            recover=True, resolve_entities=False, no_network=True, huge_tree=True))
+        for el in root.iter():
+            if not isinstance(el.tag, str) or etree.QName(el).localname != "table-wrap":
+                continue
+            wraps += 1
+            hat_tabelle = any(etree.QName(x).localname == "table"
+                              for x in el.iter() if isinstance(x.tag, str))
+            hat_bild = any(etree.QName(x).localname in ("graphic", "inline-graphic")
+                           for x in el.iter() if isinstance(x.tag, str))
+            mit_table += hat_tabelle
+            ohne_table += not hat_tabelle
+            mit_grafik += hat_bild
 
     records = lade(BASE / "yun_full" / "records" / "yun699.jsonl")
     pmcids = sorted({r["document"]["id"] for r in records})
@@ -121,7 +139,8 @@ def main() -> int:
         "dateien": {
             "xml": len(xml), "xml_bytes": sum(p.stat().st_size for p in xml),
             "xml_mit_body": len(koerper), "xml_ohne_body": ohne_koerper,
-            "table_wrap": tabellen,
+            "table_wrap": wraps, "table_wrap_mit_table": mit_table,
+            "table_wrap_ohne_table": ohne_table, "table_wrap_mit_grafik": mit_grafik,
             "md1": len(md1), "md1_bytes": sum(p.stat().st_size for p in md1),
             "md2": len(md2), "md2_bytes": sum(p.stat().st_size for p in md2),
         },
@@ -157,7 +176,9 @@ def main() -> int:
         "",
         f"- XML mit `<body>`: **{d['xml_mit_body']}** von {d['xml']}; ohne Body: "
         f"{', '.join(d['xml_ohne_body']) or '—'}",
-        f"- `<table-wrap>`: **{d['table_wrap']}**",
+        f"- `<table-wrap>`: **{d['table_wrap']}**, davon **{d['table_wrap_mit_table']}** mit "
+        f"parsebarer `<table>` und **{d['table_wrap_ohne_table']}** nur Bild/leer "
+        f"({d['table_wrap_mit_grafik']} mit `graphic`)",
         f"- Records: {bericht['abdeckung']['records']}, distinkte PMCIDs: "
         f"{bericht['abdeckung']['pmcids']}, fehlende XML: "
         f"{len(fehlend)}" + (f" ({', '.join(fehlend)})" if fehlend else ""),
@@ -217,7 +238,8 @@ def main() -> int:
                                                    encoding="utf-8", newline="\n")
 
     print(f"XML {d['xml']} ({d['xml_bytes']} B, {d['xml_mit_body']} mit body, "
-          f"{d['table_wrap']} Tabellen) | MD1 {d['md1']} | MD2 {d['md2']} "
+          f"{d['table_wrap']} table-wrap/{d['table_wrap_mit_table']} Tabellen) | "
+          f"MD1 {d['md1']} | MD2 {d['md2']} "
           f"({groessen['median']} Zeichen median) | fehlende PMCIDs {len(fehlend)}")
     print(f"23 ohne_beleg: {len(belegt)} im Volltext belegt, {len(weiter)} weiter ohne "
           f"({', '.join(x['record_id'] for x in weiter)})")

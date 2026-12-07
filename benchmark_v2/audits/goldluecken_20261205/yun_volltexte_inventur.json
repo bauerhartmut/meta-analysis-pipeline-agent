@@ -8,7 +8,10 @@
   "xml_ohne_body": [
    "PMC5079604"
   ],
-  "table_wrap": 682,
+  "table_wrap": 388,
+  "table_wrap_mit_table": 329,
+  "table_wrap_ohne_table": 59,
+  "table_wrap_mit_grafik": 115,
   "md1": 120,
   "md1_bytes": 3325456,
   "md2": 120,

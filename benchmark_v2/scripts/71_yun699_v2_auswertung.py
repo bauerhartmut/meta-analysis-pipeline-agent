@@ -13,6 +13,10 @@ aber auf den Volltextdokumenten des V2-Laufs: 31 ohne Gold, 11 ohne eine
 einzige belegte Goldzahl. Einzelne nicht belegte Goldzellen bleiben im Nenner
 und werden getrennt ausgewiesen.
 
+Die Fortschreibung auf das 662er-Volltext-Set (JATS-Tabellen, 8 Markdown-
+Records) liegt in `75_yun662_v2_baseline.py`; dieses Skript bleibt der
+eingefrorene 657er-Bericht.
+
 Aufruf: `.venv/bin/python benchmark_v2/scripts/71_yun699_v2_auswertung.py`
 """
 

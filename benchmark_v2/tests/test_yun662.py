@@ -1,0 +1,61 @@
+"""Tests fuer das 662er-Volltext-Set (73) und den Trockenlauf (74)."""
+
+from __future__ import annotations
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPTS = ROOT / "scripts"
+AUS = ROOT / "audits" / "goldluecken_20261205"
+
+
+def lade(name: str, datei: str):
+    spez = importlib.util.spec_from_file_location(name, SCRIPTS / datei)
+    modul = importlib.util.module_from_spec(spez)
+    spez.loader.exec_module(modul)
+    return modul
+
+
+def test_set_ist_662_mit_654_jats_und_8_markdown():
+    b = json.loads((AUS / "yun662_volltext_set.json").read_text(encoding="utf-8"))
+    z = b["zaehler"]
+    assert z["verbleibend"] == 662
+    assert z["aufrufe"] == 662
+    assert z["je_route"] == {"jats_xml": 654, "markdown": 8}
+    assert z["je_grund"] == {"ohne_gold": 31, "ohne_text": 0, "ohne_beleg": 6}
+    assert z["goldzellen_verbleibend"] == 2759
+    assert z["goldzellen_material"] == 2555
+    assert z["goldzellen_input"] == 2431
+    assert z["goldzellen_tabellen"] == 1768
+    ids = {r["record_id"] for r in b["records"]}
+    aus = {a["record_id"] for a in b["ausgeschlossen"]}
+    assert len(ids) == 662 and len(aus) == 37
+    assert len(ids | aus) == 699
+    assert not (ids & aus)
+
+
+def test_markdown_route_ist_pmc5079604_und_ausschluesse_sind_die_sechs():
+    b = json.loads((AUS / "yun662_volltext_set.json").read_text(encoding="utf-8"))
+    md = {r["record_id"] for r in b["records"] if r["route"] == "markdown"}
+    assert md == {f"yun2024:{i}" for i in range(167, 175)}
+    ohne = {a["record_id"] for a in b["ausgeschlossen"] if a["grund"] == "ohne_beleg"}
+    assert ohne == {"yun2024:8", "yun2024:9", "yun2024:362",
+                    "yun2024:514", "yun2024:515", "yun2024:624"}
+
+
+def test_trockenlauf_baut_alle_662_prompts(tmp_path, monkeypatch):
+    s74 = lade("yun74", "74_yun662_lauf.py")
+    monkeypatch.setattr(sys, "argv", ["74", "--out-dir", str(tmp_path)])
+    assert s74.main() == 0
+    bericht = json.loads((tmp_path / "pruefung.json").read_text(encoding="utf-8"))["bericht"]
+    assert bericht["records"] == 662
+    assert bericht["je_route"] == {"jats_xml": 654, "markdown": 8}
+    assert bericht["zielfelder_ok"] == 662
+    assert bericht["felder_wie_manifest"] == 662
+    assert bericht["evidence_ok"] == 662
+    assert bericht["budget_ok"] == 662
+    assert bericht["prompt_limit_ok"] == 662
+    assert bericht["eingabe_max"] <= 14000

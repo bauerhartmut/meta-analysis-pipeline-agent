@@ -1,0 +1,197 @@
+"""Schritt 74: Trockenlauf der 662 Volltext-Prompts (0 Modellaufrufe, kein Netz).
+
+Liest `yun662_volltext_set.json`, baut fuer jeden Record die Eingabe exakt wie
+der spaetere Lauf (654 x JATS-XML mit Tabellen, 8 x Markdown aus PMC5079604)
+und prueft: Ziel-Felder, Feldregel, Belegpflicht, Tabellen-IDs, Budget,
+Promptlimit und Abstention. Schreibt `prompt_hashes.jsonl`, `run_config.json`
+und `pruefung.json` in `run_yun662_volltext/`.
+
+Es gibt in diesem Skript **keinen** HTTP-Aufruf. Der Netzlauf folgt spaeter in
+einem eigenen Schritt und nur nach Freigabe.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO / "public_benchmark"))
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(SCRIPTS))
+
+from extended_benchmark import run_extended_extraction as R  # noqa: E402
+
+import jats_eingabe as E  # noqa: E402
+import jats_tabellen as JT  # noqa: E402
+
+AUS = ROOT / "audits" / "goldluecken_20261205"
+SET = AUS / "yun662_volltext_set.json"
+RECORDS = REPO / "public_benchmark" / "extended_benchmark" / "yun_full" / "records" / "yun699.jsonl"
+VOLL = REPO / "public_benchmark" / "extended_benchmark" / "records" / "yun699_volltext_v2.jsonl"
+XML = REPO / "public_benchmark" / "raw_data" / "yun_volltexte_20261121" / "xml"
+LAUF = ROOT / "experiments" / "v8" / "run_yun662_volltext"
+MODELL = "glm"
+EFFORT = "low"
+BUDGET = 14000
+BUDGET_INTERN = BUDGET - 256
+PROMPT_LIMIT = 60000
+
+
+def _modul(name: str, datei: str):
+    spez = importlib.util.spec_from_file_location(name, SCRIPTS / datei)
+    modul = importlib.util.module_from_spec(spez)
+    spez.loader.exec_module(modul)
+    return modul
+
+
+AB = _modul("ab52", "52_ab_lauf.py")
+BELEG = AB.BELEG
+
+
+def sha256(pfad: Path) -> str:
+    return hashlib.sha256(pfad.read_bytes()).hexdigest()
+
+
+def ziel(record: dict) -> str:
+    target = str(((record.get("timepoint") or {}).get("target")) or "").strip()
+    return "" if "not stated" in target.lower() else target
+
+
+def lade(pfad: Path) -> list[dict]:
+    return [json.loads(z) for z in pfad.read_text(encoding="utf-8").splitlines() if z.strip()]
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=LAUF)
+    args = parser.parse_args()
+
+    manifest = json.loads(SET.read_text(encoding="utf-8"))
+    records = {r["record_id"]: r for r in lade(RECORDS)}
+    voll = {r["record_id"]: r for r in lade(VOLL)}
+    ids = [z["record_id"] for z in manifest["records"]]
+    if len(ids) != 662 or len(set(ids)) != 662:
+        print(f"ABBRUCH: {len(ids)} IDs im Set", flush=True)
+        return 2
+    xml_text = {p.stem: p.read_text(encoding="utf-8", errors="replace") for p in XML.glob("*.xml")}
+    tabellen = {p.stem: JT.tabellen_aus_datei(p) for p in XML.glob("*.xml")}
+    texte = {}
+
+    zeilen = []
+    for z in manifest["records"]:
+        rid = z["record_id"]
+        rec = dict(records[rid])
+        rec["provenance"] = dict(rec.get("provenance") or {}, study_id=rid)
+        pmcid = str((rec.get("document") or {}).get("id") or "")
+        if z["route"] == "jats_xml":
+            text = S68_text(voll[rid], texte)
+            tabs = tabellen.get(pmcid, [])
+        else:
+            text = S68_text(rec, texte)
+            tabs = []
+        eingabe = E.baue_eingabe(rec, tabs, text, budget=BUDGET_INTERN,
+                                 felder_quelle="auftrag")
+        basis = dict(limit=PROMPT_LIMIT, absolute_counts=False, last_timepoint=False,
+                     target_timepoint=ziel(rec) or None, fallback=True,
+                     cell_timepoint=True, group_size_mode="aus", quellenzeile=True,
+                     n_explizit=False)
+        prompt = R.build_prompt(rec, eingabe["text"], **basis) + BELEG
+        tids = [str(tabs[i].get("id") or "") for i in eingabe["tabellen"]
+                if i < len(tabs)]
+        hat_tabellenquelle = any(f"(id {tid};" in prompt or f"(id {tid})" in prompt
+                                 for tid in tids if tid)
+        zeilen.append({
+            "record_id": rid,
+            "pmcid": pmcid,
+            "route": z["route"],
+            "eingabe_zeichen": eingabe["zeichen"],
+            "prompt_zeichen": len(prompt),
+            "absaetze": eingabe["absaetze"],
+            "tabellen_ids": tids,
+            "hat_zielfelder": "ZIEL-FELDER (" in prompt,
+            "hat_feldregel": "ZIEL-FELDER: nur die oben genannten" in prompt,
+            "hat_evidence": "Evidence (binding)" in prompt and "verbatim_quote" in prompt,
+            "hat_text_quelle": '\\"text\\"' in prompt,
+            "hat_tabellenquelle": hat_tabellenquelle,
+            "hat_abstain": "abstain" in prompt.lower(),
+            "budget_ok": eingabe["zeichen"] <= BUDGET,
+            "prompt_limit_ok": len(prompt) <= PROMPT_LIMIT,
+            "felder_wie_manifest": eingabe["ziel_felder"] == z["ziel_felder"],
+            "sha": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+        })
+
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    (args.out_dir / "prompt_hashes.jsonl").write_text(
+        "\n".join(json.dumps(z, ensure_ascii=False) for z in zeilen) + "\n", encoding="utf-8")
+    konfig = {
+        "modell": MODELL, "modell_id": R.MODELS[MODELL]["id"],
+        "max_tokens": R.MODELS[MODELL]["max_tokens"],
+        "temperature": 0.0, "reasoning_effort": EFFORT,
+        "records": len(zeilen), "auftraege": len(zeilen), "eingabe_budget": BUDGET,
+        "prompt_limit": PROMPT_LIMIT,
+        "faktor": "662 Volltext-Records: 654 JATS-XML mit Tabellen, 8 Markdown",
+        "set": str(SET.relative_to(REPO)).replace("\\", "/"),
+        "set_sha256": sha256(SET),
+        "records_sha256": sha256(RECORDS),
+        "system_sha256": hashlib.sha256(R.SYSTEM.encode("utf-8")).hexdigest(),
+        "reihenfolge": [z["record_id"] for z in zeilen],
+    }
+    (args.out_dir / "run_config.json").write_text(
+        json.dumps(konfig, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    groessen = sorted(z["prompt_zeichen"] for z in zeilen)
+    bericht = {
+        "records": len(zeilen), "auftraege": len(zeilen),
+        "je_route": {r: sum(1 for z in zeilen if z["route"] == r)
+                     for r in ("jats_xml", "markdown")},
+        "zielfelder_ok": sum(1 for z in zeilen if z["hat_zielfelder"] and z["hat_feldregel"]),
+        "felder_wie_manifest": sum(1 for z in zeilen if z["felder_wie_manifest"]),
+        "evidence_ok": sum(1 for z in zeilen if z["hat_evidence"]),
+        "text_quelle_ok": sum(1 for z in zeilen if z["hat_text_quelle"]),
+        "tabellenquelle_ok": sum(1 for z in zeilen
+                                if z["route"] == "markdown"
+                                or not z["tabellen_ids"] or z["hat_tabellenquelle"]),
+        "tabellen_records": sum(1 for z in zeilen if z["tabellen_ids"]),
+        "abstain_wort": sum(1 for z in zeilen if z["hat_abstain"]),
+        "budget_ok": sum(1 for z in zeilen if z["budget_ok"]),
+        "budget_ziel": BUDGET,
+        "prompt_limit_ok": sum(1 for z in zeilen if z["prompt_limit_ok"]),
+        "eingabe_min": min(z["eingabe_zeichen"] for z in zeilen),
+        "eingabe_max": max(z["eingabe_zeichen"] for z in zeilen),
+        "prompt_min": groessen[0], "prompt_median": groessen[len(groessen) // 2],
+        "prompt_max": groessen[-1],
+    }
+    (args.out_dir / "pruefung.json").write_text(
+        json.dumps({"bericht": bericht, "zeilen": zeilen}, ensure_ascii=False, indent=1) + "\n",
+        encoding="utf-8")
+    print(f"{bericht['records']} Records = {bericht['auftraege']} Auftraege "
+          f"{bericht['je_route']} | Zielfelder {bericht['zielfelder_ok']}/{len(zeilen)} | "
+          f"Felder wie Manifest {bericht['felder_wie_manifest']}/{len(zeilen)}")
+    print(f"Evidence {bericht['evidence_ok']}/{len(zeilen)} | Textquelle "
+          f"{bericht['text_quelle_ok']}/{len(zeilen)} | Tabellenquelle "
+          f"{bericht['tabellenquelle_ok']}/{len(zeilen)} | Abstain "
+          f"{bericht['abstain_wort']} (Wort im Quelltext, kein Fehler)")
+    print(f"Budget {bericht['budget_ok']}/{len(zeilen)} (Ziel {BUDGET}) | Promptlimit "
+          f"{bericht['prompt_limit_ok']}/{len(zeilen)} | Eingabe "
+          f"{bericht['eingabe_min']}-{bericht['eingabe_max']} | Prompt "
+          f"{bericht['prompt_min']}-{bericht['prompt_max']} "
+          f"(median {bericht['prompt_median']})")
+    return 0
+
+
+def S68_text(rec: dict, cache: dict[str, str]) -> str:
+    pfad = str((rec.get("document") or {}).get("path") or "")
+    if pfad not in cache:
+        datei = REPO / pfad
+        cache[pfad] = datei.read_text(encoding="utf-8", errors="replace") if datei.is_file() else ""
+    return cache[pfad]
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
