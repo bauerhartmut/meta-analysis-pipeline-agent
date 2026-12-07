@@ -246,14 +246,6 @@ def main() -> int:
         "modell_fn": modell_fn,
         "ausgeschlossen": ausgeschlossen,
         "ohne_antwort_ids": ohne_antwort,
-        "beispiele": {
-            "fp": {k: [e for e in fp_liste if e["klasse"] == k][:3] for k in fp_roh},
-            "skalen": skalen[:5],
-            "arm_paare": arm_paare[:3],
-            "gruppengroessen": gruppengroesse_anderer_arm[:3],
-            "fn": {k: [e for e in fn_liste if e["klasse"] == k][:3]
-                   for k in fn_klassen},
-        },
     }
     (args.out_dir / "yun699_v2_auswertung.json").write_text(
         json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -280,8 +272,9 @@ def main() -> int:
         "",
         "**Warum dieser Lauf?** Der 88er-Prompt (`69`) ist auf 645 Records vorbereitet "
         "und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des "
-        "gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in 12 Minuten "
-        "(≈ 2,3/Minute; Restlaufzeit 4,5–13,7 h). Nach 28 von 645 Antworten wurde er "
+        "gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in knapp 13 Minuten "
+        "(≈ 2,2/Minute; Restlaufzeit 4,7–13,7 h). Nach 28 von 645 "
+        "Antworten wurde er "
         "gestoppt und wird nicht automatisch fortgesetzt; ein Resume ist mit "
         "`69_yun699_lauf.py --workers 1` möglich, sobald die Quote es zulässt. "
         "Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen "
@@ -352,9 +345,9 @@ def main() -> int:
         "| Klasse | Anzahl | Bedeutung |",
         "| --- | ---: | --- |",
         f"| `wert_im_text` | {fp_roh.get('wert_im_text', 0)} | Zahl steht im Text, ist aber "
-        "nicht der Goldwert (Kontext-/Zeitpunktverwechslung) |",
-        f"| `rundung_oder_format` | {fp_roh.get('rundung_oder_format', 0)} | gerundete oder "
-        "anders formatierte Zahl |",
+        "nicht der Goldwert (Hypothese: Kontext- oder Zeitpunktverwechslung) |",
+        f"| `rundung_oder_format` | {fp_roh.get('rundung_oder_format', 0)} | Rundung, "
+        "Format oder Ziffernvertauschung (Scorer-Klasse) |",
         f"| `vorzeichen_abweichend` | {fp_roh.get('vorzeichen_abweichend', 0)} | Vorzeichen "
         "verloren oder erfunden |",
         f"| `wert_nicht_im_text` | {fp_roh.get('wert_nicht_im_text', 0)} | Zahl steht nicht "
@@ -374,14 +367,14 @@ def main() -> int:
         f"| `wert_im_text` | {wert_im_text} | Goldwert steht im Text, das Modell nannte "
         "einen anderen Wert |",
         f"| `nicht_zelle` | {nicht_zelle} | Goldwert steht im Text, wurde aber gar nicht "
-        "als Zelle erfasst (oft Tabellen/Fußnoten) |",
+        "als Zelle erfasst (Hypothese: Tabellen/Fußnoten; nicht je Fall geprüft) |",
         f"| `gold_nicht_belegt` | {unbelegt_fn} | Goldwert steht nicht im Text; mit dieser "
         "Quelle nicht lösbar (aus dem Modell-Recall herausgerechnet) |",
         f"| `kein_aufruf` | {kein_aufruf} | technischer Ausfall, keine Antwort |",
-        f"| `keine_zellen` | {fn_klassen.get('keine_zellen', 0)} | gültige, aber leere "
-        "Antwort |",
+        f"| `keine_zellen` | {fn_klassen.get('keine_zellen', 0)} | {kz.get('leer', 0)} leer, "
+        f"{kz.get('gefiltert', 0)} nach Zielfeld-Filter leer |",
         f"| `rundung_oder_format` | {fn_klassen.get('rundung_oder_format', 0)} | Zahl "
-        "gerundet/anders formatiert, daher kein exakter Treffer |",
+        "gerundet, anders formatiert oder Ziffern vertauscht (Scorer-Klasse) |",
         f"| `wert_nicht_im_text` | {fn_klassen.get('wert_nicht_im_text', 0)} | Zahl "
         "steht nicht im Text |",
         "",

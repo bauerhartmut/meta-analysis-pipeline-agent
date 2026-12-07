@@ -2,7 +2,7 @@
 
 **Ersatzmessung** (nicht der 88er-Prompt). Grundlage: `glm_volltext699_v2_20261121` (v2_timepoint_cb, 32k, 699 Records, Modell `glm`, 21.11.2026). 657 bewertbare Records; 42 ausgeschlossen (31 ohne Gold, 11 ohne eine einzige belegte Goldzahl, 0 ohne Text). 2749 Goldzellen, davon 2513 exakt im Text belegt.
 
-**Warum dieser Lauf?** Der 88er-Prompt (`69`) ist auf 645 Records vorbereitet und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in 12 Minuten (≈ 2,3/Minute; Restlaufzeit 4,5–13,7 h). Nach 28 von 645 Antworten wurde er gestoppt und wird nicht automatisch fortgesetzt; ein Resume ist mit `69_yun699_lauf.py --workers 1` möglich, sobald die Quote es zulässt. Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen V2-Volltextlauf: derselbe Zellvergleich auf demselben Gold, dieselbe Feld-/Arm-Struktur — aber V2-Prompt, nicht der 88er-Prompt.
+**Warum dieser Lauf?** Der 88er-Prompt (`69`) ist auf 645 Records vorbereitet und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in knapp 13 Minuten (≈ 2,2/Minute; Restlaufzeit 4,7–13,7 h). Nach 28 von 645 Antworten wurde er gestoppt und wird nicht automatisch fortgesetzt; ein Resume ist mit `69_yun699_lauf.py --workers 1` möglich, sobald die Quote es zulässt. Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen V2-Volltextlauf: derselbe Zellvergleich auf demselben Gold, dieselbe Feld-/Arm-Struktur — aber V2-Prompt, nicht der 88er-Prompt.
 
 **Abgrenzung:** kein Evidenz-Gatekeeper (V2-Antworten tragen keine Zitate); 36 Records aus 7 von 120 Dokumenten enthalten `[Table`-Marker, aber keine geprüften Tabellenstrukturen wie im 88er-Lauf. Die F1-Zahl ist nicht mit dem 88er-Lauf vergleichbar.
 
@@ -52,8 +52,8 @@ Modell-Recall ohne nicht belegbare Goldzellen (154) und ohne technische Ausfäll
 
 | Klasse | Anzahl | Bedeutung |
 | --- | ---: | --- |
-| `wert_im_text` | 328 | Zahl steht im Text, ist aber nicht der Goldwert (Kontext-/Zeitpunktverwechslung) |
-| `rundung_oder_format` | 21 | gerundete oder anders formatierte Zahl |
+| `wert_im_text` | 328 | Zahl steht im Text, ist aber nicht der Goldwert (Hypothese: Kontext- oder Zeitpunktverwechslung) |
+| `rundung_oder_format` | 21 | Rundung, Format oder Ziffernvertauschung (Scorer-Klasse) |
 | `vorzeichen_abweichend` | 3 | Vorzeichen verloren oder erfunden |
 | `wert_nicht_im_text` | 8 | Zahl steht nicht im Text (halluziniert oder aus anderer Quelle) |
 
@@ -66,11 +66,11 @@ Modell-Recall ohne nicht belegbare Goldzellen (154) und ohne technische Ausfäll
 | Klasse | Anzahl | Bedeutung |
 | --- | ---: | --- |
 | `wert_im_text` | 285 | Goldwert steht im Text, das Modell nannte einen anderen Wert |
-| `nicht_zelle` | 145 | Goldwert steht im Text, wurde aber gar nicht als Zelle erfasst (oft Tabellen/Fußnoten) |
+| `nicht_zelle` | 145 | Goldwert steht im Text, wurde aber gar nicht als Zelle erfasst (Hypothese: Tabellen/Fußnoten; nicht je Fall geprüft) |
 | `gold_nicht_belegt` | 154 | Goldwert steht nicht im Text; mit dieser Quelle nicht lösbar (aus dem Modell-Recall herausgerechnet) |
 | `kein_aufruf` | 78 | technischer Ausfall, keine Antwort |
-| `keine_zellen` | 43 | gültige, aber leere Antwort |
-| `rundung_oder_format` | 19 | Zahl gerundet/anders formatiert, daher kein exakter Treffer |
+| `keine_zellen` | 43 | 27 leer, 16 nach Zielfeld-Filter leer |
+| `rundung_oder_format` | 19 | Zahl gerundet, anders formatiert oder Ziffern vertauscht (Scorer-Klasse) |
 | `wert_nicht_im_text` | 8 | Zahl steht nicht im Text |
 
 Damit sind von 732 FN nur **500** echte Extraktionsfehler; 154 Modell-FN sind im Text nicht belegt. Insgesamt stehen 236 Goldzellen ohne wörtlichen Beleg da — darunter 66 richtige (abgeleitete) und 16 in technischen Ausfällen.

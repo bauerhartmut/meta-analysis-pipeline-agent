@@ -1,7 +1,7 @@
-"""Tests fuer das eingefrorene Yun-699-Set (Schritt 68).
+"""Tests fuer das Yun-699-Set (68) und die V2-Auswertung (71).
 
-Die 645er-Menge ist die Grundlage des Laufs. Getestet wird, dass sie
-deterministisch, vollstaendig und frei von ausgeschlossenen IDs ist.
+Geprueft werden Determinismus und Vollstaendigkeit der 645er-Menge, die
+Ausschlussregel und die Trennung von leerer Antwort und technischem Ausfall.
 """
 
 from __future__ import annotations
