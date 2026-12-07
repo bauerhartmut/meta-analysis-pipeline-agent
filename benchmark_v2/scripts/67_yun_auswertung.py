@@ -117,8 +117,8 @@ def lade_antworten(pfade: list[Path], arm: str | None = None) -> dict[str, str]:
 
 
 def pruefe_herkunft(pfade: list[Path], out_dir: str, manifest: dict,
-                    diagnose: bool) -> str:
-    """Leerer String, wenn der Bericht aus dem belegten Lauf stammt; sonst Grund.
+                    diagnose: bool) -> tuple[str, str]:
+    """(Grund, Art). Grund leer heisst schreiben; Art ist `offiziell` oder `diagnose`.
 
     Der offizielle Bericht darf nur aus `run_yun_clean/antworten.jsonl` entstehen
     und nur, wenn `run_config.json` zum aktuellen Manifest gehoert und jede
@@ -129,20 +129,21 @@ def pruefe_herkunft(pfade: list[Path], out_dir: str, manifest: dict,
     if not (len(pfade) == 1 and pfade[0].resolve() == offiziell):
         if Path(out_dir).resolve() == AUS.resolve():
             return ("Fremde Antwortdateien duerfen den offiziellen Bericht nicht "
-                    "ueberschreiben; bitte --out-dir auf ein temporaeres Verzeichnis setzen.")
+                    "ueberschreiben; bitte --out-dir auf ein temporaeres Verzeichnis setzen.",
+                    "diagnose")
         if not diagnose:
             return ("Fremde Antwortdateien nur mit --diagnose "
-                    "(Diagnoselauf, kein offizieller Bericht).")
-        return ""
+                    "(Diagnoselauf, kein offizieller Bericht).", "diagnose")
+        return "", "diagnose"
     konfig = LAUF / "run_config.json"
     if not konfig.is_file():
-        return f"run_config.json fehlt; der Lauf ist nicht belegt ({konfig})."
+        return f"run_config.json fehlt; der Lauf ist nicht belegt ({konfig}).", "offiziell"
     cfg = json.loads(konfig.read_text(encoding="utf-8"))
     if cfg.get("manifest_sha256") != sha256(MANIFEST):
-        return "run_config.json gehoert zu einem anderen Manifest."
+        return "run_config.json gehoert zu einem anderen Manifest.", "offiziell"
     if cfg.get("records") != manifest["verbleibend"]:
         return (f"run_config.json nennt {cfg.get('records')} Records, "
-                f"das Manifest {manifest['verbleibend']}.")
+                f"das Manifest {manifest['verbleibend']}.", "offiziell")
     zeilen = lade_zeilen(pfade)
     for z in manifest["records"]:
         d = zeilen.get(z["record_id"])
@@ -150,11 +151,11 @@ def pruefe_herkunft(pfade: list[Path], out_dir: str, manifest: dict,
             continue
         if d.get("model") != "glm" or d.get("arm") != "Y":
             return (f"Antwortzeile {z['record_id']} stammt nicht aus diesem Lauf "
-                    f"(model={d.get('model')}, arm={d.get('arm')}).")
+                    f"(model={d.get('model')}, arm={d.get('arm')}).", "offiziell")
         if d.get("route") != z["route"]:
             return (f"Antwortzeile {z['record_id']} hat route={d.get('route')}, "
-                    f"das Manifest {z['route']}.")
-    return ""
+                    f"das Manifest {z['route']}.", "offiziell")
+    return "", "offiziell"
 
 
 def route(record: dict, xml: set[str]) -> str:
@@ -512,7 +513,7 @@ def main() -> int:
     if not records:
         print("ABBRUCH: keine Records ausgewaehlt", flush=True)
         return 2
-    herkunft = pruefe_herkunft(pfade, args.out_dir, manifest, args.diagnose)
+    herkunft, art = pruefe_herkunft(pfade, args.out_dir, manifest, args.diagnose)
     if herkunft:
         print(f"ABBRUCH: {herkunft}", flush=True)
         return 2
@@ -559,6 +560,7 @@ def main() -> int:
 
     bericht = {
         "stand": "pipeline-v1-0.98f1",
+        "herkunft": art,
         "manifest": {
             "pfad": str(MANIFEST.relative_to(REPO)).replace("\\", "/"),
             "sha256": sha256(MANIFEST),
@@ -606,12 +608,15 @@ def main() -> int:
 
     lf = lauf_bericht.get("lauf_bericht") or {}
     md = [
-        "# Yun-Benchmark — Gesamtauswertung der eingefrorenen Pipeline",
+        ("# Yun-Benchmark — Gesamtauswertung der eingefrorenen Pipeline"
+         if art == "offiziell" else
+         "# Yun-Benchmark — DIAGNOSELAUF (nicht der offizielle Bericht)"),
         "",
         f"Stand `pipeline-v1-0.98f1` auf der bereinigten Menge "
         f"(`yun_benchmark_clean_set.json`, sha256 `{bericht['manifest']['sha256'][:16]}…`): "
         f"{len(records)} Records, {manifest['ausgeschlossen_anzahl']} ausgeschlossen, "
-        f"{len(manifest.get('zellen_ausgeschlossen') or [])} Zellen ausgeschlossen.",
+        f"{len(manifest.get('zellen_ausgeschlossen') or [])} Zellen ausgeschlossen. "
+        f"Herkunft: `{art}`.",
         "",
         "Nachbearbeitung wie im Lauf: Zellen lesen, auf die Ziel-Felder des Auftrags "
         "filtern, Belege pruefen (`evidenz.filtere`), dann bewerten. Gold, Scorer und "
