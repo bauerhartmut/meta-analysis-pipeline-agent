@@ -88,12 +88,17 @@ def bewerte_material(rec: dict, zellen: list[dict], kaputt: bool, material: str,
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=AUS)
+    parser.add_argument("--lauf", type=Path, default=LAUF,
+                        help="Verzeichnis mit antworten.jsonl (Standard: Variantenlauf)")
+    parser.add_argument("--ausgabe", default="yun662_variante_auswertung",
+                        help="Stammname fuer JSON und Markdown im out-dir")
     args = parser.parse_args()
+    lauf = args.lauf
     args.out_dir.mkdir(parents=True, exist_ok=True)
     if S67.selbsttest() != 0:
         print("ABBRUCH: Selbsttest des Scorers nicht bestanden", flush=True)
         return 2
-    if not LAUF.joinpath("antworten.jsonl").exists():
+    if not lauf.joinpath("antworten.jsonl").exists():
         print("ABBRUCH: antworten.jsonl fehlt", flush=True)
         return 2
 
@@ -103,7 +108,7 @@ def main() -> int:
     tabellen = {p.stem: JT.tabellen_aus_datei(p) for p in XML.glob("*.xml")}
 
     letzte: dict[str, dict] = {}
-    for z in lade(LAUF / "antworten.jsonl"):
+    for z in lade(lauf / "antworten.jsonl"):
         letzte[z["record_id"]] = z
     if not letzte:
         print("ABBRUCH: keine Antworten", flush=True)
@@ -184,14 +189,14 @@ def main() -> int:
     stufe2 = auswerten(je_m, "material", mit_unbelegt=False)
     basis = json.loads(BASIS.read_text(encoding="utf-8")) if BASIS.exists() else None
     bericht = {
-        "stand": "2026-12-07", "lauf": LAUF.name, "set": SET.name,
+        "stand": "2026-12-07", "lauf": lauf.name, "set": SET.name,
         "antworten_zeilen": len(letzte), "ohne_antwort_ids": sorted(ausfall),
         "records_ohne_antwort": len(fehlend),
         "stufe1_gesamt": stufe1, "stufe2_material": stufe2,
         "baseline_v2_662": ({k: basis[k] for k in ("records", "goldzellen", "gesamt")}
                             if basis else None),
     }
-    (args.out_dir / "yun662_variante_auswertung.json").write_text(
+    (args.out_dir / f"{args.ausgabe}.json").write_text(
         json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     def zeile(name: str, s: dict, n: int) -> str:
@@ -201,7 +206,7 @@ def main() -> int:
     md = [
         "# 662er-Variantenlauf: zweistufige Auswertung",
         "",
-        f"Grundlage: `{LAUF.name}` mit {len(letzte)} Antworten; Scorer aus `71`, "
+        f"Grundlage: `{lauf.name}` mit {len(letzte)} Antworten; Scorer aus `71`, "
         "Textbasis wie in `75` (Markdown v2 + JATS-Tabellen). Kein neuer Modellaufruf.",
         "",
         "## Stufe 1: alle Goldzellen (662 Records, 2.759 Zellen)",
@@ -260,7 +265,7 @@ def main() -> int:
            "gerouteten Material als Text vorkommt; das ist eine Obergrenze der "
            "Belegbarkeit, keine Zell-zu-Zell-Zuordnung.",
            "- Vollstaendige FP/FN-Listen stehen in der JSON.", ""]
-    (args.out_dir / "yun662_variante_auswertung.md").write_text(
+    (args.out_dir / f"{args.ausgabe}.md").write_text(
         "\n".join(md) + "\n", encoding="utf-8", newline="\n")
 
     for name, s in (("Gesamt", stufe1), ("Material", stufe2)):
