@@ -185,6 +185,14 @@
    "precision": 0.875,
    "recall": 0.84,
    "f1": 0.8571
+  },
+  "xml51": {
+   "tp": 190,
+   "fp": 2,
+   "fn": 2,
+   "precision": 0.9896,
+   "recall": 0.9896,
+   "f1": 0.9896
   }
  },
  "reproduzierbarkeit_kern73": {

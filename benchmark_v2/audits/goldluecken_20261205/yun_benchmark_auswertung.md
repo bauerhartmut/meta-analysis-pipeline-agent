@@ -65,11 +65,15 @@ Gemessen an den **behaltenen** Zellen (nach Ziel-Filter und Gatekeeper). Eine ve
 | `d8c3e745` | PMC5113250 | `intervention_group_size` | 230 | 209 |
 | `d8c3e745` | PMC5113250 | `comparator_group_size` | 226 | 200 |
 
+Die 2 `nicht_klassifiziert`-Zellen im Einzelnen: `ac433191` `intervention_group_size` (Gold 23, Modell 20), `ac433191` `comparator_group_size` (Gold 25, Modell 23).
+
 ## 4. Fehleranalyse
 
 Verbleibend: **11 FP** und **19 FN**.
 
 ### 4.1 False Positives
+
+`wert_im_text`: die Zahl steht im Dokument, ist aber nicht der Goldwert dieses Feldes. `nicht_zelle`: zu diesem Feld gab es keine Zelle. `keine_zellen`: der Record lieferte eine leere Zellenliste. Die Klasse `arm_vertauscht` kann der Scorer nicht vergeben, weil der Arm im Feldnamen steht; Vertauschungen zaehlt Abschnitt 3.2 separat. Eine Zelle kann deshalb dort als Vertauschung und hier als `wert_im_text` stehen (`ac433191`).
 
 | Record | Feld | Arm | Modellwert | Gold (naechster) | Klasse |
 | --- | --- | --- | ---: | ---: | --- |
@@ -86,6 +90,8 @@ Verbleibend: **11 FP** und **19 FN**.
 | `d8c3e745` | `comparator_group_size` | comparator | 200 | 226.0 | `wert_im_text` |
 
 ### 4.2 False Negatives
+
+Klassen wie in 4.1.
 
 | Record | Feld | Arm | Goldwert | Modellwert | Klasse |
 | --- | --- | --- | ---: | ---: | --- |
@@ -128,6 +134,8 @@ Derselbe Prompt (SHA-identisch), dieselben 73 Records, zwei Laeufe: der eingefro
 | dieser Lauf | 275 | 5 | 11 | 0.9717 |
 
 **4** Zellen kippten von richtig zu falsch, **0** umgekehrt — bei identischem Prompt ist das Antwortvarianz des Modells bei Temperatur 0, kein Unterschied der Pipeline. Der Gesamtwert 0,9548 ist deshalb nicht mit 0,9789 zu vergleichen, ohne diesen Schritt zu nennen.
+
+Die 51 adjudizierten XML-Records ergeben in diesem Lauf 190/2/2 (F1 0.9896) — exakt der veroeffentlichte Stand 190/2/2. Der Unterschied des 73er-Kerns sitzt allein in `22296cde` (PDF).
 
 Auch die Sampling-Parameter sind in allen drei `run_config.json` gleich: Modell `glm` (`gwdg/glm-5.3`), `max_tokens` 24000, `temperature` 0.0, `reasoning_effort` `low`, System-Prompt sha256 `d16dfd4f…`, `workers` 1. Der Unterschied ist also weder Prompt noch Einstellung.
 

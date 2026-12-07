@@ -402,8 +402,8 @@ def kern_vergleich(ids: set[str], je_neu: dict[str, dict], nach_id: dict[str, di
     """Derselbe Prompt, zwei Laeufe: welche Zellen kippen?
 
     Der 73er-Kern hat einen publizierten Stand (279/5/7). Weicht dieser Lauf ab,
-    ist das Antwortvarianz des Gateways, kein Pipeline-Unterschied — die
-    Prompts sind byte-identisch. Ohne die alten Antwortdateien: None.
+    ist das Antwortvarianz des Modells, kein Pipeline-Unterschied — Prompts und
+    Sampling-Parameter sind identisch. Ohne die alten Antwortdateien: None.
     """
     alt = lade_antworten([LAUF_XML / "antworten.jsonl", LAUF_PDF / "antworten.jsonl"])
     if not alt or any(rid not in alt for rid in ids):
@@ -620,7 +620,9 @@ def main() -> int:
         rid for rid in kern_ids if rid in je and route(nach_id[rid], xml) == "pdf"}
     je_kern = {rid: je[rid] for rid in je if rid in kern}
     je_rest = {rid: je[rid] for rid in je if rid not in kern}
+    je_xml51 = {rid: je[rid] for rid in adj["valid_kern_records"] if rid in je}
     kern_sum, rest_sum = summiere(je_kern), summiere(je_rest)
+    xml51_sum = summiere(je_xml51)
     vergleich = kern_vergleich(set(je_kern), je, nach_id, gj, xml, jt, pdf_cache, textcache)
     arm_werte = arme(je)
     tausch = vertauschungen(je)
@@ -662,7 +664,8 @@ def main() -> int:
         "records_ausgewertet": len(records),
         "fehlend": fehlend,
         "gesamt": gesamt, "jats_xml": jats, "pdf": pdf,
-        "teilmengen": {"kern73": kern_sum, "rest15": rest_sum},
+        "teilmengen": {"kern73": kern_sum, "rest15": rest_sum,
+                       "xml51": xml51_sum},
         "reproduzierbarkeit_kern73": vergleich,
         "arme": arm_werte,
         "vertauschungen": tausch,
@@ -839,6 +842,12 @@ def main() -> int:
                + ", ".join(f"`{e['record_id'][-8:]}`/{e['feld']} Gold {e['gold']:g} "
                            f"gegen Modell {e['modellwert']:g}"
                            for e in n["spaltenkopf_statt_zeilen_n"][:10]) + ".", ""]
+    nicht_klass = [e for e in n["details"] if e["befund"] == "nicht_klassifiziert"]
+    if nicht_klass:
+        md += [f"Die {len(nicht_klass)} `nicht_klassifiziert`-Zellen im Einzelnen: "
+               + ", ".join(f"`{e['record_id'][-8:]}` `{e['feld']}` (Gold "
+                           f"{e['gold']:g}, Modell {e['modellwert']:g})"
+                           for e in nicht_klass) + ".", ""]
 
     md += [
         "## 4. Fehleranalyse",
@@ -846,6 +855,14 @@ def main() -> int:
         f"Verbleibend: **{len(fp_liste)} FP** und **{len(fn_liste)} FN**.",
         "",
         "### 4.1 False Positives",
+        "",
+        "`wert_im_text`: die Zahl steht im Dokument, ist aber nicht der Goldwert "
+        "dieses Feldes. `nicht_zelle`: zu diesem Feld gab es keine Zelle. "
+        "`keine_zellen`: der Record lieferte eine leere Zellenliste. Die Klasse "
+        "`arm_vertauscht` kann der Scorer nicht vergeben, weil der Arm im "
+        "Feldnamen steht; Vertauschungen zaehlt Abschnitt 3.2 separat. Eine Zelle "
+        "kann deshalb dort als Vertauschung und hier als `wert_im_text` stehen "
+        "(`ac433191`).",
         "",
     ]
     if fp_liste:
@@ -857,7 +874,7 @@ def main() -> int:
                  f"`{e['klasse']}` |" for e in fp_liste], ""]
     else:
         md += ["Keine. Alle behaltenen Zellen entsprechen einem Goldwert.", ""]
-    md += ["### 4.2 False Negatives", ""]
+    md += ["### 4.2 False Negatives", "", "Klassen wie in 4.1.", ""]
     if fn_liste:
         md += ["| Record | Feld | Arm | Goldwert | Modellwert | Klasse |",
                "| --- | --- | --- | ---: | ---: | --- |",
@@ -905,6 +922,16 @@ def main() -> int:
             "ohne diesen Schritt zu nennen.",
             "",
         ]
+        soll = adj["messung_bereinigt"]
+        exakt = all(xml51_sum[k] == soll[k] for k in ("tp", "fp", "fn"))
+        md += [f"Die {len(je_xml51)} adjudizierten XML-Records ergeben in diesem Lauf "
+               f"{xml51_sum['tp']}/{xml51_sum['fp']}/{xml51_sum['fn']} "
+               f"(F1 {xml51_sum['f1']:.4f})"
+               + (f" — exakt der veroeffentlichte Stand "
+                  f"{soll['tp']}/{soll['fp']}/{soll['fn']}. Der Unterschied des "
+                  "73er-Kerns sitzt allein in `22296cde` (PDF)."
+                  if exakt else
+                  f"; veroeffentlicht {soll['tp']}/{soll['fp']}/{soll['fn']}."), ""]
         if vergleich["parameter_gleich"] and not vergleich["parameter_abweichend"]:
             p = vergleich["parameter_gleich"]
             md += [f"Auch die Sampling-Parameter sind in allen drei `run_config.json` "
