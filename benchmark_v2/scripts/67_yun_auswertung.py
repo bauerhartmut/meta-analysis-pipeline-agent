@@ -277,9 +277,13 @@ def vertauschungen(je: dict[str, dict]) -> dict:
                 halbe.append({"record_id": rid, "basis": basis,
                               "gold_intervention": gi, "gold_comparator": gc,
                               "modell_intervention": pi, "modell_comparator": pc})
+    paar_schluessel = {(e["record_id"], e["basis"]) for e in paare}
+    in_paar = [e for e in zellen
+               if (e["record_id"], e["feld"].split("_", 1)[1]) in paar_schluessel]
     return {
         "zellvertauschungen": zellen,
         "zellvertauschungen_anzahl": len(zellen),
+        "zellvertauschungen_in_paarvertauschung": len(in_paar),
         "paarvertauschungen": paare,
         "paarvertauschungen_anzahl": len(paare),
         "halbe_vertauschungen": halbe,
@@ -391,7 +395,7 @@ def zellbilanz(je: dict[str, dict]) -> dict:
 
 
 def selbsttest() -> int:
-    """Scorer gegen zwei veroeffentlichte Zahlen; ohne Treffer kein Bericht."""
+    """Scorer gegen drei veroeffentlichte Zahlen; ohne Treffer kein Bericht."""
     ok = True
     snap = ROOT / "snapshots" / "2026-12-05_2134" / "records.jsonl"
     records = ([json.loads(z) for z in snap.read_text(encoding="utf-8").splitlines() if z.strip()]
@@ -571,7 +575,7 @@ def main() -> int:
         "antworten": [{"pfad": str(p), "sha256": sha256(p) if p.is_file() else "",
                        "zeilen": len(lade_antworten([p]))} for p in pfade],
         "lauf": lauf_bericht,
-        "vollstaendig": len(records) == manifest["verbleibend"],
+        "vollstaendig": art == "offiziell" and len(records) == manifest["verbleibend"],
         "records_erwartet": manifest["verbleibend"],
         "records_ausgewertet": len(records),
         "fehlend": fehlend,
@@ -589,7 +593,10 @@ def main() -> int:
             "Arm-Vertauschung heisst: der Wert steht exakt am anderen Arm desselben "
             "Feldes. Ein Wert, der an beiden Armen gedruckt ist, wird nicht gezaehlt. "
             "Ein einseitiger Treffer auf den anderen Arm kann bei kleinen ganzzahligen "
-            "N ein Zufall sein; belastbar ist nur der vollstaendige Paartausch.",
+            "N ein Zufall sein; belastbar ist der vollstaendige Paartausch.",
+            "Die Vertauschungsanalyse zaehlt nur behaltene Zellen; eine vertauschte "
+            "Zelle, die der Gatekeeper verwirft, erscheint als FN, nicht als "
+            "Vertauschung.",
             "Spaltenkopf-N und Zeilen-N werden aus der gedruckten Tabelle gelesen; "
             "steht dieselbe Zahl an beiden Stellen, lautet die Quelle `beides`.",
             "Der Gatekeeper prueft die Herkunft, nicht die fachliche Richtigkeit.",
@@ -632,8 +639,11 @@ def main() -> int:
         f"- Zustaende: {lf.get('zaehler', '—')}",
         f"- Zellen: {zellen.get('roh', 0)} gelesen, {zellen.get('nach_zielfilter', 0)} "
         f"nach dem Ziel-Filter, {zellen.get('behalten', 0)} vom Gatekeeper behalten.",
-        f"- Vollstaendig: {'ja' if bericht['vollstaendig'] else 'NEIN'} "
-        f"({len(records)} von {manifest['verbleibend']} Records)",
+        (f"- Vollstaendig: ja ({len(records)} von {manifest['verbleibend']} Records)"
+         if bericht["vollstaendig"] else
+         (f"- Vollstaendigkeit: nicht bewertet (Diagnoselauf, {len(records)} von "
+          f"{manifest['verbleibend']} Records)" if art == "diagnose" else
+          f"- Vollstaendig: NEIN ({len(records)} von {manifest['verbleibend']} Records)")),
         "",
         "## 2. Gesamtmetriken",
         "",
@@ -663,14 +673,21 @@ def main() -> int:
         "",
         "### 3.2 Arm-Vertauschungen",
         "",
-        f"- Zellebene: **{t['zellvertauschungen_anzahl']}** — der Wert einer behaltenen "
-        "Zelle entspricht dem Gold des anderen Arms und nicht dem eigenen.",
-        f"- Paarebene (beide Arme des Feldes vollstaendig vertauscht): "
+        "Gemessen an den **behaltenen** Zellen (nach Ziel-Filter und Gatekeeper). Eine "
+        "vertauschte Zelle, die der Gatekeeper verwirft, erscheint hier nicht als "
+        "Vertauschung, sondern als FN. Eine Zellvertauschung ist **eine der FP**, "
+        "keine zusaetzliche Fehlerklasse.",
+        "",
+        f"- Zellebene (jede behaltene Zelle einzeln): **{t['zellvertauschungen_anzahl']}**, "
+        f"davon **{t.get('zellvertauschungen_in_paarvertauschung', 0)}** Teil eines "
+        "vollstaendigen Paartauschs. Der Wert entspricht dem Gold des anderen Arms "
+        "und nicht dem eigenen.",
+        f"- Paarebene (beide Arme des Feldes vorliegend und vollstaendig vertauscht): "
         f"**{t['paarvertauschungen_anzahl']}**.",
-        f"- Einseitig (genau eine Seite gleich dem anderen Arm): "
-        f"**{t['halbe_vertauschungen_anzahl']}** — bei kleinen ganzzahligen N "
-        "auch zufaellig moeglich, deshalb nur der vollstaendige Paartausch zaehlt "
-        "als Vertauschung.",
+        f"- Einseitig (beide Arme liegen vor, genau eine Seite gleich dem anderen "
+        f"Arm): **{t['halbe_vertauschungen_anzahl']}** — ein einseitiger Treffer ist "
+        "schwach (bei kleinen ganzzahligen N auch Zufall), der vollstaendige "
+        "Paartausch ist der belastbare Fall.",
         "",
     ]
     if t["zellvertauschungen"]:
