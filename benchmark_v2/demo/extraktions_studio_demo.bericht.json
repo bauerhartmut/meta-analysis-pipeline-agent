@@ -1,7 +1,7 @@
 {
- "stand": "2026-12-07T22:48:18",
+ "stand": "2026-12-07T22:53:50",
  "datei": "D:/daswu/AIResearch/benchmark_v2/demo/extraktions_studio_demo.html",
- "bytes": 2778418,
+ "bytes": 2779506,
  "szenen": 40,
  "fehlend": [],
  "themen": {
@@ -18,7 +18,7 @@
   "fehlerfrei": 4
  },
  "kern": 0,
- "sha256": "4cdff3d6ec511d38e9b203f49b1a765a5c9e7c6cbdc105f9dd5aee63a69dda62",
+ "sha256": "1e89f94c5ada1728b802ba699c680f2f5f2b4c9b8e6db1fceb648a19d50db3ce",
  "modellaufrufe": 0,
  "netz": false
 }

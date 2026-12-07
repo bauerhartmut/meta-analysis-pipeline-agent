@@ -167,7 +167,7 @@ def main() -> int:
     shim = """
 <div id="export-banner">Statischer Export &middot; %%SZENEN%% Szenen &middot; offline, keine Serververbindung</div>
 <style>
-  #export-banner{position:fixed;left:12px;bottom:10px;z-index:99;padding:6px 10px;
+  #export-banner{position:fixed;right:14px;bottom:74px;z-index:99;padding:6px 10px;
     border-radius:999px;background:#0d1117;border:1px solid #30363d;color:#8b949e;
     font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.92}
 </style>
@@ -194,11 +194,16 @@ def main() -> int:
     return echt ? echt(url, opt) : antwort({}, 404);
   };
   document.addEventListener("DOMContentLoaded", function(){
+    /* Nur den Ordner-Block ausblenden, nie das <aside>: das ist eine
+       Grid-Spalte, und ein verstecktes <aside> verschiebt das ganze Layout. */
     var ordner = document.getElementById("ordner");
     if(ordner){
-      var box = ordner.closest("section") || ordner.parentElement;
-      if(box) box.style.display = "none";
+      var titel = ordner.previousElementSibling;
+      if(titel && titel.tagName === "H3") titel.style.display = "none";
+      ordner.style.display = "none";
     }
+    var chip = document.getElementById("c-ordner");
+    if(chip) chip.style.display = "none";
     document.title = "Extraktions-Studio (Export)";
   });
 })();
