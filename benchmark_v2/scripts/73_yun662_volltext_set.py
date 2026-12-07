@@ -85,6 +85,7 @@ def main() -> int:
         print(f"ABBRUCH: {len(xml_cache)} XML, {len(koerper)} mit body", flush=True)
         return 2
 
+    nach_id = {r["record_id"]: r for r in records}
     behalten: list[dict] = []
     ausgeschlossen: list[dict] = []
     fehlend: list[str] = []
@@ -139,6 +140,18 @@ def main() -> int:
             "eingabe_zeichen": eingabe["zeichen"],
         })
 
+    # Dieselbe Rechnung mit der alten Abstract-Eingabe auf denselben 662
+    # Records; nur so ist der Volltext-Gewinn vergleichbar.
+    abs_cache: dict[str, str] = {}
+    abstract_input = 0
+    for z in behalten:
+        rec = dict(nach_id[z["record_id"]])
+        rec["provenance"] = dict(rec.get("provenance") or {}, study_id=z["record_id"])
+        e_abs = E.baue_eingabe(rec, [], S68.text_von(rec, abs_cache),
+                              budget=BUDGET_INTERN, felder_quelle="auftrag")
+        abstract_input += sum(1 for c in rec["gold"]["cells"]
+                              if treffer(e_abs["text"], f"{float(c['value']):g}"))
+
     # Doppelzaehlung ausschliessen: eine Goldzelle kann in Text und Tabelle stehen.
     zaehler = {
         "quelle_records": len(records),
@@ -189,8 +202,15 @@ def main() -> int:
         },
         "zaehler": zaehler,
         "vergleich_abstract": {
-            "records": 645, "goldzellen": 2719, "belegt": 2484, "fehlend": 235,
-            "quelle": "yun699_clean_set.json",
+            "auf_662": {
+                "goldzellen": sum(z["gold_zellen"] for z in behalten),
+                "im_input": abstract_input,
+                "quote": round(abstract_input / max(1, sum(z["gold_zellen"] for z in behalten)), 4),
+                "gewinn_input": sum(z["gold_input"] for z in behalten) - abstract_input,
+                "gewinn_material": sum(z["gold_material"] for z in behalten) - abstract_input,
+            },
+            "basis_645": {"records": 645, "goldzellen": 2719, "belegt": 2484,
+                          "fehlend": 235, "quelle": "yun699_clean_set.json"},
         },
         "records": behalten,
         "ausgeschlossen": ausgeschlossen,
@@ -203,9 +223,12 @@ def main() -> int:
           f"| im Input {zaehler['goldzellen_input']} "
           f"({100 * zaehler['goldzellen_input'] / max(1, zaehler['goldzellen_verbleibend']):.1f} %) "
           f"| in Tabellen {zaehler['goldzellen_tabellen']}")
+    va = bericht["vergleich_abstract"]["auf_662"]
     print(f"ausgeschlossen {zaehler['ausgeschlossen']} {zaehler['je_grund']} | "
           f"Tabellen gesamt {bericht['quelle']['tabellen']} | "
-          f"Abstract-Basis 2484/2719 (91,4 %)")
+          f"Abstract-Input auf 662: {va['im_input']}/{va['goldzellen']} "
+          f"({100 * va['quote']:.1f} %) | Gewinn Input {va['gewinn_input']}, "
+          f"Material {va['gewinn_material']}")
     return 0
 
 

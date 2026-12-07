@@ -59,3 +59,14 @@ def test_trockenlauf_baut_alle_662_prompts(tmp_path, monkeypatch):
     assert bericht["budget_ok"] == 662
     assert bericht["prompt_limit_ok"] == 662
     assert bericht["eingabe_max"] <= 14000
+
+
+def test_v2_baseline_auf_662_ist_buchhalterisch_sauber(tmp_path, monkeypatch):
+    s75 = lade("yun75", "75_yun662_v2_baseline.py")
+    monkeypatch.setattr(sys, "argv", ["75", "--out-dir", str(tmp_path)])
+    assert s75.main() == 0
+    b = json.loads((tmp_path / "yun662_v2_baseline.json").read_text(encoding="utf-8"))
+    assert (b["gesamt"]["tp"], b["gesamt"]["fp"], b["gesamt"]["fn"]) == (2023, 360, 736)
+    assert b["gesamt"]["tp"] + b["gesamt"]["fn"] == 2759
+    assert sum(b["fn_klassen"].values()) == 736
+    assert b["records"] == 662

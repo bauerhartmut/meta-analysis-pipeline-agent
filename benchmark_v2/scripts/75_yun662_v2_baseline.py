@@ -14,6 +14,7 @@ Aufruf: `.venv/bin/python benchmark_v2/scripts/75_yun662_v2_baseline.py`
 
 from __future__ import annotations
 
+import argparse
 import importlib.util
 import json
 import sys
@@ -53,6 +54,10 @@ def lade(pfad: Path) -> list[dict]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out-dir", type=Path, default=AUS)
+    args = parser.parse_args()
+    args.out_dir.mkdir(parents=True, exist_ok=True)
     if S67.selbsttest() != 0:
         print("ABBRUCH: Selbsttest des Scorers nicht bestanden", flush=True)
         return 2
@@ -121,7 +126,7 @@ def main() -> int:
         "vergleich_657": {"tp": 2017, "fp": 360, "fn": 732,
                           "precision": 0.8485, "recall": 0.7337, "f1": 0.787},
     }
-    (AUS / "yun662_v2_baseline.json").write_text(
+    (args.out_dir / "yun662_v2_baseline.json").write_text(
         json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
     md = [
@@ -183,7 +188,7 @@ def main() -> int:
         "- Vollständige FP/FN-Listen stehen in der JSON.",
         "",
     ]
-    (AUS / "yun662_v2_baseline.md").write_text("\n".join(md) + "\n",
+    (args.out_dir / "yun662_v2_baseline.md").write_text("\n".join(md) + "\n",
                                                encoding="utf-8", newline="\n")
     print(f"{len(je)} Records | TP {gesamt['tp']} FP {gesamt['fp']} FN {gesamt['fn']} "
           f"P {gesamt['precision']:.4f} R {gesamt['recall']:.4f} F1 {gesamt['f1']:.4f}")

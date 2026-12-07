@@ -8,9 +8,11 @@
   },
   "zielfelder_ok": 662,
   "felder_wie_manifest": 662,
+  "eingabe_wie_manifest": 662,
+  "tabellen_wie_manifest": 662,
   "evidence_ok": 662,
   "text_quelle_ok": 662,
-  "tabellenquelle_ok": 662,
+  "tabellenquelle_ok": 534,
   "tabellen_records": 534,
   "abstain_wort": 14,
   "budget_ok": 662,
@@ -47,6 +49,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "23cc6c34f654ff458294b3ff65026f75a2f117663e1af76d757c3e71de6c0c87"
   },
   {
@@ -73,6 +77,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "48cac56b53cf6f57f4b63ac940e21881e3d1093d494041b3a9c8d61ee5909e3d"
   },
   {
@@ -99,6 +105,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9f08bd333607703f0aa43f74a4a3d721cbc2c8a1b9961f3bdf5e79509bacc581"
   },
   {
@@ -118,6 +126,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "787c4a9c7192d29b8f00b852169fab2f1e71dc117d769bc818754f31c2fd6b92"
   },
   {
@@ -137,6 +147,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e93ef2c00d5d645f37248426d55428c8320de3575d70f85be682abe7bbb01286"
   },
   {
@@ -156,6 +168,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "272fc179b29accaea483d5dbd2385f379443fa914667a348cf84026a500b2e40"
   },
   {
@@ -175,6 +189,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eb4641bc2cde51a1ad8dfd1ab413ab2dfa5a97e7c340d344d217e6efc8505eff"
   },
   {
@@ -199,6 +215,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "63dabdb8544ef31ed8ee029beba1eee7d3a7fee47fdd0f78b7241045c3fb2121"
   },
   {
@@ -223,6 +241,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "34464be443f16070f3101c4aebc0e3b10a25de120b83057ed808ec9fd5a4f623"
   },
   {
@@ -247,6 +267,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "192098af639cdfe7216eb0662caf1270edd171a3135b1541200972870f825348"
   },
   {
@@ -271,6 +293,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e50ed37d38861e1cbc7c35567de70470ee8f8a83c5dbe6264a9b05614e3d71e9"
   },
   {
@@ -295,6 +319,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f89628785393383712fb8c33231c013011266fb31909b031cc02074ea2fbffac"
   },
   {
@@ -317,6 +343,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ae5f75f6a4a41603ab812542ae66a262a00676e0e8f083123cd11e35580576d6"
   },
   {
@@ -339,6 +367,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e7f2cb9b1e4686d3d36d0d46f14ca3207b76922bde88b9065031b798025685b6"
   },
   {
@@ -361,6 +391,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f879aae801036f7744f37bea852417fbc734626a410f45c72dcd0c3f68964e4a"
   },
   {
@@ -383,6 +415,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c11d0e1c52b76369df587c622d638468fbf19b64663db46603fa5dbb2348a3b7"
   },
   {
@@ -405,6 +439,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5ea1b695978b62dde6dfa3f91a583751ae9eacf4440da97deabb98f2e82c3fe4"
   },
   {
@@ -427,6 +463,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f6f095dba7dc048c46b34bca60d7b5bcbcd51dfe68df56c87259f18a33859b4f"
   },
   {
@@ -449,6 +487,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e145f0958c413109cdae93d1afe96fac3932bd3803a5524a81e1cf955ae8a43f"
   },
   {
@@ -471,6 +511,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e00a963fbceeb36a6c6fe636c26e981326ad649f1099a156264dd0d0fb857f74"
   },
   {
@@ -493,6 +535,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a098c3b17f65cbf5b9b9597948716cf007fba102a19a21a02a5ef4664b2fb95f"
   },
   {
@@ -515,6 +559,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0d17f734212049d53c21331f9b263427137a787cf7575ea7668ee5e7cae90bbc"
   },
   {
@@ -538,6 +584,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1159b42e2f41b614688e5a5b318e7684e9ebfc3a156cbfcfd6b5277e267102ce"
   },
   {
@@ -561,6 +609,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "323883100f03ae5d2d86d9ee903fea34982f536419deaac3d026d1760ef52c8c"
   },
   {
@@ -584,6 +634,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4a0f528ab5c5f41388d555bd80e17ae192c347b2f7ed5062d35b1711b97897ae"
   },
   {
@@ -607,6 +659,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dce2783a49fbd4fe18e8f8b91f4d7fc1adc9be93417f614e61d119345784ab67"
   },
   {
@@ -630,6 +684,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5522dbf30f01400b8ed3f501972ece05eb4c4f84dda0f2a3ed6e638fad6cc8ea"
   },
   {
@@ -653,6 +709,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a5ac3293d68111e1748bb2fa53961380ba0bee528a2595c2a96263011d4963d1"
   },
   {
@@ -676,6 +734,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e35a260fadbf9161a4e0cbfe79954bfb4a288ded4ff01aad77e775884d3c0f75"
   },
   {
@@ -699,6 +759,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "046ccddd2e631b8d8620fceb2b83078ae04d0af28c9fbae4bf2c0f659cf65ffb"
   },
   {
@@ -722,6 +784,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a1808dae8127ff03cfc4b7efb5f462020cebb895dd668088767b6a420157ace2"
   },
   {
@@ -745,6 +809,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8eccf646d6335eea8d96fd015576a0ba8c1b87e69dadd34a378c23d0da9e77e5"
   },
   {
@@ -768,6 +834,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "af7fecd2276fd2af7e495a533a409eb7d8b03bfc716d41672a7bdcd709d6b06d"
   },
   {
@@ -791,6 +859,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d45763172e7960cabff9104f57482c799cfb7f77347b53b9c52172bbf2d93e07"
   },
   {
@@ -814,6 +884,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d6fcf1e2b3e0610d591c175b6c2346e101fae1fce023200abd1c460b06142d56"
   },
   {
@@ -837,6 +909,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7a73ec2becff55e6c2c9cbf8dd823e974a0fdb72af6d9257365dee398737c562"
   },
   {
@@ -860,6 +934,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6624d3f668a25ba2add21b4d38c6bc5ff343405ba1f902fb863a989f5991a679"
   },
   {
@@ -883,6 +959,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ccec81b4ae9f1f3df88cf03b87b0892774cdfeda234a891c0551a4c61e54ec97"
   },
   {
@@ -906,6 +984,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1e664cfcb4922bc8a03db27de3ab20090c7ef168b9d1ba243b860f2bd200c009"
   },
   {
@@ -929,6 +1009,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bd0f98595c930edb3aa10413f9e50bd5dc94bc47d6c77c00021923c31e31cca6"
   },
   {
@@ -952,6 +1034,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "293cc29326a44826f30963e994b858475c18a71c33d83c441e3fcf5d36c70c9c"
   },
   {
@@ -975,6 +1059,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f06aecbd617fdad5054f8a2696ecd83122c26d92a48fd4d0ccea6540b88f1746"
   },
   {
@@ -998,6 +1084,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f0e04b8c7b24c18f6c29b99e95f541ea4762c1defd1ff83c1e2e67142c1ef60b"
   },
   {
@@ -1023,6 +1111,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "038aa46456266117fa73b97bcbbead1a9a81ffbb2cd53e9b2b6c466c832c35d5"
   },
   {
@@ -1048,6 +1138,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ece6b9d2df2b0438853023f86890de69ef116d8dd16333c9d07a1c72014afa8f"
   },
   {
@@ -1073,6 +1165,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4454b8ccfd3b1d707cbd1a17b93535595324a536c18700d3349f39871c8c0f97"
   },
   {
@@ -1098,6 +1192,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c229b30c15474969486fad01adfb0f0f5cb70f367eb41c64c6b73bed0649f3c1"
   },
   {
@@ -1117,6 +1213,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "81cdac457abf30a03693d83302ac908c87c8958dc6ce309e19b6fef3364ecdb7"
   },
   {
@@ -1136,6 +1234,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5a4af9d6acc1b71023536454b6cb4d78c5b5c2e1d342585b2eef3dcca50bcbd7"
   },
   {
@@ -1155,6 +1255,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2d8ca8209dca784708e3987b40bc2810f7afe322264048966b9d65cdc407e720"
   },
   {
@@ -1174,6 +1276,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6587d3e4087978777f2d62e000c85b2a33884025ba8974158c0bc18648590b7e"
   },
   {
@@ -1193,6 +1297,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b7fc75d90c83456a7dae5d7d5fe555a85973743dcc6f6655eaea705eb0d83de"
   },
   {
@@ -1212,6 +1318,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3fec42e6c7b2a32c48d1eebd1818a4e870d1489d40b0faacca2276cd8d55b810"
   },
   {
@@ -1231,6 +1339,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dcf9371291718ee9b9e3db3196396e80beebaf3e0edbc6f8b1b1171d6da8c515"
   },
   {
@@ -1250,6 +1360,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4d518c7803d2437aec12920603878cfbd65f977fff6872a909c5ce1e3e52158d"
   },
   {
@@ -1269,6 +1381,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a97b23a13b1690470d62d42135ce34d1aaae4b043d33d8f41b8f837c30d8971c"
   },
   {
@@ -1288,6 +1402,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d407604c991976a6fe53b6bc6b6ed4f66838a044c69e61b303d3b314a4415f32"
   },
   {
@@ -1307,6 +1423,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c41636dc3dd5803c458f1c9088eefe1b84614defd62759a17a3230ab41cffb39"
   },
   {
@@ -1326,6 +1444,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ef1dabdea02b6b08aee3e7e98e4388256fea608a8fd98bce55f5fd98abd63e47"
   },
   {
@@ -1348,6 +1468,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7374cf9f942297c0c00fc0eb79eb845c8b93d53e863108b6732e1b113b0ca353"
   },
   {
@@ -1370,6 +1492,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "199bb4c6517312bbb42286c222ff6d0a5be44a5dc1bac5b2b043e8f89905f333"
   },
   {
@@ -1392,6 +1516,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "399448bb201ffed4ed515e4d1496ff557d07e919581c4b220e6ca60f59aea70a"
   },
   {
@@ -1414,6 +1540,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b64c42c3a5437f122b16832e3ca79d16c41d812b44e42407281ef891a1506bd"
   },
   {
@@ -1436,6 +1564,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "47ab2925f086a9cfb9be8b68ab6aacf2bee0cda1c4c30fb9251bf813f6abf650"
   },
   {
@@ -1458,6 +1588,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "80343d9d12386e3041239312ddf5a949dd797dbc4849bc89cafcfc30955b1632"
   },
   {
@@ -1483,6 +1615,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "88d614febec03841b5afa8288b129ec06017161389690cd029b3e29ce94437f7"
   },
   {
@@ -1508,6 +1642,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6e329b4431dd1f9d638a2931ea980aee56e300178963802fc20b5c4c5be32191"
   },
   {
@@ -1533,6 +1669,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d0c5884f819b29a10d079cc27a41a2f3f52b880435486dcd1ffad4718e56cf07"
   },
   {
@@ -1558,6 +1696,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3e3b1d64a694660c04ba430a7f6f4e9b357f86d7060dba5452802b96c9922549"
   },
   {
@@ -1583,6 +1723,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "40d439be9d7b42ad8d7dbd33c79b63b45c5eb648d61c81a5cb0db45264311bf5"
   },
   {
@@ -1608,6 +1750,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "78f05e7832b339ade8ebd18bbe0f781db8a15cde0ed1128d476712d8de926cf0"
   },
   {
@@ -1633,6 +1777,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7f15f616fb4bf7723caf4fca82b23b9b062f99d13901ac31df76938c387222cc"
   },
   {
@@ -1658,6 +1804,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ae0cfa6bdf14393bca0d1f65be2ad6a39ab6dc484a918dcb477c929264f806b9"
   },
   {
@@ -1683,6 +1831,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0dd727a0583d80ba682a67b2781cab53a1cb634fb0f465371bbdb00cd790be41"
   },
   {
@@ -1708,6 +1858,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dcc8a66064c62ffa7e5706434c130857ff4c5ffb2287ea73f691fe84853364ef"
   },
   {
@@ -1730,6 +1882,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "86e3ad665c2e5ea22e26a595510a69ba601cca668c18425c29e9e14509b6437a"
   },
   {
@@ -1754,6 +1908,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3ec65c516e85760397453d6da06128e59b7d3c40bdd1fe0a8fbdcf46e3a161c2"
   },
   {
@@ -1778,6 +1934,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8befddad4eca2edb9836f19e8d986d9ef4747a07e0c743c4cd1239e20d46c537"
   },
   {
@@ -1802,6 +1960,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "74b83a33d21a85d8f55ba6326ca2b0428059f6850d8cacf1b29992164b780003"
   },
   {
@@ -1826,6 +1986,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ede530161816c209423dccd69993094ceda7a983a1b34abdd86f902931845bc9"
   },
   {
@@ -1849,6 +2011,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5688fd47156e5ab44b9777d13a81b9a22d18a03915aae4d433f4f08783262958"
   },
   {
@@ -1870,6 +2034,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "32b2a3f9f02e02530675d33fccc8f6d2d9ea5cf6589b68d4a5296f45a95f3d2e"
   },
   {
@@ -1891,6 +2057,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f783e7611809b47c1e972b33a14cbfa80fd9f033addfa9a2855cca94903c2a4a"
   },
   {
@@ -1912,6 +2080,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "00dceaa6189889d9b06496d1acf1c0b75827c467f1993f92f2713e4db127db24"
   },
   {
@@ -1931,6 +2101,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fe31d9106043c7b7fe5dee86986de41c563e5317912a04d4bf9d61439265b56c"
   },
   {
@@ -1950,6 +2122,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9debb9a44f72f69293ab557c05b47e7f63f02365c037eec4154c8febce405add"
   },
   {
@@ -1969,6 +2143,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f517631ee576d54b4b3f76458ffeb3a805f07c1ea2a5f2be5e32f66c8097165f"
   },
   {
@@ -1988,6 +2164,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4ca719ac4633c029167a57c8847849ff6c950f3b7ae38677b448d132968bb3e1"
   },
   {
@@ -2007,6 +2185,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e702e4ef5e3e8b74dba19ddef350f72b275f30dde6cf61d88f45b9070ee9cd19"
   },
   {
@@ -2026,6 +2206,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2178961bb04a3ab01f79e2b1443ac5baa709ff40ad5e160957c1e94cd6c0bd66"
   },
   {
@@ -2050,6 +2232,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "54bd21f055ecaa9f17a6e0f18d4f5efd2c7f0f07fb8b338f0d5f89669b4ffb66"
   },
   {
@@ -2074,6 +2258,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5643963c4f696e35347206d3b50098ce3d51d2d79412d9893f12fb14c13a3766"
   },
   {
@@ -2098,6 +2284,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ec1d2fb6c626cf0f1282b6d558a7009d1f19b5ff7d68329d67410393ad0d1b69"
   },
   {
@@ -2117,6 +2305,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "897b981078a699c65d6c48e6728efdd6fce7bd9e871fcbbd81731973335dce7b"
   },
   {
@@ -2136,6 +2326,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8f8008aabf7f8d6f700003327d83143228d55ee2edc026b5fb4958f0212dbd55"
   },
   {
@@ -2155,6 +2347,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "975201a456a9248a2c04b91aaec389e64273b81ad6c76056d634e24fe2159740"
   },
   {
@@ -2174,6 +2368,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b71e46621214730bd62934d1d202c8dffba37521fbe3a6355bae21e9991e3b52"
   },
   {
@@ -2193,6 +2389,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5b52f5881e6584afb5a0c9b4bbf0c8eb273000d009a946c3182bfc5b2a704edf"
   },
   {
@@ -2212,6 +2410,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "34adeaf1c7ab887e98ad64f95117817556fe9c5d5fb08d7ae89948edb38fcaa4"
   },
   {
@@ -2231,6 +2431,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4c14fdbae496194956fb7693dad9a6f6acaaab12fe9941cab253ad5e6e20fece"
   },
   {
@@ -2250,6 +2452,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eaa7cc48038986c81f06ec8b3196818b48af1618b28c52348426075ac03d7902"
   },
   {
@@ -2269,6 +2473,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c39e533fa82991355c66b4b4eaa58f963195e466a8601292e95ba3846aa3043d"
   },
   {
@@ -2292,6 +2498,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4c5449d24bcad0862ed17278a86d1099af73cbb7a691a624107ceb9ada2bf549"
   },
   {
@@ -2315,6 +2523,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "263217a2d0a19ffb8c836024ab24c17675c1ed429b1a2692559042d921a306c6"
   },
   {
@@ -2338,6 +2548,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3d214ab69808462bc66216facb115071cd92a63db733e0a09cb9e3c45e8b0709"
   },
   {
@@ -2361,6 +2573,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d2a2e3bfe62714abe5195605b01f870e2ea20b20373fcbfe45beb658d5a65139"
   },
   {
@@ -2384,6 +2598,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bae4eeba80a980b632e0bf9bd067f26b75a89168e362b9adc03a8258ce52c170"
   },
   {
@@ -2407,6 +2623,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1d9b0977f764c87840bc1b45449a3b3abf18a0b8ce744c966907be413b50662c"
   },
   {
@@ -2426,6 +2644,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "58c923deb02ff530dd2334fadfd695a9efbb597019b34e49136faf48b20bd066"
   },
   {
@@ -2445,6 +2665,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c654a00699f4b48cc857ce03efd128c536ce6ddb900422449c6d29e6259c7eda"
   },
   {
@@ -2464,6 +2686,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "988716fe3f0a856fa031e5ffb92900f58c2c27100436c9d6300a77efd61cd30d"
   },
   {
@@ -2483,6 +2707,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "904272d487d922c7bbd644bfd4253b0f2028718509d6a186f4a4f703b69b4fe3"
   },
   {
@@ -2505,6 +2731,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f513af4244dcce9041ed60dced56bf29870a710f7add7e355105f3592728a894"
   },
   {
@@ -2528,6 +2756,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d82c98b6455cb61614f6e86d113f7b6805520f42de0fc1d2979a90eaa6067ff9"
   },
   {
@@ -2551,6 +2781,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3ef3966f46393cf103f90acd0cbab39e1405753353bf3a2697157ba06205d437"
   },
   {
@@ -2574,6 +2806,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1570defad3d51be1d8f78accbec4abc669ede7ec1d6067fd68e89b9843056ec8"
   },
   {
@@ -2597,6 +2831,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "157ea80cb6f1bfcc95ab5b678ca82a1bc85fc8b4e427a74b08766a66c6d65650"
   },
   {
@@ -2619,6 +2855,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4270f1279586621f89fa67d6a3b6f3268b5bc12e1ade57de3c744c4ef21d2634"
   },
   {
@@ -2641,6 +2879,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a0d00877fba772aeaa7e519a56c1bac08c34d7365ddda5d47a1fd5f69b387d01"
   },
   {
@@ -2663,6 +2903,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "67480febc165af5e60d5c99ffce7d6e3d35b06c4874903fc2c9364b37412f3bf"
   },
   {
@@ -2685,6 +2927,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "404482c2baeb34cbf3e5756959ed298b1970800b0d907bd0e9a473ee70bfe56c"
   },
   {
@@ -2707,6 +2951,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9d6428ea7ae88f6234030291e0086f9dd4ad6e12a36a71df66bedfce8d033f40"
   },
   {
@@ -2729,6 +2975,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c5fc91f49ba19d9b117c93058477b6684ba9d955eb642741c999cec6bb847eb9"
   },
   {
@@ -2752,6 +3000,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "008bff7a90dece1e925b6a5367e956f514afae9c07b85e21b2eb5a66c2885a26"
   },
   {
@@ -2775,6 +3025,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6eda9d4d116caca3ee49b2f4917ae9d3cb04f1a2222eac14c132c7d0952847d1"
   },
   {
@@ -2798,6 +3050,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "18ecce419a4ea0df2fd305abf4be2e604ff8b7ab7d1cb0036e0eb50f63dfb0c7"
   },
   {
@@ -2821,6 +3075,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e3c45fe6443ca930bb0afa47ea20452cd6552b9ad16c183d0118e2d8fc1346ea"
   },
   {
@@ -2844,6 +3100,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c9fd79d620ff0704ae976d0bea4d3adf1a3924c173a0f02c4cab84ddcc2e64bc"
   },
   {
@@ -2867,6 +3125,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0d0f5c01ddfd8ec99a8d0cc80de1c20126ef0cd0e3c7cd4091197e107ae3a0b2"
   },
   {
@@ -2890,6 +3150,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "47ba5776105e9bae8867ea5b09bcac8a1819fd96b2307e3d78fde4407b09bb6d"
   },
   {
@@ -2914,6 +3176,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6cfd63317b750d8d77ccfd42d77c805283dbc4e1b5dc4fc4dfbf914b7f692e8c"
   },
   {
@@ -2938,6 +3202,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "00f9f651176728ef1e53b1f77dbc66e2ecc7f50916d5eb6ae9ade52a0a951751"
   },
   {
@@ -2957,6 +3223,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7038c5826d79714bac7fc86162454939ce915598afecb8498ae94be5cae90d13"
   },
   {
@@ -2976,6 +3244,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "de3d82e5c5d8ce6c83c8dd9a67f884e6777840331df743c497971b48c62a3272"
   },
   {
@@ -2995,6 +3265,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "35a815cf3dfc48070c1b53b3964c2d763fc5d62cf28ac031ed2c5457722f9a9b"
   },
   {
@@ -3014,6 +3286,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7eca7005c905f34e98fe676dff0b8e7dd5c157d4a5883f51e8df23c141f09787"
   },
   {
@@ -3033,6 +3307,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4a360aa6d83006a5b7c899930ab43d50d26b9a013a75c118bf1e0c4fa9e9f6dc"
   },
   {
@@ -3052,6 +3328,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2c02e8a2ffab4172da52f6ca678e6c9dcf3519e7adecdee512ae91d57e1f8810"
   },
   {
@@ -3071,6 +3349,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "338a9886cac3be6d0f4425707d2fe408d852e25a8bda2b6acd0a22b27e5cad80"
   },
   {
@@ -3090,6 +3370,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "64bbee1318f64810e273b014525090870c0b35d33c06762b543c59fd7ee457df"
   },
   {
@@ -3109,6 +3391,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a39bb540f2ed7ec15014fb1e2c51ecc7ef9d30e7d47c2a7107501114f69d8982"
   },
   {
@@ -3134,6 +3418,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eb9b4326b9080867292efb59ba7187ba9c42029059380475299e81a93c0102a6"
   },
   {
@@ -3159,6 +3445,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d4ec3b1e28635e302e42cf76de63651230103514f5867cb2ab86ccf653ffac0b"
   },
   {
@@ -3184,6 +3472,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c19bdaf65f3bcae4dd88b6c9f3a5bf80c26ba539ddccb4d3d6e7b9e16e993a40"
   },
   {
@@ -3205,6 +3495,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "de04df7004ef7d65d4a5abacd1da1b1c21c8e3181f558439684e18be7fe1ee30"
   },
   {
@@ -3226,6 +3518,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0bfd95e6172872aab641e18f5f74db3239365790acad817703dbba4892827455"
   },
   {
@@ -3247,6 +3541,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4cb4ca7b356183bdd6e09ce2f0472c789efd2c0eeabebcb2481b2bdf7282a0c8"
   },
   {
@@ -3268,6 +3564,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "27a09d2ce88100560e28fad6de6fe78af2e2d92369971cfce7429f2f5b589bbd"
   },
   {
@@ -3289,6 +3587,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "762fbae688560c4e17aa0db0ea259ffbfc611db2d6ac67a084404b98ab430f65"
   },
   {
@@ -3310,6 +3610,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7830f8751b93783922736c43006e48d26c2ae03a0522ffbee87a55c683cf4ef0"
   },
   {
@@ -3332,6 +3634,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b1fc202678aae174de4104dc94ed0b15af6547a55de117b1f0f30f2e65b48642"
   },
   {
@@ -3354,6 +3658,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5d7063f201d3935c0d35ee9363c16646646da849c9f0d487bd7e4fd9a4cfd02b"
   },
   {
@@ -3376,6 +3682,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3bb51d718f484cfb3c2d086bd6e976386a9919a1b8bd4f7abb023c9845101bcf"
   },
   {
@@ -3398,6 +3706,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "be4f065f7e86f27b1e037a3c4be1031a1139991810fe8b191bba9679ff3f8085"
   },
   {
@@ -3420,6 +3730,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "34c038c915ed84d4f1df44f5b2f556cb07eb8d6c9746dc039ac9d6360ee6fe11"
   },
   {
@@ -3442,6 +3754,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4cd791a1e9c13fddf972256379061cf3e1051b43c91d13c45564d36a68647a9c"
   },
   {
@@ -3461,6 +3775,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2c0f82d35dee7b1675ee7e91f95b5d865dc4161a93d29b72077eb983f0f8146d"
   },
   {
@@ -3480,6 +3796,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "54f1e09e52ed8883b43a4c37387025bb3e1541e43f79d1fac4283dbb1ee385cf"
   },
   {
@@ -3499,6 +3817,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "675941032e4595d35f732a4a95ef1d472a4d00838e8e42634d4c5e32bcb9c18b"
   },
   {
@@ -3518,6 +3838,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9abbc7f4087d715492bf16d3cbb7c22f4426c0c3a8b95f5cc2808ba3a65990b5"
   },
   {
@@ -3537,6 +3859,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4c4146aaaa6ae2d633bb611a9b45692a440e569a69cccb672a27a69737761584"
   },
   {
@@ -3556,6 +3880,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3145811d6b4888ab7cafe2351156601e580311cacb6416f67156e77e6e02a99a"
   },
   {
@@ -3575,6 +3901,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "265cae8e1f8b98588758496e3f68713177ea6e6944dc201805a81028f50c3ada"
   },
   {
@@ -3594,6 +3922,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e16bfb8b6fae6b89df8cba96f7b49d505549858b881895f63a30dde7f118339f"
   },
   {
@@ -3613,6 +3943,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "91fa91b06f941f9f35ee803a4a9f7851283a628e1fe04caf4e21dbfeb2e8331d"
   },
   {
@@ -3632,6 +3964,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f1933670953ca1d658d5ce9dff27785b8cf64381e10a26c7edf4bce65bb2dd47"
   },
   {
@@ -3651,6 +3985,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ec81c4e73b18c7fdd26f0deb829fd337c4fa281eb036149bc153e7ce28d14221"
   },
   {
@@ -3673,6 +4009,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4306fa8334947f72706ea63391d6dffc83194fba45143b35aabce0029000cb91"
   },
   {
@@ -3695,6 +4033,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a56051bca69ce8b748232a91a70f141ad4d578f16728fd8ef8963b89476f44aa"
   },
   {
@@ -3717,6 +4057,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "213a4726f32442dbab90379a2a22f94243a1d98a9f682db34b7fbc1ef8bf3f1a"
   },
   {
@@ -3739,6 +4081,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "135258f80820fc09fe703a7e15d8e46c03ed39874f4e4eb747bb181e98cfd10a"
   },
   {
@@ -3761,6 +4105,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8154ca897a5e7581dd1fe1f2c14dc371820c8e30506455c8df910abaf8696894"
   },
   {
@@ -3783,6 +4129,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f1dca0a0f0a651bdda429e448cf59624fad55c4896a34036706db9feffd26d67"
   },
   {
@@ -3806,6 +4154,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b43ac230bb9a9fe661f9430f4fdb68fd332a092b9976642da57a3afebf9951e"
   },
   {
@@ -3829,6 +4179,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c01c7e167cb045319fc41b0ba75e868a503df6fc4649a7d9d05891a5b6eae629"
   },
   {
@@ -3852,6 +4204,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8de1883bd35068ecaec1bea9c7cf126422b4b7169703dbe982c4b2a077c764b7"
   },
   {
@@ -3875,6 +4229,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e1b7709d150c8cdadf60d0696937080a1307ff810ea382a67b45db6c2be307bf"
   },
   {
@@ -3898,6 +4254,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ab9eeb705ad1a0473f616b4004594e2dcc5c262f4dfa9a9de6c74667b0e3619c"
   },
   {
@@ -3922,6 +4280,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "850297206e435e2089449d39f5b9fb6d3feab0cdde092370334dd44e2fc516bf"
   },
   {
@@ -3946,6 +4306,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "55950ca49d75562c135b10c99fa6ebc3fec7d73f480ccbbd7c7b94192ff1bc15"
   },
   {
@@ -3970,6 +4332,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "187d1efe98d2e1ea9664697371fecf63e7b545b77c9fa4e2ffc185e03691de0a"
   },
   {
@@ -3994,6 +4358,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b660d774257184ee122a41df33fb6a457439477be0627b1c30999070466fd2b0"
   },
   {
@@ -4018,6 +4384,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5b2b6fe78de80f1d1b29fc0b605b7e7882a4c8b6b6f64ea368de023359f282a4"
   },
   {
@@ -4042,6 +4410,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7ee1481e0667d17f829e32d882a788080d78e5eb83950147bab583aaa1b4ea5a"
   },
   {
@@ -4066,6 +4436,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2c7bf27b05c5f82d9b354a8a45b21d82433582fcb7faa69d208ad4f857896d14"
   },
   {
@@ -4092,6 +4464,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fcea1f34ce1aeacdbb95bd95d2d85956dc7c3a4168a4cb1bcab17e48b209702c"
   },
   {
@@ -4118,6 +4492,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9d893baea99e072e81221a798dd5dba3c7b35fa55a50768079db022eb83085a7"
   },
   {
@@ -4144,6 +4520,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3607f6e9fde34488eea3949672b1622c47159dcc6b641efe22208b2198d71394"
   },
   {
@@ -4170,6 +4548,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0042d28a14ae449aa6203788d1aef2a7a3c7360452a87ab8baf6d06db893c29c"
   },
   {
@@ -4189,6 +4569,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "41ffb093e7d099342274b9190b0fa66ea4de11d72d9411005926b53fc75d6c45"
   },
   {
@@ -4208,6 +4590,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f54c830dbfe5bd52b5969c1217c6e5403b080e7b3954301bbe92b6415716c10d"
   },
   {
@@ -4227,6 +4611,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "57af5b32357267f5418b3ac02662e2adc4e63284ce1ac9d39bbe1e2118c875c5"
   },
   {
@@ -4246,6 +4632,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "53f4209c9f200536e97fb970df671bcfd5c9f122321149ecb176e0a3129037c6"
   },
   {
@@ -4265,6 +4653,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7fdb51ca310c4e89c131610ba7151aaf37c2331956a07ca626e0b9b635849ef2"
   },
   {
@@ -4288,6 +4678,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1b10bcea94a265f82db0edeab808fff85f71134892d9213e8858b14d8ec28697"
   },
   {
@@ -4311,6 +4703,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "66bc07d3ad6823ad34c14dcbf8aec6d0f288f32ada33d1fcc80c02b5d589c105"
   },
   {
@@ -4334,6 +4728,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f8ae4de99b73394a917574380195bcb02f1584484d2e57dc45f6e62398e06b6c"
   },
   {
@@ -4357,6 +4753,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1e786f5e38b33f2b0a0ba72e6838f55b256930c653eed8bb400a6c649ff50187"
   },
   {
@@ -4380,6 +4778,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "14ee2c4b1178dd252a777582a25760b58f2692e6a74c8a9d60f6858ec1c98d42"
   },
   {
@@ -4403,6 +4803,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8bc2cb1f58c695e35f6da93d9292567dd2df97453bf8bfbf31efda633cb06eb9"
   },
   {
@@ -4428,6 +4830,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5ca7897678e6c19e6040f3b6e12f4eb2f6cf63473942be2bd1743d191dedc70d"
   },
   {
@@ -4453,6 +4857,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "89c697a4d66a1099ab245fbfce4c2e8481c3206abd2b73d375ec664d0126cb7b"
   },
   {
@@ -4478,6 +4884,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fc4cbc63a822d505eb8d8315bd31a668b0d6f2e72db9e7025c0548bbbd036e02"
   },
   {
@@ -4503,6 +4911,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e8bbb63017a5557eb7c511388fe18b9367186cdadffc2ceefd038f2c9a618d7d"
   },
   {
@@ -4528,6 +4938,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b3a02de02e028521faf1b1aba6f069a382591cb49af7bcbf731111dc624ba89f"
   },
   {
@@ -4553,6 +4965,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b432158b030a9bcd14472872d3b88a41a819252a35bde924175c17191dabc587"
   },
   {
@@ -4578,6 +4992,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b1553084590cb548393c51791eca68f1fc56f97d2e1dbb7cee216eb611df81fe"
   },
   {
@@ -4603,6 +5019,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a7bcc1a1c7421b1067aca7db57cfd1f472e46327acc4f7d5a008ec81399b5757"
   },
   {
@@ -4628,6 +5046,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "85a6a473da2c04cb9090247ae819193397314b6afcacdb1582ab78872ba06cc9"
   },
   {
@@ -4653,6 +5073,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "53f90f815e197f2fa9c7fd0481fd143fb42ee3cb2bda078ab58180beb40f9efb"
   },
   {
@@ -4678,6 +5100,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "127f6c68bb85d42face65cf7f1d346f75d255d0cb7ab27e8754935585c1b553d"
   },
   {
@@ -4703,6 +5127,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fa53931a59e66cb9b86af12f69ee6cb0846901c3516ca82bb6c4770c9985058c"
   },
   {
@@ -4728,6 +5154,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "910e4373b34cc8acee9a74c21891317e90edbdb402034162a8fbf18d7214eda2"
   },
   {
@@ -4753,6 +5181,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1f2b4a70b4a4e3cdf7584705e6b6336ce3796b39273bfe21bc037cebb03cc5e4"
   },
   {
@@ -4778,6 +5208,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7c4b2a5466c344df377d7a1daf92c090d412792e7f6c2c4a9986e95ff1dbdea3"
   },
   {
@@ -4803,6 +5235,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5605c942d6c20b5386f686dc728b0be229965a49fd2537fad05189f06894f99c"
   },
   {
@@ -4827,6 +5261,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3f2ec0048b3fc490f63c62e53e295ac49de4e31010e6a2f807daa32c6e3fe02f"
   },
   {
@@ -4851,6 +5287,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "35937381694bddb50c76bc791a70a271cc9cd2314850d51ded760d3781a4dc5c"
   },
   {
@@ -4875,6 +5313,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d043513feaa60c67579eae36603a692ad2fff16aadcf1445bfccbc6d97c2f7b5"
   },
   {
@@ -4899,6 +5339,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9f4888c10c376f14e1dc532d24c119f84576942e56be4ed1ffc745328457cffc"
   },
   {
@@ -4923,6 +5365,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7d523cee2d77ee8da29024e1da2fc9165c6914db53fd9b3368c43c06bf99118e"
   },
   {
@@ -4947,6 +5391,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0bad4dd866f399cd4b0626a281a54349f890aedf470727b47fe8cfd6c329ef27"
   },
   {
@@ -4971,6 +5417,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f3e7ed6f987434ce56bb60c2b6e0d53b41fb13e4eceb024621721ae6e415c495"
   },
   {
@@ -4995,6 +5443,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3156cbb2f15033fe89bddff883c6e27170a9541b172d7618920386ad621d1d97"
   },
   {
@@ -5019,6 +5469,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7726d39971165fa5a9b73f3b353040aa4e2d081dbe928b4ec5537a16697b0137"
   },
   {
@@ -5043,6 +5495,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ddae7f5eef596b522a53e306939e4e64a6101067e6d59929f25bdcad644815ba"
   },
   {
@@ -5067,6 +5521,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8b24032e38307f0dd32757d3b9c9ee1f8573203b374591adea08308cc4baed2c"
   },
   {
@@ -5091,6 +5547,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9ae5f74163ea523c99c332deb50b7b9a6798e82987efda7b6e60edacbbf04fd3"
   },
   {
@@ -5115,6 +5573,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f4ae255960558d7527775d3775c5d049acf622afbefadfa165ae9a75127e7334"
   },
   {
@@ -5139,6 +5599,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fffdb9b124686265a553627052d35f36c1c69dbfe329d5a78d1ecb303a5de3c9"
   },
   {
@@ -5163,6 +5625,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7eed1a1ce6061b44ed12fb1f8c2028e481712c19a0b04af10a807ee35c538599"
   },
   {
@@ -5184,6 +5648,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "57e1562bbfd62fa430495f205fbda622d6095e3481f4a24ac913f3885743f918"
   },
   {
@@ -5205,6 +5671,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b6aaa57f8495a8867b9c7134429056860dd6070bbcf36c319ca346b222680e6c"
   },
   {
@@ -5226,6 +5694,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3c0f3e3fdc41e619cbfc065f79fa2fb1e7fc66b06b57c1045bb57652b7b94938"
   },
   {
@@ -5247,6 +5717,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2eceec868469032cc855a2ccfd77234f90aa6b09e0d0f8a29634de7308235085"
   },
   {
@@ -5268,6 +5740,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c5edbd6dc4b2d1c2032901548515058c1643dc8cafdd5fab66a74551d7a9a015"
   },
   {
@@ -5287,6 +5761,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "271a721872109724df983ba1bdec42da2e30404589373d0b55cf6a8c857b9043"
   },
   {
@@ -5306,6 +5782,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "35aa21bfc997dfd7b81d4098a6f499cec7d07853bbc3279ea94392125d5a0ae5"
   },
   {
@@ -5325,6 +5803,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "26486a0d70458535fcc071f798ad74a21c236ce6755055a29f947157ddddcff1"
   },
   {
@@ -5344,6 +5824,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4746fb9434712fa368c2525d373fd6761b119d7d934d34a704f4db0afdad9321"
   },
   {
@@ -5363,6 +5845,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1157366aa4c4a2c53ff151f8a42202c312b1539207ce773460f2d5fa484b9589"
   },
   {
@@ -5382,6 +5866,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eda8ddd886e66c273631a44c244201dab999cfd3760f0cd620bb356aef1d9734"
   },
   {
@@ -5404,6 +5890,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "91997d3ca2bb08655d8b62153212d099d3a5a5a015308134d34fa1fab070af7a"
   },
   {
@@ -5426,6 +5914,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ebd66d6350c2495fe8b8325be6efc33c882ec4322ca58cb0cccef9030cfd023d"
   },
   {
@@ -5448,6 +5938,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cc4248e8b125529d31143eb40f84e5ff01a81e4c02b9e6ee1af3a3ea0c76ff70"
   },
   {
@@ -5470,6 +5962,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "68bbdfa199662309e1033b457b71602cff76e2428c9b28ed7d978363d1448bca"
   },
   {
@@ -5492,6 +5986,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "991814b078b71d401e01b52c90860ba553f510daa8005b9843a59e44885e6ad0"
   },
   {
@@ -5518,6 +6014,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f5d69e00e82b1749d65cbf203205b9f1ff6f47a95bd8c6d570c127ba0d8a1c14"
   },
   {
@@ -5544,6 +6042,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "702d40bbc8478bb2b38af6911fcddcef465444f67490e0c69a34cae7260b9443"
   },
   {
@@ -5570,6 +6070,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ff3d25cc9438a9c181c3442cf70b76338cb840704dfd8688c6586f7a062d4079"
   },
   {
@@ -5596,6 +6098,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1cc943865d081e387e3581c91b026357f409cc1152dad8e0797ba8d9a55a158f"
   },
   {
@@ -5622,6 +6126,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9c312deaefac78de377e74badce040145e982f67075ea547cfbb41711426cc53"
   },
   {
@@ -5645,6 +6151,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b793803d7827d6aa0943934b240049353f5785b405cd4554592715b4203acdba"
   },
   {
@@ -5668,6 +6176,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "81036f73ddb23c887049de410e496f95f7ac72f38ae4ff7d86ef1383fc32d6f5"
   },
   {
@@ -5691,6 +6201,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5308d84740f1820ef62a60df3cca6a05f8f0dd5482be3c6a63f1b5af2751ea25"
   },
   {
@@ -5714,6 +6226,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cd771ea1aa427d5ff02a1c07ceb983ab7e080a2bebc7fccd1131235044499c63"
   },
   {
@@ -5738,6 +6252,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b5f59f2f905365bfca6921d8561aa8ab279aba0c1f725807fd8a68d0f48e216f"
   },
   {
@@ -5762,6 +6278,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b678e7bbb2b051146016dbc718034e3026aea51fce89c5eac9ff9da331c96eb3"
   },
   {
@@ -5786,6 +6304,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "04c0ad911262982121b8b9b84f9e6fa2abb35a5be67d721e6b0b430c722a8802"
   },
   {
@@ -5809,6 +6329,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "43be0f60a01413099d10ec004877aca25f6ea07e64411c88b17ed786bb55080a"
   },
   {
@@ -5828,6 +6350,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b66446f18355615fdd06049135ffb7dc3031504f9184705ca6bae4e844f5baa4"
   },
   {
@@ -5847,6 +6371,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "70bca7663e1cd00d153cb1273126eeb7e154eaa7b24908b1bbe6afa819e892bd"
   },
   {
@@ -5866,6 +6392,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a49b2c5e77e50bcdd7fb19bae43d3994840d663fd46f6f4936a7bd4d7c2eed71"
   },
   {
@@ -5885,6 +6413,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3eedd553ec1e059b441e3e0f800bd1a1a37f43251956c02010f32750487d54fa"
   },
   {
@@ -5904,6 +6434,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c72f28ce6d8af8ea98df4d3669c5411205d160bd2fd605da1a191832de32bd8c"
   },
   {
@@ -5923,6 +6455,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2dbcd648c652c64a115df8e64b8a633eef38c3724a96b00292d44ea18ed80065"
   },
   {
@@ -5950,6 +6484,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e427fdd2e5983c3596c1f6a13746544832045acb7fdcaf6d060e59fd9155d008"
   },
   {
@@ -5977,6 +6513,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "34a18961e6dc897dea5fbd5f1ba9aeebb3d55ca9da2d64aa7a0dbd5854e82014"
   },
   {
@@ -6004,6 +6542,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "12cc27dce3a48429350e8bef0e6b4e21e1febd842d625634b6c20167ddac73f9"
   },
   {
@@ -6031,6 +6571,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1603612e2aa01331c8b76c0e7a04697b8be09409a07d3a98532c4829c7069c8c"
   },
   {
@@ -6058,6 +6600,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1a0f5c586c8c1649b280e44e93453f1c2edb97502582fc8ea2d1529f2a00ff1e"
   },
   {
@@ -6085,6 +6629,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d0478d88f2077ef6d40780bff173ae30e465522ddedf82c567474afe76147196"
   },
   {
@@ -6112,6 +6658,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5ac75cdad1d1220b5825fb9a06c3e6f6aca3a52da897bb538e415acf6e64273e"
   },
   {
@@ -6139,6 +6687,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bffbaed120eaa92a0be9ddb311b8560e6be23cc3c454dd445527147c8b7053a3"
   },
   {
@@ -6166,6 +6716,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "aee34a8ad193152e87263573388c6ff1571acb75a72d4ad3897f3143d24f1fc2"
   },
   {
@@ -6193,6 +6745,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6eb3a45e42b919c6ed5e7458deef334de0020534f799fbd7602927631129b32a"
   },
   {
@@ -6212,6 +6766,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "02196e6803758220682d8fb5f1964df89d29a5db98d456ec74739c45fe6ba438"
   },
   {
@@ -6231,6 +6787,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a1174226800f84192f3abee164478382d59ce979f425e75675286967c06a1bd8"
   },
   {
@@ -6250,6 +6808,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "83e5a77c238de70c00eb8eaedff73f2ced9979cf9df5327f642f9f4f4c16b387"
   },
   {
@@ -6272,6 +6832,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2e4877959ac6be29e2a75b905dfed6bc25e6291c98e2b7da7ad5b3d255419109"
   },
   {
@@ -6294,6 +6856,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1d5dfcacb110129c630cf2952e668cdc64901110e4b2c459c29111182e961a8b"
   },
   {
@@ -6316,6 +6880,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9886e0511ff299d931691d124ea39b58e1f6d4b9fba6a20147e3628db172a519"
   },
   {
@@ -6338,6 +6904,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bef708735fdf73e7328b6e67d757ea82648475659c6311e5cd8d87a0a6605393"
   },
   {
@@ -6360,6 +6928,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5cc823dcbc6eb7ab06587ce16e74a83996975448558669345f6e5c8b210b7810"
   },
   {
@@ -6382,6 +6952,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "689684691146427152945c759275a5a0d184d11267702e6d610f48cf15da34ac"
   },
   {
@@ -6404,6 +6976,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "da7bf1b02db2d02ae6f5245b485ca5febae4f58c5ca45ff9f63ec5c1a93316b4"
   },
   {
@@ -6426,6 +7000,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "671166d293b9989fc65df31d908ceb33412a4071659a10b8ee1b2b00a068913a"
   },
   {
@@ -6448,6 +7024,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d6de2ed8895efd1ad3e5ba88b968953245dc29b1ab24fd1f47306a7575c8646c"
   },
   {
@@ -6473,6 +7051,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "77097d8abfd51bd0a9aa9b118227cbf3c095d937006a687807906068f5ef5cab"
   },
   {
@@ -6498,6 +7078,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "71cdf0a0b489d2f8215c1b25765564b99d52ac8e0f00f0b433c52a9a9a0dcb7b"
   },
   {
@@ -6523,6 +7105,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ede2051c39ff3e2213ed71c2a6319ff084b8c02350def762766bfb671461f5ea"
   },
   {
@@ -6548,6 +7132,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "59c452a020a9c1e56936b3819e917d1e64e94f06fe89c9c43d7ebfa21eb151ff"
   },
   {
@@ -6573,6 +7159,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6f0032fb4732fcb229f6e23dc68bd4bc4fc754db0df79602ff404b9ab564a191"
   },
   {
@@ -6598,6 +7186,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7c9e5f80eec0abb4eef583a57854c7467add7de07074cd5a7afc20240fb0ee90"
   },
   {
@@ -6617,6 +7207,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "29d13e32b2da6a0b50ea753b85ba76c042077fe1f7bbb23154cccc4717036766"
   },
   {
@@ -6636,6 +7228,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "46e6a1b87a1ce60aaeadd3117fcb3a7cb5358d914a30a2a0e9004dc5466e5fce"
   },
   {
@@ -6655,6 +7249,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bab8fad181fe82238129f32cc76c3b305b608ba657b2fd919b2e4ab8571691e4"
   },
   {
@@ -6674,6 +7270,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "089cc56fba022d5bf6a6bf309826a2e449337ec07dc9f0ca284b34798844a083"
   },
   {
@@ -6693,6 +7291,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0bf3d3eb05b6de58b1a79baea7cdefb0baec628582d38aebe17de05a007f5a47"
   },
   {
@@ -6712,6 +7312,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "382c6ceb060d1be8d424b0b1724a2f97270029b87185e2363d2d5f47c8df2ef2"
   },
   {
@@ -6731,6 +7333,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "82787045b1829040c7035f3cbb576d14cd8c240bb269802a979716d5854f3c26"
   },
   {
@@ -6750,6 +7354,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1aa75b33f056b779c451dfcb1fbf9c3d635120f7deb576635247e3bbd6b28f38"
   },
   {
@@ -6769,6 +7375,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3088950bb8896621febdba2c4181602d38be43a5b4704615829be3218cde1938"
   },
   {
@@ -6788,6 +7396,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f1f78b3d6281cc56a07b5bcf15f75c6c579d78bcef1279c5d0a953716c85d8a9"
   },
   {
@@ -6807,6 +7417,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a6df77e3b46aa442452595f617226ed632684d1fb578fb9da2a0ff08bc616304"
   },
   {
@@ -6829,6 +7441,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "44e872ec2f7b5f06ed911e7e5694f7b92010b6f952552fa40037150c9887ab65"
   },
   {
@@ -6851,6 +7465,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cf3f8344131fa3f725e618427b3dc86d43562cbe6ecabd3c0bd95ca97904c56c"
   },
   {
@@ -6873,6 +7489,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c8636895a1cb53890b265f6ccbcc99fd4d0bddad329576964afad0515112b884"
   },
   {
@@ -6895,6 +7513,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0018596e9e28c2655fa5142180d8959092d5ec076f40a4867b653c4cb5126e12"
   },
   {
@@ -6917,6 +7537,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e5d6a3e1a1f2bbfe87602e1b6b5b49d4ad902ff68557f2fb13f155e0f6263c06"
   },
   {
@@ -6939,6 +7561,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6ad49b464cedf19e93f240bd3afde1fc55707a850cafd8bf5b0c88359a9b2e45"
   },
   {
@@ -6958,6 +7582,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "89167fd2fe4d0940e5216dc18742ef61366ea9218baf80ccb3b712e9a1364dc8"
   },
   {
@@ -6977,6 +7603,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2a8fbaa85a54bd2260121a580feda36e644016014a00ab751774e4efb9a87300"
   },
   {
@@ -6996,6 +7624,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "faf72234fd08a8858cc0ec78c6db53c7d9d204b1befd1982063df25e0a4d2f88"
   },
   {
@@ -7015,6 +7645,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7aea7bf0f44d768794bdf993102f310f8968b7a0877a58fb1128bd58b35274e3"
   },
   {
@@ -7034,6 +7666,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2f57eb0b9b58e1477caeb4a5565c15e78a1fc077b8956eea2bf481fc19d7b2f1"
   },
   {
@@ -7053,6 +7687,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b084e2037f95dc5430f1bddb23ce0c908cd236098031402094eb9f47b46d75a"
   },
   {
@@ -7076,6 +7712,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3ff7134fb6c6890515c98ee255a2a0b7344b5bca39be2f01fac2362da9484909"
   },
   {
@@ -7099,6 +7737,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "75ad659daa158da812f550f28aa23263516da251f6f90ddc54699cc99ed12d56"
   },
   {
@@ -7122,6 +7762,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "001fc993864dcefe120562dc945d90ffc3ccf3a4f4cfd427e9f9b6ca4edcb011"
   },
   {
@@ -7145,6 +7787,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c29b8075a13c8b1a43a127f7804bbca8bc4c421c5b37f741690ba71d31e6e030"
   },
   {
@@ -7168,6 +7812,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5da0c873a7e93e3cc8895cb8cbcb60f9610b51263a21412e4312d335d46d73cc"
   },
   {
@@ -7191,6 +7837,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3b69b70433a086348154d733aef3a7eda7ca4c92fb28f4446d0d26763eeb6c24"
   },
   {
@@ -7215,6 +7863,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d8906a01877c9a505b0fd06e49c86f012e9395076a4e8429b23e4a1521a85a1b"
   },
   {
@@ -7239,6 +7889,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2486c8d9b8bf82913204c534fe41a29580fb430da7ab5082a88269b33156f440"
   },
   {
@@ -7263,6 +7915,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "96243e01e30bfb6cd168db7518e30ea419051be1bc1b50b10b5b2e7029384c2d"
   },
   {
@@ -7287,6 +7941,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7025f949f6e81b0eb8e56771d61fbd124c7ade7cb9e4e9cd50efca70d6bc9811"
   },
   {
@@ -7311,6 +7967,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eea22e4e42a0ad930446dc5ff94bf6f83e01ec2f484021e5f581435a82daaf51"
   },
   {
@@ -7335,6 +7993,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "33e898d01ca4f4f6d0bc7e8a8eb2b87187d7cb48760b25bb4303ed02e4147df8"
   },
   {
@@ -7359,6 +8019,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "be8b45e1cd72ca9b4c77604d69fdfefcf6e460489219a219fed30382fd04793c"
   },
   {
@@ -7383,6 +8045,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "086d23816e10cc64fa095e36af40308ffbe553b95d3162d834abaf50d10dccca"
   },
   {
@@ -7405,6 +8069,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "615c4ad315935c1a85d59f3dd408129a537fc64ae42742a007e1fa5361b61059"
   },
   {
@@ -7427,6 +8093,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3bb9197bc66243d023f226a98a30a3e8012cfbddac353820addc097ac33bc3e6"
   },
   {
@@ -7449,6 +8117,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "39818931def1742d7035cf472be49d2d6558390d7b462f0a58cbc891c8b3aedb"
   },
   {
@@ -7471,6 +8141,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "14bb1a01bdc31dccc6668992d09a52cf2be6d41deedb2f92b7c644c0f6504103"
   },
   {
@@ -7493,6 +8165,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "10735a0c88863757d338e66b71267b0b0d09dd5e95a377a9932132ede4efc0f6"
   },
   {
@@ -7515,6 +8189,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c82c36b501f43c0568338efff89bd88ec743846c2063ab36774e91690bc42815"
   },
   {
@@ -7537,6 +8213,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3264a2fe030bbdea8547045497b55b6f95c2f84fbccc7cae4c98510edb54e648"
   },
   {
@@ -7559,6 +8237,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "396d19927d9bdf734573bb3b4201a8beb9f8402dffdc28ede42c629cc354d138"
   },
   {
@@ -7581,6 +8261,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bb46ddbcd22dfea8b3eac6bb3e111c5aa5f9ce68191730ba8bdb04c0129680f8"
   },
   {
@@ -7603,6 +8285,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "35713e1868c24618a4e213d9cdb82c2022af1192c1588a4a4b8492d5abe57ffe"
   },
   {
@@ -7625,6 +8309,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "95f83eed207611b41cb70ddd021c3ce47075ea04ebfea44fd4cf49006920f475"
   },
   {
@@ -7647,6 +8333,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c650fd5d518f820a25d3e5e675314d51a4445400bcc8a1fe25291c328697c605"
   },
   {
@@ -7669,6 +8357,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c1b1dd9ebaff6e1ab7e85e0026a45a5ceb22db9e3b94773daf47ca33806c9650"
   },
   {
@@ -7688,6 +8378,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "060cd48cea6a0c2ad8a2c3107eb267bf5f41c8ee39ff8c258d24c606339ecec5"
   },
   {
@@ -7707,6 +8399,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f55baebc6bcbbd6b6518171c1494bb3b031373260a64016f93cabe5fc0d80707"
   },
   {
@@ -7726,6 +8420,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7a87815a0021297e9dc6fdb203c83e9eb8f36117dda1b746b9ef17ab16062c22"
   },
   {
@@ -7745,6 +8441,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4c17bbc57db704cb71b2c3317f7c527bb69f9d5c6a73fa30f5c50bfb85f31dec"
   },
   {
@@ -7768,6 +8466,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "145730bf55765a1008252d0b05c001cd19b256c19869f09f87f1fc3d4b837854"
   },
   {
@@ -7791,6 +8491,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c72f365bb4b9a259f3e15bd42fa8aaaec09757b65b489d36e8d170f526c048bd"
   },
   {
@@ -7814,6 +8516,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4f5ba7f85d4090e0d93242454ab459f51b4a702c208dd7ea5bea0967bfb78ce9"
   },
   {
@@ -7837,6 +8541,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3b52aff7270ee3b2c5b8b87dfdfeb44e875a06a3f903791734d9175803f7fcdd"
   },
   {
@@ -7859,6 +8565,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "114a3ca3d156f82aeaf9ac0339f85fa128dd063d8c8b8e2d08b399567c888d01"
   },
   {
@@ -7881,6 +8589,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d2c0c718be6ea618c5da620ea7362b51bb134d131d2cad1382b54645ab4e3f8d"
   },
   {
@@ -7903,6 +8613,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "aa4bd9c495f122809296679b0cff992859b218f940e415e5a0646d41bfe98d1e"
   },
   {
@@ -7925,6 +8637,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f0e778e9382f0f9bd8e62ef20b88cdba9c15872a8fb20073dbf3882573640e8b"
   },
   {
@@ -7947,6 +8661,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4438fc6f06f4cd4c788f59bf39591d93189f3bb8c02f79a29d8658fac2120756"
   },
   {
@@ -7969,6 +8685,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "52c81ada196f437bd0b1da724a044a32022255bf3ddcb31d76458628a129c50b"
   },
   {
@@ -7991,6 +8709,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "da12a66c8a23d9d412f608e05291bf01934172a6d087d56402e43563f0bf8b75"
   },
   {
@@ -8013,6 +8733,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b4cf59e28abcb1c9fa597629c9b9f0d3c0abd21821e67a5e21afaecff71f814"
   },
   {
@@ -8035,6 +8757,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0a6c8079967f5a23895b6c44b520033bfa314bcfc3d1e9b22626a95e1d9296fd"
   },
   {
@@ -8057,6 +8781,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c1bbe82f3e4143a4bf446a911800d1d8811bd15c1e6eb11f45a9b27c338f4dfc"
   },
   {
@@ -8079,6 +8805,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6744da566ceb4bd70c824d34bacc4168b0b2cdd9828f239469e9fcce93bd6011"
   },
   {
@@ -8101,6 +8829,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b20dc42f858825ca7ca4aca72eac7c91436edc488f332ab0eaf511d7bbcc8c68"
   },
   {
@@ -8123,6 +8853,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c80de8b2de5baa51d2ef3e6b0fdbae90a1a2b263fb4107bd5c9f021ebb3c1948"
   },
   {
@@ -8145,6 +8877,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2bd1162c65417f9ffced2a5eb5e7497986b33edc94f31675c95ae059cb0f9c22"
   },
   {
@@ -8167,6 +8901,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9e9db43be0272e9d4a666db48a7ea4bcc5590366661a89fb46fac451c1264646"
   },
   {
@@ -8193,6 +8929,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7582b64694197ad6d0b5188596dd1eb5cc06114c5cf67a62f03fd0e76e64e8fa"
   },
   {
@@ -8215,6 +8953,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c5db84ad375eaf404fce83af0acdb431ea607eef119fa5d99b98b82c36518ce1"
   },
   {
@@ -8241,6 +8981,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "151373fc40cbf2e88c70c0b38c3e3c508fe24a6d3f29735572c108fb6ccc52a0"
   },
   {
@@ -8262,6 +9004,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "045e2782eb4a3a8d54ccb7eff9113fc1d88a8167eb832e66dd2754fffa79006d"
   },
   {
@@ -8283,6 +9027,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "13a801a841d67c6d24392a3e8bc8b754b324be0716f9d6822c65c66403d7e03e"
   },
   {
@@ -8309,6 +9055,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4decaa27869436579ad4cb388033012fe66a6ed4b78aed0b029328979918964a"
   },
   {
@@ -8331,6 +9079,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "32cb8b514e754b944a31ae337d5395c091ec75c3d5bb539ad5e80bae1d0bdc6a"
   },
   {
@@ -8353,6 +9103,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a60a4047e95f642166ce93c6451cdb117e5f0b94b74c54c3659f2bcc7db21805"
   },
   {
@@ -8375,6 +9127,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "70fad2552d0099e442df3f1fb2fd05b80e1987288282b1abd0cc5165cb6924e5"
   },
   {
@@ -8397,6 +9151,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "16cb6991c233bacc84a2a703f9f2b56b5edef3b16834d739e44fabe778742185"
   },
   {
@@ -8419,6 +9175,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "127d98b2e483a79abba6b38f5ddcb68964c30eacfd4cd4469b540aa9452fd24c"
   },
   {
@@ -8441,6 +9199,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "92255ab813f8a09191911e51a04b048f3be7646be346932b13b903ac36898119"
   },
   {
@@ -8465,6 +9225,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f1226a3baf1517905e0ab1ccbbbc2e727997e288e123d406322dc2447602e1dc"
   },
   {
@@ -8488,6 +9250,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "44a96042dbc60c40e256f16d9c1489a5ea6287ee337a05594c76d5348501b9f7"
   },
   {
@@ -8511,6 +9275,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a56ada51afee8caf21f2600b65ad4064c1741db26124faa084e2dfbeb58a8820"
   },
   {
@@ -8534,6 +9300,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bb76bbf003c657e43ec12e5a58da6781e2583bb20c1821132c215d50ff8ec1ed"
   },
   {
@@ -8557,6 +9325,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dde455bfe48e485dab79e1ccfa0e6301952e3f9fa7e12eb6178b75b3df921bf7"
   },
   {
@@ -8580,6 +9350,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "93841502a4aa61ae7b0a26620201597b5ecc7236acb8753d8095a414a6124917"
   },
   {
@@ -8603,6 +9375,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c4a0005bb4a66fd0858832066a5d0f97cdf53e917ba11b7fdf9a2af1b96d2bdc"
   },
   {
@@ -8626,6 +9400,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "468c755fd2485d30ba8a1c35747f4d17c7cf158b574962e7dede0cd0c0c8658f"
   },
   {
@@ -8649,6 +9425,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "828d594ef2d90ff9cec5974d8f495b164ccd94e47c58ac344a4606d86edbaea8"
   },
   {
@@ -8672,6 +9450,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "beb42dbbc99e4ff84eafa2ba24a50c3c81d765c6231d27b740ef4231c6d69396"
   },
   {
@@ -8695,6 +9475,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "be4f2b49a19486714ef0f5cba1db4eee84419fc7ea1ec24839add7fc9b85d8df"
   },
   {
@@ -8718,6 +9500,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "928a409f9694cb10d0bb5c2f6cc96a39689e5b378d7b911cf4f2006ef9b7ce03"
   },
   {
@@ -8741,6 +9525,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dd3d61108d9b8c2aa387d7d584a08d496b49bbc6fa5fb81332605820ecc9c1ac"
   },
   {
@@ -8764,6 +9550,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "17324582775919fde8fbf6e64c628460216d4b1d0b3c0f568c14392cfc0dba6c"
   },
   {
@@ -8787,6 +9575,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6e9690d80ffbc0e755f260bb6459c4d4efe36c5299e08d073269c3c2c447a6fd"
   },
   {
@@ -8810,6 +9600,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b351bd297bc29005e7b8e9e35aba7e30938691f396165d82b8b915078978a83d"
   },
   {
@@ -8833,6 +9625,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cba99591c5e223e4b6b78461ce0d45125c0f848879c577accb6d94884f431967"
   },
   {
@@ -8856,6 +9650,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "aaf0d7eb4b28b891a15303e30c127ef1d9cc7c2311affdaea4404ab943920b62"
   },
   {
@@ -8879,6 +9675,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fa71f927cbb221abef1576b29f42f234dff2c5abdc8943e72b9686b23e898658"
   },
   {
@@ -8902,6 +9700,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ec4ff3434eb1971b5e4f8348413f3f362b9714252fbf7db9a42c0ee75abccbce"
   },
   {
@@ -8925,6 +9725,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a37247d2be3872f57a24fd16035d0f1b876949336645c03505fa05afba4be038"
   },
   {
@@ -8948,6 +9750,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "882f0811df24aac88a121e3ed4d4a6aa9d2ec3f025b06efb73cf61a6eac2ed04"
   },
   {
@@ -8971,6 +9775,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "820f1e6d40229434077c777f5126e4f2cdfc9781b0475556e0c175797bc97f8f"
   },
   {
@@ -8994,6 +9800,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "44bf5b4e85131f50a5caca752224ac4eac141389a88ad3b6db85029796e7386d"
   },
   {
@@ -9017,6 +9825,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cfb8461f39b9b8ee040579795b3bdc90846f33ec47f8289693a8adb6c4d37980"
   },
   {
@@ -9040,6 +9850,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "79f138812b937c6826531c127dd80e08d915d4a5f5792efbd6934c9817d859d5"
   },
   {
@@ -9063,6 +9875,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b1a57e8a469c84f14ffe4b9a84689e0bd974c059182856de1f4a6a5af5a503e"
   },
   {
@@ -9086,6 +9900,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5a3fdb66de8a8dd6f7b3e7b4b659137bb45b2f8e17d5e5d868ba178a985015b4"
   },
   {
@@ -9109,6 +9925,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cd994a4ac7c5019189cb7c26bb44593490d580027f2627820622215bd37b07e5"
   },
   {
@@ -9132,6 +9950,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f68fd9fecbea2d95a6a630d0e199f80f6877e1d2a1e209488210df224005bbcf"
   },
   {
@@ -9155,6 +9975,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dbdabf4176de6e063577a2bdb61ee78d22d2afa45ffb187d06c1bc11b5d79132"
   },
   {
@@ -9178,6 +10000,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3921c49e7e5c28f4065934faa5e0036de0f94d49eb156955fdcca09a24be331f"
   },
   {
@@ -9201,6 +10025,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ae291c3f07bcdb87ef948e710d4d33079272ea864b4f0877630d7e8a4ff8c77b"
   },
   {
@@ -9224,6 +10050,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7197ac2a9d7dcc754f941cced0de36a118d1087ea71ea54420c43a329fee2c5c"
   },
   {
@@ -9247,6 +10075,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "248ae5d98598b3f13c6ca89cde8ed4de6ba68d716925f14b8be9c7856731b01c"
   },
   {
@@ -9270,6 +10100,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0b2f0574786a69f9cf52fa98e71756c92e8156a896fc139ccacb45aacabcadfe"
   },
   {
@@ -9293,6 +10125,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d4a4cc7730f9f529f5295d1935ad64b36523f34a1aab0cb48470aad7ba77b927"
   },
   {
@@ -9316,6 +10150,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1cdc967ec904907e71f8226a50f00a1cf460b01a973458cf4f9ce6087678e5e9"
   },
   {
@@ -9339,6 +10175,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fed95537aceae9e3e5e964816bb0fa359cedfa18eec061ec977adad20c2004a2"
   },
   {
@@ -9361,6 +10199,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bd9be0affbf43309af54138a5b64851399ad280ace3c48c32c0ca17d15b02fa5"
   },
   {
@@ -9383,6 +10223,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f65d1a6501240728b37afc9a4eedad3780d6b5db5fe6652bb4b2759f5ddb1ece"
   },
   {
@@ -9405,6 +10247,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "54d442ac570828bcb7cd710ff6cb3352e62cd795aca39986706f25f888852c14"
   },
   {
@@ -9427,6 +10271,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4d12b77f42002aaac715932abd7033024e2e107c262b35fb74b6742147f47c6d"
   },
   {
@@ -9449,6 +10295,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3589c18c6078f7754781ea74ff8268eb8380b92dd7a0ae825fd97c3cb617c388"
   },
   {
@@ -9475,6 +10323,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "968d863d4b6f21f799e38a823b0a46e7a839938758290028fad3489df086f67e"
   },
   {
@@ -9497,6 +10347,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9ee7a9716de5fae5e66c23b9d6de57f6bf74ac02faef4c9280be109d24c84f6a"
   },
   {
@@ -9519,6 +10371,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a2c9d637b0237921e2122f23e0f70d0725edbe3d1f1649ec4a1ba0b8a091bd0c"
   },
   {
@@ -9541,6 +10395,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b7f19f57d1f1508050e44c171be6f933fc20519817478b9b2a322eea9221f9df"
   },
   {
@@ -9563,6 +10419,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3d0a8691aaff1ccf7e56881c0e1ddb11e833ee38d6e5f45f41dc9627b461fbed"
   },
   {
@@ -9585,6 +10443,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ce99b22ba9b8348a45e4468a1405a46abb49e7879179eece3c8d62b9a21a3cd2"
   },
   {
@@ -9607,6 +10467,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "24c5f2b07c3c4318842e90c67e9f3fb7aa5e03dea38160df25fe8f0b1574b020"
   },
   {
@@ -9629,6 +10491,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "df798f96439d5b1710a53c70000c8c1db29bbee4860c457ab8285dfff7f9e7c8"
   },
   {
@@ -9651,6 +10515,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f675c034417c04d1e958c047c87d3aec08020d75f55ecea1fe60c5913b5bd800"
   },
   {
@@ -9673,6 +10539,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "84497c89d22384f89006d8db2b1d84e221d602c65f134b0ca17bb21ec3550467"
   },
   {
@@ -9692,6 +10560,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7fac145819dfb959887fa5b73689c84f3f53bd7eb344c5279f909f5ff7bc87ff"
   },
   {
@@ -9711,6 +10581,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3947bd3c791c2ab83d1e2deb50bef64c798c2a43b6ef5e0316aad7bbb19034a0"
   },
   {
@@ -9730,6 +10602,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b70e8db1a697074ac93a2161b04b5eb645475395adf9248e50f267e5ea15031d"
   },
   {
@@ -9749,6 +10623,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7bafe79fc8aa10473e8f98fbe9868c53d910230708453cf8e94a57f5d67204dc"
   },
   {
@@ -9768,6 +10644,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "91d5bead59d6143406debc09a400edd2142b88657a8c8135f0070183ee7a58ab"
   },
   {
@@ -9787,6 +10665,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "052e153b4931c48676116d84bc25aac77c0930b8ae356b2c6647b3838778e898"
   },
   {
@@ -9809,6 +10689,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b53512d32af334fa5b0f0d2ce35749c4be7bf3050ccbac673de618b3d9ad1653"
   },
   {
@@ -9831,6 +10713,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6b27690ce8652c219b69aa7ea6c4f1005429fb5b572c5fc9261ff286984dab9d"
   },
   {
@@ -9853,6 +10737,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f8eb54017752bab8bf18bb3f6eb2be078f100a036cea2fe5d8bfdea54abb4e3f"
   },
   {
@@ -9875,6 +10761,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eb07b084254b60747923a6c374de80d5d7dcbb7b3a2be56db88fa34ed4c6fe50"
   },
   {
@@ -9897,6 +10785,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f15e9493ab101baebfa2bc110f9484fb53d04731d5b63ba0f7a99e6055f7c02f"
   },
   {
@@ -9919,6 +10809,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "462968aab0470523ba21c95f3a69d9e3141735477a99d15071a904a5306b0e4e"
   },
   {
@@ -9941,6 +10833,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "42c4b6312cdb101d038dab4260e47f0ca11e3fa0de1aeb78a82b9a2ba25d3f65"
   },
   {
@@ -9963,6 +10857,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ac139065efc9ab3c8ec58f84acfe01ac74952c81dde68c67a2b274b96ffaab31"
   },
   {
@@ -9985,6 +10881,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "70fc728bc8e916daa23b8d3b684d357a030670f867ff2eb1d2ff71c054c1dbd2"
   },
   {
@@ -10007,6 +10905,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3ad7390d30e949e27190c36ac94f50450e074bb143d26ac509cf8b8d78f8e20e"
   },
   {
@@ -10029,6 +10929,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b6d6741aece0129fc11dbaf41d59a6b7567dc55f5cf5e1f3c4f8a6edf4c84f7e"
   },
   {
@@ -10051,6 +10953,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7074624f0dcbd9bb42b4373386d8eaee34cab367220abd15a4c35e32d19db478"
   },
   {
@@ -10073,6 +10977,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9033147c5b1110e1b87936b99c3848ed9a7a9f36229c2226f6baf4e2b2c125eb"
   },
   {
@@ -10095,6 +11001,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "db69c7357d73555143400fe348fca34c87097a4a3b99374144f6fdbc4ea7b64d"
   },
   {
@@ -10117,6 +11025,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6aaee0f5f9ee5edcc93a3d2350d6e745941dc92d7437183629301f15ed39a53b"
   },
   {
@@ -10139,6 +11049,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c9eaeacbcda0223f16000604a0208375e481ce40003dd5a670f06906d94c99e6"
   },
   {
@@ -10161,6 +11073,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "100c5a2ef3d2cf9507867ba5553e22f296687a02d0511a399b1b3711419a6121"
   },
   {
@@ -10183,6 +11097,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3df4d2398f94eade7d3a7d8d2ac1d668a6866722df0d6333f7b5b3bec8db07c1"
   },
   {
@@ -10205,6 +11121,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0b17d729ce11b7646fa7161554568de4535f02b310cd4eb62b9864262b1f919b"
   },
   {
@@ -10227,6 +11145,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fe34a35fb16bc4b881ffe6fc7b59e1cb0fd7b35e6ad629de1652803a04e8bef1"
   },
   {
@@ -10250,6 +11170,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "62e361529be5829b02c9a8024057108c52e730544667c2c9aee33ebe76dda2cd"
   },
   {
@@ -10274,6 +11196,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "97b1f6f8ee628e2ae2bfdd67f50cb3088ca3a6d73f69b3b86bed882c91835968"
   },
   {
@@ -10298,6 +11222,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2be51251a772e9bcd89a932d9332a1c35471085aace2414fcfbfc1fa755d62aa"
   },
   {
@@ -10322,6 +11248,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1fc87fc7b2a1cd560d1406df6cc6a80c115f906606abaf860e660f54bdedcfcf"
   },
   {
@@ -10346,6 +11274,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "513d83862a591a3287854cb2a17b1fb0ff01350d98b3cc0f28c2134197962e87"
   },
   {
@@ -10370,6 +11300,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2e98a1b82152ca456a77eafc65e70f330c1c118a0e09fdd065414e6a71e577e4"
   },
   {
@@ -10394,6 +11326,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f23d80f34e925637583d2918046101aadb83e00fce6c4a608bb2ba2ff1cd1937"
   },
   {
@@ -10418,6 +11352,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7a8939ff9837df2ad48aadb6933d1f97fe0a801df674a0aa82d942a5d43cada3"
   },
   {
@@ -10442,6 +11378,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "47c7099226ad931be509f8ff62ef620a9da937bdbd9824e7025042f336f0a1dd"
   },
   {
@@ -10466,6 +11404,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d1b022d6f9b05aea4d478509ec51364ae65ab820963b469f651d321637ecd67d"
   },
   {
@@ -10490,6 +11430,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d57a5fd4ff9b689480b3ccdc31ef9993fe48accba0e83da666c1bd83a0c78b71"
   },
   {
@@ -10514,6 +11456,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b675b954bf64843e9bde09df7aaeb862a5ed8384721c632cfd0137a67208457e"
   },
   {
@@ -10538,6 +11482,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "000583b2a3abdbbfc996c3b97e37fffcd8c637da6f21619455568a6d03b433b1"
   },
   {
@@ -10562,6 +11508,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "277411a1a771b6e9fddc070c641d9867f220c487c32b59d41e9c75826bd40861"
   },
   {
@@ -10586,6 +11534,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c97bda39082ba6884b14d36f6548259ac800058763c3e8e3f43d4e6ff481bea7"
   },
   {
@@ -10610,6 +11560,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "974fcb876f085298ddcb77bd2e1ba0f5c2eb1474b8665b1cd3f60da272e59f63"
   },
   {
@@ -10634,6 +11586,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "79416322ed754e145730a587eff6eb10cd7b6a2e8613c1108eeca010a4ad086b"
   },
   {
@@ -10658,6 +11612,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "810e9e98023474c3ac78a2e5b4d557bc2c60ca2a134c95ee2124b3427d1a31d7"
   },
   {
@@ -10682,6 +11638,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2361557b6f248a1f499ce0abc2eb17ab49352bcca5f2bc45fc9713606478e18d"
   },
   {
@@ -10706,6 +11664,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "11d6728e39fe2f86db8fec80107a1742a4e91b3bf6e79ec24a89179f32b4a07a"
   },
   {
@@ -10730,6 +11690,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a53a12632ee85b513ca16e7b44fd0e8922953c6b0bfe27623b60425cd5897d63"
   },
   {
@@ -10754,6 +11716,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c9c2d1a91b1540f8961b4161a6c5cb44911c4f10ff83c3c57f33d7766e06b863"
   },
   {
@@ -10778,6 +11742,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b0ca88049d116db83af38fe0068533b87ea2a2eb811c7cdd580c376bbcb26d3d"
   },
   {
@@ -10802,6 +11768,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "60be02f5773515279cec521fb918c1f1d37b5f0f4c6239d63cb888e1ad39d415"
   },
   {
@@ -10826,6 +11794,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e6148ce0a60a44c2190bc6fd6d3d091719301721abe9deb2318380fb4e860dec"
   },
   {
@@ -10850,6 +11820,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "063b960c9e8fbb767f264b6541d75b0ba67a0e20019360f62953fa5e342dbf4c"
   },
   {
@@ -10872,6 +11844,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fef75db65d9b8c6bbe4ac6c2ce5dc855590fbe684b4111a0ea8069817a80dc8e"
   },
   {
@@ -10894,6 +11868,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "432007f2f63f0c2e2288c761a81efc08d1680c4cdbd95c9f0eb8558397f7876d"
   },
   {
@@ -10916,6 +11892,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "01ea6c07296c2db4bd61bc2a7b0de09ee72d9b4d60dfc3cf6a0a87835498ebe9"
   },
   {
@@ -10938,6 +11916,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ef0c7dc96fc68c7d9c489e1f63b1195b2b21fad814755cfe3937523cddbc17ff"
   },
   {
@@ -10961,6 +11941,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "50536e50fd049bd2021aef4997a17b152652706a5bca3c374380d9684b3bb2e7"
   },
   {
@@ -10984,6 +11966,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9be874004c58419adf16e8bc3955bd9164f6c2a292fc9d2bf1dfe91a18a9b190"
   },
   {
@@ -11007,6 +11991,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9ca6c30dbe12632ecd7e448563fb84f10f726d07599983b88580c8a80b1cc7c5"
   },
   {
@@ -11030,6 +12016,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b600eefb36479c141acdf500218690e148b18fa98ab859cac4d0db6925566941"
   },
   {
@@ -11053,6 +12041,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "130e75dad61168ff60ab01502b68bc89395c4526e57b1031ade5cf90a5581cfc"
   },
   {
@@ -11076,6 +12066,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4b1e67892c15d30ade19414ac069b85c2845db0f4ec53ea4eb000cf5236983d7"
   },
   {
@@ -11100,6 +12092,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1cb48023b66f68c66d1a7d0573bd9c1fc31ce878420b09dfb74be291c08e72b6"
   },
   {
@@ -11124,6 +12118,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "947460abbaafd074c62f6bf63cada0b8b4ded4365a99fb36f02d1f4ca0597419"
   },
   {
@@ -11148,6 +12144,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8004c452e30b8c46621f66ed42edd15a1c28b3166f322e2f7ddf88ed0f2c80cd"
   },
   {
@@ -11169,6 +12167,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f118ac3b640e14beb10d5dfc745d83f4eb7b3ce6aa7673a8dee6b2bea94e4a8d"
   },
   {
@@ -11190,6 +12190,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6d7744babd96c9fb1312f835f41368af12777e82312d828fbaff8e7aa7248e44"
   },
   {
@@ -11211,6 +12213,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "581fcb8aaa80f331987bd299d19b357eca79e7b065d5affbec6a4d567bdfe40d"
   },
   {
@@ -11232,6 +12236,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d2540f3ac00c014526fd220fb31fefc681f168ac9f9e51b3e268c8d5a2b2f751"
   },
   {
@@ -11253,6 +12259,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ca61c473e3963cc9aef76bacbdc0499b5045cd470deb9c16b8d48502ceab78fb"
   },
   {
@@ -11277,6 +12285,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c92933868aeddbef30504b3d759bf9ef3e6f11bcb25c1172f5e35525320fdbce"
   },
   {
@@ -11301,6 +12311,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5374b03bd5221e7faf0bc3cbb765bca6df9ef851121a16e253e177754261c7fd"
   },
   {
@@ -11324,6 +12336,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a6ec10ce9ec05f9cab64309f9ab026e81bed2469bc9aadb1e25f5e59bc0c8f9b"
   },
   {
@@ -11347,6 +12361,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "132521bd6416356aa17e40f9d38e2f4df3cfc85c10055808c844fad5df8f4483"
   },
   {
@@ -11370,6 +12386,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "26ed9fe2cdda90e07a688d2ca3613f59d03f4377f0dc26a8f1349c85b4d68b06"
   },
   {
@@ -11393,6 +12411,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f573552effc1d5cc4e876b1118486d8742f8aeaaccff86de148cf1d683950bd4"
   },
   {
@@ -11416,6 +12436,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "592b40ac27f2c1ef0e3da3a89b7a7e4004ed4026ceb1406230b7987c3c2fd918"
   },
   {
@@ -11439,6 +12461,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "843e345b6fdc7393c37e62ef93a7ee0d887287108384ecde4f0363220deb4d50"
   },
   {
@@ -11462,6 +12486,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e3d934e534c51fe3d76c2ab34d797ee57915bcabd277c272269c39adf8152eb1"
   },
   {
@@ -11485,6 +12511,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "75ebb00d77a84f93603ee1b944b70369f5701923c40d11a4c541a23c9147f4c5"
   },
   {
@@ -11508,6 +12536,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a812b39eab412a2f1129f518ad72dc19bdbb4caf50f31175a72acc1c2ba084a8"
   },
   {
@@ -11531,6 +12561,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4d8a508fdebd7b8bc3797f627c5b0b96638397cbf559e8ab3fd025f581604f70"
   },
   {
@@ -11554,6 +12586,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1591ca0717149590ec1bd191d41308313c4e62b281bcf2a9d2c8673bac642e61"
   },
   {
@@ -11577,6 +12611,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4ddb254ee5cad475cdc0eb8e9dcdd3f5357c32ca8028e90fa7bc2b955359fc03"
   },
   {
@@ -11596,6 +12632,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7c0efb31fafed1ede245761662f8d044d5894a705fb1f4c8a9b517891984e889"
   },
   {
@@ -11615,6 +12653,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b1ce759141fb3986d2b67810e6eb9d773f2df7968b7717bcd27a5951889d7589"
   },
   {
@@ -11634,6 +12674,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "005f5d4f91d01318b43b9825e57d8cb34ab5b3dcae38ede6f2f1c3adb1469a53"
   },
   {
@@ -11653,6 +12695,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "47c1a4bc0469293be84739330874a9386da7f84590b03fee88abafdb04a54d58"
   },
   {
@@ -11672,6 +12716,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2ee67c10a7cd8b2dd61996b4df28d70a5069bbc2bb02468f677dc13c25de5dcd"
   },
   {
@@ -11695,6 +12741,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f38ed8f834c372a9c57ff294941d7e2611a8256bd252f34fcaef597a294e94b9"
   },
   {
@@ -11718,6 +12766,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "472563c8de76a7bb222fe4f5444fdb538850bb9bf89ce07d2457157a3e1e9eeb"
   },
   {
@@ -11741,6 +12791,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3b53ccb05929754b47f643f8e6ce4a12635137184909c8f13f9ddb306eeb6905"
   },
   {
@@ -11764,6 +12816,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "77e31c2bde000f7ee2591879baccaf9c9533611e1ebae1d19a9f1fc906bc585d"
   },
   {
@@ -11787,6 +12841,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6e232df3da01a6705799333bf4f7bd3ffa2c133d1cc5ceefa4d01d2c72fd200a"
   },
   {
@@ -11810,6 +12866,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "66e3fe7698c4226b14c3a6f3b5dcf00c6289bdd5b29b386a71241cda215e3cdf"
   },
   {
@@ -11831,6 +12889,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8314880cd68ca0baf34914e19bc63f9ad9d1d7a907b4cdbb54386648984f87a2"
   },
   {
@@ -11852,6 +12912,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "17cea36aec6eb722cd11fbb6551334733b8a6f4beefbf887e73ee1820fa92807"
   },
   {
@@ -11873,6 +12935,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "48ac099912a5c90d899e52238b236564cf3f19bef651fb9fab40de6a036f12d9"
   },
   {
@@ -11894,6 +12958,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "96437738de31fa7a1d5a73cb442339ad0fdc2d1c28cfff89fb53fcd0dd49647b"
   },
   {
@@ -11913,6 +12979,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "87db747f0113cb3c0216db4b8ab3de051d2bb24d48bba2cdeaecd9078a30502a"
   },
   {
@@ -11932,6 +13000,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dcc9c9971a0202e5a8d7f08219de346499ec7f85deaeb4a30cede70e28da2453"
   },
   {
@@ -11951,6 +13021,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "52d0766a211e9cf05d61621a3226bdf7ad56150800d6c21575aea401e85a4003"
   },
   {
@@ -11970,6 +13042,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cee0df27f1ae71dd0ddb8902ab13422c805c6c00391adf89b635426c922b1bc4"
   },
   {
@@ -11989,6 +13063,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cffae44ac3fcceb003e8bd4549f3c7a4247cbdd0490a2e44f0cd276b74060418"
   },
   {
@@ -12008,6 +13084,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a7591f5da044212e53a227be570656fdf92362d028b6db155232d942199d9c53"
   },
   {
@@ -12033,6 +13111,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a91eaf0c4369f9180d7402f17f1f1b03ffa927978d56a7ea95349cb7fe13a91c"
   },
   {
@@ -12058,6 +13138,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "20cf801f1653db32bdfd6669b58b8660a36118687389f215058eee23bf40fe37"
   },
   {
@@ -12083,6 +13165,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a7f0dfe45d205cd628e47bf27b4f6b00168e4524ea018344d89531287798b547"
   },
   {
@@ -12108,6 +13192,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c8882c91fe8ce55e7683b0cf80c95ea04d4be2b62db6a00f65a164368c876817"
   },
   {
@@ -12133,6 +13219,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "efcd4f01176183152fa97b4a8cab7a35b03bad750a59fc1df0f08403b5bc78d9"
   },
   {
@@ -12158,6 +13246,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a6fa38ce5fa7225360362820537a692c49407a72ff5fd3b114fd2d4c1a81fe38"
   },
   {
@@ -12183,6 +13273,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a3871df84d84b8f42fc73f11c7d54e2339f2a9bf0dcb24ef1fbd823fe3f3bfc6"
   },
   {
@@ -12208,6 +13300,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e8c384d7d2dff876762b52c44afa78e07e5d1182454e88b82da82a12e948da74"
   },
   {
@@ -12229,6 +13323,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "86387ee9908ca915cf9b6b3f7c7ba37a4e650cc8f31e29f75c5e0c0ddabf3554"
   },
   {
@@ -12250,6 +13346,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f2f950a980c3eadf437496c1feeb328b3c883b0210b07c04da28192f35d579ba"
   },
   {
@@ -12271,6 +13369,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9322a79c4994ac77528c7d18b0c2b7fe07bc88a4e35cd8ded034092e35013988"
   },
   {
@@ -12292,6 +13392,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6e7d3222e0bd7e60718ddbcfd31b76f0c6c345a18518987514f108161d2fad34"
   },
   {
@@ -12313,6 +13415,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "edcf7a5a879f72d88db6199b65db441949f209c12eede4d812879fd61e7bc5aa"
   },
   {
@@ -12334,6 +13438,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "898639a1c7c11f16239744e5c428374e147d1a8d89e84e5cfbaa122183d53d6f"
   },
   {
@@ -12355,6 +13461,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "82f615777bbae18270442a79390386991032f85b2644559682ea6e8b8a8b634e"
   },
   {
@@ -12379,6 +13487,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "feb46ec121c36dfb5fd45667042b3f3f2fbec18401c0ca246ab2f866123a7f47"
   },
   {
@@ -12400,6 +13510,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2d153ec39f83ddd86e31aa0965d8e1e43d6608cd4acab973b6c850b579d20695"
   },
   {
@@ -12421,6 +13533,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4d30f6f532221d73621a89e4a06a39a7e972ef9b01d869adff52683ad1d5ee11"
   },
   {
@@ -12442,6 +13556,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6aec870e125db7109a54d1c3805a858d7767f0742719f338ab92b56170820bcf"
   },
   {
@@ -12463,6 +13579,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "25d828104992ce2f436fe44de637e113733f15e948e7c33ad91869288d29d921"
   },
   {
@@ -12484,6 +13602,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "51a9824328f2227be0999de69d3b8b1098f8feff2be5647f978a13b435dcd884"
   },
   {
@@ -12508,6 +13628,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6f2037a008fb6f7e447886f399ce19078fc0d6b38ec6389a122ac00b7cca4900"
   },
   {
@@ -12532,6 +13654,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "253455958b2d21789885722be593f83a63406838b7bbea9575e0b67c92b0394c"
   },
   {
@@ -12556,6 +13680,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b951cbb123d59830f4868f5ec6661bd7fd085f58e1916318e4e2003858a73f09"
   },
   {
@@ -12580,6 +13706,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b22033c1c7505c25fb000d03c144aa68ad85a78add7f77eaa33e2401b5bb1ee"
   },
   {
@@ -12604,6 +13732,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d5edeee6878148d352307436dd6674d4f140a16c4b967142bcc5bc47d242a013"
   },
   {
@@ -12628,6 +13758,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9b7ac7ab7643dcbc1ba6eed8c999cd4ec3733eb99170e45f66ee1e06889b9eac"
   },
   {
@@ -12652,6 +13784,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9ddd4f663b582050edd0a828fa673fd28b4b83e6997d68fe8bd0a4d257d0f416"
   },
   {
@@ -12676,6 +13810,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8d9b18ca806554396d9ab31c0fa6981a0a03e52f77060b2592110b644706c498"
   },
   {
@@ -12700,6 +13836,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1f597aa1c5dfcde9954966402a13f99be73d662572d7b24d58ad6f9c0b604326"
   },
   {
@@ -12724,6 +13862,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "511a97b3db5ad78023f0a1738c487682f24fb09b06fdee0f74eb134193e527f6"
   },
   {
@@ -12748,6 +13888,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "833164b82720052ac27f34cdb831f829ea94916c360f1b1865f461f9b70a40c3"
   },
   {
@@ -12772,6 +13914,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "92e1751d2a2da07dbc5adc1f3ff75ea1ba2a8deae9430f984beae3f3c354d6c3"
   },
   {
@@ -12796,6 +13940,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0a13fa3c5afe691fccc15506362b6b61442a87015a55406cb94f93df466d904a"
   },
   {
@@ -12820,6 +13966,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eab09517f765b8fce4122017e6146858f91e1e6c45be2402bbff8c0f336c7930"
   },
   {
@@ -12844,6 +13992,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b557ef6739f9634e4f651273eda699813169b3cf186d53b1a3897a83d960b058"
   },
   {
@@ -12868,6 +14018,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "eea65d4aded2df16a94b61fbcfd0ed3f5ab314adba14faaf71638df16f8d3830"
   },
   {
@@ -12892,6 +14044,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c5e9e7d90b42200764af283e9bc1a5f900e450d709c864b1d39b68a3cedd8c45"
   },
   {
@@ -12916,6 +14070,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "02426c99456c3db36fa3587a11dfbd849fedd604e33c69a5e57ff9170cb59491"
   },
   {
@@ -12940,6 +14096,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e50fc04a9934d530393471ef396e352766b2b84210c4de86051a7d46b9369a98"
   },
   {
@@ -12964,6 +14122,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "24d83e3398bd1a0483e759bc7e6e5e45fa025f2ebcb188a3dadd7a2a19397f82"
   },
   {
@@ -12988,6 +14148,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0fc28ba2c5c19d3a613d946ffabaf20edac7a5024e5ce0aff2e94dcfe473b67e"
   },
   {
@@ -13012,6 +14174,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fbd0f1a02a3927651412941a119fd398f69abbd48be0c8b3528e7e5e53565829"
   },
   {
@@ -13036,6 +14200,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8596d5eded63d6989658489f50e06747d2984c9c75cd529efdda0ac471cd802e"
   },
   {
@@ -13060,6 +14226,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "edab55baf794e8a0ac1b30f6f128626cc9bb3c92217181fbd17c686679240a91"
   },
   {
@@ -13084,6 +14252,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4991bc7ab2eeb1a3cc210e004a11da5a3b75386fd23fe48b3f33429cf510e3f0"
   },
   {
@@ -13108,6 +14278,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2a7d0936e038c9ed89ce778bb659b7f26580d7f728e10ed3810250effb58a810"
   },
   {
@@ -13132,6 +14304,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7c1aa25b542c02be588c6edd2be9b9b9cdc8a7e9ca4359c5058e44b904f94569"
   },
   {
@@ -13156,6 +14330,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "e38a85e59740b9c5d24a931ef5e1752f50cd1fd5c5afee2222d3aa490ac19dd2"
   },
   {
@@ -13175,6 +14351,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d54c063302b53ae037155f7df99aaf31e1544ed945bbde55319ee63f1e0cab38"
   },
   {
@@ -13194,6 +14372,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "670cbe44598b15023a2e5103b2172709cef0bfe693d6cc6c55c14573685e9e43"
   },
   {
@@ -13213,6 +14393,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5898bba8f3759aebcfe220636e888ae6b5f04cdd36e7fc353b17aa21ab837880"
   },
   {
@@ -13232,6 +14414,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2114469ef943407d6a86efbe43b991b2859469304c33b30125b41b3280ff8f2c"
   },
   {
@@ -13251,6 +14435,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "bd7f8f4cb623b239a29000cb1429315d5df73e191d18416e7093b48bd6283db1"
   },
   {
@@ -13270,6 +14456,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2c549a5f6158edccc9ef3abcb554779ceb40350ac70e427ec87e3809dd67408c"
   },
   {
@@ -13289,6 +14477,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d0e586e1f053a8bf9e9274c7b317703f5ef4ab547f0573e3965d65b95e70767b"
   },
   {
@@ -13308,6 +14498,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "92497be8cad7f57afb0c3fa650f19e7ebb8d6978b45bc74b570e882b15a44e22"
   },
   {
@@ -13327,6 +14519,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "db663afd0e4c9a82d8eb84eeea7e0d7d25e56729c4fd69f35fb12d22ac270b35"
   },
   {
@@ -13346,6 +14540,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "de66dcf6fb249e6122e779a34c488349167366494ad5ed0b322221e1263516f0"
   },
   {
@@ -13365,6 +14561,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3f6062627f3a010b2552a9d093dd530c502ae6d5de25e849e99d5104723194d3"
   },
   {
@@ -13386,6 +14584,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "87acccb3a21f60edfd94d3f86bf25da210b7eac3fc44bc590cbc51bd46b9865b"
   },
   {
@@ -13407,6 +14607,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3de6a29815f1fd7784fc5acef9ff6a48962609ae779d788197a03e297a14e70e"
   },
   {
@@ -13428,6 +14630,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ecf0a60323d51ff34de6e469d8b2a32f9112adc3e5a2bb9a7bdff89eecaa1cee"
   },
   {
@@ -13449,6 +14653,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "86bdadbb11e81d15576c3b2bbdaa02e0681ed462779cb1367511feba9aafb9fc"
   },
   {
@@ -13470,6 +14676,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "69e55015f68a8c896bd97292264fd238995627d7dfe39dc0df8bdba9248bc1c7"
   },
   {
@@ -13491,6 +14699,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "862692480bcfef721639503e2d13175defcf5607779307ed7fd5392d581ac946"
   },
   {
@@ -13512,6 +14722,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0bf5cca91de03ceb171040ad4f55b2565df2de8fee3af127fb15d4dc86520dd9"
   },
   {
@@ -13536,6 +14748,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d89c70382c73908454165ba1608a806c72b9dd6aed86b9c17fae1b7fd440666e"
   },
   {
@@ -13560,6 +14774,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5f54e764a175e6ebdd414c6f7d1a93e6ba4b603f54cc664dcb8a369ffa92f332"
   },
   {
@@ -13584,6 +14800,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8a57ee5f9d5940edd89bebe774db283f91eb9594f73553f18087bd9a95b2f2d9"
   },
   {
@@ -13605,6 +14823,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "14118ea176cb3d0e6a0ca8e11f84364bb5d3d9428d850b2c167793ec5ff5790a"
   },
   {
@@ -13626,6 +14846,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4b4a112aa005b7afd26248e3d4c783ecb9914a9d38895dc5c74ff0fa93dbaca4"
   },
   {
@@ -13648,6 +14870,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "187b787cbb1f3e5ba181dd4e5bb962228a1e4d36386649005485951686a28817"
   },
   {
@@ -13670,6 +14894,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "4f6d155022a22b340ec6f9027c01a301df6875a4efe30731d5e47c93ad8830e0"
   },
   {
@@ -13694,6 +14920,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d10302bec6b40848ea9833121251f8875372ddc50480e0db38271072150e5783"
   },
   {
@@ -13718,6 +14946,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "330bbf7f6d05b1f7f6bd09b18423a4e239499baf49c4f18e014e1c771ae34c6e"
   },
   {
@@ -13742,6 +14972,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "c01879d058c38beedfc12e6adb882ea22c172a6ca48d17fc4476d7e3277ce7ec"
   },
   {
@@ -13766,6 +14998,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "47aec3d3e876a06e035f437e9ded1498c2981ded11c1e8ab72de2f9a4fed0db5"
   },
   {
@@ -13790,6 +15024,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6f3b240e57f74af8f2a2b4edc14d0a984c2fddb05cc99caddfe6ada8841aefe2"
   },
   {
@@ -13814,6 +15050,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "44c49b981494d06869c08a0b55c7778645806333370a1acf9a44f3f61f0fe098"
   },
   {
@@ -13838,6 +15076,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9dff515879f57638b6b2ab641d04462e5574761ae5067c9a1a26ad96e3c06fc7"
   },
   {
@@ -13857,6 +15097,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "133d1d8a565610f32039642f50120ff03421003d9fcd2949da05d48efdc5429f"
   },
   {
@@ -13876,6 +15118,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "65d63024a41efada1ef286b1fe2ea749396554439522e013bdf1235ae0eaa1e2"
   },
   {
@@ -13895,6 +15139,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2833f991af7b85ef13ed3a8e8176b5d55e6769bb73606e4c2e051e8ea7782f8f"
   },
   {
@@ -13914,6 +15160,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "8b47d726a2f33de76dca6ec57c11eb3a93a0c5510474975c25796407b5f30c1d"
   },
   {
@@ -13935,6 +15183,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "031a9acb011b29e11f47abc32af4c56f9f727938b2b40ceb237e9c5cb5b5b817"
   },
   {
@@ -13958,6 +15208,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "1f25418efcb22474f48eaf8294c81ecaa4953bda264016436850e4f3e5a85863"
   },
   {
@@ -13981,6 +15233,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "266abd9215479edd5dc2d7b466c11f4ba8c4cf035779098e6eaa44836eb6f0e5"
   },
   {
@@ -14004,6 +15258,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "08f9af80680cbec3462a0c100569e35c1789f2a64e2d35601085e97bf07ce09f"
   },
   {
@@ -14027,6 +15283,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "13e675f9601d51394dbbeda3fb7bbfa5537bea2996a0a35e765999ff4db627d7"
   },
   {
@@ -14050,6 +15308,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9efb8fe7d24ab8df5ba351bfcc132067c838003045201c25fed9bbc7a897cd96"
   },
   {
@@ -14073,6 +15333,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b2e4b4f708cf95a6655a4ec7e7dbade3c1434645a008943911eb222c5f0f1843"
   },
   {
@@ -14096,6 +15358,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "875627e411ddcc3148af72ab6dc70efc204d895d4df6dda025e2624316673a68"
   },
   {
@@ -14119,6 +15383,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cea37c28a39a70874930ba54f21290d74e4b69ecd2f6a08035ad89d8201b2158"
   },
   {
@@ -14142,6 +15408,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f9da95c8cc18cafab2010c53ce51cac45fe4e830b7b6ca8f97458e725e66908d"
   },
   {
@@ -14164,6 +15432,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "6d8e94b743ef598497015d28dbfefb6b5e84ee3375d7a1010a981c7dbb1773ac"
   },
   {
@@ -14187,6 +15457,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "dcbaf1eef43e7a895822e8fa3f6ce72c539e579d8b27e5d214267f24d7bf5f31"
   },
   {
@@ -14210,6 +15482,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "64b8a1b9c62f24b6a06ea4d5f81a21303d05e94d3970ca45004a6ed276c06c52"
   },
   {
@@ -14233,6 +15507,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a43a784ee85464acdb25c9015862a4f827938d14b8168496a2e0bbd86d038845"
   },
   {
@@ -14256,6 +15532,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "5e8b340604d0193e0db9169a1973f6b3192efa9775f999a64dd19eec0f01911a"
   },
   {
@@ -14279,6 +15557,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7a75cb3538d42762086b4520164c303bdaddbdf5abff97102c84f3de1c3d56f3"
   },
   {
@@ -14302,6 +15582,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "3bf6ae98cc595e273302b3b2568809c3ae97e8d9a0d5cbafa0842752a6c38774"
   },
   {
@@ -14325,6 +15607,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "7135dda8546caf73d34cc21ea1638ac80603029d69fbebd28edffb5192a8fc33"
   },
   {
@@ -14348,6 +15632,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b04934e524a86b356831a9d2a9404641181a198834c7bca388b0b74d3ca09885"
   },
   {
@@ -14371,6 +15657,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d334694ddce93aa180b379d1a2427b90b3143610bb9e5318fcd5c41cb032041d"
   },
   {
@@ -14394,6 +15682,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "23b13e4d5fdf95f9c528da9331591d168a07808d7243f26892e70af95cf71592"
   },
   {
@@ -14417,6 +15707,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "56c8ab1febf7c93c8bbed6a1709d4c5b9702cac187ad905100328dc582a1f42c"
   },
   {
@@ -14440,6 +15732,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a03631d03107319f978e429f9fdbd610589bb1d9aa8ae7368192f2f64148c321"
   },
   {
@@ -14463,6 +15757,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "f649a1f5c2884f533148e108ab8678764ffa0e65ee46417f6c1bb9ca79f8fef8"
   },
   {
@@ -14490,6 +15786,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "d082333329462ea20b493405f1be9e31292f05da98345eab8154858b377b950e"
   },
   {
@@ -14517,6 +15815,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "093ceeb371a9837d05f52e2d0eeee8c697b26b8bc74f99dbd69ae63fa6952014"
   },
   {
@@ -14544,6 +15844,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ac1a11ccba6c20b23e9cabc57abe56b9a2686f6b35449bb1411c32385b7557c5"
   },
   {
@@ -14571,6 +15873,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "701a4592f4d96029813feef05f5b9a37bf1bd79690a9fd38f3f8e0de0423eb8d"
   },
   {
@@ -14595,6 +15899,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "ddda3dac361ab9b80192a3282c292c8ba999f6de060083fb2fd1007c61bb8e4d"
   },
   {
@@ -14619,6 +15925,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b718d919df94e32502beec4fb8e4fb182c44a5b922b06ab75790d293f8d95fdc"
   },
   {
@@ -14643,6 +15951,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "0820b5b9a0de6e7a73a092190dfefbd6c2b6f8bd9b2db0ea0b6fa061cdbf463c"
   },
   {
@@ -14668,6 +15978,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "fd89f3e0ef5f34393717d31ceb0d2052735ab827a8a6ec2e54c9f4b8ebd2b7be"
   },
   {
@@ -14693,6 +16005,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "a01a6b24d75bf116e4d1396b9effb343b8ff93e9db86998e945a7fcb5dc8394f"
   },
   {
@@ -14718,6 +16032,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "9afaac90f0ce3cfecb6f54499625d3287e69a0e0b50a286cd68673236f307ba6"
   },
   {
@@ -14743,6 +16059,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "2727e7c3d99ad3474018b7d8766689ea0847df0dc6749eb634b2fba00df0e3fe"
   },
   {
@@ -14768,6 +16086,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "78cd31b0b3537be744e1e4c3c023749b21f79537fbb756af8a196b670175aaa7"
   },
   {
@@ -14793,6 +16113,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "b7fbfc5d86d3fa748ad9b3457d1ba14513fce0a4637e099cb8a8a6dfe96a2b77"
   },
   {
@@ -14818,6 +16140,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "af41b18fe4de5d91bd44d5b18718f6b17bb8a31eaa4f4365f8e0d4100cdc6d2f"
   },
   {
@@ -14843,6 +16167,8 @@
    "budget_ok": true,
    "prompt_limit_ok": true,
    "felder_wie_manifest": true,
+   "eingabe_wie_manifest": true,
+   "tabellen_wie_manifest": true,
    "sha": "cdba48e178f3b69414ba76e1608415bed5ada89df04ebb7c1ddd2ecd642a5fce"
   }
  ]

@@ -39,11 +39,20 @@
   "aufrufe": 662
  },
  "vergleich_abstract": {
-  "records": 645,
-  "goldzellen": 2719,
-  "belegt": 2484,
-  "fehlend": 235,
-  "quelle": "yun699_clean_set.json"
+  "auf_662": {
+   "goldzellen": 2759,
+   "im_input": 2338,
+   "quote": 0.8474,
+   "gewinn_input": 93,
+   "gewinn_material": 217
+  },
+  "basis_645": {
+   "records": 645,
+   "goldzellen": 2719,
+   "belegt": 2484,
+   "fehlend": 235,
+   "quelle": "yun699_clean_set.json"
+  }
  },
  "records": [
   {

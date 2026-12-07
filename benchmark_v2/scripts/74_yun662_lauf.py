@@ -80,7 +80,6 @@ def main() -> int:
     if len(ids) != 662 or len(set(ids)) != 662:
         print(f"ABBRUCH: {len(ids)} IDs im Set", flush=True)
         return 2
-    xml_text = {p.stem: p.read_text(encoding="utf-8", errors="replace") for p in XML.glob("*.xml")}
     tabellen = {p.stem: JT.tabellen_aus_datei(p) for p in XML.glob("*.xml")}
     texte = {}
 
@@ -124,6 +123,8 @@ def main() -> int:
             "budget_ok": eingabe["zeichen"] <= BUDGET,
             "prompt_limit_ok": len(prompt) <= PROMPT_LIMIT,
             "felder_wie_manifest": eingabe["ziel_felder"] == z["ziel_felder"],
+            "eingabe_wie_manifest": eingabe["zeichen"] == z["eingabe_zeichen"],
+            "tabellen_wie_manifest": tids == z["tabellen_ids"],
             "sha": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
         })
 
@@ -152,11 +153,12 @@ def main() -> int:
                      for r in ("jats_xml", "markdown")},
         "zielfelder_ok": sum(1 for z in zeilen if z["hat_zielfelder"] and z["hat_feldregel"]),
         "felder_wie_manifest": sum(1 for z in zeilen if z["felder_wie_manifest"]),
+        "eingabe_wie_manifest": sum(1 for z in zeilen if z["eingabe_wie_manifest"]),
+        "tabellen_wie_manifest": sum(1 for z in zeilen if z["tabellen_wie_manifest"]),
         "evidence_ok": sum(1 for z in zeilen if z["hat_evidence"]),
         "text_quelle_ok": sum(1 for z in zeilen if z["hat_text_quelle"]),
         "tabellenquelle_ok": sum(1 for z in zeilen
-                                if z["route"] == "markdown"
-                                or not z["tabellen_ids"] or z["hat_tabellenquelle"]),
+                                if z["tabellen_ids"] and z["hat_tabellenquelle"]),
         "tabellen_records": sum(1 for z in zeilen if z["tabellen_ids"]),
         "abstain_wort": sum(1 for z in zeilen if z["hat_abstain"]),
         "budget_ok": sum(1 for z in zeilen if z["budget_ok"]),
@@ -173,10 +175,16 @@ def main() -> int:
     print(f"{bericht['records']} Records = {bericht['auftraege']} Auftraege "
           f"{bericht['je_route']} | Zielfelder {bericht['zielfelder_ok']}/{len(zeilen)} | "
           f"Felder wie Manifest {bericht['felder_wie_manifest']}/{len(zeilen)}")
-    print(f"Evidence {bericht['evidence_ok']}/{len(zeilen)} | Textquelle "
-          f"{bericht['text_quelle_ok']}/{len(zeilen)} | Tabellenquelle "
-          f"{bericht['tabellenquelle_ok']}/{len(zeilen)} | Abstain "
-          f"{bericht['abstain_wort']} (Wort im Quelltext, kein Fehler)")
+    if (bericht["eingabe_wie_manifest"] != len(zeilen)
+            or bericht["tabellen_wie_manifest"] != len(zeilen)):
+        print("ABBRUCH: Prompt weicht vom Manifest ab", flush=True)
+        return 2
+    print(f"Evidence {bericht['evidence_ok']}/{len(zeilen)} | Tabellenquelle "
+          f"{bericht['tabellenquelle_ok']}/{bericht['tabellen_records']} "
+          f"({bericht['tabellen_records']} Records mit Tabellen) | Eingabe/Tabellen "
+          f"wie Manifest {bericht['eingabe_wie_manifest']}/{len(zeilen)} "
+          f"{bericht['tabellen_wie_manifest']}/{len(zeilen)} | Abstain-Wort "
+          f"{bericht['abstain_wort']} (nur Quelltext)")
     print(f"Budget {bericht['budget_ok']}/{len(zeilen)} (Ziel {BUDGET}) | Promptlimit "
           f"{bericht['prompt_limit_ok']}/{len(zeilen)} | Eingabe "
           f"{bericht['eingabe_min']}-{bericht['eingabe_max']} | Prompt "

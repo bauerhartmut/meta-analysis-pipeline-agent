@@ -12,9 +12,9 @@ korrigiert:
 
 | Annahme | Befund | Beleg |
 | --- | --- | --- |
-| 682 `<table-wrap>` | **388** Elemente; 682 war ein Substring-Zähler, der `<table-wrap-foot>` mitzählte | `72_yun_volltexte_inventur.py`, `lxml`-Zählung |
+| 682 `<table-wrap>` | **388** Elemente; 682 = 388 `<table-wrap>` + 292 `<table-wrap-foot>` + 2 `<table-wrap-group>` (Substring-Zähler) | `72_yun_volltexte_inventur.py`, `lxml`-Zählung |
 | 660 JATS + 2 Markdown | **654 JATS + 8 Markdown**; `PMC5079604` trägt acht Records (`yun2024:167`–`174`) | `73_yun662_volltext_set.py` |
-| 95,1 % Gold im 14k-Input | **88,1 %** (2.431/2.759); im vollen Material 92,6 % (2.555/2.759) | `73`, Abschnitt Abdeckung |
+| 95,1 % Gold im 14k-Input | **88,1 %** (2.431/2.759); im vollen Material 92,6 % (2.555/2.759). Die 95,1 % werden nicht erreicht: 124 Zellen stehen im Material, fallen aber aus dem 14k-Input; 204 stehen in keinem Material. | `73`, Abschnitt Abdeckung |
 
 Von den 388 `<table-wrap>` enthalten **329** eine parsebare `<table>`; **59**
 sind nur Bild oder leer (115 mit `graphic`). Die 120 XML haben 119 `<body>`;
@@ -46,14 +46,15 @@ Zellausschlüsse.
 **Abdeckung im fertigen Input:** 2.431 von 2.759 Goldzellen (88,1 %), davon
 1.768 in den ausgewählten Tabellen. Im vollen Material: 2.555 (92,6 %).
 Dieselbe Rechnung mit der alten Abstract-Eingabe auf denselben 662 Records:
-2.346 (85,0 %). Der Volltext-Input gewinnt **85 Zellen**, das Material
-**209 Zellen**.
+**2.338 (84,7 %)**. Der Volltext-Input gewinnt **93 Zellen**, das Material
+**217 Zellen**. Die 645er-Basis (2.484/2.719, 91,4 %) ist eine andere Menge
+und steht nur als historischer Bezug daneben.
 
 ## Trockenlauf
 
 `74_yun662_lauf.py` baut alle 662 Prompts ohne Netz: Zielfelder 662/662,
-Felder wie Manifest 662/662, Belegpflicht 662/662, Tabellenquelle 662/662,
-Budget 662/662, Promptlimit 662/662; Eingabe 3.666–13.854, Prompt
+Felder wie Manifest 662/662, Belegpflicht 662/662, Tabellenquelle **534/534** (nur die 534 Records mit
+ausgewählten Tabellen), Eingabe/Tabellen wie Manifest 662/662, Budget 662/662, Promptlimit 662/662; Eingabe 3.666–13.854, Prompt
 5.259–15.735 (Median 15.410). Es gibt in `74` keinen HTTP-Aufruf.
 
 ## V2-Vergleichsbasis
