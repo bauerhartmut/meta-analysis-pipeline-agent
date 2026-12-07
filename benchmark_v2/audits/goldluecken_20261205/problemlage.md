@@ -30,8 +30,8 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
    Typfilter je Outcome behebt es nicht (Befund 9), die Zeilenbindung schon
    eher (Befund 4).
 5. **Die Technik kostet mehr als das Modell.** 20 von 190 Auftraegen (10.5 %)
-   gingen endgueltig verloren; im Snapshot fehlen 114 von 209 Records ohne
-   verwertbares Ergebnis.
+   gingen zunaechst verloren und wurden spaeter vollstaendig nachgeholt; im
+   Snapshot fehlen 114 von 209 Records ohne verwertbares Ergebnis.
 
 ## Die Fehlerquellen nach Hebel
 
@@ -195,15 +195,16 @@ Vorzeichenklasse nach Befund 4a gar keinen Modellfehler misst. Wer den Effekt
 trotzdem pruefen will, braucht mehr Power oder ein anderes Modell — nicht eine
 dritte Variante desselben Prompts.
 
-## Befund 6 — Technik und Ausfaelle
+## Befund 6 — Technik und Ausfaelle (Stand vor der Wiederaufnahme)
 
 | Beobachtung | Wert |
 | --- | ---: |
 | Auftraege im 190er-Lauf | 190 |
 | ok | 170 |
-| endgueltig verloren (vor der Wiederaufnahme) | 20 (8 v7, 12 v8) |
-| Records ohne Antwort in mindestens einem Arm | 16 von 95 |
-| Records ohne Antwort in beiden Armen | 4 |
+| verloren (vor der Wiederaufnahme) | 20 (8 v7, 12 v8) |
+| Records ohne Antwort in mindestens einem Arm (vorher) | 16 von 95 |
+| Records ohne Antwort in beiden Armen (vorher) | 4 |
+| Records ohne Antwort nach der Wiederaufnahme | 0 |
 
 Fehlerbild in `journal.jsonl`, nachgezaehlt in `auftragsstatus.md`: **20 von 20
 Ausfaellen endeten mit HTTP 200 ohne Inhalt**, 17 davon ohne jeden Timeout, und

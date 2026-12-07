@@ -1,7 +1,6 @@
 # Schema-Filter je Outcome-Typ — Trockenlauf
 
-Schritt 48, ohne Modellaufrufe. Basis: 79 Records, in denen beide
-Arme geantwortet haben. Der Filter ist deterministisch und laeuft nur hier;
+Schritt 48, ohne Modellaufrufe. Basis: die 79 Kern-Records (57 XML + 22 PDF). Der Filter ist deterministisch und laeuft nur hier;
 Gold und Scorer bleiben unveraendert.
 
 | Outcome-Typ | erlaubte Felder |

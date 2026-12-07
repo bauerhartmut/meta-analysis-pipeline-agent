@@ -74,8 +74,8 @@ Information war da; die Zeilenauswahl war falsch.
   einem **anderen Record desselben Studiums** (Schritt 40). Welche Zeile der
   Agent tatsaechlich gelesen hat, ist damit nicht bewiesen; die Spalte
   `Zeilenlabel` nennt die Zeile, in der der gelieferte Wert gedruckt steht.
-- Die 18 Zellen sind 10 aus dem v7- und 8 aus dem v8-Arm; im paarweisen Kern
-  (79 Records) sind es 8 je Arm.
+- Die 18 Zellen sind 10 aus dem v7- und 8 aus dem v8-Arm; im 79er-Kern sind
+  es 8 je Arm.
 - Die Tabellenpfade stammen aus dem Renderer (Schritt 46/`jats_tabellen`).
   Fehlt ein Wert in der Tabelle, kann er in einer Supplement- oder
   Abbildungstabelle stehen; das ist nicht geprueft.

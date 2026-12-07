@@ -25,7 +25,7 @@ benchmark_v2/experiments/v8/run_190/journal.jsonl`
 | --- | ---: |
 | Auftraege im Journal | 190 |
 | ok | 170 |
-| endgueltig verloren | 20 |
+| endgueltig verloren (im Journal; spaeter nachgeholt) | 20 |
 | davon letzter Versuch HTTP 200 ohne Inhalt | **20 von 20** |
 | Auftraege ohne jeden Timeout | 17 |
 | Auftraege mit einem / zwei Timeouts | 2 / 1 |

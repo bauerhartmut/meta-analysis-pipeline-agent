@@ -97,8 +97,8 @@ Full-Jitter-Backoff, `Retry-After` des Servers gewinnt; adaptive Drosselung bei
 Messergebnis der Läufe nach dem Umbau: **20/20** (Wiederaufnahme der 20 offenen
 Aufträge des 190er-Laufs), **114/114** (A/B Stufe 1), **57/57** (Ziel-Felder),
 **22/22** (PDF-Eingabe) — jeweils mit lesbarem Inhalt, keine leeren 200er.
-Vor dem Umbau hatte derselbe Runner 20 von 190 Aufträgen endgültig verloren
-(`auftragsstatus.md`).
+Vor dem Umbau hatte derselbe Runner 20 von 190 Aufträgen zunächst verloren; sie
+wurden später vollständig nachgeholt (`auftragsstatus.md`).
 
 ---
 
