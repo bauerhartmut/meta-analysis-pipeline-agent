@@ -11,8 +11,10 @@
   weil das XML keinen `<body>` hat. Die 8 sind `yun2024:167` bis `174`.
 
 Gemessen wird zusaetzlich, wie viele Goldzellen im **fertigen** 14k-Input
-stehen und wie viele davon in den ausgewaehlten Tabellen. Vergleichsbasis ist
-das Abstract-Set aus `yun699_clean_set.json` (2.719 Zellen, 2.484 belegt).
+stehen und wie viele davon in den ausgewaehlten Tabellen. Dieselbe Rechnung
+mit der alten Abstract-Eingabe auf denselben 662 Records ist die
+Vergleichsbasis (2.338/2.759, 84,7 %); die 645er-Zahlen (2.719/2.484) sind nur
+historischer Bezug.
 
 Aufruf: `.venv/bin/python benchmark_v2/scripts/73_yun662_volltext_set.py`
 """

@@ -1,6 +1,6 @@
 # V2-Ersatzbaseline auf den 662 Volltext-Records
 
-Grundlage: `glm_volltext699_v2_20261121` (V2-Prompt, 32k), bewertet auf dem Set aus `yun662_volltext_set.json`: 662 Records, 2759 Goldzellen, 654 mit JATS-Tabellen, 8 mit der Markdown-Quelle.
+Grundlage: `glm_volltext699_v2_20261121` (V2-Prompt, 32k), bewertet auf dem Set aus `yun662_volltext_set.json`: 662 Records, 2759 Goldzellen, 534 mit ausgewaehlten JATS-Tabellen, 8 mit der Markdown-Quelle.
 
 **Keine neue Messung:** dieselben V2-Antworten wie in `71`, nur auf der neuen Menge und mit dem Volltext-Material als Textbasis. Der Vergleich zum 657er-Set (2.017/360/732) zeigt den Effekt der 5 wieder aufgenommenen Records.
 
@@ -38,6 +38,6 @@ FP: {'vorzeichen_abweichend': 3, 'wert_im_text': 336, 'rundung_oder_format': 21}
 ## Grenzen
 
 - V2-Antworten sind vom 21.11.2026; sie messen den alten Prompt, nicht den 662er-JATS-Prompt.
-- Die 8 Markdown-Records haben keine Tabellen; die 654 JATS-Records schon, aber nur 329 der 388 `<table-wrap>` enthalten eine parsebare `<table>`. 204 Goldzellen stehen in keinem Material; der Materialdeckel liegt bei 92,6 %, nicht bei 95,1 %.
+- Die 8 Markdown-Records haben keine Tabellen; von den 654 JATS-Records haben 534 ausgewaehlte Tabellen, und nur 329 der 388 `<table-wrap>` enthalten eine parsebare `<table>`.
 - Vollständige FP/FN-Listen stehen in der JSON.
 

@@ -72,7 +72,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=LAUF)
     parser.add_argument("--pruefen", action="store_true",
-                        help="nur bauen, kein Netz (dieses Skript ruft nie Netzerk)")
+                        help="nur bauen, kein Netz (dieses Skript ruft nie Netz auf)")
     args = parser.parse_args()
 
     manifest = json.loads(SET.read_text(encoding="utf-8"))
@@ -139,11 +139,12 @@ def main() -> int:
         "temperature": 0.0, "reasoning_effort": EFFORT,
         "records": len(zeilen), "auftraege": len(zeilen), "eingabe_budget": BUDGET,
         "prompt_limit": PROMPT_LIMIT,
-        "faktor": "662 Volltext-Records: 654 JATS-XML mit Tabellen, 8 Markdown",
+        "faktor": "662 Volltext-Records: 654 JATS-XML (534 mit ausgewaehlten Tabellen), 8 Markdown",
         "set": str(SET.relative_to(REPO)).replace("\\", "/"),
         "set_sha256": sha256(SET),
         "records_sha256": sha256(RECORDS),
         "system_sha256": hashlib.sha256(R.SYSTEM.encode("utf-8")).hexdigest(),
+        "beleg_sha256": hashlib.sha256(BELEG.encode("utf-8")).hexdigest(),
         "reihenfolge": [z["record_id"] for z in zeilen],
     }
     (args.out_dir / "run_config.json").write_text(
@@ -181,7 +182,7 @@ def main() -> int:
             or bericht["tabellen_wie_manifest"] != len(zeilen)):
         print("ABBRUCH: Prompt weicht vom Manifest ab", flush=True)
         return 2
-    print(f"Evidence {bericht['evidence_ok']}/{len(zeilen)} | Tabellenquelle "
+    print(f"Belegblock {bericht['evidence_ok']}/{len(zeilen)} | Tabellenquelle "
           f"{bericht['tabellenquelle_ok']}/{bericht['tabellen_records']} "
           f"({bericht['tabellen_records']} Records mit Tabellen) | Eingabe/Tabellen "
           f"wie Manifest {bericht['eingabe_wie_manifest']}/{len(zeilen)} "

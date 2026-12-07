@@ -100,7 +100,7 @@ def main() -> int:
     args = parser.parse_args()
     if args.set:
         s75 = _modul("yun75", "75_yun662_v2_baseline.py")
-        sys.argv = ["75", "--out-dir", str(args.out_dir)]
+        sys.argv = ["75", "--out-dir", str(args.out_dir), "--set", str(args.set)]
         return s75.main()
 
     if S67.selbsttest() != 0:

@@ -58,7 +58,7 @@ und steht nur als historischer Bezug daneben.
 ## Trockenlauf
 
 `74_yun662_lauf.py` baut alle 662 Prompts ohne Netz: Zielfelder 662/662,
-Felder wie Manifest 662/662, Belegpflicht 662/662, Tabellenquelle **534/534** (nur die 534 Records mit
+Felder wie Manifest 662/662, Belegblock 662/662 (die Belegpflicht je Zelle prueft `73` am Material), Tabellenquelle **534/534** (nur die 534 Records mit
 ausgewählten Tabellen), Eingabe/Tabellen wie Manifest 662/662, Budget 662/662, Promptlimit 662/662; Eingabe 3.666–13.854, Prompt
 5.259–15.735 (Median 15.410). Es gibt in `74` keinen HTTP-Aufruf.
 

@@ -56,12 +56,17 @@ def lade(pfad: Path) -> list[dict]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out-dir", type=Path, default=AUS)
+    parser.add_argument("--set", type=Path, default=SET,
+                        help="Manifest des 662er-Sets")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     if S67.selbsttest() != 0:
         print("ABBRUCH: Selbsttest des Scorers nicht bestanden", flush=True)
         return 2
-    manifest = json.loads(SET.read_text(encoding="utf-8"))
+    if not args.set.exists():
+        print(f"ABBRUCH: Set fehlt: {args.set}", flush=True)
+        return 2
+    manifest = json.loads(args.set.read_text(encoding="utf-8"))
     records = {r["record_id"]: r for r in lade(RECORDS)}
     voll = {r["record_id"]: r for r in lade(VOLL)}
     letzte: dict[str, dict] = {}
@@ -112,10 +117,11 @@ def main() -> int:
     modell_gold = gesamt["tp"] + modell_fn
     modell_recall = gesamt["tp"] / modell_gold if modell_gold else 0.0
     ohne_antwort = sorted(rid for rid in je if rid in ausfall)
-    tabellrecords = sum(1 for z in manifest["records"] if z["route"] == "jats_xml")
+    tabellrecords = sum(1 for z in manifest["records"] if z["tabellen_ids"])
 
     bericht = {
-        "stand": "2026-12-07", "set": str(SET.relative_to(REPO)).replace("\\", "/"),
+        "stand": "2026-12-07", "set": (str(args.set.relative_to(REPO)).replace("\\", "/")
+                if args.set.is_relative_to(REPO) else str(args.set)),
         "lauf": LAUF.name, "records": len(je), "goldzellen": sum(len(r["gold"]) for r in je.values()),
         "gesamt": gesamt, "nach_typ": nach_typ, "arme": arme,
         "vertauschungen": vertausch, "fn_klassen": dict(fn_klassen),
@@ -135,7 +141,7 @@ def main() -> int:
         f"Grundlage: `{LAUF.name}` (V2-Prompt, 32k), bewertet auf dem Set aus "
         f"`yun662_volltext_set.json`: {len(je)} Records, "
         f"{sum(len(r['gold']) for r in je.values())} Goldzellen, "
-        f"{tabellrecords} mit JATS-Tabellen, 8 mit der Markdown-Quelle.",
+        f"{tabellrecords} mit ausgewaehlten JATS-Tabellen, 8 mit der Markdown-Quelle.",
         "",
         "**Keine neue Messung:** dieselben V2-Antworten wie in `71`, nur auf der "
         "neuen Menge und mit dem Volltext-Material als Textbasis. Der Vergleich "
@@ -182,9 +188,9 @@ def main() -> int:
         "",
         "- V2-Antworten sind vom 21.11.2026; sie messen den alten Prompt, nicht "
         "den 662er-JATS-Prompt.",
-        "- Die 8 Markdown-Records haben keine Tabellen; die 654 JATS-Records "
-        "schon, aber nur 329 der 388 `<table-wrap>` enthalten eine parsebare "
-        "`<table>`.",
+        "- Die 8 Markdown-Records haben keine Tabellen; von den 654 JATS-Records "
+        "haben 534 ausgewaehlte Tabellen, und nur 329 der 388 `<table-wrap>` "
+        "enthalten eine parsebare `<table>`.",
         "- Vollständige FP/FN-Listen stehen in der JSON.",
         "",
     ]
