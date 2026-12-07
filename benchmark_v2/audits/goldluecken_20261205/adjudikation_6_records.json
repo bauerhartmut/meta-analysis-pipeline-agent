@@ -11,6 +11,10 @@
   "bmv2:e7112d51af549414",
   "bmv2:f236cfd3081df6a7"
  ],
+ "ausserhalb_kern": [
+  "bmv2:83e6365d06a5575e"
+ ],
+ "ausserhalb_kern_anzahl": 1,
  "valid_kern_records": [
   "bmv2:cb0b2c4461efe3e3",
   "bmv2:ba5e7af300cf22ea",
@@ -424,6 +428,63 @@
      "value": 200.0
     }
    ]
+  },
+  "bmv2:83e6365d06a5575e": {
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "intervention": "Teriflunomide 14 mg + IFN-β",
+   "comparator": "Placebo + GA",
+   "outcome": "Overview of Adverse Events [AE]",
+   "zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE",
+   "empfehlung": "dokumentiert_ausserhalb_kern",
+   "begruendung": "Wie `081df6a7`: die Intervention nennt den IFN-β-Arm, das Paper (PMC5433345) ist die GA-Add-on-Studie. Gold-N 38 steht in 0 Spaltenpfaden und 0 Bruchangaben; das Modell liest folgerichtig den GA-Arm, den das Paper druckt.",
+   "gold": {
+    "intervention_group_size": 38.0,
+    "intervention_events": 1.0,
+    "comparator_group_size": 40.0,
+    "comparator_events": 6.0
+   },
+   "belege": {
+    "ifn_erwaehnungen": 11,
+    "ifn_spalten": [],
+    "peripheral_neuropathy": 0,
+    "neuropathy": 0,
+    "gold_n_in_spalte": {
+     "38": [],
+     "40": [
+      "Placebo + GA > Initial 24-week study (n = 40)",
+      "Teriflunomide 14 mg + GA > 24 week (n = 40)"
+     ]
+    },
+    "gold_n_als_bruch": {
+     "38": 0,
+     "40": 0
+    }
+   },
+   "antwort": [
+    {
+     "field": "intervention_group_size",
+     "value": 41.0
+    },
+    {
+     "field": "intervention_events",
+     "value": 2.0
+    },
+    {
+     "field": "comparator_group_size",
+     "value": 40.0
+    },
+    {
+     "field": "comparator_events",
+     "value": 6.0
+    }
+   ],
+   "modell_label": {
+    "row_label": "Any serious adverse event",
+    "intervention_label": "Teriflunomide 14 mg + GA",
+    "comparator_label": "Placebo + GA"
+   },
+   "zellen_richtig": 2
   }
  }
 }

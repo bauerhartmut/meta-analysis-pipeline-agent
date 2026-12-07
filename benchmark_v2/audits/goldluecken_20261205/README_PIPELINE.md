@@ -8,6 +8,10 @@ Ordner; jede Zeile nennt ihre Quelle. Kein Netzlauf gehört zu diesem Dokument.
 `d61c37d` (22-Call-Lauf und Bilanz), davor `7d97a94`, `afd4563`, `a3ebc8d`.
 Teststand: **105 Tests grün** (`pytest benchmark_v2/tests -q`).
 
+**Tag:** `pipeline-v1-0.98f1` (Name nach der adjudizierten 0,9789) markiert genau
+diesen Commit; `git checkout pipeline-v1-0.98f1` stellt den Stand wieder her.
+Der Tag ist lokal — ein Push hat nie stattgefunden.
+
 ---
 
 ## 1. Die Produktiv-Architektur
@@ -205,10 +209,14 @@ bekannten Paper-Mismatch-Records 4/4. Er ist kein Mismatch-Detektor.
 Geprüft wurde deshalb gezielt an den Auffälligkeiten:
 
 - **`06a5575e`** (PMC5433345, Teriflunomide 14 mg + IFN-β gegen Placebo + GA,
-  Gold-N 38/40) trägt **dieselbe Signatur** wie die fünf ausgeschlossenen
-  Records dieses Papiers: der IFN-β-Arm steht in **0** Spaltenpfaden. Der
-  Record ist nicht im Kern; würde der Kern erweitert, wäre er nach demselben
-  Protokoll zu adjudizieren (`adjudikation_6_records.md`).
+  Gold-N 38/40, Gold-Events 1/6) trägt **dieselbe Signatur** wie die fünf
+  ausgeschlossenen Records dieses Papiers: der IFN-β-Arm steht in **0**
+  Spaltenpfaden, `IFN-β` kommt nur narrativ vor (11 Erwähnungen). Der Record
+  ist nicht im Kern und deshalb als **siebter Papier-Mismatch** in
+  `adjudikation_6_records.md` dokumentiert (Abschnitt „Ausserhalb des Kerns“) —
+  ohne Einfluss auf die Bilanz. Im Lauf `run_190` (Arm v8) antwortete das
+  Modell mit 41/2/40/6 und benannte als Quelle selbst `Teriflunomide 14 mg +
+  GA`; 2 von 4 Goldzellen stimmen.
 - **Sechs Records auf PMC5113250** (Duloxetine gegen Placebo, Gold-N 230/226)
   sind sauber: `Duloxetine (n = 230)` und `Placebo (n = 226)` stehen als
   Spaltenpfade. Sie tragen nur das Risiko, das bei `de9c5218` dokumentiert ist

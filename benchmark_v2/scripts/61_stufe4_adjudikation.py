@@ -6,8 +6,13 @@ und legt ein bereinigtes 51er-Kern-Set als **Referenz** an; die Gold-Dateien
 bleiben unveraendert. `de9c5218` bleibt im Kern: seine Goldwerte stehen im
 Spaltenkopf, der Gatekeeper akzeptiert sie — der Record ist loesbar.
 
+Ein siebter Record mit derselben Signatur (`06a5575e`) liegt **ausserhalb** des
+Kerns im 95er-Set. Er wird nach demselben Protokoll dokumentiert, zaehlt aber
+in keiner Messung dieses Dokuments mit.
+
 Kein Netz, keine Modellaufrufe; die Modellantworten kommen aus
-`experiments/v8/run_ziel_felder`.
+`experiments/v8/run_ziel_felder` (Kern) und `experiments/v8/run_190`
+(kern-externer Record).
 """
 
 from __future__ import annotations
@@ -66,6 +71,14 @@ AUSSCHLUSS = {
                               "Gold paart Teilnehmer-N (75/39) mit Episoden-Nennern (59/151, "
                               "33/89); keine Datenzeile enthaelt ein Goldpaar."),
 }
+# Ausserhalb des 79er-Kerns, aber dieselbe Signatur: dokumentiert, ohne Messwirkung.
+AUSSERHALB = {
+    "bmv2:83e6365d06a5575e": (
+        "dokumentiert_ausserhalb_kern",
+        "Wie `081df6a7`: die Intervention nennt den IFN-β-Arm, das Paper (PMC5433345) "
+        "ist die GA-Add-on-Studie. Gold-N 38 steht in 0 Spaltenpfaden und 0 "
+        "Bruchangaben; das Modell liest folgerichtig den GA-Arm, den das Paper druckt."),
+}
 DE9 = "bmv2:5aa94f6ede9c5218"
 TEXT_PFAD = REPO / "benchmark_v2" / "runs" / "bm_v2_20261205_glm" / "texts"
 
@@ -85,6 +98,22 @@ def antworten() -> dict[str, dict]:
             continue
         satz = json.loads(zeile)
         out[satz["record_id"]] = satz
+    return out
+
+
+def antworten_extern(rids: set[str]) -> dict[str, dict]:
+    """Antworten der kern-externen Records: `run_190`, Arm v8, nicht-leerer Inhalt."""
+    pfad = ROOT / "experiments" / "v8" / "run_190" / "antworten.jsonl"
+    out: dict[str, dict] = {}
+    if not pfad.is_file():
+        return out
+    for zeile in pfad.read_text(encoding="utf-8").splitlines():
+        if not zeile.strip():
+            continue
+        satz = json.loads(zeile)
+        if (satz.get("record_id") in rids and satz.get("arm") == "v8"
+                and (satz.get("content") or "").strip()):
+            out[satz["record_id"]] = satz
     return out
 
 
@@ -165,18 +194,21 @@ def main() -> int:
     parser.add_argument("--out-dir", default=str(AUS))
     args = parser.parse_args()
 
-    records = AB52.kern_records(AB52.lade_records())
-    rec_map = {r["record_id"]: r for r in records}
+    alle_records = AB52.lade_records()
+    records = AB52.kern_records(alle_records)
+    rec_map = {r["record_id"]: r for r in alle_records}
     tabellen = JT.alle_tabellen()
     antw = antworten()
+    antw_aussen = antworten_extern(set(AUSSERHALB))
     kern_ids = [r["record_id"] for r in records]
     valid_ids = [rid for rid in kern_ids if rid not in AUSSCHLUSS]
     bewertbar = [rid for rid in kern_ids if rid in antw]
 
     je_record = {}
-    for rid in list(AUSSCHLUSS) + [DE9]:
+    for rid in list(AUSSCHLUSS) + [DE9] + list(AUSSERHALB):
         rec = rec_map[rid]
         pmcid = rec["document"]["id"]
+        zeile_antwort = antw_aussen.get(rid) or antw.get(rid, {})
         je_record[rid] = {
             "pmcid": pmcid,
             "study_id": rec["provenance"]["study_id"],
@@ -184,15 +216,27 @@ def main() -> int:
             "comparator": rec["context"]["comparator"],
             "outcome": rec["context"]["outcome"],
             "zeitpunkt": (rec.get("timepoint") or {}).get("target"),
-            "empfehlung": (AUSSCHLUSS[rid][0] if rid in AUSSCHLUSS else "behalten_gold_belegt"),
+            "empfehlung": (AUSSCHLUSS[rid][0] if rid in AUSSCHLUSS else
+                           AUSSERHALB[rid][0] if rid in AUSSERHALB else "behalten_gold_belegt"),
             "begruendung": (AUSSCHLUSS[rid][1] if rid in AUSSCHLUSS else
+                            AUSSERHALB[rid][1] if rid in AUSSERHALB else
                             "Gold 230/226 steht im Spaltenkopf der Tabelle; der Gatekeeper "
                             "akzeptiert den Wert. Das Modell nahm die analysierte Population "
                             "aus der Zeile (209/200)."),
             **befund(rid, rec, tabellen.get(pmcid, []), text_von(pmcid)),
             "antwort": [{"field": z["field"], "value": z["value"]}
-                        for z in EV.parse_zellen(antw.get(rid, {}).get("content") or "")[0]],
+                        for z in EV.parse_zellen(zeile_antwort.get("content") or "")[0]],
         }
+        if rid in AUSSERHALB:
+            eintrag = je_record[rid]
+            try:
+                roh = json.loads(zeile_antwort.get("content") or "") or {}
+            except json.JSONDecodeError:
+                roh = {}
+            eintrag["modell_label"] = {k: v for k, v in (roh.get("source") or {}).items()
+                                       if isinstance(v, str)}
+            eintrag["zellen_richtig"] = sum(1 for z in eintrag["antwort"]
+                                            if eintrag["gold"].get(z["field"]) == z["value"])
 
     alle = messe(records, bewertbar, antw, tabellen)
     bereinigt = messe(records, [rid for rid in bewertbar if rid not in AUSSCHLUSS], antw, tabellen)
@@ -203,6 +247,8 @@ def main() -> int:
         "kern_records": len(kern_ids),
         "bewertbar": len(bewertbar),
         "ausgeschlossen": sorted(AUSSCHLUSS),
+        "ausserhalb_kern": sorted(AUSSERHALB),
+        "ausserhalb_kern_anzahl": len(AUSSERHALB),
         "valid_kern_records": valid_ids,
         "valid_kern_records_anzahl": len(valid_ids),
         "messung_alle": alle,
@@ -220,6 +266,8 @@ def main() -> int:
           "ist die Referenz fuer ein bereinigtes Kern-Set.", "",
           f"Kern-Records: **{len(kern_ids)}**, davon bewertbar **{len(bewertbar)}**; "
           f"ausgeschlossen **{len(AUSSCHLUSS)}**, bereinigt **{len(valid_ids)}**.", "",
+          f"Ein weiterer Papier-Mismatch (`06a5575e`) liegt **ausserhalb** des Kerns im "
+          f"95er-Set; er ist unten dokumentiert und aendert keine Zahl dieses Dokuments.", "",
           "## Messung", "",
           "| Messmenge | TP | FP | FN | Precision | Recall | F1 |",
           "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
@@ -249,6 +297,35 @@ def main() -> int:
             md.append(f"- Beleg: Episoden-Nenner im Text: {', '.join(b['episoden_nenner'])}.")
         md.append("- Gold-N in Tabellenspalten: "
                   + json.dumps(b["gold_n_in_spalte"], ensure_ascii=False))
+        md.append("")
+    md += ["## Ausserhalb des Kerns — siebter Papier-Mismatch", "",
+           "Die Benchmark hat 95 Records; 16 davon liegen ausserhalb des 79er-Kerns. "
+           "Der folgende Record traegt dieselbe Signatur wie die fuenf ausgeschlossenen "
+           "Records aus PMC5433345 und wird nach demselben Protokoll dokumentiert, damit "
+           "eine spaetere Erweiterung des Kerns nicht bei null beginnt. An den Messzahlen "
+           "dieses Dokuments aendert er nichts.", ""]
+    for rid, (empfehlung, warum) in AUSSERHALB.items():
+        r = je_record[rid]
+        b = r["belege"]
+        md += [f"### `{rid[-8:]}` — `{empfehlung}`", "",
+               f"- PMCID: {r['pmcid']} | Studie: {r['study_id']} | Kern: nein (95er-Set)",
+               f"- Arme: {r['intervention']} vs. {r['comparator']}",
+               f"- Outcome: {r['outcome']}",
+               f"- Gold: {json.dumps(r['gold'], ensure_ascii=False)}",
+               f"- Widerspruch: {warum}",
+               f"- Beleg: `IFN-β` steht {b['ifn_erwaehnungen']} mal im Text, als "
+               f"Tabellenspalte {len(b['ifn_spalten'])} mal.",
+               "- Gold-N in Tabellenspalten: "
+               + json.dumps(b["gold_n_in_spalte"], ensure_ascii=False),
+               f"- Modellantwort (`run_190`, Arm v8): "
+               + json.dumps(r["antwort"], ensure_ascii=False)]
+        if r.get("modell_label"):
+            md.append("- Eigene Quellenangabe des Modells: "
+                      + json.dumps(r["modell_label"], ensure_ascii=False)
+                      + " — gelesen wurde also der GA-Arm, den das Paper druckt.")
+        if r.get("zellen_richtig") is not None:
+            md.append(f"- Treffer in dieser Antwort: {r['zellen_richtig']} von "
+                      f"{len(r['gold'])} Goldzellen.")
         md.append("")
     r = je_record[DE9]
     md += [f"## Pruefung `{DE9[-8:]}` (bleibt im Kern)", "",

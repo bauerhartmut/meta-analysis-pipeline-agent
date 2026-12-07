@@ -4,6 +4,8 @@ Read-only erzeugt von `61_stufe4_adjudikation.py`, ohne Netz und ohne Modellaufr
 
 Kern-Records: **57**, davon bewertbar **57**; ausgeschlossen **6**, bereinigt **51**.
 
+Ein weiterer Papier-Mismatch (`06a5575e`) liegt **ausserhalb** des Kerns im 95er-Set; er ist unten dokumentiert und aendert keine Zahl dieses Dokuments.
+
 ## Messung
 
 | Messmenge | TP | FP | FN | Precision | Recall | F1 |
@@ -74,6 +76,23 @@ Die bereinigte Zahl ist **keine Modellverbesserung**: sie beschreibt dieselben A
 - Widerspruch: Gold paart Teilnehmer-N (75/39) mit Episoden-Nennern (59/151, 33/89); keine Datenzeile enthaelt ein Goldpaar.
 - Beleg: Episoden-Nenner im Text: 33/89*, 59/151*.
 - Gold-N in Tabellenspalten: {"75": [], "39": []}
+
+## Ausserhalb des Kerns — siebter Papier-Mismatch
+
+Die Benchmark hat 95 Records; 16 davon liegen ausserhalb des 79er-Kerns. Der folgende Record traegt dieselbe Signatur wie die fuenf ausgeschlossenen Records aus PMC5433345 und wird nach demselben Protokoll dokumentiert, damit eine spaetere Erweiterung des Kerns nicht bei null beginnt. An den Messzahlen dieses Dokuments aendert er nichts.
+
+### `06a5575e` — `dokumentiert_ausserhalb_kern`
+
+- PMCID: PMC5433345 | Studie: NCT00811395 | Kern: nein (95er-Set)
+- Arme: Teriflunomide 14 mg + IFN-β vs. Placebo + GA
+- Outcome: Overview of Adverse Events [AE]
+- Gold: {"intervention_group_size": 38.0, "intervention_events": 1.0, "comparator_group_size": 40.0, "comparator_events": 6.0}
+- Widerspruch: Wie `081df6a7`: die Intervention nennt den IFN-β-Arm, das Paper (PMC5433345) ist die GA-Add-on-Studie. Gold-N 38 steht in 0 Spaltenpfaden und 0 Bruchangaben; das Modell liest folgerichtig den GA-Arm, den das Paper druckt.
+- Beleg: `IFN-β` steht 11 mal im Text, als Tabellenspalte 0 mal.
+- Gold-N in Tabellenspalten: {"38": [], "40": ["Placebo + GA > Initial 24-week study (n = 40)", "Teriflunomide 14 mg + GA > 24 week (n = 40)"]}
+- Modellantwort (`run_190`, Arm v8): [{"field": "intervention_group_size", "value": 41.0}, {"field": "intervention_events", "value": 2.0}, {"field": "comparator_group_size", "value": 40.0}, {"field": "comparator_events", "value": 6.0}]
+- Eigene Quellenangabe des Modells: {"row_label": "Any serious adverse event", "intervention_label": "Teriflunomide 14 mg + GA", "comparator_label": "Placebo + GA"} — gelesen wurde also der GA-Arm, den das Paper druckt.
+- Treffer in dieser Antwort: 2 von 4 Goldzellen.
 
 ## Pruefung `de9c5218` (bleibt im Kern)
 
