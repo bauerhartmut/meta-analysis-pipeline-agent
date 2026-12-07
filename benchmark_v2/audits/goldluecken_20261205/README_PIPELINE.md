@@ -203,8 +203,8 @@ behalten, gruende = EV.filtere(nur_ziel_felder(zellen, ziel_felder(record, "auft
 
 Von den 95 Records der Benchmark liegen **16 außerhalb** des Kerns. Alle haben
 ein Dokument, und alle 54 Goldwerte stehen in ihrem Text — der
-Vorhandenheits-Test trennt hier aber nichts: er liefert auch für alle 6
-bekannten Paper-Mismatch-Records 4/4. Er ist kein Mismatch-Detektor.
+Vorhandenheits-Test trennt hier aber nichts: er liefert auch für die 6 bekannten
+Kern-Mismatch-Records 4/4. Er ist kein Mismatch-Detektor.
 
 Geprüft wurde deshalb gezielt an den Auffälligkeiten:
 

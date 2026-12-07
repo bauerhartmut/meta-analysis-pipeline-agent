@@ -229,14 +229,18 @@ def main() -> int:
         }
         if rid in AUSSERHALB:
             eintrag = je_record[rid]
-            try:
-                roh = json.loads(zeile_antwort.get("content") or "") or {}
-            except json.JSONDecodeError:
-                roh = {}
-            eintrag["modell_label"] = {k: v for k, v in (roh.get("source") or {}).items()
-                                       if isinstance(v, str)}
-            eintrag["zellen_richtig"] = sum(1 for z in eintrag["antwort"]
-                                            if eintrag["gold"].get(z["field"]) == z["value"])
+            eintrag["modell_label"] = {}
+            eintrag["zellen_richtig"] = None
+            if zeile_antwort.get("content"):
+                try:
+                    roh = json.loads(zeile_antwort["content"]) or {}
+                except json.JSONDecodeError:
+                    roh = {}
+                eintrag["modell_label"] = {k: v for k, v in (roh.get("source") or {}).items()
+                                           if isinstance(v, str)}
+                eintrag["zellen_richtig"] = sum(
+                    1 for z in eintrag["antwort"]
+                    if eintrag["gold"].get(z["field"]) == z["value"])
 
     alle = messe(records, bewertbar, antw, tabellen)
     bereinigt = messe(records, [rid for rid in bewertbar if rid not in AUSSCHLUSS], antw, tabellen)
@@ -316,16 +320,20 @@ def main() -> int:
                f"- Beleg: `IFN-β` steht {b['ifn_erwaehnungen']} mal im Text, als "
                f"Tabellenspalte {len(b['ifn_spalten'])} mal.",
                "- Gold-N in Tabellenspalten: "
-               + json.dumps(b["gold_n_in_spalte"], ensure_ascii=False),
-               f"- Modellantwort (`run_190`, Arm v8): "
-               + json.dumps(r["antwort"], ensure_ascii=False)]
-        if r.get("modell_label"):
-            md.append("- Eigene Quellenangabe des Modells: "
-                      + json.dumps(r["modell_label"], ensure_ascii=False)
-                      + " — gelesen wurde also der GA-Arm, den das Paper druckt.")
-        if r.get("zellen_richtig") is not None:
-            md.append(f"- Treffer in dieser Antwort: {r['zellen_richtig']} von "
-                      f"{len(r['gold'])} Goldzellen.")
+               + json.dumps(b["gold_n_in_spalte"], ensure_ascii=False)]
+        if not r["antwort"]:
+            md.append("- Modellantwort: keine Antwortdatei vorhanden "
+                      "(`experiments/v8/run_190/antworten.jsonl` fehlt).")
+        else:
+            md.append(f"- Modellantwort (`run_190`, Arm v8): "
+                      + json.dumps(r["antwort"], ensure_ascii=False))
+            if r.get("modell_label"):
+                md.append("- Eigene Quellenangabe des Modells: "
+                          + json.dumps(r["modell_label"], ensure_ascii=False)
+                          + " — gelesen wurde also der GA-Arm, den das Paper druckt.")
+            if r.get("zellen_richtig") is not None:
+                md.append(f"- Treffer in dieser Antwort: {r['zellen_richtig']} von "
+                          f"{len(r['gold'])} Goldzellen.")
         md.append("")
     r = je_record[DE9]
     md += [f"## Pruefung `{DE9[-8:]}` (bleibt im Kern)", "",
