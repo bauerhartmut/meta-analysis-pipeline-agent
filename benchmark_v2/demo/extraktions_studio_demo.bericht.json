@@ -1,24 +1,27 @@
 {
- "stand": "2026-12-07T22:53:50",
+ "stand": "2026-12-07",
  "datei": "D:/daswu/AIResearch/benchmark_v2/demo/extraktions_studio_demo.html",
- "bytes": 2779506,
+ "bytes": 2420510,
  "szenen": 40,
- "fehlend": [],
- "themen": {
-  "Treffer mit Rundungsfall (50,6 -> 50,7, knapp daneben)": 1,
-  "Text-Highlight im Fliesstext": 1,
-  "Abstention: leere Zellenliste": 2,
-  "Armvertauschung im Gold (zwei Zeitpunkte einer Spalte)": 2,
-  "keine_zellen": 6,
-  "wert_im_text": 8,
-  "nicht_zelle": 6,
-  "gold_nicht_belegt": 4,
-  "rundung_oder_format": 4,
-  "feld_vertauscht": 2,
-  "fehlerfrei": 4
+ "kern88": 38,
+ "yun": 2,
+ "prompt_hash_verifiziert": 40,
+ "mit_zellen": 39,
+ "quotes_gefunden": 143,
+ "quotes_gesamt": 144,
+ "gold_getroffen": 132,
+ "gold": 150,
+ "schichten": {
+  "jats_xml/binary": 12,
+  "jats_xml/continuous": 13,
+  "pdf/binary": 11,
+  "pdf/continuous": 4
  },
- "kern": 0,
- "sha256": "1e89f94c5ada1728b802ba699c680f2f5f2b4c9b8e6db1fceb648a19d50db3ce",
+ "sha256": "d560f42f2b35fc860d7afb21bf8e2367c4d5ec35ca210aaa32e6930ad95293e7",
+ "quellen": [
+  "benchmark_v2/experiments/v8/run_yun_clean",
+  "benchmark_v2/experiments/v8/run_yun662_volltext_variante"
+ ],
  "modellaufrufe": 0,
  "netz": false
 }

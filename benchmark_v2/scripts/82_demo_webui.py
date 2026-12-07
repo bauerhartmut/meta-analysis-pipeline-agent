@@ -357,7 +357,7 @@ SEITE = r"""<!DOCTYPE html>
   </header>
 
   <aside>
-    <h3>Volltexte im Ordner</h3>
+    <h3 id="h-ordner">Volltexte im Ordner</h3>
     <div id="ordner"><div class="eintrag"><span class="sub">keine Dateien</span></div></div>
     <h3>Laufende Analyse</h3>
     <div id="playlist"></div>
@@ -417,25 +417,36 @@ const KLASSE = {
   offen:["ohne Urteil","warn"]
 };
 const $ = id => document.getElementById(id);
+/* Der Export aus 87 bettet Liste und Szenen als JSON ein. Dann wird weder
+   gefetcht noch gepollt; alles andere bleibt identisch. */
+const EINGEBETTET = (typeof window !== "undefined" && window.STUDIO_DATEN) || null;
 
 function esc(s){return String(s ?? "").replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
 
+function nutzeListe(d){
+  const vorher = zustand.liste;
+  zustand.liste = d;
+  zeichneListe(d);
+  if(!zustand.szene && d.szenen.length) springe(0, false);
+  if(vorher && d.szenen.length > vorher.szenen.length && zustand.spielt){
+    /* neue Antworten: Playlist wächst, aktuelle Szene bleibt stehen */
+  }
+  $("c-modell").innerHTML = `<b>${esc(d.lauf.modell||"–")}</b> · effort ${esc(d.lauf.effort||"–")}`;
+  $("c-fortschritt").innerHTML = `<b>${d.lauf.beantwortet}</b> / ${d.lauf.gesamt} Studien`;
+  $("c-ordner").innerHTML =
+    `${EINGEBETTET ? "Offline" : "Ordner"} <b>${esc(d.lauf.ordner)}</b>`;
+  $("c-uhr").textContent = new Date().toLocaleTimeString("de-DE");
+}
+
 async function holeListe(){
+  if(EINGEBETTET){
+    if(!zustand.liste) nutzeListe(EINGEBETTET.liste);
+    return;
+  }
   try{
     const r = await fetch("api/liste",{cache:"no-store"});
     if(!r.ok) throw new Error("HTTP "+r.status);
-    const d = await r.json();
-    const vorher = zustand.liste;
-    zustand.liste = d;
-    zeichneListe(d);
-    if(!zustand.szene && d.szenen.length) springe(0, false);
-    if(vorher && d.szenen.length > vorher.szenen.length && zustand.spielt){
-      /* neue Antworten: Playlist wächst, aktuelle Szene bleibt stehen */
-    }
-    $("c-modell").innerHTML = `<b>${esc(d.lauf.modell||"–")}</b> · effort ${esc(d.lauf.effort||"–")}`;
-    $("c-fortschritt").innerHTML = `<b>${d.lauf.beantwortet}</b> / ${d.lauf.gesamt} Studien`;
-    $("c-ordner").innerHTML = `Ordner <b>${esc(d.lauf.ordner)}</b>`;
-    $("c-uhr").textContent = new Date().toLocaleTimeString("de-DE");
+    nutzeListe(await r.json());
   }catch(e){
     $("c-uhr").textContent = "offline";
   }
@@ -488,6 +499,16 @@ async function springe(i, sofort){
 }
 
 async function lade(key, sofort){
+  if(EINGEBETTET){
+    const daten = EINGEBETTET.szenen[key];
+    if(!daten){
+      $("zellen").innerHTML = `<div class="leer">Szene fehlt: ${esc(key)}</div>`;
+      return;
+    }
+    zustand.szene = daten;
+    zeichneSzene(daten, sofort);
+    return;
+  }
   try{
     const r = await fetch("api/szene?key=" + encodeURIComponent(key), {cache:"no-store"});
     const daten = await r.json();
@@ -740,8 +761,13 @@ document.querySelectorAll(".tab").forEach(b => b.onclick = () => {
   if(zustand.szene) zeichneSzene(zustand.szene, true);
 });
 
+if(EINGEBETTET){
+  const h = document.getElementById("h-ordner"), o = document.getElementById("ordner");
+  if(h) h.hidden = true;
+  if(o) o.hidden = true;
+}
 setInterval(() => { if(zustand.liste) zeichneListe(zustand.liste); fortschritt(); }, 1000);
-setInterval(holeListe, 4000);
+if(!EINGEBETTET) setInterval(holeListe, 4000);
 holeListe();
 </script>
 </body>
