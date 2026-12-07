@@ -8,7 +8,7 @@ Nachbearbeitung wie im Lauf: Zellen lesen, auf die Ziel-Felder des Auftrags filt
 
 - Antwortdateien: `run_yun_clean/antworten.jsonl`
 - Auftraege / Versuche / Dauer: 88 / 103 / 734.016 s, Exit 0
-- Zustaende: {'ok': 88}
+- Zustaende: {'ok': 88} (HTTP-ok; 87 von 88 mit mindestens einer Zelle)
 - Inhaltlich leer (Zellenliste `[]`): 1 — nach der Regel `inhalt_lesbar` ein Ergebnis, kein Fehlversuch (`22296cde`).
 - Zellen: 330 gelesen, 330 nach dem Ziel-Filter, 328 vom Gatekeeper behalten.
 - Vollstaendig: ja (88 von 88 Records)
@@ -73,7 +73,7 @@ Verbleibend: **11 FP** und **19 FN**.
 
 ### 4.1 False Positives
 
-`wert_im_text`: die Zahl steht im Dokument, ist aber nicht der Goldwert dieses Feldes. `nicht_zelle`: zu diesem Feld gab es keine Zelle. `keine_zellen`: der Record lieferte eine leere Zellenliste. Die Klasse `arm_vertauscht` kann der Scorer nicht vergeben, weil der Arm im Feldnamen steht; Vertauschungen zaehlt Abschnitt 3.2 separat. Eine Zelle kann deshalb dort als Vertauschung und hier als `wert_im_text` stehen (`ac433191`).
+`wert_im_text`: die Zahl steht im Dokument, ist aber nicht der Goldwert dieses Feldes. `nicht_zelle`: zu diesem Feld gab es keine behaltene Zelle (nicht geliefert oder vom Gatekeeper verworfen). `keine_zellen`: der Record lieferte eine leere Zellenliste. Die Klasse `arm_vertauscht` kann der Scorer nicht vergeben, weil der Arm im Feldnamen steht; Vertauschungen zaehlt Abschnitt 3.2 separat. Eine Zelle kann deshalb dort als Vertauschung und hier als `wert_im_text` stehen (`ac433191`).
 
 | Record | Feld | Arm | Modellwert | Gold (naechster) | Klasse |
 | --- | --- | --- | ---: | ---: | --- |

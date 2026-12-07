@@ -732,7 +732,8 @@ def main() -> int:
         f"- Auftraege / Versuche / Dauer: {lf.get('auftraege_gesamt', '—')} / "
         f"{lf.get('versuche', '—')} / {lf.get('dauer_s', '—')} s, "
         f"Exit {lf.get('exit_code', '—')}",
-        f"- Zustaende: {lf.get('zaehler', '—')}",
+        f"- Zustaende: {lf.get('zaehler', '—')} (HTTP-ok; "
+        f"{len(records) - len(leer)} von {len(records)} mit mindestens einer Zelle)",
         "- Inhaltlich leer (Zellenliste `[]`): {} — nach der Regel "
         "`inhalt_lesbar` ein Ergebnis, kein Fehlversuch{}.".format(
             len(leer), (" (" + ", ".join("`" + r[-8:] + "`" for r in leer) + ")") if leer else ""),
@@ -857,7 +858,8 @@ def main() -> int:
         "### 4.1 False Positives",
         "",
         "`wert_im_text`: die Zahl steht im Dokument, ist aber nicht der Goldwert "
-        "dieses Feldes. `nicht_zelle`: zu diesem Feld gab es keine Zelle. "
+        "dieses Feldes. `nicht_zelle`: zu diesem Feld gab es keine behaltene "
+        "Zelle (nicht geliefert oder vom Gatekeeper verworfen). "
         "`keine_zellen`: der Record lieferte eine leere Zellenliste. Die Klasse "
         "`arm_vertauscht` kann der Scorer nicht vergeben, weil der Arm im "
         "Feldnamen steht; Vertauschungen zaehlt Abschnitt 3.2 separat. Eine Zelle "
