@@ -10,11 +10,11 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
 ## Kurzfazit
 
 1. **Der groesste Verlust ist keine Extraktionsqualitaet, sondern Abdeckung.**
-   Auf den 79 Dokumenten, die beide Arme beantwortet haben, liegt F1 bei 0.887
-   (v7); ueber den ganzen Snapshot bei 0.552. Die Differenz ist fast
+   Auf den 79 Kern-Records liegt F1 bei 0.887 (v7); ueber den ganzen Snapshot
+   bei 0.552. Die Differenz ist fast
    vollstaendig fehlende Verarbeitung, nicht falsches Lesen.
-2. **v8 (Quellenzeile + Cell-Timepoint) bringt keinen Gewinn.** Im paarweisen
-   Kern 0 gewonnene und 2 verlorene Zellen; Vorzeichenfehler unveraendert 15,
+2. **v8 (Quellenzeile + Cell-Timepoint) bringt keinen Gewinn.** Auf den 79
+   Kern-Records 0 gewonnene und 2 verlorene Zellen; Vorzeichenfehler unveraendert 15,
    Zeilenfehler unveraendert 8. Die Hypothese „Verortung" ist damit fuer diese
    Promptvariante widerlegt — jedenfalls bei diesem Modell und Temperatur 0.
    Die 15 „Vorzeichenfehler" sind nach Schritt 45 ueberhaupt keine
@@ -25,7 +25,7 @@ beide Arme). Alle Zahlen aus `kennzahlen_verbindlich.md`, `fehlerdiagnose.md`,
    Zeilenfehler konzentrieren sich auf wenige Studien (9 der 11 in
    NCT00811395).
 4. **`mean`/`standard_deviation` ist das schwaechste Feld**: Precision 0.48
-   bzw. 0.61 bei Recall 1.00 im paarweisen Kern. Der Agent liefert die richtige
+   bzw. 0.61 bei Recall 1.00 auf den 79 Kern-Records. Der Agent liefert die richtige
    Zahl, aber zu viele zusaetzliche — ein Ueberproduktionsproblem. Ein
    Typfilter je Outcome behebt es nicht (Befund 9), die Zeilenbindung schon
    eher (Befund 4).
@@ -71,17 +71,20 @@ Agenten**, sondern fuer seinen Durchsatz.
 
 ## Befund 2 — auf beantworteten Dokumenten liest der Agent gut
 
-`v8_paarvergleich.md`, 79 Records mit Antwort in beiden Armen, 310 Goldzellen:
+79 Kern-Records (57 XML + 22 PDF), 310 Goldzellen — dieselben Zahlen in
+`phase2_diagnose.md` und `gatekeeper.md`:
 
 | Arm | TP | FP | FN | Precision | Recall | F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | v7 | 290 | 54 | 20 | 0.843 | 0.9355 | 0.8869 |
 | v8 | 288 | 54 | 22 | 0.8421 | 0.929 | 0.8834 |
 
-Der Unterschied zu 0.552 im Snapshot ist fast vollstaendig Selektionseffekt
-der Ausfaelle, nicht Modellqualitaet. **Grenze:** der paarweise Kern ist keine
-Zufallsstichprobe; ausgefallen sind lange oder langsame Dokumente, die
-vermutlich schwerer sind.
+Der Unterschied zu 0.552 im Snapshot ist fast vollstaendig Selektionseffekt,
+nicht Modellqualitaet. **Grenze:** die 79 sind der Kern (57 XML + 22 PDF), keine
+Zufallsstichprobe des Snapshots; die uebrigen 130 Records wurden im 190er-Lauf
+nicht gefahren. Mit dem Wiederaufnahme-Lauf sind alle 95 Records des 190er-Laufs
+in beiden Armen verfuegbar (`v8_paarvergleich.md`), die Kernzahl bleibt davon
+unberuehrt.
 
 ## Befund 3 — `mean`/`standard_deviation` wird ueberproduziert
 
@@ -105,7 +108,7 @@ Beobachtungen sind also nicht unabhaengig.
 
 ## Befund 4 — Verortung: drei Klassen, ein Muster
 
-FP-Klassen im paarweisen Kern, in **beiden** Armen identisch:
+FP-Klassen auf den 79 Kern-Records, in **beiden** Armen identisch:
 
 | Klasse | v7 | v8 |
 | --- | ---: | ---: |
@@ -174,7 +177,8 @@ alternierender Reihenfolge und Retry-Journal gefahren; Unterschied ist nur ein
 **Korrektur nach dem Wiederaufnahme-Lauf (2026-12-06):** Der zuerst notierte
 Stand — 0.8495 gegen 0.8209, 10 Gewinn gegen 28 Regressionen, McNemar
 p = 0.0051 und paarweise noch 79 Records — entstand, als 20 Auftraege fehlten.
-26 der 28 „Regressionen" waren **verlorene Auftraege**, kein Modellfehler; der
+26 der 28 „Regressionen" waren **verlorene Auftraege**, kein Modellfehler (im Stand
+`39c7b67` als `richtig_zu_keine_zellen_aus_verlust: 26`); der
 scheinbare Gewinn von 10 Zellen stammt aus Records, in denen v7 ausgefallen
 war. Auf dem vollstaendigen Lauf antworten beide Arme fuer alle 95 Records:
 +0.0007 F1, McNemar 4 gegen 2 (p = 0.6875), Bootstrap-Intervall
@@ -254,7 +258,7 @@ im Gold hat, sind ein Hinweis darauf, dass ein Teil der FP Goldfragen sind.
 `schema_filter.md` (Schritt 48) filtert die Zellen deterministisch nach
 `context.outcome_type`: `binary` behaelt `group_size`/`events`, `continuous`
 behaelt `group_size`/`mean`/`standard_deviation`. Trockenlauf auf den 79
-paarweisen Records:
+Kern-Records:
 
 | Arm | Precision | Recall | F1 | FP | verworfene Zellen |
 | --- | --- | --- | --- | ---: | ---: |

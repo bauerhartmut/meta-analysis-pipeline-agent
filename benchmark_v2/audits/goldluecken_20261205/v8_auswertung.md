@@ -71,7 +71,7 @@ Zellen mit dieser Klasse in mindestens einem Arm: 9.
 | nicht_belegt | 2 |
 | woertlich | 92 |
 
-Zellen gegenueber v7 gewonnen: 18, verloren: 14.
+Neu vorhergesagte Zellen gegenueber v7 (Mengendifferenz, keine Korrektheit): 18; entfallen: 14.
 
 ## Je Feld
 

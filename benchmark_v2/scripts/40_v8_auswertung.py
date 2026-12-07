@@ -565,7 +565,8 @@ def main() -> int:
         "| --- | ---: |",
         *[f"| {k} | {v} |" for k, v in sorted(labels.items())],
         "",
-        f"Zellen gegenueber {args.basis_arm} gewonnen: {len(gewonnen)}, verloren: {len(verloren)}.",
+        f"Neu vorhergesagte Zellen gegenueber {args.basis_arm} (Mengendifferenz, keine "
+        f"Korrektheit): {len(gewonnen)}; entfallen: {len(verloren)}.",
         "",
         "## Je Feld",
         "",

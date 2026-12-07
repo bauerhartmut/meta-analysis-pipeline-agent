@@ -126,7 +126,9 @@ Die v8-Zeile ist auf dem **vollständigen** Lauf gerechnet: nach der Wiederaufna
 antworteten beide Arme für alle 95 Records. Der früher dokumentierte Wert
 (0,8209 gegen 0,8495, p = 0,0051, 10 gegen 28) war der Stand davor, in dem 20
 Aufträge fehlten — 26 der 28 „Regressionen“ waren verlorene Aufträge, kein
-Modellfehler (`problemlage.md`, Befund 5). Die Entscheidung bleibt: v8 bringt
+Modellfehler (Stand vor dem Resume:
+`git show 39c7b67:benchmark_v2/audits/goldluecken_20261205/v8_paarvergleich.json`,
+Feld `richtig_zu_keine_zellen_aus_verlust`). Die Entscheidung bleibt: v8 bringt
 keinen Zugewinn — auf den vom Resume unberührten 79 Kern-Records steht es
 0,8834 gegen 0,8869 (0 Zellen gewonnen, 2 verloren; `gatekeeper.md`).
 

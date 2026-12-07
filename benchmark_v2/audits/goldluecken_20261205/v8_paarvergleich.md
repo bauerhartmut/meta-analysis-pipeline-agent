@@ -85,9 +85,6 @@ Auftrag stammen: **0**.
 
 ## Grenzen
 
-- Der paarweise Kern ist keine Zufallsstichprobe: ausgefallen sind lange
-  oder langsame Dokumente. Die Quote gewinnt dadurch an Sauberkeit, aber die
-  Ausfaelle selbst sind ein Befund (siehe Bericht).
-- Fehlende Antwort heisst nicht zwingend Modellversagen: die Journaleintraege
-  zeigen `TimeoutError` (300 s) und HTTP 200 mit leerem Inhalt.
+- Alle Records haben in beiden Armen geantwortet; es gibt keine Ausfall-Auswahl
+  und keine Zelle, die nur wegen eines fehlenden Auftrags als falsch zaehlt.
 - Keine Aussage ueber Goldqualitaet; dafuer braucht es die Adjudikation.
