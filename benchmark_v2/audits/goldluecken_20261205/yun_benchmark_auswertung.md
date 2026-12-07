@@ -23,7 +23,7 @@ Nachbearbeitung wie im Lauf: Zellen lesen, auf die Ziel-Felder des Auftrags filt
 | davon 73 Kern-Records | 73 | 275 | 5 | 11 | 0.9821 | 0.9615 | 0.9717 |
 | davon 15 Ergaenzungs-Records | 15 | 42 | 6 | 8 | 0.8750 | 0.8400 | 0.8571 |
 
-Goldzellen: 336, vom Modell behalten: 328.
+Goldzellen: 336, vom Modell behalten: 328. Die Zeilen `73 Kern-Records` und `15 Ergaenzungs-Records` zerlegen die 88; die Begruendung steht in Abschnitt 6.
 
 ## 3. Arm-Zuordnung
 
@@ -111,7 +111,7 @@ Verbleibend: **11 FP** und **19 FN**.
 
 ### 4.3 Vom Gatekeeper verworfene Zellen
 
-**2** Zellen nach dem Ziel-Filter verworfen, davon **2** mit einem Wert, der dem Gold entspricht. Sie sind keine FP: der Wert fehlt als FN. Verworfen wird, wenn die genannte Tabelle oder das Zitat den Wert nicht traegt. Eine verworfene richtige Zelle ist der Preis der Belegpflicht, keine Modellschwaeche.
+**2** Zellen nach dem Ziel-Filter verworfen, davon **2** mit einem Wert, der dem Gold entspricht. Sie sind keine FP: der Wert fehlt als FN. Verworfen wird, wenn die genannte Tabelle oder das Zitat den Wert nicht traegt. Eine verworfene richtige Zelle ist der Preis der Belegpflicht: kein Rechenfehler, aber eine falsche Belegstelle des Modells.
 
 | Record | Feld | Arm | Wert | Gold richtig | Grund | Quelle | Zitat |
 | --- | --- | --- | ---: | --- | --- | --- | --- |
@@ -127,7 +127,9 @@ Derselbe Prompt (SHA-identisch), dieselben 73 Records, zwei Laeufe: der eingefro
 | eingefrorener Stand (279/5/7) | 279 | 5 | 7 | 0.9789 |
 | dieser Lauf | 275 | 5 | 11 | 0.9717 |
 
-**4** Zellen kippten von richtig zu falsch, **0** umgekehrt — bei identischem Prompt ist das Antwortvarianz des Gateways bei Temperatur 0, kein Unterschied der Pipeline. Der Gesamtwert 0,9548 ist deshalb nicht mit 0,9789 zu vergleichen, ohne diesen Schritt zu nennen.
+**4** Zellen kippten von richtig zu falsch, **0** umgekehrt — bei identischem Prompt ist das Antwortvarianz des Modells bei Temperatur 0, kein Unterschied der Pipeline. Der Gesamtwert 0,9548 ist deshalb nicht mit 0,9789 zu vergleichen, ohne diesen Schritt zu nennen.
+
+Auch die Sampling-Parameter sind in allen drei `run_config.json` gleich: Modell `glm` (`gwdg/glm-5.3`), `max_tokens` 24000, `temperature` 0.0, `reasoning_effort` `low`, System-Prompt sha256 `d16dfd4f…`, `workers` 1. Der Unterschied ist also weder Prompt noch Einstellung.
 
 Alle 4 Zellen stammen aus `22296cde`: der eingefrorene Lauf beantwortete den Record, dieser Lauf lieferte eine leere Zellenliste. Das ist ein Record, nicht 4 unabhaengige Kippvorgaenge.
 
@@ -147,5 +149,5 @@ Alle 4 Zellen stammen aus `22296cde`: der eingefrorene Lauf beantwortete den Rec
 - Der Gatekeeper prueft die Herkunft, nicht die fachliche Richtigkeit.
 - Die 88 Records sind keine Zufallsstichprobe; sie sind die um sieben belegte Paper-Mismatches bereinigte Benchmark.
 - Ein Record (`22296cde`) lieferte eine leere Zellenliste; die Regel `inhalt_lesbar` wertet das als Ergebnis, nicht als Fehlversuch. Ein Nachlauf nur dieses Records waere eine Stichprobenverzerrung und unterblieb. Seine 4 FN sind Modellverhalten, kein Transportfehler.
-- Der 73er-Kern ist bereits adjudiziert; die 15 Ergaenzungs-Records sind nur auf Wertvorhandensein geprueft, nicht Record fuer Record. Ihr niedrigerer F1 ist deshalb auch eine Aussage ueber die ungepruefte Haelfte, nicht nur ueber das Modell.
+- Der 73er-Kern ist bereits adjudiziert; die 15 Ergaenzungs-Records sind nur auf Wertvorhandensein geprueft, nicht Record fuer Record. Ihr niedrigerer F1 ist deshalb auch eine Aussage ueber diese 15 nicht einzeln geprueften Records, nicht nur ueber das Modell.
 

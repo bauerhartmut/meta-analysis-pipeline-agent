@@ -422,12 +422,28 @@ def kern_vergleich(ids: set[str], je_neu: dict[str, dict], nach_id: dict[str, di
             if (ka == "richtig") != (kn == "richtig"):
                 diff.append({"record_id": rid, "feld": ga["field"], "arm": ga["arm"],
                              "gold": ga["value"], "alt": ka, "neu": kn})
+    # Die Vergleichbarkeit haengt nicht nur am Prompt, sondern an den
+    # Sampling-Parametern. Beides aus den run_config.json belegen, nicht behaupten.
+    felder = ["modell", "modell_id", "max_tokens", "temperature",
+              "reasoning_effort", "system_sha256", "workers"]
+    cfg_pfade = [LAUF_XML / "run_config.json", LAUF_PDF / "run_config.json",
+                 LAUF / "run_config.json"]
+    gleich, abweichend = {}, {}
+    if all(p.is_file() for p in cfg_pfade):
+        cfgs = [json.loads(p.read_text(encoding="utf-8")) for p in cfg_pfade]
+        for k in felder:
+            werte = {str(c.get(k)) for c in cfgs}
+            (gleich if len(werte) == 1 else abweichend)[k] = (cfgs[0].get(k)
+                                                              if len(werte) == 1 else
+                                                              [c.get(k) for c in cfgs])
     return {
         "alt": summiere(je_alt),
         "neu": summiere({rid: je_neu[rid] for rid in ids}),
         "gekippt": diff,
         "richtig_zu_falsch": sum(1 for d in diff if d["alt"] == "richtig"),
         "falsch_zu_richtig": sum(1 for d in diff if d["neu"] == "richtig"),
+        "parameter_gleich": gleich,
+        "parameter_abweichend": abweichend,
     }
 
 
@@ -677,8 +693,8 @@ def main() -> int:
             "unterblieb. Seine 4 FN sind Modellverhalten, kein Transportfehler.",
             "Der 73er-Kern ist bereits adjudiziert; die 15 Ergaenzungs-Records sind "
             "nur auf Wertvorhandensein geprueft, nicht Record fuer Record. Ihr "
-            "niedrigerer F1 ist deshalb auch eine Aussage ueber die ungepruefte "
-            "Haelfte, nicht nur ueber das Modell.",
+            "niedrigerer F1 ist deshalb auch eine Aussage ueber diese 15 nicht "
+            "einzeln geprueften Records, nicht nur ueber das Modell.",
         ],
     }
     out = Path(args.out_dir)
@@ -736,7 +752,9 @@ def main() -> int:
         zeile("davon 15 Ergaenzungs-Records", rest_sum, len(je_rest)),
         "",
         f"Goldzellen: {arithmetik['goldzellen']}, vom Modell behalten: "
-        f"{arithmetik['zellen_gesamt']}.",
+        f"{arithmetik['zellen_gesamt']}. Die Zeilen `73 Kern-Records` und "
+        "`15 Ergaenzungs-Records` zerlegen die 88; die Begruendung steht in "
+        "Abschnitt 6.",
         "",
         "## 3. Arm-Zuordnung",
         "",
@@ -855,8 +873,8 @@ def main() -> int:
         f"**{sum(1 for a in abgelehnt if a['gold_richtig'])}** mit einem Wert, der dem "
         "Gold entspricht. Sie sind keine FP: der Wert fehlt als FN. Verworfen wird, "
         "wenn die genannte Tabelle oder das Zitat den Wert nicht traegt. Eine "
-        "verworfene richtige Zelle ist der Preis der Belegpflicht, keine "
-        "Modellschwaeche.",
+        "verworfene richtige Zelle ist der Preis der Belegpflicht: kein "
+        "Rechenfehler, aber eine falsche Belegstelle des Modells.",
         "",
     ]
     if abgelehnt:
@@ -882,11 +900,25 @@ def main() -> int:
             "",
             f"**{vergleich['richtig_zu_falsch']}** Zellen kippten von richtig zu falsch, "
             f"**{vergleich['falsch_zu_richtig']}** umgekehrt — bei identischem Prompt ist "
-            "das Antwortvarianz des Gateways bei Temperatur 0, kein Unterschied der "
+            "das Antwortvarianz des Modells bei Temperatur 0, kein Unterschied der "
             "Pipeline. Der Gesamtwert 0,9548 ist deshalb nicht mit 0,9789 zu vergleichen, "
             "ohne diesen Schritt zu nennen.",
             "",
         ]
+        if vergleich["parameter_gleich"] and not vergleich["parameter_abweichend"]:
+            p = vergleich["parameter_gleich"]
+            md += [f"Auch die Sampling-Parameter sind in allen drei `run_config.json` "
+                   f"gleich: Modell `{p.get('modell')}` (`{p.get('modell_id')}`), "
+                   f"`max_tokens` {p.get('max_tokens')}, `temperature` "
+                   f"{p.get('temperature')}, `reasoning_effort` "
+                   f"`{p.get('reasoning_effort')}`, System-Prompt sha256 "
+                   f"`{str(p.get('system_sha256'))[:8]}…`, `workers` {p.get('workers')}. "
+                   "Der Unterschied ist also weder Prompt noch Einstellung.", ""]
+        elif vergleich["parameter_abweichend"]:
+            abw = vergleich["parameter_abweichend"]
+            md += ["Achtung, die Laeufe unterscheiden sich in: "
+                   + ", ".join(f"`{k}` {v}" for k, v in abw.items())
+                   + ". Der Vergleich ist dann kein reiner Antwortvergleich.", ""]
         if len({d["record_id"] for d in vergleich["gekippt"]}) == 1 and len(vergleich["gekippt"]) > 1:
             rid = vergleich["gekippt"][0]["record_id"]
             md += [f"Alle {len(vergleich['gekippt'])} Zellen stammen aus `{rid[-8:]}`: der "

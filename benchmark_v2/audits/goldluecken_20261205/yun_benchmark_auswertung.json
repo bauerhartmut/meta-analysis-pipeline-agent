@@ -239,7 +239,17 @@
    }
   ],
   "richtig_zu_falsch": 4,
-  "falsch_zu_richtig": 0
+  "falsch_zu_richtig": 0,
+  "parameter_gleich": {
+   "modell": "glm",
+   "modell_id": "gwdg/glm-5.3",
+   "max_tokens": 24000,
+   "temperature": 0.0,
+   "reasoning_effort": "low",
+   "system_sha256": "d16dfd4fb7717b18869df559e70c48d77f3f19400347d71493d953974a70ccdf",
+   "workers": 1
+  },
+  "parameter_abweichend": {}
  },
  "arme": {
   "intervention": {
@@ -2877,6 +2887,6 @@
   "Der Gatekeeper prueft die Herkunft, nicht die fachliche Richtigkeit.",
   "Die 88 Records sind keine Zufallsstichprobe; sie sind die um sieben belegte Paper-Mismatches bereinigte Benchmark.",
   "Ein Record (`22296cde`) lieferte eine leere Zellenliste; die Regel `inhalt_lesbar` wertet das als Ergebnis, nicht als Fehlversuch. Ein Nachlauf nur dieses Records waere eine Stichprobenverzerrung und unterblieb. Seine 4 FN sind Modellverhalten, kein Transportfehler.",
-  "Der 73er-Kern ist bereits adjudiziert; die 15 Ergaenzungs-Records sind nur auf Wertvorhandensein geprueft, nicht Record fuer Record. Ihr niedrigerer F1 ist deshalb auch eine Aussage ueber die ungepruefte Haelfte, nicht nur ueber das Modell."
+  "Der 73er-Kern ist bereits adjudiziert; die 15 Ergaenzungs-Records sind nur auf Wertvorhandensein geprueft, nicht Record fuer Record. Ihr niedrigerer F1 ist deshalb auch eine Aussage ueber diese 15 nicht einzeln geprueften Records, nicht nur ueber das Modell."
  ]
 }
