@@ -10,7 +10,11 @@ Teststand: **105 Tests grün** (`pytest benchmark_v2/tests -q`).
 
 **Tag:** `pipeline-v1-0.98f1` (Name nach der adjudizierten 0,9789) markiert genau
 diesen Commit; `git checkout pipeline-v1-0.98f1` stellt den Stand wieder her.
-Der Tag ist lokal — ein Push hat nie stattgefunden.
+Der Tag ist lokal — ein Push hat nie stattgefunden. Die Antwortdateien der
+Netzläufe sind untracked: `61_stufe4_adjudikation.py` braucht
+`experiments/v8/run_190/antworten.jsonl`, um den kern-externen Record zu
+belegen, und `experiments/v8/run_ziel_felder/antworten.jsonl` für die sechs
+Kern-Records.
 
 ---
 
@@ -103,7 +107,7 @@ Vor dem Umbau hatte derselbe Runner 20 von 190 Aufträgen endgültig verloren
 | Stand | Records | TP / FP / FN | F1 | Entscheidung | Beleg |
 | --- | ---: | --- | ---: | --- | --- |
 | Kanonischer Snapshot (209 Records) | 209 | — | 0,4545 End-to-End (95/209), Reliability 0,5694 | Ausgangslage | `drei_leistungswerte.md` |
-| v8-Quellendisziplin (v7 gegen v8) | 95 | 298 / 64 / 66 | 0,8209 gegen 0,8495 | **verworfen** (McNemar p = 0,0051, nur v7 richtig 28 gegen 10) | `v8_auswertung.md` |
+| v8-Quellendisziplin (v7 gegen v8) | 95 | 334 / 84 / 30 | 0,8542 gegen 0,8535 | **verworfen** (kein Zugewinn: McNemar 4 gegen 2, p = 0,6875) | `v8_auswertung.md` |
 | Prompt-Gate v8 | — | — | — | v8 nur mit `--quellenzeile` **und** `--cell-timepoint` erreichbar; ein sauberer Test kostet 190 Aufrufe | `v8_prompt_gate.md` |
 | A: Volltext | 57 | 196 / 56 / 20 | 0,8376 | — | `ab_57.md` |
 | B: JATS + Belegpflicht | 57 | 194 / 50 / 22 | 0,8435 | Struktur allein: +0,0059, **nicht signifikant** (p = 0,7539); 44 der 50 FP sind `wert_im_text` | `ab_57.md` |
@@ -117,6 +121,14 @@ Vor dem Umbau hatte derselbe Runner 20 von 190 Aufträgen endgültig verloren
 | **PDF-Eingabe, neuer Stand** | 22 | 89 / 3 / 5 | **0,9570** | **behalten** (+0,0108, p = 1,0000 — Richtung, kein Nachweis) | `abschlussbilanz_79.md` |
 | **79 Kern-Records roh** | 79 | 289 / 11 / 21 | **0,9475** | Endstand roh | `abschlussbilanz_79.md` |
 | **73 Kern-Records adjudiziert** | 73 | 279 / 5 / 7 | **0,9789** | Endstand, ohne 6 Paper-Mismatches | `abschlussbilanz_79.md` |
+
+Die v8-Zeile ist auf dem **vollständigen** Lauf gerechnet: nach der Wiederaufnahme
+antworteten beide Arme für alle 95 Records. Der früher dokumentierte Wert
+(0,8209 gegen 0,8495, p = 0,0051, 10 gegen 28) war der Stand davor, in dem 20
+Aufträge fehlten — 26 der 28 „Regressionen“ waren verlorene Aufträge, kein
+Modellfehler (`problemlage.md`, Befund 5). Die Entscheidung bleibt: v8 bringt
+keinen Zugewinn — auf den vom Resume unberührten 79 Kern-Records steht es
+0,8834 gegen 0,8869 (0 Zellen gewonnen, 2 verloren; `gatekeeper.md`).
 
 Die Lehre aus der Reise: nicht die Tabellenstruktur allein brachte den Sprung
 (+0,0059, nicht signifikant), sondern die **Feldbeschränkung** — und sie wirkt

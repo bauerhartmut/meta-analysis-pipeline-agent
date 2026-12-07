@@ -8,87 +8,68 @@ nur auf Records gerechnet, in denen **beide** Arme geantwortet haben.
 
 | Antworten | Records |
 | --- | ---: |
-| beide | 79 |
-| nur_v7 | 8 |
-| nur_v8 | 4 |
-| keiner | 4 |
+| beide | 95 |
+| nur_v7 | 0 |
+| nur_v8 | 0 |
+| keiner | 0 |
 | **Summe** | **95** |
-
-Records ohne Antwort:
-- `bmv2:199b4a50d1c5b4ad`: hat v7, fehlt v8
-- `bmv2:2a7880cca65eb681`: hat v8, fehlt v7
-- `bmv2:3f7ea88798422fe8`: hat -, fehlt v7+v8
-- `bmv2:45f838d6ea5821ab`: hat v7, fehlt v8
-- `bmv2:4b4997cbab0f3dda`: hat v7, fehlt v8
-- `bmv2:5770c34bd8c3e745`: hat -, fehlt v7+v8
-- `bmv2:63f14014d19bcf22`: hat v7, fehlt v8
-- `bmv2:6f90871230869353`: hat v8, fehlt v7
-- `bmv2:73803a738957e797`: hat -, fehlt v7+v8
-- `bmv2:83e6365d06a5575e`: hat v7, fehlt v8
-- `bmv2:9b87d2014d10b142`: hat v7, fehlt v8
-- `bmv2:a7fa54f63c9cc436`: hat v8, fehlt v7
-- `bmv2:b1c9a7fe776bab55`: hat v7, fehlt v8
-- `bmv2:c2bd8570b0383380`: hat v7, fehlt v8
-- `bmv2:d17a8150e81a4a56`: hat v8, fehlt v7
-- `bmv2:d5a2e615c1d91f50`: hat -, fehlt v7+v8
 
 ## Kennzahlen
 
 | Kennzahl | v7 | v8 | Delta |
 | --- | ---: | ---: | ---: |
-| tp (alle 95) | 316 | 298 | -18 |
-| fp (alle 95) | 64 | 64 | 0 |
-| fn (alle 95) | 48 | 66 | 18 |
-| precision (alle 95) | 0.8316 | 0.8232 | -0.0084 |
-| recall (alle 95) | 0.8681 | 0.8187 | -0.0494 |
-| f1 (alle 95) | 0.8495 | 0.8209 | -0.0286 |
-| tp (paarweise 79) | 290 | 288 | -2 |
-| fp (paarweise 79) | 54 | 54 | 0 |
-| fn (paarweise 79) | 20 | 22 | 2 |
-| precision (paarweise 79) | 0.843 | 0.8421 | -0.0009 |
-| recall (paarweise 79) | 0.9355 | 0.929 | -0.0065 |
-| f1 (paarweise 79) | 0.8869 | 0.8834 | -0.0035 |
+| tp (alle 95) | 332 | 334 | 2 |
+| fp (alle 95) | 82 | 84 | 2 |
+| fn (alle 95) | 32 | 30 | -2 |
+| precision (alle 95) | 0.8019 | 0.799 | -0.0029 |
+| recall (alle 95) | 0.9121 | 0.9176 | 0.0055 |
+| f1 (alle 95) | 0.8535 | 0.8542 | 0.0007 |
+| tp (paarweise 95) | 332 | 334 | 2 |
+| fp (paarweise 95) | 82 | 84 | 2 |
+| fn (paarweise 95) | 32 | 30 | -2 |
+| precision (paarweise 95) | 0.8019 | 0.799 | -0.0029 |
+| recall (paarweise 95) | 0.9121 | 0.9176 | 0.0055 |
+| f1 (paarweise 95) | 0.8535 | 0.8542 | 0.0007 |
 
 ## Fehleruebergang (paarweise)
 
 | Ergebnis | Zellen |
 | --- | ---: |
-| gewinn | 0 |
+| gewinn | 4 |
 | regression | 2 |
 | verlagerung | 0 |
-| gleich_falsch | 20 |
-| stabil_richtig | 288 |
+| gleich_falsch | 28 |
+| stabil_richtig | 330 |
 
 Zellen der Matrix `richtig -> keine_zellen`, die aus einem verlorenen
-Auftrag stammen: **26**.
+Auftrag stammen: **0**.
 
 | v7 \ v8 | richtig | keine_zellen | nicht_zelle | falsche_zeile | wert_im_text |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| richtig | 288 | 0 | 2 | 0 | 0 |
-| keine_zellen | 0 | 8 | 0 | 0 | 0 |
-| wert_im_text | 0 | 0 | 0 | 0 | 6 |
-| falsche_zeile | 0 | 0 | 0 | 6 | 0 |
+| richtig | 330 | 0 | 2 | 0 | 0 |
+| keine_zellen | 4 | 8 | 0 | 0 | 0 |
+| wert_im_text | 0 | 0 | 0 | 0 | 12 |
+| falsche_zeile | 0 | 0 | 0 | 8 | 0 |
 
 ## FP-Klassen (paarweise)
 
 | Klasse | v7 | v8 |
 | --- | ---: | ---: |
-| falsche_zeile | 8 | 8 |
-| vorzeichen_abweichend | 15 | 15 |
-| wert_im_text | 31 | 31 |
+| falsche_zeile | 10 | 10 |
+| wert_im_text | 72 | 74 |
 
 ## Je Feld (paarweise)
 
 | Feld | Gold | v7 P | v8 P | v7 R | v8 R |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| `comparator_events` | 53 | 0.9808 | 0.9808 | 0.9623 | 0.9623 |
-| `comparator_group_size` | 79 | 0.961 | 0.9605 | 0.9367 | 0.9241 |
-| `comparator_mean` | 12 | 0.48 | 0.48 | 1.0 | 1.0 |
-| `comparator_standard_deviation` | 11 | 0.6111 | 0.6111 | 1.0 | 1.0 |
-| `intervention_events` | 53 | 0.9423 | 0.9423 | 0.9245 | 0.9245 |
-| `intervention_group_size` | 79 | 0.9091 | 0.9079 | 0.8861 | 0.8734 |
-| `intervention_mean` | 12 | 0.48 | 0.48 | 1.0 | 1.0 |
-| `intervention_standard_deviation` | 11 | 0.6111 | 0.6111 | 1.0 | 1.0 |
+| `comparator_events` | 62 | 0.9833 | 0.9836 | 0.9516 | 0.9677 |
+| `comparator_group_size` | 95 | 0.9565 | 0.9565 | 0.9263 | 0.9263 |
+| `comparator_mean` | 13 | 0.375 | 0.375 | 0.9231 | 0.9231 |
+| `comparator_standard_deviation` | 12 | 0.4783 | 0.4583 | 0.9167 | 0.9167 |
+| `intervention_events` | 62 | 0.9333 | 0.9344 | 0.9032 | 0.9194 |
+| `intervention_group_size` | 95 | 0.9022 | 0.9022 | 0.8737 | 0.8737 |
+| `intervention_mean` | 13 | 0.375 | 0.375 | 0.9231 | 0.9231 |
+| `intervention_standard_deviation` | 12 | 0.4783 | 0.4583 | 0.9167 | 0.9167 |
 
 ## Regressionen im paarweisen Kern
 
@@ -97,10 +78,10 @@ Auftrag stammen: **26**.
 
 ## Statistik (paarweise)
 
-- Bootstrap (10000 Ziehungen, Seed 42, 79 Records):
-  Delta F1 Mittel -0.0034, 95 %-Intervall [-0.0139, 0.0056], Anteil positiver Ziehungen 0.1806.
-- McNemar: nur v8 richtig 0, nur v7 richtig 2, 2 diskordante Paare, exakter p-Wert 0.5.
-- Records mit mindestens einem Gewinn: 0; mit mindestens einer Regression: 1.
+- Bootstrap (10000 Ziehungen, Seed 42, 95 Records):
+  Delta F1 Mittel 0.0009, 95 %-Intervall [-0.0139, 0.0182], Anteil positiver Ziehungen 0.5036.
+- McNemar: nur v8 richtig 4, nur v7 richtig 2, 6 diskordante Paare, exakter p-Wert 0.6875.
+- Records mit mindestens einem Gewinn: 1; mit mindestens einer Regression: 1.
 
 ## Grenzen
 

@@ -168,13 +168,22 @@ alternierender Reihenfolge und Retry-Journal gefahren; Unterschied ist nur ein
 
 | Rechnung | Records | v7 F1 | v8 F1 | Delta | Gewinn / Regression |
 | --- | ---: | ---: | ---: | ---: | --- |
-| alle Records (`v8_auswertung.md`) | 95 | 0.8495 | 0.8209 | -0.0286 | 10 / 28 |
-| paarweise (`v8_paarvergleich.md`) | 79 | 0.8869 | 0.8834 | -0.0035 | 0 / 2 |
+| alle Records (`v8_auswertung.md`) | 95 | 0.8535 | 0.8542 | +0.0007 | 4 / 2 |
+| paarweise (`v8_paarvergleich.md`) | 95 | 0.8535 | 0.8542 | +0.0007 | 4 / 2 |
 
-Die 28 „Regressionen" der ersten Zeile sind **26 verlorene Auftraege plus 2
-echte**. Der scheinbare Gewinn von 10 Zellen stammt aus Records, in denen v7
-ausgefallen ist. McNemar im paarweisen Kern: p = 0.5 bei 2 diskordanten
-Paaren; Bootstrap-Intervall `[-0.0139, +0.0056]` schliesst die Null ein.
+**Korrektur nach dem Wiederaufnahme-Lauf (2026-12-06):** Der zuerst notierte
+Stand — 0.8495 gegen 0.8209, 10 Gewinn gegen 28 Regressionen, McNemar
+p = 0.0051 und paarweise noch 79 Records — entstand, als 20 Auftraege fehlten.
+26 der 28 „Regressionen" waren **verlorene Auftraege**, kein Modellfehler; der
+scheinbare Gewinn von 10 Zellen stammt aus Records, in denen v7 ausgefallen
+war. Auf dem vollstaendigen Lauf antworten beide Arme fuer alle 95 Records:
++0.0007 F1, McNemar 4 gegen 2 (p = 0.6875), Bootstrap-Intervall
+`[-0.0139, +0.0182]` — die Null liegt im Intervall.
+
+Der vom Resume **unberuehrte** Vergleich auf den 79 Kern-Records bleibt wie in
+`gatekeeper.md`: 290/54/20 (0.8869) gegen 288/54/22 (0.8834), also 0 Zellen
+gewonnen und 2 verloren. Beide Rechnungen stuetzen dieselbe Entscheidung: v8
+ist nicht schlechter, aber wirkungslos.
 
 Fazit: **v8 ist nicht schlechter, aber wirkungslos.** Die beiden
 hypothesennahen Fehlerarten (Vorzeichen, Zeile) bleiben exakt gleich — wobei die
@@ -188,13 +197,15 @@ dritte Variante desselben Prompts.
 | --- | ---: |
 | Auftraege im 190er-Lauf | 190 |
 | ok | 170 |
-| endgueltig verloren | 20 (8 v7, 12 v8) |
+| endgueltig verloren (vor der Wiederaufnahme) | 20 (8 v7, 12 v8) |
 | Records ohne Antwort in mindestens einem Arm | 16 von 95 |
 | Records ohne Antwort in beiden Armen | 4 |
 
 Fehlerbild in `journal.jsonl`, nachgezaehlt in `auftragsstatus.md`: **20 von 20
 Ausfaellen endeten mit HTTP 200 ohne Inhalt**, 17 davon ohne jeden Timeout, und
-der letzte Versuch kam in 0,11-0,16 s zurueck. Das ist keine abgebrochene
+der letzte Versuch kam in 0,11-0,16 s zurueck. Der Wiederaufnahme-Lauf hat alle
+20 Auftraege beantwortet (`run_190/lauf_bericht.json`: 20 ok, 1285 s), deshalb
+rechnen die Tabellen in Befund 5 auf 95 Records. Das ist keine abgebrochene
 Inferenz, sondern eine sofortige leere Antwort — vier identische Versuche
 lieferten viermal dasselbe Nichts. Ein Timeout bei 300 s trat nur bei 3 der 20
 Auftraege auf, und zwar in frueheren Versuchen.

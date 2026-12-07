@@ -131,7 +131,7 @@ def befund(rid: str, rec: dict, tabellen: list[dict], text: str) -> dict:
         "ifn_spalten": [s for s in spalten if "IFN" in s or "IFN" in s.upper()][:3],
         "peripheral_neuropathy": zaehle(text, r"peripheral\s+neuropathy"),
         "neuropathy": zaehle(text, r"neuropathy"),
-        "gold_n_in_spalte": {f"{w:g}": [s for s in spalten if re.search(rf"\(n\s*=\s*{w:g}\)", s)][:2]
+        "gold_n_in_spalte": {f"{w:g}": [s for s in spalten if re.search(rf"\(n\s*=\s*{w:g}\)", s)]
                              for w in n_werte},
         "gold_n_als_bruch": {f"{w:g}": zaehle(text, rf"(?<![\d.]){w:g}\s*/\s*\d") for w in n_werte},
     }
@@ -268,6 +268,8 @@ def main() -> int:
           "Read-only erzeugt von `61_stufe4_adjudikation.py`, ohne Netz und ohne "
           "Modellaufrufe. Die Gold-Dateien bleiben **unveraendert**; dieses Dokument "
           "ist die Referenz fuer ein bereinigtes Kern-Set.", "",
+          "Der Dateiname ist historisch: die „6“ sind die sechs Kern-Ausschluesse; "
+          "der siebte Record unten liegt ausserhalb des Kerns.", "",
           f"Kern-Records: **{len(kern_ids)}**, davon bewertbar **{len(bewertbar)}**; "
           f"ausgeschlossen **{len(AUSSCHLUSS)}**, bereinigt **{len(valid_ids)}**.", "",
           f"Ein weiterer Papier-Mismatch (`06a5575e`) liegt **ausserhalb** des Kerns im "
@@ -291,9 +293,9 @@ def main() -> int:
                f"- Widerspruch: {warum}"]
         b = r["belege"]
         if b["ifn_erwaehnungen"] or b["ifn_spalten"]:
-            md.append(f"- Beleg: `IFN-β` steht {b['ifn_erwaehnungen']} mal im Text "
-                      f"(nur narrativ, Verweise auf die Schwesterstudie); als Tabellenspalte "
-                      f"{len(b['ifn_spalten'])} mal.")
+            md.append(f"- Beleg: `IFN-β` (auch `IFNβ-1a/1b`) steht {b['ifn_erwaehnungen']} mal "
+                      f"im Text (nur narrativ, Verweise auf die Schwesterstudie); als "
+                      f"Tabellenspalte {len(b['ifn_spalten'])} mal.")
         if "peripheral neuropathy" in b:
             md.append(f"- Beleg: `peripheral neuropathy` {b['peripheral_neuropathy']} mal, "
                       f"`neuropathy` {b['neuropathy']} mal im Volltext.")
@@ -317,8 +319,8 @@ def main() -> int:
                f"- Outcome: {r['outcome']}",
                f"- Gold: {json.dumps(r['gold'], ensure_ascii=False)}",
                f"- Widerspruch: {warum}",
-               f"- Beleg: `IFN-β` steht {b['ifn_erwaehnungen']} mal im Text, als "
-               f"Tabellenspalte {len(b['ifn_spalten'])} mal.",
+               f"- Beleg: `IFN-β` (auch `IFNβ-1a/1b`) steht {b['ifn_erwaehnungen']} mal im "
+               f"Text, als Tabellenspalte {len(b['ifn_spalten'])} mal.",
                "- Gold-N in Tabellenspalten: "
                + json.dumps(b["gold_n_in_spalte"], ensure_ascii=False)]
         if not r["antwort"]:
