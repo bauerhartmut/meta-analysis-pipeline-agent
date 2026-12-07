@@ -1,8 +1,8 @@
 # Yun-699 — vollständige Auswertung (V2-Volltextlauf)
 
-Grundlage: `glm_volltext699_v2_20261121` (v2_timepoint_cb, 32k, 699 Records, Modell `glm`, 21.11.2026). 657 bewertbare Records; 42 ausgeschlossen (31 ohne Gold, 11 ohne eine einzige belegte Goldzahl, 0 ohne Text). 2749 Goldzellen, davon 2513 exakt im Text belegt.
+**Ersatzmessung** (nicht der 88er-Prompt). Grundlage: `glm_volltext699_v2_20261121` (v2_timepoint_cb, 32k, 699 Records, Modell `glm`, 21.11.2026). 657 bewertbare Records; 42 ausgeschlossen (31 ohne Gold, 11 ohne eine einzige belegte Goldzahl, 0 ohne Text). 2749 Goldzellen, davon 2513 exakt im Text belegt.
 
-**Warum dieser Lauf?** Der 88er-Prompt (`69`) ist auf 645 Records vorbereitet und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in 12 Minuten (≈ 2,3/Minute; Restlaufzeit 4,5–13,7 h). Nach 28 von 645 Antworten wurde er gestoppt. Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen V2-Volltextlauf: derselbe Zellvergleich auf demselben Gold, dieselbe Feld-/Arm-Struktur — aber V2-Prompt, nicht der 88er-Prompt.
+**Warum dieser Lauf?** Der 88er-Prompt (`69`) ist auf 645 Records vorbereitet und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in 12 Minuten (≈ 2,3/Minute; Restlaufzeit 4,5–13,7 h). Nach 28 von 645 Antworten wurde er gestoppt und wird nicht automatisch fortgesetzt; ein Resume ist mit `69_yun699_lauf.py --workers 1` möglich, sobald die Quote es zulässt. Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen V2-Volltextlauf: derselbe Zellvergleich auf demselben Gold, dieselbe Feld-/Arm-Struktur — aber V2-Prompt, nicht der 88er-Prompt.
 
 **Abgrenzung:** kein Evidenz-Gatekeeper (V2-Antworten tragen keine Zitate); 36 Records aus 7 von 120 Dokumenten enthalten `[Table`-Marker, aber keine geprüften Tabellenstrukturen wie im 88er-Lauf. Die F1-Zahl ist nicht mit dem 88er-Lauf vergleichbar.
 
@@ -10,7 +10,7 @@ Grundlage: `glm_volltext699_v2_20261121` (v2_timepoint_cb, 32k, 699 Records, Mod
 
 - Records im Lauf: 699, bewertbar: 657, ausgeschlossen: 42
 - Ohne verwertbare Antwort (fehlgeschlagen, keine Zellen): **18** Records mit 78 Goldzellen; sie zählen als FN (`kein_aufruf`).
-- Gültige leere Antworten (`finish_reason=stop`, `cells: []`) sind **kein** Ausfall; ihre 43 Goldzellen stehen als `keine_zellen` in den FN.
+- 43 Goldzellen sind `keine_zellen`: 27 aus Antworten ohne jede Zelle (gültig leer, kein Ausfall), 16 aus Antworten, deren Zellen der Ziel-Feld-Filter entfernt hat.
 
 ## 2. Gesamtmetriken
 
@@ -57,7 +57,8 @@ Modell-Recall ohne nicht belegbare Goldzellen (154) und ohne technische Ausfäll
 | `vorzeichen_abweichend` | 3 | Vorzeichen verloren oder erfunden |
 | `wert_nicht_im_text` | 8 | Zahl steht nicht im Text (halluziniert oder aus anderer Quelle) |
 
-- **12 ×100-/÷100-Skalenfehler** (z. B. 82 statt 0,82) unter den FP; 15 Gruppengrößen, die einer anderen Goldzelle desselben Records entsprechen.
+- **12 ×100-/÷100-Skalenfehler** (z. B. 82 statt 0,82) unter den FP.
+- 15 Gruppengrößen-FP treffen die Gruppengröße des anderen Arms; das ist eine Armvertauschung und steckt bereits in den 37 Zellvertauschungen, keine eigene Fehlerart.
 - **14 Paarvertauschungen**: beide Arme eines Feldes sind vertauscht; das ist ein Zuordnungsfehler, kein Zahlendreher.
 
 ### 4.2 FN-Klassen
@@ -127,9 +128,9 @@ Damit sind von 732 FN nur **500** echte Extraktionsfehler; 154 Modell-FN sind im
 | `ohne_gold` | 31 | 0 | 0 |
 | `ohne_beleg` | 11 | 24 | 0 |
 
-## 7. Abgleich mit Phase 1
+## 7. Abgleich mit der 699er-Basis
 
-Phase 1 meldet für alle 699 Records 2.025 richtig, 359 falsch und 389 fehlend (2.025 + 359 + 389 = 2.773 Goldzellen). Diese Auswertung zählt auf den 657 bewertbaren Records 2.017 TP und 732 FN (2.017 + 732 = 2.749 Zellen). Die Differenz sind genau die 24 Goldzellen der 42 ausgeschlossenen Records (8 davon waren in Phase 1 richtig, 16 falsch oder fehlend).
+Derselbe Scorer auf allen 699 Records ohne Ausschluss ergibt **2.027 TP / 364 FP / 746 FN** (2.027 + 746 = 2.773 Goldzellen, F1 0.7851). Diese Auswertung zählt auf den 657 bewertbaren Records **2.017 / 360 / 732** (2.017 + 732 = 2.749). Die Differenz sind genau die 24 Goldzellen der 42 ausgeschlossenen Records: 10 TP und 14 FN weniger, dazu 4 FP weniger.
 
 ## 8. Grenzen
 

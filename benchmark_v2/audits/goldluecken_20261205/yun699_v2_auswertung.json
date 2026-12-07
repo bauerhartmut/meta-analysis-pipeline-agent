@@ -9468,7 +9468,7 @@
  "deutung": {
   "skalenfehler": 12,
   "arm_paare": 14,
-  "gruppengroessen_verwechslung": 15,
+  "gruppengroessen_anderer_arm": 15,
   "nicht_zelle": 145,
   "wert_im_text_fn": 285
  },

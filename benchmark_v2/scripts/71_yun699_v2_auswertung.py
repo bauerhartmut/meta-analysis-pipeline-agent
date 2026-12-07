@@ -58,6 +58,30 @@ def nahe(a: float, b: float) -> bool:
     return abs(a - b) <= TOL
 
 
+def ist_ausfall(zeile: dict | None) -> bool:
+    """Fehlgeschlagene Zeile ohne Zellen. Eine gueltige leere Antwort ist keiner."""
+    return bool(zeile) and bool(zeile.get("failed")) and not (
+        (zeile.get("predicted") or {}).get("cells") or [])
+
+
+def bewerte(rec: dict, zeile: dict | None, text: str) -> dict:
+    """Ein Record: Ziel-Felder filtern, ausfallfrei scoren, `pred` fuer die Listen."""
+    rec2 = dict(rec)
+    rec2["provenance"] = dict(rec.get("provenance") or {}, study_id=rec["record_id"])
+    ziel = JE.ziel_felder(rec2, "auftrag")
+    roh = ((zeile or {}).get("predicted") or {}).get("cells") or []
+    gefiltert = JE.nur_ziel_felder(
+        [{"field": c.get("field"), "arm": c.get("arm"), "value": c.get("value")}
+         for c in roh if c.get("value") is not None], ziel)
+    gold = [(c["field"], c.get("arm") or "intervention", float(c["value"]))
+            for c in ((rec.get("gold") or {}).get("cells") or [])]
+    scored = None if zeile is None or ist_ausfall(zeile) else {
+        "predicted": {"cells": gefiltert}}
+    res = A.analysiere(rec2, scored, text, gold)
+    res.setdefault("pred", gefiltert)
+    return res
+
+
 def zeile_md(name: str, s: dict, n: int) -> str:
     return (f"| {name} | {n} | {s['tp']} | {s['fp']} | {s['fn']} | "
             f"{s['precision']:.4f} | {s['recall']:.4f} | {s['f1']:.4f} |")
@@ -89,8 +113,7 @@ def main() -> int:
         r = json.loads(z)
         if r.get("model") == "glm":
             letzte[r["record_id"]] = r
-    ausfall = {rid for rid, r in letzte.items()
-               if r.get("failed") and not ((r.get("predicted") or {}).get("cells") or [])}
+    ausfall = {rid for rid, r in letzte.items() if ist_ausfall(r)}
     prompt_version = next((r.get("prompt_version") for r in letzte.values()
                            if r.get("prompt_version")), "v2_timepoint_cb")
 
@@ -109,18 +132,7 @@ def main() -> int:
             ausgeschlossen.append({"record_id": rid, "grund": grund,
                                    "gold_zellen": len(cells), "gold_belegt": belegt})
             continue
-        rec2 = dict(rec)
-        rec2["provenance"] = dict(rec.get("provenance") or {}, study_id=rid)
-        ziel = JE.ziel_felder(rec2, "auftrag")
-        roh = ((letzte.get(rid) or {}).get("predicted") or {}).get("cells") or []
-        gefiltert = JE.nur_ziel_felder(
-            [{"field": c.get("field"), "arm": c.get("arm"), "value": c.get("value")}
-             for c in roh if c.get("value") is not None], ziel)
-        gold = [(c["field"], c.get("arm") or "intervention", float(c["value"])) for c in cells]
-        zeile = None if rid in ausfall else {"predicted": {"cells": gefiltert}}
-        res = A.analysiere(rec2, zeile, text, gold)
-        res.setdefault("pred", gefiltert)
-        je[rid] = res
+        je[rid] = bewerte(rec, letzte.get(rid), text)
 
     gesamt = A.summiere(je)
     nach_typ = {}
@@ -149,12 +161,23 @@ def main() -> int:
         print(f"ABBRUCH: Buchhaltung TP {gesamt['tp']} + FN {fn_zellen} != Gold {gold_zellen}",
               flush=True)
         return 2
+    kz = Counter()
+    for f in fn_liste:
+        if f["klasse"] != "keine_zellen":
+            continue
+        roh = ((letzte.get(f["record_id"]) or {}).get("predicted") or {}).get("cells") or []
+        kz["leer" if not roh else "gefiltert"] += 1
+    if sum(kz.values()) != fn_klassen.get("keine_zellen", 0):
+        print(f"ABBRUCH: keine_zellen {dict(kz)} != {fn_klassen.get('keine_zellen', 0)}",
+              flush=True)
+        return 2
     kein_aufruf = fn_klassen.get("kein_aufruf", 0)
     unbelegt_fn = fn_klassen.get("gold_nicht_belegt", 0)
     modell_fn = fn_zellen - kein_aufruf - unbelegt_fn
     modell_gold = gesamt["tp"] + modell_fn
     modell_recall = gesamt["tp"] / modell_gold if modell_gold else 0.0
     ohne_antwort = sorted(rid for rid in je if rid in ausfall)
+
 
     # Evidenzbuchhaltung: belegt != richtig.
     tp_unbelegt = sum(1 for rid, res in je.items() for g, k in zip(res["gold"], res["gold_klasse"])
@@ -173,12 +196,16 @@ def main() -> int:
               and (nahe(e["modellwert"], e["gold_naechster"] * 100)
                    or nahe(e["modellwert"] * 100, e["gold_naechster"]))]
     arm_paare = vertausch.get("paarvertauschungen") or []
-    feld_verwechslung = [e for e in fp_liste
-                         if e["feld"].endswith("_group_size")
-                         and e["gold_naechster"] is not None
-                         and any(nahe(e["modellwert"], g["value"])
-                                 for g in je[e["record_id"]]["gold"]
-                                 if g["field"] != e["feld"])]
+    gruppengroesse_anderer_arm = []
+    for e in fp_liste:
+        if not e["feld"].endswith("_group_size"):
+            continue
+        arm, basis = e["feld"].split("_", 1)
+        anderer = "comparator" if arm == "intervention" else "intervention"
+        fremd = next((g["value"] for g in je[e["record_id"]]["gold"]
+                      if g["field"] == f"{anderer}_{basis}"), None)
+        if fremd is not None and nahe(e["modellwert"], fremd):
+            gruppengroesse_anderer_arm.append(e)
     # Wie viele FN sind "Wert steht im Text, wurde aber nicht als Zelle erfasst"?
     nicht_zelle = fn_klassen.get("nicht_zelle", 0)
     wert_im_text = fn_klassen.get("wert_im_text", 0)
@@ -213,7 +240,7 @@ def main() -> int:
                     "kein_aufruf_unbelegt": kein_aufruf_unbelegt,
                     "unbelegt_gesamt": unbelegt_gesamt},
         "deutung": {"skalenfehler": len(skalen), "arm_paare": len(arm_paare),
-                    "gruppengroessen_verwechslung": len(feld_verwechslung),
+                    "gruppengroessen_anderer_arm": len(gruppengroesse_anderer_arm),
                     "nicht_zelle": nicht_zelle, "wert_im_text_fn": wert_im_text},
         "modell_recall": round(modell_recall, 4), "modell_gold": modell_gold,
         "modell_fn": modell_fn,
@@ -223,7 +250,7 @@ def main() -> int:
             "fp": {k: [e for e in fp_liste if e["klasse"] == k][:3] for k in fp_roh},
             "skalen": skalen[:5],
             "arm_paare": arm_paare[:3],
-            "gruppengroessen": feld_verwechslung[:3],
+            "gruppengroessen": gruppengroesse_anderer_arm[:3],
             "fn": {k: [e for e in fn_liste if e["klasse"] == k][:3]
                    for k in fn_klassen},
         },
@@ -244,7 +271,8 @@ def main() -> int:
     md = [
         "# Yun-699 — vollständige Auswertung (V2-Volltextlauf)",
         "",
-        f"Grundlage: `{LAUF.name}` ({prompt_version}, 32k, 699 Records, Modell `glm`, "
+        f"**Ersatzmessung** (nicht der 88er-Prompt). Grundlage: `{LAUF.name}` "
+        f"({prompt_version}, 32k, 699 Records, Modell `glm`, "
         f"21.11.2026). {len(je)} bewertbare Records; {len(ausgeschlossen)} ausgeschlossen "
         f"({je_grund.get('ohne_gold', 0)} ohne Gold, {je_grund.get('ohne_beleg', 0)} ohne "
         f"eine einzige belegte Goldzahl, {je_grund.get('ohne_text', 0)} ohne Text). "
@@ -254,7 +282,9 @@ def main() -> int:
         "und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des "
         "gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in 12 Minuten "
         "(≈ 2,3/Minute; Restlaufzeit 4,5–13,7 h). Nach 28 von 645 Antworten wurde er "
-        "gestoppt. Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen "
+        "gestoppt und wird nicht automatisch fortgesetzt; ein Resume ist mit "
+        "`69_yun699_lauf.py --workers 1` möglich, sobald die Quote es zulässt. "
+        "Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen "
         "V2-Volltextlauf: derselbe Zellvergleich auf demselben Gold, dieselbe "
         "Feld-/Arm-Struktur — aber V2-Prompt, nicht der 88er-Prompt.",
         "",
@@ -269,9 +299,10 @@ def main() -> int:
         f"- Records im Lauf: 699, bewertbar: {len(je)}, ausgeschlossen: {len(ausgeschlossen)}",
         f"- Ohne verwertbare Antwort (fehlgeschlagen, keine Zellen): **{len(ohne_antwort)}** "
         f"Records mit {kein_aufruf} Goldzellen; sie zählen als FN (`kein_aufruf`).",
-        f"- Gültige leere Antworten (`finish_reason=stop`, `cells: []`) sind **kein** "
-        f"Ausfall; ihre {fn_klassen.get('keine_zellen', 0)} Goldzellen stehen als "
-        "`keine_zellen` in den FN.",
+        f"- {fn_klassen.get('keine_zellen', 0)} Goldzellen sind `keine_zellen`: "
+        f"{kz.get('leer', 0)} aus Antworten ohne jede Zelle (gültig leer, kein Ausfall), "
+        f"{kz.get('gefiltert', 0)} aus Antworten, deren Zellen der Ziel-Feld-Filter "
+        "entfernt hat.",
         "",
         "## 2. Gesamtmetriken",
         "",
@@ -329,9 +360,10 @@ def main() -> int:
         f"| `wert_nicht_im_text` | {fp_roh.get('wert_nicht_im_text', 0)} | Zahl steht nicht "
         "im Text (halluziniert oder aus anderer Quelle) |",
         "",
-        f"- **{len(skalen)} ×100-/÷100-Skalenfehler** (z. B. 82 statt 0,82) unter den FP; "
-        f"{len(feld_verwechslung)} Gruppengrößen, die einer anderen Goldzelle desselben "
-        "Records entsprechen.",
+        f"- **{len(skalen)} ×100-/÷100-Skalenfehler** (z. B. 82 statt 0,82) unter den FP.",
+        f"- {len(gruppengroesse_anderer_arm)} Gruppengrößen-FP treffen die Gruppengröße "
+        "des anderen Arms; das ist eine Armvertauschung und steckt bereits in den "
+        "37 Zellvertauschungen, keine eigene Fehlerart.",
         f"- **{len(arm_paare)} Paarvertauschungen**: beide Arme eines Feldes sind "
         "vertauscht; das ist ein Zuordnungsfehler, kein Zahlendreher.",
         "",
@@ -401,13 +433,14 @@ def main() -> int:
                       f"{sum(a['gold_belegt'] for a in teil)} |")
     md += [
         "",
-        "## 7. Abgleich mit Phase 1",
+        "## 7. Abgleich mit der 699er-Basis",
         "",
-        "Phase 1 meldet für alle 699 Records 2.025 richtig, 359 falsch und 389 fehlend "
-        "(2.025 + 359 + 389 = 2.773 Goldzellen). Diese Auswertung zählt auf den 657 "
-        "bewertbaren Records 2.017 TP und 732 FN (2.017 + 732 = 2.749 Zellen). Die "
-        "Differenz sind genau die 24 Goldzellen der 42 ausgeschlossenen Records "
-        "(8 davon waren in Phase 1 richtig, 16 falsch oder fehlend).",
+        "Derselbe Scorer auf allen 699 Records ohne Ausschluss ergibt "
+        "**2.027 TP / 364 FP / 746 FN** (2.027 + 746 = 2.773 Goldzellen, "
+        "F1 0.7851). Diese Auswertung zählt auf den 657 bewertbaren Records "
+        "**2.017 / 360 / 732** (2.017 + 732 = 2.749). Die Differenz sind genau die "
+        "24 Goldzellen der 42 ausgeschlossenen Records: 10 TP und 14 FN weniger, "
+        "dazu 4 FP weniger.",
         "",
         "## 8. Grenzen",
         "",
@@ -433,7 +466,7 @@ def main() -> int:
     print(f"  Vertauschungen: {vertausch['zellvertauschungen_anzahl']} Zellen, "
           f"{vertausch['paarvertauschungen_anzahl']} Paare | ausgeschlossen "
           f"{len(ausgeschlossen)} {dict(je_grund)} | Ausfaelle {len(ohne_antwort)}")
-    print(f"  Deutung: Skalen {len(skalen)}, Gruppengroessen {len(feld_verwechslung)}, "
+    print(f"  Deutung: Skalen {len(skalen)}, Gruppengroessen {len(gruppengroesse_anderer_arm)}, "
           f"nicht_zelle {nicht_zelle}, unbelegt {unbelegt_gesamt} "
           f"(TP {tp_unbelegt})")
     return 0

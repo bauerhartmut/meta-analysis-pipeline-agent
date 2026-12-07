@@ -61,6 +61,23 @@ def test_ausschlussregel_ist_deterministisch():
     assert S68.ausschlussgrund([{"value": 1.5}], "Wert 1.5") == ""
 
 
+def test_leere_antwort_ist_kein_ausfall():
+    s71 = lade("yun71", "71_yun699_v2_auswertung.py")
+    rec = {"record_id": "t:1", "document": {"id": "PMC1", "path": ""},
+           "context": {"outcome_type": "continuous"},
+           "gold": {"cells": [{"field": "intervention_mean",
+                                "arm": "intervention", "value": 1.0}]}}
+    leer = {"failed": False, "finish_reason": "stop", "predicted": {"cells": []}}
+    kaputt = {"failed": True, "finish_reason": "length", "predicted": {"cells": []}}
+    treffer = {"failed": False, "predicted": {"cells": [
+        {"field": "intervention_mean", "arm": "intervention", "value": 1.0}]}}
+    assert not s71.ist_ausfall(leer)
+    assert s71.ist_ausfall(kaputt)
+    assert s71.bewerte(rec, leer, "mean 1.0")["gold_klasse"] == ["keine_zellen"]
+    assert s71.bewerte(rec, kaputt, "mean 1.0")["gold_klasse"] == ["kein_aufruf"]
+    assert s71.bewerte(rec, treffer, "mean 1.0")["tp"] == 1
+
+
 def test_manifest_datei_ist_byte_identisch_zum_neubau():
     if not (AUS / "yun699_clean_set.json").is_file():
         return
