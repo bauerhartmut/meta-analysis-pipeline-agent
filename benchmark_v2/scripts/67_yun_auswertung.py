@@ -1,0 +1,683 @@
+"""Schritt 67: Gesamtauswertung der bereinigten Yun-Menge inklusive Arm-Zuordnung.
+
+Liest die Antworten aus `66_yun_lauf.py` und bewertet genau die 88 Records aus
+`yun_benchmark_clean_set.json` — dieselbe Nachbearbeitung wie im Lauf:
+
+    parse_zellen -> nur_ziel_felder (Auftrag) -> evidenz.filtere -> analysiere
+
+Drei Fragen, drei Abschnitte:
+
+1. **Gesamtmetriken** TP/FP/FN/Precision/Recall/F1 fuer Gesamt, JATS-Teilmenge
+   und PDF-Teilmenge. Der Scorer ist `40_v8_auswertung.analysiere`; Gold, Split
+   und Scorer bleiben unveraendert.
+2. **Arm-Zuordnung** getrennt nach `intervention`/`comparator`, dazu
+   Arm-Vertauschungen auf Zell- und Paarebene (Wert stimmt, Arm nicht) und die
+   Frage Spaltenkopf-N gegen Zeilen-N: steht die Modellzahl im gedruckten
+   Spaltenkopf `(n = 230)` oder in der Zeilenklammer `(209)`?
+3. **Fehleranalyse**: jede verbleibende FP und FN einzeln mit Record, Feld,
+   Arm, Goldwert, Modellwert und Fehlerklasse.
+
+`--selbsttest` prueft den Scorer gegen zwei veroeffentlichte Zahlen:
+- 95 Records, `run_190` Arm v8, **roh** -> 334/84/30, F1 0,8542
+  (`v8_auswertung.json`);
+- 73 adjudizierte Kern-Records, `run_ziel_felder` + `run_pdf_eingabe`,
+  **nachbearbeitet** -> 279/5/7, F1 0,9789 (`abschlussbilanz_79.json`).
+Ohne diese beiden Treffer schreibt das Skript keinen Bericht.
+
+Kein Netz, keine Modellaufrufe, keine Aenderung an Gold oder Scorer.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = ROOT.parent
+SCRIPTS = Path(__file__).resolve().parent
+sys.path.insert(0, str(REPO / "public_benchmark"))
+sys.path.insert(0, str(REPO))
+sys.path.insert(0, str(SCRIPTS))
+
+import evidenz as EV  # noqa: E402
+import jats_eingabe as JE  # noqa: E402
+import jats_tabellen as JT  # noqa: E402
+import pdf_eingabe as P  # noqa: E402
+
+AUS = ROOT / "audits" / "goldluecken_20261205"
+MANIFEST = AUS / "yun_benchmark_clean_set.json"
+RECORDS = ROOT / "experiments" / "v8" / "records_95.jsonl"
+LAUF = ROOT / "experiments" / "v8" / "run_yun_clean"
+LAUF_XML = ROOT / "experiments" / "v8" / "run_ziel_felder"
+LAUF_PDF = ROOT / "experiments" / "v8" / "run_pdf_eingabe"
+LAUF_BASE = ROOT / "experiments" / "v8" / "run_190"
+TOL = 1e-6
+KLAMMER = re.compile(r"\(\s*(\d{1,5})\s*\)")
+BASEN = ("group_size", "events", "mean", "standard_deviation")
+
+
+def _modul(name: str, datei: str):
+    spez = importlib.util.spec_from_file_location(name, SCRIPTS / datei)
+    modul = importlib.util.module_from_spec(spez)
+    spez.loader.exec_module(modul)
+    return modul
+
+
+A = _modul("auswertung40", "40_v8_auswertung.py")
+AB = _modul("ab52", "52_ab_lauf.py")
+
+
+def sha256(pfad: Path) -> str:
+    return hashlib.sha256(pfad.read_bytes()).hexdigest()
+
+
+def ist_nah(a: float | None, b: float | None) -> bool:
+    return a is not None and b is not None and abs(a - b) <= TOL
+
+
+def lade_records() -> list[dict]:
+    return [json.loads(z) for z in RECORDS.read_text(encoding="utf-8").splitlines() if z.strip()]
+
+
+def lade_antworten(pfade: list[Path], arm: str | None = None) -> dict[str, str]:
+    """record_id -> Inhalt; die letzte nicht-leere Zeile gewinnt (Resume-Regel)."""
+    out: dict[str, str] = {}
+    for pfad in pfade:
+        if not pfad.is_file():
+            continue
+        for zeile in pfad.read_text(encoding="utf-8").splitlines():
+            if not zeile.strip():
+                continue
+            d = json.loads(zeile)
+            if arm and d.get("arm") != arm:
+                continue
+            inhalt = str(d.get("content") or "")
+            if inhalt.strip():
+                out[str(d["record_id"])] = inhalt
+    return out
+
+
+def route(record: dict, xml: set[str]) -> str:
+    return "jats_xml" if (record.get("document") or {}).get("id") in xml else "pdf"
+
+
+def tabellen_fuer(record: dict, xml: set[str], jt: dict[str, list[dict]],
+                  pdf_cache: dict[str, list[dict]], text: str) -> list[dict]:
+    if route(record, xml) == "jats_xml":
+        return jt.get((record.get("document") or {}).get("id") or "", [])
+    pmcid = (record.get("document") or {}).get("id") or ""
+    if pmcid not in pdf_cache:
+        pdf_cache[pmcid] = P.tabellen_aus_text(text)
+    return pdf_cache[pmcid]
+
+
+def verarbeite(record: dict, inhalt: str | None, tabellen: list[dict], text: str,
+               gold_je_studie: list[tuple[str, str, float]], roh: bool = False) -> dict:
+    """Ein Record: Zellen lesen, filtern, Belege pruefen, bewerten."""
+    if inhalt is None:
+        return A.analysiere(record, None, text, gold_je_studie)
+    zellen, fehler = EV.parse_zellen(inhalt)
+    auftrag = JE.ziel_felder(record, "auftrag")
+    gefiltert = list(zellen) if roh else JE.nur_ziel_felder(zellen, auftrag)
+    if roh:
+        behalten, gruende = list(zellen), Counter({"roh": len(zellen)})
+    else:
+        behalten, gruende = EV.filtere(gefiltert, tabellen)
+    ergebnis = A.analysiere(record, {"predicted": {"cells": behalten}}, text, gold_je_studie)
+    ergebnis.update({
+        "zellen_roh": len(zellen),
+        "zellen_nach_filter": len(gefiltert),
+        "zellen_behalten": len(behalten),
+        "gatekeeper": dict(gruende),
+        "parse_fehler": fehler,
+        "pred": behalten,
+    })
+    return ergebnis
+
+
+def summiere(je: dict[str, dict]) -> dict:
+    s = A.summiere(je)
+    return {k: s[k] for k in ("tp", "fp", "fn", "precision", "recall", "f1")}
+
+
+def arme(je: dict[str, dict]) -> dict:
+    out = {}
+    for arm in ("intervention", "comparator"):
+        gold = tp = 0
+        for res in je.values():
+            for g, klasse in zip(res["gold"], res["gold_klasse"]):
+                if g["arm"] != arm:
+                    continue
+                gold += 1
+                if klasse == "richtig":
+                    tp += 1
+        fp = sum(1 for res in je.values() for p in res["fp_liste"] if p["arm"] == arm)
+        prec = tp / (tp + fp) if tp + fp else 0.0
+        rec_ = tp / gold if gold else 0.0
+        out[arm] = {
+            "gold": gold, "tp": tp, "fp": fp, "fn": gold - tp,
+            "precision": round(prec, 4), "recall": round(rec_, 4),
+            "f1": round(2 * prec * rec_ / (prec + rec_) if prec + rec_ else 0.0, 4),
+        }
+    return out
+
+
+def pred_map(pred: list[dict]) -> dict[str, float]:
+    out: dict[str, float] = {}
+    for p in pred:
+        out.setdefault(p["field"], p["value"])
+    return out
+
+
+def vertauschungen(je: dict[str, dict]) -> dict:
+    """Zell- und Paarebene: Wert richtig, Arm falsch."""
+    zellen = []
+    for rid, res in je.items():
+        for p in res["fp_liste"]:
+            if p["klasse"] != "arm_vertauscht":
+                continue
+            anderer = "comparator" if p["arm"] == "intervention" else "intervention"
+            feld = p["field"]
+            basis = feld.split("_", 1)[1] if "_" in feld else feld
+            gold_anderer = next((g["value"] for g in res["gold"]
+                                 if g["field"] == f"{anderer}_{basis}"), None)
+            zellen.append({"record_id": rid, "feld": feld, "arm": p["arm"],
+                           "modellwert": p["value"], "gold_anderer_arm": gold_anderer})
+    paare, halbe = [], []
+    for rid, res in je.items():
+        gold = {g["field"]: g["value"] for g in res["gold"]}
+        pred = pred_map(res["pred"])
+        for basis in BASEN:
+            fi, fc = f"intervention_{basis}", f"comparator_{basis}"
+            if fi not in gold or fc not in gold:
+                continue
+            gi, gc = gold[fi], gold[fc]
+            if ist_nah(gi, gc):
+                continue
+            pi, pc = pred.get(fi), pred.get(fc)
+            if pi is None or pc is None:
+                continue
+            if ist_nah(pi, gc) and ist_nah(pc, gi):
+                paare.append({"record_id": rid, "basis": basis,
+                              "gold_intervention": gi, "gold_comparator": gc,
+                              "modell_intervention": pi, "modell_comparator": pc})
+            elif ist_nah(pi, gc) or ist_nah(pc, gi):
+                halbe.append({"record_id": rid, "basis": basis,
+                              "gold_intervention": gi, "gold_comparator": gc,
+                              "modell_intervention": pi, "modell_comparator": pc})
+    return {
+        "zellvertauschungen": zellen,
+        "zellvertauschungen_anzahl": len(zellen),
+        "paarvertauschungen": paare,
+        "paarvertauschungen_anzahl": len(paare),
+        "halbe_vertauschungen": halbe,
+        "halbe_vertauschungen_anzahl": len(halbe),
+    }
+
+
+def n_quellen(tabellen: list[dict]) -> tuple[set[float], set[float]]:
+    """Zahlen im gedruckten Spaltenkopf und in Zeilenklammern `(209)`."""
+    kopf: set[float] = set()
+    klammer: set[float] = set()
+    for t in tabellen:
+        for pfad in t.get("spaltenpfade") or []:
+            kopf.update(EV.zahlen(pfad, mit_vorzeichen=False))
+        start = int(t.get("koerper_start") or 0)
+        for reihe in (t.get("raster") or [])[start:]:
+            for text in reihe:
+                for m in KLAMMER.finditer(text or ""):
+                    klammer.add(float(m.group(1)))
+    return kopf, klammer
+
+
+def quelle_von(wert: float, kopf: set[float], klammer: set[float]) -> str:
+    im_kopf = any(abs(k - wert) <= TOL for k in kopf)
+    in_klammer = any(abs(k - wert) <= TOL for k in klammer)
+    if im_kopf and not in_klammer:
+        return "spaltenkopf"
+    if in_klammer and not im_kopf:
+        return "zeile"
+    if im_kopf and in_klammer:
+        return "beides"
+    return "sonst"
+
+
+def n_zuordnung(records: list[dict], je: dict[str, dict], xml: set[str],
+                jt: dict[str, list[dict]], pdf_cache: dict[str, list[dict]],
+                texte: dict[str, str]) -> dict:
+    """Spaltenkopf-N gegen Zeilen-N fuer jede Gruppengroesse."""
+    eintraege = []
+    for rec in records:
+        rid = rec["record_id"]
+        tabs = tabellen_fuer(rec, xml, jt, pdf_cache, texte.get(rid, ""))
+        kopf, klammer = n_quellen(tabs)
+        gold = {g["field"]: g["value"] for g in je[rid]["gold"]}
+        pred = pred_map(je[rid]["pred"])
+        for arm in ("intervention", "comparator"):
+            feld = f"{arm}_group_size"
+            g, p = gold.get(feld), pred.get(feld)
+            if g is None or p is None:
+                continue
+            qg, qp = quelle_von(g, kopf, klammer), quelle_von(p, kopf, klammer)
+            if ist_nah(g, p):
+                befund = "treffer"
+            elif qg in ("spaltenkopf", "beides") and qp == "zeile":
+                # `beides` heisst: der Goldwert steht auch anderswo, aber im Kopf
+                # gedruckt (Fall 5aa94f6e: 230 im Kopf, 209 nur in der Zeile).
+                befund = "zeilen_n_statt_spaltenkopf"
+            elif qg == "zeile" and qp in ("spaltenkopf", "beides"):
+                befund = "spaltenkopf_statt_zeilen_n"
+            elif qg == qp and qg != "sonst":
+                befund = "andere_zahl_gleiche_quelle"
+            else:
+                befund = "nicht_klassifiziert"
+            eintraege.append({
+                "record_id": rid, "pmcid": (rec.get("document") or {}).get("id"),
+                "feld": feld, "arm": arm, "gold": g, "modellwert": p,
+                "quelle_gold": qg, "quelle_modell": qp, "befund": befund,
+                "kopf_zahlen": len(kopf), "klammer_zahlen": len(klammer),
+            })
+    zaehler = Counter(e["befund"] for e in eintraege)
+    return {
+        "zellen": len(eintraege),
+        "befunde": dict(zaehler),
+        "zeilen_n_statt_spaltenkopf": [e for e in eintraege
+                                       if e["befund"] == "zeilen_n_statt_spaltenkopf"],
+        "spaltenkopf_statt_zeilen_n": [e for e in eintraege
+                                       if e["befund"] == "spaltenkopf_statt_zeilen_n"],
+        "details": eintraege,
+    }
+
+
+def fehlerlisten(je: dict[str, dict]) -> tuple[list[dict], list[dict]]:
+    fp_liste, fn_liste = [], []
+    for rid, res in je.items():
+        for p in res["fp_liste"]:
+            gleich = [g["value"] for g in res["gold"] if g["field"] == p["field"]]
+            nah = min(gleich, key=lambda w: abs(w - p["value"])) if gleich else None
+            fp_liste.append({"record_id": rid, "feld": p["field"], "arm": p["arm"],
+                             "modellwert": p["value"], "gold_naechster": nah,
+                             "klasse": p["klasse"]})
+        for g, klasse in zip(res["gold"], res["gold_klasse"]):
+            if klasse == "richtig":
+                continue
+            kand = [p["value"] for p in res["pred"] if p["field"] == g["field"]]
+            modell = min(kand, key=lambda w: abs(w - g["value"])) if kand else None
+            fn_liste.append({"record_id": rid, "feld": g["field"], "arm": g["arm"],
+                             "gold": g["value"], "modellwert": modell, "klasse": klasse})
+    return fp_liste, fn_liste
+
+
+def zellbilanz(je: dict[str, dict]) -> dict:
+    c = Counter()
+    for res in je.values():
+        c["roh"] += res.get("zellen_roh", 0)
+        c["nach_zielfilter"] += res.get("zellen_nach_filter", 0)
+        c["behalten"] += res.get("zellen_behalten", 0)
+        c.update({f"gate:{k}": v for k, v in (res.get("gatekeeper") or {}).items()})
+    return dict(c)
+
+
+def selbsttest() -> int:
+    """Scorer gegen zwei veroeffentlichte Zahlen; ohne Treffer kein Bericht."""
+    ok = True
+    snap = ROOT / "snapshots" / "2026-12-05_2134" / "records.jsonl"
+    records = ([json.loads(z) for z in snap.read_text(encoding="utf-8").splitlines() if z.strip()]
+               if snap.is_file() else lade_records())
+    gj: dict[str, list[tuple[str, str, float]]] = defaultdict(list)
+    for rec in lade_records():
+        for g in A.gold_zellen(rec):
+            gj[rec["provenance"]["study_id"]].append((g["field"], g["arm"], g["value"]))
+    antworten = lade_antworten([LAUF_BASE / "antworten.jsonl"], arm="v8")
+    je = {r["record_id"]: verarbeite(r, antworten.get(r["record_id"]), [], "",
+                                     gj[r["provenance"]["study_id"]], roh=True)
+          for r in records if r["record_id"] in antworten}
+    ist = summiere(je)
+    soll = json.loads((AUS / "v8_auswertung.json").read_text(encoding="utf-8"))["variante"]
+    treffer = all(ist[k] == soll[k] for k in ("tp", "fp", "fn", "f1"))
+    print(f"  v8 roh 95: TP {ist['tp']} FP {ist['fp']} FN {ist['fn']} F1 {ist['f1']} "
+          f"| soll {soll['tp']}/{soll['fp']}/{soll['fn']} F1 {soll['f1']} "
+          f"-> {'OK' if treffer else 'ABWEICHUNG'}", flush=True)
+    ok &= treffer
+
+    adj = json.loads((AUS / "adjudikation_6_records.json").read_text(encoding="utf-8"))
+    nach_id = {r["record_id"]: r for r in lade_records()}
+    xml = {p.stem for p in (ROOT / "sources" / "jats_xml").glob("*.xml")}
+    jt = JT.alle_tabellen()
+    pdf_cache: dict[str, list[dict]] = {}
+    textcache: dict[str, str] = {}
+    kern_ids = set(json.loads((AUS / "paarweise_kern.json")
+                              .read_text(encoding="utf-8"))["ids"])
+    pdf_kern = {rid for rid in kern_ids
+                if (nach_id[rid].get("document") or {}).get("id") not in xml}
+
+    def kohorte(ids: set[str], antworten: dict[str, str]) -> dict[str, dict]:
+        je: dict[str, dict] = {}
+        for rid in sorted(ids):
+            rec = nach_id[rid]
+            text = AB.text_von(rec, textcache)
+            je[rid] = verarbeite(rec, antworten.get(rid),
+                                 tabellen_fuer(rec, xml, jt, pdf_cache, text),
+                                 text, gj[rec["provenance"]["study_id"]])
+        return je
+
+    # (a) 51 adjudizierte XML-Records: veroeffentlicht 190/2/2, F1 0,9896.
+    valid = set(adj["valid_kern_records"])
+    ist51 = summiere(kohorte(valid, lade_antworten([LAUF_XML / "antworten.jsonl"])))
+    soll51 = adj["messung_bereinigt"]
+    treffer2 = all(ist51[k] == soll51[k] for k in ("tp", "fp", "fn", "f1"))
+    print(f"  Kern {len(valid)} XML nachbearbeitet: TP {ist51['tp']} FP {ist51['fp']} "
+          f"FN {ist51['fn']} F1 {ist51['f1']} | soll {soll51['tp']}/{soll51['fp']}/"
+          f"{soll51['fn']} F1 {soll51['f1']} -> {'OK' if treffer2 else 'ABWEICHUNG'}",
+          flush=True)
+    ok &= treffer2
+
+    # (b) 73 Kern-Records (51 XML + 22 PDF): veroeffentlicht 279/5/7, F1 0,9789.
+    antworten = lade_antworten([LAUF_XML / "antworten.jsonl", LAUF_PDF / "antworten.jsonl"])
+    ist73 = summiere(kohorte(valid | pdf_kern, antworten))
+    soll73 = json.loads((AUS / "abschlussbilanz_79.json")
+                        .read_text(encoding="utf-8"))["staende"]["adv73"]
+    treffer3 = all(ist73[k] == soll73[k] for k in ("tp", "fp", "fn", "f1"))
+    print(f"  Kern {len(valid) + len(pdf_kern)} ({len(valid)} XML + {len(pdf_kern)} PDF) "
+          f"nachbearbeitet: TP {ist73['tp']} FP {ist73['fp']} FN {ist73['fn']} "
+          f"F1 {ist73['f1']} | soll {soll73['tp']}/{soll73['fp']}/{soll73['fn']} "
+          f"F1 {soll73['f1']} -> {'OK' if treffer3 else 'ABWEICHUNG'}", flush=True)
+    ok &= treffer3
+    print("SELBSTTEST:", "OK" if ok else "FEHLGESCHLAGEN", flush=True)
+    return 0 if ok else 1
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--antworten", action="append", default=None,
+                        help="Antwortdatei (mehrfach angebbar); Standard ist der Yun-Lauf")
+    parser.add_argument("--out-dir", default=str(AUS))
+    parser.add_argument("--manche", default=None, help="nur diese IDs (Diagnose)")
+    parser.add_argument("--selbsttest", action="store_true",
+                        help="nur den Scorer gegen die veroeffentlichten Zahlen pruefen")
+    args = parser.parse_args()
+
+    if args.selbsttest:
+        return selbsttest()
+
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    alle = lade_records()
+    nach_id = {r["record_id"]: r for r in alle}
+    ids = [z["record_id"] for z in manifest["records"]]
+    records = [nach_id[rid] for rid in ids]
+
+    pfade = [Path(p) for p in (args.antworten or [str(LAUF / "antworten.jsonl")])]
+    antworten = lade_antworten(pfade)
+    if args.manche:
+        if Path(args.out_dir).resolve() == AUS.resolve():
+            print("ABBRUCH: ein Teil-Lauf darf den offiziellen Bericht nicht ueberschreiben; "
+                  "bitte --out-dir auf ein temporaeres Verzeichnis setzen.", flush=True)
+            return 2
+        wanted = {w.strip() for w in args.manche.split(",") if w.strip()}
+        records = [r for r in records if r["record_id"] in wanted]
+
+    fehlend = [r["record_id"] for r in records if r["record_id"] not in antworten]
+    if fehlend:
+        print(f"ABBRUCH: {len(fehlend)} von {len(records)} Records ohne Antwort "
+              f"({', '.join(fehlend[:5])}{' ...' if len(fehlend) > 5 else ''}) — "
+              "der Bericht wird nicht geschrieben.", flush=True)
+        return 2
+    if not records:
+        print("ABBRUCH: keine Records ausgewaehlt", flush=True)
+        return 2
+
+    gj: dict[str, list[tuple[str, str, float]]] = defaultdict(list)
+    for rec in alle:
+        for g in A.gold_zellen(rec):
+            gj[rec["provenance"]["study_id"]].append((g["field"], g["arm"], g["value"]))
+
+    xml = {p.stem for p in (ROOT / "sources" / "jats_xml").glob("*.xml")}
+    jt = JT.alle_tabellen()
+    pdf_cache: dict[str, list[dict]] = {}
+    textcache: dict[str, str] = {}
+    je: dict[str, dict] = {}
+    texte: dict[str, str] = {}
+    for rec in records:
+        rid = rec["record_id"]
+        text = AB.text_von(rec, textcache)
+        texte[rid] = text
+        tabs = tabellen_fuer(rec, xml, jt, pdf_cache, text)
+        je[rid] = verarbeite(rec, antworten.get(rid), tabs, text,
+                             gj[rec["provenance"]["study_id"]])
+
+    route_je = {name: {rid: je[rid] for rid in je if route(nach_id[rid], xml) == name}
+                for name in ("jats_xml", "pdf")}
+    gesamt = summiere(je)
+    jats = summiere(route_je["jats_xml"])
+    pdf = summiere(route_je["pdf"])
+    arm_werte = arme(je)
+    tausch = vertauschungen(je)
+    n_zu = n_zuordnung(records, je, xml, jt, pdf_cache, texte)
+    fp_liste, fn_liste = fehlerlisten(je)
+    zellen = zellbilanz(je)
+
+    arithmetik = {
+        "zellen_gesamt": sum(r["zellen_behalten"] for r in je.values()),
+        "goldzellen": sum(len(r["gold"]) for r in je.values()),
+        "records": len(records),
+    }
+    lauf_bericht = {}
+    for pfad in (LAUF / "lauf_bericht.json", LAUF / "run_config.json"):
+        if pfad.is_file():
+            lauf_bericht[pfad.stem] = json.loads(pfad.read_text(encoding="utf-8"))
+
+    bericht = {
+        "stand": "pipeline-v1-0.98f1",
+        "manifest": {
+            "pfad": str(MANIFEST.relative_to(REPO)).replace("\\", "/"),
+            "sha256": sha256(MANIFEST),
+            "verbleibend": manifest["verbleibend"],
+            "ausgeschlossen": manifest["ausgeschlossen_anzahl"],
+            "zellen_ausgeschlossen": len(manifest.get("zellen_ausgeschlossen") or []),
+        },
+        "antworten": [{"pfad": str(p), "sha256": sha256(p) if p.is_file() else "",
+                       "zeilen": len(lade_antworten([p]))} for p in pfade],
+        "lauf": lauf_bericht,
+        "vollstaendig": len(records) == manifest["verbleibend"],
+        "records_erwartet": manifest["verbleibend"],
+        "records_ausgewertet": len(records),
+        "fehlend": fehlend,
+        "gesamt": gesamt, "jats_xml": jats, "pdf": pdf,
+        "arme": arm_werte,
+        "vertauschungen": tausch,
+        "n_zuordnung": {k: v for k, v in n_zu.items() if k != "details"},
+        "n_zuordnung_details": n_zu["details"],
+        "fehler": {"fp": fp_liste, "fn": fn_liste},
+        "zellen": zellen,
+        "arithmetik": arithmetik,
+        "grenzen": [
+            "Ein Aufruf je Record, Temperatur 0, keine Wiederholung: die Zahlen "
+            "sind eine Messung, keine Verteilung.",
+            "Arm-Vertauschung heisst: der Wert steht exakt am anderen Arm desselben "
+            "Feldes. Ein Wert, der an beiden Armen gedruckt ist, wird nicht gezaehlt. "
+            "Ein einseitiger Treffer auf den anderen Arm kann bei kleinen ganzzahligen "
+            "N ein Zufall sein; belastbar ist nur der vollstaendige Paartausch.",
+            "Spaltenkopf-N und Zeilen-N werden aus der gedruckten Tabelle gelesen; "
+            "steht dieselbe Zahl an beiden Stellen, lautet die Quelle `beides`.",
+            "Der Gatekeeper prueft die Herkunft, nicht die fachliche Richtigkeit.",
+            "Die 88 Records sind keine Zufallsstichprobe; sie sind die um sieben "
+            "belegte Paper-Mismatches bereinigte Benchmark.",
+        ],
+    }
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "yun_benchmark_auswertung.json").write_text(
+        json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+    def zeile(name: str, w: dict, n: int) -> str:
+        return (f"| {name} | {n} | {w['tp']} | {w['fp']} | {w['fn']} | "
+                f"{w['precision']:.4f} | {w['recall']:.4f} | {w['f1']:.4f} |")
+
+    lf = lauf_bericht.get("lauf_bericht") or {}
+    md = [
+        "# Yun-Benchmark — Gesamtauswertung der eingefrorenen Pipeline",
+        "",
+        f"Stand `pipeline-v1-0.98f1` auf der bereinigten Menge "
+        f"(`yun_benchmark_clean_set.json`, sha256 `{bericht['manifest']['sha256'][:16]}…`): "
+        f"{len(records)} Records, {manifest['ausgeschlossen_anzahl']} ausgeschlossen, "
+        f"{len(manifest.get('zellen_ausgeschlossen') or [])} Zellen ausgeschlossen.",
+        "",
+        "Nachbearbeitung wie im Lauf: Zellen lesen, auf die Ziel-Felder des Auftrags "
+        "filtern, Belege pruefen (`evidenz.filtere`), dann bewerten. Gold, Scorer und "
+        "Split sind unveraendert.",
+        "",
+        "## 1. Der Lauf",
+        "",
+        f"- Antwortdateien: " + (", ".join(f"`{Path(a['pfad']).name}`" for a in bericht["antworten"])
+                                  or "—"),
+        f"- Auftraege / Versuche / Dauer: {lf.get('auftraege_gesamt', '—')} / "
+        f"{lf.get('versuche', '—')} / {lf.get('dauer_s', '—')} s, "
+        f"Exit {lf.get('exit_code', '—')}",
+        f"- Zustaende: {lf.get('zaehler', '—')}",
+        f"- Zellen: {zellen.get('roh', 0)} gelesen, {zellen.get('nach_zielfilter', 0)} "
+        f"nach dem Ziel-Filter, {zellen.get('behalten', 0)} vom Gatekeeper behalten.",
+        f"- Vollstaendig: {'ja' if bericht['vollstaendig'] else 'NEIN'} "
+        f"({len(records)} von {manifest['verbleibend']} Records)",
+        "",
+        "## 2. Gesamtmetriken",
+        "",
+        "| Menge | Records | TP | FP | FN | Precision | Recall | F1 |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        zeile("**Gesamt**", gesamt, len(records)),
+        zeile("JATS-Teilmenge", jats, len(route_je["jats_xml"])),
+        zeile("PDF-Teilmenge", pdf, len(route_je["pdf"])),
+        "",
+        f"Goldzellen: {arithmetik['goldzellen']}, vom Modell behalten: "
+        f"{arithmetik['zellen_gesamt']}.",
+        "",
+        "## 3. Arm-Zuordnung",
+        "",
+        "### 3.1 Getrennt nach Arm",
+        "",
+        "| Arm | Gold | TP | FP | FN | Precision | Recall | F1 |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for arm in ("intervention", "comparator"):
+        w = arm_werte[arm]
+        md.append(f"| {arm} | {w['gold']} | {w['tp']} | {w['fp']} | {w['fn']} | "
+                  f"{w['precision']:.4f} | {w['recall']:.4f} | {w['f1']:.4f} |")
+
+    t = tausch
+    md += [
+        "",
+        "### 3.2 Arm-Vertauschungen",
+        "",
+        f"- Zellebene (`arm_vertauscht`): **{t['zellvertauschungen_anzahl']}** — der Wert "
+        "steht exakt am anderen Arm desselben Feldes.",
+        f"- Paarebene (beide Arme des Feldes vollstaendig vertauscht): "
+        f"**{t['paarvertauschungen_anzahl']}**.",
+        f"- Einseitig (genau eine Seite gleich dem anderen Arm): "
+        f"**{t['halbe_vertauschungen_anzahl']}** — bei kleinen ganzzahligen N "
+        "auch zufaellig moeglich, deshalb nur der vollstaendige Paartausch zaehlt "
+        "als Vertauschung.",
+        "",
+    ]
+    if t["zellvertauschungen"]:
+        md += ["| Record | Feld | Arm | Modellwert | Gold anderer Arm |",
+               "| --- | --- | --- | ---: | ---: |",
+               *[f"| `{e['record_id'][-8:]}` | `{e['feld']}` | {e['arm']} | "
+                 f"{e['modellwert']:g} | {e['gold_anderer_arm'] if e['gold_anderer_arm'] is not None else '—'} |"
+                 for e in t["zellvertauschungen"][:20]], ""]
+    else:
+        md += ["Keine Zellvertauschung: keine behaltene Zelle traegt den exakten Wert "
+               "des anderen Arms.", ""]
+    if t["paarvertauschungen"]:
+        md += ["| Record | Feldbasis | Gold I / C | Modell I / C |",
+               "| --- | --- | --- | --- |",
+               *[f"| `{e['record_id'][-8:]}` | `{e['basis']}` | {e['gold_intervention']:g} / "
+                 f"{e['gold_comparator']:g} | {e['modell_intervention']:g} / "
+                 f"{e['modell_comparator']:g} |" for e in t["paarvertauschungen"]], ""]
+
+    n = n_zu
+    md += [
+        "### 3.3 Spaltenkopf-N gegen Zeilen-N",
+        "",
+        f"{n['zellen']} Gruppengroessen-Zellen geprueft. Befunde: "
+        f"`{n['befunde']}`.",
+        "",
+        "| Befund | Bedeutung |",
+        "| --- | --- |",
+        "| `treffer` | Modellwert gleich Goldwert |",
+        "| `zeilen_n_statt_spaltenkopf` | Gold steht im Spaltenkopf `(n = …)`, das Modell "
+        "liefert die analysierte Population aus der Zeilenklammer `(209)` |",
+        "| `spaltenkopf_statt_zeilen_n` | umgekehrt: Gold aus der Zeile, Modell aus dem Kopf |",
+        "| `andere_zahl_gleiche_quelle` | andere Zahl, aber dieselbe Fundstelle |",
+        "| `nicht_klassifiziert` | Zahl steht weder im Spaltenkopf noch in einer "
+        "Zeilenklammer (etwa eine eigene N-Spalte ohne Klammer) |",
+        "",
+    ]
+    if n["zeilen_n_statt_spaltenkopf"]:
+        md += ["| Record | PMCID | Feld | Gold (Kopf) | Modell (Zeile) |",
+               "| --- | --- | --- | ---: | ---: |",
+               *[f"| `{e['record_id'][-8:]}` | {e['pmcid']} | `{e['feld']}` | "
+                 f"{e['gold']:g} | {e['modellwert']:g} |"
+                 for e in n["zeilen_n_statt_spaltenkopf"][:30]], ""]
+    else:
+        md += ["Keine Zelle mit diesem Befund.", ""]
+    if n["spaltenkopf_statt_zeilen_n"]:
+        md += ["Gegenrichtung: "
+               + ", ".join(f"`{e['record_id'][-8:]}`/{e['feld']} Gold {e['gold']:g} "
+                           f"gegen Modell {e['modellwert']:g}"
+                           for e in n["spaltenkopf_statt_zeilen_n"][:10]) + ".", ""]
+
+    md += [
+        "## 4. Fehleranalyse",
+        "",
+        f"Verbleibend: **{len(fp_liste)} FP** und **{len(fn_liste)} FN**.",
+        "",
+        "### 4.1 False Positives",
+        "",
+    ]
+    if fp_liste:
+        md += ["| Record | Feld | Arm | Modellwert | Gold (naechster) | Klasse |",
+               "| --- | --- | --- | ---: | ---: | --- |",
+               *[f"| `{e['record_id'][-8:]}` | `{e['feld']}` | {e['arm']} | "
+                 f"{e['modellwert']:g} | "
+                 f"{e['gold_naechster'] if e['gold_naechster'] is not None else '—'} | "
+                 f"`{e['klasse']}` |" for e in fp_liste], ""]
+    else:
+        md += ["Keine. Alle behaltenen Zellen entsprechen einem Goldwert.", ""]
+    md += ["### 4.2 False Negatives", ""]
+    if fn_liste:
+        md += ["| Record | Feld | Arm | Goldwert | Modellwert | Klasse |",
+               "| --- | --- | --- | ---: | ---: | --- |",
+               *[f"| `{e['record_id'][-8:]}` | `{e['feld']}` | {e['arm']} | {e['gold']:g} | "
+                 f"{e['modellwert'] if e['modellwert'] is not None else '—'} | "
+                 f"`{e['klasse']}` |" for e in fn_liste], ""]
+    else:
+        md += ["Keine: jede Goldzelle hat einen Treffer.", ""]
+    md += [
+        "## 5. Grenzen",
+        "",
+        *[f"- {g}" for g in bericht["grenzen"]],
+        "",
+    ]
+    (out / "yun_benchmark_auswertung.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+
+    print(f"{len(records)} Records | Gesamt TP {gesamt['tp']} FP {gesamt['fp']} "
+          f"FN {gesamt['fn']} P {gesamt['precision']:.4f} R {gesamt['recall']:.4f} "
+          f"F1 {gesamt['f1']:.4f}")
+    print(f"  JATS {len(route_je['jats_xml'])}: F1 {jats['f1']:.4f} | "
+          f"PDF {len(route_je['pdf'])}: F1 {pdf['f1']:.4f}")
+    print(f"  Arme: {arm_werte}")
+    print(f"  Vertauschungen: Zellen {t['zellvertauschungen_anzahl']}, Paare "
+          f"{t['paarvertauschungen_anzahl']}, halbe {t['halbe_vertauschungen_anzahl']}")
+    print(f"  N-Zuordnung: {n['befunde']}")
+    print(f"  FP/FN einzeln: {len(fp_liste)}/{len(fn_liste)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

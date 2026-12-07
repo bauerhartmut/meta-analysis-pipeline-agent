@@ -1,0 +1,1421 @@
+{
+ "name": "yun_benchmark_clean_set",
+ "version": 1,
+ "zweck": "Bewertungsmenge fuer den Gesamtlauf der eingefrorenen Pipeline (pipeline-v1-0.98f1) auf dem Yun-Benchmark, ohne die sieben Records mit belegtem Paper-Mismatch. Vor dem ersten Netzlauf erzeugt; der Runner liest ausschliesslich diese Liste.",
+ "regel": "Ausschluss = adjudikation_6_records.json > ausgeschlossen (6) plus ausserhalb_kern (1). Keine weiteren Records, keine Zellen.",
+ "quelle": {
+  "records": "benchmark_v2/experiments/v8/records_95.jsonl",
+  "records_gesamt": 95,
+  "records_sha256": "57d5a16420f900c7638f1b76bcf2a82050546ebbc85c3dcdc107d3e026cce9ef",
+  "adjudikation": "benchmark_v2/audits/goldluecken_20261205/adjudikation_6_records.json",
+  "adjudikation_sha256": "f45fdfac4274e2d7b7b29b41f983a8450a91c466a04096e059b63811b5d68b37",
+  "xml_cache": "benchmark_v2/sources/jats_xml",
+  "xml_dateien": 18
+ },
+ "ausgeschlossen": [
+  {
+   "record_id": "bmv2:7904803d6f0bff0a",
+   "kurz": "7904803d6f0bff0a",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausgeschlossen",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Wie `081df6a7`: IFN-β-Arm gegen GA-Paper, Gold-N 38 nicht gedruckt."
+  },
+  {
+   "record_id": "bmv2:8ed5e4bc61bfffb0",
+   "kurz": "8ed5e4bc61bfffb0",
+   "pmcid": "PMC10097606",
+   "study_id": "NCT02447991",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausgeschlossen",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Gold paart Teilnehmer-N (75/39) mit Episoden-Nennern (59/151, 33/89); keine Datenzeile enthaelt ein Goldpaar."
+  },
+  {
+   "record_id": "bmv2:af343be1284ddecb",
+   "kurz": "af343be1284ddecb",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausgeschlossen",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Ziel-Outcome `peripheral neuropathy` kommt im Volltext 0-mal vor; das Paper berichtet diesen AE nicht."
+  },
+  {
+   "record_id": "bmv2:e37c812f841e8089",
+   "kurz": "e37c812f841e8089",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausgeschlossen",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Gold-N 37 ist im Paper nur die Placebo-Extensionsspalte (`Placebo + GA > 24-week extension (n = 37)`), nicht der IFN-β-Arm des Records."
+  },
+  {
+   "record_id": "bmv2:e7112d51af549414",
+   "kurz": "e7112d51af549414",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausgeschlossen",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Wie `841e8089`: Gold-N 37 ist die Placebo-Extension, nicht der IFN-β-Arm."
+  },
+  {
+   "record_id": "bmv2:f236cfd3081df6a7",
+   "kurz": "f236cfd3081df6a7",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausgeschlossen",
+   "empfehlung": "ausschliessen_wegen_paper_mismatch",
+   "begruendung": "Intervention nennt den IFN-β-Arm, das Paper (PMC5433345) ist die GA-Add-on-Studie; Gold-N 38 steht dort an keiner Stelle als N."
+  },
+  {
+   "record_id": "bmv2:83e6365d06a5575e",
+   "kurz": "83e6365d06a5575e",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "herkunft": "adjudikation_6_records.json > ausserhalb_kern",
+   "empfehlung": "dokumentiert_ausserhalb_kern",
+   "begruendung": "Wie `081df6a7`: die Intervention nennt den IFN-β-Arm, das Paper (PMC5433345) ist die GA-Add-on-Studie. Gold-N 38 steht in 0 Spaltenpfaden und 0 Bruchangaben; das Modell liest folgerichtig den GA-Arm, den das Paper druckt."
+  }
+ ],
+ "ausgeschlossen_anzahl": 7,
+ "zellen_ausgeschlossen": [],
+ "zellen_begruendung": "Keine Zell-Ausschluesse. `bmv2:5aa94f6ede9c5218` (Spaltenkopf-N 230/226 gegen Zeilen-N 209/200) ist in der Adjudikation mit `behalten_gold_belegt` entschieden: die Goldwerte stehen im Spaltenkopf, der Gatekeeper akzeptiert sie. Die Liste `Offene Punkte vor einer Gold-Aenderung` in `adjudikation.md` ist eine offene Frage, kein Nachweis einer fehlenden Zelle. Ein Zell-Ausschluss waere eine Gold-Aenderung.",
+ "verbleibend": 88,
+ "verbleibend_je_eingabe": {
+  "jats_xml": 66,
+  "pdf": 22
+ },
+ "gold_zellen": 336,
+ "aufrufe": {
+  "auftraege": 88,
+  "je_record": 1,
+  "workers": 1
+ },
+ "pruefungen": {
+  "keine_doppelten_ids": true,
+  "alle_ausgeschlossenen_im_95er_set": true,
+  "keine_ausgeschlossene_id_in_der_menge": true,
+  "summe_stimmt": true,
+  "keine_zell_ausschluesse": true
+ },
+ "records": [
+  {
+   "record_id": "bmv2:45f838d6ea5821ab",
+   "kurz": "45f838d6ea5821ab",
+   "pmcid": "PMC4322191",
+   "study_id": "NCT00941798",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "up to 21 months"
+  },
+  {
+   "record_id": "bmv2:416c59d8b2d41a43",
+   "kurz": "416c59d8b2d41a43",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Week 12"
+  },
+  {
+   "record_id": "bmv2:f5b15caa96aa3baf",
+   "kurz": "f5b15caa96aa3baf",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Week 24"
+  },
+  {
+   "record_id": "bmv2:cb0b2c4461efe3e3",
+   "kurz": "cb0b2c4461efe3e3",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from randomization until 20+0 weeks of gestation"
+  },
+  {
+   "record_id": "bmv2:ba5e7af300cf22ea",
+   "kurz": "ba5e7af300cf22ea",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation until delivery"
+  },
+  {
+   "record_id": "bmv2:0a5b16e336573a49",
+   "kurz": "0a5b16e336573a49",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from randomization (8-16 weeks' completed gestation) until the onset of labor"
+  },
+  {
+   "record_id": "bmv2:a2603f3b27e848ea",
+   "kurz": "a2603f3b27e848ea",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation until delivery"
+  },
+  {
+   "record_id": "bmv2:ba87cb0cb4bd5dac",
+   "kurz": "ba87cb0cb4bd5dac",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation until delivery."
+  },
+  {
+   "record_id": "bmv2:6902d74ad022d12c",
+   "kurz": "6902d74ad022d12c",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from date of randomization (8-16 weeks' completed gestation) until admission for delivery"
+  },
+  {
+   "record_id": "bmv2:68030ed1fd3b5930",
+   "kurz": "68030ed1fd3b5930",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation up to delivery."
+  },
+  {
+   "record_id": "bmv2:af1fbbf4be4bc697",
+   "kurz": "af1fbbf4be4bc697",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation until delivery"
+  },
+  {
+   "record_id": "bmv2:d96476415bd8fe66",
+   "kurz": "d96476415bd8fe66",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation until delivery"
+  },
+  {
+   "record_id": "bmv2:d85f687fece098e3",
+   "kurz": "d85f687fece098e3",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from birth until 28 days of life"
+  },
+  {
+   "record_id": "bmv2:e5058d7653403265",
+   "kurz": "e5058d7653403265",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Participants will be followed from 20+0 weeks of gestation until 28 days of life."
+  },
+  {
+   "record_id": "bmv2:bfba83ee12677311",
+   "kurz": "bfba83ee12677311",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants born to the participant will be followed for the duration of hospital stay, or up to 6 weeks"
+  },
+  {
+   "record_id": "bmv2:73803a738957e797",
+   "kurz": "73803a738957e797",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants born to the participants will be followed first 48 hours of life."
+  },
+  {
+   "record_id": "bmv2:4d9caee3cef01bd4",
+   "kurz": "4d9caee3cef01bd4",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants borm to the participants will be followed for the duration of hospital stay, or up to 6 weeks."
+  },
+  {
+   "record_id": "bmv2:eeff0c3a13aef219",
+   "kurz": "eeff0c3a13aef219",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Time Frame: Infants born to the participants will be followed for the duration of hospital stay, or up to 6 weeks"
+  },
+  {
+   "record_id": "bmv2:8441859d54c68526",
+   "kurz": "8441859d54c68526",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants born to the participants will be followed for the duration of hospital stay, or up to 6 weeks."
+  },
+  {
+   "record_id": "bmv2:6181d74f3ccbab20",
+   "kurz": "6181d74f3ccbab20",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants to the participants will be followed for 28 days after birth."
+  },
+  {
+   "record_id": "bmv2:41dda1fb60886da6",
+   "kurz": "41dda1fb60886da6",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Outcomes included in the composite outcome were measured for each of their respective time frames, up to 6-weeks after birth"
+  },
+  {
+   "record_id": "bmv2:9618bd1dd8c74a53",
+   "kurz": "9618bd1dd8c74a53",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Infants to the participants will be followed for the duration of hospital stay, or up to 6 weeks."
+  },
+  {
+   "record_id": "bmv2:c2bd8570b0383380",
+   "kurz": "c2bd8570b0383380",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants to the participants were followed for 28 days after birth."
+  },
+  {
+   "record_id": "bmv2:9f2a503b8c6d9ef5",
+   "kurz": "9f2a503b8c6d9ef5",
+   "pmcid": "PMC6133042",
+   "study_id": "NCT01355159",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Infants to the participants will be followed for the duration of hospital stay, or up to 6 weeks."
+  },
+  {
+   "record_id": "bmv2:4b4997cbab0f3dda",
+   "kurz": "4b4997cbab0f3dda",
+   "pmcid": "PMC9237801",
+   "study_id": "NCT03603496",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "6 months after hospital discharge"
+  },
+  {
+   "record_id": "bmv2:19db156b22296cde",
+   "kurz": "19db156b22296cde",
+   "pmcid": "PMC10752368",
+   "study_id": "NCT04415658",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "One week"
+  },
+  {
+   "record_id": "bmv2:4fde4e4e815f988d",
+   "kurz": "4fde4e4e815f988d",
+   "pmcid": "PMC10752368",
+   "study_id": "NCT04415658",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "12 hours"
+  },
+  {
+   "record_id": "bmv2:9cab297f5d27b60d",
+   "kurz": "9cab297f5d27b60d",
+   "pmcid": "PMC12622771",
+   "study_id": "NCT04633460",
+   "route": "pdf",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Assessed 30 minutes after the intervention."
+  },
+  {
+   "record_id": "bmv2:9a827458a94e729b",
+   "kurz": "9a827458a94e729b",
+   "pmcid": "PMC12455392",
+   "study_id": "NCT05399485",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "From Day 1 of dosing up to 7 days post last dose of study drug in DBT phase or prior to start of OL rimegepant dose, whichever was earlier (maximum up to 13 weeks)"
+  },
+  {
+   "record_id": "bmv2:63f14014d19bcf22",
+   "kurz": "63f14014d19bcf22",
+   "pmcid": "PMC12455392",
+   "study_id": "NCT05399485",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "From Day 1 of dosing up to 7 days post last dose of study drug in DBT phase or prior to start of OL rimegepant dose, whichever was earlier (maximum up to 13 weeks)"
+  },
+  {
+   "record_id": "bmv2:e7e4d98fac433191",
+   "kurz": "e7e4d98fac433191",
+   "pmcid": "PMC3606881",
+   "study_id": "NCT00286182",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "comparator_group_size",
+    "comparator_mean"
+   ],
+   "ziel_zeitpunkt": "Baseline and 6 month"
+  },
+  {
+   "record_id": "bmv2:b225655b663094b6",
+   "kurz": "b225655b663094b6",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+  },
+  {
+   "record_id": "bmv2:78332d3e06f61c24",
+   "kurz": "78332d3e06f61c24",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - serious AE"
+  },
+  {
+   "record_id": "bmv2:64331571c636daab",
+   "kurz": "64331571c636daab",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+  },
+  {
+   "record_id": "bmv2:05803bb175f87c26",
+   "kurz": "05803bb175f87c26",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - AE leading to study drug discontinuation"
+  },
+  {
+   "record_id": "bmv2:a3d715016e28119d",
+   "kurz": "a3d715016e28119d",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+  },
+  {
+   "record_id": "bmv2:a5f9277c237161a8",
+   "kurz": "a5f9277c237161a8",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - Hair loss / hair thinning AE"
+  },
+  {
+   "record_id": "bmv2:f19d15db63ddf4b6",
+   "kurz": "f19d15db63ddf4b6",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks"
+  },
+  {
+   "record_id": "bmv2:9a3778d42cbd14ff",
+   "kurz": "9a3778d42cbd14ff",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "baseline (before randomization in PDY6045 or PDY6046) and 48 weeks"
+  },
+  {
+   "record_id": "bmv2:e5d52a4763ee1702",
+   "kurz": "e5d52a4763ee1702",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | ALT >3 ULN"
+  },
+  {
+   "record_id": "bmv2:cae1c1dcaa21b1f9",
+   "kurz": "cae1c1dcaa21b1f9",
+   "pmcid": "PMC5433345",
+   "study_id": "NCT00811395",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "from first study drug intake in PDY6045/PDY6046 study up to 112 days after last intake in initial study or in the extension study, whichever occured last (64 weeks max) | - ALT >5 ULN"
+  },
+  {
+   "record_id": "bmv2:10531c24f730f552",
+   "kurz": "10531c24f730f552",
+   "pmcid": "PMC4322191",
+   "study_id": "NCT00941798",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Up to 21 months"
+  },
+  {
+   "record_id": "bmv2:36cd40e65c199243",
+   "kurz": "36cd40e65c199243",
+   "pmcid": "PMC4322191",
+   "study_id": "NCT00941798",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline to the end of treatment (varying durations, up to 21 months)"
+  },
+  {
+   "record_id": "bmv2:ed1c18d8891f1a2d",
+   "kurz": "ed1c18d8891f1a2d",
+   "pmcid": "PMC4322191",
+   "study_id": "NCT00941798",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline to the end of treatment (varying durations, up to 21 months)"
+  },
+  {
+   "record_id": "bmv2:7ca3bfef5fd6607d",
+   "kurz": "7ca3bfef5fd6607d",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Change in taste"
+  },
+  {
+   "record_id": "bmv2:af236efd7403cc20",
+   "kurz": "af236efd7403cc20",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Dry Mouth"
+  },
+  {
+   "record_id": "bmv2:0a76ccdfbaa29093",
+   "kurz": "0a76ccdfbaa29093",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Change in appetite"
+  },
+  {
+   "record_id": "bmv2:14866cb4bb5de6ba",
+   "kurz": "14866cb4bb5de6ba",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Nausea"
+  },
+  {
+   "record_id": "bmv2:a58c274d4c7acc69",
+   "kurz": "a58c274d4c7acc69",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Vomiting"
+  },
+  {
+   "record_id": "bmv2:1ea11daddd61dce5",
+   "kurz": "1ea11daddd61dce5",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Gas"
+  },
+  {
+   "record_id": "bmv2:dc018e95cd6a8927",
+   "kurz": "dc018e95cd6a8927",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Constipation"
+  },
+  {
+   "record_id": "bmv2:5194c85f2e0f9dfe",
+   "kurz": "5194c85f2e0f9dfe",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Headache"
+  },
+  {
+   "record_id": "bmv2:3ad5fa38a20d1c59",
+   "kurz": "3ad5fa38a20d1c59",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Fatigue"
+  },
+  {
+   "record_id": "bmv2:153bb8f440be938c",
+   "kurz": "153bb8f440be938c",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Insomnia"
+  },
+  {
+   "record_id": "bmv2:3398d13eabc23135",
+   "kurz": "3398d13eabc23135",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Dizziness"
+  },
+  {
+   "record_id": "bmv2:0a39310d91fa597c",
+   "kurz": "0a39310d91fa597c",
+   "pmcid": "PMC4300953",
+   "study_id": "NCT01027754",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "over the intervention period (measured at weeks 2, 4, 8, 12, and 24) | Irritability"
+  },
+  {
+   "record_id": "bmv2:ef2c5e3855fa776a",
+   "kurz": "ef2c5e3855fa776a",
+   "pmcid": "PMC3543828",
+   "study_id": "NCT01166438",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "6 months | Complete resolution of all incontinence"
+  },
+  {
+   "record_id": "bmv2:9f2ed9bd2b5fb0e3",
+   "kurz": "9f2ed9bd2b5fb0e3",
+   "pmcid": "PMC3543828",
+   "study_id": "NCT01166438",
+   "route": "pdf",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "3 and 6 months | Month 6"
+  },
+  {
+   "record_id": "bmv2:a0ad4d70868c3023",
+   "kurz": "a0ad4d70868c3023",
+   "pmcid": "PMC8186294",
+   "study_id": "NCT01568528",
+   "route": "pdf",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Day 1 | Eye Tracking-Gaze"
+  },
+  {
+   "record_id": "bmv2:60c9b27eeb7a6610",
+   "kurz": "60c9b27eeb7a6610",
+   "pmcid": "PMC8186294",
+   "study_id": "NCT01568528",
+   "route": "pdf",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Day 1 | Eye-Tracking Gaze"
+  },
+  {
+   "record_id": "bmv2:85546ae999a5e8e9",
+   "kurz": "85546ae999a5e8e9",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline through 26 weeks and 52 weeks | 1-year Rate of HE, Week 26"
+  },
+  {
+   "record_id": "bmv2:a76edd037f61f206",
+   "kurz": "a76edd037f61f206",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline through 26 weeks and 52 weeks | Nocturnal HE Week 26"
+  },
+  {
+   "record_id": "bmv2:67d937b559c4e694",
+   "kurz": "67d937b559c4e694",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline through 26 weeks and 52 weeks | 1-year Rate of HE, Week 52"
+  },
+  {
+   "record_id": "bmv2:718b4a9599593322",
+   "kurz": "718b4a9599593322",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | SBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:69ca6197c0099cf3",
+   "kurz": "69ca6197c0099cf3",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | DBP 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:0e0be4ea9cabdb79",
+   "kurz": "0e0be4ea9cabdb79",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | SBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:334e1977ac7d1136",
+   "kurz": "334e1977ac7d1136",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | DBP 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:a02dc00860c85cc4",
+   "kurz": "a02dc00860c85cc4",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | Change From Baseline on Pulse rate at Week 52"
+  },
+  {
+   "record_id": "bmv2:861041ebe7c0aed6",
+   "kurz": "861041ebe7c0aed6",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | Amylase, Total 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:ca1bad2786875b78",
+   "kurz": "ca1bad2786875b78",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | Amylase, pancreas derived 26 Weeks"
+  },
+  {
+   "record_id": "bmv2:08b955adb0f51df0",
+   "kurz": "08b955adb0f51df0",
+   "pmcid": "PMC6585712",
+   "study_id": "NCT01648582",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline, 26 Weeks, 52 Weeks | Lipase 52 Weeks"
+  },
+  {
+   "record_id": "bmv2:6f90871230869353",
+   "kurz": "6f90871230869353",
+   "pmcid": "PMC6611587",
+   "study_id": "NCT01791244",
+   "route": "jats_xml",
+   "gold_zellen": 6,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_mean",
+    "intervention_standard_deviation",
+    "comparator_group_size",
+    "comparator_mean",
+    "comparator_standard_deviation"
+   ],
+   "ziel_zeitpunkt": "Baseline and Month 6"
+  },
+  {
+   "record_id": "bmv2:5aa94f6ede9c5218",
+   "kurz": "5aa94f6ede9c5218",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Week 14"
+  },
+  {
+   "record_id": "bmv2:5770c34bd8c3e745",
+   "kurz": "5770c34bd8c3e745",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Worst Pain"
+  },
+  {
+   "record_id": "bmv2:a7fa54f63c9cc436",
+   "kurz": "a7fa54f63c9cc436",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Physical Functioning"
+  },
+  {
+   "record_id": "bmv2:b1c9a7fe776bab55",
+   "kurz": "b1c9a7fe776bab55",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Role (Physical)"
+  },
+  {
+   "record_id": "bmv2:430d5fa7f9568ad3",
+   "kurz": "430d5fa7f9568ad3",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | General Health"
+  },
+  {
+   "record_id": "bmv2:2a7880cca65eb681",
+   "kurz": "2a7880cca65eb681",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Vitality"
+  },
+  {
+   "record_id": "bmv2:740f0e90010a2851",
+   "kurz": "740f0e90010a2851",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Social Functioning"
+  },
+  {
+   "record_id": "bmv2:3f7ea88798422fe8",
+   "kurz": "3f7ea88798422fe8",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Role (Emotional)"
+  },
+  {
+   "record_id": "bmv2:199b4a50d1c5b4ad",
+   "kurz": "199b4a50d1c5b4ad",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Mental Health"
+  },
+  {
+   "record_id": "bmv2:83c6f356dc628902",
+   "kurz": "83c6f356dc628902",
+   "pmcid": "PMC5113250",
+   "study_id": "NCT01855919",
+   "route": "jats_xml",
+   "gold_zellen": 2,
+   "ziel_felder": [
+    "intervention_group_size",
+    "comparator_group_size"
+   ],
+   "ziel_zeitpunkt": "Baseline, Week 14 | Work activity impairment (n=230, 226)"
+  },
+  {
+   "record_id": "bmv2:999f9202c85bb447",
+   "kurz": "999f9202c85bb447",
+   "pmcid": "PMC6324503",
+   "study_id": "NCT02148445",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Month 3, Month 6, Month 12 | Month 6, biochemically verified"
+  },
+  {
+   "record_id": "bmv2:34283456ea0bbd42",
+   "kurz": "34283456ea0bbd42",
+   "pmcid": "PMC7473960",
+   "study_id": "NCT02216214",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "From first dose of study drug up to 30 days after last dose of study drug (up to 13 weeks) | Drug-Related SAEs"
+  },
+  {
+   "record_id": "bmv2:8f67b371634ec31e",
+   "kurz": "8f67b371634ec31e",
+   "pmcid": "PMC6242015",
+   "study_id": "NCT02638259",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Treatment Period 1, up to 24 weeks | All injection site reactions"
+  },
+  {
+   "record_id": "bmv2:d5a2e615c1d91f50",
+   "kurz": "d5a2e615c1d91f50",
+   "pmcid": "PMC9617838",
+   "study_id": "NCT03175029",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Baseline to Week 13 (12 weeks in treatment period and 1 week in Follow-up period) | Constipation"
+  },
+  {
+   "record_id": "bmv2:9b87d2014d10b142",
+   "kurz": "9b87d2014d10b142",
+   "pmcid": "PMC9617838",
+   "study_id": "NCT03175029",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Baseline to Week 13 (12 weeks in treatment period and 1 week in Follow-up period) | Dental caries"
+  },
+  {
+   "record_id": "bmv2:d17a8150e81a4a56",
+   "kurz": "d17a8150e81a4a56",
+   "pmcid": "PMC9617838",
+   "study_id": "NCT03175029",
+   "route": "jats_xml",
+   "gold_zellen": 4,
+   "ziel_felder": [
+    "intervention_group_size",
+    "intervention_events",
+    "comparator_group_size",
+    "comparator_events"
+   ],
+   "ziel_zeitpunkt": "Baseline to Week 13 (12 weeks in treatment period and 1 week in Follow-up period) | Nausea"
+  }
+ ]
+}
