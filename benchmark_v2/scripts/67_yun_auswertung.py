@@ -182,10 +182,21 @@ def verarbeite(record: dict, inhalt: str | None, tabellen: list[dict], text: str
     gefiltert = list(zellen) if roh else JE.nur_ziel_felder(zellen, auftrag)
     if roh:
         behalten, gruende = list(zellen), Counter({"roh": len(zellen)})
+        abgelehnt: list[dict] = []
     else:
         behalten, gruende = EV.filtere(gefiltert, tabellen)
+        # Die verworfenen Zellen einzeln: sie sind keine FP, sondern fehlen als FN.
+        abgelehnt = []
+        for z in gefiltert:
+            ok, grund, _wert = EV.pruefe(z, tabellen)
+            if not ok:
+                abgelehnt.append({"field": z["field"], "arm": z["arm"],
+                                  "value": z["value"], "grund": grund,
+                                  "quelle": str(z.get("source_table_id") or ""),
+                                  "zitat": str(z.get("verbatim_quote") or "")[:120]})
     ergebnis = A.analysiere(record, {"predicted": {"cells": behalten}}, text, gold_je_studie)
     ergebnis.update({
+        "abgelehnt": abgelehnt,
         "zellen_roh": len(zellen),
         "zellen_nach_filter": len(gefiltert),
         "zellen_behalten": len(behalten),
@@ -384,6 +395,42 @@ def fehlerlisten(je: dict[str, dict]) -> tuple[list[dict], list[dict]]:
     return fp_liste, fn_liste
 
 
+def kern_vergleich(ids: set[str], je_neu: dict[str, dict], nach_id: dict[str, dict],
+                   gj: dict[str, list[tuple[str, str, float]]], xml: set[str],
+                   jt: dict[str, list[dict]], pdf_cache: dict[str, list[dict]],
+                   textcache: dict[str, str]) -> dict | None:
+    """Derselbe Prompt, zwei Laeufe: welche Zellen kippen?
+
+    Der 73er-Kern hat einen publizierten Stand (279/5/7). Weicht dieser Lauf ab,
+    ist das Antwortvarianz des Gateways, kein Pipeline-Unterschied — die
+    Prompts sind byte-identisch. Ohne die alten Antwortdateien: None.
+    """
+    alt = lade_antworten([LAUF_XML / "antworten.jsonl", LAUF_PDF / "antworten.jsonl"])
+    if not alt or any(rid not in alt for rid in ids):
+        return None
+    je_alt = {}
+    for rid in sorted(ids):
+        rec = nach_id[rid]
+        text = AB.text_von(rec, textcache)
+        je_alt[rid] = verarbeite(rec, alt[rid],
+                                tabellen_fuer(rec, xml, jt, pdf_cache, text), text,
+                                gj[rec["provenance"]["study_id"]])
+    diff = []
+    for rid in sorted(ids):
+        for ga, ka, kn in zip(je_alt[rid]["gold"], je_alt[rid]["gold_klasse"],
+                              je_neu[rid]["gold_klasse"]):
+            if (ka == "richtig") != (kn == "richtig"):
+                diff.append({"record_id": rid, "feld": ga["field"], "arm": ga["arm"],
+                             "gold": ga["value"], "alt": ka, "neu": kn})
+    return {
+        "alt": summiere(je_alt),
+        "neu": summiere({rid: je_neu[rid] for rid in ids}),
+        "gekippt": diff,
+        "richtig_zu_falsch": sum(1 for d in diff if d["alt"] == "richtig"),
+        "falsch_zu_richtig": sum(1 for d in diff if d["neu"] == "richtig"),
+    }
+
+
 def zellbilanz(je: dict[str, dict]) -> dict:
     c = Counter()
     for res in je.values():
@@ -543,14 +590,33 @@ def main() -> int:
 
     route_je = {name: {rid: je[rid] for rid in je if route(nach_id[rid], xml) == name}
                 for name in ("jats_xml", "pdf")}
+    leer = sorted(rid for rid, res in je.items() if res.get("zellen_roh", 0) == 0)
     gesamt = summiere(je)
     jats = summiere(route_je["jats_xml"])
     pdf = summiere(route_je["pdf"])
+
+    # Der 73er-Kern ist die frueher adjudizierte Menge; die 15 uebrigen Records
+    # sind neu im Lauf und wurden nur auf Wertvorhandensein geprueft.
+    adj = json.loads((AUS / "adjudikation_6_records.json").read_text(encoding="utf-8"))
+    kern_ids = set(json.loads((AUS / "paarweise_kern.json")
+                              .read_text(encoding="utf-8"))["ids"])
+    kern = set(adj["valid_kern_records"]) | {
+        rid for rid in kern_ids if rid in je and route(nach_id[rid], xml) == "pdf"}
+    je_kern = {rid: je[rid] for rid in je if rid in kern}
+    je_rest = {rid: je[rid] for rid in je if rid not in kern}
+    kern_sum, rest_sum = summiere(je_kern), summiere(je_rest)
+    vergleich = kern_vergleich(set(je_kern), je, nach_id, gj, xml, jt, pdf_cache, textcache)
     arm_werte = arme(je)
     tausch = vertauschungen(je)
     n_zu = n_zuordnung(records, je, xml, jt, pdf_cache, texte)
     fp_liste, fn_liste = fehlerlisten(je)
     zellen = zellbilanz(je)
+    abgelehnt = []
+    for rid, res in je.items():
+        gold = {g["field"]: g["value"] for g in res["gold"]}
+        for a in res.get("abgelehnt") or []:
+            abgelehnt.append(dict(a, record_id=rid,
+                                  gold_richtig=ist_nah(a["value"], gold.get(a["field"]))))
 
     arithmetik = {
         "zellen_gesamt": sum(r["zellen_behalten"] for r in je.values()),
@@ -580,12 +646,15 @@ def main() -> int:
         "records_ausgewertet": len(records),
         "fehlend": fehlend,
         "gesamt": gesamt, "jats_xml": jats, "pdf": pdf,
+        "teilmengen": {"kern73": kern_sum, "rest15": rest_sum},
+        "reproduzierbarkeit_kern73": vergleich,
         "arme": arm_werte,
         "vertauschungen": tausch,
         "n_zuordnung": {k: v for k, v in n_zu.items() if k != "details"},
         "n_zuordnung_details": n_zu["details"],
         "fehler": {"fp": fp_liste, "fn": fn_liste},
         "zellen": zellen,
+        "gatekeeper_abgelehnt": abgelehnt,
         "arithmetik": arithmetik,
         "grenzen": [
             "Ein Aufruf je Record, Temperatur 0, keine Wiederholung: die Zahlen "
@@ -602,6 +671,14 @@ def main() -> int:
             "Der Gatekeeper prueft die Herkunft, nicht die fachliche Richtigkeit.",
             "Die 88 Records sind keine Zufallsstichprobe; sie sind die um sieben "
             "belegte Paper-Mismatches bereinigte Benchmark.",
+            "Ein Record (`22296cde`) lieferte eine leere Zellenliste; die Regel "
+            "`inhalt_lesbar` wertet das als Ergebnis, nicht als Fehlversuch. Ein "
+            "Nachlauf nur dieses Records waere eine Stichprobenverzerrung und "
+            "unterblieb. Seine 4 FN sind Modellverhalten, kein Transportfehler.",
+            "Der 73er-Kern ist bereits adjudiziert; die 15 Ergaenzungs-Records sind "
+            "nur auf Wertvorhandensein geprueft, nicht Record fuer Record. Ihr "
+            "niedrigerer F1 ist deshalb auch eine Aussage ueber die ungepruefte "
+            "Haelfte, nicht nur ueber das Modell.",
         ],
     }
     out = Path(args.out_dir)
@@ -637,6 +714,9 @@ def main() -> int:
         f"{lf.get('versuche', '—')} / {lf.get('dauer_s', '—')} s, "
         f"Exit {lf.get('exit_code', '—')}",
         f"- Zustaende: {lf.get('zaehler', '—')}",
+        "- Inhaltlich leer (Zellenliste `[]`): {} — nach der Regel "
+        "`inhalt_lesbar` ein Ergebnis, kein Fehlversuch{}.".format(
+            len(leer), (" (" + ", ".join("`" + r[-8:] + "`" for r in leer) + ")") if leer else ""),
         f"- Zellen: {zellen.get('roh', 0)} gelesen, {zellen.get('nach_zielfilter', 0)} "
         f"nach dem Ziel-Filter, {zellen.get('behalten', 0)} vom Gatekeeper behalten.",
         (f"- Vollstaendig: ja ({len(records)} von {manifest['verbleibend']} Records)"
@@ -652,6 +732,8 @@ def main() -> int:
         zeile("**Gesamt**", gesamt, len(records)),
         zeile("JATS-Teilmenge", jats, len(route_je["jats_xml"])),
         zeile("PDF-Teilmenge", pdf, len(route_je["pdf"])),
+        zeile("davon 73 Kern-Records", kern_sum, len(je_kern)),
+        zeile("davon 15 Ergaenzungs-Records", rest_sum, len(je_rest)),
         "",
         f"Goldzellen: {arithmetik['goldzellen']}, vom Modell behalten: "
         f"{arithmetik['zellen_gesamt']}.",
@@ -767,7 +849,60 @@ def main() -> int:
     else:
         md += ["Keine: jede Goldzelle hat einen Treffer.", ""]
     md += [
-        "## 5. Grenzen",
+        "### 4.3 Vom Gatekeeper verworfene Zellen",
+        "",
+        f"**{len(abgelehnt)}** Zellen nach dem Ziel-Filter verworfen, davon "
+        f"**{sum(1 for a in abgelehnt if a['gold_richtig'])}** mit einem Wert, der dem "
+        "Gold entspricht. Sie sind keine FP: der Wert fehlt als FN. Verworfen wird, "
+        "wenn die genannte Tabelle oder das Zitat den Wert nicht traegt. Eine "
+        "verworfene richtige Zelle ist der Preis der Belegpflicht, keine "
+        "Modellschwaeche.",
+        "",
+    ]
+    if abgelehnt:
+        md += ["| Record | Feld | Arm | Wert | Gold richtig | Grund | Quelle | Zitat |",
+               "| --- | --- | --- | ---: | --- | --- | --- | --- |",
+               *[f"| `{a['record_id'][-8:]}` | `{a['field']}` | {a['arm']} | "
+                 f"{a['value']:g} | {'ja' if a['gold_richtig'] else 'nein'} | "
+                 f"{a['grund']} | `{a['quelle']}` | `{a['zitat']}` |" for a in abgelehnt], ""]
+    else:
+        md += ["Keine Zelle verworfen.", ""]
+    md += ["## 5. Reproduzierbarkeit des eingefrorenen 73er-Kerns", ""]
+    if vergleich:
+        md += [
+            "Derselbe Prompt (SHA-identisch), dieselben 73 Records, zwei Laeufe: der "
+            "eingefrorene Stand und dieser Lauf.",
+            "",
+            "| Lauf | TP | FP | FN | F1 |",
+            "| --- | ---: | ---: | ---: | ---: |",
+            f"| eingefrorener Stand (279/5/7) | {vergleich['alt']['tp']} | "
+            f"{vergleich['alt']['fp']} | {vergleich['alt']['fn']} | {vergleich['alt']['f1']:.4f} |",
+            f"| dieser Lauf | {vergleich['neu']['tp']} | {vergleich['neu']['fp']} | "
+            f"{vergleich['neu']['fn']} | {vergleich['neu']['f1']:.4f} |",
+            "",
+            f"**{vergleich['richtig_zu_falsch']}** Zellen kippten von richtig zu falsch, "
+            f"**{vergleich['falsch_zu_richtig']}** umgekehrt — bei identischem Prompt ist "
+            "das Antwortvarianz des Gateways bei Temperatur 0, kein Unterschied der "
+            "Pipeline. Der Gesamtwert 0,9548 ist deshalb nicht mit 0,9789 zu vergleichen, "
+            "ohne diesen Schritt zu nennen.",
+            "",
+        ]
+        if len({d["record_id"] for d in vergleich["gekippt"]}) == 1 and len(vergleich["gekippt"]) > 1:
+            rid = vergleich["gekippt"][0]["record_id"]
+            md += [f"Alle {len(vergleich['gekippt'])} Zellen stammen aus `{rid[-8:]}`: der "
+                   "eingefrorene Lauf beantwortete den Record, dieser Lauf lieferte eine "
+                   "leere Zellenliste. Das ist ein Record, nicht "
+                   f"{len(vergleich['gekippt'])} unabhaengige Kippvorgaenge.", ""]
+        if vergleich["gekippt"]:
+            md += ["| Record | Feld | Arm | Gold | alter Lauf | dieser Lauf |",
+                   "| --- | --- | --- | ---: | --- | --- |",
+                   *[f"| `{d['record_id'][-8:]}` | `{d['feld']}` | {d['arm']} | "
+                     f"{d['gold']:g} | `{d['alt']}` | `{d['neu']}` |"
+                     for d in vergleich["gekippt"]], ""]
+    else:
+        md += ["Referenzdateien fehlen; kein Vergleich moeglich.", ""]
+    md += [
+        "## 6. Grenzen",
         "",
         *[f"- {g}" for g in bericht["grenzen"]],
         "",
