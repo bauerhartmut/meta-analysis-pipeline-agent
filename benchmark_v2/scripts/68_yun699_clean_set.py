@@ -64,6 +64,17 @@ def text_von(record: dict, cache: dict[str, str]) -> str:
     return cache[pfad]
 
 
+def ausschlussgrund(cells: list[dict], text: str) -> str:
+    """Vorregistrierte Ausschlussregel, gemeinsam fuer 68 und 71."""
+    if not cells:
+        return "ohne_gold"
+    if not text.strip():
+        return "ohne_text"
+    if not any(text and treffer(text, f"{float(c['value']):g}") for c in cells):
+        return "ohne_beleg"
+    return ""
+
+
 def baue() -> dict:
     if sha256(QUELLE) != QUELLE_SHA:
         raise SystemExit("ABBRUCH: Quellhash weicht vom eingefrorenen Stand ab")
@@ -83,13 +94,7 @@ def baue() -> dict:
         text = text_von(rec, cache)
         belegt = sum(1 for c in cells
                      if text and treffer(text, f"{float(c['value']):g}"))
-        grund = ""
-        if not cells:
-            grund = "ohne_gold"
-        elif not text.strip():
-            grund = "ohne_text"
-        elif belegt == 0:
-            grund = "ohne_beleg"
+        grund = ausschlussgrund(cells, text)
         if grund:
             ausgeschlossen.append({
                 "record_id": rid,

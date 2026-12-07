@@ -1,22 +1,19 @@
 """Schritt 71: Vollständige Auswertung des Yun-699 mit dem eingefrorenen V2-Lauf.
 
-Warum dieser Lauf und nicht `69`? Das 88er-Protokoll ist tabellenbasiert; die
-699er-Dokumente sind Abstracts ohne Tabellen. Der Lauf `69` ist vorbereitet und
-vorregistriert, wurde aber vom Gateway auf <1 Aufruf/Minute gedrosselt und nach
-28 von 645 Antworten gestoppt. Die vollständige 699er-Messung kommt deshalb aus
-dem eingefrorenen V2-Volltextlauf (`glm_volltext699_v2_20261121`, 32k, 699
-Records), der denselben Auftrag (Zahlen je Arm und Feld, exakter Zellvergleich)
-auf demselben Gold misst.
+Warum dieser Lauf und nicht `69`? Das 88er-Protokoll ist tabellenbasiert; der
+vorbereitete Lauf `69` wurde vom Gateway gedrosselt (43 von 71 Anfragen HTTP
+429) und nach 28 von 645 Antworten gestoppt. Die vollständige 699er-Messung
+kommt deshalb aus dem eingefrorenen V2-Volltextlauf
+(`glm_volltext699_v2_20261121`, 32k). Er misst denselben Zellvergleich auf
+demselben Gold mit derselben Feld-/Arm-Struktur, aber mit der V2-Promptversion
+und ohne Evidenz-Gatekeeper (die Antworten tragen keine Zitate).
 
-Ausschlussregel wie in Schritt 68, aber auf den **Volltextdokumenten** des V2-
-Laufs (dort sind 11 statt 23 Records ohne belegte Goldzahl):
-`ohne_gold` + `ohne_beleg` sind nicht im Nenner. Einzelne nicht belegte
-Goldzellen bleiben drin und werden als `gold_nicht_belegt` von Modell-FN
-getrennt.
+Ausschlussregel wie in Schritt 68 (gemeinsame Funktion `ausschlussgrund`),
+aber auf den Volltextdokumenten des V2-Laufs: 31 ohne Gold, 11 ohne eine
+einzige belegte Goldzahl. Einzelne nicht belegte Goldzellen bleiben im Nenner
+und werden getrennt ausgewiesen.
 
-Der V2-Lauf trägt keine Belegzitate; ein Evidenz-Gatekeeper wie im 88er-Lauf
-ist deshalb nicht anwendbar. Das ist der wesentliche Unterschied im Protokoll
-und steht im Bericht.
+Aufruf: `.venv/bin/python benchmark_v2/scripts/71_yun699_v2_auswertung.py`
 """
 
 from __future__ import annotations
@@ -51,16 +48,14 @@ def _modul(name: str, datei: str):
 
 
 S67 = _modul("yun67", "67_yun_auswertung.py")
+S68 = _modul("yun68", "68_yun699_clean_set.py")
 A = S67.A
 JE = S67.JE
+TOL = A.TOL
 
 
-def text_von(rec: dict, cache: dict[str, str]) -> str:
-    pfad = str((rec.get("document") or {}).get("path") or "")
-    if pfad not in cache:
-        datei = REPO / pfad
-        cache[pfad] = datei.read_text(encoding="utf-8", errors="replace") if datei.is_file() else ""
-    return cache[pfad]
+def nahe(a: float, b: float) -> bool:
+    return abs(a - b) <= TOL
 
 
 def zeile_md(name: str, s: dict, n: int) -> str:
@@ -81,36 +76,35 @@ def main() -> int:
     if len(records) != 699:
         print(f"ABBRUCH: {len(records)} statt 699 Records", flush=True)
         return 2
-    vorhersagen: dict[str, dict] = {}
+    nach_id = {r["record_id"]: r for r in records}
+
+    # Letzte Zeile je Record gewinnt. Alle 699 Zeilen tragen `predicted`; ein
+    # Ausfall ist eine fehlgeschlagene Zeile **ohne** Zellen. Eine gueltige
+    # leere Antwort (finish_reason=stop) ist dagegen `keine_zellen`, kein
+    # Ausfall — sonst zaehlt sie faelschlich als "kein Aufruf".
+    letzte: dict[str, dict] = {}
     for z in LAUF.joinpath("predictions.jsonl").read_text(encoding="utf-8").splitlines():
         if not z.strip():
             continue
         r = json.loads(z)
-        if r.get("model") != "glm":
-            continue
-        cells = ((r.get("predicted") or {}).get("cells") or [])
-        if cells:
-            vorhersagen[r["record_id"]] = r
+        if r.get("model") == "glm":
+            letzte[r["record_id"]] = r
+    ausfall = {rid for rid, r in letzte.items()
+               if r.get("failed") and not ((r.get("predicted") or {}).get("cells") or [])}
+    prompt_version = next((r.get("prompt_version") for r in letzte.values()
+                           if r.get("prompt_version")), "v2_timepoint_cb")
 
-    nach_id = {r["record_id"]: r for r in records}
     cache: dict[str, str] = {}
-    behalten: list[dict] = []
+    texte: dict[str, str] = {}
     ausgeschlossen: list[dict] = []
     je: dict[str, dict] = {}
-    texte: dict[str, str] = {}
     for rec in records:
         rid = rec["record_id"]
         cells = (rec.get("gold") or {}).get("cells") or []
-        text = text_von(rec, cache)
+        text = S68.text_von(rec, cache)
         texte[rid] = text
         belegt = sum(1 for c in cells if text and treffer(text, f"{float(c['value']):g}"))
-        grund = ""
-        if not cells:
-            grund = "ohne_gold"
-        elif not text.strip():
-            grund = "ohne_text"
-        elif belegt == 0:
-            grund = "ohne_beleg"
+        grund = S68.ausschlussgrund(cells, text)
         if grund:
             ausgeschlossen.append({"record_id": rid, "grund": grund,
                                    "gold_zellen": len(cells), "gold_belegt": belegt})
@@ -118,17 +112,15 @@ def main() -> int:
         rec2 = dict(rec)
         rec2["provenance"] = dict(rec.get("provenance") or {}, study_id=rid)
         ziel = JE.ziel_felder(rec2, "auftrag")
-        roh = ((vorhersagen.get(rid) or {}).get("predicted") or {}).get("cells") or []
+        roh = ((letzte.get(rid) or {}).get("predicted") or {}).get("cells") or []
         gefiltert = JE.nur_ziel_felder(
             [{"field": c.get("field"), "arm": c.get("arm"), "value": c.get("value")}
              for c in roh if c.get("value") is not None], ziel)
         gold = [(c["field"], c.get("arm") or "intervention", float(c["value"])) for c in cells]
-        zeile = {"predicted": {"cells": gefiltert}} if rid in vorhersagen else None
+        zeile = None if rid in ausfall else {"predicted": {"cells": gefiltert}}
         res = A.analysiere(rec2, zeile, text, gold)
         res.setdefault("pred", gefiltert)
         je[rid] = res
-        behalten.append({"record_id": rid, "ziel_felder": ziel, "gold_zellen": len(cells),
-                         "gold_belegt": belegt, "hat_antwort": rid in vorhersagen})
 
     gesamt = A.summiere(je)
     nach_typ = {}
@@ -141,6 +133,9 @@ def main() -> int:
     fp_liste, fn_liste = S67.fehlerlisten(je)
     vertausch = S67.vertauschungen(je)
 
+    # Nicht belegte Goldzellen von echten Modellfehlern trennen.
+    fn_roh = Counter(f["klasse"] for f in fn_liste)
+    fp_roh = Counter(f["klasse"] for f in fp_liste)
     for f in fn_liste:
         if f["klasse"] == "kein_aufruf":
             continue
@@ -148,71 +143,135 @@ def main() -> int:
         if not text or not treffer(text, f"{float(f['gold']):g}"):
             f["klasse"] = "gold_nicht_belegt"
     fn_klassen = Counter(f["klasse"] for f in fn_liste)
-    fn_modell = [f for f in fn_liste if f["klasse"] not in ("gold_nicht_belegt", "kein_aufruf")]
-    ohne_antwort = sorted(rid for rid in je if rid not in vorhersagen)
-    modell_gold = sum(len(res["gold"]) for res in je.values()) - len(
-        [f for f in fn_liste if f["klasse"] == "gold_nicht_belegt"]) - len(
-        [f for f in fn_liste if f["klasse"] == "kein_aufruf"])
-    modell_tp = sum(1 for res in je.values() for k in res["gold_klasse"] if k == "richtig")
-    modell_recall = modell_tp / modell_gold if modell_gold else 0.0
-    belegt = sum(1 for rid, res in je.items() for g in res["gold"]
-                 if treffer(texte[rid], f"{g['value']:g}"))
+    gold_zellen = sum(len(r["gold"]) for r in je.values())
+    fn_zellen = len(fn_liste)
+    if sum(fn_klassen.values()) != fn_zellen or gesamt["tp"] + fn_zellen != gold_zellen:
+        print(f"ABBRUCH: Buchhaltung TP {gesamt['tp']} + FN {fn_zellen} != Gold {gold_zellen}",
+              flush=True)
+        return 2
+    kein_aufruf = fn_klassen.get("kein_aufruf", 0)
+    unbelegt_fn = fn_klassen.get("gold_nicht_belegt", 0)
+    modell_fn = fn_zellen - kein_aufruf - unbelegt_fn
+    modell_gold = gesamt["tp"] + modell_fn
+    modell_recall = gesamt["tp"] / modell_gold if modell_gold else 0.0
+    ohne_antwort = sorted(rid for rid in je if rid in ausfall)
+
+    # Evidenzbuchhaltung: belegt != richtig.
+    tp_unbelegt = sum(1 for rid, res in je.items() for g, k in zip(res["gold"], res["gold_klasse"])
+                      if k == "richtig" and not treffer(texte[rid], f"{g['value']:g}"))
+    kein_aufruf_unbelegt = sum(
+        1 for rid, res in je.items() for g, k in zip(res["gold"], res["gold_klasse"])
+        if k == "kein_aufruf" and not treffer(texte[rid], f"{g['value']:g}"))
+    unbelegt_gesamt = gold_zellen - sum(
+        1 for rid, res in je.items() for g in res["gold"]
+        if treffer(texte[rid], f"{g['value']:g}"))
+
+    # Fehlerdeutung: Skalen-, Arm- und Feldverwechslungen.
+    skalen = [e for e in fp_liste
+              if e["feld"].endswith(("_mean", "_standard_deviation"))
+              and e["gold_naechster"] is not None
+              and (nahe(e["modellwert"], e["gold_naechster"] * 100)
+                   or nahe(e["modellwert"] * 100, e["gold_naechster"]))]
+    arm_paare = vertausch.get("paarvertauschungen") or []
+    feld_verwechslung = [e for e in fp_liste
+                         if e["feld"].endswith("_group_size")
+                         and e["gold_naechster"] is not None
+                         and any(nahe(e["modellwert"], g["value"])
+                                 for g in je[e["record_id"]]["gold"]
+                                 if g["field"] != e["feld"])]
+    # Wie viele FN sind "Wert steht im Text, wurde aber nicht als Zelle erfasst"?
+    nicht_zelle = fn_klassen.get("nicht_zelle", 0)
+    wert_im_text = fn_klassen.get("wert_im_text", 0)
+
     je_grund = Counter(a["grund"] for a in ausgeschlossen)
+    dokumente = len({(rec.get("document") or {}).get("id") for rec in records})
+    tabellrecords = sum(1 for t in texte.values() if "[Table" in t)
+    tabelldokumente = len({nach_id[rid]["document"]["id"] for rid, t in texte.items()
+                           if "[Table" in t})
 
     bericht = {
         "stand": "2026-12-07",
-        "lauf": "glm_volltext699_v2_20261121",
+        "lauf": LAUF.name,
+        "prompt_version": prompt_version,
         "hinweis": "V2-Volltextlauf, 32k; kein Evidenz-Gatekeeper, weil die Antworten "
-                   "keine Belegzitate tragen. Das 88er-Protokoll (Tabellen + "
-                   "Belegpflicht) ist auf diesen Korpus nicht uebertragbar.",
+                   "keine Belegzitate tragen. Nicht der 88er-Prompt.",
         "menge": {
-            "records": len(je), "goldzellen": sum(len(r["gold"]) for r in je.values()),
-            "gold_belegt": belegt, "ausgeschlossen": len(ausgeschlossen),
-            "je_grund": dict(je_grund), "ohne_antwort": len(ohne_antwort),
+            "records": len(je), "goldzellen": gold_zellen,
+            "gold_belegt": gold_zellen - unbelegt_gesamt,
+            "ausgeschlossen": len(ausgeschlossen), "je_grund": dict(je_grund),
+            "ohne_antwort": len(ohne_antwort),
+            "kein_aufruf_zellen": kein_aufruf,
         },
         "gesamt": gesamt,
         "nach_typ": nach_typ,
         "arme": arme,
-        "vertauschungen": vertausch,
+        "vertauschungen": {k: v for k, v in vertausch.items()},
         "fehler": {"fp": fp_liste, "fn": fn_liste},
         "fn_klassen": dict(fn_klassen),
-        "modell_recall": round(modell_recall, 4),
-        "modell_gold": modell_gold,
+        "fn_klassen_roh": dict(fn_roh),
+        "evidenz": {"tp_unbelegt": tp_unbelegt, "fn_unbelegt": unbelegt_fn,
+                    "kein_aufruf_unbelegt": kein_aufruf_unbelegt,
+                    "unbelegt_gesamt": unbelegt_gesamt},
+        "deutung": {"skalenfehler": len(skalen), "arm_paare": len(arm_paare),
+                    "gruppengroessen_verwechslung": len(feld_verwechslung),
+                    "nicht_zelle": nicht_zelle, "wert_im_text_fn": wert_im_text},
+        "modell_recall": round(modell_recall, 4), "modell_gold": modell_gold,
+        "modell_fn": modell_fn,
         "ausgeschlossen": ausgeschlossen,
         "ohne_antwort_ids": ohne_antwort,
+        "beispiele": {
+            "fp": {k: [e for e in fp_liste if e["klasse"] == k][:3] for k in fp_roh},
+            "skalen": skalen[:5],
+            "arm_paare": arm_paare[:3],
+            "gruppengroessen": feld_verwechslung[:3],
+            "fn": {k: [e for e in fn_liste if e["klasse"] == k][:3]
+                   for k in fn_klassen},
+        },
     }
     (args.out_dir / "yun699_v2_auswertung.json").write_text(
         json.dumps(bericht, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
+    def zeilen(beispiele: list[dict], art: str) -> list[str]:
+        if art == "fp":
+            return [f"| `{e['record_id']}` | `{e["feld"]}` | {e['arm']} | "
+                    f"{e['modellwert']:g} | "
+                    f"{e['gold_naechster'] if e['gold_naechster'] is not None else '—'} | "
+                    f"`{e['klasse']}` |" for e in beispiele]
+        return [f"| `{e['record_id']}` | `{e["feld"]}` | {e['arm']} | {e['gold']:g} | "
+                f"{e['modellwert'] if e['modellwert'] is not None else '—'} | "
+                f"`{e['klasse']}` |" for e in beispiele]
+
     md = [
         "# Yun-699 — vollständige Auswertung (V2-Volltextlauf)",
         "",
-        f"Grundlage: `{LAUF.name}` (32k, 699 Records, Modell `glm`, 21.11.2026). "
-        f"{len(je)} bewertbare Records; {len(ausgeschlossen)} ausgeschlossen "
-        f"({je_grund.get('ohne_gold', 0)} ohne Gold, {je_grund.get('ohne_beleg', 0)} "
-        f"ohne eine einzige belegte Goldzahl, {je_grund.get('ohne_text', 0)} ohne Text). "
-        f"{bericht['menge']['goldzellen']} Goldzellen, davon {belegt} exakt im Volltext belegt.",
+        f"Grundlage: `{LAUF.name}` ({prompt_version}, 32k, 699 Records, Modell `glm`, "
+        f"21.11.2026). {len(je)} bewertbare Records; {len(ausgeschlossen)} ausgeschlossen "
+        f"({je_grund.get('ohne_gold', 0)} ohne Gold, {je_grund.get('ohne_beleg', 0)} ohne "
+        f"eine einzige belegte Goldzahl, {je_grund.get('ohne_text', 0)} ohne Text). "
+        f"{gold_zellen} Goldzellen, davon {gold_zellen - unbelegt_gesamt} exakt im Text belegt.",
         "",
-        "**Warum dieser Lauf?** Der neue 88er-Prompt (`69`) ist auf 645 Records "
-        "vorbereitet und vorregistriert, aber das Gateway drosselt ihn: in der "
-        "Stichprobe 43 von 71 Anfragen HTTP 429, unter einem Aufruf pro Minute. "
-        "Nach 28 von 645 Antworten wurde er gestoppt (10+ Stunden Restlaufzeit). "
-        "Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen "
-        "V2-Volltextlauf, der denselben Auftrag und denselben exakten Zellvergleich "
-        "auf demselben Gold misst.",
+        "**Warum dieser Lauf?** Der 88er-Prompt (`69`) ist auf 645 Records vorbereitet "
+        "und vorregistriert, aber das Gateway drosselt ihn: **alle 71** Anfragen des "
+        "gestoppten Laufs ergaben 43× HTTP 429 und 28 Antworten in 12 Minuten "
+        "(≈ 2,3/Minute; Restlaufzeit 4,5–13,7 h). Nach 28 von 645 Antworten wurde er "
+        "gestoppt. Die vollständige 699er-Messung kommt deshalb aus dem eingefrorenen "
+        "V2-Volltextlauf: derselbe Zellvergleich auf demselben Gold, dieselbe "
+        "Feld-/Arm-Struktur — aber V2-Prompt, nicht der 88er-Prompt.",
         "",
-        "**Abgrenzung:** Das 88er-Protokoll ist tabellenbasiert und auf diesen Korpus "
-        "(Abstracts bzw. V2-Volltext ohne Tabellen) nicht übertragbar. Hier gilt "
-        "derselbe Auftrag, aber ohne Evidenz-Gatekeeper; die Antworten des V2-Laufs "
-        "tragen keine Belegzitate. Die F1-Zahl ist nicht mit dem 88er-Lauf "
-        "vergleichbar.",
+        "**Abgrenzung:** kein Evidenz-Gatekeeper (V2-Antworten tragen keine Zitate); "
+        f"{tabellrecords} Records aus {tabelldokumente} von {dokumente} Dokumenten "
+        "enthalten `[Table`-Marker, "
+        "aber keine geprüften Tabellenstrukturen wie im 88er-Lauf. Die F1-Zahl ist "
+        "nicht mit dem 88er-Lauf vergleichbar.",
         "",
         "## 1. Die Menge",
         "",
         f"- Records im Lauf: 699, bewertbar: {len(je)}, ausgeschlossen: {len(ausgeschlossen)}",
-        f"- Ohne verwertbare Antwort (technischer Ausfall): **{len(ohne_antwort)}** Records "
-        f"mit {fn_klassen.get('kein_aufruf', 0)} Goldzellen; sie zählen als FN und sind "
-        "unten als `kein_aufruf` markiert.",
+        f"- Ohne verwertbare Antwort (fehlgeschlagen, keine Zellen): **{len(ohne_antwort)}** "
+        f"Records mit {kein_aufruf} Goldzellen; sie zählen als FN (`kein_aufruf`).",
+        f"- Gültige leere Antworten (`finish_reason=stop`, `cells: []`) sind **kein** "
+        f"Ausfall; ihre {fn_klassen.get('keine_zellen', 0)} Goldzellen stehen als "
+        "`keine_zellen` in den FN.",
         "",
         "## 2. Gesamtmetriken",
         "",
@@ -224,8 +283,9 @@ def main() -> int:
         md.append(zeile_md(f"davon {typ}", teil["summe"], teil["records"]))
     md += [
         "",
-        f"Modell-Recall ohne nicht belegbare Goldzellen und ohne technische Ausfälle: "
-        f"**{modell_recall:.4f}** ({modell_tp} von {modell_gold}).",
+        f"Modell-Recall ohne nicht belegbare Goldzellen ({unbelegt_fn}) und ohne "
+        f"technische Ausfälle ({kein_aufruf}): **{modell_recall:.4f}** "
+        f"({gesamt['tp']} von {modell_gold}).",
         "",
         "### Je Feld",
         "",
@@ -246,36 +306,90 @@ def main() -> int:
           for arm, v in arme.items()],
         "",
         f"- Zellvertauschungen: **{vertausch['zellvertauschungen_anzahl']}** "
-        f"(Paare {vertausch['paarvertauschungen_anzahl']}, einseitig "
-        f"{vertausch['halbe_vertauschungen_anzahl']})",
+        f"(davon {vertausch['zellvertauschungen_in_paarvertauschung']} in "
+        f"{vertausch['paarvertauschungen_anzahl']} Paarvertauschungen, "
+        f"{vertausch['halbe_vertauschungen_anzahl']} einseitig)",
         "",
-        "## 4. Fehler",
+        "## 4. Was die Fehler bedeuten",
         "",
-        f"**{len(fp_liste)} FP** und **{len(fn_liste)} FN** (Zellen); davon "
-        f"{len(fn_modell)} Modell-FN, {fn_klassen.get('gold_nicht_belegt', 0)} Goldzellen "
-        f"ohne Textbeleg und {fn_klassen.get('kein_aufruf', 0)} Zellen ohne Antwort.",
+        f"**{len(fp_liste)} FP** und **{fn_zellen} FN** (Goldzellen); davon "
+        f"{modell_fn} Modell-FN, {unbelegt_fn} Goldzellen ohne Textbeleg und "
+        f"{kein_aufruf} Zellen ohne Antwort.",
         "",
-        "### 4.1 False Positives (Auszug: haeufigste Klassen)",
+        "### 4.1 FP-Klassen",
         "",
-        f"Klassen: {dict(Counter(f['klasse'] for f in fp_liste))}",
+        "| Klasse | Anzahl | Bedeutung |",
+        "| --- | ---: | --- |",
+        f"| `wert_im_text` | {fp_roh.get('wert_im_text', 0)} | Zahl steht im Text, ist aber "
+        "nicht der Goldwert (Kontext-/Zeitpunktverwechslung) |",
+        f"| `rundung_oder_format` | {fp_roh.get('rundung_oder_format', 0)} | gerundete oder "
+        "anders formatierte Zahl |",
+        f"| `vorzeichen_abweichend` | {fp_roh.get('vorzeichen_abweichend', 0)} | Vorzeichen "
+        "verloren oder erfunden |",
+        f"| `wert_nicht_im_text` | {fp_roh.get('wert_nicht_im_text', 0)} | Zahl steht nicht "
+        "im Text (halluziniert oder aus anderer Quelle) |",
         "",
-        "| Record | Feld | Arm | Modellwert | Gold (naechster) | Klasse |",
+        f"- **{len(skalen)} ×100-/÷100-Skalenfehler** (z. B. 82 statt 0,82) unter den FP; "
+        f"{len(feld_verwechslung)} Gruppengrößen, die einer anderen Goldzelle desselben "
+        "Records entsprechen.",
+        f"- **{len(arm_paare)} Paarvertauschungen**: beide Arme eines Feldes sind "
+        "vertauscht; das ist ein Zuordnungsfehler, kein Zahlendreher.",
+        "",
+        "### 4.2 FN-Klassen",
+        "",
+        "| Klasse | Anzahl | Bedeutung |",
+        "| --- | ---: | --- |",
+        f"| `wert_im_text` | {wert_im_text} | Goldwert steht im Text, das Modell nannte "
+        "einen anderen Wert |",
+        f"| `nicht_zelle` | {nicht_zelle} | Goldwert steht im Text, wurde aber gar nicht "
+        "als Zelle erfasst (oft Tabellen/Fußnoten) |",
+        f"| `gold_nicht_belegt` | {unbelegt_fn} | Goldwert steht nicht im Text; mit dieser "
+        "Quelle nicht lösbar (aus dem Modell-Recall herausgerechnet) |",
+        f"| `kein_aufruf` | {kein_aufruf} | technischer Ausfall, keine Antwort |",
+        f"| `keine_zellen` | {fn_klassen.get('keine_zellen', 0)} | gültige, aber leere "
+        "Antwort |",
+        f"| `rundung_oder_format` | {fn_klassen.get('rundung_oder_format', 0)} | Zahl "
+        "gerundet/anders formatiert, daher kein exakter Treffer |",
+        f"| `wert_nicht_im_text` | {fn_klassen.get('wert_nicht_im_text', 0)} | Zahl "
+        "steht nicht im Text |",
+        "",
+        f"Damit sind von {fn_zellen} FN nur **{modell_fn}** echte Extraktionsfehler; "
+        f"{unbelegt_fn} Modell-FN sind im Text nicht belegt. Insgesamt stehen "
+        f"{unbelegt_gesamt} Goldzellen ohne wörtlichen Beleg da — darunter "
+        f"{tp_unbelegt} richtige (abgeleitete) und {kein_aufruf_unbelegt} in "
+        "technischen Ausfällen.",
+        "",
+        "### 4.3 Belegt ist nicht richtig",
+        "",
+        f"{unbelegt_gesamt} der {gold_zellen} Goldzellen stehen nicht wörtlich im Text. "
+        f"Davon sind {tp_unbelegt} trotzdem richtig (abgeleitete Werte wie 0 oder "
+        f"Summen), {unbelegt_fn} sind FN ohne Beleg und {kein_aufruf_unbelegt} liegen "
+        "in technischen Ausfällen. Die Belegquote allein ist deshalb kein Maß für "
+        "Richtigkeit.",
+        "",
+        "## 5. Beispiele (vollständige Listen in der JSON)",
+        "",
+        "### 5.1 FP nach Klasse",
+        "",
+        "| Record | Feld | Arm | Modellwert | Gold (nächster) | Klasse |",
         "| --- | --- | --- | ---: | ---: | --- |",
-        *[f"| `{e['record_id']}` | `{e['feld']}` | {e['arm']} | {e['modellwert']:g} | "
-          f"{e['gold_naechster'] if e['gold_naechster'] is not None else '—'} | "
-          f"`{e['klasse']}` |" for e in fp_liste],
+    ]
+    for k in ("wert_im_text", "rundung_oder_format", "vorzeichen_abweichend",
+              "wert_nicht_im_text"):
+        md += zeilen([e for e in fp_liste if e["klasse"] == k][:3], "fp")
+    md += [
         "",
-        "### 4.2 False Negatives",
-        "",
-        f"Klassen: {dict(fn_klassen)}",
+        "### 5.2 FN nach Klasse",
         "",
         "| Record | Feld | Arm | Goldwert | Modellwert | Klasse |",
         "| --- | --- | --- | ---: | ---: | --- |",
-        *[f"| `{e['record_id']}` | `{e['feld']}` | {e['arm']} | {e['gold']:g} | "
-          f"{e['modellwert'] if e['modellwert'] is not None else '—'} | "
-          f"`{e['klasse']}` |" for e in fn_liste],
+    ]
+    for k in ("wert_im_text", "nicht_zelle", "gold_nicht_belegt", "kein_aufruf",
+              "keine_zellen", "rundung_oder_format"):
+        md += zeilen([e for e in fn_liste if e["klasse"] == k][:3], "fn")
+    md += [
         "",
-        "## 5. Ausgeschlossene Records",
+        "## 6. Ausgeschlossene Records",
         "",
         "| Grund | Records | Goldzellen | belegt |",
         "| --- | ---: | ---: | ---: |",
@@ -287,31 +401,41 @@ def main() -> int:
                       f"{sum(a['gold_belegt'] for a in teil)} |")
     md += [
         "",
-        "## 6. Grenzen",
+        "## 7. Abgleich mit Phase 1",
         "",
-        f"- {len(ohne_antwort)} Records ohne verwertbare Antwort sind technische Ausfälle "
-        "(V2: `length`/kaputtes JSON), keine Extraktionsfehler; sie sind als "
-        "`kein_aufruf` ausgewiesen und im Recall enthalten.",
-        "- Kein Evidenz-Gatekeeper: der V2-Lauf trägt keine Zitate; Zellen ohne "
-        "belegten Goldwert werden getrennt gezählt.",
-        "- Der Lauf ist vom 21.11.2026 und nutzt 32k Volltext; der neue 88er-Prompt "
-        "wurde auf diesem Korpus nicht gemessen (Gateway-Drosselung, 28/645).",
+        "Phase 1 meldet für alle 699 Records 2.025 richtig, 359 falsch und 389 fehlend "
+        "(2.025 + 359 + 389 = 2.773 Goldzellen). Diese Auswertung zählt auf den 657 "
+        "bewertbaren Records 2.017 TP und 732 FN (2.017 + 732 = 2.749 Zellen). Die "
+        "Differenz sind genau die 24 Goldzellen der 42 ausgeschlossenen Records "
+        "(8 davon waren in Phase 1 richtig, 16 falsch oder fehlend).",
+        "",
+        "## 8. Grenzen",
+        "",
+        f"- {len(ohne_antwort)} Records ohne Antwort sind technische Ausfälle "
+        "(`length`/kaputtes JSON), keine Extraktionsfehler; sie sind als `kein_aufruf` "
+        "ausgewiesen.",
+        "- Kein Evidenz-Gatekeeper: der V2-Lauf trägt keine Zitate.",
+        "- Der Lauf ist vom 21.11.2026 und nutzt 32k Volltext; der 88er-Prompt wurde "
+        "auf diesem Korpus nicht gemessen (28/645, Gateway-Drosselung).",
         "",
     ]
     (args.out_dir / "yun699_v2_auswertung.md").write_text("\n".join(md) + "\n",
                                                           encoding="utf-8", newline="\n")
 
-    print(f"{len(je)} Records | TP {gesamt['tp']} FP {gesamt['fp']} FN {gesamt['fn']} "
+    print(f"{len(je)} Records | TP {gesamt['tp']} FP {gesamt['fp']} FN {fn_zellen} "
           f"P {gesamt['precision']:.4f} R {gesamt['recall']:.4f} F1 {gesamt['f1']:.4f}")
     for typ, teil in nach_typ.items():
         print(f"  {typ} {teil['records']}: F1 {teil['summe']['f1']:.4f}")
-    print(f"  Arme: " + ", ".join(f"{k} {v['tp']}/{v['fp']}/{v['fn']}" for k, v in arme.items()))
-    print(f"  FN: {len(fn_liste)} ({fn_klassen.get('gold_nicht_belegt', 0)} nicht belegt, "
-          f"{fn_klassen.get('kein_aufruf', 0)} ohne Antwort) | FP: {len(fp_liste)} | "
-          f"Modell-Recall {modell_recall:.4f}")
+    print("  Arme: " + ", ".join(f"{k} {v['tp']}/{v['fp']}/{v['fn']}" for k, v in arme.items()))
+    print(f"  FN: {fn_zellen} ({unbelegt_fn} nicht belegt, {kein_aufruf} ohne Antwort, "
+          f"{fn_klassen.get('keine_zellen', 0)} leer) | FP: {len(fp_liste)} | "
+          f"Modell-Recall {modell_recall:.4f} ({gesamt['tp']}/{modell_gold})")
     print(f"  Vertauschungen: {vertausch['zellvertauschungen_anzahl']} Zellen, "
           f"{vertausch['paarvertauschungen_anzahl']} Paare | ausgeschlossen "
-          f"{len(ausgeschlossen)} {dict(je_grund)}")
+          f"{len(ausgeschlossen)} {dict(je_grund)} | Ausfaelle {len(ohne_antwort)}")
+    print(f"  Deutung: Skalen {len(skalen)}, Gruppengroessen {len(feld_verwechslung)}, "
+          f"nicht_zelle {nicht_zelle}, unbelegt {unbelegt_gesamt} "
+          f"(TP {tp_unbelegt})")
     return 0
 
 

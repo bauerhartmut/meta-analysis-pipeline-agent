@@ -54,6 +54,13 @@ def test_jeder_record_hat_ziel_felder_und_einen_beleg():
         assert r["gold_belegt"] <= r["gold_zellen"], r["record_id"]
 
 
+def test_ausschlussregel_ist_deterministisch():
+    assert S68.ausschlussgrund([], "Text") == "ohne_gold"
+    assert S68.ausschlussgrund([{"value": 1.0}], "   ") == "ohne_text"
+    assert S68.ausschlussgrund([{"value": 1.5}], "kein Wert hier") == "ohne_beleg"
+    assert S68.ausschlussgrund([{"value": 1.5}], "Wert 1.5") == ""
+
+
 def test_manifest_datei_ist_byte_identisch_zum_neubau():
     if not (AUS / "yun699_clean_set.json").is_file():
         return
