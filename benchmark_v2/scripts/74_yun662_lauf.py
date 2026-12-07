@@ -1,8 +1,8 @@
 """Schritt 74: Trockenlauf der 662 Volltext-Prompts (0 Modellaufrufe, kein Netz).
 
-Liest `yun662_volltext_set.json`, baut fuer jeden Record die Eingabe exakt wie
-der spaetere Lauf (654 x JATS-XML mit Tabellen, 8 x Markdown aus PMC5079604)
-und prueft: Ziel-Felder, Feldregel, Belegpflicht, Tabellen-IDs, Budget,
+Liest standardmaessig `yun662_volltext_set_v2.json` und baut die zellschonende
+Variante; `--basis` nimmt das alte v1-Set und `baue_eingabe`. Geroutet wird
+654 x JATS-XML mit Tabellen, 8 x Markdown aus PMC5079604. Geprueft werden: Ziel-Felder, Feldregel, Belegpflicht, Tabellen-IDs, Budget,
 Promptlimit und Abstention. Schreibt `prompt_hashes.jsonl`, `run_config.json`
 und `pruefung.json` in `run_yun662_volltext/`.
 
@@ -33,11 +33,12 @@ import jats_eingabe_variante as V  # noqa: E402
 import jats_tabellen as JT  # noqa: E402
 
 AUS = ROOT / "audits" / "goldluecken_20261205"
-SET = AUS / "yun662_volltext_set.json"
+SET = AUS / "yun662_volltext_set_v2.json"
+SET_BASIS = AUS / "yun662_volltext_set.json"
 RECORDS = REPO / "public_benchmark" / "extended_benchmark" / "yun_full" / "records" / "yun699.jsonl"
 VOLL = REPO / "public_benchmark" / "extended_benchmark" / "records" / "yun699_volltext_v2.jsonl"
 XML = REPO / "public_benchmark" / "raw_data" / "yun_volltexte_20261121" / "xml"
-LAUF = ROOT / "experiments" / "v8" / "run_yun662_volltext"
+LAUF = ROOT / "experiments" / "v8" / "run_yun662_volltext_variante"
 MODELL = "glm"
 EFFORT = "low"
 BUDGET = 14000
@@ -74,11 +75,14 @@ def main() -> int:
     parser.add_argument("--out-dir", type=Path, default=LAUF)
     parser.add_argument("--set", type=Path, default=SET,
                         help="Manifest des 662er-Sets")
-    parser.add_argument("--variante", action="store_true",
-                        help="zellschonende Eingabe-Variante (jats_eingabe_variante)")
+    parser.add_argument("--basis", action="store_true",
+                        help="alte Eingabe (v1) statt der zellschonenden Variante")
     parser.add_argument("--pruefen", action="store_true",
                         help="nur bauen, kein Netz (dieses Skript ruft nie Netz auf)")
     args = parser.parse_args()
+    if args.basis and args.set == SET:
+        args.set = SET_BASIS
+    args.variante = not args.basis
 
     if not args.set.exists():
         print(f"ABBRUCH: Set fehlt: {args.set}", flush=True)

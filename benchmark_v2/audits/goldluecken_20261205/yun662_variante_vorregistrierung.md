@@ -6,12 +6,10 @@ Stand: 2026-12-07, vor dem Netzlauf. Kein Modellaufruf.
 
 Die Diagnose (`76_yun662_luecken.py`) findet 328 Goldzellen, die im Input
 fehlen. Davon stehen **204 in keinem Material** (Deckel) und **124 im
-Material**. Die 124 verteilen sich auf 59 Records; Mehrfachzuordnung moeglich:
-
-- 76 Zellen nur ueber Absaetze, die am 16er-Limit oder am Restbudget scheitern,
-- 28 Zellen zusaetzlich in einer nicht gewaehlten Tabelle,
-- 15 Zellen in Absaetzen ohne Zielbegriff und in einer nicht gewaehlten Tabelle,
-- 5 weitere in Mischformen.
+Material**. Die 124 verteilen sich auf 59 Records. Eindeutig: **124** haben einen
+Absatzgrund (16er-Limit oder Restbudget), **45** zusaetzlich einen
+Tabellengrund, **45** beides, **79** nur Absatz. Die Ursachennennungen sind
+mehr als 124, weil eine Zelle in Text und Tabelle stehen kann.
 
 Die fuenf Records mit `gold_input == 0` sind `yun2024:134`, `456`, `459`,
 `619`, `620`. Bei `456`, `459`, `619`, `620` liegen die Goldwerte in

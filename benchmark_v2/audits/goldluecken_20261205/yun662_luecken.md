@@ -1,16 +1,25 @@
 # Yun-662: Luecken zwischen Material und 14k-Input
 
-Von 2555 Goldzellen im Material stehen 2431 im Input; 328 fehlen in 152 Records.
+Von den 2.759 Goldzellen stehen 2555 im Material und 2431 im Input; 328 fehlen im Input, davon 204 in keinem Material. Die Luecke betrifft 152 Records.
 
-## Gruende (Mehrfachzaehlung je Zelle moeglich)
+## Gruende (Nennungen; Mehrfachzuordnung je Zelle moeglich)
 
-| Grund | Zellen |
+| Grund | Nennungen |
 | --- | ---: |
 | `nicht_gefunden` | 204 |
 | `absatz_limit_oder_rest` | 185 |
 | `tabelle_budget` | 47 |
 | `absatz_ohne_begriff` | 19 |
 | `absatz_budget` | 1 |
+
+## Eindeutige Zellzahlen
+
+| Kennzahl | Zellen |
+| --- | ---: |
+| im Material, nicht im Input | 124 |
+| davon mit Absatzgrund | 124 |
+| davon mit Tabellengrund | 45 |
+| davon mit beiden Gruenden | 45 |
 
 ## Records mit Luecke
 

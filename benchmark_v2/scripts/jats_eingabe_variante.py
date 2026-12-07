@@ -88,7 +88,9 @@ def baue_eingabe_variante(record: dict, tabellen: list[dict], text: str,
     if tabellenteil:
         teile.append(TAB_HEADER + tabellenteil)
     verbraucht = len(kopf) + (len(TAB_HEADER) + len(tabellenteil) if tabellenteil else 0)
-    rest = max(0, HART - verbraucht - len(ABS_HEADER) - 4)
+    # `budget` ist das weiche Limit der Basis; 256 Zeichen Reserve fuer die
+    # Blocktitel kommen hinzu, aber nie ueber das harte 14k-Limit.
+    rest = max(0, min(budget + 256, HART) - verbraucht - len(ABS_HEADER) - 4)
     gewaehlt_saetze, gesehen = [], set()
     for _prio, _arm, _punkte, _zahlen, _i, s in eintraege:
         if s in gesehen:

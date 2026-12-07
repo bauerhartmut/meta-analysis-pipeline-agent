@@ -142,6 +142,9 @@ def main() -> int:
         "fehlend": len(details),
         "davon_nicht_im_material": sum(1 for d in details if "nicht_gefunden" in d["gruende"]),
         "davon_im_material": sum(1 for d in details if "nicht_gefunden" not in d["gruende"]),
+        "zellen_absatz": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("absatz") for g in d["gruende"])),
+        "zellen_tabelle": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("tabelle") for g in d["gruende"])),
+        "zellen_beides": sum(1 for d in details if "nicht_gefunden" not in d["gruende"] and any(g.startswith("absatz") for g in d["gruende"]) and any(g.startswith("tabelle") for g in d["gruende"])),
         "gruende": dict(gruende),
         "records_mit_luecke": len({d["record_id"] for d in details}),
         "details": details,
@@ -152,17 +155,24 @@ def main() -> int:
     md = [
         "# Yun-662: Luecken zwischen Material und 14k-Input",
         "",
-        f"Von {bericht['gold_material']} Goldzellen im Material stehen "
-        f"{bericht['gold_input']} im Input; {bericht['fehlend']} fehlen in "
-        f"{bericht['records_mit_luecke']} Records.",
+        f"Von den 2.759 Goldzellen stehen {bericht['gold_material']} im Material "
+        f"und {bericht['gold_input']} im Input; {bericht['fehlend']} fehlen im "
+        f"Input, davon {bericht['davon_nicht_im_material']} in keinem Material. "
+        f"Die Luecke betrifft {bericht['records_mit_luecke']} Records.",
         "",
-        "## Gruende (Mehrfachzaehlung je Zelle moeglich)",
+        "## Gruende (Nennungen; Mehrfachzuordnung je Zelle moeglich)",
         "",
-        "| Grund | Zellen |",
+        "| Grund | Nennungen |",
         "| --- | ---: |",
     ]
     for g, n in gruende.most_common():
         md.append(f"| `{g}` | {n} |")
+    md += ["", "## Eindeutige Zellzahlen", "",
+           "| Kennzahl | Zellen |", "| --- | ---: |",
+           f"| im Material, nicht im Input | {bericht['davon_im_material']} |",
+           f"| davon mit Absatzgrund | {bericht['zellen_absatz']} |",
+           f"| davon mit Tabellengrund | {bericht['zellen_tabelle']} |",
+           f"| davon mit beiden Gruenden | {bericht['zellen_beides']} |"]
     md += ["", "## Records mit Luecke", "",
            "| Record | PMCID | fehlend | Tabellen gewaehlt/gesamt | Absaetze gewaehlt/gesamt | Zeichen |",
            "| --- | --- | ---: | ---: | ---: | ---: |"]

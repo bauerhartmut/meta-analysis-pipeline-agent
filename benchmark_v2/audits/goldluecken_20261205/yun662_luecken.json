@@ -5,6 +5,9 @@
  "fehlend": 328,
  "davon_nicht_im_material": 204,
  "davon_im_material": 124,
+ "zellen_absatz": 124,
+ "zellen_tabelle": 45,
+ "zellen_beides": 45,
  "gruende": {
   "absatz_limit_oder_rest": 185,
   "nicht_gefunden": 204,

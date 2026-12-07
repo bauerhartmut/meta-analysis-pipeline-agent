@@ -95,3 +95,14 @@ def test_77_variante_ist_zellschonend(tmp_path, monkeypatch):
     assert b["zaehler"]["verloren"] == 0
     assert b["zaehler"]["max_eingabe"] <= 14000
     assert b["vergleich"]["plus"] == 40
+
+
+def test_74_trockenlauf_auf_v2_ist_vollstaendig(tmp_path, monkeypatch):
+    s74 = lade("yun74", "74_yun662_lauf.py")
+    monkeypatch.setattr(sys, "argv", ["74", "--out-dir", str(tmp_path)])
+    assert s74.main() == 0
+    b = json.loads((tmp_path / "pruefung.json").read_text(encoding="utf-8"))["bericht"]
+    assert b["records"] == 662 and b["auftraege"] == 662
+    assert b["budget_ok"] == 662 and b["prompt_limit_ok"] == 662
+    assert b["eingabe_wie_manifest"] == 662 and b["tabellen_wie_manifest"] == 662
+    assert b["tabellen_records"] == 534 and b["eingabe_max"] <= 14000
