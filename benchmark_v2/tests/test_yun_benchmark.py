@@ -5,6 +5,7 @@ from __future__ import annotations
 import importlib.util
 import json
 from pathlib import Path
+from types import SimpleNamespace
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 
@@ -83,6 +84,41 @@ def test_paarvertauschung_erkennt_kompletten_tausch():
     assert t["zellvertauschungen_anzahl"] == 2
     assert {e["feld"] for e in t["zellvertauschungen"]} == {
         "intervention_group_size", "comparator_group_size"}
+
+
+def test_laufschleife_schreibt_88_antworten_und_setzt_fort(tmp_path, monkeypatch):
+    """Der Netzpfad von 66 ohne Netz: Stub statt `_call_once`, Schreiben und Resume.
+
+    Der Lauf ruft `R._call_once` je Auftrag auf; hier liefert der Stub eine
+    lesbare Antwort. Geprueft werden die geschriebenen Zeilen (Modell, Arm,
+    Route) und dass ein zweiter Start nichts mehr offen findet.
+    """
+    lauf = tmp_path / "run_yun_clean"
+    monkeypatch.setattr(L, "LAUF", lauf)
+    monkeypatch.setattr(L, "get_config", lambda: SimpleNamespace(
+        tudagpt_api_key="stub", tudagpt_api_base="http://stub.invalid"))
+    monkeypatch.setattr(L.R, "_call_once", lambda *a, **k: {
+        "http_status": 200,
+        "content": ('{"cells": [{"field": "intervention_group_size", '
+                    '"arm": "intervention", "value": 1}]}'),
+        "finish_reason": "stop", "completion_tokens": 12, "reasoning_tokens": 0,
+        "request_id": "stub", "elapsed_s": 0.0})
+    monkeypatch.setattr(L.sys, "argv", ["66_yun_lauf.py"])
+
+    assert L.main() == 0
+    pfad = lauf / "antworten.jsonl"
+    zeilen = [json.loads(z) for z in pfad.read_text(encoding="utf-8").splitlines() if z.strip()]
+    assert len(zeilen) == 88
+    assert {z["route"] for z in zeilen} == {"jats_xml", "pdf"}
+    assert all(z["model"] == "glm" and z["arm"] == "Y" for z in zeilen)
+    bericht = json.loads((lauf / "lauf_bericht.json").read_text(encoding="utf-8"))
+    assert bericht["auftraege_gesamt"] == 88
+    assert len(bericht["zaehler"]) and sum(bericht["zaehler"].values()) == 88
+
+    # Zweiter Start: alle Auftraege erledigt, keine neue Zeile.
+    assert L.main() == 0
+    nachher = [json.loads(z) for z in pfad.read_text(encoding="utf-8").splitlines() if z.strip()]
+    assert len(nachher) == 88
 
 
 def test_halbe_vertauschung_wird_nicht_als_paar_gezaehlt():
