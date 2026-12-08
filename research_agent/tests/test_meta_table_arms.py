@@ -1,0 +1,268 @@
+"""Tabellen-Armzahlen, Herkunft der Fallzahl und Sensitivitaets-Gate (Teil C).
+
+Fuenf Zusagen werden geprueft, jede gegen einen Text, der genauso aussieht wie
+der PDF-Textlayer von S002:
+
+1. Der Leser nimmt die **Spalten** (Kopfzeile) und die **ganzzahlige Zeile**,
+   nicht das Zeilenschild `N` - das steht dort auf der p-Wert-Zeile.
+2. Eine zerstueckelte oder doppelte Kopfzeile wird abgelehnt, nicht geraten.
+3. `table_reported` braucht zwei Belege: Kopfzeile **und** Wertezeile.
+4. `derived_equal_split` braucht N und k, rechnet ohne Rundung und bleibt ohne
+   `sensitivitaet=True` aus dem Pool.
+5. Eine gesetzte Herkunft wird nicht stillschweigend ueberschrieben.
+
+Kein Modell, kein Netz.
+"""
+
+import pytest
+
+from research_agent.database import Database
+from research_agent.meta.pooling import standardize
+from research_agent.meta.reading import (equal_split_arms,
+                                         inherit_table_arm_counts,
+                                         table_arm_counts, tabellen_armpaar)
+from research_agent.meta.studies import (ensure_study_schema,
+                                         get_study_sample,
+                                         link_publication_to_study,
+                                         register_publication, register_study,
+                                         set_study_sample)
+
+# S002 Table A.2, wie der Textlayer sie druckt: das "N" steht auf der
+# p-Wert-Zeile, die Armzahlen zwei Zeilen tiefer ohne Schild.
+TABELLE_A2 = (
+    "1.5 Covariate Balance Check\n\n"
+    "Table A.2: Study 1 Balance Check: Immediate Post-Treatment\n\n"
+    # Der Textlayer bricht die Kopfzeile: "placebo   P-value" steht in der
+    # naechsten Zeile. Der Leser muss sie wieder zusammensetzen.
+    "pre_gun_rights             AIchat_AIassistant           AIchat_teacher"
+    "       human\n"
+    "placebo   P-value\n"
+    "pre_affirmative_action                         4.06                    4.10"
+    "      4.03                4.01  0.27\n"
+    "prolific_white                                38.12                  38.73"
+    "     38.66               38.95  0.46\n"
+    "N                                              0.50                    0.51"
+    "      0.51                0.50  0.86\n"
+    "                                               0.61                    0.61"
+    "      0.59                0.62  0.51\n"
+    "                                           1272.00                1250.00"
+    "    1305.00             1323.00   -\n"
+)
+
+# Table A.8: die Kopfzeile ist im Textlayer zerstueckelt und doppelt.
+TABELLE_A8 = (
+    "Table A.8: Study 2 Balance Check\n\n"
+    "Variable                Chat   Human     Human          Human          "
+    "Placebo  Chat            Chat    P-\n"
+    "pre_gun_rights          747.00       775.00    753.00    748.00   756.00"
+    "       731.00   757.00   -\n"
+)
+
+
+def _db():
+    db = Database(":memory:")
+    ensure_study_schema(db)
+    register_study(db, "S002", design="RCT")
+    register_publication(db, "P1", doi="10.1/s002", source_id="quelle-1")
+    link_publication_to_study(db, "P1", "S002", "Titel der Arbeit")
+    return db
+
+
+def test_tabellenleser_liest_armzahlen_trotz_verschobenem_schild():
+    befunde = table_arm_counts(TABELLE_A2)
+    assert len(befunde["tabellen"]) == 1
+    tabelle = befunde["tabellen"][0]
+    assert tabelle["werte"] == [1272, 1250, 1305, 1323]
+    assert tabelle["bedingungen"] == ["AIchat_AIassistant", "AIchat_teacher",
+                                      "human", "placebo"]
+    assert tabelle["verschoben"] is True
+    assert tabelle["studie"] == "1" and tabelle["zeitpunkt"] == "immediate"
+    # Beide Belege sind echte Spans im Text, nicht daneben.
+    assert TABELLE_A2[tabelle["kopf_start"]:tabelle["kopf_end"]] == \
+        tabelle["kopf_quote"]
+    assert TABELLE_A2[tabelle["werte_start"]:tabelle["werte_end"]] == \
+        tabelle["werte_quote"]
+    # Und der Beleg ist die Zahlenzeile, nie die 0.50-Zeile.
+    assert "1272" in tabelle["werte_quote"]
+    assert "0.50" not in tabelle["werte_quote"]
+
+
+def test_tabellenleser_lehnt_zerstueckelte_kopfzeile_ab():
+    befunde = table_arm_counts(TABELLE_A8)
+    assert befunde["tabellen"] == []
+    assert befunde["abgelehnt"]
+    assert "abgeschnitten" in befunde["abgelehnt"][0]["grund"]
+    # Die Zahl 747 wird gelesen, aber nicht als Armzahl akzeptiert.
+    assert befunde["abgelehnt"][0]["werte"] == []
+
+
+def test_tabellenleser_speichert_nie_die_p_wert_zeile():
+    nur_p = ("Table A.9: Study 2 Missing Data\n\n"
+             "outcome_a             AIchat_AIassistant   AIchat_teacher"
+             "      human    placebo\n"
+             "outcome_a             0.8%                 2.3%                "
+             "0.5%      0.2%\n"
+             "N                     0.50                 0.51                "
+             "0.51      0.50\n")
+    befunde = table_arm_counts(nur_p)
+    assert befunde["tabellen"] == []
+    assert befunde["abgelehnt"][0]["werte"] == []
+
+
+def test_armpaar_nennt_nur_eindeutige_zwei_arme():
+    tabelle = table_arm_counts(TABELLE_A2)["tabellen"][0]
+    arm1, arm2, n1, n2, grund = tabellen_armpaar(
+        tabelle, "AI chatbot vs Placebo (immediately post-treatment)")
+    assert (arm1, arm2, n1, n2, grund) == (
+        "AIchat_AIassistant", "placebo", 1272, 1323, "")
+
+    # Drei Arme in einer Zeile: keine Zuordnung.
+    _, _, _, _, grund = tabellen_armpaar(tabelle, "AI/Human persuasion vs Placebo")
+    assert "nennt 2 Arme" in grund
+
+    # Der Lehrer-Arm wird von keiner Zeile verglichen; "AI identifying as
+    # human" ist nicht derselbe Arm und darf nicht als solcher gelten.
+    _, _, _, _, grund = tabellen_armpaar(
+        tabelle, "AI identifying as human vs AI identifying as AI")
+    assert grund
+
+
+def test_table_reported_braucht_kopfzeile_und_wertezeile():
+    db = _db()
+    tabelle = table_arm_counts(TABELLE_A2)["tabellen"][0]
+    assert set_study_sample(
+        db, "S002", n_total=5150, n_treatment=1272, n_control=1323,
+        quote=tabelle["werte_quote"], quote_start=tabelle["werte_start"],
+        quote_end=tabelle["werte_end"], n_source="table_reported",
+        header_quote=tabelle["kopf_quote"],
+        header_start=tabelle["kopf_start"], header_end=tabelle["kopf_end"])
+    gespeichert = get_study_sample(db, "S002")
+    assert gespeichert["n_source"] == "table_reported"
+    assert gespeichert["n_header_quote"].startswith("pre_gun_rights")
+    assert gespeichert["n_treatment"] == 1272
+    assert gespeichert["n_control"] == 1323
+
+    # Ohne Kopfzeile waere die Spaltenzuordnung eine Annahme.
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S002", n_treatment=1272, n_control=1323,
+                         quote=tabelle["werte_quote"],
+                         quote_start=tabelle["werte_start"],
+                         quote_end=tabelle["werte_end"],
+                         n_source="table_reported")
+
+
+def test_derived_equal_split_braucht_n_und_k():
+    db = _db()
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S002", n_total=5198, n_source="derived_equal_split",
+                         k_gruppen=None)
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S002", n_total=None, n_source="derived_equal_split",
+                         k_gruppen=4)
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S002", n_total=5198, n_treatment=1300,
+                         n_control=1300, n_source="derived_equal_split",
+                         k_gruppen=4, quote="1300 vs. 1300",
+                         quote_start=0, quote_end=13)
+
+    # Eine gedruckte Armzeile in den Effektzeilen widerspricht der Ableitung.
+    db.save_study_effect({"id": "z1", "source_id": "quelle-1",
+                          "outcome": "index", "effect_type": "mean_diff",
+                          "effect": 0.3, "se": 0.1, "n_treatment": 1272,
+                          "n_control": 1323, "quote": "x", "quote_start": 0,
+                          "quote_end": 1})
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S002", n_total=5198, n_source="derived_equal_split",
+                         k_gruppen=4)
+
+
+def test_equal_split_rundet_nicht():
+    assert equal_split_arms(5198, 4) == (1299.5, 1299.5)
+    assert equal_split_arms(5198, 1) is None
+    assert equal_split_arms(0, 4) is None
+
+
+def test_einmal_gesetzte_herkunft_wird_nicht_ueberschrieben():
+    db = _db()
+    tabelle = table_arm_counts(TABELLE_A2)["tabellen"][0]
+    set_study_sample(db, "S002", n_total=5150, n_treatment=1272,
+                     n_control=1323, quote=tabelle["werte_quote"],
+                     quote_start=tabelle["werte_start"],
+                     quote_end=tabelle["werte_end"],
+                     n_source="table_reported",
+                     header_quote=tabelle["kopf_quote"],
+                     header_start=tabelle["kopf_start"],
+                     header_end=tabelle["kopf_end"])
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S002", n_total=5198, n_source="reported",
+                         quote="5198 participants", quote_start=0,
+                         quote_end=len("5198 participants"))
+    # Ein Update ohne neue Herkunft laesst sie stehen.
+    set_study_sample(db, "S002", n_total=5150)
+    assert get_study_sample(db, "S002")["n_source"] == "table_reported"
+
+
+def test_abgeleitete_arme_nur_in_der_sensitivitaet():
+    zeile = {"source_id": "q", "outcome": "index", "effect_type": "mean_diff",
+             "effect": 0.5, "se": 0.1, "n_treatment": 1300, "n_control": 1300,
+             "n_source": "derived_equal_split", "quote": "x", "quote_start": 0,
+             "quote_end": 1}
+    est, se, skala, grund = standardize(zeile)
+    assert est is None and se is None
+    assert "abgeleitete Armzahl" in grund and "Sensitivitaet" in grund
+
+    est, se, skala, grund = standardize(zeile, sensitivitaet=True)
+    assert grund == "" and skala == "hedges_g" and est is not None
+    assert se > 0
+
+
+def test_gedruckte_herkunft_wird_regulaer_gepoolt():
+    zeile = {"source_id": "q", "outcome": "index", "effect_type": "mean_diff",
+             "effect": 0.5, "se": 0.1, "n_treatment": 1272, "n_control": 1323,
+             "n_source": "table_reported", "quote": "x", "quote_start": 0,
+             "quote_end": 1}
+    est, se, skala, grund = standardize(zeile)
+    assert grund == "" and skala == "hedges_g" and est is not None
+
+
+def test_zeile_erbt_arms_aus_der_tabelle():
+    db = _db()
+    db.save_study_effect({
+        "id": "z1", "source_id": "quelle-1", "outcome": "policy support",
+        "effect_type": "mean_diff", "effect": 0.363, "se": 0.027,
+        "comparison": "AI chatbot vs Placebo (immediately post-treatment)",
+        "population": "Survey participants (Study 1)",
+        "time_point": "immediately post-treatment",
+        "quote": "the chatbot shows an effect of 0.363 scale points",
+        "quote_start": 0, "quote_end": 50,
+    })
+    vorher = standardize(db.get_study_effects(source_id="quelle-1")[0])
+    assert vorher[2] != "hedges_g"
+
+    lauf = inherit_table_arm_counts(db, "S002", text=TABELLE_A2, dry_run=False)
+    assert len(lauf["vererbt"]) == 1
+    assert lauf["vererbt"][0]["n_treatment"] == 1272
+    assert lauf["vererbt"][0]["n_control"] == 1323
+    zeile = db.get_study_effects(source_id="quelle-1")[0]
+    assert zeile["n_treatment"] == 1272 and zeile["n_control"] == 1323
+    assert zeile["n_source"] == "table_reported"
+    nacher = standardize(zeile)
+    assert nacher[2] == "hedges_g" and nacher[0] is not None
+
+
+def test_zeile_ohne_studie_oder_zeitpunkt_erbt_nicht():
+    db = _db()
+    for i, (population, zeitpunkt) in enumerate((
+            ("Survey participants", "immediately post-treatment"),
+            ("Survey participants (Study 1)", ""))):
+        db.save_study_effect({
+            "id": "z%d" % i, "source_id": "quelle-1", "outcome": "index",
+            "effect_type": "mean_diff", "effect": 0.3, "se": 0.1,
+            "comparison": "AI chatbot vs Placebo", "population": population,
+            "time_point": zeitpunkt, "quote": "x", "quote_start": 0,
+            "quote_end": 1,
+        })
+    lauf = inherit_table_arm_counts(db, "S002", text=TABELLE_A2, dry_run=False)
+    assert lauf["vererbt"] == []
+    gruende = " ".join(e["grund"] for e in lauf["abgestanden"])
+    assert "Studie" in gruende and "Zeitpunkt" in gruende

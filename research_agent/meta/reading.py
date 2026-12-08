@@ -363,7 +363,8 @@ def study_sample(text: str, sections: Optional[Sequence[dict]] = None,
 
 def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
                     studien_pro_quelle: int = 1,
-                    quellen_der_studie: int = 1) -> dict:
+                    quellen_der_studie: int = 1,
+                    sensitivitaet: bool = False) -> dict:
     """Darf die Stichprobe dieser Studie auf ihre Effektzeilen?
 
     Erlaubt nur, wenn **alle** Bedingungen belegt sind:
@@ -373,7 +374,9 @@ def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
     * beide Armzahlen gedruckt (`n_treatment` und `n_control`, aus einer
       ausdruecklichen Aufteilung, nicht aus einer Zahl pro Bedingung);
     * ein verifiziertes Zitat als Beleg;
-    * keine Zeile traegt schon eine andere Armzahl (Widerspruch = abstinieren).
+    * keine Zeile traegt schon eine andere Armzahl (Widerspruch = abstinieren);
+    * eine **abgeleitete** Armzahl (`derived_equal_split`) nur, wenn der Lauf
+      ausdruecklich eine Sensitivitaet ist.
     """
     gruende: List[str] = []
     if studien_pro_quelle > 1:
@@ -385,8 +388,14 @@ def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
     if not nt or not nc:
         gruende.append("keine gedruckte Armaufteilung")
     quote = str(studie.get("n_quote") or "")
+    herkunft = str(studie.get("n_source") or "").strip().lower()
+    if herkunft == "table_reported" and not str(
+            studie.get("n_header_quote") or "").strip():
+        gruende.append("Tabellen-Armzahl ohne Kopfzeilen-Beleg")
     if not quote:
         gruende.append("kein Zitatbeleg fuer die Fallzahl")
+    if herkunft == "derived_equal_split" and not sensitivitaet:
+        gruende.append("abgeleitete Armzahl (N/k) - nur in der Sensitivitaet")
     for zeile in zeilen:
         alt_t = zeile.get("n_treatment")
         alt_c = zeile.get("n_control")
@@ -443,3 +452,358 @@ def inherit_arm_counts(db, study_id: str, dry_run: bool = True) -> dict:
     return {"studie": study_id, "quelle": source_id,
             "zeilen": len(zeilen), "gate": gate, "geschrieben": geschrieben,
             "dry_run": bool(dry_run)}
+
+
+# ---------------------------------------------------------------------------
+# Tabellen-Armzahlen (Teil C, 08.12.2026)
+#
+# Der PDF-Textlayer druckt Tabellen als Zeilen, aber er verschiebt die
+# Zeilenschilder: in S002 steht das "N" auf der p-Wert-Zeile, und die
+# Armzahlen stehen zwei Zeilen tiefer ohne Schild. Wer das Schild liest,
+# speichert `n = 0.50`. Dieser Leser liest deshalb die **Spalten** (Kopfzeile)
+# und die **ganzzahlige Zeile**, nie das Schild.
+# ---------------------------------------------------------------------------
+
+# Tabellenunterschrift im Textlayer: "Table A.2: Study 1 Balance Check".
+_TABELLE = re.compile(r"^\s*Table\s+([A-Z]?\.?\s*\d+[a-z]?)\s*[:.]\s*(.*)$")
+_N_SCHILD = re.compile(r"^\s*N\b")
+# Zellentrenner im Textlayer sind Spaltenluecken, keine einzelnen Leerzeichen.
+_ZELLE = re.compile(r"\s{2,}")
+_STATLABEL = {"p", "pvalue", "p-value", "p-value.", "sig", "significance"}
+
+
+def _zeilen_mit_span(text: str):
+    """(Zeile ohne Zeilenende, Offset) - damit jeder Beleg einen Span hat."""
+    pos = 0
+    for roh in (text or "").splitlines(keepends=True):
+        yield roh.rstrip("\r\n"), pos
+        pos += len(roh)
+
+
+def _span(zeile: str, offset: int):
+    """(Zitat, start, ende) einer Zeile, ohne Rand-Leerraum."""
+    quote = zeile.strip()
+    if not quote:
+        return "", -1, -1
+    start = offset + (len(zeile) - len(zeile.lstrip()))
+    return quote, start, start + len(quote)
+
+
+def _zahl_zelle(token: str):
+    """'1272.00' -> 1272; '0.50' -> None (kein Zaehlwert); '-' -> None."""
+    roh = token.strip().rstrip(",")
+    if not roh:
+        return None
+    if re.fullmatch(r"\d{1,3}(?:,\d{3})+", roh):
+        return int(roh.replace(",", ""))
+    ganz = re.fullmatch(r"(\d+)(?:\.0+)?", roh)
+    if ganz:
+        return int(ganz.group(1))
+    return None
+
+
+def _hat_bruch(token: str) -> bool:
+    """Echte Dezimalzelle (0.50, 2.63) - das ist keine Fallzahl."""
+    treffer = re.fullmatch(r"\d+\.(\d+)", token.strip())
+    return bool(treffer) and treffer.group(1).strip("0") != ""
+
+
+def _konzepte(text: str) -> List[str]:
+    """Welche Arme ein Textstueck benennt - alle, nicht den ersten Treffer.
+
+    Genau darum geht es: "AI/Human persuasion" benennt **zwei** Arme und darf
+    nicht als ein Arm durchgehen. Darum wird gesammelt und spaeter `len == 1`
+    verlangt.
+    """
+    t = " " + str(text or "").strip().lower().replace("-", "_") + " "
+    treffer: List[str] = []
+    if "placebo" in t or "control" in t:
+        treffer.append("placebo")
+    if "teacher" in t:
+        treffer.append("teacher")
+    if "in_the_loop" in t:
+        treffer.append("in_the_loop")
+    if "assistant" in t or "chatbot" in t or re.search(r"\bai\b", t):
+        treffer.append("assistant")
+    if "human" in t:
+        treffer.append("human")
+    return sorted(set(treffer))
+
+
+def _zeitpunkt(text: str) -> str:
+    """Zeitpunkt eines Vergleichs aus dem gedruckten Textstueck."""
+    t = str(text or "").lower()
+    if "immediate" in t:
+        return "immediate"
+    if re.search(r"long[- ]?term|week|month|later|follow[- ]?up", t):
+        return "long_term"
+    return ""
+
+
+def table_arm_counts(text: str) -> Dict[str, List[dict]]:
+    """Armzahlen aus Tabellen lesen: `{"tabellen": [...], "abgelehnt": [...]}`.
+
+    Eine Tabelle zaehlt nur, wenn **beides** belegt ist: eine Kopfzeile, die
+    die Bedingungen benennt, und eine Zeile mit lauter positiven Ganzzahlen in
+    ebenso vielen Zellen. Alles andere landet in `abgelehnt` mit Grund - eine
+    abgelehnte Tabelle ist ein Befund, keine Ausnahme.
+    """
+    zeilen = list(_zeilen_mit_span(text))
+    tabellen: List[dict] = []
+    abgelehnt: List[dict] = []
+    for i, (zeile, offset) in enumerate(zeilen):
+        if not _TABELLE.match(zeile):
+            continue
+        befund = _tabelle_aus_block(zeile.strip(), offset,
+                                    zeilen[i + 1:i + 40])
+        (tabellen if befund.get("werte") else abgelehnt).append(befund)
+    return {"tabellen": tabellen, "abgelehnt": abgelehnt}
+
+
+def _tabelle_aus_block(caption: str, caption_start: int, block) -> dict:
+    """Eine Tabelle pruefen: Kopfzeile, Zahlenzeile, Spaltenzahl."""
+    basis = {"caption": caption, "caption_start": caption_start,
+             "studie": "", "zeitpunkt": _zeitpunkt(caption),
+             "kopf_quote": "", "kopf_start": -1, "kopf_end": -1,
+             "werte_quote": "", "werte_start": -1, "werte_end": -1,
+             "bedingungen": [], "werte": [], "konzepte": {},
+             "verschoben": False, "grund": ""}
+    treffer = re.search(r"study\s*(\d)", caption, re.I)
+    if treffer:
+        basis["studie"] = treffer.group(1)
+
+    # Die Kopfzeile darf im Textlayer umgebrochen sein: in S002 endet die
+    # Zeile bei "human", "placebo   P-value" steht in der naechsten. Deshalb
+    # werden bis zu drei Folgezeilen als Fortsetzung angeboten; welche Variante
+    # gilt, entscheidet die Spaltenzahl der Zahlenzeile, nicht die Zeilenlaenge.
+    varianten: List[dict] = []
+    for idx, (zeile, offset) in enumerate(block):
+        zellen = [z for z in _ZELLE.split(zeile.strip()) if z]
+        if len(zellen) < 3:
+            continue
+        if any(_zahl_zelle(z) is not None for z in zellen):
+            continue          # Zahlenzeile, nicht der Kopf
+        labels = _labels(zellen)
+        if len(labels) < 2:
+            continue
+        gesammelt = list(labels)
+        quote, start, ende = _span(zeile, offset)
+        varianten.append({"labels": list(gesammelt), "quote": quote,
+                          "start": start, "end": ende})
+        for weile, woffset in block[idx + 1:idx + 4]:
+            wzellen = [z for z in _ZELLE.split(weile.strip()) if z]
+            if not wzellen or re.search(r"\d", weile):
+                break
+            wlabels = _labels(wzellen)
+            if not wlabels:
+                break
+            gesammelt = gesammelt + wlabels
+            varianten.append({"labels": list(gesammelt), "quote": quote,
+                              "start": start, "end": ende})
+        break
+    if not varianten:
+        basis["grund"] = "keine Kopfzeile mit Bedingungsspalten"
+        return basis
+    if any(z.endswith("-") for z in varianten[0]["labels"]):
+        basis["grund"] = ("Kopfzeile abgeschnitten (%s)"
+                          % ", ".join(varianten[0]["labels"]))
+        return basis
+
+    n_schild = False
+    for zeile, offset in block:
+        if zeile is not None and _N_SCHILD.match(zeile):
+            n_schild = True
+            continue
+        zellen = [z for z in _ZELLE.split(zeile.strip()) if z]
+        if not zellen or re.search(r"[A-Za-z]{2,}", zeile):
+            continue
+        if any(_hat_bruch(z) for z in zellen):
+            continue           # Dezimalzeile: keine Fallzahlen
+        zahlen = [w for w in (_zahl_zelle(z) for z in zellen)
+                  if w is not None]
+        if len(zahlen) < 3 or any(not 50 <= w <= 20000 for w in zahlen):
+            continue
+        gewaehlt = _kopf_variante(varianten, len(zahlen))
+        if gewaehlt is None:
+            continue           # Spaltenzahl passt zu keiner Kopfzeile
+        quote, start, ende = _span(zeile, offset)
+        basis.update({
+            "kopf_quote": gewaehlt["quote"], "kopf_start": gewaehlt["start"],
+            "kopf_end": gewaehlt["end"],
+            "werte_quote": quote, "werte_start": start, "werte_end": ende,
+            "bedingungen": gewaehlt["labels"], "werte": zahlen,
+            "verschoben": n_schild,
+            "konzepte": {b: _konzepte(b)[0] for b in gewaehlt["labels"]},
+        })
+        return basis
+    basis["grund"] = "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    return basis
+
+
+def _labels(zellen: Sequence[str]) -> List[str]:
+    """Spaltenlabels einer Kopfzeile, ohne die Statistikspalte."""
+    return [z.strip() for z in zellen
+            if z.strip() and z.strip().rstrip(".").lower() not in _STATLABEL]
+
+
+def _kopf_variante(varianten: List[dict], n: int):
+    """Welche Kopfzeilen-Variante passt zu n Zahlenspalten?
+
+    Zwei Faelle sind belegt: `len == n` (die Kopfzeile beginnt bei der ersten
+    Bedingung) und `len == n + 1` (links steht eine Zeilenlabel-Spalte, in S002
+    `pre_gun_rights`). Mehr Labels heisst: es ist keine Armzahlen-Tabelle.
+    """
+    for variante in varianten:
+        labels = list(variante["labels"])
+        if len(labels) == n + 1:
+            if _konzepte(labels[0]):
+                continue      # nicht unterscheidbar, welche Spalte das Label ist
+            labels = labels[1:]
+        if len(labels) != n:
+            continue
+        if any(z.endswith("-") for z in labels):
+            continue
+        normal = [z.lower().replace("_", " ") for z in labels]
+        if len(set(normal)) != len(normal):
+            continue          # Bedingung doppelt genannt
+        konzepte = [_konzepte(z) for z in labels]
+        if any(len(k) != 1 for k in konzepte):
+            continue          # ein Label nennt keinen oder mehrere Arme
+        if len({k[0] for k in konzepte}) != len(konzepte):
+            continue          # zwei Labels meinen denselben Arm
+        return {"labels": labels, "quote": variante["quote"],
+                "start": variante["start"], "end": variante["end"]}
+    return None
+
+
+def tabellen_armpaar(tabelle: dict, vergleich: str):
+    """(arm1, arm2, n1, n2, grund) eines Vergleichs in einer Tabelle."""
+    if not tabelle.get("werte"):
+        return None, None, None, None, tabelle.get("grund") or "keine Tabelle"
+    seiten = re.split(r"\s+vs\.?\s+", str(vergleich or ""), flags=re.I)
+    if len(seiten) != 2:
+        return None, None, None, None, "Vergleich nennt nicht genau zwei Arme"
+    konzepte_je_seite = []
+    for seite in seiten:
+        gefunden = _konzepte(seite)
+        if len(gefunden) != 1:
+            return None, None, None, None, (
+                "Vergleichsseite '%s' nennt %d Arme"
+                % (seite.strip()[:40], len(gefunden)))
+        konzepte_je_seite.append(gefunden[0])
+    if konzepte_je_seite[0] == konzepte_je_seite[1]:
+        return None, None, None, None, "beide Vergleichsseiten meinen denselben Arm"
+    paare: Dict[str, List[str]] = {}
+    for bedingung, konzept in (tabelle.get("konzepte") or {}).items():
+        paare.setdefault(konzept, []).append(bedingung)
+    werte = dict(zip(tabelle["bedingungen"], tabelle["werte"]))
+    arme: List[str] = []
+    for konzept in konzepte_je_seite:
+        treffer = paare.get(konzept) or []
+        if len(treffer) != 1:
+            return None, None, None, None, (
+                "Arm '%s' steht nicht (eindeutig) in der Kopfzeile" % konzept)
+        arme.append(treffer[0])
+    return arme[0], arme[1], werte[arme[0]], werte[arme[1]], ""
+
+
+def equal_split_arms(n_total, k):
+    """Gleiche Aufteilung als **Annahme**: N/k je Gruppe, ohne Rundung.
+
+    Das ist keine Lesung, sondern die dokumentierte Unterstellung, dass alle
+    k Gruppen gleich gross sind. Sie bleibt deshalb aus dem Hauptlauf
+    (`n_source='derived_equal_split'`) und traegt bewusst einen Float: aus
+    5198 und k=4 folgt 1299.5, nicht 1300.
+    """
+    try:
+        gesamt, gruppen = int(n_total), int(k)
+    except (TypeError, ValueError):
+        return None
+    if gesamt <= 0 or gruppen < 2:
+        return None
+    je = gesamt / gruppen
+    return je, je
+
+
+def inherit_table_arm_counts(db, study_id: str, text: Optional[str] = None,
+                            dry_run: bool = True) -> dict:
+    """Armzahlen aus einer gedruckten Tabelle an die passenden Zeilen.
+
+    Drei Bedingungen, sonst bleibt die Zeile, wie sie ist:
+
+    1. der Vergleich der Zeile nennt genau zwei Arme, die in der Kopfzeile
+       stehen ("AI/Human persuasion vs Placebo" nennt drei - abstinieren);
+    2. die Zeile nennt ihre Studie **und** ihren Zeitpunkt gedruckt, und genau
+       eine Tabelle passt auf beides (S002 druckt A.2 sofort und A.3
+       langfristig - eine Zuordnung ohne Zeitpunkt waere geraten);
+    3. die Zeile traegt noch keine Armzahl und keine Herkunft.
+    """
+    from .studies import get_study_sample
+
+    studie = get_study_sample(db, study_id) or {}
+    source_id = str(studie.get("source_id") or "")
+    if text is None and source_id:
+        zeile = None
+        if hasattr(db, "get_source_text_for_source"):
+            zeile = db.get_source_text_for_source(source_id)
+        if zeile:
+            text = db.read_source_text(zeile.get("id") or "")
+    befunde = table_arm_counts(text or "")
+    zeilen = [dict(r) for r in db.get_study_effects(source_id=source_id)] \
+        if source_id else []
+    vererbt: List[dict] = []
+    abgestanden: List[dict] = []
+    for zeile in zeilen:
+        if zeile.get("n_treatment") or zeile.get("n_control"):
+            abgestanden.append({"id": zeile.get("id"),
+                                "grund": "Zeile traegt schon eine Armzahl"})
+            continue
+        if str(zeile.get("n_source") or "").strip():
+            abgestanden.append({"id": zeile.get("id"),
+                                "grund": "Zeile traegt schon eine Herkunft"})
+            continue
+        study_signal = re.search(r"study\s*(\d)",
+                                 str(zeile.get("population") or ""), re.I)
+        zeit_signal = _zeitpunkt(str(zeile.get("time_point") or ""))
+        if not study_signal:
+            abgestanden.append({"id": zeile.get("id"),
+                                "grund": "Zeile nennt ihre Studie nicht"})
+            continue
+        if not zeit_signal:
+            abgestanden.append({"id": zeile.get("id"),
+                                "grund": "Zeile nennt ihren Zeitpunkt nicht"})
+            continue
+        kandidaten = [t for t in befunde["tabellen"]
+                      if t["studie"] == study_signal.group(1)
+                      and t["zeitpunkt"] == zeit_signal]
+        if len(kandidaten) != 1:
+            abgestanden.append({"id": zeile.get("id"),
+                                "grund": ("%d Tabellen passen auf Study %s / %s"
+                                          % (len(kandidaten),
+                                             study_signal.group(1),
+                                             zeit_signal))})
+            continue
+        arm1, arm2, n1, n2, grund = tabellen_armpaar(
+            kandidaten[0], str(zeile.get("comparison") or ""))
+        if grund:
+            abgestanden.append({"id": zeile.get("id"), "grund": grund})
+            continue
+        vererbt.append({"id": zeile.get("id"), "n_treatment": n1,
+                        "n_control": n2, "arme": [arm1, arm2],
+                        "tabelle": kandidaten[0]["caption"][:60]})
+    if vererbt and not dry_run:
+        with db._conn() as conn:
+            for eintrag in vererbt:
+                conn.execute(
+                    "UPDATE study_effects SET n_treatment = ?, n_control = ?, "
+                    "n_source = 'table_reported' WHERE id = ? "
+                    "AND COALESCE(n_treatment, 0) = 0 "
+                    "AND COALESCE(n_control, 0) = 0 "
+                    "AND COALESCE(n_source, '') = ''",
+                    (eintrag["n_treatment"], eintrag["n_control"],
+                     eintrag["id"]))
+    return {"studie": study_id, "quelle": source_id,
+            "tabellen": befunde["tabellen"],
+            "abgelehnte_tabellen": befunde["abgelehnt"],
+            "zeilen": len(zeilen), "vererbt": vererbt,
+            "abgestanden": abgestanden, "dry_run": bool(dry_run)}

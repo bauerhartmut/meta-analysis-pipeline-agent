@@ -59,6 +59,16 @@ def ensure_study_schema(db) -> None:
                 n_quote_start INTEGER DEFAULT -1,
                 n_quote_end INTEGER DEFAULT -1,
                 n_reason TEXT DEFAULT '',
+                -- Herkunft der Armzahl (08.12.2026, Teil C): gedruckt im
+                -- Text ('reported'), gedruckt in einer Tabellenzeile
+                -- ('table_reported', mit Kopfzeilen-Beleg), oder aus N und
+                -- Gruppenzahl abgeleitet ('derived_equal_split', nur
+                -- Sensitivitaet). Leer heisst: keine Armzahl.
+                n_source TEXT DEFAULT '',
+                n_header_quote TEXT DEFAULT '',
+                n_header_start INTEGER DEFAULT -1,
+                n_header_end INTEGER DEFAULT -1,
+                n_k INTEGER,
                 created_at TEXT DEFAULT ''
             );
             """)
@@ -84,6 +94,10 @@ def ensure_study_schema(db) -> None:
                 ("study_id", "TEXT DEFAULT ''", "study_id"),
                 ("adjusted", "INTEGER DEFAULT -1", "adjusted"),
                 ("time_point", "TEXT DEFAULT ''", "time_point"),
+                # Herkunft der Armzahl an der Zeile selbst (Teil C): eine
+                # Zeile kann ihre Arme aus einer Tabelle haben, waehrend die
+                # Studie ihre Fallzahl aus dem Fliesstext hat.
+                ("n_source", "TEXT DEFAULT ''", "n_source"),
         ):
             try:
                 conn.execute(f"ALTER TABLE study_effects ADD COLUMN {col} {ddl}")
@@ -100,7 +114,12 @@ def ensure_study_schema(db) -> None:
                          ("n_quote", "TEXT DEFAULT ''"),
                          ("n_quote_start", "INTEGER DEFAULT -1"),
                          ("n_quote_end", "INTEGER DEFAULT -1"),
-                         ("n_reason", "TEXT DEFAULT ''")):
+                         ("n_reason", "TEXT DEFAULT ''"),
+                         ("n_source", "TEXT DEFAULT ''"),
+                         ("n_header_quote", "TEXT DEFAULT ''"),
+                         ("n_header_start", "INTEGER DEFAULT -1"),
+                         ("n_header_end", "INTEGER DEFAULT -1"),
+                         ("n_k", "INTEGER")):
             try:
                 conn.execute(f"ALTER TABLE meta_studies ADD COLUMN {col} {ddl}")
                 logger.info("meta_studies: added additive column %s", col)
@@ -129,33 +148,130 @@ def register_study(db, study_id: str, first_publication_doi: str = "",
     # through the generic stores below when a run needs it.
 
 
+# Erlaubte Herkuefte der Fallzahl je Arm. Leer heisst: keine Armzahl.
+N_SOURCE_WERTE = ("", "reported", "table_reported", "derived_equal_split")
+
+
+def _span_passt(quote: str, start: int, ende: int) -> bool:
+    """Strukturpruefung eines Belegs: der Span deckt genau das Zitat ab.
+
+    Mehr kann diese Funktion nicht zeigen - den Text hat sie nicht. Sie
+    prueft die Invariante, die `fulltext[start:end] == quote` impliziert, und
+    verhindert damit einen Span, der nur zufaellig daneben liegt.
+    """
+    return bool(quote) and start >= 0 and ende > start \
+        and (ende - start) == len(quote)
+
+
 def set_study_sample(db, study_id: str, n_total: Optional[int] = None,
                      n_treatment: Optional[int] = None,
                      n_control: Optional[int] = None,
                      n_per_condition: Optional[int] = None,
                      quote: str = "", quote_start: int = -1,
-                     quote_end: int = -1, reason: str = "") -> bool:
+                     quote_end: int = -1, reason: str = "",
+                     n_source: str = "", header_quote: str = "",
+                     header_start: int = -1, header_end: int = -1,
+                     k_gruppen: Optional[int] = None) -> bool:
     """Stichprobe einer Studie setzen - nur mit Beleg oder mit Grund.
 
     `n_treatment`/`n_control` werden nur aus einer ausdruecklichen Aufteilung
     uebernommen; eine Zahl pro Bedingung landet in `n_per_condition` und
     bleibt aus den Armzahlen heraus (siehe `meta/reading.py`). Ohne Zitat
     wird gespeichert, was da ist, und `reason` sagt, was fehlt.
+
+    `n_source` sagt, **woher** die Armzahl kommt (Teil C):
+
+    * `reported` - im Fliestext gedruckt, ein Belegspan;
+    * `table_reported` - in einer Tabellenzeile gedruckt; dann braucht es
+      **zwei** Belege: die Kopfzeile (Spaltenreihenfolge und Bedingungen)
+      und die Wertezeile;
+    * `derived_equal_split` - nur Gesamt-N und Gruppenzahl k gedruckt, die
+      Arme sind N/k. Das ist eine Annahme und bleibt aus dem Hauptlauf.
+
+    Ein einmal gesetzter Wert wird nicht stillschweigend ueberschrieben: eine
+    andere Herkunft ist ein neuer Befund und braucht einen neuen Aufruf mit
+    ausdruecklicher Entscheidung.
     """
+    herkunft = str(n_source or "").strip().lower()
+    if herkunft not in N_SOURCE_WERTE:
+        raise ValueError("n_source '%s' ist nicht erlaubt" % n_source)
     if (n_treatment or n_control) and not quote.strip():
         raise ValueError("Armzahlen ohne Zitatbeleg werden nicht gespeichert")
     if quote and (quote_start < 0 or quote_end <= quote_start):
         raise ValueError("Zitat ohne gueltigen Span")
+    if herkunft == "reported":
+        if not _span_passt(quote.strip(), int(quote_start), int(quote_end)):
+            raise ValueError(
+                "n_source='reported' verlangt ein Zitat, dessen Span genau "
+                "das Zitat abdeckt")
+    if herkunft == "table_reported":
+        if not _span_passt(quote.strip(), int(quote_start), int(quote_end)):
+            raise ValueError("table_reported verlangt die verifizierte "
+                             "Wertezeile als Zitat")
+        if not _span_passt(header_quote.strip(), int(header_start),
+                           int(header_end)):
+            raise ValueError(
+                "table_reported verlangt zusaetzlich die verifizierte "
+                "Tabellen-Kopfzeile (Spaltenzuordnung ohne Kopfzeile waere "
+                "eine Annahme)")
+    if herkunft == "derived_equal_split":
+        if not n_total or int(n_total) <= 0:
+            raise ValueError("derived_equal_split verlangt ein gedrucktes "
+                             "Gesamt-N")
+        if not k_gruppen or int(k_gruppen) < 2:
+            raise ValueError("derived_equal_split verlangt die gedruckte "
+                             "Gruppenzahl k")
+        if n_treatment or n_control:
+            raise ValueError("derived_equal_split rechnet die Arme selbst; "
+                             "gesetzte Armzahlen waeren eine zweite Quelle")
+        widerspruch = _widersprechende_armzeile(db, study_id)
+        if widerspruch:
+            raise ValueError("abgeleitete Arme widersprechen der gedruckten "
+                             "Armzeile %s" % widerspruch)
     with db._conn() as conn:
+        conn.row_factory = sqlite3.Row
+        alt = conn.execute(
+            "SELECT n_source FROM meta_studies WHERE study_id = ?",
+            (study_id,)).fetchone()
+        if alt is not None:
+            alt_wert = str(alt["n_source"] or "").strip().lower()
+            neu = herkunft or alt_wert
+            if alt_wert and herkunft and alt_wert != herkunft:
+                raise ValueError(
+                    "n_source ist schon '%s' und wird nicht stillschweigend "
+                    "zu '%s'" % (alt_wert, herkunft))
+            herkunft = neu
         cur = conn.execute(
             """UPDATE meta_studies
                SET n_total = ?, n_treatment = ?, n_control = ?,
                    n_per_condition = ?, n_quote = ?, n_quote_start = ?,
-                   n_quote_end = ?, n_reason = ?
+                   n_quote_end = ?, n_reason = ?, n_source = ?,
+                   n_header_quote = ?, n_header_start = ?, n_header_end = ?,
+                   n_k = ?
                WHERE study_id = ?""",
             (n_total, n_treatment, n_control, n_per_condition, quote,
-             int(quote_start), int(quote_end), reason, study_id))
+             int(quote_start), int(quote_end), reason, herkunft,
+             header_quote, int(header_start), int(header_end),
+             int(k_gruppen) if k_gruppen else None, study_id))
         return cur.rowcount > 0
+
+
+def _widersprechende_armzeile(db, study_id: str) -> str:
+    """Erste Effektzeile der Studie, die schon eine Armzahl traegt.
+
+    Eine abgeleitete Armzahl darf keine gedruckte verdecken: existiert eine
+    solche Zeile, ist die Ableitung nicht die Wahrheit dieser Studie.
+    """
+    with db._conn() as conn:
+        conn.row_factory = sqlite3.Row
+        row = conn.execute(
+            """SELECT e.id FROM study_effects e
+               JOIN meta_publications p ON p.source_id = e.source_id
+               WHERE p.study_id = ?
+                 AND (COALESCE(e.n_treatment, 0) > 0
+                      OR COALESCE(e.n_control, 0) > 0)
+               LIMIT 1""", (study_id,)).fetchone()
+    return str(row["id"]) if row else ""
 
 
 def get_study_sample(db, study_id: str) -> dict:

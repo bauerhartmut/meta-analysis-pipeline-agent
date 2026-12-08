@@ -40,6 +40,7 @@ das Skript auf, statt den Code zu lesen.
 | `extraction_textauswahl_20261129.md` | `research_agent/meta/extraction.py` | wirksam, Pruefskript Exit 0 |
 | `pooling_skalen_konvertierung_20261208.md` | `research_agent/meta/pooling.py` | wirksam, Pruefskript Exit 0 |
 | `pooling_se_source_vorrang_20261208.md` | `research_agent/meta/pooling.py` | wirksam, Pruefskript Exit 0 |
+| `pooling_n_source_sensitivitaet_20261208.md` | `research_agent/meta/pooling.py` | wirksam, Pruefskript Exit 0 |
 | `database_praezisionsherkunft_20261208.md` | `research_agent/database.py` | wirksam, Pruefskript Exit 0 |
 | `extraction_se_source_20261208.md` | `research_agent/meta/extraction.py` | wirksam, Pruefskript Exit 0 |
 | `extraction_arme_skalen_20261129.md` | `research_agent/meta/extraction.py` | wirksam, Pruefskript Exit 0 |

@@ -1,0 +1,415 @@
+{
+  "zeichen": 114147,
+  "tabellen": [
+    {
+      "caption": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment",
+      "bedingungen": [
+        "AIchat_AIassistant",
+        "AIchat_teacher",
+        "human",
+        "placebo"
+      ],
+      "werte": [
+        1272,
+        1250,
+        1305,
+        1323
+      ],
+      "studie": "1",
+      "zeitpunkt": "immediate",
+      "verschoben": true
+    },
+    {
+      "caption": "Table A.3: Study 1 Balance Check: Long-Term",
+      "bedingungen": [
+        "AIchat_AIassistant",
+        "AIchat_teacher",
+        "human",
+        "placebo"
+      ],
+      "werte": [
+        836,
+        837,
+        839,
+        900
+      ],
+      "studie": "1",
+      "zeitpunkt": "long_term",
+      "verschoben": true
+    }
+  ],
+  "abgelehnte_tabellen": [
+    {
+      "caption": "Table A.1: Study 1 Conversation Statistics",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.4: Study 1 Percentage of Missing Data by Outcome and Treatment",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.5: Study 1 Treatment Effects by Outcome",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.6: Study 1 Treatment Effects comparing AI Prompts by",
+      "grund": "keine Kopfzeile mit Bedingungsspalten"
+    },
+    {
+      "caption": "Table A.7: Study 2 Conversation Statistics",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.8: Study 2 Balance Check",
+      "grund": "Kopfzeile abgeschnitten (Variable, Chat, Human, Human, Human, Placebo, Chat, Chat, P-)"
+    },
+    {
+      "caption": "Table A.9: Study 2 Percentage of Missing Data by Outcome and",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.10: Study 2 Treatment Effects by Outcome and Issue",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.11: Study 2, Pooling Across Issues",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.12: Study 2 Treatment Effects among Baseline Opponents",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    },
+    {
+      "caption": "Table A.13: Study 2, Pooling Across Issues, Among Baseline Op-",
+      "grund": "keine ganzzahlige Stichprobenzeile zur Kopfzeile"
+    }
+  ],
+  "vorher": {
+    "raw:beta": 4,
+    "raw:mean_diff": 18,
+    "abgestanden: Doppel-Extraktion widersprüchlich": 6,
+    "abgestanden: kein Standardfehler": 6
+  },
+  "nachher": {
+    "raw:beta": 4,
+    "hedges_g": 6,
+    "abgestanden: Doppel-Extraktion widersprüchlich": 6,
+    "raw:mean_diff": 12,
+    "abgestanden: kein Standardfehler": 6
+  },
+  "vererbt": [
+    {
+      "id": "b22ea3e0b7df",
+      "n_treatment": 1272,
+      "n_control": 1323,
+      "arme": [
+        "AIchat_AIassistant",
+        "placebo"
+      ],
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+    },
+    {
+      "id": "f8bb5ef914b7",
+      "n_treatment": 836,
+      "n_control": 900,
+      "arme": [
+        "AIchat_AIassistant",
+        "placebo"
+      ],
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+    },
+    {
+      "id": "f91bf3463d68",
+      "n_treatment": 1305,
+      "n_control": 1323,
+      "arme": [
+        "human",
+        "placebo"
+      ],
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+    },
+    {
+      "id": "15ce66243889",
+      "n_treatment": 839,
+      "n_control": 900,
+      "arme": [
+        "human",
+        "placebo"
+      ],
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+    },
+    {
+      "id": "a497837267d4",
+      "n_treatment": 1272,
+      "n_control": 1323,
+      "arme": [
+        "AIchat_AIassistant",
+        "placebo"
+      ],
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+    },
+    {
+      "id": "10d8aa60ef45",
+      "n_treatment": 836,
+      "n_control": 900,
+      "arme": [
+        "AIchat_AIassistant",
+        "placebo"
+      ],
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+    },
+    {
+      "id": "c1be6e92b2b2",
+      "n_treatment": 1305,
+      "n_control": 1323,
+      "arme": [
+        "human",
+        "placebo"
+      ],
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+    },
+    {
+      "id": "15bf0ea80aaf",
+      "n_treatment": 839,
+      "n_control": 900,
+      "arme": [
+        "human",
+        "placebo"
+      ],
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+    }
+  ],
+  "abgestanden": [
+    {
+      "id": "14d74e3b3b8f",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "938048339676",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "bdcda27ce70b",
+      "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
+    },
+    {
+      "id": "6e629d9f94ee",
+      "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
+    },
+    {
+      "id": "05e693711920",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "3ad0122afdfd",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "81b0dff8be37",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "def3d2586654",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "5ec5f547f1a9",
+      "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
+    },
+    {
+      "id": "40074ad383c5",
+      "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
+    },
+    {
+      "id": "dd6f57e77e91",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "37ca6dad98b1",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "9a24318ec27a",
+      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+    },
+    {
+      "id": "799383068e7b",
+      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+    },
+    {
+      "id": "34378b09a502",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "4fdbdb6129ad",
+      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+    },
+    {
+      "id": "47e5affe0e3a",
+      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+    },
+    {
+      "id": "fc74a1082acf",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "f53be6d20f04",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "b2d08dfa5ca3",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "b6d6a2dd1560",
+      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+    },
+    {
+      "id": "558e2ec46cfd",
+      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+    },
+    {
+      "id": "2cae41dde09a",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "19af69d6f00b",
+      "grund": "Zeile nennt ihre Studie nicht"
+    },
+    {
+      "id": "4bcd1e499d40",
+      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+    },
+    {
+      "id": "0179f83970c3",
+      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+    }
+  ],
+  "zeilen": 34,
+  "konvertiert": [
+    {
+      "id": "b22ea3e0b7df",
+      "vergleich": "AI chatbot vs Placebo",
+      "zeitpunkt": "immediately post-treatment",
+      "n_treatment": 1272,
+      "n_control": 1323,
+      "skala": "hedges_g",
+      "g": 0.527791532555759,
+      "se_g": 0.03993498007008897,
+      "grund": ""
+    },
+    {
+      "id": "f8bb5ef914b7",
+      "vergleich": "AI chatbot vs Placebo",
+      "zeitpunkt": "five weeks",
+      "n_treatment": 836,
+      "n_control": 900,
+      "skala": "",
+      "g": null,
+      "se_g": null,
+      "grund": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "id": "f91bf3463d68",
+      "vergleich": "Human persuasion vs Placebo",
+      "zeitpunkt": "immediately post-treatment",
+      "n_treatment": 1305,
+      "n_control": 1323,
+      "skala": "hedges_g",
+      "g": 0.43910377343126766,
+      "se_g": 0.03947095381646107,
+      "grund": ""
+    },
+    {
+      "id": "15ce66243889",
+      "vergleich": "Human persuasion vs Placebo",
+      "zeitpunkt": "five weeks",
+      "n_treatment": 839,
+      "n_control": 900,
+      "skala": "",
+      "g": null,
+      "se_g": null,
+      "grund": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "id": "a497837267d4",
+      "vergleich": "AI chatbot vs Placebo (immediately post-treatment)",
+      "zeitpunkt": "immediately post-treatment",
+      "n_treatment": 1272,
+      "n_control": 1323,
+      "skala": "hedges_g",
+      "g": 0.527791532555759,
+      "se_g": 0.03993498007008897,
+      "grund": ""
+    },
+    {
+      "id": "10d8aa60ef45",
+      "vergleich": "AI chatbot vs Placebo (five weeks later)",
+      "zeitpunkt": "five weeks later",
+      "n_treatment": 836,
+      "n_control": 900,
+      "skala": "hedges_g",
+      "g": 0.30908632983740103,
+      "se_g": 0.048299101860136286,
+      "grund": ""
+    },
+    {
+      "id": "c1be6e92b2b2",
+      "vergleich": "Human persuasion vs Placebo (immediately post-treatment)",
+      "zeitpunkt": "immediately post-treatment",
+      "n_treatment": 1305,
+      "n_control": 1323,
+      "skala": "hedges_g",
+      "g": 0.43910377343126766,
+      "se_g": 0.03947095381646107,
+      "grund": ""
+    },
+    {
+      "id": "15bf0ea80aaf",
+      "vergleich": "Human persuasion vs Placebo (five weeks later)",
+      "zeitpunkt": "five weeks later",
+      "n_treatment": 839,
+      "n_control": 900,
+      "skala": "hedges_g",
+      "g": 0.24741865626074766,
+      "se_g": 0.04815203532598308,
+      "grund": ""
+    }
+  ],
+  "publiziert": [
+    {
+      "effekt": "S002/R001",
+      "methode": "Reg b/SE -> t -> SMD",
+      "beta": null,
+      "n_treatment": 2600,
+      "n_control": 1300,
+      "autoren_g": 0.01760980916389173
+    },
+    {
+      "effekt": "S002/R002",
+      "methode": "Reg b/SE -> t -> SMD",
+      "beta": null,
+      "n_treatment": 2235,
+      "n_control": 2276,
+      "autoren_g": -0.07026697787718801
+    }
+  ],
+  "analyse": {
+    "usable": 10,
+    "groups": {
+      "binary dvs [raw:beta]": 1,
+      "immigration support index [hedges_g]": 2,
+      "immigration support index [raw:mean_diff] | T: five weeks": 1,
+      "immigration support index [raw:mean_diff] | T: immediately post-treatment": 1,
+      "pooled binary outcome [raw:mean_diff]": 1,
+      "pooled continuous outcome [raw:mean_diff]": 1,
+      "scale dvs [raw:beta]": 1
+    }
+  },
+  "studie": {
+    "n_total": null,
+    "n_treatment": null,
+    "n_control": null,
+    "n_source": ""
+  }
+}
