@@ -1,0 +1,266 @@
+{
+  "quellen": [
+    {
+      "source_id": "arxiv:2505.00036",
+      "titel": "S002 (S002.pdf)",
+      "zeichen": 114147,
+      "db_tabellen": {
+        "anzahl": 6,
+        "bloecke": [
+          {
+            "method": "text-heuristic/1",
+            "span": [
+              45018,
+              47740
+            ],
+            "caption": "(pipe table at char 45018)",
+            "ganzzahlige_zeilen": [
+              {
+                "zeile": "Participants were recruited via Prolific from December 19-24 2024. Subjects were randomly assigned to one of four experimental conditions:",
+                "werte": [
+                  19,
+                  24
+                ]
+              }
+            ]
+          },
+          {
+            "method": "text-heuristic/1",
+            "span": [
+              52500,
+              54230
+            ],
+            "caption": "(pipe table at char 52500)",
+            "ganzzahlige_zeilen": [
+              {
+                "zeile": "1272.00                1250.00    1305.00             1323.00   -",
+                "werte": [
+                  1272,
+                  1250,
+                  1305,
+                  1323
+                ]
+              }
+            ]
+          },
+          {
+            "method": "text-heuristic/1",
+            "span": [
+              54410,
+              55903
+            ],
+            "caption": "(pipe table at char 54410)",
+            "ganzzahlige_zeilen": [
+              {
+                "zeile": "836.00               837.00   839.00    900.00   -",
+                "werte": [
+                  836,
+                  837,
+                  839,
+                  900
+                ]
+              }
+            ]
+          },
+          {
+            "method": "text-heuristic/1",
+            "span": [
+              58334,
+              59338
+            ],
+            "caption": "Table A. 6: Study 1 Treatment Effects comparing AI Prompts by",
+            "ganzzahlige_zeilen": [
+              {
+                "zeile": "Participants were recruited via Prolific from March 11-12 2025. Subjects were randomly assigned first to one",
+                "werte": [
+                  11,
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "method": "text-heuristic/1",
+            "span": [
+              62178,
+              62522
+            ],
+            "caption": "(pipe table at char 62178)",
+            "ganzzahlige_zeilen": [
+              {
+                "zeile": "Immigration Chatbot                           4                 5                       95           294",
+                "werte": [
+                  95,
+                  294
+                ]
+              },
+              {
+                "zeile": "Transgender Rights                            4                 5                       88           287",
+                "werte": [
+                  88,
+                  287
+                ]
+              },
+              {
+                "zeile": "Chatbot                                       4                 5                       85           259",
+                "werte": [
+                  85,
+                  259
+                ]
+              }
+            ]
+          },
+          {
+            "method": "text-heuristic/1",
+            "span": [
+              62797,
+              63554
+            ],
+            "caption": "(pipe table at char 62797)",
+            "ganzzahlige_zeilen": []
+          }
+        ]
+      },
+      "tabellen_im_text": 13,
+      "tabellen_mit_zahlenzeile": 3,
+      "beispiele": [
+        {
+          "caption": "Table A.2:",
+          "start": 52301,
+          "kopfzeile": "pre_gun_rights             AIchat_AIassistant           AIchat_teacher       human",
+          "n_zeile": "N                                              0.50                    0.51      0.51                0.50  0.86",
+          "arm_zeilen": [
+            {
+              "zeile": "1272.00                1250.00    1305.00             1323.00   -",
+              "werte": [
+                1272,
+                1250,
+                1305,
+                1323
+              ]
+            }
+          ],
+          "label_verschoben": true
+        },
+        {
+          "caption": "Table A.3:",
+          "start": 54230,
+          "kopfzeile": "AIchat_AIassistant        AIchat_teacher       human    placebo   P-value",
+          "n_zeile": "N                                              0.51                 0.54     0.53      0.52  0.71",
+          "arm_zeilen": [
+            {
+              "zeile": "836.00               837.00   839.00    900.00   -",
+              "werte": [
+                836,
+                837,
+                839,
+                900
+              ]
+            }
+          ],
+          "label_verschoben": true
+        },
+        {
+          "caption": "Table A.8:",
+          "start": 62522,
+          "kopfzeile": "Variable                Chat   Human     Human      Human          Placebo  Chat            Chat    P-",
+          "n_zeile": "N                      0.73         0.71      0.73      0.71   756.00       0.68     0.71  0.11",
+          "arm_zeilen": [
+            {
+              "zeile": "747.00       775.00    753.00    748.00              731.00   757.00   -",
+              "werte": [
+                747,
+                775,
+                753,
+                748,
+                731,
+                757
+              ]
+            }
+          ],
+          "label_verschoben": true
+        }
+      ],
+      "armzahlen_gedruckt": true,
+      "arme_je_tabelle": [
+        4,
+        4,
+        6
+      ]
+    },
+    {
+      "source_id": "pmc:PMC12215518",
+      "titel": "S007 (S007.xml)",
+      "zeichen": 65618,
+      "db_tabellen": {
+        "anzahl": 0,
+        "bloecke": []
+      },
+      "tabellen_im_text": 0,
+      "tabellen_mit_zahlenzeile": 0,
+      "beispiele": [],
+      "armzahlen_gedruckt": false,
+      "arme_je_tabelle": []
+    },
+    {
+      "source_id": "pmc:PMC12367540",
+      "titel": "S003 (S003.xml)",
+      "zeichen": 45089,
+      "db_tabellen": {
+        "anzahl": 0,
+        "bloecke": []
+      },
+      "tabellen_im_text": 0,
+      "tabellen_mit_zahlenzeile": 0,
+      "beispiele": [],
+      "armzahlen_gedruckt": false,
+      "arme_je_tabelle": []
+    }
+  ],
+  "referenz": [
+    {
+      "effekt": "S002/R001",
+      "source_id": "arxiv:2505.00036",
+      "n_treatment": 2600,
+      "n_control": 1300,
+      "im_text_treatment": [],
+      "im_text_control": []
+    },
+    {
+      "effekt": "S002/R002",
+      "source_id": "arxiv:2505.00036",
+      "n_treatment": 2235,
+      "n_control": 2276,
+      "im_text_treatment": [],
+      "im_text_control": []
+    },
+    {
+      "effekt": "S003/R001",
+      "source_id": "pmc:PMC12367540",
+      "n_treatment": 150,
+      "n_control": 150,
+      "im_text_treatment": [],
+      "im_text_control": []
+    },
+    {
+      "effekt": "S007/R001",
+      "source_id": "pmc:PMC12215518",
+      "n_treatment": 300,
+      "n_control": 300,
+      "im_text_treatment": [
+        "300"
+      ],
+      "im_text_control": [
+        "300"
+      ]
+    },
+    {
+      "effekt": "S007/R002",
+      "source_id": "pmc:PMC12215518",
+      "n_treatment": 504,
+      "n_control": 504,
+      "im_text_treatment": [],
+      "im_text_control": []
+    }
+  ]
+}
