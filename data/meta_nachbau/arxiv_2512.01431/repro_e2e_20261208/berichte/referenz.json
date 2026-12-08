@@ -1,0 +1,154 @@
+{
+  "fall": {
+    "arxiv": "2512.01431",
+    "doi": "10.1038/s41598-025-30783-y"
+  },
+  "publiziert": {
+    "herkunft": {
+      "pool": "quellen/robustness_all_vs_peer_reviewed.csv (Zeile All Studies)",
+      "heterogenitaet": "quellen/main_forest_plot_funnel_trimm_fill.txt",
+      "egger": "quellen/main_forest_plot_funnel_egger_test.txt"
+    },
+    "k": 12,
+    "pooled": 0.0226,
+    "se": 0.036,
+    "ci_low": -0.0479,
+    "ci_high": 0.0932,
+    "z": 0.629,
+    "p": 0.5295,
+    "i2": 75.97,
+    "tau2": 0.0101,
+    "q": 40.067,
+    "df": 11,
+    "modell": "Random Effects, tau^2-Schaetzer REML (z-Intervall)",
+    "reml_im_modell": "Random-Effects Model (k = 12; tau^2 estimator: REML)",
+    "tau2_text": 0.0101,
+    "i2_text": 75.97,
+    "egger_z": 2.3698,
+    "egger_b": -0.1358,
+    "trim_fill_fehlend": 0.0
+  },
+  "effekte": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "methode": "Mean+SD",
+      "g": 0.005529910840534582,
+      "vi": 0.00564973911,
+      "se": 0.07516474645736523,
+      "n_treatment": 354,
+      "n_control": 354
+    },
+    {
+      "studie": "S002",
+      "report": "R001",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g": 0.01760980916389173,
+      "vi": 0.001153885911,
+      "se": 0.033968896228756096,
+      "n_treatment": 2600,
+      "n_control": 1300
+    },
+    {
+      "studie": "S002",
+      "report": "R002",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g": -0.07026697787718801,
+      "vi": 0.000887341872,
+      "se": 0.029788284139909773,
+      "n_treatment": 2235,
+      "n_control": 2276
+    },
+    {
+      "studie": "S003",
+      "report": "R001",
+      "methode": "OR to d",
+      "g": 0.3269015920310254,
+      "vi": 0.010405169108,
+      "se": 0.10200573076058031,
+      "n_treatment": 150,
+      "n_control": 150
+    },
+    {
+      "studie": "S003",
+      "report": "R002",
+      "methode": "OR to d",
+      "g": 0.1089051171430475,
+      "vi": 0.011053858489,
+      "se": 0.10513733156686068,
+      "n_treatment": 150,
+      "n_control": 150
+    },
+    {
+      "studie": "S004",
+      "report": "R001",
+      "methode": "Mean+SD",
+      "g": -0.0703105217587123,
+      "vi": 0.011501355707,
+      "se": 0.10724437377783508,
+      "n_treatment": 174,
+      "n_control": 174
+    },
+    {
+      "studie": "S004",
+      "report": "R002",
+      "methode": "Mean+SD",
+      "g": -0.03562176749945922,
+      "vi": 0.010364337967,
+      "se": 0.101805392622395,
+      "n_treatment": 193,
+      "n_control": 193
+    },
+    {
+      "studie": "S005",
+      "report": "R001",
+      "methode": "Mean+SD",
+      "g": -0.1313594125035403,
+      "vi": 0.001086453947,
+      "se": 0.032961400865254495,
+      "n_treatment": 1395,
+      "n_control": 2721
+    },
+    {
+      "studie": "S006",
+      "report": "R001",
+      "methode": "F to d",
+      "g": 0.1485036690959066,
+      "vi": 0.005001280138,
+      "se": 0.07071972948194867,
+      "n_treatment": 401,
+      "n_control": 401
+    },
+    {
+      "studie": "S006",
+      "report": "R002",
+      "methode": "Mean+SD",
+      "g": 0.1953951375224149,
+      "vi": 0.009072483112,
+      "se": 0.09524958326418022,
+      "n_treatment": 222,
+      "n_control": 221
+    },
+    {
+      "studie": "S007",
+      "report": "R001",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g": 0.02231818233968071,
+      "vi": 0.006667081751,
+      "se": 0.08165219991525029,
+      "n_treatment": 300,
+      "n_control": 300
+    },
+    {
+      "studie": "S007",
+      "report": "R002",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g": -0.05279434314154221,
+      "vi": 0.003969636529,
+      "se": 0.06300505161493006,
+      "n_treatment": 504,
+      "n_control": 504
+    }
+  ],
+  "hinweis": "Alle Zahlen stammen aus den Autorendateien in quellen/ (Robustheitstabelle, metafor-Ausgaben). Keine Zahl ist geschaetzt; die Einzelwerte sind mit Quellenangabe aus daten/effect_size_reconstruction.json uebernommen."
+}

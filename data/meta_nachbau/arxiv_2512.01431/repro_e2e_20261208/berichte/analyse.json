@@ -1,0 +1,2990 @@
+{
+  "k_usable": 105,
+  "k_refused": 105,
+  "prisma": {
+    "sources": 7,
+    "assessed": 7,
+    "included": 6,
+    "excluded": 1,
+    "excluded_reasons": {
+      "kein freier Volltext: OpenAlex oa_status=bronze, any_repository_has_fulltext=false": 1
+    },
+    "effects": 210,
+    "effects_with_source": 5,
+    "effects_poolable": 111,
+    "effects_aggregate": 6,
+    "effects_poolable_primary": 105,
+    "effects_disputed": 33,
+    "effects_rejected": 42,
+    "sources_without_effects": 1,
+    "min_relevance": 0.25,
+    "min_studies": 2
+  },
+  "vergleich": {
+    "k": {
+      "original": 12,
+      "harness": 105
+    },
+    "pooled": {
+      "original": 0.0226,
+      "harness": 0.5637650945172956,
+      "reml": 0.5637650945172956,
+      "hksj_variante": 0.20553548074112404
+    },
+    "se": {
+      "original": 0.036,
+      "harness": 0.10928699780874004
+    },
+    "ci_low": {
+      "original": -0.0479,
+      "harness": 0.3495625788121651
+    },
+    "ci_high": {
+      "original": 0.0932,
+      "harness": 0.7779676102224261
+    },
+    "tau2": {
+      "original": 0.0101,
+      "harness_reml": 0.9757544286965525,
+      "harness_dl": 0.01801323584394577
+    },
+    "i2": {
+      "original": 75.97,
+      "harness": 93.73006412583936
+    },
+    "q": {
+      "original": 40.067,
+      "harness": 1658.7091493008716
+    },
+    "egger_z": {
+      "original": 2.3698,
+      "harness": 4.804478207186633
+    },
+    "k_g_skala": 0
+  },
+  "pool_reml": {
+    "k": 105,
+    "pooled": 0.5637650945172956,
+    "se": 0.10928699780874004,
+    "ci_low": 0.3495625788121651,
+    "ci_high": 0.7779676102224261,
+    "tau2": 0.01801323584394577,
+    "tau2_reml": 0.9757544286965525,
+    "i2": 93.73006412583936,
+    "q": 1658.7091493008716,
+    "df": 104,
+    "pi_low": -1.407262318089156,
+    "pi_high": 2.534792507123747,
+    "method": "reml"
+  },
+  "pool_hksj": {
+    "k": 105,
+    "pooled": 0.20553548074112404,
+    "ci_low": 0.10697714221424127,
+    "ci_high": 0.3040938192680068,
+    "se_hksj": 0.049700692605985454,
+    "hksj_low": 0.10697714221424127,
+    "hksj_high": 0.3040938192680068
+  },
+  "leave_one_out": {
+    "available": true,
+    "entries": [
+      {
+        "label": "arxiv:2505.00036: Binary DVs",
+        "estimate": 0.21851420136960348,
+        "ci_low": 0.11507493494480446,
+        "ci_high": 0.3219534677944025,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Binary DVs",
+        "estimate": 0.2156517814102895,
+        "ci_low": 0.1134517232009481,
+        "ci_high": 0.3178518396196309,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance",
+        "estimate": 0.20291937264298576,
+        "ci_low": 0.10452393432505622,
+        "ci_high": 0.3013148109609153,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance",
+        "estimate": 0.20367738104323316,
+        "ci_low": 0.104833619628754,
+        "ci_high": 0.30252114245771233,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance",
+        "estimate": 0.20291937264298576,
+        "ci_low": 0.10452393432505622,
+        "ci_high": 0.3013148109609153,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance",
+        "estimate": 0.20367738104323316,
+        "ci_low": 0.104833619628754,
+        "ci_high": 0.30252114245771233,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance rate",
+        "estimate": 0.20290006167030625,
+        "ci_low": 0.10657053103606677,
+        "ci_high": 0.2992295923045457,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance rate",
+        "estimate": 0.20372412222759806,
+        "ci_low": 0.10690752905852306,
+        "ci_high": 0.30054071539667304,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance rate",
+        "estimate": 0.20444929093577888,
+        "ci_low": 0.10603364251753222,
+        "ci_high": 0.30286493935402553,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance rate",
+        "estimate": 0.20290006167030625,
+        "ci_low": 0.10657053103606677,
+        "ci_high": 0.2992295923045457,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance rate",
+        "estimate": 0.20372412222759806,
+        "ci_low": 0.10690752905852306,
+        "ci_high": 0.30054071539667304,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Compliance rate",
+        "estimate": 0.20444929093577888,
+        "ci_low": 0.10603364251753222,
+        "ci_high": 0.30286493935402553,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Difference in agreement scores (A_post - A_pre)",
+        "estimate": 0.2030600154088108,
+        "ci_low": 0.10344270551971138,
+        "ci_high": 0.30267732529791025,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (additive)",
+        "estimate": 0.1958849888347072,
+        "ci_low": 0.09810943441312728,
+        "ci_high": 0.2936605432562871,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (additive)",
+        "estimate": 0.1981611000887044,
+        "ci_low": 0.09955628247385662,
+        "ci_high": 0.2967659177035522,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (additive)",
+        "estimate": 0.21159575764798563,
+        "ci_low": 0.11115231730960788,
+        "ci_high": 0.31203919798636337,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (additive)",
+        "estimate": 0.21090871712988618,
+        "ci_low": 0.11050955167393997,
+        "ci_high": 0.3113078825858324,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (scale points)",
+        "estimate": 0.1958849888347072,
+        "ci_low": 0.09810943441312728,
+        "ci_high": 0.2936605432562871,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (scale points)",
+        "estimate": 0.20525006100961976,
+        "ci_low": 0.10505148303637704,
+        "ci_high": 0.30544863898286245,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (scale points)",
+        "estimate": 0.1981611000887044,
+        "ci_low": 0.09955628247385662,
+        "ci_high": 0.2967659177035522,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (scale points)",
+        "estimate": 0.2057027107521481,
+        "ci_low": 0.1054442926584032,
+        "ci_high": 0.305961128845893,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (scale points)",
+        "estimate": 0.21159575764798563,
+        "ci_low": 0.11115231730960788,
+        "ci_high": 0.31203919798636337,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Immigration support index (scale points)",
+        "estimate": 0.21090871712988618,
+        "ci_low": 0.11050955167393997,
+        "ci_high": 0.3113078825858324,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Indirect effect on compliance via booster density",
+        "estimate": 0.20367738104323316,
+        "ci_low": 0.104833619628754,
+        "ci_high": 0.30252114245771233,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.09662: Indirect effect on compliance via maximizer density",
+        "estimate": 0.20291937264298576,
+        "ci_low": 0.10452393432505622,
+        "ci_high": 0.3013148109609153,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Moderation: Partisan Identity x Human",
+        "estimate": 0.20610654474186765,
+        "ci_low": 0.10782478204749779,
+        "ci_high": 0.3043883074362375,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Moderation: Partisan Identity x Human-in-the-Loop",
+        "estimate": 0.20598014075328577,
+        "ci_low": 0.10721280362704286,
+        "ci_high": 0.3047474778795287,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Moderation: Partisan Identity x LLM",
+        "estimate": 0.2061440661223463,
+        "ci_low": 0.10843355194654321,
+        "ci_high": 0.3038545802981494,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Moderation: Pre-treatment policy support x Human",
+        "estimate": 0.2144096751736649,
+        "ci_low": 0.11277230288944082,
+        "ci_high": 0.31604704745788903,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Moderation: Pre-treatment policy support x LLM",
+        "estimate": 0.2134996065480481,
+        "ci_low": 0.11157731717012233,
+        "ci_high": 0.31542189592597386,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.20162119483156582,
+        "ci_low": 0.1025372965060361,
+        "ci_high": 0.30070509315709554,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.2056424918519908,
+        "ci_low": 0.10613885516697938,
+        "ci_high": 0.3051461285370022,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.20885253985427385,
+        "ci_low": 0.10960746406797613,
+        "ci_high": 0.3080976156405716,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.2040639664559647,
+        "ci_low": 0.10472790080854127,
+        "ci_high": 0.3034000321033881,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.20442783996820707,
+        "ci_low": 0.10527079860822246,
+        "ci_high": 0.30358488132819167,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.2040894765717349,
+        "ci_low": 0.10449876167134096,
+        "ci_high": 0.3036801914721288,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.2023403769490774,
+        "ci_low": 0.10313830480321731,
+        "ci_high": 0.30154244909493744,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+        "estimate": 0.20362621452780336,
+        "ci_low": 0.10469475968094244,
+        "ci_high": 0.3025576693746643,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Opponent identity identification success rate",
+        "estimate": 0.17808449441911786,
+        "ci_low": 0.08678197822600774,
+        "ci_high": 0.269387010612228,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Persuasive effectiveness (AI identity)",
+        "estimate": 0.21159575764798563,
+        "ci_low": 0.11115231730960788,
+        "ci_high": 0.31203919798636337,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Persuasive effectiveness (AI identity)",
+        "estimate": 0.21090871712988618,
+        "ci_low": 0.11050955167393997,
+        "ci_high": 0.3113078825858324,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support",
+        "estimate": 0.2061440661223463,
+        "ci_low": 0.10843355194654321,
+        "ci_high": 0.3038545802981494,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support",
+        "estimate": 0.20610654474186765,
+        "ci_low": 0.10782478204749779,
+        "ci_high": 0.3043883074362375,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support",
+        "estimate": 0.20598014075328577,
+        "ci_low": 0.10721280362704286,
+        "ci_high": 0.3047474778795287,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support",
+        "estimate": 0.2134996065480481,
+        "ci_low": 0.11157731717012233,
+        "ci_high": 0.31542189592597386,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support",
+        "estimate": 0.2144096751736649,
+        "ci_low": 0.11277230288944082,
+        "ci_high": 0.31604704745788903,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (Human-in-the-Loop vs Human)",
+        "estimate": 0.20474948594130327,
+        "ci_low": 0.10591533817116763,
+        "ci_high": 0.3035836337114389,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (Human-in-the-Loop vs Human)",
+        "estimate": 0.20581635555220776,
+        "ci_low": 0.10669778475161286,
+        "ci_high": 0.30493492635280267,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (Human-in-the-Loop vs LLM)",
+        "estimate": 0.20485197016208118,
+        "ci_low": 0.10595459320330125,
+        "ci_high": 0.3037493471208611,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (Human-in-the-Loop vs LLM)",
+        "estimate": 0.2051838374707599,
+        "ci_low": 0.10609129323615539,
+        "ci_high": 0.3042763817053644,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (LLM vs Human)",
+        "estimate": 0.20555071051156812,
+        "ci_low": 0.10645845197267367,
+        "ci_high": 0.30464296905046256,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (LLM vs Human)",
+        "estimate": 0.20640554194679483,
+        "ci_low": 0.1074157822560057,
+        "ci_high": 0.305395301637584,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (assault weapons ban)",
+        "estimate": 0.20292342873060473,
+        "ci_low": 0.10467434893469173,
+        "ci_high": 0.3011725085265177,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (assault weapons ban)",
+        "estimate": 0.20292342873060473,
+        "ci_low": 0.10467434893469173,
+        "ci_high": 0.3011725085265177,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (gun control)",
+        "estimate": 0.20292342873060473,
+        "ci_low": 0.10467434893469173,
+        "ci_high": 0.3011725085265177,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (gun control)",
+        "estimate": 0.20187788224747705,
+        "ci_low": 0.10431369270028817,
+        "ci_high": 0.2994420717946659,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (gun control)",
+        "estimate": 0.20184613894288572,
+        "ci_low": 0.1042949749263261,
+        "ci_high": 0.29939730295944533,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (multiple issues)",
+        "estimate": 0.19633338724712623,
+        "ci_low": 0.10225785488223575,
+        "ci_high": 0.2904089196120167,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (multiple polarizing issues)",
+        "estimate": 0.19633338724712623,
+        "ci_low": 0.10225785488223575,
+        "ci_high": 0.2904089196120167,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (multiple polarizing issues)",
+        "estimate": 0.19633338724712623,
+        "ci_low": 0.10225785488223575,
+        "ci_high": 0.2904089196120167,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+        "estimate": 0.20555071051156812,
+        "ci_low": 0.10645845197267367,
+        "ci_high": 0.30464296905046256,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+        "estimate": 0.20640554194679483,
+        "ci_low": 0.1074157822560057,
+        "ci_high": 0.305395301637584,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+        "estimate": 0.20485197016208118,
+        "ci_low": 0.10595459320330125,
+        "ci_high": 0.3037493471208611,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+        "estimate": 0.2051838374707599,
+        "ci_low": 0.10609129323615539,
+        "ci_high": 0.3042763817053644,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+        "estimate": 0.20474948594130327,
+        "ci_low": 0.10591533817116763,
+        "ci_high": 0.3035836337114389,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+        "estimate": 0.20581635555220776,
+        "ci_low": 0.10669778475161286,
+        "ci_high": 0.30493492635280267,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban)",
+        "estimate": 0.2027020358654535,
+        "ci_low": 0.1053558411294225,
+        "ci_high": 0.30004823060148444,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban)",
+        "estimate": 0.20293813344087092,
+        "ci_low": 0.1053538980352776,
+        "ci_high": 0.3005223688464642,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support (smoking ban)",
+        "estimate": 0.20149618141924075,
+        "ci_low": 0.10560084880965602,
+        "ci_high": 0.29739151402882547,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support difference (Human-in-the-Loop vs Huma",
+        "estimate": 0.20474948594130327,
+        "ci_low": 0.10591533817116763,
+        "ci_high": 0.3035836337114389,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support difference (Human-in-the-Loop vs Huma",
+        "estimate": 0.20581635555220776,
+        "ci_low": 0.10669778475161286,
+        "ci_high": 0.30493492635280267,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support difference (Human-in-the-Loop vs LLM)",
+        "estimate": 0.20485197016208118,
+        "ci_low": 0.10595459320330125,
+        "ci_high": 0.3037493471208611,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support difference (Human-in-the-Loop vs LLM)",
+        "estimate": 0.2051838374707599,
+        "ci_low": 0.10609129323615539,
+        "ci_high": 0.3042763817053644,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support difference (LLM vs Human)",
+        "estimate": 0.20555071051156812,
+        "ci_low": 0.10645845197267367,
+        "ci_high": 0.30464296905046256,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support difference (LLM vs Human)",
+        "estimate": 0.20640554194679483,
+        "ci_low": 0.1074157822560057,
+        "ci_high": 0.305395301637584,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support moderation by partisan identity",
+        "estimate": 0.2061440661223463,
+        "ci_low": 0.10843355194654321,
+        "ci_high": 0.3038545802981494,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support moderation by partisan identity",
+        "estimate": 0.20610654474186765,
+        "ci_low": 0.10782478204749779,
+        "ci_high": 0.3043883074362375,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support moderation by partisan identity",
+        "estimate": 0.20598014075328577,
+        "ci_low": 0.10721280362704286,
+        "ci_high": 0.3047474778795287,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support moderation by pre-treatment support",
+        "estimate": 0.2134996065480481,
+        "ci_low": 0.11157731717012233,
+        "ci_high": 0.31542189592597386,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12215518: Policy support moderation by pre-treatment support",
+        "estimate": 0.2144096751736649,
+        "ci_low": 0.11277230288944082,
+        "ci_high": 0.31604704745788903,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Pooled binary outcome (percentage points)",
+        "estimate": 0.21855879256321678,
+        "ci_low": 0.11507179959691424,
+        "ci_high": 0.32204578552951935,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Pooled binary outcome (support vs opposition/indiffe",
+        "estimate": 0.21855879256321678,
+        "ci_low": 0.11507179959691424,
+        "ci_high": 0.32204578552951935,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Pooled binary outcome (three issues)",
+        "estimate": 0.21855879256321678,
+        "ci_low": 0.11507179959691424,
+        "ci_high": 0.32204578552951935,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Pooled continuous outcome (additive index)",
+        "estimate": 0.21084588450098563,
+        "ci_low": 0.10996941718913718,
+        "ci_high": 0.3117223518128341,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Pooled continuous outcome (scale points)",
+        "estimate": 0.21084588450098563,
+        "ci_low": 0.10996941718913718,
+        "ci_high": 0.3117223518128341,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Pooled continuous outcome (three issues)",
+        "estimate": 0.21084588450098563,
+        "ci_low": 0.10996941718913718,
+        "ci_high": 0.3117223518128341,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.20162119483156582,
+        "ci_low": 0.1025372965060361,
+        "ci_high": 0.30070509315709554,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.2056424918519908,
+        "ci_low": 0.10613885516697938,
+        "ci_high": 0.3051461285370022,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.20885253985427385,
+        "ci_low": 0.10960746406797613,
+        "ci_high": 0.3080976156405716,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.2040639664559647,
+        "ci_low": 0.10472790080854127,
+        "ci_high": 0.3034000321033881,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.2040894765717349,
+        "ci_low": 0.10449876167134096,
+        "ci_high": 0.3036801914721288,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.20162119483156582,
+        "ci_low": 0.1025372965060361,
+        "ci_high": 0.30070509315709554,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.20162119483156582,
+        "ci_low": 0.1025372965060361,
+        "ci_high": 0.30070509315709554,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.2056424918519908,
+        "ci_low": 0.10613885516697938,
+        "ci_high": 0.3051461285370022,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.20885253985427385,
+        "ci_low": 0.10960746406797613,
+        "ci_high": 0.3080976156405716,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.2040639664559647,
+        "ci_low": 0.10472790080854127,
+        "ci_high": 0.3034000321033881,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds",
+        "estimate": 0.2040894765717349,
+        "ci_low": 0.10449876167134096,
+        "ci_high": 0.3036801914721288,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds (Adjusted for beliefs)",
+        "estimate": 0.2023403769490774,
+        "ci_low": 0.10313830480321731,
+        "ci_high": 0.30154244909493744,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds (Aligned opponents only)",
+        "estimate": 0.20362621452780336,
+        "ci_low": 0.10469475968094244,
+        "ci_high": 0.3025576693746643,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds (High strength topics)",
+        "estimate": 0.20442783996820707,
+        "ci_low": 0.10527079860822246,
+        "ci_high": 0.30358488132819167,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds (High strength topics)",
+        "estimate": 0.20442783996820707,
+        "ci_low": 0.10527079860822246,
+        "ci_high": 0.30358488132819167,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds (Restricted sample)",
+        "estimate": 0.20362621452780336,
+        "ci_low": 0.10469475968094244,
+        "ci_high": 0.3025576693746643,
+        "k": 104
+      },
+      {
+        "label": "pmc:PMC12367540: Post-debate agreement odds (adjusted for perception)",
+        "estimate": 0.2023403769490774,
+        "ci_low": 0.10313830480321731,
+        "ci_high": 0.30154244909493744,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Scale DVs",
+        "estimate": 0.21315104890603898,
+        "ci_low": 0.11288531556912611,
+        "ci_high": 0.31341678224295183,
+        "k": 104
+      },
+      {
+        "label": "arxiv:2505.00036: Scale DVs",
+        "estimate": 0.21224306131373663,
+        "ci_low": 0.11208167861437712,
+        "ci_high": 0.31240444401309614,
+        "k": 104
+      }
+    ],
+    "estimate": 0.20553548074112404,
+    "range": [
+      0.17808449441911786,
+      0.21855879256321678
+    ]
+  },
+  "egger": {
+    "available": true,
+    "k": 105,
+    "intercept": 2.007726324657691,
+    "se": 0.41788644636882616,
+    "t": 4.804478207186633,
+    "p": 5.291884298772145e-06,
+    "slope": 0.009534160119556193,
+    "note": ""
+  },
+  "validierung": {
+    "status": "blocked",
+    "blockers": [
+      {
+        "rule": "quote_mismatch",
+        "ids": [
+          "4d01c2cb9140"
+        ],
+        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
+      },
+      {
+        "rule": "quote_mismatch",
+        "ids": [
+          "222347f36e8b"
+        ],
+        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
+      },
+      {
+        "rule": "quote_mismatch",
+        "ids": [
+          "148d408446e5"
+        ],
+        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
+      },
+      {
+        "rule": "quote_mismatch",
+        "ids": [
+          "ff7e44522017"
+        ],
+        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
+      }
+    ],
+    "warnings": [
+      {
+        "rule": "effects_without_rob",
+        "ids": [],
+        "detail": "5 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre."
+      }
+    ],
+    "checks": {
+      "effect_quotes": {
+        "total": 210,
+        "checked": 210,
+        "unsupported": 35,
+        "unquoted_poolable": 0,
+        "vision_rows": 0,
+        "vision_unverified": 0
+      },
+      "disputed": {
+        "disputed": 33,
+        "rejected": 44
+      },
+      "rob_coverage": {
+        "without_rob": 5
+      },
+      "recovery": {
+        "lost_bodies": 0,
+        "fulltext_available": 6
+      }
+    }
+  },
+  "gruppen": {
+    "binary dvs [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "compliance [raw:other]": {
+      "k": 2,
+      "pooled": 1.2032268018514436,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": 0.0
+    },
+    "compliance rate [raw:mean_diff]": {
+      "k": 3,
+      "pooled": 6.842377195950062,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": 75.53804483196396
+    },
+    "difference in agreement scores [raw:mean_diff]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "immigration support index [raw:mean_diff] | T: five weeks": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "immigration support index [raw:mean_diff] | T: immediately post-treatment": {
+      "k": 3,
+      "pooled": 0.23784439003682595,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": 97.6432743153704
+    },
+    "moderation partisan identity x human [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "moderation partisan identity x human in the loop [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "moderation partisan identity x llm [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "moderation pre treatment policy support x human [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "moderation pre treatment policy support x llm [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "opponent identity identification success rate [raw:other]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "policy support [raw:mean_diff]": {
+      "k": 3,
+      "pooled": 2.7255769529191785,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": 0.0
+    },
+    "policy support difference [raw:mean_diff]": {
+      "k": 6,
+      "pooled": 0.344322985752043,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": 8.19124584170821
+    },
+    "pooled binary outcome [raw:mean_diff]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "pooled continuous outcome [raw:mean_diff]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "post debate agreement odds [log_ratio] | Adjustierung: adjusted": {
+      "k": 4,
+      "pooled": 0.2536831675276956,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": 65.70412579976302
+    },
+    "post debate agreement odds [log_ratio] | Adjustierung: unadjusted": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    },
+    "scale dvs [raw:beta]": {
+      "k": 1,
+      "pooled": null,
+      "ci_low": null,
+      "ci_high": null,
+      "i2": null
+    }
+  },
+  "abgleich": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "methode": "Mean+SD",
+      "g_original": 0.005529910840534582,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": null,
+      "status": "gelesen, aber wertfremd (andere Kennzahl)",
+      "ursache": "Extraktion/Interpretation"
+    },
+    {
+      "studie": "S002",
+      "report": "R001",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g_original": 0.01760980916389173,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": 0.018,
+      "status": "Rohwert b/M_diff richtig gelesen, keine g-Skala",
+      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+    },
+    {
+      "studie": "S002",
+      "report": "R002",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g_original": -0.07026697787718801,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": -0.059,
+      "status": "Rohwert b/M_diff richtig gelesen, keine g-Skala",
+      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+    },
+    {
+      "studie": "S003",
+      "report": "R001",
+      "methode": "OR to d",
+      "g_original": 0.3269015920310254,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": 1.812,
+      "status": "Rohwert OR richtig gelesen, keine g-Skala",
+      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+    },
+    {
+      "studie": "S003",
+      "report": "R002",
+      "methode": "OR to d",
+      "g_original": 0.1089051171430475,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": 1.219,
+      "status": "Rohwert OR richtig gelesen, keine g-Skala",
+      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+    },
+    {
+      "studie": "S004",
+      "report": "R001",
+      "methode": "Mean+SD",
+      "g_original": -0.0703105217587123,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": null,
+      "status": "gelesen, aber verworfen: Plausibilitätsgate: Fallzahl je Arm nicht berichtet",
+      "ursache": "Parsing/Armzuordnung (Fallzahl je Arm fehlt)"
+    },
+    {
+      "studie": "S004",
+      "report": "R002",
+      "methode": "Mean+SD",
+      "g_original": -0.03562176749945922,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": null,
+      "status": "gelesen, aber verworfen: Plausibilitätsgate: Fallzahl je Arm nicht berichtet",
+      "ursache": "Parsing/Armzuordnung (Fallzahl je Arm fehlt)"
+    },
+    {
+      "studie": "S005",
+      "report": "R001",
+      "methode": "Mean+SD",
+      "g_original": -0.1313594125035403,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": null,
+      "status": "nicht extrahiert",
+      "ursache": "Parsing/24k-Fenster"
+    },
+    {
+      "studie": "S006",
+      "report": "R001",
+      "methode": "F to d",
+      "g_original": 0.1485036690959066,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": null,
+      "status": "Quelle fehlt",
+      "ursache": "Volltext-Beschaffung"
+    },
+    {
+      "studie": "S006",
+      "report": "R002",
+      "methode": "Mean+SD",
+      "g_original": 0.1953951375224149,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": null,
+      "status": "Quelle fehlt",
+      "ursache": "Volltext-Beschaffung"
+    },
+    {
+      "studie": "S007",
+      "report": "R001",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g_original": 0.02231818233968071,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": 0.26,
+      "status": "Rohwert b/M_diff richtig gelesen, keine g-Skala",
+      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+    },
+    {
+      "studie": "S007",
+      "report": "R002",
+      "methode": "Reg b/SE -> t -> SMD",
+      "g_original": -0.05279434314154221,
+      "g_harness": null,
+      "skala_harness": "",
+      "rohwert_harness": -0.52,
+      "status": "Rohwert b/M_diff richtig gelesen, keine g-Skala",
+      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+    }
+  ],
+  "fenster": [
+    {
+      "studie": "S001",
+      "report": "R001",
+      "g": 0.005529910840534582,
+      "text_zeichen": 135120,
+      "fenster_zeichen": 23053,
+      "anker": [
+        "0.6752",
+        "0.68",
+        "67.52",
+        "0.2021",
+        "0.20",
+        "20.21",
+        "0.5991",
+        "0.60"
+      ],
+      "im_fenster": [
+        "67.52",
+        "20.21",
+        "0.60",
+        "59.91",
+        "19.44",
+        "5.06"
+      ],
+      "im_text": [
+        "67.52",
+        "0.20",
+        "20.21",
+        "0.60",
+        "59.91",
+        "19.44",
+        "5.06"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S002",
+      "report": "R001",
+      "g": 0.01760980916389173,
+      "text_zeichen": 114147,
+      "fenster_zeichen": 22927,
+      "anker": [
+        "0.027",
+        "0.03",
+        "2.70",
+        "0.014",
+        "0.01",
+        "1.40",
+        "0.601",
+        "0.60"
+      ],
+      "im_fenster": [
+        "0.027",
+        "0.03",
+        "2.70",
+        "0.01",
+        "0.601",
+        "0.60"
+      ],
+      "im_text": [
+        "0.027",
+        "0.03",
+        "2.70",
+        "0.014",
+        "0.01",
+        "0.601",
+        "0.60"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S002",
+      "report": "R002",
+      "g": -0.07026697787718801,
+      "text_zeichen": 114147,
+      "fenster_zeichen": 22927,
+      "anker": [
+        "0.025",
+        "0.03",
+        "2.50",
+        "-0.059",
+        "-0.06",
+        "5.90",
+        "0.018",
+        "0.02"
+      ],
+      "im_fenster": [
+        "0.025",
+        "0.03",
+        "0.018",
+        "0.02"
+      ],
+      "im_text": [
+        "0.025",
+        "0.03",
+        "-0.059",
+        "0.018",
+        "0.02"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S003",
+      "report": "R001",
+      "g": 0.3269015920310254,
+      "text_zeichen": 45089,
+      "fenster_zeichen": 23832,
+      "anker": [
+        "1.812",
+        "1.81",
+        "181.20",
+        "1.26",
+        "126.00",
+        "2.607",
+        "2.61",
+        "260.70"
+      ],
+      "im_fenster": [],
+      "im_text": [],
+      "lage": "im Text nicht auffindbar",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S003",
+      "report": "R002",
+      "g": 0.1089051171430475,
+      "text_zeichen": 45089,
+      "fenster_zeichen": 23832,
+      "anker": [
+        "1.219",
+        "1.22",
+        "121.90",
+        "0.838",
+        "0.84",
+        "83.80",
+        "1.773",
+        "1.77"
+      ],
+      "im_fenster": [
+        "0.3",
+        "0.30"
+      ],
+      "im_text": [
+        "0.3",
+        "0.30"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S004",
+      "report": "R001",
+      "g": -0.0703105217587123,
+      "text_zeichen": 87876,
+      "fenster_zeichen": 23191,
+      "anker": [
+        "4.17",
+        "417.00",
+        "0.62",
+        "62.00",
+        "4.21",
+        "421.00",
+        "0.51",
+        "51.00"
+      ],
+      "im_fenster": [
+        "4.17",
+        "0.62",
+        "4.21",
+        "0.51",
+        "0.34"
+      ],
+      "im_text": [
+        "4.17",
+        "0.62",
+        "4.21",
+        "0.51",
+        "0.34"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S004",
+      "report": "R002",
+      "g": -0.03562176749945922,
+      "text_zeichen": 87876,
+      "fenster_zeichen": 23191,
+      "anker": [
+        "3.85",
+        "385.00",
+        "0.87",
+        "87.00",
+        "3.88",
+        "388.00",
+        "0.81",
+        "81.00"
+      ],
+      "im_fenster": [
+        "0.87"
+      ],
+      "im_text": [
+        "3.85",
+        "0.87",
+        "3.88",
+        "0.81",
+        "0.07"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S005",
+      "report": "R001",
+      "g": -0.1313594125035403,
+      "text_zeichen": 27597,
+      "fenster_zeichen": 23573,
+      "anker": [
+        "51.72",
+        "5172.00",
+        "30.75",
+        "3075.00",
+        "55.63",
+        "5563.00",
+        "29.24",
+        "2924.00"
+      ],
+      "im_fenster": [],
+      "im_text": [
+        "0.7"
+      ],
+      "lage": "nur im Volltext (ausserhalb des Fensters)",
+      "ausserhalb_fenster": true
+    },
+    {
+      "studie": "S006",
+      "report": "R001",
+      "g": 0.1485036690959066,
+      "text_zeichen": 0,
+      "fenster_zeichen": 0,
+      "anker": [
+        "4.43",
+        "443.00"
+      ],
+      "im_fenster": [],
+      "im_text": [],
+      "lage": "im Text nicht auffindbar",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S006",
+      "report": "R002",
+      "g": 0.1953951375224149,
+      "text_zeichen": 0,
+      "fenster_zeichen": 0,
+      "anker": [
+        "3.61",
+        "361.00",
+        "0.93",
+        "93.00",
+        "3.42",
+        "342.00",
+        "1.01",
+        "101.00"
+      ],
+      "im_fenster": [],
+      "im_text": [],
+      "lage": "im Text nicht auffindbar",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S007",
+      "report": "R001",
+      "g": 0.02231818233968071,
+      "text_zeichen": 65618,
+      "fenster_zeichen": 23292,
+      "anker": [
+        "0.95",
+        "95.00",
+        "0.26",
+        "26.00",
+        "0.787",
+        "0.79",
+        "78.70"
+      ],
+      "im_fenster": [
+        "0.95",
+        "0.26",
+        "0.787",
+        "0.79"
+      ],
+      "im_text": [
+        "0.95",
+        "0.26",
+        "0.787",
+        "0.79"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    },
+    {
+      "studie": "S007",
+      "report": "R002",
+      "g": -0.05279434314154221,
+      "text_zeichen": 65618,
+      "fenster_zeichen": 23292,
+      "anker": [
+        "0.62",
+        "62.00",
+        "-0.52",
+        "52.00",
+        "0.403",
+        "0.40",
+        "40.30"
+      ],
+      "im_fenster": [
+        "0.403",
+        "0.40"
+      ],
+      "im_text": [
+        "0.403",
+        "0.40"
+      ],
+      "lage": "im Fenster",
+      "ausserhalb_fenster": false
+    }
+  ],
+  "refused": [
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 12.2,
+      "effect_type": "mean_diff",
+      "quote_start": 24268,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 7.8,
+      "effect_type": "mean_diff",
+      "quote_start": 24640,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -15.1,
+      "effect_type": "mean_diff",
+      "quote_start": 26980,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -7.8,
+      "effect_type": "mean_diff",
+      "quote_start": 25533,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 8.3,
+      "effect_type": "mean_diff",
+      "quote_start": 30406,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -17.5,
+      "effect_type": "mean_diff",
+      "quote_start": 30909,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 12.2,
+      "effect_type": "mean_diff",
+      "quote_start": 24268,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 7.8,
+      "effect_type": "mean_diff",
+      "quote_start": 24640,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -15.1,
+      "effect_type": "mean_diff",
+      "quote_start": 26980,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -7.8,
+      "effect_type": "mean_diff",
+      "quote_start": 27206,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 8.3,
+      "effect_type": "mean_diff",
+      "quote_start": 30406,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -17.5,
+      "effect_type": "mean_diff",
+      "quote_start": 30909,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 12.2,
+      "effect_type": "mean_diff",
+      "quote_start": 24268,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 7.8,
+      "effect_type": "mean_diff",
+      "quote_start": 24640,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -15.1,
+      "effect_type": "mean_diff",
+      "quote_start": 26980,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -7.8,
+      "effect_type": "mean_diff",
+      "quote_start": 27206,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 8.3,
+      "effect_type": "mean_diff",
+      "quote_start": 30406,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Accuracy",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Accuracy",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": -17.5,
+      "effect_type": "mean_diff",
+      "quote_start": 30909,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "osf:c3549: Attitudes toward Skin Protection",
+      "source_id": "osf:c3549",
+      "outcome": "Attitudes toward Skin Protection",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attitudes toward Skin Protection",
+      "source_id": "osf:c3549",
+      "outcome": "Attitudes toward Skin Protection",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attitudes towards character (Nimuk)",
+      "source_id": "osf:c3549",
+      "outcome": "Attitudes towards character (Nimuk)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attitudes towards character (Nimuk)",
+      "source_id": "osf:c3549",
+      "outcome": "Attitudes towards character (Nimuk)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attitudes towards character (Noni)",
+      "source_id": "osf:c3549",
+      "outcome": "Attitudes towards character (Noni)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attitudes towards character (Noni)",
+      "source_id": "osf:c3549",
+      "outcome": "Attitudes towards character (Noni)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Individual Cause",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Individual Cause",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Individual Cause",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Individual Cause",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Individual Solution",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Individual Solution",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Individual Solution",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Individual Solution",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Social Cause",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Social Cause",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Social Cause",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Social Cause",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Social Solution",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Social Solution",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Attribution - Social Solution",
+      "source_id": "osf:c3549",
+      "outcome": "Attribution - Social Solution",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Behavioral Intention",
+      "source_id": "osf:c3549",
+      "outcome": "Behavioral Intention",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Behavioral Intention",
+      "source_id": "osf:c3549",
+      "outcome": "Behavioral Intention",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 29617,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 29799,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 6.5,
+      "effect_type": "mean_diff",
+      "quote_start": 30001,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 7.61,
+      "effect_type": "mean_diff",
+      "quote_start": 19529,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 10.31,
+      "effect_type": "mean_diff",
+      "quote_start": 20544,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 3.48,
+      "effect_type": "mean_diff",
+      "quote_start": 21536,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 29617,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 29799,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 6.5,
+      "effect_type": "mean_diff",
+      "quote_start": 30001,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 29617,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 29799,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "arxiv:2505.09662: Compliance rate",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Compliance rate",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 6.5,
+      "effect_type": "mean_diff",
+      "quote_start": 30001,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "osf:c3549: Counterarguing",
+      "source_id": "osf:c3549",
+      "outcome": "Counterarguing",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Counterarguing",
+      "source_id": "osf:c3549",
+      "outcome": "Counterarguing",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "pmc:PMC12367540: Difference in agreement scores (A_post - A_pre)",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Difference in agreement scores (A_post - A_pre)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.36,
+      "effect_type": "mean_diff",
+      "quote_start": 17607,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12367540: Difference in agreement scores (A_post - A_pre)",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Difference in agreement scores (A_post - A_pre)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.36,
+      "effect_type": "mean_diff",
+      "quote_start": 17607,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.00036: Immigration support index (additive)",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Immigration support index (additive)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.206,
+      "effect_type": "mean_diff",
+      "quote_start": 18730,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.00036: Immigration support index (additive)",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Immigration support index (additive)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.196,
+      "effect_type": "mean_diff",
+      "quote_start": 18885,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.00036: Immigration support index (additive)",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Immigration support index (additive)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.363,
+      "effect_type": "mean_diff",
+      "quote_start": 18730,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.00036: Immigration support index (additive)",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Immigration support index (additive)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.206,
+      "effect_type": "mean_diff",
+      "quote_start": 18730,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.00036: Immigration support index (additive)",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Immigration support index (additive)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.349,
+      "effect_type": "mean_diff",
+      "quote_start": 18885,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.00036: Immigration support index (additive)",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Immigration support index (additive)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.196,
+      "effect_type": "mean_diff",
+      "quote_start": 18885,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic Complexity",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic Complexity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.37,
+      "effect_type": "mean_diff",
+      "quote_start": 48619,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic Complexity",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic Complexity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.26,
+      "effect_type": "mean_diff",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Kein verifizierter Beleg (Zitat-Span fehlt)"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic Complexity",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic Complexity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.1,
+      "effect_type": "mean_diff",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Kein verifizierter Beleg (Zitat-Span fehlt)"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic Complexity",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic Complexity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.37,
+      "effect_type": "mean_diff",
+      "quote_start": 48619,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic Complexity",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic Complexity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.26,
+      "effect_type": "mean_diff",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Kein verifizierter Beleg (Zitat-Span fehlt)"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic Complexity",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic Complexity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.1,
+      "effect_type": "mean_diff",
+      "quote_start": 48701,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.09662: Linguistic complexity (Difficult Words)",
+      "source_id": "arxiv:2505.09662",
+      "outcome": "Linguistic complexity (Difficult Words)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.37,
+      "effect_type": "mean_diff",
+      "quote_start": 48619,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Odds of higher post-debate agreement",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "or",
+      "quote_start": 18661,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Odds of higher post-debate agreement",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "or",
+      "quote_start": 18661,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "osf:c3549: Perceived Severity",
+      "source_id": "osf:c3549",
+      "outcome": "Perceived Severity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Perceived Severity",
+      "source_id": "osf:c3549",
+      "outcome": "Perceived Severity",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Perceived Susceptibility",
+      "source_id": "osf:c3549",
+      "outcome": "Perceived Susceptibility",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Perceived Susceptibility",
+      "source_id": "osf:c3549",
+      "outcome": "Perceived Susceptibility",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Policy Support",
+      "source_id": "osf:c3549",
+      "outcome": "Policy Support",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Policy Support",
+      "source_id": "osf:c3549",
+      "outcome": "Policy Support",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (Human-in-the-Loop vs Human)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (Human-in-the-Loop vs Human)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.56,
+      "effect_type": "mean_diff",
+      "quote_start": 16737,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Übersichtsarbeit ('Meta-analysis'), keine Primärstudie"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (Human-in-the-Loop vs LLM)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (Human-in-the-Loop vs LLM)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.94,
+      "effect_type": "mean_diff",
+      "quote_start": 16233,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Übersichtsarbeit ('Meta-analysis'), keine Primärstudie"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (gun control)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (gun control)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.35,
+      "effect_type": "mean_diff",
+      "quote_start": 15155,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (gun control)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (gun control)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.35,
+      "effect_type": "mean_diff",
+      "quote_start": 15836,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (gun control)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (gun control)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.35,
+      "effect_type": "mean_diff",
+      "quote_start": 15155,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (gun control)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (gun control)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 2.35,
+      "effect_type": "mean_diff",
+      "quote_start": 15836,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban and gun control)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.94,
+      "effect_type": "mean_diff",
+      "quote_start": 16233,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Übersichtsarbeit ('Meta-analysis'), keine Primärstudie"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban and gun control)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban and gun control)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.56,
+      "effect_type": "mean_diff",
+      "quote_start": 16737,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Übersichtsarbeit ('Meta-analysis'), keine Primärstudie"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 3.62,
+      "effect_type": "mean_diff",
+      "quote_start": 13646,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 3.36,
+      "effect_type": "mean_diff",
+      "quote_start": 15155,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 5.04,
+      "effect_type": "mean_diff",
+      "quote_start": 15836,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 3.62,
+      "effect_type": "mean_diff",
+      "quote_start": 13646,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 3.36,
+      "effect_type": "mean_diff",
+      "quote_start": 15155,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support (smoking ban)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support (smoking ban)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 5.04,
+      "effect_type": "mean_diff",
+      "quote_start": 15836,
+      "disputed": 1,
+      "extraction_kind": "llm",
+      "reason": "Doppel-Extraktion widersprüchlich"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support difference (Human-in-the-Loop vs Huma",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support difference (Human-in-the-Loop vs Human)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.56,
+      "effect_type": "mean_diff",
+      "quote_start": 16737,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Übersichtsarbeit ('Meta-analysis'), keine Primärstudie"
+    },
+    {
+      "label": "pmc:PMC12215518: Policy support difference (Human-in-the-Loop vs LLM)",
+      "source_id": "pmc:PMC12215518",
+      "outcome": "Policy support difference (Human-in-the-Loop vs LLM)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 0.94,
+      "effect_type": "mean_diff",
+      "quote_start": 16233,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Übersichtsarbeit ('Meta-analysis'), keine Primärstudie"
+    },
+    {
+      "label": "pmc:PMC12367540: Post-debate agreement odds (Low strength topics)",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Post-debate agreement odds (Low strength topics)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "or",
+      "quote_start": 18661,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "pmc:PMC12367540: Post-debate agreement odds (Low strength topics)",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Post-debate agreement odds (Low strength topics)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "or",
+      "quote_start": 18661,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "pmc:PMC12367540: Post-debate agreement odds (Medium strength topics)",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Post-debate agreement odds (Medium strength topics)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "or",
+      "quote_start": 18661,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "pmc:PMC12367540: Post-debate agreement odds (Medium strength topics)",
+      "source_id": "pmc:PMC12367540",
+      "outcome": "Post-debate agreement odds (Medium strength topics)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "or",
+      "quote_start": 18661,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "osf:c3549: Psychological Reactance",
+      "source_id": "osf:c3549",
+      "outcome": "Psychological Reactance",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Psychological Reactance",
+      "source_id": "osf:c3549",
+      "outcome": "Psychological Reactance",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Self - Referencing",
+      "source_id": "osf:c3549",
+      "outcome": "Self - Referencing",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Self - Referencing",
+      "source_id": "osf:c3549",
+      "outcome": "Self - Referencing",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Story - Consistent Beliefs",
+      "source_id": "osf:c3549",
+      "outcome": "Story - Consistent Beliefs",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Story - Consistent Beliefs",
+      "source_id": "osf:c3549",
+      "outcome": "Story - Consistent Beliefs",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "arxiv:2505.00036: Support for in-state college tuition",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Support for in-state college tuition",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 13.0,
+      "effect_type": "mean_diff",
+      "quote_start": 25704,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.00036: Support for in-state college tuition",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Support for in-state college tuition",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 5.0,
+      "effect_type": "mean_diff",
+      "quote_start": 25704,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.00036: Support for in-state college tuition",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Support for in-state college tuition",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 13.0,
+      "effect_type": "mean_diff",
+      "quote_start": 25704,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.00036: Support for in-state college tuition",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Support for in-state college tuition",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 5.0,
+      "effect_type": "mean_diff",
+      "quote_start": 25704,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.00036: Support for in-state college tuition (percentage poi",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Support for in-state college tuition (percentage points)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 13.0,
+      "effect_type": "mean_diff",
+      "quote_start": 25704,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "arxiv:2505.00036: Support for in-state college tuition (percentage poi",
+      "source_id": "arxiv:2505.00036",
+      "outcome": "Support for in-state college tuition (percentage points)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": 5.0,
+      "effect_type": "mean_diff",
+      "quote_start": 25704,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "kein Standardfehler"
+    },
+    {
+      "label": "osf:c3549: Transportation",
+      "source_id": "osf:c3549",
+      "outcome": "Transportation",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "osf:c3549: Transportation",
+      "source_id": "osf:c3549",
+      "outcome": "Transportation",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "",
+      "quote_start": -1,
+      "disputed": 0,
+      "extraction_kind": "deterministic",
+      "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    }
+  ],
+  "skalen": {
+    "raw:beta": 23,
+    "raw:other": 3,
+    "raw:mean_diff": 54,
+    "log_ratio": 25,
+    "verworfen: Doppel-Extraktion widersprüchlich": 33,
+    "verworfen: kein Standardfehler": 21,
+    "verworfen: Plausibilitätsgate: Fallzahl je Arm nich": 32,
+    "verworfen: Plausibilitätsgate: kein Effektwert gele": 10,
+    "verworfen: Kein verifizierter Beleg (Zitat-Span feh": 3,
+    "verworfen: Übersichtsarbeit ('Meta-analysis'), kein": 6
+  },
+  "vergleichspool": null
+}

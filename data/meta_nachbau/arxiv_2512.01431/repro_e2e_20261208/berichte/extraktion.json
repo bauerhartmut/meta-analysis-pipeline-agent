@@ -1,0 +1,66 @@
+{
+  "topic": "Ueberzeugungskraft von Large Language Models gegenueber menschlichen Kommunikatoren: Effekt KI-generierter Botschaften auf Compliance, Attitudenaenderung und Politikunterstuetzung",
+  "db": "data/meta_nachbau/arxiv_2512.01431/repro_e2e_20261208/lauf.db",
+  "modell": "gwdg/qwen3.5-397b-a17b",
+  "text_budget": 24000,
+  "doppelpass": true,
+  "dokumente": [
+    {
+      "id": "S001",
+      "source_id": "arxiv:2505.09662",
+      "zeichen": 135120,
+      "tabellenbloecke": 5,
+      "modellaufrufe": 3,
+      "zeilen": 49,
+      "fehlschlag": ""
+    },
+    {
+      "id": "S002",
+      "source_id": "arxiv:2505.00036",
+      "zeichen": 114147,
+      "tabellenbloecke": 6,
+      "modellaufrufe": 3,
+      "zeilen": 34,
+      "fehlschlag": ""
+    },
+    {
+      "id": "S003",
+      "source_id": "pmc:PMC12367540",
+      "zeichen": 45089,
+      "tabellenbloecke": 0,
+      "modellaufrufe": 3,
+      "zeilen": 35,
+      "fehlschlag": ""
+    },
+    {
+      "id": "S004",
+      "source_id": "osf:c3549",
+      "zeichen": 87876,
+      "tabellenbloecke": 3,
+      "modellaufrufe": 2,
+      "zeilen": 32,
+      "fehlschlag": ""
+    },
+    {
+      "id": "S005",
+      "source_id": "pmc:PMC10878360",
+      "zeichen": 27597,
+      "tabellenbloecke": 2,
+      "modellaufrufe": 2,
+      "zeilen": 0,
+      "fehlschlag": ""
+    },
+    {
+      "id": "S007",
+      "source_id": "pmc:PMC12215518",
+      "zeichen": 65618,
+      "tabellenbloecke": 0,
+      "modellaufrufe": 3,
+      "zeilen": 60,
+      "fehlschlag": ""
+    }
+  ],
+  "modellaufrufe_gesamt": 17,
+  "tokens_gesamt": 171562,
+  "fehler": 0
+}

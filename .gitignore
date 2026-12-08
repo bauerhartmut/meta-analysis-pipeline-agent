@@ -235,3 +235,6 @@ benchmark_v2/runs/*/texts/
 
 # Aus Europe PMC geladene JATS-Volltexte: artikelabhaengige Lizenz, nur Cache
 benchmark_v2/sources/jats_xml/
+
+# Volltexte der Nachbau-Faelle bleiben lokal (Primaertexte, nicht versioniert)
+data/meta_nachbau/**/fulltext/

@@ -1,0 +1,51 @@
+# End-to-End-Reproduktion arXiv 2512.01431 - Zusammenfassung
+
+Fall: Hoelbling, Maier & Feuerriegel (2025), *A meta-analysis of the persuasive power of large language models*, arXiv:2512.01431, DOI 10.1038/s41598-025-30783-y; Originalmodell: Random Effects, tau^2-Schaetzer REML (z-Intervall), k = 12. Lauf: `scripts/repro_e2e_2512.py`, isolierte DB `data/meta_nachbau/arxiv_2512.01431/repro_e2e_20261208/lauf.db`.
+
+## Ergebnis in einem Satz
+
+Die Pipeline laeuft und liefert einen Pool - aber **nicht den publizierten**: von 12 Effekten steht **keiner** auf der Hedges'-g-Skala (k = 0), sodass sich der publizierte Wert g = 0.0226 nicht nachrechnen laesst.
+
+## Was gelaufen ist
+
+| Schritt | Ergebnis |
+|---|---|
+| 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet |
+| 2 Isolation | eigene DB, 6 Volltexte, Referenz aus Autorendaten |
+| 3 Extraktion | 17 Modellaufrufe, 171562 Tokens, 0 Fehler |
+| 3 Gates | 210 Zeilen, 105 nutzbar, 33 diskrepant, 42 vom Plausibilitaetsgate verworfen, Validierung `blocked` |
+| 4 Abgleich | 12 Effekte klassifiziert (siehe `03_abgleich_audit.md`) |
+
+## Kennzahlen
+
+| Kennzahl | Original | Harness |
+|---|---|---|
+| k | 12 | 0 auf g-Skala (105 nutzbare Zeilen gesamt) |
+| Gepoolter Effekt | 0.0226 | nicht berechenbar (k < 2) |
+| 95 %-KI | [-0.0479; 0.0932] | - |
+| tau^2 | 0.0101 | - |
+| I^2 | 75.97 % | - |
+
+## Wohin die zwoelf Effekte gegangen sind
+
+| Kategorie | Anzahl |
+|---|---|
+| Statistik-Modell (Skalenkonvertierung fehlt) | 6 |
+| Parsing/Armzuordnung (Fallzahl je Arm fehlt) | 2 |
+| Volltext-Beschaffung | 2 |
+| Extraktion/Interpretation | 1 |
+| Parsing/24k-Fenster | 1 |
+
+6 der zwoelf Effekte hat der Harness als **gedruckten Rohwert richtig gelesen** (b = -0,059; OR 1,812; b = 0,26 ...). Was fehlt, ist die Umrechnung dieser Rohwerte in eine gemeinsame Skala - nicht das Lesen.
+
+## Drei Befunde mit Dateiverweis
+
+1. **Keine Skalenkonvertierung.** `meta/pooling.py:standardize` reicht `mean_diff`, `beta` und `or` als Rohskala bzw. Log-Odds durch. Ohne `n` oder eine gedruckte Streuung entsteht aus `M (SD)` kein g; deshalb steht der ganze Lauf auf `raw:*`.
+2. **Armzeilen ohne Fallzahl.** `meta/deterministic.py` liest Mittelwerte und Streuungen korrekt, hat aber keine Fallzahl je Arm; `check_plausibility` verwirft die Zeilen (32 in S004). Die beiden S004-Effekte sind damit rechnerisch vorhanden, aber nicht poolbar.
+3. **Zitat-Span versetzt.** `meta/deterministic.py:124-126` speichert `quote=roh.strip()` mit `quote_start=pos` ueber die ungestrippte Zeile. Vier S002-Zeilen tragen deshalb Spans, die die Verifikation nicht reproduziert - das ist der Blocker im Validierungsstatus.
+
+## Empfehlung
+
+1. **Skalenkonvertierung als eigenes Modul** (Rohwert + Streuung + n -> Hedges' g mit J-Korrektur, OR -> d ueber log OR). Sie ist der einzige Grund, warum hier kein g entsteht; alles andere ist gelaufen.
+2. **Fallzahl aus dem Methodenteil deterministisch lesen** ("a sample of 174 participants"), damit die Armzeilen poolbar werden.
+3. **Span-Fehler in `meta/deterministic.py` beheben** (`quote_start=pos + len(roh) - len(roh.lstrip())`); das raeumt den Validierungsblocker ohne jede Modellaenderung.

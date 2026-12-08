@@ -1,0 +1,28 @@
+{
+  "arxiv_id": "2512.01431",
+  "doi": "10.1038/s41598-025-30783-y",
+  "titel": "A meta-analysis of the persuasive power of large language models",
+  "arxiv_veroeffentlicht": "",
+  "k_studien": 7,
+  "k_effekte": 12,
+  "kriterium_k_5_bis_15": true,
+  "kriterium_quantitativ": true,
+  "volltext_quote": 0.8571,
+  "kriterium_volltext_80": true,
+  "geladen": [
+    "S001",
+    "S002",
+    "S003",
+    "S004",
+    "S005",
+    "S007"
+  ],
+  "fehlend": [
+    {
+      "id": "S006",
+      "zitat": "Karinshak et al. 2023",
+      "grund": "keine_offene_kopie_bekannt"
+    }
+  ],
+  "gewaehlt": true
+}
