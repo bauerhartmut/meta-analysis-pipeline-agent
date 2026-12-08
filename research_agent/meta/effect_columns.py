@@ -440,6 +440,9 @@ def store_direct_effects(db, source_id: str, source_text_id: str,
             "effect_type": kind,
             "effect": float(candidate["effect"]),
             "se": float(se),
+            # Die Tabellenspalte ist ein Intervall, kein SE: der Wert entsteht
+            # hier aus den Grenzen und wird als solcher gekennzeichnet.
+            "se_source": "derived_from_ci",
             "ci_low": float(candidate["ci_low"]),
             "ci_high": float(candidate["ci_high"]),
             "ci_level": float(candidate.get("ci_level") or 0.95),

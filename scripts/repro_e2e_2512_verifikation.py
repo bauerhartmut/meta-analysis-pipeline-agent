@@ -173,6 +173,12 @@ def konvertiere(db: Database) -> dict:
             if g_gedruckt is not None:
                 abw_gedruckt = abs(g_gedruckt - referenz)
 
+        # Herkunft der Praezision (Teil A): die Zahl in der DB ist aus dem
+        # Intervall gerechnet, die Autorentabelle druckt sie. Ohne diese
+        # Auskunft ist der Unterschied von 2e-4 nicht zuzuordnen.
+        herkunft_db = str(row.get("se_source") or "")
+        herkunft_soll = "reported" if se_gedruckt is not None else ""
+
         # Derselbe Weg durch die Pipeline: Zeile mit Fallzahl anreichern.
         angereichert = dict(row, n_treatment=n1, n_control=n2)
         est, _, scale, reason = pooling.standardize(angereichert)
@@ -187,6 +193,7 @@ def konvertiere(db: Database) -> dict:
             "abweichung": (abs(conv.g - referenz) if conv.g is not None else None),
             "se_gedruckt": se_gedruckt, "g_mit_gedrucktem_se": g_gedruckt,
             "abweichung_gedruckt": abw_gedruckt,
+            "se_source_db": herkunft_db, "se_source_soll": herkunft_soll,
         })
     return {"effekte": ergebnis}
 
@@ -283,16 +290,25 @@ def bericht(daten: dict) -> None:
         "",
         "### Formel oder Eingabe? Die Trennrechnung",
         "",
-        "| Effekt | SE in der Lauf-DB | SE gedruckt | g mit DB-SE | g mit gedrucktem SE | \\|diff\\| gedruckt |",
-        "|---|---|---|---|---|---|",
+        "| Effekt | SE in der Lauf-DB | Herkunft in der DB | Herkunft der Autorenzahl | SE gedruckt | g mit DB-SE | g mit gedrucktem SE | \\|diff\\| gedruckt |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for e in konv:
         if e.get("se_gedruckt") is None:
             continue
-        z.append("| {} | {:.6f} | {} | {:.9f} | {:.9f} | {:.2e} |".format(
-            e["effekt"], e["se"], e["se_gedruckt"], e["g"],
+        z.append("| {} | {:.6f} | `{}` | `{}` | {} | {:.9f} | {:.9f} | {:.2e} |".format(
+            e["effekt"], e["se"], e.get("se_source_db") or "(leer)",
+            e.get("se_source_soll") or "", e["se_gedruckt"], e["g"],
             e["g_mit_gedrucktem_se"], e["abweichung_gedruckt"]))
     z += [
+        "",
+        "`se_source` ist leer (das heisst: keine Aussage), weil die Lauf-DB "
+        "vor der "
+        "Migration geschrieben wurde; die Spalte ist additiv und alte Zeilen "
+        "behalten ihren Wert. Neu gelesene Zeilen tragen sie: `reported`, "
+        "wenn der Standardfehler im Text steht, `derived_from_ci`, wenn er aus "
+        "den Grenzen kommt. `pooling._convert_to_g` gibt dann dem gedruckten "
+        "SE den Vorrang (Patch `pooling_se_source_vorrang_20261208.md`).",
         "",
         "Der Unterschied ist **kein Formelfehler, sondern die Herkunft der "
         "Praezision**: der Extraktor hat den Standardfehler aus dem "

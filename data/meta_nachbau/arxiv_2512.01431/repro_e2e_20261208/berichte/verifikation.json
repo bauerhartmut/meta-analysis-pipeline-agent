@@ -36,7 +36,7 @@
   "unbelegt_vorher": 35,
   "validierung": {
     "version": "validation/1",
-    "created_at": "2026-12-08T12:43:55.413485+00:00",
+    "created_at": "2026-12-08T13:25:06.961224+00:00",
     "blockers": [],
     "warnings": [
       {
@@ -76,7 +76,7 @@
       },
       {
         "effekt": "S002/R002",
-        "zeile_id": "88ad54d74d0a",
+        "zeile_id": "f53be6d20f04",
         "art": "beta",
         "rohwert": -0.059,
         "se": 0.025,
@@ -96,7 +96,9 @@
         "abweichung": 1.0802124472686359e-10,
         "se_gedruckt": null,
         "g_mit_gedrucktem_se": null,
-        "abweichung_gedruckt": null
+        "abweichung_gedruckt": null,
+        "se_source_db": "reported",
+        "se_source_soll": ""
       },
       {
         "effekt": "S003/R001",
@@ -120,7 +122,9 @@
         "abweichung": 0.0,
         "se_gedruckt": null,
         "g_mit_gedrucktem_se": null,
-        "abweichung_gedruckt": null
+        "abweichung_gedruckt": null,
+        "se_source_db": "",
+        "se_source_soll": ""
       },
       {
         "effekt": "S003/R002",
@@ -144,7 +148,9 @@
         "abweichung": 1.3877787807814457e-17,
         "se_gedruckt": null,
         "g_mit_gedrucktem_se": null,
-        "abweichung_gedruckt": null
+        "abweichung_gedruckt": null,
+        "se_source_db": "",
+        "se_source_soll": ""
       },
       {
         "effekt": "S007/R001",
@@ -168,7 +174,9 @@
         "abweichung": 2.3589460000330437e-05,
         "se_gedruckt": 0.95,
         "g_mit_gedrucktem_se": 0.022318184294895623,
-        "abweichung_gedruckt": 1.9552149135848573e-09
+        "abweichung_gedruckt": 1.9552149135848573e-09,
+        "se_source_db": "",
+        "se_source_soll": "reported"
       },
       {
         "effekt": "S007/R002",
@@ -192,7 +200,9 @@
         "abweichung": 0.00020868011387803476,
         "se_gedruckt": 0.62,
         "g_mit_gedrucktem_se": -0.052794344774167404,
-        "abweichung_gedruckt": 1.6326251947584858e-09
+        "abweichung_gedruckt": 1.6326251947584858e-09,
+        "se_source_db": "",
+        "se_source_soll": "reported"
       }
     ]
   },

@@ -679,6 +679,9 @@ def store_arm_level_effects(db, source_id: str, source_text_id: str,
             "effect_type": "g",
             "effect": float(candidate["effect"]),
             "se": float(candidate["se"]),
+            # Der SE entsteht hier aus beiden Armstreuungen, nicht aus einem
+            # gedruckten Standardfehler.
+            "se_source": "derived_from_means",
             "ci_low": None,
             "ci_high": None,
             "ci_level": 0.95,

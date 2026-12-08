@@ -138,8 +138,19 @@ class StudyEffect:
     ci_low: Optional[float] = None
     ci_high: Optional[float] = None
     ci_level: float = 0.95  # as reported, never assumed
+    # Woher `se` stammt: "reported" (steht so im Text), "derived_from_ci"
+    # (aus gedruckten Intervallgrenzen gerechnet), "derived_from_means" (aus
+    # Arm-Mittelwert und Streuung) oder "derived_from_p" (aus einem p-Wert).
+    # '' heisst: keine Aussage. Die Herkunft entscheidet, welche Praezision
+    # zaehlt, wenn gedruckter SE und Intervall nebeneinander stehen: die aus
+    # gerundeten Grenzen gerechnete ist die ungenauere.
+    se_source: str = ""
     n: Optional[int] = None
+    # Ereigniszahl des Behandlungsarms (`events`) und des Kontrollarms. Ohne
+    # die zweite Zelle ist eine 2x2-Tafel nur halb gelesen; der Default None
+    # heisst "nicht berichtet", nie "null Ereignisse".
     events: Optional[int] = None
+    events_control: Optional[int] = None
     # Arm-Level (Phase 2C): die Groessen der beiden Arme, wenn der Text sie
     # nennt. `n` bleibt die Gesamtstichprobe. Fehlt ein Arm, bleibt er None -
     # geschaetzt wird nie, denn d = t*sqrt(1/n1 + 1/n2) braucht beide.

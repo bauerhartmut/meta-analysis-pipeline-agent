@@ -41,10 +41,12 @@ Groesste Abweichung mit den Eingaben der Lauf-DB: **2.087e-04** ueber 5 von 6 Ef
 
 ### Formel oder Eingabe? Die Trennrechnung
 
-| Effekt | SE in der Lauf-DB | SE gedruckt | g mit DB-SE | g mit gedrucktem SE | \|diff\| gedruckt |
-|---|---|---|---|---|---|
-| S007/R001 | 0.948997 | 0.95 | 0.022341772 | 0.022318184 | 1.96e-09 |
-| S007/R002 | 0.622460 | 0.62 | -0.052585663 | -0.052794345 | 1.63e-09 |
+| Effekt | SE in der Lauf-DB | Herkunft in der DB | Herkunft der Autorenzahl | SE gedruckt | g mit DB-SE | g mit gedrucktem SE | \|diff\| gedruckt |
+|---|---|---|---|---|---|---|---|
+| S007/R001 | 0.948997 | `(leer)` | `reported` | 0.95 | 0.022341772 | 0.022318184 | 1.96e-09 |
+| S007/R002 | 0.622460 | `(leer)` | `reported` | 0.62 | -0.052585663 | -0.052794345 | 1.63e-09 |
+
+`se_source` ist leer (das heisst: keine Aussage), weil die Lauf-DB vor der Migration geschrieben wurde; die Spalte ist additiv und alte Zeilen behalten ihren Wert. Neu gelesene Zeilen tragen sie: `reported`, wenn der Standardfehler im Text steht, `derived_from_ci`, wenn er aus den Grenzen kommt. `pooling._convert_to_g` gibt dann dem gedruckten SE den Vorrang (Patch `pooling_se_source_vorrang_20261208.md`).
 
 Der Unterschied ist **kein Formelfehler, sondern die Herkunft der Praezision**: der Extraktor hat den Standardfehler aus dem berichteten Intervall abgeleitet (`(2.12 + 1.6)/3.92 = 0.948997`), die Autorentabelle druckt `0.95`. Mit dem gedruckten SE trifft dieselbe Formel den publizierten Wert auf 1e-9 - belegt in `research_agent/tests/test_meta_convert.py`.
 

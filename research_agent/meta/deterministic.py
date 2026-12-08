@@ -146,6 +146,9 @@ def regression_zeilen(text: str, quelle: str = "",
                         effect_type="beta",
                         effect=effekt,
                         se=se,
+                        # Die zweite Tabellenzahl ist die gedruckte
+                        # Streuung, nicht aus einem Intervall gerechnet.
+                        se_source="reported",
                         raw_value="%s (%s)" % (zahlen[0], zahlen[1]),
                         raw_unit="coefficient_with_se",
                         transformation="identity",
