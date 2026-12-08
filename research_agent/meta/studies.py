@@ -47,6 +47,18 @@ def ensure_study_schema(db) -> None:
                 recruitment TEXT DEFAULT '',
                 setting TEXT DEFAULT '',
                 follow_up TEXT DEFAULT '',
+                -- Stichprobe (08.12.2026): nur was gedruckt ist, mit
+                -- Belegspan. `n_treatment`/`n_control` bleiben NULL, wenn
+                -- der Text nur eine Gesamtzahl oder eine Zahl pro Bedingung
+                -- nennt - eine Zahl pro Bedingung ist keine Armzahl.
+                n_total INTEGER,
+                n_treatment INTEGER,
+                n_control INTEGER,
+                n_per_condition INTEGER,
+                n_quote TEXT DEFAULT '',
+                n_quote_start INTEGER DEFAULT -1,
+                n_quote_end INTEGER DEFAULT -1,
+                n_reason TEXT DEFAULT '',
                 created_at TEXT DEFAULT ''
             );
             """)
@@ -78,6 +90,22 @@ def ensure_study_schema(db) -> None:
                 logger.info("study_effects: added additive column %s", label)
             except sqlite3.OperationalError:
                 pass
+        # Stichproben-Spalten additiv auf bestehenden Datenbanken. Eigene
+        # Schleife, weil `meta_studies` schon existieren kann, ohne dass
+        # `CREATE TABLE IF NOT EXISTS` etwas nachzieht.
+        for col, ddl in (("n_total", "INTEGER"),
+                         ("n_treatment", "INTEGER"),
+                         ("n_control", "INTEGER"),
+                         ("n_per_condition", "INTEGER"),
+                         ("n_quote", "TEXT DEFAULT ''"),
+                         ("n_quote_start", "INTEGER DEFAULT -1"),
+                         ("n_quote_end", "INTEGER DEFAULT -1"),
+                         ("n_reason", "TEXT DEFAULT ''")):
+            try:
+                conn.execute(f"ALTER TABLE meta_studies ADD COLUMN {col} {ddl}")
+                logger.info("meta_studies: added additive column %s", col)
+            except sqlite3.OperationalError:
+                pass
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_study_effects_study "
             "ON study_effects(study_id)")
@@ -99,6 +127,53 @@ def register_study(db, study_id: str, first_publication_doi: str = "",
              setting, follow_up))
     # the DB helper writes timestamps differently; created_at stays ISO
     # through the generic stores below when a run needs it.
+
+
+def set_study_sample(db, study_id: str, n_total: Optional[int] = None,
+                     n_treatment: Optional[int] = None,
+                     n_control: Optional[int] = None,
+                     n_per_condition: Optional[int] = None,
+                     quote: str = "", quote_start: int = -1,
+                     quote_end: int = -1, reason: str = "") -> bool:
+    """Stichprobe einer Studie setzen - nur mit Beleg oder mit Grund.
+
+    `n_treatment`/`n_control` werden nur aus einer ausdruecklichen Aufteilung
+    uebernommen; eine Zahl pro Bedingung landet in `n_per_condition` und
+    bleibt aus den Armzahlen heraus (siehe `meta/reading.py`). Ohne Zitat
+    wird gespeichert, was da ist, und `reason` sagt, was fehlt.
+    """
+    if (n_treatment or n_control) and not quote.strip():
+        raise ValueError("Armzahlen ohne Zitatbeleg werden nicht gespeichert")
+    if quote and (quote_start < 0 or quote_end <= quote_start):
+        raise ValueError("Zitat ohne gueltigen Span")
+    with db._conn() as conn:
+        cur = conn.execute(
+            """UPDATE meta_studies
+               SET n_total = ?, n_treatment = ?, n_control = ?,
+                   n_per_condition = ?, n_quote = ?, n_quote_start = ?,
+                   n_quote_end = ?, n_reason = ?
+               WHERE study_id = ?""",
+            (n_total, n_treatment, n_control, n_per_condition, quote,
+             int(quote_start), int(quote_end), reason, study_id))
+        return cur.rowcount > 0
+
+
+def get_study_sample(db, study_id: str) -> dict:
+    """Die gespeicherte Stichprobe, mit der Quelle der ersten Publikation."""
+    with db._conn() as conn:
+        conn.row_factory = sqlite3.Row
+        row = conn.execute(
+            """SELECT s.*, (SELECT p.source_id FROM meta_publications p
+                             WHERE p.study_id = s.study_id
+                             ORDER BY p.publication_id LIMIT 1) AS source_id,
+                            (SELECT p.doi FROM meta_publications p
+                             WHERE p.study_id = s.study_id
+                             ORDER BY p.publication_id LIMIT 1) AS doi,
+                            (SELECT COUNT(*) FROM meta_publications p
+                             WHERE p.study_id = s.study_id) AS quellen
+               FROM meta_studies s WHERE s.study_id = ?""",
+            (study_id,)).fetchone()
+        return dict(row) if row else {}
 
 
 def register_publication(db, publication_id: str, doi: str = "",

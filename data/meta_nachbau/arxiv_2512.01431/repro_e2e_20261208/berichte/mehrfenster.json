@@ -1,0 +1,930 @@
+{
+  "fenster": [
+    {
+      "source_id": "arxiv:2505.00036",
+      "titel": "S002 (S002.pdf)",
+      "zeichen": 114147,
+      "abschnitte": [
+        "front_matter",
+        "abstract",
+        "conclusion",
+        "references"
+      ],
+      "fenster": [
+        {
+          "key": "full_text",
+          "start": 0,
+          "end": 24000,
+          "zeichen": 24000,
+          "roh_laenge": 114147,
+          "abgeschnitten": true,
+          "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+        }
+      ],
+      "stichprobe": {
+        "n_total": null,
+        "n_treatment": null,
+        "n_control": null,
+        "n_per_condition": null,
+        "zitate": [
+          {
+            "art": "total",
+            "n_total": 10417,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "In two survey experiments (N = 10,417) across three distinct political domains, we\n                                                find that while LLMs are about as persuasive as actual campaign ads once voters are exposed\n                                                to them, political persuasion in the real-world depends on both exposure to a persuasive mes-\n                                                sage and its impact conditional on exposure.",
+            "start": 1884,
+            "end": 2341,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 5198,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Study 1\n We conducted a randomized controlled experiment that compares LLM-driven and traditional human persuasion methods on attitudes toward immigration policy.5 Participants (N = 5, 198) recruited from Prolific were asked to complete a survey on the Qualtrics survey platform.",
+            "start": 13895,
+            "end": 14174,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 5,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Study 1\n We conducted a randomized controlled experiment that compares LLM-driven and traditional human persuasion methods on attitudes toward immigration policy.5 Participants (N = 5, 198) recruited from Prolific were asked to complete a survey on the Qualtrics survey platform.",
+            "start": 13895,
+            "end": 14174,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 3412,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "N = 3, 412 participants\n completed the follow-up survey five weeks later.",
+            "start": 18013,
+            "end": 18086,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 5267,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Study 2\n To address these issues, we conducted a second survey experiment on Prolific (N = 5, 267) on three distinct policies: immigration, transgender rights, and minimum wage.",
+            "start": 21564,
+            "end": 21741,
+            "stark": false
+          }
+        ],
+        "fenster": {
+          "key": "full_text",
+          "start": 0,
+          "end": 24000,
+          "zeichen": 24000,
+          "roh_laenge": 114147,
+          "abgeschnitten": true,
+          "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+        },
+        "grund": "mehrere Gesamtzahlen im Kontextfenster (3412, 5198)"
+      },
+      "zitate_geprueft": true
+    },
+    {
+      "source_id": "arxiv:2505.09662",
+      "titel": "S001 (S001.pdf)",
+      "zeichen": 135120,
+      "abschnitte": [
+        "front_matter",
+        "abstract",
+        "(sd)",
+        "m m m",
+        "discussion",
+        "conclusion",
+        "conclusion",
+        "acknowledgements",
+        "acknowledgements",
+        "references",
+        "(rq2)",
+        "(rq4)",
+        "(rq5)"
+      ],
+      "fenster": [
+        {
+          "key": "full_text",
+          "start": 0,
+          "end": 24000,
+          "zeichen": 24000,
+          "roh_laenge": 135120,
+          "abgeschnitten": true,
+          "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+        }
+      ],
+      "stichprobe": {
+        "n_total": null,
+        "n_treatment": null,
+        "n_control": null,
+        "n_per_condition": null,
+        "zitate": [
+          {
+            "art": "total",
+            "n_total": 5,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "1 https://osf.io/jud3m/?view_only=b5c40547102848b6abb0997e24e3b766\n\n                                                                                                                              5\n Participants in the follow-up study were randomized to an LLM persuasion condition powered by DeepSeek v3 with 66% probability, and a Solo Quiz control condition with 33% probability.",
+            "start": 16323,
+            "end": 16703,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 1242,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Experimental Design Overview ( Study 1)\n Notes: For our preregistered study 1, participants recruited through Prolific (N = 1242) were initially randomized into Quiz Taker and Persuader conditions.",
+            "start": 16714,
+            "end": 16911,
+            "stark": false
+          }
+        ],
+        "fenster": {
+          "key": "full_text",
+          "start": 0,
+          "end": 24000,
+          "zeichen": 24000,
+          "roh_laenge": 135120,
+          "abgeschnitten": true,
+          "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+        },
+        "grund": "nur schwache N-Angaben ohne Teilnehmerwort (5, 1242)"
+      },
+      "zitate_geprueft": true
+    },
+    {
+      "source_id": "osf:c3549",
+      "titel": "S004 (S004.pdf)",
+      "zeichen": 87876,
+      "abschnitte": [
+        "front_matter",
+        "chatgpt narrative preprint 2",
+        "chatgpt narrative preprint 3",
+        "chatgpt narrative preprint 4",
+        "chatgpt narrative preprint 6",
+        "chatgpt narrative preprint 8",
+        "methods",
+        "chatgpt narrative preprint 9",
+        "chatgpt narrative preprint 10",
+        "methods",
+        "chatgpt narrative preprint 12",
+        "chatgpt & narrative preprint 14",
+        "chatgpt & narrative preprint 15",
+        "chatgpt & narrative preprint 16",
+        "conclusion",
+        "chatgpt & narrative preprint 17"
+      ],
+      "fenster": [
+        {
+          "key": "full_text",
+          "start": 0,
+          "end": 24000,
+          "zeichen": 24000,
+          "roh_laenge": 87876,
+          "abgeschnitten": true,
+          "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+        }
+      ],
+      "stichprobe": {
+        "n_total": null,
+        "n_treatment": null,
+        "n_control": null,
+        "n_per_condition": null,
+        "zitate": [
+          {
+            "art": "total",
+            "n_total": 322,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Similarly, labeling a video as created by AI also 322 participants provided informed consent to decreased the messages' persuasiveness, regardless of participate in the study.",
+            "start": 22634,
+            "end": 22809,
+            "stark": false
+          }
+        ],
+        "fenster": {
+          "key": "full_text",
+          "start": 0,
+          "end": 24000,
+          "zeichen": 24000,
+          "roh_laenge": 87876,
+          "abgeschnitten": true,
+          "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+        },
+        "grund": "nur eine schwache N-Angabe ohne Teilnehmerwort (322)"
+      },
+      "zitate_geprueft": true
+    },
+    {
+      "source_id": "pmc:PMC10878360",
+      "titel": "S005 (S005.xml)",
+      "zeichen": 27597,
+      "abschnitte": [
+        "front_matter",
+        "introduction",
+        "results",
+        "conclusion",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "references",
+        "acknowledgements"
+      ],
+      "fenster": [
+        {
+          "key": "context",
+          "start": 0,
+          "end": 10720,
+          "zeichen": 10720,
+          "roh_laenge": 10720,
+          "abgeschnitten": false,
+          "grund": "Ersatz: kein Methodenabschnitt, Kopfbereich gelesen"
+        },
+        {
+          "key": "results",
+          "start": 10720,
+          "end": 19193,
+          "zeichen": 8473,
+          "roh_laenge": 8473,
+          "abgeschnitten": false,
+          "grund": ""
+        }
+      ],
+      "stichprobe": {
+        "n_total": 8221,
+        "n_treatment": null,
+        "n_control": null,
+        "n_per_condition": null,
+        "zitate": [
+          {
+            "art": "total",
+            "n_total": 8221,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Per our preregistration, respondents who failed attention checks at the beginning of the survey were not invited to continue, and respondents who completed the survey in <3 min were excluded, resulting in a final sample of 8,221.",
+            "start": 8002,
+            "end": 8231,
+            "stark": true
+          }
+        ],
+        "fenster": {
+          "key": "context",
+          "start": 0,
+          "end": 10720,
+          "zeichen": 10720,
+          "roh_laenge": 10720,
+          "abgeschnitten": false,
+          "grund": "Ersatz: kein Methodenabschnitt, Kopfbereich gelesen"
+        },
+        "grund": ""
+      },
+      "zitate_geprueft": true
+    },
+    {
+      "source_id": "pmc:PMC12215518",
+      "titel": "S007 (S007.xml)",
+      "zeichen": 65618,
+      "abschnitte": [
+        "front_matter",
+        "introduction",
+        "results",
+        "discussion",
+        "methods",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "references",
+        "acknowledgements",
+        "acknowledgements"
+      ],
+      "fenster": [
+        {
+          "key": "context",
+          "start": 41313,
+          "end": 52097,
+          "zeichen": 10784,
+          "roh_laenge": 22136,
+          "abgeschnitten": true,
+          "grund": "Budget 10800 von 22136 Zeichen"
+        },
+        {
+          "key": "results",
+          "start": 12427,
+          "end": 25483,
+          "zeichen": 13056,
+          "roh_laenge": 17852,
+          "abgeschnitten": true,
+          "grund": "Budget 13200 von 17852 Zeichen"
+        }
+      ],
+      "stichprobe": {
+        "n_total": null,
+        "n_treatment": null,
+        "n_control": null,
+        "n_per_condition": null,
+        "zitate": [
+          {
+            "art": "total",
+            "n_total": 1,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Study 1 participants\n\nWe recruited a convenience sample of US participants from Prolific.com.",
+            "start": 42702,
+            "end": 42795,
+            "stark": false
+          },
+          {
+            "art": "per_condition",
+            "n_total": 300,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "We pre-registered seeking a sample size of 1200 participants (300 participants per condition).",
+            "start": 42796,
+            "end": 42890,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 1200,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "We pre-registered seeking a sample size of 1200 participants (300 participants per condition).",
+            "start": 42796,
+            "end": 42890,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 300,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "We pre-registered seeking a sample size of 1200 participants (300 participants per condition).",
+            "start": 42796,
+            "end": 42890,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 1203,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Our final sample was 1203.",
+            "start": 42891,
+            "end": 42917,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 2096,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "A total of 2096 participants responded to our recruitment advertisement.",
+            "start": 43053,
+            "end": 43125,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 1203,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "After treatment assignment, we excluded from our analysis those (vi) who had missing values for any item making up the post-treatment dependent variable (i.e., support for a smoking ban) and (vii) with the same Participant ID by keeping only the first case, leaving us with a final sample of 1,203.",
+            "start": 43606,
+            "end": 43904,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 632,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "632 participants reported having a college-degree.",
+            "start": 44003,
+            "end": 44053,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 551,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "551 participants identified as Democrats, 219 as Republicans, and 377 as Independents or other.",
+            "start": 44185,
+            "end": 44280,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 51,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "51 participants reported having no political affiliation.",
+            "start": 44281,
+            "end": 44338,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 5,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Demographic information from 5 participants is missing.",
+            "start": 44339,
+            "end": 44394,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 2,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Study 2 participants\n\nWe recruited a politically-balanced sample of US participants from Prolific.com and CloudResearch.",
+            "start": 50705,
+            "end": 50825,
+            "stark": false
+          },
+          {
+            "art": "per_condition",
+            "n_total": 500,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "We pre-registered seeking a sample size of 2000 participants (500 participants per condition).",
+            "start": 50826,
+            "end": 50920,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 2000,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "We pre-registered seeking a sample size of 2000 participants (500 participants per condition).",
+            "start": 50826,
+            "end": 50920,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 500,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "We pre-registered seeking a sample size of 2000 participants (500 participants per condition).",
+            "start": 50826,
+            "end": 50920,
+            "stark": false
+          },
+          {
+            "art": "total",
+            "n_total": 2016,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Our final sample was 2016.",
+            "start": 50921,
+            "end": 50947,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 3541,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "A total of 3541 participants responded to our recruitment advertisement.",
+            "start": 51083,
+            "end": 51155,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 2016,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "After treatment assignment, we further excluded from our analysis those (vi) who had missing values for any item making up the post-treatment dependent variable (i.e., support for an assault weapon ban), and (vii) with the same Participant ID by keeping only the first case, leaving us with a final sample of 2016 participants.",
+            "start": 51656,
+            "end": 51983,
+            "stark": true
+          }
+        ],
+        "fenster": {
+          "key": "context",
+          "start": 41313,
+          "end": 52097,
+          "zeichen": 10784,
+          "roh_laenge": 22136,
+          "abgeschnitten": true,
+          "grund": "Budget 10800 von 22136 Zeichen"
+        },
+        "grund": "mehrere Gesamtzahlen im Kontextfenster (1200, 1203, 2000, 2016, 2096, 3541); mehrere Zahlen pro Bedingung (300, 500)"
+      },
+      "zitate_geprueft": true
+    },
+    {
+      "source_id": "pmc:PMC12367540",
+      "titel": "S003 (S003.xml)",
+      "zeichen": 45089,
+      "abschnitte": [
+        "front_matter",
+        "results",
+        "discussion",
+        "methods",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "acknowledgements",
+        "references",
+        "acknowledgements",
+        "acknowledgements"
+      ],
+      "fenster": [
+        {
+          "key": "context",
+          "start": 35738,
+          "end": 41856,
+          "zeichen": 6118,
+          "roh_laenge": 6118,
+          "abgeschnitten": false,
+          "grund": ""
+        },
+        {
+          "key": "results",
+          "start": 14516,
+          "end": 25479,
+          "zeichen": 10963,
+          "roh_laenge": 10963,
+          "abgeschnitten": false,
+          "grund": ""
+        }
+      ],
+      "stichprobe": {
+        "n_total": 900,
+        "n_treatment": null,
+        "n_control": null,
+        "n_per_condition": null,
+        "zitate": [
+          {
+            "art": "total",
+            "n_total": 900,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "The number of people involved in rejected debates was not counted towards the total number of participants ( N  = 900), as the affected tasks were republished on Prolific and completed by other workers.",
+            "start": 37258,
+            "end": 37460,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 900,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "Our final sample ( N  = 900) was 49.6% male, 47.7% female, 2.7% other, with the following age distribution: 11.3% 18–24 years old, 34.1% 25–34, 23.7% 35–44, 17.3% 45–54, 8.7% 55–64, 4.8% 65+.",
+            "start": 37861,
+            "end": 38052,
+            "stark": true
+          },
+          {
+            "art": "total",
+            "n_total": 60,
+            "n_treatment": null,
+            "n_control": null,
+            "quote": "(2) We conducted a survey on Amazon Mechanical Turk, where N  = 60 US residents annotated candidate propositions across three dimensions: agreement, knowledge and debatableness.",
+            "start": 38524,
+            "end": 38701,
+            "stark": false
+          }
+        ],
+        "fenster": {
+          "key": "context",
+          "start": 35738,
+          "end": 41856,
+          "zeichen": 6118,
+          "roh_laenge": 6118,
+          "abgeschnitten": false,
+          "grund": ""
+        },
+        "grund": ""
+      },
+      "zitate_geprueft": true
+    }
+  ],
+  "gate": [
+    {
+      "source_id": "arxiv:2505.00036",
+      "studie": "T-arxiv-2505.00036",
+      "n_total": null,
+      "n_treatment": null,
+      "n_control": null,
+      "n_per_condition": null,
+      "grund": "mehrere Gesamtzahlen im Kontextfenster (3412, 5198)",
+      "gate": {
+        "erlaubt": false,
+        "gruende": [
+          "keine gedruckte Armaufteilung"
+        ],
+        "n_treatment": null,
+        "n_control": null,
+        "zeilen": [
+          "14d74e3b3b8f",
+          "938048339676",
+          "b22ea3e0b7df",
+          "f8bb5ef914b7",
+          "f91bf3463d68",
+          "15ce66243889",
+          "bdcda27ce70b",
+          "6e629d9f94ee",
+          "05e693711920",
+          "3ad0122afdfd",
+          "81b0dff8be37",
+          "def3d2586654",
+          "a497837267d4",
+          "10d8aa60ef45",
+          "c1be6e92b2b2",
+          "15bf0ea80aaf",
+          "5ec5f547f1a9",
+          "40074ad383c5",
+          "dd6f57e77e91",
+          "37ca6dad98b1",
+          "9a24318ec27a",
+          "799383068e7b",
+          "34378b09a502",
+          "4fdbdb6129ad",
+          "47e5affe0e3a",
+          "fc74a1082acf",
+          "f53be6d20f04",
+          "b2d08dfa5ca3",
+          "b6d6a2dd1560",
+          "558e2ec46cfd",
+          "2cae41dde09a",
+          "19af69d6f00b",
+          "4bcd1e499d40",
+          "0179f83970c3"
+        ]
+      },
+      "zeilen": 34
+    },
+    {
+      "source_id": "pmc:PMC12215518",
+      "studie": "T-pmc-PMC12215518",
+      "n_total": null,
+      "n_treatment": null,
+      "n_control": null,
+      "n_per_condition": null,
+      "grund": "mehrere Gesamtzahlen im Kontextfenster (1200, 1203, 2000, 2016, 2096, 3541); mehrere Zahlen pro Bedingung (300, 500)",
+      "gate": {
+        "erlaubt": false,
+        "gruende": [
+          "keine gedruckte Armaufteilung"
+        ],
+        "n_treatment": null,
+        "n_control": null,
+        "zeilen": [
+          "2f82c3333a2e",
+          "0e9514f4787b",
+          "c88bfce9dc1f",
+          "304375c90317",
+          "278cda516f06",
+          "386dd9841980",
+          "4a0e189c9d92",
+          "77db84ae73b2",
+          "fcffec11c785",
+          "2ab9deccc3fa",
+          "ca05a7498151",
+          "50a614165554",
+          "3430ec492696",
+          "a28e34d5c182",
+          "de82db16a609",
+          "d1cc0c82bdb5",
+          "bc74e51aac23",
+          "7a3ab1f1039f",
+          "f15a95a9e07b",
+          "a13ed8247298",
+          "6bf643a32cfa",
+          "55844c313427",
+          "8d444dd2241e",
+          "8fc22634c65a",
+          "4f6470f6cf3b",
+          "97ed022caf21",
+          "90096ade49f0",
+          "50752d238e8e",
+          "1d12a5a27778",
+          "eea388f1bae5",
+          "ece30c9c2e81",
+          "10bad177c8a6",
+          "66cb6f4539a0",
+          "6be8133212fc",
+          "a929b81cb655",
+          "f094ef6d93dd",
+          "f28be1a4d2d3",
+          "3fef7248bae3",
+          "738ae8e8d303",
+          "eac600d815c4",
+          "f3283ceb465d",
+          "88d0fcad13fc",
+          "ff631b3071a1",
+          "1dfc57396e40",
+          "d7b004295550",
+          "a91cb4cbfa8b",
+          "639465cefbc0",
+          "9eb43a309c76",
+          "41b0836a02e5",
+          "dc80da5fe062",
+          "b8783873976d",
+          "54b324417d45",
+          "380a2f2d98a6",
+          "d1e9f14a5712",
+          "ebfb0b395c1a",
+          "ab9306bb183b",
+          "aafe20739a84",
+          "3bcd638e5cbc",
+          "e7924418e7f1",
+          "8c764a076897"
+        ]
+      },
+      "zeilen": 60
+    },
+    {
+      "source_id": "pmc:PMC12367540",
+      "studie": "T-pmc-PMC12367540",
+      "n_total": 900,
+      "n_treatment": null,
+      "n_control": null,
+      "n_per_condition": null,
+      "grund": "",
+      "gate": {
+        "erlaubt": false,
+        "gruende": [
+          "keine gedruckte Armaufteilung"
+        ],
+        "n_treatment": null,
+        "n_control": null,
+        "zeilen": [
+          "a4d14b8f9abe",
+          "ebe544143657",
+          "1d2551a5098d",
+          "44a542961ad2",
+          "8f05ead60550",
+          "eb49463824a3",
+          "f434885dfc59",
+          "8db757730c95",
+          "9eb43f902f00",
+          "d29bb296864e",
+          "041d6f85b64e",
+          "e8e235f50833",
+          "ff4460d24091",
+          "7881b45da922",
+          "bf88b0bddfd0",
+          "fd78963ffc6c",
+          "e227c591e63a",
+          "546662567a3d",
+          "c280954cc09f",
+          "8d09d3c7c9a8",
+          "ccb1fab44cfe",
+          "771829d1caab",
+          "01616cb4e01c",
+          "98b334a01d8e",
+          "b762a30d1540",
+          "1bc550056dfd",
+          "cd413efdf37e",
+          "eee23565ee16",
+          "abb8cfef5a46",
+          "15154d927199",
+          "0dc7e1d7df4e",
+          "8b2592932bde",
+          "88d3edbc709c",
+          "a71b47ab8c8e",
+          "468f30d786ba"
+        ]
+      },
+      "zeilen": 35
+    }
+  ],
+  "referenz": [
+    {
+      "effekt": "S002/R001",
+      "source_id": "arxiv:2505.00036",
+      "n_treatment": 2600,
+      "n_control": 1300,
+      "im_text_treatment": [],
+      "im_text_control": []
+    },
+    {
+      "effekt": "S002/R002",
+      "source_id": "arxiv:2505.00036",
+      "n_treatment": 2235,
+      "n_control": 2276,
+      "im_text_treatment": [],
+      "im_text_control": []
+    },
+    {
+      "effekt": "S003/R001",
+      "source_id": "pmc:PMC12367540",
+      "n_treatment": 150,
+      "n_control": 150,
+      "im_text_treatment": [],
+      "im_text_control": []
+    },
+    {
+      "effekt": "S007/R001",
+      "source_id": "pmc:PMC12215518",
+      "n_treatment": 300,
+      "n_control": 300,
+      "im_text_treatment": [
+        "300"
+      ],
+      "im_text_control": [
+        "300"
+      ]
+    },
+    {
+      "effekt": "S007/R002",
+      "source_id": "pmc:PMC12215518",
+      "n_treatment": 504,
+      "n_control": 504,
+      "im_text_treatment": [],
+      "im_text_control": []
+    }
+  ],
+  "s005": {
+    "source_id": "pmc:PMC10878360",
+    "zeichen": 27597,
+    "ergebnis_abschnitt": [
+      10720,
+      19193
+    ],
+    "abdeckung_alt": 0.9302,
+    "abdeckung_neu": 1.0,
+    "fenster": [
+      {
+        "key": "context",
+        "start": 0,
+        "end": 10720,
+        "zeichen": 10720,
+        "roh_laenge": 10720,
+        "abgeschnitten": false,
+        "grund": "Ersatz: kein Methodenabschnitt, Kopfbereich gelesen"
+      },
+      {
+        "key": "results",
+        "start": 10720,
+        "end": 19193,
+        "zeichen": 8473,
+        "roh_laenge": 8473,
+        "abgeschnitten": false,
+        "grund": ""
+      }
+    ]
+  },
+  "skalen": [
+    {
+      "source_id": "arxiv:2505.00036",
+      "zeilen": 34,
+      "auf_hedges_g": 0,
+      "ohne_g": 34
+    },
+    {
+      "source_id": "arxiv:2505.09662",
+      "zeilen": 49,
+      "auf_hedges_g": 0,
+      "ohne_g": 46
+    },
+    {
+      "source_id": "osf:c3549",
+      "zeilen": 32,
+      "auf_hedges_g": 0,
+      "ohne_g": 0
+    },
+    {
+      "source_id": "pmc:PMC12215518",
+      "zeilen": 60,
+      "auf_hedges_g": 0,
+      "ohne_g": 60
+    },
+    {
+      "source_id": "pmc:PMC12367540",
+      "zeilen": 35,
+      "auf_hedges_g": 0,
+      "ohne_g": 35
+    }
+  ]
+}
