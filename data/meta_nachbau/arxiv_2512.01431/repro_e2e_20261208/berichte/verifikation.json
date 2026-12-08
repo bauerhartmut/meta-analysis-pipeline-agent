@@ -1,0 +1,254 @@
+{
+  "span_fix": {
+    "ersetzt": 4,
+    "neu_gelesen": 4,
+    "span_nicht_reproduzierbar": [],
+    "beispiele": [
+      {
+        "outcome": "Binary DVs",
+        "start": 66675,
+        "ende": 66733,
+        "zitat": "Binary DVs  -0.001                         0.010     0.896"
+      },
+      {
+        "outcome": "Scale DVs",
+        "start": 66754,
+        "ende": 66812,
+        "zitat": "Scale DVs   -0.059                         0.025     0.018"
+      },
+      {
+        "outcome": "Binary DVs",
+        "start": 68049,
+        "ende": 68104,
+        "zitat": "Binary DVs  0.001                          0.013  0.913"
+      },
+      {
+        "outcome": "Scale DVs",
+        "start": 68125,
+        "ende": 68180,
+        "zitat": "Scale DVs   -0.044                         0.038  0.243"
+      }
+    ]
+  },
+  "status_vorher": "blocked",
+  "bloecke_vorher": 4,
+  "mismatch_vorher": 4,
+  "unbelegt_vorher": 35,
+  "validierung": {
+    "version": "validation/1",
+    "created_at": "2026-12-08T12:43:55.413485+00:00",
+    "blockers": [],
+    "warnings": [
+      {
+        "rule": "effects_without_rob",
+        "ids": [],
+        "detail": "5 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre."
+      }
+    ],
+    "checks": {
+      "effect_quotes": {
+        "total": 210,
+        "checked": 210,
+        "unsupported": 35,
+        "unquoted_poolable": 0,
+        "vision_rows": 0,
+        "vision_unverified": 0
+      },
+      "disputed": {
+        "disputed": 33,
+        "rejected": 44
+      },
+      "rob_coverage": {
+        "without_rob": 5
+      },
+      "recovery": {
+        "lost_bodies": 0,
+        "fulltext_available": 6
+      }
+    },
+    "status": "needs_review"
+  },
+  "konvertierung": {
+    "effekte": [
+      {
+        "effekt": "S002/R001",
+        "status": "keine Zeile in der DB"
+      },
+      {
+        "effekt": "S002/R002",
+        "zeile_id": "88ad54d74d0a",
+        "art": "beta",
+        "rohwert": -0.059,
+        "se": 0.025,
+        "ci": [
+          null,
+          null
+        ],
+        "n1": 2235,
+        "n2": 2276,
+        "g": -0.07026697798520926,
+        "se_g": 0.029783332112472794,
+        "regel": "difference_to_t_to_g_j",
+        "hinweis": "beta: t = b/SE",
+        "g_pipeline": -0.07026697798520926,
+        "skala_pipeline": "hedges_g",
+        "g_publiziert": -0.07026697787718801,
+        "abweichung": 1.0802124472686359e-10,
+        "se_gedruckt": null,
+        "g_mit_gedrucktem_se": null,
+        "abweichung_gedruckt": null
+      },
+      {
+        "effekt": "S003/R001",
+        "zeile_id": "44a542961ad2",
+        "art": "or",
+        "rohwert": 1.812,
+        "se": 0.34362876323875446,
+        "ci": [
+          1.26,
+          2.607
+        ],
+        "n1": 150,
+        "n2": 150,
+        "g": 0.3269015920310254,
+        "se_g": 0.10200573076036246,
+        "regel": "log_or_to_g_j",
+        "hinweis": "",
+        "g_pipeline": 0.3269015920310254,
+        "skala_pipeline": "hedges_g",
+        "g_publiziert": 0.3269015920310254,
+        "abweichung": 0.0,
+        "se_gedruckt": null,
+        "g_mit_gedrucktem_se": null,
+        "abweichung_gedruckt": null
+      },
+      {
+        "effekt": "S003/R002",
+        "zeile_id": "8f05ead60550",
+        "art": "or",
+        "rohwert": 1.219,
+        "se": 0.2385247911122757,
+        "ci": [
+          0.838,
+          1.773
+        ],
+        "n1": 150,
+        "n2": 150,
+        "g": 0.10890511714304749,
+        "se_g": 0.10513733156799017,
+        "regel": "log_or_to_g_j",
+        "hinweis": "",
+        "g_pipeline": 0.10890511714304749,
+        "skala_pipeline": "hedges_g",
+        "g_publiziert": 0.1089051171430475,
+        "abweichung": 1.3877787807814457e-17,
+        "se_gedruckt": null,
+        "g_mit_gedrucktem_se": null,
+        "abweichung_gedruckt": null
+      },
+      {
+        "effekt": "S007/R001",
+        "zeile_id": "bc74e51aac23",
+        "art": "mean_diff",
+        "rohwert": 0.26,
+        "se": 0.9489970298798565,
+        "ci": [
+          -1.6,
+          2.12
+        ],
+        "n1": 300,
+        "n2": 300,
+        "g": 0.02234177179968104,
+        "se_g": 0.08154976224540493,
+        "regel": "difference_to_t_to_g_j",
+        "hinweis": "mean_diff: t = b/SE",
+        "g_pipeline": 0.02234177179968104,
+        "skala_pipeline": "hedges_g",
+        "g_publiziert": 0.02231818233968071,
+        "abweichung": 2.3589460000330437e-05,
+        "se_gedruckt": 0.95,
+        "g_mit_gedrucktem_se": 0.022318184294895623,
+        "abweichung_gedruckt": 1.9552149135848573e-09
+      },
+      {
+        "effekt": "S007/R002",
+        "zeile_id": "7a3ab1f1039f",
+        "art": "mean_diff",
+        "rohwert": -0.52,
+        "se": 0.6224604174480778,
+        "ci": [
+          -1.74,
+          0.7
+        ],
+        "n1": 504,
+        "n2": 504,
+        "g": -0.052585663027664174,
+        "se_g": 0.06295799772281131,
+        "regel": "difference_to_t_to_g_j",
+        "hinweis": "mean_diff: t = b/SE",
+        "g_pipeline": -0.052585663027664174,
+        "skala_pipeline": "hedges_g",
+        "g_publiziert": -0.05279434314154221,
+        "abweichung": 0.00020868011387803476,
+        "se_gedruckt": 0.62,
+        "g_mit_gedrucktem_se": -0.052794344774167404,
+        "abweichung_gedruckt": 1.6326251947584858e-09
+      }
+    ]
+  },
+  "pool": {
+    "k": 5,
+    "reml": {
+      "pooled": 0.04767912462927882,
+      "ci_low": -0.08628973020871569,
+      "ci_high": 0.18164797946727332,
+      "tau2_reml": 0.017414391075879155,
+      "i2": 75.5324639414212,
+      "q": 16.34819292969846
+    },
+    "hksj": {
+      "pooled": 0.04370909354566,
+      "ci_low": -0.14888326913907912,
+      "ci_high": 0.2363014562303991
+    },
+    "zeilen": [
+      {
+        "label": "S002/R002",
+        "est": -0.07026697798520926,
+        "se": 0.029783332112472794
+      },
+      {
+        "label": "S003/R001",
+        "est": 0.3269015920310254,
+        "se": 0.10200573076036246
+      },
+      {
+        "label": "S003/R002",
+        "est": 0.10890511714304749,
+        "se": 0.10513733156799017
+      },
+      {
+        "label": "S007/R001",
+        "est": 0.02234177179968104,
+        "se": 0.08154976224540493
+      },
+      {
+        "label": "S007/R002",
+        "est": -0.052585663027664174,
+        "se": 0.06295799772281131
+      }
+    ]
+  },
+  "skalen": {
+    "verworfen: Doppel-Extraktion widersprüchlich": 33,
+    "verworfen: kein Standardfehler": 21,
+    "verworfen: Plausibilitätsgate: Fallzahl je Arm nicht be": 32,
+    "raw:beta": 23,
+    "raw:other": 3,
+    "raw:mean_diff": 54,
+    "verworfen: Plausibilitätsgate: kein Effektwert gelesen": 10,
+    "verworfen: Kein verifizierter Beleg (Zitat-Span fehlt)": 3,
+    "log_ratio": 25,
+    "verworfen: Übersichtsarbeit ('Meta-analysis'), keine Pr": 6
+  }
+}

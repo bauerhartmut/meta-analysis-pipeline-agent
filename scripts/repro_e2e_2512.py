@@ -647,7 +647,10 @@ def analyse() -> int:
             if wert is None:
                 continue
             for r in roh_werte:
-                if abs(float(wert) - r["wert"]) <= 0.01 * max(1.0, abs(r["wert"])):
+                # Enge Toleranz: 0,1 % des gedruckten Werts. Die fruehere
+                # 1-%-Regel auf max(1, |wert|) hielt 0.018 fuer das gedruckte
+                # b = 0.014 (S002/R001) und adelte damit eine falsche Lesung.
+                if abs(float(wert) - r["wert"]) <= max(1e-9, 1e-3 * abs(r["wert"])):
                     roh_treffer = (row, r["name"])
                     break
             if roh_treffer:

@@ -24,16 +24,10 @@ Ausschlussgruende:
 ## 2. Gates: Plausibilitaet und Validierung
 
 - `check_plausibility`: 42 Zeile(n) mit Grund verworfen (Grund je Zeile in `analyse.json` unter `refused`).
-- `meta/validation.py`: Status **blocked** (4 Blocker, 1 Warnungen).
+- `meta/validation.py`: Status **needs_review** (0 Blocker, 1 Warnungen).
 - Zitatpruefung: 210 Zeilen geprueft, 35 ohne reproduzierbaren Zitatbereich.
 
-- **Blocker** `quote_mismatch`: Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt).
-- **Blocker** `quote_mismatch`: Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt).
-- **Blocker** `quote_mismatch`: Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt).
-- **Blocker** `quote_mismatch`: Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt).
 - Warnung `effects_without_rob`: 5 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre.
-
-Ursache der `quote_mismatch`-Blocker (im Lauf nachgeprueft): `meta/deterministic.py` speichert den Zitattext gestrippt (`quote=roh.strip()`), den Span aber ueber die **ungestrippte** Zeile (`quote_start=pos`, `quote_end=pos + len(roh)`, Zeilen 124-126). Bei den vier betroffenen Zeilen (deterministische Regressionstabellen von S002) beginnt der Span 20 Zeichen zu frueh, naemlich auf dem fuehrenden Leerraum. Der Fehler sitzt im deterministischen Leser, nicht in der Verifikation. Er verschiebt keinen Effektwert, macht die Zeile aber unbelegt und damit blockierend.
 
 ## 3. Pooling (`meta/pooling.py`)
 

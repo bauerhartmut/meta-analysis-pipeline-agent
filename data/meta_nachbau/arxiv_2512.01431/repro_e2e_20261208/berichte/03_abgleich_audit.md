@@ -4,7 +4,7 @@ Original: Hoelbling, Maier & Feuerriegel (2025), arXiv:2512.01431, DOI 10.1038/s
 
 ## 0. Kurzbefund
 
-Von **12 publizierten Effekten** hat der Harness **0** auf der Hedges'-g-Skala reproduziert (6 weitere hat er als gedruckten Rohwert richtig gelesen, aber nicht nach g konvertiert; 2 sind ohne freien Volltext nicht pruefbar).
+Von **12 publizierten Effekten** hat der Harness **0** auf der Hedges'-g-Skala reproduziert (5 weitere hat er als gedruckten Rohwert richtig gelesen, aber nicht nach g konvertiert; 2 sind ohne freien Volltext nicht pruefbar).
 
 Damit ist die **publizierte Kennzahl nicht reproduziert**: ein Vergleichspool aus Zeilen der g-Skala kommt nicht zustande (0 < 2). Der in Abschnitt 2 zusaetzlich gezeigte Harness-Pool entsteht aus Rohwerten unterschiedlicher Skalen und ist **kein Nachbau** des Originals - er ist der Beleg fuer die Skalenluecke.
 
@@ -44,7 +44,7 @@ Original: Random Effects, tau^2-Schaetzer REML (z-Intervall), k = 12. Der Rohska
 | Effekt | Originalweg | g Original | Status | Rohwert Harness | Ursache |
 |---|---|---|---|---|---|
 | S001/R001 | Mean+SD | 0.0055 | gelesen, aber wertfremd (andere Kennzahl) | - | Extraktion/Interpretation |
-| S002/R001 | Reg b/SE -> t -> SMD | 0.0176 | Rohwert b/M_diff richtig gelesen, keine g-Skala | 0.018 | Statistik-Modell (Skalenkonvertierung fehlt) |
+| S002/R001 | Reg b/SE -> t -> SMD | 0.0176 | gelesen, aber wertfremd (andere Kennzahl) | - | Extraktion/Interpretation |
 | S002/R002 | Reg b/SE -> t -> SMD | -0.0703 | Rohwert b/M_diff richtig gelesen, keine g-Skala | -0.059 | Statistik-Modell (Skalenkonvertierung fehlt) |
 | S003/R001 | OR to d | 0.3269 | Rohwert OR richtig gelesen, keine g-Skala | 1.812 | Statistik-Modell (Skalenkonvertierung fehlt) |
 | S003/R002 | OR to d | 0.1089 | Rohwert OR richtig gelesen, keine g-Skala | 1.219 | Statistik-Modell (Skalenkonvertierung fehlt) |
@@ -60,10 +60,10 @@ Original: Random Effects, tau^2-Schaetzer REML (z-Intervall), k = 12. Der Rohska
 
 | Kategorie | Anzahl | Effekte |
 |---|---|---|
-| Statistik-Modell (Skalenkonvertierung fehlt) | 6 | S002/R001, S002/R002, S003/R001, S003/R002, S007/R001, S007/R002 |
+| Statistik-Modell (Skalenkonvertierung fehlt) | 5 | S002/R002, S003/R001, S003/R002, S007/R001, S007/R002 |
+| Extraktion/Interpretation | 2 | S001/R001, S002/R001 |
 | Parsing/Armzuordnung (Fallzahl je Arm fehlt) | 2 | S004/R001, S004/R002 |
 | Volltext-Beschaffung | 2 | S006/R001, S006/R002 |
-| Extraktion/Interpretation | 1 | S001/R001 |
 | Parsing/24k-Fenster | 1 | S005/R001 |
 
 ### Textfenster-Befund

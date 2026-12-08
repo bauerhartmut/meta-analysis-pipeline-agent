@@ -13,7 +13,7 @@ Die Pipeline laeuft und liefert einen Pool - aber **nicht den publizierten**: vo
 | 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet |
 | 2 Isolation | eigene DB, 6 Volltexte, Referenz aus Autorendaten |
 | 3 Extraktion | 17 Modellaufrufe, 171562 Tokens, 0 Fehler |
-| 3 Gates | 210 Zeilen, 105 nutzbar, 33 diskrepant, 42 vom Plausibilitaetsgate verworfen, Validierung `blocked` |
+| 3 Gates | 210 Zeilen, 105 nutzbar, 33 diskrepant, 42 vom Plausibilitaetsgate verworfen, Validierung `needs_review` |
 | 4 Abgleich | 12 Effekte klassifiziert (siehe `03_abgleich_audit.md`) |
 
 ## Kennzahlen
@@ -30,13 +30,13 @@ Die Pipeline laeuft und liefert einen Pool - aber **nicht den publizierten**: vo
 
 | Kategorie | Anzahl |
 |---|---|
-| Statistik-Modell (Skalenkonvertierung fehlt) | 6 |
+| Statistik-Modell (Skalenkonvertierung fehlt) | 5 |
+| Extraktion/Interpretation | 2 |
 | Parsing/Armzuordnung (Fallzahl je Arm fehlt) | 2 |
 | Volltext-Beschaffung | 2 |
-| Extraktion/Interpretation | 1 |
 | Parsing/24k-Fenster | 1 |
 
-6 der zwoelf Effekte hat der Harness als **gedruckten Rohwert richtig gelesen** (b = -0,059; OR 1,812; b = 0,26 ...). Was fehlt, ist die Umrechnung dieser Rohwerte in eine gemeinsame Skala - nicht das Lesen.
+5 der zwoelf Effekte hat der Harness als **gedruckten Rohwert richtig gelesen** (b = -0,059; OR 1,812; b = 0,26 ...). Was fehlt, ist die Umrechnung dieser Rohwerte in eine gemeinsame Skala - nicht das Lesen.
 
 ## Drei Befunde mit Dateiverweis
 

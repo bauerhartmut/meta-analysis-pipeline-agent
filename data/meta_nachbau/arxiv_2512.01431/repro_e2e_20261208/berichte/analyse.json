@@ -842,37 +842,8 @@
     "note": ""
   },
   "validierung": {
-    "status": "blocked",
-    "blockers": [
-      {
-        "rule": "quote_mismatch",
-        "ids": [
-          "4d01c2cb9140"
-        ],
-        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
-      },
-      {
-        "rule": "quote_mismatch",
-        "ids": [
-          "222347f36e8b"
-        ],
-        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
-      },
-      {
-        "rule": "quote_mismatch",
-        "ids": [
-          "148d408446e5"
-        ],
-        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
-      },
-      {
-        "rule": "quote_mismatch",
-        "ids": [
-          "ff7e44522017"
-        ],
-        "detail": "Gespeicherte Zitat-Span reproduziert nicht mit demselben Verifikator (Text neu indexiert oder Doppeleintrag beschädigt)."
-      }
-    ],
+    "status": "needs_review",
+    "blockers": [],
     "warnings": [
       {
         "rule": "effects_without_rob",
@@ -1056,9 +1027,9 @@
       "g_original": 0.01760980916389173,
       "g_harness": null,
       "skala_harness": "",
-      "rohwert_harness": 0.018,
-      "status": "Rohwert b/M_diff richtig gelesen, keine g-Skala",
-      "ursache": "Statistik-Modell (Skalenkonvertierung fehlt)"
+      "rohwert_harness": null,
+      "status": "gelesen, aber wertfremd (andere Kennzahl)",
+      "ursache": "Extraktion/Interpretation"
     },
     {
       "studie": "S002",

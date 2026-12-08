@@ -63,6 +63,32 @@ def _kopf_ist_regression(zeile: str) -> bool:
     return hat_koeffizient and hat_se
 
 
+def _zeilen_span(text: str, roh: str, pos: int) -> Tuple[int, int]:
+    """Span der GESTRIPPTEN Zeile im Volltext, gegen den Text geprueft.
+
+    `quote` wird gestrippt gespeichert (`roh.strip()`). Der Span muss deshalb
+    auf demselben gestrippten Text liegen: mit `pos` als Zeilenanfang zeigte
+    er auf den fuehrenden Leerraum, und `validation.run_validation` konnte
+    den Beleg nicht reproduzieren (quote_mismatch, 4 Blocker im Lauf
+    2026-12-08). Der Zaehler `pos` unterstellt einen Ein-Zeichen-Umbruch;
+    stimmt er nicht (CRLF, eingesprengte Bloecke), entscheidet die
+    Textsuche. Kein Treffer -> (-1, -1), also "kein Beleg" statt falscher
+    Span.
+    """
+    quote = (roh or "").strip()
+    if not quote:
+        return -1, -1
+    links = len(roh) - len(roh.lstrip())
+    treffer = text.find(roh) if text else -1
+    kandidaten = [pos + links]
+    if treffer >= 0:
+        kandidaten.append(treffer + links)
+    for start in kandidaten:
+        if start >= 0 and text[start:start + len(quote)] == quote:
+            return start, start + len(quote)
+    return -1, -1
+
+
 def regression_zeilen(text: str, quelle: str = "",
                       source_text_id: str = "") -> List[StudyEffect]:
     """Zeilen einer Tabelle, deren Kopf Koeffizient und SE benennt.
@@ -110,6 +136,8 @@ def regression_zeilen(text: str, quelle: str = "",
             if label and len(zahlen) >= 2:
                 effekt, se = zahlen[0], zahlen[1]
                 if se > 0:
+                    quote = roh.strip()
+                    start, ende = _zeilen_span(text, roh, pos)
                     ergebnis.append(StudyEffect(
                         source_id=quelle,
                         source_text_id=source_text_id,
@@ -121,9 +149,10 @@ def regression_zeilen(text: str, quelle: str = "",
                         raw_value="%s (%s)" % (zahlen[0], zahlen[1]),
                         raw_unit="coefficient_with_se",
                         transformation="identity",
-                        quote=roh.strip(),
-                        quote_start=pos,
-                        quote_end=pos + len(roh),
+                        # Span deckt genau `quote`, nicht den Leerraum davor.
+                        quote=quote,
+                        quote_start=start,
+                        quote_end=ende,
                         extractor=EXTRACTOR,
                         extraction_kind="deterministic",
                         section=caption,
