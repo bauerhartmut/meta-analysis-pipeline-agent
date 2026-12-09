@@ -1,0 +1,219 @@
+[
+ {
+  "kennung": "S006",
+  "fall": "2512.01431",
+  "titel": "Working With AI to Persuade: Examining a Large Language Model's Ability to Generate Pro-Vaccination Messages",
+  "doi": "10.1145/3579592",
+  "verlag": "Association for Computing Machinery (ACM)",
+  "zeitschrift": "Proceedings of the ACM on Human-Computer Interaction",
+  "openalex_oa": true,
+  "oa_pdf": "https://dl.acm.org/doi/pdf/10.1145/3579592",
+  "doi_sicher": true,
+  "crossref_titel": "Working With AI to Persuade: Examining a Large Language Model's Ability to Generate Pro-Vaccination Messages",
+  "aehnlichkeit_doi": 1.0,
+  "tufind_treffer": {
+   "titel": "Proceedings of the ACM on human-computer interaction",
+   "link": "https://tufind.hds.hebis.de/Record/HEB431853843"
+  },
+  "aehnlichkeit": 1.0,
+  "ueber": "Zeitschrift",
+  "merkmale": [
+   "Online-Ressource"
+  ],
+  "klasse": "oa",
+  "doi_link": "https://doi.org/10.1145/3579592",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=Working+With+AI+to+Persuade%3A+Examining+a+Large+Language+Model%27s+Ability+to+Generate+Pro-Vaccination+Messages&type=AllFields",
+  "ziel": "data/fulltext_inbox/S006_10_1145_3579592.pdf"
+ },
+ {
+  "kennung": "P004",
+  "fall": "2605.04779",
+  "titel": "Significant productivity gains through programming with large language models",
+  "doi": "10.1145/3661145",
+  "verlag": "Association for Computing Machinery (ACM)",
+  "zeitschrift": "Proceedings of the ACM on Human-Computer Interaction",
+  "openalex_oa": true,
+  "oa_pdf": "https://dl.acm.org/doi/pdf/10.1145/3661145",
+  "doi_sicher": true,
+  "crossref_titel": "Significant Productivity Gains through Programming with Large Language Models",
+  "aehnlichkeit_doi": 1.0,
+  "tufind_treffer": {
+   "titel": "Proceedings of the ACM on human-computer interaction",
+   "link": "https://tufind.hds.hebis.de/Record/HEB431853843"
+  },
+  "aehnlichkeit": 1.0,
+  "ueber": "Zeitschrift",
+  "merkmale": [
+   "Online-Ressource"
+  ],
+  "klasse": "oa",
+  "doi_link": "https://doi.org/10.1145/3661145",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=Significant+productivity+gains+through+programming+with+large+language+models&type=AllFields",
+  "ziel": "data/fulltext_inbox/P004_10_1145_3661145.pdf"
+ },
+ {
+  "kennung": "P012",
+  "fall": "2605.04779",
+  "titel": "The effects of GitHub copilot on computing students' programming effectiveness, efficiency, and processes in brownfield coding tasks",
+  "doi": "10.1145/3702652.3744219",
+  "verlag": "ACM",
+  "zeitschrift": "Proceedings of the 2025 ACM Conference on International Computing Education Research V.1",
+  "openalex_oa": true,
+  "oa_pdf": "",
+  "doi_sicher": true,
+  "crossref_titel": "The Effects of GitHub Copilot on Computing Students' Programming Effectiveness, Efficiency, and Processes in Brownfield Coding Tasks",
+  "aehnlichkeit_doi": 1.0,
+  "tufind_treffer": {
+   "titel": "Proceedings of the 2025 ACM Conference on International Computing Education Research V.1",
+   "link": "https://tufind.hds.hebis.de/Record/HEB543076830"
+  },
+  "aehnlichkeit": 1.0,
+  "ueber": "Zeitschrift",
+  "merkmale": [
+   "Online-Ressource"
+  ],
+  "klasse": "oa",
+  "doi_link": "https://doi.org/10.1145/3702652.3744219",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=The+effects+of+GitHub+copilot+on+computing+students%27+programming+effectiveness%2C+efficiency%2C+and+processes+in+brownfield+coding+tasks&type=AllFields",
+  "ziel": "data/fulltext_inbox/P012_10_1145_3702652_3744219.pdf"
+ },
+ {
+  "kennung": "P014",
+  "fall": "2605.04779",
+  "titel": "Influence of large language models on programming assignments - A user study",
+  "doi": "10.1145/3702163.3702168",
+  "verlag": "ACM",
+  "zeitschrift": "Proceedings of the 2024 16th International Conference on Education Technology and Computers",
+  "openalex_oa": true,
+  "oa_pdf": "https://dl.acm.org/doi/pdf/10.1145/3702163.3702168?download=true",
+  "doi_sicher": true,
+  "crossref_titel": "Influence of Large Language Models on Programming Assignments – A user study",
+  "aehnlichkeit_doi": 0.987,
+  "tufind_treffer": {
+   "titel": "Proceedings of the 2024 16th International Conference on Education Technology and Computers",
+   "link": "https://tufind.hds.hebis.de/Record/HEB543051323"
+  },
+  "aehnlichkeit": 1.0,
+  "ueber": "Zeitschrift",
+  "merkmale": [
+   "Online-Ressource"
+  ],
+  "klasse": "oa",
+  "doi_link": "https://doi.org/10.1145/3702163.3702168",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=Influence+of+large+language+models+on+programming+assignments+-+A+user+study&type=AllFields",
+  "ziel": "data/fulltext_inbox/P014_10_1145_3702163_3702168.pdf"
+ },
+ {
+  "kennung": "P?-Cui",
+  "fall": "2605.04779",
+  "titel": "The effects of generative AI on high skilled work: Evidence from three field experiments with software developers",
+  "doi": "10.2139/ssrn.4945566",
+  "verlag": "Elsevier BV",
+  "zeitschrift": "",
+  "openalex_oa": true,
+  "oa_pdf": "",
+  "doi_sicher": true,
+  "crossref_titel": "The Effects of Generative AI on High Skilled Work: Evidence from Three Field Experiments with Software Developers",
+  "aehnlichkeit_doi": 1.0,
+  "tufind_treffer": {},
+  "aehnlichkeit": 0.314,
+  "ueber": "Titel",
+  "merkmale": [],
+  "klasse": "oa",
+  "doi_link": "https://doi.org/10.2139/ssrn.4945566",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=The+effects+of+generative+AI+on+high+skilled+work%3A+Evidence+from+three+field+experiments+with+software+developers&type=AllFields",
+  "ziel": "data/fulltext_inbox/PCui_10_2139_ssrn_4945566.pdf"
+ },
+ {
+  "kennung": "L001",
+  "fall": "2605.04779",
+  "titel": "Computer science education in ChatGPT era: an experimental study",
+  "doi": "10.1109/cste62025.2024.00036",
+  "verlag": "IEEE",
+  "zeitschrift": "2024 6th International Conference on Computer Science and Technologies in Education (CSTE)",
+  "openalex_oa": false,
+  "oa_pdf": "",
+  "doi_sicher": false,
+  "crossref_titel": "The Impact of Role Strategy on ChatGPT-Assisted Asynchronous Online Discussions: An Experimental Study",
+  "aehnlichkeit_doi": 0.482,
+  "tufind_treffer": {},
+  "aehnlichkeit": 0.614,
+  "ueber": "Zeitschrift",
+  "merkmale": [],
+  "klasse": "doi-unsicher",
+  "doi_link": "https://doi.org/10.1109/cste62025.2024.00036",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=Computer+science+education+in+ChatGPT+era%3A+an+experimental+study&type=AllFields",
+  "ziel": "data/fulltext_inbox/L001_10_1109_cste62025_2024_00036.pdf"
+ },
+ {
+  "kennung": "L002",
+  "fall": "2605.04779",
+  "titel": "The impact of a large language model-based programming learning",
+  "doi": "10.1007/s10639-024-13107-x",
+  "verlag": "Springer Science and Business Media LLC",
+  "zeitschrift": "Education and Information Technologies",
+  "openalex_oa": false,
+  "oa_pdf": "",
+  "doi_sicher": false,
+  "crossref_titel": "The impact of a large language model-based programming learning environment on students’ motivation and programming ability",
+  "aehnlichkeit_doi": 0.677,
+  "tufind_treffer": {
+   "titel": "Encyclopedia of Education and Information Technologies",
+   "link": "https://tufind.hds.hebis.de/Record/HEB450958027"
+  },
+  "aehnlichkeit": 0.826,
+  "ueber": "Zeitschrift",
+  "merkmale": [],
+  "klasse": "doi-unsicher",
+  "doi_link": "https://doi.org/10.1007/s10639-024-13107-x",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=The+impact+of+a+large+language+model-based+programming+learning&type=AllFields",
+  "ziel": "data/fulltext_inbox/L002_10_1007_s10639_024_13107_x.pdf"
+ },
+ {
+  "kennung": "L003",
+  "fall": "2605.04779",
+  "titel": "Would ChatGPT-facilitated programming mode improve programming learning",
+  "doi": "10.1186/s41239-024-00446-5",
+  "verlag": "Springer Science and Business Media LLC",
+  "zeitschrift": "International Journal of Educational Technology in Higher Education",
+  "openalex_oa": true,
+  "oa_pdf": "https://educationaltechnologyjournal.springeropen.com/counter/pdf/10.1186/s41239-024-00446-5",
+  "doi_sicher": false,
+  "crossref_titel": "Would ChatGPT-facilitated programming mode impact college students’ programming behaviors, performances, and perceptions? An empirical study",
+  "aehnlichkeit_doi": 0.588,
+  "tufind_treffer": {
+   "titel": "International journal of educational technology in higher education",
+   "link": "https://tufind.hds.hebis.de/Record/HEB367951274"
+  },
+  "aehnlichkeit": 1.0,
+  "ueber": "Zeitschrift",
+  "merkmale": [
+   "Online-Ressource"
+  ],
+  "klasse": "doi-unsicher",
+  "doi_link": "https://doi.org/10.1186/s41239-024-00446-5",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=Would+ChatGPT-facilitated+programming+mode+improve+programming+learning&type=AllFields",
+  "ziel": "data/fulltext_inbox/L003_10_1186_s41239_024_00446_5.pdf"
+ },
+ {
+  "kennung": "L004",
+  "fall": "2605.04779",
+  "titel": "Using ChatGPT in teaching computer programming",
+  "doi": "10.2139/ssrn.5169678",
+  "verlag": "Elsevier BV",
+  "zeitschrift": "",
+  "openalex_oa": true,
+  "oa_pdf": "",
+  "doi_sicher": false,
+  "crossref_titel": "Teaching and Learning Computer Programming Using ChatGPT: A Rapid Review of Literature Amid the Rise of Generative AI Technologies",
+  "aehnlichkeit_doi": 0.33,
+  "tufind_treffer": {},
+  "aehnlichkeit": 0.517,
+  "ueber": "Titel",
+  "merkmale": [],
+  "klasse": "doi-unsicher",
+  "doi_link": "https://doi.org/10.2139/ssrn.5169678",
+  "tufind_link": "https://tufind.hds.hebis.de/Search/Results?lookfor=Using+ChatGPT+in+teaching+computer+programming&type=AllFields",
+  "ziel": "data/fulltext_inbox/L004_10_2139_ssrn_5169678.pdf"
+ }
+]
