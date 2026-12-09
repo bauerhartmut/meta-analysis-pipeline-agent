@@ -859,10 +859,12 @@ def _bericht_zusammenfassung(ref, daten, extraktion) -> None:
         "kein Gesamt-N und keine Armaufteilung, und der Tabellenleser liest "
         "kein `Label  M (SD)  M (SD)`, weil F und p auf derselben Zeile "
         "stehen (`berichte/12_s004_tabellen.md`).",
-        "3. **Zitat-Span versetzt.** `meta/deterministic.py:124-126` speichert "
-        "`quote=roh.strip()` mit `quote_start=pos` ueber die ungestrippte "
-        "Zeile. Vier S002-Zeilen tragen deshalb Spans, die die Verifikation "
-        "nicht reproduziert - das ist der Blocker im Validierungsstatus.",
+        "3. **Zitat-Span versetzt (behoben).** `meta/deterministic.py:124-126` "
+        "speicherte `quote=roh.strip()` mit `quote_start=pos` ueber die "
+        "ungestrippte Zeile. Vier S002-Zeilen trugen deshalb Spans, die die "
+        "Verifikation nicht reproduzierte. Der Fix ist drin, "
+        "`04_verifikation.md` zaehlt 0 Zeilen mit offenem Span; das war der "
+        "letzte Validierungsblocker.",
         "",
         "## Empfehlung",
         "",
@@ -871,9 +873,29 @@ def _bericht_zusammenfassung(ref, daten, extraktion) -> None:
         "einzige Grund, warum hier kein g entsteht; alles andere ist gelaufen.",
         "2. **Fallzahl aus dem Methodenteil deterministisch lesen** (\"a sample "
         "of 174 participants\"), damit die Armzeilen poolbar werden.",
-        "3. **Span-Fehler in `meta/deterministic.py` beheben** "
-        "(`quote_start=pos + len(roh) - len(roh.lstrip())`); das raeumt den "
-        "Validierungsblocker ohne jede Modellaenderung.",
+        "3. ~~Span-Fehler in `meta/deterministic.py` beheben~~ erledigt "
+        "(`quote_start=pos + len(roh) - len(roh.lstrip())`, geprueft in "
+        "`04_verifikation.md`: 0 offene Spans).",
+        "",
+        "## Status: Nachbau abgeschlossen (Audit-Stand Commit 67bc08b)",
+        "",
+        "- **7/7 Volltexte auditiert.** Jede Primaerstudie hat einen Volltext "
+        "in der Lauf-DB; die Befunde stehen in `berichte/00` bis "
+        "`berichte/12`.",
+        "- **755 gruene Tests**, `scripts/pruefe_report_patch.py` Exit 0, "
+        "**0 Blocker** in der Validierung (1 Warnung, Status "
+        "`needs_review`).",
+        "- Die deterministische Rechenkette (`meta/convert.py`, "
+        "`meta/pooling.py`, `meta/reading.py`) trifft belegte Werte bis auf "
+        "**1,4 \u00b7 10^-17** genau (`04_verifikation.md`, S003/R002). In der "
+        "Sensitivitaet bleiben die Abstaende **0,000080** (S006, "
+        "`09_s006_sensitivitaet.md`) und **0,000838** (S003/R001, "
+        "`08_s003_sensitivitaet.md`).",
+        "- Die verbleibenden Luecken im Hauptlauf sind **Quellen- und "
+        "Datengrenzen**, keine Pipelinefehler: keine gedruckte Arm-Fallzahl "
+        "bei S004 (`12_s004_tabellen.md`), ausgelagerte OSF-Codebooks und "
+        "lizenzpflichtige Verlags-PDFs. Das Abstinenz-Gate ueberbrueckt sie "
+        "bewusst nicht mit Heuristiken.",
         "",
     ]
     _write("00_zusammenfassung.md", "\n".join(z))
