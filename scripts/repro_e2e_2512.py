@@ -990,7 +990,82 @@ def _bericht_pipeline(db, std, prisma, pool_reml, pool_hksj, loo, egger_t,
         f"{len(std['usable'])} nutzbaren Zeilen.",
         "",
     ]
+    z += _sensitivitaets_block()
     _write("02_pipeline_report.md", "\n".join(z))
+
+
+def _sensitivitaets_block() -> List[str]:
+    """Sensitivitaetsanalyse S003 (09.12.2026) als eigener Block.
+
+    Gelesen wird `berichte/s003_sensitivitaet.json` aus dem eigenen
+    Offline-Lauf. Fehlt dieser Lauf, steht hier der Grund und keine Zahl:
+    eine erfundene Sensitivitaet waere schlimmer als eine fehlende. Der Block
+    ist ausdruecklich **kein** Teil des Hauptlaufs - im Hauptlauf bleibt
+    S003 ohne g, weil dort keine Armzahl abgeleitet wird.
+    """
+    pfad = BERICHTE / "s003_sensitivitaet.json"
+    z = ["## 6. Sensitivitaetsanalyse (Annahme `derived_equal_split`)", ""]
+    if not pfad.exists():
+        return z + ["_Kein Sensitivitaetslauf vorhanden "
+                    "(`berichte/s003_sensitivitaet.json` fehlt)._", ""]
+    daten = json.loads(pfad.read_text(encoding="utf-8"))
+    je = daten.get("n_per_condition")
+    je_text = (str(int(je)) if isinstance(je, float) and je == int(je)
+               else _num(je, 3))
+    z += [
+        "Der Hauptlauf oben poolt **keine** abgeleitete Armzahl: ohne Annahme "
+        "steht S003 auf keiner g-Skala (k = 0). Der Block ist die Gegenprobe "
+        "dazu und **kein** Hauptlauf-Wert.",
+        "",
+        f"- Die Studie `{daten.get('studie')}` druckt keine Armzahl. Gedruckt "
+        f"sind `N = {daten.get('n_total')}` (Span "
+        f"{daten['beleg_n']['start']}-{daten['beleg_n']['end']}) und "
+        f"`k = {daten.get('k')}` (Span {daten['beleg_k']['start']}-"
+        f"{daten['beleg_k']['end']}), beide geprueft gegen den Volltext.",
+        f"- Ableitung: `{daten.get('n_total')} / {daten.get('k')} = "
+        f"{je_text}` je Bedingung, also {je_text}/{je_text} je Arm. Das ist "
+        "eine **Annahme** gleicher Aufteilung, kein gelesener Armwert.",
+        "- `meta/pooling.py` verweigert diese Zeilen im Hauptlauf mit dem "
+        "Grund `abgeleitete Armzahl (N/k) - nur in der Sensitivitaet`; nur "
+        "`standardize(..., sensitivitaet=True)` konvertiert sie nach g.",
+        "",
+        "| Report | Vergleich | Arme | g (Sensitivitaet) | SE | publiziert | "
+        "Abweichung |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    for zeile in daten.get("zeilen") or []:
+        est, publ = zeile.get("est"), zeile.get("publiziert")
+        abw = (est - publ) if est is not None and publ is not None else None
+        z.append("| {} | {} | {}/{} | {} | {} | {} | {} |".format(
+            zeile.get("kennung") or zeile.get("id"),
+            str(zeile.get("vergleich") or "-")[:44],
+            _zahl(zeile.get("n_treatment")), _zahl(zeile.get("n_control")),
+            _num(est, 6), _num(zeile.get("se"), 6), _num(publ, 6),
+            _num(abw, 6)))
+    z += [""]
+    autoren = [z_ for z_ in (daten.get("zeilen") or []) if z_.get("autoren_n")]
+    if autoren:
+        arm = autoren[0]["autoren_n"]
+        z += [
+            f"Der Autorendatensatz (`daten/effects_raw.csv`) druckt fuer S003 "
+            f"**{arm.get('n_treatment')}/{arm.get('n_control')}** je Arm, "
+            f"nicht {je_text}. Ein Vergleich fasst mehrere der {daten.get('k')} "
+            "Bedingungen zusammen. Der Unterschied im Punktwert kommt deshalb "
+            "allein aus der J-Korrektur; mit den gedruckten Autoren-Armen "
+            "trifft die Konvertierung die publizierten Werte.",
+            "",
+        ]
+    z += ["Details und Belege: `08_s003_sensitivitaet.md`.", ""]
+    return z
+
+
+def _zahl(wert) -> str:
+    """Eine Armzahl ohne Scheinnachkommastellen (75.0 -> 75)."""
+    if wert is None:
+        return "-"
+    if isinstance(wert, float) and wert == int(wert):
+        return str(int(wert))
+    return str(wert)
 
 
 def _bericht_audit(ref, daten) -> None:

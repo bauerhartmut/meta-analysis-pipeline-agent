@@ -180,3 +180,20 @@ Ein Strich im Intervall heisst: `single_cluster_gate` hat es entfernt, weil alle
 ## 5. Textfenster
 
 `EffectExtractor.TEXT_BUDGET` = 24000 Zeichen. Zeilen mit `quote_start >= 24000` koennen aus dem Fenster stammen: 22 von 105 nutzbaren Zeilen.
+
+## 6. Sensitivitaetsanalyse (Annahme `derived_equal_split`)
+
+Der Hauptlauf oben poolt **keine** abgeleitete Armzahl: ohne Annahme steht S003 auf keiner g-Skala (k = 0). Der Block ist die Gegenprobe dazu und **kein** Hauptlauf-Wert.
+
+- Die Studie `S003` druckt keine Armzahl. Gedruckt sind `N = 900` (Span 8259-8530) und `k = 12` (Span 1807-1837), beide geprueft gegen den Volltext.
+- Ableitung: `900 / 12 = 75` je Bedingung, also 75/75 je Arm. Das ist eine **Annahme** gleicher Aufteilung, kein gelesener Armwert.
+- `meta/pooling.py` verweigert diese Zeilen im Hauptlauf mit dem Grund `abgeleitete Armzahl (N/k) - nur in der Sensitivitaet`; nur `standardize(..., sensitivitaet=True)` konvertiert sie nach g.
+
+| Report | Vergleich | Arme | g (Sensitivitaet) | SE | publiziert | Abweichung |
+|---|---|---|---|---|---|---|
+| S003/R001 | Human-AI (personalized) vs Human-Human | 75/75 | 0.326064 | 0.101744 | 0.326902 | -0.000838 |
+| S003/R002 | Human-AI vs Human-Human | 75/75 | 0.108626 | 0.104868 | 0.108905 | -0.000279 |
+
+Der Autorendatensatz (`daten/effects_raw.csv`) druckt fuer S003 **150/150** je Arm, nicht 75. Ein Vergleich fasst mehrere der 12 Bedingungen zusammen. Der Unterschied im Punktwert kommt deshalb allein aus der J-Korrektur; mit den gedruckten Autoren-Armen trifft die Konvertierung die publizierten Werte.
+
+Details und Belege: `08_s003_sensitivitaet.md`.
