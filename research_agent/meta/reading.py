@@ -216,6 +216,98 @@ def fenster(text: str, sections: Optional[Sequence[dict]] = None,
     return aus
 
 
+# Gedruckte Dezimalzahl im Textlayer (3.42, 0.93, .05 ohne Null davor).
+_DEZIMAL = re.compile(r"\d+\.\d{1,2}\b")
+# Wie weit ein Ergebnisfenster ueber das Abschnittsende hinaus greifen darf,
+# um die direkt folgende Tabellenzeile noch mitzunehmen.
+MAX_ANSCHLUSS = 2500
+
+
+def ergebnisfenster(text: str, sections: Optional[Sequence[dict]] = None,
+                    ab: str = "",
+                    max_anschluss: int = MAX_ANSCHLUSS) -> dict:
+    """Nur der Ergebnisteil, mit den Tabellenzeilen, die direkt folgen.
+
+    Ein Ergebnisfenster ohne Tabellenzeile ist fuer die Armwerte wertlos: in
+    S006 endet der Abschnitt `6.2 Results` mitten in Tabelle 7 (die zweite
+    Haelfte "Actual GPT-3" liegt dahinter). Darum greift das Fenster hoechstens
+    `max_anschluss` Zeichen ueber das Abschnittsende hinaus und endet an der
+    letzten gedruckten Zahlenzeile (>= 6 Dezimalzahlen) dieses Anschlusses.
+    Eine **neue** Tabellenunterschrift beendet den Anschluss: ab dort druckt
+    das Papier eine andere Tabelle (S006: Tabelle 8 mit Kovariate). Nichts
+    wird geraten - ohne Zahlenzeile bleibt es beim Abschnittsende.
+
+    `ab` ist eine gedruckte Ueberschrift ("5.2 Results"). Sie setzt den
+    Anfang, damit ein Papier mit zwei Ergebnisteilen nicht den ersten
+    (Methoden-nahen) Teil mitliest. Steht sie nicht im Text, bleibt es beim
+    ersten Ergebnisabschnitt, und der Grund nennt das.
+
+    Ohne Ergebnisspalte in der Abschnittskarte gibt es kein Fenster. Das ist
+    ein Befund (S004: die Karte kennt nur Seitenbloecke), keine Ausnahme - der
+    Aufrufer entscheidet, was er stattdessen liest.
+    """
+    body = text or ""
+    leer = {"start": -1, "end": -1, "zeichen": 0, "text": "",
+            "abschnitte": [], "tabellen": [], "zahlenzeilen": 0,
+            "anschluss": 0, "anschluss_zeile": "", "ab": "",
+            "gruende": []}
+    ergebnis = [s for s in (sections or [])
+                if str(s.get("key") or "") in ERGEBNIS_SCHLUESSEL
+                and not s.get("is_references")]
+    if not ergebnis:
+        return {**leer, "gruende": ["keine Ergebnisspalte in der "
+                                    "Abschnittskarte"]}
+
+    start = max(0, min(int(s.get("start", 0)) for s in ergebnis))
+    ende = min(len(body), max(int(s.get("end", 0)) for s in ergebnis))
+    if ende <= start:
+        return {**leer, "gruende": ["Ergebnisabschnitte sind leer"]}
+
+    gruende: List[str] = []
+    if ab:
+        stelle = body.find(ab, start, ende)
+        if stelle < 0:
+            gruende.append("Ueberschrift '%s' steht nicht im Ergebnisbereich"
+                           % ab)
+        else:
+            start = stelle
+
+    # Anschluss: die letzte Zahlenzeile vor der naechsten Tabellenunterschrift.
+    grenze = min(len(body), ende + max(0, int(max_anschluss)))
+    letzte = None
+    for zeile, offset in _zeilen_mit_span(body[ende:grenze]):
+        if _TABELLE.match(zeile) and letzte is not None:
+            break
+        if len(_DEZIMAL.findall(zeile)) >= 6:
+            letzte = (ende + offset, ende + offset + len(zeile))
+    anschluss = 0
+    if letzte and letzte[1] > ende:
+        anschluss = letzte[1] - ende
+        ende = letzte[1]
+
+    fenster_text = body[start:ende]
+    tabellen = [
+        {"caption": zeile.strip()[:90], "start": start + offset,
+         "end": start + offset + len(zeile.strip())}
+        for zeile, offset in _zeilen_mit_span(fenster_text)
+        if _TABELLE.match(zeile)
+    ]
+    return {
+        "start": start, "end": ende, "zeichen": len(fenster_text),
+        "text": fenster_text,
+        "abschnitte": [{"key": s.get("key"), "start": s.get("start"),
+                        "end": s.get("end")} for s in ergebnis],
+        "tabellen": tabellen,
+        "zahlenzeilen": sum(1 for zeile, _ in _zeilen_mit_span(fenster_text)
+                            if len(_DEZIMAL.findall(zeile)) >= 6),
+        "anschluss": anschluss,
+        "anschluss_zeile": (body[ende - anschluss:ende].strip()[:90]
+                            if anschluss else ""),
+        "ab": ab if (ab and not gruende) else "",
+        "gruende": gruende,
+    }
+
+
 def kontext_fenster(text: str, sections: Optional[Sequence[dict]] = None,
                     budget: int = DEFAULT_BUDGET) -> Optional[Fenster]:
     for f in fenster(text, sections, budget):

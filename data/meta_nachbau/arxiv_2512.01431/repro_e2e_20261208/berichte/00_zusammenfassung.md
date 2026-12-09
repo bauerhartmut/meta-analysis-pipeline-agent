@@ -15,7 +15,7 @@ Ohne Annahmen bleibt es bei k = 0. **3 Effekte** erreichen g nur im Sensitivitae
 | 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet (Stand der Kriterienpruefung; S006 kam am 09.12.2026 dazu) |
 | 2 Isolation | eigene DB, 7/7 Volltexte, Referenz aus Autorendaten |
 | 3 Extraktion | 17 Modellaufrufe, 171562 Tokens, 0 Fehler |
-| 3 Gates | 227 Zeilen, 105 nutzbar, 33 diskrepant, 59 vom Plausibilitaetsgate verworfen, Validierung `needs_review` |
+| 3 Gates | 252 Zeilen, 105 nutzbar, 33 diskrepant, 79 vom Plausibilitaetsgate verworfen, Validierung `needs_review` |
 | 4 Abgleich | 12 Effekte klassifiziert (siehe `03_abgleich_audit.md`) |
 
 ## Kennzahlen

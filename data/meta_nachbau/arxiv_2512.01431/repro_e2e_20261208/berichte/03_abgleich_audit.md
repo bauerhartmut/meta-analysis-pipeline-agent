@@ -13,15 +13,16 @@ Damit ist die **publizierte Kennzahl nicht reproduziert**: ein Vergleichspool au
 | Skala nach `standardize` | Zeilen |
 |---|---|
 | `raw:mean_diff` | 54 |
+| `verworfen: Plausibilitätsgate: kein Effektwert gele` | 47 |
 | `verworfen: Doppel-Extraktion widersprüchlich` | 33 |
 | `verworfen: Plausibilitätsgate: Fallzahl je Arm nich` | 32 |
-| `verworfen: Plausibilitätsgate: kein Effektwert gele` | 27 |
 | `log_ratio` | 25 |
 | `raw:beta` | 23 |
 | `verworfen: kein Standardfehler` | 21 |
 | `verworfen: Übersichtsarbeit ('Meta-analysis'), kein` | 6 |
+| `verworfen: Armwerte ohne Fallzahl je Arm - kein g a` | 4 |
+| `verworfen: Kein verifizierter Beleg (Zitat-Span feh` | 4 |
 | `raw:other` | 3 |
-| `verworfen: Kein verifizierter Beleg (Zitat-Span feh` | 3 |
 
 `raw:mean_diff` / `raw:beta` heisst: der Wert wird **in seiner gedruckten Einheit** gepoolt. Ein `smd`/`g` entsteht nur, wenn das Modell den standardisierten Wert selbst berichtet oder der deterministische Leser zwei Arme mit Fallzahl findet.
 
@@ -91,12 +92,13 @@ Der Befund ist eine Heuristik: eine Zahl, die im PDF anders gesetzt ist als in d
 
 | Grund | Zeilen | Studien |
 |---|---|---|
+| Plausibilitätsgate: kein Effektwert gelesen | 47 | arxiv:2505.09662, doi:10.1145/3579592, pmc:PMC12367540 |
 | Doppel-Extraktion widersprüchlich | 33 | arxiv:2505.00036, arxiv:2505.09662, pmc:PMC12215518, pmc:PMC12367540 |
 | Plausibilitätsgate: Fallzahl je Arm nicht berichtet | 32 | osf:c3549 |
-| Plausibilitätsgate: kein Effektwert gelesen | 27 | arxiv:2505.09662, doi:10.1145/3579592, pmc:PMC12367540 |
 | kein Standardfehler | 21 | arxiv:2505.00036, arxiv:2505.09662 |
 | Übersichtsarbeit ('Meta-analysis'), keine Primärstudie | 6 | pmc:PMC12215518 |
-| Kein verifizierter Beleg (Zitat-Span fehlt) | 3 | arxiv:2505.09662 |
+| Armwerte ohne Fallzahl je Arm - kein g aus M/SD | 4 | doi:10.1145/3579592 |
+| Kein verifizierter Beleg (Zitat-Span fehlt) | 4 | arxiv:2505.09662, doi:10.1145/3579592 |
 
 ## 5. Grenzen dieses Audits
 

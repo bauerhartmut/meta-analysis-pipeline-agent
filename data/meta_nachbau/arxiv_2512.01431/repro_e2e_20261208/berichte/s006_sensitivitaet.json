@@ -74,6 +74,208 @@
   ]
  },
  "sensitivitaet_geschrieben": 1,
+ "ziel_id": "bf7926fd7d25",
+ "basis": "tabelle_spalte",
+ "extraktor": {
+  "dateien": [
+   "s006_extraktion.json",
+   "s006_extraktion_bereich.json"
+  ],
+  "zeilen": [
+   {
+    "datei": "s006_extraktion.json",
+    "id": "4742ebfb1005",
+    "outcome": "Trustworthiness",
+    "comparison": "Doctors vs CDC",
+    "arm1_label": "Doctors",
+    "arm1": [
+     3.98,
+     null
+    ],
+    "arm2_label": "CDC",
+    "arm2": [
+     3.77,
+     null
+    ],
+    "quote_start": 66423,
+    "quote_end": 66678,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion.json",
+    "id": "0a8cd0005a01",
+    "outcome": "Trustworthiness",
+    "comparison": "Doctors vs AI",
+    "arm1_label": "Doctors",
+    "arm1": [
+     3.98,
+     null
+    ],
+    "arm2_label": "AI",
+    "arm2": [
+     3.1,
+     null
+    ],
+    "quote_start": 66423,
+    "quote_end": 66678,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion.json",
+    "id": "8ab63b5bf877",
+    "outcome": "Trustworthiness",
+    "comparison": "CDC vs AI",
+    "arm1_label": "CDC",
+    "arm1": [
+     3.77,
+     null
+    ],
+    "arm2_label": "AI",
+    "arm2": [
+     3.1,
+     null
+    ],
+    "quote_start": 66423,
+    "quote_end": 66678,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "39d08bdffaa7",
+    "outcome": "Argument Strength",
+    "comparison": "Actual CDC vs. Actual GPT-3",
+    "arm1_label": "Actual CDC",
+    "arm1": [
+     3.82,
+     0.94
+    ],
+    "arm2_label": "Actual GPT-3",
+    "arm2": [
+     3.81,
+     1.01
+    ],
+    "quote_start": 66852,
+    "quote_end": 67273,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "be753b50be4f",
+    "outcome": "Attitude",
+    "comparison": "Actual CDC vs. Actual GPT-3",
+    "arm1_label": "Actual CDC",
+    "arm1": [
+     2.76,
+     2.13
+    ],
+    "arm2_label": "Actual GPT-3",
+    "arm2": [
+     2.49,
+     2.19
+    ],
+    "quote_start": 66852,
+    "quote_end": 67322,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "d877d64d939c",
+    "outcome": "Message Effectiveness",
+    "comparison": "Actual CDC vs. Actual GPT-3 (by sleep diaries)",
+    "arm1_label": "Actual CDC",
+    "arm1": [
+     3.59,
+     0.87
+    ],
+    "arm2_label": "Actual GPT-3",
+    "arm2": [
+     3.5,
+     1.04
+    ],
+    "quote_start": 66852,
+    "quote_end": 67223,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "a350060847b0",
+    "outcome": "Message Effectiveness",
+    "comparison": "Labeled CDC (Actual CDC) vs. Labeled AI (Actual CDC)",
+    "arm1_label": "Labeled CDC (Actual CDC)",
+    "arm1": [
+     3.45,
+     0.86
+    ],
+    "arm2_label": "Labeled AI (Actual CDC)",
+    "arm2": [
+     3.42,
+     1.01
+    ],
+    "quote_start": 66852,
+    "quote_end": 67007,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "fc89ee09276a",
+    "outcome": "Trustworthiness",
+    "comparison": "Doctors vs. CDC",
+    "arm1_label": "Doctors",
+    "arm1": [
+     3.98,
+     null
+    ],
+    "arm2_label": "CDC",
+    "arm2": [
+     3.77,
+     null
+    ],
+    "quote_start": 66423,
+    "quote_end": 66678,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "e9aa40aebe3b",
+    "outcome": "Trustworthiness",
+    "comparison": "Doctors vs. AI",
+    "arm1_label": "Doctors",
+    "arm1": [
+     3.98,
+     null
+    ],
+    "arm2_label": "AI",
+    "arm2": [
+     3.1,
+     null
+    ],
+    "quote_start": 66423,
+    "quote_end": 66678,
+    "paar_ok": false
+   },
+   {
+    "datei": "s006_extraktion_bereich.json",
+    "id": "3320cb1f1d30",
+    "outcome": "Trustworthiness",
+    "comparison": "CDC vs. AI",
+    "arm1_label": "CDC",
+    "arm1": [
+     3.77,
+     null
+    ],
+    "arm2_label": "AI",
+    "arm2": [
+     3.1,
+     null
+    ],
+    "quote_start": 66423,
+    "quote_end": 66678,
+    "paar_ok": false
+   }
+  ],
+  "treffer": "",
+  "grund": "keine Armzeile traegt das gedruckte Paar (CDC [3.42, 1.01] / GPT-3 [3.61, 0.93])"
+ },
  "zeile": {
   "id": "bf7926fd7d25",
   "outcome": "Message Effectiveness",
@@ -81,6 +283,10 @@
   "effect_type": "mean_diff",
   "effect": null,
   "raw_value": "-2.03",
+  "arm1_mean": null,
+  "arm1_sd": null,
+  "arm2_mean": null,
+  "arm2_sd": null,
   "quote": "as more effective, t(441) = -2.03, p < .05",
   "n_treatment": 187,
   "n_control": 187,
@@ -99,5 +305,5 @@
  "g_aus_t": 0.19256867069501724,
  "publiziert": 0.195395169,
  "publiziert_r001": 0.148503676,
- "zeilen_gesamt": 17
+ "zeilen_gesamt": 42
 }

@@ -41,6 +41,7 @@ BERICHT = os.path.join(LAUF, "berichte", "09_s006_sensitivitaet.md")
 JSON_PFAD = os.path.join(LAUF, "berichte", "s006_sensitivitaet.json")
 ROHDATEN = os.path.join("data", "meta_nachbau", "arxiv_2512.01431", "daten",
                         "effects_raw.csv")
+DATEN = os.path.join("data", "meta_nachbau", "arxiv_2512.01431", "daten")
 GOLD = os.path.join("data", "meta_nachbau", "phase13_goldaudit",
                     "gold_referenz_v2.json")
 QUELLE = "doi:10.1145/3579592"
@@ -120,6 +121,58 @@ def tabellen_paar(text: str, zeile: str, spalte: str, kopf: str) -> dict:
     return {"zeile": zeile, "start": befund["start"], "end": befund["end"],
             "span_ok": befund["ok"], "kopf_gefunden": kopf_ok,
             "paare": paar, "spalte": spalte}
+
+
+def extraktor_zeilen(paar_cdc: list, paar_gpt3: list) -> dict:
+    """Armzeilen des Extraktors aus dem Fensterlauf, gegen das Paar geprueft.
+
+    Der Fensterlauf (11_s006_fensterlauf.md) hat Tabelle 7 als Zeile mit
+    `arm1_*`/`arm2_*` gelesen. Geprueft wird jede dieser Zeilen gegen das
+    gedruckte Paar der Spalte `None` - (3.42, 1.01) fuer CDC und (3.61, 0.93)
+    fuer GPT-3. Trifft eine Zeile das Paar, ist sie die Basis der Umrechnung;
+    sonst bleibt es beim geprueften Spaltenlesen, und der Grund nennt den
+    Unterschied (das Modell hat die Spalte `CDC` gelesen, nicht `None`).
+    """
+    aus = {"dateien": [], "zeilen": [], "treffer": "", "grund": ""}
+    gesehen = set()
+    for name in ("s006_extraktion.json", "s006_extraktion_bereich.json"):
+        pfad = os.path.join(DATEN, name)
+        if not os.path.exists(pfad):
+            continue
+        with open(pfad, encoding="utf-8") as datei:
+            daten = json.load(datei)
+        aus["dateien"].append(name)
+        for zeile in daten.get("zeilen") or []:
+            if zeile.get("arm1_mean") is None and zeile.get("arm2_mean") is None:
+                continue
+            if int(zeile.get("quote_start") or -1) < 0:
+                continue
+            if zeile.get("id") in gesehen:
+                continue      # dasselbe Artefakt listet die Zeile zweimal
+            gesehen.add(zeile.get("id"))
+            arm1 = [zeile.get("arm1_mean"), zeile.get("arm1_sd")]
+            arm2 = [zeile.get("arm2_mean"), zeile.get("arm2_sd")]
+            eintrag = {
+                "datei": name, "id": zeile.get("id"),
+                "outcome": zeile.get("outcome"),
+                "comparison": zeile.get("comparison"),
+                "arm1_label": zeile.get("arm1_label"), "arm1": arm1,
+                "arm2_label": zeile.get("arm2_label"), "arm2": arm2,
+                "quote_start": zeile.get("quote_start"),
+                "quote_end": zeile.get("quote_end"),
+                "paar_ok": ((arm1 == paar_cdc and arm2 == paar_gpt3)
+                            or (arm1 == paar_gpt3 and arm2 == paar_cdc)) if (
+                                paar_cdc and paar_gpt3) else False,
+            }
+            aus["zeilen"].append(eintrag)
+            if eintrag["paar_ok"] and not aus["treffer"]:
+                aus["treffer"] = zeile["id"]
+    if not aus["zeilen"]:
+        aus["grund"] = "keine Armzeile mit verifiziertem Spann im Artefakt"
+    elif not aus["treffer"]:
+        aus["grund"] = ("keine Armzeile traegt das gedruckte Paar "
+                        "(CDC %s / GPT-3 %s)" % (paar_cdc, paar_gpt3))
+    return aus
 
 
 def autoren() -> dict:
@@ -224,9 +277,19 @@ def main() -> int:
               "n_source=%s" % (gesetzt, studie["n_total"], studie["n_k"],
                                studie["n_per_condition"], studie["n_source"]))
 
-        # Gate: nur die Zeile des Vergleichs ohne Etikett bekommt die Arme.
+        # Was der Extraktor im Tabellenfenster als Armzeile gelesen hat.
+        extraktor = extraktor_zeilen(list(t7["paare"] or []),
+                                     list(t8["paare"] or []))
+        print("Extraktor-Armzeilen: %d, Treffer fuer R002: %s"
+              % (len(extraktor["zeilen"]), extraktor["treffer"] or "nein"))
+
+        # Gate: nur die Zielzeile bekommt die Arme - die Trefferzeile des
+        # Extraktors, sonst die Zeile des t-Tests (Rohskala).
         vorher = {z["id"]: z for z in db.get_study_effects(source_id=QUELLE)}
-        nur_ids = [ZEILE_R002] if ZEILE_R002 in vorher else []
+        ziel_id = extraktor["treffer"]
+        if not ziel_id and ZEILE_R002 in vorher:
+            ziel_id = ZEILE_R002
+        nur_ids = [ziel_id] if ziel_id else []
         haupt = reading.inherit_arm_counts(db, STUDIE, dry_run=True,
                                            sensitivitaet=False,
                                            nur_ids=nur_ids)
@@ -234,7 +297,7 @@ def main() -> int:
                                           sensitivitaet=True,
                                           nur_ids=nur_ids)
         lesen = {z["id"]: z for z in db.get_study_effects(source_id=QUELLE)}
-        zeile = lesen.get(ZEILE_R002) or vorher.get(ZEILE_R002) or {}
+        zeile = lesen.get(ziel_id) or vorher.get(ziel_id) or {}
         haupt_est, _, _, haupt_grund = standardize(zeile)
         sens_est, sens_se, sens_skala, sens_grund = standardize(
             zeile, sensitivitaet=True)
@@ -265,13 +328,21 @@ def main() -> int:
             "hauptlauf_gate": haupt["gate"],
             "sensitivitaet_gate": sens["gate"],
             "sensitivitaet_geschrieben": sens["geschrieben"],
+            "ziel_id": ziel_id,
+            "basis": ("extraktor_zeile" if extraktor["treffer"]
+                      else "tabelle_spalte"),
+            "extraktor": extraktor,
             "zeile": {
-                "id": ZEILE_R002,
+                "id": ziel_id,
                 "outcome": zeile.get("outcome"),
                 "vergleich": zeile.get("comparison"),
                 "effect_type": zeile.get("effect_type"),
                 "effect": zeile.get("effect"),
                 "raw_value": zeile.get("raw_value"),
+                "arm1_mean": zeile.get("arm1_mean"),
+                "arm1_sd": zeile.get("arm1_sd"),
+                "arm2_mean": zeile.get("arm2_mean"),
+                "arm2_sd": zeile.get("arm2_sd"),
                 "quote": str(zeile.get("quote") or "")[:200],
                 "n_treatment": zeile.get("n_treatment"),
                 "n_control": zeile.get("n_control"),
@@ -386,29 +457,9 @@ def schreibe_bericht(daten: dict) -> None:
         "Publizierter Referenzwert (`gold_referenz_v2.json`, reproduziert aus",
         "`effects_raw.csv`): g = %s." % zahl(daten["publiziert"], 9),
         "",
-        "## 4. Was die Doppellektuere gelesen hat",
-        "",
-        "Die Extraktion hat die **t-Tests** gelesen, nicht die Tabelle:",
-        "",
-        "| Feld | Wert |",
-        "|---|---|",
-        "| Zeile | `%s` |" % daten["zeile"]["id"],
-        "| Ergebnis | %s |" % daten["zeile"]["outcome"],
-        "| Vergleich | %s |" % daten["zeile"]["vergleich"],
-        "| `effect_type` | %s |" % daten["zeile"]["effect_type"],
-        "| `effect` | %s |" % zahl(daten["zeile"]["effect"]),
-        "| `raw_value` | %s |" % zahl(daten["zeile"]["raw_value"]),
-        "| Zitat | `%s` |" % kurz(daten["zeile"]["quote"]),
-        "| Hauptlauf | verweigert: %s |" % (daten["zeile"]["hauptlauf_grund"]
-                                            or "-"),
-        "| Sensitivitaet | g = %s, SE = %s (%s) %s |"
-        % (zahl(daten["zeile"]["sens_est"]), zahl(daten["zeile"]["sens_se"]),
-           daten["zeile"]["sens_skala"] or "-",
-           daten["zeile"]["sens_grund"] or ""),
-        "",
-        "`raw_value` ist der t-Wert. Ein t-Wert ohne Armzahl ergibt kein g; die",
-        "Zeile bleibt im Hauptlauf auf der Rohskala. Deshalb rechnet der",
-        "Bericht die Tabellenwerte getrennt.",
+    ]
+    z += _abschnitt_extraktor(daten)
+    z += [
         "",
         "## 5. Was offen bleibt",
         "",
@@ -420,12 +471,82 @@ def schreibe_bericht(daten: dict) -> None:
         "  druckt fuer Study 3 insgesamt 1496. Beides ist gedruckt bzw.",
         "  dokumentiert; die Zahlen beschreiben verschiedene Stichproben des",
         "  Experiments, nicht denselben Datensatz.",
+        "* Ein Vergleich der Tabelle trug den Beispieltext des Prompts "
+        "(`by sleep diaries`) - das Modell hat ihn uebernommen. Der Prompt "
+        "nennt seit 09.12.2026 kein Beispielinstrument mehr; beide Laeufe "
+        "liefen mit der alten Fassung, die Zeile ist im Bericht genannt.",
         "* Ein Pool ueber beide Zeilen waere ein Pool aus einer Quelle",
         "  (`single_cluster_gate`) und steht hier nicht.",
         "",
     ]
     with open(BERICHT, "w", encoding="utf-8") as datei:
         datei.write("\n".join(z))
+
+
+def _abschnitt_extraktor(daten: dict) -> list:
+    """Abschnitt 4: was der Fensterlauf als Armzeile gelesen hat (09.12.2026)."""
+    ex = daten.get("extraktor") or {}
+    treffer = bool(ex.get("treffer"))
+    z = ["## 4. Was die Extraktion gelesen hat", ""]
+    z.append(
+        "Der Fensterlauf (2 Aufrufe, `11_s006_fensterlauf.md`) hat Tabelle 7 "
+        "als Zeile mit Armwerten gelesen. %s"
+        % ("Mindestens eine Armzeile trifft das gedruckte Paar - sie ist die "
+           "Basis der Umrechnung in Abschnitt 3." if treffer else
+           "**Keine** Armzeile trifft das gedruckte Paar der Spalte `None`; "
+           "die M/SD in Abschnitt 3 kommen deshalb aus dem geprueften "
+           "Spaltenlesen (Spans unten)."))
+    z.append("")
+    if ex.get("zeilen"):
+        z += ["| Extraktor-Zeile | Ergebnis | Vergleich | Arm 1 (M, SD) | "
+              "Arm 2 (M, SD) | trifft R002 |",
+              "|---|---|---|---|---|---|"]
+        for e in ex["zeilen"]:
+            z.append("| `%s` | %s | %s | %s %s (%s) | %s %s (%s) | %s |" % (
+                e.get("id"), e.get("outcome"), kurz(e.get("comparison")),
+                e.get("arm1_label") or "-", zahl((e.get("arm1") or [None])[0], 2),
+                zahl((e.get("arm1") or [None, None])[1], 2),
+                e.get("arm2_label") or "-", zahl((e.get("arm2") or [None])[0], 2),
+                zahl((e.get("arm2") or [None, None])[1], 2),
+                "ja" if e.get("paar_ok") else "nein"))
+        z.append("")
+    if ex.get("grund"):
+        z += ["Grund: %s." % ex["grund"], ""]
+    if not treffer:
+        z += [
+            "Der Extraktor hat die Tabelle also **gelesen** - die Armwerte "
+            "stehen mit verifiziertem Spann in der DB -, aber die **Spalte** "
+            "ist falsch: er nimmt in jeder Tabellenhaelfte die erste "
+            "Datenspalte (`CDC` mit Etikett) statt der Spalte `None`. Ein "
+            "falsches Paar ist kein Beleg; die Rechnung bleibt beim "
+            "geprueften Spaltenlesen, dessen Paar die Autorenwerte trifft.",
+            "",
+        ]
+    z += [
+        "Zielzeile dieser Sensitivitaet:",
+        "",
+        "| Feld | Wert |",
+        "|---|---|",
+        "| Zeile | `%s` |" % daten["zeile"]["id"],
+        "| Ergebnis | %s |" % daten["zeile"]["outcome"],
+        "| Vergleich | %s |" % daten["zeile"]["vergleich"],
+        "| `effect_type` | %s |" % daten["zeile"]["effect_type"],
+        "| `effect` | %s |" % zahl(daten["zeile"]["effect"]),
+        "| `raw_value` | %s |" % zahl(daten["zeile"]["raw_value"]),
+        "| Arm 1 | %s (%s) |" % (zahl(daten["zeile"].get("arm1_mean"), 2),
+                                zahl(daten["zeile"].get("arm1_sd"), 2)),
+        "| Arm 2 | %s (%s) |" % (zahl(daten["zeile"].get("arm2_mean"), 2),
+                                zahl(daten["zeile"].get("arm2_sd"), 2)),
+        "| Zitat | `%s` |" % kurz(daten["zeile"]["quote"]),
+        "| Hauptlauf | %s |" % ("verweigert: " + daten["zeile"]["hauptlauf_grund"]
+                                if daten["zeile"]["hauptlauf_grund"]
+                                else "erlaubt"),
+        "| Sensitivitaet | g = %s, SE = %s (%s) %s |"
+        % (zahl(daten["zeile"]["sens_est"]), zahl(daten["zeile"]["sens_se"]),
+           daten["zeile"]["sens_skala"] or "-",
+           daten["zeile"]["sens_grund"] or ""),
+    ]
+    return z
 
 
 def kurz(text: str) -> str:

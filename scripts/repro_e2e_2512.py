@@ -1117,17 +1117,44 @@ def _sensitivitaets_block_s006() -> List[str]:
         f"- g aus diesen Werten: {_num(g_ab, 6)}; publiziert "
         f"{_num(publ, 6)}; Abweichung "
         f"{_num((g_ab - publ) if g_ab is not None and publ is not None else None, 6)}.",
-        "- Die gespeicherte Zeile selbst traegt **keinen** Effektwert: die "
-        "Doppellektuere hat den t-Test gelesen (`t(441) = -2.03`), nicht die "
-        "Tabelle. `standardize` verweigert sie deshalb auch in der "
-        "Sensitivitaet (`kein Effektwert gelesen`); die Zahl oben kommt aus "
-        "den gedruckten Tabellenwerten.",
+        _s006_basis_bullet(daten),
         "- `S006/R001` (Study 2, gedruckt `F(1, 820) = 4.43`) hat keine "
         "Mittelwerte und bleibt auf der Rohskala.",
         "",
         "Details und Belege: `09_s006_sensitivitaet.md`.",
     ]
     return z
+
+
+def _s006_basis_bullet(daten: dict) -> str:
+    """Woher die M/SD in der S006-Sensitivitaet kommen (Fensterlauf 09.12.2026).
+
+    Zwei Faelle: eine Armzeile des Extraktors trifft das gedruckte Paar (dann
+    rechnet `standardize` daraus), oder keine trifft es - dann kommt die Zahl
+    aus dem geprueften Spaltenlesen, und der Satz nennt den Fehler des Lesers.
+    """
+    ex = daten.get("extraktor") or {}
+    arme = ex.get("zeilen") or []
+    # Die Zahlen des Tabellenfensters stehen im eigenen Bericht des Laufs
+    # (`11_s006_fensterlauf.md`); hier wird nur gelesen, nicht neu gezaehlt.
+    lauf = {}
+    pfad = BERICHTE / "s006_fensterlauf.json"
+    if pfad.exists():
+        lauf = json.loads(pfad.read_text(encoding="utf-8"))
+    call2 = {a.get("schluessel"): a for a in lauf.get("aufrufe") or []}
+    zwei = call2.get("bereich") or {}
+    anzahl = zwei.get("armzeilen", len(arme))
+    voll = zwei.get("volles_paar", 0)
+    if daten.get("basis") == "extraktor_zeile":
+        return (f"- Der Extraktor hat das Tabellenpaar als **Armzeile** "
+                f"gelesen (Zeile `{ex.get('treffer')}`); "
+                "`standardize(..., sensitivitaet=True)` rechnet g daraus.")
+    return (f"- Der Fensterlauf hat Tabelle 7 als Armzeile gelesen "
+            f"({anzahl} Armzeilen im Tabellenfenster, {voll} mit vollem Paar), "
+            "aber **keine** Zeile trifft die Spalte `None`: das Modell nimmt "
+            "in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit "
+            "Etikett). Die Zahl oben kommt deshalb aus dem geprueften "
+            "Spaltenlesen; Belege in `11_s006_fensterlauf.md`.")
 
 
 def _sensitivitaets_hinweis() -> List[str]:

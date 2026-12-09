@@ -1,0 +1,169 @@
+{
+ "budget": 24000,
+ "studien": [
+  {
+   "studie": "S006",
+   "quelle": "doi:10.1145/3579592",
+   "textzeile": "a12160c63eda580036beece673e63ec3",
+   "volltext_zeichen": 111337,
+   "abschnitte": 17,
+   "fenster": {
+    "start": 48490,
+    "end": 67323,
+    "zeichen": 18833,
+    "abschnitte": [
+     {
+      "key": "results",
+      "start": 24922,
+      "end": 28813
+     },
+     {
+      "key": "results",
+      "start": 48490,
+      "end": 60289
+     },
+     {
+      "key": "results",
+      "start": 63689,
+      "end": 67116
+     }
+    ],
+    "tabellen": [
+     {
+      "caption": "Table 4. Message ratings by creator and vaccination status Creator CDC GPT-",
+      "start": 49565,
+      "end": 49640
+     },
+     {
+      "caption": "Table 5. Regression: Demographics and message ratings DVs Argument strength Message effect",
+      "start": 53265,
+      "end": 53400
+     },
+     {
+      "caption": "Table 6. LIWC: CDC versus GPT-3 linguistic composition Condition N Mean Std. Error Mean t ",
+      "start": 56528,
+      "end": 56656
+     },
+     {
+      "caption": "Table 7. Message ratings by source and creator Actual CDC Labeled CDC Doctors AI None M SD",
+      "start": 66852,
+      "end": 67101
+     }
+    ],
+    "zahlenzeilen": 9,
+    "anschluss": 207,
+    "anschluss_zeile": "GPT-\n\n3 Labeled\n CDC Doctors AI None M SD M SD M SD M SD Msg. Eff. 3.50 1.04 3.47 0.96 3.2",
+    "ab": "5.2 Results",
+    "gruende": []
+   },
+   "fenster_anteil": 0.1692,
+   "ziele": [
+    {
+     "quote": "Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42 1.01",
+     "start": 18468,
+     "end": 18517,
+     "ok": true
+    },
+    {
+     "quote": "Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93",
+     "start": 18684,
+     "end": 18733,
+     "ok": true
+    }
+   ],
+   "ziele_im_fenster": true,
+   "alt": [
+    {
+     "key": "context",
+     "start": 22255,
+     "end": 32918,
+     "zeichen": 10663,
+     "roh_laenge": 41434,
+     "abgeschnitten": true,
+     "grund": "Budget 10800 von 41434 Zeichen"
+    },
+    {
+     "key": "results",
+     "start": 24922,
+     "end": 37941,
+     "zeichen": 13019,
+     "roh_laenge": 42194,
+     "abgeschnitten": true,
+     "grund": "Budget 13200 von 42194 Zeichen"
+    }
+   ],
+   "alt_ziele_im_fenster": {
+    "context": false,
+    "results": false
+   },
+   "select_text_zeichen": 18833,
+   "select_text_vollstaendig": true,
+   "select_text_ziele_ok": true,
+   "seitenblock": {
+    "key": "results",
+    "start": 63689,
+    "end": 67116,
+    "zeichen": 3427
+   },
+   "seitenblock_ziele_im_block": false
+  },
+  {
+   "studie": "S004",
+   "quelle": "osf:c3549",
+   "textzeile": "74f10bfe20beff6fdcfe9225e819c118",
+   "volltext_zeichen": 87876,
+   "abschnitte": 16,
+   "fenster": {
+    "start": -1,
+    "end": -1,
+    "zeichen": 0,
+    "abschnitte": [],
+    "tabellen": [],
+    "zahlenzeilen": 0,
+    "anschluss": 0,
+    "anschluss_zeile": "",
+    "ab": "",
+    "gruende": [
+     "keine Ergebnisspalte in der Abschnittskarte"
+    ]
+   },
+   "fenster_anteil": 0.0,
+   "ziele": [
+    {
+     "quote": "4.21 (0.51)      4.17 (0.62)",
+     "start": -1,
+     "end": -1,
+     "ok": false
+    },
+    {
+     "quote": "3.85 (0.87)",
+     "start": -1,
+     "end": -1,
+     "ok": false
+    }
+   ],
+   "ziele_im_fenster": false,
+   "alt": [
+    {
+     "key": "full_text",
+     "start": 0,
+     "end": 24000,
+     "zeichen": 24000,
+     "roh_laenge": 87876,
+     "abgeschnitten": true,
+     "grund": "keine Abschnittskarte: ein Fenster ueber das ganze Dokument"
+    }
+   ],
+   "alt_ziele_im_fenster": {
+    "full_text": false
+   },
+   "seitenblock": {
+    "key": "chatgpt narrative preprint 6",
+    "start": 25726,
+    "end": 37089,
+    "zeichen": 11363
+   },
+   "seitenblock_ziele_im_block": true
+  }
+ ]
+}

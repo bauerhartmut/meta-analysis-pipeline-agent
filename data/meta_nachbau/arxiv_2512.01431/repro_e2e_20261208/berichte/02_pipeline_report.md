@@ -12,9 +12,9 @@ Alle Zahlen sind aus dieser DB gerechnet; kein Wert ist uebernommen.
 | ausgeschlossen (mit Grund) | 1 |
 | eingeschlossen | 6 |
 | Quellen mit gelesener Effektzeile | 6 |
-| Effektzeilen gesamt | 227 |
+| Effektzeilen gesamt | 252 |
 | davon diskrepant (Doppellektuere) | 33 |
-| davon verworfen (Plausibilitaetsgate) | 59 |
+| davon verworfen (Plausibilitaetsgate) | 79 |
 | **poolbar fuer Primaersynthese** | **105** |
 
 Ausschlussgruende:
@@ -23,9 +23,9 @@ Ausschlussgruende:
 
 ## 2. Gates: Plausibilitaet und Validierung
 
-- `check_plausibility`: 59 Zeile(n) mit Grund verworfen (Grund je Zeile in `analyse.json` unter `refused`).
+- `check_plausibility`: 79 Zeile(n) mit Grund verworfen (Grund je Zeile in `analyse.json` unter `refused`).
 - `meta/validation.py`: Status **needs_review** (0 Blocker, 1 Warnungen).
-- Zitatpruefung: 227 Zeilen geprueft, 35 ohne reproduzierbaren Zitatbereich.
+- Zitatpruefung: 252 Zeilen geprueft, 36 ohne reproduzierbaren Zitatbereich.
 
 - Warnung `effects_without_rob`: 6 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre.
 
@@ -203,7 +203,7 @@ Details und Belege: `08_s003_sensitivitaet.md`.
 - Der Aufsatz druckt kein Arm-N je Zelle. Gedruckt sind `N = 1496` (Span 61867-61897) und das Design 4 (Etikett) x 2 (Ersteller), also `k = 8`. Ableitung: 187/187 je Arm.
 - M und SD stehen in Tabelle 7 und 8 fuer die Spalte ohne Etikett: CDC 3.42 (SD 1.01), GPT-3 3.61 (SD 0.93). Die Spaltenzuordnung ist gegen die publizierten Werte geprueft: bestaetigt.
 - g aus diesen Werten: 0.195315; publiziert 0.195395; Abweichung -0.000080.
-- Die gespeicherte Zeile selbst traegt **keinen** Effektwert: die Doppellektuere hat den t-Test gelesen (`t(441) = -2.03`), nicht die Tabelle. `standardize` verweigert sie deshalb auch in der Sensitivitaet (`kein Effektwert gelesen`); die Zahl oben kommt aus den gedruckten Tabellenwerten.
+- Der Fensterlauf hat Tabelle 7 als Armzeile gelesen (8 Armzeilen im Tabellenfenster, 5 mit vollem Paar), aber **keine** Zeile trifft die Spalte `None`: das Modell nimmt in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit Etikett). Die Zahl oben kommt deshalb aus dem geprueften Spaltenlesen; Belege in `11_s006_fensterlauf.md`.
 - `S006/R001` (Study 2, gedruckt `F(1, 820) = 4.43`) hat keine Mittelwerte und bleibt auf der Rohskala.
 
 Details und Belege: `09_s006_sensitivitaet.md`.

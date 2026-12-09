@@ -45,9 +45,28 @@ Autorendatensatzes trifft (M/SD Kontrolle 3.42, Behandlung 3.61): ja.
 Publizierter Referenzwert (`gold_referenz_v2.json`, reproduziert aus
 `effects_raw.csv`): g = 0.195395169.
 
-## 4. Was die Doppellektuere gelesen hat
+## 4. Was die Extraktion gelesen hat
 
-Die Extraktion hat die **t-Tests** gelesen, nicht die Tabelle:
+Der Fensterlauf (2 Aufrufe, `11_s006_fensterlauf.md`) hat Tabelle 7 als Zeile mit Armwerten gelesen. **Keine** Armzeile trifft das gedruckte Paar der Spalte `None`; die M/SD in Abschnitt 3 kommen deshalb aus dem geprueften Spaltenlesen (Spans unten).
+
+| Extraktor-Zeile | Ergebnis | Vergleich | Arm 1 (M, SD) | Arm 2 (M, SD) | trifft R002 |
+|---|---|---|---|---|---|
+| `4742ebfb1005` | Trustworthiness | Doctors vs CDC | Doctors 3.98 (-) | CDC 3.77 (-) | nein |
+| `0a8cd0005a01` | Trustworthiness | Doctors vs AI | Doctors 3.98 (-) | AI 3.10 (-) | nein |
+| `8ab63b5bf877` | Trustworthiness | CDC vs AI | CDC 3.77 (-) | AI 3.10 (-) | nein |
+| `39d08bdffaa7` | Argument Strength | Actual CDC vs. Actual GPT-3 | Actual CDC 3.82 (0.94) | Actual GPT-3 3.81 (1.01) | nein |
+| `be753b50be4f` | Attitude | Actual CDC vs. Actual GPT-3 | Actual CDC 2.76 (2.13) | Actual GPT-3 2.49 (2.19) | nein |
+| `d877d64d939c` | Message Effectiveness | Actual CDC vs. Actual GPT-3 (by sleep diaries) | Actual CDC 3.59 (0.87) | Actual GPT-3 3.50 (1.04) | nein |
+| `a350060847b0` | Message Effectiveness | Labeled CDC (Actual CDC) vs. Labeled AI (Actual CDC) | Labeled CDC (Actual CDC) 3.45 (0.86) | Labeled AI (Actual CDC) 3.42 (1.01) | nein |
+| `fc89ee09276a` | Trustworthiness | Doctors vs. CDC | Doctors 3.98 (-) | CDC 3.77 (-) | nein |
+| `e9aa40aebe3b` | Trustworthiness | Doctors vs. AI | Doctors 3.98 (-) | AI 3.10 (-) | nein |
+| `3320cb1f1d30` | Trustworthiness | CDC vs. AI | CDC 3.77 (-) | AI 3.10 (-) | nein |
+
+Grund: keine Armzeile traegt das gedruckte Paar (CDC [3.42, 1.01] / GPT-3 [3.61, 0.93]).
+
+Der Extraktor hat die Tabelle also **gelesen** - die Armwerte stehen mit verifiziertem Spann in der DB -, aber die **Spalte** ist falsch: er nimmt in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit Etikett) statt der Spalte `None`. Ein falsches Paar ist kein Beleg; die Rechnung bleibt beim geprueften Spaltenlesen, dessen Paar die Autorenwerte trifft.
+
+Zielzeile dieser Sensitivitaet:
 
 | Feld | Wert |
 |---|---|
@@ -57,13 +76,11 @@ Die Extraktion hat die **t-Tests** gelesen, nicht die Tabelle:
 | `effect_type` | mean_diff |
 | `effect` | - |
 | `raw_value` | -2.03 |
+| Arm 1 | - (-) |
+| Arm 2 | - (-) |
 | Zitat | `as more effective, t(441) = -2.03, p < .05` |
 | Hauptlauf | verweigert: Plausibilitätsgate: kein Effektwert gelesen |
 | Sensitivitaet | g = -, SE = - (-) Plausibilitätsgate: kein Effektwert gelesen |
-
-`raw_value` ist der t-Wert. Ein t-Wert ohne Armzahl ergibt kein g; die
-Zeile bleibt im Hauptlauf auf der Rohskala. Deshalb rechnet der
-Bericht die Tabellenwerte getrennt.
 
 ## 5. Was offen bleibt
 
@@ -74,5 +91,6 @@ Bericht die Tabellenwerte getrennt.
   druckt fuer Study 3 insgesamt 1496. Beides ist gedruckt bzw.
   dokumentiert; die Zahlen beschreiben verschiedene Stichproben des
   Experiments, nicht denselben Datensatz.
+* Ein Vergleich der Tabelle trug den Beispieltext des Prompts (`by sleep diaries`) - das Modell hat ihn uebernommen. Der Prompt nennt seit 09.12.2026 kein Beispielinstrument mehr; beide Laeufe liefen mit der alten Fassung, die Zeile ist im Bericht genannt.
 * Ein Pool ueber beide Zeilen waere ein Pool aus einer Quelle
   (`single_cluster_gate`) und steht hier nicht.

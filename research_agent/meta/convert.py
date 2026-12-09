@@ -47,6 +47,27 @@ METHOD_R = "r_to_g_j"
 METHOD_2X2 = "two_by_two_to_log_or_to_g_j"
 
 
+def arm_werte(row) -> bool:
+    """Vier gedruckte Armwerte (M und SD je Arm) - eine Armzeile ohne Effekt.
+
+    Eine Tabelle, die "M (SD)" je Bedingung druckt, nennt keinen Effekt. Die
+    Zeile ist darum nicht "ohne Effektwert" unbrauchbar: `g_from_means` rechnet
+    aus den Armwerten, sobald eine Fallzahl je Arm da ist. Geprueft werden nur
+    die vier Zahlen, nie eine Ableitung daraus.
+    """
+    if not hasattr(row, "get"):
+        return False
+    for key in ("arm1_mean", "arm1_sd", "arm2_mean", "arm2_sd"):
+        wert = row.get(key)
+        if wert in (None, ""):
+            return False
+        try:
+            float(wert)
+        except (TypeError, ValueError):
+            return False
+    return True
+
+
 @dataclass(frozen=True)
 class Conversion:
     """Ergebnis einer Umrechnung: Wert, Praezision, Regel und Begruendung."""
