@@ -101,7 +101,58 @@ gross, oder ihre Primaerstudien stammen aus Verlagen. Eine Metaanalyse auf
 arXiv mit `k = 4..12`, **ausschliesslich** arXiv-Primaertexten und gedruckten
 Einzelwerten gibt es im geprueften Fenster nicht.
 
-## 6. Was das Gate oeffnen wuerde
+## 6. Gewaehlter Kandidat und sein gemessener Zugang (Phase 1d)
+
+Entscheidung: `2605.04779` *A meta-analysis of the effect of generative AI on
+productivity and learning* (arXiv, Mai 2026). Read-only geprueft mit
+`scripts/pruefe_2605_primaerzugang.py` (arXiv-Titelsuche je Primaerstudie).
+
+**Gedruckte Referenz des Kandidaten**
+
+| Outcome | Effekte | Studien | g | 95 %-KI | I^2 | tau^2 | Modell |
+|---|---:|---:|---|---:|---:|---:|---|
+| Produktivitaet | 16 | 14 | 0.33 | [0.09; 0.58] | 99 % | 0.22 | Random Effects (REML) |
+| Lernen | - | 10 | 0.14 | [-0.18; 0.47] | - | - | Random Effects |
+
+Die Einzelwerte stehen im **Forest Plot (Fig. 3)**, nicht in einer Tabelle.
+Der Textlayer traegt dort nur die Studien-IDs (`P006_R001` ...), die Gewichte
+und den Poolwert (`Hedges' g = 0.3315`); die Effektschätzer selbst sind
+Grafikmarken ohne Text. Damit sind die Einzelwerte **nicht maschinell lesbar**
+und G4 ist nicht erfuellt - weder als Tabelle noch als Text.
+
+**Zugang der Primaerstudien**
+
+| Gruppe | Studien | mit arXiv-Fassung | Anteil |
+|---|---:|---:|---:|
+| Produktivitaet | 14 | 6 | 43 % |
+| Lernen | 10 | 1 | 10 % |
+
+Offen (arXiv): Yeverechyahu 2409.08379, Paradis 2410.12944, Kazemitabaar
+2302.07427, Nam 2307.08177, Becker 2507.09089, Xu 2510.10165. Nicht offen:
+Weber (PACM HCI), Shihab (ICER), Piscitelli (ICETC), Cui (SSRN), Kosar,
+Choi & Kim, Sun, Abdulla, Johnson, Yang, Suh, Fan, Tang.
+
+**Damit ist der Kandidat kein vollstaendiger Nachbau.** Er traegt drei
+Abstriche, alle gemessen:
+
+1. G1: die Produktivitaetsanalyse hat 14 Studien, nicht 4..12. Der offene
+   Teil hat 6 - das liegt im Fenster, ist aber eine Teilstichprobe.
+2. G2: 6 von 14 (43 %) offen, nicht 100 %.
+3. G4: Einzelwerte nur im Forest Plot, nicht in einer Tabelle.
+
+Die Lernen-Analyse hat `k = 10` (im Fenster), aber nur **eine** offene
+Primaerstudie - damit ist kein Pool moeglich.
+
+**Folge fuer den Lauf:** Ohne gedruckte Einzelwerte gibt es keine
+studienweise Vergleichsbasis. Ein Lauf auf den 6 offenen Studien koennte nur
+einen eigenen Poolwert liefern, der mit `g = 0.33` aus 14 Studien nicht
+vergleichbar ist - das waere eine neue Synthese, kein Nachbau.
+
+Damit ist der Kandidat als Reproduktionsziel **nicht geeignet**, und die
+Entscheidung "bester Kandidat mit dokumentierten Ausschluessen" traegt hier
+nicht: es fehlt nicht nur der Zugang, sondern auch der Vergleichsmassstab.
+
+## 7. Was das Gate oeffnen wuerde
 
 Drei Wege, jeder mit anderem Preis:
 

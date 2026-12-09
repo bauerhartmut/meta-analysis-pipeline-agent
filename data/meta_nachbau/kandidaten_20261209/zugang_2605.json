@@ -1,0 +1,138 @@
+{
+ "produktivitaet": [
+  {
+   "studie": "Yeverechyahu 2024",
+   "peer": "preprint",
+   "arxiv": [
+    "2409.08379v4"
+   ],
+   "titel": "The Impact of Large Language Models on Open-source Innovation: Evidence from Git"
+  },
+  {
+   "studie": "Weber 2024",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Paradis 2024",
+   "peer": "preprint",
+   "arxiv": [
+    "2410.12944v3"
+   ],
+   "titel": "How much does AI impact development speed? An enterprise-based randomized contro"
+  },
+  {
+   "studie": "Kazemitabaar 2023",
+   "peer": "peer-reviewed",
+   "arxiv": [
+    "2302.07427v2"
+   ],
+   "titel": "Studying the effect of AI Code Generators on Supporting Novice Learners in Intro"
+  },
+  {
+   "studie": "Nam 2024",
+   "peer": "peer-reviewed",
+   "arxiv": [
+    "2307.08177v3"
+   ],
+   "titel": "Using an LLM to Help With Code Understanding"
+  },
+  {
+   "studie": "Xu 2025",
+   "peer": "preprint",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Becker 2025",
+   "peer": "preprint",
+   "arxiv": [
+    "2507.09089v2"
+   ],
+   "titel": "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Produ"
+  },
+  {
+   "studie": "Shihab 2025",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Piscitelli 2024",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Cui 2024",
+   "peer": "preprint",
+   "arxiv": [],
+   "titel": ""
+  }
+ ],
+ "lernen": [
+  {
+   "studie": "Kosar 2024",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Choi & Kim",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Sun 2024",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Abdulla 2024",
+   "peer": "?",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Johnson 2024",
+   "peer": "?",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Yang 2024",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Suh 2025",
+   "peer": "peer-reviewed",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Kazemitabaar 2023L",
+   "peer": "peer-reviewed",
+   "arxiv": [
+    "2302.07427v2"
+   ],
+   "titel": "Studying the effect of AI Code Generators on Supporting Novice Learners in Intro"
+  },
+  {
+   "studie": "Fan 2024",
+   "peer": "?",
+   "arxiv": [],
+   "titel": ""
+  },
+  {
+   "studie": "Tang 2024",
+   "peer": "?",
+   "arxiv": [],
+   "titel": ""
+  }
+ ]
+}
