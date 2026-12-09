@@ -6,16 +6,16 @@ Fall: Hoelbling, Maier & Feuerriegel (2025), *A meta-analysis of the persuasive 
 
 Die Pipeline laeuft und liefert einen Pool - aber **nicht den publizierten**: von 12 Effekten steht **keiner** auf der Hedges'-g-Skala (k = 0), sodass sich der publizierte Wert g = 0.0226 nicht nachrechnen laesst.
 
-Ohne Annahmen bleibt es bei k = 0. **2 Effekte** erreichen g nur im Sensitivitaetslauf (Annahme `derived_equal_split`, `N = 900`, `k = 12` -> 75/75 je Arm): S003/R001 g = 0.326064, S003/R002 g = 0.108626. Sie stehen in `02_pipeline_report.md`, Abschnitt 6 (Sensitivitaetsanalyse, Annahme `derived_equal_split`) und nicht im Hauptpool.
+Ohne Annahmen bleibt es bei k = 0. **3 Effekte** erreichen g nur im Sensitivitaetslauf (Annahme `derived_equal_split`, `N = 900`, `k = 12` -> 75/75 je Arm): S003/R001 g = 0.326064, S003/R002 g = 0.108626, S006/R002 g = 0.195315. Sie stehen in `02_pipeline_report.md`, Abschnitt 6 (Sensitivitaetsanalyse, Annahme `derived_equal_split`) und nicht im Hauptpool.
 
 ## Was gelaufen ist
 
 | Schritt | Ergebnis |
 |---|---|
-| 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet |
-| 2 Isolation | eigene DB, 6 Volltexte, Referenz aus Autorendaten |
+| 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet (Stand der Kriterienpruefung; S006 kam am 09.12.2026 dazu) |
+| 2 Isolation | eigene DB, 7/7 Volltexte, Referenz aus Autorendaten |
 | 3 Extraktion | 17 Modellaufrufe, 171562 Tokens, 0 Fehler |
-| 3 Gates | 210 Zeilen, 105 nutzbar, 33 diskrepant, 42 vom Plausibilitaetsgate verworfen, Validierung `needs_review` |
+| 3 Gates | 227 Zeilen, 105 nutzbar, 33 diskrepant, 59 vom Plausibilitaetsgate verworfen, Validierung `needs_review` |
 | 4 Abgleich | 12 Effekte klassifiziert (siehe `03_abgleich_audit.md`) |
 
 ## Kennzahlen

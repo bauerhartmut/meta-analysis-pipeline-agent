@@ -15,10 +15,10 @@ Damit ist die **publizierte Kennzahl nicht reproduziert**: ein Vergleichspool au
 | `raw:mean_diff` | 54 |
 | `verworfen: Doppel-Extraktion widersprüchlich` | 33 |
 | `verworfen: Plausibilitätsgate: Fallzahl je Arm nich` | 32 |
+| `verworfen: Plausibilitätsgate: kein Effektwert gele` | 27 |
 | `log_ratio` | 25 |
 | `raw:beta` | 23 |
 | `verworfen: kein Standardfehler` | 21 |
-| `verworfen: Plausibilitätsgate: kein Effektwert gele` | 10 |
 | `verworfen: Übersichtsarbeit ('Meta-analysis'), kein` | 6 |
 | `raw:other` | 3 |
 | `verworfen: Kein verifizierter Beleg (Zitat-Span feh` | 3 |
@@ -93,8 +93,8 @@ Der Befund ist eine Heuristik: eine Zahl, die im PDF anders gesetzt ist als in d
 |---|---|---|
 | Doppel-Extraktion widersprüchlich | 33 | arxiv:2505.00036, arxiv:2505.09662, pmc:PMC12215518, pmc:PMC12367540 |
 | Plausibilitätsgate: Fallzahl je Arm nicht berichtet | 32 | osf:c3549 |
+| Plausibilitätsgate: kein Effektwert gelesen | 27 | arxiv:2505.09662, doi:10.1145/3579592, pmc:PMC12367540 |
 | kein Standardfehler | 21 | arxiv:2505.00036, arxiv:2505.09662 |
-| Plausibilitätsgate: kein Effektwert gelesen | 10 | arxiv:2505.09662, pmc:PMC12367540 |
 | Übersichtsarbeit ('Meta-analysis'), keine Primärstudie | 6 | pmc:PMC12215518 |
 | Kein verifizierter Beleg (Zitat-Span fehlt) | 3 | arxiv:2505.09662 |
 

@@ -1,0 +1,103 @@
+{
+ "quelle": "doi:10.1145/3579592",
+ "studie": "S006",
+ "textzeile": "a12160c63eda580036beece673e63ec3",
+ "volltext_zeichen": 111337,
+ "beleg_n": {
+  "quote": "The final sample size was 1496",
+  "start": 61867,
+  "end": 61897,
+  "ok": true
+ },
+ "beleg_k": {
+  "quote": "We used a 4 (labeled source: CDC, Doctor, GPT-3, control) by 2 (actual source: CDC vs. GPT-3) between-subjects experimental design",
+  "start": 62536,
+  "end": 62666,
+  "ok": true
+ },
+ "n_total": 1496,
+ "k": 8,
+ "n_per_condition": 187.0,
+ "tabelle_7": {
+  "zeile": "Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42 1.01",
+  "start": 66958,
+  "end": 67007,
+  "span_ok": true,
+  "kopf_gefunden": true,
+  "paare": [
+   3.42,
+   1.01
+  ],
+  "spalte": "None"
+ },
+ "tabelle_8": {
+  "zeile": "Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93",
+  "start": 67174,
+  "end": 67223,
+  "span_ok": true,
+  "kopf_gefunden": false,
+  "paare": [
+   3.61,
+   0.93
+  ],
+  "spalte": "None"
+ },
+ "tabellenpaar_bestaetigt": true,
+ "autoren_arme": {
+  "n_total": 443,
+  "n_treatment": 222,
+  "n_control": 221,
+  "M_treatment": 3.61,
+  "SD_treatment": 0.93,
+  "M_control": 3.42,
+  "SD_control": 1.01,
+  "t_value": 2.03
+ },
+ "hauptlauf_gate": {
+  "erlaubt": false,
+  "gruende": [
+   "abgeleitete Armzahl (N/k) - nur in der Sensitivitaet"
+  ],
+  "n_treatment": null,
+  "n_control": null,
+  "zeilen": [
+   "bf7926fd7d25"
+  ]
+ },
+ "sensitivitaet_gate": {
+  "erlaubt": true,
+  "gruende": [],
+  "n_treatment": 187.0,
+  "n_control": 187.0,
+  "zeilen": [
+   "bf7926fd7d25"
+  ]
+ },
+ "sensitivitaet_geschrieben": 1,
+ "zeile": {
+  "id": "bf7926fd7d25",
+  "outcome": "Message Effectiveness",
+  "vergleich": "GPT-3 messages vs CDC messages (no source label)",
+  "effect_type": "mean_diff",
+  "effect": null,
+  "raw_value": "-2.03",
+  "quote": "as more effective, t(441) = -2.03, p < .05",
+  "n_treatment": 187,
+  "n_control": 187,
+  "n_source": "derived_equal_split",
+  "hauptlauf_grund": "Plausibilitätsgate: kein Effektwert gelesen",
+  "hauptlauf_est": null,
+  "sens_est": null,
+  "sens_se": null,
+  "sens_skala": "",
+  "sens_grund": "Plausibilitätsgate: kein Effektwert gelesen"
+ },
+ "g_abgeleitet": 0.19531511512042168,
+ "se_abgeleitet": 0.1034556713452433,
+ "g_autorenarme": 0.19539516902612802,
+ "se_autorenarme": 0.09508827278371869,
+ "g_aus_t": 0.19256867069501724,
+ "publiziert": 0.195395169,
+ "publiziert_r001": 0.148503676,
+ "zeilen_gesamt": 17
+}

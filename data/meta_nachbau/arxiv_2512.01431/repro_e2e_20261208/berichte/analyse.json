@@ -1,6 +1,6 @@
 {
   "k_usable": 105,
-  "k_refused": 105,
+  "k_refused": 122,
   "prisma": {
     "sources": 7,
     "assessed": 7,
@@ -9,14 +9,14 @@
     "excluded_reasons": {
       "kein freier Volltext: OpenAlex oa_status=bronze, any_repository_has_fulltext=false": 1
     },
-    "effects": 210,
-    "effects_with_source": 5,
+    "effects": 227,
+    "effects_with_source": 6,
     "effects_poolable": 111,
     "effects_aggregate": 6,
     "effects_poolable_primary": 105,
     "effects_disputed": 33,
-    "effects_rejected": 42,
-    "sources_without_effects": 1,
+    "effects_rejected": 59,
+    "sources_without_effects": 0,
     "min_relevance": 0.25,
     "min_studies": 2
   },
@@ -848,13 +848,13 @@
       {
         "rule": "effects_without_rob",
         "ids": [],
-        "detail": "5 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre."
+        "detail": "6 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre."
       }
     ],
     "checks": {
       "effect_quotes": {
-        "total": 210,
-        "checked": 210,
+        "total": 227,
+        "checked": 227,
         "unsupported": 35,
         "unquoted_poolable": 0,
         "vision_rows": 0,
@@ -862,14 +862,14 @@
       },
       "disputed": {
         "disputed": 33,
-        "rejected": 44
+        "rejected": 61
       },
       "rob_coverage": {
-        "without_rob": 5
+        "without_rob": 6
       },
       "recovery": {
         "lost_bodies": 0,
-        "fulltext_available": 6
+        "fulltext_available": 9
       }
     }
   },
@@ -1727,6 +1727,132 @@
       "reason": "kein Standardfehler"
     },
     {
+      "label": "doi:10.1145/3579592: Argument Strength",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64054,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Argument Strength",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64691,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Argument Strength",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64866,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Argument Strength",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 65396,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Argument Strength",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 65605,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Argument Strength",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 65667,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Argument Strength (adjusted for trust)",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Argument Strength (adjusted for trust)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 67513,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Attitude toward vaccination",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Attitude toward vaccination",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64225,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Attitude toward vaccination (adjusted for trust)",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Attitude toward vaccination (adjusted for trust)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 67558,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
       "label": "osf:c3549: Attitudes toward Skin Protection",
       "source_id": "osf:c3549",
       "outcome": "Attitudes toward Skin Protection",
@@ -2357,6 +2483,76 @@
       "reason": "kein Standardfehler"
     },
     {
+      "label": "doi:10.1145/3579592: Message Effectiveness",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Message Effectiveness",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64181,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Message Effectiveness",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Message Effectiveness",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64819,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Message Effectiveness",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Message Effectiveness",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 64938,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Message Effectiveness",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Message Effectiveness",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 65558,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Message Effectiveness (adjusted for trust)",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Message Effectiveness (adjusted for trust)",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 67464,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
       "label": "pmc:PMC12367540: Odds of higher post-debate agreement",
       "source_id": "pmc:PMC12367540",
       "outcome": "Odds of higher post-debate agreement",
@@ -2943,6 +3139,48 @@
       "disputed": 0,
       "extraction_kind": "deterministic",
       "reason": "Plausibilitätsgate: Fallzahl je Arm nicht berichtet"
+    },
+    {
+      "label": "doi:10.1145/3579592: Trust in source",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Trust in source",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 66447,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Trust in source",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Trust in source",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 66447,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
+    },
+    {
+      "label": "doi:10.1145/3579592: Trust in source",
+      "source_id": "doi:10.1145/3579592",
+      "outcome": "Trust in source",
+      "scale": "",
+      "est": null,
+      "se": null,
+      "raw": null,
+      "effect_type": "mean_diff",
+      "quote_start": 66551,
+      "disputed": 0,
+      "extraction_kind": "llm",
+      "reason": "Plausibilitätsgate: kein Effektwert gelesen"
     }
   ],
   "skalen": {
@@ -2952,8 +3190,8 @@
     "log_ratio": 25,
     "verworfen: Doppel-Extraktion widersprüchlich": 33,
     "verworfen: kein Standardfehler": 21,
+    "verworfen: Plausibilitätsgate: kein Effektwert gele": 27,
     "verworfen: Plausibilitätsgate: Fallzahl je Arm nich": 32,
-    "verworfen: Plausibilitätsgate: kein Effektwert gele": 10,
     "verworfen: Kein verifizierter Beleg (Zitat-Span feh": 3,
     "verworfen: Übersichtsarbeit ('Meta-analysis'), kein": 6
   },

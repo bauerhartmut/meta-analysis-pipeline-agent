@@ -11,10 +11,10 @@ Alle Zahlen sind aus dieser DB gerechnet; kein Wert ist uebernommen.
 | mit Relevanz-Urteil | 7 |
 | ausgeschlossen (mit Grund) | 1 |
 | eingeschlossen | 6 |
-| Quellen mit gelesener Effektzeile | 5 |
-| Effektzeilen gesamt | 210 |
+| Quellen mit gelesener Effektzeile | 6 |
+| Effektzeilen gesamt | 227 |
 | davon diskrepant (Doppellektuere) | 33 |
-| davon verworfen (Plausibilitaetsgate) | 42 |
+| davon verworfen (Plausibilitaetsgate) | 59 |
 | **poolbar fuer Primaersynthese** | **105** |
 
 Ausschlussgruende:
@@ -23,11 +23,11 @@ Ausschlussgruende:
 
 ## 2. Gates: Plausibilitaet und Validierung
 
-- `check_plausibility`: 42 Zeile(n) mit Grund verworfen (Grund je Zeile in `analyse.json` unter `refused`).
+- `check_plausibility`: 59 Zeile(n) mit Grund verworfen (Grund je Zeile in `analyse.json` unter `refused`).
 - `meta/validation.py`: Status **needs_review** (0 Blocker, 1 Warnungen).
-- Zitatpruefung: 210 Zeilen geprueft, 35 ohne reproduzierbaren Zitatbereich.
+- Zitatpruefung: 227 Zeilen geprueft, 35 ohne reproduzierbaren Zitatbereich.
 
-- Warnung `effects_without_rob`: 5 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre.
+- Warnung `effects_without_rob`: 6 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre.
 
 ## 3. Pooling (`meta/pooling.py`)
 
@@ -197,3 +197,13 @@ Der Hauptlauf oben poolt **keine** abgeleitete Armzahl: ohne Annahme steht S003 
 Der Autorendatensatz (`daten/effects_raw.csv`) druckt fuer S003 **150/150** je Arm, nicht 75. Ein Vergleich fasst mehrere der 12 Bedingungen zusammen. Der Unterschied im Punktwert kommt deshalb allein aus der J-Korrektur; mit den gedruckten Autoren-Armen trifft die Konvertierung die publizierten Werte.
 
 Details und Belege: `08_s003_sensitivitaet.md`.
+
+### S006 (Karinshak et al. 2023, ACM)
+
+- Der Aufsatz druckt kein Arm-N je Zelle. Gedruckt sind `N = 1496` (Span 61867-61897) und das Design 4 (Etikett) x 2 (Ersteller), also `k = 8`. Ableitung: 187/187 je Arm.
+- M und SD stehen in Tabelle 7 und 8 fuer die Spalte ohne Etikett: CDC 3.42 (SD 1.01), GPT-3 3.61 (SD 0.93). Die Spaltenzuordnung ist gegen die publizierten Werte geprueft: bestaetigt.
+- g aus diesen Werten: 0.195315; publiziert 0.195395; Abweichung -0.000080.
+- Die gespeicherte Zeile selbst traegt **keinen** Effektwert: die Doppellektuere hat den t-Test gelesen (`t(441) = -2.03`), nicht die Tabelle. `standardize` verweigert sie deshalb auch in der Sensitivitaet (`kein Effektwert gelesen`); die Zahl oben kommt aus den gedruckten Tabellenwerten.
+- `S006/R001` (Study 2, gedruckt `F(1, 820) = 4.43`) hat keine Mittelwerte und bleibt auf der Rohskala.
+
+Details und Belege: `09_s006_sensitivitaet.md`.

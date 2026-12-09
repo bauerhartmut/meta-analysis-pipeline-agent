@@ -760,6 +760,21 @@ def analyse() -> int:
     return 0
 
 
+def _volltexte_mit_text() -> str:
+    """Quellen mit gespeichertem Text, gezaehlt in der Lauf-DB (nicht geraten)."""
+    try:
+        conn = sqlite3.connect(str(DB_PFAD))
+        try:
+            mit = conn.execute(
+                "select count(distinct source_id) from source_texts").fetchone()[0]
+            alle = conn.execute("select count(*) from sources").fetchone()[0]
+        finally:
+            conn.close()
+        return f"{mit}/{alle}"
+    except Exception:
+        return "?"
+
+
 def _bericht_zusammenfassung(ref, daten, extraktion) -> None:
     p = ref["publiziert"]
     v = daten["vergleich"]
@@ -793,8 +808,10 @@ def _bericht_zusammenfassung(ref, daten, extraktion) -> None:
         "",
         "| Schritt | Ergebnis |",
         "|---|---|",
-        "| 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet |",
-        f"| 2 Isolation | eigene DB, 6 Volltexte, Referenz aus Autorendaten |",
+        "| 1 Kriterien | k = 7, 12 Effekte, 6/7 Volltexte (85,7 %) - geeignet "
+        "(Stand der Kriterienpruefung; S006 kam am 09.12.2026 dazu) |",
+        f"| 2 Isolation | eigene DB, {_volltexte_mit_text()} Volltexte, "
+        "Referenz aus Autorendaten |",
         f"| 3 Extraktion | {extraktion.get('modellaufrufe_gesamt', '?')} Modellaufrufe, "
         f"{extraktion.get('tokens_gesamt', '?')} Tokens, "
         f"{extraktion.get('fehler', '?')} Fehler |",
@@ -1059,6 +1076,57 @@ def _sensitivitaets_block() -> List[str]:
             "",
         ]
     z += ["Details und Belege: `08_s003_sensitivitaet.md`.", ""]
+    z = z[:-1] + [""] + _sensitivitaets_block_s006() + [""]
+    return z
+
+
+def _sensitivitaets_block_s006() -> List[str]:
+    """S006 im selben Block (09.12.2026), gelesen aus `s006_sensitivitaet.json`.
+
+    S006 druckt M und SD fuer den Vergleich ohne Quellen-Etikett, aber keine
+    Zellgroesse. Die Arme kommen aus `N = 1496` und dem gedruckten Design
+    4 x 2 - also nur in der Sensitivitaet. Fehlt der Lauf, steht hier der
+    Grund und keine Zahl.
+    """
+    pfad = BERICHTE / "s006_sensitivitaet.json"
+    if not pfad.exists():
+        return ["### S006", "",
+                "_Kein Sensitivitaetslauf vorhanden "
+                "(`berichte/s006_sensitivitaet.json` fehlt)._", ""]
+    daten = json.loads(pfad.read_text(encoding="utf-8"))
+    je = daten.get("n_per_condition")
+    je_text = (str(int(je)) if isinstance(je, float) and je == int(je)
+               else _num(je, 3))
+    paar_a = (daten.get("tabelle_7") or {}).get("paare") or []
+    paar_b = (daten.get("tabelle_8") or {}).get("paare") or []
+    g_ab, publ = daten.get("g_abgeleitet"), daten.get("publiziert")
+    z = [
+        "### S006 (Karinshak et al. 2023, ACM)",
+        "",
+        f"- Der Aufsatz druckt kein Arm-N je Zelle. Gedruckt sind "
+        f"`N = {daten.get('n_total')}` (Span "
+        f"{(daten.get('beleg_n') or {}).get('start')}-"
+        f"{(daten.get('beleg_n') or {}).get('end')}) und das Design "
+        f"4 (Etikett) x 2 (Ersteller), also `k = {daten.get('k')}`. "
+        f"Ableitung: {je_text}/{je_text} je Arm.",
+        f"- M und SD stehen in Tabelle 7 und 8 fuer die Spalte ohne Etikett: "
+        f"CDC {paar_a[0] if paar_a else '-'} (SD {paar_a[1] if len(paar_a) > 1 else '-'}), "
+        f"GPT-3 {paar_b[0] if paar_b else '-'} (SD {paar_b[1] if len(paar_b) > 1 else '-'}). "
+        "Die Spaltenzuordnung ist gegen die publizierten Werte geprueft: "
+        f"{'bestaetigt' if daten.get('tabellenpaar_bestaetigt') else 'offen'}.",
+        f"- g aus diesen Werten: {_num(g_ab, 6)}; publiziert "
+        f"{_num(publ, 6)}; Abweichung "
+        f"{_num((g_ab - publ) if g_ab is not None and publ is not None else None, 6)}.",
+        "- Die gespeicherte Zeile selbst traegt **keinen** Effektwert: die "
+        "Doppellektuere hat den t-Test gelesen (`t(441) = -2.03`), nicht die "
+        "Tabelle. `standardize` verweigert sie deshalb auch in der "
+        "Sensitivitaet (`kein Effektwert gelesen`); die Zahl oben kommt aus "
+        "den gedruckten Tabellenwerten.",
+        "- `S006/R001` (Study 2, gedruckt `F(1, 820) = 4.43`) hat keine "
+        "Mittelwerte und bleibt auf der Rohskala.",
+        "",
+        "Details und Belege: `09_s006_sensitivitaet.md`.",
+    ]
     return z
 
 
@@ -1085,6 +1153,12 @@ def _sensitivitaets_hinweis() -> List[str]:
                                  _num(zeile.get("est"), 6))
                for zeile in (daten.get("zeilen") or [])
                if zeile.get("est") is not None]
+    pfad6 = BERICHTE / "s006_sensitivitaet.json"
+    if pfad6.exists():
+        daten6 = json.loads(pfad6.read_text(encoding="utf-8"))
+        g6 = daten6.get("g_abgeleitet")
+        if g6 is not None:
+            effekte.append("S006/R002 g = {}".format(_num(g6, 6)))
     return [
         f"Ohne Annahmen bleibt es bei k = 0. **{len(effekte)} Effekte** "
         f"erreichen g nur im Sensitivitaetslauf (Annahme "

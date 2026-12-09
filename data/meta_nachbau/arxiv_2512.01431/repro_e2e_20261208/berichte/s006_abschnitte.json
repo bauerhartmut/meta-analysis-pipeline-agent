@@ -1,0 +1,135 @@
+{
+ "quelle": "doi:10.1145/3579592",
+ "alte_textzeile": "57b827778618071bdd9bf4f3a382d694",
+ "neue_textzeile": "a12160c63eda580036beece673e63ec3",
+ "zeichen_alt": 111093,
+ "zeichen_neu": 111337,
+ "umbrueche": {
+  "seite": 29,
+  "tabelle": 10,
+  "abbildung": 0,
+  "ueberschrift": 54,
+  "rueckenteil": 2
+ },
+ "abschnitte": [
+  {
+   "title": "Front matter",
+   "key": "front_matter",
+   "start": 0,
+   "end": 2519,
+   "is_references": false
+  },
+  {
+   "title": "1 INTRODUCTION",
+   "key": "introduction",
+   "start": 2519,
+   "end": 10703,
+   "is_references": false
+  },
+  {
+   "title": "2 LITERATURE",
+   "key": "literature",
+   "start": 10703,
+   "end": 16313,
+   "is_references": false
+  },
+  {
+   "title": "3 PHASE",
+   "key": "phase",
+   "start": 16313,
+   "end": 22255,
+   "is_references": false
+  },
+  {
+   "title": "3.1 Method",
+   "key": "methods",
+   "start": 22255,
+   "end": 24922,
+   "is_references": false
+  },
+  {
+   "title": "3.2 Results",
+   "key": "results",
+   "start": 24922,
+   "end": 28813,
+   "is_references": false
+  },
+  {
+   "title": "3.3 Discussion",
+   "key": "discussion",
+   "start": 28813,
+   "end": 35410,
+   "is_references": false
+  },
+  {
+   "title": "4 PHASE",
+   "key": "phase",
+   "start": 35410,
+   "end": 43028,
+   "is_references": false
+  },
+  {
+   "title": "5.1 Method",
+   "key": "methods",
+   "start": 43028,
+   "end": 48490,
+   "is_references": false
+  },
+  {
+   "title": "5.2 Results &",
+   "key": "results",
+   "start": 48490,
+   "end": 60289,
+   "is_references": false
+  },
+  {
+   "title": "6.1 Method",
+   "key": "methods",
+   "start": 60289,
+   "end": 63689,
+   "is_references": false
+  },
+  {
+   "title": "6.2 Results &",
+   "key": "results",
+   "start": 63689,
+   "end": 67116,
+   "is_references": false
+  },
+  {
+   "title": "GPT-",
+   "key": "gpt",
+   "start": 67116,
+   "end": 70027,
+   "is_references": false
+  },
+  {
+   "title": "7 GENERAL",
+   "key": "general",
+   "start": 70027,
+   "end": 79614,
+   "is_references": false
+  },
+  {
+   "title": "7.3 Limitations",
+   "key": "conclusion",
+   "start": 79614,
+   "end": 81942,
+   "is_references": false
+  },
+  {
+   "title": "8 CONCLUSION",
+   "key": "conclusion",
+   "start": 81942,
+   "end": 83072,
+   "is_references": false
+  },
+  {
+   "title": "ACKNOWLEDGMENTS",
+   "key": "acknowledgements",
+   "start": 83072,
+   "end": 111337,
+   "is_references": false
+  }
+ ]
+}
