@@ -6,6 +6,8 @@ Fall: Hoelbling, Maier & Feuerriegel (2025), *A meta-analysis of the persuasive 
 
 Die Pipeline laeuft und liefert einen Pool - aber **nicht den publizierten**: von 12 Effekten steht **keiner** auf der Hedges'-g-Skala (k = 0), sodass sich der publizierte Wert g = 0.0226 nicht nachrechnen laesst.
 
+Ohne Annahmen bleibt es bei k = 0. **2 Effekte** erreichen g nur im Sensitivitaetslauf (Annahme `derived_equal_split`, `N = 900`, `k = 12` -> 75/75 je Arm): S003/R001 g = 0.326064, S003/R002 g = 0.108626. Sie stehen in `02_pipeline_report.md`, Abschnitt 6 (Sensitivitaetsanalyse, Annahme `derived_equal_split`) und nicht im Hauptpool.
+
 ## Was gelaufen ist
 
 | Schritt | Ergebnis |

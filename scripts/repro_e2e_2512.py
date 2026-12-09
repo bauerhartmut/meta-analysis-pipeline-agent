@@ -786,6 +786,9 @@ def _bericht_zusammenfassung(ref, daten, extraktion) -> None:
         f"Hedges'-g-Skala (k = {k_g}), sodass sich der publizierte Wert "
         f"g = {_num(p['pooled'])} nicht nachrechnen laesst.",
         "",
+    ]
+    z += _sensitivitaets_hinweis()
+    z += [
         "## Was gelaufen ist",
         "",
         "| Schritt | Ergebnis |",
@@ -1057,6 +1060,40 @@ def _sensitivitaets_block() -> List[str]:
         ]
     z += ["Details und Belege: `08_s003_sensitivitaet.md`.", ""]
     return z
+
+
+def _sensitivitaets_hinweis() -> List[str]:
+    """Verweis auf Abschnitt 6 des Pipeline-Reports (09.12.2026).
+
+    Die Zusammenfassung sagt "k = 0 auf der g-Skala". Damit dieser Satz nicht
+    allein steht, nennt der Hinweis die Effekte, die g nur mit der Annahme
+    `derived_equal_split` erreichen - mit den Werten aus dem eigenen Lauf,
+    nie geschaetzt. Fehlt der Lauf, steht hier der Grund und keine Zahl.
+    """
+    ziel = ("`02_pipeline_report.md`, Abschnitt 6 (Sensitivitaetsanalyse, "
+            "Annahme `derived_equal_split`)")
+    pfad = BERICHTE / "s003_sensitivitaet.json"
+    if not pfad.exists():
+        return [f"Ohne Annahmen bleibt es bei k = 0. Ein Sensitivitaetslauf "
+                f"liegt nicht vor (`berichte/s003_sensitivitaet.json` fehlt); "
+                f"{ziel} nennt deshalb keine Zahl.", ""]
+    daten = json.loads(pfad.read_text(encoding="utf-8"))
+    je = daten.get("n_per_condition")
+    je_text = (str(int(je)) if isinstance(je, float) and je == int(je)
+               else _num(je, 3))
+    effekte = ["{} g = {}".format(zeile.get("kennung") or zeile.get("id"),
+                                 _num(zeile.get("est"), 6))
+               for zeile in (daten.get("zeilen") or [])
+               if zeile.get("est") is not None]
+    return [
+        f"Ohne Annahmen bleibt es bei k = 0. **{len(effekte)} Effekte** "
+        f"erreichen g nur im Sensitivitaetslauf (Annahme "
+        f"`derived_equal_split`, "
+        f"`N = {daten.get('n_total')}`, `k = {daten.get('k')}` -> "
+        f"{je_text}/{je_text} je Arm): {', '.join(effekte)}. Sie stehen in "
+        f"{ziel} und nicht im Hauptpool.",
+        "",
+    ]
 
 
 def _zahl(wert) -> str:
