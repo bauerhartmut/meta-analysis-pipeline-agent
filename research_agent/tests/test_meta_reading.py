@@ -223,6 +223,52 @@ def test_msd_spaltenleser_lehnt_unvollstaendige_zeile_ab():
     assert msd_paare(text, "None", "Msg. Eff.")["paare"] == []
 
 
+# S004-Form: Kopfzeile mit Bedingungsnamen, Zeilen als `Label  M (SD)  M (SD)`. 
+S004_TEXT = (
+    "Table 2 Results of the models\n"
+    "AI-generated   Human-generated\n"
+    "Attitudes        4.21 (0.51)      4.17 (0.62)\n"
+    "Counterarguing   1.69 (0.85)      1.84 (0.99)\n"
+)
+
+
+def test_msd_bedingungskopf_liest_label_und_paare():
+    bloecke = msd_tabellen(S004_TEXT)
+    assert len(bloecke) == 1
+    block = bloecke[0]
+    assert block.get("modus") == "bedingungskopf"
+    assert block["spalten"] == ["AI-generated", "Human-generated"]
+    assert [z["ok"] for z in block["zeilen"]] == [True, True]
+    assert block["zeilen"][0]["paare"] == {"AI-generated": (4.21, 0.51),
+                                          "Human-generated": (4.17, 0.62)}
+    for zeile in block["zeilen"]:
+        assert S004_TEXT[zeile["start"]:zeile["end"]] == zeile["quote"]
+    treffer = msd_paare(S004_TEXT, "AI-generated", "Attitudes")
+    assert treffer["grund"] == "" and len(treffer["paare"]) == 1
+    assert (treffer["paare"][0]["m"], treffer["paare"][0]["sd"]) == (4.21, 0.51)
+
+
+def test_msd_bedingungskopf_steht_ab_bei_ungleicher_spaltenzahl():
+    # Drei Paare in der Zeile, zwei Bedingungen im Kopf: verschobener Kopf.
+    text = ("Table 2 Results of the models\n"
+            "AI-generated   Human-generated\n"
+            "Attitudes     4.21 (0.51)   4.17 (0.62)   3.98 (1.07)\n")
+    block = msd_tabellen(text)[0]
+    assert block["zeilen"] and block["zeilen"][0]["ok"] is False
+    assert "3 M/SD-Paare fuer 2 Bedingungen" in block["zeilen"][0]["grund"]
+    assert msd_paare(text, "AI-generated", "Attitudes")["paare"] == []
+
+
+def test_msd_bedingungskopf_steht_ab_bei_weiteren_zahlen():
+    # F-Wert und p-Wert neben den Paaren: die Zeile ist keine Armzeile.
+    text = ("AI-generated   Human-generated\n"
+            "Attitudes     4.21 (0.51)   4.17 (0.62)   0.34   0.007\n")
+    block = msd_tabellen(text)[0]
+    assert block["zeilen"][0]["ok"] is False
+    assert "weitere Zahlen" in block["zeilen"][0]["grund"]
+    assert msd_paare(text, "AI-generated")["paare"] == []
+
+
 def test_ergebnisfenster_ohne_karte_nutzt_die_tabellenanker():
     seite1 = ("Seite 2\nTabelle 1 zeigt die Stichprobe.\n"
               "1.10 (0.20)   1.20 (0.30)\n")

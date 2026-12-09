@@ -424,8 +424,8 @@ def msd_tabellen(text: str) -> List[dict]:
                   for m in re.finditer(r"\S+", zeile)]
         if not tokens:
             continue
-        if _TABELLE.match(zeile):
-            offen = None          # neue Tabellenunterschrift: neuer Block
+        if not zeile.strip() or _TABELLE.match(zeile):
+            offen = None          # Leerzeile oder neue Unterschrift: neuer Block
         paare, erste, letztes_sd = 0, -1, -1
         i = 0
         while i < len(tokens) - 1:
@@ -482,10 +482,85 @@ def msd_tabellen(text: str) -> List[dict]:
             rest = letztes_sd + 1
         if offen is None:
             continue
-        ende_zeile = _zeilen_in_linie(body, tokens, rest, offen)
+        ende_zeile =         _zeilen_in_linie(body, tokens, rest, offen)
         if ende_zeile:
             letzte_zeile = ende_zeile
+    # Zweiter Modus: Kopfzeile mit Bedingungsnamen und Zeilen der Form
+    # `Label  M (SD)  M (SD)` (S004). Beide Modi teilen sich die Blockform.
+    bloecke.extend(_bedingungskopf_bloecke(body,
+                                          list(_zeilen_mit_span(body))))
+    bloecke.sort(key=lambda b: b["kopf"].get("start", 0))
     return bloecke
+
+
+def _bedingungskopf_bloecke(body: str,
+                            zeilen: Sequence[Tuple[str, int]]) -> List[dict]:
+    """Tabellen, deren Kopfzeile die Bedingung selbst nennt (S004-Form).
+
+    Kopf: eine Zeile ohne Ziffern mit 2 bis 6 plausiblen Labels
+    (`AI-generated  Human-generated`). Zeile: `Label  M (SD)  M (SD)`, genau
+    so viele Paare wie Bedingungen und **keine** weitere Zahl.
+
+    Die Zahl der Paare muss zur Zahl der Kopf-Labels passen; jede andere Zahl
+    auf der Zeile (F, p, partielles eta) macht daraus keine Armzeile. Beides
+    wird abgelehnt, nie umgedeutet.
+    """
+    bloecke: List[dict] = []
+    offen: Optional[dict] = None
+    # Eine Kopfzeile ohne Paar-Zeile in den naechsten drei Zeilen ist keine
+    # Tabellenkopfzeile (S004: `Message Label`, `Skin Protection` sind Fragmente).
+    paar_zeile = [bool(_MSD_PAAR.search(z or "")) for z, _ in zeilen]
+    for index, (zeile, offset) in enumerate(zeilen):
+        s = (zeile or "").strip()
+        if not s:
+            offen = None
+            continue
+        if _TABELLE.match(zeile):
+            offen = None
+        paare = list(_MSD_PAAR.finditer(zeile))
+        tokens = [(m.group(0), offset + m.start(), offset + m.end())
+                  for m in re.finditer(r"\S+", zeile)]
+        if not paare:
+            if (2 <= len(tokens) <= 6 and not re.search(r"\d", s)
+                    and all(_label_plausibel(t[0]) for t in tokens)
+                    and any(paar_zeile[index + 1:index + 4])):
+                quote, start, ende = _span(zeile, offset)
+                offen = {"caption": "", "blocktitel": " ".join(t[0] for t in tokens),
+                         "vorspann": "", "modus": "bedingungskopf",
+                         "spalten": [t[0] for t in tokens],
+                         "spaltenzahl": len(tokens),
+                         "kopf": {"quote": quote, "start": start, "end": ende},
+                         "zeilen": [], "grund": ""}
+                bloecke.append(offen)
+            continue
+        if offen is None:
+            continue
+        label = zeile[:paare[0].start()].strip()
+        rest = _MSD_PAAR.sub(" ", zeile)
+        fremd = [t for t in rest.split() if _ZAHLZELLE.match(t.rstrip("*.,"))]
+        quote, start, ende = _span(zeile, offset)
+        eintrag = {"label": label, "quote": quote, "start": start,
+                   "end": ende, "ok": False, "paare": {}, "grund": ""}
+        if not label:
+            eintrag["grund"] = "keine Zeilenbeschriftung"
+        elif len(paare) != offen["spaltenzahl"]:
+            eintrag["grund"] = ("%d M/SD-Paare fuer %d Bedingungen"
+                                % (len(paare), offen["spaltenzahl"]))
+        elif fremd:
+            eintrag["grund"] = ("weitere Zahlen ausserhalb der Paare (%s)"
+                                % " ".join(fremd)[:40])
+        elif not quote or body[start:ende] != quote:
+            eintrag["grund"] = "Zeile ohne verifizierten Span"
+        else:
+            eintrag["ok"] = True
+            eintrag["paare"] = {
+                name: (float(paare[i].group(0).split("(")[0].strip()),
+                       float(paare[i].group(0).split("(")[1].strip(" )")))
+                for i, name in enumerate(offen["spalten"])}
+        offen["zeilen"].append(eintrag)
+    # Ein Kopf ohne eine einzige Wertzeile ist kein Tabellenblock, sondern ein
+    # Zeilenlabel oder ein Spaltenfragment (`Skin Protection`, `Message Label`).
+    return [b for b in bloecke if b["zeilen"]]
 
 
 def _label_plausibel(token: str) -> bool:

@@ -854,7 +854,11 @@ def _bericht_zusammenfassung(ref, daten, extraktion) -> None:
         "2. **Armzeilen ohne Fallzahl.** `meta/deterministic.py` liest "
         "Mittelwerte und Streuungen korrekt, hat aber keine Fallzahl je Arm; "
         "`check_plausibility` verwirft die Zeilen (32 in S004). Die beiden "
-        "S004-Effekte sind damit rechnerisch vorhanden, aber nicht poolbar.",
+        "S004-Effekte sind damit rechnerisch vorhanden, aber nicht poolbar. "
+        "`scripts/pruefe_s004_tabellen.py` belegt das offline: S004 druckt "
+        "kein Gesamt-N und keine Armaufteilung, und der Tabellenleser liest "
+        "kein `Label  M (SD)  M (SD)`, weil F und p auf derselben Zeile "
+        "stehen (`berichte/12_s004_tabellen.md`).",
         "3. **Zitat-Span versetzt.** `meta/deterministic.py:124-126` speichert "
         "`quote=roh.strip()` mit `quote_start=pos` ueber die ungestrippte "
         "Zeile. Vier S002-Zeilen tragen deshalb Spans, die die Verifikation "

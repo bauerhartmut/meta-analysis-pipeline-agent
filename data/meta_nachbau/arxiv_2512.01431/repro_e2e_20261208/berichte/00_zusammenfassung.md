@@ -43,7 +43,7 @@ Ohne Annahmen bleibt es bei k = 0. **3 Effekte** erreichen g nur im Sensitivitae
 ## Drei Befunde mit Dateiverweis
 
 1. **Keine Skalenkonvertierung.** `meta/pooling.py:standardize` reicht `mean_diff`, `beta` und `or` als Rohskala bzw. Log-Odds durch. Ohne `n` oder eine gedruckte Streuung entsteht aus `M (SD)` kein g; deshalb steht der ganze Lauf auf `raw:*`.
-2. **Armzeilen ohne Fallzahl.** `meta/deterministic.py` liest Mittelwerte und Streuungen korrekt, hat aber keine Fallzahl je Arm; `check_plausibility` verwirft die Zeilen (32 in S004). Die beiden S004-Effekte sind damit rechnerisch vorhanden, aber nicht poolbar.
+2. **Armzeilen ohne Fallzahl.** `meta/deterministic.py` liest Mittelwerte und Streuungen korrekt, hat aber keine Fallzahl je Arm; `check_plausibility` verwirft die Zeilen (32 in S004). Die beiden S004-Effekte sind damit rechnerisch vorhanden, aber nicht poolbar. `scripts/pruefe_s004_tabellen.py` belegt das offline: S004 druckt kein Gesamt-N und keine Armaufteilung, und der Tabellenleser liest kein `Label  M (SD)  M (SD)`, weil F und p auf derselben Zeile stehen (`berichte/12_s004_tabellen.md`).
 3. **Zitat-Span versetzt.** `meta/deterministic.py:124-126` speichert `quote=roh.strip()` mit `quote_start=pos` ueber die ungestrippte Zeile. Vier S002-Zeilen tragen deshalb Spans, die die Verifikation nicht reproduziert - das ist der Blocker im Validierungsstatus.
 
 ## Empfehlung
