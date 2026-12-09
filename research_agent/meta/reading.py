@@ -361,6 +361,81 @@ def study_sample(text: str, sections: Optional[Sequence[dict]] = None,
     }
 
 
+# Gedruckte Bedingungszahl (09.12.2026): "assigned to 1 of 12 conditions".
+# Nur Ziffern zaehlen - "four treatment conditions" ist keine gedruckte Zahl.
+_BEDINGUNGEN = re.compile(
+    r"\bassigned\s+to\s+1\s+of\s+(\d{1,2})\s+conditions", re.I)
+# Gedrucktes faktorielles Design: "2 x 2 x 3 design" (auch mit U+00D7).
+_DESIGN = re.compile(r"\b(\d{1,2})\s*[\u00d7x]\s*(\d{1,2})"
+                     r"(?:\s*[\u00d7x]\s*(\d{1,2}))?\s+design", re.I)
+
+
+def equal_split_sample(text: str, sections: Optional[Sequence[dict]] = None,
+                       budget: int = DEFAULT_BUDGET) -> dict:
+    """Gedrucktes Gesamt-N **und** gedruckte Bedingungszahl k - oder warum nicht.
+
+    Das ist die Zutat fuer `n_source='derived_equal_split'`: aus N und k folgt
+    N/k je Bedingung. Beide Groessen brauchen einen verifizierten Span, und k
+    wird zusaetzlich gegen ein gedrucktes faktorielles Design geprueft (S003:
+    "1 of 12 conditions in a 2 x 2 x 3 design" - 2*2*3 = 12). Widerspricht die
+    Bedingungszahl dem Design, wird abgestanden statt addiert.
+
+    Die Gleichheit der Bedingungen steht **nicht** im Text: sie ist die
+    Annahme, die `equal_split_arms` ausrechnet und die den Lauf zur
+    Sensitivitaet macht.
+    """
+    aus = {"n_total": None, "n_quote": "", "n_start": -1, "n_end": -1,
+           "k": None, "k_quote": "", "k_start": -1, "k_end": -1,
+           "n_per_condition": None, "design": [], "grund": ""}
+    gruende: List[str] = []
+    body = text or ""
+
+    treffer = [t for t in read_sample_mentions(body, 0, len(body))
+               if t.art == "total" and t.stark and t.n_total]
+    werte = {t.n_total for t in treffer}
+    if len(werte) == 1:
+        erste = treffer[0]
+        aus.update({"n_total": erste.n_total, "n_quote": erste.quote,
+                    "n_start": erste.start, "n_end": erste.end})
+    elif len(werte) > 1:
+        gruende.append("mehrere gedruckte Gesamtzahlen (%s)"
+                       % ", ".join(str(v) for v in sorted(werte)))
+    else:
+        gruende.append("keine gedruckte Gesamtzahl")
+
+    bedingungen = list(_BEDINGUNGEN.finditer(body))
+    zahlen = {int(m.group(1)) for m in bedingungen}
+    if len(zahlen) == 1:
+        m = bedingungen[0]
+        aus.update({"k": int(m.group(1)), "k_quote": m.group(0),
+                    "k_start": m.start(), "k_end": m.end()})
+    elif len(zahlen) > 1:
+        gruende.append("mehrere gedruckte Bedingungszahlen (%s)"
+                       % ", ".join(str(v) for v in sorted(zahlen)))
+    else:
+        gruende.append("keine gedruckte Bedingungszahl")
+
+    aus["design"] = sorted({"x".join(g for g in m.groups() if g)
+                            for m in _DESIGN.finditer(body)})
+    produkte = set()
+    for m in _DESIGN.finditer(body):
+        produkt = 1
+        for g in m.groups():
+            if g:
+                produkt *= int(g)
+        produkte.add(produkt)
+    if aus["k"] and produkte and aus["k"] not in produkte:
+        gruende.append("Bedingungszahl %d widerspricht dem gedruckten Design "
+                       "(%s)" % (aus["k"], ", ".join(sorted(aus["design"]))))
+
+    if not gruende and aus["n_total"] and aus["k"]:
+        arme = equal_split_arms(aus["n_total"], aus["k"])
+        if arme:
+            aus["n_per_condition"] = arme[0]
+    aus["grund"] = "; ".join(gruende)
+    return aus
+
+
 def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
                     studien_pro_quelle: int = 1,
                     quellen_der_studie: int = 1,
@@ -376,7 +451,7 @@ def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
     * ein verifiziertes Zitat als Beleg;
     * keine Zeile traegt schon eine andere Armzahl (Widerspruch = abstinieren);
     * eine **abgeleitete** Armzahl (`derived_equal_split`) nur, wenn der Lauf
-      ausdruecklich eine Sensitivitaet ist.
+      ausdruecklich eine Sensitivitaet ist, und nur mit beiden Belegen (N und k).
     """
     gruende: List[str] = []
     if studien_pro_quelle > 1:
@@ -384,11 +459,20 @@ def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
     if quellen_der_studie > 1:
         gruende.append("%d Quellen gehoeren zu dieser Studie"
                        % quellen_der_studie)
+    herkunft = str(studie.get("n_source") or "").strip().lower()
     nt, nc = studie.get("n_treatment"), studie.get("n_control")
+    if herkunft == "derived_equal_split":
+        # Die Arme stehen nicht in der Studie, sie folgen aus N und k.
+        arme = equal_split_arms(studie.get("n_total"), studie.get("n_k"))
+        nt, nc = arme if arme else (None, None)
+        if not str(studie.get("n_k_quote") or "").strip():
+            gruende.append("abgeleitete Armzahl ohne Beleg fuer die "
+                           "Gruppenzahl k")
+        if not nt:
+            gruende.append("abgeleitete Armzahl ohne gedrucktes N und k")
     if not nt or not nc:
         gruende.append("keine gedruckte Armaufteilung")
     quote = str(studie.get("n_quote") or "")
-    herkunft = str(studie.get("n_source") or "").strip().lower()
     if herkunft == "table_reported" and not str(
             studie.get("n_header_quote") or "").strip():
         gruende.append("Tabellen-Armzahl ohne Kopfzeilen-Beleg")
@@ -414,13 +498,25 @@ def vererbungs_gate(studie: dict, zeilen: Sequence[dict],
             "zeilen": [z.get("id") for z in zeilen]}
 
 
-def inherit_arm_counts(db, study_id: str, dry_run: bool = True) -> dict:
+def inherit_arm_counts(db, study_id: str, dry_run: bool = True,
+                       sensitivitaet: bool = False,
+                       nur_ids: Sequence[str] = ()) -> dict:
     """Verebt die Stichprobe einer Studie an ihre Effektzeilen (mit Gate).
 
     Schreibt nur, was `vererbungs_gate` erlaubt, und nur in Zeilen ohne
     Armzahl. Die Herkunft steht in `meta_studies` (`n_quote` +
     `n_quote_start`/`n_quote_end`), nicht als Zahl ohne Beleg: die Studie ist
     die Eigentuemerin der Stichprobe, die Effektzeile erbt sie.
+
+    `sensitivitaet=True` ist die einzige Freigabe fuer eine abgeleitete
+    Armzahl (N/k). Die Zeile traegt die Herkunft dann selbst, damit das
+    Pooling sie im Hauptlauf wieder verweigert - die Vererbung oeffnet keinen
+    stillen Weg in den Hauptpool.
+
+    `nur_ids` begrenzt die Vererbung auf benannte Zeilen (leer = alle). Eine
+    abgeleitete Armzahl ist eine Aussage ueber **eine** Bedingung; fuer einen
+    Vergleich, der mehrere Bedingungen zusammenfasst, ist sie nicht belegt.
+    Wer die Ableitung nur fuer bestimmte Reports will, nennt sie hier.
     """
     from .studies import get_study_sample
 
@@ -428,6 +524,9 @@ def inherit_arm_counts(db, study_id: str, dry_run: bool = True) -> dict:
     source_id = str(studie.get("source_id") or "")
     zeilen = [dict(r) for r in db.get_study_effects(source_id=source_id)] \
         if source_id else []
+    if nur_ids:
+        erlaubt = set(nur_ids)
+        zeilen = [z for z in zeilen if z.get("id") in erlaubt]
     with db._conn() as conn:
         studien = conn.execute(
             "SELECT COUNT(*) FROM meta_publications WHERE source_id = ?",
@@ -436,7 +535,8 @@ def inherit_arm_counts(db, study_id: str, dry_run: bool = True) -> dict:
             "SELECT COUNT(DISTINCT source_id) FROM meta_publications "
             "WHERE study_id = ?", (study_id,)).fetchone()[0]
     gate = vererbungs_gate(studie, zeilen, int(studien or 1),
-                           int(quellen or 1))
+                           int(quellen or 1), sensitivitaet=sensitivitaet)
+    herkunft = str(studie.get("n_source") or "").strip().lower()
     geschrieben = 0
     if gate["erlaubt"] and not dry_run:
         with db._conn() as conn:
@@ -444,14 +544,16 @@ def inherit_arm_counts(db, study_id: str, dry_run: bool = True) -> dict:
                 if zeile.get("n_treatment") or zeile.get("n_control"):
                     continue
                 conn.execute(
-                    "UPDATE study_effects SET n_treatment = ?, n_control = ? "
-                    "WHERE id = ? AND COALESCE(n_treatment, 0) = 0 "
+                    "UPDATE study_effects SET n_treatment = ?, n_control = ?, "
+                    "n_source = ? WHERE id = ? "
+                    "AND COALESCE(n_treatment, 0) = 0 "
                     "AND COALESCE(n_control, 0) = 0",
-                    (gate["n_treatment"], gate["n_control"], zeile["id"]))
+                    (gate["n_treatment"], gate["n_control"], herkunft,
+                     zeile["id"]))
                 geschrieben += 1
     return {"studie": study_id, "quelle": source_id,
             "zeilen": len(zeilen), "gate": gate, "geschrieben": geschrieben,
-            "dry_run": bool(dry_run)}
+            "herkunft": herkunft, "dry_run": bool(dry_run)}
 
 
 # ---------------------------------------------------------------------------

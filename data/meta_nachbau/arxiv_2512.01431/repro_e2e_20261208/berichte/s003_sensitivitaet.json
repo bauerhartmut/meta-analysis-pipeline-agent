@@ -1,0 +1,126 @@
+{
+ "quelle": "pmc:PMC12367540",
+ "studie": "S003",
+ "volltext_zeichen": 45089,
+ "beleg_n": {
+  "quote": "Experimental design\n\nParticipants ( N  = 900) recruited for our experiment were redirected to a custom-made web platform designed to support real-time interactive conversations (the platform was built on top of Empirica.ly 51 ; see Supplementary Section 2.4 for details).",
+  "start": 8259,
+  "end": 8530,
+  "ok": true
+ },
+ "beleg_k": {
+  "quote": "assigned to 1 of 12 conditions",
+  "start": 1807,
+  "end": 1837,
+  "ok": true
+ },
+ "design": [
+  "2x2x3"
+ ],
+ "n_total": 900,
+ "k": 12,
+ "n_per_condition": 75.0,
+ "hauptlauf_gate": {
+  "erlaubt": false,
+  "gruende": [
+   "abgeleitete Armzahl (N/k) - nur in der Sensitivitaet"
+  ],
+  "n_treatment": null,
+  "n_control": null,
+  "zeilen": [
+   "44a542961ad2",
+   "8f05ead60550",
+   "bf88b0bddfd0",
+   "fd78963ffc6c",
+   "8d09d3c7c9a8",
+   "ccb1fab44cfe",
+   "771829d1caab"
+  ]
+ },
+ "sensitivitaet_gate": {
+  "erlaubt": true,
+  "gruende": [],
+  "n_treatment": 75.0,
+  "n_control": 75.0,
+  "zeilen": [
+   "44a542961ad2",
+   "8f05ead60550",
+   "bf88b0bddfd0",
+   "fd78963ffc6c",
+   "8d09d3c7c9a8",
+   "ccb1fab44cfe",
+   "771829d1caab"
+  ]
+ },
+ "sensitivitaet_geschrieben": 7,
+ "ids_je_report": {
+  "S003/R001": [
+   "44a542961ad2",
+   "bf88b0bddfd0",
+   "8d09d3c7c9a8",
+   "ccb1fab44cfe"
+  ],
+  "S003/R002": [
+   "8f05ead60550",
+   "fd78963ffc6c",
+   "771829d1caab"
+  ]
+ },
+ "zeilen": [
+  {
+   "id": "bf88b0bddfd0",
+   "kennung": "S003/R001",
+   "vergleich": "Human-AI (personalized) vs Human-Human",
+   "passagen": [
+    "bf88b0bddfd0",
+    "44a542961ad2",
+    "8d09d3c7c9a8",
+    "ccb1fab44cfe"
+   ],
+   "n_treatment": 75,
+   "n_control": 75,
+   "n_source": "derived_equal_split",
+   "hauptlauf_grund": "abgeleitete Armzahl (N/k) statt gedruckter Armzeile - nur in der Sensitivitaet",
+   "hauptlauf_est": null,
+   "est": 0.3260635117561163,
+   "se": 0.10174421783732406,
+   "skala": "hedges_g",
+   "grund": "",
+   "publiziert": 0.326901592,
+   "autoren_n": {
+    "or": 1.812,
+    "n_treatment": 150,
+    "n_control": 150
+   },
+   "autoren_g": 0.3269015920310254,
+   "autoren_se": 0.10200573076036246
+  },
+  {
+   "id": "fd78963ffc6c",
+   "kennung": "S003/R002",
+   "vergleich": "Human-AI vs Human-Human",
+   "passagen": [
+    "fd78963ffc6c",
+    "8f05ead60550",
+    "771829d1caab"
+   ],
+   "n_treatment": 75,
+   "n_control": 75,
+   "n_source": "derived_equal_split",
+   "hauptlauf_grund": "abgeleitete Armzahl (N/k) statt gedruckter Armzeile - nur in der Sensitivitaet",
+   "hauptlauf_est": null,
+   "est": 0.10862591620692728,
+   "se": 0.10486779013444662,
+   "skala": "hedges_g",
+   "grund": "",
+   "publiziert": 0.108905117,
+   "autoren_n": {
+    "or": 1.219,
+    "n_treatment": 150,
+    "n_control": 150
+   },
+   "autoren_g": 0.10890511714304749,
+   "autoren_se": 0.10513733156799017
+  }
+ ]
+}

@@ -69,6 +69,13 @@ def ensure_study_schema(db) -> None:
                 n_header_start INTEGER DEFAULT -1,
                 n_header_end INTEGER DEFAULT -1,
                 n_k INTEGER,
+                -- Beleg der gedruckten Gruppenzahl k (09.12.2026): eine
+                -- abgeleitete Armzahl (N/k) braucht **zwei** Zitate - das
+                -- Gesamt-N und die Bedingungszahl. Ohne den zweiten Beleg
+                -- waere der Nenner eine Annahme.
+                n_k_quote TEXT DEFAULT '',
+                n_k_start INTEGER DEFAULT -1,
+                n_k_end INTEGER DEFAULT -1,
                 created_at TEXT DEFAULT ''
             );
             """)
@@ -119,7 +126,10 @@ def ensure_study_schema(db) -> None:
                          ("n_header_quote", "TEXT DEFAULT ''"),
                          ("n_header_start", "INTEGER DEFAULT -1"),
                          ("n_header_end", "INTEGER DEFAULT -1"),
-                         ("n_k", "INTEGER")):
+                         ("n_k", "INTEGER"),
+                         ("n_k_quote", "TEXT DEFAULT ''"),
+                         ("n_k_start", "INTEGER DEFAULT -1"),
+                         ("n_k_end", "INTEGER DEFAULT -1")):
             try:
                 conn.execute(f"ALTER TABLE meta_studies ADD COLUMN {col} {ddl}")
                 logger.info("meta_studies: added additive column %s", col)
@@ -171,7 +181,9 @@ def set_study_sample(db, study_id: str, n_total: Optional[int] = None,
                      quote_end: int = -1, reason: str = "",
                      n_source: str = "", header_quote: str = "",
                      header_start: int = -1, header_end: int = -1,
-                     k_gruppen: Optional[int] = None) -> bool:
+                     k_gruppen: Optional[int] = None,
+                     k_quote: str = "", k_start: int = -1,
+                     k_end: int = -1) -> bool:
     """Stichprobe einer Studie setzen - nur mit Beleg oder mit Grund.
 
     `n_treatment`/`n_control` werden nur aus einer ausdruecklichen Aufteilung
@@ -187,6 +199,10 @@ def set_study_sample(db, study_id: str, n_total: Optional[int] = None,
       und die Wertezeile;
     * `derived_equal_split` - nur Gesamt-N und Gruppenzahl k gedruckt, die
       Arme sind N/k. Das ist eine Annahme und bleibt aus dem Hauptlauf.
+      Dann braucht es **zwei** Belege: das gedruckte N und die gedruckte
+      Gruppenzahl k. `n_per_condition` wird aus beiden gerechnet, nicht
+      uebergeben - eine zweite Quelle fuer dieselbe Zahl waere eine Annahme
+      ueber die Annahme.
 
     Ein einmal gesetzter Wert wird nicht stillschweigend ueberschrieben: eine
     andere Herkunft ist ein neuer Befund und braucht einen neuen Aufruf mit
@@ -224,6 +240,13 @@ def set_study_sample(db, study_id: str, n_total: Optional[int] = None,
         if n_treatment or n_control:
             raise ValueError("derived_equal_split rechnet die Arme selbst; "
                              "gesetzte Armzahlen waeren eine zweite Quelle")
+        if not _span_passt(k_quote.strip(), int(k_start), int(k_end)):
+            raise ValueError(
+                "derived_equal_split verlangt die gedruckte Gruppenzahl k "
+                "als verifiziertes Zitat (N/k ohne Nenner waere geraten)")
+        if n_per_condition is None:
+            je = int(n_total) / int(k_gruppen)
+            n_per_condition = int(je) if je == int(je) else je
         widerspruch = _widersprechende_armzeile(db, study_id)
         if widerspruch:
             raise ValueError("abgeleitete Arme widersprechen der gedruckten "
@@ -247,12 +270,13 @@ def set_study_sample(db, study_id: str, n_total: Optional[int] = None,
                    n_per_condition = ?, n_quote = ?, n_quote_start = ?,
                    n_quote_end = ?, n_reason = ?, n_source = ?,
                    n_header_quote = ?, n_header_start = ?, n_header_end = ?,
-                   n_k = ?
+                   n_k = ?, n_k_quote = ?, n_k_start = ?, n_k_end = ?
                WHERE study_id = ?""",
             (n_total, n_treatment, n_control, n_per_condition, quote,
              int(quote_start), int(quote_end), reason, herkunft,
              header_quote, int(header_start), int(header_end),
-             int(k_gruppen) if k_gruppen else None, study_id))
+             int(k_gruppen) if k_gruppen else None,
+             k_quote, int(k_start), int(k_end), study_id))
         return cur.rowcount > 0
 
 

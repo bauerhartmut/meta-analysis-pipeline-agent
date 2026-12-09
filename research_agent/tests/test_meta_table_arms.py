@@ -21,6 +21,8 @@ import pytest
 from research_agent.database import Database
 from research_agent.meta.pooling import standardize
 from research_agent.meta.reading import (equal_split_arms,
+                                         equal_split_sample,
+                                         inherit_arm_counts,
                                          inherit_table_arm_counts,
                                          table_arm_counts, tabellen_armpaar)
 from research_agent.meta.studies import (ensure_study_schema,
@@ -329,3 +331,135 @@ def test_tabelle_ohne_gedruckte_studie_wird_nicht_zugeordnet():
     assert lauf["vererbt"] == []
     assert "0 Tabellen passen" in " ".join(e["grund"]
                                             for e in lauf["abgestanden"])
+
+
+# ---------------------------------------------------------------------------
+# S003 (09.12.2026): Armzahl aus gedrucktem N und gedruckter Bedingungszahl
+# ---------------------------------------------------------------------------
+
+# S003 druckt kein N je Arm, aber ein Gesamt-N und die Zahl der Bedingungen.
+# Der Satz ist gekuerzt, die beiden Belegstellen sind woertlich.
+S003_TEXT = (
+    "Participants were randomly assigned to 1 of 12 conditions in a "
+    "2 \u00d7 2 \u00d7 3 design: human or GPT-4 debate opponent.\n\n"
+    "Experimental design\n\n"
+    "Participants ( N = 900) recruited for our experiment were redirected "
+    "to a custom-made platform.\n"
+)
+
+S003_ZITAT = ("We estimate that the odds of greater agreement with opponents "
+              "is +81.2% (95% confidence interval (CI) [+26.0%, +160.7%].")
+
+
+def _db_s003():
+    db = Database(":memory:")
+    ensure_study_schema(db)
+    register_study(db, "S003", design="RCT")
+    register_publication(db, "P3", doi="10.1038/s41562-025-02194-6",
+                         source_id="quelle-3")
+    link_publication_to_study(db, "P3", "S003", "S003.xml")
+    return db
+
+
+def _zeile_s003(db, zeilen_id="or1", quote_start=0):
+    db.save_study_effect({
+        "id": zeilen_id, "source_id": "quelle-3",
+        "outcome": "Post-debate agreement odds", "effect_type": "or",
+        "effect": 1.812, "ci_low": 1.26, "ci_high": 2.607,
+        "ci_level": 0.95, "comparison": "Human-AI (personalized) vs "
+        "Human-Human", "quote": S003_ZITAT, "quote_start": quote_start,
+        "quote_end": quote_start + len(S003_ZITAT),
+    })
+
+
+def _studie_s003(db):
+    befund = equal_split_sample(S003_TEXT)
+    set_study_sample(
+        db, "S003", n_total=befund["n_total"], quote=befund["n_quote"],
+        quote_start=befund["n_start"], quote_end=befund["n_end"],
+        n_source="derived_equal_split", k_gruppen=befund["k"],
+        k_quote=befund["k_quote"], k_start=befund["k_start"],
+        k_end=befund["k_end"])
+    return befund
+
+
+def test_s003_ableitung_liest_n_und_k_mit_beleg():
+    befund = equal_split_sample(S003_TEXT)
+    assert befund["n_total"] == 900 and befund["k"] == 12
+    assert befund["n_per_condition"] == 75
+    assert befund["grund"] == ""
+    assert befund["design"] == ["2x2x3"]
+    # Beide Belege decken genau ihr Zitat.
+    assert S003_TEXT[befund["n_start"]:befund["n_end"]] == befund["n_quote"]
+    assert S003_TEXT[befund["k_start"]:befund["k_end"]] == befund["k_quote"]
+    assert "900" in befund["n_quote"] and "conditions" in befund["k_quote"]
+
+
+def test_s003_ableitung_stand_ab_ohne_bedingungszahl():
+    ohne = S003_TEXT.replace(
+        "randomly assigned to 1 of 12 conditions in a",
+        "randomly assigned to one condition in a")
+    befund = equal_split_sample(ohne)
+    assert befund["k"] is None and befund["n_per_condition"] is None
+    assert "Bedingungszahl" in befund["grund"]
+
+
+def test_s003_ableitung_stand_ab_bei_designwiderspruch():
+    """12 Bedingungen sind mit einem 2 x 2 x 2 Design nicht belegt."""
+    widerspruch = S003_TEXT.replace("2 \u00d7 2 \u00d7 3", "2 \u00d7 2 \u00d7 2")
+    befund = equal_split_sample(widerspruch)
+    assert befund["k"] == 12
+    assert befund["n_per_condition"] is None
+    assert "widerspricht" in befund["grund"]
+
+
+def test_s003_ableitung_braucht_das_k_zitat():
+    db = _db_s003()
+    with pytest.raises(ValueError):
+        set_study_sample(db, "S003", n_total=900, k_gruppen=12,
+                         quote="900 participants", quote_start=0,
+                         quote_end=len("900 participants"),
+                         n_source="derived_equal_split")
+
+
+def test_s003_vererbung_nur_in_der_sensitivitaet():
+    db = _db_s003()
+    _zeile_s003(db)
+    _studie_s003(db)
+
+    # Hauptlauf: das Gate verweigert die Ableitung, nichts wird geschrieben.
+    haupt = inherit_arm_counts(db, "S003", dry_run=False)
+    assert haupt["gate"]["erlaubt"] is False
+    assert haupt["geschrieben"] == 0
+    zeile = db.get_study_effects(source_id="quelle-3")[0]
+    assert not zeile.get("n_treatment") and not zeile.get("n_control")
+    # Ohne Arme bleibt die Zeile auf ihrer Rohskala (log OR), nicht auf g.
+    assert standardize(zeile)[2] != "hedges_g"
+
+    # Sensitivitaet: 900/12 = 75 je Arm, und die Zeile traegt die Herkunft.
+    sens = inherit_arm_counts(db, "S003", dry_run=False, sensitivitaet=True)
+    assert sens["gate"]["erlaubt"] is True
+    assert sens["geschrieben"] == 1
+    zeile = db.get_study_effects(source_id="quelle-3")[0]
+    assert zeile["n_treatment"] == 75 and zeile["n_control"] == 75
+    assert zeile["n_source"] == "derived_equal_split"
+
+    # Und der Hauptlauf verweigert die vererbte Zeile weiterhin.
+    est, se, skala, grund = standardize(zeile)
+    assert est is None and "Sensitivitaet" in grund
+    est, se, skala, grund = standardize(zeile, sensitivitaet=True)
+    assert grund == "" and skala == "hedges_g"
+    assert abs(est - 0.3260635117) < 1e-8
+
+
+def test_s003_vererbung_auf_nur_ids_begrenzt():
+    db = _db_s003()
+    _zeile_s003(db, "or1")
+    _zeile_s003(db, "andere")
+    _studie_s003(db)
+    sens = inherit_arm_counts(db, "S003", dry_run=False, sensitivitaet=True,
+                              nur_ids=["or1"])
+    assert sens["geschrieben"] == 1
+    zeilen = {z["id"]: z for z in db.get_study_effects(source_id="quelle-3")}
+    assert zeilen["or1"]["n_treatment"] == 75
+    assert not zeilen["andere"].get("n_treatment")
