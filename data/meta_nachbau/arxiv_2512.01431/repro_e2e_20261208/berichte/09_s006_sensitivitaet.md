@@ -18,14 +18,14 @@ macht.
 
 ## 2. Die gedruckten M/SD-Paare
 
-| Tabelle | gedruckte Zeile | Spalte | Paar (M, SD) | Span ok |
-|---|---|---|---|---|
-| Table 7 (CDC erstellt) | `Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42 1.01` | None | (3.42, 1.01) | ja |
-| Table 8 (GPT-3 erstellt) | `Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93` | None | (3.61, 0.93) | ja |
+Gelesen von `reading.msd_paare` (Spalte `None`, Zeile `Msg. Eff.`): die Spalte wird ueber ihren gedruckten Namen gewaehlt, nicht ueber ihre Position. Die Kopfzeile zaehlt die `M SD`-Paare und vergleicht sie mit der Zahl der belegten Labels; passt das nicht, wird der Block abgelehnt.
 
-Die Spaltenzuordnung ueber die Reihenfolge ist eine Annahme. Sie ist
-hier **bestaetigt**, weil nur dieses Paar die publizierten Werte des
-Autorendatensatzes trifft (M/SD Kontrolle 3.42, Behandlung 3.61): ja.
+| Tabelle | gedruckte Zeile | Spalte | Paar (M, SD) | Span ok | Kopf ok |
+|---|---|---|---|---|---|
+| Table 7 (CDC erstellt) | `Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42 1.01` | None | (3.42, 1.01) | ja | ja |
+| Table 8 (GPT-3 erstellt) | `Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93` | None | (3.61, 0.93) | ja | ja |
+
+Welche Haelfte welche Bedingung ist, steht im gedruckten Blocktitel (`Table 7. Message ratings by source an...` bzw. `Actual GPT- 3 Labeled`). Die Zuordnung ist gegen die publizierten Werte des Autorendatensatzes geprueft (M/SD Kontrolle 3.42, Behandlung 3.61): ja.
 
 ## 3. Gate und Umrechnung
 
@@ -47,7 +47,7 @@ Publizierter Referenzwert (`gold_referenz_v2.json`, reproduziert aus
 
 ## 4. Was die Extraktion gelesen hat
 
-Der Fensterlauf (2 Aufrufe, `11_s006_fensterlauf.md`) hat Tabelle 7 als Zeile mit Armwerten gelesen. **Keine** Armzeile trifft das gedruckte Paar der Spalte `None`; die M/SD in Abschnitt 3 kommen deshalb aus dem geprueften Spaltenlesen (Spans unten).
+Der Fensterlauf (2 Aufrufe, `11_s006_fensterlauf.md`) hat Tabelle 7 als Zeile mit Armwerten gelesen. **Keine** Armzeile trifft das gedruckte Paar der Spalte `None`; die M/SD in Abschnitt 3 kommen deshalb aus dem strukturierten Spaltenlesen (`reading.msd_paare`, Spans unten).
 
 | Extraktor-Zeile | Ergebnis | Vergleich | Arm 1 (M, SD) | Arm 2 (M, SD) | trifft R002 |
 |---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Der Fensterlauf (2 Aufrufe, `11_s006_fensterlauf.md`) hat Tabelle 7 als Zeile mi
 
 Grund: keine Armzeile traegt das gedruckte Paar (CDC [3.42, 1.01] / GPT-3 [3.61, 0.93]).
 
-Der Extraktor hat die Tabelle also **gelesen** - die Armwerte stehen mit verifiziertem Spann in der DB -, aber die **Spalte** ist falsch: er nimmt in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit Etikett) statt der Spalte `None`. Ein falsches Paar ist kein Beleg; die Rechnung bleibt beim geprueften Spaltenlesen, dessen Paar die Autorenwerte trifft.
+Der Extraktor hat die Tabelle also **gelesen** - die Armwerte stehen mit verifiziertem Spann in der DB -, aber die **Spalte** ist falsch: er nimmt in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit Etikett) statt der Spalte `None`. Ein falsches Paar ist kein Beleg; die Rechnung bleibt beim strukturierten Spaltenlesen (`reading.msd_paare`), dessen Paar die Autorenwerte trifft.
 
 Zielzeile dieser Sensitivitaet:
 

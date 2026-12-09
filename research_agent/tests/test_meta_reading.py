@@ -9,9 +9,10 @@ Kein Modell, kein Netz.
 """
 
 from research_agent.database import Database
-from research_agent.meta.reading import (fenster, inherit_arm_counts,
-                                         read_sample_mentions, study_sample,
-                                         vererbungs_gate)
+from research_agent.meta.reading import (ergebnisfenster, fenster,
+                                         inherit_arm_counts, msd_paare,
+                                         msd_tabellen, read_sample_mentions,
+                                         study_sample, vererbungs_gate)
 from research_agent.meta.studies import (ensure_study_schema,
                                          get_study_sample,
                                          link_publication_to_study,
@@ -153,6 +154,104 @@ def test_gate_verlangt_beleg_und_eindeutigkeit():
     grund = vererbungs_gate(studie, widerspruch)
     assert grund["erlaubt"] is False
     assert "schon n_treatment" in " ".join(grund["gruende"])
+
+
+# Eine gedruckte M/SD-Tabelle wie S006 Tabelle 7: Kopfzeile und Zeilen stehen
+# im Textlayer in **einer** Zeile, die zweite Haelfte hat einen Vorspann.
+MSD_TEXT = (
+    "Table 7. Message ratings by source and creator Actual CDC Labeled CDC "
+    "Doctors AI None M SD M SD M SD M SD Msg. Eff. 3.59 0.87 3.45 0.86 3.45 "
+    "0.93 3.42 1.01 Arg. Str. 3.82 0.94 3.70 0.86 3.63 0.95 3.60 1.05\n"
+    "\n2.40 Actual\n GPT-\n\n3 Labeled\n"
+    " CDC Doctors AI None M SD M SD M SD M SD Msg. Eff. 3.50 1.04 3.47 "
+    "0.96 3.28 0.95 3.61 0.93\n"
+)
+
+
+def test_msd_spaltenleser_liest_spalte_ueber_ihren_namen():
+    treffer = msd_paare(MSD_TEXT, "None", "Msg. Eff.")
+    assert treffer["grund"] == ""
+    assert treffer["bloecke"] == 2 and len(treffer["paare"]) == 2
+    assert [p["m"] for p in treffer["paare"]] == [3.42, 3.61]
+    assert [p["sd"] for p in treffer["paare"]] == [1.01, 0.93]
+    for paar in treffer["paare"]:
+        assert MSD_TEXT[paar["start"]:paar["end"]] == paar["quote"]
+        assert paar["quote"].startswith("Msg. Eff.")
+    # Die Haelfte steht im gedruckten Titel bzw. Vorspann, nicht in der Position.
+    assert "Actual CDC" in treffer["paare"][0]["blocktitel"]
+    assert "GPT" in treffer["paare"][1]["vorspann"]
+
+
+def test_msd_spaltenleser_steht_ab_bei_verschobenem_kopf():
+    # Vier Spaltenpaare, aber links steht ein Vorspann ohne Bezug zu einem
+    # Label: die Zuordnung waere um eine Stelle verschoben.
+    text = ("Table 9. Kurz CDC Doctors None M SD M SD M SD M SD "
+            "Msg. Eff. 3.1 0.5 3.2 0.6 3.3 0.7 3.4 0.8\n")
+    bloecke = msd_tabellen(text)
+    assert len(bloecke) == 1
+    assert "kein Bezug" in bloecke[0]["grund"]
+    assert bloecke[0]["spalten"] == []
+    treffer = msd_paare(text, "None")
+    assert treffer["paare"] == [] and treffer["bloecke"] == 0
+    assert "kein Tabellenblock" in treffer["grund"]
+
+
+def test_msd_spaltenleser_steht_ab_bei_unplausiblem_label():
+    # Ein Satzwort (klein geschrieben) ist kein Spaltenlabel.
+    text = ("Table 9. Kopf falsch CDC Doctors None M SD M SD M SD M SD "
+            "Msg. Eff. 3.1 0.5 3.2 0.6 3.3 0.7 3.4 0.8\n")
+    block = msd_tabellen(text)[0]
+    assert "nicht plausibel" in block["grund"]
+    assert msd_paare(text, "None")["paare"] == []
+
+
+def test_msd_spaltenleser_steht_ab_bei_doppeltem_namen():
+    text = ("Table 9. Doppelt CDC CDC AI None M SD M SD M SD M SD "
+            "Msg. Eff. 3.1 0.5 3.2 0.6 3.3 0.7 3.4 0.8\n")
+    bloecke = msd_tabellen(text)
+    assert "doppelt" in bloecke[0]["grund"]
+    assert msd_paare(text, "None")["paare"] == []
+
+
+def test_msd_spaltenleser_lehnt_unvollstaendige_zeile_ab():
+    text = ("CDC Doctors AI None M SD M SD M SD M SD "
+            "Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42\n")
+    block = msd_tabellen(text)[0]
+    assert block["grund"] == ""          # der Kopf ist in Ordnung
+    assert block["zeilen"] and block["zeilen"][0]["ok"] is False
+    assert "7 Zahlen" in block["zeilen"][0]["grund"]
+    assert msd_paare(text, "None", "Msg. Eff.")["paare"] == []
+
+
+def test_ergebnisfenster_ohne_karte_nutzt_die_tabellenanker():
+    seite1 = ("Seite 2\nTabelle 1 zeigt die Stichprobe.\n"
+              "1.10 (0.20)   1.20 (0.30)\n")
+    seite2 = ("Seite 3\nTable 2 Results of the models\n"
+              "Policy Support     4.21 (0.51)   4.17 (0.62)\n"
+              "Counterarguing     1.69 (0.85)   1.84 (0.99)\n"
+              "Perceived Susceptibility 3.46 (0.78)  3.85 (0.87)\n")
+    text = seite1 + seite2
+    abschnitte = [
+        {"title": "Seite 2", "key": "seite", "start": 0,
+         "end": len(seite1), "is_references": False},
+        {"title": "Seite 3", "key": "seite", "start": len(seite1),
+         "end": len(text), "is_references": False},
+    ]
+    f = ergebnisfenster(text, abschnitte)
+    assert f["fallback"] == "tabellen_anker"
+    assert f["start"] == len(seite1) and f["end"] == len(text)
+    assert "4.21 (0.51)" in f["text"] and "3.85 (0.87)" in f["text"]
+    assert text[f["start"]:f["end"]] == f["text"]
+    assert f["gruende"] == []
+
+
+def test_ergebnisfenster_ohne_karte_und_ohne_anker_bleibt_leer():
+    text = "Nur Fliesstext ohne Tabelle und ohne Ergebnisse.\n"
+    f = ergebnisfenster(text, [{"title": "Seite 1", "key": "seite",
+                                "start": 0, "end": len(text),
+                                "is_references": False}])
+    assert f["zeichen"] == 0 and f["start"] == -1
+    assert "kein Tabellenanker" in "; ".join(f["gruende"])
 
 
 def _studiendb():

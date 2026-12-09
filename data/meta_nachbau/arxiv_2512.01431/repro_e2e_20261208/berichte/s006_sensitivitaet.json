@@ -24,25 +24,43 @@
   "end": 67007,
   "span_ok": true,
   "kopf_gefunden": true,
+  "kopf": "Table 7. Message ratings by source and creator Actual CDC Labeled CDC Doctors AI None M SD M SD M SD M SD Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42 1.01 Arg. Str. 3.82 0.94 3.70 0.86 3.63 0.95 3.60 1.05 Attitude 2.76 2.13 2.52 2.12 2.49 2.22 2.29",
   "paare": [
    3.42,
    1.01
   ],
-  "spalte": "None"
+  "spalte": "None",
+  "herkunft": "reading.msd_paare",
+  "block": 1,
+  "blocktitel": "Table 7. Message ratings by source and creator Actual CDC Labeled",
+  "vorspann": "ication date: April 2023. Working With AI to Persuade 116:19"
  },
  "tabelle_8": {
   "zeile": "Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93",
   "start": 67174,
   "end": 67223,
   "span_ok": true,
-  "kopf_gefunden": false,
+  "kopf_gefunden": true,
+  "kopf": "CDC Doctors AI None M SD M SD M SD M SD Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93 Arg. Str. 3.81 1.01 3.79 0.94 3.60 0.92 3.93 0.95 Attitude 2.49 2.19 2.73 1.98 2.38 2.38 2.80 2.10",
   "paare": [
    3.61,
    0.93
   ],
-  "spalte": "None"
+  "spalte": "None",
+  "herkunft": "reading.msd_paare",
+  "block": 2,
+  "blocktitel": "",
+  "vorspann": "Actual GPT- 3 Labeled"
  },
  "tabellenpaar_bestaetigt": true,
+ "spaltenleser": {
+  "spalte": "None",
+  "zeile": "Msg. Eff.",
+  "bloecke": 2,
+  "paare": 2,
+  "grund": "",
+  "herkunft": "meta/reading.py:msd_paare"
+ },
  "autoren_arme": {
   "n_total": 443,
   "n_treatment": 222,

@@ -203,7 +203,7 @@ Details und Belege: `08_s003_sensitivitaet.md`.
 - Der Aufsatz druckt kein Arm-N je Zelle. Gedruckt sind `N = 1496` (Span 61867-61897) und das Design 4 (Etikett) x 2 (Ersteller), also `k = 8`. Ableitung: 187/187 je Arm.
 - M und SD stehen in Tabelle 7 und 8 fuer die Spalte ohne Etikett: CDC 3.42 (SD 1.01), GPT-3 3.61 (SD 0.93). Die Spaltenzuordnung ist gegen die publizierten Werte geprueft: bestaetigt.
 - g aus diesen Werten: 0.195315; publiziert 0.195395; Abweichung -0.000080.
-- Der Fensterlauf hat Tabelle 7 als Armzeile gelesen (8 Armzeilen im Tabellenfenster, 5 mit vollem Paar), aber **keine** Zeile trifft die Spalte `None`: das Modell nimmt in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit Etikett). Die Zahl oben kommt deshalb aus dem geprueften Spaltenlesen; Belege in `11_s006_fensterlauf.md`.
+- Der Fensterlauf hat Tabelle 7 als Armzeile gelesen (8 Armzeilen im Tabellenfenster, 5 mit vollem Paar), aber **keine** Zeile trifft die Spalte `None`: das Modell nimmt in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit Etikett). Die Zahl oben kommt deshalb aus dem strukturierten Spaltenlesen (`reading.msd_paare`: Spalte ueber ihren gedruckten Namen, Kopfzeile gegen Spaltenzahl geprueft); Belege in `09_s006_sensitivitaet.md` und `11_s006_fensterlauf.md`.
 - `S006/R001` (Study 2, gedruckt `F(1, 820) = 4.43`) hat keine Mittelwerte und bleibt auf der Rohskala.
 
 Details und Belege: `09_s006_sensitivitaet.md`.

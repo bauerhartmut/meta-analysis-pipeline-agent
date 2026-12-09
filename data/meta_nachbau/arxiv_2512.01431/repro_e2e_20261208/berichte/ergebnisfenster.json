@@ -54,8 +54,12 @@
     "anschluss": 207,
     "anschluss_zeile": "GPT-\n\n3 Labeled\n CDC Doctors AI None M SD M SD M SD M SD Msg. Eff. 3.50 1.04 3.47 0.96 3.2",
     "ab": "5.2 Results",
+    "fallback": "",
+    "anker": {},
     "gruende": []
    },
+   "fallback": "",
+   "herkunft": "",
    "fenster_anteil": 0.1692,
    "ziele": [
     {
@@ -114,35 +118,444 @@
    "volltext_zeichen": 87876,
    "abschnitte": 16,
    "fenster": {
-    "start": -1,
-    "end": -1,
-    "zeichen": 0,
-    "abschnitte": [],
-    "tabellen": [],
-    "zahlenzeilen": 0,
+    "start": 25726,
+    "end": 37089,
+    "zeichen": 11363,
+    "abschnitte": [
+     {
+      "key": "chatgpt narrative preprint 6",
+      "start": 25726,
+      "end": 37089
+     }
+    ],
+    "tabellen": [
+     {
+      "caption": "Table 2 Results of the two-way ANOVA models examining message source and label's effects o",
+      "start": 30995,
+      "end": 31108
+     }
+    ],
+    "zahlenzeilen": 20,
     "anschluss": 0,
     "anschluss_zeile": "",
     "ab": "",
-    "gruende": [
-     "keine Ergebnisspalte in der Abschnittskarte"
-    ]
+    "fallback": "tabellen_anker",
+    "herkunft": "keine Ergebnisspalte: Fenster um die 26 Tabellenanker im Abschnitt 'CHATGPT NARRATIVE                PREPRIN'",
+    "anker": {
+     "zeilen": [
+      {
+       "quote": "Age                                38.43 (12.95)    41.23 (14.57)     31.77 (6.97)",
+       "start": 24006,
+       "end": 24088,
+       "paare": 3
+      },
+      {
+       "quote": "Counterarguing       3.49 (0.62)      3.47 (0.66)     0.08    Partial 2 M (SD)     3.41 (0.65)     3.34      0.011      ",
+       "start": 31764,
+       "end": 31900,
+       "paare": 3
+      },
+      {
+       "quote": "Story-Consistent Beliefs  2.52 (0.77)      2.17 (0.79)               0.000 3.54 (0.63)  2.44 (0.82)    4.79*      0.016 ",
+       "start": 31901,
+       "end": 32042,
+       "paare": 4
+      },
+      {
+       "quote": "Attitudes towards     3.51 (0.66)      3.59 (0.72)  15.57***     0.051 2.24 (0.76)  3.51 (0.69)     1.10      0.004     ",
+       "start": 32047,
+       "end": 32184,
+       "paare": 4
+      },
+      {
+       "quote": "Attitudes towards     4.00 (0.74)      4.24 (0.61)                                  4.03 (0.76)    5.27*                ",
+       "start": 32309,
+       "end": 32446,
+       "paare": 3
+      },
+      {
+       "quote": "4.38 (0.65) 4.56 (0.57)         6.64*      0.022 4.57 (0.54)  4.38 (0.67)    7.48**   Partial 2  0.24       0.001",
+       "start": 32594,
+       "end": 32707,
+       "paare": 4
+      },
+      {
+       "quote": "Counterarguing       3.6 (0.64)       3.32 (0.78)  13.42***   Partial 2 M (SD)     3.42 (0.74)     1.91      0.000      ",
+       "start": 32977,
+       "end": 33113,
+       "paare": 3
+      },
+      {
+       "quote": "Psychological Reactance   1.69 (0.85)      1.84 (0.99)                                  1.81 (0.91)     0.79      0.005 ",
+       "start": 33114,
+       "end": 33255,
+       "paare": 3
+      },
+      {
+       "quote": "Self-Referencing      1.62 (0.7)       1.62 (0.76)     2.44      0.038 3.52 (0.71)  1.63 (0.73)     0.01      0.006     ",
+       "start": 33260,
+       "end": 33397,
+       "paare": 4
+      },
+      {
+       "quote": "3.61 (1.03)      3.26 (1.15)     0.00      0.007 1.72 (0.94)  3.37 (1.12)     1.76                 0.27       0.001",
+       "start": 33424,
+       "end": 33539,
+       "paare": 4
+      },
+      {
+       "quote": "Social Cause       3.99 (0.72)      3.97 (0.8)      0.09      0.026 3.52 (1.08)  3.92 (0.8)      2.05                 0.",
+       "start": 33667,
+       "end": 33801,
+       "paare": 4
+      },
+      {
+       "quote": "Social Solution      3.19 (0.92) 3.12 (0.99)         5.25*    0.001 3.11 (0.96) 3.21 (0.95) 0.88             0.003      ",
+       "start": 34189,
+       "end": 34325,
+       "paare": 4
+      },
+      {
+       "quote": "Individual Solution    4.21 (0.86) 3.98 (1.07)          0.30    0.015    4.11 (1) 4.09 (0.95) 0.04           Partial 2  ",
+       "start": 34350,
+       "end": 34488,
+       "paare": 3
+      },
+      {
+       "quote": "3.02 (0.87)      2.97 (0.88)             0.001 2.96 (0.9)     3.03 (0.85)     0.48      0.024      0.09       0.000",
+       "start": 34635,
+       "end": 34750,
+       "paare": 4
+      },
+      {
+       "quote": "4.21 (0.51)      4.17 (0.62)                                                            0.007",
+       "start": 34777,
+       "end": 34870,
+       "paare": 2
+      },
+      {
+       "quote": "0.001 4.22 (0.53)    4.16 (0.6)      0.91      0.005    F (1,381)  Partial 2",
+       "start": 34938,
+       "end": 35014,
+       "paare": 2
+      },
+      {
+       "quote": "3.35 (0.74)     0.01                         2.23 (0.76)                          0.00       0.000",
+       "start": 35626,
+       "end": 35724,
+       "paare": 2
+      },
+      {
+       "quote": "Transportation            3.36 (0.79)      1.66 (0.77)    5.80*    0.000 3.48 (0.7)     3.28 (1.02)     2.74            ",
+       "start": 35725,
+       "end": 35866,
+       "paare": 4
+      },
+      {
+       "quote": "2.28 (0.72)     0.11                         3.43 (0.73)     2.07",
+       "start": 35910,
+       "end": 35975,
+       "paare": 2
+      },
+      {
+       "quote": "Counterarguing            1.88 (1.03)      3.32 (1.02)     0.4     0.015 1.62 (0.8)     4.28 (0.76)     0.89            ",
+       "start": 35976,
+       "end": 36117,
+       "paare": 4
+      },
+      {
+       "quote": "Psychological Reactance 2.31 (0.80)        4.34 (0.68)     0.03    0.000 2.36 (0.76)    4.53 (0.61)                     ",
+       "start": 36227,
+       "end": 36368,
+       "paare": 4
+      },
+      {
+       "quote": "Self-Referencing          3.39 (1.01)      4.62 (0.56)     1.81    0.001    3.43 (1)    3.79 (0.82)",
+       "start": 36478,
+       "end": 36577,
+       "paare": 3
+      },
+      {
+       "quote": "Perceived Susceptibility 3.46 (0.78)       3.85 (0.87)     0.07    0.000 3.51 (0.83)",
+       "start": 36687,
+       "end": 36771,
+       "paare": 3
+      },
+      {
+       "quote": "Perceived Severity        4.33 (0.75)                              0.000 4.4 (0.66)",
+       "start": 36773,
+       "end": 36856,
+       "paare": 2
+      },
+      {
+       "quote": "Attitudes toward          4.55 (0.59)                              0.005 4.64 (0.53)",
+       "start": 36858,
+       "end": 36942,
+       "paare": 2
+      },
+      {
+       "quote": "Behavioral Intention 3.88 (0.81)                                   0.000 3.94 (0.85)",
+       "start": 36960,
+       "end": 37044,
+       "paare": 2
+      },
+      {
+       "quote": "Counterarguing       3.49 (0.62)      3.47 (0.66)     0.08    Partial 2 M (SD)     3.41 (0.65)     3.34      0.011      ",
+       "start": 53824,
+       "end": 53960,
+       "paare": 3
+      },
+      {
+       "quote": "Story-Consistent Beliefs  2.52 (0.77)      2.17 (0.79)    15.57      0.000 3.54 (0.63)  2.44 (0.82)    4.79*      0.016 ",
+       "start": 53961,
+       "end": 54102,
+       "paare": 4
+      },
+      {
+       "quote": "Attitudes towards     3.51 (0.66)      3.59 (0.72)     0.96      0.051 2.24 (0.76)  3.51 (0.69)     1.10      0.004     ",
+       "start": 54107,
+       "end": 54244,
+       "paare": 4
+      },
+      {
+       "quote": "Attitudes towards     4.00 (0.74)      4.24 (0.61)    9.15**                        4.03 (0.76)    5.27*                ",
+       "start": 54369,
+       "end": 54506,
+       "paare": 3
+      },
+      {
+       "quote": "4.38 (0.65) 4.56 (0.57)                    0.022 4.57 (0.54)  4.38 (0.67)    7.48**   Partial 2  0.24       0.001",
+       "start": 54717,
+       "end": 54830,
+       "paare": 4
+      },
+      {
+       "quote": "Counterarguing       3.6 (0.64)       3.32 (0.78)    13.42    Partial 2 M (SD)     3.42 (0.74)     1.91      0.000      ",
+       "start": 55100,
+       "end": 55236,
+       "paare": 3
+      },
+      {
+       "quote": "Psychological Reactance   1.69 (0.85)      1.84 (0.99)     2.44                         1.81 (0.91)     0.79      0.005 ",
+       "start": 55237,
+       "end": 55378,
+       "paare": 3
+      },
+      {
+       "quote": "Self-Referencing      1.62 (0.7)       1.62 (0.76)     0.00      0.038 3.52 (0.71)  1.63 (0.73)     0.01      0.006     ",
+       "start": 55383,
+       "end": 55520,
+       "paare": 4
+      },
+      {
+       "quote": "3.61 (1.03)      3.26 (1.15)    9.12**     0.007 1.72 (0.94)  3.37 (1.12)     1.76                 0.27       0.001",
+       "start": 55547,
+       "end": 55662,
+       "paare": 4
+      },
+      {
+       "quote": "Social Cause       3.99 (0.72)      3.97 (0.8)                0.026 3.52 (1.08)  3.92 (0.8)      2.05                 0.",
+       "start": 55790,
+       "end": 55924,
+       "paare": 4
+      },
+      {
+       "quote": "Social Solution      3.19 (0.92) 3.12 (0.99)                  0.001 3.11 (0.96) 3.21 (0.95) 0.88             0.003      ",
+       "start": 56312,
+       "end": 56448,
+       "paare": 4
+      },
+      {
+       "quote": "Individual Solution    4.21 (0.86) 3.98 (1.07)          0.34    0.015    4.11 (1) 4.09 (0.95) 0.04           Partial 2  ",
+       "start": 56515,
+       "end": 56653,
+       "paare": 3
+      },
+      {
+       "quote": "3.02 (0.87)      2.97 (0.88)             0.001 2.96 (0.9)     3.03 (0.85)     0.48      0.024      0.09       0.000",
+       "start": 56800,
+       "end": 56915,
+       "paare": 4
+      },
+      {
+       "quote": "4.21 (0.51)      4.17 (0.62)                                                            0.007",
+       "start": 56942,
+       "end": 57035,
+       "paare": 2
+      },
+      {
+       "quote": "0.001 4.22 (0.53)    4.16 (0.6)      0.91      0.005    F (1,381)  Partial 2",
+       "start": 57103,
+       "end": 57179,
+       "paare": 2
+      },
+      {
+       "quote": "3.35 (0.74)     0.01                         2.23 (0.76)                          0.00       0.000",
+       "start": 57791,
+       "end": 57889,
+       "paare": 2
+      },
+      {
+       "quote": "Transportation            3.36 (0.79)      1.66 (0.77)     5.8*    0.000 3.48 (0.7)     3.28 (1.02)     2.74            ",
+       "start": 57890,
+       "end": 58031,
+       "paare": 4
+      },
+      {
+       "quote": "2.28 (0.72)     0.11                         3.43 (0.73)     2.07",
+       "start": 58075,
+       "end": 58140,
+       "paare": 2
+      },
+      {
+       "quote": "Counterarguing            1.88 (1.03)      3.32 (1.02)     0.4     0.015 1.62 (0.8)     4.28 (0.76)     0.89            ",
+       "start": 58141,
+       "end": 58282,
+       "paare": 4
+      },
+      {
+       "quote": "Psychological Reactance 2.31 (0.80)        4.34 (0.68)     0.03    0.000 2.36 (0.76)    4.53 (0.61)                     ",
+       "start": 58392,
+       "end": 58533,
+       "paare": 4
+      },
+      {
+       "quote": "Self-Referencing          3.39 (1.01)      4.62 (0.56)     1.81    0.001    3.43 (1)    3.79 (0.82)",
+       "start": 58643,
+       "end": 58742,
+       "paare": 3
+      },
+      {
+       "quote": "Perceived Susceptibility 3.46 (0.78)       3.85 (0.87)     0.07    0.000 3.51 (0.83)",
+       "start": 58852,
+       "end": 58936,
+       "paare": 3
+      },
+      {
+       "quote": "Perceived Severity        4.33 (0.75)                              0.000 4.4 (0.66)",
+       "start": 58938,
+       "end": 59021,
+       "paare": 2
+      },
+      {
+       "quote": "Attitudes toward          4.55 (0.59)                              0.005 4.64 (0.53)",
+       "start": 59023,
+       "end": 59107,
+       "paare": 2
+      },
+      {
+       "quote": "Behavioral Intention 3.88 (0.81)                                   0.000 3.94 (0.85)",
+       "start": 59125,
+       "end": 59209,
+       "paare": 2
+      }
+     ],
+     "captions": [
+      {
+       "quote": "Table 1                                                           Study 1          Study 2",
+       "start": 23738,
+       "end": 23845
+      },
+      {
+       "quote": "Table 2 Results of the two-way ANOVA models examining message source and label's effects o",
+       "start": 30995,
+       "end": 31108
+      },
+      {
+       "quote": "Table 2 shows the results of the ANOVA models.",
+       "start": 37229,
+       "end": 37275
+      },
+      {
+       "quote": "Table 3 Results of the two-way ANOVA models examining message source and label's effects o",
+       "start": 53055,
+       "end": 53168
+      },
+      {
+       "quote": "Table 3 presents the results of these analyses.",
+       "start": 66238,
+       "end": 66285
+      }
+     ],
+     "stellen": [
+      23738,
+      24006,
+      30995,
+      31764,
+      31901,
+      32047,
+      32309,
+      32594,
+      32977,
+      33114,
+      33260,
+      33424,
+      33667,
+      34189,
+      34350,
+      34635,
+      34777,
+      34938,
+      35626,
+      35725,
+      35910,
+      35976,
+      36227,
+      36478,
+      36687,
+      36773,
+      36858,
+      36960,
+      37229,
+      53055,
+      53824,
+      53961,
+      54107,
+      54369,
+      54717,
+      55100,
+      55237,
+      55383,
+      55547,
+      55790,
+      56312,
+      56515,
+      56800,
+      56942,
+      57103,
+      57791,
+      57890,
+      58075,
+      58141,
+      58392,
+      58643,
+      58852,
+      58938,
+      59023,
+      59125,
+      66238
+     ]
+    },
+    "gruende": []
    },
-   "fenster_anteil": 0.0,
+   "fallback": "tabellen_anker",
+   "herkunft": "keine Ergebnisspalte: Fenster um die 26 Tabellenanker im Abschnitt 'CHATGPT NARRATIVE                PREPRIN'",
+   "fenster_anteil": 0.1293,
    "ziele": [
     {
      "quote": "4.21 (0.51)      4.17 (0.62)",
-     "start": -1,
-     "end": -1,
-     "ok": false
+     "start": 9051,
+     "end": 9079,
+     "ok": true
     },
     {
      "quote": "3.85 (0.87)",
-     "start": -1,
-     "end": -1,
-     "ok": false
+     "start": 11004,
+     "end": 11015,
+     "ok": true
     }
    ],
-   "ziele_im_fenster": false,
+   "ziele_im_fenster": true,
    "alt": [
     {
      "key": "full_text",
@@ -157,6 +570,9 @@
    "alt_ziele_im_fenster": {
     "full_text": false
    },
+   "select_text_zeichen": 11363,
+   "select_text_vollstaendig": true,
+   "select_text_ziele_ok": true,
    "seitenblock": {
     "key": "chatgpt narrative preprint 6",
     "start": 25726,

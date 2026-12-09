@@ -99,6 +99,8 @@ def pruefe(studie: str, db: Database) -> dict:
         "studie": studie, "quelle": quelle, "textzeile": zeile["id"],
         "volltext_zeichen": len(text), "abschnitte": len(sections),
         "fenster": {k: v for k, v in fenster.items() if k != "text"},
+        "fallback": fenster.get("fallback", ""),
+        "herkunft": fenster.get("herkunft", ""),
         "fenster_anteil": (round(fenster["zeichen"] / len(text), 4)
                            if fenster["zeichen"] and text else 0.0),
         "ziele": [spanne(fenster["text"], quote)
@@ -150,17 +152,18 @@ def main() -> int:
         % reading.MAX_ANSCHLUSS,
         "Zahlenzeile (`reading.ergebnisfenster`).",
         "",
-        "| Studie | Volltext | Fenster | Anteil | Tabellen | Zahlenzeilen |",
-        "|---|---|---|---|---|---|",
+        "| Studie | Volltext | Fenster | Anteil | Herkunft | Tabellen | Zahlenzeilen |",
+        "|---|---|---|---|---|---|---|",
     ]
     for d in daten:
         if d.get("fehler"):
-            z.append("| %s | - | - | - | - | - |" % d["studie"])
+            z.append("| %s | - | - | - | - | - | - |" % d["studie"])
             continue
         f = d["fenster"]
-        z.append("| %s | %d | %d-%d (%d Zeichen) | %.1f %% | %d | %d |"
+        z.append("| %s | %d | %d-%d (%d Zeichen) | %.1f %% | %s | %d | %d |"
                  % (d["studie"], d["volltext_zeichen"], f["start"], f["end"],
                     f["zeichen"], 100 * d["fenster_anteil"],
+                    d.get("fallback") or "Ergebnisspalte",
                     len(f["tabellen"]), f["zahlenzeilen"]))
     z += [
         "",
@@ -244,25 +247,33 @@ def main() -> int:
                block["end"] if block else 0,
                max(0, s006["fenster"]["end"] - 4000),
                s006["fenster"]["end"]))
-    if s004.get("seitenblock"):
+    if s004.get("fenster") and s004["fenster"].get("zeichen"):
         z.append(
             "* S004: keine Ergebnisspalte in der Abschnittskarte (%d "
-            "Abschnitte, alle Seitenbloecke). Das Fenster ueber die Karte "
-            "bleibt leer; die gedruckten Armzeilen stehen im Block `%s` "
-            "(%d-%d, %d Zeichen), beide Zielwerte darin: %s. Eine Fensterung "
-            "ueber die Karte ist hier nicht moeglich, nur ueber die Stelle "
-            "der Tabelle."
-            % (s004["abschnitte"], s004["seitenblock"]["key"],
-               s004["seitenblock"]["start"], s004["seitenblock"]["end"],
-               s004["seitenblock"]["zeichen"],
-               "ja" if s004.get("seitenblock_ziele_im_block") else "nein"))
+            "Abschnitte, alle Seitenbloecke). Das Fenster kommt deshalb aus "
+            "dem Tabellenanker-Fallback: %d-%d (%d Zeichen, %s), beide "
+            "Zielwerte darin: %s. Der Anker liegt im Block `%s`."
+            % (s004["abschnitte"], s004["fenster"]["start"],
+               s004["fenster"]["end"], s004["fenster"]["zeichen"],
+               s004.get("herkunft") or "-",
+               "ja" if s004.get("ziele_im_fenster") else "nein",
+               (s004.get("seitenblock") or {}).get("key", "-")))
+    elif s004.get("seitenblock"):
+        z.append(
+            "* S004: keine Ergebnisspalte in der Abschnittskarte und kein "
+            "Tabellenanker-Fenster; die Armzeilen stehen im Block `%s` "
+            "(%d-%d)." % (s004["seitenblock"]["key"],
+                          s004["seitenblock"]["start"],
+                          s004["seitenblock"]["end"]))
     z += [""]
     with open(BERICHT, "w", encoding="utf-8") as datei:
         datei.write("\n".join(z))
     print("\n".join(z))
     print("\ngeschrieben: %s" % BERICHT)
-    return 0 if all(d.get("fenster", {}).get("zeichen") for d in daten
-                    if d["studie"] == "S006") else 1
+    # Beide Fenster muessen stehen und ihre Zielwerte enthalten.
+    ok = all(d.get("fenster", {}).get("zeichen") and d.get("ziele_im_fenster")
+             for d in daten if not d.get("fehler"))
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

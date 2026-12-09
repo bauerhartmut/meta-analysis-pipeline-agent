@@ -218,6 +218,12 @@ def fenster(text: str, sections: Optional[Sequence[dict]] = None,
 
 # Gedruckte Dezimalzahl im Textlayer (3.42, 0.93, .05 ohne Null davor).
 _DEZIMAL = re.compile(r"\d+\.\d{1,2}\b")
+# Gedrucktes Zahlenpaar "M (SD)": 4.21 (0.51), 3.6 (0.64).
+_MSD_PAAR = re.compile(r"\d+\.\d+\s*\(\s*\d+\.\d+\s*\)")
+# Tabellenunterschrift ohne Satzzeichen dahinter ("Table 1   Study 2").
+_TABELLE_LOSE = re.compile(r"^\s*Table\s+[A-Z]?\.?\s*\d+[a-z]?\b")
+# Eine Zahlenzelle des Textlayers ("3.42", "0.93", "-.05").
+_ZAHLZELLE = re.compile(r"^[-\u2212]?\d+(?:\.\d+)?$")
 # Wie weit ein Ergebnisfenster ueber das Abschnittsende hinaus greifen darf,
 # um die direkt folgende Tabellenzeile noch mitzunehmen.
 MAX_ANSCHLUSS = 2500
@@ -250,13 +256,15 @@ def ergebnisfenster(text: str, sections: Optional[Sequence[dict]] = None,
     leer = {"start": -1, "end": -1, "zeichen": 0, "text": "",
             "abschnitte": [], "tabellen": [], "zahlenzeilen": 0,
             "anschluss": 0, "anschluss_zeile": "", "ab": "",
-            "gruende": []}
+            "fallback": "", "anker": {}, "gruende": []}
     ergebnis = [s for s in (sections or [])
                 if str(s.get("key") or "") in ERGEBNIS_SCHLUESSEL
                 and not s.get("is_references")]
     if not ergebnis:
-        return {**leer, "gruende": ["keine Ergebnisspalte in der "
-                                    "Abschnittskarte"]}
+        # Keine Ergebnisspalte (S004: die Karte kennt nur Seitenbloecke).
+        # Statt bei Zeichen 0..Budget abzuschneiden, wird das Fenster um die
+        # gedruckten Tabellenanker gelegt.
+        return _anker_fenster(body, list(sections or []), max_anschluss, leer)
 
     start = max(0, min(int(s.get("start", 0)) for s in ergebnis))
     ende = min(len(body), max(int(s.get("end", 0)) for s in ergebnis))
@@ -304,8 +312,293 @@ def ergebnisfenster(text: str, sections: Optional[Sequence[dict]] = None,
         "anschluss_zeile": (body[ende - anschluss:ende].strip()[:90]
                             if anschluss else ""),
         "ab": ab if (ab and not gruende) else "",
+        "fallback": "",
+        "anker": {},
         "gruende": gruende,
     }
+
+
+# ---------------------------------------------------------------------------
+# Tabellen-Anker (Studien ohne Ergebnisspalte) und M/SD-Spaltenleser
+# ---------------------------------------------------------------------------
+
+def tabelle_anker(text: str) -> dict:
+    """Gedruckte Tabellenstellen: Unterschriften und Zeilen mit `M (SD)`.
+
+    Das sind die zwei Muster, die im Textlayer ohne Layoutdaten belastbar
+    sind: `Table N` und `4.21 (0.51)`. Jeder Anker ist eine Textstelle mit
+    geprueftem Span, keine Vermutung ueber den Tabellenaufbau.
+    """
+    body = text or ""
+    zeilen: List[dict] = []
+    captions: List[dict] = []
+    for zeile, offset in _zeilen_mit_span(body):
+        quote, start, ende = _span(zeile, offset)
+        if not quote:
+            continue
+        if _TABELLE_LOSE.match(zeile):
+            captions.append({"quote": quote[:90], "start": start, "end": ende})
+        paare = _MSD_PAAR.findall(zeile)
+        if len(paare) >= 2:
+            zeilen.append({"quote": quote[:120], "start": start, "end": ende,
+                           "paare": len(paare)})
+    return {"zeilen": zeilen, "captions": captions,
+            "stellen": sorted({a["start"] for a in zeilen + captions})}
+
+
+def _anker_fenster(body: str, sections: Sequence[dict], max_anschluss: int,
+                   leer: dict) -> dict:
+    """Fenster um die gedruckten Tabellenanker statt `0..Budget`.
+
+    Die Anker werden nach ihrem umschliessenden Abschnitt gruppiert; die
+    Gruppe mit den meisten Ankern bestimmt das Fenster. Das ist die Stelle,
+    an der das Papier seine Tabellen druckt (S004: Seite 7), nicht der
+    Dokumentanfang. Ohne Abschnittskarte gilt der Bereich der Anker selbst,
+    beidseitig um `max_anschluss` Zeichen erweitert.
+    """
+    anker = tabelle_anker(body)
+    if not anker["stellen"]:
+        return {**leer, "anker": anker,
+                "gruende": ["keine Ergebnisspalte und kein Tabellenanker"]}
+    gruppen: Dict[int, List[int]] = {}
+    for stelle in anker["stellen"]:
+        index = -1
+        for i, abschnitt in enumerate(sections):
+            if int(abschnitt.get("start", 0)) <= stelle < int(
+                    abschnitt.get("end", len(body))):
+                index = i
+                break
+        gruppen.setdefault(index, []).append(stelle)
+    beste = max(gruppen, key=lambda i: (len(gruppen[i]), -i))
+    gewaehlt = [s for i, s in enumerate(sections) if i == beste]
+    if gewaehlt:
+        start = max(0, int(gewaehlt[0].get("start", 0)))
+        ende = min(len(body), int(gewaehlt[0].get("end", len(body))))
+        herkunft = ("keine Ergebnisspalte: Fenster um die %d Tabellenanker "
+                    "im Abschnitt '%s'"
+                    % (len(gruppen[beste]),
+                       str(gewaehlt[0].get("title") or "?")[:40]))
+    else:
+        start = max(0, min(anker["stellen"]) - max(0, int(max_anschluss)))
+        ende = min(len(body), max(anker["stellen"]) + max(0,
+                                                          int(max_anschluss)))
+        herkunft = ("keine Abschnittskarte: Fenster um die Tabellenanker "
+                    "(+-%d Zeichen)" % max_anschluss)
+    if ende <= start:
+        return {**leer, "anker": anker, "gruende": ["Ankerfenster ist leer"]}
+    ausschnitt = body[start:ende]
+    return {
+        "start": start, "end": ende, "zeichen": len(ausschnitt),
+        "text": ausschnitt,
+        "abschnitte": [{"key": s.get("key"), "start": s.get("start"),
+                        "end": s.get("end")} for s in gewaehlt],
+        "tabellen": [{"caption": c["quote"][:90], "start": c["start"],
+                       "end": c["end"]} for c in anker["captions"]
+                      if start <= c["start"] < ende],
+        "zahlenzeilen": sum(1 for zeile, _ in _zeilen_mit_span(ausschnitt)
+                            if len(_DEZIMAL.findall(zeile)) >= 6),
+        "anschluss": 0, "anschluss_zeile": "", "ab": "",
+        "fallback": "tabellen_anker", "herkunft": herkunft,
+        "anker": anker, "gruende": [],
+    }
+
+
+def msd_tabellen(text: str) -> List[dict]:
+    """Gedruckte M/SD-Tabellen als Bloecke, Kopfzeile gegen Spaltenzahl geprueft.
+
+    Eine Kopfzeile nennt je Spalte ein Label **und** das Paar `M SD`
+    (S006 Tabelle 7: `... CDC Doctors AI None M SD M SD M SD M SD`). Gezaehlt
+    werden die `M SD`-Paare; die Zahl der Labels davor muss dazu passen. Steht
+    links ein Blocktitel (`Actual CDC Labeled`), bleibt er als `blocktitel`
+    stehen und zaehlt nicht als Spalte. Passt die Zahl nicht, wird der Block
+    abgelehnt (`grund`) - eine verschobene Spalte wird nie geraten.
+    """
+    body = text or ""
+    bloecke: List[dict] = []
+    offen: Optional[dict] = None
+    letzte_zeile = 0
+    for zeile, offset in _zeilen_mit_span(body):
+        # Wortmarken mit Offset: der Textlayer setzt Kopfzeile **und** Zeilen
+        # in eine Zeile. Wer nur `zeile.split()` liest, verliert die Zeilen.
+        tokens = [(m.group(0), offset + m.start(), offset + m.end())
+                  for m in re.finditer(r"\S+", zeile)]
+        if not tokens:
+            continue
+        if _TABELLE.match(zeile):
+            offen = None          # neue Tabellenunterschrift: neuer Block
+        paare, erste, letztes_sd = 0, -1, -1
+        i = 0
+        while i < len(tokens) - 1:
+            if tokens[i][0] == "M" and tokens[i + 1][0] == "SD":
+                if erste < 0:
+                    erste = i
+                paare += 1
+                letztes_sd = i + 1
+                i += 2
+            else:
+                i += 1
+        rest = 0
+        if paare >= 2:
+            quote, start, ende = _span(zeile, offset)
+            labels = [t[0] for t in tokens[:erste]]
+            block = {"caption": "", "blocktitel": "", "vorspann": "",
+                     "spalten": [], "spaltenzahl": paare,
+                     "kopf": {"quote": quote, "start": start, "end": ende},
+                     "zeilen": [], "grund": ""}
+            praefix = labels[:-paare]
+            if len(labels) < paare:
+                block["grund"] = ("%d Spaltenpaare, aber nur %d Labels"
+                                 % (paare, len(labels)))
+            else:
+                block["spalten"] = labels[-paare:]
+                block["blocktitel"] = " ".join(praefix)
+                if len(set(block["spalten"])) != len(block["spalten"]):
+                    block["grund"] = ("Spaltenlabel doppelt (%s)"
+                                     % ", ".join(block["spalten"]))
+                elif not all(_label_plausibel(t) for t in block["spalten"]):
+                    # Ein um eine Stelle verschobener Kopf faengt hier: ein
+                    # Satzwort ist kein Spaltenlabel.
+                    block["grund"] = ("Spaltenlabel nicht plausibel (%s)"
+                                     % ", ".join(block["spalten"]))
+                elif praefix and not (set(praefix) & set(block["spalten"])):
+                    # Steht links ein Vorspann, muss er eine Spalte benennen
+                    # ("Actual CDC Labeled" nennt `CDC`). Sonst koennen die
+                    # Labels verschoben sein - dann wird nicht gelesen.
+                    block["grund"] = ("%d Labels fuer %d Spalten, kein Bezug "
+                                     "im Vorspann (%s)"
+                                     % (len(labels), paare,
+                                        " ".join(praefix)[:40]))
+                if block["grund"]:
+                    # Ein abgelehnter Kopf traegt keine Spalten: sonst faende
+                    # `msd_paare` die Spalte in einem Block, den es nicht liest.
+                    block["spalten"] = []
+            if bloecke:
+                # Der Blocktitel der zweiten Tabellenhaelfte steht oft in den
+                # Zeilen davor (S006: `Actual GPT-3 Labeled`). Er wird als
+                # Vorspann gefuehrt, nicht als Spaltenlabel.
+                block["vorspann"] = body[letzte_zeile:start].strip()[-160:]
+            bloecke.append(block)
+            offen = block
+            rest = letztes_sd + 1
+        if offen is None:
+            continue
+        ende_zeile = _zeilen_in_linie(body, tokens, rest, offen)
+        if ende_zeile:
+            letzte_zeile = ende_zeile
+    return bloecke
+
+
+def _label_plausibel(token: str) -> bool:
+    """Sieht das Token wie ein gedrucktes Spaltenlabel aus?"""
+    wort = str(token or "").strip()
+    if not wort or len(wort) > 20:
+        return False
+    return wort[:1].isupper() or wort[:1].isdigit()
+
+
+def _zeilen_in_linie(body: str, tokens: Sequence[Tuple[str, int, int]],
+                     ab: int, block: dict) -> int:
+    """Die Tabellenzeilen einer Textzeile, jede mit eigenem Span.
+
+    Eine Zeile im Textlayer kann Kopfzeile und alle Datenzeilen enthalten. Eine
+    Datenzeile ist eine Folge von Wortlabels und danach genau
+    `2 * Spaltenzahl` Zahlen. Endet die Zahlenfolge, ist die Zeile zu Ende -
+    passt die Zahl nicht, wird **diese** Zeile abgelehnt, nicht der Block.
+    """
+    label: List[Tuple[str, int, int]] = []
+    zahlen: List[Tuple[str, int, int]] = []
+
+    letztes_ende = 0
+
+    def abschliessen() -> None:
+        nonlocal letztes_ende
+        if not zahlen:
+            return
+        start = label[0][1] if label else zahlen[0][1]
+        ende = zahlen[-1][2]
+        quote = body[start:ende]
+        eintrag = {"label": " ".join(t[0] for t in label).strip(),
+                   "quote": quote, "start": start, "end": ende,
+                   "ok": False, "paare": {}, "grund": ""}
+        if block.get("grund"):
+            eintrag["grund"] = "Kopfzeile abgelehnt"
+        elif not eintrag["label"]:
+            eintrag["grund"] = "keine Zeilenbeschriftung"
+        elif len(zahlen) != 2 * block["spaltenzahl"]:
+            eintrag["grund"] = ("%d Zahlen fuer %d Spalten"
+                                % (len(zahlen), block["spaltenzahl"]))
+        elif len(quote) > 250:
+            # Ein Fliesstextabschnitt mit Zahlen ist keine Tabellenzeile.
+            eintrag["grund"] = "Zeile zu lang fuer eine Tabellenzeile"
+        elif body[start:ende] != quote:
+            eintrag["grund"] = "Zeile ohne verifizierten Span"
+        else:
+            werte = [float(t[0].replace("\u2212", "-")) for t in zahlen]
+            eintrag["ok"] = True
+            eintrag["paare"] = {name: (werte[2 * i], werte[2 * i + 1])
+                               for i, name in enumerate(block["spalten"])}
+        block["zeilen"].append(eintrag)
+        if eintrag["ok"]:
+            # Nur eine gelesene Zeile verschiebt den Vorspann: abgelehnte
+            # Zahlenfetzen (S006: die umgebrochene "2.40") sind kein Anker.
+            letztes_ende = ende
+        label.clear()
+        zahlen.clear()
+
+    for token, start, ende in list(tokens)[ab:]:
+        if _ZAHLZELLE.match(token):
+            zahlen.append((token, start, ende))
+            continue
+        if zahlen:
+            abschliessen()    # die Zahlenfolge ist zu Ende: Zeile schliessen
+        label.append((token, start, ende))
+    abschliessen()
+    return letztes_ende
+
+
+def msd_paare(text: str, spalte: str, zeile: str = "") -> dict:
+    """(M, SD)-Paare einer gedruckten Spalte, ein Eintrag je Tabellenblock.
+
+    Gesucht wird die Spalte **ueber ihren gedruckten Namen** und die Zeile
+    ueber ihr Label (`Msg. Eff.`). Je Block muss genau eine Zeile passen und
+    der Spaltenname genau einmal dort stehen. Sonst wird abgestanden: ein
+    falsches Paar ist schlimmer als ein fehlendes.
+    """
+    aus = {"spalte": spalte, "zeile": zeile, "paare": [], "bloecke": 0,
+           "abgelehnt": [], "grund": ""}
+    gruende: List[str] = []
+    for index, block in enumerate(msd_tabellen(text or "")):
+        if spalte not in (block.get("spalten") or []):
+            continue
+        aus["bloecke"] += 1
+        if (block.get("spalten") or []).count(spalte) != 1:
+            gruende.append("Block %d nennt die Spalte '%s' mehrfach"
+                           % (index, spalte))
+            continue
+        if block.get("grund"):
+            gruende.append("Block %d: %s" % (index, block["grund"]))
+            continue
+        passend = [z for z in block["zeilen"] if z.get("ok")
+                   and (not zeile or zeile.lower() in z["label"].lower())]
+        if len(passend) != 1:
+            gruende.append("Block %d: %d Zeilen passen auf '%s'"
+                           % (index, len(passend), zeile or "(alle)"))
+            continue
+        treffer = passend[0]
+        aus["paare"].append({
+            "block": index,
+            "blocktitel": (block.get("blocktitel") or "").strip(),
+            "vorspann": (block.get("vorspann") or "").strip(),
+            "zeile": treffer["label"],
+            "m": treffer["paare"][spalte][0],
+            "sd": treffer["paare"][spalte][1],
+            "quote": treffer["quote"], "start": treffer["start"],
+            "end": treffer["end"], "header": block["kopf"],
+        })
+    if not aus["bloecke"]:
+        gruende.append("kein Tabellenblock mit der Spalte '%s'" % spalte)
+    aus["grund"] = "; ".join(gruende)
+    return aus
 
 
 def kontext_fenster(text: str, sections: Optional[Sequence[dict]] = None,

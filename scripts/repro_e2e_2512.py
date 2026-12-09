@@ -1153,8 +1153,11 @@ def _s006_basis_bullet(daten: dict) -> str:
             f"({anzahl} Armzeilen im Tabellenfenster, {voll} mit vollem Paar), "
             "aber **keine** Zeile trifft die Spalte `None`: das Modell nimmt "
             "in jeder Tabellenhaelfte die erste Datenspalte (`CDC` mit "
-            "Etikett). Die Zahl oben kommt deshalb aus dem geprueften "
-            "Spaltenlesen; Belege in `11_s006_fensterlauf.md`.")
+            "Etikett). Die Zahl oben kommt deshalb aus dem strukturierten "
+            "Spaltenlesen (`reading.msd_paare`: Spalte ueber ihren "
+            "gedruckten Namen, Kopfzeile gegen Spaltenzahl geprueft); "
+            "Belege in `09_s006_sensitivitaet.md` und "
+            "`11_s006_fensterlauf.md`.")
 
 
 def _sensitivitaets_hinweis() -> List[str]:

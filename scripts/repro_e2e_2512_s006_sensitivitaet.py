@@ -1,8 +1,9 @@
 """Sensitivitaetslauf S006: abgeleitete Armzahl (N/k = 1496/8 = 187/187).
 
 Read-only auf einer Kopie der Lauf-DB. Kein Modell, kein Netz. Grundlage sind
-zwei gedruckte Groessen (Gesamt-N und Design) und zwei gedruckte Tabellenpaare
-(M und SD ohne Quellen-Etikett). Die Aufteilung 187/187 ist eine **Annahme**
+zwei gedruckte Groessen (Gesamt-N und Design) und zwei gedruckte Tabellenpaare,
+gelesen von `reading.msd_paare` ueber den Spaltennamen `None` und das
+Zeilenlabel `Msg. Eff.`. Die Aufteilung 187/187 ist eine **Annahme**
 (`n_source='derived_equal_split'`), kein gelesener Armwert.
 
 Der Hauptlauf verweigert diese Zeile; nur `sensitivitaet=True` konvertiert sie
@@ -54,11 +55,10 @@ BELEG_K = ("We used a 4 (labeled source: CDC, Doctor, GPT-3, control) by 2 "
            "(actual source: CDC vs. GPT-3) between-subjects experimental design",
            8)
 
-# Die beiden Tabellenzeilen. Spaltenreihenfolge laut Kopfzeile:
-# Tabelle 7 (Actual CDC): CDC, Doctors, AI, None
-# Tabelle 8 (Actual GPT-3): CDC, Doctors, AI, None
-TABELLE_7 = "Msg. Eff. 3.59 0.87 3.45 0.86 3.45 0.93 3.42 1.01"
-TABELLE_8 = "Msg. Eff. 3.50 1.04 3.47 0.96 3.28 0.95 3.61 0.93"
+# Die M/SD-Paare liest `reading.msd_paare` (09.12.2026): Spalte ueber ihren
+# gedruckten Namen, Zeile ueber ihr Label, jede Zahl mit verifiziertem Span.
+SPALTE = "None"
+ZEILENLABEL = "Msg. Eff."
 
 # Die Zeile der Doppellektuere, die den Vergleich ohne Etikett traegt.
 ZEILE_R002 = "bf7926fd7d25"
@@ -99,28 +99,75 @@ def spanne(text: str, quote: str) -> dict:
             "ok": stelle >= 0 and text[stelle:stelle + len(quote)] == quote}
 
 
-def zahlen(zeile: str) -> list[float]:
-    return [float(x) for x in re.findall(r"\d+\.\d+", zeile)]
+def _haelfte(paar: dict, text: str) -> dict:
+    """Eine Tabellenhaelfte aus `reading.msd_paare` in der alten Berichtsform."""
+    kopf = paar.get("header") or {}
+    kopf_ok = (bool(kopf.get("quote"))
+               and text[kopf.get("start", -1):kopf.get("end", -1)]
+               == kopf.get("quote"))
+    return {"zeile": paar["quote"], "start": paar["start"],
+            "end": paar["end"],
+            "span_ok": text[paar["start"]:paar["end"]] == paar["quote"],
+            "kopf_gefunden": kopf_ok, "kopf": kopf.get("quote", ""),
+            "paare": (paar["m"], paar["sd"]), "spalte": SPALTE,
+            "herkunft": "reading.msd_paare", "block": paar["block"],
+            "blocktitel": paar.get("blocktitel") or "",
+            # Nur der Titel direkt vor der Kopfzeile benennt die Haelfte
+            # (S006: `Actual GPT-3 Labeled`); davor steht die Nachbartabelle.
+            "vorspann": _vorspann_titel(paar.get("vorspann") or "")}
 
 
-def tabellen_paar(text: str, zeile: str, spalte: str, kopf: str) -> dict:
-    """Liest das M/SD-Paar einer Tabellenzeile und prueft die Spaltenzuordnung.
+def _vorspann_titel(roh: str) -> str:
+    """Der Titel direkt vor der Kopfzeile, ohne die Zeilen der Nachbartabelle."""
+    text = " ".join(str(roh or "").split())
+    stelle = text.rfind("Actual")
+    if stelle >= 0:
+        return text[stelle:][:60]
+    return text[-60:]
 
-    Die Zuordnung ueber die Spaltenreihenfolge ist eine Annahme. Geprueft wird
-    sie gegen die publizierten Werte: nur wenn genau dieses Paar im
-    Autorendatensatz steht, gilt die Lesung. Sonst bleibt sie offen.
+
+def _bedingung(titel: str) -> str:
+    """Welche Bedingung ein gedruckter Blocktitel nennt - oder keine."""
+    if re.search(r"gpt", titel or "", re.I):
+        return "treatment"
+    if re.search(r"\bcdc\b", titel or "", re.I):
+        return "control"
+    return ""
+
+
+def spaltenhaelften(text: str) -> dict:
+    """Beide Tabellenhaelften ueber den gedruckten Spaltennamen lesen.
+
+    Erwartet genau zwei Bloecke mit der Spalte `None` und der Zeile
+    `Msg. Eff.`; die Bedingung jeder Haelfte steht in ihrem Blocktitel oder
+    Vorspann (`Actual GPT-3 Labeled`). Fehlt eine Haelfte, ist die Zuordnung
+    offen - dann wird nicht gerechnet.
     """
-    befund = spanne(text, zeile)
-    werte = zahlen(zeile) if befund["ok"] else []
-    kopf_ok = kopf in text
-    paar = None
-    if len(werte) == 8:
-        # Vier Spalten, je M und SD: (M1, SD1), (M2, SD2), (M3, SD3), (M4, SD4)
-        paare = [(werte[i], werte[i + 1]) for i in range(0, 8, 2)]
-        paar = dict(zip(("CDC", "Doctors", "AI", "None"), paare))[spalte]
-    return {"zeile": zeile, "start": befund["start"], "end": befund["end"],
-            "span_ok": befund["ok"], "kopf_gefunden": kopf_ok,
-            "paare": paar, "spalte": spalte}
+    spalte = reading.msd_paare(text, SPALTE, ZEILENLABEL)
+    haelften: dict = {}
+    gruende = [spalte["grund"]] if spalte["grund"] else []
+    for paar in spalte["paare"]:
+        # Zuerst der gedruckte Blocktitel, dann der Vorspann davor. Der Titel
+        # der zweiten Haelfte steht in S006 nicht auf der Kopfzeile, sondern
+        # in den Zeilen davor (`Actual GPT-3 Labeled`).
+        art = _bedingung(paar.get("blocktitel") or "")
+        if not art:
+            art = _bedingung(paar.get("vorspann") or "")
+        if not art:
+            gruende.append("Block %d nennt keine Bedingung" % paar["block"])
+            continue
+        if art in haelften:
+            gruende.append("Bedingung '%s' steht zweimal" % art)
+            continue
+        haelften[art] = _haelfte(paar, text)
+    if len(spalte["paare"]) != 2:
+        gruende.append("%d M/SD-Paare statt 2" % len(spalte["paare"]))
+    if set(haelften) != {"control", "treatment"}:
+        gefunden = ", ".join(sorted(haelften)) or "keine"
+        gruende.append("Haelften unvollstaendig (%s)" % gefunden)
+    return {"spalte": spalte, "haelften": haelften, "t7": haelften.get("control"),
+            "t8": haelften.get("treatment"),
+            "grund": "; ".join(g for g in gruende if g)}
 
 
 def extraktor_zeilen(paar_cdc: list, paar_gpt3: list) -> dict:
@@ -241,11 +288,16 @@ def main() -> int:
         print("Ableitung: %d / %d = %s je Bedingung, also %s/%s je Arm"
               % (n_total, k, zahl(je, 3), zahl(je, 3), zahl(je, 3)))
 
-        # Die Tabellenpaare lesen und gegen die publizierten Werte pruefen.
-        t7 = tabellen_paar(text, TABELLE_7,
-                           "None", "Actual CDC Labeled CDC Doctors AI None")
-        t8 = tabellen_paar(text, TABELLE_8,
-                           "None", "Actual GPT-3 Labeled CDC Doctors AI None")
+        # Die Tabellenpaare strukturiert lesen und gegen die publizierten
+        # Werte pruefen.
+        leser = spaltenhaelften(text)
+        print("Spaltenleser: %d Bloecke, %d Paare, Grund: %s"
+              % (leser["spalte"]["bloecke"], len(leser["spalte"]["paare"]),
+                 leser["grund"] or "kein Grund"))
+        if not (leser["t7"] and leser["t8"]):
+            print("Ergebnis: Spaltenleser nicht eindeutig - keine Ableitung.")
+            return 1
+        t7, t8 = leser["t7"], leser["t8"]
         arms = autoren()
         r002 = arms.get("S006/R002", {})
         erwartet = (r002.get("M_control"), r002.get("SD_control"))
@@ -324,6 +376,11 @@ def main() -> int:
             "n_total": n_total, "k": k, "n_per_condition": je,
             "tabelle_7": t7, "tabelle_8": t8,
             "tabellenpaar_bestaetigt": paar_ok,
+            "spaltenleser": {"spalte": SPALTE, "zeile": ZEILENLABEL,
+                             "bloecke": leser["spalte"]["bloecke"],
+                             "paare": len(leser["spalte"]["paare"]),
+                             "grund": leser["spalte"]["grund"],
+                             "herkunft": "meta/reading.py:msd_paare"},
             "autoren_arme": r002,
             "hauptlauf_gate": haupt["gate"],
             "sensitivitaet_gate": sens["gate"],
@@ -402,23 +459,38 @@ def schreibe_bericht(daten: dict) -> None:
         "",
         "## 2. Die gedruckten M/SD-Paare",
         "",
-        "| Tabelle | gedruckte Zeile | Spalte | Paar (M, SD) | Span ok |",
-        "|---|---|---|---|---|",
-        "| Table 7 (CDC erstellt) | `%s` | %s | %s | %s |"
+        ("Gelesen von `reading.msd_paare` (Spalte `%s`, Zeile `%s`): die "
+         "Spalte wird ueber ihren gedruckten Namen gewaehlt, nicht ueber "
+         "ihre Position. Die Kopfzeile zaehlt die `M SD`-Paare und "
+         "vergleicht sie mit der Zahl der belegten Labels; passt das "
+         "nicht, wird der Block abgelehnt."
+         % ((daten.get("spaltenleser") or {}).get("spalte", "-"),
+            (daten.get("spaltenleser") or {}).get("zeile", "-"))),
+        "",
+        "| Tabelle | gedruckte Zeile | Spalte | Paar (M, SD) | Span ok | Kopf ok |",
+        "|---|---|---|---|---|---|",
+        "| Table 7 (CDC erstellt) | `%s` | %s | %s | %s | %s |"
         % (daten["tabelle_7"]["zeile"], daten["tabelle_7"]["spalte"],
            daten["tabelle_7"]["paare"],
-           "ja" if daten["tabelle_7"]["span_ok"] else "nein"),
-        "| Table 8 (GPT-3 erstellt) | `%s` | %s | %s | %s |"
+           "ja" if daten["tabelle_7"]["span_ok"] else "nein",
+           "ja" if daten["tabelle_7"].get("kopf_gefunden") else "nein"),
+        "| Table 8 (GPT-3 erstellt) | `%s` | %s | %s | %s | %s |"
         % (daten["tabelle_8"]["zeile"], daten["tabelle_8"]["spalte"],
            daten["tabelle_8"]["paare"],
-           "ja" if daten["tabelle_8"]["span_ok"] else "nein"),
+           "ja" if daten["tabelle_8"]["span_ok"] else "nein",
+           "ja" if daten["tabelle_8"].get("kopf_gefunden") else "nein"),
         "",
-        "Die Spaltenzuordnung ueber die Reihenfolge ist eine Annahme. Sie ist",
-        "hier **bestaetigt**, weil nur dieses Paar die publizierten Werte des",
-        "Autorendatensatzes trifft (M/SD Kontrolle %s, Behandlung %s): %s."
-        % (daten["autoren_arme"].get("M_control"),
-           daten["autoren_arme"].get("M_treatment"),
-           "ja" if daten["tabellenpaar_bestaetigt"] else "nein"),
+        ("Welche Haelfte welche Bedingung ist, steht im gedruckten "
+         "Blocktitel (`%s` bzw. `%s`). Die Zuordnung ist gegen die "
+         "publizierten Werte des Autorendatensatzes geprueft (M/SD "
+         "Kontrolle %s, Behandlung %s): %s."
+         % (kurz(daten["tabelle_7"].get("blocktitel")
+                or daten["tabelle_7"].get("vorspann") or "-", 40),
+            kurz(daten["tabelle_8"].get("blocktitel")
+                or daten["tabelle_8"].get("vorspann") or "-", 40),
+            daten["autoren_arme"].get("M_control"),
+            daten["autoren_arme"].get("M_treatment"),
+            "ja" if daten["tabellenpaar_bestaetigt"] else "nein")),
         "",
         "## 3. Gate und Umrechnung",
         "",
@@ -494,8 +566,8 @@ def _abschnitt_extraktor(daten: dict) -> list:
         % ("Mindestens eine Armzeile trifft das gedruckte Paar - sie ist die "
            "Basis der Umrechnung in Abschnitt 3." if treffer else
            "**Keine** Armzeile trifft das gedruckte Paar der Spalte `None`; "
-           "die M/SD in Abschnitt 3 kommen deshalb aus dem geprueften "
-           "Spaltenlesen (Spans unten)."))
+           "die M/SD in Abschnitt 3 kommen deshalb aus dem strukturierten "
+           "Spaltenlesen (`reading.msd_paare`, Spans unten)."))
     z.append("")
     if ex.get("zeilen"):
         z += ["| Extraktor-Zeile | Ergebnis | Vergleich | Arm 1 (M, SD) | "
@@ -519,7 +591,8 @@ def _abschnitt_extraktor(daten: dict) -> list:
             "ist falsch: er nimmt in jeder Tabellenhaelfte die erste "
             "Datenspalte (`CDC` mit Etikett) statt der Spalte `None`. Ein "
             "falsches Paar ist kein Beleg; die Rechnung bleibt beim "
-            "geprueften Spaltenlesen, dessen Paar die Autorenwerte trifft.",
+            "strukturierten Spaltenlesen (`reading.msd_paare`), dessen "
+            "Paar die Autorenwerte trifft.",
             "",
         ]
     z += [
@@ -549,9 +622,10 @@ def _abschnitt_extraktor(daten: dict) -> list:
     return z
 
 
-def kurz(text: str) -> str:
+def kurz(text: str, laenge: int = 90) -> str:
     zusammen = " ".join(str(text or "").split())
-    return zusammen if len(zusammen) <= 90 else zusammen[:87] + "..."
+    return (zusammen if len(zusammen) <= laenge
+            else zusammen[:laenge - 3] + "...")
 
 
 if __name__ == "__main__":
