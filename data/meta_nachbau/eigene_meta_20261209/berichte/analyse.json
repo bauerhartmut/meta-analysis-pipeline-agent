@@ -1,0 +1,1256 @@
+{
+  "prisma": {
+    "sources": 98,
+    "assessed": 98,
+    "included": 8,
+    "excluded": 90,
+    "excluded_reasons": {
+      "Titel: Tierstudie, keine Humanpopulation": 5,
+      "Titel/Abstract: Outcome Diarrhoe nicht genannt": 3,
+      "Titel: keine Antibiotika-Exposition": 52,
+      "Titel: Behandlung einer bestehenden Diarrhoe, keine Prevention": 8,
+      "Titel: keine probiotische Intervention": 15,
+      "keine 2x2-Zahlen im Ergebnisfenster": 1,
+      "Titel: Protokoll/Studiendesign ohne Ergebnisdaten": 4,
+      "kein PMCID: kein freier Volltext in Europe PMC": 1,
+      "2x2-Zahlen gedruckt": 1
+    },
+    "effects": 237,
+    "effects_with_source": 8,
+    "effects_poolable": 53,
+    "effects_aggregate": 0,
+    "effects_poolable_primary": 55,
+    "effects_disputed": 52,
+    "effects_rejected": 117,
+    "sources_without_effects": 0,
+    "min_relevance": 0.25,
+    "min_studies": 2
+  },
+  "pool_reml": {
+    "k": 5,
+    "method": "reml",
+    "pooled": -0.727663410182659,
+    "ci_low": -1.4773659547696814,
+    "ci_high": 0.022039134404363225,
+    "fixed": -0.6196332942365856,
+    "fixed_ci_low": -0.903434349852456,
+    "fixed_ci_high": -0.3358322386207153,
+    "q": 14.495785251441008,
+    "df": 4,
+    "p_q": 0.005869798943213862,
+    "i2": 72.40577222539657,
+    "h2": 3.623946312860252,
+    "tau2": 0.3002080516377537,
+    "tau2_reml": 0.5809064496803218,
+    "tau": 0.762172191620976,
+    "pi_low": -3.4415525853203257,
+    "pi_high": 1.9862257649550075,
+    "rows": [
+      {
+        "label": "pmc:PMC10076687: Antibiotic-associated diarrhea (AAD) incidence",
+        "source_id": "pmc:PMC10076687",
+        "row_id": "2x2-753af685049b",
+        "outcome": "Antibiotic-associated diarrhea (AAD) incidence",
+        "comparison": "Probiotics (Group B) vs. Placebo (Group P)",
+        "scale": "hedges_g",
+        "est": -0.3153699584185975,
+        "se": 0.2966995944203377,
+        "events": 6,
+        "events_control": 10,
+        "n_treatment": 87,
+        "n_control": 86,
+        "effect": 0.562962962962963,
+        "effect_type": "or",
+        "quote": "The AAD ratio was lower in Group B (6.90%) than that in Group P (11.63%) (Table S1 ).",
+        "quote_start": 4550,
+        "quote_end": 4635,
+        "design": "double-blind randomized controlled trial",
+        "population": "Chinese children with lower respiratory infections receiving antibiotic therapy",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": null,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC11176055: Antibiotic-associated diarrhoea (AAD)",
+        "source_id": "pmc:PMC11176055",
+        "row_id": "2x2-82a64b25031e",
+        "outcome": "Antibiotic-associated diarrhoea (AAD)",
+        "comparison": "Incidence at 30 days after finishing antibiotic course",
+        "scale": "hedges_g",
+        "est": -0.5895227983921302,
+        "se": 0.23742759760132606,
+        "events": 14,
+        "events_control": 24,
+        "n_treatment": 50,
+        "n_control": 45,
+        "effect": 0.3402777777777778,
+        "effect_type": "or",
+        "quote": "The LcS group had a significantly lower incidence of AAD at 30 days after finishing the antibiotic course (28.0 v 53.3%, RR: 95% CI: 0.53, 0.31–0.89; z = 2.5, p  = 0.01).",
+        "quote_start": 3082,
+        "quote_end": 3252,
+        "design": "randomised, double-blind, placebo-controlled study",
+        "population": "SCI patients on regular PPI receiving systemic antibiotics",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": 0.53,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC4298112: Any diarrhoea definition",
+        "source_id": "pmc:PMC4298112",
+        "row_id": "2x2-1b91918f9c50",
+        "outcome": "Any diarrhoea definition",
+        "comparison": "Any of the above",
+        "scale": "hedges_g",
+        "est": -2.505377085423844,
+        "se": 0.591877806084834,
+        "events": 1,
+        "events_control": 27,
+        "n_treatment": 34,
+        "n_control": 36,
+        "effect": 0.010101010101010102,
+        "effect_type": "or",
+        "quote": "|Any of the above|27/36|1/34|<0.001",
+        "quote_start": 18525,
+        "quote_end": 18560,
+        "design": "randomised, double-blind, parallel, placebo-controlled clinical trial",
+        "population": "children aged 1–12 years prescribed broad-spectrum oral antibiotics",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": null,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC13000283: Incidence of diarrhea",
+        "source_id": "pmc:PMC13000283",
+        "row_id": "2x2-f29b0090e254",
+        "outcome": "Incidence of diarrhea",
+        "comparison": "Active vs Control (Primary outcome from AE forms)",
+        "scale": "hedges_g",
+        "est": 0.24927162014756293,
+        "se": 0.506595786402447,
+        "events": 3,
+        "events_control": 2,
+        "n_treatment": 125,
+        "n_control": 130,
+        "effect": 1.5737704918032787,
+        "effect_type": "or",
+        "quote": "|Diarrhea*|3 (2%)|2 (2%)|5 (2%)",
+        "quote_start": 23224,
+        "quote_end": 23255,
+        "design": "Randomized controlled trial",
+        "population": "Children prescribed systemic antibiotics",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "|Group|Active ( N = 125)|Control ( N = 130)|Total ( N = 255)",
+        "kopf_start": 23163,
+        "gelesener_effekt": null,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC13653840: Incidence of diarrhea",
+        "source_id": "pmc:PMC13653840",
+        "row_id": "2x2-6d1c13cc68ce",
+        "outcome": "Incidence of diarrhea",
+        "comparison": "Probiotic-treated group vs Control group",
+        "scale": "hedges_g",
+        "est": -0.787894772217179,
+        "se": 0.2905435917757086,
+        "events": 6,
+        "events_control": 14,
+        "n_treatment": 71,
+        "n_control": 50,
+        "effect": 0.23736263736263735,
+        "effect_type": "or",
+        "quote": "The overall comparison between the probiotic-treated group and the control group yielded an OR of 0.24 [95% CI: 0.08–0.69], indicating a substantial protective effect.",
+        "quote_start": 28498,
+        "quote_end": 28665,
+        "design": "Randomized controlled trial",
+        "population": "Children under systemic antibiotic therapy",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": 0.24,
+        "extraction_kind": "deterministic_2x2"
+      }
+    ],
+    "excluded": [],
+    "note": "",
+    "se": 0.38250129825868484,
+    "weight_type": "REML",
+    "se_hksj": 0.4199985777116388,
+    "hksj_low": -1.893766405460176,
+    "hksj_high": 0.4384395850948578
+  },
+  "pool_hksj": {
+    "k": 5,
+    "method": "hksj",
+    "pooled": -0.6998690314886333,
+    "ci_low": -1.7968336902511892,
+    "ci_high": 0.39709562727392256,
+    "fixed": -0.6196332942365856,
+    "fixed_ci_low": -0.903434349852456,
+    "fixed_ci_high": -0.3358322386207153,
+    "q": 14.495785251441008,
+    "df": 4,
+    "p_q": 0.005869798943213862,
+    "i2": 72.40577222539657,
+    "h2": 3.623946312860252,
+    "tau2": 0.3002080516377537,
+    "tau2_reml": 0.5809064496803218,
+    "tau": 0.5479124488800685,
+    "pi_low": -2.6837378912059666,
+    "pi_high": 1.2839998282286997,
+    "rows": [
+      {
+        "label": "pmc:PMC10076687: Antibiotic-associated diarrhea (AAD) incidence",
+        "source_id": "pmc:PMC10076687",
+        "row_id": "2x2-753af685049b",
+        "outcome": "Antibiotic-associated diarrhea (AAD) incidence",
+        "comparison": "Probiotics (Group B) vs. Placebo (Group P)",
+        "scale": "hedges_g",
+        "est": -0.3153699584185975,
+        "se": 0.2966995944203377,
+        "events": 6,
+        "events_control": 10,
+        "n_treatment": 87,
+        "n_control": 86,
+        "effect": 0.562962962962963,
+        "effect_type": "or",
+        "quote": "The AAD ratio was lower in Group B (6.90%) than that in Group P (11.63%) (Table S1 ).",
+        "quote_start": 4550,
+        "quote_end": 4635,
+        "design": "double-blind randomized controlled trial",
+        "population": "Chinese children with lower respiratory infections receiving antibiotic therapy",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": null,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC11176055: Antibiotic-associated diarrhoea (AAD)",
+        "source_id": "pmc:PMC11176055",
+        "row_id": "2x2-82a64b25031e",
+        "outcome": "Antibiotic-associated diarrhoea (AAD)",
+        "comparison": "Incidence at 30 days after finishing antibiotic course",
+        "scale": "hedges_g",
+        "est": -0.5895227983921302,
+        "se": 0.23742759760132606,
+        "events": 14,
+        "events_control": 24,
+        "n_treatment": 50,
+        "n_control": 45,
+        "effect": 0.3402777777777778,
+        "effect_type": "or",
+        "quote": "The LcS group had a significantly lower incidence of AAD at 30 days after finishing the antibiotic course (28.0 v 53.3%, RR: 95% CI: 0.53, 0.31–0.89; z = 2.5, p  = 0.01).",
+        "quote_start": 3082,
+        "quote_end": 3252,
+        "design": "randomised, double-blind, placebo-controlled study",
+        "population": "SCI patients on regular PPI receiving systemic antibiotics",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": 0.53,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC4298112: Any diarrhoea definition",
+        "source_id": "pmc:PMC4298112",
+        "row_id": "2x2-1b91918f9c50",
+        "outcome": "Any diarrhoea definition",
+        "comparison": "Any of the above",
+        "scale": "hedges_g",
+        "est": -2.505377085423844,
+        "se": 0.591877806084834,
+        "events": 1,
+        "events_control": 27,
+        "n_treatment": 34,
+        "n_control": 36,
+        "effect": 0.010101010101010102,
+        "effect_type": "or",
+        "quote": "|Any of the above|27/36|1/34|<0.001",
+        "quote_start": 18525,
+        "quote_end": 18560,
+        "design": "randomised, double-blind, parallel, placebo-controlled clinical trial",
+        "population": "children aged 1–12 years prescribed broad-spectrum oral antibiotics",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": null,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC13000283: Incidence of diarrhea",
+        "source_id": "pmc:PMC13000283",
+        "row_id": "2x2-f29b0090e254",
+        "outcome": "Incidence of diarrhea",
+        "comparison": "Active vs Control (Primary outcome from AE forms)",
+        "scale": "hedges_g",
+        "est": 0.24927162014756293,
+        "se": 0.506595786402447,
+        "events": 3,
+        "events_control": 2,
+        "n_treatment": 125,
+        "n_control": 130,
+        "effect": 1.5737704918032787,
+        "effect_type": "or",
+        "quote": "|Diarrhea*|3 (2%)|2 (2%)|5 (2%)",
+        "quote_start": 23224,
+        "quote_end": 23255,
+        "design": "Randomized controlled trial",
+        "population": "Children prescribed systemic antibiotics",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "|Group|Active ( N = 125)|Control ( N = 130)|Total ( N = 255)",
+        "kopf_start": 23163,
+        "gelesener_effekt": null,
+        "extraction_kind": "deterministic_2x2"
+      },
+      {
+        "label": "pmc:PMC13653840: Incidence of diarrhea",
+        "source_id": "pmc:PMC13653840",
+        "row_id": "2x2-6d1c13cc68ce",
+        "outcome": "Incidence of diarrhea",
+        "comparison": "Probiotic-treated group vs Control group",
+        "scale": "hedges_g",
+        "est": -0.787894772217179,
+        "se": 0.2905435917757086,
+        "events": 6,
+        "events_control": 14,
+        "n_treatment": 71,
+        "n_control": 50,
+        "effect": 0.23736263736263735,
+        "effect_type": "or",
+        "quote": "The overall comparison between the probiotic-treated group and the control group yielded an OR of 0.24 [95% CI: 0.08–0.69], indicating a substantial protective effect.",
+        "quote_start": 28498,
+        "quote_end": 28665,
+        "design": "Randomized controlled trial",
+        "population": "Children under systemic antibiotic therapy",
+        "disputed": 0,
+        "study_id": "",
+        "n_source": "",
+        "abgeleitet": true,
+        "kopfzeile": "",
+        "kopf_start": -1,
+        "gelesener_effekt": 0.24,
+        "extraction_kind": "deterministic_2x2"
+      }
+    ],
+    "excluded": [],
+    "note": "",
+    "se": 0.29730927122777684,
+    "weight_type": "DL",
+    "se_hksj": 0.39509682965059245,
+    "hksj_low": -1.7968336902511892,
+    "hksj_high": 0.39709562727392256
+  },
+  "leave_one_out": {
+    "available": true,
+    "entries": [
+      {
+        "label": "pmc:PMC10076687: Antibiotic-associated diarrhea (AAD) incidence",
+        "estimate": -0.8305264938569618,
+        "ci_low": -2.479916976117344,
+        "ci_high": 0.8188639884034207,
+        "k": 4
+      },
+      {
+        "label": "pmc:PMC11176055: Antibiotic-associated diarrhoea (AAD)",
+        "estimate": -0.7678046810896255,
+        "ci_low": -2.516709131875917,
+        "ci_high": 0.9810997696966661,
+        "k": 4
+      },
+      {
+        "label": "pmc:PMC4298112: Any diarrhoea definition",
+        "estimate": -0.4849748669353417,
+        "ci_low": -1.0419149025521646,
+        "ci_high": 0.07196516868148112,
+        "k": 4
+      },
+      {
+        "label": "pmc:PMC13000283: Incidence of diarrhea",
+        "estimate": -0.8708791962761722,
+        "ci_low": -2.2077634640132047,
+        "ci_high": 0.46600507146086034,
+        "k": 4
+      },
+      {
+        "label": "pmc:PMC13653840: Incidence of diarrhea",
+        "estimate": -0.7008903410000017,
+        "ci_low": -2.4237151597958158,
+        "ci_high": 1.0219344777958121,
+        "k": 4
+      }
+    ],
+    "estimate": -0.6998690314886333,
+    "range": [
+      -0.8708791962761722,
+      -0.4849748669353417
+    ]
+  },
+  "egger": {
+    "available": true,
+    "k": 5,
+    "intercept": -1.8813942334406475,
+    "se": 2.9911925420273646,
+    "t": -0.62897797684581,
+    "p": 0.5739962068093011,
+    "slope": -0.040278108459834136,
+    "note": "k < 10: der Test ist schwach, ein nicht-signifikantes Ergebnis beweist keine Symmetrie"
+  },
+  "pool_lnor": {
+    "k": 5,
+    "method": "reml",
+    "pooled": -1.3303504492866016,
+    "ci_low": -2.704658138149083,
+    "ci_high": 0.043957239575879825,
+    "fixed": -1.129627043346626,
+    "fixed_ci_low": -1.6477660826345475,
+    "fixed_ci_high": -0.6114880040587045,
+    "q": 14.549004202380406,
+    "df": 4,
+    "p_q": 0.005734106428289167,
+    "i2": 72.50670943276278,
+    "h2": 3.6372510505951015,
+    "tau2": 1.0053290568377722,
+    "tau2_reml": 1.955552572620984,
+    "tau": 1.3984107310161003,
+    "pi_low": -6.308821908092226,
+    "pi_high": 3.6481210095190226,
+    "rows": [
+      {
+        "label": "pmc:PMC10076687: Antibiotic-associated diarrhea (AAD) incidence",
+        "source_id": "pmc:PMC10076687",
+        "est": -0.5745414381520983,
+        "se": 0.54052774250343,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC11176055: Antibiotic-associated diarrhoea (AAD)",
+        "source_id": "pmc:PMC11176055",
+        "est": -1.077993001465374,
+        "se": 0.43415672687643975,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC4298112: Any diarrhoea definition",
+        "source_id": "pmc:PMC4298112",
+        "est": -4.59511985013459,
+        "se": 1.0855649121315494,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC13000283: Incidence of diarrhea",
+        "source_id": "pmc:PMC13000283",
+        "est": 0.45347432729452497,
+        "se": 0.921597826953172,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC13653840: Incidence of diarrhea",
+        "source_id": "pmc:PMC13653840",
+        "est": -1.4381661918267308,
+        "se": 0.5303372806597998,
+        "note": ""
+      }
+    ],
+    "excluded": [],
+    "note": "",
+    "se": 0.7011773922767762,
+    "weight_type": "REML",
+    "se_hksj": 0.7700584765737477,
+    "hksj_low": -3.4683755372858576,
+    "hksj_high": 0.8076746387126541
+  },
+  "pool_lnor_hksj": {
+    "k": 5,
+    "method": "hksj",
+    "pooled": -1.278057706519892,
+    "ci_low": -3.2878349043679282,
+    "ci_high": 0.7317194913281444,
+    "fixed": -1.129627043346626,
+    "fixed_ci_low": -1.6477660826345475,
+    "fixed_ci_high": -0.6114880040587045,
+    "q": 14.549004202380406,
+    "df": 4,
+    "p_q": 0.005734106428289167,
+    "i2": 72.50670943276278,
+    "h2": 3.6372510505951015,
+    "tau2": 1.0053290568377722,
+    "tau2_reml": 1.955552572620984,
+    "tau": 1.0026609879903436,
+    "pi_low": -4.907930297534891,
+    "pi_high": 2.351814884495108,
+    "rows": [
+      {
+        "label": "pmc:PMC10076687: Antibiotic-associated diarrhea (AAD) incidence",
+        "source_id": "pmc:PMC10076687",
+        "est": -0.5745414381520983,
+        "se": 0.54052774250343,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC11176055: Antibiotic-associated diarrhoea (AAD)",
+        "source_id": "pmc:PMC11176055",
+        "est": -1.077993001465374,
+        "se": 0.43415672687643975,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC4298112: Any diarrhoea definition",
+        "source_id": "pmc:PMC4298112",
+        "est": -4.59511985013459,
+        "se": 1.0855649121315494,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC13000283: Incidence of diarrhea",
+        "source_id": "pmc:PMC13000283",
+        "est": 0.45347432729452497,
+        "se": 0.921597826953172,
+        "note": ""
+      },
+      {
+        "label": "pmc:PMC13653840: Incidence of diarrhea",
+        "source_id": "pmc:PMC13653840",
+        "est": -1.4381661918267308,
+        "se": 0.5303372806597998,
+        "note": ""
+      }
+    ],
+    "excluded": [],
+    "note": "",
+    "se": 0.5437103148946467,
+    "weight_type": "DL",
+    "se_hksj": 0.7238670752342702,
+    "hksj_low": -3.2878349043679282,
+    "hksj_high": 0.7317194913281444
+  },
+  "gewichte": {
+    "pmc:PMC10076687": 21.871599495111628,
+    "pmc:PMC11176055": 22.95813932551061,
+    "pmc:PMC4298112": 15.711253404868074,
+    "pmc:PMC13000283": 17.46856751794229,
+    "pmc:PMC13653840": 21.990440256567386
+  },
+  "stichproben": [
+    {
+      "source_id": "pmc:PMC10076687",
+      "study_id": "STUDY-PMC10076687",
+      "n_treatment": 87,
+      "n_control": 86,
+      "gespeichert": true
+    },
+    {
+      "source_id": "pmc:PMC11176055",
+      "study_id": "STUDY-PMC11176055",
+      "n_treatment": 50,
+      "n_control": 45,
+      "gespeichert": true
+    },
+    {
+      "source_id": "pmc:PMC4298112",
+      "study_id": "STUDY-PMC4298112",
+      "n_treatment": 34,
+      "n_control": 36,
+      "gespeichert": true
+    },
+    {
+      "source_id": "pmc:PMC13000283",
+      "study_id": "STUDY-PMC13000283",
+      "n_treatment": 125,
+      "n_control": 130,
+      "gespeichert": true
+    },
+    {
+      "source_id": "pmc:PMC13653840",
+      "study_id": "STUDY-PMC13653840",
+      "n_treatment": 71,
+      "n_control": 50,
+      "gespeichert": false,
+      "fehler": "ValueError(\"n_source ist schon 'table_reported' und wird nicht stillschweigend zu 'reported'\")"
+    }
+  ],
+  "usable": [
+    {
+      "label": "pmc:PMC10076687: Antibiotic-associated diarrhea (AAD) incidence",
+      "source_id": "pmc:PMC10076687",
+      "row_id": "2x2-753af685049b",
+      "outcome": "Antibiotic-associated diarrhea (AAD) incidence",
+      "comparison": "Probiotics (Group B) vs. Placebo (Group P)",
+      "scale": "hedges_g",
+      "est": -0.3153699584185975,
+      "se": 0.2966995944203377,
+      "events": 6,
+      "events_control": 10,
+      "n_treatment": 87,
+      "n_control": 86,
+      "effect": 0.562962962962963,
+      "effect_type": "or",
+      "quote": "The AAD ratio was lower in Group B (6.90%) than that in Group P (11.63%) (Table S1 ).",
+      "quote_start": 4550,
+      "quote_end": 4635,
+      "design": "double-blind randomized controlled trial",
+      "population": "Chinese children with lower respiratory infections receiving antibiotic therapy",
+      "disputed": 0,
+      "study_id": "",
+      "n_source": "",
+      "abgeleitet": true,
+      "kopfzeile": "",
+      "kopf_start": -1,
+      "gelesener_effekt": null,
+      "extraction_kind": "deterministic_2x2"
+    },
+    {
+      "label": "pmc:PMC11176055: Antibiotic-associated diarrhoea (AAD)",
+      "source_id": "pmc:PMC11176055",
+      "row_id": "2x2-82a64b25031e",
+      "outcome": "Antibiotic-associated diarrhoea (AAD)",
+      "comparison": "Incidence at 30 days after finishing antibiotic course",
+      "scale": "hedges_g",
+      "est": -0.5895227983921302,
+      "se": 0.23742759760132606,
+      "events": 14,
+      "events_control": 24,
+      "n_treatment": 50,
+      "n_control": 45,
+      "effect": 0.3402777777777778,
+      "effect_type": "or",
+      "quote": "The LcS group had a significantly lower incidence of AAD at 30 days after finishing the antibiotic course (28.0 v 53.3%, RR: 95% CI: 0.53, 0.31–0.89; z = 2.5, p  = 0.01).",
+      "quote_start": 3082,
+      "quote_end": 3252,
+      "design": "randomised, double-blind, placebo-controlled study",
+      "population": "SCI patients on regular PPI receiving systemic antibiotics",
+      "disputed": 0,
+      "study_id": "",
+      "n_source": "",
+      "abgeleitet": true,
+      "kopfzeile": "",
+      "kopf_start": -1,
+      "gelesener_effekt": 0.53,
+      "extraction_kind": "deterministic_2x2"
+    },
+    {
+      "label": "pmc:PMC4298112: Any diarrhoea definition",
+      "source_id": "pmc:PMC4298112",
+      "row_id": "2x2-1b91918f9c50",
+      "outcome": "Any diarrhoea definition",
+      "comparison": "Any of the above",
+      "scale": "hedges_g",
+      "est": -2.505377085423844,
+      "se": 0.591877806084834,
+      "events": 1,
+      "events_control": 27,
+      "n_treatment": 34,
+      "n_control": 36,
+      "effect": 0.010101010101010102,
+      "effect_type": "or",
+      "quote": "|Any of the above|27/36|1/34|<0.001",
+      "quote_start": 18525,
+      "quote_end": 18560,
+      "design": "randomised, double-blind, parallel, placebo-controlled clinical trial",
+      "population": "children aged 1–12 years prescribed broad-spectrum oral antibiotics",
+      "disputed": 0,
+      "study_id": "",
+      "n_source": "",
+      "abgeleitet": true,
+      "kopfzeile": "",
+      "kopf_start": -1,
+      "gelesener_effekt": null,
+      "extraction_kind": "deterministic_2x2"
+    },
+    {
+      "label": "pmc:PMC13000283: Incidence of diarrhea",
+      "source_id": "pmc:PMC13000283",
+      "row_id": "2x2-f29b0090e254",
+      "outcome": "Incidence of diarrhea",
+      "comparison": "Active vs Control (Primary outcome from AE forms)",
+      "scale": "hedges_g",
+      "est": 0.24927162014756293,
+      "se": 0.506595786402447,
+      "events": 3,
+      "events_control": 2,
+      "n_treatment": 125,
+      "n_control": 130,
+      "effect": 1.5737704918032787,
+      "effect_type": "or",
+      "quote": "|Diarrhea*|3 (2%)|2 (2%)|5 (2%)",
+      "quote_start": 23224,
+      "quote_end": 23255,
+      "design": "Randomized controlled trial",
+      "population": "Children prescribed systemic antibiotics",
+      "disputed": 0,
+      "study_id": "",
+      "n_source": "",
+      "abgeleitet": true,
+      "kopfzeile": "|Group|Active ( N = 125)|Control ( N = 130)|Total ( N = 255)",
+      "kopf_start": 23163,
+      "gelesener_effekt": null,
+      "extraction_kind": "deterministic_2x2"
+    },
+    {
+      "label": "pmc:PMC13653840: Incidence of diarrhea",
+      "source_id": "pmc:PMC13653840",
+      "row_id": "2x2-6d1c13cc68ce",
+      "outcome": "Incidence of diarrhea",
+      "comparison": "Probiotic-treated group vs Control group",
+      "scale": "hedges_g",
+      "est": -0.787894772217179,
+      "se": 0.2905435917757086,
+      "events": 6,
+      "events_control": 14,
+      "n_treatment": 71,
+      "n_control": 50,
+      "effect": 0.23736263736263735,
+      "effect_type": "or",
+      "quote": "The overall comparison between the probiotic-treated group and the control group yielded an OR of 0.24 [95% CI: 0.08–0.69], indicating a substantial protective effect.",
+      "quote_start": 28498,
+      "quote_end": 28665,
+      "design": "Randomized controlled trial",
+      "population": "Children under systemic antibiotic therapy",
+      "disputed": 0,
+      "study_id": "",
+      "n_source": "",
+      "abgeleitet": true,
+      "kopfzeile": "",
+      "kopf_start": -1,
+      "gelesener_effekt": 0.24,
+      "extraction_kind": "deterministic_2x2"
+    }
+  ],
+  "refused": [],
+  "verworfen_ziel": [
+    {
+      "id": "40a34480709b",
+      "source_id": "pmc:PMC11176055",
+      "outcome": "Antibiotic-associated diarrhoea (AAD)",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "cb0173090804",
+      "source_id": "pmc:PMC11176055",
+      "outcome": "Antibiotic-associated diarrhoea (AAD)",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "84f193eeb37a",
+      "source_id": "pmc:PMC11176055",
+      "outcome": "Antibiotic-associated diarrhoea (AAD)",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "99e05bcf45d7",
+      "source_id": "pmc:PMC12149013",
+      "outcome": "Antibiotika-assoziierte Diarrhoe (AAD)",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "610d4c3924b6",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Day of diarrhea onset",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "d7fa8640529f",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Day of diarrhea onset",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "bd7e97a1e9f9",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Day of diarrhea onset",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "509d2b808c0e",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "0f3a627bffcc",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "bd6c065d202e",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "01039dba9d4a",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "baad8c0d2e99",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "83bc71e25de8",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "4a3d971bb1c9",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "428481a9f991",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "c84a5dbb61d8",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "0eb7fb9c2640",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "fa44b67d0167",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "f23d1e230718",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea onset day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "17132d50a7a6",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Duration of diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "e9e83a586639",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Duration of diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "fe7aabc5a893",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Duration of diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "9ccbd512bdb9",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "a65fe8eb7217",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "ef9e40307606",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "76945f38049f",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "83f2b77d2f82",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "7403f3c6ad7d",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "f0a7ae831b5d",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "e7f690bc8cd0",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "b54412759a6f",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 1 loose stool)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "5c4e4e6072ce",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "fa54809176ca",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "49961c953c40",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "cd0e45666053",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "19eaf2aafc8f",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "5260ba12dd66",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "c93d80b43edf",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "4f442d8fecd1",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 2 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "a48f9bb7942c",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "df7f114ac199",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "b93a61bbeb5d",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "5c00ad443660",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "a65d4664fdff",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "60de651f9c03",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "e30c8b1590d5",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "575d9db14808",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Episodes of diarrhea (≥ 3 loose stools within 24 h)",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "a7f54eefa3e2",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Episodes of diarrhea per day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "e122a1668b68",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Episodes of diarrhea per day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "5b4eec7b6df4",
+      "source_id": "pmc:PMC13653840",
+      "outcome": "Episodes of diarrhea per day",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "4b7c5d6ca758",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "Incidence of diarrhea by antibiotic type",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "6381cff57a35",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "94c915a95801",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "9da7df6498f7",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "9d3be54cca55",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "f8a046307b68",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "2235571776df",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "460c9b6e2997",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "2069df31b24d",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "f194475c7d2f",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "d648116c7371",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "a3e088ff6fac",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "36bb88bab441",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Number of days with diarrhea",
+      "grund": "keine Ereigniszahlen fuer beide Arme"
+    },
+    {
+      "id": "7619a687fe70",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 1 loose stool",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "eb941c2fbfa4",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 1 loose stool",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "e550918708d7",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 1 loose stool",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "05b070c387ca",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 1 loose stool",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "5995ac8ce834",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 2 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "187f6df228c4",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 2 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "eb8cbde5b1d8",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 2 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "0e500c572bb8",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 2 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "0dfc3f488c84",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 3 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "0da2edf8e3a2",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 3 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "fd8105bd4ae4",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 3 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "4184d1f3d670",
+      "source_id": "pmc:PMC13000283",
+      "outcome": "diarrhea defined as ≥ 3 loose stools within 24 h",
+      "grund": "keine Fallzahl je Arm"
+    },
+    {
+      "id": "6d094d3e0ff9",
+      "source_id": "pmc:PMC11227081",
+      "outcome": "Antibiotic-associated diarrhea (AAD)",
+      "grund": "2x2-Zahlen ohne verifizierten Tabellenbeleg"
+    },
+    {
+      "id": "1048579b130b",
+      "source_id": "pmc:PMC12149013",
+      "outcome": "Antibiotika-assoziierte Diarrhoe (AAD)",
+      "grund": "2x2-Zahlen ohne verifizierten Tabellenbeleg"
+    },
+    {
+      "id": "85639dfacc18",
+      "source_id": "pmc:PMC6609938",
+      "outcome": "Diarrhea occurrence",
+      "grund": "2x2-Zahlen ohne verifizierten Tabellenbeleg"
+    }
+  ],
+  "validierung": {
+    "status": "needs_review",
+    "blockers": [],
+    "warnings": [
+      {
+        "rule": "effects_without_rob",
+        "ids": [],
+        "detail": "8 Quelle(n) mit Effektzeilen haben noch keine maschinelle Risk-of-Bias-Lektüre."
+      }
+    ],
+    "checks": {
+      "effect_quotes": {
+        "total": 237,
+        "checked": 237,
+        "unsupported": 44,
+        "unquoted_poolable": 0,
+        "vision_rows": 0,
+        "vision_unverified": 0
+      },
+      "disputed": {
+        "disputed": 52,
+        "rejected": 136
+      },
+      "rob_coverage": {
+        "without_rob": 8
+      },
+      "recovery": {
+        "lost_bodies": 0,
+        "fulltext_available": 8
+      }
+    }
+  },
+  "anzahl_zielzeilen": 5
+}
