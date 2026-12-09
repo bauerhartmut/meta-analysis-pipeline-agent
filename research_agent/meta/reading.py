@@ -540,6 +540,119 @@ def _zeitpunkt(text: str) -> str:
     return ""
 
 
+# Gedruckte Abschnittsueberschrift: "Study 1", "1.5 Covariate Balance Check".
+# Nur solche Zeilen duerfen eine Tabelle oder eine Effektzeile an eine Studie
+# binden - die normalisierte `population`-Spalte darf es nicht.
+_UEBERSCHRIFT_NR = re.compile(r"^\d{1,2}(?:\.\d{1,2})*\s+[A-Z]")
+_UEBERSCHRIFT_STUDIE = re.compile(r"^study\s+\d+$", re.I)
+_MAX_UEBERSCHRIFT = 90
+
+
+def _ist_ueberschrift(zeile: str) -> bool:
+    """Kurze Zeile ohne Satzende, numeriert oder "Study N"."""
+    s = str(zeile or "").strip()
+    if not s or len(s) > _MAX_UEBERSCHRIFT:
+        return False
+    if s.endswith((".", ",", ";", ":")):
+        return False
+    return bool(_UEBERSCHRIFT_NR.match(s) or _UEBERSCHRIFT_STUDIE.match(s))
+
+
+def _studiennummern(text: str) -> List[str]:
+    """Alle gedruckten Studiennummern eines Textstuecks, ohne Dubletten."""
+    return sorted(set(re.findall(r"\bstudy\s*(\d)\b", str(text or ""), re.I)))
+
+
+def ueberschrift_ueber(text: str, start: int) -> Optional[dict]:
+    """Die naechste gedruckte Ueberschrift ueber `start`, mit geprueftem Span.
+
+    Das ist der Beleg, der die `population`-Spalte ersetzt: die Studie einer
+    Effektzeile steht in der Ueberschrift, unter der ihr Zitat gedruckt ist -
+    nicht in einem vom Extraktor normalisierten Feld.
+    """
+    if not text or start is None or int(start) < 0:
+        return None
+    for zeile, offset in reversed(list(_zeilen_mit_span(text[:int(start)]))):
+        if not _ist_ueberschrift(zeile):
+            continue
+        quote, q_start, q_end = _span(zeile, offset)
+        if not quote or text[q_start:q_end] != quote:
+            continue
+        return {"quote": quote, "start": q_start, "end": q_end,
+                "studie": (_studiennummern(quote) or [""])[0]}
+    return None
+
+
+def _zitat_treffer(text: str, quote: str, start: int):
+    """(start, ende) des Zitats an `start`; Zeilenumbrueche duerfen abweichen."""
+    if not text or not quote or start is None or int(start) < 0:
+        return None
+    muster = re.compile(r"\s+".join(re.escape(teil) for teil in quote.split()))
+    treffer = muster.match(text, int(start))
+    if not treffer:
+        return None
+    return treffer.start(), treffer.end()
+
+
+def _zeitpunkt_gedruckt(quote: str, zeitpunkt: str) -> bool:
+    """Steht der Zeitpunkt, den die Zeile nennt, auch in ihrem Zitat?"""
+    t = str(quote or "").lower()
+    if zeitpunkt == "immediate":
+        return bool(re.search(r"immediate|post[- ]treatment|right after", t))
+    if zeitpunkt == "long_term":
+        return bool(re.search(r"week|month|later|follow[- ]?up|long[- ]?term", t))
+    return False
+
+
+def zeilen_beleg(text: str, zeile: dict) -> dict:
+    """Was eine Effektzeile gedruckt belegt: Zitat, Ueberschrift, Studie.
+
+    Drei Belege, jeder gegen den Text geprueft:
+
+    1. das Zitat steht an `quote_start` (Leerraum darf abweichen);
+    2. die Ueberschrift ueber dem Zitat nennt die Studie (`Study 1`,
+       `1.5 Covariate Balance Check` unter `1 Study 1`);
+    3. der Zeitpunkt, den die Zeile nennt, steht in ihrem Zitat.
+
+    Fehlt einer, bleibt die Zeile ohne Tabellen-Armzahl. Die normalisierte
+    `population`-Spalte wird hier bewusst nicht gelesen.
+    """
+    aus = {"erlaubt": False, "gruende": [], "studie": "", "zeitpunkt": "",
+           "ueberschrift": None, "zitat_start": -1, "zitat_ende": -1}
+    quote = str(zeile.get("quote") or "")
+    start = int(zeile.get("quote_start") or -1)
+    treffer = _zitat_treffer(text or "", quote, start)
+    if treffer is None:
+        aus["gruende"].append("Zitat steht nicht an quote_start im Text")
+        return aus
+    aus["zitat_start"], aus["zitat_ende"] = treffer
+    kopf = ueberschrift_ueber(text or "", treffer[0])
+    aus["ueberschrift"] = kopf
+    im_zitat = _studiennummern(quote)
+    in_zeile = _studiennummern(kopf["quote"]) if kopf else []
+    if im_zitat and in_zeile and im_zitat != in_zeile:
+        aus["gruende"].append("Zitat und Ueberschrift nennen verschiedene "
+                              "Studien (%s / %s)" % (",".join(im_zitat),
+                                                      ",".join(in_zeile)))
+    studien = in_zeile or im_zitat
+    if not studien:
+        aus["gruende"].append("weder Zitat noch Ueberschrift nennen die Studie")
+    elif len(studien) > 1:
+        aus["gruende"].append("mehrere Studien in Zitat/Ueberschrift (%s)"
+                              % ",".join(studien))
+    else:
+        aus["studie"] = studien[0]
+    zeit = _zeitpunkt(str(zeile.get("time_point") or ""))
+    if not zeit:
+        aus["gruende"].append("Zeile nennt ihren Zeitpunkt nicht")
+    elif not _zeitpunkt_gedruckt(quote, zeit):
+        aus["gruende"].append("Zeitpunkt steht nicht im Zitat der Zeile")
+    else:
+        aus["zeitpunkt"] = zeit
+    aus["erlaubt"] = not aus["gruende"]
+    return aus
+
+
 def table_arm_counts(text: str) -> Dict[str, List[dict]]:
     """Armzahlen aus Tabellen lesen: `{"tabellen": [...], "abgelehnt": [...]}`.
 
@@ -555,22 +668,45 @@ def table_arm_counts(text: str) -> Dict[str, List[dict]]:
         if not _TABELLE.match(zeile):
             continue
         befund = _tabelle_aus_block(zeile.strip(), offset,
-                                    zeilen[i + 1:i + 40])
+                                    zeilen[i + 1:i + 40], text)
         (tabellen if befund.get("werte") else abgelehnt).append(befund)
     return {"tabellen": tabellen, "abgelehnt": abgelehnt}
 
 
-def _tabelle_aus_block(caption: str, caption_start: int, block) -> dict:
-    """Eine Tabelle pruefen: Kopfzeile, Zahlenzeile, Spaltenzahl."""
+def _tabelle_aus_block(caption: str, caption_start: int, block,
+                       text: str = "") -> dict:
+    """Eine Tabelle pruefen: Ueberschrift, Kopfzeile, Zahlenzeile."""
+    kopf = ueberschrift_ueber(text, caption_start)
     basis = {"caption": caption, "caption_start": caption_start,
-             "studie": "", "zeitpunkt": _zeitpunkt(caption),
+             "ueberschrift": kopf,
+             "beleg": caption + (" | " + kopf["quote"] if kopf else ""),
+             "studie": "", "zeitpunkt": "",
              "kopf_quote": "", "kopf_start": -1, "kopf_end": -1,
              "werte_quote": "", "werte_start": -1, "werte_end": -1,
              "bedingungen": [], "werte": [], "konzepte": {},
              "verschoben": False, "grund": ""}
-    treffer = re.search(r"study\s*(\d)", caption, re.I)
-    if treffer:
-        basis["studie"] = treffer.group(1)
+    studien = {"caption": _studiennummern(caption),
+               "ueberschrift": _studiennummern(kopf["quote"]) if kopf else []}
+    if any(len(v) > 1 for v in studien.values()):
+        basis["grund"] = "mehrere Studien in Ueberschrift oder Tabellenkopf"
+        return basis
+    gefunden = {v[0] for v in studien.values() if v}
+    if len(gefunden) > 1:
+        basis["grund"] = ("Ueberschrift und Tabellenkopf nennen verschiedene "
+                          "Studien (%s / %s)"
+                          % (studien["ueberschrift"], studien["caption"]))
+        return basis
+    if gefunden:
+        basis["studie"] = gefunden.pop()
+    zeiten = {"caption": _zeitpunkt(caption),
+              "ueberschrift": _zeitpunkt(kopf["quote"]) if kopf else ""}
+    zeiten = {k: v for k, v in zeiten.items() if v}
+    if len(set(zeiten.values())) > 1:
+        basis["grund"] = ("Ueberschrift und Tabellenkopf nennen verschiedene "
+                          "Zeitpunkte")
+        return basis
+    if zeiten:
+        basis["zeitpunkt"] = next(iter(zeiten.values()))
 
     # Die Kopfzeile darf im Textlayer umgebrochen sein: in S002 endet die
     # Zeile bei "human", "placebo   P-value" steht in der naechsten. Deshalb
@@ -733,10 +869,12 @@ def inherit_table_arm_counts(db, study_id: str, text: Optional[str] = None,
 
     1. der Vergleich der Zeile nennt genau zwei Arme, die in der Kopfzeile
        stehen ("AI/Human persuasion vs Placebo" nennt drei - abstinieren);
-    2. die Zeile nennt ihre Studie **und** ihren Zeitpunkt gedruckt, und genau
-       eine Tabelle passt auf beides (S002 druckt A.2 sofort und A.3
-       langfristig - eine Zuordnung ohne Zeitpunkt waere geraten);
-    3. die Zeile traegt noch keine Armzahl und keine Herkunft.
+    2. die Zeile belegt Studie und Zeitpunkt **gedruckt**: die Ueberschrift
+       ueber ihrem Zitat nennt die Studie, ihr Zitat nennt den Zeitpunkt. Die
+       normalisierte `population`-Spalte zaehlt dafuer nicht (seit 09.12.2026);
+    3. genau eine Tabelle passt auf Studie und Zeitpunkt (S002 druckt A.2
+       sofort und A.3 langfristig - ohne Zeitpunkt waere es geraten);
+    4. die Zeile traegt noch keine Armzahl und keine Herkunft.
     """
     from .studies import get_study_sample
 
@@ -762,26 +900,19 @@ def inherit_table_arm_counts(db, study_id: str, text: Optional[str] = None,
             abgestanden.append({"id": zeile.get("id"),
                                 "grund": "Zeile traegt schon eine Herkunft"})
             continue
-        study_signal = re.search(r"study\s*(\d)",
-                                 str(zeile.get("population") or ""), re.I)
-        zeit_signal = _zeitpunkt(str(zeile.get("time_point") or ""))
-        if not study_signal:
+        beleg = zeilen_beleg(text or "", zeile)
+        if not beleg["erlaubt"]:
             abgestanden.append({"id": zeile.get("id"),
-                                "grund": "Zeile nennt ihre Studie nicht"})
-            continue
-        if not zeit_signal:
-            abgestanden.append({"id": zeile.get("id"),
-                                "grund": "Zeile nennt ihren Zeitpunkt nicht"})
+                                "grund": "; ".join(beleg["gruende"])})
             continue
         kandidaten = [t for t in befunde["tabellen"]
-                      if t["studie"] == study_signal.group(1)
-                      and t["zeitpunkt"] == zeit_signal]
+                      if t["studie"] == beleg["studie"]
+                      and t["zeitpunkt"] == beleg["zeitpunkt"]]
         if len(kandidaten) != 1:
             abgestanden.append({"id": zeile.get("id"),
                                 "grund": ("%d Tabellen passen auf Study %s / %s"
-                                          % (len(kandidaten),
-                                             study_signal.group(1),
-                                             zeit_signal))})
+                                          % (len(kandidaten), beleg["studie"],
+                                             beleg["zeitpunkt"]))})
             continue
         arm1, arm2, n1, n2, grund = tabellen_armpaar(
             kandidaten[0], str(zeile.get("comparison") or ""))
@@ -790,7 +921,12 @@ def inherit_table_arm_counts(db, study_id: str, text: Optional[str] = None,
             continue
         vererbt.append({"id": zeile.get("id"), "n_treatment": n1,
                         "n_control": n2, "arme": [arm1, arm2],
-                        "tabelle": kandidaten[0]["caption"][:60]})
+                        "tabelle": kandidaten[0]["caption"][:60],
+                        "beleg": {"zitat_start": beleg["zitat_start"],
+                                  "zitat_ende": beleg["zitat_ende"],
+                                  "ueberschrift": (beleg["ueberschrift"] or {}
+                                                   ).get("quote", ""),
+                                  "tabelle": kandidaten[0]["beleg"]}})
     if vererbt and not dry_run:
         with db._conn() as conn:
             for eintrag in vererbt:

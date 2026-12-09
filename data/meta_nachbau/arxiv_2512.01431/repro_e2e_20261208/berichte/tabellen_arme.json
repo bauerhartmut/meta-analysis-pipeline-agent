@@ -3,6 +3,7 @@
   "tabellen": [
     {
       "caption": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment",
+      "beleg": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment | 1.5 Covariate Balance Check",
       "bedingungen": [
         "AIchat_AIassistant",
         "AIchat_teacher",
@@ -21,6 +22,7 @@
     },
     {
       "caption": "Table A.3: Study 1 Balance Check: Long-Term",
+      "beleg": "Table A.3: Study 1 Balance Check: Long-Term | 1.5 Covariate Balance Check",
       "bedingungen": [
         "AIchat_AIassistant",
         "AIchat_teacher",
@@ -92,9 +94,9 @@
   },
   "nachher": {
     "raw:beta": 4,
-    "hedges_g": 6,
+    "hedges_g": 3,
     "abgestanden: Doppel-Extraktion widersprüchlich": 6,
-    "raw:mean_diff": 12,
+    "raw:mean_diff": 15,
     "abgestanden: kein Standardfehler": 6
   },
   "vererbt": [
@@ -106,7 +108,13 @@
         "AIchat_AIassistant",
         "placebo"
       ],
-      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment",
+      "beleg": {
+        "zitat_start": 18730,
+        "zitat_ende": 18884,
+        "ueberschrift": "Study 1",
+        "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment | 1.5 Covariate Balance Check"
+      }
     },
     {
       "id": "f8bb5ef914b7",
@@ -116,27 +124,45 @@
         "AIchat_AIassistant",
         "placebo"
       ],
-      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term",
+      "beleg": {
+        "zitat_start": 18730,
+        "zitat_ende": 18884,
+        "ueberschrift": "Study 1",
+        "tabelle": "Table A.3: Study 1 Balance Check: Long-Term | 1.5 Covariate Balance Check"
+      }
     },
     {
-      "id": "f91bf3463d68",
-      "n_treatment": 1305,
+      "id": "05e693711920",
+      "n_treatment": 1272,
       "n_control": 1323,
       "arme": [
-        "human",
+        "AIchat_AIassistant",
         "placebo"
       ],
-      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment",
+      "beleg": {
+        "zitat_start": 18730,
+        "zitat_ende": 18884,
+        "ueberschrift": "Study 1",
+        "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment | 1.5 Covariate Balance Check"
+      }
     },
     {
-      "id": "15ce66243889",
-      "n_treatment": 839,
+      "id": "3ad0122afdfd",
+      "n_treatment": 836,
       "n_control": 900,
       "arme": [
-        "human",
+        "AIchat_AIassistant",
         "placebo"
       ],
-      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term",
+      "beleg": {
+        "zitat_start": 18730,
+        "zitat_ende": 18884,
+        "ueberschrift": "Study 1",
+        "tabelle": "Table A.3: Study 1 Balance Check: Long-Term | 1.5 Covariate Balance Check"
+      }
     },
     {
       "id": "a497837267d4",
@@ -146,7 +172,13 @@
         "AIchat_AIassistant",
         "placebo"
       ],
-      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
+      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment",
+      "beleg": {
+        "zitat_start": 18730,
+        "zitat_ende": 18884,
+        "ueberschrift": "Study 1",
+        "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment | 1.5 Covariate Balance Check"
+      }
     },
     {
       "id": "10d8aa60ef45",
@@ -156,37 +188,31 @@
         "AIchat_AIassistant",
         "placebo"
       ],
-      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
-    },
-    {
-      "id": "c1be6e92b2b2",
-      "n_treatment": 1305,
-      "n_control": 1323,
-      "arme": [
-        "human",
-        "placebo"
-      ],
-      "tabelle": "Table A.2: Study 1 Balance Check: Immediate Post-Treatment"
-    },
-    {
-      "id": "15bf0ea80aaf",
-      "n_treatment": 839,
-      "n_control": 900,
-      "arme": [
-        "human",
-        "placebo"
-      ],
-      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term"
+      "tabelle": "Table A.3: Study 1 Balance Check: Long-Term",
+      "beleg": {
+        "zitat_start": 18730,
+        "zitat_ende": 18884,
+        "ueberschrift": "Study 1",
+        "tabelle": "Table A.3: Study 1 Balance Check: Long-Term | 1.5 Covariate Balance Check"
+      }
     }
   ],
   "abgestanden": [
     {
       "id": "14d74e3b3b8f",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "weder Zitat noch Ueberschrift nennen die Studie; Zeile nennt ihren Zeitpunkt nicht"
     },
     {
       "id": "938048339676",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "weder Zitat noch Ueberschrift nennen die Studie; Zeile nennt ihren Zeitpunkt nicht"
+    },
+    {
+      "id": "f91bf3463d68",
+      "grund": "Zeitpunkt steht nicht im Zitat der Zeile"
+    },
+    {
+      "id": "15ce66243889",
+      "grund": "Zeitpunkt steht nicht im Zitat der Zeile"
     },
     {
       "id": "bdcda27ce70b",
@@ -197,20 +223,20 @@
       "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
     },
     {
-      "id": "05e693711920",
-      "grund": "Zeile nennt ihre Studie nicht"
-    },
-    {
-      "id": "3ad0122afdfd",
-      "grund": "Zeile nennt ihre Studie nicht"
-    },
-    {
       "id": "81b0dff8be37",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Zeitpunkt steht nicht im Zitat der Zeile"
     },
     {
       "id": "def3d2586654",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Zeitpunkt steht nicht im Zitat der Zeile"
+    },
+    {
+      "id": "c1be6e92b2b2",
+      "grund": "Zeitpunkt steht nicht im Zitat der Zeile"
+    },
+    {
+      "id": "15bf0ea80aaf",
+      "grund": "Zeitpunkt steht nicht im Zitat der Zeile"
     },
     {
       "id": "5ec5f547f1a9",
@@ -222,67 +248,67 @@
     },
     {
       "id": "dd6f57e77e91",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
     },
     {
       "id": "37ca6dad98b1",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Vergleichsseite 'AI identifying as human' nennt 2 Arme"
     },
     {
       "id": "9a24318ec27a",
-      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+      "grund": "Zitat steht nicht an quote_start im Text"
     },
     {
       "id": "799383068e7b",
-      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+      "grund": "Zitat steht nicht an quote_start im Text"
     },
     {
       "id": "34378b09a502",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Zitat steht nicht an quote_start im Text"
     },
     {
       "id": "4fdbdb6129ad",
-      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+      "grund": "Zitat steht nicht an quote_start im Text"
     },
     {
       "id": "47e5affe0e3a",
-      "grund": "Zeile nennt ihren Zeitpunkt nicht"
+      "grund": "Zitat steht nicht an quote_start im Text"
     },
     {
       "id": "fc74a1082acf",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Zitat steht nicht an quote_start im Text"
     },
     {
       "id": "f53be6d20f04",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "weder Zitat noch Ueberschrift nennen die Studie; Zeile nennt ihren Zeitpunkt nicht"
     },
     {
       "id": "b2d08dfa5ca3",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "weder Zitat noch Ueberschrift nennen die Studie; Zeile nennt ihren Zeitpunkt nicht"
     },
     {
       "id": "b6d6a2dd1560",
-      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+      "grund": "Zitat und Ueberschrift nennen verschiedene Studien (1 / 2)"
     },
     {
       "id": "558e2ec46cfd",
-      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+      "grund": "Zitat und Ueberschrift nennen verschiedene Studien (1 / 2)"
     },
     {
       "id": "2cae41dde09a",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Zitat und Ueberschrift nennen verschiedene Studien (1 / 2)"
     },
     {
       "id": "19af69d6f00b",
-      "grund": "Zeile nennt ihre Studie nicht"
+      "grund": "Zitat und Ueberschrift nennen verschiedene Studien (1 / 2)"
     },
     {
       "id": "4bcd1e499d40",
-      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+      "grund": "Zitat und Ueberschrift nennen verschiedene Studien (1 / 2)"
     },
     {
       "id": "0179f83970c3",
-      "grund": "Vergleichsseite 'AI/Human persuasion' nennt 2 Arme"
+      "grund": "Zitat und Ueberschrift nennen verschiedene Studien (1 / 2)"
     }
   ],
   "zeilen": 34,
@@ -310,21 +336,21 @@
       "grund": "Doppel-Extraktion widersprüchlich"
     },
     {
-      "id": "f91bf3463d68",
-      "vergleich": "Human persuasion vs Placebo",
+      "id": "05e693711920",
+      "vergleich": "AI chatbot vs Placebo",
       "zeitpunkt": "immediately post-treatment",
-      "n_treatment": 1305,
+      "n_treatment": 1272,
       "n_control": 1323,
-      "skala": "hedges_g",
-      "g": 0.43910377343126766,
-      "se_g": 0.03947095381646107,
-      "grund": ""
+      "skala": "",
+      "g": null,
+      "se_g": null,
+      "grund": "Doppel-Extraktion widersprüchlich"
     },
     {
-      "id": "15ce66243889",
-      "vergleich": "Human persuasion vs Placebo",
-      "zeitpunkt": "five weeks",
-      "n_treatment": 839,
+      "id": "3ad0122afdfd",
+      "vergleich": "AI chatbot vs Placebo",
+      "zeitpunkt": "five weeks later",
+      "n_treatment": 836,
       "n_control": 900,
       "skala": "",
       "g": null,
@@ -352,28 +378,6 @@
       "g": 0.30908632983740103,
       "se_g": 0.048299101860136286,
       "grund": ""
-    },
-    {
-      "id": "c1be6e92b2b2",
-      "vergleich": "Human persuasion vs Placebo (immediately post-treatment)",
-      "zeitpunkt": "immediately post-treatment",
-      "n_treatment": 1305,
-      "n_control": 1323,
-      "skala": "hedges_g",
-      "g": 0.43910377343126766,
-      "se_g": 0.03947095381646107,
-      "grund": ""
-    },
-    {
-      "id": "15bf0ea80aaf",
-      "vergleich": "Human persuasion vs Placebo (five weeks later)",
-      "zeitpunkt": "five weeks later",
-      "n_treatment": 839,
-      "n_control": 900,
-      "skala": "hedges_g",
-      "g": 0.24741865626074766,
-      "se_g": 0.04815203532598308,
-      "grund": ""
     }
   ],
   "publiziert": [
@@ -398,9 +402,9 @@
     "usable": 10,
     "groups": {
       "binary dvs [raw:beta]": 1,
-      "immigration support index [hedges_g]": 2,
+      "immigration support index [hedges_g]": 1,
       "immigration support index [raw:mean_diff] | T: five weeks": 1,
-      "immigration support index [raw:mean_diff] | T: immediately post-treatment": 1,
+      "immigration support index [raw:mean_diff] | T: immediately post-treatment": 2,
       "pooled binary outcome [raw:mean_diff]": 1,
       "pooled continuous outcome [raw:mean_diff]": 1,
       "scale dvs [raw:beta]": 1

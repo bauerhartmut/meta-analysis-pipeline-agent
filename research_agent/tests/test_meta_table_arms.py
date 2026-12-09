@@ -1,6 +1,6 @@
 """Tabellen-Armzahlen, Herkunft der Fallzahl und Sensitivitaets-Gate (Teil C).
 
-Fuenf Zusagen werden geprueft, jede gegen einen Text, der genauso aussieht wie
+Sechs Zusagen werden geprueft, jede gegen einen Text, der genauso aussieht wie
 der PDF-Textlayer von S002:
 
 1. Der Leser nimmt die **Spalten** (Kopfzeile) und die **ganzzahlige Zeile**,
@@ -10,6 +10,8 @@ der PDF-Textlayer von S002:
 4. `derived_equal_split` braucht N und k, rechnet ohne Rundung und bleibt ohne
    `sensitivitaet=True` aus dem Pool.
 5. Eine gesetzte Herkunft wird nicht stillschweigend ueberschrieben.
+6. Die Zuordnung Zeile -> Tabelle haengt an einer gedruckten Ueberschrift
+   (Abschnitt oder Tabellenkopf), nie an der normalisierten `population`.
 
 Kein Modell, kein Netz.
 """
@@ -225,24 +227,44 @@ def test_gedruckte_herkunft_wird_regulaer_gepoolt():
     assert grund == "" and skala == "hedges_g" and est is not None
 
 
+ZITAT = ("Relative to the placebo, the chatbot shows an effect of 0.363 scale "
+         "points (SE = 0.027) immediately and 0.206 scale points (SE = 0.032) "
+         "after five weeks.")
+
+
+def _text_mit_beleg(ueberschrift=" Study 1"):
+    """Volltext mit gedruckter Ueberschrift, Zitat und der Tabelle A.2."""
+    return ("Abstract\n\n" + ueberschrift + "\n We compare the chatbot with "
+            "the placebo.\n\n " + ZITAT + "\n\n" + TABELLE_A2)
+
+
+def _zeile_mit_beleg(db, text, zeilen_id="z1", population="Survey participants",
+                     time_point="immediately post-treatment"):
+    start = text.index(ZITAT)
+    db.save_study_effect({
+        "id": zeilen_id, "source_id": "quelle-1", "outcome": "policy support",
+        "effect_type": "mean_diff", "effect": 0.363, "se": 0.027,
+        "comparison": "AI chatbot vs Placebo", "population": population,
+        "time_point": time_point, "quote": ZITAT,
+        "quote_start": start, "quote_end": start + len(ZITAT),
+    })
+
+
 def test_zeile_erbt_arms_aus_der_tabelle():
     db = _db()
-    db.save_study_effect({
-        "id": "z1", "source_id": "quelle-1", "outcome": "policy support",
-        "effect_type": "mean_diff", "effect": 0.363, "se": 0.027,
-        "comparison": "AI chatbot vs Placebo (immediately post-treatment)",
-        "population": "Survey participants (Study 1)",
-        "time_point": "immediately post-treatment",
-        "quote": "the chatbot shows an effect of 0.363 scale points",
-        "quote_start": 0, "quote_end": 50,
-    })
+    text = _text_mit_beleg()
+    # Die `population`-Spalte nennt die Studie nicht: die gedruckte
+    # Ueberschrift "Study 1" muss allein tragen.
+    _zeile_mit_beleg(db, text)
     vorher = standardize(db.get_study_effects(source_id="quelle-1")[0])
     assert vorher[2] != "hedges_g"
 
-    lauf = inherit_table_arm_counts(db, "S002", text=TABELLE_A2, dry_run=False)
+    lauf = inherit_table_arm_counts(db, "S002", text=text, dry_run=False)
     assert len(lauf["vererbt"]) == 1
     assert lauf["vererbt"][0]["n_treatment"] == 1272
     assert lauf["vererbt"][0]["n_control"] == 1323
+    assert lauf["vererbt"][0]["beleg"]["ueberschrift"] == "Study 1"
+    assert "Table A.2" in lauf["vererbt"][0]["beleg"]["tabelle"]
     zeile = db.get_study_effects(source_id="quelle-1")[0]
     assert zeile["n_treatment"] == 1272 and zeile["n_control"] == 1323
     assert zeile["n_source"] == "table_reported"
@@ -250,19 +272,60 @@ def test_zeile_erbt_arms_aus_der_tabelle():
     assert nacher[2] == "hedges_g" and nacher[0] is not None
 
 
-def test_zeile_ohne_studie_oder_zeitpunkt_erbt_nicht():
+def test_population_spalte_bindet_keine_tabelle():
+    """Ohne gedruckte Ueberschrift hilft "(Study 1)" in `population` nicht."""
     db = _db()
-    for i, (population, zeitpunkt) in enumerate((
-            ("Survey participants", "immediately post-treatment"),
-            ("Survey participants (Study 1)", ""))):
-        db.save_study_effect({
-            "id": "z%d" % i, "source_id": "quelle-1", "outcome": "index",
-            "effect_type": "mean_diff", "effect": 0.3, "se": 0.1,
-            "comparison": "AI chatbot vs Placebo", "population": population,
-            "time_point": zeitpunkt, "quote": "x", "quote_start": 0,
-            "quote_end": 1,
-        })
-    lauf = inherit_table_arm_counts(db, "S002", text=TABELLE_A2, dry_run=False)
+    text = _text_mit_beleg(ueberschrift="")
+    _zeile_mit_beleg(db, text, population="Survey participants (Study 1)")
+    lauf = inherit_table_arm_counts(db, "S002", text=text, dry_run=False)
     assert lauf["vererbt"] == []
     gruende = " ".join(e["grund"] for e in lauf["abgestanden"])
-    assert "Studie" in gruende and "Zeitpunkt" in gruende
+    assert "Studie" in gruende and "Ueberschrift" in gruende
+
+
+def test_zeile_ohne_gedruckten_zeitpunkt_erbt_nicht():
+    db = _db()
+    text = _text_mit_beleg()
+    _zeile_mit_beleg(db, text, time_point="")
+    lauf = inherit_table_arm_counts(db, "S002", text=text, dry_run=False)
+    assert lauf["vererbt"] == []
+    assert "Zeitpunkt" in " ".join(e["grund"] for e in lauf["abgestanden"])
+
+
+def test_zitat_ohne_span_erbt_nicht():
+    db = _db()
+    text = _text_mit_beleg()
+    _zeile_mit_beleg(db, text)
+    with db._conn() as conn:
+        conn.execute("UPDATE study_effects SET quote_start = 0")
+    lauf = inherit_table_arm_counts(db, "S002", text=text, dry_run=False)
+    assert lauf["vererbt"] == []
+    assert "quote_start" in " ".join(e["grund"] for e in lauf["abgestanden"])
+
+
+def test_widerspruch_zwischen_ueberschrift_und_tabellenkopf():
+    """Ueberschrift "Study 2" direkt ueber "Table A.2: Study 1 ..." = keine Tabelle."""
+    text = (" Study 2\n\n"
+            + TABELLE_A2.replace("1.5 Covariate Balance Check\n\n", ""))
+    befunde = table_arm_counts(text)
+    assert befunde["tabellen"] == []
+    assert "verschiedene Studien" in befunde["abgelehnt"][0]["grund"]
+
+
+def test_tabelle_ohne_gedruckte_studie_wird_nicht_zugeordnet():
+    db = _db()
+    text = ("Abstract\n\n Study 1\n We compare the chatbot with the "
+            "placebo.\n\n " + ZITAT + "\n\n"
+            "1.9 Balance Check\n\n"
+            "Table A.19: Balance Check: Immediate Post-Treatment\n\n"
+            "pre_gun_rights             AIchat_AIassistant           "
+            "AIchat_teacher       human    placebo   P-value\n"
+            "                                           1272.00       "
+            "1250.00             1305.00             1323.00   -\n")
+    befunde = table_arm_counts(text)
+    assert befunde["tabellen"][0]["studie"] == ""
+    _zeile_mit_beleg(db, text)
+    lauf = inherit_table_arm_counts(db, "S002", text=text, dry_run=False)
+    assert lauf["vererbt"] == []
+    assert "0 Tabellen passen" in " ".join(e["grund"]
+                                            for e in lauf["abgestanden"])

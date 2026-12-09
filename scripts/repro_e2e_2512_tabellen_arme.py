@@ -135,8 +135,9 @@ def hauptteil() -> dict:
         analyse = build_analysis(zeilen)
         return {
             "zeichen": len(text),
-            "tabellen": [{k: t[k] for k in ("caption", "bedingungen", "werte",
-                                            "studie", "zeitpunkt", "verschoben")}
+            "tabellen": [{k: t[k] for k in ("caption", "beleg", "bedingungen",
+                                            "werte", "studie", "zeitpunkt",
+                                            "verschoben")}
                          for t in befunde["tabellen"]],
             "abgelehnte_tabellen": [{k: t[k] for k in ("caption", "grund")}
                                     for t in befunde["abgelehnt"]],
@@ -161,10 +162,15 @@ def schreibe_md(d: dict) -> None:
          "Offline auf einer Kopie von `lauf.db`, kein Modell, kein Netz. Jede",
          "Zahl stammt aus dem gespeicherten Volltext oder aus der Rekonstruktions-",
          "tabelle; der Leser prueft seine Belege gegen `fulltext[start:end]`.", "",
+         "Die Zuordnung Zeile -> Tabelle haengt an gedruckten Belegen: die",
+         "Ueberschrift ueber dem Zitat nennt die Studie, das Zitat nennt den",
+         "Zeitpunkt, und Tabellenkopf plus Ueberschrift nennen beides. Die",
+         "normalisierte `population`-Spalte wird dafuer nicht mehr gelesen.", "",
          "## 1. Was der Textlayer als Armzahlen-Tabelle hergibt", ""]
     for t in d["tabellen"]:
         z += ["* `%s` (Study %s, %s)" % (t["caption"], t["studie"] or "-",
                                          t["zeitpunkt"] or "-"),
+              "  * Beleg: `%s`" % t["beleg"],
               "  * Bedingungen: %s" % ", ".join(t["bedingungen"]),
               "  * Werte: %s" % t["werte"],
               "  * Zeilenschild `N` verschoben: %s"
@@ -193,7 +199,8 @@ def schreibe_md(d: dict) -> None:
     gruende = {}
     for e in d["abgestanden"]:
         gruende[e["grund"]] = gruende.get(e["grund"], 0) + 1
-    z += ["", "Warum 26 Zeilen keine Tabellen-Arme bekommen:", "",
+    z += ["", "Warum %d Zeilen keine Tabellen-Arme bekommen:"
+          % len(d["abgestanden"]), "",
           "| Grund | Zeilen |", "|---|---|"]
     for grund, n in sorted(gruende.items(), key=lambda p: -p[1]):
         z.append("| %s | %d |" % (grund, n))
