@@ -93,7 +93,7 @@ Ausschlussgruende aus der Lauf-DB:
 | S07 | PMC6609938 | 2019 | - | - | - | nein (siehe 5.) | - |
 | S08 | PMC4298112 | 2015 | 34/36 | 1/27 | Any diarrhoea definition | ja | "/Any of the above/27/36/1/34/<0.001" |
 
-Die Armzahlen stammen aus den Zitaten der Doppellektuere und wurden zusaetzlich als Stichprobe im Studienregister gespeichert (`meta/studies.py`).
+Die Armzahlen der poolbaren Zeilen stammen aus den Zitaten der Doppellektuere und wurden zusaetzlich als Stichprobe im Studienregister gespeichert (`meta/studies.py`). Bei den drei Studien ohne poolbare Zeile steht keine belastbare 2x2-Zeile zur Verfuegung; der Grund steht in Abschnitt 5.
 
 ### 3.3 Tabelle 2: Quantitative Synthese (Forest-Plot-Daten)
 
