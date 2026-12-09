@@ -1,0 +1,537 @@
+{
+ "rohtreffer": 100,
+ "kandidaten": [
+  {
+   "quelle": "europepmc",
+   "id": "PMC13747248",
+   "titel": "Skeletal Effects of Slow Maxillary Expansion in Mixed Dentition Stage: A Systematic Review and Meta-Analysis.",
+   "abstract": "<h4>Objectives</h4>Many cases of maxillary arch expansion require skeletal improvement of varying degrees. Therefore, the current systematic review and meta-analysis aim to evaluate the effectiveness of the most widespread slow maxillary expansion (SME) in achieving the necessary skeletal changes during the mixed dentition stage in addition to dentoalveolar ones.<h4>Material and methods</h4>An electronic search of five databases (PubMed, Scopus, Embase, Cochrane Library, and Google Scholar) was followed by manual searches in several journals. Both randomized controlled trials (RCTs) and nonrandomized studies were included, while case reports were excluded. Risk of bias was assessed using the Revised Version of Cochrane Risk-Of-Bias (ROB 2.0) tool for randomized studies (high, low, or some concerns) for individual elements from five domains (selection, intervention, missing data, outcome measurement, and reporting) and the ROBINS-I tool for nonrandomized studies. The certainty of the evidence was evaluated according to the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach.<h4>Results</h4>In total, 108 full texts from 1427 identified articles were screened; 28 studies were included in this review (7 RCTs and 21 non-RCTs), and 11 were appropriate for quantitative synthesis studies. Outcomes assessed dental and skeletal changes, such as inter-molar/inter-canine widths, as well as maxillary width. The study showed different changes related to the expansion device. Whereas, the meta-analysis revealed that a greater increase in the inter-molar width was found in the quad-helix (QH) group than in the removable plate (RP) group, and the difference was statistically significant, while the difference was not significant in inter-canine width. Also, the increase in maxillary width was significant by using QH and RP. Thus, the QH was more effective than the expansion plate.<h4>Conclusions</h4>It can be concluded that SME during the mixed dentition can lead to different amounts of skeletal changes in addition to the dentoalveolar changes, and this amount is related to the expansion appliance used. The main limitation is that few studies have measured changes in maxillary width.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1002/cre2.70488",
+   "k_abstract": 7
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13812393",
+   "titel": "Prediction models for biologic treatment response in Crohn's disease: a systematic review and meta-analysis.",
+   "abstract": "<h4>Background</h4>Biologic therapies have transformed the management of Crohn's disease (CD), yet substantial variability in treatment outcomes remains a major barrier to pretreatment risk stratification and individualized disease management. Although numerous prediction models have been developed, their heterogeneity in predictors, outcomes, validation, and methodology necessitates a systematic evaluation of their performance, bias, and clinical translatability.<h4>Objective</h4>This systematic review and meta-analysis evaluated the predictive performance, methodological robustness, and clinical applicability of existing prognostic prediction models designed to estimate treatment outcomes among patients with CD receiving biologic therapy.<h4>Methods</h4>A systematic review and meta-analysis were conducted in accordance with the relevant PRISMA guidelines. Databases including PubMed, Embase, Web of Science, Cochrane Library, Ovid, and EBSCO were searched with a cut-off date of April 2026. The CHARMS checklist was used for data extraction, and PROBAST was used to assess risk of bias and applicability. Random-effects models were applied to summarize the area under the curve (AUC), sensitivity, and specificity, alongside SROC analysis, subgroup analysis, and evaluation of publication bias.<h4>Results</h4>Of the 2, 895 records identified, 38 studies were included. The models incorporated diverse clinical, laboratory, inflammatory, treatment-related, imaging, microbiome, and molecular predictors, with albumin, differentially expressed genes, fecal calprotectin, BMI, C-reactive protein, CTE imaging features, hemoglobin, and clinical variables being the most frequently used. The reported AUCs ranged from 0.25 to 1.00. The pooled AUC was 0.82 (95% CI, 0.80-0.84), with substantial heterogeneity (I<sup>2</sup> = 88.35%). Among the 68 prediction models, 60 reported sensitivity and specificity, and 57 provided sufficient information for the quantitative synthesis of sensitivity, specificity, and SROC analyses. The SROC analysis yielded an AUC of 0.84 (95% CI, 0.80-0.87), with a pooled sensitivity of 0.79 (95% CI, 0.75-0.82) and specificity of 0.75 (95% CI, 0.71-0.79). PROBAST identified 9 studies as having a high risk of bias, 19 as having an unclear risk of bias, and 10 as having a low risk of bias, with most concerns arising from the statistical analysis domain. Formal tests did not detect significant publication bias.<h4>Conclusion</h4>Prediction models show potential for identifying patients with CD likely to respond to biologic therapy; however, substantial heterogeneity and methodological limitations preclude their routine clinical use. Large, prospective, multicenter studies with standardized predictors, calibrated models, and external validation are needed before these tools can be used for clinical risk stratification. At present, the available models should not be interpreted as evidence for comparative treatment benefit or as tools for choosing one biologic over another.<h4>Systematic review registration</h4>https://www.crd.york.ac.uk/PROSPERO/view/CRD420261399724, identifier CRD420261399724.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.3389/fimmu.2026.1886180",
+   "k_abstract": 9
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13753880",
+   "titel": "Safety and Efficacy of Efgartigimod for Generalized Myasthenia Gravis: A Systematic Review and Meta-Analysis.",
+   "abstract": "<h4>Background</h4>Severe muscle weakness is a hallmark of generalized myasthenia gravis (gMG), a chronic autoimmune disease that severely reduces quality of life. Traditional immunosuppressive treatments can have significant adverse effects and only partially relieve symptoms. Clinical trials have demonstrated the potential of efgartigimod, a neonatal Fc receptor (FcRn) antagonist that lowers harmful IgG autoantibodies. This systematic review and meta-analysis assessed its efficacy and safety, analyzing randomized controlled evidence separately from uncontrolled real-world evidence.<h4>Methods</h4>Up until August 2025, we conducted a thorough search of PubMed, Scopus, and Web of Science, supplemented by the Cochrane Central Register of Controlled Trials (CENTRAL) and ClinicalTrials.gov, for observational studies and randomized controlled trials (RCTs) evaluating efgartigimod in gMG. Improvement in myasthenia gravis activities of daily living (MG-ADL), responder rates, adverse events, and quantitative myasthenia gravis (QMG) scores were the main outcomes. Placebo-controlled RCTs were pooled in two-arm meta-analyses (primary evidence) and uncontrolled cohort studies and case series in single-arm meta-analyses (supportive evidence), using random-effects models in Review Manager 5.4 and R (v4.4.2). Sensitivity, leave-one-out influence, and subgroup analyses were performed, 95% prediction intervals were calculated for single-arm outcomes, and the certainty of evidence was rated using the Grading of Recommendations, Assessment, Development and Evaluation (GRADE) approach. The review was retrospectively registered in PROSPERO (CRD420261518373).<h4>Results</h4>We included 11 studies (two RCTs, six cohort studies, and three case series) comprising 480 participants (385 efgartigimod-treated and 95 placebo-treated). In the RCTs, efgartigimod improved MG-ADL (mean differences [MD] = -2.62, 95% CI: -3.99 to -1.25, p = 0.0002) and QMG scores (MD = -4.59, 95% CI: -6.24 to -2.94, p < 0.00001) at peak effect, but the differences were not significant at the end of follow-up. MG-ADL responders were more frequent with efgartigimod than with placebo (risk ratios [RR] = 1.90, 95% CI: 1.40-2.56, p < 0.0001), including among acetylcholine receptor (AChR)-Ab+ patients (RR = 2.37, 95% CI: 1.61-3.47, p < 0.0001). The incidence of adverse events did not differ from placebo (RR = 0.93, 95% CI: 0.81-1.07, p = 0.29). Certainty of evidence was moderate for peak-effect, responder, and safety outcomes. In uncontrolled real-world studies, responses were observed in AChR-Ab+ and muscle-specific tyrosine kinase (MuSK)-Ab+ patients (MuSK-Ab+ pooled proportion = 0.781, 95% CI: 0.499-0.927; 18 patients) and corticosteroid doses decreased, but this evidence was of very low certainty. Single-arm estimates showed substantial to considerable heterogeneity (I<sup>2</sup> up to 98.8%) and wide 95% prediction intervals, although every contributing study showed improvement in MG-ADL and a reduction in corticosteroid dose. Randomized estimates were unchanged when restricted to the phase 3 ADAPT trial, which contributed 71%-92% of the statistical weight.<h4>Conclusion</h4>In randomized trials, efgartigimod produces clinically meaningful short-term improvement in gMG with an adverse event incidence comparable to placebo. Because the benefit was not maintained at the end of follow-up, cyclical, individualized retreatment is likely required. Real-world data suggest benefit across serological subtypes and a corticosteroid-sparing effect; however, these uncontrolled estimates were heterogeneous and of very low certainty, and larger, longer term controlled studies, ideally conducted independently of the manufacturer, are needed to confirm these findings.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1002/brb3.71875",
+   "k_abstract": 11
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13793648",
+   "titel": "Diagnostic Accuracy of Anti-Müllerian Hormone for Polycystic Ovary Syndrome: An Updated Systematic Review and Meta-Analysis.",
+   "abstract": "<h4>Background</h4>The 2023 international evidence-based guideline for polycystic ovary syndrome (PCOS) conditionally recommended serum anti-Müllerian hormone (AMH) as an alternative to ultrasound for diagnosing polycystic ovarian morphology (PCOM) in adults, marking a significant shift in diagnostic practice. However, the diagnostic accuracy of AMH remains debated, particularly regarding its utility as a standalone test, its application across diverse populations, and its use in adolescents.<h4>Methods</h4>A systematic review and meta-analysis was conducted following PRISMA guidelines. Major electronic databases, including PubMed, Embase, and the Cochrane Library, were searched for diagnostic accuracy studies published until November 2024, and studies evaluating serum AMH against the Rotterdam criteria for PCOS or ultrasound-defined PCOM were included. A bivariate random-effects model was used to pool sensitivity and specificity with 95% confidence intervals (CIs) for three key questions: AMH for 1) PCOS diagnosis in adults, 2) PCOM diagnosis in adults, and 3) PCOS diagnosis in adolescents. The Quality Assessment of Diagnostic Accuracy Studies-2 tool was used to assess the risk of bias.<h4>Results</h4>For adult PCOS diagnosis, 83 studies (n = 33,376) were included, yielding a pooled sensitivity of 0.81 (95% CI, 0.78-0.83) and a specificity of 0.89 (95% CI, 0.86-0.91). For adult PCOM diagnosis, six studies (n = 11,436) provided a pooled sensitivity of 0.79 (95% CI, 0.70-0.86) and a specificity of 0.88 (95% CI, 0.77-0.94). In contrast, the analysis for adolescent PCOS (11 studies, n = 1,090) revealed a significantly lower accuracy, with a pooled sensitivity of 0.66 (95% CI, 0.58-0.73) and a specificity of 0.78 (95% CI, 0.71-0.83). Substantial heterogeneity was observed across all analyses.<h4>Conclusion</h4>The current, updated meta-analysis confirms that serum AMH is a highly specific and moderately sensitive biomarker for diagnosing PCOM and PCOS in adults, supporting its role as an adjunctive diagnostic tool. However, its utility as a standalone test is limited by significant heterogeneity; in addition, its diagnostic performance is further limited in adolescents, providing evidence against its use in such population. Future efforts must focus on the international standardization of AMH assays and the development of population-specific reference values to enhance its clinical utility.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.3346/jkms.2026.41.e295",
+   "k_abstract": 11
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13811278",
+   "titel": "Effect of hyperthermic intraperitoneal chemotherapy on the risk of anastomotic leakage: meta-analysis.",
+   "abstract": "<h4>Background</h4>Cytoreductive surgery (CRS) combined with hyperthermic intraperitoneal chemotherapy (HIPEC) is an established treatment for peritoneal metastasis. However, concern persists that HIPEC may impair anastomotic healing and increase the risk of anastomotic leakage (AL). This study evaluated whether HIPEC increases AL risk in patients undergoing CRS with intestinal anastomoses for peritoneal metastases from ovarian or gastrointestinal cancers.<h4>Methods</h4>A systematic review and meta-analysis was conducted of randomized clinical trials (RCTs) and observational studies focused on comparing AL rates between CRS-HIPEC and CRS alone. The PubMed, Embase, and Web of Science databases were searched from inception through April 2026. The primary endpoint was AL incidence. Relative risks (RRs) with their 95% confidence interval (c.i.) were calculated via appropriate effect models based on the heterogeneity assessment results.<h4>Results</h4>Fifteen studies (11 RCTs, four observational studies) comprising 1906 patients were included. AL occurred in 57 of 936 patients (6.1%) in the CRS-HIPEC group and in 43 of 970 patients (4.4%) in the CRS-alone group. Pooled analysis using a fixed-effects model revealed no significant difference in the risk of AL between groups (RR 1.29; 95% c.i. 0.89 to 1.87; P = 0.19), with no evidence of heterogeneity (I2 = 0%, heterogeneity P = 0.85). These findings remained consistent across all prespecified subgroup analyses, stratified by cancer type, study design, HIPEC regimen, and treatment duration. Sensitivity analyses confirmed the robustness of these results, and no publication bias was detected.<h4>Conclusions</h4>The addition of HIPEC to CRS does not increase the risk of AL in patients who undergo CRS with intestinal anastomoses for peritoneal metastases.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1093/bjsopen/zrag161",
+   "k_abstract": 11
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13747444",
+   "titel": "Prevalence of Dokha use in Arabian countries: A systematic review and meta-analysis.",
+   "abstract": "<h4>Background</h4>Dokha, a form of tobacco smoked using midwakh pipes, is increasingly used in Arabian countries, yet comprehensive prevalence data remain limited. This study aimed to systematically review and meta-analyze the prevalence of Dokha use across Arabian countries, stratified by gender, type of use, and use of specific smoking tools.<h4>Methods</h4>A systematic literature search was conducted in PubMed, Scopus, Web of Science, and Embase for studies published in English from inception to June 2025. Eligible studies reported prevalence estimates of Dokha use among any population subgroup in Arabian countries. Two independent reviewers screened studies, extracted data, and assessed methodological quality using the Joanna Briggs Institute checklist. Random-effects meta-analyses were performed to estimate pooled prevalence rates for current and lifetime Dokha use among males and females, as well as use of specific Dokha smoking tools. Data were analyzed using Comprehensive Meta-Analysis version 3.0.<h4>Results</h4>Out of 729 studies found, 12 studies were included, encompassing populations from multiple Arabian countries. Current Dokha use among females was extremely low (0.7%, 95% confidence interval [CI] = 0.1%-4.9%), whereas males exhibited substantially higher current use (14.6%, 95% CI = 7.9%-25.4%). Lifetime use followed similar trends, with a pooled prevalence of 9.1% (95% CI = 3.9%-20.0%) among females and 25.6% (95% CI = 10.8%-49.5%) among males. Use of specific Dokha smoking tools was reported at 7.3% (95% CI = 5.6%-9.4%) for current use and 15.8% (95% CI = 10.0%-24.0%) for lifetime use. Considerable heterogeneity was observed across studies, particularly among male users, reflecting differences in population, geography, and study methodology.<h4>Conclusion</h4>Dokha use in Arabian countries demonstrates pronounced gender disparities, with males showing substantially higher prevalence than females, which highlights the need for targeted public health interventions, surveillance, and culturally sensitive tobacco control strategies addressing Dokha use in this region.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1097/md.0000000000051453",
+   "k_abstract": 12
+  }
+ ],
+ "verworfen": [
+  {
+   "id": "PMC13680915",
+   "titel": "Moxibustion for depression: A meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13748921",
+   "titel": "A Superior Spermatic Cord Denervation Technique?: A Meta-Analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13724984",
+   "titel": "The Cognitive Functions of Youth With Obesity: A Meta-Analysis.",
+   "grund": "k = 22 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13788337",
+   "titel": "Implication of the ADCY1 Gene in Lithium Response in Bipolar Disorder by Genome-Wide Assoc",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13776590",
+   "titel": "Resistance Exercise Training for Depressive Symptoms: A Meta-Analysis and Meta-Regression ",
+   "grund": "k = 57 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13656202",
+   "titel": "Post-Stroke Depression and Determinants in Ethiopia; A Systematic Review and Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13750791",
+   "titel": "Post-stroke functional independence after brain stimulation: meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13685952",
+   "titel": "Antibiotic therapy for pelvic inflammatory disease: a network meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13780418",
+   "titel": "Neurotransmitter and Transcriptomic Basis of Gray Matter Volume Abnormalities in Alzheimer",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13675452",
+   "titel": "SOX10 Expression in Primary Salivary Gland Tumors: A Meta-Analysis.",
+   "grund": "k = 35 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13749457",
+   "titel": "Whole-grain consumption and cardiometabolic risk: a meta-analysis of randomized trials.",
+   "grund": "k = 101 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13774382",
+   "titel": "Patient-specific customized titanium mesh for alveolar bone regeneration: a systematic rev",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13643161",
+   "titel": "The economic returns to citizenship: Evidence from a meta-analysis.",
+   "grund": "k = 31 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13774026",
+   "titel": "A systematic review and meta-analysis on neuropsychological measures in tauopathies.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13669527",
+   "titel": "Conservative Outcomes of Subtalar Dislocation: A Systematic Review and Meta-Analysis of th",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13477745",
+   "titel": "Phenotypic Flexibility in the City: A Meta-Analysis on Variation.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13817329",
+   "titel": "Association of FTO rs17817449 and LEPR rs1137101 Polymorphisms With Obesity and Type 2 Dia",
+   "grund": "k = 13 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13811975",
+   "titel": "Is CIP2A a biomarker for poor prognosis in cancer? - A systematic review with meta-analysi",
+   "grund": "k = 34 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13752517",
+   "titel": "Mitral regurgitation and all-cause mortality in acute heart failure: a meta-analysis.",
+   "grund": "k = 27 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13811360",
+   "titel": "Systematic review and meta-analysis of human patella sexual dimorphism.",
+   "grund": "k = 24 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13726952",
+   "titel": "Prognostic value of the systemic inflammation response index (SIRI) in glioma: A meta-anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13688708",
+   "titel": "Meta-Analysis: The Placebo Response in Modern Treatments for Cholestatic Pruritus: A Syste",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13651602",
+   "titel": "Machine Learning-Enabled Meta-Analysis of Bioengineering Micro- and Nanorobots.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13821090",
+   "titel": "Efficacy and Safety of Vernakalant for Cardioversion of Atrial Fibrillation (AF): A Meta-A",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13632830",
+   "titel": "Meta-analysis of Asymptomatic Monkeypox Virus Prevalence in Nonendemic Regions, 2022-2024.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13628180",
+   "titel": "The predictive value of early-pregnancy mean platelet volume for preeclampsia: A meta-anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13727260",
+   "titel": "Efficacy of ginger on chemotherapy-induced nausea and vomiting in breast cancer: A meta-an",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13681145",
+   "titel": "Repetitive transcranial magnetic stimulation for the treatment of restless legs syndrome: ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13810152",
+   "titel": "Coastal Wetland Restoration and Greenhouse Gas Pathways: A Global Meta-Analysis.",
+   "grund": "k = 82 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13712763",
+   "titel": "Meta-analysis of over 8,000 individuals from Hawai'i and Samoa for genetic associations to",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13655491",
+   "titel": "Network Meta-Analysis: Treatments for Acute Alcohol-Associated Hepatitis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13820268",
+   "titel": "The Public Health Significance of Free-Living Pathogenic Amoebae in Türkiye: A Systematic ",
+   "grund": "k = 19 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13813076",
+   "titel": "Epidemiology of unhealthy dietary patterns in Nigeria: a systematic review and meta-analys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13827968",
+   "titel": "Artificial Intelligence-Assisted Lung Tumor Detection: Systematic Review and Meta-Analysis",
+   "grund": "k = 22 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13813848",
+   "titel": "Peri-Ictal Imaging Abnormalities in Status Epilepticus: A Systematic Review and Meta-Analy",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13755500",
+   "titel": "Meta-Analysis of Comorbidities Among Hysteriform Disorders: Is Borderline Personality Diso",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13807251",
+   "titel": "Caffeine and Experimental Pain Sensitivity in Humans-Systematic Review and Meta-Analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13754856",
+   "titel": "Early pregnancy weight gain in pregnant women and the risk of gestational diabetes: a dose",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13452009",
+   "titel": "Procrastination, stress, and self-rated health: A multi-sample meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13557920",
+   "titel": "Advancements in Immunotherapy for Lung Cancer: A Meta-Analysis of Clinical Trial Outcomes.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13624546",
+   "titel": "Dual Sensory Impairment and Depressive Symptoms: Association and Pathways in Three Cohorts",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13806153",
+   "titel": "Acute kidney injury and death in severe Plasmodium falciparum malaria: An individual patie",
+   "grund": "k = 14 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13621389",
+   "titel": "Unifying the spectrum: a framework for the meta-analysis of human skin tone scales.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13819958",
+   "titel": "Rituximab in mucous membrane pemphigoid: a systematic review and proportional meta-analysi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13727180",
+   "titel": "Cervicography for cervical cancer screening: A systematic review and meta-analysis.",
+   "grund": "k = 3 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13797234",
+   "titel": "Regulatory T cell-based therapies for acute lung injury: a systematic review and meta-anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13832785",
+   "titel": "QTc Prolongation and the Sympathoadrenal Response to Hypoglycaemia in Diabetes: A Systemat",
+   "grund": "k = 32 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13732565",
+   "titel": "Colonoscopy surveillance after colorectal cancer surgery: meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13817585",
+   "titel": "The Domain-Specific Effects of Lithium on Cognition in Bipolar Disorder: A Meta-Analysis b",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13746989",
+   "titel": "Early Acupuncture Following Thrombolysis in Acute Ischemic Stroke: A Meta-Analysis of Rand",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13691279",
+   "titel": "An Individual Meta-Analysis of Psychological Treatments for Mood and Personality Disorders",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13809536",
+   "titel": "Prognostic and diagnostic value of gelsolin in sepsis: a meta-analysis and systematic revi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13541481",
+   "titel": "Graves' disease and bone mineral density: a meta-analysis and UK Biobank.",
+   "grund": "k = 14 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13563263",
+   "titel": "Cefepime and Mortality: A Systematic Review and Bayesian Meta-Analysis.",
+   "grund": "k = 73 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13502872",
+   "titel": "Efficacy and safety evaluation of adalimumab for psoriatic arthritis: A meta-analysis.",
+   "grund": "k = 17 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13638280",
+   "titel": "On the optimal sodium correction rate in hyponatraemia and clinical outcome: a meta-analys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13569472",
+   "titel": "Effectiveness of Obesity Management Education for Healthcare Professionals: A Rapid Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13721388",
+   "titel": "Prevalence of depression and anxiety among patients with Behçet's disease: a systematic re",
+   "grund": "k = 17 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13703713",
+   "titel": "The Correlation Between iNKT Cells and Malignant Tumors: A Meta-Analysis.",
+   "grund": "k = 62 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13695963",
+   "titel": "Moderators of metabolic threshold adaptations: a systematic review and meta-analysis.",
+   "grund": "k = 13 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13822665",
+   "titel": "Effectiveness of different methods of feticide: systematic review and meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13787682",
+   "titel": "Psychometric performance of the social phobia inventory (SPIN): A systematic review and me",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13766568",
+   "titel": "Predictors and prognostic impact of spontaneous portal vein thrombosis recanalization in c",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13829155",
+   "titel": "The correlation of micro-RNA 21 and atherosclerosis: A systematic review and meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13681091",
+   "titel": "Peritoneal catheter fixation versus nonfixation in open surgery: A meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13819247",
+   "titel": "Diagnostic Performance of Deep Learning Algorithms for Gastric Cancer: Systematic Review a",
+   "grund": "k = 19 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13810658",
+   "titel": "Role of Cardiac Magnetic Resonance in Predicting Response to Cardiac Resynchronization The",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13756824",
+   "titel": "The Hope Paradox: A Systematic Review and Meta-Analysis of the Association Between Hope an",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13794122",
+   "titel": "A genome-wide meta-analysis identifies a sex-specific genetic effect for platelet aggregat",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13794021",
+   "titel": "Model-Based Meta-Analysis of the Efficacy of Calcitonin Gene-Related Peptide-Targeting Mon",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13379731",
+   "titel": "The Association Between Mindfulness and Perceived Stress: A Meta-Analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13816826",
+   "titel": "The impact of high and low BMI on osteoporosis risk: a systematic review and meta-analysis",
+   "grund": "k = 22 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13657617",
+   "titel": "Chronic postsurgical pain following thyroidectomy: A systematic review and meta-analysis.",
+   "grund": "k = 16 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13788906",
+   "titel": "Estimating Culex species (Diptera: Culicidae) flight range: meta-analysis.",
+   "grund": "k = 57 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13654625",
+   "titel": "Telemedicine interventions after colorectal surgery: A systematic review and meta-analysis",
+   "grund": "k = 3 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13659930",
+   "titel": "Efficacy and Safety of Enlicitide in Hypercholesterolemia: A Systematic Review and Meta-An",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13551569",
+   "titel": "The Efficacy of Different Treatment Options in Cutaneous Sarcoidosis: A Meta-analysis of R",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13588879",
+   "titel": "Nerve anastomoses in the upper limb: an up-to-date meta-analysis.",
+   "grund": "k = 189 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13826983",
+   "titel": "Effects of AI Conversational Agents on Emotion Regulation: Systematic Review and Meta-Anal",
+   "grund": "k = 3 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13812298",
+   "titel": "Chinese patent medicines for lupus nephritis in adults: a multiple-treatment meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13765395",
+   "titel": "Association of Dietary Factors with Nephrolithiasis: A Systematic Review and Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13832737",
+   "titel": "Cardiovascular Effects of GLP-1 Receptor Agonists Across Age Groups: An Updated Meta-Analy",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13544451",
+   "titel": "Alliance Ruptures and Psychotherapy Outcomes: A Multilevel Meta-Analysis of Their Associat",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13792612",
+   "titel": "Nonselective beta blockers and hepatic encephalopathy in liver cirrhosis: A meta-analysis ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13812191",
+   "titel": "Gene Mutations as Predictors of Distant Metastasis in Papillary Thyroid Carcinoma: A Syste",
+   "grund": "k = 33 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13680535",
+   "titel": "A Genome-Wide Meta-Analysis of Functional Dyspepsia in 1,168,899 Individuals Implicates Im",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13784739",
+   "titel": "Importance of the Quality of TME in Rectal Cancer Resection-A Systematic Review and Meta-A",
+   "grund": "k = 15 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13629781",
+   "titel": "Effects of acute Capsaicin analogue intake on athletic performance: a three-level meta-ana",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13642578",
+   "titel": "Migraine and the risk of glaucoma: a systematic review and meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13560040",
+   "titel": "Entrepreneurial Leadership in Business Organizations: A Systematic Review and Meta-Analysi",
+   "grund": "k = 83 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13693301",
+   "titel": "The effect of micronutrient supplementation on women's sexual desire: a systematic review ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13418370",
+   "titel": "External Source Monitoring and Reality Monitoring: Meta-Analysis of fMRI Studies.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13459647",
+   "titel": "Cardiovascular Disease (CVD) Risk in Women With Endometriosis: A Comprehensive Meta-Analys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13562215",
+   "titel": "The paddle effect on speed perception: A multilevel Bayesian meta-analysis.",
+   "grund": "k = 13 ausserhalb 4..12"
+  }
+ ]
+}

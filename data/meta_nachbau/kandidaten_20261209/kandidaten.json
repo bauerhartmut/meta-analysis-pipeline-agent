@@ -1,0 +1,1837 @@
+{
+ "rohtreffer": 497,
+ "kandidaten": [
+  {
+   "quelle": "europepmc",
+   "id": "PMC13747248",
+   "titel": "Skeletal Effects of Slow Maxillary Expansion in Mixed Dentition Stage: A Systematic Review and Meta-Analysis.",
+   "abstract": "<h4>Objectives</h4>Many cases of maxillary arch expansion require skeletal improvement of varying degrees. Therefore, the current systematic review and meta-analysis aim to evaluate the effectiveness of the most widespread slow maxillary expansion (SME) in achieving the necessary skeletal changes during the mixed dentition stage in addition to dentoalveolar ones.<h4>Material and methods</h4>An electronic search of five databases (PubMed, Scopus, Embase, Cochrane Library, and Google Scholar) was followed by manual searches in several journals. Both randomized controlled trials (RCTs) and nonrandomized studies were included, while case reports were excluded. Risk of bias was assessed using the Revised Version of Cochrane Risk-Of-Bias (ROB 2.0) tool for randomized studies (high, low, or some concerns) for individual elements from five domains (selection, intervention, missing data, outcome measurement, and reporting) and the ROBINS-I tool for nonrandomized studies. The certainty of the evidence was evaluated according to the Grading of Recommendations Assessment, Development and Evaluation (GRADE) approach.<h4>Results</h4>In total, 108 full texts from 1427 identified articles were screened; 28 studies were included in this review (7 RCTs and 21 non-RCTs), and 11 were appropriate for quantitative synthesis studies. Outcomes assessed dental and skeletal changes, such as inter-molar/inter-canine widths, as well as maxillary width. The study showed different changes related to the expansion device. Whereas, the meta-analysis revealed that a greater increase in the inter-molar width was found in the quad-helix (QH) group than in the removable plate (RP) group, and the difference was statistically significant, while the difference was not significant in inter-canine width. Also, the increase in maxillary width was significant by using QH and RP. Thus, the QH was more effective than the expansion plate.<h4>Conclusions</h4>It can be concluded that SME during the mixed dentition can lead to different amounts of skeletal changes in addition to the dentoalveolar changes, and this amount is related to the expansion appliance used. The main limitation is that few studies have measured changes in maxillary width.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1002/cre2.70488",
+   "k_abstract": 7
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13812393",
+   "titel": "Prediction models for biologic treatment response in Crohn's disease: a systematic review and meta-analysis.",
+   "abstract": "<h4>Background</h4>Biologic therapies have transformed the management of Crohn's disease (CD), yet substantial variability in treatment outcomes remains a major barrier to pretreatment risk stratification and individualized disease management. Although numerous prediction models have been developed, their heterogeneity in predictors, outcomes, validation, and methodology necessitates a systematic evaluation of their performance, bias, and clinical translatability.<h4>Objective</h4>This systematic review and meta-analysis evaluated the predictive performance, methodological robustness, and clinical applicability of existing prognostic prediction models designed to estimate treatment outcomes among patients with CD receiving biologic therapy.<h4>Methods</h4>A systematic review and meta-analysis were conducted in accordance with the relevant PRISMA guidelines. Databases including PubMed, Embase, Web of Science, Cochrane Library, Ovid, and EBSCO were searched with a cut-off date of April 2026. The CHARMS checklist was used for data extraction, and PROBAST was used to assess risk of bias and applicability. Random-effects models were applied to summarize the area under the curve (AUC), sensitivity, and specificity, alongside SROC analysis, subgroup analysis, and evaluation of publication bias.<h4>Results</h4>Of the 2, 895 records identified, 38 studies were included. The models incorporated diverse clinical, laboratory, inflammatory, treatment-related, imaging, microbiome, and molecular predictors, with albumin, differentially expressed genes, fecal calprotectin, BMI, C-reactive protein, CTE imaging features, hemoglobin, and clinical variables being the most frequently used. The reported AUCs ranged from 0.25 to 1.00. The pooled AUC was 0.82 (95% CI, 0.80-0.84), with substantial heterogeneity (I<sup>2</sup> = 88.35%). Among the 68 prediction models, 60 reported sensitivity and specificity, and 57 provided sufficient information for the quantitative synthesis of sensitivity, specificity, and SROC analyses. The SROC analysis yielded an AUC of 0.84 (95% CI, 0.80-0.87), with a pooled sensitivity of 0.79 (95% CI, 0.75-0.82) and specificity of 0.75 (95% CI, 0.71-0.79). PROBAST identified 9 studies as having a high risk of bias, 19 as having an unclear risk of bias, and 10 as having a low risk of bias, with most concerns arising from the statistical analysis domain. Formal tests did not detect significant publication bias.<h4>Conclusion</h4>Prediction models show potential for identifying patients with CD likely to respond to biologic therapy; however, substantial heterogeneity and methodological limitations preclude their routine clinical use. Large, prospective, multicenter studies with standardized predictors, calibrated models, and external validation are needed before these tools can be used for clinical risk stratification. At present, the available models should not be interpreted as evidence for comparative treatment benefit or as tools for choosing one biologic over another.<h4>Systematic review registration</h4>https://www.crd.york.ac.uk/PROSPERO/view/CRD420261399724, identifier CRD420261399724.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.3389/fimmu.2026.1886180",
+   "k_abstract": 9
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13753880",
+   "titel": "Safety and Efficacy of Efgartigimod for Generalized Myasthenia Gravis: A Systematic Review and Meta-Analysis.",
+   "abstract": "<h4>Background</h4>Severe muscle weakness is a hallmark of generalized myasthenia gravis (gMG), a chronic autoimmune disease that severely reduces quality of life. Traditional immunosuppressive treatments can have significant adverse effects and only partially relieve symptoms. Clinical trials have demonstrated the potential of efgartigimod, a neonatal Fc receptor (FcRn) antagonist that lowers harmful IgG autoantibodies. This systematic review and meta-analysis assessed its efficacy and safety, analyzing randomized controlled evidence separately from uncontrolled real-world evidence.<h4>Methods</h4>Up until August 2025, we conducted a thorough search of PubMed, Scopus, and Web of Science, supplemented by the Cochrane Central Register of Controlled Trials (CENTRAL) and ClinicalTrials.gov, for observational studies and randomized controlled trials (RCTs) evaluating efgartigimod in gMG. Improvement in myasthenia gravis activities of daily living (MG-ADL), responder rates, adverse events, and quantitative myasthenia gravis (QMG) scores were the main outcomes. Placebo-controlled RCTs were pooled in two-arm meta-analyses (primary evidence) and uncontrolled cohort studies and case series in single-arm meta-analyses (supportive evidence), using random-effects models in Review Manager 5.4 and R (v4.4.2). Sensitivity, leave-one-out influence, and subgroup analyses were performed, 95% prediction intervals were calculated for single-arm outcomes, and the certainty of evidence was rated using the Grading of Recommendations, Assessment, Development and Evaluation (GRADE) approach. The review was retrospectively registered in PROSPERO (CRD420261518373).<h4>Results</h4>We included 11 studies (two RCTs, six cohort studies, and three case series) comprising 480 participants (385 efgartigimod-treated and 95 placebo-treated). In the RCTs, efgartigimod improved MG-ADL (mean differences [MD] = -2.62, 95% CI: -3.99 to -1.25, p = 0.0002) and QMG scores (MD = -4.59, 95% CI: -6.24 to -2.94, p < 0.00001) at peak effect, but the differences were not significant at the end of follow-up. MG-ADL responders were more frequent with efgartigimod than with placebo (risk ratios [RR] = 1.90, 95% CI: 1.40-2.56, p < 0.0001), including among acetylcholine receptor (AChR)-Ab+ patients (RR = 2.37, 95% CI: 1.61-3.47, p < 0.0001). The incidence of adverse events did not differ from placebo (RR = 0.93, 95% CI: 0.81-1.07, p = 0.29). Certainty of evidence was moderate for peak-effect, responder, and safety outcomes. In uncontrolled real-world studies, responses were observed in AChR-Ab+ and muscle-specific tyrosine kinase (MuSK)-Ab+ patients (MuSK-Ab+ pooled proportion = 0.781, 95% CI: 0.499-0.927; 18 patients) and corticosteroid doses decreased, but this evidence was of very low certainty. Single-arm estimates showed substantial to considerable heterogeneity (I<sup>2</sup> up to 98.8%) and wide 95% prediction intervals, although every contributing study showed improvement in MG-ADL and a reduction in corticosteroid dose. Randomized estimates were unchanged when restricted to the phase 3 ADAPT trial, which contributed 71%-92% of the statistical weight.<h4>Conclusion</h4>In randomized trials, efgartigimod produces clinically meaningful short-term improvement in gMG with an adverse event incidence comparable to placebo. Because the benefit was not maintained at the end of follow-up, cyclical, individualized retreatment is likely required. Real-world data suggest benefit across serological subtypes and a corticosteroid-sparing effect; however, these uncontrolled estimates were heterogeneous and of very low certainty, and larger, longer term controlled studies, ideally conducted independently of the manufacturer, are needed to confirm these findings.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1002/brb3.71875",
+   "k_abstract": 11
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13793648",
+   "titel": "Diagnostic Accuracy of Anti-Müllerian Hormone for Polycystic Ovary Syndrome: An Updated Systematic Review and Meta-Analysis.",
+   "abstract": "<h4>Background</h4>The 2023 international evidence-based guideline for polycystic ovary syndrome (PCOS) conditionally recommended serum anti-Müllerian hormone (AMH) as an alternative to ultrasound for diagnosing polycystic ovarian morphology (PCOM) in adults, marking a significant shift in diagnostic practice. However, the diagnostic accuracy of AMH remains debated, particularly regarding its utility as a standalone test, its application across diverse populations, and its use in adolescents.<h4>Methods</h4>A systematic review and meta-analysis was conducted following PRISMA guidelines. Major electronic databases, including PubMed, Embase, and the Cochrane Library, were searched for diagnostic accuracy studies published until November 2024, and studies evaluating serum AMH against the Rotterdam criteria for PCOS or ultrasound-defined PCOM were included. A bivariate random-effects model was used to pool sensitivity and specificity with 95% confidence intervals (CIs) for three key questions: AMH for 1) PCOS diagnosis in adults, 2) PCOM diagnosis in adults, and 3) PCOS diagnosis in adolescents. The Quality Assessment of Diagnostic Accuracy Studies-2 tool was used to assess the risk of bias.<h4>Results</h4>For adult PCOS diagnosis, 83 studies (n = 33,376) were included, yielding a pooled sensitivity of 0.81 (95% CI, 0.78-0.83) and a specificity of 0.89 (95% CI, 0.86-0.91). For adult PCOM diagnosis, six studies (n = 11,436) provided a pooled sensitivity of 0.79 (95% CI, 0.70-0.86) and a specificity of 0.88 (95% CI, 0.77-0.94). In contrast, the analysis for adolescent PCOS (11 studies, n = 1,090) revealed a significantly lower accuracy, with a pooled sensitivity of 0.66 (95% CI, 0.58-0.73) and a specificity of 0.78 (95% CI, 0.71-0.83). Substantial heterogeneity was observed across all analyses.<h4>Conclusion</h4>The current, updated meta-analysis confirms that serum AMH is a highly specific and moderately sensitive biomarker for diagnosing PCOM and PCOS in adults, supporting its role as an adjunctive diagnostic tool. However, its utility as a standalone test is limited by significant heterogeneity; in addition, its diagnostic performance is further limited in adolescents, providing evidence against its use in such population. Future efforts must focus on the international standardization of AMH assays and the development of population-specific reference values to enhance its clinical utility.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.3346/jkms.2026.41.e295",
+   "k_abstract": 11
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13811278",
+   "titel": "Effect of hyperthermic intraperitoneal chemotherapy on the risk of anastomotic leakage: meta-analysis.",
+   "abstract": "<h4>Background</h4>Cytoreductive surgery (CRS) combined with hyperthermic intraperitoneal chemotherapy (HIPEC) is an established treatment for peritoneal metastasis. However, concern persists that HIPEC may impair anastomotic healing and increase the risk of anastomotic leakage (AL). This study evaluated whether HIPEC increases AL risk in patients undergoing CRS with intestinal anastomoses for peritoneal metastases from ovarian or gastrointestinal cancers.<h4>Methods</h4>A systematic review and meta-analysis was conducted of randomized clinical trials (RCTs) and observational studies focused on comparing AL rates between CRS-HIPEC and CRS alone. The PubMed, Embase, and Web of Science databases were searched from inception through April 2026. The primary endpoint was AL incidence. Relative risks (RRs) with their 95% confidence interval (c.i.) were calculated via appropriate effect models based on the heterogeneity assessment results.<h4>Results</h4>Fifteen studies (11 RCTs, four observational studies) comprising 1906 patients were included. AL occurred in 57 of 936 patients (6.1%) in the CRS-HIPEC group and in 43 of 970 patients (4.4%) in the CRS-alone group. Pooled analysis using a fixed-effects model revealed no significant difference in the risk of AL between groups (RR 1.29; 95% c.i. 0.89 to 1.87; P = 0.19), with no evidence of heterogeneity (I2 = 0%, heterogeneity P = 0.85). These findings remained consistent across all prespecified subgroup analyses, stratified by cancer type, study design, HIPEC regimen, and treatment duration. Sensitivity analyses confirmed the robustness of these results, and no publication bias was detected.<h4>Conclusions</h4>The addition of HIPEC to CRS does not increase the risk of AL in patients who undergo CRS with intestinal anastomoses for peritoneal metastases.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1093/bjsopen/zrag161",
+   "k_abstract": 11
+  },
+  {
+   "quelle": "europepmc",
+   "id": "PMC13747444",
+   "titel": "Prevalence of Dokha use in Arabian countries: A systematic review and meta-analysis.",
+   "abstract": "<h4>Background</h4>Dokha, a form of tobacco smoked using midwakh pipes, is increasingly used in Arabian countries, yet comprehensive prevalence data remain limited. This study aimed to systematically review and meta-analyze the prevalence of Dokha use across Arabian countries, stratified by gender, type of use, and use of specific smoking tools.<h4>Methods</h4>A systematic literature search was conducted in PubMed, Scopus, Web of Science, and Embase for studies published in English from inception to June 2025. Eligible studies reported prevalence estimates of Dokha use among any population subgroup in Arabian countries. Two independent reviewers screened studies, extracted data, and assessed methodological quality using the Joanna Briggs Institute checklist. Random-effects meta-analyses were performed to estimate pooled prevalence rates for current and lifetime Dokha use among males and females, as well as use of specific Dokha smoking tools. Data were analyzed using Comprehensive Meta-Analysis version 3.0.<h4>Results</h4>Out of 729 studies found, 12 studies were included, encompassing populations from multiple Arabian countries. Current Dokha use among females was extremely low (0.7%, 95% confidence interval [CI] = 0.1%-4.9%), whereas males exhibited substantially higher current use (14.6%, 95% CI = 7.9%-25.4%). Lifetime use followed similar trends, with a pooled prevalence of 9.1% (95% CI = 3.9%-20.0%) among females and 25.6% (95% CI = 10.8%-49.5%) among males. Use of specific Dokha smoking tools was reported at 7.3% (95% CI = 5.6%-9.4%) for current use and 15.8% (95% CI = 10.0%-24.0%) for lifetime use. Considerable heterogeneity was observed across studies, particularly among male users, reflecting differences in population, geography, and study methodology.<h4>Conclusion</h4>Dokha use in Arabian countries demonstrates pronounced gender disparities, with males showing substantially higher prevalence than females, which highlights the need for targeted public health interventions, surveillance, and culturally sensitive tobacco control strategies addressing Dokha use in this region.",
+   "datum": "2026",
+   "kategorie": "europepmc",
+   "doi": "10.1097/md.0000000000051453",
+   "k_abstract": 12
+  }
+ ],
+ "verworfen": [
+  {
+   "id": "2411.10878v1",
+   "titel": "Empowering Meta-Analysis: Leveraging Large Language Models for Scientific Synthesis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.17041v6",
+   "titel": "MetaSyn: A Benchmark for LLM Agents on Meta-Analysis Articles from Nature Portfolio",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.00539v1",
+   "titel": "A Call for Standardization and Validation of Text Style Transfer Evaluation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2405.01686v2",
+   "titel": "Automatically Extracting Numerical Results from Randomized Controlled Trials with Large La",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2305.09022v1",
+   "titel": "It Takes Two to Tango: Navigating Conceptualizations of NLP Tasks and Measurements of Perf",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1605.00223v1",
+   "titel": "Text-mining the NeuroSynth corpus using Deep Boltzmann Machines",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2111.01340v2",
+   "titel": "Adapting to the Long Tail: A Meta-Analysis of Transfer Learning Research for Language Unde",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2510.24003v2",
+   "titel": "META-RAG: Meta-Analysis-Inspired Evidence-Re-Ranking Method for Retrieval-Augmented Genera",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2008.06580v2",
+   "titel": "Adaptation Algorithms for Neural Network-Based Speech Recognition: An Overview",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2408.06062v3",
+   "titel": "On Tables with Numbers, with Numbers",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2605.23910v2",
+   "titel": "Document Classification Pattern Recognition via Information Fusion: A Systematic Review of",
+   "grund": "k = 139 ausserhalb 4..12"
+  },
+  {
+   "id": "2509.09544v3",
+   "titel": "MetaGraph: A Large-Scale Meta-Analysis of GenAI in Financial NLP (2022-2025)",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2602.10881v1",
+   "titel": "Diagnosing Structural Failures in LLM-Based Evidence Extraction for Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2011.05233v2",
+   "titel": "On the State of Social Media Data for Mental Health Research",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2602.05628v1",
+   "titel": "AI chatbots versus human healthcare professionals: a systematic review and meta-analysis o",
+   "grund": "k = 13 ausserhalb 4..12"
+  },
+  {
+   "id": "2403.06789v1",
+   "titel": "SPLADE-v3: New baselines for SPLADE",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2009.10684v3",
+   "titel": "Let's Stop Incorrect Comparisons in End-to-end Relation Extraction!",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2612.13658v1",
+   "titel": "A standardized schema for automated meta-analysis of white-matter tracts literature",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2507.00885v2",
+   "titel": "Scaling Laws Are Unreliable for Downstream Tasks: A Reality Check",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2501.15708v3",
+   "titel": "StaICC: Standardized Evaluation for Classification Task in In-context Learning",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2509.09728v1",
+   "titel": "A meta-analysis on the performance of machine-learning based language models for sentiment",
+   "grund": "k = 20 ausserhalb 4..12"
+  },
+  {
+   "id": "2507.15152v1",
+   "titel": "What Level of Automation is \"Good Enough\"? A Benchmark of Large Language Models for Meta-A",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2305.15048v1",
+   "titel": "Ranger: A Toolkit for Effect-Size Based Multi-Task Evaluation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2406.06608v6",
+   "titel": "The Prompt Report: A Systematic Survey of Prompt Engineering Techniques",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.01768v1",
+   "titel": "A Quantitative Review on Language Model Efficiency Research",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2302.13795v1",
+   "titel": "ChatGPT: A Meta-Analysis after 2.5 Months",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2107.02173v3",
+   "titel": "Is Automated Topic Model Evaluation Broken?: The Incoherence of Coherence",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2504.14891v1",
+   "titel": "Retrieval Augmented Generation Evaluation in the Era of Large Language Models: A Comprehen",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2110.03618v2",
+   "titel": "Causal Direction of Data Collection Matters: Implications of Causal and Anticausal Learnin",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2507.05288v1",
+   "titel": "A Survey on Proactive Defense Strategies Against Misinformation in Large Language Models",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2411.06657v2",
+   "titel": "Renaissance: Investigating the Pretraining of Vision-Language Encoders",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2508.18646v3",
+   "titel": "Beyond Benchmarks: LLM Evaluation with an Anthropomorphic and Lifecycle-oriented Roadmap",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2502.13162v1",
+   "titel": "ShieldLearner: A New Paradigm for Jailbreak Attack Defense in LLMs",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2305.14239v3",
+   "titel": "On Learning to Summarize with Large Language Models as References",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2409.12183v3",
+   "titel": "To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning",
+   "grund": "k = 100 ausserhalb 4..12"
+  },
+  {
+   "id": "2407.21792v3",
+   "titel": "Safetywashing: Do AI Safety Benchmarks Actually Measure Safety Progress?",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1411.3315v1",
+   "titel": "Statistically Significant Detection of Linguistic Change",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1206.5851v1",
+   "titel": "A meta-analysis of state-of-the-art electoral prediction from Twitter data",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2506.06950v1",
+   "titel": "What Makes a Good Natural Language Prompt?",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.10607v1",
+   "titel": "Causal Ensemble Agent: Hierarchical Causal Discovery with LLM-guided Expert Reweighting",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2309.05021v1",
+   "titel": "Chat2Brain: A Method for Mapping Open-Ended Semantic Queries to Brain Activation Maps",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2608.23421v2",
+   "titel": "A Comprehensive Analysis of Arabic Natural Language Processing Research: Trends, Topic Evo",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.10287v1",
+   "titel": "When Metrics Disagree: A Meta-Analysis of Knowledge-Graph-Completion Model Benchmarking",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1510.06786v2",
+   "titel": "Freshman or Fresher? Quantifying the Geographic Variation of Internet Language",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1703.04081v2",
+   "titel": "Feature overwriting as a finite mixture process: Evidence from comprehension data",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2509.09871v1",
+   "titel": "Emulating Public Opinion: A Proof-of-Concept of AI-Generated Synthetic Survey Responses fo",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.30085v2",
+   "titel": "Tastes without distinction: silicon samples and the synthetic construction of tastes",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2608.19201v1",
+   "titel": "Automatic bioinformatic software named entity recognition from literature",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2406.14358v1",
+   "titel": "The neural correlates of logical-mathematical symbol systems processing resemble that of s",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2309.00312v4",
+   "titel": "Insights Into the Nutritional Prevention of Macular Degeneration based on a Comparative To",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2610.08544v1",
+   "titel": "How High Is 0.6? Floors, Ceilings, and Headroom in Interpretability Probing",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.10123v1",
+   "titel": "Training-Free Cross-Lingual Dysarthria Severity Assessment via Phonological Subspace Analy",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2112.05780v1",
+   "titel": "A Scoping Review of Publicly Available Language Tasks in Clinical Natural Language Process",
+   "grund": "k = 35 ausserhalb 4..12"
+  },
+  {
+   "id": "2603.26707v1",
+   "titel": "The Cognitive Divergence: AI Context Windows, Human Attention Decline, and the Delegation ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2004.06222v1",
+   "titel": "Cascade Neural Ensemble for Identifying Scientifically Sound Articles",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2605.09618v1",
+   "titel": "Statistical Scouting Finds Debate-Safe but Not Debate-Useful Cases: A Matched-Ceiling Stud",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2407.09387v1",
+   "titel": "Meta-Analysis with Untrusted Data",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2511.21092v1",
+   "titel": "MNM : Multi-level Neuroimaging Meta-analysis with Hyperbolic Brain-Text Representations",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.15369v1",
+   "titel": "A Meta-analytical Comparison of Naive Bayes and Random Forest for Software Defect Predicti",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2206.07565v1",
+   "titel": "A Meta-Analysis of Distributionally-Robust Models",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2305.06886v2",
+   "titel": "A Category-theoretical Meta-analysis of Definitions of Disentanglement",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2504.20113v1",
+   "titel": "Transforming Evidence Synthesis: A Systematic Review of the Evolution of Automated Meta-An",
+   "grund": "k = 54 ausserhalb 4..12"
+  },
+  {
+   "id": "2404.15746v1",
+   "titel": "Collaborative Heterogeneous Causal Inference Beyond Meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2006.12166v3",
+   "titel": "Open Source Software for Efficient and Transparent Reviews",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2305.12571v1",
+   "titel": "Reproducibility Requires Consolidated Artifacts",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2209.10485v1",
+   "titel": "Towards a Standardised Performance Evaluation Protocol for Cooperative MARL",
+   "grund": "k = 75 ausserhalb 4..12"
+  },
+  {
+   "id": "2411.02426v2",
+   "titel": "Diagnostic performance of deep learning for predicting glioma isocitrate dehydrogenase and",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2605.04410v1",
+   "titel": "Evaluation Cards for XAI Metrics",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2301.05815v1",
+   "titel": "First Three Years of the International Verification of Neural Networks Competition (VNN-CO",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2601.10089v1",
+   "titel": "Bayesian Meta-Analyses Could Be More: A Case Study in Trial of Labor After a Cesarean-sect",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2008.12683v1",
+   "titel": "Machine Learning and Meta-Analysis Approach to Identify Patient Comorbidities and Symptoms",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2312.13033v1",
+   "titel": "Explainable artificial intelligence approaches for brain-computer interfaces: a review and",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2404.05762v1",
+   "titel": "Evaluating the Effectiveness of Artificial Intelligence in Predicting Adverse Drug Reactio",
+   "grund": "k = 17 ausserhalb 4..12"
+  },
+  {
+   "id": "2410.16870v2",
+   "titel": "Federated Causal Inference: Multi-Study ATE Estimation beyond Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2104.08188v1",
+   "titel": "I Find Your Lack of Uncertainty in Computer Vision Disturbing",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2301.12246v4",
+   "titel": "A Closer Look at Few-shot Classification Again",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2412.20512v1",
+   "titel": "Dive into Time-Series Anomaly Detection: A Decade Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.09633v10",
+   "titel": "The False Dawn: Reevaluating Google's Reinforcement Learning for Chip Macro Placement",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2309.14715v1",
+   "titel": "Explaining Deep Face Algorithms through Visualization: A Survey",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1812.01074v1",
+   "titel": "Distilling Information from a Flood: A Possibility for the Use of Meta-Analysis and System",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2111.03122v2",
+   "titel": "Functional connectivity ensemble method to enhance BCI performance (FUCONE)",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2003.03033v1",
+   "titel": "What is the State of Neural Network Pruning?",
+   "grund": "k = 81 ausserhalb 4..12"
+  },
+  {
+   "id": "2501.10273v1",
+   "titel": "SEANN: A Domain-Informed Neural Network for Epidemiological Insights",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2505.02238v1",
+   "titel": "Federated Causal Inference in Healthcare: Methods, Challenges, and Applications",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2304.00420v1",
+   "titel": "Experimentation Platforms Meet Reinforcement Learning: Bayesian Sequential Decision-Making",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2508.07914v1",
+   "titel": "Meta Off-Policy Estimation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2609.01090v3",
+   "titel": "Modelpedia: A Catalog of Model Findings for the Meta-Science of AI",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2601.18685v6",
+   "titel": "LLAMA LIMA: A Living Meta-Analysis on the Effects of Generative AI on Learning Mathematics",
+   "grund": "k = 37 ausserhalb 4..12"
+  },
+  {
+   "id": "2211.15476v1",
+   "titel": "Meta-analysis of individualized treatment rules via sign-coherency",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2109.13814v1",
+   "titel": "Text2Brain: Synthesis of Brain Activation Maps from Free-form Text Query",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2407.15220v1",
+   "titel": "Privacy-Preserving Multi-Center Differential Protein Abundance Analysis with FedProt",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2208.07734v7",
+   "titel": "Data Augmentation is a Hyperparameter: Cherry-picked Self-Supervision for Unsupervised Ano",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2107.09545v1",
+   "titel": "Predicting Driver Takeover Time in Conditionally Automated Driving",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.09656v1",
+   "titel": "Fairboard: a quantitative framework for equity assessment of healthcare models",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2601.14609v2",
+   "titel": "Communication-efficient distributed hazard difference estimation for heterogeneous multi-s",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2308.03821v1",
+   "titel": "Distributionally Robust Classification on a Data Budget",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1708.07178v1",
+   "titel": "Massively-Parallel Feature Selection for Big Data",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2208.00840v1",
+   "titel": "A Transformer-based Neural Language Model that Synthesizes Brain Activation Maps from Free",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2112.06459v1",
+   "titel": "Machine Learning-Based Heart Disease Diagnosis: A Systematic Literature Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1409.0768v1",
+   "titel": "A Novel Semi-Supervised Algorithm for Rare Prescription Side Effect Discovery",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2111.12071v1",
+   "titel": "Minimizing subject-dependent calibration for BCI with Riemannian transfer learning",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2010.01149v1",
+   "titel": "Evaluating Progress on Machine Learning for Longitudinal Electronic Healthcare Data",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2505.09643v1",
+   "titel": "A Computational Approach to Epilepsy Treatment: An AI-optimized Global Natural Product Pre",
+   "grund": "k = 48 ausserhalb 4..12"
+  },
+  {
+   "id": "2411.10053v1",
+   "titel": "That Chip Has Sailed: A Critique of Unfounded Skepticism Around AI for Chip Design",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.00369v1",
+   "titel": "Quantifying the Salience of Geo-Cultural Values for Pluralistic Safety Alignment",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2406.16045v1",
+   "titel": "Combine and Conquer: A Meta-Analysis on Data Shift and Out-of-Distribution Detection",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2006.15680v1",
+   "titel": "Modeling Generalization in Machine Learning: A Methodological and Computational Study",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2307.01984v1",
+   "titel": "The KiTS21 Challenge: Automatic segmentation of kidneys, renal tumors, and renal cysts in ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2510.15487v1",
+   "titel": "AI and analytics in sports: Leveraging BERTopic to map the past and chart the future",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2410.08308v1",
+   "titel": "Machine Learning for Missing Value Imputation",
+   "grund": "k = 100 ausserhalb 4..12"
+  },
+  {
+   "id": "2303.04693v2",
+   "titel": "A path in regression Random Forest looking for spatial dependence: a taxonomy and a system",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2308.08060v1",
+   "titel": "Robust Bayesian Tensor Factorization with Zero-Inflated Poisson Model and Consensus Aggreg",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2603.05149v1",
+   "titel": "Federated Causal Discovery Across Heterogeneous Datasets under Latent Confounding",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2001.10092v1",
+   "titel": "Objective Social Choice: Using Auxiliary Information to Improve Voting Outcomes",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2509.18141v1",
+   "titel": "KM-GPT: An Automated Pipeline for Reconstructing Individual Patient Data from Kaplan-Meier",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2002.06716v2",
+   "titel": "Predicting trends in the quality of state-of-the-art neural networks without access to tra",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2302.02406v1",
+   "titel": "Pre-screening breast cancer with machine learning and deep learning",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2404.15319v1",
+   "titel": "The largest EEG-based BCI reproducibility study for open science: the MOABB benchmark",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2401.05322v2",
+   "titel": "A Large-Scale Analysis on the Use of Arrival Time Prediction for Automated Shuttle Service",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2107.09543v2",
+   "titel": "Data synthesis and adversarial networks: A review and meta-analysis in cancer imaging",
+   "grund": "k = 164 ausserhalb 4..12"
+  },
+  {
+   "id": "2209.13708v3",
+   "titel": "Falsification before Extrapolation in Causal Effect Estimation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2304.15004v2",
+   "titel": "Are Emergent Abilities of Large Language Models a Mirage?",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2503.22686v1",
+   "titel": "Truth in Text: A Meta-Analysis of ML-Based Cyber Information Influence Detection Approache",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.02656v2",
+   "titel": "Transfer Learning for Meta-analysis Under Covariate Shift",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2608.15282v1",
+   "titel": "Earth Observation Foundation Models for Terrestrial Ecohydrology: From Representation Lear",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2412.04749v1",
+   "titel": "Machine learning algorithms to predict the risk of rupture of intracranial aneurysms: a sy",
+   "grund": "k = 20 ausserhalb 4..12"
+  },
+  {
+   "id": "2506.16636v1",
+   "titel": "Latent Noise Injection for Private and Statistically Aligned Synthetic Data Generation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2402.05645v1",
+   "titel": "Investigating Reproducibility in Deep Learning-Based Software Fault Prediction",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1503.01158v2",
+   "titel": "A Meta-Analysis of the Anomaly Detection Problem",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2611.27158v3",
+   "titel": "FM4SAR-Bench 1.0: Towards A Fair Benchmark for Evaluating Foundation Models for SAR Image ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2006.04599v6",
+   "titel": "Disparate Impact of Artificial Intelligence Bias in Ridehailing Economy's Price Discrimina",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2607.22980v3",
+   "titel": "Bayesian Complete-Pooling in Cross-Subject Classification for Motor Imagery Electroencepha",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2208.10536v2",
+   "titel": "A Meta-Analysis of Solar Forecasting Based on Skill Score",
+   "grund": "k = 320 ausserhalb 4..12"
+  },
+  {
+   "id": "2608.26500v1",
+   "titel": "Systematic Literature Review of Machine Learning Models and Applications for Text Recognit",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2611.07124v1",
+   "titel": "Machine Learning for Live-Birth Prediction After IVF/ICSI From Structured Clinical Data: A",
+   "grund": "k = 48 ausserhalb 4..12"
+  },
+  {
+   "id": "2006.12559v2",
+   "titel": "Artificial Intelligence-Assisted Energy and Thermal Comfort Control for Sustainable Buildi",
+   "grund": "k = 77 ausserhalb 4..12"
+  },
+  {
+   "id": "2601.21026v2",
+   "titel": "Diffusion-based Annealed Boltzmann Generators : benefits, pitfalls and hopes",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2610.04671v1",
+   "titel": "Asking the Crowd the Right Question: Bias-Cancelling Weights for Federated Learning",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1206.2742v1",
+   "titel": "Online open neuroimaging mass meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2505.20310v2",
+   "titel": "Manalyzer: End-to-end Automated Meta-analysis with Multi-agent System",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.02678v1",
+   "titel": "Eligibility-Aware Evidence Synthesis: An Agentic Framework for Clinical Trial Meta-Analysi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.07999v3",
+   "titel": "Artificial intelligence in digital pathology: a systematic review and meta-analysis of dia",
+   "grund": "k = 48 ausserhalb 4..12"
+  },
+  {
+   "id": "2607.03951v2",
+   "titel": "Why3-py: A Tool for Formal Verification of Hypothesis Testing and Meta-Analysis in Python",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2607.24749v1",
+   "titel": "Game AI Not Fun? A Scoping Review and Meta-Analysis on the Differences in Enjoyment betwee",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2012.01303v2",
+   "titel": "Complex Coordinate-Based Meta-Analysis with Probabilistic Programming",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2508.13207v1",
+   "titel": "Utilizing the RAIN method and Graph SAGE Model to Identify Effective Drug Combinations for",
+   "grund": "k = 61 ausserhalb 4..12"
+  },
+  {
+   "id": "2303.13799v1",
+   "titel": "Converging Measures and an Emergent Model: A Meta-Analysis of Human-Automation Trust Quest",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2607.15247v1",
+   "titel": "AutoSynthesis: An agentic system for automated meta-analysis",
+   "grund": "k = 28 ausserhalb 4..12"
+  },
+  {
+   "id": "2505.17961v4",
+   "titel": "Federated Causal Inference from Multi-Site Observational Data via Propensity Score Aggrega",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2609.35089v3",
+   "titel": "Can Generative AI Automate Data Extraction for Meta-Analysis? A Case Study on Intercroppin",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2610.42001v1",
+   "titel": "AutoAnalysis: An automated, self-updating meta-analysis of human-AI collaboration",
+   "grund": "k = 420 ausserhalb 4..12"
+  },
+  {
+   "id": "2606.28363v1",
+   "titel": "meta-pipe: An LLM-agent pipeline for end-to-end automated systematic review and meta-analy",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2305.08093v1",
+   "titel": "AI for Agile development: a Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2509.21542v1",
+   "titel": "Psychological and behavioural responses in human-agent vs. human-human interactions: a sys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2505.17241v1",
+   "titel": "Generative AI and Creativity: A Systematic Literature Review and Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.16537v1",
+   "titel": "Robustifying and Selecting Cohort-Appropriate Prognostic Models under Distributional Shift",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.05206v1",
+   "titel": "Ontology-constrained multi-LLM scoring of hypothesis support in the predictive processing ",
+   "grund": "k = 31 ausserhalb 4..12"
+  },
+  {
+   "id": "2608.01711v1",
+   "titel": "Constructing Executable Analytical Knowledge Representations for Meta-Analysis Synthesis U",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2504.01366v1",
+   "titel": "Virtual Reality and Artificial Intelligence as Psychological Countermeasures in Space and ",
+   "grund": "k = 19 ausserhalb 4..12"
+  },
+  {
+   "id": "2607.19941v1",
+   "titel": "A Framework of User Experience Principles for Human-AI Agent Interaction in the Workplace",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2112.12744v1",
+   "titel": "AI-based Reconstruction for Fast MRI -- A Systematic Review and Meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2307.02616v2",
+   "titel": "Federated Epidemic Surveillance",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2512.09085v2",
+   "titel": "Mental Models of Autonomy and Sentience Shape Reactions to AI",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2309.14617v1",
+   "titel": "Towards A Unified Utilitarian Ethics Framework for Healthcare Artificial Intelligence",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2504.13858v1",
+   "titel": "The Effect of Explainable AI-based Decision Support on Human Task Performance: A Meta-Anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2205.05126v2",
+   "titel": "A Meta-Analysis of the Utility of Explainable Artificial Intelligence in Human-AI Decision",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2206.11922v7",
+   "titel": "Worldwide AI Ethics: a review of 200 guidelines and recommendations for AI governance",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2501.04493v1",
+   "titel": "The Role of Machine Learning in Congenital Heart Disease Diagnosis: Datasets, Algorithms, ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2405.06087v2",
+   "titel": "When combinations of humans and AI are useful: A systematic review and meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2509.22725v2",
+   "titel": "A Meta-Analysis of LLM Effects on Students across Qualification, Socialisation, and Subjec",
+   "grund": "k = 188 ausserhalb 4..12"
+  },
+  {
+   "id": "2006.04161v1",
+   "titel": "An Empirical Meta-analysis of the Life Sciences (Linked?) Open Data on the Web",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2510.26812v1",
+   "titel": "Impact of clinical decision support systems (cdss) on clinical outcomes and healthcare del",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.01774v2",
+   "titel": "RE-centric Recommendations for the Development of Trustworthy(er) Autonomous Systems",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2508.18091v1",
+   "titel": "Teaching LLMs to Think Mathematically: A Critical Study of Decision-Making via Optimizatio",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2407.16895v1",
+   "titel": "(Unfair) Norms in Fairness Research: A Meta-Analysis",
+   "grund": "k = 139 ausserhalb 4..12"
+  },
+  {
+   "id": "2306.16171v1",
+   "titel": "A systematic literature review on source code similarity measurement and clone detection: ",
+   "grund": "k = 136 ausserhalb 4..12"
+  },
+  {
+   "id": "2504.02058v1",
+   "titel": "Epistemic Closure and the Irreversibility of Misalignment: Modeling Systemic Barriers to A",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2610.09693v1",
+   "titel": "A Tale of Two Error Categories: Exploring Concealed Trade-Offs in the Errors of Automated ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2211.11332v1",
+   "titel": "OPTION: OPTImization Algorithm Benchmarking ONtology",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2403.08944v1",
+   "titel": "Language-based game theory in the age of artificial intelligence",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2511.13143v1",
+   "titel": "SoK: The Last Line of Defense: On Backdoor Defense Evaluation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2511.16660v3",
+   "titel": "Cognitive Foundations for Reasoning and Their Manifestation in LLMs",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2609.15624v1",
+   "titel": "Beyond AI Literacy: A Structured Review and Exploratory Meta-Analysis of Measures for Comp",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2610.33592v1",
+   "titel": "Auditing evaluation artifacts and data leakage in large language model systems for rare di",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2209.15137v3",
+   "titel": "Generalizable machine learning for stress monitoring from wearable devices: A systematic l",
+   "grund": "k = 24 ausserhalb 4..12"
+  },
+  {
+   "id": "2611.27713v1",
+   "titel": "MetaRigor: From Agentic Automation to Verifiable End-to-End Meta-Analysis Through Scientif",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.12875v2",
+   "titel": "AISafetyBenchExplorer: A Metric-Aware Catalogue of AI Safety Benchmarks Reveals Fragmented",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2207.14294v2",
+   "titel": "Knowledge-Driven Mechanistic Enrichment of the Preeclampsia Ignorome",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2206.14153v1",
+   "titel": "Multi-Fault Diagnosis Of Industrial Rotating Machines Using Data-Driven Approach: A Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2302.04739v3",
+   "titel": "MetaExplorer: Facilitating Reasoning with Epistemic Uncertainty in Meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2109.04661v1",
+   "titel": "Sixteen Years of Phishing User Studies: What Have We Learned?",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2411.15583v1",
+   "titel": "Exploring Viewing Modalities in Cinematic Virtual Reality: A Systematic Review and Meta-An",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2503.15503v1",
+   "titel": "Impact of Extended Reality on Robot-Assisted Surgery Training",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2101.08123v1",
+   "titel": "Technological Competence is a Precondition for Effective Implementation of Virtual Reality",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "0908.3523v1",
+   "titel": "Cognitive Dimensions Analysis of Interfaces for Information Seeking",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2405.18667v1",
+   "titel": "Non-Driving-Related Tasks Influencing Drivers' Takeover Time: A Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2512.13253v3",
+   "titel": "Human learning is an understudied but promising lever for boosting human--AI synergy",
+   "grund": "k = 74 ausserhalb 4..12"
+  },
+  {
+   "id": "2112.10811v1",
+   "titel": "The PUEVA Inventory: A Toolkit to Evaluate the Personality, Usability and Enjoyability of ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1912.08558v1",
+   "titel": "Multi-display Visual Analysis: Model, Interface, and Layout Computation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1801.05469v1",
+   "titel": "ProvThreads: Analytic Provenance Visualization and Segmentation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2511.04997v1",
+   "titel": "Do intelligent tutoring systems benefit K-12 students? A meta-analysis and evaluation of h",
+   "grund": "k = 18 ausserhalb 4..12"
+  },
+  {
+   "id": "1910.13602v3",
+   "titel": "Paths Explored, Paths Omitted, Paths Obscured: Decision Points & Selective Reporting in En",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2411.12674v1",
+   "titel": "OrigamiPlot: An R Package and Shiny Web App Enhanced Visualizations for Multivariate Data",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1908.05901v1",
+   "titel": "Evaluating User Perception of Multi-Factor Authentication: A Systematic Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2606.16651v1",
+   "titel": "Mapping the Design Space for Youth Social Media: A Framework Centered on Friendship Buildi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1609.01017v1",
+   "titel": "Crowdsourcing Information Extraction for Biomedical Systematic Reviews",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2408.12736v1",
+   "titel": "Impact of Usability Mechanisms: A Family of Experiments on Efficiency, Effectiveness and U",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2404.18989v1",
+   "titel": "Cyberbully and Online Harassment: Issues Associated with Digital Wellbeing",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2105.05343v3",
+   "titel": "Electrotactile feedback applications for hand and arm interactions: A systematic review, m",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2307.10513v2",
+   "titel": "Technology in Association With Mental Health: Meta-ethnography",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2409.04616v1",
+   "titel": "From Data Dump to Digestible Chunks: Automated Segmentation and Summarization of Provenanc",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2603.01189v1",
+   "titel": "Agent-Based Simulation of Trust Development in Human-Robot Teams: An Empirically-Validated",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2605.04779v1",
+   "titel": "A meta-analysis of the effect of generative AI on productivity and learning in programming",
+   "grund": "k = 27 ausserhalb 4..12"
+  },
+  {
+   "id": "2502.13294v2",
+   "titel": "The \"Who\", \"What\", and \"How\" of Responsible AI Governance: A Systematic Review and Meta-An",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2402.16558v2",
+   "titel": "Open Your Ears and Take a Look: A State-of-the-Art Report on the Integration of Sonificati",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2611.24823v1",
+   "titel": "One size does not fit all: session-specific effects of deep brain stimulation on hand-moto",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1603.01523v1",
+   "titel": "Collecting Examples for Instance-Spanning Constraints",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2412.12634v1",
+   "titel": "Replications, Revisions, and Reanalyses: Managing Variance Theories in Software Engineerin",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1807.06809v3",
+   "titel": "Comparing Techniques for Aggregating Interrelated Replications in Software Engineering",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2205.01163v2",
+   "titel": "Paving the Way for Mature Secondary Research: The Seven Types of Literature Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1812.01954v1",
+   "titel": "Closing the gap between software engineering education and industrial needs",
+   "grund": "k = 33 ausserhalb 4..12"
+  },
+  {
+   "id": "2001.01424v1",
+   "titel": "Cross-Dataset Design Discussion Mining",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1802.04580v1",
+   "titel": "Replication studies considered harmful",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1712.00675v1",
+   "titel": "The impact of software complexity on cost and quality - A comparative analysis between Ope",
+   "grund": "k = 57 ausserhalb 4..12"
+  },
+  {
+   "id": "2310.20160v1",
+   "titel": "On the Relationship between Code Verifiability and Understandability",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.22653v1",
+   "titel": "Verifier Warnings Do Not Improve Comprehensibility Prediction",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2505.00144v1",
+   "titel": "When Deep Learning Meets Information Retrieval-based Bug Localization: A Survey",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2207.08436v1",
+   "titel": "Software Artifact Mining in Software Engineering Conferences: A Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2011.02861v1",
+   "titel": "Comparing the Results of Replications in Software Engineering",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1907.12027v4",
+   "titel": "A Systematic Review of Unsupervised Learning Techniques for Software Defect Prediction",
+   "grund": "k = 16 ausserhalb 4..12"
+  },
+  {
+   "id": "2508.15941v1",
+   "titel": "A Systematic Literature Review of Machine Learning Approaches for Migrating Monolithic Sys",
+   "grund": "k = 81 ausserhalb 4..12"
+  },
+  {
+   "id": "2007.12520v1",
+   "titel": "An Empirical Validation of Cognitive Complexity as a Measure of Source Code Understandabil",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2212.00505v1",
+   "titel": "An Extended Model of Software Configuration",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2011.11942v1",
+   "titel": "A Family of Experiments on Test-Driven Development",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2302.06065v1",
+   "titel": "A Systematic Literature Review of Explainable AI for Software Engineering",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2011.04137v1",
+   "titel": "Automated data extraction of bar chart raster images",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1508.04066v2",
+   "titel": "Web Content Extraction - a Meta-Analysis of its Past and Thoughts on its Future",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2203.05430v1",
+   "titel": "Overview of LiLAS 2021 -- Living Labs for Academic Search",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1904.09171v2",
+   "titel": "Critically Examining the \"Neural Hype\": Weak Baselines and the Additivity of Effectiveness",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1709.02261v3",
+   "titel": "Extracting data from vector figures in scholarly articles",
+   "grund": "k = 136 ausserhalb 4..12"
+  },
+  {
+   "id": "2008.01189v1",
+   "titel": "A Self-Assessing Compilation Based Search Approach for Analytical Research and Data Retrie",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2311.07878v4",
+   "titel": "Evaluating LLMs on Document-Based QA: Exact Answer Selection and Numerical Extraction usin",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2306.17614v1",
+   "titel": "Outcome-based Evaluation of Systematic Review Automation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1503.07990v3",
+   "titel": "Estimating a common covariance matrix for network meta-analysis of gene expression dataset",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2002.09261v1",
+   "titel": "NeuroQuery: comprehensive meta-analysis of human brain mapping",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2406.04150v1",
+   "titel": "A novel robust meta-analysis model using the $t$ distribution for outlier accommodation an",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1909.10700v2",
+   "titel": "Trimmed Constrained Mixed Effects Models: Formulations and Algorithms",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2404.09353v1",
+   "titel": "A Unified Combination Framework for Dependent Tests with Applications to Microbiome Associ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1912.11928v2",
+   "titel": "Meta-analysis of heterogeneous data: integrative sparse regression in high-dimensions",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1004.1341v1",
+   "titel": "Algebraic Comparison of Partial Lists in Bioinformatics",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1712.06006v1",
+   "titel": "How well does your sampler really work?",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1506.05446v2",
+   "titel": "Communication-Efficient False Discovery Rate Control via Knockoff Aggregation",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2604.21994v2",
+   "titel": "Contrast-Space Projection for Network Meta-Analysis: An Exact and Invariant Study-Based De",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2310.08410v1",
+   "titel": "Evaluation of ChatGPT-Generated Medical Responses: A Systematic Review and Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1209.5375v2",
+   "titel": "Improving accuracy and power with transfer learning using a meta-analytic database",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1711.11034v1",
+   "titel": "Wisdom of the crowd from unsupervised dimension reduction",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2607.05692v1",
+   "titel": "Exact computation of posterior distribution of mixture weights in hierarchical Bayesian mo",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "2003.05405v1",
+   "titel": "Fine-grain atlases of functional modes for fMRI analysis",
+   "grund": "k = 27 ausserhalb 4..12"
+  },
+  {
+   "id": "2608.12885v1",
+   "titel": "Distinguishing case-mix from context heterogeneity in prognostic regression model synthesi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "1508.07678v1",
+   "titel": "Online Model Evaluation in a Large-Scale Computational Advertising Platform",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13680915",
+   "titel": "Moxibustion for depression: A meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13748921",
+   "titel": "A Superior Spermatic Cord Denervation Technique?: A Meta-Analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13724984",
+   "titel": "The Cognitive Functions of Youth With Obesity: A Meta-Analysis.",
+   "grund": "k = 22 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13788337",
+   "titel": "Implication of the ADCY1 Gene in Lithium Response in Bipolar Disorder by Genome-Wide Assoc",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13776590",
+   "titel": "Resistance Exercise Training for Depressive Symptoms: A Meta-Analysis and Meta-Regression ",
+   "grund": "k = 57 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13656202",
+   "titel": "Post-Stroke Depression and Determinants in Ethiopia; A Systematic Review and Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13750791",
+   "titel": "Post-stroke functional independence after brain stimulation: meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13685952",
+   "titel": "Antibiotic therapy for pelvic inflammatory disease: a network meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13780418",
+   "titel": "Neurotransmitter and Transcriptomic Basis of Gray Matter Volume Abnormalities in Alzheimer",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13675452",
+   "titel": "SOX10 Expression in Primary Salivary Gland Tumors: A Meta-Analysis.",
+   "grund": "k = 35 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13749457",
+   "titel": "Whole-grain consumption and cardiometabolic risk: a meta-analysis of randomized trials.",
+   "grund": "k = 101 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13774382",
+   "titel": "Patient-specific customized titanium mesh for alveolar bone regeneration: a systematic rev",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13643161",
+   "titel": "The economic returns to citizenship: Evidence from a meta-analysis.",
+   "grund": "k = 31 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13774026",
+   "titel": "A systematic review and meta-analysis on neuropsychological measures in tauopathies.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13669527",
+   "titel": "Conservative Outcomes of Subtalar Dislocation: A Systematic Review and Meta-Analysis of th",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13477745",
+   "titel": "Phenotypic Flexibility in the City: A Meta-Analysis on Variation.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13817329",
+   "titel": "Association of FTO rs17817449 and LEPR rs1137101 Polymorphisms With Obesity and Type 2 Dia",
+   "grund": "k = 13 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13811975",
+   "titel": "Is CIP2A a biomarker for poor prognosis in cancer? - A systematic review with meta-analysi",
+   "grund": "k = 34 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13752517",
+   "titel": "Mitral regurgitation and all-cause mortality in acute heart failure: a meta-analysis.",
+   "grund": "k = 27 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13811360",
+   "titel": "Systematic review and meta-analysis of human patella sexual dimorphism.",
+   "grund": "k = 24 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13726952",
+   "titel": "Prognostic value of the systemic inflammation response index (SIRI) in glioma: A meta-anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13688708",
+   "titel": "Meta-Analysis: The Placebo Response in Modern Treatments for Cholestatic Pruritus: A Syste",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13651602",
+   "titel": "Machine Learning-Enabled Meta-Analysis of Bioengineering Micro- and Nanorobots.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13821090",
+   "titel": "Efficacy and Safety of Vernakalant for Cardioversion of Atrial Fibrillation (AF): A Meta-A",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13632830",
+   "titel": "Meta-analysis of Asymptomatic Monkeypox Virus Prevalence in Nonendemic Regions, 2022-2024.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13628180",
+   "titel": "The predictive value of early-pregnancy mean platelet volume for preeclampsia: A meta-anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13727260",
+   "titel": "Efficacy of ginger on chemotherapy-induced nausea and vomiting in breast cancer: A meta-an",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13681145",
+   "titel": "Repetitive transcranial magnetic stimulation for the treatment of restless legs syndrome: ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13810152",
+   "titel": "Coastal Wetland Restoration and Greenhouse Gas Pathways: A Global Meta-Analysis.",
+   "grund": "k = 82 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13712763",
+   "titel": "Meta-analysis of over 8,000 individuals from Hawai'i and Samoa for genetic associations to",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13655491",
+   "titel": "Network Meta-Analysis: Treatments for Acute Alcohol-Associated Hepatitis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13820268",
+   "titel": "The Public Health Significance of Free-Living Pathogenic Amoebae in Türkiye: A Systematic ",
+   "grund": "k = 19 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13813076",
+   "titel": "Epidemiology of unhealthy dietary patterns in Nigeria: a systematic review and meta-analys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13827968",
+   "titel": "Artificial Intelligence-Assisted Lung Tumor Detection: Systematic Review and Meta-Analysis",
+   "grund": "k = 22 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13813848",
+   "titel": "Peri-Ictal Imaging Abnormalities in Status Epilepticus: A Systematic Review and Meta-Analy",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13755500",
+   "titel": "Meta-Analysis of Comorbidities Among Hysteriform Disorders: Is Borderline Personality Diso",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13807251",
+   "titel": "Caffeine and Experimental Pain Sensitivity in Humans-Systematic Review and Meta-Analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13754856",
+   "titel": "Early pregnancy weight gain in pregnant women and the risk of gestational diabetes: a dose",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13452009",
+   "titel": "Procrastination, stress, and self-rated health: A multi-sample meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13557920",
+   "titel": "Advancements in Immunotherapy for Lung Cancer: A Meta-Analysis of Clinical Trial Outcomes.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13624546",
+   "titel": "Dual Sensory Impairment and Depressive Symptoms: Association and Pathways in Three Cohorts",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13806153",
+   "titel": "Acute kidney injury and death in severe Plasmodium falciparum malaria: An individual patie",
+   "grund": "k = 14 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13621389",
+   "titel": "Unifying the spectrum: a framework for the meta-analysis of human skin tone scales.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13819958",
+   "titel": "Rituximab in mucous membrane pemphigoid: a systematic review and proportional meta-analysi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13727180",
+   "titel": "Cervicography for cervical cancer screening: A systematic review and meta-analysis.",
+   "grund": "k = 3 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13797234",
+   "titel": "Regulatory T cell-based therapies for acute lung injury: a systematic review and meta-anal",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13832785",
+   "titel": "QTc Prolongation and the Sympathoadrenal Response to Hypoglycaemia in Diabetes: A Systemat",
+   "grund": "k = 32 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13732565",
+   "titel": "Colonoscopy surveillance after colorectal cancer surgery: meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13817585",
+   "titel": "The Domain-Specific Effects of Lithium on Cognition in Bipolar Disorder: A Meta-Analysis b",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13746989",
+   "titel": "Early Acupuncture Following Thrombolysis in Acute Ischemic Stroke: A Meta-Analysis of Rand",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13691279",
+   "titel": "An Individual Meta-Analysis of Psychological Treatments for Mood and Personality Disorders",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13809536",
+   "titel": "Prognostic and diagnostic value of gelsolin in sepsis: a meta-analysis and systematic revi",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13541481",
+   "titel": "Graves' disease and bone mineral density: a meta-analysis and UK Biobank.",
+   "grund": "k = 14 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13563263",
+   "titel": "Cefepime and Mortality: A Systematic Review and Bayesian Meta-Analysis.",
+   "grund": "k = 73 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13502872",
+   "titel": "Efficacy and safety evaluation of adalimumab for psoriatic arthritis: A meta-analysis.",
+   "grund": "k = 17 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13638280",
+   "titel": "On the optimal sodium correction rate in hyponatraemia and clinical outcome: a meta-analys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13569472",
+   "titel": "Effectiveness of Obesity Management Education for Healthcare Professionals: A Rapid Review",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13721388",
+   "titel": "Prevalence of depression and anxiety among patients with Behçet's disease: a systematic re",
+   "grund": "k = 17 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13703713",
+   "titel": "The Correlation Between iNKT Cells and Malignant Tumors: A Meta-Analysis.",
+   "grund": "k = 62 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13695963",
+   "titel": "Moderators of metabolic threshold adaptations: a systematic review and meta-analysis.",
+   "grund": "k = 13 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13822665",
+   "titel": "Effectiveness of different methods of feticide: systematic review and meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13787682",
+   "titel": "Psychometric performance of the social phobia inventory (SPIN): A systematic review and me",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13766568",
+   "titel": "Predictors and prognostic impact of spontaneous portal vein thrombosis recanalization in c",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13829155",
+   "titel": "The correlation of micro-RNA 21 and atherosclerosis: A systematic review and meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13681091",
+   "titel": "Peritoneal catheter fixation versus nonfixation in open surgery: A meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13819247",
+   "titel": "Diagnostic Performance of Deep Learning Algorithms for Gastric Cancer: Systematic Review a",
+   "grund": "k = 19 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13810658",
+   "titel": "Role of Cardiac Magnetic Resonance in Predicting Response to Cardiac Resynchronization The",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13756824",
+   "titel": "The Hope Paradox: A Systematic Review and Meta-Analysis of the Association Between Hope an",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13794122",
+   "titel": "A genome-wide meta-analysis identifies a sex-specific genetic effect for platelet aggregat",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13794021",
+   "titel": "Model-Based Meta-Analysis of the Efficacy of Calcitonin Gene-Related Peptide-Targeting Mon",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13379731",
+   "titel": "The Association Between Mindfulness and Perceived Stress: A Meta-Analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13816826",
+   "titel": "The impact of high and low BMI on osteoporosis risk: a systematic review and meta-analysis",
+   "grund": "k = 22 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13657617",
+   "titel": "Chronic postsurgical pain following thyroidectomy: A systematic review and meta-analysis.",
+   "grund": "k = 16 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13788906",
+   "titel": "Estimating Culex species (Diptera: Culicidae) flight range: meta-analysis.",
+   "grund": "k = 57 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13654625",
+   "titel": "Telemedicine interventions after colorectal surgery: A systematic review and meta-analysis",
+   "grund": "k = 3 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13659930",
+   "titel": "Efficacy and Safety of Enlicitide in Hypercholesterolemia: A Systematic Review and Meta-An",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13551569",
+   "titel": "The Efficacy of Different Treatment Options in Cutaneous Sarcoidosis: A Meta-analysis of R",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13588879",
+   "titel": "Nerve anastomoses in the upper limb: an up-to-date meta-analysis.",
+   "grund": "k = 189 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13826983",
+   "titel": "Effects of AI Conversational Agents on Emotion Regulation: Systematic Review and Meta-Anal",
+   "grund": "k = 3 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13812298",
+   "titel": "Chinese patent medicines for lupus nephritis in adults: a multiple-treatment meta-analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13765395",
+   "titel": "Association of Dietary Factors with Nephrolithiasis: A Systematic Review and Meta-Analysis",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13832737",
+   "titel": "Cardiovascular Effects of GLP-1 Receptor Agonists Across Age Groups: An Updated Meta-Analy",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13544451",
+   "titel": "Alliance Ruptures and Psychotherapy Outcomes: A Multilevel Meta-Analysis of Their Associat",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13792612",
+   "titel": "Nonselective beta blockers and hepatic encephalopathy in liver cirrhosis: A meta-analysis ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13812191",
+   "titel": "Gene Mutations as Predictors of Distant Metastasis in Papillary Thyroid Carcinoma: A Syste",
+   "grund": "k = 33 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13680535",
+   "titel": "A Genome-Wide Meta-Analysis of Functional Dyspepsia in 1,168,899 Individuals Implicates Im",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13784739",
+   "titel": "Importance of the Quality of TME in Rectal Cancer Resection-A Systematic Review and Meta-A",
+   "grund": "k = 15 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13629781",
+   "titel": "Effects of acute Capsaicin analogue intake on athletic performance: a three-level meta-ana",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13642578",
+   "titel": "Migraine and the risk of glaucoma: a systematic review and meta-analysis.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13560040",
+   "titel": "Entrepreneurial Leadership in Business Organizations: A Systematic Review and Meta-Analysi",
+   "grund": "k = 83 ausserhalb 4..12"
+  },
+  {
+   "id": "PMC13693301",
+   "titel": "The effect of micronutrient supplementation on women's sexual desire: a systematic review ",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13418370",
+   "titel": "External Source Monitoring and Reality Monitoring: Meta-Analysis of fMRI Studies.",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13459647",
+   "titel": "Cardiovascular Disease (CVD) Risk in Women With Endometriosis: A Comprehensive Meta-Analys",
+   "grund": "keine Studienzahl im Abstract"
+  },
+  {
+   "id": "PMC13562215",
+   "titel": "The paddle effect on speed perception: A multilevel Bayesian meta-analysis.",
+   "grund": "k = 13 ausserhalb 4..12"
+  }
+ ]
+}

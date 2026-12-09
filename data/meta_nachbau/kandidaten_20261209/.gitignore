@@ -1,0 +1,3 @@
+# Rohantworten (arXiv-Atom, NCBI-efetch-XML, Europe-PMC-JSON) sind gross und
+# reproduzierbar; sie bleiben lokal und kommen nicht ins Repo.
+rohdaten/

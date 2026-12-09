@@ -1,0 +1,536 @@
+[
+ {
+  "id": "PMC13747248",
+  "titel": "Skeletal Effects of Slow Maxillary Expansion in Mixed Dentition Stage: A Systematic Review and Meta-Analysis.",
+  "k_abstract": 7,
+  "volltext_zeichen": 198963,
+  "tabellen": 7,
+  "referenzen": 57,
+  "pmids": 49,
+  "mit_pmcid": 13,
+  "offen_oa": 8,
+  "quote_pmcid": 0.2653061224489796,
+  "quote_oa": 0.16326530612244897,
+  "fehlend": [
+   {
+    "pmid": "9699403",
+    "titel": "Comparison of dental arch and arch perimeter changes between bonded rapid and slow maxilla"
+   },
+   {
+    "pmid": "7008619",
+    "titel": "The effects of maxillary expansion using a quad-helix appliance during the deciduous and m"
+   },
+   {
+    "pmid": "1627533",
+    "titel": "Three-dimensional evaluation of dentoskeletal changes after posterior cross-bite correctio"
+   },
+   {
+    "pmid": "8594094",
+    "titel": "Prevalence and distribution of selected occlusal characteristics in the US population, 198"
+   },
+   {
+    "pmid": "23631965",
+    "titel": "Three-dimensional assessment of buccal alveolar bone after rapid and slow maxillary expans"
+   },
+   {
+    "pmid": "27004835",
+    "titel": "Dental and skeletal effects of palatal expansion techniques: a systematic review of the cu"
+   },
+   {
+    "pmid": "29561655",
+    "titel": "Dimensional changes in the palate associated with slow maxillary expansion for early treat"
+   },
+   {
+    "pmid": "11174532",
+    "titel": "A comparison of dental and dentoalveolar changes between rapid palatal expansion and nicke"
+   },
+   {
+    "pmid": "21889076",
+    "titel": "Transverse dentoalveolar changes after slow maxillary expansion."
+   },
+   {
+    "pmid": "31643080",
+    "titel": "Updated guidance for trusted systematic reviews: a new edition of the Cochrane Handbook fo"
+   },
+   {
+    "pmid": "2593066",
+    "titel": "Early correction of posterior crossbite: biomechanical characteristics of the appliances."
+   },
+   {
+    "pmid": "17971351",
+    "titel": "Dentoskeletal effects of a removable appliance for expansion of the maxillary arch: a post"
+   },
+   {
+    "pmid": "10474101",
+    "titel": "A comparison of different treatment techniques for posterior crossbite in the mixed dentit"
+   },
+   {
+    "pmid": "12938847",
+    "titel": "Quantitative effects of a nickel-titanium palatal expander on skeletal and dental structur"
+   },
+   {
+    "pmid": "6758598",
+    "titel": "The effects of maxillary quad-helix appliance expansion on cephalometric measurements in g"
+   },
+   {
+    "pmid": "21195256",
+    "titel": "Treatment of posterior crossbite comparing 2 appliances: a community-based trial."
+   },
+   {
+    "pmid": "362931",
+    "titel": "Midpalatal suture opening during functional posterior cross-bite correction."
+   },
+   {
+    "pmid": "343597",
+    "titel": "Slow maxillary expansion. A clinical study of the skeletal versus dental response to low-m"
+   },
+   {
+    "pmid": "12958120",
+    "titel": "Measuring inconsistency in meta-analyses."
+   },
+   {
+    "pmid": "19732666",
+    "titel": "Treatment response and stability of slow maxillary expansion using Haas, hyrax, and quad-h"
+   }
+  ]
+ },
+ {
+  "id": "PMC13812393",
+  "titel": "Prediction models for biologic treatment response in Crohn's disease: a systematic review and meta-analysis.",
+  "k_abstract": 9,
+  "volltext_zeichen": 291220,
+  "tabellen": 3,
+  "referenzen": 75,
+  "pmids": 74,
+  "mit_pmcid": 42,
+  "offen_oa": 37,
+  "quote_pmcid": 0.5675675675675675,
+  "quote_oa": 0.5,
+  "fehlend": [
+   {
+    "pmid": "38782626",
+    "titel": "Spatial features of skip lesions in Crohn's disease."
+   },
+   {
+    "pmid": "40701562",
+    "titel": "ACG Clinical Guideline: Management of Crohn's Disease in Adults."
+   },
+   {
+    "pmid": "40681759",
+    "titel": "The global burden of inflammatory bowel disease: from 2025 to 2045."
+   },
+   {
+    "pmid": "37481117",
+    "titel": "Incidence, Prevalence, and Racial and Ethnic Distribution of Inflammatory Bowel Disease in"
+   },
+   {
+    "pmid": "33359090",
+    "titel": "STRIDE-II: An Update on the Selecting Therapeutic Targets in Inflammatory Bowel Disease (S"
+   },
+   {
+    "pmid": "41274746",
+    "titel": "AGA Living Clinical Practice Guideline on the Pharmacologic Management of Moderate-to-Seve"
+   },
+   {
+    "pmid": "42085631",
+    "titel": "Improvement in Health-Related Quality of Life in Patients with Moderate to Severe Crohn's "
+   },
+   {
+    "pmid": "39706209",
+    "titel": "Guselkumab in patients with moderately to severely active ulcerative colitis (QUASAR): pha"
+   },
+   {
+    "pmid": "38640937",
+    "titel": "Mechanisms and management of loss of response to anti-TNF therapy for patients with Crohn'"
+   },
+   {
+    "pmid": "34688373",
+    "titel": "Comparative efficacy and safety of biologic therapies for moderate-to-severe Crohn's disea"
+   },
+   {
+    "pmid": "33847351",
+    "titel": "Vedolizumab Clinical Decision Support Tool Predicts Efficacy of Vedolizumab But Not Usteki"
+   },
+   {
+    "pmid": "35977875",
+    "titel": "Predictive models assessing the response to ustekinumab highlight the value of therapeutic"
+   },
+   {
+    "pmid": "38320679",
+    "titel": "Biomarkers for Personalizing IBD Therapy: The Quest Continues."
+   },
+   {
+    "pmid": "38354499",
+    "titel": "Artificial intelligence image-based prediction models in IBD exhibit high risk of bias: A "
+   },
+   {
+    "pmid": "38604273",
+    "titel": "A brief step-by-step guide on conducting a systematic review and meta-analysis of prognost"
+   },
+   {
+    "pmid": "40010583",
+    "titel": "Assessing the quality of prediction models in health care using the Prediction model Risk "
+   },
+   {
+    "pmid": "28057641",
+    "titel": "A guide to systematic review and meta-analysis of prediction model performance."
+   },
+   {
+    "pmid": "27005575",
+    "titel": "PRESS Peer Review of Electronic Search Strategies: 2015 Guideline Statement."
+   },
+   {
+    "pmid": "26351386",
+    "titel": "A Matrix-based Model Predicts Primary Response to Infliximab in Crohn's Disease."
+   },
+   {
+    "pmid": "41499486",
+    "titel": "A Multimodal Feature Fusion Model for Predicting Secondary Loss of Response After Inflixim"
+   }
+  ]
+ },
+ {
+  "id": "PMC13753880",
+  "titel": "Safety and Efficacy of Efgartigimod for Generalized Myasthenia Gravis: A Systematic Review and Meta-Analysis.",
+  "k_abstract": 11,
+  "volltext_zeichen": 163710,
+  "tabellen": 5,
+  "referenzen": 44,
+  "pmids": 41,
+  "mit_pmcid": 20,
+  "offen_oa": 16,
+  "quote_pmcid": 0.4878048780487805,
+  "quote_oa": 0.3902439024390244,
+  "fehlend": [
+   {
+    "pmid": "28058794",
+    "titel": "Basics of meta-analysis: I<sup>2</sup> is not an absolute measure of heterogeneity."
+   },
+   {
+    "pmid": "8605939",
+    "titel": "Abnormally short serum half-lives of IgG in beta 2-microglobulin-deficient mice."
+   },
+   {
+    "pmid": "31048702",
+    "titel": "Myasthenia gravis."
+   },
+   {
+    "pmid": "26376969",
+    "titel": "Myasthenia gravis: subgroup classification and therapeutic strategies."
+   },
+   {
+    "pmid": "18436948",
+    "titel": "GRADE: an emerging consensus on rating quality of evidence and strength of recommendations"
+   },
+   {
+    "pmid": "38772072",
+    "titel": "Retrospective analysis of efgartigimod use in patients with double-seronegative generalize"
+   },
+   {
+    "pmid": "29266249",
+    "titel": "Myasthenia gravis: the role of complement at the neuromuscular junction."
+   },
+   {
+    "pmid": "31118245",
+    "titel": "Randomized phase 2 study of FcRn antagonist efgartigimod in generalized myasthenia gravis."
+   },
+   {
+    "pmid": "34146511",
+    "titel": "Safety, efficacy, and tolerability of efgartigimod in patients with generalised myasthenia"
+   },
+   {
+    "pmid": "29066163",
+    "titel": "Safety and efficacy of eculizumab in anti-acetylcholine receptor antibody-positive refract"
+   },
+   {
+    "pmid": "28062799",
+    "titel": "A Two-pronged Binding Mechanism of IgG to the Neonatal Fc Receptor Controls Complex Stabil"
+   },
+   {
+    "pmid": "8643606",
+    "titel": "The protection receptor for IgG catabolism is the beta2-microglobulin-containing neonatal "
+   },
+   {
+    "pmid": "38431900",
+    "titel": "The efficacy and safety of FcRn inhibitors in patients with myasthenia gravis: a systemati"
+   },
+   {
+    "pmid": "20438536",
+    "titel": "Comparing the autoantibody levels and clinical efficacy of double filtration plasmapheresi"
+   },
+   {
+    "pmid": "35088937",
+    "titel": "Meta-analysis of prevalence: I<sup>2</sup> statistic and how to deal with heterogeneity."
+   },
+   {
+    "pmid": "20171303",
+    "titel": "Preferred reporting items for systematic reviews and meta-analyses: the PRISMA statement."
+   },
+   {
+    "pmid": "33038125",
+    "titel": "Methodological quality of case series studies: an introduction to the JBI critical apprais"
+   },
+   {
+    "pmid": "35065040",
+    "titel": "Epidemiology, diagnostics, and biomarkers of autoimmune neuromuscular junction disorders."
+   },
+   {
+    "pmid": "17703228",
+    "titel": "FcRn: the neonatal Fc receptor comes of age."
+   },
+   {
+    "pmid": "37204031",
+    "titel": "Efficacy of innovative therapies in myasthenia gravis: A systematic review, meta-analysis "
+   }
+  ]
+ },
+ {
+  "id": "PMC13793648",
+  "titel": "Diagnostic Accuracy of Anti-Müllerian Hormone for Polycystic Ovary Syndrome: An Updated Systematic Review and Meta-Analysis.",
+  "k_abstract": 11,
+  "volltext_zeichen": 196801,
+  "tabellen": 2,
+  "referenzen": 109,
+  "pmids": 95,
+  "mit_pmcid": 37,
+  "offen_oa": 29,
+  "quote_pmcid": 0.3894736842105263,
+  "quote_oa": 0.30526315789473685,
+  "fehlend": [
+   {
+    "pmid": "27664216",
+    "titel": "The prevalence and phenotypic features of polycystic ovary syndrome: a systematic review a"
+   },
+   {
+    "pmid": "14688154",
+    "titel": "Revised 2003 consensus on diagnostic criteria and long-term health risks related to polycy"
+   },
+   {
+    "pmid": "37804097",
+    "titel": "Ultrasonographic criteria in the diagnosis of polycystic ovary syndrome: a systematic revi"
+   },
+   {
+    "pmid": "39218282",
+    "titel": "The additional value of ultrasound markers in the diagnosis of polycystic ovary syndrome."
+   },
+   {
+    "pmid": "40186490",
+    "titel": "Should anti-Müllerian hormone be a diagnosis criterion for polycystic ovary syndrome? An i"
+   },
+   {
+    "pmid": "26914398",
+    "titel": "The role of anti-Müllerian hormone in the pathogenesis and pathophysiological characterist"
+   },
+   {
+    "pmid": "38944177",
+    "titel": "Anti-müllerian hormone as a diagnostic biomarker for polycystic ovary syndrome and polycys"
+   },
+   {
+    "pmid": "38514450",
+    "titel": "Adolescents diagnosed with polycystic ovary syndrome under the Rotterdam criteria but not "
+   },
+   {
+    "pmid": "38906217",
+    "titel": "Comparison of Diagnosis Experiences of Adolescent and Young Adult Polycystic Ovary Syndrom"
+   },
+   {
+    "pmid": "26769302",
+    "titel": "Comparative assessment of five serum antimüllerian hormone assays for the diagnosis of pol"
+   },
+   {
+    "pmid": "34579824",
+    "titel": "Antimüllerian hormone to determine polycystic ovarian morphology."
+   },
+   {
+    "pmid": "38831323",
+    "titel": "Cut-off value for anti-Müllerian hormone in the diagnostic criteria for polycystic ovary s"
+   },
+   {
+    "pmid": "33185003",
+    "titel": "A prospective study of anti-mullerian hormone and other ovarian and adrenal hormones in ad"
+   },
+   {
+    "pmid": "31182353",
+    "titel": "Anti-Müllerian hormone as a diagnostic tool for PCOS under different diagnostic criteria i"
+   },
+   {
+    "pmid": "37791507",
+    "titel": "The anti-Müllerian hormone: A useful tool for diagnosis of Polycystic Ovary Syndrome."
+   },
+   {
+    "pmid": "29802450",
+    "titel": "The diagnosis of PCOS in young infertile women according to different diagnostic criteria:"
+   },
+   {
+    "pmid": "31208261",
+    "titel": "AMH in combination with SHBG for the diagnosis of polycystic ovary syndrome."
+   },
+   {
+    "pmid": "26523627",
+    "titel": "AMH MEASUREMENT VERSUS OVARIAN ULTRASOUND IN THE DIAGNOSIS OF POLYCYSTIC OVARY SYNDROME IN"
+   },
+   {
+    "pmid": "25040369",
+    "titel": "Polycystic ovary syndrome and anti-Müllerian hormone: role of insulin resistance, androgen"
+   },
+   {
+    "pmid": "22340740",
+    "titel": "Anti-Mullerian hormone serum level as a predictive marker of ovarian function in Taiwanese"
+   }
+  ]
+ },
+ {
+  "id": "PMC13811278",
+  "titel": "Effect of hyperthermic intraperitoneal chemotherapy on the risk of anastomotic leakage: meta-analysis.",
+  "k_abstract": 11,
+  "volltext_zeichen": 129747,
+  "tabellen": 2,
+  "referenzen": 49,
+  "pmids": 47,
+  "mit_pmcid": 23,
+  "offen_oa": 18,
+  "quote_pmcid": 0.48936170212765956,
+  "quote_oa": 0.3829787234042553,
+  "fehlend": [
+   {
+    "pmid": "32418122",
+    "titel": "Current insights into the metastasis of epithelial ovarian cancer - hopes and hurdles."
+   },
+   {
+    "pmid": "29342393",
+    "titel": "Hyperthermic Intraperitoneal Chemotherapy in Ovarian Cancer."
+   },
+   {
+    "pmid": "37672264",
+    "titel": "Hyperthermic Intraperitoneal Chemotherapy After Interval Cytoreductive Surgery for Patient"
+   },
+   {
+    "pmid": "37099280",
+    "titel": "Efficacy and Safety of Intraoperative Hyperthermic Intraperitoneal Chemotherapy for Locall"
+   },
+   {
+    "pmid": "36075393",
+    "titel": "NCCN Guidelines® Insights: Ovarian Cancer, Version 3.2022."
+   },
+   {
+    "pmid": "39755893",
+    "titel": "Risk Factors for Anastomotic Leakage: A Comprehensive Single-Center Analysis of Colorectal"
+   },
+   {
+    "pmid": "31659645",
+    "titel": "Predictors of Anastomotic Failure After Cytoreductive Surgery and Hyperthermic Intraperito"
+   },
+   {
+    "pmid": "41207949",
+    "titel": "The Clinical Presentation of Anastomotic Leakage Compared Between CRS-HIPEC and Convention"
+   },
+   {
+    "pmid": "28746154",
+    "titel": "Anastomotic Leakage and Chronic Presacral Sinus Formation After Low Anterior Resection: Re"
+   },
+   {
+    "pmid": "40199196",
+    "titel": "Anastomotic leakage in colorectal and ovarian cancer resections: A comparative cohort stud"
+   },
+   {
+    "pmid": "32206962",
+    "titel": "Anastomotic leak and cancer-specific outcomes after curative rectal cancer surgery: a syst"
+   },
+   {
+    "pmid": "42034008",
+    "titel": "Predictive features of anastomotic leakage after colorectal resection in complex multivisc"
+   },
+   {
+    "pmid": "27067160",
+    "titel": "Anastomotic leak predicts diminished long-term survival after resection for gastric and es"
+   },
+   {
+    "pmid": "30317492",
+    "titel": "Esophagojejunal anastomotic leakage following gastrectomy for gastric cancer."
+   },
+   {
+    "pmid": "32336025",
+    "titel": "Risk-of-bias VISualization (robvis): An R package and Shiny web app for visualizing risk-o"
+   },
+   {
+    "pmid": "12958120",
+    "titel": "Measuring inconsistency in meta-analyses."
+   },
+   {
+    "pmid": "40078561",
+    "titel": "Prophylactic hyperthermic intraperitoneal chemotherapy in patients with locally advanced g"
+   },
+   {
+    "pmid": "34247768",
+    "titel": "Anastomotic leak following interval debulking surgery with or without hyperthermic intrape"
+   },
+   {
+    "pmid": "33476595",
+    "titel": "Cytoreductive surgery plus hyperthermic intraperitoneal chemotherapy versus cytoreductive "
+   },
+   {
+    "pmid": "39549720",
+    "titel": "Hyperthermic intraperitoneal chemotherapy for recurrent ovarian cancer (CHIPOR): a randomi"
+   }
+  ]
+ },
+ {
+  "id": "PMC13747444",
+  "titel": "Prevalence of Dokha use in Arabian countries: A systematic review and meta-analysis.",
+  "k_abstract": 12,
+  "volltext_zeichen": 84390,
+  "tabellen": 1,
+  "referenzen": 43,
+  "pmids": 34,
+  "mit_pmcid": 25,
+  "offen_oa": 23,
+  "quote_pmcid": 0.7352941176470589,
+  "quote_oa": 0.6764705882352942,
+  "fehlend": [
+   {
+    "pmid": "24460251",
+    "titel": "Dokha: an emerging public health issue as a form of tobacco smoking in the middle East."
+   },
+   {
+    "pmid": "22901128",
+    "titel": "Acute effects of dokha smoking on the cardiovascular and respiratory systems among UAE mal"
+   },
+   {
+    "pmid": "24869584",
+    "titel": "JBI's Systematic Reviews: Study selection and critical appraisal."
+   },
+   {
+    "pmid": "21338195",
+    "titel": "Prevalence and pattern of dokha use among medical and allied health students in Ajman, Uni"
+   },
+   {
+    "pmid": "24708427",
+    "titel": "Prevalence of the tobacco product dokha among high school students in Dubai."
+   },
+   {
+    "pmid": "25684466",
+    "titel": "Prevalence of dokha use among secondary school students in Ajman, United Arab Emirates."
+   },
+   {
+    "pmid": "32043554",
+    "titel": "Evidence from the Lebanon Global School-based Student Health Survey on midwakh tobacco smo"
+   },
+   {
+    "pmid": "23958628",
+    "titel": "Tobacco in the Arab world: old and new epidemics amidst policy paralysis."
+   },
+   {
+    "pmid": "33414576",
+    "titel": "The association between gender roles and smoking initiation among women and adolescent gir"
+   },
+   {
+    "pmid": "27075769",
+    "titel": "The effects of waterpipe tobacco smoking on health outcomes: an updated systematic review "
+   },
+   {
+    "pmid": "19944918",
+    "titel": "Waterpipe tobacco and cigarette smoking: direct comparison of toxicant exposure."
+   }
+  ]
+ }
+]
