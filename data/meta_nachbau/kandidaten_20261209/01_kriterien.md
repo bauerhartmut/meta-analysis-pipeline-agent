@@ -73,7 +73,35 @@ Damit endet Phase 1 ohne Auswahl. Phase 2 bis 4 (isolierter Lauf,
 LLM-Extraktion, Audit) sind ohne Kandidaten nicht startbar; ein Lauf auf einem
 Kandidaten, der G2 verletzt, waere genau der Fehler aus `2512.01431`.
 
-## 5. Was das Gate oeffnen wuerde
+## 5. Zweite Runde: nur arXiv-Primaerstudien (Phase 1c)
+
+Entscheidung nach Abschnitt 4: Das Gate bleibt bei 100 %, aber der Suchraum
+wird auf Metaanalysen verengt, deren Primaerstudien arXiv-Papiere sind.
+`scripts/suche_arxiv_volltexte.py` hat deshalb die 397 arXiv-Treffer
+nachgeladen und im Volltext geprueft (PDF, `pdftotext -layout`).
+
+| Schritt | Ergebnis |
+|---|---:|
+| arXiv-Treffer mit Meta-/Review-Charakter | 258 |
+| PDF mit lesbarem Textlayer | 256 |
+| davon `k` im Fenster 4..12, `I^2` und Intervall gedruckt | **12** |
+| davon mit arXiv-Referenzen `>= k` | 4 |
+
+Die vier naechsten Kandidaten und ihr Verwurfgrund:
+
+| arXiv-ID | k | Verwurf |
+|---|---|---|
+| `2605.04779` GenAI, Produktivitaet und Lernen | 10 (23 gesamt) | Primaerstudien aus ACM, Scopus, Web of Science, SSRN; nicht offen |
+| `2205.05126` XAI-Nutzen | 9 Artikel / 44 Studien | Analyseeinheit sind 44 Studien, nicht 9; Primaertexte Zeitschriften |
+| `2109.04661` Phishing-User-Studies | 82 | `k` ausserhalb des Fensters |
+| `2403.08944` Language-based game theory | 4 | Review mit eigener LLM-Replikation; Effekte sind nicht in den Primaertexten gedruckt |
+
+Damit faellt auch die arXiv-Runde aus: Die verfuegbaren Metaanalysen sind
+gross, oder ihre Primaerstudien stammen aus Verlagen. Eine Metaanalyse auf
+arXiv mit `k = 4..12`, **ausschliesslich** arXiv-Primaertexten und gedruckten
+Einzelwerten gibt es im geprueften Fenster nicht.
+
+## 6. Was das Gate oeffnen wuerde
 
 Drei Wege, jeder mit anderem Preis:
 
