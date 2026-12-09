@@ -7,10 +7,26 @@
 # ihn neu). Neue Dateien mit legitimen Sperrbegriffen gehoeren hier hinein,
 # nicht in scripts/export_regeln.py.
 #
-# Stand: 102 Dateien, erzeugt aus dem Scan vom 2026-11-17; am 2026-11-18 um
-# zwei begruendete Altbestaende ergaenzt (Zugangsliste, Annotationshilfsskript).
+# Stand: 143 Dateien, erzeugt aus dem Scan vom 2026-11-17; am 2026-11-18 um
+# zwei begruendete Altbestaende ergaenzt (Zugangsliste, Annotationshilfsskript);
+# am 2026-12-09 um 41 Altbestaende aus Harness-4- und Benchmark-Reihen, die den
+# Push blockierten (Treffer sind alte Studienfelder, Berichte und PubMed-Zitate,
+# keine Zugangsdaten).
 
 METAANALYSE.md | Forschungsakte der frueheren Fragestellung; bleibt privat | 1660f0fea29ceea2
+analysis/regression_v2_b6g_20261124/teil2/groupsize_trace_15.csv | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 4e2ceb06d5920d54
+analysis/regression_v2_b6g_20261124/v22p_namen/v22p_03_aufloesung.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 8bd6978ff1544a9d
+analysis/regression_v2_b6g_20261124/v22p_pilot/v22p_17_fn_evidenz.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 8c9d43ed279d5590
+analysis/regression_v2_b6g_20261124/v22p_pilot/v22p_18_fp_evidenz.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 4d5fb724847c9442
+analysis/regression_v2_b6g_20261124/v22p_zuordnung/v22p_01_kandidaten_stichprobe.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 7d44ab2c93779aa1
+analysis/regression_v2_b6g_20261124/v22p_zuordnung/v22p_02_kontext.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 33620dd96d465da7
+analysis/regression_v2_b6g_20261124/v27_fn_reachability/fn_zellen_v27.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b12599ed74a2daad
+analysis/regression_v2_b6g_20261124/v27_fn_reachability/v27_fn_reachability.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 8c9d43ed279d5590
+analysis/regression_v2_b6g_20261124/v32_exp18/e18_a_kandidaten.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b12599ed74a2daad
+analysis/regression_v2_b6g_20261124/v35_exp22/e22_pool.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | d37c7a356a5584e9
+analysis/regression_v2_b6g_20261124/v36_exp23/e23_audit.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | a33791b8e182baf7
+benchmark_v2/candidate_studies/kandidaten.jsonl | Kandidatenliste der frueheren Benchmark-Reihe; die Treffer sind PubMed-Zitate und Studienfelder, keine Zugangsdaten | c6406785a7467364
+benchmark_v2/sources/pmc/linker_publikationen.jsonl | Altbestand der frueheren Benchmark-Reihe; bleibt privat und wird nie exportiert | b340793723d7f4de
 data/bench/regreports/kognition_report_meta.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 66f0c734cd764b7a
 data/bench/regreports/t1_summary.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 66f0c734cd764b7a
 data/bench/validierung/arbeitsstand_20261110.md | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 0447c7f70a74caad
@@ -29,7 +45,33 @@ data/golden_effects/blind_b_20261110/manifest.json | Datenbestand der frueheren 
 data/golden_effects/documents.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 9890df454eabc5a6
 data/golden_effects/duplikate.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | c491fe83b203e3f3
 data/golden_effects/goldstandard_B.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 9890df454eabc5a6
+data/golden_effects/studienzugang_20261117.json | Zugangsliste der frueheren Reihe; nennt Studien der alten Domaene, bleibt privat und wird nie exportiert | 5b1509860ebbed93
 data/golden_effects/vollannotation_arbeitsblaetter.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | c491fe83b203e3f3
+data/harness_v3/benchmark_20261122b/benchmark.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b3cfe471c0165faf
+data/harness_v4/modellversuch_records_25.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 7ee1f85c16d607eb
+data/harness_v4/phase2_retrieval_dev379/retrieval.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | f5d9a5e0586184fe
+data/harness_v4/phase2_retrieval_dev40/retrieval.json | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | f5d9a5e0586184fe
+data/harness_v4/phaseA_diagnose/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b3b/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b4/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b5/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b5b/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b5b/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6b/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6b/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6c/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6c/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6d/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6d/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6e/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6e/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6f/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6f/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_b6g/bericht.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 43868dd15ecc9fe0
+data/harness_v4/phaseA_diagnose_b6g/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
+data/harness_v4/phaseA_diagnose_nach_phaseB/fehlermatrix.jsonl | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | b8080c7a9789c9bd
 data/simulation_result.json | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 83ad2e522b53c30a
 data/simulations/060eb5fa0a42_smoke/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | fee31c83d6ce92cf
 data/simulations/37568919077f_smoke/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | 7427df7e3f42f02b
@@ -38,11 +80,13 @@ data/simulations/403bb59d8c6e_kat_effect3/sim.py | Datenbestand der frueheren Re
 data/simulations/403bb59d8c6e_kat_null/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | e60323a4e1c7070d
 data/simulations/403bb59d8c6e_kat_repeat/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | e60323a4e1c7070d
 data/simulations/b3a9dd552a7b_smoke/sim.py | Datenbestand der frueheren Reihe; bleibt privat und wird nie exportiert | fee31c83d6ce92cf
+docs/harness_v4/PHASE_III_P1_VORPRUEFUNG.md | Altbestand der frueheren Harness-Reihe; bleibt privat und wird nie exportiert | 7ef0ed70c29dab8d
 docs/internal/HANDOFF_STATUS.md | Forschungsakte der frueheren Fragestellung; bleibt privat | 56caf333cb45de61
 docs/internal/PROGRESS.md | Forschungsakte der frueheren Fragestellung; bleibt privat | cda97de2592f5bb2
 docs/internal/README_ARBEITSFASSUNG.md | Forschungsakte der frueheren Fragestellung; bleibt privat | 7df62ee241099da9
 docs/internal/improvement_prompts.md | Forschungsakte der frueheren Fragestellung; bleibt privat | 782ce5fe2fada180
 docs/internal/vollannotation_arbeitsblatt_7df874ca53.md | Forschungsakte der frueheren Fragestellung; bleibt privat | 59440df6524f3e84
+public_benchmark/ctgov_pmc_validation/pool_alle.jsonl | Altbestand der frueheren Benchmark-Reihe; bleibt privat und wird nie exportiert | c1b6e1947802f4f2
 public_benchmark/evaluation/c1_pilot/holdout_p0_20261112/candidates.jsonl | Benchmark-Bestand der frueheren Reihe; privat | c9b5870b8ae3256a
 public_benchmark/evaluation/c1_pilot/holdout_p0_20261112/candidates_all.jsonl | Benchmark-Bestand der frueheren Reihe; privat | c9b5870b8ae3256a
 public_benchmark/evaluation/c1_pilot/holdout_p0_20261112/fulltext_candidate_priority_v1.csv | Benchmark-Bestand der frueheren Reihe; privat | c31412a28ff91018
@@ -52,6 +96,7 @@ public_benchmark/evaluation/c1_pilot/holdout_p0_20261112/screening_decisions_v2.
 public_benchmark/evaluation/multi_model_cross_validation/candidate_pool_v1.json | Benchmark-Bestand der frueheren Reihe; privat | 2535cb606fad8730
 public_benchmark/extended_benchmark/analysis/candidate_split_20261115/kandidaten.jsonl | Benchmark-Bestand der frueheren Reihe; privat | f6e4bb8909439377
 public_benchmark/extended_benchmark/analysis/candidate_split_20261115/zellen.csv | Benchmark-Bestand der frueheren Reihe; privat | 3b3c848fbbcb9d1d
+public_benchmark/extended_benchmark/ctgov_pmc_pilot_5/kandidaten_meta.json | Altbestand der frueheren Benchmark-Reihe; bleibt privat und wird nie exportiert | 9a098094a470c23a
 public_benchmark/extended_benchmark/records/yun_test76_ziel.jsonl | Benchmark-Bestand der frueheren Reihe; privat | 7ee1f85c16d607eb
 public_benchmark/extended_benchmark/yun_full/records/yun699.jsonl | Benchmark-Bestand der frueheren Reihe; privat | 7ee1f85c16d607eb
 public_benchmark/processed_data/yun_ico_records.jsonl | Benchmark-Bestand der frueheren Reihe; privat | e4980acfb8a16ed9
@@ -100,6 +145,7 @@ scripts/build_notebook.py | Mess- oder Pruefskript der frueheren Reihe; privat |
 scripts/build_notebook2.py | Mess- oder Pruefskript der frueheren Reihe; privat | d28d376caf15ed84
 scripts/build_notebook_final.py | Mess- oder Pruefskript der frueheren Reihe; privat | 4af9e277da90679d
 scripts/deploy_kaggle.py | Mess- oder Pruefskript der frueheren Reihe; privat | 0883102524d4ad4e
+scripts/erzeuge_modell_annotation.py | Hilfsskript der frueheren Reihe; arbeitet auf den alten Annotationsdaten, bleibt privat und wird nie exportiert | 3dbf86c47af55b18
 scripts/kaggle_gpu_server.py | Mess- oder Pruefskript der frueheren Reihe; privat | bb27d73bb30dda44
 scripts/measure_search_quality.py | Mess- oder Pruefskript der frueheren Reihe; privat | d47f1fcda2bf4c5a
 scripts/messe_se_ki_konsistenz_20261110.py | Mess- oder Pruefskript der frueheren Reihe; privat | 805e8aad52a4df9c
@@ -110,5 +156,3 @@ scripts/start_all.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 1e2
 scripts/start_pc_server.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 12fe7bc43da0f6b6
 scripts/start_supervised.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 1527b2d047b534c0
 scripts/start_tunnel.bat | Mess- oder Pruefskript der frueheren Reihe; privat | 056eed522989d7d0
-data/golden_effects/studienzugang_20261117.json | Zugangsliste der frueheren Reihe; nennt Studien der alten Domaene, bleibt privat und wird nie exportiert | 5b1509860ebbed93
-scripts/erzeuge_modell_annotation.py | Hilfsskript der frueheren Reihe; arbeitet auf den alten Annotationsdaten, bleibt privat und wird nie exportiert | 3dbf86c47af55b18
