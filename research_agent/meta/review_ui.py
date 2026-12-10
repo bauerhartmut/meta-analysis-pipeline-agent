@@ -463,7 +463,8 @@ function renderKarte(d) {
             <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
             <input type="number" id="e1" min="0" value="${z.events ?? ''}"></div>
           <div class="field"><label for="n1">Gesamt (n1)
-            <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
+            <button class="jump" data-sprung="n1"
+              title="Zur Fallzahl im Tabellenkopf">↧ Text</button></label>
             <input type="number" id="n1" min="0" value="${z.n_treatment ?? ''}"></div>
         </div>
       </div>
@@ -475,7 +476,8 @@ function renderKarte(d) {
             <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
             <input type="number" id="e2" min="0" value="${z.events_control ?? ''}"></div>
           <div class="field"><label for="n2">Gesamt (n2)
-            <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
+            <button class="jump" data-sprung="n2"
+              title="Zur Fallzahl im Tabellenkopf">↧ Text</button></label>
             <input type="number" id="n2" min="0" value="${z.n_control ?? ''}"></div>
         </div>
       </div>
@@ -597,10 +599,13 @@ function zeilenListeHtml(d) {
 }
 
 function bindeKarte() {
-  document.querySelectorAll('#card [data-sprung="quote"]').forEach(el => {
+  // Jeder Sprungknopf nennt sein Ziel selbst: `quote` fuer E1/E2,
+  // `n1`/`n2` fuer die Fallzahl im Tabellenkopf.
+  document.querySelectorAll('#card [data-sprung]').forEach(el => {
     el.onclick = (ev) => {
       ev.preventDefault();
-      springeZuSpan(daten && daten.spans ? daten.spans.quote : null, 'quote');
+      const ziel = el.dataset.sprung;
+      springeZuSpan(daten && daten.spans ? daten.spans[ziel] : null, ziel);
     };
   });
   document.querySelectorAll('#card [data-fuellen]').forEach(btn => {
@@ -667,11 +672,15 @@ function elementZuSpan(start, ende, rolle) {
 
 function springeZuSpan(span, rolle) {
   const start = span ? span[0] : null, ende = span ? span[1] : null;
-  const el = elementZuSpan(start, ende, rolle);
+  // Genauer Treffer zuerst: eine einzelne gedruckte Zahl hat eine eigene id.
+  const genau = rolle && start >= 0 ? document.getElementById('ziel-' + rolle) : null;
+  const el = genau || elementZuSpan(start, ende, rolle);
   if (!el) return false;
   el.scrollIntoView({behavior: 'smooth', block: 'center', inline: 'nearest'});
   zentriere(el);
   pulseAn(el);
+  const zeile = el.closest ? el.closest('tr') : null;
+  if (zeile && zeile !== el) pulseAn(zeile);
   return true;
 }
 
@@ -1317,6 +1326,43 @@ def _zeilen_start(text: str, start: int, ende: int) -> int:
     return anfang
 
 
+def _fallzahl_im_kopf(text: str, kopf_start: int, kopf_zeile: str,
+                      arm: str, wert) -> List[int]:
+    """Span der gedruckten Fallzahl eines Arms in der Kopfzeile.
+
+    Gesucht wird die Zelle mit dem Armnamen und darin die Ziffern der
+    gelesenen Fallzahl. Ohne genau einen Armtreffer und genau eine
+    Ziffernfolge gibt es keinen Span: lieber kein Sprung als ein falscher.
+    """
+    arm_wort = str(arm or "").strip()
+    if not text or kopf_start < 0 or not kopf_zeile or not arm_wort:
+        return [-1, -1]
+    if wert in (None, ""):
+        return [-1, -1]
+    try:
+        zahl = str(int(wert))
+    except (TypeError, ValueError):
+        return [-1, -1]
+    zellen = [z for z in kopf_zeile.split("|") if arm_wort in z]
+    if len(zellen) != 1:
+        return [-1, -1]
+    zelle = zellen[0]
+    funde = []
+    i = -1
+    while True:
+        i = zelle.find(zahl, i + 1)
+        if i < 0:
+            break
+        links = zelle[i - 1] if i > 0 else ""
+        rechts = zelle[i + len(zahl)] if i + len(zahl) < len(zelle) else ""
+        if not links.isdigit() and not rechts.isdigit():
+            funde.append(i)
+    if len(funde) != 1:
+        return [-1, -1]
+    pos = kopf_start + kopf_zeile.index(zelle) + funde[0]
+    return [pos, pos + len(zahl)]
+
+
 def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
     """Alles, was die Detailansicht braucht: Zeile, Volltext, Spans."""
     eintraege = _eintraege(zustand)
@@ -1327,7 +1373,8 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                   if str(z.get("row_id") or z.get("pmcid")) ==
                   str(eintrag.get("row_id") or eintrag.get("pmcid"))), None)
     text_id, text = _volltext(db_pfad, _kandidaten_ids(eintrag, zeile))
-    spans = {"quote": [-1, -1], "kopf": [-1, -1]}
+    spans = {"quote": [-1, -1], "kopf": [-1, -1],
+             "n1": [-1, -1], "n2": [-1, -1]}
     if zeile is not None and text:
         start = int(zeile.get("quote_start") or -1)
         ende = int(zeile.get("quote_end") or -1)
@@ -1343,8 +1390,14 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             spans["quote"] = [start, ende]
         kopf_start = int(zeile.get("kopf_start") or -1)
         if kopf_start >= 0:
-            spans["kopf"] = [kopf_start, kopf_start +
-                             len(str(zeile.get("kopf") or ""))]
+            kopf_text = str(zeile.get("kopf") or "")
+            spans["kopf"] = [kopf_start, kopf_start + len(kopf_text)]
+            spans["n1"] = _fallzahl_im_kopf(text, kopf_start, kopf_text,
+                                            str(zeile.get("arm_i") or ""),
+                                            zeile.get("n_treatment"))
+            spans["n2"] = _fallzahl_im_kopf(text, kopf_start, kopf_text,
+                                            str(zeile.get("arm_k") or ""),
+                                            zeile.get("n_control"))
     ausschnitt = ""
     if zeile is not None:
         ausschnitt = ausschnitt_html(str(zeile.get("ausschnitt") or ""),
@@ -1358,6 +1411,12 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
     if spans["kopf"][0] >= 0:
         marken.append({"start": spans["kopf"][0], "ende": spans["kopf"][1],
                        "klasse": "kopf"})
+    # Die Fallzahl steht im Tabellenkopf ("Group E N=130"), nicht in der
+    # Wertzeile. Ein eigener Span macht den Sprung von n1/n2 ehrlich.
+    for name in ("n1", "n2"):
+        if spans[name][0] >= 0:
+            marken.append({"start": spans[name][0], "ende": spans[name][1],
+                           "klasse": "fallzahl", "id": "ziel-" + name})
     for k in kandidaten:
         marken.append({"start": k["start"], "ende": k["ende"],
                        "klasse": "kandidat"})

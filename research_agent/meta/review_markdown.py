@@ -104,9 +104,18 @@ def _marken_im_block(block: Dict, marken: Sequence[Dict]) -> List[Dict]:
             and int(m.get("ende", 0)) > block["start"]]
 
 
+# Marken, die als einzelne Textstelle erscheinen. `quote` ist die Wertzeile,
+# `fallzahl` die Fallzahl im Tabellenkopf (n1/n2).
+MARKIERTE = ("quote", "fallzahl")
+
+
+def _marke_id(marke: Dict) -> str:
+    return str(marke.get("id") or "ziel")
+
+
 def _mit_marke(roh: str, block_start: int, marken: Sequence[Dict]) -> str:
     """Text eines Blocks escapen und die Zitatstelle als `<mark>` setzen."""
-    treffer = [m for m in marken if str(m.get("klasse")) == "quote"]
+    treffer = [m for m in marken if str(m.get("klasse")) in MARKIERTE]
     if not treffer:
         return _inline(roh)
     marke = treffer[0]
@@ -115,7 +124,8 @@ def _mit_marke(roh: str, block_start: int, marken: Sequence[Dict]) -> str:
     if b <= a:
         return _inline(roh)
     return (_inline(roh[:a]) +
-            '<mark class="ziel" id="ziel">' + _inline(roh[a:b]) + "</mark>" +
+            '<mark class="ziel" id="%s">' % _marke_id(marke) +
+            _inline(roh[a:b]) + "</mark>" +
             _inline(roh[b:]))
 
 
@@ -145,7 +155,7 @@ def _zelle_html(zelle: Dict, zeile_start: int,
     a = zeile_start + zelle["start"]
     b = zeile_start + zelle["ende"]
     for marke in marken:
-        if str(marke.get("klasse")) != "quote":
+        if str(marke.get("klasse")) not in MARKIERTE:
             continue
         von, bis = max(a, int(marke["start"])), min(b, int(marke.get("ende", 0)))
         if bis <= von:
@@ -153,7 +163,7 @@ def _zelle_html(zelle: Dict, zeile_start: int,
         vor = zelle["text"][:von - a]
         mitte = zelle["text"][von - a:bis - a]
         nach = zelle["text"][bis - a:]
-        return (_inline(vor) + '<mark class="ziel" id="ziel">' +
+        return (_inline(vor) + '<mark class="ziel" id="%s">' % _marke_id(marke) +
                 _inline(mitte) + "</mark>" + _inline(nach))
     return _inline(zelle["text"])
 
@@ -171,7 +181,13 @@ def _tabelle_html(block: Dict, text: str, marken: Sequence[Dict]) -> str:
             koerper.append(eintrag)
     teile = ['<div class="tab-scroll"><table class="md-table">']
     if kopf is not None:
-        teile.append('<thead><tr data-start="%d">' % kopf["start"] + "".join(
+        kopf_rolle = ""
+        if any(str(m.get("klasse")) == "kopf"
+               and kopf["start"] <= int(m.get("start", -1)) <= kopf["start"] + 400
+               for m in marken):
+            kopf_rolle = ' data-rolle="kopf"'
+        teile.append('<thead><tr data-start="%d"%s>' % (kopf["start"], kopf_rolle)
+                     + "".join(
             "<th>%s</th>" % _zelle_html(z, kopf["start"], marken)
             for z in kopf["zellen"]) + "</tr></thead>")
     teile.append("<tbody>")
@@ -180,11 +196,14 @@ def _tabelle_html(block: Dict, text: str, marken: Sequence[Dict]) -> str:
                         if int(m.get("start", -1)) >= eintrag["start"]
                         and int(m["start"]) <= eintrag["start"] + 400]
         klasse, rolle = "", ""
-        if any(str(m.get("klasse")) == "quote" for m in marken_zeile):
+        # Fallzahlmarken im Kopf duerfen keine Koerperzeile einfaerben.
+        wert_marken = [m for m in marken_zeile
+                       if str(m.get("klasse")) in ("quote", "kopf", "kandidat")]
+        if any(str(m.get("klasse")) == "quote" for m in wert_marken):
             klasse, rolle = ' class="hl-quote"', ' data-rolle="quote"'
-        elif any(str(m.get("klasse")) == "kopf" for m in marken_zeile):
+        elif any(str(m.get("klasse")) == "kopf" for m in wert_marken):
             klasse, rolle = ' class="hl-kopf"', ' data-rolle="kopf"'
-        elif marken_zeile:
+        elif wert_marken:
             klasse, rolle = ' class="kandidat"', ' data-rolle="kandidat"'
         teile.append('<tr%s data-start="%d"%s>' % (klasse, eintrag["start"],
                                                     rolle) + "".join(

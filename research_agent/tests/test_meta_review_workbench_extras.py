@@ -249,6 +249,62 @@ def test_vorschau_ohne_freigabe_bleibt_leer(tmp_path):
         review_ui.stoppe(info.get("server"))
 
 
+# ------------------------------------------- Sprung auf n1/n2 im Tabellenkopf
+
+def _kopf_zustand(tmp_path):
+    """Zustand mit Kopfzeile wie im Pruefstand: `Group E N=60`."""
+    db = Database(str(tmp_path / "lauf.db"))
+    db.save_source_text("q1", TEXT, kind="text", origin_url="", sections=[])
+    zeile = TEXT.splitlines()[2]
+    start = TEXT.index(ZITAT)
+    zustand = {
+        "lauf": "Kopf-Test", "modus": "hybrid", "status": review.STATUS_WARTET,
+        "pico": {"population": "Older adults", "intervention": "esketamine",
+                 "comparison": "placebo", "outcome": "delirium within three days"},
+        "zeilen": [{
+            "row_id": "r1", "text_id": "q1", "pmcid": "PMC1",
+            "titel": "Studie 1", "outcome": "delirium",
+            "events": 6, "n_treatment": 60, "events_control": 12,
+            "n_control": 60, "quote": ZITAT,
+            "quote_start": start, "quote_end": start + len(ZITAT),
+            "arm_i": "Group E", "arm_k": "Group P",
+            "kopf": zeile, "kopf_start": TEXT.index(zeile),
+            "verifikation": "ok", "vergleich_gate": "ok",
+            "entscheidung": review.FREIGEGEBEN}],
+        "abstinenz": [],
+    }
+    return zustand, db
+
+
+def test_n1_span_zeigt_die_fallzahl_im_kopf(tmp_path):
+    zustand, db = _kopf_zustand(tmp_path)
+    daten = review_ui._studie(zustand, str(tmp_path / "lauf.db"), "r1")
+    a, b = daten["spans"]["n1"]
+    assert a >= 0, "ohne Span kein Sprung auf n1"
+    assert TEXT[a:b] == "60"
+    # Der Span liegt im Tabellenkopf, nicht in der Wertzeile.
+    assert TEXT[:a].count("\n") == 2
+    assert a < daten["spans"]["quote"][0]
+
+
+def test_n1_ohne_kopfzeile_bleibt_ohne_span(tmp_path):
+    zustand, db = _kopf_zustand(tmp_path)
+    del zustand["zeilen"][0]["kopf"]
+    daten = review_ui._studie(zustand, str(tmp_path / "lauf.db"), "r1")
+    assert daten["spans"]["n1"] == [-1, -1]
+
+
+def test_fallzahlmarke_landet_in_der_kopfzeile(tmp_path):
+    zustand, db = _kopf_zustand(tmp_path)
+    daten = review_ui._studie(zustand, str(tmp_path / "lauf.db"), "r1")
+    html = daten["lese_html"]
+    assert 'id="ziel-n1"' in html
+    # Die Wertzeile bleibt die Zitatzeile: die Fallzahl faerbt sie nicht ein.
+    assert html.count('class="hl-quote"') == 1
+    assert 'data-rolle="kopf"' in html
+    assert 'class="kandidat"' not in html
+
+
 # ----------------------------------------------------------- Bausteine pur
 def test_multipart_zerlegung_und_endungen():
     rumpf, art = _multipart([("dateien", "a.md", b"# Titel\nText")])
