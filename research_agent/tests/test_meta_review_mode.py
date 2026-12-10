@@ -21,6 +21,32 @@ def db(tmp_path):
     return Database(str(tmp_path / "lauf.db"))
 
 
+def test_oberflaeche_startet_ohne_zwischenstand_nicht(tmp_path):
+    # Ohne `berichte/review.json` gibt es nichts zu pruefen: der Startbefehl
+    # endet mit Hinweis und Code 2, statt eine leere Seite zu zeigen.
+    from research_agent.meta import review_ui
+
+    assert review_ui.main([str(tmp_path)]) == 2
+
+
+def test_oberflaeche_zeigt_zeilen_und_abstinenz():
+    from research_agent.meta import review_ui
+
+    html_seite = review_ui.seite({
+        "lauf": "Prueflauf", "status": "awaiting_human_review",
+        "pico": {"intervention": "Esketamin", "comparison": "Placebo"},
+        "zeilen": [{"row_id": "r1", "pmcid": "PMC1", "events": 2,
+                    "n_treatment": 25, "events_control": 14, "n_control": 25,
+                    "quote": "Uebelkeit 2 14", "ausschnitt": "Tabelle\nUebelkeit 2 14",
+                    "verifikation": "ok", "vergleich_gate": "ok"}],
+        "abstinenz": [{"source_id": "PMC2", "grund": "keine Tabellenzeile"}],
+    })
+    assert "Prueflauf" in html_seite
+    assert "2/25" in html_seite and "14/25" in html_seite
+    assert "<mark>Uebelkeit 2 14</mark>" in html_seite
+    assert "keine Tabellenzeile" in html_seite
+
+
 def test_statuskette_in_der_lauf_db(db):
     lauf = "Frage"
     assert review.aktueller_status(db, lauf) == ""

@@ -1,0 +1,77 @@
+{
+  "lauf": "Esketamin und POD (Pruefstand)",
+  "modus": "pruefstand",
+  "status": "awaiting_human_review",
+  "hinweis": "Pruefstand: gebaut aus den offenen Volltexten, ohne Modell und ohne Netz. Kein Hybrid-Lauf.",
+  "pico": {
+    "population": "Older adults undergoing elective non-cardiac surgery",
+    "intervention": "Continuous infusion of esketamine",
+    "comparison": "Placebo (saline)",
+    "outcome": "Overall incidence of postoperative delirium within the first three days after surgery"
+  },
+  "zeilen": [
+    {
+      "row_id": "pruefstand-PMC11609288",
+      "text_id": "pruefstand:PMC11609288",
+      "pmcid": "PMC11609288",
+      "titel": "Effect of Low-Dose Esketamine on Postoperative Delirium in Elderly Patients Undergoing Total Hip or Knee Arthroplasty: A Randomized Controlled Trial",
+      "outcome": "Overall incidence of postoperative delirium within the first three days after surgery",
+      "comparison": "Placebo (saline)",
+      "events": 11,
+      "n_treatment": 130,
+      "events_control": 14,
+      "n_control": 130,
+      "est": -0.1466090102871953,
+      "quote": "| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |",
+      "quote_start": 19256,
+      "quote_end": 19314,
+      "ausschnitt": "±42.4 | 0.347 |\n| Extubation time (min) | 12.7±2.7 | 13.5±2.5 | <0.05 |\n| Length of PACU stay (min) | 29.0±2.4 | 29.3±2.3 | 0.349 |\n| Postoperative |\n| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |\n| Onset time of delirium (day) | 1(1–2) | 1(1–2) | 0.497 |\n| Duration of delirium (day) | 2(1–2) | 2(1–2) | 0.713 |\n| Subtype of delirium, n (%) |  |",
+      "ausschnitt_start": 19106,
+      "ausschnitt_ende": 19464,
+      "verifikation": "ok (Span zeichengleich)",
+      "vergleich_gate": "ok",
+      "vergleich_grund": "",
+      "entscheidung": "offen",
+      "herkunft": "pruefstand"
+    },
+    {
+      "row_id": "pruefstand-PMC12335161",
+      "text_id": "pruefstand:PMC12335161",
+      "pmcid": "PMC12335161",
+      "titel": "The effects of esketamine on postoperative delirium in older patients with fragile brain function during the non-acute phase following lung cancer surgery: a randomized controlled trial",
+      "outcome": "Overall incidence of postoperative delirium within the first three days after surgery",
+      "comparison": "Placebo (saline)",
+      "events": 0,
+      "n_treatment": 53,
+      "events_control": 4,
+      "n_control": 53,
+      "est": -1.2451698370517763,
+      "quote": "| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |",
+      "quote_start": 20319,
+      "quote_end": 20367,
+      "ausschnitt": "ength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:{\\varvec{x}}^{2}$$\\end{document} | P Value |\n| POD within 24 h | 8(15.1) | 2(3.8)a | 3.975 | 0.046 |\n| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |\nIncidence of POD of the patients\nThe data are represented as a number (percentage); POD, postoperative delirium.Compared with the control group, aP<0",
+      "ausschnitt_start": 20169,
+      "ausschnitt_ende": 20517,
+      "verifikation": "ok (Span zeichengleich)",
+      "vergleich_gate": "ok",
+      "vergleich_grund": "",
+      "entscheidung": "offen",
+      "herkunft": "pruefstand"
+    }
+  ],
+  "abstinenz": [
+    {
+      "source_id": "PMC10318106",
+      "grund": "4 Tabellenzeilen fuer das Outcome - Zuordnung nicht eindeutig"
+    },
+    {
+      "source_id": "PMC10943442",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC11495772",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    }
+  ],
+  "entfernt": []
+}

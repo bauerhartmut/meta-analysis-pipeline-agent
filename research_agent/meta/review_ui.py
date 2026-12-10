@@ -564,4 +564,48 @@ def stoppe(server) -> None:
         pass
 
 
-__all__ = ["starte", "stoppe", "seite"]
+def main(argv=None) -> int:
+    """Startet die Oberflaeche fuer einen vorhandenen Zwischenstand.
+
+    Gedacht fuer einen Lauf, der schon pausiert hat: der Zustand kommt aus
+    `berichte/review.json`. Ohne diese Datei gibt es nichts zu pruefen - dann
+    endet der Aufruf mit Hinweis und Code 2, statt eine leere Seite zu zeigen.
+    """
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        prog="python -m research_agent.meta.review_ui",
+        description="Review-Oberflaeche fuer einen pausierten Metaanalyse-Lauf.")
+    parser.add_argument("verzeichnis",
+                        help="Lauf-Verzeichnis mit berichte/review.json")
+    parser.add_argument("--port", type=int, default=8765,
+                        help="Port (nur 127.0.0.1), Standard 8765")
+    parser.add_argument("--db", default="",
+                        help="Pfad der Lauf-Datenbank (Standard: <verzeichnis>/lauf.db)")
+    parser.add_argument("--lauf", default="",
+                        help="Name des Laufs (Standard: Verzeichnisname)")
+    args = parser.parse_args(argv)
+    basis = Path(args.verzeichnis)
+    zustand = review.lade_review(basis)
+    if not (zustand.get("zeilen") or zustand.get("lauf")):
+        print("Kein Zwischenstand: %s fehlt oder ist leer."
+              % (basis / "berichte" / review.REVIEW_DATEI))
+        return 2
+    db_pfad = args.db or str(basis / "lauf.db")
+    print("Lauf: %s · Modus: %s · Zeilen: %d"
+          % (zustand.get("lauf") or args.lauf or basis.name,
+             zustand.get("modus") or "hybrid",
+             len(zustand.get("zeilen") or [])))
+    try:
+        starte(basis, None, lauf=args.lauf or str(zustand.get("lauf") or ""),
+               db_pfad=db_pfad, port=args.port)
+    except KeyboardInterrupt:
+        return 0
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
+
+
+__all__ = ["starte", "stoppe", "seite", "main"]
