@@ -123,12 +123,19 @@ def _zellen_mit_start(zeile: str) -> List[Dict]:
     """Zellen einer Pipe-Zeile mit ihrer Position in der Zeile."""
     aus: List[Dict] = []
     pos = 0
-    for teil in zeile.split("|"):
+    for teil in zeile.split("|"):  # noqa: B007 - Position je Zelle
         inhalt = teil.strip()
         versatz = len(teil) - len(teil.lstrip())
         aus.append({"text": inhalt, "start": pos + versatz,
                     "ende": pos + versatz + len(inhalt)})
         pos += len(teil) + 1
+    # Die Randstriche erzeugen leere Zellen vorn und hinten (auch als
+    # Leerzeichen). Sie wuerden Spaltenbreite kosten - die Tabelle soll die
+    # Zahlen zeigen, nicht Luft.
+    while len(aus) > 1 and not aus[0]["text"]:
+        aus = aus[1:]
+    while len(aus) > 1 and not aus[-1]["text"]:
+        aus = aus[:-1]
     return aus
 
 
@@ -162,7 +169,7 @@ def _tabelle_html(block: Dict, text: str, marken: Sequence[Dict]) -> str:
             kopf = eintrag
         else:
             koerper.append(eintrag)
-    teile = ['<table class="md-table">']
+    teile = ['<div class="tab-scroll"><table class="md-table">']
     if kopf is not None:
         teile.append('<thead><tr data-start="%d">' % kopf["start"] + "".join(
             "<th>%s</th>" % _zelle_html(z, kopf["start"], marken)
@@ -183,7 +190,7 @@ def _tabelle_html(block: Dict, text: str, marken: Sequence[Dict]) -> str:
                                                     rolle) + "".join(
             "<td>%s</td>" % _zelle_html(z, eintrag["start"], marken)
             for z in eintrag["zellen"]) + "</tr>")
-    teile.append("</tbody></table>")
+    teile.append("</tbody></table></div>")
     return "".join(teile)
 
 

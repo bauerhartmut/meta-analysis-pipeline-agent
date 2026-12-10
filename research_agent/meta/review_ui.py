@@ -96,7 +96,12 @@ details.pico[open] summary { margin-bottom:.3rem; color:var(--ink); }
 .btn.small { font-size:.76rem; padding:.2rem .45rem; }
 
 main.split { display:grid; grid-template-columns:minmax(16rem,22rem) minmax(0,1fr);
-  gap:.8rem; padding:.8rem; height:calc(100vh - 60px); }
+  gap:.8rem; padding:.8rem; height:auto;
+  min-height:calc(100vh - 60px); align-items:start; }
+/* "Volltext gross": die Extraktionskarte weicht, der Reader nimmt den Platz. */
+main.gross { grid-template-rows:minmax(0,1fr); }
+main.gross section.work > #card { display:none; }
+main.gross section.work { grid-template-rows:minmax(0,1fr); }
 aside.sidebar { display:flex; flex-direction:column; gap:.5rem; min-height:0;
   min-width:0; }
 section.work { min-width:0; }
@@ -122,7 +127,12 @@ li .title { color:var(--muted); font-size:.74rem; line-height:1.25;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
   overflow:hidden; }
 
-section.work { display:grid; grid-template-rows:auto 1fr; gap:.8rem; min-height:0; }
+section.work { display:grid; grid-template-rows:auto auto; gap:.8rem;
+  min-height:0; }
+#card { max-height:38vh; overflow:auto; }
+/* Der Reader hat eine eigene, feste Hoehe und scrollt innen: der Volltext
+   bekommt Platz, egal wie hoch die Extraktionskarte ist. */
+.card.reader { height:clamp(24rem, 60vh, 48rem); }
 .card { background:var(--panel); border:1px solid var(--line); border-radius:10px;
   padding:.7rem .8rem; min-height:0; max-width:100%; overflow:hidden; }
 h2 { font-size:.85rem; margin:0 0 .5rem; text-transform:uppercase;
@@ -153,6 +163,9 @@ h3 { font-size:.8rem; margin:.7rem 0 .35rem; color:var(--muted); }
 .snippet mark { background:#6b5a13; color:#ffe9a8; }
 
 .reader { display:flex; flex-direction:column; min-height:0; }
+main.gross section.work { grid-template-rows:minmax(0,1fr); }
+main.gross .card.reader { height:auto; flex:1; }
+main.gross { height:calc(100vh - 60px); }
 .reader-head { display:flex; gap:.4rem; align-items:center; flex-wrap:wrap;
   margin-bottom:.45rem; }
 .reader-head .grow { flex:1; min-width:10rem; }
@@ -160,7 +173,10 @@ pre.text { margin:0; overflow:auto; flex:1; background:#0b1015; border:1px solid
   var(--line); border-radius:8px; padding:.6rem .2rem .6rem .6rem;
   font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.78rem;
   line-height:1.45; white-space:pre-wrap; word-break:break-word; }
-pre.text .line { display:block; padding:0 .35rem; border-left:3px solid transparent; }
+pre.text .line {
+  display:block; padding:0 .35rem; border-left:3px solid transparent; }
+/* Tabellenzeilen behalten ihre Spalten: kein Umbruch, waagerechtes Scrollen. */
+pre.text .line.tab-zeile { white-space:pre; }
 pre.text .line:hover { background:#141c23; }
 pre.text .hl-kopf { background:var(--kopf); border-left-color:var(--accent2); }
 pre.text .hl-quote { background:var(--quote); border-left-color:var(--warn); }
@@ -217,10 +233,13 @@ pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
   font-size:.95rem; }
 .md-block p { margin:.35rem 0; }
 .md-block ul { margin:.3rem 0 .3rem 1.1rem; padding:0; }
-.md-table { border-collapse:collapse; width:100%; margin:.5rem 0; font-size:.76rem;
-  font-family:ui-monospace,Consolas,monospace; }
-.md-table th, .md-table td { border:1px solid var(--line); padding:.2rem .4rem;
-  text-align:left; vertical-align:top; }
+/* Tabellen bleiben in ihrer gedruckten Form: Zellen brechen nicht um, die
+   Tabelle scrollt waagerecht. Umbruch in 3-Zeichen-Spalten war unlesbar. */
+.tab-scroll { overflow-x:auto; margin:.5rem 0; }
+.md-table { border-collapse:collapse; width:max-content; min-width:100%;
+  font-size:.78rem; font-family:ui-monospace,Consolas,monospace; }
+.md-table th, .md-table td { border:1px solid var(--line); padding:.2rem .5rem;
+  text-align:left; vertical-align:top; white-space:nowrap; }
 .md-table th { background:#16202a; color:var(--muted); }
 .md tr.hl-quote, .md .md-block[data-rolle="quote"] { background:var(--quote);
   border-left-color:var(--warn); }
@@ -646,14 +665,16 @@ function springeZuSpan(span, rolle) {
   const start = span ? span[0] : null, ende = span ? span[1] : null;
   const el = elementZuSpan(start, ende, rolle);
   if (!el) return false;
-  el.scrollIntoView({behavior: 'smooth', block: 'center'});
+  el.scrollIntoView({behavior: 'smooth', block: 'center', inline: 'nearest'});
   zentriere(el);
   pulseAn(el);
   return true;
 }
 
 /* ------------------------------------------------------------------ Reader */
-let ansicht = 'md';        // 'md' = Leseansicht, 'raw' = Rohtext mit Offsets
+// Standard ist der Rohtext: Tabellen stehen dort zeichengleich wie gedruckt.
+// Die Leseansicht ist einen Klick entfernt.
+let ansicht = 'raw';       // 'md' = Leseansicht, 'raw' = Rohtext mit Offsets
 
 function aktualisiereAnsicht() {
   if ($('ansicht-md')) $('ansicht-md').classList.toggle('aktiv', ansicht === 'md');
@@ -687,9 +708,10 @@ function renderReader(text, spans) {
     const trefferQuote = qs[0] >= 0 && start <= qs[1] && ende >= qs[0];
     const trefferKopf = ks[0] >= 0 && start <= ks[1] && ende >= ks[0];
     const klasse = trefferQuote ? 'hl-quote' : (trefferKopf ? 'hl-kopf' : '');
+    const tab = zeile.trim().startsWith('|') ? ' tab-zeile' : '';
     // Der Zeilenumbruch steht als eigener Textknoten im Reader: nur so
     // stimmen die Zeichen-Offsets einer Textauswahl mit `text` ueberein.
-    out += `<span class="line ${klasse}" data-start="${start}" data-ende="${ende}">${esc(zeile) || ' '}</span>\n`;
+    out += `<span class="line ${klasse}${tab}" data-start="${start}" data-ende="${ende}">${esc(zeile) || ' '}</span>\n`;
     pos = ende + 1;
   });
   ziel.innerHTML = out;
@@ -898,6 +920,11 @@ function start() {
     drop.addEventListener('drop', (ev) => dateienHochladen(ev.dataTransfer.files));
     drop.onclick = () => $('datei').click();
   }
+  $('btn-gross').onclick = () => {
+    const haupt = document.querySelector('main.split');
+    haupt.classList.toggle('gross');
+    $('btn-gross').classList.toggle('aktiv', haupt.classList.contains('gross'));
+  };
   $('btn-vorschau').onclick = zeigeVorschau;
   document.querySelectorAll('[data-zu]').forEach(el => {
     el.onclick = () => schliesseModal(el.dataset.zu);
@@ -1462,21 +1489,25 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
       <div class="reader-head">
         <h2 style="margin:0">Volltext</h2>
         <input class="grow" type="text" id="search-text" placeholder="Im Volltext suchen">
-        <button class="btn small" id="hit-prev">◀ Treffer</button>
-        <button class="btn small" id="hit-next">Treffer ▶</button>
+        <button class="btn small" id="btn-gross" type="button"
+          title="Extraktionskarte ausblenden, Volltext groß zeigen">Volltext groß ⤢</button>
+        <button class="btn small" id="hit-prev" title="Vorheriger Treffer">◀</button>
+        <button class="btn small" id="hit-next" title="Nächster Treffer">▶</button>
         <span class="hint" id="hit-info">0 von 0</span>
         <span class="tabs" style="gap:.2rem">
-          <button class="tab active" id="ansicht-md" type="button"
+          <button class="tab" id="ansicht-md" type="button"
             title="Formatierte Leseansicht aus Markdown">Leseansicht</button>
-          <button class="tab" id="ansicht-raw" type="button"
+          <button class="tab active" id="ansicht-raw" type="button"
             title="Rohtext mit exakten Zeichen-Offsets">Rohtext</button></span>
-        <button class="btn small" id="take-quote">Markierung als Beleg übernehmen</button>
-        <button class="btn small" id="btn-manuell" disabled>Zeile manuell freigeben</button>
+        <button class="btn small" id="take-quote"
+          title="Markierte Textstelle als Beleg übernehmen">Beleg übernehmen</button>
+        <button class="btn small" id="btn-manuell" disabled
+          title="Zeile für eine Abstinenz-Studie manuell anlegen">Zeile manuell</button>
       </div>
       <pre class="text" id="reader"><span class="line empty">
         Volltext wird geladen …</span></pre>
       <div class="selection" id="selection"></div>
-      <div class="selection" id="reader-hinweis">Leseansicht · Anker und Prüfung laufen auf dem Rohtext</div>
+      <div class="selection" id="reader-hinweis">Rohtext · Zeichen-Offsets exakt</div>
     </div>
   </section>
 </main>
