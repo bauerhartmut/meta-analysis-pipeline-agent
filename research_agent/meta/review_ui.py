@@ -197,6 +197,13 @@ pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
   word-break:break-word; border-left:3px solid var(--warn); }
 .quote-feld .zeile:hover { background:#141c23; }
 .quote-feld .zeile mark { background:#6b5a13; color:#ffe9a8; }
+.vorschlag-box { margin-top:.5rem; padding:.35rem .55rem; border-radius:8px;
+  border:1px dashed var(--warn); background:#241f10; }
+.vorschlag-box .kopf { display:flex; gap:.6rem; align-items:center;
+  flex-wrap:wrap; }
+.vorschlag-box .hint { color:var(--muted); font-size:.74rem; margin-top:.2rem; }
+.badge.suggest { background:#3a3320; color:#f5dfa5; border-color:#6b5a13; }
+.badge.abstinenz { background:#2a2020; color:#f2c2c1; border-color:#5a3a3a; }
 .kandidaten { display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.45rem; }
 .kandidat { display:flex; align-items:center; gap:.35rem; font-size:.73rem;
   border:1px solid var(--line); background:var(--card); border-radius:999px;
@@ -317,11 +324,27 @@ const esc = (t) => String(t === null || t === undefined ? '' : t)
 
 function statusKlasse(status) {
   return ({human_approved:'approved', human_rejected:'rejected',
-           human_edited:'edited'})[status] || 'open';
+           human_edited:'edited', vorschlag:'suggest'})[status] || 'open';
 }
 function statusText(status) {
   return ({human_approved:'Freigegeben', human_rejected:'Abgelehnt',
-           human_edited:'Bearbeitet'})[status] || 'Offen';
+           human_edited:'Bearbeitet', vorschlag:'Vorschlag',
+           abstinenz:'Abstinenz'})[status] || 'Offen';
+}
+
+/* Zaehler je Filter auf den Reitern: der Reiter nennt seine Zahl. */
+function zaehleFilter() {
+  const alle = (S.eintraege || []);
+  const zahlen = {};
+  alle.forEach(e => { zahlen[e.filter] = (zahlen[e.filter] || 0) + 1; });
+  zahlen.alle = alle.length;
+  document.querySelectorAll('.tabs .tab[data-filter]').forEach(btn => {
+    const name = btn.dataset.filter;
+    const text = {alle:'Alle', offen:'Offen', vorschlag:'Vorschlag',
+                  abstinenz:'Abstinenz', freigegeben:'Freigegeben',
+                  abgelehnt:'Abgelehnt'}[name] || name;
+    btn.textContent = `${text} (${zahlen[name] || 0})`;
+  });
 }
 
 /* ---------------------------------------------------------- Effekt-Rechner */
@@ -392,6 +415,7 @@ function poolChips(pool) {
 }
 
 function sichtbar() {
+  if (typeof zaehleFilter === 'function') zaehleFilter();
   return eintraege.filter(e => {
     if (filter !== 'alle' && e.filter !== filter) return false;
     if (!suche) return true;
@@ -406,7 +430,7 @@ function renderListe() {
     <li data-id="${esc(e.id)}" class="${e.id === aktiv ? 'active' : ''}">
       <div class="row1">
         <span class="pmc">${esc(e.pmcid || e.id)}</span>
-        <span class="badge ${statusKlasse(e.entscheidung)}">${statusText(e.entscheidung)}</span>
+        <span class="badge ${statusKlasse(e.status || e.entscheidung)}">${statusText(e.status || e.entscheidung)}</span>
       </div>
       <div class="title">${esc(e.titel || e.grund || '')}</div>
     </li>`).join('') : '<li><span class="empty">Kein Eintrag für diesen Filter.</span></li>';
@@ -493,6 +517,7 @@ function renderKarte(d) {
     </div>
     ${z.ausschnitt || d.ausschnitt ? `<div class="quote-feld"><div class="zeile"
       data-sprung="quote" title="Klick: zur Wertzeile im Volltext springen">${d.snippet_html || esc(z.ausschnitt || '')}</div></div>` : ''}
+    ${vorschlagHtml(d)}
     <div class="kandidaten" id="kandidaten">${kandidatenHtml(d)}</div>
     <div class="zeilen" id="zeilen-liste">${zeilenListeHtml(d)}</div>
     <div class="actions">
@@ -579,6 +604,17 @@ function kandidatenHtml(d) {
   }).join('');
 }
 
+function vorschlagHtml(d) {
+  const v = d.vorschlag;
+  if (!v) return '';
+  return `<div class="vorschlag-box">
+    <div class="kopf"><b>Vorschlag (Prüfung nötig)</b>
+      <span class="mono">${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</span>
+      <button class="btn small" data-vorschlag="1" type="button"
+        title="Zahlen ins 2x2 uebernehmen und Zeile anlegen">Als Zeile übernehmen</button></div>
+    <div class="hint">${esc(v.herleitung || '')}</div></div>`;
+}
+
 function zeilenListeHtml(d) {
   const zeilen = d.zeilen_liste || [];
   if (!zeilen.length) return '<span class="empty">Keine Zeilen gelesen.</span>';
@@ -619,6 +655,18 @@ function bindeKarte() {
       const i = parseInt(el.parentElement.dataset.kandidat, 10);
       const k = (daten.kandidaten || [])[i];
       if (k) springeZuSpan([k.start, k.ende], 'kandidat');
+    };
+  });
+  document.querySelectorAll('#card [data-vorschlag]').forEach(btn => {
+    btn.onclick = () => {
+      const v = daten && daten.vorschlag;
+      if (!v) return;
+      ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = v[k]; });
+      renderCalc();
+      pendingSpan = {quote: v.quote, start: v.start, end: v.ende};
+      $('selection').textContent = 'Vorschlag aus Prozenten: Armnamen prüfen, '
+        + 'dann "Zeile manuell" bestätigen.';
+      if (v.start >= 0) springeZuSpan([v.start, v.ende], 'kandidat');
     };
   });
   document.querySelectorAll('#zeilen-liste .zeile-name').forEach(el => {
@@ -1095,11 +1143,17 @@ def _eintraege(zustand: dict) -> List[dict]:
         quelle = str(eintrag.get("source_id") or "")
         if quelle in gesehen:
             continue
+        # Eine Abstinenz mit rueckgerechneter Armzahl ist ein Vorschlag:
+        # eigener Reiter, eigener Badge, eigener Grund fuer den Menschen.
+        vorschlag = eintrag.get("vorschlag") or None
         aus.append({
             "id": "abs:%s" % quelle, "row_id": "", "pmcid": quelle,
             "titel": eintrag.get("titel") or "", "jahr": eintrag.get("jahr"),
             "text_id": eintrag.get("text_id") or "",
-            "entscheidung": "", "filter": "abstinenz", "art": "abstinenz",
+            "entscheidung": "",
+            "status": "vorschlag" if vorschlag else "abstinenz",
+            "filter": "vorschlag" if vorschlag else "abstinenz",
+            "art": "abstinenz", "vorschlag": vorschlag,
             "grund": eintrag.get("grund") or "",
         })
     for studie in zustand.get("studien") or []:
@@ -1212,6 +1266,78 @@ def _zeilen_label(quote: str) -> str:
 
 MAX_KANDIDATEN = 40
 
+# Eine Ereigniszelle mit gedrucktem Prozentwert: `6 (10.0)`, `4 (12.90%)`.
+_PROZENT_ZELLE = re.compile(
+    r"^(\d{1,3})\s*\(\s*(\d{1,3}(?:[.,]\d{1,2})?)\s*%\s*\)$")
+
+
+def prozent_rueckrechnung(zeile: str) -> Optional[dict]:
+    """Armzahlen aus gedruckten `E (p%)`-Zellen zurueckrechnen.
+
+    Regel: `n = round(E / (p / 100))`, Rueckprobe
+    `abs(E / n * 100 - p) <= 0.05`. Ohne zwei solche Zellen, ohne eindeutige
+    Zahl oder ohne Rueckprobe gibt es **keinen** Vorschlag - der Mensch
+    bekommt nur, was aus gedruckten Werten folgt.
+    """
+    if not (zeile or "").strip():
+        return None
+    zellen = [z.strip() for z in zeile.strip().strip("|").split("|")]
+    treffer = []
+    for zelle in zellen:
+        m = _PROZENT_ZELLE.match(zelle)
+        if not m:
+            continue
+        e = int(m.group(1))
+        p = float(m.group(2).replace(",", "."))
+        if e <= 0 or p <= 0 or p > 100:
+            return None
+        n = int(round(e / (p / 100.0)))
+        if n < e or abs(e / n * 100.0 - p) > 0.05:
+            return None
+        treffer.append((e, n, p))
+    if len(treffer) != 2:
+        return None
+    (e1, n1, p1), (e2, n2, p2) = treffer
+    return {
+        "e1": e1, "n1": n1, "e2": e2, "n2": n2,
+        "quote": zeile.strip(),
+        "herleitung": (
+            "n = round(E / p%%): %d / %.2f%% = %d (Rueckprobe %.2f%%), "
+            "%d / %.2f%% = %d (Rueckprobe %.2f%%); Spalte 1 als "
+            "Interventionsarm angenommen - Armnamen im Text pruefen"
+            % (e1, p1, n1, e1 / n1 * 100.0, e2, p2, n2, e2 / n2 * 100.0)),
+    }
+
+
+def _zahl_span(text: str, von: int, bis: int, wert) -> List[int]:
+    """Span einer gedruckten Zahl innerhalb `[von, bis)`, sonst leer.
+
+    Nur bei genau einer eigenstaendigen Fundstelle: eine Zahl, die auch in
+    einem Prozentwert oder einer anderen Zelle steht, wird nicht geraten.
+    """
+    if not text or von < 0 or bis <= von or wert in (None, ""):
+        return [-1, -1]
+    try:
+        zahl = str(int(wert))
+    except (TypeError, ValueError):
+        return [-1, -1]
+    fenster = text[max(0, von):min(len(text), bis)]
+    funde = []
+    i = -1
+    while True:
+        i = fenster.find(zahl, i + 1)
+        if i < 0:
+            break
+        links = fenster[i - 1] if i > 0 else ""
+        rechts = (fenster[i + len(zahl)]
+                  if i + len(zahl) < len(fenster) else "")
+        if not links.isdigit() and not rechts.isdigit():
+            funde.append(i)
+    if len(funde) != 1:
+        return [-1, -1]
+    pos = max(0, von) + funde[0]
+    return [pos, pos + len(zahl)]
+
 
 def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
                 haupt_start: int = -1) -> List[dict]:
@@ -1243,6 +1369,7 @@ def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
             haupt_vier = tuple(int(w) for w in werte)
     aus: List[dict] = []
     gesehen = set()
+    gesehen_vorschlag = set()
     kopf_zellen: List[str] = []
     kopf_quote = ""
     kopf_start = -1
@@ -1255,6 +1382,20 @@ def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
             kopf_start, kopf_index = offset, i
             continue
         if not kopf_zellen or i - kopf_index > 40:
+            # Ohne Armkopf bleibt eine Zeile mit zwei gedruckten `E (p%)`
+            # ein Vorschlag: die Armzahl ist rueckrechenbar, die
+            # Armzuordnung muss der Mensch pruefen.
+            vorschlag = prozent_rueckrechnung(zeile)
+            if vorschlag is not None and offset not in gesehen_vorschlag:
+                gesehen_vorschlag.add(offset)
+                vorschlag.update({
+                    "label": _zeilen_label(zeile),
+                    "start": offset, "ende": offset + len(zeile.rstrip()),
+                    "kopf": "", "kopf_start": -1, "fenster": _stunden(zeile),
+                    "fenster_text": ("%d h" % _stunden(zeile)
+                                     if _stunden(zeile) else ""),
+                    "rolle": "Vorschlag (Prüfung nötig)", "vorschlag": True})
+                aus.append(vorschlag)
             continue
         paare = [(z, _zell_zahl(z)) for z in zellen]
         paare = [(z, w) for z, w in paare if w is not None]
@@ -1437,8 +1578,16 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
         if zeile is not None and k["start"] == spans["quote"][0]:
             continue                       # die Hauptzeile steht schon oben
         zeilen_liste.append(dict(k, ist_haupt=False))
+    # Der Vorschlag kommt aus dem Zustand (Lauf) oder aus der Lesung (Text).
+    vorschlag = None
+    for absatz in zustand.get("abstinenz") or []:
+        if str(absatz.get("source_id") or "") == str(eintrag.get("pmcid") or ""):
+            vorschlag = absatz.get("vorschlag") or None
+    if vorschlag is None:
+        vorschlag = next((k for k in kandidaten if k.get("vorschlag")), None)
     return {"eintrag": eintrag, "zeile": zeile, "text": text,
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
+            "vorschlag": vorschlag,
             "kandidaten": kandidaten, "zeilen_liste": zeilen_liste,
             "lese_html": lese_html,
             "vergleich_gate": (zeile or {}).get("vergleich_gate") or "",
@@ -1543,6 +1692,7 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
     <div class="tabs">
       <button class="tab active" data-filter="alle">Alle</button>
       <button class="tab" data-filter="offen">Offen</button>
+      <button class="tab" data-filter="vorschlag">Vorschlag</button>
       <button class="tab" data-filter="abstinenz">Abstinenz</button>
       <button class="tab" data-filter="freigegeben">Freigegeben</button>
       <button class="tab" data-filter="abgelehnt">Abgelehnt</button>
@@ -2011,10 +2161,11 @@ def _handler_klasse(lauf: _Lauf):
             if pfad == "/api/pool":
                 self._json(_live_pool(self._zustand()))
                 return
-            if pfad == "/api/vorschau":
+            if pfad in ("/api/vorschau", "/api/preview"):
                 self._json(_vorschau(self._zustand(), lauf.verzeichnis))
                 return
-            if pfad in ("/api/vorschau.md", "/api/vorschau.html"):
+            if pfad in ("/api/vorschau.md", "/api/vorschau.html",
+                        "/api/preview.md", "/api/preview.html"):
                 vorschau = _vorschau(self._zustand(), lauf.verzeichnis)
                 if pfad.endswith(".md"):
                     inhalt = vorschau["markdown"]

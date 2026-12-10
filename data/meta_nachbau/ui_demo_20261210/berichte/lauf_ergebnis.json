@@ -1,0 +1,11 @@
+{
+  "verzeichnis": "data/meta_nachbau/ui_demo_20261210",
+  "modus": "hybrid",
+  "status": "awaiting_human_review",
+  "zeilen": 0,
+  "abstinenz": 40,
+  "vorschlaege": 8,
+  "studien": [],
+  "review": "data/meta_nachbau/ui_demo_20261210/berichte/review.json",
+  "hinweis": "Deterministische Extraktions- und Spanstufe eines Hybrid-Laufs; Doppellektuere ohne Modell, pass2 leer."
+}

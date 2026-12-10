@@ -235,6 +235,19 @@ def test_vorschau_liefert_markdown_html_und_export(tmp_path):
         review_ui.stoppe(info.get("server"))
 
 
+def test_preview_alias_liefert_dieselbe_vorschau(tmp_path):
+    basis, info = _vorschau_anlegen(tmp_path)
+    try:
+        neu = json.loads(_get(info["url"] + "api/preview"))
+        alt = json.loads(_get(info["url"] + "api/vorschau"))
+        assert neu["k"] == alt["k"] == 2
+        assert "api/preview.md"
+        assert _get(info["url"] + "api/preview.md").startswith("# ")
+        assert "<table" in _get(info["url"] + "api/preview.html")
+    finally:
+        review_ui.stoppe(info.get("server"))
+
+
 def test_vorschau_ohne_freigabe_bleibt_leer(tmp_path):
     basis, info = _vorschau_anlegen(tmp_path)
     try:
@@ -303,6 +316,68 @@ def test_fallzahlmarke_landet_in_der_kopfzeile(tmp_path):
     assert html.count('class="hl-quote"') == 1
     assert 'data-rolle="kopf"' in html
     assert 'class="kandidat"' not in html
+
+
+# --------------------------------------------- Prozent-Rueckrechnung (Vorschlag)
+
+def test_prozent_rueckrechnung_aus_gedruckten_werten():
+    v = review_ui.prozent_rueckrechnung(
+        "| Incidence of delirium | 1 (2.27%) | 5 (11.63%) | 0.194 |")
+    assert v is not None
+    assert (v["e1"], v["n1"], v["e2"], v["n2"]) == (1, 44, 5, 43)
+    assert "n = round(E / p%)" in v["herleitung"]
+    assert "Armnamen" in v["herleitung"]
+
+
+def test_prozent_rueckrechnung_ohne_rueckprobe_abstinent():
+    # 2/3 sind 66,67 % - gedruckt stehen 66,6 %: Abstand 0,07 > 0,05.
+    assert review_ui.prozent_rueckrechnung(
+        "| Delir | 2 (66.6%) | 1 (33.4%) | 0.9 |") is None
+    # Ohne zwei Prozentzellen gibt es keinen Vorschlag.
+    assert review_ui.prozent_rueckrechnung("| Delir | 11 | 14 | 0.5 |") is None
+
+
+def test_kandidaten_zeigen_vorschlag_ohne_armkopf(tmp_path):
+    text = ("# Studie\n\n| Outcome | Gruppe A | Gruppe B | P |\n"
+            "| Incidence of delirium | 1 (2.27%) | 5 (11.63%) | 0.194 |\n")
+    pico = {"intervention": "dexmedetomidine", "comparison": "placebo",
+            "outcome": "delirium"}
+    kandidaten = review_ui._kandidaten(text, pico, None)
+    raus = [k for k in kandidaten if k.get("vorschlag")]
+    assert len(raus) == 1
+    assert raus[0]["n1"] == 44 and raus[0]["n2"] == 43
+    assert raus[0]["rolle"] == "Vorschlag (Prüfung nötig)"
+    assert raus[0]["start"] == text.index("| Incidence")
+
+
+def test_ereignisse_prosa_liest_zahlen_aus_dem_text():
+    from research_agent.meta.literature import pico_begriffe
+    from research_agent.meta.reading import ereignisse_prosa
+    begriffe = pico_begriffe({"intervention": "Dexmedetomidine",
+                              "comparison": "Placebo",
+                              "outcome": "Postoperative delirium (POD)"})
+    text = ("The dexmedetomidine group had a lower incidence of POD than the "
+            "placebo group (10.3% [12/116] vs 20.7% [24/116]).\n")
+    treffer = ereignisse_prosa(text, begriffe)
+    assert len(treffer) == 1
+    v = treffer[0]
+    assert (v["e1"], v["n1"], v["e2"], v["n2"]) == (12, 116, 24, 116)
+    assert v["vorschlag"] is True
+    assert text[v["start"]:v["ende"]] == v["quote"]
+    # Ohne Armnamen bleibt die Zeile ungelesen.
+    assert ereignisse_prosa("POD 12/116 vs 24/116.\n", begriffe) == []
+
+
+def test_abstinenz_mit_vorschlag_hat_eigenen_filter():
+    zustand = {"zeilen": [], "abstinenz": [
+        {"source_id": "PMC9", "grund": "keine Armzahl",
+         "vorschlag": {"e1": 1, "n1": 44, "e2": 5, "n2": 43,
+                        "quote": "| x |", "start": 0, "ende": 5}},
+        {"source_id": "PMC8", "grund": "kein Text"}]}
+    eintraege = {e["pmcid"]: e for e in review_ui._eintraege(zustand)}
+    assert eintraege["PMC9"]["filter"] == "vorschlag"
+    assert eintraege["PMC9"]["status"] == "vorschlag"
+    assert eintraege["PMC8"]["filter"] == "abstinenz"
 
 
 # ----------------------------------------------------------- Bausteine pur

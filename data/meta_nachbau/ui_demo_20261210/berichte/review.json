@@ -1,0 +1,541 @@
+{
+  "lauf": "Dexmedetomidin und POD (UI-Demo)",
+  "modus": "hybrid",
+  "status": "awaiting_human_review",
+  "hinweis": "Deterministische Extraktions- und Spanstufe eines Hybrid-Laufs; Doppellektuere ohne Modell, pass2 leer.",
+  "forschungsfrage": "Wirksamkeit von Dexmedetomidin gegen Placebo zur Praevention von postoperativem Delirium (POD) bei aelteren chirurgischen Patientinnen und Patienten - randomisierte kontrollierte Studien",
+  "pico": {
+    "population": "Older adults undergoing surgery",
+    "intervention": "Dexmedetomidine",
+    "comparison": "Placebo",
+    "outcome": "Postoperative delirium (POD) after surgery"
+  },
+  "suche": {
+    "q1": "TITLE_ABS:(dexmedetomidine OR precedex) AND TITLE_ABS:(\"postoperative delirium\" OR \"delirium after surgery\" OR \"post-operative delirium\")",
+    "q2": "TITLE_ABS:(dexmedetomidine OR precedex) AND TITLE_ABS:(\"postoperative delirium\" OR \"delirium after surgery\" OR \"post-operative delirium\") AND (TITLE_ABS:placebo OR TITLE_ABS:\"controlled trial\" OR TITLE_ABS:randomised OR TITLE_ABS:randomized) AND OPEN_ACCESS:Y AND HAS_FT:Y",
+    "q1_treffer": 50,
+    "q2_treffer": 50,
+    "ueberschneidung": 18
+  },
+  "zeilen": [
+    {
+      "row_id": "manuell-PMC13641108",
+      "text_id": "df7774a1e3fe162d3f6bc7c8a921a5fc",
+      "source_id": "PMC13641108",
+      "pmcid": "PMC13641108",
+      "titel": "PMC13641108",
+      "outcome": "Postoperative delirium (POD) after surgery",
+      "comparison": "Placebo",
+      "events": 7,
+      "n_treatment": 47,
+      "events_control": 17,
+      "n_control": 49,
+      "est": -0.6073236070460689,
+      "se": 0.2777626979361152,
+      "quote": "There was less delirium during the initial 5 postoperative days in patients assigned to dexmedetomidine (14.9%, 7 of 47 patients) than in those given placebo (34.7%, 17 of 49 patients)",
+      "quote_start": 6856,
+      "quote_end": 7040,
+      "verifikation": "ok (manuell, zeichengleich)",
+      "vergleich_gate": "manuell freigegeben",
+      "vergleich_grund": "",
+      "herkunft": "manuell (Abstinenz-Studie)",
+      "entscheidung": "human_edited",
+      "korrigiert": true,
+      "entschieden_am": "2026-12-10T23:06:19.956776+00:00",
+      "ausschnitt": "e daily using the Confusion Assessment Method for the Intensive Care Unit (CAM-ICU) or the 3-Minute Diagnostic Confusion Assessment Method (3D-CAM).\n\nThere was less delirium during the initial 5 postoperative days in patients assigned to dexmedetomidine (14.9%, 7 of 47 patients) than in those given placebo (34.7%, 17 of 49 patients). Dexmedetomidine was associated with lower odds of postoperative delirium after adjustment for age, preoperative Mini-Mental State Examination score,",
+      "ausschnitt_start": 6706,
+      "ausschnitt_ende": 7190,
+      "notiz": ""
+    },
+    {
+      "row_id": "manuell-PMC13450604",
+      "text_id": "2b38a5773a7e5814f7208224baad32dc",
+      "source_id": "PMC13450604",
+      "pmcid": "PMC13450604",
+      "titel": "PMC13450604",
+      "outcome": "Postoperative delirium (POD) after surgery",
+      "comparison": "Placebo",
+      "events": 32,
+      "n_treatment": 410,
+      "events_control": 17,
+      "n_control": 425,
+      "est": 0.3904825961422162,
+      "se": 0.16992978293588867,
+      "quote": "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |",
+      "quote_start": 1433,
+      "quote_end": 1478,
+      "verifikation": "ok (manuell, zeichengleich)",
+      "vergleich_gate": "manuell freigegeben",
+      "vergleich_grund": "",
+      "herkunft": "manuell (Abstinenz-Studie)",
+      "entscheidung": "human_edited",
+      "korrigiert": true,
+      "entschieden_am": "2026-12-10T23:06:20.309166+00:00",
+      "ausschnitt": "| 96 (6) |\n\nTable 2\nComparison of Postoperative Delirium at Different Time Points\n|  | Propofol Group n=412 | Dexmedetomidine Group n=422 | P value |\n| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |\n| Post-operative day −1 | 9AM | 24(5.8%) | 14(3.3) | 0.106 |\n|  | 3PM | 22(5.3%) | 16(3.8%) | 0.177 |\n| Post-operative day −2 | 9AM | 6(1.5%) | 7(1.7",
+      "ausschnitt_start": 1283,
+      "ausschnitt_ende": 1628,
+      "notiz": ""
+    },
+    {
+      "row_id": "manuell-PMC13496124",
+      "text_id": "b1e4ed4f8186238fa01d63d9eb866a47",
+      "source_id": "PMC13496124",
+      "pmcid": "PMC13496124",
+      "titel": "PMC13496124",
+      "outcome": "Postoperative delirium (POD) after surgery",
+      "comparison": "Placebo",
+      "events": 12,
+      "n_treatment": 116,
+      "events_control": 24,
+      "n_control": 116,
+      "est": -0.4482781124811223,
+      "se": 0.20960408927098192,
+      "quote": "According to the ITT analysis, the dexmedetomidine group had a lower incidence of POD than the placebo group (10.3% [12/116] vs 20.7% [24/116]",
+      "quote_start": 28933,
+      "quote_end": 29075,
+      "verifikation": "ok (manuell, zeichengleich)",
+      "vergleich_gate": "manuell freigegeben",
+      "vergleich_grund": "",
+      "herkunft": "manuell (Abstinenz-Studie)",
+      "entscheidung": "human_edited",
+      "korrigiert": true,
+      "entschieden_am": "2026-12-10T23:06:20.652104+00:00",
+      "ausschnitt": "erquartile range.\n\nStudy flow chart of participant screening, randomization and analysis.\n\nAll enrolled patients presented no preoperative delirium.\n\nAccording to the ITT analysis, the dexmedetomidine group had a lower incidence of POD than the placebo group (10.3% [12/116] vs 20.7% [24/116]; relative risk [RR] =0.50; 95% confidence interval [CI] = 0.26–0.95; P=0.030). Consistent results were obtained from the PP analysis (10.4% [12/115] ",
+      "ausschnitt_start": 28783,
+      "ausschnitt_ende": 29225,
+      "notiz": ""
+    },
+    {
+      "row_id": "manuell-PMC13439613",
+      "text_id": "c5a0150751e465d78596913d19f1c9b3",
+      "source_id": "PMC13439613",
+      "pmcid": "PMC13439613",
+      "titel": "PMC13439613",
+      "outcome": "Postoperative delirium (POD) after surgery",
+      "comparison": "Placebo",
+      "events": 1,
+      "n_treatment": 100,
+      "events_control": 1,
+      "n_control": 100,
+      "est": 0.0,
+      "se": 0.7806527414729129,
+      "quote": "| Postoperative delirium (n, %) | 1 (1.0%) | 1 (1.0%) | RR 1.00 | 1.000 |",
+      "quote_start": 2819,
+      "quote_end": 2892,
+      "verifikation": "ok (manuell, zeichengleich)",
+      "vergleich_gate": "manuell freigegeben",
+      "vergleich_grund": "",
+      "herkunft": "manuell (Abstinenz-Studie)",
+      "entscheidung": "human_edited",
+      "korrigiert": true,
+      "entschieden_am": "2026-12-10T23:06:21.001036+00:00",
+      "ausschnitt": " [30] | 40 [18] | +20 min | <0.001* |\n| Time to flatus (h) | 47 [34] | 56 [31] | –9 h | 0.045* |\n| Hospital stay (days) | 8 [2] | 8 [2] | 0 | 0.400 |\n| Postoperative delirium (n, %) | 1 (1.0%) | 1 (1.0%) | RR 1.00 | 1.000 |\n| Sleep quality (RCSQ) (mean ± SD) |\n| RCSQ 24 h | 51.8 ± 36.8 | 33.9 ± 36.1 | +17.9 (7.60 to 28.20) | 0.012* |\n| RCSQ 48 h | 61.3 ± 22.9 | 58.2 ± 26",
+      "ausschnitt_start": 2669,
+      "ausschnitt_ende": 3042,
+      "notiz": ""
+    },
+    {
+      "row_id": "manuell-PMC12574253",
+      "text_id": "97ac1a64309513ccfb31f08fe5350acc",
+      "source_id": "PMC12574253",
+      "pmcid": "PMC12574253",
+      "titel": "PMC12574253",
+      "outcome": "Postoperative delirium (POD) after surgery",
+      "comparison": "Placebo",
+      "events": 20,
+      "n_treatment": 74,
+      "events_control": 10,
+      "n_control": 77,
+      "est": 0.49855199270342515,
+      "se": 0.2349454956651058,
+      "quote": "| Incidence of POD [n (%)] | 20 (27%) | 10 (13%) | 0.045* |",
+      "quote_start": 1106,
+      "quote_end": 1165,
+      "verifikation": "ok (manuell, zeichengleich)",
+      "vergleich_gate": "manuell freigegeben",
+      "vergleich_grund": "",
+      "herkunft": "manuell (Abstinenz-Studie)",
+      "entscheidung": "human_edited",
+      "korrigiert": true,
+      "entschieden_am": "2026-12-10T23:06:21.358695+00:00",
+      "ausschnitt": " | 397.3 ± 210.8 | 366.9 ± 146.3 | 0.316 |\n\nTable 2\nPostoperative delirium\n|  | Midazolam group (n = 73) | Dexmedetomidine group (n = 72) | P value |\n| Incidence of POD [n (%)] | 20 (27%) | 10 (13%) | 0.045* |\n| Severity of POD [n (%)] |  |  | 0.132 |\n| Mild | 13 (17%) | 6 (8%) |  |\n| Moderate | 6 (8%) | 2 (3%) |  |\n| Severe | 1 (1%) | 2 (3%) |  |\n| Type of",
+      "ausschnitt_start": 956,
+      "ausschnitt_ende": 1315,
+      "notiz": ""
+    }
+  ],
+  "abstinenz": [
+    {
+      "source_id": "PMC13641108",
+      "pmcid": "PMC13641108",
+      "titel": "PMC13641108",
+      "text_id": "df7774a1e3fe162d3f6bc7c8a921a5fc",
+      "grund": "4 Tabellenzeilen fuer das Outcome - Zuordnung nicht eindeutig",
+      "vorschlag": {
+        "e1": 7,
+        "n1": 47,
+        "e2": 17,
+        "n2": 49,
+        "quote": "There was less delirium during the initial 5 postoperative days in patients assigned to dexmedetomidine (14.9%, 7 of 47 patients) than in those given placebo (34.7%, 17 of 49 patients)",
+        "start": 6856,
+        "ende": 7040,
+        "art": "prosa",
+        "vorschlag": true,
+        "herleitung": "Zahlen aus dem Ergebnistext: 7/47 gegen 17/49; Armreihenfolge aus der Satzreihenfolge (Dexmedetomidine vor Placebo) - Armnamen und Zuordnung pruefen (2 Saetze mit den gleichen Zahlen)",
+        "label": "There was less delirium during the initial 5 postoperative days in patients assi"
+      }
+    },
+    {
+      "source_id": "PMC13450604",
+      "pmcid": "PMC13450604",
+      "titel": "PMC13450604",
+      "text_id": "2b38a5773a7e5814f7208224baad32dc",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 32,
+        "n1": 410,
+        "e2": 17,
+        "n2": 425,
+        "quote": "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |",
+        "herleitung": "n = round(E / p%): 32 / 7.80% = 410 (Rueckprobe 7.80%), 17 / 4.00% = 425 (Rueckprobe 4.00%); Spalte 1 als Interventionsarm angenommen - Armnamen im Text pruefen",
+        "start": 1433,
+        "ende": 1478,
+        "label": "Delirium"
+      }
+    },
+    {
+      "source_id": "PMC13311750",
+      "pmcid": "PMC13311750",
+      "titel": "PMC13311750",
+      "text_id": "39e118e412ae3e79b3671bb8a07a0ddb",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13723177",
+      "pmcid": "PMC13723177",
+      "titel": "PMC13723177",
+      "text_id": "d3e6296e1471ff973b03ccd7e29f7ee6",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13496124",
+      "pmcid": "PMC13496124",
+      "titel": "PMC13496124",
+      "text_id": "b1e4ed4f8186238fa01d63d9eb866a47",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 12,
+        "n1": 116,
+        "e2": 24,
+        "n2": 116,
+        "quote": "According to the ITT analysis, the dexmedetomidine group had a lower incidence of POD than the placebo group (10.3% [12/116] vs 20.7% [24/116]",
+        "start": 28933,
+        "ende": 29075,
+        "art": "prosa",
+        "vorschlag": true,
+        "herleitung": "Zahlen aus dem Ergebnistext: 12/116 gegen 24/116; Armreihenfolge aus der Satzreihenfolge (Dexmedetomidine vor Placebo) - Armnamen und Zuordnung pruefen",
+        "label": "According to the ITT analysis, the dexmedetomidine group had a lower incidence o"
+      }
+    },
+    {
+      "source_id": "PMC13110604",
+      "pmcid": "PMC13110604",
+      "titel": "PMC13110604",
+      "text_id": "81ca7889de36af3287f1cdae65a329d7",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13585183",
+      "pmcid": "PMC13585183",
+      "titel": "PMC13585183",
+      "text_id": "c0954a095bd9861ffd50c24fb49e23cc",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13747511",
+      "pmcid": "PMC13747511",
+      "titel": "PMC13747511",
+      "text_id": "88d569719a459686856d6f4879b8875d",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13085266",
+      "pmcid": "PMC13085266",
+      "titel": "PMC13085266",
+      "text_id": "d29711c9ed52c4abf2d22760083161fa",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13506365",
+      "pmcid": "PMC13506365",
+      "titel": "PMC13506365",
+      "text_id": "7a9a8603f3b9e04e1c538e58a3add9c1",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13033707",
+      "pmcid": "PMC13033707",
+      "titel": "PMC13033707",
+      "text_id": "001f43cf788c6acaa8ad4b0a9f16b560",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12895303",
+      "pmcid": "PMC12895303",
+      "titel": "PMC12895303",
+      "text_id": "543a266d2d71bd73c61acbb2b3855b3f",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13338558",
+      "pmcid": "PMC13338558",
+      "titel": "PMC13338558",
+      "text_id": "9134b0f405b6f39a8ee7e409ed68f2fb",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC11552596",
+      "pmcid": "PMC11552596",
+      "titel": "PMC11552596",
+      "text_id": "17def13c7aef22a5455de6302f4ba42d",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13299697",
+      "pmcid": "PMC13299697",
+      "titel": "PMC13299697",
+      "text_id": "f149d65d34bce2cf556cd9c499d3ee81",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12691621",
+      "pmcid": "PMC12691621",
+      "titel": "PMC12691621",
+      "text_id": "fe20823ac165a9cbf029d2900f37eb61",
+      "grund": "22 Tabellenzeilen fuer das Outcome - Zuordnung nicht eindeutig"
+    },
+    {
+      "source_id": "PMC13264202",
+      "pmcid": "PMC13264202",
+      "titel": "PMC13264202",
+      "text_id": "73e06dea2d893292b4a345c8c8911759",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13349078",
+      "pmcid": "PMC13349078",
+      "titel": "PMC13349078",
+      "text_id": "8919262ab97523d123a0acf4d83a6007",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC10902989",
+      "pmcid": "PMC10902989",
+      "titel": "PMC10902989",
+      "text_id": "ede2c2dfe4cce71437fafcabae060571",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12922267",
+      "pmcid": "PMC12922267",
+      "titel": "PMC12922267",
+      "text_id": "f17277748632a32342e2ad73c9ad01d5",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 83,
+        "n1": 92,
+        "e2": 72,
+        "n2": 91,
+        "quote": "| No Delirium (0) | 83 (90.2%) | 72 (79.1%) |",
+        "herleitung": "n = round(E / p%): 83 / 90.20% = 92 (Rueckprobe 90.22%), 72 / 79.10% = 91 (Rueckprobe 79.12%); Spalte 1 als Interventionsarm angenommen - Armnamen im Text pruefen",
+        "start": 2239,
+        "ende": 2284,
+        "label": "No Delirium (0)"
+      }
+    },
+    {
+      "source_id": "PMC13543350",
+      "pmcid": "PMC13543350",
+      "titel": "PMC13543350",
+      "text_id": "a54b508213c5b6bab289c6ee34ba263f",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12495960",
+      "pmcid": "PMC12495960",
+      "titel": "PMC12495960",
+      "text_id": "4c74da731dff8aa3ae6079699ff3d210",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 19,
+        "n1": 92,
+        "e2": 46,
+        "n2": 92,
+        "quote": "| Incidence of emergence deliriumb | 19 (20.7%) | 46 (50.0%) | RR = 0.413 (0.263, 0.648) | <0.001 |",
+        "herleitung": "n = round(E / p%): 19 / 20.70% = 92 (Rueckprobe 20.65%), 46 / 50.00% = 92 (Rueckprobe 50.00%); Spalte 1 als Interventionsarm angenommen - Armnamen im Text pruefen",
+        "start": 4934,
+        "ende": 5033,
+        "label": "Incidence of emergence deliriumb"
+      }
+    },
+    {
+      "source_id": "PMC12149363",
+      "pmcid": "PMC12149363",
+      "titel": "PMC12149363",
+      "text_id": "97364f67e907547c8c499a71ec053692",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12803695",
+      "pmcid": "PMC12803695",
+      "titel": "PMC12803695",
+      "text_id": "7aae57d9e1344a3968739ab579876060",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13539719",
+      "pmcid": "PMC13539719",
+      "titel": "PMC13539719",
+      "text_id": "dd85559b918acf0f19fbebf5d5504b1e",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12169004",
+      "pmcid": "PMC12169004",
+      "titel": "PMC12169004",
+      "text_id": "976ae6d849aacb951f5fe42fb697aa9a",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13374933",
+      "pmcid": "PMC13374933",
+      "titel": "PMC13374933",
+      "text_id": "1b02b07f6ec9e238963eece0de9ee006",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12729251",
+      "pmcid": "PMC12729251",
+      "titel": "PMC12729251",
+      "text_id": "bde0a1dba8a5a2dd1583e5e6ea98a0d8",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC11080087",
+      "pmcid": "PMC11080087",
+      "titel": "PMC11080087",
+      "text_id": "94ba05b8b07521e79e06245a860ca69f",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12571290",
+      "pmcid": "PMC12571290",
+      "titel": "PMC12571290",
+      "text_id": "fe5e12c9050aab6e556169004ec70a96",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12539297",
+      "pmcid": "PMC12539297",
+      "titel": "PMC12539297",
+      "text_id": "88288bd52677b59e25251d19575ce6f4",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13160344",
+      "pmcid": "PMC13160344",
+      "titel": "PMC13160344",
+      "text_id": "6178cabfb6a8d1d6421710f2278df009",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12636140",
+      "pmcid": "PMC12636140",
+      "titel": "PMC12636140",
+      "text_id": "53c6f509e687a9cad1f9b74f2919dff4",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13439613",
+      "pmcid": "PMC13439613",
+      "titel": "PMC13439613",
+      "text_id": "c5a0150751e465d78596913d19f1c9b3",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 1,
+        "n1": 100,
+        "e2": 1,
+        "n2": 100,
+        "quote": "| Postoperative delirium (n, %) | 1 (1.0%) | 1 (1.0%) | RR 1.00 | 1.000 |",
+        "herleitung": "n = round(E / p%): 1 / 1.00% = 100 (Rueckprobe 1.00%), 1 / 1.00% = 100 (Rueckprobe 1.00%); Spalte 1 als Interventionsarm angenommen - Armnamen im Text pruefen",
+        "start": 2819,
+        "ende": 2892,
+        "label": "Postoperative delirium (n, %)"
+      }
+    },
+    {
+      "source_id": "PMC13777149",
+      "pmcid": "PMC13777149",
+      "titel": "PMC13777149",
+      "text_id": "37cb3aee5a50dd5623e64d9ed90af123",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 7,
+        "n1": 60,
+        "e2": 9,
+        "n2": 61,
+        "quote": "| Ye et al., 2024 | 7 (11.7%) | 9 (14.8%) | 3.1 (−9.0 to 15.1) | 0.616 | The incidence of postoperative delirium was 11.7% (7 of 60 patients) in the OFA group and 14.8% (9 of 61 patients) in the OBA group (P=0.616), with no statistically significant difference observed. |",
+        "herleitung": "n = round(E / p%): 7 / 11.70% = 60 (Rueckprobe 11.67%), 9 / 14.80% = 61 (Rueckprobe 14.75%); Spalte 1 als Interventionsarm angenommen - Armnamen im Text pruefen",
+        "start": 7107,
+        "ende": 7379,
+        "label": "Ye et al., 2024"
+      }
+    },
+    {
+      "source_id": "PMC13319371",
+      "pmcid": "PMC13319371",
+      "titel": "PMC13319371",
+      "text_id": "c38224f0185fc7fa228e16258607b842",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12366164",
+      "pmcid": "PMC12366164",
+      "titel": "PMC12366164",
+      "text_id": "0ef22fbe133ebc982f9435ff38d0685c",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC12574253",
+      "pmcid": "PMC12574253",
+      "titel": "PMC12574253",
+      "text_id": "97ac1a64309513ccfb31f08fe5350acc",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen",
+      "vorschlag": {
+        "e1": 20,
+        "n1": 74,
+        "e2": 10,
+        "n2": 77,
+        "quote": "| Incidence of POD [n (%)] | 20 (27%) | 10 (13%) | 0.045* |",
+        "herleitung": "n = round(E / p%): 20 / 27.00% = 74 (Rueckprobe 27.03%), 10 / 13.00% = 77 (Rueckprobe 12.99%); Spalte 1 als Interventionsarm angenommen - Armnamen im Text pruefen",
+        "start": 1106,
+        "ende": 1165,
+        "label": "Incidence of POD [n (%)]"
+      }
+    },
+    {
+      "source_id": "PMC11846162",
+      "pmcid": "PMC11846162",
+      "titel": "PMC11846162",
+      "text_id": "ef97a29d4a2d19c4e4f21832f418206b",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    },
+    {
+      "source_id": "PMC13066290",
+      "pmcid": "PMC13066290",
+      "titel": "PMC13066290",
+      "text_id": "f295d8ac05bde75282791a00ba3f6141",
+      "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
+    }
+  ]
+}

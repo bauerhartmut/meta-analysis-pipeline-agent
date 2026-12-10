@@ -1525,6 +1525,85 @@ def inherit_table_arm_counts(db, study_id: str, text: Optional[str] = None,
 _PAAR_2X2 = re.compile(r"\b(\d{1,4})\s*(?:/|of|von)\s*(\d{1,4})\b", re.I)
 
 
+# Satzgrenze nur bei Punkt/Strichpunkt vor Weissraum: `10.3 %` bleibt heil.
+_SATZ = re.compile(r"(?:(?![.;]\s)[^\n])+")
+
+_PROSA_PAAR = re.compile(
+    r"(?<![\d.,])(\d{1,4})\s*(?:/|\s+of\s+|\s+von\s+)\s*(\d{2,5})(?![\d.,])")
+
+
+def ereignisse_prosa(text: str, begriffe: Dict[str, List[str]],
+                     max_laenge: int = 400) -> List[dict]:
+    """2x2-Zahlen aus dem Ergebnistext lesen - `12/116 vs 24/116`.
+
+    Viele RCTs drucken die Fallzahlen im Text statt in einer Tabelle. Gelesen
+    wird nur, was ohne Annahme dasteht:
+
+    * eine Zeile (Satz) mit dem Outcome-Wort,
+    * genau zwei Paare `E/N` mit `0 < E <= N`,
+    * beide Armwoerter in derselben Zeile.
+
+    Die Armzuordnung folgt der **Satzreihenfolge**: das Paar, das zuerst
+    steht, gehoert zu dem Arm, der zuerst genannt ist. Das ist eine
+    Leseordnung, kein Beweis - deshalb tragen die Treffer `vorschlag: True`
+    und eine Herleitung, die der Mensch pruefen muss.
+    """
+    muster = outcome_muster(begriffe.get("outcome") or [])
+    if muster is None or not text:
+        return []
+    arm_i = [w for w in (begriffe.get("intervention") or []) if len(w) > 3]
+    arm_k = [w for w in (begriffe.get("comparison") or []) if len(w) > 3]
+    if not arm_i or not arm_k:
+        return []
+    aus: List[dict] = []
+    # Satzweise lesen: ein Absatz mit 4000 Zeichen enthaelt mehrere Aussagen.
+    # Ein Satz, der nicht das Outcome nennt, ist keine Outcome-Zeile.
+    for satz in _SATZ.finditer(text):
+        zeile = satz.group(0)
+        start = satz.start()
+        if len(zeile) > max_laenge or not muster.search(zeile):
+            continue
+        paare = list(_PROSA_PAAR.finditer(zeile))
+        if len(paare) != 2:
+            continue
+        werte = []
+        for treffer in paare:
+            e, n = int(treffer.group(1)), int(treffer.group(2))
+            if e <= 0 or n < 10 or e > n:
+                werte = []
+                break
+            werte.append((e, n))
+        if len(werte) != 2:
+            continue
+        unten = zeile.lower()
+        erste_i = min((unten.find(w.lower()) for w in arm_i
+                       if unten.find(w.lower()) >= 0), default=-1)
+        erste_k = min((unten.find(w.lower()) for w in arm_k
+                       if unten.find(w.lower()) >= 0), default=-1)
+        if erste_i < 0 or erste_k < 0:
+            continue
+        # Nur die Satzreihenfolge entscheidet, welches Paar welcher Arm ist.
+        (x1, n1), (x2, n2) = werte
+        if erste_i < erste_k:
+            e1, n1_, e2, n2_ = x1, n1, x2, n2
+        else:
+            e1, n1_, e2, n2_ = x2, n2, x1, n1
+        quelle = zeile.strip()
+        aus.append({
+            "e1": e1, "n1": n1_, "e2": e2, "n2": n2_, "quote": quelle,
+            "start": start + zeile.find(quelle),
+            "ende": start + zeile.find(quelle) + len(quelle),
+            "art": "prosa", "vorschlag": True,
+            "herleitung": ("Zahlen aus dem Ergebnistext: %d/%d gegen %d/%d; "
+                           "Armreihenfolge aus der Satzreihenfolge (%s vor %s) "
+                           "- Armnamen und Zuordnung pruefen"
+                           % (e1, n1_, e2, n2_,
+                              arm_i[0] if erste_i < erste_k else arm_k[0],
+                              arm_k[0] if erste_i < erste_k else arm_i[0])),
+        })
+    return aus
+
+
 def outcome_muster(begriffe: Sequence[str]) -> Optional[re.Pattern]:
     """Regex aus den Outcome-Woertern der PICO - oder None ohne Woerter.
 
