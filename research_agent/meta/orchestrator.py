@@ -448,7 +448,9 @@ def _wende_freigaben(usable: List[dict],
         entschieden = ((entscheidungen or {}).get(
             str(eintrag.get("row_id") or "")) or {})
         art = str(entschieden.get("entscheidung") or review.OFFEN)
-        if art == review.FREIGEGEBEN:
+        # `human_edited` ist eine Freigabe mit Korrektur: die Zahlen hat der
+        # Mensch geaendert, also zaehlt sie wie eine Freigabe.
+        if art in (review.FREIGEGEBEN, review.BEARBEITET):
             eintrag["freigabe"] = "mensch"
             behalten.append(eintrag)
             continue
@@ -1552,7 +1554,7 @@ async def _nach_freigabe(db, verzeichnis: Path, berichte: Path, llm, mit_r: bool
                                          llm=llm, pico=pico,
                                          korrekturen=korrekturen, log=log)
     freigegeben = sum(1 for e in entscheidungen.values()
-                      if e.get("entscheidung") == review.FREIGEGEBEN)
+                      if e.get("entscheidung") in review.FREIGABEN)
     review.setze_status(db, topic, review.STATUS_FREIGEGEBEN,
                         "%d freigegeben, %d Korrekturen"
                         % (freigegeben, len(korrekturen)))

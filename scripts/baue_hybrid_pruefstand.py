@@ -13,6 +13,7 @@ zu bedienen, ohne einen Netzlauf zu starten.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -36,6 +37,16 @@ PICO = {
 }
 
 
+def _armname(kopf: str, index: int) -> str:
+    """Armname aus der gedruckten Kopfzeile ("Group E N=130")."""
+    namen = []
+    for zelle in (kopf or "").strip().strip("|").split("|"):
+        zelle = zelle.strip()
+        if re.search(r"[nN]\s*=\s*\d", zelle):
+            namen.append(re.split(r"[nN]\s*=", zelle)[0].strip())
+    return namen[index] if len(namen) > index else "nicht erkannt"
+
+
 def _titel(text: str) -> str:
     for zeile in text.splitlines():
         if zeile.startswith("# "):
@@ -55,6 +66,10 @@ def main() -> int:
     for pfad in sorted(QUELLEN.glob("*.txt")):
         pmcid = pfad.stem
         text = pfad.read_text(encoding="utf-8", errors="replace")
+        gespeichert = db.save_source_text("pruefstand:%s" % pmcid, text,
+                                          kind="xml", origin_url="",
+                                          sections=[]) or {}
+        text_id = str(gespeichert.get("id") or "pruefstand:%s" % pmcid)
         kandidaten = _kandidaten_2x2(text, begriffe)
         passend = ([k for k in kandidaten if k["fenster"] == fenster]
                    if fenster is not None else [])
@@ -69,12 +84,15 @@ def main() -> int:
                          "nicht eindeutig" % len(wahl))
             else:
                 grund = "kein Zeitfenster passt zum Outcome (%d h)" % fenster
-            abstinenz.append({"source_id": pmcid, "grund": grund})
+            abstinenz.append({"source_id": pmcid, "pmcid": pmcid,
+                              "titel": _titel(text), "text_id": text_id,
+                              "grund": grund})
             print("%s: Abstinenz - %s" % (pmcid, grund))
             continue
         gate_ok, gate_grund = _vergleichspruefung(_quelle(text), begriffe)
         if not gate_ok:
-            abstinenz.append({"source_id": pmcid,
+            abstinenz.append({"source_id": pmcid, "pmcid": pmcid,
+                              "titel": _titel(text), "text_id": text_id,
                               "grund": "PICO-Gate: " + gate_grund})
             print("%s: Abstinenz - PICO-Gate %s" % (pmcid, gate_grund))
             continue
@@ -83,9 +101,6 @@ def main() -> int:
         # hybriden Lauf - nicht ln(OR).
         g_wert = g_from_2x2(zeile["e1"], zeile["n1"],
                             zeile["e2"], zeile["n2"]).g
-        text_id = "pruefstand:%s" % pmcid
-        db.save_source_text(text_id, text, kind="xml", origin_url="",
-                            sections=[])
         ausschnitt = review.kontext_ausschnitt(text, zeile["start"],
                                                zeile["start"] + len(zeile["quote"]))
         zeilen.append({
@@ -102,6 +117,15 @@ def main() -> int:
             "ausschnitt_ende": ausschnitt["ausschnitt_ende"],
             "verifikation": "ok (Span zeichengleich)",
             "vergleich_gate": "ok", "vergleich_grund": "",
+            "arm_i": _armname(zeile["kopf"], 0),
+            "arm_k": _armname(zeile["kopf"], 1),
+            "kopf": zeile["kopf"], "kopf_start": zeile["kopf_start"],
+            "pass1": {"e1": zeile["e1"], "n1": zeile["n1"],
+                      "e2": zeile["e2"], "n2": zeile["n2"],
+                      "art": "deterministisch"},
+            "pass2": {"e1": zeile["e1"], "n1": zeile["n1"],
+                      "e2": zeile["e2"], "n2": zeile["n2"],
+                      "art": "Tabellenkopf (Pruefstand, ohne Modell)"},
             "entscheidung": review.OFFEN, "herkunft": "pruefstand",
         })
         print("%s: Zeile %d/%d gegen %d/%d" % (pmcid, zeile["e1"],

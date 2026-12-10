@@ -12,7 +12,7 @@
   "zeilen": [
     {
       "row_id": "pruefstand-PMC11609288",
-      "text_id": "pruefstand:PMC11609288",
+      "text_id": "51bdf61f356a15ef05398f9fb5815cff",
       "pmcid": "PMC11609288",
       "titel": "Effect of Low-Dose Esketamine on Postoperative Delirium in Elderly Patients Undergoing Total Hip or Knee Arthroplasty: A Randomized Controlled Trial",
       "outcome": "Overall incidence of postoperative delirium within the first three days after surgery",
@@ -31,12 +31,30 @@
       "verifikation": "ok (Span zeichengleich)",
       "vergleich_gate": "ok",
       "vergleich_grund": "",
+      "arm_i": "Group E",
+      "arm_k": "Group P",
+      "kopf": "|  | Group E N=130 | Group P N=130 | P |",
+      "kopf_start": 18668,
+      "pass1": {
+        "e1": 11,
+        "n1": 130,
+        "e2": 14,
+        "n2": 130,
+        "art": "deterministisch"
+      },
+      "pass2": {
+        "e1": 11,
+        "n1": 130,
+        "e2": 14,
+        "n2": 130,
+        "art": "Tabellenkopf (Pruefstand, ohne Modell)"
+      },
       "entscheidung": "offen",
       "herkunft": "pruefstand"
     },
     {
       "row_id": "pruefstand-PMC12335161",
-      "text_id": "pruefstand:PMC12335161",
+      "text_id": "22b2b943d89fc0ecef271c0f1a1233ea",
       "pmcid": "PMC12335161",
       "titel": "The effects of esketamine on postoperative delirium in older patients with fragile brain function during the non-acute phase following lung cancer surgery: a randomized controlled trial",
       "outcome": "Overall incidence of postoperative delirium within the first three days after surgery",
@@ -55,6 +73,24 @@
       "verifikation": "ok (Span zeichengleich)",
       "vergleich_gate": "ok",
       "vergleich_grund": "",
+      "arm_i": "Control group(",
+      "arm_k": "Esketamine group(",
+      "kopf": "|  | Control group(n = 53) | Esketamine group(n = 53) | \\documentclass[12pt]{minimal} \\usepackage{amsmath} \\usepackage{wasysym} \\usepackage{amsfonts} \\usepackage{amssymb} \\usepackage{amsbsy} \\usepackage{mathrsfs} \\usepackage{upgreek} \\setlength{\\oddsidemargin}{-69pt} \\begin{document}$$\\:{\\varvec{x}}^{2}$$\\end{document} | P Value |",
+      "kopf_start": 19930,
+      "pass1": {
+        "e1": 0,
+        "n1": 53,
+        "e2": 4,
+        "n2": 53,
+        "art": "deterministisch"
+      },
+      "pass2": {
+        "e1": 0,
+        "n1": 53,
+        "e2": 4,
+        "n2": 53,
+        "art": "Tabellenkopf (Pruefstand, ohne Modell)"
+      },
       "entscheidung": "offen",
       "herkunft": "pruefstand"
     }
@@ -62,14 +98,23 @@
   "abstinenz": [
     {
       "source_id": "PMC10318106",
+      "pmcid": "PMC10318106",
+      "titel": "The Effect of Low-Dose Esketamine on Postoperative Neurocognitive Dysfunction in Elderly Patients Undergoing General Anesthesia for Gastrointestinal Tumors: A Randomized Controlled Trial",
+      "text_id": "b6a05b184333512d78cc1e07659c437a",
       "grund": "4 Tabellenzeilen fuer das Outcome - Zuordnung nicht eindeutig"
     },
     {
       "source_id": "PMC10943442",
+      "pmcid": "PMC10943442",
+      "titel": "Effect of subanesthetic dose of esketamine on postoperative pain in elderly patients undergoing laparoscopic gastrointestinal tumor Surgery:A prospective, double-blind, randomized controlled trial",
+      "text_id": "a4327b2e93ae507ca56d67f391c7fcd4",
       "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
     },
     {
       "source_id": "PMC11495772",
+      "pmcid": "PMC11495772",
+      "titel": "Effect of small dose esketamine on perioperative neurocognitive disorder and postoperative depressive symptoms in elderly patients undergoing major elective noncardiac surgery for malignant tumors: A randomized clinical trial",
+      "text_id": "51d93171d522a54364b4f2c729995cce",
       "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
     }
   ],

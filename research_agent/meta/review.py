@@ -35,12 +35,16 @@ STATUS_ABGEBROCHEN = "aborted"
 STATUSWERTE = (STATUS_LAEUFT, STATUS_WARTET, STATUS_FREIGEGEBEN,
                STATUS_FERTIG, STATUS_ABGEBROCHEN)
 
-# Entscheidungen je Zeile.
+# Entscheidungen je Zeile. `human_edited` heisst: der Mensch hat Zahlen oder
+# Zitat geaendert und die Zeile danach freigegeben. Sie zaehlt wie eine
+# Freigabe, traegt aber die Korrektur sichtbar mit.
 OFFEN = "offen"
 FREIGEGEBEN = "human_approved"
 ABGELEHNT = "human_rejected"
+BEARBEITET = "human_edited"
 
-ENTSCHEIDUNGEN = (FREIGEGEBEN, ABGELEHNT)
+ENTSCHEIDUNGEN = (FREIGEGEBEN, BEARBEITET, ABGELEHNT)
+FREIGABEN = (FREIGEGEBEN, BEARBEITET)
 
 REVIEW_DATEI = "review.json"
 
@@ -200,7 +204,8 @@ def setze_zeilen_entscheidung(verzeichnis, row_id: str, entscheidung: str,
 __all__ = [
     "STATUS_LAEUFT", "STATUS_WARTET", "STATUS_FREIGEGEBEN", "STATUS_FERTIG",
     "STATUS_ABGEBROCHEN", "STATUSWERTE", "OFFEN", "FREIGEGEBEN", "ABGELEHNT",
-    "ENTSCHEIDUNGEN", "REVIEW_DATEI", "init", "setze_status", "status_verlauf",
+    "BEARBEITET", "ENTSCHEIDUNGEN", "FREIGABEN", "REVIEW_DATEI", "init",
+    "setze_status", "status_verlauf",
     "aktueller_status", "speichere_entscheidung", "lade_entscheidungen",
     "kontext_ausschnitt", "schreibe_review", "lade_review",
     "setze_zeilen_entscheidung",

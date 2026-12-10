@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -153,6 +154,160 @@ def test_unbekannter_modus_bricht_ab(tmp_path):
     with pytest.raises(ValueError):
         asyncio.run(run_autonomous_meta_analysis(
             "Frage", {"population": "x"}, tmp_path, modus="halbautomatisch"))
+
+
+def test_bearbeitete_zeile_zaehlt_als_freigabe(db):
+    review.speichere_entscheidung(db, "Frage", "r1", review.BEARBEITET, "fix")
+    zeilen = [{"row_id": "r1", "source_id": "pmc:1"}]
+    behalten, weg = _wende_freigaben(
+        zeilen, {"r1": {"entscheidung": review.BEARBEITET}}, "hybrid")
+    assert [z["row_id"] for z in behalten] == ["r1"]
+    assert behalten[0]["freigabe"] == "mensch"
+    assert weg == []
+
+
+def _workbench(tmp_path):
+    """Kleiner Lauf mit Volltext-Cache und zwei Studien (eine Abstinenz)."""
+    from research_agent.meta import review_ui
+
+    (tmp_path / "berichte").mkdir(parents=True)
+    text = ("Studie 1\nTable 1 Delirium\n"
+            "| Delirium incidence | 11 | 14 |\nEnde\n")
+    db = Database(str(tmp_path / "lauf.db"))
+    # Zwei verschiedene Texte: der Volltext-Cache entdoppelt ueber den Hash,
+    # gleicher Text wuerde die Quellzuordnung der zweiten Studie ueberschreiben.
+    text2 = "Studie 2\n" + text
+    db.save_source_text("t1", text, kind="xml", origin_url="", sections=[])
+    db.save_source_text("t2", text2, kind="xml", origin_url="", sections=[])
+    start = text.index("| Delirium incidence | 11 | 14 |")
+    zustand = {
+        "lauf": "Workbench", "modus": "hybrid",
+        "status": review.STATUS_WARTET,
+        "pico": {"intervention": "Wirkstoff", "comparison": "Placebo",
+                 "outcome": "Delirium"},
+        "zeilen": [{
+            "row_id": "r1", "text_id": "t1", "pmcid": "PMC1",
+            "titel": "Studie 1", "outcome": "Delirium",
+            "events": 11, "n_treatment": 130, "events_control": 14,
+            "n_control": 130, "quote": "| Delirium incidence | 11 | 14 |",
+            "quote_start": start, "quote_end": start + 30,
+            "verifikation": "ok", "vergleich_gate": "ok",
+            "entscheidung": review.OFFEN, "ausschnitt": text,
+            "ausschnitt_start": 0, "ausschnitt_ende": len(text)}],
+        "abstinenz": [{"source_id": "PMC2", "pmcid": "PMC2",
+                       "text_id": "t2", "titel": "Studie 2",
+                       "grund": "keine Tabellenzeile"}],
+    }
+    review.schreibe_review(tmp_path, zustand)
+    info = review_ui.starte(tmp_path, None, lauf="Workbench",
+                            db_pfad=str(tmp_path / "lauf.db"), port=0,
+                            blockierend=False, log=lambda *_: None)
+    return tmp_path, text, text2, start, info
+
+
+def _post(url: str, pfad: str, daten: dict):
+    anfrage = urllib.request.Request(
+        url + pfad, data=json.dumps(daten).encode("utf-8"), method="POST",
+        headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(anfrage, timeout=5) as antwort:
+            return antwort.status, json.loads(antwort.read().decode("utf-8"))
+    except urllib.error.HTTPError as fehler:
+        return fehler.code, json.loads(fehler.read().decode("utf-8"))
+
+
+def _get(url: str):
+    with urllib.request.urlopen(url, timeout=5) as antwort:
+        return json.loads(antwort.read().decode("utf-8"))
+
+
+def test_workbench_liefert_studie_mit_volltext_und_span(tmp_path):
+    from research_agent.meta import review_ui
+
+    basis, text, _text2, start, info = _workbench(tmp_path)
+    try:
+        daten = _get(info["url"] + "api/studie/r1")
+        assert daten["zeile"]["row_id"] == "r1"
+        assert daten["text"] == text
+        zitat = "| Delirium incidence | 11 | 14 |"
+        assert daten["spans"]["quote"] == [start, start + len(zitat)]
+        assert "<mark>" in daten["snippet_html"]
+        # Abstinenz-Studie: kein zeile-Objekt, aber Volltext fuer die Handarbeit.
+        abstinenz = _get(info["url"] + "api/studie/abs:PMC2")
+        assert abstinenz["zeile"] is None
+        assert abstinenz["text"].startswith("Studie 2")
+        assert abstinenz["abstinenz"]["grund"] == "keine Tabellenzeile"
+    finally:
+        review_ui.stoppe(info.get("server"))
+
+
+def test_workbench_entscheidet_und_poolt(tmp_path):
+    from research_agent.meta import review_ui
+
+    basis, _text, _text2, _start, info = _workbench(tmp_path)
+    try:
+        status, ergebnis = _post(info["url"], "api/entscheidung", {
+            "row_id": "r1", "entscheidung": review.FREIGEGEBEN})
+        assert status == 200 and ergebnis["ok"]
+        assert ergebnis["geprueft"] == 1 and ergebnis["gesamt"] == 1
+        assert ergebnis["pool"]["k"] == 1
+        # Bearbeitete Zeile: neue Zahlen, Zitat bleibt belegt.
+        status, ergebnis = _post(info["url"], "api/entscheidung", {
+            "row_id": "r1", "entscheidung": review.BEARBEITET,
+            "events": 12, "n_treatment": 130, "events_control": 14,
+            "n_control": 130, "quote": "| Delirium incidence | 11 | 14 |"})
+        assert status == 200 and ergebnis["ok"]
+    finally:
+        review_ui.stoppe(info.get("server"))
+    gespeichert = review.lade_review(basis)
+    zeile = gespeichert["zeilen"][0]
+    assert zeile["entscheidung"] == review.BEARBEITET
+    assert zeile["events"] == 12 and zeile["korrigiert"] is True
+
+
+def test_workbench_lehnt_unbelegtes_zitat_ab(tmp_path):
+    from research_agent.meta import review_ui
+
+    basis, _text, _text2, _start, info = _workbench(tmp_path)
+    try:
+        status, ergebnis = _post(info["url"], "api/zitat", {
+            "text_id": "t1", "quote": "diese Zeile steht nicht im Text"})
+        assert status == 400 and ergebnis["ok"] is False
+        status, ergebnis = _post(info["url"], "api/zitat", {
+            "text_id": "t1", "quote": "| Delirium incidence | 11 | 14 |"})
+        assert status == 200 and ergebnis["start"] >= 0
+    finally:
+        review_ui.stoppe(info.get("server"))
+
+
+def test_workbench_nimmt_zeile_fuer_abstinenz_auf(tmp_path):
+    from research_agent.meta import review_ui
+
+    basis, _text, text2, _start, info = _workbench(tmp_path)
+    zitat = "| Delirium incidence | 11 | 14 |"
+    try:
+        status, ergebnis = _post(info["url"], "api/zeile", {
+            "source_id": "PMC2", "text_id": "t2", "pmcid": "PMC2",
+            "titel": "Studie 2", "outcome": "Delirium",
+            "comparison": "Placebo", "events": 11, "n_treatment": 130,
+            "events_control": 14, "n_control": 130, "quote": zitat})
+        assert status == 200 and ergebnis["ok"], ergebnis
+        assert ergebnis["row_id"]
+        assert ergebnis["pool"]["k"] == 1
+        # Unbelegtes Zitat: keine Zeile.
+        status, ergebnis = _post(info["url"], "api/zeile", {
+            "source_id": "PMC3", "text_id": "t2", "events": 1,
+            "n_treatment": 10, "events_control": 2, "n_control": 10,
+            "quote": "steht nicht im Text"})
+        assert status == 400 and "fehler" in ergebnis
+    finally:
+        review_ui.stoppe(info.get("server"))
+    gespeichert = review.lade_review(basis)
+    assert len(gespeichert["zeilen"]) == 2
+    neu = gespeichert["zeilen"][1]
+    assert neu["entscheidung"] == review.BEARBEITET
+    assert neu["quote"] == zitat
+    assert text2[neu["quote_start"]:neu["quote_end"]] == zitat
 
 
 def test_oberflaeche_zeigt_zeilen_und_speichert_entscheidung(tmp_path):

@@ -1,12 +1,15 @@
-"""Lokale Review-Oberflaeche fuer einen hybriden Metaanalyse-Lauf.
+"""Master-Detail-Review-Workbench fuer einen hybriden Metaanalyse-Lauf.
 
 Der hybride Lauf pausiert nach Extraktion, Vergleichs-Gate und Span-Pruefung.
 Diese Oberflaeche zeigt den Zwischenstand (`berichte/review.json`), nimmt
 menschliche Entscheidungen je Zeile entgegen und loest auf Knopfdruck das
 Pooling aus.
 
-Bewusst schlank: Standardbibliothek (`http.server`), kein JavaScript, keine
-zusaetzliche Abhaengigkeit. Der Server bindet nur an `127.0.0.1`.
+Aufbau: links eine Liste aller Studien (Zeilen, Abstinenzen, verworfene
+Kandidaten), rechts die Extraktionskarte mit 2x2-Raster, Doppellektuere,
+Vergleichs-Gate, Span-Status und Live-Effekt-Rechner - darunter der
+gespeicherte Volltext mit hervorgehobener Wertzeile, Kopfzeile und
+Treffersuche.
 
 Drei Regeln, die die Oberflaeche durchsetzt:
 
@@ -14,53 +17,573 @@ Drei Regeln, die die Oberflaeche durchsetzt:
    geaendert, laeuft `locate_quote` gegen den gespeicherten Volltext; ohne
    Treffer bleibt alles, wie es war.
 2. **Zahlen werden geprueft, nicht geglaubt.** `events > n` wird abgelehnt.
-3. **Der Mensch entscheidet je Zeile.** Offen, freigegeben, abgelehnt - und
-   jede Entscheidung steht in `review.json` und in der Lauf-Datenbank.
+3. **Der Mensch entscheidet je Zeile.** Offen, freigegeben, bearbeitet,
+   abgelehnt - jede Entscheidung steht in `review.json` und in der Lauf-DB.
+
+Alles laeuft offline: kein CDN, kein Fremd-JavaScript, nur Standardbibliothek
+im Server und eingebettetes CSS/JS im Browser. Der Server bindet nur an
+`127.0.0.1`.
 """
 
 from __future__ import annotations
 
 import html
 import json
+import math
+import re
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Callable, Dict, List, Optional
+from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs
 
-from . import review
+from . import pooling, review
+from .convert import g_from_2x2, log_or_from_2x2
+from ..models import now_iso
 
+# ---------------------------------------------------------------------- CSS
 CSS = """
-body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-       margin: 1.5rem; color: #1b1b1b; background: #fbfbfb; }
-h1 { font-size: 1.4rem; margin-bottom: .2rem; }
-h2 { font-size: 1.1rem; margin-top: 1.6rem; }
-p.hinweis { color: #444; max-width: 60rem; }
-table { border-collapse: collapse; width: 100%; margin-top: .8rem;
-        font-size: .86rem; background: #fff; }
-th, td { border: 1px solid #d8d8d8; padding: .35rem .45rem;
-         vertical-align: top; text-align: left; }
-th { background: #f0f0f0; font-weight: 600; }
-tr.freigegeben td { background: #f2fbf2; }
-tr.abgelehnt td { background: #fdf2f2; }
-mark { background: #ffe58f; padding: 0 .1rem; }
-code, .mono { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; }
-.ausschnitt { max-width: 34rem; white-space: pre-wrap; }
-.knopf { display: inline-block; padding: .35rem .7rem; margin: .15rem .2rem
-         .15rem 0; border: 1px solid #999; border-radius: .3rem;
-         background: #fff; cursor: pointer; font-size: .82rem; }
-.knopf.haupt { background: #14532d; color: #fff; border-color: #14532d; }
-.knopf.stop { background: #7f1d1d; color: #fff; border-color: #7f1d1d; }
-form.inline { display: inline; }
-.fehler { background: #fdecec; border: 1px solid #b91c1c; color: #7f1d1d;
-          padding: .5rem .7rem; margin: .8rem 0; border-radius: .3rem; }
-.status { color: #555; font-size: .85rem; }
-input[type=number] { width: 5.5rem; }
-input[type=text] { width: 100%; }
+:root { --bg:#0f1419; --panel:#161d24; --card:#1b242d; --line:#2b3742;
+        --ink:#e7edf3; --muted:#93a3b3; --accent:#2f9e6b; --accent2:#3b82f6;
+        --warn:#e0a72a; --bad:#d9534f; --quote:#3a3320; --kopf:#1e2f45; }
+* { box-sizing:border-box; }
+html, body { height:100%; margin:0; }
+body { font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+       background:var(--bg); color:var(--ink); font-size:14px; }
+a { color:inherit; }
+
+header.top { position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap;
+  gap:.8rem; align-items:center; padding:.55rem .9rem; background:var(--panel);
+  border-bottom:1px solid var(--line); }
+.brand { display:flex; align-items:center; gap:.5rem; font-weight:600; }
+.brand h1 { font-size:.98rem; margin:0; font-weight:600; letter-spacing:.2px; }
+.badge { font-size:.72rem; padding:.12rem .45rem; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
+.badge.approved { color:#bfe9d1; border-color:#2f6b4c; background:#16301f; }
+.badge.rejected { color:#f2c2c1; border-color:#7a3230; background:#331a19; }
+.badge.edited { color:#cfe0ff; border-color:#33507f; background:#17233a; }
+.badge.open { color:var(--muted); }
+.badge.stopped { color:#f5dfa5; border-color:#8a6b22; background:#2e2612; }
+details.pico { border:1px solid var(--line); border-radius:8px; padding:.15rem .5rem;
+  background:var(--card); }
+details.pico summary { cursor:pointer; font-size:.8rem; color:var(--muted);
+  list-style:none; padding:.15rem 0; }
+details.pico[open] summary { margin-bottom:.3rem; color:var(--ink); }
+.pico-grid { display:grid; grid-template-columns:repeat(4,minmax(8rem,1fr));
+  gap:.35rem .8rem; font-size:.76rem; max-width:70vw; }
+.pico-grid div span { display:block; color:var(--muted); font-size:.68rem;
+  text-transform:uppercase; letter-spacing:.4px; }
+.top-right { margin-left:auto; display:flex; align-items:center; gap:.8rem;
+  flex-wrap:wrap; }
+.progress { min-width:12rem; }
+.progress .bar { height:6px; background:#0b1015; border-radius:999px;
+  overflow:hidden; border:1px solid var(--line); }
+.progress .bar i { display:block; height:100%; width:0; background:var(--accent);
+  transition:width .2s ease; }
+.progress .txt { font-size:.74rem; color:var(--muted); display:block;
+  margin-top:.2rem; }
+.pool { display:flex; gap:.35rem; flex-wrap:wrap; font-size:.75rem; }
+.chip { border:1px solid var(--line); background:var(--card); border-radius:6px;
+  padding:.16rem .4rem; color:var(--muted); }
+.chip b { color:var(--ink); font-weight:600; }
+.btn { font:inherit; border-radius:6px; border:1px solid var(--line);
+  background:#202a33; color:var(--ink); padding:.35rem .6rem; cursor:pointer; }
+.btn:hover { border-color:#41525f; }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#04220f;
+  font-weight:600; }
+.btn.ok { background:#1f4d36; border-color:#2f6b4c; }
+.btn.no { background:#4a2321; border-color:#7a3230; }
+.btn.small { font-size:.76rem; padding:.2rem .45rem; }
+
+main.split { display:grid; grid-template-columns:minmax(16rem,22rem) 1fr;
+  gap:.8rem; padding:.8rem; height:calc(100vh - 60px); }
+aside.sidebar { display:flex; flex-direction:column; gap:.5rem; min-height:0; }
+input[type=text], input[type=number], input[type=search] {
+  font:inherit; background:#0e141a; color:var(--ink); border:1px solid var(--line);
+  border-radius:6px; padding:.3rem .45rem; width:100%; }
+.tabs { display:flex; gap:.25rem; flex-wrap:wrap; }
+.tab { font-size:.74rem; padding:.15rem .45rem; border-radius:999px;
+  border:1px solid var(--line); background:var(--card); color:var(--muted);
+  cursor:pointer; }
+.tab.active { background:var(--accent2); border-color:var(--accent2); color:#04121f;
+  font-weight:600; }
+ul.list { list-style:none; margin:0; padding:0; overflow:auto; min-height:0;
+  flex:1; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
+ul.list li { padding:.45rem .55rem; border-bottom:1px solid var(--line);
+  cursor:pointer; display:grid; gap:.15rem; }
+ul.list li:hover { background:#1d2730; }
+ul.list li.active { background:#22303b; box-shadow:inset 3px 0 0 var(--accent2); }
+li .row1 { display:flex; align-items:center; gap:.4rem; }
+li .pmc { font-family:ui-monospace,Consolas,monospace; font-size:.78rem; }
+li .title { color:var(--muted); font-size:.74rem; line-height:1.25;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden; }
+
+section.work { display:grid; grid-template-rows:auto 1fr; gap:.8rem; min-height:0; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:10px;
+  padding:.7rem .8rem; min-height:0; }
+h2 { font-size:.85rem; margin:0 0 .5rem; text-transform:uppercase;
+  letter-spacing:.5px; color:var(--muted); }
+h3 { font-size:.8rem; margin:.7rem 0 .35rem; color:var(--muted); }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+.arm { border:1px solid var(--line); border-radius:8px; padding:.5rem .6rem;
+  background:var(--card); }
+.arm h4 { margin:0 0 .35rem; font-size:.78rem; color:var(--muted); font-weight:600; }
+.arm .name { font-size:.72rem; color:var(--muted); margin-bottom:.35rem; }
+.fields { display:flex; gap:.5rem; }
+.field { flex:1; }
+.field label { display:block; font-size:.7rem; color:var(--muted); margin-bottom:.15rem; }
+.meta { display:grid; grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));
+  gap:.4rem .8rem; font-size:.76rem; margin-top:.6rem; }
+.meta div span { color:var(--muted); }
+.meta .mono { font-family:ui-monospace,Consolas,monospace; }
+.calc { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.6rem; }
+.calc .chip b { font-variant-numeric:tabular-nums; }
+.actions { display:flex; gap:.45rem; flex-wrap:wrap; margin-top:.7rem;
+  align-items:center; }
+.actions .hint { font-size:.72rem; color:var(--muted); }
+.error { color:#f2c2c1; font-size:.78rem; margin-top:.4rem; }
+.snippet { margin-top:.6rem; font-family:ui-monospace,Consolas,monospace;
+  font-size:.74rem; background:#0e141a; border:1px solid var(--line);
+  border-radius:6px; padding:.4rem .5rem; max-height:7rem; overflow:auto;
+  white-space:pre-wrap; }
+.snippet mark { background:#6b5a13; color:#ffe9a8; }
+
+.reader { display:flex; flex-direction:column; min-height:0; }
+.reader-head { display:flex; gap:.4rem; align-items:center; flex-wrap:wrap;
+  margin-bottom:.45rem; }
+.reader-head .grow { flex:1; min-width:10rem; }
+pre.text { margin:0; overflow:auto; flex:1; background:#0b1015; border:1px solid
+  var(--line); border-radius:8px; padding:.6rem .2rem .6rem .6rem;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:.78rem;
+  line-height:1.45; white-space:pre-wrap; word-break:break-word; }
+pre.text .line { display:block; padding:0 .35rem; border-left:3px solid transparent; }
+pre.text .line:hover { background:#141c23; }
+pre.text .hl-kopf { background:var(--kopf); border-left-color:var(--accent2); }
+pre.text .hl-quote { background:var(--quote); border-left-color:var(--warn); }
+pre.text mark.hit { background:#7a5c10; color:#fff3c4; padding:0 .05rem; }
+pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
+.selection { font-size:.74rem; color:var(--muted); margin-top:.35rem; }
+.selection code { color:var(--ink); }
+.empty { color:var(--muted); font-size:.8rem; }
+@media (max-width: 900px) {
+  main.split { grid-template-columns:1fr; height:auto; }
+  .pico-grid { grid-template-columns:1fr 1fr; max-width:none; }
+  ul.list { max-height:14rem; }
+  .grid2 { grid-template-columns:1fr; }
+}
+"""
+
+# ----------------------------------------------------------------------- JS
+JS = r"""
+const S = window.__STATE__ || {};
+const KREUZ = Math.sqrt(3) / Math.PI;      // LOG_OR_TO_D in convert.py
+const VAR_K = 3 / (Math.PI * Math.PI);     // VAR_LOG_OR_TO_D in convert.py
+const Z = 1.96;
+let eintraege = S.eintraege || [];
+let aktiv = null, daten = null, filter = 'alle', suche = '';
+let treffer = [], trefferIndex = -1, pendingSpan = null;
+
+const $ = (id) => document.getElementById(id);
+const fmt = (x, d=3) => (x === null || x === undefined || Number.isNaN(x)) ? '–'
+  : Number(x).toFixed(d).replace('.', ',');
+const esc = (t) => String(t === null || t === undefined ? '' : t)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function statusKlasse(status) {
+  return ({human_approved:'approved', human_rejected:'rejected',
+           human_edited:'edited'})[status] || 'open';
+}
+function statusText(status) {
+  return ({human_approved:'Freigegeben', human_rejected:'Abgelehnt',
+           human_edited:'Bearbeitet'})[status] || 'Offen';
+}
+
+/* ---------------------------------------------------------- Effekt-Rechner */
+function effekt(e1, n1, e2, n2) {
+  const roh = [e1, n1, e2, n2];
+  if (roh.some(z => z === null || z === undefined || z === ''))
+    return {fehler: 'Zahlen fehlen'};
+  // Erst in Zahlen umwandeln: `"14" > "130"` waere sonst ein Textvergleich.
+  const [a0, n1z, e2z, n2z] = roh.map(Number);
+  if ([a0, n1z, e2z, n2z].some(z => Number.isNaN(z)))
+    return {fehler: 'Zahlen fehlen'};
+  if (n1z <= 0 || n2z <= 0 || a0 < 0 || e2z < 0 || a0 > n1z || e2z > n2z)
+    return {fehler: 'Zellwerte unplausibel'};
+  e1 = a0; n1 = n1z; e2 = e2z; n2 = n2z;
+  let a = +e1, b = +n1 - +e1, c = +e2, d = +n2 - +e2;
+  let note = '';
+  if (a === 0 || b === 0 || c === 0 || d === 0) {
+    a += .5; b += .5; c += .5; d += .5;
+    note = 'Haldane-Anscombe +0,5';
+  }
+  const lnor = Math.log((a*d)/(b*c));
+  const varLn = 1/a + 1/b + 1/c + 1/d;
+  const seLn = Math.sqrt(varLn);
+  const df = (+n1) + (+n2) - 2;
+  const j = df > 0 ? 1 - 3/(4*df - 1) : 1;
+  const g = j * lnor * KREUZ;
+  const varD = varLn * VAR_K;
+  const seG = j * Math.sqrt(varD);
+  return {or: Math.exp(lnor), orLow: Math.exp(lnor - Z*seLn),
+          orHigh: Math.exp(lnor + Z*seLn), seLn, lnor,
+          g, seG, gLow: g - Z*seG, gHigh: g + Z*seG, j, note};
+}
+
+function renderCalc() {
+  const e1 = $('e1') ? $('e1').value : null;
+  const r = effekt(e1, $('n1') ? $('n1').value : null,
+                   $('e2') ? $('e2').value : null,
+                   $('n2') ? $('n2').value : null);
+  const ziel = $('calc');
+  if (!ziel) return;
+  if (r.fehler) { ziel.innerHTML = `<span class="chip">${esc(r.fehler)}</span>`; return; }
+  ziel.innerHTML =
+    `<span class="chip">g <b>${fmt(r.g)}</b> (${fmt(r.gLow)}–${fmt(r.gHigh)})</span>` +
+    `<span class="chip">OR <b>${fmt(r.or,2)}</b> (${fmt(r.orLow,2)}–${fmt(r.orHigh,2)})</span>` +
+    `<span class="chip">SE(g) <b>${fmt(r.seG)}</b></span>` +
+    `<span class="chip">SE(lnOR) <b>${fmt(r.seLn)}</b></span>` +
+    (r.note ? `<span class="chip">${esc(r.note)}</span>` : '');
+}
+
+/* ---------------------------------------------------------------- Zustand */
+function renderKopf() {
+  $('progress-text').textContent = `${S.geprueft} von ${S.gesamt} geprüft`;
+  $('progress-bar').style.width = S.gesamt ? Math.round(100*S.geprueft/S.gesamt) + '%' : '0';
+  $('pool-chips').innerHTML = poolChips(S.pool);
+  $('status-badge').textContent = S.status || '–';
+}
+function poolChips(pool) {
+  pool = pool || {};
+  if (!pool.k) return '<span class="chip">Pool: keine freigegebene Zeile</span>';
+  const gKi = (pool.g_low === null || pool.g_low === undefined) ? '' :
+    ` (${fmt(pool.g_low)}–${fmt(pool.g_high)})`;
+  return `<span class="chip">k <b>${pool.k}</b></span>` +
+    `<span class="chip">g <b>${fmt(pool.g)}</b>${gKi}</span>` +
+    `<span class="chip">OR <b>${fmt(pool.or,2)}</b></span>` +
+    `<span class="chip">95 %-KI <b>${fmt(pool.ci_low,2)}–${fmt(pool.ci_high,2)}</b></span>` +
+    `<span class="chip">I² <b>${pool.i2 === null || pool.i2 === undefined ? 'n. d.' : fmt(pool.i2,1) + ' %'}</b></span>` +
+    (pool.hinweis ? `<span class="chip hinweis" title="${esc(pool.hinweis)}">${esc(pool.hinweis)}</span>` : '');
+}
+
+function sichtbar() {
+  return eintraege.filter(e => {
+    if (filter !== 'alle' && e.filter !== filter) return false;
+    if (!suche) return true;
+    const t = (e.pmcid + ' ' + (e.titel || '') + ' ' + (e.grund || '')).toLowerCase();
+    return t.includes(suche);
+  });
+}
+
+function renderListe() {
+  const liste = sichtbar();
+  $('list').innerHTML = liste.length ? liste.map(e => `
+    <li data-id="${esc(e.id)}" class="${e.id === aktiv ? 'active' : ''}">
+      <div class="row1">
+        <span class="pmc">${esc(e.pmcid || e.id)}</span>
+        <span class="badge ${statusKlasse(e.entscheidung)}">${statusText(e.entscheidung)}</span>
+      </div>
+      <div class="title">${esc(e.titel || e.grund || '')}</div>
+    </li>`).join('') : '<li><span class="empty">Kein Eintrag für diesen Filter.</span></li>';
+  liste.forEach(e => {
+    const li = $('list').querySelector(`li[data-id="${e.id}"]`);
+    if (li) li.onclick = () => open(e.id);
+  });
+}
+
+let ladeToken = 0;
+
+async function open(id) {
+  aktiv = id;
+  const token = ++ladeToken;
+  renderListe();
+  $('card').innerHTML = '<p class="empty">Lade Studie …</p>';
+  try {
+    const antwort = await fetch('/api/studie/' + encodeURIComponent(id));
+    const geladen = await antwort.json();
+    // Schnelles Klicken: nur die zuletzt gewaehlte Studie darf die Karte fuellen.
+    if (token !== ladeToken) return;
+    daten = geladen;
+    if (!antwort.ok) throw new Error(geladen.fehler || 'Laden fehlgeschlagen');
+    renderKarte(daten);
+    renderReader(daten.text || '', daten.spans || {});
+  } catch (fehler) {
+    if (token !== ladeToken) return;
+    $('card').innerHTML = `<p class="error">${esc(fehler.message)}</p>`;
+    $('reader').innerHTML = '';
+  }
+}
+
+function renderKarte(d) {
+  const z = d.zeile || {};
+  const istZeile = !!d.zeile;
+  const armI = z.arm_i || d.arm_i || 'nicht erkannt';
+  const armK = z.arm_k || d.arm_k || 'nicht erkannt';
+  const p1 = z.pass1, p2 = z.pass2;
+  const passText = (p) => p ? `E1 ${esc(p.e1)}/${esc(p.n1)} · E2 ${esc(p.e2)}/${esc(p.n2)}`
+                           : 'nicht aufgezeichnet';
+  const gate = z.vergleich_gate || d.vergleich_gate || '–';
+  const gateGrund = z.vergleich_grund || d.vergleich_grund || '';
+  const spanOk = z.verifikation || d.verifikation || '–';
+  const span = (z.quote_start !== undefined && z.quote_end !== undefined)
+    ? `${z.quote_start}:${z.quote_end}` : (d.span || '–');
+  $('card').innerHTML = `
+    <h2>Extraktion &amp; Doppellektüre</h2>
+    <div class="grid2">
+      <div class="arm">
+        <h4>Interventionsarm</h4>
+        <div class="name">Armname laut Kopfzeile: <b>${esc(armI)}</b></div>
+        <div class="fields">
+          <div class="field"><label for="e1">Ereignisse (E1)</label>
+            <input type="number" id="e1" min="0" value="${z.events ?? ''}"></div>
+          <div class="field"><label for="n1">Gesamt (n1)</label>
+            <input type="number" id="n1" min="0" value="${z.n_treatment ?? ''}"></div>
+        </div>
+      </div>
+      <div class="arm">
+        <h4>Kontrollarm</h4>
+        <div class="name">Armname laut Kopfzeile: <b>${esc(armK)}</b></div>
+        <div class="fields">
+          <div class="field"><label for="e2">Ereignisse (E2)</label>
+            <input type="number" id="e2" min="0" value="${z.events_control ?? ''}"></div>
+          <div class="field"><label for="n2">Gesamt (n2)</label>
+            <input type="number" id="n2" min="0" value="${z.n_control ?? ''}"></div>
+        </div>
+      </div>
+    </div>
+    <div class="calc" id="calc"></div>
+    <div class="meta">
+      <div><span>Pass 1 (Doppellektüre):</span> <span class="mono">${passText(p1)}</span></div>
+      <div><span>Pass 2:</span> <span class="mono">${passText(p2)}</span></div>
+      <div><span>Komparator-Gate:</span> <b>${esc(gate)}</b> ${gateGrund ? '· ' + esc(gateGrund) : ''}</div>
+      <div><span>Span:</span> <b>${esc(spanOk)}</b> <span class="mono">${esc(span)}</span></div>
+      <div><span>Quelle:</span> <span class="mono">${esc(z.text_id || d.text_id || '–')}</span></div>
+      <div><span>Herkunft:</span> ${esc(z.herkunft || d.herkunft || 'Extraktion')}</div>
+    </div>
+    ${z.ausschnitt || d.ausschnitt ? `<div class="snippet">${d.snippet_html || esc(z.ausschnitt || '')}</div>` : ''}
+    <div class="actions">
+      <button class="btn ok" id="btn-ok">Freigeben <kbd>A</kbd></button>
+      <button class="btn" id="btn-edit">Korrigiert freigeben <kbd>S</kbd></button>
+      <button class="btn no" id="btn-no">Ablehnen <kbd>R</kbd></button>
+      <span class="hint">J/K: nächste/vorherige Studie · /: Suche</span>
+    </div>
+    <div class="error" id="fehler"></div>`;
+  ['e1','n1','e2','n2'].forEach(id => { const el = $(id); if (el) el.oninput = renderCalc; });
+  renderCalc();
+  if ($('btn-ok')) $('btn-ok').onclick = () => entscheiden('human_approved', false);
+  if ($('btn-edit')) $('btn-edit').onclick = () => entscheiden('human_edited', true);
+  if ($('btn-no')) $('btn-no').onclick = () => entscheiden('human_rejected', false);
+}
+
+async function entscheiden(entscheidung, mitZahlen) {
+  if (!daten) return;
+  const z = daten.zeile;
+  if (!z) return;
+  const koerper = {row_id: z.row_id, entscheidung: entscheidung};
+  if (mitZahlen) {
+    koerper.events = $('e1').value; koerper.n_treatment = $('n1').value;
+    koerper.events_control = $('e2').value; koerper.n_control = $('n2').value;
+    koerper.quote = z.quote;
+  }
+  if (pendingSpan) {
+    koerper.quote = pendingSpan.quote;
+    koerper.quote_start = pendingSpan.start;
+    koerper.quote_end = pendingSpan.end;
+  }
+  const antwort = await fetch('/api/entscheidung', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(koerper)});
+  const ergebnis = await antwort.json();
+  if (!antwort.ok) { $('fehler').textContent = ergebnis.fehler || 'Fehler'; return; }
+  pendingSpan = null;
+  uebernehmen(ergebnis);
+  weiter(1);
+}
+
+function uebernehmen(ergebnis) {
+  eintraege = ergebnis.eintraege || eintraege;
+  S.pool = ergebnis.pool || S.pool;
+  S.geprueft = ergebnis.geprueft; S.gesamt = ergebnis.gesamt;
+  renderKopf(); renderListe();
+}
+
+async function manuellFreigeben() {
+  if (!daten || daten.zeile) return;
+  const a = daten.abstinenz || {};
+  if (!pendingSpan) { $('fehler').textContent = 'Zuerst eine Zeile im Volltext markieren.'; return; }
+  const koerper = {source_id: a.source_id || daten.text_id, text_id: daten.text_id,
+    pmcid: a.pmcid || a.source_id, titel: a.titel || '',
+    outcome: (S.pico || {}).outcome || '', comparison: (S.pico || {}).comparison || '',
+    events: $('e1').value, n_treatment: $('n1').value,
+    events_control: $('e2').value, n_control: $('n2').value,
+    quote: pendingSpan.quote};
+  const antwort = await fetch('/api/zeile', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(koerper)});
+  const ergebnis = await antwort.json();
+  if (!antwort.ok) { $('fehler').textContent = ergebnis.fehler || 'Fehler'; return; }
+  pendingSpan = null;
+  uebernehmen(ergebnis);
+  if (ergebnis.row_id) open(ergebnis.row_id);
+}
+
+/* ------------------------------------------------------------------ Reader */
+function renderReader(text, spans) {
+  const ziel = $('reader');
+  if (!text) { ziel.innerHTML = '<p class="empty">Kein Volltext gespeichert.</p>'; return; }
+  const qs = spans.quote || [-1, -1], ks = spans.kopf || [-1, -1];
+  let pos = 0, out = '';
+  text.split('\n').forEach((zeile, i) => {
+    const start = pos, ende = pos + zeile.length;
+    const trefferQuote = qs[0] >= 0 && start <= qs[1] && ende >= qs[0];
+    const trefferKopf = ks[0] >= 0 && start <= ks[1] && ende >= ks[0];
+    const klasse = trefferQuote ? 'hl-quote' : (trefferKopf ? 'hl-kopf' : '');
+    // Der Zeilenumbruch steht als eigener Textknoten im Reader: nur so
+    // stimmen die Zeichen-Offsets einer Textauswahl mit `text` ueberein.
+    out += `<span class="line ${klasse}" data-start="${start}" data-ende="${ende}">${esc(zeile) || ' '}</span>\n`;
+    pos = ende + 1;
+  });
+  ziel.innerHTML = out;
+  speichereZeilen(text);
+  const erstes = ziel.querySelector('.hl-quote') || ziel.querySelector('.hl-kopf');
+  if (erstes) {
+    // Nur im Reader scrollen, nicht die ganze Seite verschieben.
+    const r = erstes.getBoundingClientRect(), c = ziel.getBoundingClientRect();
+    ziel.scrollTop += r.top - c.top - ziel.clientHeight / 2 + r.height / 2;
+  }
+  $('selection').textContent = '';
+}
+
+let zeilenDaten = [];
+function speichereZeilen(text) {
+  zeilenDaten = []; let pos = 0;
+  text.split('\n').forEach(zeile => {
+    zeilenDaten.push({start: pos, ende: pos + zeile.length});
+    pos += zeile.length + 1;
+  });
+}
+
+function auswahlSpan() {
+  const auswahl = window.getSelection();
+  if (!auswahl || auswahl.isCollapsed) return null;
+  const bereich = auswahl.getRangeAt(0);
+  const pre = $('reader');
+  if (!pre.contains(bereich.commonAncestorContainer)) return null;
+  // Laenge des Textes vom Reader-Anfang bis zur Grenze: das zaehlt auch
+  // Zeilenumbrueche und funktioniert, wenn die Grenze ein Element ist.
+  const bis = (container, offset) => {
+    const r = document.createRange();
+    r.selectNodeContents(pre);
+    try { r.setEnd(container, offset); } catch (e) { return -1; }
+    return r.toString().length;
+  };
+  const start = bis(bereich.startContainer, bereich.startOffset);
+  const ende = bis(bereich.endContainer, bereich.endOffset);
+  if (start < 0 || ende <= start) return null;
+  return {start, ende};
+}
+
+async function auswahlUebernehmen() {
+  const span = auswahlSpan();
+  if (!span) { $('selection').textContent = 'Keine Textstelle markiert.'; return; }
+  const text = daten && daten.text ? daten.text : '';
+  const quote = text.slice(span.start, span.ende);
+  const antwort = await fetch('/api/zitat', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({text_id: daten.text_id, quote: quote,
+                          start: span.start, end: span.ende})});
+  const ergebnis = await antwort.json();
+  if (!antwort.ok || !ergebnis.ok) {
+    $('selection').innerHTML = `<span class="error">${esc(ergebnis.fehler || 'Zitat nicht belegt')}</span>`;
+    return;
+  }
+  pendingSpan = {quote: quote, start: ergebnis.start, end: ergebnis.end};
+  $('selection').innerHTML = `Beleg übernommen: <code>${ergebnis.start}:${ergebnis.end}</code> · ` +
+    `${quote.length} Zeichen · Prüfung <b>zeichengleich</b>`;
+  const btn = $('btn-manuell');
+  if (btn) btn.disabled = false;
+}
+
+function suchen(vorwaerts) {
+  const begriff = $('search-text').value.trim();
+  const pre = $('reader');
+  if (!begriff) { renderReader(daten ? daten.text : '', daten ? daten.spans : {}); treffer = []; return; }
+  const text = daten && daten.text ? daten.text : '';
+  treffer = []; trefferIndex = -1;
+  const klein = text.toLowerCase(), nadel = begriff.toLowerCase();
+  let i = klein.indexOf(nadel);
+  while (i >= 0) { treffer.push(i); i = klein.indexOf(nadel, i + nadel.length); }
+  $('reader').innerHTML = markiere(text, treffer, nadel.length, -1);
+  if (treffer.length) { trefferIndex = vorwaerts ? 0 : treffer.length - 1; springe(); }
+  $('hit-info').textContent = treffer.length ? `${trefferIndex+1} von ${treffer.length}` : 'kein Treffer';
+}
+
+function springe() {
+  const pre = $('reader');
+  pre.querySelectorAll('mark.hit').forEach(m => m.classList.remove('current'));
+  const marken = pre.querySelectorAll('mark.hit');
+  if (!marken.length) return;
+  const ziel = marken[trefferIndex];
+  ziel.classList.add('current');
+  ziel.scrollIntoView({block: 'center'});
+  $('hit-info').textContent = `${trefferIndex+1} von ${treffer.length}`;
+}
+
+function markiere(text, stellen, laenge, aktivIndex) {
+  let out = '', pos = 0;
+  for (const stelle of stellen) {
+    out += esc(text.slice(pos, stelle));
+    out += `<mark class="hit">${esc(text.slice(stelle, stelle + laenge))}</mark>`;
+    pos = stelle + laenge;
+  }
+  out += esc(text.slice(pos));
+  return out.split('\n').map(z => `<span class="line">${z || ' '}</span>`).join('');
+}
+
+/* ---------------------------------------------------------------- Steuerung */
+function weiter(schritt) {
+  const liste = sichtbar();
+  if (!liste.length) return;
+  let i = liste.findIndex(e => e.id === aktiv);
+  if (i < 0) i = 0;
+  i = (i + schritt + liste.length) % liste.length;
+  open(liste[i].id);
+}
+
+document.addEventListener('keydown', (ev) => {
+  const tag = (ev.target.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea') return;
+  const taste = ev.key.toLowerCase();
+  if (taste === 'a') { entscheiden('human_approved', false); ev.preventDefault(); }
+  else if (taste === 's') { entscheiden('human_edited', true); ev.preventDefault(); }
+  else if (taste === 'r') { entscheiden('human_rejected', false); ev.preventDefault(); }
+  else if (taste === 'j') { weiter(1); ev.preventDefault(); }
+  else if (taste === 'k') { weiter(-1); ev.preventDefault(); }
+  else if (taste === '/') { $('search').focus(); ev.preventDefault(); }
+});
+
+function start() {
+  renderKopf(); renderListe();
+  $('search').oninput = (ev) => { suche = ev.target.value.toLowerCase(); renderListe(); };
+  document.querySelectorAll('.tab').forEach(tab => {
+    tab.onclick = () => {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active'); filter = tab.dataset.filter; renderListe();
+    };
+  });
+  $('search-text').oninput = () => suchen(true);
+  $('hit-prev').onclick = () => { if (treffer.length) { trefferIndex = (trefferIndex - 1 + treffer.length) % treffer.length; springe(); } };
+  $('hit-next').onclick = () => { if (treffer.length) { trefferIndex = (trefferIndex + 1) % treffer.length; springe(); } };
+  $('take-quote').onclick = auswahlUebernehmen;
+  if ($('btn-manuell')) $('btn-manuell').onclick = manuellFreigeben;
+  const erste = sichtbar()[0];
+  if (erste) open(erste.id);
+}
+document.addEventListener('DOMContentLoaded', start);
 """
 
 
-# ------------------------------------------------------------------ Hilfsmittel
+# ------------------------------------------------------------------ Formate
 def _text(wert, standard: str = "-") -> str:
     """Ein Anzeigewert als Text; fehlende Werte werden zum Platzhalter."""
     if wert is None or wert == "":
@@ -101,152 +624,401 @@ def ausschnitt_html(ausschnitt: str, quote: str) -> str:
     return vorher + "<mark>" + mitte + "</mark>" + nachher
 
 
-def _form(felder: Dict[str, str], knopf: str, klasse: str = "knopf",
-          ziel: str = "/entscheidung") -> str:
-    teile = ['<form class="inline" method="post" action="%s">' % _esc(ziel)]
-    for name, wert in felder.items():
-        if name in ("events", "events_control", "n_treatment", "n_control"):
-            teile.append('<input type="number" name="%s" value="%s" '
-                         'placeholder="%s">' % (_esc(name), _esc(wert), _esc(name)))
-        elif name == "quote":
-            teile.append('<input type="text" name="quote" value="%s">' % _esc(wert))
+# ------------------------------------------------------------ Live-Pooling
+def _live_pool(zustand: dict) -> dict:
+    """Pool ueber die freigegebenen und bearbeiteten Zeilen (nur Rechnung).
+
+    Gibt `k`, den g-Pool, den OR-Pool mit Intervall und I^2 zurueck. Bei
+    weniger als zwei Zeilen steht das im Feld `hinweis`, nie eine erfundene
+    Zahl.
+    """
+    frei = (review.FREIGEGEBEN, review.BEARBEITET)
+    zeilen = [z for z in (zustand.get("zeilen") or [])
+              if z.get("entscheidung") in frei]
+    or_zeilen: List[dict] = []
+    g_zeilen: List[dict] = []
+    for z in zeilen:
+        werte = [z.get(k) for k in ("events", "n_treatment", "events_control",
+                                    "n_control")]
+        if any(wert in (None, "") for wert in werte):
+            continue
+        log_or, var, _note = log_or_from_2x2(*[float(w) for w in werte])
+        if log_or is None or not var:
+            continue
+        g = g_from_2x2(*[float(w) for w in werte])
+        if g.g is not None and g.se:
+            g_zeilen.append({"label": z.get("row_id") or z.get("pmcid") or "",
+                             "source_id": z.get("row_id") or "",
+                             "est": g.g, "se": g.se})
+        or_zeilen.append({"label": z.get("row_id") or z.get("pmcid") or "",
+                          "source_id": z.get("row_id") or "",
+                          "est": log_or, "se": math.sqrt(var)})
+    aus = {"k": len(or_zeilen), "g": None, "g_low": None, "g_high": None,
+           "or": None, "ci_low": None, "ci_high": None, "i2": None,
+           "hinweis": ""}
+    if len(or_zeilen) < 2:
+        aus["hinweis"] = "weniger als zwei poolbare Zeilen"
+        if len(or_zeilen) == 1:
+            # Bei k = 1 ist kein Pool moeglich, aber die Einzelstudie hat ein
+            # eigenes 95 %-KI - das ist keine erfundene Zahl und wird gezeigt.
+            z = or_zeilen[0]
+            aus["or"] = math.exp(z["est"])
+            aus["ci_low"] = math.exp(z["est"] - 1.96 * z["se"])
+            aus["ci_high"] = math.exp(z["est"] + 1.96 * z["se"])
+            if g_zeilen:
+                aus["g"] = g_zeilen[0]["est"]
+                aus["g_low"] = g_zeilen[0]["est"] - 1.96 * g_zeilen[0]["se"]
+                aus["g_high"] = g_zeilen[0]["est"] + 1.96 * g_zeilen[0]["se"]
+            aus["hinweis"] = ("k = 1: kein Pool, sondern die Einzelstudie "
+                              "mit eigenem 95 %-KI; I² ist nicht definiert")
+        return aus
+    or_pool = pooling.pool(or_zeilen, "reml")
+    g_pool = pooling.pool(g_zeilen, "reml")
+    aus.update({
+        "g": g_pool.get("pooled"), "i2": or_pool.get("i2"),
+        "g_low": g_pool.get("ci_low"), "g_high": g_pool.get("ci_high"),
+        "or": math.exp(or_pool["pooled"]),
+        "ci_low": math.exp(or_pool["ci_low"]),
+        "ci_high": math.exp(or_pool["ci_high"]),
+        "tau2": or_pool.get("tau2_reml"),
+    })
+    return aus
+
+
+# --------------------------------------------------------------- Eintraege
+def _entscheidung(zeile: dict) -> str:
+    return str(zeile.get("entscheidung") or review.OFFEN)
+
+
+def _filter(entscheidung: str) -> str:
+    if entscheidung == review.FREIGEGEBEN:
+        return "freigegeben"
+    if entscheidung == review.BEARBEITET:
+        return "freigegeben"
+    if entscheidung == review.ABGELEHNT:
+        return "abgelehnt"
+    return "offen"
+
+
+def _eintraege(zustand: dict) -> List[dict]:
+    """Alle Studien des Laufs als Liste: Zeilen, Abstinenzen, Kandidaten."""
+    aus: List[dict] = []
+    gesehen = set()
+    for zeile in zustand.get("zeilen") or []:
+        row_id = str(zeile.get("row_id") or "")
+        pmcid = str(zeile.get("pmcid") or zeile.get("source_id") or "")
+        gesehen.add(pmcid)
+        aus.append({
+            "id": row_id or pmcid, "row_id": row_id, "pmcid": pmcid,
+            "titel": zeile.get("titel") or "", "jahr": zeile.get("jahr"),
+            "text_id": zeile.get("text_id") or "",
+            "entscheidung": _entscheidung(zeile), "filter": _filter(_entscheidung(zeile)),
+            "art": "zeile", "grund": "",
+        })
+    for eintrag in zustand.get("abstinenz") or []:
+        quelle = str(eintrag.get("source_id") or "")
+        if quelle in gesehen:
+            continue
+        aus.append({
+            "id": "abs:%s" % quelle, "row_id": "", "pmcid": quelle,
+            "titel": eintrag.get("titel") or "", "jahr": eintrag.get("jahr"),
+            "text_id": eintrag.get("text_id") or "",
+            "entscheidung": "", "filter": "abstinenz", "art": "abstinenz",
+            "grund": eintrag.get("grund") or "",
+        })
+    for studie in zustand.get("studien") or []:
+        quelle = str(studie.get("source_id") or studie.get("pmcid") or "")
+        if not quelle or quelle in gesehen:
+            continue
+        aus.append({
+            "id": "studie:%s" % quelle, "row_id": "", "pmcid": quelle,
+            "titel": studie.get("titel") or "", "jahr": studie.get("jahr"),
+            "text_id": studie.get("text_id") or "",
+            "entscheidung": "", "filter": "abstinenz", "art": "kandidat",
+            "grund": studie.get("grund") or "kein Effektwert extrahiert",
+        })
+    return aus
+
+
+def _zaehler(eintraege: List[dict]) -> Tuple[int, int]:
+    geprueft = sum(1 for e in eintraege if e["art"] == "zeile"
+                   and e["entscheidung"] in (review.FREIGEGEBEN,
+                                             review.BEARBEITET,
+                                             review.ABGELEHNT))
+    gesamt = sum(1 for e in eintraege if e["art"] == "zeile")
+    return geprueft, gesamt
+
+
+def _zustand_json(zustand: dict, db_pfad: str = "") -> dict:
+    eintraege = _eintraege(zustand)
+    geprueft, gesamt = _zaehler(eintraege)
+    return {"lauf": zustand.get("lauf") or "",
+            "modus": zustand.get("modus") or "hybrid",
+            "status": zustand.get("status") or "",
+            "pico": zustand.get("pico") or {},
+            "eintraege": eintraege, "geprueft": geprueft, "gesamt": gesamt,
+            "pool": _live_pool(zustand)}
+
+
+# --------------------------------------------------------- Volltext-Zugriff
+def _db(db_pfad: str):
+    if not db_pfad:
+        return None
+    try:
+        from ..database import Database
+
+        return Database(str(db_pfad))
+    except Exception:
+        return None
+
+
+def _text_lesen(db, text_id: str) -> str:
+    """Volltext zu einer Kennung lesen - auch wenn die Kennung die Quelle ist.
+
+    `save_source_text` vergibt als Zeilen-ID den Hash des Textes; die Quelle
+    (etwa `pruefstand:PMC1`) steht in `source_id`. Beide Wege werden geprueft.
+    """
+    if db is None or not text_id:
+        return ""
+    try:
+        text = db.read_source_text(str(text_id)) or ""
+    except Exception:
+        text = ""
+    if text:
+        return text
+    try:
+        zeile = db.get_source_text_for_source(str(text_id)) or {}
+    except Exception:
+        zeile = {}
+    if zeile.get("id"):
+        try:
+            return db.read_source_text(str(zeile["id"])) or ""
+        except Exception:
+            return ""
+    return ""
+
+
+def _volltext(db_pfad: str, kandidaten: List[str]) -> Tuple[str, str]:
+    """(text_id, text) aus dem Volltext-Cache; ('', '') ohne Treffer."""
+    db = _db(db_pfad)
+    if db is None:
+        return "", ""
+    for text_id in kandidaten:
+        if not text_id:
+            continue
+        text = _text_lesen(db, str(text_id))
+        if text:
+            return str(text_id), text
+    return "", ""
+
+
+def _kandidaten_ids(eintrag: dict, zeile: Optional[dict]) -> List[str]:
+    aus: List[str] = []
+    for wert in ((zeile or {}).get("text_id"), eintrag.get("text_id"),
+                 (zeile or {}).get("source_text_id"),
+                 "review-pmc:%s" % eintrag.get("pmcid"),
+                 (zeile or {}).get("source_id"), eintrag.get("pmcid")):
+        if wert and str(wert) not in aus:
+            aus.append(str(wert))
+    return aus
+
+
+def _zeilen_start(text: str, start: int, ende: int) -> int:
+    """Zeilenanfang der Zeile, in der `start` liegt (fuer den Kopf-Span)."""
+    if start < 0 or not text:
+        return -1
+    anfang = text.rfind("\n", 0, min(start, len(text))) + 1
+    return anfang
+
+
+def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
+    """Alles, was die Detailansicht braucht: Zeile, Volltext, Spans."""
+    eintraege = _eintraege(zustand)
+    eintrag = next((e for e in eintraege if e["id"] == eintrag_id), None)
+    if eintrag is None:
+        return {"fehler": "unbekannte Studie: %s" % eintrag_id}
+    zeile = next((z for z in (zustand.get("zeilen") or [])
+                  if str(z.get("row_id") or z.get("pmcid")) ==
+                  str(eintrag.get("row_id") or eintrag.get("pmcid"))), None)
+    text_id, text = _volltext(db_pfad, _kandidaten_ids(eintrag, zeile))
+    spans = {"quote": [-1, -1], "kopf": [-1, -1]}
+    if zeile is not None and text:
+        start = int(zeile.get("quote_start") or -1)
+        ende = int(zeile.get("quote_end") or -1)
+        zitat = str(zeile.get("quote") or "")
+        if start < 0 or ende <= start or text[start:ende] != zitat:
+            if zitat:
+                from .extraction import locate_quote
+
+                span = locate_quote(text, zitat)
+                if span is not None:
+                    start, ende = int(span.start), int(span.end)
+        if start >= 0 and ende > start:
+            spans["quote"] = [start, ende]
+        kopf_start = int(zeile.get("kopf_start") or -1)
+        if kopf_start >= 0:
+            spans["kopf"] = [kopf_start, kopf_start +
+                             len(str(zeile.get("kopf") or ""))]
+    ausschnitt = ""
+    if zeile is not None:
+        ausschnitt = ausschnitt_html(str(zeile.get("ausschnitt") or ""),
+                                     str(zeile.get("quote") or ""))
+    return {"eintrag": eintrag, "zeile": zeile, "text": text,
+            "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
+            "vergleich_gate": (zeile or {}).get("vergleich_gate") or "",
+            "vergleich_grund": (zeile or {}).get("vergleich_grund") or "",
+            "verifikation": (zeile or {}).get("verifikation") or "",
+            "abstinenz": ({"source_id": eintrag.get("pmcid"),
+                           "pmcid": eintrag.get("pmcid"),
+                           "titel": eintrag.get("titel") or "",
+                           "grund": eintrag.get("grund") or "",
+                           "text_id": eintrag.get("text_id") or ""}
+                          if eintrag.get("art") != "zeile" else None)}
+
+
+# ------------------------------------------------------- Server-Rendering
+def _badge(entscheidung: str) -> str:
+    klasse = {review.FREIGEGEBEN: "approved", review.BEARBEITET: "edited",
+              review.ABGELEHNT: "rejected"}.get(entscheidung, "open")
+    text = {review.FREIGEGEBEN: "Freigegeben", review.BEARBEITET: "Bearbeitet",
+            review.ABGELEHNT: "Abgelehnt"}.get(entscheidung, "Offen")
+    return '<span class="badge %s">%s</span>' % (klasse, text)
+
+
+def _liste_html(eintraege: List[dict], aktiv: str = "") -> str:
+    if not eintraege:
+        return '<li><span class="empty">Kein Eintrag für diesen Filter.</span></li>'
+    teile = []
+    for e in eintraege:
+        klasse = "active" if e["id"] == aktiv else ""
+        if e.get("art") == "zeile":
+            badge = _badge(e.get("entscheidung") or "")
         else:
-            teile.append('<input type="hidden" name="%s" value="%s">'
-                         % (_esc(name), _esc(wert)))
-    teile.append('<button class="%s" type="submit">%s</button></form>'
-                 % (_esc(klasse), _esc(knopf)))
-    return "".join(teile)
-
-
-def _kopfzeile(zustand: dict) -> str:
-    pico = zustand.get("pico") or {}
-    zeilen = ["<h1>Review: %s</h1>" % _esc(zustand.get("lauf") or "Lauf"),
-              '<p class="status">Status: %s · Modus: %s</p>'
-              % (_esc(zustand.get("status") or "-"),
-                 _esc(zustand.get("modus") or "hybrid")),
-              '<p class="hinweis">Pruefen Sie je Zeile die Rohzahlen, das '
-              'Vergleichs-Gate und das Zitat im Kontext. Freigegebene Zeilen '
-              'gehen in das Pooling; abgelehnte bleiben sichtbar und draussen. '
-              'Erst <strong>Freigeben &amp; Poolen</strong> startet Pooling, '
-              'R-Gegenrechnung und Manuskript.</p>',
-              '<table><tr><th>Population</th><th>Intervention</th>'
-              '<th>Comparison</th><th>Outcome</th></tr><tr>'
-              '<td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr></table>'
-              % (_esc((pico or {}).get("population")),
-                 _esc((pico or {}).get("intervention")),
-                 _esc((pico or {}).get("comparison")),
-                 _esc((pico or {}).get("outcome")))]
-    return "".join(zeilen)
-
-
-def _knopfleiste(zustand: dict) -> str:
-    offen = sum(1 for z in (zustand.get("zeilen") or [])
-                if str(z.get("entscheidung") or review.OFFEN) == review.OFFEN)
-    freigegeben = sum(1 for z in (zustand.get("zeilen") or [])
-                      if z.get("entscheidung") == review.FREIGEGEBEN)
-    abgelehnt = sum(1 for z in (zustand.get("zeilen") or [])
-                    if z.get("entscheidung") == review.ABGELEHNT)
-    return ('<p class="status">Zeilen: %d offen, %d freigegeben, %d abgelehnt.'
-            '</p><p><form class="inline" method="post" action="/freigeben">'
-            '<button class="knopf haupt" type="submit">Freigeben &amp; Poolen'
-            '</button></form> <form class="inline" method="post" '
-            'action="/abbrechen"><button class="knopf stop" type="submit">'
-            'Abbrechen</button></form></p>'
-            % (offen, freigegeben, abgelehnt))
-
-
-def _zeilentabelle(zustand: dict) -> str:
-    zeilen = zustand.get("zeilen") or []
-    if not zeilen:
-        return "<p>Keine Effektzeilen im Zwischenstand.</p>"
-    kopf = ("<tr><th>Zeile</th><th>Studie</th><th>Outcome / Vergleich</th>"
-            "<th>E1/n1</th><th>E2/n2</th><th>g</th><th>Gate</th>"
-            "<th>Span</th><th>Beleg im Kontext</th><th>Entscheidung</th></tr>")
-    teile = ['<table>', kopf]
-    for zeile in zeilen:
-        entscheidung = str(zeile.get("entscheidung") or review.OFFEN)
-        klasse = {review.FREIGEGEBEN: "freigegeben",
-                  review.ABGELEHNT: "abgelehnt"}.get(entscheidung, "")
-        row_id = _text(zeile.get("row_id"), "")
-        e1 = "%s/%s" % (_text(zeile.get("events")), _text(zeile.get("n_treatment")))
-        e2 = "%s/%s" % (_text(zeile.get("events_control")),
-                        _text(zeile.get("n_control")))
-        gate = _text(zeile.get("vergleich_gate"))
-        if zeile.get("vergleich_grund"):
-            gate += " (%s)" % _text(zeile.get("vergleich_grund"))
-        span = _text(zeile.get("verifikation"))
-        if zeile.get("quarantaene"):
-            span += " · Quarantaene: %s" % _text(zeile.get("quarantaene"))
-        if zeile.get("korrigiert"):
-            span += " · korrigiert"
-        knopf_frei = _form({"row_id": row_id,
-                            "entscheidung": review.FREIGEGEBEN}, "Freigeben",
-                           "knopf haupt")
-        knopf_ab = _form({"row_id": row_id,
-                          "entscheidung": review.ABGELEHNT}, "Ablehnen")
-        knopf_korr = _form({"row_id": row_id,
-                            "entscheidung": review.FREIGEGEBEN,
-                            "events": _text(zeile.get("events"), ""),
-                            "events_control": _text(zeile.get("events_control"), ""),
-                            "n_treatment": _text(zeile.get("n_treatment"), ""),
-                            "n_control": _text(zeile.get("n_control"), ""),
-                            "quote": _text(zeile.get("quote"), "")},
-                           "Korrigieren & freigeben")
+            badge = '<span class="badge stopped">Abstinenz / Nachprüfen</span>'
         teile.append(
-            '<tr class="%s"><td class="mono">%s</td>'
-            '<td>%s<br><span class="status">%s</span></td>'
-            '<td>%s<br><span class="status">%s</span></td>'
-            '<td class="mono">%s</td><td class="mono">%s</td>'
-            '<td class="mono">%s</td><td>%s</td><td>%s</td>'
-            '<td class="ausschnitt">%s</td>'
-            '<td>%s<br>%s%s%s</td></tr>'
-            % (klasse, _esc(row_id), _esc(zeile.get("pmcid")),
-               _esc(zeile.get("titel")), _esc(zeile.get("outcome")),
-               _esc(zeile.get("comparison")), _esc(e1), _esc(e2),
-               _esc(_zahl(zeile.get("est"))), _esc(gate), _esc(span),
-               ausschnitt_html(zeile.get("ausschnitt") or "",
-                               zeile.get("quote") or ""),
-               _esc(entscheidung), knopf_frei, knopf_ab, knopf_korr))
-    teile.append("</table>")
+            '<li data-id="%s" class="%s"><div class="row1">'
+            '<span class="pmc">%s</span>%s</div>'
+            '<div class="title">%s</div></li>'
+            % (_esc(e["id"]), klasse, _esc(e.get("pmcid") or e["id"]), badge,
+               _esc(e.get("titel") or e.get("grund") or "")))
     return "".join(teile)
 
 
-def _listen(zustand: dict) -> str:
-    teile: List[str] = []
-    entfernt = zustand.get("entfernt") or []
-    teile.append("<h2>Von der Armpruefung entfernt (%d)</h2>" % len(entfernt))
-    if entfernt:
-        teile.append("<table><tr><th>Studie</th><th>Zeile</th><th>Grund</th></tr>")
-        for eintrag in entfernt:
-            teile.append("<tr><td>%s</td><td class=\"mono\">%s</td><td>%s</td></tr>"
-                         % (_esc(eintrag.get("source_id")),
-                            _esc(eintrag.get("row_id")),
-                            _esc(eintrag.get("grund"))))
-        teile.append("</table>")
-    else:
-        teile.append("<p>Keine Zeile wurde entfernt.</p>")
-    abstinenz = zustand.get("abstinenz") or []
-    teile.append("<h2>Abstinenz je Studie (%d)</h2>" % len(abstinenz))
-    if abstinenz:
-        teile.append("<table><tr><th>Studie</th><th>Grund</th></tr>")
-        for eintrag in abstinenz:
-            teile.append("<tr><td>%s</td><td>%s</td></tr>"
-                         % (_esc(eintrag.get("source_id")),
-                            _esc(eintrag.get("grund"))))
-        teile.append("</table>")
-    else:
-        teile.append("<p>Keine Studie ohne poolbare Zeile.</p>")
-    return "".join(teile)
+def _karte_html(daten: dict) -> str:
+    """Erste Karte serverseitig - damit die Seite ohne JavaScript lesbar ist."""
+    zeile = daten.get("zeile") or {}
+    if daten.get("abstinenz"):
+        a = daten["abstinenz"]
+        return ('<p class="empty">Für %s liegt keine Zeile vor: %s. Markieren '
+                'Sie im Volltext die Wertzeile und tragen Sie die vier Zahlen '
+                'ein, um die Zeile manuell freizugeben.</p>'
+                % (_esc(a.get("pmcid")), _esc(a.get("grund") or "ohne Grund")))
+    return (
+        '<p><span class="badge %s">%s</span> '
+        '<b>%s</b> · E1/n1 <span class="mono">%s/%s</span> · E2/n2 '
+        '<span class="mono">%s/%s</span> · g <span class="mono">%s</span></p>'
+        '<div class="snippet">%s</div>'
+        % ({review.FREIGEGEBEN: "approved", review.BEARBEITET: "edited",
+            review.ABGELEHNT: "rejected"}.get(zeile.get("entscheidung"), "open"),
+           _esc(zeile.get("entscheidung") or "offen"),
+           _esc(zeile.get("pmcid") or zeile.get("row_id")),
+           _esc(zeile.get("events")), _esc(zeile.get("n_treatment")),
+           _esc(zeile.get("events_control")), _esc(zeile.get("n_control")),
+           _zahl(zeile.get("est")),
+           daten.get("snippet_html") or "<em>kein Kontext-Ausschnitt</em>"))
 
 
-def seite(zustand: dict) -> str:
-    """Die Uebersichtsseite als vollstaendiges HTML-Dokument."""
+def seite(zustand: dict, db_pfad: str = "") -> str:
+    """Die Workbench als vollstaendiges HTML-Dokument (ohne CDN)."""
     zustand = zustand or {}
-    return ("<!doctype html><html lang=\"de\"><head><meta charset=\"utf-8\">"
-            "<title>Review</title><style>%s</style></head><body>%s%s%s%s"
-            "</body></html>"
-            % (CSS, _kopfzeile(zustand), _knopfleiste(zustand),
-               _zeilentabelle(zustand), _listen(zustand)))
+    kennzahlen = _zustand_json(zustand, db_pfad)
+    pico = kennzahlen.get("pico") or {}
+    erste = (kennzahlen.get("eintraege") or [None])[0]
+    daten = _studie(zustand, db_pfad, erste["id"]) if erste else {}
+    karte = _karte_html(daten) if daten and not daten.get("fehler") else ""
+    state_json = json.dumps(kennzahlen, ensure_ascii=False).replace("</", "<\\/")
+    return """<!doctype html><html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review · %(lauf)s</title><style>%(css)s</style></head><body>
+<header class="top">
+  <div class="brand"><h1>%(lauf)s</h1>
+    <span class="badge" id="status-badge">%(status)s</span>
+    <span class="badge">%(modus)s</span></div>
+  <details class="pico"><summary>PICO</summary><div class="pico-grid">
+    <div><span>Population</span>%(pop)s</div>
+    <div><span>Intervention</span>%(int)s</div>
+    <div><span>Comparison</span>%(comp)s</div>
+    <div><span>Outcome</span>%(out)s</div>
+  </div></details>
+  <div class="top-right">
+    <div class="progress"><div class="bar"><i id="progress-bar"></i></div>
+      <span class="txt" id="progress-text">%(geprueft)d von %(gesamt)d geprüft</span></div>
+    <div class="pool" id="pool-chips">%(pool)s</div>
+    <form method="post" action="/freigeben">
+      <button class="btn primary" type="submit">Finalisieren, R-Check &amp;
+      Bericht erstellen</button></form>
+  </div>
+</header>
+<main class="split">
+  <aside class="sidebar">
+    <input type="text" id="search" placeholder="Suche: PMCID oder Titel">
+    <div class="tabs">
+      <button class="tab active" data-filter="alle">Alle</button>
+      <button class="tab" data-filter="offen">Offen</button>
+      <button class="tab" data-filter="abstinenz">Abstinenz</button>
+      <button class="tab" data-filter="freigegeben">Freigegeben</button>
+      <button class="tab" data-filter="abgelehnt">Abgelehnt</button>
+    </div>
+    <ul class="list" id="list">%(liste)s</ul>
+  </aside>
+  <section class="work">
+    <div class="card" id="card"><h2>Extraktion &amp; Doppellektüre</h2>%(karte)s</div>
+    <div class="card reader">
+      <div class="reader-head">
+        <h2 style="margin:0">Volltext</h2>
+        <input class="grow" type="text" id="search-text" placeholder="Im Volltext suchen">
+        <button class="btn small" id="hit-prev">◀ Treffer</button>
+        <button class="btn small" id="hit-next">Treffer ▶</button>
+        <span class="hint" id="hit-info">0 von 0</span>
+        <button class="btn small" id="take-quote">Markierung als Beleg übernehmen</button>
+        <button class="btn small" id="btn-manuell" disabled>Zeile manuell freigeben</button>
+      </div>
+      <pre class="text" id="reader"><span class="line empty">
+        Volltext wird geladen …</span></pre>
+      <div class="selection" id="selection"></div>
+    </div>
+  </section>
+</main>
+<script>window.__STATE__ = %(state)s;</script>
+<script>%(js)s</script>
+</body></html>
+""" % {"lauf": _esc(kennzahlen.get("lauf") or "Review"),
+       "css": CSS, "js": JS, "state": state_json,
+       "status": _esc(kennzahlen.get("status")),
+       "modus": _esc(kennzahlen.get("modus")),
+       "pop": _esc(pico.get("population")),
+       "int": _esc(pico.get("intervention")),
+       "comp": _esc(pico.get("comparison")),
+       "out": _esc(pico.get("outcome")),
+       "geprueft": kennzahlen.get("geprueft") or 0,
+       "gesamt": kennzahlen.get("gesamt") or 0,
+       "pool": _pool_html(kennzahlen.get("pool") or {}),
+       "liste": _liste_html(kennzahlen.get("eintraege") or [],
+                            erste["id"] if erste else ""),
+       "karte": karte}
+
+
+def _pool_html(pool: dict) -> str:
+    if not pool.get("k"):
+        return '<span class="chip">Pool: keine freigegebene Zeile</span>'
+    return ('<span class="chip">k <b>%s</b></span>'
+            '<span class="chip">g <b>%s</b></span>'
+            '<span class="chip">OR <b>%s</b></span>'
+            '<span class="chip">95 %%-KI <b>%s–%s</b></span>'
+            '<span class="chip">I² <b>%s %%</b></span>'
+            % (pool.get("k"), _zahl(pool.get("g")), _zahl(pool.get("or"), 2),
+               _zahl(pool.get("ci_low"), 2), _zahl(pool.get("ci_high"), 2),
+               _zahl(pool.get("i2"), 1)))
 
 
 def _meldung_seite(titel: str, inhalt: str) -> str:
@@ -267,9 +1039,7 @@ def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
 
 
 def _fehler(text: str, zustand: dict) -> str:
-    seite_html = seite(zustand).replace(
-        "<body>", "<body><div class=\"fehler\">%s</div>" % html.escape(text), 1)
-    return seite_html
+    return _meldung_seite("Fehler", "<p>%s</p>" % html.escape(text))
 
 
 # ------------------------------------------------------------------ Korrektur
@@ -280,10 +1050,9 @@ def _pruefe_zitat(db_pfad: str, text_id: str, quote: str):
     if not db_pfad:
         return None, None, "kein Datenbankpfad gesetzt"
     try:
-        from ..database import Database
         from .extraction import locate_quote
 
-        text = Database(str(db_pfad)).read_source_text(str(text_id or "")) or ""
+        text = _text_lesen(_db(db_pfad), str(text_id or ""))
     except Exception as exc:  # Datenbank nicht lesbar: keine Korrektur
         return None, None, "Volltext nicht lesbar (%r)" % (exc,)
     if not text:
@@ -358,6 +1127,54 @@ def _wende_korrektur(zeile: dict, form: Dict[str, str], db_pfad: str) -> str:
     return ""
 
 
+def _neue_zeile(zustand: dict, db_pfad: str, form: Dict[str, str]) -> Dict:
+    """Eine Zeile fuer eine Abstinenz-Studie manuell anlegen (mit Span)."""
+    text_id = str(form.get("text_id") or "")
+    quote = str(form.get("quote") or "")
+    grund = _zahlen_pruefen(form)
+    if grund:
+        return {"fehler": grund}
+    start, ende, fehler = _pruefe_zitat(db_pfad, text_id, quote)
+    if fehler:
+        return {"fehler": fehler}
+    werte = {name: int(str(form.get(name))) for name in
+             ("events", "n_treatment", "events_control", "n_control")
+             if str(form.get(name) or "").strip() != ""}
+    if len(werte) != 4:
+        return {"fehler": "alle vier Zellwerte fehlen oder sind unvollstaendig"}
+    log_or, _var, _note = log_or_from_2x2(werte["events"], werte["n_treatment"],
+                                          werte["events_control"],
+                                          werte["n_control"])
+    if log_or is None:
+        return {"fehler": "2x2-Tafel nicht rechenbar"}
+    g = g_from_2x2(werte["events"], werte["n_treatment"],
+                   werte["events_control"], werte["n_control"])
+    text = _text_lesen(_db(db_pfad), text_id)
+    zeile = {
+        "row_id": "manuell-%s" % (form.get("pmcid") or text_id),
+        "text_id": text_id, "source_id": form.get("source_id") or text_id,
+        "pmcid": form.get("pmcid") or "", "titel": form.get("titel") or "",
+        "outcome": form.get("outcome") or "", "comparison": form.get("comparison") or "",
+        "events": werte["events"], "n_treatment": werte["n_treatment"],
+        "events_control": werte["events_control"],
+        "n_control": werte["n_control"],
+        "est": g.g, "se": g.se, "quote": quote,
+        "quote_start": start, "quote_end": ende,
+        "verifikation": "ok (manuell, zeichengleich)",
+        "vergleich_gate": "manuell freigegeben", "vergleich_grund": "",
+        "herkunft": "manuell (Abstinenz-Studie)",
+        "entscheidung": review.BEARBEITET, "korrigiert": True,
+        "entschieden_am": now_iso(),
+    }
+    if text:
+        ausschnitt = review.kontext_ausschnitt(text, start, ende)
+        zeile.update({"ausschnitt": ausschnitt["ausschnitt"],
+                      "ausschnitt_start": ausschnitt["ausschnitt_start"],
+                      "ausschnitt_ende": ausschnitt["ausschnitt_ende"]})
+    zustand.setdefault("zeilen", []).append(zeile)
+    return {"zeile": zeile}
+
+
 # --------------------------------------------------------------------- Server
 class _Lauf:
     """Geteilter Zustand zwischen Handlern und Aufrufer."""
@@ -379,22 +1196,27 @@ class _Lauf:
 
 def _handler_klasse(lauf: _Lauf):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "MetaReview/1.0"
+        server_version = "MetaReview/2.0"
 
         def log_message(self, *args, **kwargs):   # Konsole bleibt ruhig
             return
 
         # ---------------------------------------------------------- Antworten
         def _sende(self, inhalt: str, status: int = 200,
-                   kopf: Optional[Dict[str, str]] = None) -> None:
+                   kopf: Optional[Dict[str, str]] = None,
+                   art: str = "text/html; charset=utf-8") -> None:
             daten = inhalt.encode("utf-8")
             self.send_response(status)
-            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Type", art)
             self.send_header("Content-Length", str(len(daten)))
             for name, wert in (kopf or {}).items():
                 self.send_header(name, wert)
             self.end_headers()
             self.wfile.write(daten)
+
+        def _json(self, daten: dict, status: int = 200) -> None:
+            self._sende(json.dumps(daten, ensure_ascii=False), status,
+                        art="application/json; charset=utf-8")
 
         def _weiter(self) -> None:
             self._sende("", 303, {"Location": "/"})
@@ -405,23 +1227,65 @@ def _handler_klasse(lauf: _Lauf):
                 return
             threading.Timer(0.3, server.shutdown).start()
 
+        def _zustand(self) -> dict:
+            return review.lade_review(lauf.verzeichnis)
+
+        def _rumpf(self) -> Dict:
+            laenge = int(self.headers.get("Content-Length") or 0)
+            roh = self.rfile.read(laenge).decode("utf-8", "replace") if laenge else ""
+            art = (self.headers.get("Content-Type") or "").lower()
+            if "application/json" in art:
+                try:
+                    daten = json.loads(roh or "{}")
+                    return daten if isinstance(daten, dict) else {}
+                except ValueError:
+                    return {}
+            return {k: v[0] for k, v in parse_qs(roh, keep_blank_values=True).items()}
+
+        def _antwort_nach_aenderung(self, zustand: dict, extra: Dict = None) -> None:
+            review.schreibe_review(lauf.verzeichnis, zustand)
+            kennzahlen = _zustand_json(zustand, lauf.db_pfad)
+            daten = {"ok": True, "pool": kennzahlen["pool"],
+                     "eintraege": kennzahlen["eintraege"],
+                     "geprueft": kennzahlen["geprueft"],
+                     "gesamt": kennzahlen["gesamt"]}
+            daten.update(extra or {})
+            self._json(daten)
+
         # --------------------------------------------------------------- GET
         def do_GET(self):                        # noqa: N802 (HTTP-API)
-            if self.path.split("?")[0] not in ("/", "/index.html"):
-                self._sende(_meldung_seite("Nicht gefunden",
-                                           "<p>Unbekannter Pfad.</p>"), 404)
+            pfad = self.path.split("?")[0]
+            if pfad in ("/", "/index.html"):
+                self._sende(seite(self._zustand(), lauf.db_pfad))
                 return
-            zustand = review.lade_review(lauf.verzeichnis)
-            self._sende(seite(zustand))
+            if pfad == "/api/zustand":
+                self._json(_zustand_json(self._zustand(), lauf.db_pfad))
+                return
+            if pfad == "/api/pool":
+                self._json(_live_pool(self._zustand()))
+                return
+            if pfad.startswith("/api/studie/"):
+                eintrag_id = pfad[len("/api/studie/"):]
+                from urllib.parse import unquote
+
+                daten = _studie(self._zustand(), lauf.db_pfad,
+                                unquote(eintrag_id))
+                self._json(daten, 200 if "fehler" not in daten else 404)
+                return
+            self._sende(_meldung_seite("Nicht gefunden",
+                                       "<p>Unbekannter Pfad.</p>"), 404)
 
         # -------------------------------------------------------------- POST
         def do_POST(self):                       # noqa: N802 (HTTP-API)
             pfad = self.path.split("?")[0]
-            laenge = int(self.headers.get("Content-Length") or 0)
-            roh = self.rfile.read(laenge).decode("utf-8", "replace") if laenge else ""
-            form = {k: v[0] for k, v in parse_qs(roh, keep_blank_values=True).items()}
             if pfad == "/entscheidung":
-                self._entscheidung(form)
+                self._entscheidung(self._rumpf(), weiterleiten=True)
+            elif pfad == "/api/entscheidung":
+                self._entscheidung(self._rumpf(), weiterleiten=False)
+            elif pfad == "/api/zeile":
+                self._zeile(self._rumpf())
+            elif pfad == "/api/zitat":
+                self._zitat(self._rumpf())
             elif pfad == "/freigeben":
                 self._freigeben()
             elif pfad == "/abbrechen":
@@ -435,46 +1299,76 @@ def _handler_klasse(lauf: _Lauf):
                 self._sende(_meldung_seite("Nicht gefunden",
                                            "<p>Unbekannter Pfad.</p>"), 404)
 
-        def _entscheidung(self, form: Dict[str, str]) -> None:
+        # ------------------------------------------------------- Entscheidung
+        def _entscheidung(self, form: Dict, weiterleiten: bool = False) -> None:
             row_id = str(form.get("row_id") or "")
             entscheidung = str(form.get("entscheidung") or "")
             if entscheidung not in review.ENTSCHEIDUNGEN:
-                self._sende(_meldung_seite(
-                    "Ungueltige Entscheidung",
-                    "<p>Erlaubt sind <code>human_approved</code> und "
-                    "<code>human_rejected</code>.</p>"), 400)
+                self._json({"fehler": "ungueltige Entscheidung"}, 400) \
+                    if not weiterleiten else self._sende(
+                        _meldung_seite("Ungueltige Entscheidung",
+                                       "<p>Erlaubt sind <code>human_approved</code>, "
+                                       "<code>human_edited</code> und "
+                                       "<code>human_rejected</code>.</p>"), 400)
                 return
-            zustand = review.lade_review(lauf.verzeichnis)
+            zustand = self._zustand()
             zeile = next((z for z in (zustand.get("zeilen") or [])
                           if str(z.get("row_id")) == row_id), None)
             if zeile is None:
-                self._sende(_meldung_seite(
-                    "Unbekannte Zeile",
-                    "<p>Die Zeile <code>%s</code> steht nicht im "
-                    "Zwischenstand.</p>" % html.escape(row_id)), 404)
+                self._json({"fehler": "unbekannte Zeile: %s" % row_id}, 404)
                 return
-            review.setze_zeilen_entscheidung(lauf.verzeichnis, row_id,
-                                             entscheidung,
-                                             str(form.get("notiz") or ""))
-            zustand = review.lade_review(lauf.verzeichnis)
-            zeile = next((z for z in (zustand.get("zeilen") or [])
-                          if str(z.get("row_id")) == row_id), zeile)
             fehler = _wende_korrektur(zeile, form, lauf.db_pfad)
             if fehler:
-                self._sende(_fehler(fehler, zustand), 400)
+                self._json({"fehler": fehler}, 400)
                 return
+            zeile["entscheidung"] = entscheidung
+            zeile["notiz"] = str(form.get("notiz") or "")
+            if entscheidung == review.BEARBEITET:
+                zeile["korrigiert"] = True
             review.schreibe_review(lauf.verzeichnis, zustand)
             try:
-                from ..database import Database
-
-                if lauf.db_pfad:
-                    review.speichere_entscheidung(
-                        Database(str(lauf.db_pfad)), lauf.lauf, row_id,
-                        entscheidung, str(form.get("notiz") or ""))
+                db_obj = _db(lauf.db_pfad)
+                if db_obj is not None:
+                    review.speichere_entscheidung(db_obj, lauf.lauf, row_id,
+                                                  entscheidung,
+                                                  str(form.get("notiz") or ""))
             except Exception as exc:      # Datenbank ist Protokoll, kein Gate
                 lauf.log("Entscheidung nicht in der DB gespeichert: %r" % (exc,))
-            self._weiter()
+            if weiterleiten:
+                self._weiter()
+                return
+            self._antwort_nach_aenderung(zustand)
 
+        # ------------------------------------------------------- manuelle Zeile
+        def _zeile(self, form: Dict) -> None:
+            zustand = self._zustand()
+            ergebnis = _neue_zeile(zustand, lauf.db_pfad, form)
+            if ergebnis.get("fehler"):
+                self._json({"fehler": ergebnis["fehler"]}, 400)
+                return
+            zeile = ergebnis["zeile"]
+            try:
+                db_obj = _db(lauf.db_pfad)
+                if db_obj is not None:
+                    review.speichere_entscheidung(
+                        db_obj, lauf.lauf, zeile["row_id"],
+                        review.BEARBEITET, "manuell aus dem Volltext")
+            except Exception as exc:
+                lauf.log("Manuelle Zeile nicht in der DB: %r" % (exc,))
+            self._antwort_nach_aenderung(zustand, {"row_id": zeile["row_id"]})
+
+        # --------------------------------------------------------------- Zitat
+        def _zitat(self, form: Dict) -> None:
+            text_id = str(form.get("text_id") or "")
+            quote = str(form.get("quote") or "")
+            start, ende, fehler = _pruefe_zitat(lauf.db_pfad, text_id, quote)
+            if fehler:
+                self._json({"ok": False, "fehler": fehler}, 400)
+                return
+            self._json({"ok": True, "start": start, "end": ende,
+                        "quote": quote})
+
+        # ------------------------------------------------------------ Freigabe
         def _freigeben(self) -> None:
             lauf.freigegeben = True
             if lauf.bei_freigabe is None:
@@ -492,13 +1386,11 @@ def _handler_klasse(lauf: _Lauf):
                     return
             if lauf.db_pfad and lauf.lauf:
                 try:
-                    from ..database import Database
-
-                    db_obj = Database(str(lauf.db_pfad))
+                    db_obj = _db(lauf.db_pfad)
                     # Nur aus der Pause heraus: der finale Lauf setzt danach
                     # selbst `complete`, und die Kette soll nicht zurueckfallen.
-                    if review.aktueller_status(db_obj, lauf.lauf) in (
-                            review.STATUS_WARTET, ""):
+                    if db_obj is not None and review.aktueller_status(
+                            db_obj, lauf.lauf) in (review.STATUS_WARTET, ""):
                         review.setze_status(
                             db_obj, lauf.lauf, review.STATUS_FREIGEGEBEN,
                             "Freigabe ueber die Review-Oberflaeche")
@@ -516,7 +1408,7 @@ def starte(verzeichnis, bei_freigabe: Optional[Callable[[], dict]] = None, *,
            log: Callable[[str], None] = print) -> dict:
     """Startet die Review-Oberflaeche und wartet auf Freigabe oder Abbruch.
 
-    `bei_freigabe` wird beim Klick auf "Freigeben & Poolen" aufgerufen; die
+    `bei_freigabe` wird beim Klick auf "Finalisieren" aufgerufen; die
     Rueckgabe ist ein dict, das die Ergebnis-Seite anzeigt. Ohne Funktion
     zeigt die Seite nur einen Hinweis.
 
@@ -555,7 +1447,7 @@ def starte(verzeichnis, bei_freigabe: Optional[Callable[[], dict]] = None, *,
 
 
 def stoppe(server) -> None:
-    """Beendet den Server (aus einem anderen Thread als dem Handler)."""
+    """Beendet den Server (aus einem anderen Thread als der Handler)."""
     if server is None:
         return
     try:
@@ -608,4 +1500,4 @@ if __name__ == "__main__":
     raise SystemExit(main())
 
 
-__all__ = ["starte", "stoppe", "seite", "main"]
+__all__ = ["starte", "stoppe", "seite", "main", "ausschnitt_html"]
