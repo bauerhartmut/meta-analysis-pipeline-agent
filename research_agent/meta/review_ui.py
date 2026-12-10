@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs
 
-from . import pooling, review
+from . import pooling, review, review_markdown, review_upload
 from .convert import g_from_2x2, log_or_from_2x2
 from ..models import now_iso
 
@@ -95,9 +95,12 @@ details.pico[open] summary { margin-bottom:.3rem; color:var(--ink); }
 .btn.no { background:#4a2321; border-color:#7a3230; }
 .btn.small { font-size:.76rem; padding:.2rem .45rem; }
 
-main.split { display:grid; grid-template-columns:minmax(16rem,22rem) 1fr;
+main.split { display:grid; grid-template-columns:minmax(16rem,22rem) minmax(0,1fr);
   gap:.8rem; padding:.8rem; height:calc(100vh - 60px); }
-aside.sidebar { display:flex; flex-direction:column; gap:.5rem; min-height:0; }
+aside.sidebar { display:flex; flex-direction:column; gap:.5rem; min-height:0;
+  min-width:0; }
+section.work { min-width:0; }
+.card, .zeilen, .md, pre.text { min-width:0; }
 input[type=text], input[type=number], input[type=search] {
   font:inherit; background:#0e141a; color:var(--ink); border:1px solid var(--line);
   border-radius:6px; padding:.3rem .45rem; width:100%; }
@@ -105,8 +108,8 @@ input[type=text], input[type=number], input[type=search] {
 .tab { font-size:.74rem; padding:.15rem .45rem; border-radius:999px;
   border:1px solid var(--line); background:var(--card); color:var(--muted);
   cursor:pointer; }
-.tab.active { background:var(--accent2); border-color:var(--accent2); color:#04121f;
-  font-weight:600; }
+.tab.active, .tab.aktiv { background:var(--accent2); border-color:var(--accent2);
+  color:#04121f; font-weight:600; }
 ul.list { list-style:none; margin:0; padding:0; overflow:auto; min-height:0;
   flex:1; border:1px solid var(--line); border-radius:8px; background:var(--panel); }
 ul.list li { padding:.45rem .55rem; border-bottom:1px solid var(--line);
@@ -121,7 +124,7 @@ li .title { color:var(--muted); font-size:.74rem; line-height:1.25;
 
 section.work { display:grid; grid-template-rows:auto 1fr; gap:.8rem; min-height:0; }
 .card { background:var(--panel); border:1px solid var(--line); border-radius:10px;
-  padding:.7rem .8rem; min-height:0; }
+  padding:.7rem .8rem; min-height:0; max-width:100%; overflow:hidden; }
 h2 { font-size:.85rem; margin:0 0 .5rem; text-transform:uppercase;
   letter-spacing:.5px; color:var(--muted); }
 h3 { font-size:.8rem; margin:.7rem 0 .35rem; color:var(--muted); }
@@ -165,9 +168,108 @@ pre.text mark.hit { background:#7a5c10; color:#fff3c4; padding:0 .05rem; }
 pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
 .selection { font-size:.74rem; color:var(--muted); margin-top:.35rem; }
 .selection code { color:var(--ink); }
+
+/* Klickbare Werte, Kandidaten-Chips und Sprung */
+.jump { font:inherit; font-size:.66rem; line-height:1; padding:.05rem .28rem;
+  margin-left:.25rem; border-radius:4px; border:1px solid var(--line);
+  background:#202a33; color:var(--muted); cursor:pointer; }
+.jump:hover { color:var(--ink); border-color:#41525f; }
+.quote-feld { margin-top:.5rem; }
+.quote-feld .zeile { font-family:ui-monospace,Consolas,monospace; font-size:.74rem;
+  background:#0e141a; border:1px solid var(--line); border-radius:6px;
+  padding:.35rem .45rem; cursor:pointer; white-space:pre-wrap;
+  word-break:break-word; border-left:3px solid var(--warn); }
+.quote-feld .zeile:hover { background:#141c23; }
+.quote-feld .zeile mark { background:#6b5a13; color:#ffe9a8; }
+.kandidaten { display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.45rem; }
+.kandidat { display:flex; align-items:center; gap:.35rem; font-size:.73rem;
+  border:1px solid var(--line); background:var(--card); border-radius:999px;
+  padding:.12rem .3rem .12rem .5rem; }
+.kandidat .lab { cursor:pointer; max-width:17rem; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; }
+.kandidat .lab:hover { color:#fff; text-decoration:underline; }
+.kandidat .rolle { font-size:.64rem; color:var(--muted); text-transform:uppercase;
+  letter-spacing:.3px; }
+.kandidat .fuell { font:inherit; font-size:.66rem; border-radius:999px;
+  border:1px solid #33507f; background:#17233a; color:#cfe0ff; cursor:pointer;
+  padding:.05rem .4rem; }
+.kandidat.haupt { border-color:#2f6b4c; }
+.zeilen { margin-top:.55rem; border:1px solid var(--line); border-radius:8px;
+  overflow:auto; max-height:11rem; }
+.zeilen table { width:100%; border-collapse:collapse; font-size:.73rem; }
+.zeilen th, .zeilen td { text-align:left; padding:.22rem .4rem;
+  border-bottom:1px solid var(--line); }
+.zeilen th { color:var(--muted); font-weight:600; background:#131a21;
+  position:sticky; top:0; }
+.zeilen tr:hover td { background:#1d2730; }
+.zeilen td.zeile-name { cursor:pointer; }
+.zeilen .rolle { font-size:.66rem; color:var(--muted); }
+.zeilen .rolle.haupt { color:#bfe9d1; }
+.zeilen .rolle.fenster { color:#f5dfa5; }
+.zeilen .rolle.ohne { color:#f2c2c1; }
+
+/* Markdown-Leseansicht */
+.md { overflow:auto; flex:1; background:#0b1015; border:1px solid var(--line);
+  border-radius:8px; padding:.4rem .6rem; font-size:.82rem;
+  line-height:1.5; white-space:normal; font-family:system-ui,sans-serif; }
+.md-block { padding:.1rem .2rem; border-left:3px solid transparent; }
+.md-block h1,.md-block h2,.md-block h3,.md-block h4 { margin:.7rem 0 .3rem;
+  font-size:.95rem; }
+.md-block p { margin:.35rem 0; }
+.md-block ul { margin:.3rem 0 .3rem 1.1rem; padding:0; }
+.md-table { border-collapse:collapse; width:100%; margin:.5rem 0; font-size:.76rem;
+  font-family:ui-monospace,Consolas,monospace; }
+.md-table th, .md-table td { border:1px solid var(--line); padding:.2rem .4rem;
+  text-align:left; vertical-align:top; }
+.md-table th { background:#16202a; color:var(--muted); }
+.md tr.hl-quote, .md .md-block[data-rolle="quote"] { background:var(--quote);
+  border-left-color:var(--warn); }
+.md tr.hl-kopf { background:var(--kopf); }
+.md tr.kandidat { background:#1a2430; }
+.md mark.ziel { background:#c48c10; color:#1a1204; padding:0 .05rem; }
+.pulse { animation:puls 1.1s ease-out 1; }
+@keyframes puls { 0% { box-shadow:0 0 0 0 rgba(224,167,42,.75); }
+  45% { box-shadow:0 0 0 7px rgba(224,167,42,.15); }
+  100% { box-shadow:0 0 0 0 rgba(224,167,42,0); } }
+
+/* Modale: Upload und Vorschau */
+.modal { position:fixed; inset:0; z-index:60; background:rgba(4,7,10,.72);
+  display:none; align-items:center; justify-content:center; padding:1rem; }
+.modal.open { display:flex; }
+.modal .box { background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; width:min(60rem,96vw); max-height:92vh; display:flex;
+  flex-direction:column; box-shadow:0 18px 50px rgba(0,0,0,.5); }
+.modal .box.schmal { width:min(34rem,96vw); }
+.modal .kopf { display:flex; align-items:center; gap:.6rem; padding:.6rem .8rem;
+  border-bottom:1px solid var(--line); }
+.modal .kopf h2 { margin:0; flex:1; }
+.modal .rumpf { overflow:auto; padding:.8rem 1rem; }
+.modal .fuss { display:flex; gap:.5rem; align-items:center; padding:.6rem .8rem;
+  border-top:1px solid var(--line); flex-wrap:wrap; }
+.drop { border:2px dashed var(--line); border-radius:10px; padding:1.4rem;
+  text-align:center; color:var(--muted); font-size:.85rem; cursor:pointer; }
+.drop.aktiv { border-color:var(--accent2); color:var(--ink); }
+.upload-liste { margin:.6rem 0 0; padding:0; list-style:none; font-size:.78rem; }
+.upload-liste li { padding:.2rem 0; border-bottom:1px solid var(--line); }
+.vorschau { background:#fff; color:#1b1b1b; border-radius:8px;
+  padding:1rem 1.2rem; font-family:Georgia,"Times New Roman",serif;
+  line-height:1.5; font-size:.92rem; }
+.vorschau h1 { font-size:1.4rem; } .vorschau h2 { font-size:1.12rem;
+  margin-top:1.3rem; } .vorschau h3 { font-size:1rem; }
+.vorschau table { border-collapse:collapse; width:100%; margin:.6rem 0;
+  font-size:.8rem; }
+.vorschau th, .vorschau td { border:1px solid #cbd2d9; padding:.25rem .4rem;
+  text-align:left; vertical-align:top; }
+.vorschau th { background:#eef2f6; }
+.forest { margin:.8rem 0; }
+.forest .reihe { display:grid; grid-template-columns:11rem 1fr 9rem;
+  gap:.4rem; align-items:center; font-size:.78rem; padding:.1rem 0; }
+.forest svg { display:block; width:100%; height:18px; }
 .empty { color:var(--muted); font-size:.8rem; }
 @media (max-width: 900px) {
-  main.split { grid-template-columns:1fr; height:auto; }
+  main.split { grid-template-columns:minmax(0,1fr); height:auto; }
+  .zeilen table { table-layout:fixed; }
+  .zeilen td, .zeilen th { overflow-wrap:anywhere; }
   .pico-grid { grid-template-columns:1fr 1fr; max-width:none; }
   ul.list { max-height:14rem; }
   .grid2 { grid-template-columns:1fr; }
@@ -334,9 +436,11 @@ function renderKarte(d) {
         <h4>Interventionsarm</h4>
         <div class="name">Armname laut Kopfzeile: <b>${esc(armI)}</b></div>
         <div class="fields">
-          <div class="field"><label for="e1">Ereignisse (E1)</label>
+          <div class="field"><label for="e1">Ereignisse (E1)
+            <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
             <input type="number" id="e1" min="0" value="${z.events ?? ''}"></div>
-          <div class="field"><label for="n1">Gesamt (n1)</label>
+          <div class="field"><label for="n1">Gesamt (n1)
+            <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
             <input type="number" id="n1" min="0" value="${z.n_treatment ?? ''}"></div>
         </div>
       </div>
@@ -344,9 +448,11 @@ function renderKarte(d) {
         <h4>Kontrollarm</h4>
         <div class="name">Armname laut Kopfzeile: <b>${esc(armK)}</b></div>
         <div class="fields">
-          <div class="field"><label for="e2">Ereignisse (E2)</label>
+          <div class="field"><label for="e2">Ereignisse (E2)
+            <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
             <input type="number" id="e2" min="0" value="${z.events_control ?? ''}"></div>
-          <div class="field"><label for="n2">Gesamt (n2)</label>
+          <div class="field"><label for="n2">Gesamt (n2)
+            <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
             <input type="number" id="n2" min="0" value="${z.n_control ?? ''}"></div>
         </div>
       </div>
@@ -360,7 +466,10 @@ function renderKarte(d) {
       <div><span>Quelle:</span> <span class="mono">${esc(z.text_id || d.text_id || '–')}</span></div>
       <div><span>Herkunft:</span> ${esc(z.herkunft || d.herkunft || 'Extraktion')}</div>
     </div>
-    ${z.ausschnitt || d.ausschnitt ? `<div class="snippet">${d.snippet_html || esc(z.ausschnitt || '')}</div>` : ''}
+    ${z.ausschnitt || d.ausschnitt ? `<div class="quote-feld"><div class="zeile"
+      data-sprung="quote" title="Klick: zur Wertzeile im Volltext springen">${d.snippet_html || esc(z.ausschnitt || '')}</div></div>` : ''}
+    <div class="kandidaten" id="kandidaten">${kandidatenHtml(d)}</div>
+    <div class="zeilen" id="zeilen-liste">${zeilenListeHtml(d)}</div>
     <div class="actions">
       <button class="btn ok" id="btn-ok">Freigeben <kbd>A</kbd></button>
       <button class="btn" id="btn-edit">Korrigiert freigeben <kbd>S</kbd></button>
@@ -373,6 +482,7 @@ function renderKarte(d) {
   if ($('btn-ok')) $('btn-ok').onclick = () => entscheiden('human_approved', false);
   if ($('btn-edit')) $('btn-edit').onclick = () => entscheiden('human_edited', true);
   if ($('btn-no')) $('btn-no').onclick = () => entscheiden('human_rejected', false);
+  bindeKarte();
 }
 
 async function entscheiden(entscheidung, mitZahlen) {
@@ -427,13 +537,152 @@ async function manuellFreigeben() {
   if (ergebnis.row_id) open(ergebnis.row_id);
 }
 
+/* ------------------------------------------------- Kandidaten und Zeilenliste */
+function kandidatenHtml(d) {
+  const cands = d.kandidaten || [];
+  if (!cands.length) {
+    return '<span class="empty">Keine weiteren Outcome-Zeilen im Volltext erkannt.</span>';
+  }
+  return cands.map((k, i) => {
+    const klasse = k.rolle === 'Hauptpool' ? 'kandidat haupt' : 'kandidat';
+    const fenster = k.fenster_text ? ` · ${esc(k.fenster_text)}` : '';
+    return `<span class="${klasse}" data-kandidat="${i}">
+      <span class="lab" title="Klick: zur Zeile im Volltext springen">${esc(k.label)}</span>
+      <span class="rolle">${esc(k.rolle)}${fenster}</span>
+      <button class="fuell" data-fuellen="${i}"
+        title="Diese Zahlen in das 2x2-Raster übernehmen">→ 2×2</button></span>`;
+  }).join('');
+}
+
+function zeilenListeHtml(d) {
+  const zeilen = d.zeilen_liste || [];
+  if (!zeilen.length) return '<span class="empty">Keine Zeilen gelesen.</span>';
+  const klasse = (rolle) => rolle === 'Hauptpool' ? 'haupt'
+    : (rolle === 'Ohne Span' ? 'ohne'
+    : (rolle === 'Zeitfenster-Abweichung' ? 'fenster' : ''));
+  return `<h3>Alle extrahierten Zeilen dieser Studie (${zeilen.length})</h3>
+    <table><thead><tr><th>Zeile</th><th>E1/n1</th><th>E2/n2</th>
+    <th>Zeitfenster</th><th>Status</th></tr></thead><tbody>` +
+    zeilen.map((z, i) => `<tr>
+      <td class="zeile-name" data-sprung-start="${z.start}" data-sprung-ende="${z.ende}"
+        title="Klick: im Volltext anspringen">${esc(z.label || '—')}</td>
+      <td class="mono">${esc(z.e1)}/${esc(z.n1)}</td>
+      <td class="mono">${esc(z.e2)}/${esc(z.n2)}</td>
+      <td>${esc(z.fenster_text || '–')}</td>
+      <td><span class="rolle ${klasse(z.rolle)}">${esc(z.rolle)}</span></td>
+    </tr>`).join('') + '</tbody></table>';
+}
+
+function bindeKarte() {
+  document.querySelectorAll('#card [data-sprung="quote"]').forEach(el => {
+    el.onclick = (ev) => {
+      ev.preventDefault();
+      springeZuSpan(daten && daten.spans ? daten.spans.quote : null, 'quote');
+    };
+  });
+  document.querySelectorAll('#card [data-fuellen]').forEach(btn => {
+    btn.onclick = (ev) => {
+      ev.stopPropagation();
+      uebernehmeKandidat(parseInt(btn.dataset.fuellen, 10));
+    };
+  });
+  document.querySelectorAll('#card .kandidat .lab').forEach(el => {
+    el.onclick = () => {
+      const i = parseInt(el.parentElement.dataset.kandidat, 10);
+      const k = (daten.kandidaten || [])[i];
+      if (k) springeZuSpan([k.start, k.ende], 'kandidat');
+    };
+  });
+  document.querySelectorAll('#zeilen-liste .zeile-name').forEach(el => {
+    el.onclick = () => springeZuSpan([parseInt(el.dataset.sprungStart, 10),
+                                      parseInt(el.dataset.sprungEnde, 10)], null);
+  });
+}
+
+function uebernehmeKandidat(i) {
+  const k = (daten && daten.kandidaten || [])[i];
+  if (!k) return;
+  $('e1').value = k.e1; $('n1').value = k.n1;
+  $('e2').value = k.e2; $('n2').value = k.n2;
+  renderCalc();
+  pendingSpan = {quote: k.quote, start: k.start, end: k.ende};
+  $('selection').textContent = `Kandidat übernommen: ${k.label} · ` +
+    `${k.start}:${k.ende} · Prüfung zeichengleich`;
+  springeZuSpan([k.start, k.ende], 'kandidat');
+}
+
+/* ---------------------------------------------------------------- Springen */
+function zentriere(el) {
+  const c = $('reader');
+  const r = el.getBoundingClientRect(), cr = c.getBoundingClientRect();
+  c.scrollTop += r.top - cr.top - c.clientHeight / 2 + r.height / 2;
+}
+
+function pulseAn(el) {
+  if (!el) return;
+  el.classList.remove('pulse');
+  void el.offsetWidth;          // Neustart der Animation erzwingen
+  el.classList.add('pulse');
+  setTimeout(() => el.classList.remove('pulse'), 1200);
+}
+
+function elementZuSpan(start, ende, rolle) {
+  const ziel = $('reader');
+  if (!ziel) return null;
+  if (rolle) {
+    const direkt = ziel.querySelector(`[data-rolle="${rolle}"]`);
+    if (direkt) return direkt;
+  }
+  if (start === null || start === undefined || start < 0) return null;
+  const bloecke = [...ziel.querySelectorAll('[data-start]')];
+  const passt = bloecke.filter(b => {
+    const s = parseInt(b.dataset.start, 10), e = parseInt(b.dataset.ende, 10);
+    return s <= start && e >= (ende || start);
+  });
+  return passt.length ? passt[passt.length - 1] : null;
+}
+
+function springeZuSpan(span, rolle) {
+  const start = span ? span[0] : null, ende = span ? span[1] : null;
+  const el = elementZuSpan(start, ende, rolle);
+  if (!el) return false;
+  el.scrollIntoView({behavior: 'smooth', block: 'center'});
+  zentriere(el);
+  pulseAn(el);
+  return true;
+}
+
 /* ------------------------------------------------------------------ Reader */
+let ansicht = 'md';        // 'md' = Leseansicht, 'raw' = Rohtext mit Offsets
+
+function aktualisiereAnsicht() {
+  if ($('ansicht-md')) $('ansicht-md').classList.toggle('aktiv', ansicht === 'md');
+  if ($('ansicht-raw')) $('ansicht-raw').classList.toggle('aktiv', ansicht === 'raw');
+  if ($('reader-hinweis')) {
+    $('reader-hinweis').textContent = ansicht === 'md'
+      ? 'Leseansicht · Anker und Prüfung laufen auf dem Rohtext'
+      : 'Rohtext · Zeichen-Offsets exakt';
+  }
+}
+
 function renderReader(text, spans) {
   const ziel = $('reader');
   if (!text) { ziel.innerHTML = '<p class="empty">Kein Volltext gespeichert.</p>'; return; }
+  if (ansicht === 'md' && daten && daten.lese_html) {
+    ziel.className = 'md';
+    ziel.innerHTML = daten.lese_html;
+    speichereZeilen(text);
+    const erstes = ziel.querySelector('[data-rolle="quote"]') ||
+                   ziel.querySelector('[data-rolle="kopf"]');
+    if (erstes) zentriere(erstes);
+    aktualisiereAnsicht();
+    $('selection').textContent = '';
+    return;
+  }
+  ziel.className = 'text';
   const qs = spans.quote || [-1, -1], ks = spans.kopf || [-1, -1];
   let pos = 0, out = '';
-  text.split('\n').forEach((zeile, i) => {
+  text.split('\n').forEach((zeile) => {
     const start = pos, ende = pos + zeile.length;
     const trefferQuote = qs[0] >= 0 && start <= qs[1] && ende >= qs[0];
     const trefferKopf = ks[0] >= 0 && start <= ks[1] && ende >= ks[0];
@@ -446,11 +695,8 @@ function renderReader(text, spans) {
   ziel.innerHTML = out;
   speichereZeilen(text);
   const erstes = ziel.querySelector('.hl-quote') || ziel.querySelector('.hl-kopf');
-  if (erstes) {
-    // Nur im Reader scrollen, nicht die ganze Seite verschieben.
-    const r = erstes.getBoundingClientRect(), c = ziel.getBoundingClientRect();
-    ziel.scrollTop += r.top - c.top - ziel.clientHeight / 2 + r.height / 2;
-  }
+  if (erstes) zentriere(erstes);
+  aktualisiereAnsicht();
   $('selection').textContent = '';
 }
 
@@ -508,6 +754,11 @@ function suchen(vorwaerts) {
   const begriff = $('search-text').value.trim();
   const pre = $('reader');
   if (!begriff) { renderReader(daten ? daten.text : '', daten ? daten.spans : {}); treffer = []; return; }
+  // Treffer brauchen Zeichen-Offsets: dafuer in den Rohtext wechseln.
+  if (ansicht !== 'raw') {
+    ansicht = 'raw';
+    renderReader(daten && daten.text ? daten.text : '', daten ? daten.spans : {});
+  }
   const text = daten && daten.text ? daten.text : '';
   treffer = []; trefferIndex = -1;
   const klein = text.toLowerCase(), nadel = begriff.toLowerCase();
@@ -562,6 +813,56 @@ document.addEventListener('keydown', (ev) => {
   else if (taste === '/') { $('search').focus(); ev.preventDefault(); }
 });
 
+/* ------------------------------------------------------------------ Modale */
+function oeffneModal(id) { const m = $(id); if (m) m.classList.add('open'); }
+function schliesseModal(id) { const m = $(id); if (m) m.classList.remove('open'); }
+
+async function ladeZustand() {
+  const antwort = await fetch('/api/zustand');
+  const z = await antwort.json();
+  eintraege = z.eintraege || eintraege;
+  S.pool = z.pool || S.pool; S.geprueft = z.geprueft; S.gesamt = z.gesamt;
+  renderKopf(); renderListe();
+}
+
+/* ------------------------------------------------------------------ Upload */
+async function dateienHochladen(dateien) {
+  const liste = $('upload-liste');
+  if (!dateien || !dateien.length) return;
+  liste.innerHTML = '<li>Lade hoch und lese …</li>';
+  const form = new FormData();
+  [...dateien].forEach(d => form.append('dateien', d, d.name));
+  try {
+    const antwort = await fetch('/api/upload', {method: 'POST', body: form});
+    const ergebnis = await antwort.json();
+    if (!antwort.ok) throw new Error(ergebnis.fehler || 'Upload fehlgeschlagen');
+    const neu = (ergebnis.neu || []).map(n => `<li>✓ <b>${esc(n.titel || n.source_id)}</b> — ` +
+      esc(n.art === 'zeile' ? `Zeile gelesen: ${n.e1}/${n.n1} gegen ${n.e2}/${n.n2}`
+                            : 'Abstinenz: ' + (n.grund || '')) + '</li>');
+    const fehler = (ergebnis.fehler || []).map(f => `<li class="error">✗ ${esc(f)}</li>`);
+    liste.innerHTML = neu.concat(fehler).join('') || '<li>Keine Datei verarbeitet.</li>';
+    await ladeZustand();
+  } catch (fehler) {
+    liste.innerHTML = `<li class="error">${esc(fehler.message)}</li>`;
+  }
+}
+
+/* ----------------------------------------------------------------- Vorschau */
+async function zeigeVorschau() {
+  oeffneModal('vorschau-modal');
+  const ziel = $('vorschau-inhalt');
+  ziel.innerHTML = '<p>Erzeuge Vorschau aus den freigegebenen Zeilen …</p>';
+  try {
+    const antwort = await fetch('/api/vorschau');
+    const daten = await antwort.json();
+    if (!antwort.ok) throw new Error(daten.fehler || 'Vorschau fehlgeschlagen');
+    ziel.innerHTML = daten.html || '<p>Kein Inhalt.</p>';
+    $('vorschau-status').textContent = daten.hinweis || '';
+  } catch (fehler) {
+    ziel.innerHTML = `<p class="error">${esc(fehler.message)}</p>`;
+  }
+}
+
 function start() {
   renderKopf(); renderListe();
   $('search').oninput = (ev) => { suche = ev.target.value.toLowerCase(); renderListe(); };
@@ -576,6 +877,38 @@ function start() {
   $('hit-next').onclick = () => { if (treffer.length) { trefferIndex = (trefferIndex + 1) % treffer.length; springe(); } };
   $('take-quote').onclick = auswahlUebernehmen;
   if ($('btn-manuell')) $('btn-manuell').onclick = manuellFreigeben;
+  $('ansicht-md').onclick = () => {
+    ansicht = 'md';
+    renderReader(daten ? daten.text : '', daten ? daten.spans : {});
+  };
+  $('ansicht-raw').onclick = () => {
+    ansicht = 'raw';
+    renderReader(daten ? daten.text : '', daten ? daten.spans : {});
+  };
+  $('btn-upload').onclick = () => { $('upload-liste').innerHTML = ''; oeffneModal('upload-modal'); };
+  $('datei').onchange = (ev) => dateienHochladen(ev.target.files);
+  const drop = $('drop');
+  if (drop) {
+    ['dragenter', 'dragover'].forEach(e => drop.addEventListener(e, (ev) => {
+      ev.preventDefault(); drop.classList.add('aktiv');
+    }));
+    ['dragleave', 'drop'].forEach(e => drop.addEventListener(e, (ev) => {
+      ev.preventDefault(); drop.classList.remove('aktiv');
+    }));
+    drop.addEventListener('drop', (ev) => dateienHochladen(ev.dataTransfer.files));
+    drop.onclick = () => $('datei').click();
+  }
+  $('btn-vorschau').onclick = zeigeVorschau;
+  document.querySelectorAll('[data-zu]').forEach(el => {
+    el.onclick = () => schliesseModal(el.dataset.zu);
+  });
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', (ev) => { if (ev.target === m) m.classList.remove('open'); });
+  });
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') document.querySelectorAll('.modal.open')
+      .forEach(m => m.classList.remove('open'));
+  });
   const erste = sichtbar()[0];
   if (erste) open(erste.id);
 }
@@ -823,6 +1156,125 @@ def _kandidaten_ids(eintrag: dict, zeile: Optional[dict]) -> List[str]:
     return aus
 
 
+def _zeilen_label(quote: str) -> str:
+    """Der Zeilenname einer Tabellenzeile (erste Zelle, sonst Anfang)."""
+    roh = (quote or "").strip()
+    if roh.startswith("|"):
+        zellen = [z.strip() for z in roh.strip("|").split("|")]
+        for zelle in zellen:
+            if zelle and not re.fullmatch(r"[\d\s.,()%<>-]+", zelle):
+                return zelle[:80]
+    return roh[:80]
+
+
+MAX_KANDIDATEN = 40
+
+
+def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
+                haupt_start: int = -1) -> List[dict]:
+    """Alle Tabellenzeilen mit zwei Ereigniszellen - auch fremde Endpunkte.
+
+    Der Auditor liest nur Zeilen zum Review-Outcome. Hier ist die Frage eine
+    andere: *wofür* stehen die uebrigen Zahlen im Text? Darum wird jede Zeile
+    unter einer Armkopfzeile mit genau zwei Zahlen aufgenommen und nach ihrer
+    Rolle benannt: Hauptpool, Zeitfenster-Abweichung, Sekundaeroutcome.
+    Ohne Armkopf oder ohne eindeutige Armzuordnung bleibt die Zeile weg.
+    """
+    if not (text or "").strip():
+        return []
+    try:
+        from .literature import pico_begriffe
+        from .reviewer import (_arm_ordnung, _stunden, _zell_zahl, _zeilen_offsets,
+                                _zellen)
+        from .reading import outcome_muster
+    except Exception:
+        return []
+    begriffe = pico_begriffe(pico or {})
+    muster = outcome_muster(begriffe.get("outcome") or [])
+    ziel = _stunden(str((pico or {}).get("outcome") or ""))
+    haupt_vier = None
+    if haupt:
+        werte = [haupt.get(k) for k in ("events", "n_treatment",
+                                         "events_control", "n_control")]
+        if all(w not in (None, "") for w in werte):
+            haupt_vier = tuple(int(w) for w in werte)
+    aus: List[dict] = []
+    gesehen = set()
+    kopf_zellen: List[str] = []
+    kopf_quote = ""
+    kopf_start = -1
+    kopf_index = -99
+    for i, (zeile, offset) in enumerate(_zeilen_offsets(text or "")):
+        zellen = _zellen(zeile)
+        if len(zellen) >= 3 and sum(
+                1 for z in zellen if re.search(r"[nN]\s*=\s*\d{1,4}", z)) >= 2:
+            kopf_zellen, kopf_quote = zellen, zeile.strip()
+            kopf_start, kopf_index = offset, i
+            continue
+        if not kopf_zellen or i - kopf_index > 40:
+            continue
+        paare = [(z, _zell_zahl(z)) for z in zellen]
+        paare = [(z, w) for z, w in paare if w is not None]
+        if len(paare) != 2:
+            continue
+        ordnung = _arm_ordnung(kopf_zellen, text, begriffe)
+        arme = []
+        for zelle in kopf_zellen:
+            treffer = re.search(r"[nN]\s*=\s*(\d{1,4})", zelle)
+            if treffer:
+                arme.append((ordnung.get(zelle, ""), int(treffer.group(1))))
+        if len(arme) != 2 or sorted(a for a, _ in arme) != ["i", "k"]:
+            continue
+        e_i = e_k = n_i = n_k = None
+        for (_zelle, (wert, _pct)), (marke, n) in zip(paare, arme):
+            if marke == "i":
+                e_i, n_i = int(wert), n
+            else:
+                e_k, n_k = int(wert), n
+        if None in (e_i, e_k, n_i, n_k) or e_i > n_i or e_k > n_k:
+            continue
+        if offset in gesehen:
+            continue
+        gesehen.add(offset)
+        vier = (e_i, n_i, e_k, n_k)
+        fenster = _stunden(zeile)
+        label = _zeilen_label(zeile)
+        passt_outcome = bool(muster and muster.search(zeile))
+        # Hauptzeile ist die Zeile am gespeicherten Span - nicht jede Zeile mit
+        # denselben Zahlen (eine andere Zeile kann zufaellig gleich aussehen).
+        ist_haupt = (int(haupt_start) >= 0 and offset == int(haupt_start)) or \
+                    (int(haupt_start) < 0 and haupt_vier is not None
+                     and vier == haupt_vier)
+        if ist_haupt:
+            rolle = "Hauptpool"
+        elif passt_outcome and ziel is not None and fenster is not None \
+                and int(fenster) != int(ziel):
+            rolle = "Zeitfenster-Abweichung"
+        elif passt_outcome:
+            rolle = "Sekundäroutcome"
+        else:
+            rolle = "Sekundäroutcome"
+        aus.append({"label": label, "e1": e_i, "n1": n_i, "e2": e_k,
+                    "n2": n_k, "quote": zeile.strip(), "start": offset,
+                    "ende": offset + len(zeile.rstrip()),
+                    "kopf": kopf_quote, "kopf_start": kopf_start,
+                    "fenster": fenster,
+                    "fenster_text": ("%d h" % fenster) if fenster else "",
+                    "rolle": rolle})
+        if len(aus) >= MAX_KANDIDATEN:
+            break
+    # Laerm begrenzen: mit bekannter Hauptzeile zaehlt nur deren Tabelle
+    # (plus Zeilen, die das Review-Outcome nennen). Ohne Hauptzeile bleibt
+    # die Liste der ganzen Studie - dort ist jede Zeile eine Information.
+    haupt_kopf = (haupt or {}).get("kopf_start")
+    if haupt_kopf is not None:
+        aus = [k for k in aus
+               if k["kopf_start"] == int(haupt_kopf) or k["rolle"] != "Sekundäroutcome"]
+    rang = {"Hauptpool": 0, "Zeitfenster-Abweichung": 1, "Sekundäroutcome": 2}
+    aus.sort(key=lambda k: rang.get(k["rolle"], 3))
+    return aus
+
+
 def _zeilen_start(text: str, start: int, ende: int) -> int:
     """Zeilenanfang der Zeile, in der `start` liegt (fuer den Kopf-Span)."""
     if start < 0 or not text:
@@ -863,8 +1315,39 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
     if zeile is not None:
         ausschnitt = ausschnitt_html(str(zeile.get("ausschnitt") or ""),
                                      str(zeile.get("quote") or ""))
+    pico = zustand.get("pico") or {}
+    kandidaten = _kandidaten(text, pico, zeile, spans["quote"][0])
+    marken = []
+    if spans["quote"][0] >= 0:
+        marken.append({"start": spans["quote"][0], "ende": spans["quote"][1],
+                       "klasse": "quote"})
+    if spans["kopf"][0] >= 0:
+        marken.append({"start": spans["kopf"][0], "ende": spans["kopf"][1],
+                       "klasse": "kopf"})
+    for k in kandidaten:
+        marken.append({"start": k["start"], "ende": k["ende"],
+                       "klasse": "kandidat"})
+    lese_html = review_markdown.zu_html(text, marken) if text else ""
+    haupt_ok = bool(zeile) and str((zeile or {}).get("verifikation") or "").startswith("ok")
+    zeilen_liste: List[dict] = []
+    if zeile is not None:
+        zeilen_liste.append({
+            "label": _zeilen_label(str(zeile.get("quote") or "")) or "Hauptzeile",
+            "e1": zeile.get("events"), "n1": zeile.get("n_treatment"),
+            "e2": zeile.get("events_control"), "n2": zeile.get("n_control"),
+            "quote": zeile.get("quote") or "",
+            "start": spans["quote"][0], "ende": spans["quote"][1],
+            "fenster_text": "",
+            "rolle": "Hauptpool" if haupt_ok else "Ohne Span",
+            "ist_haupt": True})
+    for k in kandidaten:
+        if zeile is not None and k["start"] == spans["quote"][0]:
+            continue                       # die Hauptzeile steht schon oben
+        zeilen_liste.append(dict(k, ist_haupt=False))
     return {"eintrag": eintrag, "zeile": zeile, "text": text,
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
+            "kandidaten": kandidaten, "zeilen_liste": zeilen_liste,
+            "lese_html": lese_html,
             "vergleich_gate": (zeile or {}).get("vergleich_gate") or "",
             "vergleich_grund": (zeile or {}).get("vergleich_grund") or "",
             "verifikation": (zeile or {}).get("verifikation") or "",
@@ -954,6 +1437,8 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
     <div class="progress"><div class="bar"><i id="progress-bar"></i></div>
       <span class="txt" id="progress-text">%(geprueft)d von %(gesamt)d geprüft</span></div>
     <div class="pool" id="pool-chips">%(pool)s</div>
+    <button class="btn" id="btn-vorschau" type="button">Vorschau Metaanalyse</button>
+    <button class="btn" id="btn-upload" type="button">+ Studien hochladen</button>
     <form method="post" action="/freigeben">
       <button class="btn primary" type="submit">Finalisieren, R-Check &amp;
       Bericht erstellen</button></form>
@@ -980,15 +1465,54 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
         <button class="btn small" id="hit-prev">◀ Treffer</button>
         <button class="btn small" id="hit-next">Treffer ▶</button>
         <span class="hint" id="hit-info">0 von 0</span>
+        <span class="tabs" style="gap:.2rem">
+          <button class="tab active" id="ansicht-md" type="button"
+            title="Formatierte Leseansicht aus Markdown">Leseansicht</button>
+          <button class="tab" id="ansicht-raw" type="button"
+            title="Rohtext mit exakten Zeichen-Offsets">Rohtext</button></span>
         <button class="btn small" id="take-quote">Markierung als Beleg übernehmen</button>
         <button class="btn small" id="btn-manuell" disabled>Zeile manuell freigeben</button>
       </div>
       <pre class="text" id="reader"><span class="line empty">
         Volltext wird geladen …</span></pre>
       <div class="selection" id="selection"></div>
+      <div class="selection" id="reader-hinweis">Leseansicht · Anker und Prüfung laufen auf dem Rohtext</div>
     </div>
   </section>
 </main>
+
+<div class="modal" id="upload-modal" role="dialog" aria-label="Studien hochladen">
+  <div class="box schmal">
+    <div class="kopf"><h2>Studien hochladen</h2>
+      <button class="btn small" data-zu="upload-modal" type="button">Schließen</button></div>
+    <div class="rumpf">
+      <div class="drop" id="drop">
+        Dateien hier hineinziehen oder klicken<br>
+        <span class="hint">.pdf · .md · .xml (JATS) · .txt — Textlayer nötig, kein Scan</span>
+      </div>
+      <input type="file" id="datei" multiple accept=".pdf,.md,.markdown,.xml,.txt,.jats" hidden>
+      <ul class="upload-liste" id="upload-liste"></ul>
+    </div>
+    <div class="fuss">
+      <span class="hint">Die Datei wird im Lauf gespeichert, als Volltext registriert und
+        deterministisch gelesen. Die Doppellektüre mit Modell läuft nur im Hybrid-Lauf.</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="vorschau-modal" role="dialog" aria-label="Vorschau Metaanalyse">
+  <div class="box">
+    <div class="kopf"><h2>Vorschau Metaanalyse</h2>
+      <span class="hint" id="vorschau-status"></span>
+      <button class="btn small" data-zu="vorschau-modal" type="button">Schließen</button></div>
+    <div class="rumpf"><div class="vorschau" id="vorschau-inhalt"></div></div>
+    <div class="fuss">
+      <a class="btn small" id="vorschau-md" href="/api/vorschau.md" download>Markdown herunterladen</a>
+      <a class="btn small" id="vorschau-html" href="/api/vorschau.html" download>HTML herunterladen</a>
+      <span class="hint">Die Vorschau sperrt den Review nicht und schreibt keinen Bericht.</span>
+    </div>
+  </div>
+</div>
 <script>window.__STATE__ = %(state)s;</script>
 <script>%(js)s</script>
 </body></html>
@@ -1125,6 +1649,132 @@ def _wende_korrektur(zeile: dict, form: Dict[str, str], db_pfad: str) -> str:
     if geaendert:
         zeile["korrigiert"] = True
     return ""
+
+
+# ------------------------------------------------------------------ Vorschau
+def _vorschau_analyse(zustand: dict) -> dict:
+    """Analyse-Form fuer `manuscript` aus den freigegebenen Zeilen.
+
+    Gerechnet wird mit denselben Funktionen wie im Lauf (`convert` und
+    `pooling`); fehlt eine Zahl, faellt die Zeile aus `usable`, nicht auf 0.
+    """
+    frei = review.FREIGABEN
+    usable: List[dict] = []
+    g_zeilen: List[dict] = []
+    lnor_zeilen: List[dict] = []
+    for zeile in zustand.get("zeilen") or []:
+        if str(zeile.get("entscheidung") or "") not in frei:
+            continue
+        werte = [zeile.get(k) for k in ("events", "n_treatment",
+                                        "events_control", "n_control")]
+        if any(wert in (None, "") for wert in werte):
+            continue
+        e1, n1, e2, n2 = [float(w) for w in werte]
+        g = g_from_2x2(e1, n1, e2, n2)
+        log_or, var, _note = log_or_from_2x2(e1, n1, e2, n2)
+        if g.g is None or not g.se or log_or is None or not var:
+            continue
+        quelle = str(zeile.get("pmcid") or zeile.get("source_id")
+                     or zeile.get("row_id") or "")
+        usable.append({"label": quelle, "source_id": quelle,
+                       "est": g.g, "se": g.se,
+                       "events": int(e1), "n_treatment": int(n1),
+                       "events_control": int(e2), "n_control": int(n2),
+                       "quote": zeile.get("quote") or "",
+                       "quote_start": zeile.get("quote_start") or -1,
+                       "entscheidung": zeile.get("entscheidung")})
+        g_zeilen.append({"label": quelle, "source_id": quelle,
+                         "est": g.g, "se": g.se})
+        lnor_zeilen.append({"label": quelle, "source_id": quelle,
+                            "est": log_or, "se": math.sqrt(var)})
+    zeilen_gesamt = len(zustand.get("zeilen") or [])
+    abstinenz = len(zustand.get("abstinenz") or [])
+    analyse: Dict = {
+        "usable": usable,
+        "prisma": {"identifiziert": zeilen_gesamt + abstinenz,
+                    "gescreent": zeilen_gesamt + abstinenz,
+                    "ausgeschlossen_abstract": 0,
+                    "kein_volltext": len(zustand.get("entfernt") or []),
+                    "volltext_geprueft": zeilen_gesamt + abstinenz,
+                    "eingeschlossen": zeilen_gesamt + abstinenz,
+                    "gepoolt": len(usable)},
+        "validierung": {"status": "Vorschau (nicht abgeschlossen)",
+                        "blockers": [], "warnings": []},
+    }
+    if len(g_zeilen) >= 2:
+        pool_g = pooling.pool(g_zeilen, "reml")
+        analyse["pool_reml"] = pool_g
+        analyse["pool_lnor"] = pooling.pool(lnor_zeilen, "reml")
+        analyse["gewichte"] = {
+            str(z.get("source_id")): z.get("weight")
+            for z in (pool_g.get("rows") or []) if z.get("weight") is not None}
+    return analyse
+
+
+def _forest_html(analyse: dict) -> str:
+    """Forest-Plot als HTML/SVG - je Zeile ein Balken mit 95 %-KI."""
+    zeilen = [z for z in (analyse.get("usable") or []) if z.get("est") is not None]
+    if len(zeilen) < 1:
+        return ""
+    unten, oben = 0.0, 0.0
+    for z in zeilen:
+        ci = 1.96 * float(z.get("se") or 0)
+        unten = min(unten, float(z["est"]) - ci)
+        oben = max(oben, float(z["est"]) + ci)
+    spanne = (oben - unten) or 1.0
+    breite = 480
+
+    def x(wert: float) -> float:
+        return max(0.0, min(breite, (wert - unten) / spanne * breite))
+
+    reihen = []
+    for z in zeilen:
+        ci = 1.96 * float(z.get("se") or 0)
+        a, b = x(float(z["est"]) - ci), x(float(z["est"]) + ci)
+        m = x(float(z["est"]))
+        farbe = "#2f9e6b" if float(z["est"]) < 0 else "#d9534f"
+        reihen.append(
+            '<div class="reihe"><span>%s</span><svg viewBox="0 0 %d 18" '
+            'preserveAspectRatio="none"><line x1="%.1f" y1="9" x2="%.1f" '
+            'y2="9" stroke="#55636f" stroke-width="1.4"/><line x1="%.1f" '
+            'y1="4" x2="%.1f" y2="14" stroke="#55636f"/><line x1="%.1f" '
+            'y1="4" x2="%.1f" y2="14" stroke="#55636f"/><rect x="%.1f" '
+            'y="4" width="5" height="10" fill="%s"/></svg>'
+            '<span class="mono">%.3f (%.3f–%.3f)</span></div>'
+            % (_esc(z.get("source_id") or z.get("label")), breite, a, b, a, a,
+               b, b, m, farbe, float(z["est"]), float(z["est"]) - ci,
+               float(z["est"]) + ci))
+    achse = x(0.0)
+    return ('<div class="forest"><h3>Forest-Plot (Vorschau)</h3>'
+            + "".join(reihen) +
+            '<div class="reihe"><span>Nullinie</span><svg viewBox="0 0 %d 18" '
+            'preserveAspectRatio="none"><line x1="%.1f" y1="0" x2="%.1f" '
+            'y2="18" stroke="#8a97a3" stroke-dasharray="3 3"/></svg>'
+            '<span class="mono">g = 0</span></div></div>' % (breite, achse, achse))
+
+
+def _vorschau(zustand: dict, verzeichnis=None) -> dict:
+    """Die aktuelle Metaanalyse als Markdown und HTML (ohne Sperren)."""
+    from .manuscript import manuskript_text
+
+    analyse = _vorschau_analyse(zustand)
+    pico = zustand.get("pico") or {}
+    lauf = {"lauf": zustand.get("lauf") or "",
+            "topic": zustand.get("topic") or zustand.get("lauf") or "Metaanalyse",
+            "forschungsfrage": zustand.get("forschungsfrage") or "",
+            "datenbank": "Lauf-Datenbank (Review-Oberflaeche)",
+            "verzeichnis": str(verzeichnis or "")}
+    try:
+        text = manuskript_text(analyse, lauf, {}, lauf["topic"],
+                               lauf["forschungsfrage"], pico)
+    except Exception as exc:
+        text = "# Vorschau nicht erzeugbar\n\nFehler: %r" % (exc,)
+    k = len(analyse.get("usable") or [])
+    hinweis = ("%d freigegebene Zeile(n) in der Vorschau" % k)
+    if k < 2:
+        hinweis += " - kein Pool, nur Einzelzahlen"
+    return {"markdown": text, "html": review_markdown.zu_html(text) +
+            _forest_html(analyse), "hinweis": hinweis, "k": k}
 
 
 def _neue_zeile(zustand: dict, db_pfad: str, form: Dict[str, str]) -> Dict:
@@ -1264,6 +1914,22 @@ def _handler_klasse(lauf: _Lauf):
             if pfad == "/api/pool":
                 self._json(_live_pool(self._zustand()))
                 return
+            if pfad == "/api/vorschau":
+                self._json(_vorschau(self._zustand(), lauf.verzeichnis))
+                return
+            if pfad in ("/api/vorschau.md", "/api/vorschau.html"):
+                vorschau = _vorschau(self._zustand(), lauf.verzeichnis)
+                if pfad.endswith(".md"):
+                    inhalt = vorschau["markdown"]
+                    art = "text/markdown; charset=utf-8"
+                    name = "metaanalyse_vorschau.md"
+                else:
+                    inhalt = review_markdown.text_zu_html(vorschau["markdown"])
+                    art = "text/html; charset=utf-8"
+                    name = "metaanalyse_vorschau.html"
+                self._sende(inhalt, art=art, kopf={
+                    "Content-Disposition": 'attachment; filename="%s"' % name})
+                return
             if pfad.startswith("/api/studie/"):
                 eintrag_id = pfad[len("/api/studie/"):]
                 from urllib.parse import unquote
@@ -1286,6 +1952,8 @@ def _handler_klasse(lauf: _Lauf):
                 self._zeile(self._rumpf())
             elif pfad == "/api/zitat":
                 self._zitat(self._rumpf())
+            elif pfad == "/api/upload":
+                self._upload()
             elif pfad == "/freigeben":
                 self._freigeben()
             elif pfad == "/abbrechen":
@@ -1367,6 +2035,56 @@ def _handler_klasse(lauf: _Lauf):
                 return
             self._json({"ok": True, "start": start, "end": ende,
                         "quote": quote})
+
+        # -------------------------------------------------------------- Upload
+        def _upload(self) -> None:
+            # Die Grenze ist gross-/kleinschreibungssensitiv: der Kopf bleibt
+            # unveraendert, nur die Pruefung des Medientyps ist tolerant.
+            art = self.headers.get("Content-Type") or ""
+            if "multipart/form-data" not in art.lower():
+                self._json({"fehler": "multipart/form-data erwartet"}, 400)
+                return
+            laenge = int(self.headers.get("Content-Length") or 0)
+            if laenge <= 0:
+                self._json({"fehler": "leerer Upload"}, 400)
+                return
+            if laenge > 80 * 1024 * 1024:
+                self._json({"fehler": "Upload groesser als 80 MB"}, 413)
+                return
+            rumpf = self.rfile.read(laenge)
+            felder = review_upload.zerlege_multipart(rumpf, art)
+            if not felder:
+                self._json({"fehler": "keine Datei im Upload gefunden"}, 400)
+                return
+            zustand = self._zustand()
+            db_obj = _db(lauf.db_pfad)
+            neu: List[dict] = []
+            fehler: List[str] = []
+            for feld in felder:
+                name = str(feld.get("dateiname") or "")
+                if not name:
+                    continue
+                text, kind, problem = review_upload.text_aus_datei(
+                    name, feld.get("daten") or b"")
+                if problem:
+                    fehler.append("%s: %s" % (name, problem))
+                    continue
+                ergebnis = review_upload.registriere_studie(
+                    zustand, db_obj, name, text, lauf.verzeichnis, kind)
+                if ergebnis.get("fehler"):
+                    fehler.append("%s: %s" % (name, ergebnis["fehler"]))
+                    continue
+                neu.append(ergebnis)
+                lauf.log("Upload: %s -> %s" % (name, ergebnis.get("art")))
+            if neu:
+                review.schreibe_review(lauf.verzeichnis, zustand)
+            kennzahlen = _zustand_json(zustand, lauf.db_pfad)
+            self._json({"ok": bool(neu), "neu": neu, "fehler": fehler,
+                        "pool": kennzahlen["pool"],
+                        "eintraege": kennzahlen["eintraege"],
+                        "geprueft": kennzahlen["geprueft"],
+                        "gesamt": kennzahlen["gesamt"]},
+                       200 if neu else 400)
 
         # ------------------------------------------------------------ Freigabe
         def _freigeben(self) -> None:
