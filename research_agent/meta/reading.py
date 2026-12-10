@@ -29,6 +29,7 @@ Jedes Zitat wird gegen den Text geprueft: `fulltext[start:end] == quote`.
 from __future__ import annotations
 
 import logging
+import math
 import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -1505,3 +1506,266 @@ def inherit_table_arm_counts(db, study_id: str, text: Optional[str] = None,
             "abgelehnte_tabellen": befunde["abgelehnt"],
             "zeilen": len(zeilen), "vererbt": vererbt,
             "abgestanden": abgestanden, "dry_run": bool(dry_run)}
+
+
+# ---------------------------------------------------------------------------
+# Gedruckte 2x2-Ereigniszeilen (10.12.2026)
+#
+# Was hier gelesen wird, ist eine Zeile, in der **beide** Zellen eines Arms
+# gedruckt stehen: `12/300` oder `12 of 300`. Das ist die Primaerdatenform
+# jeder dichotomen Metaanalyse. Die Funktionen kennen kein Krankheitswort und
+# kein Medikament: welche Woerter das Outcome benennen, kommt aus der PICO des
+# Laufs (`outcome_begriffe`). Ohne diese Woerter wird nur die Naehe zur
+# Tabellenform geprueft, nie ein Themenwort angenommen.
+#
+# Jeder Beleg ist ein Zeichenbereich im uebergebenen Text; ohne
+# `text[start:end] == quote` gibt es keinen Beleg.
+# ---------------------------------------------------------------------------
+
+_PAAR_2X2 = re.compile(r"\b(\d{1,4})\s*(?:/|of|von)\s*(\d{1,4})\b", re.I)
+
+
+def outcome_muster(begriffe: Sequence[str]) -> Optional[re.Pattern]:
+    """Regex aus den Outcome-Woertern der PICO - oder None ohne Woerter.
+
+    Die Woerter kommen aus dem Protokoll des Laufs, nicht aus diesem Modul.
+    Nur Woerter ab vier Zeichen zaehlen; ein Abkuerzungstoken wie `AAD` bleibt
+    ganz, damit es nicht auf `aad` in einem Fremdwort passt.
+    """
+    teile: List[str] = []
+    for begriff in begriffe or ():
+        for wort in re.split(r"\W+", str(begriff or "")):
+            if len(wort) < 3:
+                continue
+            if len(wort) <= 4 and wort.isupper():
+                teile.append(r"\b" + re.escape(wort) + r"\b")
+            elif len(wort) >= 4:
+                teile.append(r"\b" + re.escape(wort))
+    if not teile:
+        return None
+    # Dubletten entfernen, Reihenfolge erhalten.
+    return re.compile("|".join(dict.fromkeys(teile)), re.I)
+
+
+def _outcome_nah(zeilen: Sequence[str], index: int,
+                 muster: Optional[re.Pattern], radius: int = 3) -> bool:
+    """Steht ein Outcome-Wort in dieser Zeile oder direkt daneben?"""
+    if muster is None:
+        return True          # ohne PICO-Woerter keine Naehepruefung
+    for j in range(max(0, index - radius), min(len(zeilen), index + radius + 1)):
+        if muster.search(zeilen[j]):
+            return True
+    return False
+
+
+def gedruckte_2x2(text: str, outcome_begriffe: Sequence[str] = (),
+                  bis_zeilen: int = 3, nur_paare: bool = False) -> List[dict]:
+    """Zeilen mit gedruckten 2x2-Zahlen, jede mit verifiziertem Span.
+
+    Gelesen wird eine Zeile, die zwei `Ereignisse/N`-Paare traegt, oder (ohne
+    `nur_paare`) eine Zahlenzeile mit mindestens vier ganzen Zahlen bis
+    `bis_zeilen` Zeilen unter einem Outcome-Wort (Tabellenform: die Kopfzeile
+    nennt das Outcome, die Zeilen darunter tragen die Zellen).
+
+    Das ist eine **Anwesenheitspruefung**, keine Zuordnung: welche Zahl welcher
+    Arm ist, entscheidet die Doppellektuere mit ihrem eigenen Zitat.
+    """
+    body = text or ""
+    muster = outcome_muster(outcome_begriffe)
+    treffer: List[dict] = []
+    letzte_outcome = -99
+    for index, (zeile, offset) in enumerate(_zeilen_mit_span(body)):
+        if muster is not None and muster.search(zeile):
+            letzte_outcome = index
+        if not zeile.strip():
+            continue
+        nah = (index - letzte_outcome) <= bis_zeilen
+        if not (_outcome_nah([zeile], 0, muster) or nah):
+            continue
+        paare = []
+        for a, b in _PAAR_2X2.findall(zeile):
+            ereignis, arm = int(a), int(b)
+            if 10 <= arm <= 5000 and 0 <= ereignis <= arm:
+                paare.append([ereignis, arm])
+        quote, start, ende = _span(zeile, offset)
+        if not quote or body[start:ende] != quote:
+            continue
+        if len(paare) >= 2:
+            treffer.append({"art": "paar", "zeile": quote[:200],
+                            "quote": quote, "start": start, "end": ende,
+                            "paare": paare[:4],
+                            "direkt": bool(muster and muster.search(zeile)),
+                            "verifiziert": True})
+            continue
+        if nur_paare or not nah:
+            continue
+        zahlen = [int(x) for x in re.findall(r"\b\d{1,4}\b", zeile)]
+        if len(zahlen) >= 4:
+            treffer.append({"art": "tabelle", "zeile": quote[:200],
+                            "quote": quote, "start": start, "end": ende,
+                            "zahlen": zahlen[:8],
+                            "direkt": bool(muster and muster.search(zeile)),
+                            "verifiziert": True})
+    return treffer
+
+
+def zwei_mal_zwei_beleg(text: str, ev_t: int, ev_c: int, n_t: int, n_c: int,
+                        outcome_begriffe: Sequence[str] = (),
+                        maximum: int = 5) -> List[dict]:
+    """Gedruckte Wertzeile und Kopfzeile als Beleg fuer eine 2x2-Tafel.
+
+    Ein Modell zitiert lieber den Satz als die Tabelle, und ein Satz mit
+    doppelten Leerzeichen reproduziert nicht zeichengleich. Die Zahlen sind
+    aber gedruckt: hier wird die Zeile gesucht, die beide Ereigniszahlen
+    traegt, und die Kopfzeile darueber, die beide Armzahlen traegt. Beide
+    Stellen werden gegen den Text geprueft.
+
+    Rueckgabe je Treffer: `quote`, `start`, `kopf`, `kopf_start`. Ohne Treffer
+    gibt es keinen Beleg - dann bleibt die Zeile draussen.
+    """
+    body = text or ""
+    if not body:
+        return []
+    zeilen = body.splitlines(keepends=True)
+    offs, pos = [], 0
+    for zeile in zeilen:
+        offs.append(pos)
+        pos += len(zeile)
+    roh = [z.rstrip("\n\r") for z in zeilen]
+    muster = outcome_muster(outcome_begriffe)
+    treffer: List[dict] = []
+
+    def passt(quote: str, start: int) -> bool:
+        return bool(quote) and body[start:start + len(quote)] == quote
+
+    # Form 1: die Zeile traegt beide Arme selbst ("26/330 (7.9%) vs. 54/324").
+    for i, zeile in enumerate(zeilen):
+        paare = [(int(a), int(b)) for a, b in _PAAR_2X2.findall(zeile)]
+        if (ev_t, n_t) not in paare or (ev_c, n_c) not in paare:
+            continue
+        # Zwei vollstaendige Paare sind fuer sich ein starker Beleg; das
+        # Outcome-Wort darf auch in einer entfernten Kopfzeile stehen.
+        tabellenzeile = "|" in zeile and n_t >= 5 and n_c >= 5
+        if not (_outcome_nah(roh, i, muster, 6) or tabellenzeile):
+            continue
+        quote = roh[i]
+        if passt(quote, offs[i]):
+            treffer.append({"quote": quote, "start": offs[i], "kopf": "",
+                            "kopf_start": -1, "form": "zeile_mit_beiden_armen"})
+            if len(treffer) >= maximum:
+                return treffer
+    # Form 2: Wertzeile plus Kopfzeile mit den Armzahlen.
+    for i, zeile in enumerate(zeilen):
+        zahlen = [int(x) for x in re.findall(r"\b\d{1,4}\b", zeile)]
+        if ev_t not in zahlen or ev_c not in zahlen:
+            continue
+        for j in range(max(0, i - 8), i):
+            kopf = roh[j]
+            kz = [int(x) for x in re.findall(r"\b\d{1,4}\b", kopf)]
+            if n_t not in kz or n_c not in kz:
+                continue
+            if not (_outcome_nah(roh, i, muster) or
+                    (muster is not None and muster.search(kopf))):
+                continue
+            quote, kopf_text = roh[i], kopf.strip()
+            if not passt(quote, offs[i]) or not passt(kopf_text, offs[j]):
+                continue
+            treffer.append({"quote": quote, "start": offs[i],
+                            "kopf": kopf_text, "kopf_start": offs[j],
+                            "form": "wertzeile_plus_kopfzeile"})
+            if len(treffer) >= maximum:
+                return treffer
+    return treffer
+
+
+def abgeleitete_2x2_zeile(row: dict, volltext: str = "", text_id: str = "",
+                          outcome_begriffe: Sequence[str] = ()):
+    """Effektzeile aus einer gedruckten 2x2-Tafel (oder None).
+
+    Warum es diese Zeile gibt: der Extraktor liest die Ereigniszahlen, aber
+    nicht jede Studie druckt zusaetzlich eine Odds Ratio. `standardize`
+    verlangt einen Effektwert; eine 2x2-Tafel ist aber genau das Material,
+    fuer das `convert.g_from_2x2` existiert. Die Zeile traegt den belegten
+    Zitatspan der Lesung, die vier gedruckten Zellen und die Umrechnung
+    `OR = exp(ln OR)`. Sie ist als `deterministic_2x2` markiert und steht
+    damit sichtbar neben den gelesenen Zeilen - nicht an ihrer Stelle.
+
+    Kein Beleg, kein Belegtext: ohne verifizierten Span (oder ohne den
+    Tabellenbeleg) gibt es keine Zeile. Nie eine Zahl ohne Stelle.
+    """
+    from ..models import StudyEffect, now_iso
+    from .convert import log_or_from_2x2
+    from .extraction import locate_quote
+
+    if None in (row.get("events"), row.get("events_control"),
+                row.get("n_treatment"), row.get("n_control")):
+        return None
+    ev_t, ev_c = int(row["events"]), int(row["events_control"])
+    n_t, n_c = int(row["n_treatment"]), int(row["n_control"])
+    log_or, var, note = log_or_from_2x2(ev_t, n_t, ev_c, n_c)
+    if log_or is None or not var:
+        return None
+    quote = str(row.get("quote") or "")
+    start = int(row.get("quote_start") or -1)
+    kopf = ""
+    # Ein Zitat, das mitten im Wort beginnt, wird verworfen: `locate_quote`
+    # normalisiert und findet solche Stellen nicht idempotent. Statt dessen
+    # wird die gedruckte Zeile als Beleg gesucht - sie beginnt an einem
+    # Wortanfang.
+    mitten_im_wort = bool(volltext) and start > 0 \
+        and volltext[start - 1].isalnum()
+    if start < 0 or not quote or mitten_im_wort \
+            or volltext[start:start + len(quote)] != quote:
+        if not volltext:
+            return None
+        belege = zwei_mal_zwei_beleg(volltext, ev_t, ev_c, n_t, n_c,
+                                     outcome_begriffe)
+        gewaehlt = None
+        for kandidat in belege:
+            span = locate_quote(volltext, kandidat["quote"])
+            if span and (span.start, span.end) == (
+                    kandidat["start"],
+                    kandidat["start"] + len(kandidat["quote"])):
+                gewaehlt = kandidat
+                break
+        if gewaehlt is None:
+            return None
+        quote, start, kopf = gewaehlt["quote"], gewaehlt["start"], \
+            gewaehlt["kopf"]
+    # Der Span kommt aus DEM Verifikator, den auch `validation.py` benutzt:
+    # so kann kein Beleg entstehen, den die Pruefung anders liest.
+    if volltext:
+        span = locate_quote(volltext, quote)
+        if span is None:
+            return None
+        start = span.start
+        quote = volltext[span.start:span.end]
+    if start < 0 or not quote or volltext[start:start + len(quote)] != quote:
+        return None
+    return StudyEffect(
+        id="2x2-%s" % row.get("id"),
+        source_id=row.get("source_id") or "",
+        study_id=row.get("study_id") or "",
+        outcome=row.get("outcome") or "",
+        outcome_key=row.get("outcome_key") or "",
+        comparison=row.get("comparison") or "",
+        effect_type="or",
+        effect=math.exp(log_or), se=math.sqrt(var),
+        se_source="derived_from_2x2", ci_level=0.95,
+        n=n_t + n_c, n_treatment=n_t, n_control=n_c,
+        events=ev_t, events_control=ev_c,
+        raw_value="%d/%d vs. %d/%d" % (ev_t, n_t, ev_c, n_c),
+        raw_unit="events_per_arm",
+        transformation="OR = exp(ln OR) aus gedruckter 2x2-Tafel",
+        design=row.get("design") or "",
+        population=row.get("population") or "",
+        direction=row.get("direction") or "",
+        unit="odds_ratio",
+        quote=quote, quote_start=start, quote_end=start + len(quote),
+        source_text_id=text_id or row.get("source_text_id") or "",
+        section=(kopf or "") + ((" | " + note) if note else ""),
+        extractor="meta-2x2/2", extraction_kind="deterministic_2x2",
+        extraction_pass=0, disputed=int(row.get("disputed") or 0),
+        rejection_reason="",
+        confidence="exact", created_at=now_iso(),
+    )

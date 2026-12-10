@@ -1,0 +1,25 @@
+{
+  "verzeichnis": "data/meta_nachbau/autonom_e2e_20261210",
+  "forschungsfrage": "Prophylaktisches Ondansetron gegen Placebo zur Prevention von postoperativer Uebelkeit und Erbrechen (PONV) bei Erwachsenen nach Operationen",
+  "suchstring": "OPEN_ACCESS:Y AND HAS_FT:Y AND PUB_TYPE:\"Randomized Controlled Trial\" AND TITLE_ABS:(adult* OR patient*) AND TITLE_ABS:(surgery OR surgical OR postoperative OR \"post-operative\") AND TITLE_ABS:ondansetron AND TITLE_ABS:placebo AND TITLE_ABS:(\"postoperative nausea and vomiting\" OR PONV OR \"nausea and vomiting\")",
+  "suchstring_quelle": "modell",
+  "treffer_gesamt": 9,
+  "exportiert": 9,
+  "gescreent": 9,
+  "volltext_geprueft": 8,
+  "geeignet": 8,
+  "eingeschlossen": 8,
+  "gepoolt": 3,
+  "g": -1.1629740592741251,
+  "i2": 0.0,
+  "tau2": 3.6760675147133758e-06,
+  "validierung": "needs_review",
+  "blocker": 0,
+  "max_abweichung_r": 3.6760675147133758e-06,
+  "r_hinweis": "",
+  "modellaufrufe": 20,
+  "dateien": {
+    "manuskript": "data/meta_nachbau/autonom_e2e_20261210/berichte/metaanalyse_volltext.md",
+    "audit": "data/meta_nachbau/autonom_e2e_20261210/berichte/audit_tabelle.md"
+  }
+}

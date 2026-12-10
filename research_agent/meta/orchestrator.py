@@ -1,0 +1,1246 @@
+"""Autonome End-to-End-Metaanalyse (10.12.2026).
+
+Ein Aufruf, sechs Schritte, kein themenspezifischer Code:
+
+1. Suchstring (genau ein Modellaufruf) und Europe-PMC-Suche (`literature.py`),
+2. deterministisches Titel-/Abstract-Screening (`screening.py`),
+3. Volltextbeschaffung und Vorpruefung auf gedruckte 2x2-Zahlen
+   (`reading.gedruckte_2x2`),
+4. Doppellektuere mit Zitat-Span-Pruefung und Wiederholung bei
+   `json_parse_failed` (`extraction.EffectExtractor`),
+5. Validierung, 2x2-Konvertierung und REML/HKSJ-Pooling (`validation.py`,
+   `convert.py`, `pooling.py`), Gegenrechnung in R `metafor`,
+6. Manuskript und Audit-Tabelle (`manuscript.py`).
+
+Die Themenwoerter kommen ausschliesslich aus `forschungsfrage` und `pico`.
+Dieses Modul enthaelt kein Krankheits-, Medikamenten- oder Outcome-Wort.
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import os
+import re
+import subprocess
+import time
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence, Tuple
+
+from ..database import Database
+from ..models import gen_id, now_iso
+from . import literature, manuscript, screening, validation
+from .convert import log_or_from_2x2
+from .pooling import egger, leave_one_out, pool, standardize
+from .reading import (abgeleitete_2x2_zeile, ergebnisfenster, gedruckte_2x2,
+                      outcome_muster, zwei_mal_zwei_beleg)
+from .studies import (ensure_study_schema, link_publication_to_study,
+                      register_publication, register_study, set_study_sample)
+
+ROOT = Path(__file__).resolve().parents[2]
+
+# R-Begleitumgebung des Repos (Rscript + metafor). Ueber die Umgebung
+# ueberschreibbar; fehlt sie, laeuft der Lauf ohne Gegenrechnung weiter.
+RSCRIPT = os.environ.get(
+    "RSCRIPT", str(ROOT / ".r-env" / "lib" / "R" / "bin" / "x64" / "Rscript.exe"))
+RBIN = [ROOT / ".r-env" / "lib" / "R" / "bin" / "x64",
+        ROOT / ".r-env" / "lib" / "R" / "bin",
+        ROOT / ".r-env" / "Library" / "bin" / "x64",
+        ROOT / ".r-env" / "Library" / "bin"]
+
+# Lese-Budget der Extraktion: das Ergebnisfenster, hart gekuerzt.
+LESE_BUDGET = 22000
+
+# Generische Kontrollbegriffe: ein gepoolter Vergleich braucht eine
+# Kontrollbedingung. Ohne dieses Gate ginge "Wirkstoff A plus Wirkstoff B"
+# gegen "Wirkstoff A" als "Intervention gegen Kontrolle" in den Pool - der
+# Effekt waere dann der einer Zusatzgabe, nicht der der Intervention.
+_KONTROLLE = re.compile(
+    r"\bplacebo\b|\bcontrol\b|\bsham\b|\bsaline\b|\bvehicle\b|usual care|"
+    r"standard care|no treatment|no prophylaxis|\bdummy\b|no intervention|"
+    r"keine? (?:gabe|prophylaxe|behandlung)", re.I)
+
+# Sonder-Leerzeichen des Textlayers -> ASCII (1:1, Offsets bleiben gueltig).
+_LEERZEICHEN = {"\u00a0": " ", "\u2007": " ", "\u2008": " ", "\u2009": " ",
+                "\u200a": " ", "\u2002": " ", "\u2003": " ", "\u2004": " ",
+                "\u2005": " ", "\u2006": " ", "\u202f": " "}
+
+
+# ------------------------------------------------------------------ Hilfsmittel
+def _write(berichte: Path, name: str, inhalt) -> Path:
+    berichte.mkdir(parents=True, exist_ok=True)
+    ziel = berichte / name
+    if isinstance(inhalt, (dict, list)):
+        ziel.write_text(json.dumps(inhalt, ensure_ascii=False, indent=2),
+                        encoding="utf-8")
+    else:
+        ziel.write_text(inhalt, encoding="utf-8")
+    return ziel
+
+
+def _lies(berichte: Path, name: str, standard=None):
+    pfad = berichte / name
+    if not pfad.exists():
+        return standard
+    try:
+        return json.loads(pfad.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return standard
+
+
+def _num(value, decimals: int = 4) -> str:
+    if value is None:
+        return "-"
+    try:
+        return "%.*f" % (int(decimals), float(value))
+    except (TypeError, ValueError):
+        return str(value)
+
+
+def _komma(value, decimals: int = 4) -> str:
+    """Deutsche Schreibweise mit Komma (Berichte sind deutsch)."""
+    return _num(value, decimals).replace(".", ",")
+
+
+def _insert_row(db, table: str, values: Dict) -> None:
+    """Zeile einfuegen; NOT-NULL-Spalten ohne Default neutral fuellen."""
+    with db._conn() as conn:
+        info = [dict(r) for r in conn.execute("PRAGMA table_info(%s)" % table)]
+        known = {c["name"] for c in info}
+        row = {k: v for k, v in values.items() if k in known}
+        for column in info:
+            name = column["name"]
+            if name in row or column.get("pk"):
+                continue
+            if column.get("notnull") and column.get("dflt_value") is None:
+                row[name] = 0 if "INT" in str(column.get("type", "")).upper() else ""
+        cols = ", ".join(row)
+        marks = ", ".join("?" for _ in row)
+        conn.execute("INSERT OR REPLACE INTO %s (%s) VALUES (%s)"
+                     % (table, cols, marks), list(row.values()))
+
+
+def _speichere_quelle(db, source_id: str, titel: str, url: str = "") -> None:
+    _insert_row(db, "sources", {
+        "id": source_id, "url": url or source_id, "title": titel,
+        "source_type": "paper", "date_added": now_iso(),
+        "relevance": 1.0, "relevance_scored": 1, "summary": "",
+        "raw_content": "",
+    })
+
+
+def _normalisiere(text: str) -> str:
+    """Sonder-Leerzeichen zu ASCII: ein Modellzitat muss zeichengleich passen."""
+    for alt, neu in _LEERZEICHEN.items():
+        text = text.replace(alt, neu)
+    return text
+
+
+def _protokoll_text(forschungsfrage: str, pico: Dict[str, str],
+                    query: str) -> str:
+    """Protokoll vor der ersten Zahl - deterministisch aus Frage und PICO."""
+    felder = (("population", "Population"), ("intervention", "Intervention"),
+              ("comparison", "Comparison"), ("outcome", "Outcome"))
+    zeilen = [
+        "## Frage (PICO)", "",
+        "**Forschungsfrage.** %s" % (forschungsfrage or "-"), "",
+        "| Element | Festlegung |", "|---|---|",
+    ]
+    for schluessel, name in felder:
+        zeilen.append("| %s | %s |" % (name, (pico or {}).get(schluessel) or "-"))
+    zeilen += [
+        "", "## Einschlusskriterien", "",
+        "- randomisierte kontrollierte Studie (einzeln oder geclustert) mit "
+        "Parallelgruppen,",
+        "- Vergleich der Intervention gegen die genannte Kontrolle,",
+        "- beide Armzahlen und beide Ereigniszahlen des Outcomes im Volltext "
+        "gedruckt,",
+        "- Volltext frei zugaenglich (Europe PMC, Open Access).",
+        "", "## Ausschlusskriterien", "",
+        "- keine Randomisierung oder Crossover ohne auswertbare erste Periode,",
+        "- kein freier Volltext,",
+        "- Outcome nicht als Ereignis pro Arm gedruckt (nur Mittelwerte, nur "
+        "Prozentangaben ohne Nenner, nur Grafiken),",
+        "- Intervention nur als Kointervention ohne eigenen Arm.",
+        "", "## Primaeres Outcome", "",
+        "Dichotomer Endpunkt pro Arm: %s. Gepoolt wird der standardisierte "
+        "Mittelwertsunterschied (Hedges' g) der 2x2-Konversion aus "
+        "`meta/convert.py`; als zweite, deskriptive Skala wird ln(OR) mit "
+        "derselben 2x2-Tafel berichtet." % ((pico or {}).get("outcome") or "-"),
+        "", "## Suchstring (vor dem Screening festgelegt)", "", "```",
+        query or "-", "```", "",
+        "## Geplante Zaehlungen", "",
+        "Gefunden (Europe PMC), gescreent (Titel/Abstract), ausgeschlossen mit "
+        "Grund, im Volltext geprueft, eingeschlossen, davon poolbar, gepoolt. "
+        "Random-Effects-Modell mit REML-Schaetzer, Hartung-Knapp-Sidak-"
+        "Intervall, I^2, tau^2, Q, Egger-Test und Leave-one-out.",
+    ]
+    return "\n".join(zeilen) + "\n"
+
+
+def _lesetext(text: str, abschnitte: List[dict]) -> Tuple[str, str]:
+    """Das Ergebnisfenster (mit den direkt folgenden Tabellenzeilen)."""
+    fenster = ergebnisfenster(text, abschnitte)
+    inhalt = fenster.get("text") or ""
+    if not inhalt:
+        return text[:LESE_BUDGET], "ganzer Text (kein Ergebnisfenster)"
+    if len(inhalt) > LESE_BUDGET:
+        return inhalt[:LESE_BUDGET], (
+            "Ergebnisfenster, auf %d Zeichen gekuerzt" % LESE_BUDGET)
+    return inhalt, "Ergebnisfenster (%d Zeichen)" % len(inhalt)
+
+
+# --------------------------------------------------------------- Doppellektuere
+def _extractor_klasse():
+    """Die Extraktor-Klasse mit einer allgemeinen 2x2-Regel im Prompt.
+
+    Der Standardprompt fragt nach "effect sizes" und erlaubt bei fehlender
+    Effektgroesse eine leere Liste. Ein Papier, das nur Ereignisse je Arm
+    druckt, wurde damit als "kein Effekt" gelesen. Die Regel benennt diesen
+    Fall; alle harten Regeln (nur gedruckte Zahlen, kein Schaetzen,
+    Zitatpflicht) bleiben unveraendert.
+    """
+    from .extraction import EffectExtractor
+
+    class TabellenLeser(EffectExtractor):
+        ZUSATZ = (
+            "\nA printed table row that gives the number of events in each "
+            "arm together with both arm sizes IS a reported result: return "
+            "one row with `events`, `events_control`, `n_treatment` and "
+            "`n_control` (leave `effect` empty when no effect size is "
+            "printed). Do not answer with an empty list while such a row "
+            "exists.\n"
+            "When the numbers come from a table, `quote` must be the table "
+            "row copied VERBATIM, pipe characters included. When they come "
+            "from a sentence, `quote` is that sentence, copied verbatim, and "
+            "must not be joined across a line break.\n")
+
+        def _messages(self, *args, **kwargs):
+            msgs = super()._messages(*args, **kwargs)
+            try:
+                msgs[0]["content"] = msgs[0]["content"] + self.ZUSATZ
+            except (KeyError, IndexError, TypeError):
+                pass
+            return msgs
+
+    return TabellenLeser
+
+
+# ------------------------------------------------------------------- Analyse
+def _zielzeilen(db, begriffe: Dict[str, List[str]],
+                quellen: Optional[Dict[str, str]] = None
+                ) -> Tuple[List[dict], List[dict]]:
+    """Ziel-Outcome-Zeilen je Quelle: beide Arme, beide Ereigniszahlen.
+
+    Gewaehlt wird deterministisch: je Quelle die Zeile mit der groessten
+    Armzahl, dann das Outcome-Wort in der Zeile selbst. Eine Zeile ohne
+    Ereigniszahlen bleibt draussen und wird mit Grund gezaehlt.
+
+    Zusaetzlich muss die **Studie** ihren Vergleich benennen: Intervention und
+    Kontrollbedingung stehen im Titel/Abstract der Quelle (`quellen`). Eine
+    Zusatzgabe gegen die Intervention ("A plus B vs A") ist ein Vergleich,
+    den die Frage nicht stellt; der Vergleichsname im Modellfeld `comparison`
+    traegt diese Pruefung nicht, weil er oft nur den Zeitpunkt nennt
+    (belegt im Lauf autonom_e2e_20261210).
+    """
+    muster = outcome_muster(begriffe.get("outcome") or [])
+    intervention = outcome_muster(begriffe.get("intervention") or [])
+    rows = db.get_study_effects() or []
+    kandidaten, verworfen = [], []
+    for row in rows:
+        if str(row.get("extraction_kind") or "") == "deterministic_2x2":
+            continue          # abgeleitete Zeile: wird aus der Lesezeile gebaut
+        outcome = str(row.get("outcome") or "")
+        quote = str(row.get("quote") or "")
+        if muster is not None and not (muster.search(outcome) or
+                                       muster.search(quote)):
+            continue
+        quelle = (quellen or {}).get(row.get("source_id") or "", "")
+        if not quelle:
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "kein Quellentext fuer die "
+                                        "Vergleichspruefung"})
+            continue
+        if intervention is not None and not intervention.search(quelle):
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "Studie nennt die Intervention nicht "
+                                        "(Titel/Abstract)"})
+            continue
+        if not _KONTROLLE.search(quelle):
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "Studie nennt keine Kontrollbedingung "
+                                        "(Titel/Abstract)"})
+            continue
+        ev_t, ev_c = row.get("events"), row.get("events_control")
+        n_t, n_c = row.get("n_treatment"), row.get("n_control")
+        if ev_t is None or ev_c is None:
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "keine Ereigniszahlen fuer beide Arme"})
+            continue
+        if not n_t or not n_c:
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "keine Fallzahl je Arm"})
+            continue
+        if int(ev_t) > int(n_t) or int(ev_c) > int(n_c):
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "Ereignisse groesser als Armzahl"})
+            continue
+        kandidaten.append(row)
+
+    def rang(row: dict):
+        outcome = str(row.get("outcome") or "")
+        direkt = 1 if (muster is not None and muster.search(outcome)) else 0
+        groesse = int(row.get("n_treatment") or 0) + int(row.get("n_control") or 0)
+        einig = 0 if int(row.get("disputed") or 0) else 1
+        return (einig, direkt, groesse)
+
+    beste: Dict[str, dict] = {}
+    for row in kandidaten:
+        quelle = row.get("source_id") or ""
+        alt = beste.get(quelle)
+        if alt is None or rang(row) > rang(alt):
+            beste[quelle] = row
+    return list(beste.values()), verworfen
+
+
+def _standardisierte(db, begriffe: Dict[str, List[str]],
+                     quellen: Optional[Dict[str, str]] = None) -> Dict:
+    """Zielzeilen durch die Gates von `pooling.standardize` schicken.
+
+    Eine Zeile mit gedruckten 2x2-Zellen wird als `deterministic_2x2` neu
+    gebaut: die vier gedruckten Zellen sind die Rechengrundlage, der gelesene
+    Effektwert reist nur als Beschreibung mit. Alle anderen Gates bleiben
+    unveraendert.
+    """
+    import sqlite3
+
+    conn = sqlite3.connect(str(db.db_path))
+    try:
+        conn.execute("DELETE FROM study_effects "
+                     "WHERE extraction_kind = 'deterministic_2x2'")
+        conn.commit()
+    finally:
+        conn.close()
+
+    ziel, verworfen = _zielzeilen(db, begriffe, quellen)
+    usable, refused = [], []
+    for row in ziel:
+        abgeleitet = False
+        gelesen = row.get("effect")
+        zellen = (row.get("events") is not None
+                  and row.get("events_control") is not None
+                  and row.get("n_treatment") and row.get("n_control"))
+        gate_grund = str(row.get("rejection_reason") or "").strip()
+        zellen_erlaubt = gate_grund in ("", "kein Effektwert gelesen")
+        volltext = ""
+        if zellen and zellen_erlaubt and not int(row.get("disputed") or 0):
+            text_id = row.get("source_text_id") or ""
+            if not text_id:
+                quelle = db.get_source_text_for_source(row.get("source_id") or "")
+                text_id = (quelle or {}).get("id", "")
+            volltext = db.read_source_text(text_id) or ""
+            neu = abgeleitete_2x2_zeile(row, volltext, text_id,
+                                        begriffe.get("outcome") or [])
+            if neu is not None:
+                db.save_study_effect(neu.to_dict())
+                row = neu.to_dict()
+                abgeleitet = True
+            else:
+                verworfen.append({
+                    "id": row.get("id"), "source_id": row.get("source_id"),
+                    "outcome": row.get("outcome"),
+                    "grund": "2x2-Zahlen ohne verifizierten Tabellenbeleg"})
+                continue
+        est, se, scale, reason = standardize(row)
+        eintrag = {
+            "label": "%s: %s" % (row.get("source_id"),
+                                 str(row.get("outcome") or "")[:60]),
+            "source_id": row.get("source_id"), "row_id": row.get("id"),
+            "outcome": row.get("outcome"), "comparison": row.get("comparison"),
+            "scale": scale, "est": est, "se": se,
+            "events": row.get("events"),
+            "events_control": row.get("events_control"),
+            "n_treatment": row.get("n_treatment"),
+            "n_control": row.get("n_control"),
+            "effect": row.get("effect"), "effect_type": row.get("effect_type"),
+            "quote": row.get("quote"),
+            "quote_start": int(row.get("quote_start") or -1),
+            "quote_end": int(row.get("quote_end") or -1),
+            "design": row.get("design"), "population": row.get("population"),
+            "disputed": int(row.get("disputed") or 0),
+            "study_id": row.get("study_id") or "",
+            "n_source": row.get("n_source") or "",
+            "abgeleitet": abgeleitet,
+            "kopfzeile": "", "kopf_start": -1,
+            "gelesener_effekt": gelesen,
+            "extraction_kind": row.get("extraction_kind") or "llm",
+        }
+        if abgeleitet and volltext:
+            belege = zwei_mal_zwei_beleg(
+                volltext, int(row["events"]), int(row["events_control"]),
+                int(row["n_treatment"]), int(row["n_control"]),
+                begriffe.get("outcome") or [])
+            if belege:
+                eintrag["kopfzeile"] = belege[0]["kopf"]
+                eintrag["kopf_start"] = belege[0]["kopf_start"]
+        if reason:
+            eintrag["reason"] = reason
+            refused.append(eintrag)
+        else:
+            usable.append(eintrag)
+    return {"usable": usable, "refused": refused, "verworfen": verworfen}
+
+
+def _ln_or(zeile: dict) -> Optional[dict]:
+    """ln(OR) und Varianz aus der gedruckten 2x2-Tafel (`convert.py`)."""
+    if None in (zeile.get("events"), zeile.get("events_control"),
+                zeile.get("n_treatment"), zeile.get("n_control")):
+        return None
+    log_or, var, note = log_or_from_2x2(zeile["events"], zeile["n_treatment"],
+                                       zeile["events_control"],
+                                       zeile["n_control"])
+    if log_or is None or not var:
+        return None
+    return {"label": zeile["label"], "source_id": zeile["source_id"],
+            "est": log_or, "se": math.sqrt(var), "note": note}
+
+
+def _quarantaene(db) -> List[dict]:
+    """Zeilen mit Wert, aber ohne verifizierten Zitatbeleg, verwerfen.
+
+    `extraction._store` setzt `quote_start = -1`, wenn das Modellzitat nicht
+    zeichengleich im Text steht. Die Zeile traegt dann eine Zahl ohne Stelle -
+    sie darf nicht poolbar sein. Bisher blieb sie poolbar und
+    `validation.run_validation` meldete dafuer einen Release-Blocker
+    (`poolable_effect_without_verbatim_quote`), ohne dass der Lauf eine
+    Moeglichkeit hatte, die Zeile zu verwerfen. Hier wird der Grund
+    eingetragen; der Wert bleibt sichtbar, die Poolbarkeit endet.
+    """
+    rows = db.get_study_effects() or []
+    offen = [r for r in rows
+             if int(r.get("quote_start") or -1) < 0
+             and not str(r.get("rejection_reason") or "").strip()
+             and (r.get("effect") not in (None, "")
+                  or r.get("events") is not None)]
+    if not offen:
+        return []
+    with db._conn() as conn:
+        for row in offen:
+            conn.execute(
+                "UPDATE study_effects SET rejection_reason = ? WHERE id = ?",
+                ("kein verifizierter Zitatbeleg (Quarantaene der Pipeline)",
+                 row["id"]))
+    return [{"id": row["id"], "source_id": row.get("source_id"),
+             "outcome": row.get("outcome"),
+             "grund": "kein verifizierter Zitatbeleg"} for row in offen]
+
+
+async def _arm_pruefung(llm, pico: Dict[str, str], usable: List[dict],
+                        quellen: Dict[str, str], log=print) -> Dict[str, dict]:
+    """Ein Modellaufruf: vergleicht jede poolbare Zeile den PICO-Vergleich?
+
+    Das Modellfeld `comparison` ist keine Zusicherung. In einer Studie mit
+    drei Armen las der Extraktor im Lauf autonom_e2e_20261210 die
+    Ramosetron-Zeile statt der Ondansetron-Zeile - beide Arme sind gedruckt,
+    beide haben ein Placebo. Der Aufruf fragt deshalb je Zeile, ob der
+    gedruckte Vergleich die Intervention gegen die Vergleichsbedingung
+    stellt, und sieht dazu Titel/Abstract der Studie, das Vergleichsfeld und
+    das Zitat. Ohne ausdrueckliches `passt: true` faellt die Zeile.
+
+    Scheitert der Aufruf, bleibt keine Zeile im Pool: unsicher heisst
+    abstinieren, nicht raten.
+    """
+    if not usable:
+        return {}
+    zeilen = [{"id": u.get("row_id"),
+               "studie": (quellen.get(u.get("source_id") or "") or "")[:400],
+               "vergleich": str(u.get("comparison") or "")[:200],
+               "outcome": str(u.get("outcome") or "")[:120],
+               "zitat": " ".join(str(u.get("quote") or "").split())[:300]}
+              for u in usable]
+    messages = [
+        {"role": "system", "content": (
+            "You check whether a printed result row compares the intervention "
+            "of a review against its comparison condition.\n"
+            "A trial can print several arms. A row about ANOTHER active agent "
+            "does not answer the review question, even when the intervention "
+            "also appears in the paper.\n"
+            "For every row answer strictly from the given text. When the row "
+            "does not show that the intervention arm is compared with the "
+            "comparison condition, answer false. Never guess.\n"
+            "Answer with ONE JSON object: "
+            "{\"entscheidungen\": [{\"id\": ..., \"passt\": true|false, "
+            "\"grund\": \"short reason\"}]} - one entry per row.")},
+        {"role": "user", "content": (
+            "Intervention: %s\nComparison: %s\n\nRows:\n%s"
+            % (pico.get("intervention") or "-", pico.get("comparison") or "-",
+               json.dumps(zeilen, ensure_ascii=False, indent=1)))},
+    ]
+    try:
+        antwort = await llm.chat_json(messages, temperature=0.0,
+                                      max_tokens=1500)
+    except Exception as exc:
+        log("Armpruefung fehlgeschlagen: %r" % (exc,))
+        return {}
+    eintraege = []
+    if isinstance(antwort, dict):
+        for wert in antwort.values():
+            if isinstance(wert, list):
+                eintraege = wert
+                break
+        if not eintraege and "id" in antwort:
+            eintraege = [antwort]
+    elif isinstance(antwort, list):
+        eintraege = antwort
+    aus: Dict[str, dict] = {}
+    for eintrag in eintraege:
+        if not isinstance(eintrag, dict):
+            continue
+        kennung = str(eintrag.get("id") or "")
+        if not kennung:
+            continue
+        passt = eintrag.get("passt")
+        if isinstance(passt, str):
+            passt = passt.strip().lower() in ("true", "ja", "yes", "1")
+        aus[kennung] = {"passt": bool(passt),
+                        "grund": str(eintrag.get("grund") or "")[:200]}
+    return aus
+
+
+async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
+                     quellen: Optional[Dict[str, str]] = None,
+                     llm=None, pico: Optional[Dict[str, str]] = None,
+                     log=print) -> Dict:
+    """Schritt 5a: Standardisierung, Armpruefung, Pooling, Validierung."""
+    std = _standardisierte(db, begriffe, quellen)
+    usable, refused = std["usable"], std["refused"]
+    armpruefung: Dict = {"ausgefuehrt": False, "entfernt": []}
+    if usable and llm is not None:
+        entscheidungen = await _arm_pruefung(llm, pico or {}, usable, quellen,
+                                             log=log)
+        armpruefung["ausgefuehrt"] = True
+        behalten = []
+        for u in usable:
+            befund = entscheidungen.get(str(u.get("row_id") or ""))
+            if befund and befund.get("passt"):
+                behalten.append(u)
+                continue
+            armpruefung["entfernt"].append({
+                "source_id": u.get("source_id"), "row_id": u.get("row_id"),
+                "vergleich": u.get("comparison"),
+                "grund": (befund or {}).get("grund") or
+                         "keine Bestaetigung durch die Armpruefung"})
+        usable = behalten
+    elif usable:
+        armpruefung["hinweis"] = "kein Modell: Armpruefung nicht ausgefuehrt"
+    counts = screening.prisma_counts(db, topic)
+
+    pool_reml = pool(usable, "reml")
+    pool_hksj = pool(usable, "hksj")
+    loo = leave_one_out(usable)
+    egg = egger(usable)
+    ln_or = [z for z in (_ln_or(u) for u in usable) if z]
+    pool_or = pool(ln_or, "reml") if len(ln_or) >= 2 else None
+    pool_or_hksj = pool(ln_or, "hksj") if len(ln_or) >= 2 else None
+
+    tau2 = pool_reml.get("tau2_reml")
+    gewichte: Dict[str, float] = {}
+    if tau2 is not None and usable:
+        roh = [1.0 / (float(u["se"]) ** 2 + tau2) for u in usable]
+        summe = sum(roh)
+        gewichte = {u["source_id"]: 100.0 * w / summe
+                    for u, w in zip(usable, roh)}
+
+    # Die Armzahlen sind gedruckt und stehen im Zitat der Zielzeile, also ist
+    # die Herkunft `reported` (mit Belegspan) - keine Ableitung.
+    stichproben = []
+    for u in usable:
+        studien_id = u.get("study_id") or ""
+        if not studien_id:
+            with db._conn() as conn:
+                treffer = conn.execute(
+                    "SELECT study_id FROM meta_publications WHERE source_id = ?",
+                    (u["source_id"],)).fetchone()
+            studien_id = str(treffer[0]) if treffer else ""
+        kopf = str(u.get("kopfzeile") or "")
+        eintrag = {"source_id": u["source_id"], "study_id": studien_id,
+                   "n_treatment": u.get("n_treatment"),
+                   "n_control": u.get("n_control")}
+        try:
+            if not studien_id:
+                raise ValueError("keine Studie zur Quelle registriert")
+            if kopf:
+                # Armzahlen in der Kopfzeile, Ereignisse in der Wertzeile:
+                # zwei Belege, wie `table_reported` sie verlangt.
+                set_study_sample(
+                    db, studien_id,
+                    n_total=int(u.get("n_treatment") or 0)
+                    + int(u.get("n_control") or 0),
+                    n_treatment=int(u.get("n_treatment")),
+                    n_control=int(u.get("n_control")),
+                    quote=str(u.get("quote") or ""),
+                    quote_start=int(u.get("quote_start") or -1),
+                    quote_end=int(u.get("quote_end") or -1),
+                    n_source="table_reported", header_quote=kopf,
+                    header_start=int(u.get("kopf_start") or -1),
+                    header_end=int(u.get("kopf_start") or -1) + len(kopf))
+            else:
+                set_study_sample(
+                    db, studien_id,
+                    n_total=int(u.get("n_treatment") or 0)
+                    + int(u.get("n_control") or 0),
+                    n_treatment=int(u.get("n_treatment")),
+                    n_control=int(u.get("n_control")),
+                    quote=str(u.get("quote") or ""),
+                    quote_start=int(u.get("quote_start") or -1),
+                    quote_end=int(u.get("quote_end") or -1),
+                    n_source="reported")
+            eintrag["gespeichert"] = True
+        except Exception as exc:
+            eintrag["gespeichert"] = False
+            eintrag["fehler"] = repr(exc)
+        stichproben.append(eintrag)
+
+    validierung = validation.run_validation(db)
+    validation.record_validation(db, validierung)
+
+    return {
+        "prisma": counts,
+        "pool_reml": pool_reml, "pool_hksj": pool_hksj,
+        "leave_one_out": loo, "egger": egg,
+        "pool_lnor": pool_or, "pool_lnor_hksj": pool_or_hksj,
+        "gewichte": gewichte, "stichproben": stichproben,
+        "usable": usable, "refused": refused,
+        "verworfen_ziel": std["verworfen"],
+        "validierung": {"status": validierung["status"],
+                        "blockers": validierung["blockers"],
+                        "warnings": validierung["warnings"],
+                        "checks": validierung["checks"]},
+        "armpruefung": armpruefung,
+        "anzahl_zielzeilen": len(usable) + len(refused),
+    }
+
+
+# -------------------------------------------------------------- R-Gegenrechnung
+def _r_umgebung() -> dict:
+    """Umgebung fuer Rscript: R-Bin-Pfade **vor** den Systempfaden.
+
+    Ohne die Systempfade findet R seine DLLs nicht und stirbt mit
+    `0xC0000005` (Access Violation). Auf Windows steht die Variable mal als
+    `PATH`, mal als `Path` in der Umgebung; ein leerer Wert wird deshalb
+    durch `os.defpath` ersetzt (belegt im Lauf autonom_e2e_20261210).
+    """
+    env = dict(os.environ)
+    basis = env.get("PATH") or env.get("Path") or os.defpath
+    pfad = os.pathsep.join([str(p) for p in RBIN] + [basis])
+    env["PATH"] = pfad
+    env["Path"] = pfad
+    env["R_LIBS_USER"] = str(ROOT / ".r-env" / "lib" / "R" / "library")
+    return env
+
+
+def _r_skript(zeilen: List[dict], or_zeilen: List[dict]) -> str:
+    """R-Skript: dieselben yi/vi, `rma(method="REML", test="knha")`."""
+    yi = ", ".join("%.12f" % z["est"] for z in zeilen)
+    vi = ", ".join("%.12f" % (float(z["se"]) ** 2) for z in zeilen)
+    ai = ", ".join(str(int(z["events"])) for z in or_zeilen)
+    bi = ", ".join(str(int(z["n_treatment"]) - int(z["events"]))
+                   for z in or_zeilen)
+    ci = ", ".join(str(int(z["events_control"])) for z in or_zeilen)
+    di = ", ".join(str(int(z["n_control"]) - int(z["events_control"]))
+                   for z in or_zeilen)
+    return """suppressPackageStartupMessages(library(metafor))
+library(jsonlite)
+yi <- c(%s)
+vi <- c(%s)
+m <- rma(yi = yi, vi = vi, method = "REML", test = "knha")
+# Q und I^2 in der Lehrbuch-Definition (Fixed-Effect-Gewichte), weil der
+# Harness genau diese Definition speichert. `metafor` meldet QE/I2 auf Basis
+# der Random-Effects-Gewichte; beide Werte stehen im Ergebnis.
+w <- 1 / vi
+mu <- sum(w * yi) / sum(w)
+Qfix <- sum(w * (yi - mu)^2)
+I2fix <- max(0, (Qfix - (length(yi) - 1)) / Qfix) * 100
+# Hartung-Knapp-Sidak ohne metafor-Truncation.
+wstar <- 1 / (vi + m$tau2)
+sw <- sum(wstar)
+yhat <- sum(wstar * yi) / sw
+se_hk <- sqrt(sum(wstar * (yi - yhat)^2) / (sw * (length(yi) - 1)))
+tc <- qt(0.975, length(yi) - 1)
+out <- list(
+  k = m$k,
+  estimate = as.numeric(m$beta[1]),
+  se = as.numeric(m$se),
+  ci_lower = as.numeric(m$ci.lb),
+  ci_upper = as.numeric(m$ci.ub),
+  hksj_low = yhat - tc * se_hk,
+  hksj_high = yhat + tc * se_hk,
+  hksj_se = se_hk,
+  tau2 = as.numeric(m$tau2),
+  I2 = as.numeric(m$I2),
+  I2_fixed = I2fix,
+  Q = Qfix,
+  I2_metafor = as.numeric(m$I2),
+  QE_metafor = as.numeric(m$QE),
+  p_Q = as.numeric(m$QEp),
+  method = m$method,
+  test = m$test,
+  version = as.character(packageVersion("metafor"))
+)
+if (length(ai <- c(%s)) >= 2) {
+  es <- escalc(measure = "OR", ai = c(%s), bi = c(%s),
+               ci = c(%s), di = c(%s), add = 0)
+  mo <- rma(yi = es$yi, vi = es$vi, method = "REML", test = "knha")
+  out$lnor_k <- mo$k
+  out$lnor_estimate <- as.numeric(mo$beta[1])
+  out$lnor_se <- as.numeric(mo$se)
+  out$lnor_ci_lower <- as.numeric(mo$ci.lb)
+  out$lnor_ci_upper <- as.numeric(mo$ci.ub)
+  out$lnor_tau2 <- as.numeric(mo$tau2)
+  out$lnor_I2 <- as.numeric(mo$I2)
+  out$lnor_Q <- as.numeric(mo$QE)
+  w2 <- 1 / es$vi
+  mu2 <- sum(w2 * es$yi) / sum(w2)
+  Q2 <- sum(w2 * (es$yi - mu2)^2)
+  out$lnor_I2_fixed <- max(0, (Q2 - (mo$k - 1)) / Q2) * 100
+  ws2 <- 1 / (es$vi + mo$tau2)
+  sw2 <- sum(ws2)
+  yh2 <- sum(ws2 * es$yi) / sw2
+  se2 <- sqrt(sum(ws2 * (es$yi - yh2)^2) / (sw2 * (mo$k - 1)))
+  tc2 <- qt(0.975, mo$k - 1)
+  out$lnor_hksj_low <- yh2 - tc2 * se2
+  out$lnor_hksj_high <- yh2 + tc2 * se2
+}
+cat(toJSON(out, auto_unbox = TRUE, digits = 12))
+""" % (yi, vi, ai, ai, bi, ci, di)
+
+
+def rechnung_in_r(berichte: Path, daten: Dict) -> Dict:
+    """Unabhaengige Gegenrechnung: dieselben yi/vi durch R `metafor`.
+
+    Fehlt Rscript oder `metafor`, ist das ein Befund im Bericht - der Lauf
+    bricht nicht ab, und die Abweichung bleibt `None` (nie 0).
+    """
+    usable = daten.get("usable") or []
+    if len(usable) < 2:
+        return {"max_abweichung": None,
+                "hinweis": "weniger als zwei poolbare Zeilen"}
+    # Absolute Pfade: Rscript.exe stirbt auf Windows mit `0xC0000005`, wenn das
+    # Arbeitsverzeichnis relativ ist (belegt im Lauf autonom_e2e_20261210:
+    # derselbe Aufruf mit `Path.resolve()` liefert das Ergebnis).
+    berichte = Path(berichte).resolve()
+    if not Path(RSCRIPT).exists():
+        return {"max_abweichung": None,
+                "hinweis": "Rscript nicht gefunden (%s)" % RSCRIPT}
+    or_zeilen = [u for u in usable
+                 if None not in (u.get("events"), u.get("events_control"),
+                                 u.get("n_treatment"), u.get("n_control"))]
+    skript = berichte / "metafor_check.R"
+    skript.write_text(_r_skript(usable, or_zeilen), encoding="utf-8")
+    with (berichte / "metafor_eingabe.csv").open("w", newline="",
+                                                encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["source_id", "yi_g", "vi_g", "events_t", "n_t",
+                         "events_c", "n_c"])
+        for u in usable:
+            writer.writerow([u["source_id"], u["est"], float(u["se"]) ** 2,
+                             u.get("events"), u.get("n_treatment"),
+                             u.get("events_control"), u.get("n_control")])
+    try:
+        lauf = subprocess.run([str(RSCRIPT), str(skript)], cwd=str(berichte),
+                              env=_r_umgebung(), capture_output=True,
+                              text=True, timeout=300)
+    except Exception as exc:
+        return {"max_abweichung": None, "hinweis": "R-Aufruf: %r" % (exc,)}
+    if lauf.returncode != 0:
+        return {"max_abweichung": None,
+                "hinweis": "R Exit %d: %s" % (lauf.returncode,
+                                              (lauf.stderr or "")[-300:])}
+    try:
+        r = json.loads(lauf.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError) as exc:
+        return {"max_abweichung": None, "hinweis": "R-Ausgabe: %r" % (exc,)}
+
+    def abw(a, b):
+        if a is None or b is None:
+            return None
+        return abs(float(a) - float(b))
+
+    reml = daten.get("pool_reml") or {}
+    lnor = daten.get("pool_lnor") or {}
+    abweichungen = {
+        "estimate": abw(r.get("estimate"), reml.get("pooled")),
+        "ci_lower": abw(r.get("hksj_low"), reml.get("hksj_low")),
+        "ci_upper": abw(r.get("hksj_high"), reml.get("hksj_high")),
+        "tau2": abw(r.get("tau2"), reml.get("tau2_reml")),
+        "I2": abw(r.get("I2_fixed"), reml.get("i2")),
+        "Q": abw(r.get("Q"), reml.get("q")),
+    }
+    if lnor:
+        abweichungen["lnor_estimate"] = abw(r.get("lnor_estimate"),
+                                            lnor.get("pooled"))
+        abweichungen["lnor_ci_lower"] = abw(r.get("lnor_hksj_low"),
+                                            lnor.get("hksj_low"))
+        abweichungen["lnor_ci_upper"] = abw(r.get("lnor_hksj_high"),
+                                            lnor.get("hksj_high"))
+        abweichungen["lnor_tau2"] = abw(r.get("lnor_tau2"),
+                                        lnor.get("tau2_reml"))
+    werte = [v for v in abweichungen.values() if v is not None]
+    groesste = max(werte) if werte else None
+    ergebnis = {"r": r, "abweichungen": abweichungen,
+                "max_abweichung": groesste, "hinweis": ""}
+    _write(berichte, "metafor_abgleich.json", ergebnis)
+
+    zeilen = [
+        "# Schritt 5b: unabhaengige Gegenrechnung in R `metafor`", "",
+        "R %s (`rma`, `method=\"REML\"`, `test=\"knha\"`). Eingabe ist "
+        "`metafor_eingabe.csv`: genau die yi/vi-Werte, die der Harness "
+        "gepoolt hat, plus die gedruckten 2x2-Zellen." % r.get("version", "?"),
+        "", "| Kennzahl | R `metafor` | Harness | Abweichung |",
+        "|---|---|---|---|",
+        "| k | %s | %s | - |" % (r.get("k"), reml.get("k")),
+        "| g (REML) | %s | %s | %s |" % (
+            _num(r.get("estimate"), 10), _num(reml.get("pooled"), 10),
+            "%.2e" % abweichungen["estimate"]
+            if abweichungen.get("estimate") is not None else "-"),
+        "| 95 %%-KI unten (HKSJ) | %s | %s | %s |" % (
+            _num(r.get("hksj_low"), 10), _num(reml.get("hksj_low"), 10),
+            "%.2e" % abweichungen["ci_lower"]
+            if abweichungen.get("ci_lower") is not None else "-"),
+        "| 95 %%-KI oben (HKSJ) | %s | %s | %s |" % (
+            _num(r.get("hksj_high"), 10), _num(reml.get("hksj_high"), 10),
+            "%.2e" % abweichungen["ci_upper"]
+            if abweichungen.get("ci_upper") is not None else "-"),
+        "| tau^2 | %s | %s | %s |" % (
+            _num(r.get("tau2"), 10), _num(reml.get("tau2_reml"), 10),
+            "%.2e" % abweichungen["tau2"]
+            if abweichungen.get("tau2") is not None else "-"),
+        "| I^2 (%%) (Fixed-Effect-Gewichte) | %s | %s | %s |" % (
+            _num(r.get("I2_fixed"), 8), _num(reml.get("i2"), 8),
+            "%.2e" % abweichungen["I2"]
+            if abweichungen.get("I2") is not None else "-"),
+        "| Q (Lehrbuch, Fixed-Effect-Gewichte) | %s | %s | %s |" % (
+            _num(r.get("Q"), 10), _num(reml.get("q"), 10),
+            "%.2e" % abweichungen["Q"]
+            if abweichungen.get("Q") is not None else "-"),
+        "| I^2 (%%) nach `metafor` (RE-Gewichte) | %s | nicht verglichen "
+        "(andere Definition) | - |" % _num(r.get("I2"), 8),
+    ]
+    if r.get("lnor_estimate") is not None and lnor:
+        zeilen += [
+            "| ln(OR) (REML) | %s | %s | %s |" % (
+                _num(r.get("lnor_estimate"), 10), _num(lnor.get("pooled"), 10),
+                "%.2e" % abweichungen["lnor_estimate"]
+                if abweichungen.get("lnor_estimate") is not None else "-"),
+            "| ln(OR) KI unten (HKSJ) | %s | %s | %s |" % (
+                _num(r.get("lnor_hksj_low"), 10), _num(lnor.get("hksj_low"), 10),
+                "%.2e" % abweichungen["lnor_ci_lower"]
+                if abweichungen.get("lnor_ci_lower") is not None else "-"),
+            "| ln(OR) KI oben (HKSJ) | %s | %s | %s |" % (
+                _num(r.get("lnor_hksj_high"), 10),
+                _num(lnor.get("hksj_high"), 10),
+                "%.2e" % abweichungen["lnor_ci_upper"]
+                if abweichungen.get("lnor_ci_upper") is not None else "-"),
+        ]
+    if groesste is None:
+        zeilen += ["", "**Keine Abweichung berechenbar** (siehe Hinweis)."]
+    elif groesste < 1e-5:
+        zeilen += ["", "**Groesste Abweichung: %.2e** (Ziel: < 1e-5)."
+                   % groesste]
+    else:
+        zeilen += ["", "**Groesste Abweichung: %.2e** (ueber dem Ziel 1e-5)."
+                   % groesste]
+    _write(berichte, "05_metafor_abgleich.md", "\n".join(zeilen) + "\n")
+    return ergebnis
+
+
+# ------------------------------------------------------------------ Ablauf
+def _kandidaten_bericht(kandidat: dict, status: str, grund: str) -> dict:
+    return {**kandidat, "vorpruefung": status, "vorpruefung_grund": grund,
+            "zeichen": 0, "volltext": False, "fehler": ""}
+
+
+async def run_autonomous_meta_analysis(
+        forschungsfrage: str, pico: Dict[str, str],
+        arbeitsverzeichnis, max_studien: int = 8,
+        mit_modell: bool = True, mit_r: bool = True,
+        llm=None, log=print) -> Dict:
+    """Vollstaendige Metaanalyse ohne menschliches Eingreifen.
+
+    `pico` traegt die vier PICO-Felder; alles Weitere (Suchstring, Screening,
+    Gatekeeper, Lesung, Pool, Manuskript) folgt aus ihnen und aus dem Text.
+    Rueckgabe: Kurzbericht des Laufs (Zaehlungen, Pool, Status, Dateien).
+    """
+    verzeichnis = Path(arbeitsverzeichnis)
+    berichte = verzeichnis / "berichte"
+    volltexte = verzeichnis / "fulltext"
+    berichte.mkdir(parents=True, exist_ok=True)
+    volltexte.mkdir(parents=True, exist_ok=True)
+    db = Database(str(verzeichnis / "lauf.db"))
+    ensure_study_schema(db)
+    begriffe = literature.pico_begriffe(pico)
+    topic = forschungsfrage or "(ohne Forschungsfrage)"
+
+    if mit_modell and llm is None:
+        from ..llm.engine import LLMEngine
+
+        LLMEngine.set_phase("autonom-e2e")
+        llm = LLMEngine()
+
+    # 1. Suchstring (ein Modellaufruf) und Suche ---------------------------
+    suchstring = await literature.baue_suchstring(llm, forschungsfrage, pico)
+    query = suchstring.get("query") or ""
+    suchergebnis = literature.suche(query)
+    kandidaten = suchergebnis.get("kandidaten") or []
+    protokoll = _protokoll_text(forschungsfrage, pico, query)
+    _write(berichte, "00_protokoll.md",
+           "# Protokoll (vor der ersten Zahl)\n\n" + protokoll)
+    try:
+        screening.write_protocol(db, topic, protokoll)
+    except Exception as exc:      # Protokolldatei ist Bericht, kein Gate
+        log("Protokolldatei nicht geschrieben: %r" % (exc,))
+    _write(berichte, "01_suche.md", "\n".join([
+        "# Schritt 1: Suchstring und Kandidatenliste", "",
+        "**Datenbank:** %s" % suchergebnis.get("datenbank", ""),
+        "", "**Suchstring-Quelle:** %s%s" % (
+            suchstring.get("quelle"),
+            (" (%s)" % suchstring.get("hinweis")
+             if suchstring.get("hinweis") else "")),
+        "", "```", query or "-", "```", "",
+        "- Treffer insgesamt: **%s**" % suchergebnis.get("treffer_gesamt"),
+        "- exportiert und gescreent: **%d**" % len(kandidaten),
+        "- Abrufzeitpunkt: %s" % suchergebnis.get("abgerufen", "-"),
+        "", "| # | PMCID | Jahr | Titel |", "|---|---|---|---|",
+    ] + ["| %d | %s | %s | %s |" % (i, k.get("pmcid") or "-",
+                                    k.get("year") or "-",
+                                    (k.get("title") or "")[:110].replace("|", "/"))
+       for i, k in enumerate(kandidaten, 1)]) + "\n")
+
+    # 2. Screening (deterministisch) --------------------------------------
+    geprueft = []
+    for kandidat in kandidaten:
+        status, grund = literature.screening_regel(kandidat, begriffe)
+        geprueft.append(_kandidaten_bericht(kandidat, status, grund))
+        source_id = ("pmc:%s" % kandidat["pmcid"] if kandidat.get("pmcid")
+                     else "epmc:%s" % (kandidat.get("pmid")
+                                       or kandidat.get("doi") or gen_id()))
+        _speichere_quelle(db, source_id,
+                          kandidat.get("title") or "(ohne Titel)",
+                          ("https://doi.org/%s" % kandidat["doi"]
+                           if kandidat.get("doi") else ""))
+        screening.record_decision(
+            db, topic, source_id,
+            (screening.DECISION_INCLUDE if status == "pruefen"
+             else screening.DECISION_EXCLUDE),
+            grund or "Titel/Abstract passen zur PICO",
+            decided_by="pico-terme")
+
+    # Quellentext je Quelle: die Vergleichspruefung liest Titel und Abstract,
+    # nicht das Modellfeld `comparison`.
+    quellen = {("pmc:%s" % e["pmcid"]): " ".join([e.get("title") or "",
+                                                   e.get("abstract") or ""])
+               for e in geprueft if e.get("pmcid")}
+
+    # 3. Volltexte und Gatekeeper ----------------------------------------
+    for eintrag in geprueft:
+        if eintrag["vorpruefung"] != "pruefen":
+            continue
+        geholt = literature.hole_volltext(eintrag["pmcid"], volltexte)
+        if geholt.get("fehler"):
+            eintrag["vorpruefung"] = "kein_volltext"
+            eintrag["vorpruefung_grund"] = "Volltext: %s" % geholt["fehler"]
+            continue
+        text = _normalisiere(geholt["text"])
+        abschnitte = _abschnitte(text)
+        fenster = ergebnisfenster(text, abschnitte)
+        fenster_text = fenster.get("text") or ""
+        if not fenster_text:
+            fenster_text, start, fallback = text, 0, \
+                "kein Ergebnisfenster: ganzes Dokument gelesen"
+        else:
+            start = int(fenster.get("start") or 0)
+            fallback = fenster.get("fallback") or ""
+        treffer = gedruckte_2x2(fenster_text, begriffe.get("outcome") or [])
+        for t in treffer:
+            t["start"] = start + t.pop("start", 0)
+            t["quote_start"], t["quote_end"] = t["start"], \
+                t["start"] + len(t["quote"])
+        if not treffer:
+            # Zweiter, engerer Durchgang: nur `a/N`-Paare. Eine Zahlenzeile
+            # ohne Kopf waere im Fliesstext nicht belegbar.
+            treffer = gedruckte_2x2(text, begriffe.get("outcome") or [],
+                                    nur_paare=True)
+            fallback = ((fallback + "; ") if fallback else "") + \
+                "Treffer ausserhalb des Ergebnisfensters"
+        treffer.sort(key=lambda t: not t.get("direkt"))
+        eintrag.update({
+            "zeichen": len(text), "volltext": True,
+            "anzahl_treffer": len(treffer),
+            "anzahl_paare": sum(1 for t in treffer
+                                if t.get("art") == "paar"),
+            "treffer": treffer[:3],
+            "fenster_zeichen": len(fenster_text), "fallback": fallback,
+            "geeignet": bool(treffer),
+            "befund": ("2x2-Zahlen gedruckt" if treffer
+                       else "keine 2x2-Zahlen im Ergebnisfenster"),
+            "abschnitte": len(abschnitte),
+        })
+
+    geeignet = [e for e in geprueft if e.get("geeignet")]
+    # Auswahl in fester Reihenfolge: gedruckte `Ereignisse/N`-Paare zuerst
+    # (nur die sind eine 2x2-Zeile), dann alle Treffer, dann Jahr. Zaehlwerte
+    # im Fliesstext sind keine Tabelle und sollen die Auswahl nicht tragen.
+    # Kein Wert und kein Modell entscheidet ueber die Auswahl.
+    geeignet.sort(key=lambda e: (-int(e.get("anzahl_paare") or 0),
+                                 -int(e.get("anzahl_treffer") or 0),
+                                 -int(e.get("year") or 0), e.get("pmcid") or ""))
+    gewaehlt = geeignet[:max(1, int(max_studien))]
+    for eintrag in geprueft:
+        eintrag["eingeschlossen"] = any(eintrag.get("pmcid") == g.get("pmcid")
+                                        for g in gewaehlt)
+    _write(berichte, "02_volltexte.md", "\n".join([
+        "# Schritt 2: Volltexte und Vorpruefung", "",
+        "Die Vorpruefung ist deterministisch: nur Datensaetze mit freiem "
+        "Volltext, Interventions- und Outcome-Wort im Titel/Abstract werden "
+        "geladen.", "",
+        "| PMCID | Jahr | Zeichen | Volltext | Vorpruefung |",
+        "|---|---|---|---|---|",
+    ] + ["| %s | %s | %d | %s | %s |" % (
+        e.get("pmcid") or "-", e.get("year") or "-", int(e.get("zeichen") or 0),
+        "ja" if e.get("volltext") else "nein",
+        (e.get("vorpruefung_grund") or e.get("vorpruefung") or "")[:80])
+        for e in geprueft]) + "\n")
+    _write(berichte, "03_gatekeeper.md", "\n".join([
+        "# Schritt 3: Gatekeeper (2x2-Zahlen gedruckt?)", "",
+        "Geprueft wird deterministisch im gespeicherten Volltext, im "
+        "Ergebnisfenster aus `reading.ergebnisfenster`: steht dort eine Zeile "
+        "mit zwei `Ereignisse/N`-Paaren? Die Pruefung zeigt nur Anwesenheit; "
+        "die Zuordnung Arm/Zahl macht die Doppellektuere, ihr Zitat prueft "
+        "`validation.py`.", "",
+        "| PMCID | Jahr | Treffer | Fenster (Zeichen) | Entscheidung |",
+        "|---|---|---|---|---|",
+    ] + ["| %s | %s | %d | %d | %s |" % (
+        e.get("pmcid") or "-", e.get("year") or "-",
+        int(e.get("anzahl_treffer") or 0), int(e.get("fenster_zeichen") or 0),
+        "**eingeschlossen**" if e.get("eingeschlossen")
+        else (e.get("befund") or e.get("vorpruefung") or ""))
+        for e in geprueft if e.get("vorpruefung") == "pruefen"]) + "\n")
+
+    # 4. Doppellektuere mit Span-Pruefung --------------------------------
+    bericht_lesung = []
+    retries: List[dict] = []
+    if llm is not None and gewaehlt:
+        from ..llm.engine import LLMEngine
+
+        klasse = _extractor_klasse()
+        for kandidat in gewaehlt:
+            pmcid = kandidat["pmcid"]
+            text_id, source_id, text, abschnitte, lese, herkunft = \
+                _vorbereiten(db, kandidat, volltexte)
+            studien_id = "STUDY-%s" % pmcid
+            register_study(db, studien_id,
+                           first_publication_doi=kandidat.get("doi") or "",
+                           design="randomized controlled trial")
+            register_publication(db, "PUB-%s" % pmcid,
+                                 doi=kandidat.get("doi") or "",
+                                 pmid=kandidat.get("pmid") or "",
+                                 title=kandidat.get("title") or "",
+                                 year=kandidat.get("year") or 0,
+                                 journal=kandidat.get("journal") or "",
+                                 source_id=source_id)
+            link_publication_to_study(
+                db, "PUB-%s" % pmcid, studien_id,
+                "PMCID %s ist die einzige Publikation dieser Studie im Korpus"
+                % pmcid)
+            aufrufe = 0
+            fehler = ""
+            for versuch in (1, 2):
+                vorher = LLMEngine.get_stats()["total_calls"]
+                leser = klasse(llm, db, double_pass=True)
+                try:
+                    await leser.extract(source_id, lese, topic=topic,
+                                        sections=abschnitte,
+                                        source_text_id=text_id)
+                except Exception as exc:
+                    fehler = repr(exc)
+                fehler = fehler or leser.last_failure
+                aufrufe += LLMEngine.get_stats()["total_calls"] - vorher
+                if not fehler:
+                    break
+                if versuch == 1:
+                    # Ein Wiederholungsversuch nur bei einem Lesefehler des
+                    # Modells (z. B. `json_parse_failed`) - nie bei 0 Zeilen.
+                    retries.append({"pmcid": pmcid, "grund": fehler})
+                    log("%s: Wiederholung nach %s" % (pmcid, fehler))
+                    fehler = ""
+            zeilen = db.get_study_effects(source_id=source_id) or []
+            bericht_lesung.append({
+                "pmcid": pmcid, "doi": kandidat.get("doi") or "",
+                "jahr": kandidat.get("year"), "titel": kandidat.get("title"),
+                "source_id": source_id, "zeichen": len(text),
+                "lesezeichen": len(lese), "leseherkunft": herkunft,
+                "modellaufrufe": aufrufe, "zeilen": len(zeilen),
+                "fehlschlag": fehler})
+            log("%s: %d Zeilen (%d Aufrufe) %s"
+                % (pmcid, len(zeilen), aufrufe, fehler))
+        stats = LLMEngine.get_stats()
+    else:
+        stats = {"total_calls": 0, "total_tokens": 0, "errors": 0}
+        if gewaehlt and llm is None:
+            log("ohne Modell: keine Lesung, nur Gatekeeper")
+    _write(berichte, "04_extraktion.md", "\n".join([
+        "# Schritt 4: Doppellektuere und Zitat-Span-Pruefung", "",
+        "Jede Studie wird zweimal unabhaengig gelesen. Jede Zeile traegt das "
+        "woertliche Zitat; `validation.run_validation` prueft den "
+        "Zeichenbereich erneut (`fulltext[start:end] == quote`).", "",
+        "| PMCID | Zeilen | Modellaufrufe | Fehlschlag |", "|---|---|---|---|",
+    ] + ["| %s | %d | %d | %s |" % (
+        e["pmcid"], e["zeilen"], e["modellaufrufe"],
+        e.get("fehlschlag") or "-") for e in bericht_lesung]
+        + (["", "Wiederholungen: " + "; ".join(
+            "%s (%s)" % (r["pmcid"], r["grund"]) for r in retries)]
+           if retries else [])) + "\n")
+
+    # 5. Validierung, Konvertierung, Pooling -----------------------------
+    armpruefung: Dict = {}
+    quarantaene = _quarantaene(db)
+    if quarantaene:
+        with (berichte / "04_extraktion.md").open("a", encoding="utf-8") as f:
+            f.write("\n## Quarantaene: Wert ohne verifizierten Zitatbeleg\n\n"
+                    "%d Zeilen tragen eine Zahl, deren Zitat nicht "
+                    "zeichengleich im Text steht. Sie bleiben sichtbar und "
+                    "werden nicht gepoolt.\n\n" % len(quarantaene))
+            for eintrag in quarantaene:
+                f.write("- `%s` %s: %s\n" % (eintrag["id"],
+                                            eintrag.get("source_id"),
+                                            eintrag.get("outcome")))
+    daten = await analysiere(db, topic, begriffe, quellen, llm=llm, pico=pico,
+                             log=log)
+    armpruefung = daten.get("armpruefung") or {}
+    _write(berichte, "analyse.json", daten)
+    r_ergebnis = (rechnung_in_r(berichte, daten) if mit_r
+                  else {"max_abweichung": None, "hinweis": "R nicht angefordert"})
+    _write(berichte, "05_validierung.md", "\n".join([
+        "# Schritt 5a: Validierung und Pooling", "",
+        f"- Validierungsstatus: `{daten['validierung']['status']}`",
+        f"- Blocker: {len(daten['validierung']['blockers'])}",
+        f"- Warnungen: {len(daten['validierung']['warnings'])}",
+        f"- k gepoolt: {daten['pool_reml'].get('k')}",
+        f"- g (REML): {_komma(daten['pool_reml'].get('pooled'), 4)}",
+        f"- HKSJ-KI: {_komma(daten['pool_reml'].get('hksj_low'), 4)} bis "
+        f"{_komma(daten['pool_reml'].get('hksj_high'), 4)}",
+        f"- I^2: {_komma(daten['pool_reml'].get('i2'), 1)} %, tau^2: "
+        f"{_komma(daten['pool_reml'].get('tau2_reml'), 4)}",
+        f"- R-Gegenrechnung: "
+        + ("%.2e" % r_ergebnis["max_abweichung"]
+           if r_ergebnis.get("max_abweichung") is not None
+           else "nicht gerechnet (%s)" % (r_ergebnis.get("hinweis") or "-")),
+        f"- Armpruefung (ein Modellaufruf): "
+        + ("%d Zeilen entfernt" % len(armpruefung["entfernt"])
+           if armpruefung.get("ausgefuehrt")
+           else (armpruefung.get("hinweis") or "nicht ausgefuehrt")),
+    ] + ([""] + ["- `%s` %s: %s" % (e.get("row_id"), e.get("source_id"),
+                                     e.get("grund"))
+                 for e in armpruefung.get("entfernt") or []]) + [""]))
+
+    # 6. Manuskript ------------------------------------------------------
+    laufdaten = {
+        "topic": topic, "forschungsfrage": forschungsfrage,
+        "pico": dict(pico or {}), "query": query,
+        "query_quelle": suchstring.get("quelle"),
+        "datenbank": suchergebnis.get("datenbank", ""),
+        "abgerufen": suchergebnis.get("abgerufen", ""),
+        "treffer_gesamt": suchergebnis.get("treffer_gesamt"),
+        "exportiert": len(kandidaten),
+        "kandidaten": [{k: v for k, v in eintrag.items()
+                        if k in ("pmcid", "pmid", "doi", "title", "year",
+                                 "journal", "authors", "abstract")}
+                       for eintrag in geprueft],
+        "gatekeeper": [{"pmcid": eintrag.get("pmcid"),
+                        "vorpruefung": eintrag.get("vorpruefung"),
+                        "befund": eintrag.get("befund") or "",
+                        "eingeschlossen": bool(eintrag.get("eingeschlossen")),
+                        "anzahl_treffer": int(eintrag.get("anzahl_treffer") or 0)}
+                       for eintrag in geprueft],
+        "modellaufrufe_gesamt": stats.get("total_calls", 0),
+        "tokens_gesamt": stats.get("total_tokens", 0),
+        "retries": retries, "protokoll": protokoll,
+        "verzeichnis": str(verzeichnis).replace("\\", "/"),
+    }
+    _write(berichte, "lauf.json", laufdaten)
+    dateien: Dict[str, str] = {}
+    try:
+        dateien = manuscript.schreibe_manuskript(
+            verzeichnis, topic, forschungsfrage, dict(pico or {}),
+            query=query, protokoll=protokoll)
+    except Exception as exc:      # Manuskript ist Bericht, nicht Gate
+        log("Manuskript nicht geschrieben: %r" % (exc,))
+        dateien = {"fehler": repr(exc)}
+
+    zusammenfassung = {
+        "verzeichnis": str(verzeichnis),
+        "forschungsfrage": forschungsfrage,
+        "suchstring": query, "suchstring_quelle": suchstring.get("quelle"),
+        "treffer_gesamt": suchergebnis.get("treffer_gesamt"),
+        "exportiert": len(kandidaten),
+        "gescreent": len(geprueft),
+        "volltext_geprueft": sum(1 for e in geprueft
+                                 if e.get("vorpruefung") == "pruefen"),
+        "geeignet": len(geeignet),
+        "eingeschlossen": len(gewaehlt),
+        "gepoolt": (daten.get("pool_reml") or {}).get("k"),
+        "g": (daten.get("pool_reml") or {}).get("pooled"),
+        "i2": (daten.get("pool_reml") or {}).get("i2"),
+        "tau2": (daten.get("pool_reml") or {}).get("tau2_reml"),
+        "validierung": daten["validierung"]["status"],
+        "blocker": len(daten["validierung"]["blockers"]),
+        "max_abweichung_r": r_ergebnis.get("max_abweichung"),
+        "r_hinweis": r_ergebnis.get("hinweis") or "",
+        "modellaufrufe": stats.get("total_calls", 0),
+        "dateien": dateien,
+    }
+    _write(berichte, "lauf_ergebnis.json", zusammenfassung)
+    return zusammenfassung
+
+
+def _abschnitte(text: str) -> List[dict]:
+    """Abschnittskarte des Volltexts (fuer Ergebnisfenster und Lesung)."""
+    try:
+        from ..research.fulltext import split_sections
+    except Exception:                      # pragma: no cover - Importschutz
+        return []
+    try:
+        return split_sections(text)
+    except Exception:
+        return []
+
+
+def _vorbereiten(db, kandidat: dict, volltexte: Path):
+    """Volltext normalisieren, speichern und das Lesefenster bestimmen."""
+    pmcid = kandidat["pmcid"]
+    text = _normalisiere((volltexte / ("%s.txt" % pmcid))
+                         .read_text(encoding="utf-8"))
+    abschnitte = _abschnitte(text)
+    zeile = db.save_source_text(
+        "pmc:%s" % pmcid, text, kind="xml",
+        origin_url="%s/%s/fullTextXML" % (literature.EPMC_REST, pmcid),
+        sections=abschnitte)
+    lese, herkunft = _lesetext(text, abschnitte)
+    return (str((zeile or {}).get("id", "")), "pmc:%s" % pmcid, text,
+            abschnitte, lese, herkunft)
+
+
+__all__ = ["run_autonomous_meta_analysis", "analysiere", "rechnung_in_r"]

@@ -1,0 +1,178 @@
+{
+  "topic": "Prophylaktisches Ondansetron gegen Placebo zur Prevention von postoperativer Uebelkeit und Erbrechen (PONV) bei Erwachsenen nach Operationen",
+  "forschungsfrage": "Prophylaktisches Ondansetron gegen Placebo zur Prevention von postoperativer Uebelkeit und Erbrechen (PONV) bei Erwachsenen nach Operationen",
+  "pico": {
+    "population": "Erwachsene nach Operationen (adults undergoing surgery)",
+    "intervention": "Ondansetron",
+    "comparison": "Placebo (placebo)",
+    "outcome": "Inzidenz von PONV (postoperative nausea and vomiting)"
+  },
+  "query": "OPEN_ACCESS:Y AND HAS_FT:Y AND PUB_TYPE:\"Randomized Controlled Trial\" AND TITLE_ABS:(adult* OR patient*) AND TITLE_ABS:(surgery OR surgical OR postoperative OR \"post-operative\") AND TITLE_ABS:ondansetron AND TITLE_ABS:placebo AND TITLE_ABS:(\"postoperative nausea and vomiting\" OR PONV OR \"nausea and vomiting\")",
+  "query_quelle": "modell",
+  "datenbank": "Europe PMC REST (search, resultType=core)",
+  "abgerufen": "2026-12-10T14:11:18",
+  "treffer_gesamt": 9,
+  "exportiert": 9,
+  "kandidaten": [
+    {
+      "pmcid": "PMC10717277",
+      "pmid": "38093201",
+      "doi": "10.1186/s12871-023-02371-y",
+      "title": "Assessing the impact of aprepitant and ondansetron on postoperative nausea and vomiting in orthognathic surgeries: a randomized controlled trial.",
+      "abstract": "<h4>Background</h4>Postoperative nausea and vomiting (PONV) is a common side effect associated with general anesthesia. Both ondansetron and aprepitant been effectively used to prevent PONV. However, there is a disagreement of opinions regarding the superiority of these two drugs. This study aims to compare the efficacy of aprepitant with ondansetron in preventing PONV following orthognathic surgeries.<h4>Methods</h4>In this double-blinded clinical trial, 80 patients scheduled for orthognathic surgery at Imam Hossein Hospital, Tehran, Iran, were randomly assigned to two groups. A standardized anesthesia protocol was used for all patients. The first group received a placebo capsule administered one hour before the surgical procedure along with 4 mg (2 ml) of ondansetron intravenously after anesthesia induction. The second group was given 80 mg aprepitant capsules one hour before the surgery, followed by an injection of 2 ml intravenous distilled water after anesthesia induction. The occurrence and severity of PONV, the amount of rescue medication required, and the complete response of patients assessed within 24 h after the surgery.<h4>Results</h4>There were no significant differences in demographic data between the two groups. Patients in the aprepitant group had a significantly lower incidence and severity of nausea (2.5% versus 27.5%), vomiting (5% versus 25%), and required fewer rescue medications (7.5% versus 62.5%) compared to the ondansetron group. Additionally, the aprepitant group showed a higher complete response rate (90% versus 67.5%) in the 0-2 and 12-24 postoperative hours.<h4>Conclusion</h4>According to the findings of this study, aprepitant has demonstrated a greater efficacy in preventing PONV following orthognathic surgery, when compared to ondansetron.<h4>Trial registration</h4>Iranian Registry of Clinical Trials (IRCT code: IRCT20211205053279N3), date of registration: 16/12/2022.",
+      "year": 2023,
+      "journal": "BMC anesthesiology",
+      "authors": "Alam M, Shakeri A, Khorsand A, Nasseri K, Nasseri S."
+    },
+    {
+      "pmcid": "PMC11186684",
+      "pmid": "38899063",
+      "doi": "10.1155/2024/6429874",
+      "title": "Effect of Ondansetron on Postoperative Pain and Vomiting after Acute Appendicitis Surgery: A Placebo-Controlled Double-Blinded Randomized Clinical Trial.",
+      "abstract": "<h4>Background</h4>Common postoperative complications following surgery, particularly acute appendicitis surgery, include postoperative pain and vomiting, which can cause discomfort and delay recovery time.<h4>Methods</h4>A randomized double-blinded placebo-controlled clinical trial was conducted with 80 cases of acute appendicitis of American Society of Anesthesiologists (ASA) physical status I or II and aged 18-60 y/o scheduled for appendectomy under general anesthesia. Patients were randomly divided into two equal groups: group A received 4 mg of ondansetron IV (2 ml) and group B received 2 ml of normal slain IV (placebo). Pain according to VAS, nausea and vomiting according to clinical symptoms, shivering and sedation according to the Bedside Shivering Assessment Scale (BSAS), and the Ramsay Sedation Scale (RSS) at 2, 6, 12, and 24 hours after surgery were evaluated and compared between the groups.<h4>Results</h4>There was a significant decline in the severity of pain only at 2 hours after surgery between the ondansetron and control groups (5.3 ± 1.0 vs. 6.0 ± 1.0; <i>p</i>=0.01), not showing a difference between the groups at 6, 12, and 24 hours after appendectomy. Postoperative nausea and vomiting at 2 (5% vs. 25%; <i>p</i>=0.03) and 6 (7.5% vs. 27.5%; <i>p</i>=0.04) hours after appendectomy in the ondansetron group. At different times, the ondansetron and control groups did not differ in terms of pethidine consumption or sedation.<h4>Conclusions</h4>In conclusion, our study found that ondansetron was effective in reducing postoperative vomiting after acute appendicitis surgery. However, it did not show a clinically significant effect on postoperative pain. This trial is registered with IRCT20230722058883N1.",
+      "year": 2024,
+      "journal": "Pain research & management",
+      "authors": "Khoori M, Mirghaderi P, Azarboo A, Jamil F, Eshraghi N, Baghaei AA."
+    },
+    {
+      "pmcid": "PMC9540995",
+      "pmid": "35778960",
+      "doi": "10.1111/pan.14517",
+      "title": "Intravenous ondansetron reduced nausea but not pruritus following intrathecal morphine in children: Interim results of a randomized, double-blinded, placebo-control trial.",
+      "abstract": "<h4>Study objective</h4>This study's purpose was to determine if ondansetron can prevent pruritus after administration of intrathecal morphine in children, as has been demonstrated in adults.<h4>Design</h4>A double-blinded, randomized placebo-controlled trial.<h4>Setting</h4>Operating room and first 24 h postoperative inpatient stay at an academic children's hospital.<h4>Patients</h4>Forty-six children aged 3-17 years, who received 4-5 mcg/kg intrathecal morphine for urological or orthopedic procedures were included.<h4>Interventions</h4>Children were randomized to receive intravenous ondansetron (treatment) or saline placebo (placebo), prior to intrathecal morphine administration, and q6H for 24 h thereafter. Intraoperative anti-emetics and postoperative rescue treatments for pruritus and nausea were standardized.<h4>Measurements</h4>Patients were interviewed q6H for scored pruritus, nausea, and pain, using standardized scales.<h4>Main results</h4>The trial was terminated for futility after interim analysis. Forty-six children were recruited and 45 completed data collection. No significant difference was found between both groups for incidence of pruritus (requiring treatment) [relative risk (RR) 0.9, 95% CI: 0.7, 1.2], during the first postoperative 24 h. Notably, the incidence of pruritus was 84% overall, much higher than rates in previously published studies. Intravenous ondansetron significantly reduced the incidence of nausea, compared with the placebo group [RR 0.5, 95% CI: 0.3, 0.9].<h4>Conclusions</h4>This study found no evidence for intravenous ondansetron as an effective preventative for pruritus following intrathecal morphine in children. However, this RCT did find that the rate of pruritus following intrathecal morphine administration may be significantly higher than previously thought. Nausea and vomiting (a secondary outcome) were reduced significantly in the treatment group. The negative findings of this study reinforce the potential dangers of extrapolating the drug effects seen in adults onto pediatric patients.",
+      "year": 2022,
+      "journal": "Paediatric anaesthesia",
+      "authors": "Putnam EM, Hong RA, Park JM, Li Y, Leis A, Malviya S."
+    },
+    {
+      "pmcid": "PMC7712529",
+      "pmid": "33267769",
+      "doi": "10.1186/s12871-020-01214-4",
+      "title": "Oral mosapride can provide additional anti-emetic efficacy following total joint arthroplasty under general anesthesia: a randomized, double-blinded clinical trial.",
+      "abstract": "<h4>Background</h4>We sought to determine (1) whether the addition of prophylactic oral mosapride to a protocol including dexamethasone and ondansetron further reduces postoperative nausea and vomiting (PONV) compared with ondansetron alone or the combination of both; (2) whether preemptive application of oral mosapride provides additional clinical benefits for bowel function and appetite, thus improving functional recovery.<h4>Methods</h4>We randomized 240 patients undergoing total hip and knee arthroplasty to receive placebo (Control, n = 80), dexamethasone (10 mg) before anesthesia induction (Dexa, n = 82), or dexamethasone (10 mg) before anesthesia induction as well as oral mosapride (5 mg) before and after surgery (Mosa+Dexa, n = 78). Patients were assessed at 0-6, 6-12, 12-24, and 24-48 h postoperatively. Primary outcomes were incidence and severity of PONV as well as complete response. Secondary outcomes were appetite, time until first defecation and ambulation, patient satisfaction score, and length of hospital stay.<h4>Results</h4>Mosa+Dexa patients showed significantly lower incidence of nausea at 6-12 h (3.8%) and over the entire evaluation period (6.4%), as well as a higher rate of complete response (89.7%) than other patients. Mosa+Dexa patients required less time to achieve first defecation and ambulation, they were hospitalized for shorter time, and they were more satisfied with clinical care.<h4>Conclusion</h4>Addition of oral mosapride further reduced incidence of PONV, especially postoperative nausea, during 6-12 h postoperatively. Moreover, preemptive application of oral mosapride can further improve appetite, bowel function, ambulation and length of hospital stay.<h4>Trial registration</h4>The study protocol was registered at the Chinese Clinical Trial Registry ( ChiCTR1800015896 ), prospectively registered on 27/04/2018.",
+      "year": 2020,
+      "journal": "BMC anesthesiology",
+      "authors": "Xie J, Cai Y, Ma J, Huang Q, Pei F, Pei F."
+    },
+    {
+      "pmcid": "PMC9984261",
+      "pmid": "36874385",
+      "doi": "10.1155/2023/8966501",
+      "title": "The Prophylaxis Effect of Ephedrine on Hemodynamic Variation in Patients Undergoing Percutaneous Nephrolithotomy Surgery with Spinal Anesthesia.",
+      "abstract": "<h4>Background</h4>Performing spinal anesthesia with at least hemodynamic variation and complications is always challenging for anesthesiologists. In this study, we investigated the effect of ephedrine and placebo on hemodynamic changes in patients undergoing percutaneous nephrolithotomy with spinal anesthesia.<h4>Methods</h4>This randomized, double-blind prospective clinical trial was conducted on 120 patients aged 20‒60 years with ASA (American Society of Anesthesiologists) classes I and II. Patients who were candidates for percutaneous nephrolithotomy with spinal anesthesia were divided into intervention (received 1 cc = 5 mg ephedrine) and control groups (received 1 cc normal saline). All vital parameters, including HR (heart rate) and NIBP (noninvasive blood pressure), were recorded perioperatively T0-T25) and finally at the end of surgery time (Tf). The results were analyzed by SPSS software version 23, and a <i>P</i> value ≤0.05 was considered significant.<h4>Results</h4>The mean arterial pressure during surgery between T3 and T9 and the mean heart rate in times of T3-T8 in the intervention group were higher than in the control group, and this difference was statistically significant (<i>P</i> < 0.05). The incidence of hypotension, bradycardia, nausea, and vomiting and the amount of prescribed ephedrine, atropine, and ondansetron in the control group were higher than in the intervention group (<i>P</i>=0.001). Seven patients in the control group and four in the intervention group had shivering, but this difference was not statistically significant (<i>P</i>=0.43).<h4>Conclusion</h4>This study showed the effectiveness of the prescription of 5 mg ephedrine two minutes before changing from the lithotomy position to the supine in maintaining hemodynamic stability, reducing hypotension, bradycardia, nausea, and vomiting, and the amount of prescribed ephedrine, atropine, and ondansetron. <i>Trial Registrations</i>. This trial is registered with IRCT20160430027677N22.",
+      "year": 2023,
+      "journal": "International journal of clinical practice",
+      "authors": "Sane S, Nasiri AA, Bahrami A, Kamalov Z, Hamoud Alshahrani S, Hamoud Alshahrani S, Sajid Abdulabbas H, Darvishzadehdaledari S, Golabi P, Kazemi Haki B."
+    },
+    {
+      "pmcid": "PMC4957928",
+      "pmid": "27449404",
+      "doi": "10.1186/s12871-016-0210-5",
+      "title": "Ramosetron versus ondansetron for postoperative nausea and vomiting in strabismus surgery patients.",
+      "abstract": "<h4>Background</h4>Postoperative nausea and vomiting (PONV) is one of the most common adverse outcomes after strabismus surgery. The primary outcome of this prospective, randomized, double-blind study was to compare the incidences of nausea or vomiting, and patient satisfaction of ondansetron and ramosetron after strabismus surgery under general anesthesia. The secondary outcome was to investigate whether the number of involved extraocular muscles (EOMs) in strabismus surgery was related to PONV.<h4>Methods</h4>One hundred and five patients (aged 18-60 years) undergoing strabismus surgery were allocated randomly to one of the three groups: placebo, ondansetron, or ramosetron. Patients received 2 ml placebo, 4 mg ondansetron, or 0.3 mg ramosetron at the end of surgery. Each of the three groups was subdivided into two subgroups according to the number of EOMs involved in the surgery: subgroup S, single-muscle correction; subgroup M, multiple-muscle correction. The incidences of nausea or vomiting, and patient satisfaction at 2, 24 and 48 h after surgery were analyzed as primary outcome. With regard to subgroups S and M in the placebo, ondansetron and ramosetron groups, incidences of nausea or vomiting, and patient satisfaction at 2, 24 and 48 h after surgery were analyzed as seconadary outcome.<h4>Results</h4>The incidence of nausea was significantly lower in the ramosetron group at 2 h (9.4 %) than in the placebo (45.2 %) and ondansetron (34.7 %) groups (P < 0.05). The incidence of nausea was also significantly lower in the ramosetron group at 24 h than in the other groups (P < 0.05). Patients in the ramosetron group were more satisfied at 2 h (8.11 ± 0.98) and 24 h (8.50 ± 0.67) after surgery than those in the other groups (P < 0.05). With regard to subgroups S and M in the placebo, ondansetron and ramosetron groups, there were no significant differences in either the incidence of nausea or patient satisfaction.<h4>Conclusion</h4>Ramosetron has superior antiemetic activity to ondansetron in adult strabismus surgery patients. The number of EOMs involved in strabismus surgery was not related to the incidence of PONV.<h4>Trial registration</h4>Clinical Research Information Service (CRiS) Identifier: KCT0000688 . Date of registration: 27 February 2013.",
+      "year": 2016,
+      "journal": "BMC anesthesiology",
+      "authors": "Joo J, Park S, Park HJ, Shin SY."
+    },
+    {
+      "pmcid": "PMC4429329",
+      "pmid": "25971957",
+      "doi": "10.1186/1471-2253-15-18",
+      "title": "Prophylactic administration of ondansetron in prevention of intrathecal morphine-induced pruritus and post-operative nausea and vomiting in patients undergoing caesarean section.",
+      "abstract": "<h4>Background</h4>Intrathecal morphine is commonly used for post caesarean analgesia. However, their use is frequently associated with the incidence of troublesome side effects such as nausea, vomiting and pruritus. Various mechanisms have been postulated for the opioid-induced pruritus, with a variety of medications with different mechanisms of actions formulated for the prevention and treatment. But, the results are inconsistent and hence the prevention and treatment of opioid-induced pruritus still remains a challenge. Ondansetron which is antiemetic, non-sedative and has no antianalgesic effect is an antagonist to 5-HT3 receptor, the receptor with which opioids interacts and imparts its effects. Ondansetron, thus, would be an attractive treatment strategy for both opioid-induced pruritus and post-operative nausea and vomiting.<h4>Methods</h4>After the approval from institutional review committee and written consent received from the patient, 50 healthy parturients of ASA I and II physical status undergoing caesarean section under spinal anaesthesia were enrolled for the study. They were randomly categorized into placebo group (2 ml normal saline) and treatment group (2 ml of 4 mg ondansetron), each group containing 25 patients. Pruritus and post-operative nausea and vomiting scores were recorded up to 24 hours after the administration of intrathecal morphine. Statistical analysis was performed using chi-square test.<h4>Results</h4>The incidence, severity and necessity of treatment for pruritus in the treatment group was significantly reduced compared to the placebo group (16% vs 88%). Similarly, the risk of post-operative nausea and vomiting in the treatment group was less compared to the placebo group (8% vs 56%).<h4>Conclusion</h4>Prophylactic administration of ondansetron to parturients receiving intrathecal morphine for post-operative analgesia provides a significant reduction of intrathecal morphine-induced pruritus and nausea and vomiting.<h4>Trial registration</h4>CTRI/2015/01/005362 registered on 07/01/2015 in Clinical Trials Registry-India (ctri.nic.in).",
+      "year": 2015,
+      "journal": "BMC anesthesiology",
+      "authors": "Koju RB, Gurung BS, Dongol Y."
+    },
+    {
+      "pmcid": "PMC3668145",
+      "pmid": "23710881",
+      "doi": "10.1186/1745-6215-14-153",
+      "title": "P6 acupoint stimulation for prevention of postoperative nausea and vomiting in patients undergoing craniotomy: study protocol for a randomized controlled trial.",
+      "abstract": "<h4>Background</h4>The incidence of postoperative nausea and vomiting (PONV) is 50 to 79% after neurosurgery. Our study is designed to evaluate the efficacy of pericardium 6 (P6; also known as Neiguan) acupoint stimulation versus placebo, and versus routine antiemetic for the prevention of PONV after craniotomy, as well as to compare the efficacy of invasive acupuncture with non-invasive transcutaneous electrical nerve stimulation (TENS) on P6.<h4>Methods/design</h4>This is a single-center, prospective, double-blind, five-arm, parallel-group, randomized controlled trial (RCT). All groups will be given routine intravenous ondansetron 8 mg administered before skin closure. Upon regaining consciousness from general anaesthesia, patients will receive one of five interventions: 1) P6 acupuncture bilaterally for 30 minutes, stimulated every 10 minutes to keep de qi sensation; 2) sham acupuncture bilaterally for 30 minutes with no stimulation; 3) P6 stimulation via active TENS electrodes bilaterally for 30 minutes, with stimulation frequency and intensity set to when de qi sensation is felt; 4) sham P6 stimulation via inactive TENS electrode bilaterally for 30 minutes; and 5) usual practice of pharmacological emesis prevention. The incidence of postoperative vomiting during the first 24 hours is the main outcome. Secondary outcomes include: complete response rate, severity of nausea, total rescue metoclopramide dose used and patient satisfaction with PONV management.<h4>Discussion</h4>The results from this study could potentially confirm that P6 acupoint stimulation is an effective adjunct to standard antiemetic drug therapy for the prevention of PONV in patients undergoing craniotomy. Our study may also confirm that conventional acupuncture is more effective than TENS.<h4>Trial registration</h4>This study is registered with the Chinese Clinical Trial Registry: ChiCTR-TRC-13003026.",
+      "year": 2013,
+      "journal": "Trials",
+      "authors": "Lv JQ, Feng RZ, Li N."
+    },
+    {
+      "pmcid": "PMC2077107",
+      "pmid": "8855984",
+      "doi": "10.1038/bjc.1996.499",
+      "title": "Impact of tumour burden on chemotherapy-induced nausea and vomiting.",
+      "abstract": "We investigated how residual tumour burden after cytoreductive surgery was related to the occurrence of acute and delayed nausea and vomiting in 101 ovarian cancer patients receiving their first chemotherapy course. The anti-emetic treatment included ondansetron combined with dexamethasone or placebo. After chemotherapy all patients received ondansetron only for 5 days. Two categories of tumour burden (TB) were formed according to the diameter of the greatest residual tumour (< 2 cm = minimal TB and > or = 2 cm = large TB). Self-reports of nausea and vomiting were obtained for 15 days. Other potential predictor variables were assessed and included in multivariate analyses. Patients with large compared with minimal TB had more delayed emesis, especially on days 2-7. They also had more acute nausea. The aggravating effect associated with large residual TB was more evident in patients > or = 55 years. During the second week after the chemotherapy the occurrence of nausea was higher in patients > or = 55 years than in those < 55 years. This was seen primarily in patients with large residual TB. Predictors for no delayed emesis at all were anti-emetic treatment with dexamethasone, minimal tumour burden, low neuroticism and no history of motion sickness. The increased risk of \"persistent' delayed nausea and vomiting seen in older patients with large tumour burden may have important clinical implications and warrants further attention.",
+      "year": 1996,
+      "journal": "British journal of cancer",
+      "authors": "Hursti TJ, Avall-Lundqvist E, Börjeson S, Fredrikson M, Fürst CJ, Steineck G, Peterson C."
+    }
+  ],
+  "gatekeeper": [
+    {
+      "pmcid": "PMC10717277",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 1
+    },
+    {
+      "pmcid": "PMC11186684",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 16
+    },
+    {
+      "pmcid": "PMC9540995",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 8
+    },
+    {
+      "pmcid": "PMC7712529",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 15
+    },
+    {
+      "pmcid": "PMC9984261",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 3
+    },
+    {
+      "pmcid": "PMC4957928",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 12
+    },
+    {
+      "pmcid": "PMC4429329",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 9
+    },
+    {
+      "pmcid": "PMC3668145",
+      "vorpruefung": "ausgeschlossen",
+      "befund": "",
+      "eingeschlossen": false,
+      "anzahl_treffer": 0
+    },
+    {
+      "pmcid": "PMC2077107",
+      "vorpruefung": "pruefen",
+      "befund": "2x2-Zahlen gedruckt",
+      "eingeschlossen": true,
+      "anzahl_treffer": 5
+    }
+  ],
+  "modellaufrufe_gesamt": 20,
+  "tokens_gesamt": 109205,
+  "retries": [],
+  "protokoll": "## Frage (PICO)\n\n**Forschungsfrage.** Prophylaktisches Ondansetron gegen Placebo zur Prevention von postoperativer Uebelkeit und Erbrechen (PONV) bei Erwachsenen nach Operationen\n\n| Element | Festlegung |\n|---|---|\n| Population | Erwachsene nach Operationen (adults undergoing surgery) |\n| Intervention | Ondansetron |\n| Comparison | Placebo (placebo) |\n| Outcome | Inzidenz von PONV (postoperative nausea and vomiting) |\n\n## Einschlusskriterien\n\n- randomisierte kontrollierte Studie (einzeln oder geclustert) mit Parallelgruppen,\n- Vergleich der Intervention gegen die genannte Kontrolle,\n- beide Armzahlen und beide Ereigniszahlen des Outcomes im Volltext gedruckt,\n- Volltext frei zugaenglich (Europe PMC, Open Access).\n\n## Ausschlusskriterien\n\n- keine Randomisierung oder Crossover ohne auswertbare erste Periode,\n- kein freier Volltext,\n- Outcome nicht als Ereignis pro Arm gedruckt (nur Mittelwerte, nur Prozentangaben ohne Nenner, nur Grafiken),\n- Intervention nur als Kointervention ohne eigenen Arm.\n\n## Primaeres Outcome\n\nDichotomer Endpunkt pro Arm: Inzidenz von PONV (postoperative nausea and vomiting). Gepoolt wird der standardisierte Mittelwertsunterschied (Hedges' g) der 2x2-Konversion aus `meta/convert.py`; als zweite, deskriptive Skala wird ln(OR) mit derselben 2x2-Tafel berichtet.\n\n## Suchstring (vor dem Screening festgelegt)\n\n```\nOPEN_ACCESS:Y AND HAS_FT:Y AND PUB_TYPE:\"Randomized Controlled Trial\" AND TITLE_ABS:(adult* OR patient*) AND TITLE_ABS:(surgery OR surgical OR postoperative OR \"post-operative\") AND TITLE_ABS:ondansetron AND TITLE_ABS:placebo AND TITLE_ABS:(\"postoperative nausea and vomiting\" OR PONV OR \"nausea and vomiting\")\n```\n\n## Geplante Zaehlungen\n\nGefunden (Europe PMC), gescreent (Titel/Abstract), ausgeschlossen mit Grund, im Volltext geprueft, eingeschlossen, davon poolbar, gepoolt. Random-Effects-Modell mit REML-Schaetzer, Hartung-Knapp-Sidak-Intervall, I^2, tau^2, Q, Egger-Test und Leave-one-out.\n",
+  "verzeichnis": "data/meta_nachbau/autonom_e2e_20261210"
+}

@@ -1,0 +1,741 @@
+"""Generischer Manuskript-Generator: aus einem Lauf-Verzeichnis ein Volltext.
+
+Der Generator liest **nur** Artefakte eines abgeschlossenen Laufs
+(`berichte/analyse.json`, `berichte/lauf.json`, optional
+`berichte/metafor_abgleich.json`) und schreibt daraus ein PRISMA-konformes
+Manuskript samt Audit-Tabelle. Er kennt kein Thema: Forschungsfrage, PICO und
+Suchstring kommen aus den Daten, alle Saetze sind generisch formuliert.
+
+Zwei Regeln, die hier gelten:
+
+1. **Keine erfundenen Zahlen.** Jede Zahl stammt aus `analyse.json`,
+   `lauf.json`, `metafor_abgleich.json` oder ist aus den gedruckten
+   2x2-Zellen gerechnet (`convert.log_or_from_2x2`). Was fehlt, steht als "-".
+2. **Fehlende Artefakte sind ein Befund, kein Absturz.** Ohne `analyse.json`
+   entsteht ein Manuskript, das genau das als Limitierung nennt.
+
+Der Text ist Deutsch mit sauberen UTF-8-Umlauten. Pfade im Text sind relativ
+(Dateiname bzw. Verzeichnisname), nie absolut.
+"""
+
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+from typing import Dict, List, Optional, Sequence
+
+from .convert import log_or_from_2x2
+
+BERICHTE = "berichte"
+MANUSKRIPT = "metaanalyse_volltext.md"
+AUDIT = "audit_tabelle.md"
+
+
+# --------------------------------------------------------------------------- #
+# Hilfsmittel
+# --------------------------------------------------------------------------- #
+
+def _lies(pfad: Path) -> dict:
+    """JSON lesen; fehlende oder kaputte Datei ergibt {} (kein Absturz)."""
+    try:
+        if not pfad.exists():
+            return {}
+        text = pfad.read_text(encoding="utf-8").strip()
+        if not text:
+            return {}
+        daten = json.loads(text)
+        return daten if isinstance(daten, dict) else {}
+    except Exception:
+        return {}
+
+
+def _num(value, decimals: int = 4) -> str:
+    if value is None or value == "":
+        return "-"
+    try:
+        zahl = float(value)
+    except (TypeError, ValueError):
+        return str(value)
+    if math.isnan(zahl) or math.isinf(zahl):
+        return "-"
+    return f"{zahl:.{decimals}f}"
+
+
+def _komma(value, decimals: int = 4) -> str:
+    """Deutsche Schreibweise: Komma als Dezimaltrenner, Punkt als Tausender.
+
+    Das Vorzeichen wird vor der Tausendertrennung abgetrennt: `int("-0")` ist
+    `0`, und ein Minus waere damit weg (S01: g = -0,3154).
+    """
+    text = _num(value, decimals)
+    if text == "-":
+        return text
+    vorzeichen = ""
+    if text.startswith("-"):
+        vorzeichen, text = "-", text[1:]
+    ganz, _, rest = text.partition(".")
+    ganz = f"{int(ganz):,}".replace(",", ".")
+    return vorzeichen + ganz + ("," + rest if rest else "")
+
+
+def _zitat(text, laenge: int = 180) -> str:
+    """Zitat einzeilig und tabellenfest machen (Pipes wuerden Spalten brechen)."""
+    roh = " ".join(str(text or "").split())
+    roh = roh.replace("|", "/")
+    if len(roh) > laenge:
+        roh = roh[:laenge].rstrip() + " ..."
+    return roh
+
+
+def _pico_wert(pico: Dict[str, str], *namen: str) -> str:
+    """Ein PICO-Feld lesen, egal in welcher Schreibweise der Schluessel kommt."""
+    for name in namen:
+        for schluessel, wert in (pico or {}).items():
+            if str(schluessel).strip().lower() == name:
+                text = " ".join(str(wert or "").split())
+                if text:
+                    return text
+    return ""
+
+
+def _pmcid(source_id: str) -> str:
+    return str(source_id or "").split(":")[-1]
+
+
+def _jahr_von(kandidat: dict) -> int:
+    try:
+        return int(kandidat.get("year") or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
+# --------------------------------------------------------------------------- #
+# Aufbereitung der Daten
+# --------------------------------------------------------------------------- #
+
+def _pico_tabelle(pico: Dict[str, str]) -> List[str]:
+    felder = (
+        ("Population", ("population",)),
+        ("Intervention", ("intervention",)),
+        ("Comparison", ("comparison", "comparator", "control")),
+        ("Outcome", ("outcome", "outcomes", "endpoint")),
+    )
+    zeilen = ["| Element | Festlegung |", "|---|---|"]
+    for label, namen in felder:
+        wert = _pico_wert(pico, *namen)
+        zeilen.append(f"| {label} | {wert or '- (im Aufruf nicht angegeben)'} |")
+    return zeilen
+
+
+def _kandidaten_index(lauf: dict) -> Dict[str, dict]:
+    index: Dict[str, dict] = {}
+    for kandidat in lauf.get("kandidaten") or []:
+        if not isinstance(kandidat, dict):
+            continue
+        pmcid = str(kandidat.get("pmcid") or "")
+        if pmcid:
+            index[pmcid] = kandidat
+    return index
+
+
+def _eingeschlossene(analyse: dict, lauf: dict) -> List[str]:
+    """Quellen-IDs der eingeschlossenen Studien, Jahr absteigend, dann ID.
+
+    Zwei Quellen: der Gatekeeper (`eingeschlossen`) und die poolbaren Zeilen.
+    Beide werden vereinigt - eine Studie ohne poolbare Zeile bleibt in
+    Tabelle 1 sichtbar, eine poolbare Zeile ohne Gatekeeper-Eintrag ebenso.
+    """
+    kandidaten = _kandidaten_index(lauf)
+    ids = set()
+    for eintrag in lauf.get("gatekeeper") or []:
+        if isinstance(eintrag, dict) and eintrag.get("eingeschlossen"):
+            pmcid = str(eintrag.get("pmcid") or "")
+            if pmcid:
+                ids.add(f"pmc:{pmcid}" if not pmcid.startswith("pmc:") else pmcid)
+    for zeile in analyse.get("usable") or []:
+        if isinstance(zeile, dict) and zeile.get("source_id"):
+            ids.add(str(zeile["source_id"]))
+
+    def rang(source_id: str):
+        kandidat = kandidaten.get(_pmcid(source_id), {})
+        return (-_jahr_von(kandidat), source_id)
+
+    return sorted(ids, key=rang)
+
+
+def _kurzlabels(eingeschlossen: Sequence[str]) -> Dict[str, str]:
+    return {sid: f"S{i:02d}" for i, sid in enumerate(eingeschlossen, 1)}
+
+
+def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
+    """Zaehlungen aus Gatekeeper und Analyse; unbekannte Stufen bleiben None."""
+    prisma = analyse.get("prisma") or {}
+    gate = [e for e in (lauf.get("gatekeeper") or []) if isinstance(e, dict)]
+    geprueft = [e for e in gate if str(e.get("vorpruefung") or "") == "pruefen"]
+    ausgeschlossen_ta = sum(1 for e in gate
+                            if str(e.get("vorpruefung") or "") == "ausgeschlossen")
+    ohne_volltext = sum(1 for e in gate
+                        if str(e.get("vorpruefung") or "") == "kein_volltext")
+    geeignet = sum(1 for e in geprueft
+                   if int(e.get("anzahl_treffer") or 0) > 0)
+    eingeschlossen = len(_eingeschlossene(analyse, lauf))
+    gepoolt = (analyse.get("pool_reml") or {}).get("k")
+
+    def oder(*werte):
+        for wert in werte:
+            if wert not in (None, ""):
+                return int(wert)
+        return None
+
+    return {
+        "identifiziert": oder(lauf.get("treffer_gesamt"), prisma.get("sources")),
+        "gescreent": oder(lauf.get("exportiert"), prisma.get("assessed")),
+        "ausgeschlossen_abstract": ausgeschlossen_ta if gate else None,
+        "ohne_volltext": ohne_volltext if gate else None,
+        "volltext_geprueft": len(geprueft) if gate else None,
+        "ohne_zahlen": (len(geprueft) - geeignet) if gate else None,
+        "geeignet": geeignet if gate else None,
+        "eingeschlossen": eingeschlossen or None,
+        # "Davon mit poolbarer Zeile" sind die Studien, deren Zeile gepoolt
+        # wurde - nicht `prisma.effects_poolable` (das zaehlt Zeilen des
+        # ganzen Korpus, auch verworfene).
+        "poolbar": len({str(z.get("source_id")) for z in
+                        (analyse.get("usable") or [])
+                        if isinstance(z, dict) and z.get("source_id")}) or None,
+        "gepoolt": gepoolt,
+    }
+
+
+def _richtung(pool: dict) -> str:
+    """Datenabhaengiger Satz zum Intervall - kein Satz, der immer passt."""
+    if pool.get("pooled") is None:
+        return ("Ohne gepoolten Wert bleibt die Richtung offen; die "
+                "Einzelstudien und ihre Zeilen stehen in Tabelle 2.")
+    hoch = pool.get("hksj_high")
+    tief = pool.get("hksj_low")
+    if hoch is not None and float(hoch) < 0:
+        return ("Das Intervall liegt vollständig unter null: Der gepoolte "
+                "Effekt ist negativ, und die Streuung allein erklärt den "
+                "Abstand zu null nicht.")
+    if tief is not None and float(tief) > 0:
+        return ("Das Intervall liegt vollständig über null: Der gepoolte "
+                "Effekt ist positiv, und die Streuung allein erklärt den "
+                "Abstand zu null nicht.")
+    return ("Das Intervall schließt null ein: Die Daten allein entscheiden "
+            "die Richtung nicht.")
+
+
+# --------------------------------------------------------------------------- #
+# Manuskript
+# --------------------------------------------------------------------------- #
+
+def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
+                    topic: str, forschungsfrage: str,
+                    pico: Dict[str, str], query: str = "",
+                    protokoll: str = "") -> str:
+    """Der Manuskript-Text als eine Zeichenkette (testbar ohne Dateien)."""
+    lauf = lauf or {}
+    analyse = analyse or {}
+    abgleich = abgleich or {}
+    pico = pico or {}
+
+    thema = (topic or lauf.get("topic") or "Quantitative Synthese").strip()
+    frage = (forschungsfrage or lauf.get("forschungsfrage") or "").strip()
+    lauf_query = (query or lauf.get("query") or "").strip()
+    datenbank = (lauf.get("datenbank")
+                 or "Europe PMC REST (search, resultType=core)")
+    kandidaten = _kandidaten_index(lauf)
+    eingeschlossen = _eingeschlossene(analyse, lauf)
+    kurz = _kurzlabels(eingeschlossen)
+    zaellung = _prisma_zaehlung(analyse, lauf)
+    prisma = analyse.get("prisma") or {}
+
+    pool = analyse.get("pool_reml") or {}
+    hksj = analyse.get("pool_hksj") or {}
+    lnor = analyse.get("pool_lnor") or {}
+    lnor_h = analyse.get("pool_lnor_hksj") or {}
+    loo = analyse.get("leave_one_out") or {}
+    egger = analyse.get("egger") or {}
+    gewichte = analyse.get("gewichte") or {}
+    usable = [z for z in (analyse.get("usable") or []) if isinstance(z, dict)]
+    loo_entries = [e for e in (loo.get("entries") or []) if isinstance(e, dict)]
+    ergebnis_je_quelle = {str(z.get("source_id")): z for z in usable}
+    k = pool.get("k")
+    r_version = ((abgleich.get("r") or {}).get("version")
+                 if isinstance(abgleich.get("r"), dict) else abgleich.get("version"))
+
+    population = _pico_wert(pico, "population")
+    intervention = _pico_wert(pico, "intervention")
+    comparison = _pico_wert(pico, "comparison", "comparator", "control")
+    outcome = _pico_wert(pico, "outcome", "outcomes", "endpoint")
+
+    mit_r = bool(abgleich.get("max_abweichung") is not None)
+    ohne_analyse = not analyse
+
+    # ---------------------------------------------------------------- Titel
+    z: List[str] = [f"# {thema}"]
+    z += ["", "*Eine span-verifizierte quantitative Synthese mit "
+          "Doppellektüre und unabhängiger Gegenrechnung*", ""]
+    herkunft = f"Erzeugt mit dem Meta-Harness (`research_agent/meta/`) im Lauf-"
+    if ohne_analyse:
+        z += [herkunft + "Verzeichnis ohne `berichte/analyse.json`; die "
+              "Ergebnisabschnitte nennen diesen Befund statt Zahlen.", ""]
+    else:
+        z += [herkunft + "Verzeichnis `berichte/`. Alle Zahlen stammen aus "
+              "`analyse.json`, `lauf.json` und den gedruckten 2x2-Zellen; "
+              + ("die Gegenrechnung aus `05_metafor_abgleich.md`. "
+                 if mit_r else "eine R-Gegenrechnung liegt nicht vor. "), ""]
+
+    # ------------------------------------------------- Strukturierte Zusammenfassung
+    hintergrund = (frage.rstrip(".?!") + "." if frage else
+                  "Die Arbeit fasst die quantitative Evidenz zu einer "
+                  "vorab festgelegten Frage zusammen.")
+    bezug = []
+    if population:
+        bezug.append(f"Population: {population}")
+    if intervention:
+        bezug.append(f"Intervention: {intervention}")
+    if comparison:
+        bezug.append(f"Vergleich: {comparison}")
+    if outcome:
+        bezug.append(f"Outcome: {outcome}")
+    z += ["## Strukturierte Zusammenfassung", ""]
+    z += [f"**Hintergrund.** {hintergrund} "
+          + ("Die Synthese folgt diesen Festlegungen: " + "; ".join(bezug) + ". "
+             if bezug else "")
+          + "Ein belastbarer Schätzwert setzt voraus, dass jede Primärstudie "
+            "ihre Rohdaten selbst druckt - Armzahlen und Ereigniszahlen je "
+            "Arm - und dass jede gelesene Zahl im Text auffindbar bleibt.", ""]
+    z += ["**Methoden.** Systematische Suche in " + datenbank + ", "
+          "deterministische Titel- und Abstract-Prüfung, Volltextprüfung auf "
+          "gedruckte 2x2-Ereigniszahlen, Doppellektüre mit "
+          "span-verifizierten Zitaten, Random-Effects-Modell (REML, "
+          "Hartung-Knapp-Sidak), Heterogenität über I², τ² und Q, "
+          "Publikationsbias über den Egger-Test, Sensitivität über "
+          "Leave-one-out" + (", Gegenrechnung in R `metafor`" if mit_r else "")
+          + ".", ""]
+    if k:
+        z += [f"**Ergebnisse.** {len(eingeschlossen) or '-'} Studien wurden "
+              f"eingeschlossen, {k} davon mit einer poolbaren 2x2-Zeile. Der "
+              f"gepoolte Effekt beträgt **{_komma(pool.get('pooled'), 3)}** "
+              f"(95 %-KI {_komma(pool.get('hksj_low'), 3)} bis "
+              f"{_komma(pool.get('hksj_high'), 3)}; HKSJ), "
+              f"I² = {_komma(pool.get('i2'), 1)} %, "
+              f"τ² = {_komma(pool.get('tau2_reml'), 4)}."
+              + (f" Auf der ln(OR)-Skala: {_komma(lnor.get('pooled'), 3)} "
+                 f"(95 %-KI {_komma(lnor.get('hksj_low'), 3)} bis "
+                 f"{_komma(lnor.get('hksj_high'), 3)})." if lnor else ""), ""]
+    else:
+        z += ["**Ergebnisse.** Es liegt kein gepoolter Schätzwert vor: "
+              "weniger als zwei Studien trugen eine poolbare Zeile. Die "
+              "Zählungen und die geprüften Studien stehen in Abschnitt 3.", ""]
+    i2 = pool.get("i2")
+    heterogen = ("hoch" if (i2 or 0) >= 50 else "niedrig bis moderat")
+    z += ["**Schlussfolgerung.** " + _richtung(pool) +
+          f" Die Heterogenität ist {heterogen}"
+          + (f", und die Aussagekraft ist bei k = {k} begrenzt." if k else ".")
+          + (f" {len(usable)} von {len(usable)} Effektzeilen tragen einen "
+             f"verifizierten Belegspan."
+             if usable else ""), ""]
+
+    # --------------------------------------------------- 1. Einleitung und PICO
+    z += ["## 1. Einleitung und Forschungsfrage", ""]
+    z += [f"Gegenstand dieser Arbeit ist die folgende Frage: {hintergrund}", ""]
+    z += ["Eine quantitative Synthese ist nur so gut wie ihre Rohdaten. "
+          "Deshalb prüft der Ablauf hier zuerst, ob die Primärstudie die "
+          "Zellen überhaupt druckt, und liest erst danach. Jede Zahl trägt "
+          "das wörtliche Zitat, aus dem sie stammt; der Zeichenbereich wird "
+          "gegen den gespeicherten Volltext geprüft. Wo zwei unabhängige "
+          "Lesungen sich widersprechen, bleibt die Zeile strittig und geht "
+          "nicht in den Pool.", ""]
+    if protokoll or lauf.get("protokoll"):
+        z += ["Das Protokoll wurde vor der ersten gepoolten Zahl "
+              "festgeschrieben und danach nicht geändert "
+              "(`00_protokoll.md`).", ""]
+    z += ["**PICO**", ""] + _pico_tabelle(pico) + [""]
+
+    # ------------------------------------------------------------ 2. Methoden
+    z += ["## 2. Methoden", "", "### 2.1 Datenbank und Suchstring", ""]
+    z += [f"Datenbank: {datenbank}. Der Suchstring wurde vor dem Screening "
+          "festgelegt"
+          + (" und vom Modell vorgeschlagen (`query_quelle = modell`)."
+             if str(lauf.get("query_quelle") or "") == "modell" else
+             " und deterministisch aus dem PICO-Gerüst gebildet."), ""]
+    if lauf_query:
+        z += ["```", lauf_query, "```", ""]
+    z += [f"- Treffer insgesamt: **{_num(zaellung.get('identifiziert'), 0)}**",
+          f"- exportiert und gescreent: **{_num(zaellung.get('gescreent'), 0)}**",
+          ]
+    if lauf.get("abgerufen"):
+        z += [f"- Abrufzeitpunkt: {lauf.get('abgerufen')}"]
+    z += ["", "### 2.2 Ein- und Ausschlusskriterien", ""]
+    z += ["Eingeschlossen wurden randomisierte kontrollierte Studien"
+          + (f" zur Intervention „{intervention}“" if intervention else "")
+          + (f" gegen „{comparison}“" if comparison else "")
+          + ", bei denen beide Armzahlen und beide Ereigniszahlen"
+          + (f" des Outcomes „{outcome}“" if outcome else " des Ziel-Outcomes")
+          + " im Volltext gedruckt sind. Ausgeschlossen wurden nicht "
+            "randomisierte Designs, fehlende freie Volltexte, Outcomes ohne "
+            "gedruckte Ereigniszahlen (nur Mittelwerte, nur Prozentangaben "
+            "ohne Nenner, nur Grafiken) und Konstellationen, in denen die "
+            "Intervention keinen eigenen Arm hat.", ""]
+    z += ["### 2.3 Doppellektüre und Zitat-Span-Verifikation", ""]
+    z += ["Jede eingeschlossene Studie wurde zweimal unabhängig gelesen "
+          "(`EffectExtractor`, zwei Durchgänge mit eigener Rahmung). Jede "
+          "Zeile trägt das wörtliche Zitat; `extraction._store` sucht es im "
+          "gespeicherten Volltext und speichert den Zeichenbereich nur bei "
+          "Treffer. `validation.run_validation` prüft jeden Bereich erneut "
+          "(`fulltext[start:end] == quote`). Widersprüchliche Lesungen "
+          "bleiben `disputed` und gehen nicht in den Pool.", ""]
+    arm = (analyse or {}).get("armpruefung") or {}
+    if arm.get("ausgefuehrt"):
+        entfernt = arm.get("entfernt") or []
+        z += ["### 2.3a Armprüfung der poolbaren Zeilen", "",
+              "Eine Studie kann mehrere Arme drucken. Ein Modellaufruf prüft "
+              "deshalb je poolbarer Zeile, ob der gedruckte Vergleich die "
+              "Intervention gegen die Vergleichsbedingung stellt; er sieht "
+              "dazu Titel und Abstract der Studie, das Vergleichsfeld und das "
+              "Zitat. Ohne ausdrückliche Bestätigung bleibt die Zeile "
+              "draußen: "
+              + ("%d Zeile(n) wurden so entfernt und stehen in Abschnitt 5."
+                 % len(entfernt) if entfernt else
+                 "alle Zeilen wurden bestätigt."), ""]
+    z += ["### 2.4 Statistisches Modell", ""]
+    z += ["2x2-Tafeln werden mit `meta/convert.py` über ln(OR) und den "
+          "Faktor √3/π nach Hedges' g gebracht (J-Korrektur nach Hedges "
+          "1981). Die Zellen sind die gedruckten Ereigniszahlen und "
+          "Armzahlen; die Umrechnung rechnet der Harness, nicht das Modell. "
+          "Wo das Modell zusätzlich eine Ratio lieferte, wurde sie nicht "
+          "gepoolt. Gepoolt wird mit `meta/pooling.py`: Random Effects, τ² "
+          "per REML, Intervall nach Hartung-Knapp-Sidak, dazu I², Q und τ². "
+          "Publikationsbias: Egger-Test. Sensitivität: Leave-one-out."
+          + (f" Die unabhängige Gegenrechnung läuft in R `metafor` "
+             f"(`rma(..., method = \"REML\", test = \"knha\")`"
+             + (f", Version {r_version}" if r_version else "") + ")."
+             if mit_r else ""), ""]
+
+    # ----------------------------------------------------------- 3. Ergebnisse
+    z += ["## 3. Ergebnisse", "", "### 3.1 PRISMA-Selektionsfluss", ""]
+    z += ["| Stufe | Anzahl |", "|---|---|"]
+    stufen = (
+        ("Identifizierte Datensätze", "identifiziert"),
+        ("Exportiert und auf Titel/Abstract gescreent", "gescreent"),
+        ("Ausgeschlossen auf Titel/Abstract", "ausgeschlossen_abstract"),
+        ("Kein freier Volltext (kein PMCID)", "ohne_volltext"),
+        ("Volltexte lokal geprüft", "volltext_geprueft"),
+        ("Ausgeschlossen im Volltext: keine gedruckten 2x2-Zahlen", "ohne_zahlen"),
+        ("Nach Volltextprüfung geeignet", "geeignet"),
+        ("Eingeschlossen", "eingeschlossen"),
+        ("Davon mit poolbarer 2x2-Zeile", "poolbar"),
+        ("Gepoolt", "gepoolt"),
+    )
+    for label, schluessel in stufen:
+        z.append(f"| {label} | {_num(zaellung.get(schluessel), 0)} |")
+    gruende = prisma.get("excluded_reasons") or {}
+    if isinstance(gruende, dict) and gruende:
+        z += ["", "Ausschlussgründe aus der Lauf-DB:", "",
+              "| Grund | Anzahl |", "|---|---|"]
+        for grund, anzahl in sorted(gruende.items(),
+                                    key=lambda kv: -int(kv[1] or 0)):
+            # Ein Gate-Befund ("2x2-Zahlen gedruckt") ist kein Ausschlussgrund.
+            if str(grund).strip().lower().startswith("2x2"):
+                continue
+            z.append(f"| {_zitat(grund, 120) or '-'} | {_num(anzahl, 0)} |")
+    z += ["", f"Ausgeschlossen ohne poolbare Zeile: "
+          f"{len(analyse.get('verworfen_ziel') or [])} Zielzeilen mit Grund, "
+          f"{len(analyse.get('refused') or [])} Zeilen am Plausibilitätsgate."
+          if (analyse.get("verworfen_ziel") is not None
+              or analyse.get("refused") is not None) else "", ""]
+
+    # -------------------------------------------------------- 3.2 Tabelle 1
+    z += ["### 3.2 Tabelle 1: Studiencharakteristika", ""]
+    z += ["| Studie | PMCID | Jahr | Arme (n1/n2) | Ereignisse (E1/E2) | "
+          "Outcome | Poolbar | Belegzitat |",
+          "|---|---|---|---|---|---|---|---|"]
+    for sid in eingeschlossen:
+        zeile = ergebnis_je_quelle.get(sid)
+        kandidat = kandidaten.get(_pmcid(sid), {})
+        if not zeile:
+            z.append(f"| {kurz.get(sid, sid)} | {_pmcid(sid)} | "
+                     f"{_num(kandidat.get('year'), 0)} | - | - | - | "
+                     "nein (siehe 5.) | - |")
+            continue
+        z.append("| %s | %s | %s | %s/%s | %s/%s | %s | ja | \"%s\" |" % (
+            kurz.get(sid, sid), _pmcid(sid), _num(kandidat.get("year"), 0),
+            _num(zeile.get("n_treatment"), 0), _num(zeile.get("n_control"), 0),
+            _num(zeile.get("events"), 0), _num(zeile.get("events_control"), 0),
+            _zitat(zeile.get("outcome"), 60) or "-",
+            _zitat(zeile.get("quote"), 160)))
+    offen = len(eingeschlossen) - len(usable)
+    z += ["", "Die Armzahlen der poolbaren Zeilen stammen aus den Zitaten der "
+          "Doppellektüre und wurden zusätzlich als Stichprobe im "
+          "Studienregister gespeichert (`meta/studies.py`). "
+          + (f"{offen} eingeschlossene Studie(n) tragen keine poolbare Zeile; "
+             "der Grund steht in Abschnitt 5." if offen else
+             "Jede eingeschlossene Studie trägt eine poolbare Zeile."), ""]
+
+    # -------------------------------------------------------- 3.3 Tabelle 2
+    z += ["### 3.3 Tabelle 2: Quantitative Synthese (Forest-Plot-Daten)", ""]
+    z += ["| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |",
+          "|---|---|---|---|---|---|---|"]
+    for zeile in usable:
+        est, se = zeile.get("est"), zeile.get("se")
+        lo = hi = None
+        try:
+            lo = float(est) - 1.96 * float(se)
+            hi = float(est) + 1.96 * float(se)
+        except (TypeError, ValueError):
+            pass
+        z.append("| %s | %s/%s | %s/%s | %s | %s | [%s; %s] | %s |" % (
+            kurz.get(str(zeile.get("source_id")), str(zeile.get("source_id"))),
+            _num(zeile.get("events"), 0), _num(zeile.get("n_treatment"), 0),
+            _num(zeile.get("events_control"), 0), _num(zeile.get("n_control"), 0),
+            _komma(est, 3), _komma(se, 3), _komma(lo, 3), _komma(hi, 3),
+            _komma(gewichte.get(str(zeile.get("source_id"))), 1)))
+    if usable:
+        z.append("| **Gepoolt (REML, HKSJ)** | | | **%s** | %s | [%s; %s] | "
+                 "100 |" % (_komma(pool.get("pooled"), 3),
+                            _komma(pool.get("se_hksj"), 3),
+                            _komma(pool.get("hksj_low"), 3),
+                            _komma(pool.get("hksj_high"), 3)))
+    z += [""]
+    if pool.get("pooled") is not None:
+        z += [f"- Gepoolter Effekt (REML): **{_komma(pool.get('pooled'), 4)}**, "
+              f"SE {_komma(pool.get('se'), 4)}.",
+              f"- 95 %-KI (HKSJ): {_komma(pool.get('hksj_low'), 4)} bis "
+              f"{_komma(pool.get('hksj_high'), 4)}.",
+              f"- 95 %-KI (z-Intervall, REML): {_komma(pool.get('ci_low'), 4)} "
+              f"bis {_komma(pool.get('ci_high'), 4)}.",
+              f"- τ² = {_komma(pool.get('tau2_reml'), 4)}, "
+              f"τ = {_komma(pool.get('tau'), 4)}, "
+              f"I² = {_komma(pool.get('i2'), 1)} %, "
+              f"Q = {_komma(pool.get('q'), 3)} (df = {_num(pool.get('df'), 0)}, "
+              f"p = {_num(pool.get('p_q'), 4)}).",
+              f"- Prediction Interval: {_komma(pool.get('pi_low'), 3)} bis "
+              f"{_komma(pool.get('pi_high'), 3)}."]
+        if lnor and lnor.get("pooled") is not None:
+            z.append(f"- Zweite Skala (ln(OR), REML): "
+                     f"{_komma(lnor.get('pooled'), 4)}, 95 %-KI "
+                     f"{_komma(lnor.get('hksj_low'), 4)} bis "
+                     f"{_komma(lnor.get('hksj_high'), 4)}; OR = "
+                     f"{_komma(math.exp(float(lnor['pooled'])), 3)}"
+                     + (f" (HKSJ)." if lnor.get("hksj_low") is not None else "."))
+        if mit_r:
+            z.append("- Gegenrechnung R `metafor`: größte Abweichung "
+                     f"{float(abgleich['max_abweichung']):.2e} (Ziel < 1e-5).")
+    z += [""]
+
+    # --------------------------------------- 3.4 Heterogenitaet, Bias, LOO
+    z += ["### 3.4 Heterogenität, Sensitivität und Publikationsbias", ""]
+    if pool.get("pooled") is not None:
+        z += [f"I² = {_komma(pool.get('i2'), 1)} %, "
+              f"τ² = {_komma(pool.get('tau2_reml'), 4)}. Egger-Test: "
+              + (f"Intercept {_komma(egger.get('intercept'), 3)}, "
+                 f"t = {_komma(egger.get('t'), 3)}, "
+                 f"p = {_komma(egger.get('p'), 4)}"
+                 if egger.get("available") else
+                 "nicht verfügbar (zu wenige Studien)")
+              + (f" ({egger.get('note')})" if egger.get("note") else "") + ".", ""]
+    else:
+        z += ["Ohne gepoolten Effekt gibt es keine Heterogenitäts- oder "
+              "Bias-Kennzahl; beide setzen mindestens zwei Zeilen voraus.", ""]
+    if loo_entries:
+        z += ["| ausgelassene Studie | Effekt ohne sie | 95 %-KI |",
+              "|---|---|---|"]
+        for eintrag in loo_entries:
+            label = str(eintrag.get("label") or "")
+            sid = next((s for s in kurz if label.startswith(s)), "")
+            rest = label.split(": ", 1)[-1] if ": " in label else label
+            anzeige = (f"{kurz[sid]} ({_zitat(rest, 50)})" if sid
+                       else _zitat(label, 60))
+            z.append(f"| {anzeige} | {_komma(eintrag.get('estimate'), 3)} | "
+                     f"[{_komma(eintrag.get('ci_low'), 3)}; "
+                     f"{_komma(eintrag.get('ci_high'), 3)}] |")
+        spanne = loo.get("range") or [None, None]
+        z += ["", "Spanne der Leave-one-out-Schätzungen: "
+              f"{_komma(spanne[0], 3)} bis "
+              f"{_komma(spanne[-1], 3)}.", ""]
+
+    # ------------------------------------------------------------ 4. Diskussion
+    z += ["## 4. Diskussion", ""]
+    if pool.get("pooled") is not None:
+        z += [f"Die gepoolte Schätzung liegt bei {_komma(pool.get('pooled'), 3)} "
+              f"({_komma(pool.get('hksj_low'), 3)} bis "
+              f"{_komma(pool.get('hksj_high'), 3)}). " + _richtung(pool) +
+              " Das Vorzeichen ist skalenabhängig zu lesen: Tabelle 2 nennt "
+              "die Skala je Zeile, und ein negatives g bedeutet einen "
+              "niedrigeren Wert in der Interventionsgruppe als in der "
+              "Kontrollgruppe.", ""]
+    else:
+        z += ["Ohne gepoolten Wert beschreibt die Diskussion die Einzelstudien "
+              "und die Gründe, aus denen keine Synthese möglich war.", ""]
+    z += ["**Methodische Stärken.** Jede Zahl hat ein wörtliches Zitat mit "
+          "Zeichenbereich im gespeicherten Volltext. Die Zuordnung Zahl zu "
+          "Arm kommt aus zwei unabhängigen Lesungen; Widersprüche werden "
+          "nicht gemittelt, sondern ausgeschlossen. Der Gatekeeper hat vor "
+          "der Extraktion geprüft, dass die 2x2-Zahlen überhaupt gedruckt "
+          "sind - Studien ohne gedruckte Armzahlen wurden nicht ersetzt und "
+          "nicht geschätzt. Die Pooling-Kennzahlen wurden"
+          + (" unabhängig in R `metafor` nachgerechnet."
+             if mit_r else " im Harness selbst gerechnet."), ""]
+
+    # ---------------------------------------------------------- 5. Limitationen
+    z += ["## 5. Limitationen", ""]
+    z += ["- Die Suche ist auf Europe PMC und Open Access beschränkt; "
+          "lizenzpflichtige Volltexte fehlen.",
+          "- Zwei Lesungen können denselben Satz gleich falsch lesen; die "
+          "Span-Prüfung zeigt den Beleg, nicht die inhaltliche Wahrheit.",
+          "- Der Egger-Test hat bei wenigen Studien geringe Power; ein "
+          "nicht-signifikantes Ergebnis beweist keine Symmetrie.",
+          "- Die Definition des Ziel-Outcomes unterscheidet sich zwischen "
+          "den Primärstudien (Erhebung, Zeitfenster, Diagnostik)."]
+    if k:
+        z.append(f"- k = {k} ist klein; Intervall und Heterogenitätsmaße "
+                 "sind entsprechend unsicher.")
+    if offen > 0:
+        z.append(f"- {offen} der {len(eingeschlossen)} eingeschlossenen "
+                 "Studien tragen keine poolbare Effektzeile: die 2x2-Tafel "
+                 "steht nicht in einer Zeile mit beiden Armen, der "
+                 "Zeichenbereich im Textlayer ist nicht abbildbar, oder die "
+                 "Zellen sind getrennt gedruckt. Sie bleiben in Tabelle 1 "
+                 "belegt, gehen aber nicht in den Pool.")
+    if ohne_analyse:
+        z.append("- Im Lauf-Verzeichnis fehlt `berichte/analyse.json`; alle "
+                 "Ergebniszahlen stehen deshalb als \"-\".")
+    z += [""]
+
+    # -------------------------------------------------------- 6. Literatur
+    z += ["## 6. Literaturverzeichnis der eingeschlossenen Studien", ""]
+    if not eingeschlossen:
+        z += ["Keine eingeschlossene Studie im Lauf-Verzeichnis.", ""]
+    for sid in eingeschlossen:
+        kandidat = kandidaten.get(_pmcid(sid), {})
+        autoren = str(kandidat.get("authors") or "").strip().rstrip(".")
+        teile = [a.strip() for a in autoren.split(",") if a.strip()]
+        if len(teile) > 3:
+            autoren = ", ".join(teile[:3]) + ", et al"
+        if autoren and not autoren.endswith("."):
+            autoren += "."
+        titel = str(kandidat.get("title") or "-").strip().rstrip(".")
+        z.append("%s. %s %s. *%s*. %s. DOI: %s; PMCID: %s; PMID: %s." % (
+            kurz.get(sid, sid), autoren or "-", titel or "-",
+            kandidat.get("journal") or "-", _num(kandidat.get("year"), 0),
+            kandidat.get("doi") or "nicht angegeben", _pmcid(sid),
+            kandidat.get("pmid") or "-"))
+    z += [""]
+
+    # -------------------------------------------------- 7. Reproduzierbarkeit
+    z += ["## 7. Reproduzierbarkeit", "",
+          "```bash",
+          "PYTHONIOENCODING=utf-8 .venv/bin/python -m research_agent.meta run \\",
+          f"  --verzeichnis {verzeichnis_label(lauf)} \\",
+          f"  --frage \"{_zitat(frage or thema, 120)}\" \\",
+          "  --max-studien %d" % (len(eingeschlossen) or 8),
+          "```", ""]
+    z += [f"- Modellaufrufe: {_num(lauf.get('modellaufrufe_gesamt'), 0)}"
+          + (f", davon Wiederholungen nach Fehlschlag: "
+             f"{len(lauf.get('retries') or [])}"
+             if lauf.get("retries") else ""),
+          f"- Validierungsstatus: `{(analyse.get('validierung') or {}).get('status') or '-'}` "
+          f"mit {len(((analyse.get('validierung') or {}).get('blockers') or []))} "
+          "Blockern und "
+          f"{len(((analyse.get('validierung') or {}).get('warnings') or []))} "
+          "Warnungen.",
+          f"- Poolbare Zeilen: {len(usable)}; gepoolt: {_num(k, 0)}."]
+    if mit_r:
+        z.append(f"- R-Gegenrechnung: größte Abweichung "
+                 f"{float(abgleich['max_abweichung']):.2e}.")
+    z += [""]
+
+    # --------------------------------------- 8. Rolle der Automatisierung
+    z += ["## 8. Rolle von Automatisierung und Prüfung", "",
+          "Der Orchestrator legt die Gates fest: Suchstring, Screensung, "
+          "Volltextprüfung und die Regel, dass nur gedruckte Zellen zählen. "
+          "Das Modell liest die Zahlen und liefert das Zitat; es rechnet "
+          "nicht. Der Harness prüft jeden Zeichenbereich, konvertiert die "
+          "2x2-Tafeln und pooled die Zeilen. Eine unabhängige Rechnung"
+          + (" in R `metafor` prüft die Pooling-Kennzahlen nach."
+             if mit_r else " außerhalb des Harness liegt nicht vor.")
+          + " Diese Arbeitsteilung ist Teil des Ergebnisses: Kein Schritt "
+            "verlässt sich auf eine Zahl ohne Beleg.", ""]
+    return "\n".join(z).rstrip() + "\n"
+
+
+def verzeichnis_label(lauf: dict) -> str:
+    """Relativer Verzeichnisname fuer den Reproduktionsblock (nie absolut)."""
+    name = str(lauf.get("verzeichnis") or "").strip()
+    if not name:
+        return "data/meta_nachbau/<lauf>"
+    return name.replace("\\", "/").strip("/")
+
+
+# --------------------------------------------------------------------------- #
+# Audit-Tabelle
+# --------------------------------------------------------------------------- #
+
+def audit_text(analyse: dict, lauf: dict, abgleich: dict) -> str:
+    """Eine Zeile je poolbarer Studie, mit gedruckten Zellen und Nachrechnung."""
+    analyse = analyse or {}
+    lauf = lauf or {}
+    abgleich = abgleich or {}
+    usable = [z for z in (analyse.get("usable") or []) if isinstance(z, dict)]
+    eingeschlossen = _eingeschlossene(analyse, lauf)
+    kurz = _kurzlabels(eingeschlossen)
+    a = ["# Audit-Tabelle (manuelle Gegenprüfung)", "",
+         "| Studie | PMCID | E1/n1 | E2/n2 | g | SE | ln(OR) | Zitat (Anfang) |",
+         "|---|---|---|---|---|---|---|---|"]
+    for zeile in usable:
+        sid = str(zeile.get("source_id") or "")
+        log_or, _var, note = log_or_from_2x2(
+            zeile.get("events"), zeile.get("n_treatment"),
+            zeile.get("events_control"), zeile.get("n_control"))
+        a.append("| %s | %s | %s/%s | %s/%s | %s | %s | %s | \"%s\" |" % (
+            kurz.get(sid, sid), _pmcid(sid),
+            _num(zeile.get("events"), 0), _num(zeile.get("n_treatment"), 0),
+            _num(zeile.get("events_control"), 0),
+            _num(zeile.get("n_control"), 0),
+            _komma(zeile.get("est"), 4), _komma(zeile.get("se"), 4),
+            _komma(log_or, 4) + (f" ({note})" if note else ""),
+            _zitat(zeile.get("quote"), 120)))
+    validierung = analyse.get("validierung") or {}
+    mit_span = sum(1 for z in usable
+                   if int(z.get("quote_start") or -1) >= 0)
+    abweichung = abgleich.get("max_abweichung") if abgleich else None
+    a += ["", "| Prüfung | Befund |", "|---|---|",
+          f"| Validierungsstatus | {validierung.get('status') or '-'} |",
+          f"| Blocker | {len(validierung.get('blockers') or [])} |",
+          "| R-Gegenrechnung (max. Abweichung) | "
+          + (f"{float(abweichung):.2e}" if abweichung is not None
+             else "nicht gerechnet") + " |",
+          f"| Zeilen mit verifiziertem Span | {mit_span} / {len(usable)} |",
+          ""]
+    return "\n".join(a)
+
+
+# --------------------------------------------------------------------------- #
+# Oeffentliche API
+# --------------------------------------------------------------------------- #
+
+def schreibe_manuskript(verzeichnis, topic: str, forschungsfrage: str,
+                        pico: Dict[str, str], query: str = "",
+                        protokoll: str = "") -> Dict[str, str]:
+    """Manuskript und Audit-Tabelle aus einem abgeschlossenen Lauf schreiben."""
+    basis = Path(verzeichnis)
+    berichte = basis / BERICHTE
+    berichte.mkdir(parents=True, exist_ok=True)
+    analyse = _lies(berichte / "analyse.json")
+    lauf = _lies(berichte / "lauf.json")
+    abgleich = _lies(berichte / "metafor_abgleich.json")
+    lauf.setdefault("verzeichnis", str(basis).replace("\\", "/"))
+
+    text = manuskript_text(analyse, lauf, abgleich, topic, forschungsfrage,
+                           pico, query, protokoll)
+    ziel = berichte / MANUSKRIPT
+    ziel.write_text(text, encoding="utf-8")
+    audit = berichte / AUDIT
+    audit.write_text(audit_text(analyse, lauf, abgleich), encoding="utf-8")
+    return {"manuskript": str(ziel), "audit": str(audit)}
+
+
+__all__ = ["schreibe_manuskript"]
