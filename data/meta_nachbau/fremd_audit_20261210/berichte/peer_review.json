@@ -5,7 +5,7 @@
     "forschungsfrage": "What is the impact of continuous perioperative esketamine infusion on postoperative delirium in older adults undergoing elective non-cardiac surgery?",
     "pico": {
       "population": "Older adults undergoing elective non-cardiac surgery",
-      "intervention": "Continuous infusion of esketamine",
+      "intervention": "Continuous infusion of esketamine (intraoperative and/or postoperative)",
       "comparison": "Placebo (saline)",
       "outcome": "Overall incidence of postoperative delirium within the first three days after surgery"
     },
@@ -152,30 +152,45 @@
       "zuordnung": "Autorennamen im Volltextkopf",
       "volltext": "PMC10318106.txt",
       "doppellektuere": {
-        "aufrufe": 2,
-        "zeilen": 8,
+        "aufrufe": 3,
+        "zeilen": 14,
         "hinweis": ""
+      },
+      "rekonstruktion": {
+        "ok": false,
+        "grund": "mehrere Tabellenzeilen fuer das Outcome (4) - Zuordnung nicht eindeutig"
       }
     },
     {
       "label": "Chao-Bang Ma, 2024",
       "pmcid": "PMC11609288",
-      "e1": null,
-      "n1": 130.0,
-      "e2": null,
-      "n2": 130.0,
+      "e1": 11,
+      "n1": 130,
+      "e2": 14,
+      "n2": 130,
       "effekt": null,
-      "se": null,
-      "span_ok": false,
+      "se": 0.2328145271752021,
+      "span_ok": true,
       "vergleich_ok": true,
-      "status": "nicht verifiziert",
+      "status": "rekonstruiert",
       "zuordnung": "Autorennamen im Volltextkopf",
       "volltext": "PMC11609288.txt",
       "doppellektuere": {
-        "aufrufe": 2,
-        "zeilen": 18,
+        "aufrufe": 3,
+        "zeilen": 19,
         "hinweis": ""
-      }
+      },
+      "rekonstruktion": {
+        "ok": true,
+        "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+      },
+      "rekonstruiert": true,
+      "beleg": "| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |",
+      "span_start": 19256,
+      "beleg_art": "Rekonstruktion aus Primaervolltext",
+      "g_nachgerechnet": -0.1466090102871953,
+      "lnor_nachgerechnet": -0.26669535882205286,
+      "est": -0.1466090102871953
     },
     {
       "label": "Zhu, Youzhuang, 2026",
@@ -205,30 +220,45 @@
       "zuordnung": "Autorennamen im Volltextkopf",
       "volltext": "PMC11495772.txt",
       "doppellektuere": {
-        "aufrufe": 3,
-        "zeilen": 20,
+        "aufrufe": 2,
+        "zeilen": 13,
         "hinweis": ""
+      },
+      "rekonstruktion": {
+        "ok": false,
+        "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
       }
     },
     {
       "label": "Honglin Fu, 2025",
       "pmcid": "PMC12335161",
-      "e1": null,
-      "n1": 53.0,
-      "e2": null,
-      "n2": 53.0,
+      "e1": 0,
+      "n1": 53,
+      "e2": 4,
+      "n2": 53,
       "effekt": null,
-      "se": null,
-      "span_ok": false,
+      "se": 0.8230406382249129,
+      "span_ok": true,
       "vergleich_ok": true,
-      "status": "nicht verifiziert",
+      "status": "rekonstruiert",
       "zuordnung": "Autorennamen im Volltextkopf",
       "volltext": "PMC12335161.txt",
       "doppellektuere": {
         "aufrufe": 3,
         "zeilen": 30,
         "hinweis": ""
-      }
+      },
+      "rekonstruktion": {
+        "ok": true,
+        "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+      },
+      "rekonstruiert": true,
+      "beleg": "| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |",
+      "span_start": 20319,
+      "beleg_art": "Rekonstruktion aus Primaervolltext",
+      "g_nachgerechnet": -1.2451698370517763,
+      "lnor_nachgerechnet": -2.2749335616635356,
+      "est": -1.2451698370517763
     },
     {
       "label": "Zhaojun Jing, 2024",
@@ -245,27 +275,440 @@
       "zuordnung": "Autorennamen im Volltextkopf",
       "volltext": "PMC10943442.txt",
       "doppellektuere": {
-        "aufrufe": 3,
-        "zeilen": 3,
+        "aufrufe": 2,
+        "zeilen": 2,
         "hinweis": ""
+      },
+      "rekonstruktion": {
+        "ok": false,
+        "grund": "keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen"
       }
     }
   ],
   "kennzahlen": {
     "g": {
-      "k": 0
+      "k": 2,
+      "method": "reml",
+      "pooled": -0.41224860005348735,
+      "ci_low": -1.334192302534174,
+      "ci_high": 0.5096951024271994,
+      "fixed": -0.2279990867289766,
+      "fixed_ci_low": -0.667086537049916,
+      "fixed_ci_high": 0.21108836359196284,
+      "q": 1.6495877128163563,
+      "df": 1,
+      "p_q": 0.1990150548677814,
+      "i2": 39.378791910816865,
+      "h2": 1.6495877128163563,
+      "tau2": 0.23761869693409784,
+      "tau2_reml": 0.23761859305283795,
+      "tau": 0.48746137596002204,
+      "pi_low": null,
+      "pi_high": null,
+      "rows": [
+        {
+          "label": "Chao-Bang Ma, 2024",
+          "pmcid": "PMC11609288",
+          "e1": 11,
+          "n1": 130,
+          "e2": 14,
+          "n2": 130,
+          "effekt": null,
+          "se": 0.2328145271752021,
+          "span_ok": true,
+          "vergleich_ok": true,
+          "status": "rekonstruiert",
+          "zuordnung": "Autorennamen im Volltextkopf",
+          "volltext": "PMC11609288.txt",
+          "doppellektuere": {
+            "aufrufe": 3,
+            "zeilen": 19,
+            "hinweis": ""
+          },
+          "rekonstruktion": {
+            "ok": true,
+            "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+          },
+          "rekonstruiert": true,
+          "beleg": "| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |",
+          "span_start": 19256,
+          "beleg_art": "Rekonstruktion aus Primaervolltext",
+          "g_nachgerechnet": -0.1466090102871953,
+          "lnor_nachgerechnet": -0.26669535882205286,
+          "est": -0.1466090102871953
+        },
+        {
+          "label": "Honglin Fu, 2025",
+          "pmcid": "PMC12335161",
+          "e1": 0,
+          "n1": 53,
+          "e2": 4,
+          "n2": 53,
+          "effekt": null,
+          "se": 0.8230406382249129,
+          "span_ok": true,
+          "vergleich_ok": true,
+          "status": "rekonstruiert",
+          "zuordnung": "Autorennamen im Volltextkopf",
+          "volltext": "PMC12335161.txt",
+          "doppellektuere": {
+            "aufrufe": 3,
+            "zeilen": 30,
+            "hinweis": ""
+          },
+          "rekonstruktion": {
+            "ok": true,
+            "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+          },
+          "rekonstruiert": true,
+          "beleg": "| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |",
+          "span_start": 20319,
+          "beleg_art": "Rekonstruktion aus Primaervolltext",
+          "g_nachgerechnet": -1.2451698370517763,
+          "lnor_nachgerechnet": -2.2749335616635356,
+          "est": -1.2451698370517763
+        }
+      ],
+      "excluded": [],
+      "note": "",
+      "small_k_note": "Sehr kleine Studienanzahl (k=2): Hartung-Knapp-Intervalle sind bei k<3 oft sehr breit oder instabil, und ein Prediction-Interval ist erst ab k>=3 sinnvoll. Interpretiere das Ergebnis als Sichtung, nicht als Schätzung.",
+      "se": 0.47037944004116666,
+      "weight_type": "REML",
+      "se_hksj": 0.47037948053019696,
+      "hksj_low": -6.388986583486745,
+      "hksj_high": 5.56448938337977
     },
-    "g_hksj": {},
+    "g_hksj": {
+      "k": 2,
+      "method": "hksj",
+      "pooled": -0.4122486488835997,
+      "ci_low": -6.388987006448026,
+      "ci_high": 5.564489708680828,
+      "fixed": -0.2279990867289766,
+      "fixed_ci_low": -0.667086537049916,
+      "fixed_ci_high": 0.21108836359196284,
+      "q": 1.6495877128163563,
+      "df": 1,
+      "p_q": 0.1990150548677814,
+      "i2": 39.378791910816865,
+      "h2": 1.6495877128163563,
+      "tau2": 0.23761869693409784,
+      "tau2_reml": 0.23761859305283795,
+      "tau": 0.48746148251333443,
+      "pi_low": null,
+      "pi_high": null,
+      "rows": [
+        {
+          "label": "Chao-Bang Ma, 2024",
+          "pmcid": "PMC11609288",
+          "e1": 11,
+          "n1": 130,
+          "e2": 14,
+          "n2": 130,
+          "effekt": null,
+          "se": 0.2328145271752021,
+          "span_ok": true,
+          "vergleich_ok": true,
+          "status": "rekonstruiert",
+          "zuordnung": "Autorennamen im Volltextkopf",
+          "volltext": "PMC11609288.txt",
+          "doppellektuere": {
+            "aufrufe": 3,
+            "zeilen": 19,
+            "hinweis": ""
+          },
+          "rekonstruktion": {
+            "ok": true,
+            "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+          },
+          "rekonstruiert": true,
+          "beleg": "| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |",
+          "span_start": 19256,
+          "beleg_art": "Rekonstruktion aus Primaervolltext",
+          "g_nachgerechnet": -0.1466090102871953,
+          "lnor_nachgerechnet": -0.26669535882205286,
+          "est": -0.1466090102871953
+        },
+        {
+          "label": "Honglin Fu, 2025",
+          "pmcid": "PMC12335161",
+          "e1": 0,
+          "n1": 53,
+          "e2": 4,
+          "n2": 53,
+          "effekt": null,
+          "se": 0.8230406382249129,
+          "span_ok": true,
+          "vergleich_ok": true,
+          "status": "rekonstruiert",
+          "zuordnung": "Autorennamen im Volltextkopf",
+          "volltext": "PMC12335161.txt",
+          "doppellektuere": {
+            "aufrufe": 3,
+            "zeilen": 30,
+            "hinweis": ""
+          },
+          "rekonstruktion": {
+            "ok": true,
+            "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+          },
+          "rekonstruiert": true,
+          "beleg": "| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |",
+          "span_start": 20319,
+          "beleg_art": "Rekonstruktion aus Primaervolltext",
+          "g_nachgerechnet": -1.2451698370517763,
+          "lnor_nachgerechnet": -2.2749335616635356,
+          "est": -1.2451698370517763
+        }
+      ],
+      "excluded": [],
+      "note": "",
+      "small_k_note": "Sehr kleine Studienanzahl (k=2): Hartung-Knapp-Intervalle sind bei k<3 oft sehr breit oder instabil, und ein Prediction-Interval ist erst ab k>=3 sinnvoll. Interpretiere das Ergebnis als Sichtung, nicht als Schätzung.",
+      "se": 0.47037950997495875,
+      "weight_type": "DL",
+      "se_hksj": 0.4703795099749586,
+      "hksj_low": -6.388987006448026,
+      "hksj_high": 5.564489708680828
+    },
     "lnor": {
-      "k": 0
+      "k": 2,
+      "method": "reml",
+      "pooled": -0.752511125913259,
+      "ci_low": -2.4381307034227273,
+      "ci_high": 0.9331084515962093,
+      "fixed": -0.4142898514065459,
+      "fixed_ci_low": -1.2132864687063538,
+      "fixed_ci_high": 0.38470676589326197,
+      "q": 1.652553898053241,
+      "df": 1,
+      "p_q": 0.19861168806984206,
+      "i2": 39.48760151314698,
+      "h2": 1.652553898053241,
+      "tau2": 0.7962715674026629,
+      "tau2_reml": 0.7962725404702736,
+      "tau": 0.8923410449319664,
+      "pi_low": null,
+      "pi_high": null,
+      "rows": [
+        {
+          "label": "Chao-Bang Ma, 2024",
+          "source_id": "PMC11609288",
+          "est": -0.26669535882205286,
+          "se": 0.4235111726240201,
+          "events": 11,
+          "n_treatment": 130,
+          "events_control": 14,
+          "n_control": 130,
+          "note": ""
+        },
+        {
+          "label": "Honglin Fu, 2025",
+          "source_id": "PMC12335161",
+          "est": -2.2749335616635356,
+          "se": 1.5037007119800434,
+          "events": 0,
+          "n_treatment": 53,
+          "events_control": 4,
+          "n_control": 53,
+          "note": "Haldane-Anscombe +0.5 (Nullzelle)"
+        }
+      ],
+      "excluded": [],
+      "note": "",
+      "small_k_note": "Sehr kleine Studienanzahl (k=2): Hartung-Knapp-Intervalle sind bei k<3 oft sehr breit oder instabil, und ein Prediction-Interval ist erst ab k>=3 sinnvoll. Interpretiere das Ergebnis als Sichtung, nicht als Schätzung.",
+      "se": 0.8600099885252389,
+      "weight_type": "REML",
+      "se_hksj": 0.8600097810262876,
+      "hksj_low": -11.679971478967403,
+      "hksj_high": 10.174949227140885
     },
-    "lnor_hksj": {},
-    "or_zeilen": [],
-    "zeilen": []
+    "lnor_hksj": {
+      "k": 2,
+      "method": "hksj",
+      "pooled": -0.7525108758058444,
+      "ci_low": -11.679969313620134,
+      "ci_high": 10.174947562008445,
+      "fixed": -0.4142898514065459,
+      "fixed_ci_low": -1.2132864687063538,
+      "fixed_ci_high": 0.38470676589326197,
+      "q": 1.652553898053241,
+      "df": 1,
+      "p_q": 0.19861168806984206,
+      "i2": 39.48760151314698,
+      "h2": 1.652553898053241,
+      "tau2": 0.7962715674026629,
+      "tau2_reml": 0.7962725404702736,
+      "tau": 0.8923404996987769,
+      "pi_low": null,
+      "pi_high": null,
+      "rows": [
+        {
+          "label": "Chao-Bang Ma, 2024",
+          "source_id": "PMC11609288",
+          "est": -0.26669535882205286,
+          "se": 0.4235111726240201,
+          "events": 11,
+          "n_treatment": 130,
+          "events_control": 14,
+          "n_control": 130,
+          "note": ""
+        },
+        {
+          "label": "Honglin Fu, 2025",
+          "source_id": "PMC12335161",
+          "est": -2.2749335616635356,
+          "se": 1.5037007119800434,
+          "events": 0,
+          "n_treatment": 53,
+          "events_control": 4,
+          "n_control": 53,
+          "note": "Haldane-Anscombe +0.5 (Nullzelle)"
+        }
+      ],
+      "excluded": [],
+      "note": "",
+      "small_k_note": "Sehr kleine Studienanzahl (k=2): Hartung-Knapp-Intervalle sind bei k<3 oft sehr breit oder instabil, und ein Prediction-Interval ist erst ab k>=3 sinnvoll. Interpretiere das Ergebnis als Sichtung, nicht als Schätzung.",
+      "se": 0.860009630293642,
+      "weight_type": "DL",
+      "se_hksj": 0.8600096302936421,
+      "hksj_low": -11.679969313620134,
+      "hksj_high": 10.174947562008445
+    },
+    "or_zeilen": [
+      {
+        "label": "Chao-Bang Ma, 2024",
+        "source_id": "PMC11609288",
+        "est": -0.26669535882205286,
+        "se": 0.4235111726240201,
+        "events": 11,
+        "n_treatment": 130,
+        "events_control": 14,
+        "n_control": 130,
+        "note": ""
+      },
+      {
+        "label": "Honglin Fu, 2025",
+        "source_id": "PMC12335161",
+        "est": -2.2749335616635356,
+        "se": 1.5037007119800434,
+        "events": 0,
+        "n_treatment": 53,
+        "events_control": 4,
+        "n_control": 53,
+        "note": "Haldane-Anscombe +0.5 (Nullzelle)"
+      }
+    ],
+    "zeilen": [
+      {
+        "label": "Chao-Bang Ma, 2024",
+        "pmcid": "PMC11609288",
+        "e1": 11,
+        "n1": 130,
+        "e2": 14,
+        "n2": 130,
+        "effekt": null,
+        "se": 0.2328145271752021,
+        "span_ok": true,
+        "vergleich_ok": true,
+        "status": "rekonstruiert",
+        "zuordnung": "Autorennamen im Volltextkopf",
+        "volltext": "PMC11609288.txt",
+        "doppellektuere": {
+          "aufrufe": 3,
+          "zeilen": 19,
+          "hinweis": ""
+        },
+        "rekonstruktion": {
+          "ok": true,
+          "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+        },
+        "rekonstruiert": true,
+        "beleg": "| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |",
+        "span_start": 19256,
+        "beleg_art": "Rekonstruktion aus Primaervolltext",
+        "g_nachgerechnet": -0.1466090102871953,
+        "lnor_nachgerechnet": -0.26669535882205286,
+        "est": -0.1466090102871953
+      },
+      {
+        "label": "Honglin Fu, 2025",
+        "pmcid": "PMC12335161",
+        "e1": 0,
+        "n1": 53,
+        "e2": 4,
+        "n2": 53,
+        "effekt": null,
+        "se": 0.8230406382249129,
+        "span_ok": true,
+        "vergleich_ok": true,
+        "status": "rekonstruiert",
+        "zuordnung": "Autorennamen im Volltextkopf",
+        "volltext": "PMC12335161.txt",
+        "doppellektuere": {
+          "aufrufe": 3,
+          "zeilen": 30,
+          "hinweis": ""
+        },
+        "rekonstruktion": {
+          "ok": true,
+          "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"
+        },
+        "rekonstruiert": true,
+        "beleg": "| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |",
+        "span_start": 20319,
+        "beleg_art": "Rekonstruktion aus Primaervolltext",
+        "g_nachgerechnet": -1.2451698370517763,
+        "lnor_nachgerechnet": -2.2749335616635356,
+        "est": -1.2451698370517763
+      }
+    ]
   },
   "r": {
-    "max_abweichung": null,
-    "hinweis": "weniger als zwei verifizierte Zeilen"
+    "r": {
+      "k": 2,
+      "estimate": -0.4122486488837,
+      "se": 0.4703795099752,
+      "ci_lower": -6.38898700633,
+      "ci_upper": 5.564489708563,
+      "hksj_low": -6.38898700633,
+      "hksj_high": 5.564489708563,
+      "hksj_se": 0.4703795099752,
+      "tau2": 0.2376186969343,
+      "I2": 39.37879191082,
+      "I2_fixed": 39.37879191082,
+      "Q": 1.649587712816,
+      "I2_metafor": 39.37879191082,
+      "QE_metafor": 1.649587712816,
+      "p_Q": 0.1990150548678,
+      "method": "REML",
+      "test": "knha",
+      "version": "5.2.1",
+      "lnor_k": 2,
+      "lnor_estimate": -0.7525108758058,
+      "lnor_se": 0.8600096302936,
+      "lnor_ci_lower": -11.679969313399,
+      "lnor_ci_upper": 10.174947561787,
+      "lnor_tau2": 0.7962715674027,
+      "lnor_I2": 39.487601513147,
+      "lnor_Q": 1.652553898053,
+      "lnor_I2_fixed": 39.487601513147,
+      "lnor_hksj_low": -11.679969313399,
+      "lnor_hksj_high": 10.174947561787
+    },
+    "abweichungen": {
+      "estimate": 4.883021265111864e-08,
+      "ci_lower": 4.228432546327099e-07,
+      "ci_upper": 3.251832305650737e-07,
+      "tau2": 1.0388146204354243e-07,
+      "I2": 3.133493464702042e-12,
+      "Q": 3.5638159090467525e-13,
+      "lnor_estimate": 2.5010745896558717e-07,
+      "lnor_ci_lower": 2.1655684019350474e-06,
+      "lnor_ci_upper": 1.6653538850164296e-06,
+      "lnor_tau2": 9.730675736285832e-07
+    },
+    "max_abweichung": 2.1655684019350474e-06,
+    "hinweis": ""
   },
   "befunde": [
     {
@@ -278,10 +721,26 @@
     },
     {
       "schwere": "info",
+      "pruefung": "Rekonstruktion",
+      "befund": "Rohzahlen fehlen im Review und sind nicht rekonstruierbar: mehrere Tabellenzeilen fuer das Outcome (4) - Zuordnung nicht eindeutig.",
+      "studie": "Jiamin Ma, 2023",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
       "pruefung": "Rohzahlen",
       "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
       "studie": "Chao-Bang Ma, 2024",
       "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "minor",
+      "pruefung": "Rekonstruktion",
+      "befund": "Im Review nicht gedruckt; aus dem Volltext mit zwei gleichen Lesungen span-verifiziert: 11/130 gegen 14/130.",
+      "studie": "Chao-Bang Ma, 2024",
+      "beleg": "| Delirium incidence, n (%) | 11(8.5) | 14(10.8) | 0.528 |",
       "zahlen": {}
     },
     {
@@ -302,10 +761,26 @@
     },
     {
       "schwere": "info",
+      "pruefung": "Rekonstruktion",
+      "befund": "Rohzahlen fehlen im Review und sind nicht rekonstruierbar: keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen.",
+      "studie": "Cuifang Huang, 2024",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
       "pruefung": "Rohzahlen",
       "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
       "studie": "Honglin Fu, 2025",
       "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "minor",
+      "pruefung": "Rekonstruktion",
+      "befund": "Im Review nicht gedruckt; aus dem Volltext mit zwei gleichen Lesungen span-verifiziert: 0/53 gegen 4/53.",
+      "studie": "Honglin Fu, 2025",
+      "beleg": "| POD within 72 h | 4(7.5) | 0 | 2.338 | 0.126 |",
       "zahlen": {}
     },
     {
@@ -317,20 +792,37 @@
       "zahlen": {}
     },
     {
-      "schwere": "major",
+      "schwere": "info",
+      "pruefung": "Rekonstruktion",
+      "befund": "Rohzahlen fehlen im Review und sind nicht rekonstruierbar: keine Tabellenzeile mit zwei Ereigniszellen und aufloesbaren Armnamen.",
+      "studie": "Zhaojun Jing, 2024",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "minor",
       "pruefung": "Anzahl gepoolter Studien",
-      "befund": "Manuskript nennt k = 3, verifiziert sind k = 0.",
+      "befund": "Manuskript nennt k = 3; aus den offenen Volltexten sind k = 2 span-verifiziert, davon 2 aus dem Volltext rekonstruiert. Die fehlenden Studien ohne offenen Volltext sind der Grund fuer die Differenz.",
       "studie": "",
       "beleg": "",
       "zahlen": {
         "behauptet": 3,
-        "nachgerechnet": 0
+        "nachgerechnet": 2,
+        "rekonstruiert": 2
       }
     },
     {
       "schwere": "info",
       "pruefung": "Pool-Vergleich",
-      "befund": "Pool, KI und Heterogenitaet werden nicht gegeneinander gestellt: die Zahl der verifizierten Studien weicht ab (k = 0 gegen 3).",
+      "befund": "Pool, KI und Heterogenitaet werden nicht gegeneinander gestellt: die Zahl der verifizierten Studien weicht ab (k = 2 gegen 3).",
+      "studie": "",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
+      "pruefung": "Pool-Vergleich (Skala)",
+      "befund": "Review: RR 0.27 bis 0.88; aus den verifizierten Rohzahlen: OR 0.09 bis 2.54. Die Intervalle ueberlappen sich; die Skalen sind verschieden (RR gegen OR).",
       "studie": "",
       "beleg": "",
       "zahlen": {}
@@ -347,6 +839,14 @@
       "schwere": "ok",
       "pruefung": "PRISMA-Arithmetik",
       "befund": "Volltexte - kein Volltext = eingeschlossen stimmt (6).",
+      "studie": "",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "minor",
+      "pruefung": "Egger-Test",
+      "befund": "Egger-Test bei k = 2: unterpowert, Aussagekraft gering.",
       "studie": "",
       "beleg": "",
       "zahlen": {}

@@ -750,6 +750,15 @@ def _r_skript(zeilen: List[dict], or_zeilen: List[dict]) -> str:
     ci = ", ".join(str(int(z["events_control"])) for z in or_zeilen)
     di = ", ".join(str(int(z["n_control"]) - int(z["events_control"]))
                    for z in or_zeilen)
+    # Haldane-Anscombe nur bei Nullzelle - sonst rechnet R ohne Korrektur,
+    # genau wie `convert.log_or_from_2x2`. Ohne diese Zeile liefert R fuer
+    # eine Studie mit 0 Ereignissen `NA` und der Vergleich faellt aus.
+    nullzelle = any(
+        0 in (int(z["events"]), int(z["n_treatment"]) - int(z["events"]),
+              int(z["events_control"]),
+              int(z["n_control"]) - int(z["events_control"]))
+        for z in or_zeilen)
+    add = "0.5" if nullzelle else "0"
     return """suppressPackageStartupMessages(library(metafor))
 library(jsonlite)
 yi <- c(%s)
@@ -789,8 +798,8 @@ out <- list(
   version = as.character(packageVersion("metafor"))
 )
 if (length(ai <- c(%s)) >= 2) {
-  es <- escalc(measure = "OR", ai = c(%s), bi = c(%s),
-               ci = c(%s), di = c(%s), add = 0)
+      es <- escalc(measure = "OR", ai = c(%s), bi = c(%s),
+               ci = c(%s), di = c(%s), add = %s)
   mo <- rma(yi = es$yi, vi = es$vi, method = "REML", test = "knha")
   out$lnor_k <- mo$k
   out$lnor_estimate <- as.numeric(mo$beta[1])
@@ -813,7 +822,7 @@ if (length(ai <- c(%s)) >= 2) {
   out$lnor_hksj_high <- yh2 + tc2 * se2
 }
 cat(toJSON(out, auto_unbox = TRUE, digits = 12))
-""" % (yi, vi, ai, ai, bi, ci, di)
+""" % (yi, vi, ai, ai, bi, ci, di, add)
 
 
 def rechnung_in_r(berichte: Path, daten: Dict) -> Dict:
@@ -863,9 +872,21 @@ def rechnung_in_r(berichte: Path, daten: Dict) -> Dict:
         return {"max_abweichung": None, "hinweis": "R-Ausgabe: %r" % (exc,)}
 
     def abw(a, b):
-        if a is None or b is None:
-            return None
-        return abs(float(a) - float(b))
+        # R meldet fuer nicht berechenbare Felder `NA`, `NaN` oder `Inf` -
+        # als JSON-Zeichenkette. Das ist kein Wert, sondern ein fehlender
+        # Wert: die Abweichung bleibt None, der Lauf bricht nicht ab.
+        zahlen = []
+        for wert in (a, b):
+            if wert is None:
+                return None
+            try:
+                zahl = float(wert)
+            except (TypeError, ValueError):
+                return None
+            if not math.isfinite(zahl):
+                return None
+            zahlen.append(zahl)
+        return abs(zahlen[0] - zahlen[1])
 
     reml = daten.get("pool_reml") or {}
     lnor = daten.get("pool_lnor") or {}

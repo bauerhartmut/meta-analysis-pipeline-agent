@@ -10,8 +10,8 @@ import asyncio
 import json
 
 from research_agent.meta.reviewer import (
-    behauptungen_aus_markdown, finde_volltext_ueber_autoren,
-    run_meta_analysis_review, zahlenblock,
+    _begriffe, behauptungen_aus_markdown, finde_volltext_ueber_autoren,
+    rekonstruiere_studie, run_meta_analysis_review, zahlenblock,
 )
 
 MANUSKRIPT = """# Test-Metaanalyse
@@ -193,6 +193,99 @@ def test_studie_ohne_pmcid_wird_ueber_autoren_geprueft(tmp_path):
     assert studie["zuordnung"] == "Autorennamen im Volltextkopf"
 
 
+VOLLTEXT_REKON = """Delirium after surgery under esketamine: a randomised trial
+
+Abstract. Patients received esketamine or placebo.
+
+Table 2 Incidence of postoperative delirium
+
+|  | Group E N=100 | Group P N=100 | P |
+| Delirium incidence, n (%) | 11 (11.0) | 14 (14.0) | 0.528 |
+
+Abbreviations: Group E, Esketamine group; Group P, Placebo group.
+"""
+
+REKON_BEGRIFFE = {"pico": {
+    "intervention": "Esketamine", "comparison": "Placebo",
+    "outcome": "postoperative delirium"}}
+
+
+def _lesung(e1, n1, e2, n2):
+    return [{"span_ok": True, "zeile": {"events": e1, "n_treatment": n1,
+                                        "events_control": e2, "n_control": n2}}]
+
+
+def test_rekonstruktion_liest_tabelle_mit_legende():
+    r = rekonstruiere_studie(VOLLTEXT_REKON, "S01",
+                             _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", _lesung(11, 100, 14, 100))
+    assert r["ok"], r["grund"]
+    z = r["zeile"]
+    assert (z["e1"], z["n1"], z["e2"], z["n2"]) == (11, 100, 14, 100)
+    assert z["lesungen"] == 2
+    assert "Delirium incidence" in z["quote"]
+    assert VOLLTEXT_REKON[z["start"]:z["start"] + len(z["quote"])] == z["quote"]
+
+
+def test_rekonstruktion_ohne_legende_ist_abstinent():
+    text = VOLLTEXT_REKON.replace(
+        "Abbreviations: Group E, Esketamine group; Group P, Placebo group.", "")
+    r = rekonstruiere_studie(text, "S01", _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", _lesung(11, 100, 14, 100))
+    assert not r["ok"]
+    assert "Armnamen" in r["grund"]
+
+
+def test_rekonstruktion_verlangt_prozentprobe():
+    # 11 von 100 ist 11,0 % - die gedruckte 9,9 % passt nicht zur Armzahl.
+    text = VOLLTEXT_REKON.replace("11 (11.0)", "11 (9.9)")
+    r = rekonstruiere_studie(text, "S01", _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", _lesung(11, 100, 14, 100))
+    assert not r["ok"]
+
+
+def test_rekonstruktion_braucht_zweite_lesung():
+    r = rekonstruiere_studie(VOLLTEXT_REKON, "S01",
+                             _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", [])
+    assert not r["ok"]
+    assert "Doppellektuere" in r["grund"]
+    # Andere Zahlen: die Lesung stuetzt die Zeile nicht.
+    r = rekonstruiere_studie(VOLLTEXT_REKON, "S01",
+                             _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", _lesung(12, 100, 14, 100))
+    assert not r["ok"]
+
+
+def test_rekonstruktion_benennt_vertauschte_arme():
+    # Der Extraktor liest "Placebo 11, Esketamin 14" - der gedruckte Kopf
+    # nennt zuerst Esketamin. Der Kopf gewinnt, der Widerspruch steht dabei.
+    r = rekonstruiere_studie(VOLLTEXT_REKON, "S01",
+                             _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", _lesung(14, 100, 11, 100))
+    assert r["ok"], r["grund"]
+    assert r["zeile"]["lesungen"] == 1
+    assert "vertauscht" in r["zeile"]["widerspruch"]
+
+
+def test_rekonstruktion_bei_mehreren_zeitfenstern_abstinent():
+    text = VOLLTEXT_REKON.replace(
+        "| Delirium incidence, n (%) | 11 (11.0) | 14 (14.0) | 0.528 |",
+        "| POD within 24 h | 11 (11.0) | 14 (14.0) | 0.528 |\n"
+        "| POD within 72 h | 9 (9.0) | 12 (12.0) | 0.480 |")
+    r = rekonstruiere_studie(text, "S01", _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium within three days",
+                             _lesung(9, 100, 12, 100))
+    # Genau ein Fenster passt (72 h) - dann wird rekonstruiert.
+    assert r["ok"], r["grund"]
+    assert (r["zeile"]["e1"], r["zeile"]["e2"]) == (9, 12)
+    # Ohne Zeitfenster im Review bleibt die Zeile offen.
+    r = rekonstruiere_studie(text, "S01", _begriffe(REKON_BEGRIFFE),
+                             "postoperative delirium", _lesung(9, 100, 12, 100))
+    assert not r["ok"]
+    assert "Zeitfenster" in r["grund"]
+
+
 def test_zahlenblock_verlangt_alle_zahlen():
     text = "Kopf\nArm A (n=25) Arm B (n=25)\nUebelkeit 2 14\n"
     block = zahlenblock(text, [2, 25, 14, 25])
@@ -212,7 +305,7 @@ def test_saubere_studie_wird_verifiziert(tmp_path):
     assert not _befunde(daten, "Rohzahlen im Volltext", "major")
     text = (ordner / "berichte" / "peer_review_bericht.md").read_text(
         encoding="utf-8")
-    assert "## 3. Verifizierte Befunde" in text
+    assert "## 3. Direkt im Review belegt und verifiziert" in text
     assert "| S01 |" in text
 
 
@@ -288,6 +381,70 @@ def test_rundung_ist_nur_ein_hinweis(tmp_path):
     assert _befunde(daten, "Einzeleffekt", "minor")
 
 
+VOLLTEXT_ESK = """Esketamine versus placebo for postoperative delirium
+
+Abstract. Patients received esketamine or placebo.
+
+Table 1. Incidence of delirium
+Esketamine (n=25) Placebo (n=25)
+Delirium 2 14
+"""
+
+MANUSKRIPT_OHNE_ROHZAHLEN = """# Audit ohne Rohzahlen im Review
+
+**PICO**
+
+| Element | Festlegung |
+|---|---|
+| Intervention | Esketamine |
+| Comparison | Placebo |
+| Outcome | postoperative delirium |
+
+### 3.2 Tabelle 1: Studiencharakteristika
+
+| Studie | PMCID |
+|---|---|
+| S01 | PMC100 |
+| S02 | PMC200 |
+
+### 3.3 Tabelle 2: Quantitative Synthese
+
+| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |
+|---|---|---|---|---|---|---|
+| S01 | 2/25 | 14/25 | -1,456 | 0,456 | [-2,350; -0,563] | 40 |
+| S02 | - | - | - | - | - | 60 |
+| **Gepoolt (REML, HKSJ)** | | | **-1,163** | 0,134 | [-1,741; -0,585] | 100 |
+"""
+
+
+def test_rekonstruierte_zeile_steht_im_bericht(tmp_path):
+    ordner = tmp_path / "lauf"
+    (ordner / "volltexte").mkdir(parents=True)
+    (ordner / "volltexte" / "PMC100.txt").write_text(VOLLTEXT_ESK,
+                                                       encoding="utf-8")
+    (ordner / "volltexte" / "PMC200.txt").write_text(VOLLTEXT_REKON,
+                                                       encoding="utf-8")
+    (ordner / "manuskript.md").write_text(MANUSKRIPT_OHNE_ROHZAHLEN,
+                                           encoding="utf-8")
+    ergebnis = asyncio.run(run_meta_analysis_review(
+        ordner / "manuskript.md", ordner / "volltexte", ordner,
+        mit_modell=False, mit_r=False,
+        lesungen={"review-pmc:PMC200": _lesung(11, 100, 14, 100)}))
+    assert ergebnis["verifiziert"] == 1
+    assert ergebnis["rekonstruiert"] == 1
+    assert ergebnis["k_nachgerechnet"] == 2
+    text = (ordner / "berichte" / "peer_review_bericht.md").read_text(
+        encoding="utf-8")
+    assert "## 4. Aus Primärvolltext rekonstruiert" in text
+    assert "davon aus dem Primärvolltext rekonstruiert: **1**" in text
+    assert "| S02 | PMC200 | 11/100 | 14/100 |" in text
+    daten = json.loads((ordner / "berichte" / "peer_review.json")
+                       .read_text(encoding="utf-8"))
+    studien = {s["label"]: s for s in daten["studien"]}
+    assert studien["S02"]["status"] == "rekonstruiert"
+    assert studien["S02"]["rekonstruktion"]["ok"] is True
+
+
 def test_bericht_und_kurzfassung_entstehen(tmp_path):
     ergebnis, daten, ordner = _lauf(tmp_path)
     assert ergebnis["studien_geprueft"] == 3
@@ -297,7 +454,7 @@ def test_bericht_und_kurzfassung_entstehen(tmp_path):
         encoding="utf-8")
     assert "## 1. Kritische Befunde (Major)" in text
     assert "## 2. Hinweise und Abweichungen" in text
-    assert "## 3. Verifizierte Befunde" in text
+    assert "## 3. Direkt im Review belegt und verifiziert" in text
     lauf = json.loads((ordner / "berichte" / "peer_review_lauf.json")
                       .read_text(encoding="utf-8"))
     assert lauf["modus"] == "review"

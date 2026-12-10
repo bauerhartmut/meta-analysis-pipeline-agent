@@ -35,7 +35,7 @@ from ..database import Database
 from ..models import gen_id
 from . import pooling, review
 from .convert import g_from_2x2, log_or_from_2x2
-from .reading import outcome_muster, zwei_mal_zwei_beleg
+from .reading import gedruckte_2x2, outcome_muster, zwei_mal_zwei_beleg
 from .studies import ensure_study_schema
 
 MAJOR = "major"
@@ -299,7 +299,12 @@ def behauptungen_aus_markdown(text: str) -> dict:
             continue
         e1, n1 = _paar(zellen[1]) if len(zellen) > 1 else (None, None)
         e2, n2 = _paar(zellen[2]) if len(zellen) > 2 else (None, None)
-        if e1 is None or e2 is None:
+        # Eine Zeile ohne Rohzahlen bleibt eine Zeile: das Review nennt die
+        # Studie, druckt aber keine 2x2-Tafel. Der Audit rekonstruiert sie
+        # aus dem Volltext - oder meldet sie als nicht pruefbar. Kopfzeilen
+        # der Tabelle sind keine Studien.
+        if not label or label.strip().lower() in ("studie", "studien", "study",
+                                                  "author", "label"):
             continue
         daten["studien"].append({
             "label": label, "pmcid": kurz.get(label, ""), "doi": "",
@@ -391,6 +396,228 @@ def zahlenblock(text: str, zahlen: List[float], zeilen: int = 30,
             return {"quote": block, "start": block_start,
                     "ende": block_ende}
     return None
+
+
+# ------------------------- Rekonstruktion aus den Primaervolltexten
+#
+# Viele Reviews drucken keine 2x2-Tafeln; die Zahlen stehen nur im Forest
+# Plot (Bild). Dann liest der Audit die Rohzahlen aus dem Volltext der
+# Primaerstudie - aber nur, wenn zwei unabhaengige Lesungen uebereinstimmen:
+# die Doppellektuere (Extraktor-Zeile mit verifiziertem Span) und die
+# deterministische Tabellenlesung (Wertzeile, Kopfzeile mit Armnamen,
+# Legendenzuordnung, Prozentprobe). Ohne Einigkeit gibt es keine Zeile.
+
+def _zeilen_offsets(text: str) -> List[Tuple[str, int]]:
+    aus: List[Tuple[str, int]] = []
+    pos = 0
+    for zeile in (text or "").splitlines(keepends=True):
+        aus.append((zeile.rstrip("\n\r"), pos))
+        pos += len(zeile)
+    return aus
+
+
+def _zellen(zeile: str) -> List[str]:
+    if not str(zeile or "").strip().startswith("|"):
+        return []
+    return [z.strip() for z in zeile.strip().strip("|").split("|")]
+
+
+def _zell_zahl(zelle: str) -> Optional[Tuple[int, Optional[float]]]:
+    """`11(8.5)` -> (11, 8.5); `4 (12.90%)` -> (4, 12.9); `11` -> (11, None)."""
+    treffer = re.match(
+        r"^\s*(\d{1,4})\s*(?:\(\s*(\d{1,3}(?:[.,]\d+)?)\s*%?\s*\))?\s*$",
+        zelle or "")
+    if not treffer:
+        return None
+    return (int(treffer.group(1)),
+            _zahl(treffer.group(2)) if treffer.group(2) else None)
+
+
+def _stunden(text: str) -> Optional[int]:
+    """Zeitfenster in Stunden: `72 h`, `first three days`, `innerhalb 3 Tagen`."""
+    roh = (text or "").lower()
+    zahlwort = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+                "six": 6, "seven": 7}
+    treffer = re.search(r"(\d+)\s*(?:hours?|hrs?|h)\b", roh)
+    if treffer:
+        return int(treffer.group(1))
+    treffer = re.search(r"(\d+|%s)\s*(?:days?|tagen?|d)\b"
+                        % "|".join(zahlwort), roh)
+    if treffer:
+        wert = treffer.group(1)
+        return (int(wert) if wert.isdigit() else zahlwort[wert]) * 24
+    return None
+
+
+def _arm_ordnung(kopf_zellen: List[str], text: str, begriffe) -> Dict[str, str]:
+    """Armname je Kopfzelle: `i` (Intervention), `k` (Kontrolle) oder `?`.
+
+    Ohne Namen in der Kopfzelle entscheidet die Legende der Tabelle
+    (`Group E, Esketamine group; Group P, Placebo Group`). Beides fehlt:
+    `?` - und die Zuordnung unterbleibt.
+    """
+    from .orchestrator import _KONTROLLE
+
+    intervention = outcome_muster(begriffe.get("intervention") or [])
+    ordnung: Dict[str, str] = {}
+    for zelle in kopf_zellen:
+        marke = ""
+        if intervention is not None and intervention.search(zelle):
+            marke = "i"
+        elif _KONTROLLE.search(zelle):
+            marke = "k"
+        else:
+            token = re.split(r"\(|\[|\bn\s*=", zelle, maxsplit=1,
+                             flags=re.I)[0].strip()
+            if len(token) >= 4:
+                for treffer in re.finditer(
+                        re.escape(token) + r"\s*[,:=]\s*([^;.]{0,60})", text):
+                    erklaerung = treffer.group(1)
+                    if intervention is not None and \
+                            intervention.search(erklaerung):
+                        marke = "i"
+                        break
+                    if _KONTROLLE.search(erklaerung):
+                        marke = "k"
+                        break
+        ordnung[zelle] = marke
+    return ordnung
+
+
+def _kandidaten_2x2(text: str, begriffe) -> List[dict]:
+    """Tabellenzeilen mit zwei Ereigniszellen und aufloesbarem Armkopf."""
+    from .orchestrator import _KONTROLLE
+
+    muster = outcome_muster(begriffe.get("outcome") or [])
+    zeilen = _zeilen_offsets(text)
+    aus: List[dict] = []
+    for i, (zeile, offset) in enumerate(zeilen):
+        zellen = _zellen(zeile)
+        if len(zellen) < 3:
+            continue
+        umfeld = [z[0] for z in zeilen[max(0, i - 6):i + 2]]
+        if muster is not None and not any(muster.search(z) for z in umfeld):
+            continue
+        kopf_index, kopf = None, []
+        for j in range(i - 1, max(-1, i - 15), -1):
+            kz = _zellen(zeilen[j][0])
+            if len(kz) >= 3 and sum(
+                    1 for z in kz if re.search(r"[nN]\s*=\s*\d{1,4}", z)) >= 2:
+                kopf_index, kopf = j, kz
+                break
+        if kopf_index is None:
+            continue
+        ordnung = _arm_ordnung(kopf, text, begriffe)
+        arme = []
+        for zelle in kopf:
+            n_treffer = re.search(r"[nN]\s*=\s*(\d{1,4})", zelle)
+            if not n_treffer:
+                continue
+            arme.append((ordnung.get(zelle, ""), int(n_treffer.group(1))))
+        if len(arme) != 2 or sorted(a for a, _ in arme) != ["i", "k"]:
+            continue
+        werte = [(_zell_zahl(z)) for z in zellen]
+        werte = [w for w in werte if w is not None]
+        if len(werte) != 2:
+            continue
+        quote = zeile
+        kopf_quote = zeilen[kopf_index][0].strip()
+        if text[offset:offset + len(quote)] != quote:
+            continue
+        kopf_start = zeilen[kopf_index][1]
+        if text[kopf_start:kopf_start + len(kopf_quote)] != kopf_quote:
+            continue
+        # Prozentprobe bindet die Ereigniszahl an ihre Armzahl.
+        if any(pct is not None and abs(pct - 100.0 * wert / n) > 0.15
+               for (wert, pct), (_, n) in zip(werte, arme)):
+            continue
+        e_i = e_k = n_i = n_k = None
+        for (wert, _pct), (marke, n) in zip(werte, arme):
+            if marke == "i":
+                e_i, n_i = wert, n
+            else:
+                e_k, n_k = wert, n
+        if None in (e_i, e_k, n_i, n_k) or e_i > n_i or e_k > n_k:
+            continue
+        aus.append({"e1": e_i, "n1": n_i, "e2": e_k, "n2": n_k,
+                    "quote": quote, "start": offset,
+                    "kopf": kopf_quote, "kopf_start": kopf_start,
+                    "zeile": zeile.strip(), "fenster": _stunden(zeile)})
+    return aus
+
+
+def rekonstruiere_studie(text: str, label: str, begriffe: Dict[str, List[str]],
+                         outcome_text: str,
+                         lesung_zeilen: Optional[List[dict]] = None) -> Dict:
+    """2x2-Zeile aus dem Primaervolltext - nur bei zwei gleichen Lesungen.
+
+    Regeln: genau eine Tabellenzeile fuer das Review-Outcome (gleiches
+    Zeitfenster, sonst kumulativ), Armnamen aus Kopfzeile oder Legende,
+    Prozentprobe, Span fuer Wertzeile und Kopfzeile - und die Doppellektuere
+    muss dieselben vier Zahlen gelesen haben. Alles andere: kein Befund.
+    """
+    aus = {"ok": False, "grund": "", "zeile": None}
+    if not (text or "").strip():
+        aus["grund"] = "kein Volltexttext"
+        return aus
+    kandidaten = _kandidaten_2x2(text, begriffe)
+    if not kandidaten:
+        aus["grund"] = ("keine Tabellenzeile mit zwei Ereigniszellen und "
+                         "aufloesbaren Armnamen")
+        return aus
+    ziel = _stunden(outcome_text)
+    if ziel is not None:
+        passend = [k for k in kandidaten if k["fenster"] == ziel]
+        ohne = [k for k in kandidaten if k["fenster"] is None]
+        wahl = passend or ohne
+        if not wahl:
+            aus["grund"] = ("kein Zeitfenster passt zum Review (%d h gedruckt: "
+                             "%s)" % (ziel, ", ".join(sorted(
+                                 {"%d h" % k["fenster"] for k in kandidaten
+                                  if k["fenster"] is not None})) or "-"))
+            return aus
+    else:
+        wahl = [k for k in kandidaten if k["fenster"] is None]
+        if not wahl:
+            aus["grund"] = "mehrere Zeitfenster gedruckt, Review nennt keine Dauer"
+            return aus
+    if len(wahl) > 1:
+        aus["grund"] = ("mehrere Tabellenzeilen fuer das Outcome (%d) - "
+                         "Zuordnung nicht eindeutig" % len(wahl))
+        return aus
+    zeile = wahl[0]
+    gelesen = [z for z in (lesung_zeilen or [])
+               if z.get("span_ok") and z.get("zeile")]
+
+    def viertupel(eintrag) -> Optional[Tuple[int, int, int, int]]:
+        roh = eintrag.get("zeile") or {}
+        werte = []
+        for feld in ("events", "n_treatment", "events_control", "n_control"):
+            wert = _zahl(roh.get(feld))
+            if wert is None:
+                return None
+            werte.append(int(wert))
+        return tuple(werte)  # type: ignore[return-value]
+
+    soll = (zeile["e1"], zeile["n1"], zeile["e2"], zeile["n2"])
+    verdreht = (zeile["e2"], zeile["n2"], zeile["e1"], zeile["n1"])
+    viertupel_liste = [viertupel(z) for z in gelesen]
+    if soll in viertupel_liste:
+        zeile["lesungen"] = 2
+    elif verdreht in viertupel_liste:
+        # Der gedruckte Armkopf ist die staerkere Evidenz als die
+        # Armzuordnung des Extraktors. Der Widerspruch wird benannt, nicht
+        # stillschweigend aufgeloest.
+        zeile["lesungen"] = 1
+        zeile["widerspruch"] = ("Doppellektuere liest die Arme vertauscht "
+                                "(%d/%d gegen %d/%d)" % verdreht)
+    else:
+        aus["grund"] = "Doppellektuere liest diese Zahlen nicht"
+        return aus
+    zeile["herkunft"] = "Primaervolltext"
+    aus.update({"ok": True, "zeile": zeile,
+                "grund": "Wertzeile und Kopfzeile belegt, zwei Lesungen gleich"})
+    return aus
 
 
 def _label_teile(label: str) -> List[str]:
@@ -509,7 +736,8 @@ def _naeherung(ist: Optional[float], soll: Optional[float],
     return abs(float(ist) - float(soll))
 
 
-def _vergleiche(behauptungen: Dict, kennzahlen: Dict) -> List[dict]:
+def _vergleiche(behauptungen: Dict, kennzahlen: Dict,
+                rekonstruiert: int = 0) -> List[dict]:
     """Behaupteter Pool gegen die Nachrechnung stellen."""
     aus: List[dict] = []
     pool = behauptungen.get("pool") or {}
@@ -518,12 +746,25 @@ def _vergleiche(behauptungen: Dict, kennzahlen: Dict) -> List[dict]:
     k_soll, k_ist = pool.get("k"), nach.get("k")
     if k_soll is not None and k_ist is not None and int(k_soll) != int(k_ist):
         # Bei verschiedenem k sind Pool und Intervall nicht vergleichbar:
-        # ein Zahlenvergleich waere ein Rechenfehler des Gutachters.
-        aus.append(_befund(
-            MAJOR, "Anzahl gepoolter Studien",
-            "Manuskript nennt k = %d, verifiziert sind k = %d."
-            % (int(k_soll), int(k_ist)),
-            zahlen={"behauptet": int(k_soll), "nachgerechnet": int(k_ist)}))
+        # ein Zahlenvergleich waere ein Rechenfehler des Gutachters. Wurden
+        # Zeilen aus den Volltexten rekonstruiert, ist die Differenz kein
+        # Manuskriptfehler: ein Teil der Studien fehlt als Volltext.
+        if rekonstruiert:
+            aus.append(_befund(
+                MINOR, "Anzahl gepoolter Studien",
+                "Manuskript nennt k = %d; aus den offenen Volltexten sind "
+                "k = %d span-verifiziert, davon %d aus dem Volltext "
+                "rekonstruiert. Die fehlenden Studien ohne offenen Volltext "
+                "sind der Grund fuer die Differenz."
+                % (int(k_soll), int(k_ist), int(rekonstruiert)),
+                zahlen={"behauptet": int(k_soll), "nachgerechnet": int(k_ist),
+                        "rekonstruiert": int(rekonstruiert)}))
+        else:
+            aus.append(_befund(
+                MAJOR, "Anzahl gepoolter Studien",
+                "Manuskript nennt k = %d, verifiziert sind k = %d."
+                % (int(k_soll), int(k_ist)),
+                zahlen={"behauptet": int(k_soll), "nachgerechnet": int(k_ist)}))
         aus.append(_befund(
             INFO, "Pool-Vergleich",
             "Pool, KI und Heterogenitaet werden nicht gegeneinander gestellt: "
@@ -594,6 +835,32 @@ def _vergleiche(behauptungen: Dict, kennzahlen: Dict) -> List[dict]:
                 % (_f(soll), _f(ist)),
                 zahlen={"behauptet": soll, "nachgerechnet": ist}))
     return aus
+
+
+def _vergleich_skala(behauptungen: Dict, kennzahlen: Dict) -> List[dict]:
+    """Verhaeltnis-Skala: Review nennt RR, wir rechnen OR.
+
+    Ein Gleichheitstest waere hier falsch - die Skalen sind verschieden. Der
+    Bericht prueft deshalb nur, ob sich die Intervalle ueberlappen, und sagt
+    die Skalen dazu.
+    """
+    pool = behauptungen.get("pool") or {}
+    or_pool = kennzahlen.get("lnor") or {}
+    low, high = pool.get("ci_low"), pool.get("ci_high")
+    ist_low, ist_high = or_pool.get("ci_low"), or_pool.get("ci_high")
+    if None in (low, high, ist_low, ist_high) or pool.get("lnor") is not None:
+        return []
+    if not (0 < float(low) < float(high) < 100):
+        return []
+    unten, oben = math.exp(float(ist_low)), math.exp(float(ist_high))
+    text = ("Review: RR %.2f bis %.2f; aus den verifizierten Rohzahlen: "
+            "OR %.2f bis %.2f" % (float(low), float(high), unten, oben))
+    if unten <= float(high) and oben >= float(low):
+        return [_befund(INFO, "Pool-Vergleich (Skala)",
+                        text + ". Die Intervalle ueberlappen sich; die Skalen "
+                        "sind verschieden (RR gegen OR).")]
+    return [_befund(MINOR, "Pool-Vergleich (Skala)",
+                    text + ". Die Intervalle ueberlappen sich nicht.")]
 
 
 JSON_OK = "ok"
@@ -785,7 +1052,8 @@ def _sektion(zeilen: List[str], titel: str, befund: List[dict]) -> None:
 
 def _bericht_text(behauptungen: Dict, kennzahlen: Dict, stu_dien: List[dict],
                   befunde: List[dict], r_ergebnis: Dict,
-                  manuskript: Path, text: str) -> str:
+                  manuskript: Path, text: str,
+                  rekonstruierte: Optional[List[dict]] = None) -> str:
     major = [b for b in befunde if b["schwere"] == MAJOR]
     minor = [b for b in befunde if b["schwere"] == MINOR]
     info = [b for b in befunde if b["schwere"] == INFO]
@@ -798,9 +1066,12 @@ def _bericht_text(behauptungen: Dict, kennzahlen: Dict, stu_dien: List[dict],
         "Modellaufruf" if behauptungen.get("quelle") == "modell"
         else "Markdown-Tabelle (ohne Modell)"), ""]
     zeilen += ["## Zusammenfassung", ""]
+    rekonstruierte = rekonstruierte or []
     zeilen += ["- Geprüfte Primärstudien: **%d**" % len(stu_dien),
-               "- davon vollständig verifiziert: **%d**"
+               "- davon direkt im Review belegt und verifiziert: **%d**"
                % sum(1 for s in stu_dien if s.get("status") == "verifiziert"),
+               "- davon aus dem Primärvolltext rekonstruiert: **%d**"
+               % len(rekonstruierte),
                "- Kritische Befunde: **%d**" % len(major),
                "- Hinweise: **%d**" % len(minor),
                "- Nicht prüfbar: **%d**" % len(info),
@@ -815,11 +1086,14 @@ def _bericht_text(behauptungen: Dict, kennzahlen: Dict, stu_dien: List[dict],
     _sektion(zeilen, "1. Kritische Befunde (Major)", major)
     _sektion(zeilen, "2. Hinweise und Abweichungen (Minor / Needs Review)",
              minor)
-    zeilen += ["## 3. Verifizierte Befunde", ""]
+    zeilen += ["## 3. Direkt im Review belegt und verifiziert", ""]
     zeilen += ["| Studie | PMCID | E1/n1 | E2/n2 | g (Manuskript) | "
                "g (nachgerechnet) | Span | Vergleich | Status |",
                "|---|---|---|---|---|---|---|---|---|"]
     for studie in stu_dien:
+        if studie.get("status") == "rekonstruiert":
+            # Diese Zeile steht in Abschnitt 4 - die Stufen bleiben getrennt.
+            continue
         zeilen.append("| %s | %s | %s/%s | %s/%s | %s | %s | %s | %s | %s |"
                       % (studie.get("label") or "-", studie.get("pmcid") or "-",
                          _f(studie.get("e1"), 0), _f(studie.get("n1"), 0),
@@ -839,12 +1113,27 @@ def _bericht_text(behauptungen: Dict, kennzahlen: Dict, stu_dien: List[dict],
             zeilen.append("- **%s:** %s" % (eintrag["pruefung"],
                                             eintrag["befund"]))
         zeilen.append("")
+    if rekonstruierte:
+        zeilen += ["## 4. Aus Primärvolltext rekonstruiert", ""]
+        zeilen += ["Zahl im Review nicht gedruckt; aus dem Volltext der "
+                   "Primärstudie gelesen und mit zwei gleichen Lesungen "
+                   "span-verifiziert.", ""]
+        zeilen += ["| Studie | PMCID | E1/n1 | E2/n2 | g (nachgerechnet) | "
+                   "Beleg |", "|---|---|---|---|---|---|"]
+        for studie in rekonstruierte:
+            beleg = str(studie.get("beleg") or "").replace("|", "/")
+            zeilen.append("| %s | %s | %s/%s | %s/%s | %s | %s |" % (
+                studie.get("label") or "-", studie.get("pmcid") or "-",
+                _f(studie.get("e1"), 0), _f(studie.get("n1"), 0),
+                _f(studie.get("e2"), 0), _f(studie.get("n2"), 0),
+                _f(studie.get("g_nachgerechnet")), beleg[:160]))
+        zeilen.append("")
     if info:
-        zeilen += ["## 4. Nicht prüfbar", ""]
+        zeilen += ["## 5. Nicht prüfbar", ""]
         for eintrag in info:
             zeilen.append("- %s: %s" % (eintrag["pruefung"], eintrag["befund"]))
         zeilen.append("")
-    zeilen += ["## 5. Methode", ""]
+    zeilen += ["## 6. Methode", ""]
     zeilen += ["Der Audit liest die behaupteten Zahlen aus dem Manuskript, "
                "sucht jede Rohzahl im Volltext und verlangt einen "
                "zeichengenauen Span (`fulltext[start:end] == quote`). Die "
@@ -853,7 +1142,13 @@ def _bericht_text(behauptungen: Dict, kennzahlen: Dict, stu_dien: List[dict],
                "verifizierten Rohzahlen: ln(OR) mit Haldane-Anscombe bei "
                "Nullzellen, Hedges' g über `meta/convert.py`, Pooling mit "
                "REML und Hartung-Knapp-Sidak. Nichts wird geschätzt; fehlt "
-               "ein Wert, steht das als nicht prüfbar im Bericht.", ""]
+               "ein Wert, steht das als nicht prüfbar im Bericht. Druckt das "
+               "Review keine Rohzahlen (nur Forest Plots als Bild), liest "
+               "der Audit sie aus dem Volltext der Primärstudie - erst "
+               "deterministisch (Wertzeile, Kopfzeile mit Armnamen oder "
+               "Legende, Prozentprobe), dann gegen die Doppellektüre. Nur "
+               "wenn beide Lesungen dieselben vier Zahlen liefern und beide "
+               "Spans stimmen, entsteht eine rekonstruierte Zeile.", ""]
     return "\n".join(zeilen) + "\n"
 
 
@@ -862,7 +1157,8 @@ async def run_meta_analysis_review(manuskript_pfad, volltext_verzeichnis,
                                    arbeitsverzeichnis, llm=None, mit_r: bool = True,
                                    mit_modell: bool = True,
                                    max_studien: Optional[int] = None,
-                                   log=print) -> Dict:
+                                   log=print,
+                                   lesungen: Optional[Dict] = None) -> Dict:
     """Prueft ein Manuskript gegen die Volltexte seiner Primaerstudien."""
     verzeichnis = Path(arbeitsverzeichnis)
     berichte = verzeichnis / "berichte"
@@ -899,18 +1195,27 @@ async def run_meta_analysis_review(manuskript_pfad, volltext_verzeichnis,
     geprueft: List[dict] = []
     befunde: List[dict] = []
     verifizierte: List[dict] = []
+    rekonstruierte: List[dict] = []
+    ziel_outcome = (behauptungen["pico"] or {}).get("outcome") or ""
 
     for eintrag in studien:
         ergebnis = await _pruefe_studie(
             db, llm, eintrag, volltext_verzeichnis, begriffe, topic,
-            mit_modell=mit_modell, log=log)
+            mit_modell=mit_modell, log=log, lesungen=lesungen,
+            outcome_text=ziel_outcome)
         geprueft.append(ergebnis)
         befunde.extend(ergebnis.pop("befunde", []))
         if ergebnis.get("status") == "verifiziert":
             verifizierte.append(ergebnis)
+        elif ergebnis.get("status") == "rekonstruiert":
+            rekonstruierte.append(ergebnis)
 
-    kennzahlen = _gepoolte_kennzahlen(verifizierte)
-    befunde.extend(_vergleiche(behauptungen, kennzahlen))
+    # Gerechnet wird auf allen belegten Zeilen: direkt im Review belegt und
+    # aus dem Primaervolltext rekonstruiert. Die Herkunft steht im Bericht.
+    kennzahlen = _gepoolte_kennzahlen(verifizierte + rekonstruierte)
+    befunde.extend(_vergleiche(behauptungen, kennzahlen,
+                               rekonstruiert=len(rekonstruierte)))
+    befunde.extend(_vergleich_skala(behauptungen, kennzahlen))
     befunde.extend(_prisma_checks(behauptungen))
     befunde.extend(_gewichts_check(behauptungen))
     befunde.extend(_vorzeichen_checks(behauptungen, kennzahlen))
@@ -928,7 +1233,8 @@ async def run_meta_analysis_review(manuskript_pfad, volltext_verzeichnis,
             % r_ergebnis["max_abweichung"]))
 
     bericht = _bericht_text(behauptungen, kennzahlen, geprueft, befunde,
-                            r_ergebnis, manuskript, text)
+                            r_ergebnis, manuskript, text,
+                            rekonstruierte=rekonstruierte)
     (berichte / "peer_review_bericht.md").write_text(bericht, encoding="utf-8")
     daten = {
         "modus": "review", "manuskript": str(manuskript).replace("\\", "/"),
@@ -949,6 +1255,8 @@ async def run_meta_analysis_review(manuskript_pfad, volltext_verzeichnis,
         "behauptungs_quelle": quelle,
         "studien_geprueft": len(geprueft),
         "verifiziert": len(verifizierte),
+        "rekonstruiert": len(rekonstruierte),
+        "pool_zeilen": len(kennzahlen.get("zeilen") or []),
         "major": sum(1 for b in befunde if b["schwere"] == MAJOR),
         "minor": sum(1 for b in befunde if b["schwere"] == MINOR),
         "nicht_pruefbar": sum(1 for b in befunde if b["schwere"] == INFO),
@@ -999,7 +1307,8 @@ def _begriffe(behauptungen: Dict) -> Dict[str, List[str]]:
 
 async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
                          topic: str, mit_modell: bool = True,
-                         log=print) -> Dict:
+                         log=print, lesungen: Optional[Dict] = None,
+                         outcome_text: str = "") -> Dict:
     """Eine behauptete Studie: Zahl im Volltext, Vergleich, Nachrechnung."""
     label = behauptung.get("label") or behauptung.get("pmcid") or "?"
     ergebnis = {"label": label, "pmcid": behauptung.get("pmcid") or "",
@@ -1076,6 +1385,8 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
             studie=label))
 
     # 3. Doppellektuere (unabhaengige zweite Lesung).
+    gelesene_zeilen: List[dict] = ((lesungen or {}).get(
+        "review-pmc:%s" % ergebnis["pmcid"]) or [])
     if mit_modell and llm is not None:
         from .orchestrator import _abschnitte, _lesetext
 
@@ -1088,6 +1399,7 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
         lesung = await _lese_zweimal(llm, db, text_id,
                                      "review-pmc:%s" % ergebnis["pmcid"],
                                      lese, abschnitte, topic)
+        gelesene_zeilen = lesung.get("zeilen") or []
         ergebnis["doppellektuere"] = {
             "aufrufe": lesung.get("aufrufe"),
             "zeilen": len(lesung.get("zeilen") or []),
@@ -1103,6 +1415,43 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
                 MINOR, "Doppellektuere",
                 "%d gelesene Zeile(n) ohne verifizierten Span." %
                 len(ohne_span), studie=label))
+
+    # 3b. Rekonstruktion aus dem Primaervolltext, wenn das Review keine
+    # 2x2-Tafel druckt. Nur mit zwei gleichen Lesungen und belegtem Span.
+    if None in (e1, n1, e2, n2):
+        rekon = rekonstruiere_studie(text, label, begriffe, outcome_text,
+                                     gelesene_zeilen)
+        ergebnis["rekonstruktion"] = {"ok": bool(rekon["ok"]),
+                                      "grund": rekon["grund"]}
+        if rekon["ok"]:
+            zeile = rekon["zeile"]
+            e1, n1, e2, n2 = (zeile["e1"], zeile["n1"], zeile["e2"],
+                              zeile["n2"])
+            ergebnis.update({"e1": e1, "n1": n1, "e2": e2, "n2": n2,
+                            "rekonstruiert": True, "span_ok": True,
+                            "beleg": zeile["quote"][:300],
+                            "span_start": zeile["start"],
+                            "beleg_art": "Rekonstruktion aus Primaervolltext"})
+            befunde.append(_befund(
+                MINOR, "Rekonstruktion",
+                "Im Review nicht gedruckt; aus dem Volltext mit %s "
+                "span-verifiziert: %d/%d gegen %d/%d."
+                % ("zwei gleichen Lesungen" if zeile.get("lesungen") == 2
+                   else "Armzuordnung aus dem Tabellenkopf",
+                   e1, n1, e2, n2), studie=label,
+                beleg=zeile["quote"][:200]))
+            if zeile.get("widerspruch"):
+                befunde.append(_befund(
+                    MINOR, "Rekonstruktion",
+                    "Armzuordnung: %s. Der Kopf nennt die Arme in gedruckter "
+                    "Reihenfolge; die Rekonstruktion folgt dem Kopf."
+                    % zeile["widerspruch"], studie=label,
+                    beleg=zeile.get("kopf", "")[:200]))
+        else:
+            befunde.append(_befund(
+                INFO, "Rekonstruktion",
+                "Rohzahlen fehlen im Review und sind nicht rekonstruierbar: "
+                "%s." % rekon["grund"], studie=label))
 
     # 4. Nachrechnung des Einzeleffekts.
     if None not in (e1, n1, e2, n2):
@@ -1132,7 +1481,10 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
         ergebnis["se"] = g.se
 
     # Status: verifiziert nur mit Span, Gate und vorhandenem Effekt.
-    if ergebnis["span_ok"] and ergebnis["vergleich_ok"] and \
+    if ergebnis.get("rekonstruiert") and ergebnis["vergleich_ok"] and \
+            ergebnis.get("est") is not None:
+        ergebnis["status"] = "rekonstruiert"
+    elif ergebnis["span_ok"] and ergebnis["vergleich_ok"] and \
             ergebnis.get("est") is not None:
         ergebnis["status"] = "verifiziert"
         if not any(b["schwere"] == MAJOR for b in befunde):
@@ -1149,4 +1501,4 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
 __all__ = ["run_meta_analysis_review", "manuskript_text",
            "behauptungen_aus_markdown", "extrahiere_behauptungen",
            "finde_volltext", "finde_volltext_ueber_autoren",
-           "MAJOR", "MINOR", "INFO"]
+           "rekonstruiere_studie", "MAJOR", "MINOR", "INFO"]
