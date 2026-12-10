@@ -33,6 +33,17 @@ def _run(args) -> int:
     return 0 if (ergebnis.get("blocker") or 0) == 0 else 3
 
 
+def _review(args) -> int:
+    from .orchestrator import pruefe_metaanalyse
+
+    ergebnis = asyncio.run(pruefe_metaanalyse(
+        args.manuskript, args.volltexte, args.verzeichnis,
+        mit_modell=not args.ohne_modell, mit_r=not args.ohne_r,
+        max_studien=args.max_studien))
+    print(json.dumps(ergebnis, ensure_ascii=False, indent=2))
+    return 0 if (ergebnis.get("major") or 0) == 0 else 3
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m research_agent.meta",
@@ -59,9 +70,26 @@ def main(argv=None) -> int:
                           "Extraktion und Pruefung, dann Pooling")
     run.add_argument("--port", type=int, default=8765,
                      help="Port der lokalen Pruef-Oberflaeche (nur hybrid)")
+    audit = unter.add_parser(
+        "review", help="Manuskript gegen die Volltexte der Primaerstudien "
+                       "pruefen (Metaanalyse-Auditor)")
+    audit.add_argument("--manuskript", required=True,
+                       help="zu pruefendes Manuskript (md, txt oder pdf)")
+    audit.add_argument("--volltexte", required=True,
+                       help="Verzeichnis mit den Volltexten (PMCID.txt)")
+    audit.add_argument("--verzeichnis", required=True,
+                       help="Verzeichnis fuer Bericht und Lauf-DB")
+    audit.add_argument("--max-studien", type=int, default=None,
+                       help="hoechstens so viele Studien pruefen")
+    audit.add_argument("--ohne-modell", action="store_true",
+                       help="Behauptungen aus der Markdown-Tabelle lesen")
+    audit.add_argument("--ohne-r", action="store_true",
+                       help="keine Gegenrechnung in R metafor")
     args = parser.parse_args(argv)
     if args.befehl == "run":
         return _run(args)
+    if args.befehl == "review":
+        return _review(args)
     parser.print_help()
     return 2
 

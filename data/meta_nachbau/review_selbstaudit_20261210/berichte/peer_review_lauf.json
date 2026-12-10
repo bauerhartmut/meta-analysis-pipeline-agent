@@ -1,0 +1,18 @@
+{
+  "verzeichnis": "data/meta_nachbau/review_selbstaudit_20261210",
+  "modus": "review",
+  "manuskript": "data/meta_nachbau/autonom_e2e_20261210/berichte/metaanalyse_volltext.md",
+  "behauptungs_quelle": "modell",
+  "studien_geprueft": 3,
+  "verifiziert": 3,
+  "major": 0,
+  "minor": 7,
+  "nicht_pruefbar": 0,
+  "pool_behauptet": -1.163,
+  "pool_nachgerechnet": -1.1629740592741251,
+  "k_nachgerechnet": 3,
+  "max_abweichung_r": 3.6760675147133758e-06,
+  "r_hinweis": "",
+  "bericht": "data/meta_nachbau/review_selbstaudit_20261210/berichte/peer_review_bericht.md",
+  "status": "complete"
+}

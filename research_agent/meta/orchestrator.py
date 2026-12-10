@@ -1646,5 +1646,19 @@ def _vorbereiten(db, kandidat: dict, volltexte: Path):
             abschnitte, lese, herkunft)
 
 
+async def pruefe_metaanalyse(manuskript_pfad, volltext_verzeichnis,
+                             arbeitsverzeichnis, **kwargs) -> Dict:
+    """Dritter Betriebsmodus: Manuskript gegen Primaervolltexte auditieren.
+
+    Der Auditor (`reviewer.py`) teilt Gates, Konverter und Pooling mit dem
+    Erstellungs-Lauf; er entscheidet nur anders: nicht "was kann ich bauen",
+    sondern "was steht im Manuskript, und haelt es dem Volltext stand".
+    """
+    from .reviewer import run_meta_analysis_review
+
+    return await run_meta_analysis_review(manuskript_pfad, volltext_verzeichnis,
+                                         arbeitsverzeichnis, **kwargs)
+
+
 __all__ = ["run_autonomous_meta_analysis", "analysiere",
-           "pruefe_zeilen", "finalisiere"]
+           "pruefe_zeilen", "finalisiere", "pruefe_metaanalyse"]
