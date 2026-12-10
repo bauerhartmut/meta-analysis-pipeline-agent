@@ -240,9 +240,13 @@ pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
   font-size:.78rem; font-family:ui-monospace,Consolas,monospace; }
 .md-table th, .md-table td { border:1px solid var(--line); padding:.2rem .5rem;
   text-align:left; vertical-align:top; white-space:nowrap; }
+/* Kopfzeile bleibt beim Scrollen stehen: sonst fehlt die Armzuordnung. */
+.md-table thead th { position:sticky; top:0; background:#101820; z-index:1; }
 .md-table th { background:#16202a; color:var(--muted); }
-.md tr.hl-quote, .md .md-block[data-rolle="quote"] { background:var(--quote);
-  border-left-color:var(--warn); }
+/* Nur die Belegzeile wird gefuellt. Ein gefuellter Tabellenblock war eine
+   gelbe Wand und liess die Zeilen wie Kapseln aussehen. */
+.md tr.hl-quote { background:var(--quote); }
+.md .md-block[data-rolle="quote"] { border-left-color:var(--warn); }
 .md tr.hl-kopf { background:var(--kopf); }
 .md tr.kandidat { background:#1a2430; }
 .md mark.ziel { background:#c48c10; color:#1a1204; padding:0 .05rem; }
@@ -672,13 +676,13 @@ function springeZuSpan(span, rolle) {
 }
 
 /* ------------------------------------------------------------------ Reader */
-// Standard ist der Rohtext: Tabellen stehen dort zeichengleich wie gedruckt.
-// Die Leseansicht ist einen Klick entfernt.
-let ansicht = 'raw';       // 'md' = Leseansicht, 'raw' = Rohtext mit Offsets
+// Standard ist die Leseansicht. Die Tabellen dort brechen nicht mehr um.
+// Der Rohtext (zeichengleiche Offsets) bleibt einen Klick entfernt.
+let ansicht = 'md';        // 'md' = Leseansicht, 'raw' = Rohtext mit Offsets
 
 function aktualisiereAnsicht() {
-  if ($('ansicht-md')) $('ansicht-md').classList.toggle('aktiv', ansicht === 'md');
-  if ($('ansicht-raw')) $('ansicht-raw').classList.toggle('aktiv', ansicht === 'raw');
+  if ($('ansicht-md')) $('ansicht-md').classList.toggle('active', ansicht === 'md');
+  if ($('ansicht-raw')) $('ansicht-raw').classList.toggle('active', ansicht === 'raw');
   if ($('reader-hinweis')) {
     $('reader-hinweis').textContent = ansicht === 'md'
       ? 'Leseansicht · Anker und Prüfung laufen auf dem Rohtext'
@@ -693,7 +697,10 @@ function renderReader(text, spans) {
     ziel.className = 'md';
     ziel.innerHTML = daten.lese_html;
     speichereZeilen(text);
-    const erstes = ziel.querySelector('[data-rolle="quote"]') ||
+    // Lieber die Belegzeile selbst anspringen als den ganzen Block.
+    const erstes = ziel.querySelector('tr.hl-quote') ||
+                   ziel.querySelector('[data-rolle="quote"]') ||
+                   ziel.querySelector('tr.hl-kopf') ||
                    ziel.querySelector('[data-rolle="kopf"]');
     if (erstes) zentriere(erstes);
     aktualisiereAnsicht();
@@ -1495,9 +1502,9 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
         <button class="btn small" id="hit-next" title="Nächster Treffer">▶</button>
         <span class="hint" id="hit-info">0 von 0</span>
         <span class="tabs" style="gap:.2rem">
-          <button class="tab" id="ansicht-md" type="button"
+          <button class="tab active" id="ansicht-md" type="button"
             title="Formatierte Leseansicht aus Markdown">Leseansicht</button>
-          <button class="tab active" id="ansicht-raw" type="button"
+          <button class="tab" id="ansicht-raw" type="button"
             title="Rohtext mit exakten Zeichen-Offsets">Rohtext</button></span>
         <button class="btn small" id="take-quote"
           title="Markierte Textstelle als Beleg übernehmen">Beleg übernehmen</button>
@@ -1507,7 +1514,7 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
       <pre class="text" id="reader"><span class="line empty">
         Volltext wird geladen …</span></pre>
       <div class="selection" id="selection"></div>
-      <div class="selection" id="reader-hinweis">Rohtext · Zeichen-Offsets exakt</div>
+      <div class="selection" id="reader-hinweis">Leseansicht · Anker und Prüfung laufen auf dem Rohtext</div>
     </div>
   </section>
 </main>
