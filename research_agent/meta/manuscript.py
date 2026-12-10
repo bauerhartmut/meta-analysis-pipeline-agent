@@ -364,9 +364,23 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
              " und deterministisch aus dem PICO-Gerüst gebildet."), ""]
     if lauf_query:
         z += ["```", lauf_query, "```", ""]
+    suche = lauf.get("suche") or {}
+    q2 = (suche.get("q2") or {}).get("query") or lauf.get("query_zweit") or ""
+    if q2:
+        z += ["Zweite Abfrage über Synonyme (Wirkstoffklasse, weitere Namen, "
+              "Abkürzungen):", "", "```", q2, "```", ""]
     z += [f"- Treffer insgesamt: **{_num(zaellung.get('identifiziert'), 0)}**",
           f"- exportiert und gescreent: **{_num(zaellung.get('gescreent'), 0)}**",
           ]
+    if suche.get("q1") or suche.get("q2"):
+        z += [f"- Treffer aus der Primärabfrage: "
+              f"**{_num((suche.get('q1') or {}).get('treffer_gesamt'), 0)}**",
+              f"- Treffer aus der Synonymabfrage: "
+              f"**{_num((suche.get('q2') or {}).get('treffer_gesamt'), 0)}**",
+              f"- davon dieselbe Publikation (PMCID/DOI): "
+              f"**{_num(suche.get('ueberschneidung'), 0)}**",
+              f"- nach Deduplizierung: "
+              f"**{_num(suche.get('nach_deduplizierung'), 0)}**"]
     if lauf.get("abgerufen"):
         z += [f"- Abrufzeitpunkt: {lauf.get('abgerufen')}"]
     z += ["", "### 2.2 Ein- und Ausschlusskriterien", ""]
@@ -418,7 +432,19 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     # ----------------------------------------------------------- 3. Ergebnisse
     z += ["## 3. Ergebnisse", "", "### 3.1 PRISMA-Selektionsfluss", ""]
     z += ["| Stufe | Anzahl |", "|---|---|"]
-    stufen = (
+    suche = lauf.get("suche") or {}
+    stufen = []
+    if suche.get("q1") or suche.get("q2"):
+        # Woher die Datensätze kommen, steht im Fluss - summiert, nicht
+        # geglättet: die Ueberschneidung zweier Abfragen ist eine eigene Stufe.
+        stufen += [
+            ("Treffer Primaerabfrage", "q1"),
+            ("Treffer Synonymabfrage", "q2"),
+            ("Beide Abfragen zusammen", "roh"),
+            ("Davon dieselbe Publikation (PMCID/DOI)", "ueberschneidung"),
+            ("Nach Deduplizierung", "nach_deduplizierung"),
+        ]
+    stufen += [
         ("Identifizierte Datensätze", "identifiziert"),
         ("Exportiert und auf Titel/Abstract gescreent", "gescreent"),
         ("Ausgeschlossen auf Titel/Abstract", "ausgeschlossen_abstract"),
@@ -429,9 +455,26 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         ("Eingeschlossen", "eingeschlossen"),
         ("Davon mit poolbarer 2x2-Zeile", "poolbar"),
         ("Gepoolt", "gepoolt"),
-    )
+    ]
     for label, schluessel in stufen:
-        z.append(f"| {label} | {_num(zaellung.get(schluessel), 0)} |")
+        if schluessel in ("q1", "q2", "roh", "ueberschneidung",
+                          "nach_deduplizierung"):
+            if schluessel == "q1":
+                wert = (suche.get("q1") or {}).get("treffer_gesamt")
+            elif schluessel == "q2":
+                wert = (suche.get("q2") or {}).get("treffer_gesamt")
+            elif schluessel == "roh":
+                a = (suche.get("q1") or {}).get("treffer_gesamt")
+                b = (suche.get("q2") or {}).get("treffer_gesamt")
+                wert = ((int(a or 0) + int(b or 0))
+                        if (a is not None or b is not None) else None)
+            elif schluessel == "ueberschneidung":
+                wert = suche.get("ueberschneidung")
+            else:
+                wert = suche.get("nach_deduplizierung")
+        else:
+            wert = zaellung.get(schluessel)
+        z.append(f"| {label} | {_num(wert, 0)} |")
     gruende = prisma.get("excluded_reasons") or {}
     if isinstance(gruende, dict) and gruende:
         z += ["", "Ausschlussgründe aus der Lauf-DB:", "",
@@ -477,8 +520,12 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
 
     # -------------------------------------------------------- 3.3 Tabelle 2
     z += ["### 3.3 Tabelle 2: Quantitative Synthese (Forest-Plot-Daten)", ""]
-    z += ["| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |",
-          "|---|---|---|---|---|---|---|"]
+    # Im hybriden Lauf steht an jeder Zeile, wer sie freigegeben hat. Eine
+    # Zeile ohne Freigabe ist nicht im Pool; sie erscheint hier nicht.
+    mensch = str(lauf.get("modus") or "autonom") == "hybrid"
+    kopf = ("| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |"
+            + (" Freigabe |" if mensch else ""))
+    z += [kopf, "|---" * (8 if mensch else 7) + "|"]
     for zeile in usable:
         est, se = zeile.get("est"), zeile.get("se")
         lo = hi = None
@@ -487,19 +534,39 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
             hi = float(est) + 1.96 * float(se)
         except (TypeError, ValueError):
             pass
-        z.append("| %s | %s/%s | %s/%s | %s | %s | [%s; %s] | %s |" % (
+        werte = [
             kurz.get(str(zeile.get("source_id")), str(zeile.get("source_id"))),
-            _num(zeile.get("events"), 0), _num(zeile.get("n_treatment"), 0),
-            _num(zeile.get("events_control"), 0), _num(zeile.get("n_control"), 0),
-            _komma(est, 3), _komma(se, 3), _komma(lo, 3), _komma(hi, 3),
-            _komma(gewichte.get(str(zeile.get("source_id"))), 1)))
+            "%s/%s" % (_num(zeile.get("events"), 0),
+                       _num(zeile.get("n_treatment"), 0)),
+            "%s/%s" % (_num(zeile.get("events_control"), 0),
+                       _num(zeile.get("n_control"), 0)),
+            _komma(est, 3), _komma(se, 3),
+            "[%s; %s]" % (_komma(lo, 3), _komma(hi, 3)),
+            _komma(gewichte.get(str(zeile.get("source_id"))), 1)]
+        if mensch:
+            werte.append(str(zeile.get("freigabe") or "automatisch"))
+        z.append("| " + " | ".join(werte) + " |")
     if usable:
-        z.append("| **Gepoolt (REML, HKSJ)** | | | **%s** | %s | [%s; %s] | "
-                 "100 |" % (_komma(pool.get("pooled"), 3),
-                            _komma(pool.get("se_hksj"), 3),
-                            _komma(pool.get("hksj_low"), 3),
-                            _komma(pool.get("hksj_high"), 3)))
+        summe = ["**Gepoolt (REML, HKSJ)**", "", "",
+                 "**%s**" % _komma(pool.get("pooled"), 3),
+                 _komma(pool.get("se_hksj"), 3),
+                 "[%s; %s]" % (_komma(pool.get("hksj_low"), 3),
+                               _komma(pool.get("hksj_high"), 3)),
+                 "100"]
+        if mensch:
+            summe.append("")
+        z.append("| " + " | ".join(summe) + " |")
     z += [""]
+    freigaben = lauf.get("freigaben") or {}
+    if mensch:
+        z += ["**Menschliche Freigabe.** Dieser Lauf ist hybrid: nach "
+              "Extraktion, Vergleichs-Gate und Span-Prüfung hat ein Mensch "
+              "jede Zeile geprüft (Freigabe, Ausschluss oder Korrektur mit "
+              "erneuter Span-Prüfung). In den Pool gingen "
+              f"{_num(freigaben.get('mensch'), 0)} menschlich freigegebene "
+              f"und {_num(freigaben.get('automatisch'), 0)} automatisch "
+              "freigegebene Zeile(n). Offene Zeilen wurden ausgeschlossen; "
+              "sie stehen mit Grund in Abschnitt 5.", ""]
     if pool.get("pooled") is not None:
         z += [f"- Gepoolter Effekt (REML): **{_komma(pool.get('pooled'), 4)}**, "
               f"SE {_komma(pool.get('se'), 4)}.",

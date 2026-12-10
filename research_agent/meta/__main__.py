@@ -26,8 +26,10 @@ def _run(args) -> int:
     ergebnis = asyncio.run(run_autonomous_meta_analysis(
         args.frage, _pico(args), args.verzeichnis,
         max_studien=args.max_studien, mit_modell=not args.ohne_modell,
-        mit_r=not args.ohne_r))
+        mit_r=not args.ohne_r, modus=args.mode, review_port=args.port))
     print(json.dumps(ergebnis, ensure_ascii=False, indent=2))
+    if ergebnis.get("status") == "aborted":
+        return 4
     return 0 if (ergebnis.get("blocker") or 0) == 0 else 3
 
 
@@ -51,6 +53,12 @@ def main(argv=None) -> int:
                      help="kein Modellaufruf (nur deterministische Schritte)")
     run.add_argument("--ohne-r", action="store_true",
                      help="keine Gegenrechnung in R metafor")
+    run.add_argument("--mode", choices=("autonom", "hybrid"),
+                     default="autonom", dest="mode",
+                     help="autonom: bis zum Manuskript; hybrid: Pause nach "
+                          "Extraktion und Pruefung, dann Pooling")
+    run.add_argument("--port", type=int, default=8765,
+                     help="Port der lokalen Pruef-Oberflaeche (nur hybrid)")
     args = parser.parse_args(argv)
     if args.befehl == "run":
         return _run(args)

@@ -2,7 +2,9 @@
 
 Ein Aufruf, sechs Schritte, kein themenspezifischer Code:
 
-1. Suchstring (genau ein Modellaufruf) und Europe-PMC-Suche (`literature.py`),
+1. Zwei Suchabfragen (je ein Modellaufruf: PICO-Worte und Synonyme) gegen
+   Europe PMC, zusammengefuehrt und per PMCID/DOI dedupliziert
+   (`literature.py`),
 2. deterministisches Titel-/Abstract-Screening (`screening.py`),
 3. Volltextbeschaffung und Vorpruefung auf gedruckte 2x2-Zahlen
    (`reading.gedruckte_2x2`),
@@ -12,12 +14,17 @@ Ein Aufruf, sechs Schritte, kein themenspezifischer Code:
    `convert.py`, `pooling.py`), Gegenrechnung in R `metafor`,
 6. Manuskript und Audit-Tabelle (`manuscript.py`).
 
+Zwei Betriebsmodi: `autonom` laeuft bis zum Manuskript durch; `hybrid` haelt
+nach Schritt 4 an (`awaiting_human_review`), zeigt die Zeilen in einer lokalen
+Oberflaeche (`review_ui.py`) und poolt erst nach menschlicher Freigabe.
+
 Die Themenwoerter kommen ausschliesslich aus `forschungsfrage` und `pico`.
 Dieses Modul enthaelt kein Krankheits-, Medikamenten- oder Outcome-Wort.
 """
 
 from __future__ import annotations
 
+import asyncio
 import csv
 import json
 import math
@@ -35,6 +42,7 @@ from .convert import log_or_from_2x2
 from .pooling import egger, leave_one_out, pool, standardize
 from .reading import (abgeleitete_2x2_zeile, ergebnisfenster, gedruckte_2x2,
                       outcome_muster, zwei_mal_zwei_beleg)
+from . import review
 from .studies import (ensure_study_schema, link_publication_to_study,
                       register_publication, register_study, set_study_sample)
 
@@ -317,7 +325,7 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
 
 
 def _standardisierte(db, begriffe: Dict[str, List[str]],
-                     quellen: Optional[Dict[str, str]] = None) -> Dict:
+                     quellen: Optional[Dict[str, str]] = None, korrekturen: Optional[Dict[str, dict]] = None) -> Dict:
     """Zielzeilen durch die Gates von `pooling.standardize` schicken.
 
     Eine Zeile mit gedruckten 2x2-Zellen wird als `deterministic_2x2` neu
@@ -336,6 +344,24 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
         conn.close()
 
     ziel, verworfen = _zielzeilen(db, begriffe, quellen)
+    if korrekturen:
+        # Menschlich geprueft: die Zahlen ersetzen die Modellwerte, das
+        # Zitat traegt die neu geprueften Grenzen. Erst danach laufen
+        # Gatekeeper und Standardisierung - eine Korrektur ist kein
+        # Freifahrtschein.
+        for row in ziel:
+            neu = korrekturen.get(str(row.get("id") or ""))
+            if not neu:
+                continue
+            for feld in ("events", "events_control", "n_treatment",
+                         "n_control"):
+                if neu.get(feld) is not None:
+                    row[feld] = neu[feld]
+            if neu.get("quote"):
+                row["quote"] = neu["quote"]
+                row["quote_start"] = int(neu.get("quote_start") or -1)
+                row["quote_end"] = int(neu.get("quote_end") or -1)
+                row["rejection_reason"] = ""
     usable, refused = [], []
     for row in ziel:
         abgeleitet = False
@@ -402,6 +428,35 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
         else:
             usable.append(eintrag)
     return {"usable": usable, "refused": refused, "verworfen": verworfen}
+
+
+def _wende_freigaben(usable: List[dict],
+                     entscheidungen: Optional[Dict[str, dict]],
+                     modus: str = "autonom"):
+    """Freigabe je Zeile: autonom alles, hybrid nur ausdruecklich Freigegebenes.
+
+    Eine offene Zeile ist keine Zustimmung. Sie verlaesst den Pool mit Grund
+    ("nicht menschlich freigegeben"), damit die Abstinenz sichtbar bleibt.
+    """
+    usable = [dict(eintrag) for eintrag in (usable or [])]
+    for eintrag in usable:
+        eintrag["freigabe"] = "automatisch"
+    if modus != "hybrid":
+        return usable, []
+    behalten, abgelehnt = [], []
+    for eintrag in usable:
+        entschieden = ((entscheidungen or {}).get(
+            str(eintrag.get("row_id") or "")) or {})
+        art = str(entschieden.get("entscheidung") or review.OFFEN)
+        if art == review.FREIGEGEBEN:
+            eintrag["freigabe"] = "mensch"
+            behalten.append(eintrag)
+            continue
+        kopie = dict(eintrag)
+        kopie["reason"] = ("menschlich abgelehnt" if art == review.ABGELEHNT
+                           else "nicht menschlich freigegeben")
+        abgelehnt.append(kopie)
+    return behalten, abgelehnt
 
 
 def _ln_or(zeile: dict) -> Optional[dict]:
@@ -520,12 +575,23 @@ async def _arm_pruefung(llm, pico: Dict[str, str], usable: List[dict],
     return aus
 
 
-async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
-                     quellen: Optional[Dict[str, str]] = None,
-                     llm=None, pico: Optional[Dict[str, str]] = None,
-                     log=print) -> Dict:
-    """Schritt 5a: Standardisierung, Armpruefung, Pooling, Validierung."""
-    std = _standardisierte(db, begriffe, quellen)
+async def pruefe_zeilen(db, topic: str, begriffe: Dict[str, List[str]],
+                        quellen: Optional[Dict[str, str]] = None,
+                        llm=None, pico: Optional[Dict[str, str]] = None,
+                        korrekturen: Optional[Dict[str, dict]] = None,
+                        log=print) -> Dict:
+    """Standardisieren und die Arme pruefen - noch ohne Pooling.
+
+    Das ist der Zwischenstand, den ein hybrider Lauf einem Menschen zeigt,
+    und zugleich die Vorpruefung, die der autonome Lauf weiterpoolt. Ein
+    Aufruf fuer beide Modi: sonst saehe der Mensch andere Zeilen als der
+    Pool.
+
+    `korrekturen` traegt menschlich gepruefte Zahlen (`row_id` -> Felder).
+    Sie ersetzen die Modellwerte, bevor standardisiert wird; die Span-Pruefung
+    der Oberflaeche ist dafuer schon gelaufen.
+    """
+    std = _standardisierte(db, begriffe, quellen, korrekturen=korrekturen)
     usable, refused = std["usable"], std["refused"]
     armpruefung: Dict = {"ausgefuehrt": False, "entfernt": []}
     if usable and llm is not None:
@@ -546,6 +612,28 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
         usable = behalten
     elif usable:
         armpruefung["hinweis"] = "kein Modell: Armpruefung nicht ausgefuehrt"
+    return {"usable": usable, "refused": refused,
+            "verworfen": std["verworfen"], "armpruefung": armpruefung}
+
+
+async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
+                     quellen: Optional[Dict[str, str]] = None,
+                     llm=None, pico: Optional[Dict[str, str]] = None,
+                     log=print, modus: str = "autonom",
+                     entscheidungen: Optional[Dict[str, dict]] = None,
+                     vorpruefung: Optional[Dict] = None) -> Dict:
+    """Schritt 5a: Standardisierung, Armpruefung, Pooling, Validierung.
+
+    `modus='hybrid'` laesst nur menschlich freigegebene Zeilen in den Pool.
+    Eine offene Zeile ist keine Zustimmung: sie wird mit Grund abgelehnt.
+    Jede gepoolte Zeile traegt danach `freigabe` (`mensch` oder `automatisch`).
+    """
+    pruef = vorpruefung or await pruefe_zeilen(
+        db, topic, begriffe, quellen, llm=llm, pico=pico, log=log)
+    usable, ohne_freigabe = _wende_freigaben(pruef["usable"], entscheidungen,
+                                           modus)
+    refused = list(pruef["refused"]) + ohne_freigabe
+    armpruefung = pruef["armpruefung"]
     counts = screening.prisma_counts(db, topic)
 
     pool_reml = pool(usable, "reml")
@@ -624,7 +712,7 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
         "pool_lnor": pool_or, "pool_lnor_hksj": pool_or_hksj,
         "gewichte": gewichte, "stichproben": stichproben,
         "usable": usable, "refused": refused,
-        "verworfen_ziel": std["verworfen"],
+        "verworfen_ziel": pruef.get("verworfen") or [],
         "validierung": {"status": validierung["status"],
                         "blockers": validierung["blockers"],
                         "warnings": validierung["warnings"],
@@ -877,13 +965,24 @@ async def run_autonomous_meta_analysis(
         forschungsfrage: str, pico: Dict[str, str],
         arbeitsverzeichnis, max_studien: int = 8,
         mit_modell: bool = True, mit_r: bool = True,
+        modus: str = "autonom", review_port: int = 8765,
         llm=None, log=print) -> Dict:
-    """Vollstaendige Metaanalyse ohne menschliches Eingreifen.
+    """Vollstaendige Metaanalyse, autonom oder mit menschlicher Pruefung.
 
-    `pico` traegt die vier PICO-Felder; alles Weitere (Suchstring, Screening,
-    Gatekeeper, Lesung, Pool, Manuskript) folgt aus ihnen und aus dem Text.
+    `pico` traegt die vier PICO-Felder; alles Weitere (zwei Suchabfragen,
+    Screening, Gatekeeper, Lesung, Pool, Manuskript) folgt aus ihnen und
+    aus dem Text.
+
+    `modus='autonom'` laeuft bis `metaanalyse_volltext.md` durch.
+    `modus='hybrid'` haelt nach Extraktion, Vergleichs-Gate und
+    Span-Pruefung an (`status = awaiting_human_review`), startet die
+    Oberflaeche auf `127.0.0.1:review_port` und poolt erst nach
+    'Freigeben & Poolen'.
     Rueckgabe: Kurzbericht des Laufs (Zaehlungen, Pool, Status, Dateien).
     """
+    if modus not in ("autonom", "hybrid"):
+        raise ValueError("unbekannter Modus '%s'" % modus)
+
     verzeichnis = Path(arbeitsverzeichnis)
     berichte = verzeichnis / "berichte"
     volltexte = verzeichnis / "fulltext"
@@ -893,6 +992,10 @@ async def run_autonomous_meta_analysis(
     ensure_study_schema(db)
     begriffe = literature.pico_begriffe(pico)
     topic = forschungsfrage or "(ohne Forschungsfrage)"
+    review.init(db)
+    review.setze_status(db, topic, review.STATUS_LAEUFT,
+                        "Modus %s, hoechstens %d Studien einschliessen"
+                        % (modus, int(max_studien)))
 
     if mit_modell and llm is None:
         from ..llm.engine import LLMEngine
@@ -900,11 +1003,23 @@ async def run_autonomous_meta_analysis(
         LLMEngine.set_phase("autonom-e2e")
         llm = LLMEngine()
 
-    # 1. Suchstring (ein Modellaufruf) und Suche ---------------------------
+    # 1. Zwei Suchabfragen (je ein Modellaufruf) und Suche ---------------
     suchstring = await literature.baue_suchstring(llm, forschungsfrage, pico)
     query = suchstring.get("query") or ""
     suchergebnis = literature.suche(query)
-    kandidaten = suchergebnis.get("kandidaten") or []
+    # Zweite Abfrage ueber Synonyme (Wirkstoffklasse, INN, Handelsname,
+    # Abkuerzungen) und Zusammenfuehrung per PMCID/DOI. Ohne Modell oder ohne
+    # brauchbare Antwort bleibt es bei der Primaerabfrage; das steht dann als
+    # Hinweis im Suchbericht, statt mit einer erfundenen Abfrage zu taeuschen.
+    zweitstring = await literature.baue_synonym_suchstring(
+        llm, forschungsfrage, pico)
+    zweit_ergebnis = (literature.suche(zweitstring["query"])
+                      if zweitstring.get("query") else
+                      {"query": "", "kandidaten": [], "treffer_gesamt": 0,
+                       "datenbank": "", "abgerufen": "",
+                       "hinweis": zweitstring.get("hinweis") or ""})
+    gesamt = literature.suche_zweistufig(suchergebnis, zweit_ergebnis)
+    kandidaten = gesamt.get("kandidaten") or []
     protokoll = _protokoll_text(forschungsfrage, pico, query)
     # Das Protokoll liegt im Lauf-Verzeichnis (`berichte/00_protokoll.md`) und
     # wird vor der ersten Zahl geschrieben. `screening.protocol_path` legt es
@@ -918,19 +1033,39 @@ async def run_autonomous_meta_analysis(
                "# Protokoll (vor der ersten Zahl)\n\n" + protokoll)
     _write(berichte, "01_suche.md", "\n".join([
         "# Schritt 1: Suchstring und Kandidatenliste", "",
-        "**Datenbank:** %s" % suchergebnis.get("datenbank", ""),
-        "", "**Suchstring-Quelle:** %s%s" % (
+        "**Datenbank:** %s" % gesamt.get("datenbank", ""),
+        "", "## Primaerabfrage (PICO-Worte)", "",
+        "**Quelle:** %s%s" % (
             suchstring.get("quelle"),
             (" (%s)" % suchstring.get("hinweis")
              if suchstring.get("hinweis") else "")),
         "", "```", query or "-", "```", "",
-        "- Treffer insgesamt: **%s**" % suchergebnis.get("treffer_gesamt"),
-        "- exportiert und gescreent: **%d**" % len(kandidaten),
-        "- Abrufzeitpunkt: %s" % suchergebnis.get("abgerufen", "-"),
-        "", "| # | PMCID | Jahr | Titel |", "|---|---|---|---|",
-    ] + ["| %d | %s | %s | %s |" % (i, k.get("pmcid") or "-",
-                                    k.get("year") or "-",
-                                    (k.get("title") or "")[:110].replace("|", "/"))
+        "## Zweitabfrage (Synonyme, Wirkstoffklasse)", "",
+        "**Quelle:** %s%s" % (
+            zweitstring.get("quelle"),
+            (" (%s)" % zweitstring.get("hinweis")
+             if zweitstring.get("hinweis") else "")),
+        "", "```", zweitstring.get("query") or "(keine zweite Abfrage)",
+        "```", "",
+        "## Fluss (PRISMA)", "",
+        "| Stufe | Treffer |", "|---|---|",
+        "| Primaerabfrage (Europe PMC) | %s |" % gesamt["q1"]["treffer_gesamt"],
+        "| Zweitabfrage (Europe PMC) | %s |" % gesamt["q2"]["treffer_gesamt"],
+        "| Treffer zusammen | %s |" % gesamt.get("treffer_gesamt"),
+        "| davon dieselbe Publikation (PMCID/DOI) | %s |"
+        % gesamt.get("ueberschneidung"),
+        "| **nach Deduplizierung** | **%s** |" % gesamt.get("nach_deduplizierung"),
+        "| exportiert und gescreent | %d |" % len(kandidaten),
+        "",
+        "- Abrufzeitpunkt: %s" % (gesamt.get("abgerufen") or "-"),
+        "- Datensaetze je Abfrage: %d aus der Primaerabfrage, %d aus der "
+        "Zweitabfrage (eine Publikation kann in beiden stehen)."
+        % (gesamt["q1"]["uebernommen"], gesamt["q2"]["uebernommen"]),
+        "", "| # | PMCID | Jahr | Herkunft | Titel |", "|---|---|---|---|---|",
+    ] + ["| %d | %s | %s | %s | %s |" % (i, k.get("pmcid") or "-",
+                                         k.get("year") or "-",
+                                         k.get("herkunft") or "-",
+                                         (k.get("title") or "")[:110].replace("|", "/"))
        for i, k in enumerate(kandidaten, 1)]) + "\n")
 
     # 2. Screening (deterministisch) --------------------------------------
@@ -1118,8 +1253,7 @@ async def run_autonomous_meta_analysis(
             "%s (%s)" % (r["pmcid"], r["grund"]) for r in retries)]
            if retries else [])) + "\n")
 
-    # 5. Validierung, Konvertierung, Pooling -----------------------------
-    armpruefung: Dict = {}
+    # 5. Zwischenstand (hybrid) oder direkt zum Manuskript (autonom) ------
     quarantaene = _quarantaene(db)
     if quarantaene:
         with (berichte / "04_extraktion.md").open("a", encoding="utf-8") as f:
@@ -1131,14 +1265,56 @@ async def run_autonomous_meta_analysis(
                 f.write("- `%s` %s: %s\n" % (eintrag["id"],
                                             eintrag.get("source_id"),
                                             eintrag.get("outcome")))
+    # Armpruefung genau einmal: der Mensch sieht dasselbe Ergebnis, das
+    # spaeter in den Pool geht.
+    vorpruefung = await pruefe_zeilen(db, topic, begriffe, quellen, llm=llm,
+                                      pico=pico, log=log)
+    gemeinsam = {"topic": topic, "forschungsfrage": forschungsfrage,
+                 "pico": pico, "query": query, "suchstring": suchstring,
+                 "suchergebnis": gesamt, "geprueft": geprueft,
+                 "gewaehlt": gewaehlt, "geeignet": geeignet,
+                 "kandidaten": kandidaten, "begriffe": begriffe,
+                 "quellen": quellen, "stats": stats, "retries": retries,
+                 "protokoll": protokoll, "quarantaene": quarantaene}
+    if modus == "autonom":
+        return await finalisiere(db, verzeichnis, berichte, llm, mit_r,
+                                 vorpruefung=vorpruefung, modus="autonom",
+                                 entscheidungen=None, log=log, **gemeinsam)
+    return await _hybrid_lauf(db, verzeichnis, berichte, llm, mit_r,
+                              vorpruefung=vorpruefung, review_port=review_port,
+                              log=log, **gemeinsam)
+
+
+async def finalisiere(db, verzeichnis: Path, berichte: Path, llm,
+                      mit_r: bool, *, topic: str, forschungsfrage: str,
+                      pico: Dict[str, str], query: str, suchstring: Dict,
+                      suchergebnis: Dict, geprueft: List[dict],
+                      gewaehlt: List[dict], geeignet: List[dict],
+                      kandidaten: List[dict], begriffe: Dict[str, List[str]],
+                      quellen: Dict[str, str], stats: Dict, retries: List[dict],
+                      protokoll: str, quarantaene: List[dict],
+                      vorpruefung: Optional[Dict] = None,
+                      modus: str = "autonom",
+                      entscheidungen: Optional[Dict[str, dict]] = None,
+                      log=print) -> Dict:
+    """Schritte 5 und 6: Pooling, R-Gegenrechnung, Manuskript, Abschluss.
+
+    Beide Modi enden hier. Der Unterschied ist nur, wer die Zeilen freigegeben
+    hat: im autonomen Lauf der Ablauf, im hybriden ein Mensch.
+    """
+    from . import review
+
     daten = await analysiere(db, topic, begriffe, quellen, llm=llm, pico=pico,
-                             log=log)
+                             log=log, modus=modus,
+                             entscheidungen=entscheidungen,
+                             vorpruefung=vorpruefung)
     armpruefung = daten.get("armpruefung") or {}
     _write(berichte, "analyse.json", daten)
     r_ergebnis = (rechnung_in_r(berichte, daten) if mit_r
                   else {"max_abweichung": None, "hinweis": "R nicht angefordert"})
     _write(berichte, "05_validierung.md", "\n".join([
         "# Schritt 5a: Validierung und Pooling", "",
+        f"- Betriebsmodus: `{modus}`",
         f"- Validierungsstatus: `{daten['validierung']['status']}`",
         f"- Blocker: {len(daten['validierung']['blockers'])}",
         f"- Warnungen: {len(daten['validierung']['warnings'])}",
@@ -1161,17 +1337,31 @@ async def run_autonomous_meta_analysis(
                  for e in armpruefung.get("entfernt") or []]) + [""]))
 
     # 6. Manuskript ------------------------------------------------------
+    freigaben = {"mensch": 0, "automatisch": 0}
+    for eintrag in daten.get("usable") or []:
+        art = str(eintrag.get("freigabe") or "automatisch")
+        freigaben[art] = freigaben.get(art, 0) + 1
     laufdaten = {
         "topic": topic, "forschungsfrage": forschungsfrage,
-        "pico": dict(pico or {}), "query": query,
+        "pico": dict(pico or {}), "query": query, "modus": modus,
         "query_quelle": suchstring.get("quelle"),
+        "query_zweit": (suchergebnis.get("q2") or {}).get("query", ""),
+        "query_zweit_quelle": ("modell"
+                               if (suchergebnis.get("q2") or {}).get("query")
+                               else "keine"),
+        "suche": {"q1": suchergebnis.get("q1"),
+                  "q2": suchergebnis.get("q2"),
+                  "ueberschneidung": suchergebnis.get("ueberschneidung"),
+                  "nach_deduplizierung":
+                      suchergebnis.get("nach_deduplizierung")},
         "datenbank": suchergebnis.get("datenbank", ""),
         "abgerufen": suchergebnis.get("abgerufen", ""),
         "treffer_gesamt": suchergebnis.get("treffer_gesamt"),
         "exportiert": len(kandidaten),
+        "freigaben": freigaben,
         "kandidaten": [{k: v for k, v in eintrag.items()
                         if k in ("pmcid", "pmid", "doi", "title", "year",
-                                 "journal", "authors", "abstract")}
+                                 "journal", "authors", "abstract", "herkunft")}
                        for eintrag in geprueft],
         "gatekeeper": [{"pmcid": eintrag.get("pmcid"),
                         "vorpruefung": eintrag.get("vorpruefung"),
@@ -1195,9 +1385,14 @@ async def run_autonomous_meta_analysis(
         dateien = {"fehler": repr(exc)}
 
     zusammenfassung = {
-        "verzeichnis": str(verzeichnis),
+        "verzeichnis": str(verzeichnis), "modus": modus,
         "forschungsfrage": forschungsfrage,
         "suchstring": query, "suchstring_quelle": suchstring.get("quelle"),
+        "suchstring_zweit": (suchergebnis.get("q2") or {}).get("query", ""),
+        "treffer_q1": (suchergebnis.get("q1") or {}).get("treffer_gesamt"),
+        "treffer_q2": (suchergebnis.get("q2") or {}).get("treffer_gesamt"),
+        "ueberschneidung": suchergebnis.get("ueberschneidung"),
+        "nach_deduplizierung": suchergebnis.get("nach_deduplizierung"),
         "treffer_gesamt": suchergebnis.get("treffer_gesamt"),
         "exportiert": len(kandidaten),
         "gescreent": len(geprueft),
@@ -1206,6 +1401,7 @@ async def run_autonomous_meta_analysis(
         "geeignet": len(geeignet),
         "eingeschlossen": len(gewaehlt),
         "gepoolt": (daten.get("pool_reml") or {}).get("k"),
+        "freigaben": freigaben,
         "g": (daten.get("pool_reml") or {}).get("pooled"),
         "i2": (daten.get("pool_reml") or {}).get("i2"),
         "tau2": (daten.get("pool_reml") or {}).get("tau2_reml"),
@@ -1217,7 +1413,210 @@ async def run_autonomous_meta_analysis(
         "dateien": dateien,
     }
     _write(berichte, "lauf_ergebnis.json", zusammenfassung)
+    review.init(db)
+    review.setze_status(db, topic, review.STATUS_FERTIG,
+                        "%s Zeilen gepoolt" % zusammenfassung["gepoolt"])
     return zusammenfassung
+
+
+def _review_zustand(db, verzeichnis: Path, topic: str, forschungsfrage: str,
+                    pico: Dict[str, str], suchergebnis: Dict,
+                    geprueft: List[dict], gewaehlt: List[dict],
+                    quellen: Dict[str, str], begriffe: Dict[str, List[str]],
+                    vorpruefung: Dict, quarantaene: List[dict]) -> dict:
+    """Der Zwischenstand fuer die Oberflaeche: Zeilen, Gruende, Ausschnitte."""
+    from . import review
+
+    titel = {str(e.get("pmcid") or ""): e for e in geprueft}
+    zeilen = []
+    for eintrag in vorpruefung.get("usable") or []:
+        quell_id = str(eintrag.get("source_id") or "")
+        quelle = db.get_source_text_for_source(quell_id) or {}
+        text_id = str(quelle.get("id") or "")
+        volltext = db.read_source_text(text_id) if text_id else ""
+        start = int(eintrag.get("quote_start") or -1)
+        ende = int(eintrag.get("quote_end") or -1)
+        ausschnitt = review.kontext_ausschnitt(volltext, start, ende)
+        pmcid = quell_id.replace("pmc:", "")
+        studie = titel.get(pmcid) or {}
+        zeilen.append({
+            "row_id": eintrag.get("row_id"), "source_id": quell_id,
+            "pmcid": pmcid, "jahr": studie.get("year"),
+            "titel": studie.get("title") or "",
+            "text_id": text_id,
+            "outcome": eintrag.get("outcome"),
+            "comparison": eintrag.get("comparison"),
+            "events": eintrag.get("events"),
+            "events_control": eintrag.get("events_control"),
+            "n_treatment": eintrag.get("n_treatment"),
+            "n_control": eintrag.get("n_control"),
+            "est": eintrag.get("est"), "se": eintrag.get("se"),
+            "quote": eintrag.get("quote"),
+            "quote_start": start, "quote_end": ende,
+            "verifikation": "ok" if start >= 0 else "fehlt",
+            "vergleich_gate": "ok", "vergleich_grund": "",
+            "quarantaene": "",
+            "entscheidung": review.OFFEN, "korrigiert": False,
+            "ausschnitt": ausschnitt["ausschnitt"],
+            "ausschnitt_start": ausschnitt["ausschnitt_start"],
+            "ausschnitt_ende": ausschnitt["ausschnitt_ende"],
+        })
+    abstinenz = [{"source_id": e.get("source_id"),
+                  "grund": e.get("reason") or "kein Effektwert"}
+                 for e in vorpruefung.get("refused") or []]
+    abstinenz += [{"source_id": e.get("source_id"),
+                   "grund": e.get("grund") or "ohne verifizierten Beleg"}
+                  for e in vorpruefung.get("verworfen") or []]
+    abstinenz += [{"source_id": e.get("source_id"),
+                   "grund": "Quarantaene: %s" % (e.get("rejection_reason")
+                                                 or "Zitat nicht im Text")}
+                  for e in quarantaene or []]
+    zustand = {
+        "lauf": topic, "modus": "hybrid",
+        "status": review.STATUS_WARTET,
+        "forschungsfrage": forschungsfrage, "pico": dict(pico or {}),
+        "suche": {"q1": suchergebnis.get("q1"), "q2": suchergebnis.get("q2"),
+                  "ueberschneidung": suchergebnis.get("ueberschneidung"),
+                  "nach_deduplizierung":
+                      suchergebnis.get("nach_deduplizierung")},
+        "studien": [{"source_id": e.get("pmcid"), "pmcid": e.get("pmcid"),
+                     "jahr": e.get("year"), "titel": e.get("title"),
+                     "vorpruefung": e.get("vorpruefung"),
+                     "grund": e.get("vorpruefung_grund") or "",
+                     "eingeschlossen": bool(e.get("eingeschlossen"))}
+                    for e in geprueft],
+        "zeilen": zeilen,
+        "entfernt": (vorpruefung.get("armpruefung") or {}).get("entfernt") or [],
+        "abstinenz": abstinenz,
+    }
+    review.schreibe_review(verzeichnis, zustand)
+    return zustand
+
+
+def _korrekturen(zustand: dict) -> Dict[str, dict]:
+    """Menschlich korrigierte Werte je Zeile (nur markierte Zeilen)."""
+    aus: Dict[str, dict] = {}
+    for zeile in zustand.get("zeilen") or []:
+        if not zeile.get("korrigiert"):
+            continue
+        aus[str(zeile.get("row_id"))] = {
+            "events": zeile.get("events"),
+            "events_control": zeile.get("events_control"),
+            "n_treatment": zeile.get("n_treatment"),
+            "n_control": zeile.get("n_control"),
+            "quote": zeile.get("quote"),
+            "quote_start": zeile.get("quote_start"),
+            "quote_end": zeile.get("quote_end")}
+    return aus
+
+
+async def _nach_freigabe(db, verzeichnis: Path, berichte: Path, llm, mit_r: bool,
+                         topic: str, forschungsfrage: str, pico: Dict[str, str],
+                         query: str, suchstring: Dict, suchergebnis: Dict,
+                         geprueft: List[dict], gewaehlt: List[dict],
+                         geeignet: List[dict], kandidaten: List[dict],
+                         begriffe: Dict[str, List[str]], quellen: Dict[str, str],
+                         stats: Dict, retries: List[dict], protokoll: str,
+                         quarantaene: List[dict], vorpruefung: Dict,
+                         log=print) -> Dict:
+    """Nach dem Klick: Entscheidungen lesen, Korrekturen anwenden, poolen."""
+    from . import review
+
+    entscheidungen = review.lade_entscheidungen(db, topic)
+    korrekturen = _korrekturen(review.lade_review(verzeichnis))
+    if korrekturen:
+        # Korrigierte Zahlen muessen die Gates erneut passieren - inklusive
+        # Span-Pruefung; die Oberflaeche hat das Zitat schon geprueft.
+        vorpruefung = await pruefe_zeilen(db, topic, begriffe, quellen,
+                                         llm=llm, pico=pico,
+                                         korrekturen=korrekturen, log=log)
+    freigegeben = sum(1 for e in entscheidungen.values()
+                      if e.get("entscheidung") == review.FREIGEGEBEN)
+    review.setze_status(db, topic, review.STATUS_FREIGEGEBEN,
+                        "%d freigegeben, %d Korrekturen"
+                        % (freigegeben, len(korrekturen)))
+    return await finalisiere(db, verzeichnis, berichte, llm, mit_r,
+                             topic=topic, forschungsfrage=forschungsfrage,
+                             pico=pico, query=query, suchstring=suchstring,
+                             suchergebnis=suchergebnis, geprueft=geprueft,
+                             gewaehlt=gewaehlt, geeignet=geeignet,
+                             kandidaten=kandidaten, begriffe=begriffe,
+                             quellen=quellen, stats=stats, retries=retries,
+                             protokoll=protokoll, quarantaene=quarantaene,
+                             vorpruefung=vorpruefung, modus="hybrid",
+                             entscheidungen=entscheidungen, log=log)
+
+
+async def _hybrid_lauf(db, verzeichnis: Path, berichte: Path, llm, mit_r: bool,
+                       *, vorpruefung: Dict, review_port: int = 8765,
+                       log=print, **gemeinsam) -> Dict:
+    """Pausiert nach der Vorpruefung und wartet auf den Menschen.
+
+    Die Oberflaeche laeuft in einem eigenen Thread; dieser Lauf wartet auf
+    das Ende. Gibt der Mensch frei, laeuft `_nach_freigabe` im laufenden
+    Ereignis-Kreis weiter, damit Modellaufrufe und R im selben Ablauf
+    bleiben.
+    """
+    from . import review, review_ui
+
+    review.init(db)
+    zustand = _review_zustand(
+        db, verzeichnis, gemeinsam["topic"], gemeinsam["forschungsfrage"],
+        gemeinsam["pico"], gemeinsam["suchergebnis"], gemeinsam["geprueft"],
+        gemeinsam["gewaehlt"], gemeinsam["quellen"], gemeinsam["begriffe"],
+        vorpruefung, gemeinsam["quarantaene"])
+    review.setze_status(db, gemeinsam["topic"], review.STATUS_WARTET,
+                        "%d Zeilen zur Pruefung, %d von der Armpruefung "
+                        "entfernt" % (len(zustand["zeilen"]),
+                                      len(zustand["entfernt"])))
+    log("Hybrid: Zwischenstand in %s" % (berichte / review.REVIEW_DATEI))
+
+    loop = asyncio.get_running_loop()
+    box: Dict[str, dict] = {}
+
+    def bei_freigabe() -> dict:
+        zukunft = asyncio.run_coroutine_threadsafe(
+            _nach_freigabe(db, verzeichnis, berichte, llm, mit_r,
+                           gemeinsam["topic"], gemeinsam["forschungsfrage"],
+                           gemeinsam["pico"], gemeinsam["query"],
+                           gemeinsam["suchstring"], gemeinsam["suchergebnis"],
+                           gemeinsam["geprueft"], gemeinsam["gewaehlt"],
+                           gemeinsam["geeignet"], gemeinsam["kandidaten"],
+                           gemeinsam["begriffe"], gemeinsam["quellen"],
+                           gemeinsam["stats"], gemeinsam["retries"],
+                           gemeinsam["protokoll"], gemeinsam["quarantaene"],
+                           vorpruefung, log), loop)
+        ergebnis = zukunft.result(timeout=3600)
+        box["ergebnis"] = ergebnis
+        return {"status": review.STATUS_FERTIG,
+                "gepoolt": ergebnis.get("gepoolt"), "g": ergebnis.get("g"),
+                "blocker": ergebnis.get("blocker"),
+                "manuskript": (ergebnis.get("dateien") or {}).get("manuskript")}
+
+    info = review_ui.starte(verzeichnis, bei_freigabe,
+                            lauf=gemeinsam["topic"],
+                            db_pfad=str(verzeichnis / "lauf.db"),
+                            host="127.0.0.1",
+                            port=int(8765 if review_port is None
+                                     else review_port),
+                            blockierend=False, log=log)
+    log("Hybrid: Pruefung unter %s (Ende mit 'Freigeben & Poolen' oder "
+        "'Abbrechen')" % info.get("url"))
+    await loop.run_in_executor(None, info["thread"].join)
+    review_ui.stoppe(info.get("server"))
+    ergebnis = box.get("ergebnis")
+    if not ergebnis:
+        review.setze_status(db, gemeinsam["topic"], review.STATUS_ABGEBROCHEN,
+                            "ohne Freigabe beendet")
+        zusammenfassung = {
+            "verzeichnis": str(verzeichnis), "modus": "hybrid",
+            "status": review.STATUS_ABGEBROCHEN,
+            "hinweis": "Pruefung abgebrochen, kein Pooling, kein Manuskript",
+            "review": str(berichte / review.REVIEW_DATEI)}
+        _write(berichte, "lauf_ergebnis.json", zusammenfassung)
+        return zusammenfassung
+    return ergebnis
+
 
 
 def _abschnitte(text: str) -> List[dict]:
@@ -1247,4 +1646,5 @@ def _vorbereiten(db, kandidat: dict, volltexte: Path):
             abschnitte, lese, herkunft)
 
 
-__all__ = ["run_autonomous_meta_analysis", "analysiere", "rechnung_in_r"]
+__all__ = ["run_autonomous_meta_analysis", "analysiere",
+           "pruefe_zeilen", "finalisiere"]

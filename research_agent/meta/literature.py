@@ -188,6 +188,144 @@ async def baue_suchstring(llm, forschungsfrage: str,
     return {"query": query, "quelle": "modell", "hinweis": ""}
 
 
+async def baue_synonym_suchstring(llm, forschungsfrage: str,
+                                  pico: Optional[Dict[str, str]] = None
+                                  ) -> Dict:
+    """Die zweite, synonymbasierte Abfrage: ein Modellaufruf.
+
+    Die Primaerabfrage sucht die Worte der PICO. Sie verliert Studien, die
+    dieselbe Frage mit anderen Namen stellen (Wirkstoffklasse, INN, Handelsname,
+    Abkuerzung). Diese Abfrage sucht genau diese Namen.
+
+    Ohne Modell oder ohne brauchbare Antwort gibt es **keine** zweite Abfrage:
+    eine erfundene Synonymliste waere eine Behauptung ueber die Literatur.
+    """
+    if llm is None:
+        return {"query": "", "quelle": "keine",
+                "hinweis": "kein Modell im Lauf: keine zweite Abfrage"}
+    pico_text = "\n".join("%s: %s" % (k, (pico or {}).get(k) or "-")
+                          for k in ("population", "intervention",
+                                    "comparison", "outcome"))
+    messages = [
+        {"role": "system", "content": (
+            "You write a SECOND Europe PMC search query that finds the same "
+            "review question through SYNONYMS.\n"
+            "Use the drug class, other INN/generic names, common trade names, "
+            "spelling variants, abbreviation expansions and outcome synonyms. "
+            "Do not repeat the exact primary terms only.\n"
+            "Same rules: TITLE_ABS: for every term group, OPEN_ACCESS:Y and "
+            "HAS_FT:Y, PUB_TYPE:\"Randomized Controlled Trial\" when the "
+            "question asks for trials, groups joined with AND, synonyms "
+            "within a group with OR.\n"
+            "Answer with the query only, one line, no explanation, no fence.")},
+        {"role": "user", "content": (
+            "Research question: %s\n%s\n\nWrite the synonym query."
+            % (forschungsfrage, pico_text))},
+    ]
+    try:
+        roh = await llm.chat(messages, temperature=0.3, max_tokens=300)
+    except Exception as exc:
+        logger.warning("Synonym-Abfrage fehlgeschlagen: %r", exc)
+        return {"query": "", "quelle": "keine",
+                "hinweis": "Modellaufruf fehlgeschlagen (%r)" % (exc,)}
+    query = _saeubere_query(roh)
+    gruende = []
+    if len(query) < 10:
+        gruende.append("Antwort zu kurz")
+    if "OPEN_ACCESS" not in query.upper():
+        gruende.append("kein OPEN_ACCESS in der Abfrage")
+    if gruende:
+        return {"query": "", "quelle": "keine",
+                "hinweis": "Synonymantwort verworfen: " + ", ".join(gruende),
+                "modellantwort": query[:300]}
+    return {"query": query, "quelle": "modell", "hinweis": ""}
+
+
+# Schluessel, unter denen zwei Datensaetze dieselbe Publikation sind.
+def _kennungen(kandidat: dict) -> List[str]:
+    """PMCID, DOI und PMID eines Datensatzes als Vergleichsschluessel."""
+    aus: List[str] = []
+    pmcid = str(kandidat.get("pmcid") or "").strip().upper()
+    if pmcid:
+        aus.append("pmcid:" + pmcid)
+    doi = str(kandidat.get("doi") or "").strip().lower()
+    if doi:
+        aus.append("doi:" + doi)
+    pmid = str(kandidat.get("pmid") or "").strip()
+    if pmid:
+        aus.append("pmid:" + pmid)
+    if not aus:
+        titel = " ".join(str(kandidat.get("title") or "").lower().split())
+        if titel:
+            aus.append("titel:" + str(abs(hash(titel))))
+    return aus
+
+
+def suche_zweistufig(primaer: Optional[Dict],
+                     zweit: Optional[Dict]) -> Dict:
+    """Zwei Suchergebnisse zusammenfuehren und per PMCID/DOI deduplizieren.
+
+    Jeder Datensatz behaelt seine Herkunft (`q1`, `q2` oder `q1+q2`), damit
+    der PRISMA-Fluss zeigen kann, wie viele Treffer aus welcher Abfrage
+    stammen und wie viele davon dieselbe Publikation waren.
+
+    Dedupliziert wird ueber **alle** Kennungen, nicht nur ueber den PMCID:
+    eine Abfrage findet einen Datensatz mit DOI und ohne PMCID, die andere
+    mit PMCID. Beide sind dieselbe Publikation.
+    """
+    primaer = primaer or {}
+    zweit = zweit or {}
+    kandidaten: List[dict] = []
+    index: Dict[str, int] = {}
+    zaehler = {"q1": 0, "q2": 0, "ueberschneidung": 0}
+    for herkunft, ergebnis in (("q1", primaer), ("q2", zweit)):
+        for roh in ergebnis.get("kandidaten") or []:
+            eintrag = dict(roh)
+            treffer = [index[k] for k in _kennungen(eintrag) if k in index]
+            if treffer:
+                stelle = treffer[0]
+                vorhanden = kandidaten[stelle]
+                # Fehlende Felder aus der zweiten Quelle ergaenzen.
+                for feld, wert in eintrag.items():
+                    if wert and not vorhanden.get(feld):
+                        vorhanden[feld] = wert
+                quellen = set(str(vorhanden.get("herkunft") or "").split("+"))
+                quellen.discard("")
+                if herkunft in quellen:
+                    zaehler[herkunft] += 1
+                else:
+                    quellen.add(herkunft)
+                    vorhanden["herkunft"] = "+".join(sorted(quellen))
+                    zaehler[herkunft] += 0
+                zaehler["ueberschneidung"] += 1
+                for kennung in _kennungen(vorhanden):
+                    index.setdefault(kennung, stelle)
+                continue
+            eintrag["herkunft"] = herkunft
+            kandidaten.append(eintrag)
+            zaehler[herkunft] += 1
+            for kennung in _kennungen(eintrag):
+                index.setdefault(kennung, len(kandidaten) - 1)
+    q1 = {"query": primaer.get("query", ""),
+          "treffer_gesamt": int(primaer.get("treffer_gesamt") or 0),
+          "exportiert": len(primaer.get("kandidaten") or []),
+          "uebernommen": zaehler["q1"]}
+    q2 = {"query": zweit.get("query", ""),
+          "treffer_gesamt": int(zweit.get("treffer_gesamt") or 0),
+          "exportiert": len(zweit.get("kandidaten") or []),
+          "uebernommen": zaehler["q2"],
+          "hinweis": zweit.get("hinweis") or ""}
+    return {
+        "kandidaten": kandidaten,
+        "q1": q1, "q2": q2,
+        "ueberschneidung": zaehler["ueberschneidung"],
+        "nach_deduplizierung": len(kandidaten),
+        "treffer_gesamt": q1["treffer_gesamt"] + q2["treffer_gesamt"],
+        "datenbank": primaer.get("datenbank") or zweit.get("datenbank") or "",
+        "abgerufen": primaer.get("abgerufen") or zweit.get("abgerufen") or "",
+    }
+
+
 def suche(query: str, page_size: int = 100) -> Dict:
     """Europe-PMC-Suche; liefert die Kandidaten mit ihren Metadaten."""
     if not (query or "").strip():
@@ -295,6 +433,6 @@ def kandidaten_dict(response: Sequence[dict]) -> Dict[str, dict]:
 
 __all__ = [
     "EPMC_REST", "abrufen", "pico_begriffe", "fallback_query",
-    "baue_suchstring", "suche", "screening_regel", "hole_volltext",
-    "kandidaten_dict",
+    "baue_suchstring", "baue_synonym_suchstring", "suche_zweistufig",
+    "suche", "screening_regel", "hole_volltext", "kandidaten_dict",
 ]
