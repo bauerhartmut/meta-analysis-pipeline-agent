@@ -53,6 +53,10 @@ Eingeschlossen wurden randomisierte kontrollierte Studien zur Intervention „On
 
 Jede eingeschlossene Studie wurde zweimal unabhängig gelesen (`EffectExtractor`, zwei Durchgänge mit eigener Rahmung). Jede Zeile trägt das wörtliche Zitat; `extraction._store` sucht es im gespeicherten Volltext und speichert den Zeichenbereich nur bei Treffer. `validation.run_validation` prüft jeden Bereich erneut (`fulltext[start:end] == quote`). Widersprüchliche Lesungen bleiben `disputed` und gehen nicht in den Pool.
 
+### 2.3a Armprüfung der poolbaren Zeilen
+
+Eine Studie kann mehrere Arme drucken. Ein Modellaufruf prüft deshalb je poolbarer Zeile, ob der gedruckte Vergleich die Intervention gegen die Vergleichsbedingung stellt; er sieht dazu Titel und Abstract der Studie, das Vergleichsfeld und das Zitat. Ohne ausdrückliche Bestätigung bleibt die Zeile draußen: 2 Zeile(n) wurden so entfernt und stehen in Abschnitt 5.
+
 ### 2.4 Statistisches Modell
 
 2x2-Tafeln werden mit `meta/convert.py` über ln(OR) und den Faktor √3/π nach Hedges' g gebracht (J-Korrektur nach Hedges 1981). Die Zellen sind die gedruckten Ereigniszahlen und Armzahlen; die Umrechnung rechnet der Harness, nicht das Modell. Wo das Modell zusätzlich eine Ratio lieferte, wurde sie nicht gepoolt. Gepoolt wird mit `meta/pooling.py`: Random Effects, τ² per REML, Intervall nach Hartung-Knapp-Sidak, dazu I², Q und τ². Publikationsbias: Egger-Test. Sensitivität: Leave-one-out. Die unabhängige Gegenrechnung läuft in R `metafor` (`rma(..., method = "REML", test = "knha")`, Version 5.2.1).
