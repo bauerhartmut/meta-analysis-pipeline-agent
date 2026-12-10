@@ -1,0 +1,355 @@
+{
+  "modus": "review",
+  "manuskript": "data/meta_nachbau/fremd_audit_20261210/manuskript.md",
+  "behauptungen": {
+    "forschungsfrage": "What is the impact of continuous perioperative esketamine infusion on postoperative delirium in older adults undergoing elective non-cardiac surgery?",
+    "pico": {
+      "population": "Older adults undergoing elective non-cardiac surgery",
+      "intervention": "Continuous infusion of esketamine",
+      "comparison": "Placebo (saline)",
+      "outcome": "Overall incidence of postoperative delirium within the first three days after surgery"
+    },
+    "prisma": {
+      "identifiziert": 358,
+      "gescreent": 171,
+      "ausgeschlossen_abstract": 153,
+      "kein_volltext": 12,
+      "volltext_geprueft": 18,
+      "eingeschlossen": 6,
+      "gepoolt": 6
+    },
+    "studien": [
+      {
+        "label": "Jiamin Ma, 2023",
+        "pmcid": "",
+        "doi": "",
+        "jahr": 2023.0,
+        "e1": null,
+        "n1": 31.0,
+        "e2": null,
+        "n2": 31.0,
+        "m1": null,
+        "sd1": null,
+        "m2": null,
+        "sd2": null,
+        "effekt": null,
+        "se": null,
+        "gewicht": null
+      },
+      {
+        "label": "Chao-Bang Ma, 2024",
+        "pmcid": "",
+        "doi": "",
+        "jahr": 2024.0,
+        "e1": null,
+        "n1": 130.0,
+        "e2": null,
+        "n2": 130.0,
+        "m1": null,
+        "sd1": null,
+        "m2": null,
+        "sd2": null,
+        "effekt": null,
+        "se": null,
+        "gewicht": null
+      },
+      {
+        "label": "Zhu, Youzhuang, 2026",
+        "pmcid": "",
+        "doi": "",
+        "jahr": 2026.0,
+        "e1": null,
+        "n1": 186.0,
+        "e2": null,
+        "n2": 186.0,
+        "m1": null,
+        "sd1": null,
+        "m2": null,
+        "sd2": null,
+        "effekt": null,
+        "se": null,
+        "gewicht": null
+      },
+      {
+        "label": "Cuifang Huang, 2024",
+        "pmcid": "",
+        "doi": "",
+        "jahr": 2024.0,
+        "e1": null,
+        "n1": 108.0,
+        "e2": null,
+        "n2": 101.0,
+        "m1": null,
+        "sd1": null,
+        "m2": null,
+        "sd2": null,
+        "effekt": null,
+        "se": null,
+        "gewicht": null
+      },
+      {
+        "label": "Honglin Fu, 2025",
+        "pmcid": "",
+        "doi": "",
+        "jahr": 2025.0,
+        "e1": null,
+        "n1": 53.0,
+        "e2": null,
+        "n2": 53.0,
+        "m1": null,
+        "sd1": null,
+        "m2": null,
+        "sd2": null,
+        "effekt": null,
+        "se": null,
+        "gewicht": null
+      },
+      {
+        "label": "Zhaojun Jing, 2024",
+        "pmcid": "",
+        "doi": "",
+        "jahr": 2024.0,
+        "e1": null,
+        "n1": 44.0,
+        "e2": null,
+        "n2": 43.0,
+        "m1": null,
+        "sd1": null,
+        "m2": null,
+        "sd2": null,
+        "effekt": null,
+        "se": null,
+        "gewicht": null
+      }
+    ],
+    "pool": {
+      "g": null,
+      "lnor": null,
+      "ci_low": 0.27,
+      "ci_high": 0.88,
+      "i2": 29.0,
+      "tau2": null,
+      "q": null,
+      "k": 3.0,
+      "skala": "lnor"
+    },
+    "risiko_der_verzerrung": false,
+    "quelle": "modell"
+  },
+  "studien": [
+    {
+      "label": "Jiamin Ma, 2023",
+      "pmcid": "PMC10318106",
+      "e1": null,
+      "n1": 31.0,
+      "e2": null,
+      "n2": 31.0,
+      "effekt": null,
+      "se": null,
+      "span_ok": false,
+      "vergleich_ok": true,
+      "status": "nicht verifiziert",
+      "zuordnung": "Autorennamen im Volltextkopf",
+      "volltext": "PMC10318106.txt",
+      "doppellektuere": {
+        "aufrufe": 2,
+        "zeilen": 8,
+        "hinweis": ""
+      }
+    },
+    {
+      "label": "Chao-Bang Ma, 2024",
+      "pmcid": "PMC11609288",
+      "e1": null,
+      "n1": 130.0,
+      "e2": null,
+      "n2": 130.0,
+      "effekt": null,
+      "se": null,
+      "span_ok": false,
+      "vergleich_ok": true,
+      "status": "nicht verifiziert",
+      "zuordnung": "Autorennamen im Volltextkopf",
+      "volltext": "PMC11609288.txt",
+      "doppellektuere": {
+        "aufrufe": 2,
+        "zeilen": 18,
+        "hinweis": ""
+      }
+    },
+    {
+      "label": "Zhu, Youzhuang, 2026",
+      "pmcid": "",
+      "e1": null,
+      "n1": 186.0,
+      "e2": null,
+      "n2": 186.0,
+      "effekt": null,
+      "se": null,
+      "span_ok": false,
+      "vergleich_ok": false,
+      "status": "ohne Volltext"
+    },
+    {
+      "label": "Cuifang Huang, 2024",
+      "pmcid": "PMC11495772",
+      "e1": null,
+      "n1": 108.0,
+      "e2": null,
+      "n2": 101.0,
+      "effekt": null,
+      "se": null,
+      "span_ok": false,
+      "vergleich_ok": true,
+      "status": "nicht verifiziert",
+      "zuordnung": "Autorennamen im Volltextkopf",
+      "volltext": "PMC11495772.txt",
+      "doppellektuere": {
+        "aufrufe": 3,
+        "zeilen": 20,
+        "hinweis": ""
+      }
+    },
+    {
+      "label": "Honglin Fu, 2025",
+      "pmcid": "PMC12335161",
+      "e1": null,
+      "n1": 53.0,
+      "e2": null,
+      "n2": 53.0,
+      "effekt": null,
+      "se": null,
+      "span_ok": false,
+      "vergleich_ok": true,
+      "status": "nicht verifiziert",
+      "zuordnung": "Autorennamen im Volltextkopf",
+      "volltext": "PMC12335161.txt",
+      "doppellektuere": {
+        "aufrufe": 3,
+        "zeilen": 30,
+        "hinweis": ""
+      }
+    },
+    {
+      "label": "Zhaojun Jing, 2024",
+      "pmcid": "PMC10943442",
+      "e1": null,
+      "n1": 44.0,
+      "e2": null,
+      "n2": 43.0,
+      "effekt": null,
+      "se": null,
+      "span_ok": false,
+      "vergleich_ok": true,
+      "status": "nicht verifiziert",
+      "zuordnung": "Autorennamen im Volltextkopf",
+      "volltext": "PMC10943442.txt",
+      "doppellektuere": {
+        "aufrufe": 3,
+        "zeilen": 3,
+        "hinweis": ""
+      }
+    }
+  ],
+  "kennzahlen": {
+    "g": {
+      "k": 0
+    },
+    "g_hksj": {},
+    "lnor": {
+      "k": 0
+    },
+    "lnor_hksj": {},
+    "or_zeilen": [],
+    "zeilen": []
+  },
+  "r": {
+    "max_abweichung": null,
+    "hinweis": "weniger als zwei verifizierte Zeilen"
+  },
+  "befunde": [
+    {
+      "schwere": "info",
+      "pruefung": "Rohzahlen",
+      "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
+      "studie": "Jiamin Ma, 2023",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
+      "pruefung": "Rohzahlen",
+      "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
+      "studie": "Chao-Bang Ma, 2024",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "major",
+      "pruefung": "Volltext",
+      "befund": "Kein Volltext im Verzeichnis: weder ueber den PMCID (fehlt) noch ueber die Autoren im Volltextkopf zuzuordnen.",
+      "studie": "Zhu, Youzhuang, 2026",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
+      "pruefung": "Rohzahlen",
+      "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
+      "studie": "Cuifang Huang, 2024",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
+      "pruefung": "Rohzahlen",
+      "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
+      "studie": "Honglin Fu, 2025",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "info",
+      "pruefung": "Rohzahlen",
+      "befund": "Das Manuskript nennt keine vollstaendige 2x2-Tafel fuer diese Studie.",
+      "studie": "Zhaojun Jing, 2024",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "major",
+      "pruefung": "Anzahl gepoolter Studien",
+      "befund": "Manuskript nennt k = 3, verifiziert sind k = 0.",
+      "studie": "",
+      "beleg": "",
+      "zahlen": {
+        "behauptet": 3,
+        "nachgerechnet": 0
+      }
+    },
+    {
+      "schwere": "info",
+      "pruefung": "Pool-Vergleich",
+      "befund": "Pool, KI und Heterogenitaet werden nicht gegeneinander gestellt: die Zahl der verifizierten Studien weicht ab (k = 0 gegen 3).",
+      "studie": "",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "ok",
+      "pruefung": "PRISMA-Arithmetik",
+      "befund": "gescreent - ausgeschlossen = Volltexte stimmt (18).",
+      "studie": "",
+      "beleg": "",
+      "zahlen": {}
+    },
+    {
+      "schwere": "ok",
+      "pruefung": "PRISMA-Arithmetik",
+      "befund": "Volltexte - kein Volltext = eingeschlossen stimmt (6).",
+      "studie": "",
+      "beleg": "",
+      "zahlen": {}
+    }
+  ]
+}

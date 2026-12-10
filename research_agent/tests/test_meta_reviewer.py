@@ -10,7 +10,8 @@ import asyncio
 import json
 
 from research_agent.meta.reviewer import (
-    behauptungen_aus_markdown, run_meta_analysis_review, zahlenblock,
+    behauptungen_aus_markdown, finde_volltext_ueber_autoren,
+    run_meta_analysis_review, zahlenblock,
 )
 
 MANUSKRIPT = """# Test-Metaanalyse
@@ -138,6 +139,60 @@ def test_markdown_leser_liest_zahlen_und_prisma():
     assert abs(daten["pool"]["ci_low"] + 1.741) < 1e-9
 
 
+def test_volltext_ueber_autoren_gefunden(tmp_path):
+    # Ein Review zitiert "Ma, Chao-Bang, 2024" ohne PMCID. Die Zuordnung
+    # entscheidet der gedruckte Autorenkopf, nicht der Dateiname.
+    (tmp_path / "PMC1.txt").write_text(
+        "# Low-Dose Esketamine and Delirium\nAutoren: Ma, Chao-Bang; Zhang, "
+        "Cheng-Yang\n", encoding="utf-8")
+    (tmp_path / "PMC2.txt").write_text(
+        "# Esketamine in Gastrointestinal Surgery\nAutoren: Ma, Jiamin; "
+        "Wang, Fang\n", encoding="utf-8")
+    treffer = finde_volltext_ueber_autoren(tmp_path, "Ma, Chao-Bang, 2024")
+    assert treffer is not None and treffer.name == "PMC1.txt"
+    treffer = finde_volltext_ueber_autoren(tmp_path, "Jiamin Ma, 2023")
+    assert treffer is not None and treffer.name == "PMC2.txt"
+
+
+def test_mehrdeutiger_autor_wird_nicht_geraten(tmp_path):
+    for name in ("PMC1.txt", "PMC2.txt"):
+        (tmp_path / name).write_text("Autoren: Ma, Chao-Bang\n",
+                                     encoding="utf-8")
+    assert finde_volltext_ueber_autoren(tmp_path, "Ma, Chao-Bang") is None
+    # Ein Label ohne brauchbaren Namensteil bleibt ohne Treffer.
+    assert finde_volltext_ueber_autoren(tmp_path, "Ma, 2024") is None
+
+
+def test_studie_ohne_pmcid_wird_ueber_autoren_geprueft(tmp_path):
+    ordner = tmp_path / "lauf"
+    (ordner / "volltexte").mkdir(parents=True)
+    (ordner / "volltexte" / "PMC999.txt").write_text(
+        "# Ondansetron versus placebo for postoperative nausea\n"
+        "Autoren: Ma, Chao-Bang; Zhang, Cheng-Yang\n\nResults\n\n"
+        "Table 2. Incidence of nausea\nOndansetron (n=25) Placebo (n=25)\n"
+        "Nausea 2 14\n", encoding="utf-8")
+    manuskript = (
+        "**PICO**\n\n| Element | Festlegung |\n|---|---|\n"
+        "| Intervention | Ondansetron |\n| Comparison | Placebo |\n\n"
+        "### 3.2 Tabelle 1: Studiencharakteristika\n\n| Studie | PMCID |\n"
+        "|---|---|\n| Ma, Chao-Bang, 2024 | - |\n\n"
+        "### 3.3 Tabelle 2: Quantitative Synthese\n\n"
+        "| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |\n"
+        "|---|---|---|---|---|---|---|\n"
+        "| Ma, Chao-Bang, 2024 | 2/25 | 14/25 | -1,456 | 0,456 | "
+        "[-2,350; -0,563] | 100 |\n")
+    (ordner / "manuskript.md").write_text(manuskript, encoding="utf-8")
+    asyncio.run(run_meta_analysis_review(
+        ordner / "manuskript.md", ordner / "volltexte", ordner,
+        mit_modell=False, mit_r=False))
+    daten = json.loads((ordner / "berichte" / "peer_review.json")
+                       .read_text(encoding="utf-8"))
+    studie = daten["studien"][0]
+    assert studie["status"] == "verifiziert"
+    assert studie["pmcid"] == "PMC999"
+    assert studie["zuordnung"] == "Autorennamen im Volltextkopf"
+
+
 def test_zahlenblock_verlangt_alle_zahlen():
     text = "Kopf\nArm A (n=25) Arm B (n=25)\nUebelkeit 2 14\n"
     block = zahlenblock(text, [2, 25, 14, 25])
@@ -182,13 +237,27 @@ def test_falscher_komparator_ist_ein_kritischer_befund(tmp_path):
 
 
 def test_falsche_prisma_summe_ist_ein_kritischer_befund(tmp_path):
+    # 10 gescreent - 2 ausgeschlossen = 8, aber 7 Volltexte geprueft.
     manuskript = _manuskript().replace(
         "| Volltexte lokal geprüft | 7 |",
-        "| Volltexte lokal geprüft | 8 |")
+        "| Volltexte lokal geprüft | 6 |")
     _, daten, _ = _lauf(tmp_path, manuskript)
     treffer = _befunde(daten, "PRISMA-Arithmetik", "major")
     assert treffer, daten["befunde"]
-    assert "7 statt 8" in treffer[0]["befund"]
+    assert "8 statt 6" in treffer[0]["befund"]
+
+
+def test_prisma_kette_ohne_doppelabzug(tmp_path):
+    # Fremdes Manuskript: 171 gescreent, 153 ausgeschlossen, 18 Volltexte,
+    # 12 Volltext-Ausschluesse, 6 eingeschlossen. Die Kette stimmt; ein
+    # Abzug aller Ausschluesse in der Screening-Stufe waere falsch.
+    from research_agent.meta.reviewer import _prisma_checks
+
+    befunde = _prisma_checks({"prisma": {
+        "identifiziert": 358, "gescreent": 171,
+        "ausgeschlossen_abstract": 153, "kein_volltext": 12,
+        "volltext_geprueft": 18, "eingeschlossen": 6, "gepoolt": 6}})
+    assert not [b for b in befunde if b["schwere"] == "major"], befunde
 
 
 def test_gewichtssumme_muss_hundert_ergeben(tmp_path):

@@ -393,6 +393,36 @@ def zahlenblock(text: str, zahlen: List[float], zeilen: int = 30,
     return None
 
 
+def _label_teile(label: str) -> List[str]:
+    """Namensteile eines Studienlabels ("Ma, Chao-Bang, 2024")."""
+    roh = re.sub(r"[^A-Za-z\u00c0-\u017f\- ]+", " ", label or "")
+    return [t.lower() for t in roh.replace("-", " ").split() if len(t) >= 3]
+
+
+def finde_volltext_ueber_autoren(verzeichnis, label: str,
+                                 kopfzeichen: int = 2500) -> Optional[Path]:
+    """Volltext ueber die Autorennamen finden, wenn kein PMCID gedruckt ist.
+
+    Viele Reviews zitieren ihre Primaerstudien nur mit Autor und Jahr. Dann
+    entscheidet nicht der Dateiname, sondern der gedruckte Kopf des
+    Volltexts (Titel und Autoren). Mehrdeutig heisst: kein Treffer - die
+    Zuordnung wird nicht geraten.
+    """
+    teile = _label_teile(label)
+    if not teile or not Path(verzeichnis).exists():
+        return None
+    treffer = []
+    for pfad in sorted(Path(verzeichnis).glob("*.txt")):
+        try:
+            kopf = pfad.read_text(encoding="utf-8",
+                                  errors="replace")[:kopfzeichen].lower()
+        except OSError:
+            continue
+        if all(teil in kopf for teil in teile):
+            treffer.append(pfad)
+    return treffer[0] if len(treffer) == 1 else None
+
+
 def _quelle(text: str) -> str:
     """Titel/Abstract-Anfang eines Volltexts (fuer das Komparator-Gate)."""
     return (text or "")[:4000]
@@ -639,9 +669,17 @@ def _prisma_checks(behauptungen: Dict) -> List[dict]:
             aus.append(_befund(JSON_OK, "PRISMA-Arithmetik",
                                text + " stimmt (%d)." % int(a)))
 
-    if gesc is not None:
-        gleich(gesc - aus_abs - ohne_vt, vt,
-               "gescreent - ausgeschlossen - kein Volltext = Volltexte")
+    # PRISMA ist eine Kette, keine Summe: jede Stufe zieht ihre Ausschluesse
+    # von der vorigen ab. Ein Volltext-Ausschluss gehoert nicht in die
+    # Screening-Stufe - sonst meldet der Audit einen Fehler, den das
+    # Manuskript nicht hat.
+    if gesc is not None and n.get("ausgeschlossen_abstract") is not None \
+            and vt is not None:
+        gleich(gesc - aus_abs, vt, "gescreent - ausgeschlossen = Volltexte")
+    if vt is not None and n.get("kein_volltext") is not None \
+            and einge is not None:
+        gleich(vt - ohne_vt, einge,
+               "Volltexte - kein Volltext = eingeschlossen")
     if einge is not None and vt is not None:
         if int(einge) > int(vt):
             aus.append(_befund(MAJOR, "PRISMA-Arithmetik",
@@ -974,8 +1012,15 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
     befunde: List[dict] = ergebnis["befunde"]
     pfad = finde_volltext(ergebnis["pmcid"], volltexte)
     if pfad is None:
+        pfad = finde_volltext_ueber_autoren(volltexte, label)
+        if pfad is not None:
+            ergebnis["pmcid"] = ergebnis["pmcid"] or pfad.stem
+            ergebnis["zuordnung"] = "Autorennamen im Volltextkopf"
+    if pfad is None:
         befunde.append(_befund(
-            MAJOR, "Volltext", "Kein Volltext im Verzeichnis (PMCID %s)."
+            MAJOR, "Volltext",
+            "Kein Volltext im Verzeichnis: weder ueber den PMCID (%s) noch "
+            "ueber die Autoren im Volltextkopf zuzuordnen."
             % (ergebnis["pmcid"] or "fehlt"), studie=label))
         ergebnis["status"] = "ohne Volltext"
         return ergebnis
@@ -1103,4 +1148,5 @@ async def _pruefe_studie(db, llm, behauptung: Dict, volltexte, begriffe,
 
 __all__ = ["run_meta_analysis_review", "manuskript_text",
            "behauptungen_aus_markdown", "extrahiere_behauptungen",
-           "finde_volltext", "MAJOR", "MINOR", "INFO"]
+           "finde_volltext", "finde_volltext_ueber_autoren",
+           "MAJOR", "MINOR", "INFO"]
