@@ -906,12 +906,16 @@ async def run_autonomous_meta_analysis(
     suchergebnis = literature.suche(query)
     kandidaten = suchergebnis.get("kandidaten") or []
     protokoll = _protokoll_text(forschungsfrage, pico, query)
-    _write(berichte, "00_protokoll.md",
-           "# Protokoll (vor der ersten Zahl)\n\n" + protokoll)
-    try:
-        screening.write_protocol(db, topic, protokoll)
-    except Exception as exc:      # Protokolldatei ist Bericht, kein Gate
-        log("Protokolldatei nicht geschrieben: %r" % (exc,))
+    # Das Protokoll liegt im Lauf-Verzeichnis (`berichte/00_protokoll.md`) und
+    # wird vor der ersten Zahl geschrieben. `screening.protocol_path` legt es
+    # dagegen neben der Datenbank in einem `data/reviews`-Baum ab; in einem
+    # isolierten Lauf entstuende dort ein zweiter Pfadbaum, den kein Bericht
+    # liest. Die Einfrier-Regel bleibt: geschrieben wird nur, was fehlt.
+    protokoll_pfad = berichte / "00_protokoll.md"
+    if not protokoll_pfad.exists() or not protokoll_pfad.read_text(
+            encoding="utf-8").strip():
+        _write(berichte, "00_protokoll.md",
+               "# Protokoll (vor der ersten Zahl)\n\n" + protokoll)
     _write(berichte, "01_suche.md", "\n".join([
         "# Schritt 1: Suchstring und Kandidatenliste", "",
         "**Datenbank:** %s" % suchergebnis.get("datenbank", ""),
