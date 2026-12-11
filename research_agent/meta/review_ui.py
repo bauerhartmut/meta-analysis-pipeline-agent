@@ -37,8 +37,8 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs
 
-from . import (pooling, review, review_markdown, review_pruefung, review_upload,
-               review_ursache)
+from . import (pooling, review, review_markdown, review_modell, review_pruefung,
+               review_upload, review_ursache)
 from .convert import g_from_2x2, log_or_from_2x2
 from ..models import now_iso
 
@@ -261,6 +261,9 @@ ul.list li.gruppe b { color:var(--ink); }
 .badge.u-zahlen_ungelesen { color:#f3dca0; border-color:var(--warn); }
 .badge.u-nur_fliesstext { color:#f3dca0; border-color:#6b5a13; }
 .badge.u-keine_primaerstudie, .badge.u-andere_frage { opacity:.65; }
+.flag.modell { color:#bfe3cf; border-color:#2f6b4c; }
+.flag.modell.fehler { color:#f3c0c0; border-color:var(--bad); }
+.vorschlag-box.modell { border-color:#3b5f86; }
 .flag { font-size:.68rem; padding:.08rem .35rem; border-radius:999px;
   border:1px solid; margin-left:.3rem; }
 .flag.fehler { color:#f2c2c1; border-color:var(--bad); background:#331a19; }
@@ -504,6 +507,11 @@ function sichtbar() {
 }
 
 function flagge(e) {
+  if (e.modell) {
+    const t = {sauber: 'Modell ✓', warnung: 'Modell ?', fehler: 'Modell ⚠'}[e.modell] || 'Modell';
+    return `<span class="flag modell ${esc(e.modell)}" title="Gespeicherte Modellantwort,
+      geprüft gegen den Tabellenkopf">${t}</span>`;
+  }
   if (!e.befund) return '';
   const text = e.befund === 'fehler' ? '⚠ Befund' : 'Hinweis';
   return `<span class="flag ${e.befund}" title="${esc((e.befunde || []).join(' · ')
@@ -651,6 +659,7 @@ function renderKarte(d) {
     ${z.ausschnitt || d.ausschnitt ? `<div class="quote-feld"><div class="zeile"
       data-sprung="quote" title="Klick: zur Wertzeile im Volltext springen">${d.snippet_html || esc(z.ausschnitt || '')}</div></div>` : ''}
     ${vorschlagHtml(d)}
+    ${modellHtml(d)}
     <div class="kandidaten" id="kandidaten">${kandidatenHtml(d)}</div>
     <div class="zeilen" id="zeilen-liste">${zeilenListeHtml(d)}</div>
     <div class="actions">
@@ -782,6 +791,22 @@ function vorschlagHtml(d) {
     ${pruefungHtml(d.vorschlag_pruefung, 'Prüfung des Vorschlags gegen den Tabellenkopf')}</div>`;
 }
 
+function modellHtml(d) {
+  const m = d.modell;
+  if (!m) return '';
+  if (!m.vorschlag) {
+    return m.notiz ? `<div class="hint modell-notiz">Modell: ${esc(m.notiz)}</div>` : '';
+  }
+  const v = m.vorschlag;
+  return `<div class="vorschlag-box modell">
+    <div class="kopf"><b>Modell-Vorschlag (${esc(m.modell || '')})</b>
+      <span class="mono">${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</span>
+      <button class="btn small" data-modell="1" type="button"
+        title="Zahlen ins 2x2 uebernehmen; Freigabe nur ohne Fehlerbefund">Als Zeile übernehmen</button></div>
+    <div class="hint">${esc(v.herleitung || '')}</div>
+    ${pruefungHtml(m.pruefung, 'Prüfung des Modell-Vorschlags gegen den Tabellenkopf')}</div>`;
+}
+
 /* ------------------------------------------------------- Was tun? (Klartext) */
 const GRUND_TEXT = {falscher_vergleich: 'falscher Vergleich', falsche_intervention:
   'falsche Intervention', keine_primaerdaten: 'keine Primärdaten', falsche_zeile:
@@ -791,6 +816,21 @@ function ursacheHtml(d) {
   const u = d.ursache;
   if (!u || d.zeile) return '';
   let knopf = '';
+  const m = d.modell;
+  if (m && m.vorschlag) {
+    const v = m.vorschlag;
+    const ohne = m.stufe === 'sauber';
+    return `<div class="was-tun ${ohne ? 'ok' : 'warnung'}"><div class="titel">${esc(u.titel)} -
+      Modell-Vorschlag ${ohne ? 'ohne Befund' : 'mit Befund'}</div>
+      <p>${esc(u.text)}</p>
+      <p>Die gespeicherte Antwort von ${esc(m.modell || 'dem Modell')} nennt
+      <b>${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</b>${ohne
+        ? '; die Kopfprüfung findet keinen Widerspruch.'
+        : '; die Kopfprüfung hat Befunde - unten lesen.'}</p>
+      <div class="knoepfe"><button class="btn ${ohne ? 'ok' : ''}" type="button" data-modell="1">
+        Modell-Vorschlag übernehmen</button>
+        <span class="hint">füllt das 2x2; anlegen mit "Zeile manuell"</span></div></div>`;
+  }
   if (u.zeile && u.zeile.start >= 0) {
     knopf = `<button class="btn" type="button" data-wt="springen">Zur Stelle im Volltext ↧</button>
       <span class="hint">dort markieren, Zahlen eintragen, "Zeile manuell"</span>`;
@@ -1019,6 +1059,19 @@ function bindeKarte() {
       const i = parseInt(el.parentElement.dataset.kandidat, 10);
       const k = (daten.kandidaten || [])[i];
       if (k) springeZuSpan([k.start, k.ende], 'kandidat');
+    };
+  });
+  document.querySelectorAll('#card [data-modell]').forEach(btn => {
+    btn.onclick = () => {
+      const v = daten && daten.modell && daten.modell.vorschlag;
+      if (!v) return;
+      ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = v[k]; });
+      renderCalc();
+      pendingSpan = {quote: v.quote, start: v.start, end: v.ende, herkunft: 'vorschlag_modell'};
+      $('selection').textContent = 'Modell-Vorschlag: Befunde lesen, Armnamen prüfen, '
+        + 'dann "Zeile manuell" bestätigen.';
+      pruefeLive();
+      if (v.start >= 0) springeZuSpan([v.start, v.ende], 'kandidat');
     };
   });
   document.querySelectorAll('#card [data-vorschlag]').forEach(btn => {
@@ -1635,6 +1688,44 @@ def _ursache(db_pfad: str, text_id: str, quelle: str, pico: dict) -> dict:
     return _URSACHE_CACHE[schluessel]
 
 
+_MODELL_CACHE: Dict[tuple, dict] = {}
+_MODELL_STILL = (review_ursache.KEINE_PRIMAER, review_ursache.ANDERE_FRAGE)
+
+
+def _modell(db_pfad: str, text_id: str, quelle: str, pico: dict,
+            ursache: Optional[dict]) -> dict:
+    """Gespeicherte Modellantwort als geprueften Vorschlag (kein Netz).
+
+    Bei "Keine Primaerstudie" und "Andere Fragestellung" wird der Vorschlag
+    unterdrueckt: das Modell liest dort Metaanalyse-Summen und fremde
+    Vergleiche (UI-Demo 2026-12-11)."""
+    if not db_pfad:
+        return {}
+    schluessel = (db_pfad, str(text_id or ""), str(quelle or ""),
+                  json.dumps(pico or {}, sort_keys=True), (ursache or {}).get("art"))
+    if schluessel in _MODELL_CACHE:
+        return _MODELL_CACHE[schluessel]
+    antworten = review_modell.lade_antworten(Path(db_pfad).parent)
+    antwort = antworten.get(str(quelle or ""))
+    ergebnis: dict = {}
+    if antwort is not None:
+        _tid, text = _volltext(db_pfad, [str(text_id or ""), str(quelle or "")])
+        ergebnis = review_modell.vorschlag(text, antwort, pico) if text else {}
+        v = ergebnis.get("vorschlag")
+        if v and ursache and ursache.get("art") in _MODELL_STILL:
+            ergebnis = {"modell": ergebnis.get("modell"), "werte": v,
+                        "notiz": "%s nennt %s/%s vs %s/%s - unterdrückt: %s."
+                        % (ergebnis.get("modell"), v["e1"], v["n1"], v["e2"], v["n2"],
+                           ursache.get("titel"))}
+        elif v:
+            pruefung = review_pruefung.pruefe_zeile(text, v["start"], v, pico or {},
+                                                    v["quote"])
+            ergebnis["pruefung"] = pruefung
+            ergebnis["stufe"] = _befund_stufe(pruefung) or "sauber"
+    _MODELL_CACHE[schluessel] = ergebnis
+    return ergebnis
+
+
 def _markiere_befunde(zustand: dict, eintraege: List[dict], db_pfad: str) -> int:
     """Befundstufe je Zeile in die Liste; Rueckgabe: freigegebene mit Fehler."""
     if not db_pfad:
@@ -1646,6 +1737,9 @@ def _markiere_befunde(zustand: dict, eintraege: List[dict], db_pfad: str) -> int
         zeile = nach_id.get(eintrag.get("row_id") or "")
         if eintrag.get("art") in ("abstinenz", "kandidat") and not eintrag.get("vorschlag"):
             u = _ursache(db_pfad, eintrag.get("text_id"), eintrag.get("pmcid"), pico)
+            m = _modell(db_pfad, eintrag.get("text_id"), eintrag.get("pmcid"), pico, u)
+            if m.get("vorschlag"):
+                eintrag["modell"] = m.get("stufe")
             eintrag.update({"ursache": u["art"], "ursache_titel": u["titel"],
                             "ursache_text": u["text"],
                             "ursache_rang": review_ursache.RANG.get(u["art"], 9)})
@@ -2100,6 +2194,8 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             vorschlag = dict(k, art="kandidat", vorschlag=True,
                              herleitung="Tabellenzeile '%s' unter dem Armkopf `%s`"
                              % (k.get("label"), (k.get("kopf") or "")[:120]))
+    modell = _modell(db_pfad, text_id, eintrag.get("pmcid"), pico, ursache) \
+        if text else {}
     pruefung = None
     if zeile is not None and text:
         pruefung = _pruefe(db_pfad, text_id, spans["quote"][0],
@@ -2112,7 +2208,7 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                                      str(vorschlag.get("quote") or ""), text)
     return {"eintrag": eintrag, "zeile": zeile, "text": text,
             "pruefung": pruefung, "vorschlag_pruefung": vorschlag_pruefung,
-            "ursache": ursache,
+            "ursache": ursache, "modell": modell or None,
             "quelle": (QUELLE_NAMEN.get(_quelle_art(zeile, zustand), "")
                        if zeile is not None else ""),
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
@@ -2582,6 +2678,7 @@ HERKUNFT_TEXTE = {
     "vorschlag_prozent": "Vorschlag (Rückrechnung aus Prozent)",
     "vorschlag_prosa": "Vorschlag (Zahlen aus dem Ergebnistext)",
     "kandidat": "Kandidat (Tabellenzeile unter Armkopf)",
+    "vorschlag_modell": "Vorschlag (Modell, gespeicherte Antwort)",
     "hand": "von Hand markiert",
 }
 QUELLE_NAMEN = dict(HERKUNFT_TEXTE, lauf="Extraktion im Lauf")

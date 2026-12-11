@@ -217,7 +217,40 @@ def _rollen(arme: List[dict], text: str, pico: dict) -> Dict[str, str]:
     for arm in arme:
         if not aus.get(arm["zelle"]):
             aus[arm["zelle"]] = _rolle_aus_klammer(arm["name"], text, pico)
+    if sorted(aus.get(a["zelle"]) or "" for a in arme) != ["i", "k"]:
+        # Lose Namen fuellen nur leere Rollen und werden nur uebernommen,
+        # wenn danach genau ein Interventions- und ein Kontrollarm stehen.
+        ergaenzt = {a["zelle"]: aus.get(a["zelle"]) or _rolle_lose(a["name"], pico)
+                    for a in arme}
+        if sorted(ergaenzt.values()) == ["i", "k"]:
+            aus.update(ergaenzt)
     return aus
+
+
+def _woerter(name: str) -> List[str]:
+    """`PlaceboGroup` -> placebo, group; `DEX Group` -> dex, group."""
+    getrennt = re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name or "")
+    return [w.lower() for w in re.findall(r"[A-Za-z]{3,}", getrennt)]
+
+
+def _rolle_lose(name: str, pico: dict) -> str:
+    """Rolle aus zusammengeschriebenen oder abgekuerzten Armnamen.
+
+    Ein Wort passt, wenn es ein PICO-Wort ist oder dessen Anfang mit
+    mindestens drei Buchstaben (`DEX` -> Dexmedetomidine). Allgemeinwoerter
+    wie `group` zaehlen nicht."""
+    allgemein = {"group", "groups", "arm", "the", "and", "with", "patients"}
+    def passt(feld):
+        ziel = [w.lower() for w in re.split(r"\W+", str((pico or {}).get(feld) or ""))
+                if len(w) >= 4]
+        return any(w not in allgemein and any(z == w or z.startswith(w) for z in ziel)
+                   for w in _woerter(name))
+    i, k = passt("intervention"), passt("comparison")
+    if i and not k:
+        return "i"
+    if k and not i:
+        return "k"
+    return ""
 
 
 def _rollen_ersatz(zellen: List[str], pico: dict) -> Dict[str, str]:

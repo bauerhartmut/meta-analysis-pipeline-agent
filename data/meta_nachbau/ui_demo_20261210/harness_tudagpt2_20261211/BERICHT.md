@@ -69,3 +69,35 @@ nach Delirium aussieht - auch Metaanalyse-Summen und fremde Vergleiche.
   die Kopfpruefung (`review_pruefung`) und die Ursachen-Einordnung
   (`review_ursache`); ob die Kopfpruefung die Vertauschung bei PMC13450604
   faengt, ist hier **nicht** gemessen.
+
+## Nachtrag: Modellantworten als gepruefte Vorschlaege in der Review-UI
+
+`research_agent/meta/review_modell.py` liest `answers.jsonl` (kein Netz). Ein
+Vorschlag entsteht nur mit allen vier Zahlen und genau einer Tabellenzeile,
+in der beide Ereigniszellen woertlich stehen; bei "Keine Primaerstudie" und
+"Andere Fragestellung" wird er unterdrueckt. Danach laeuft die Kopfpruefung.
+
+| Studie | Modell-Vorschlag | Kopfpruefung |
+|---|---|---|
+| PMC12691621 | 32/174 vs 57/174 | keine Befunde |
+| PMC12922267 | 9/92 vs 19/91 | keine Befunde |
+| PMC13723177 | 5/35 vs 13/35 | keine Befunde (nach Fix, s. u.) |
+| PMC13641108 | 7/47 vs 17/49 | keine Befunde |
+| PMC11080087 (3 Arme) | 3/36 vs 2/36 | Warnung kopf_ohne_arme |
+| PMC13496124 | 12/116 vs 26/116 (7-Tage-Zeile) | Warnung spalten_offen - **Zeitpunkt wird nicht erkannt** |
+| PMC12574253 | 10/72 vs 20/73 | Fehler komparator (Midazolam) |
+| PMC13439613 | 1/98 vs 1/97 | Fehler komparator (OFA vs OA) |
+| PMC11846162 | 9/62 vs 27/61 | Fehler intervention (Buendel) |
+| PMC13033707 | 7/50 vs 26/53 | unterdrueckt (Andere Fragestellung) |
+| PMC13747511, PMC13777149 | Metaanalyse-/Fremdzahlen | kein Vorschlag (nicht als Tabellenzeile) bzw. unterdrueckt |
+| PMC13450604 | nur 32/422 | kein Vorschlag (unvollstaendig) |
+
+Fix in der Kopfpruefung (`_rolle_lose`): zusammengeschriebene und
+abgekuerzte Armnamen (`PlaceboGroup`, `DEX Group`) ergaben falsche Fehler
+`komparator`/`intervention`. Lose Rollen fuellen nur leere Rollen und nur,
+wenn danach genau ein Interventions- und ein Kontrollarm stehen.
+
+Vertauschungstest PMC13450604 (vollstaendige vertauschte Variante 32/422 vs
+17/412): kein Befund `arme_vertauscht` - der Propofol-Arm hat keine
+PICO-Rolle. Auffaellig wird die Zeile ueber zwei Prozent-Warnungen und ist
+durch den Komparator-Fehler gesperrt.
