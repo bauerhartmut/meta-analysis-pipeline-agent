@@ -262,6 +262,8 @@ ul.list li.gruppe b { color:var(--ink); }
 .badge.u-nur_fliesstext { color:#f3dca0; border-color:#6b5a13; }
 .badge.u-keine_primaerstudie, .badge.u-andere_frage { opacity:.65; }
 .flag.modell { color:#bfe3cf; border-color:#2f6b4c; }
+.was-tun ul.vorschlaege { margin:.3rem 0 .4rem 1.1rem; padding:0; font-size:.82rem; }
+.was-tun ul.vorschlaege li { margin:.15rem 0; }
 .flag.modell.fehler { color:#f3c0c0; border-color:var(--bad); }
 .vorschlag-box.modell { border-color:#3b5f86; }
 .flag { font-size:.68rem; padding:.08rem .35rem; border-radius:999px;
@@ -507,15 +509,18 @@ function sichtbar() {
 }
 
 function flagge(e) {
+  let aus = '';
+  if (e.befund) {
+    const text = e.befund === 'fehler' ? '⚠ Befund' : 'Hinweis';
+    aus += `<span class="flag ${e.befund}" title="${esc((e.befunde || []).join(' · ')
+      || 'Warnung der Plausibilitätsprüfung')}">${text}</span>`;
+  }
   if (e.modell) {
     const t = {sauber: 'Modell ✓', warnung: 'Modell ?', fehler: 'Modell ⚠'}[e.modell] || 'Modell';
-    return `<span class="flag modell ${esc(e.modell)}" title="Gespeicherte Modellantwort,
+    aus += `<span class="flag modell ${esc(e.modell)}" title="Gespeicherte Modellantwort,
       geprüft gegen den Tabellenkopf">${t}</span>`;
   }
-  if (!e.befund) return '';
-  const text = e.befund === 'fehler' ? '⚠ Befund' : 'Hinweis';
-  return `<span class="flag ${e.befund}" title="${esc((e.befunde || []).join(' · ')
-    || 'Warnung der Plausibilitätsprüfung')}">${text}</span>`;
+  return aus;
 }
 
 const URSACHE_KURZ = {zahlen_ungelesen: 'Zahlen da', nur_fliesstext: 'Fließtext',
@@ -842,7 +847,63 @@ function ursacheHtml(d) {
     <p>${esc(u.text)}</p><div class="knoepfe">${knopf}</div></div>`;
 }
 
+/* Alle Vorschlaege einer Studie ohne Zeile, bester zuerst (ohne Befund vor
+   Warnung vor Fehler; bei Gleichstand der Lauf vor dem Modell). */
+const STUFE_RANG = {fehler: 2, warnung: 1};
+function vorschlagListe(d) {
+  const liste = [];
+  if (d.vorschlag && d.vorschlag_pruefung) {
+    const v = d.vorschlag;
+    liste.push({name: v.art === 'kandidat' ? 'Kandidat des Regellesers'
+        : (v.art === 'prosa' ? 'Vorschlag aus dem Ergebnistext' : 'Vorschlag des Laufs (Prozent-Rückrechnung)'),
+      v, w: d.vorschlag_pruefung.was_tun || {},
+      herkunft: v.art === 'kandidat' ? 'kandidat'
+        : (v.art === 'prosa' ? 'vorschlag_prosa' : 'vorschlag_prozent')});
+  }
+  if (d.modell && d.modell.vorschlag) {
+    liste.push({name: 'Modell-Vorschlag (' + (d.modell.modell || 'Modell') + ')',
+      v: d.modell.vorschlag, w: (d.modell.pruefung || {}).was_tun || {},
+      herkunft: 'vorschlag_modell'});
+  }
+  return liste.map((e, i) => [e, i]).sort((a, b) =>
+    ((STUFE_RANG[a[0].w.stufe] || 0) - (STUFE_RANG[b[0].w.stufe] || 0)) || (a[1] - b[1]))
+    .map(x => x[0]);
+}
+
+function ohneZeileHtml(d) {
+  const liste = vorschlagListe(d);
+  if (!liste.length) return ursacheHtml(d);
+  const best = liste[0];
+  const stufe = best.w.stufe || 'ok';
+  const brauchbar = stufe !== 'fehler';
+  const titel = !brauchbar ? '⚠ Noch keine Zeile - kein Vorschlag ist übernehmbar'
+    : (stufe === 'warnung' ? '△ Noch keine Zeile - bester Vorschlag mit Warnung'
+      : '✓ Noch keine Zeile - ein Vorschlag passt zum gedruckten Tabellenkopf');
+  const eintraege = liste.map(e => {
+    const sym = e.w.stufe === 'fehler' ? '⚠' : (e.w.stufe === 'warnung' ? '△' : '✓');
+    const label = e.v.label || '';
+    return `<li><b>${esc(e.name)}:</b> <span class="mono">${esc(e.v.e1)}/${esc(e.v.n1)} vs
+      ${esc(e.v.e2)}/${esc(e.v.n2)}</span>${label ? ' aus Zeile „' + esc(label.slice(0, 60)) + '“' : ''}
+      - ${sym} ${esc(e.w.titel || '')}</li>`;
+  }).join('');
+  let knoepfe = '';
+  if (brauchbar) {
+    knoepfe = `<button class="btn ${stufe === 'warnung' ? '' : 'ok'}" type="button" data-wt="fuellen">
+        Werte übernehmen: ${esc(best.v.e1)}/${esc(best.v.n1)} vs ${esc(best.v.e2)}/${esc(best.v.n2)}</button>
+      <span class="hint">füllt die leeren Felder; anlegen mit "Zeile manuell", die Sperre prüft erneut</span>`;
+  } else if (d.ursache && d.ursache.zeile && d.ursache.zeile.start >= 0) {
+    knoepfe = '<button class="btn" type="button" data-wt="springen">Zur Stelle im Volltext ↧</button>';
+  }
+  const ursache = d.ursache ? `<p><b>${esc(d.ursache.titel)}:</b> ${esc(d.ursache.text)}</p>` : '';
+  return `<div class="was-tun ${brauchbar ? (stufe === 'warnung' ? 'warnung' : 'ok') : 'fehler'}">
+    <div class="titel">${titel}</div>
+    <p>Die Extraktionsfelder sind leer: für diese Studie ist noch keine Zeile angelegt.
+    Geprüft wurden nur die Vorschläge.</p>${ursache}
+    <ul class="vorschlaege">${eintraege}</ul><div class="knoepfe">${knoepfe}</div></div>`;
+}
+
 function wasTunHtml(d) {
+  if (!d.zeile) return ohneZeileHtml(d);
   const p = d.zeile ? d.pruefung : d.vorschlag_pruefung;
   const w = p && p.was_tun;
   if (!w) return ursacheHtml(d);
@@ -888,6 +949,15 @@ function bindeWasTun(d) {
         $('fehler').textContent = 'Gedruckte Werte eingetragen - mit "Korrigiert freigeben" (S) speichern.';
       } else if (art === 'kandidaten' && $('kandidaten')) {
         $('kandidaten').scrollIntoView({behavior: 'smooth', block: 'center'});
+      } else if (art === 'fuellen') {
+        const e = vorschlagListe(d)[0];
+        if (!e) return;
+        ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = e.v[k]; });
+        renderCalc();
+        pendingSpan = {quote: e.v.quote, start: e.v.start, end: e.v.ende, herkunft: e.herkunft};
+        $('selection').textContent = e.name + ' übernommen: Armnamen prüfen, dann "Zeile manuell".';
+        pruefeLive();
+        if (e.v.start >= 0) springeZuSpan([e.v.start, e.v.ende], 'kandidat');
       } else if (art === 'springen' && d.ursache && d.ursache.zeile) {
         springeZuSpan([d.ursache.zeile.start, d.ursache.zeile.ende], 'kandidat');
       } else if (art === 'anlegen' && d.vorschlag) {
@@ -1744,6 +1814,11 @@ def _markiere_befunde(zustand: dict, eintraege: List[dict], db_pfad: str) -> int
                             "ursache_text": u["text"],
                             "ursache_rang": review_ursache.RANG.get(u["art"], 9)})
             continue
+        if eintrag.get("vorschlag"):
+            u = _ursache(db_pfad, eintrag.get("text_id"), eintrag.get("pmcid"), pico)
+            m = _modell(db_pfad, eintrag.get("text_id"), eintrag.get("pmcid"), pico, u)
+            if m.get("vorschlag"):
+                eintrag["modell"] = m.get("stufe")
         if eintrag.get("art") == "zeile" and zeile is not None:
             pruefung = _pruefe(db_pfad, zeile.get("text_id"),
                                zeile.get("quote_start"), _zeilen_werte(zeile),
