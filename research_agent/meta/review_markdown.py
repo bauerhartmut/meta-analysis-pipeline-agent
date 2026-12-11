@@ -139,12 +139,14 @@ def _zellen_mit_start(zeile: str) -> List[Dict]:
         aus.append({"text": inhalt, "start": pos + versatz,
                     "ende": pos + versatz + len(inhalt)})
         pos += len(teil) + 1
-    # Die Randstriche erzeugen leere Zellen vorn und hinten (auch als
-    # Leerzeichen). Sie wuerden Spaltenbreite kosten - die Tabelle soll die
-    # Zahlen zeigen, nicht Luft.
-    while len(aus) > 1 and not aus[0]["text"]:
+    # Nur die Stuecke vor dem ersten und nach dem letzten Randstrich fallen
+    # weg. Eine leere Zelle *zwischen* zwei Strichen ist eine echte Spalte:
+    # `|  | Propofol n=412 |` hat eine leere Labelspalte - wer sie verwirft,
+    # schiebt den Kopf eine Spalte nach links und setzt Armnamen ueber
+    # fremde Zahlen (UI-Demo PMC13450604).
+    if len(aus) > 1 and zeile.lstrip().startswith("|") and not aus[0]["text"]:
         aus = aus[1:]
-    while len(aus) > 1 and not aus[-1]["text"]:
+    if len(aus) > 1 and zeile.rstrip().endswith("|") and not aus[-1]["text"]:
         aus = aus[:-1]
     return aus
 
@@ -205,8 +207,17 @@ def _tabelle_html(block: Dict, text: str, marken: Sequence[Dict]) -> str:
             klasse, rolle = ' class="hl-kopf"', ' data-rolle="kopf"'
         elif wert_marken:
             klasse, rolle = ' class="kandidat"', ' data-rolle="kandidat"'
-        teile.append('<tr%s data-start="%d"%s>' % (klasse, eintrag["start"],
-                                                    rolle) + "".join(
+        # Abweichende Zellzahl: die Spalten stehen nicht sicher unter ihrem
+        # Kopf. Sichtbar machen statt still ausrichten.
+        schief = ""
+        # Weniger Zellen (Zwischenueberschrift) ist harmlos; mehr Zellen als
+        # der Kopf heisst: mindestens eine Zahl hat keine eigene Kopfspalte.
+        if kopf is not None and len(eintrag["zellen"]) > len(kopf["zellen"]):
+            schief = (' data-schief="1" title="Zeile hat %d Zellen, der Kopf %d '
+                      '- Spaltenzuordnung pruefen"'
+                      % (len(eintrag["zellen"]), len(kopf["zellen"])))
+        teile.append('<tr%s data-start="%d"%s%s>' % (klasse, eintrag["start"],
+                                                      rolle, schief) + "".join(
             "<td>%s</td>" % _zelle_html(z, eintrag["start"], marken)
             for z in eintrag["zellen"]) + "</tr>")
     teile.append("</tbody></table></div>")

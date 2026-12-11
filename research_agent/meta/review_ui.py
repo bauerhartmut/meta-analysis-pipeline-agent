@@ -37,7 +37,7 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs
 
-from . import pooling, review, review_markdown, review_upload
+from . import pooling, review, review_markdown, review_pruefung, review_upload
 from .convert import g_from_2x2, log_or_from_2x2
 from ..models import now_iso
 
@@ -202,6 +202,32 @@ pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
 .vorschlag-box .kopf { display:flex; gap:.6rem; align-items:center;
   flex-wrap:wrap; }
 .vorschlag-box .hint { color:var(--muted); font-size:.74rem; margin-top:.2rem; }
+.pruefung { margin-top:.5rem; padding:.4rem .55rem; border-radius:8px;
+  border:1px solid #33404c; background:#141b22; font-size:.78rem; }
+.pruefung.fehler { border-color:var(--bad); background:#2a1515; }
+.pruefung.warnung { border-color:var(--warn); }
+.pruefung .titel { display:flex; gap:.5rem; align-items:center; font-weight:600;
+  margin-bottom:.2rem; }
+.pruefung ul { margin:.2rem 0 .2rem 1rem; padding:0; }
+.pruefung li.fehler { color:#f2c2c1; }
+.pruefung li.warnung { color:#f3dca0; }
+.pruefung li.hinweis { color:var(--muted); }
+.pruefung table { border-collapse:collapse; margin:.25rem 0; font-size:.75rem; }
+.pruefung td, .pruefung th { border:1px solid #33404c; padding:.1rem .4rem;
+  text-align:left; }
+.pruefung .mono { font-family:ui-monospace,Consolas,monospace; }
+.md tr[data-schief] td:first-child { box-shadow:inset 3px 0 0 var(--warn); }
+.md tr.hl-quote[data-schief] td:first-child::after,
+.md tr.kandidat[data-schief] td:first-child::after { content:" ≠ Kopf";
+  color:var(--warn); font-size:.68rem; }
+.flag { font-size:.68rem; padding:.08rem .35rem; border-radius:999px;
+  border:1px solid; margin-left:.3rem; }
+.flag.fehler { color:#f2c2c1; border-color:var(--bad); background:#331a19; }
+.flag.warnung { color:#f3dca0; border-color:var(--warn); }
+.chip.alarm { color:#f2c2c1; border-color:var(--bad); background:#331a19; }
+.ueberstimmen { display:none; gap:.4rem; align-items:center; margin-top:.4rem; }
+.ueberstimmen.an { display:flex; }
+.ueberstimmen input { flex:1; }
 .badge.suggest { background:#3a3320; color:#f5dfa5; border-color:#6b5a13; }
 .badge.abstinenz { background:#2a2020; color:#f2c2c1; border-color:#5a3a3a; }
 .kandidaten { display:flex; gap:.35rem; flex-wrap:wrap; margin-top:.45rem; }
@@ -338,11 +364,12 @@ function zaehleFilter() {
   const zahlen = {};
   alle.forEach(e => { zahlen[e.filter] = (zahlen[e.filter] || 0) + 1; });
   zahlen.alle = alle.length;
+  zahlen.befund = alle.filter(e => e.befund === 'fehler').length;
   document.querySelectorAll('.tabs .tab[data-filter]').forEach(btn => {
     const name = btn.dataset.filter;
     const text = {alle:'Alle', offen:'Offen', vorschlag:'Vorschlag',
                   abstinenz:'Abstinenz', freigegeben:'Freigegeben',
-                  abgelehnt:'Abgelehnt'}[name] || name;
+                  abgelehnt:'Abgelehnt', befund:'⚠ Befund'}[name] || name;
     btn.textContent = `${text} (${zahlen[name] || 0})`;
   });
 }
@@ -411,17 +438,26 @@ function poolChips(pool) {
     `<span class="chip">OR <b>${fmt(pool.or,2)}</b></span>` +
     `<span class="chip">95 %-KI <b>${fmt(pool.ci_low,2)}–${fmt(pool.ci_high,2)}</b></span>` +
     `<span class="chip">I² <b>${pool.i2 === null || pool.i2 === undefined ? 'n. d.' : fmt(pool.i2,1) + ' %'}</b></span>` +
-    (pool.hinweis ? `<span class="chip hinweis" title="${esc(pool.hinweis)}">${esc(pool.hinweis)}</span>` : '');
+    (pool.hinweis ? `<span class="chip hinweis" title="${esc(pool.hinweis)}">${esc(pool.hinweis)}</span>` : '') +
+    (pool.mit_befund ? `<span class="chip alarm" title="Freigegebene Zeilen mit Fehlerbefund und ohne Begründung - Filter ⚠ Befund">⚠ ${pool.mit_befund} im Pool mit Befund</span>` : '');
 }
 
 function sichtbar() {
   if (typeof zaehleFilter === 'function') zaehleFilter();
   return eintraege.filter(e => {
-    if (filter !== 'alle' && e.filter !== filter) return false;
+    if (filter === 'befund') { if (e.befund !== 'fehler') return false; }
+    else if (filter !== 'alle' && e.filter !== filter) return false;
     if (!suche) return true;
     const t = (e.pmcid + ' ' + (e.titel || '') + ' ' + (e.grund || '')).toLowerCase();
     return t.includes(suche);
   });
+}
+
+function flagge(e) {
+  if (!e.befund) return '';
+  const text = e.befund === 'fehler' ? '⚠ Befund' : 'Hinweis';
+  return `<span class="flag ${e.befund}" title="${esc((e.befunde || []).join(' · ')
+    || 'Warnung der Plausibilitätsprüfung')}">${text}</span>`;
 }
 
 function renderListe() {
@@ -430,7 +466,7 @@ function renderListe() {
     <li data-id="${esc(e.id)}" class="${e.id === aktiv ? 'active' : ''}">
       <div class="row1">
         <span class="pmc">${esc(e.pmcid || e.id)}</span>
-        <span class="badge ${statusKlasse(e.status || e.entscheidung)}">${statusText(e.status || e.entscheidung)}</span>
+        <span class="badge ${statusKlasse(e.status || e.entscheidung)}">${statusText(e.status || e.entscheidung)}</span>${flagge(e)}
       </div>
       <div class="title">${esc(e.titel || e.grund || '')}</div>
     </li>`).join('') : '<li><span class="empty">Kein Eintrag für diesen Filter.</span></li>';
@@ -444,6 +480,8 @@ let ladeToken = 0;
 
 async function open(id) {
   aktiv = id;
+  if (decodeURIComponent((location.hash || '').slice(1)) !== id)
+    history.replaceState(null, '', '#' + encodeURIComponent(id));
   const token = ++ladeToken;
   renderListe();
   $('card').innerHTML = '<p class="empty">Lade Studie …</p>';
@@ -466,8 +504,17 @@ async function open(id) {
 function renderKarte(d) {
   const z = d.zeile || {};
   const istZeile = !!d.zeile;
-  const armI = z.arm_i || d.arm_i || 'nicht erkannt';
-  const armK = z.arm_k || d.arm_k || 'nicht erkannt';
+  const korr = (d.pruefung || {}).korrektur || {};
+  // Ohne gespeicherten Armnamen: der Arm, unter dessen Spalte die
+  // eingetragene Zahl steht (nur bei belegter Zuordnung und eindeutiger Zahl).
+  const armLautSpalte = (wert) => {
+    const arme = ((d.pruefung || {}).arme || []).filter(a => a.e !== null && a.e === wert);
+    if (arme.length !== 1) return '';
+    const rolle = ({i:'Intervention', k:'Kontrolle'})[arme[0].rolle] || 'Rolle nicht belegt';
+    return `${arme[0].name} (laut Spalte · ${rolle})`;
+  };
+  const armI = z.arm_i || d.arm_i || korr.arm_i || armLautSpalte(z.events) || 'nicht erkannt';
+  const armK = z.arm_k || d.arm_k || korr.arm_k || armLautSpalte(z.events_control) || 'nicht erkannt';
   const p1 = z.pass1, p2 = z.pass2;
   const passText = (p) => p ? `E1 ${esc(p.e1)}/${esc(p.n1)} · E2 ${esc(p.e2)}/${esc(p.n2)}`
                            : 'nicht aufgezeichnet';
@@ -507,6 +554,7 @@ function renderKarte(d) {
       </div>
     </div>
     <div class="calc" id="calc"></div>
+    <div id="pruefung">${pruefungHtml(istZeile ? d.pruefung : null, 'Plausibilitätsprüfung (Kopf, Arme, Fallzahlen)')}</div>
     <div class="meta">
       <div><span>Pass 1 (Doppellektüre):</span> <span class="mono">${passText(p1)}</span></div>
       <div><span>Pass 2:</span> <span class="mono">${passText(p2)}</span></div>
@@ -526,20 +574,40 @@ function renderKarte(d) {
       <button class="btn no" id="btn-no">Ablehnen <kbd>R</kbd></button>
       <span class="hint">J/K: nächste/vorherige Studie · /: Suche</span>
     </div>
+    <div class="ueberstimmen" id="ueberstimmen">
+      <input type="text" id="notiz" placeholder="Begründung, warum der Befund nicht zutrifft (Pflicht)">
+      <button class="btn" id="btn-trotz" type="button">Trotz Befund freigeben</button>
+    </div>
     <div class="error" id="fehler"></div>`;
-  ['e1','n1','e2','n2'].forEach(id => { const el = $(id); if (el) el.oninput = renderCalc; });
+  ['e1','n1','e2','n2'].forEach(id => { const el = $(id); if (el) el.oninput = () => { renderCalc(); pruefeLive(); }; });
   renderCalc();
   if ($('btn-ok')) $('btn-ok').onclick = () => entscheiden('human_approved', false);
   if ($('btn-edit')) $('btn-edit').onclick = () => entscheiden('human_edited', true);
   if ($('btn-no')) $('btn-no').onclick = () => entscheiden('human_rejected', false);
+  if ($('btn-trotz')) $('btn-trotz').onclick = () => {
+    if (!$('notiz').value.trim()) { $('fehler').textContent = 'Begründung fehlt.'; return; }
+    if (letzteSperre) letzteSperre(true);
+  };
   bindeKarte();
 }
 
-async function entscheiden(entscheidung, mitZahlen) {
+let letzteSperre = null;
+
+function zeigeSperre(ergebnis, wiederholen) {
+  $('fehler').innerHTML = esc(ergebnis.fehler || 'Freigabe gesperrt') +
+    pruefungHtml({befunde: ergebnis.befunde || [], korrektur: ergebnis.korrektur,
+                  arme: []}, 'Warum gesperrt');
+  $('ueberstimmen').classList.add('an');
+  letzteSperre = wiederholen;
+  bindeKorrektur($('fehler'), ergebnis.korrektur);
+}
+
+async function entscheiden(entscheidung, mitZahlen, trotz) {
   if (!daten) return;
   const z = daten.zeile;
   if (!z) return;
   const koerper = {row_id: z.row_id, entscheidung: entscheidung};
+  if (trotz) { koerper.trotz_befund = true; koerper.notiz = $('notiz').value; }
   if (mitZahlen) {
     koerper.events = $('e1').value; koerper.n_treatment = $('n1').value;
     koerper.events_control = $('e2').value; koerper.n_control = $('n2').value;
@@ -554,8 +622,12 @@ async function entscheiden(entscheidung, mitZahlen) {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(koerper)});
   const ergebnis = await antwort.json();
+  if (antwort.status === 409 && ergebnis.sperre) {
+    zeigeSperre(ergebnis, (t) => entscheiden(entscheidung, mitZahlen, t));
+    return;
+  }
   if (!antwort.ok) { $('fehler').textContent = ergebnis.fehler || 'Fehler'; return; }
-  pendingSpan = null;
+  pendingSpan = null; letzteSperre = null;
   uebernehmen(ergebnis);
   weiter(1);
 }
@@ -567,7 +639,7 @@ function uebernehmen(ergebnis) {
   renderKopf(); renderListe();
 }
 
-async function manuellFreigeben() {
+async function manuellFreigeben(trotz) {
   if (!daten || daten.zeile) return;
   const a = daten.abstinenz || {};
   if (!pendingSpan) { $('fehler').textContent = 'Zuerst eine Zeile im Volltext markieren.'; return; }
@@ -577,11 +649,17 @@ async function manuellFreigeben() {
     events: $('e1').value, n_treatment: $('n1').value,
     events_control: $('e2').value, n_control: $('n2').value,
     quote: pendingSpan.quote};
+  if (trotz === true) { koerper.trotz_befund = true; koerper.notiz = $('notiz').value; }
   const antwort = await fetch('/api/zeile', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(koerper)});
   const ergebnis = await antwort.json();
+  if (antwort.status === 409 && ergebnis.sperre) {
+    zeigeSperre(ergebnis, (t) => manuellFreigeben(t));
+    return;
+  }
   if (!antwort.ok) { $('fehler').textContent = ergebnis.fehler || 'Fehler'; return; }
+  letzteSperre = null;
   pendingSpan = null;
   uebernehmen(ergebnis);
   if (ergebnis.row_id) open(ergebnis.row_id);
@@ -594,7 +672,7 @@ function kandidatenHtml(d) {
     return '<span class="empty">Keine weiteren Outcome-Zeilen im Volltext erkannt.</span>';
   }
   return cands.map((k, i) => {
-    const klasse = k.rolle === 'Hauptpool' ? 'kandidat haupt' : 'kandidat';
+    const klasse = (k.rolle === 'Hauptpool' || k.rolle === 'Outcome-Kandidat') ? 'kandidat haupt' : 'kandidat';
     const fenster = k.fenster_text ? ` · ${esc(k.fenster_text)}` : '';
     return `<span class="${klasse}" data-kandidat="${i}">
       <span class="lab" title="Klick: zur Zeile im Volltext springen">${esc(k.label)}</span>
@@ -612,7 +690,67 @@ function vorschlagHtml(d) {
       <span class="mono">${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</span>
       <button class="btn small" data-vorschlag="1" type="button"
         title="Zahlen ins 2x2 uebernehmen und Zeile anlegen">Als Zeile übernehmen</button></div>
-    <div class="hint">${esc(v.herleitung || '')}</div></div>`;
+    <div class="hint">${esc(v.herleitung || '')}</div>
+    ${pruefungHtml(d.vorschlag_pruefung, 'Prüfung des Vorschlags gegen den Tabellenkopf')}</div>`;
+}
+
+/* ------------------------------------------------- Plausibilitaetspruefung */
+function pruefungHtml(p, titel) {
+  if (!p) return '';
+  const befunde = p.befunde || [];
+  const stufe = befunde.some(b => b.stufe === 'fehler') ? 'fehler'
+    : (befunde.some(b => b.stufe === 'warnung') ? 'warnung' : '');
+  const kopf = befunde.length
+    ? `${stufe === 'fehler' ? '⚠' : '△'} ${esc(titel)}: ${befunde.length} Befund(e)`
+    : `✓ ${esc(titel)}: keine Befunde`;
+  const liste = befunde.length ? '<ul>' + befunde.map(b =>
+    `<li class="${esc(b.stufe)}"><b>${esc(b.stufe)}</b> · ${esc(b.text)}</li>`).join('') + '</ul>' : '';
+  const arme = (p.arme || []).length ? `<table><thead><tr><th>Arm laut Kopf</th>
+    <th>n (gedruckt)</th><th>E (Spalte)</th><th>Rolle</th></tr></thead><tbody>` +
+    p.arme.map(a => `<tr><td>${esc(a.name)}</td><td class="mono">${esc(a.n ?? '–')}</td>
+      <td class="mono">${esc(a.e ?? 'offen')}</td>
+      <td>${({i:'Intervention', k:'Kontrolle'})[a.rolle] || 'nicht belegt'}</td></tr>`).join('') +
+    '</tbody></table>' : '';
+  const zuordnung = p.zuordnung ? `<div class="hint">Spaltenzuordnung: ${esc(p.zuordnung)}</div>` : '';
+  const k = p.korrektur;
+  const korrektur = k ? `<div>Werte laut Kopf: <span class="mono">${esc(k.e1)}/${esc(k.n1)}
+    vs ${esc(k.e2)}/${esc(k.n2)}</span>
+    <button class="btn small" type="button" data-korrektur="1"
+      title="Gedruckte Kopfwerte in das 2x2-Raster übernehmen">Kopfwerte übernehmen</button></div>` : '';
+  return `<div class="pruefung ${stufe}"><div class="titel">${kopf}</div>${liste}${arme}${zuordnung}${korrektur}</div>`;
+}
+
+function bindeKorrektur(wurzel, korrektur) {
+  if (!wurzel || !korrektur) return;
+  wurzel.querySelectorAll('[data-korrektur]').forEach(btn => {
+    btn.onclick = () => {
+      ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = korrektur[k]; });
+      renderCalc();
+      $('fehler').textContent = 'Kopfwerte übernommen - "Korrigiert freigeben" speichert sie.';
+    };
+  });
+}
+
+let pruefTimer = null;
+function pruefeLive() {
+  if (!daten || !daten.text_id || !$('pruefung')) return;
+  clearTimeout(pruefTimer);
+  pruefTimer = setTimeout(async () => {
+    const quelle = pendingSpan || (daten.zeile ? {quote: daten.zeile.quote,
+      start: (daten.spans || {}).quote ? daten.spans.quote[0] : -1} : null);
+    if (!quelle) return;
+    const koerper = {text_id: daten.text_id, start: quelle.start, quote: quelle.quote,
+      e1: $('e1').value, n1: $('n1').value, e2: $('e2').value, n2: $('n2').value};
+    try {
+      const antwort = await fetch('/api/pruefung', {method: 'POST',
+        headers: {'Content-Type': 'application/json'}, body: JSON.stringify(koerper)});
+      if (!antwort.ok) return;
+      const p = await antwort.json();
+      $('pruefung').innerHTML = pruefungHtml(p, pendingSpan
+        ? 'Prüfung der markierten Zeile' : 'Plausibilitätsprüfung (Kopf, Arme, Fallzahlen)');
+      bindeKorrektur($('pruefung'), p.korrektur);
+    } catch (_) { /* Pruefung ist Hilfe, kein Gate im Browser */ }
+  }, 350);
 }
 
 function zeilenListeHtml(d) {
@@ -635,6 +773,9 @@ function zeilenListeHtml(d) {
 }
 
 function bindeKarte() {
+  bindeKorrektur($('pruefung'), (daten && daten.pruefung || {}).korrektur);
+  document.querySelectorAll('.vorschlag-box').forEach(box =>
+    bindeKorrektur(box, (daten && daten.vorschlag_pruefung || {}).korrektur));
   // Jeder Sprungknopf nennt sein Ziel selbst: `quote` fuer E1/E2,
   // `n1`/`n2` fuer die Fallzahl im Tabellenkopf.
   document.querySelectorAll('#card [data-sprung]').forEach(el => {
@@ -666,6 +807,7 @@ function bindeKarte() {
       pendingSpan = {quote: v.quote, start: v.start, end: v.ende};
       $('selection').textContent = 'Vorschlag aus Prozenten: Armnamen prüfen, '
         + 'dann "Zeile manuell" bestätigen.';
+      pruefeLive();
       if (v.start >= 0) springeZuSpan([v.start, v.ende], 'kandidat');
     };
   });
@@ -684,6 +826,7 @@ function uebernehmeKandidat(i) {
   pendingSpan = {quote: k.quote, start: k.start, end: k.ende};
   $('selection').textContent = `Kandidat übernommen: ${k.label} · ` +
     `${k.start}:${k.ende} · Prüfung zeichengleich`;
+  pruefeLive();
   springeZuSpan([k.start, k.ende], 'kandidat');
 }
 
@@ -990,6 +1133,11 @@ function start() {
     $('btn-gross').classList.toggle('aktiv', haupt.classList.contains('gross'));
   };
   $('btn-vorschau').onclick = zeigeVorschau;
+  if ($('form-final')) $('form-final').onsubmit = (ev) => {
+    const n = (S.pool || {}).mit_befund || 0;
+    if (n && !confirm(`${n} freigegebene Zeile(n) haben einen Fehlerbefund ohne `
+        + 'Begründung (Filter ⚠ Befund). Trotzdem finalisieren und poolen?')) ev.preventDefault();
+  };
   document.querySelectorAll('[data-zu]').forEach(el => {
     el.onclick = () => schliesseModal(el.dataset.zu);
   });
@@ -1000,8 +1148,14 @@ function start() {
     if (ev.key === 'Escape') document.querySelectorAll('.modal.open')
       .forEach(m => m.classList.remove('open'));
   });
-  const erste = sichtbar()[0];
-  if (erste) open(erste.id);
+  // Direktlink `#<id>` oeffnet eine Studie (Befund teilen, Screenshot).
+  const anker = decodeURIComponent((location.hash || '').slice(1));
+  const ziel = eintraege.find(e => e.id === anker) || sichtbar()[0];
+  if (ziel) open(ziel.id);
+  window.addEventListener('hashchange', () => {
+    const id = decodeURIComponent((location.hash || '').slice(1));
+    if (id && id !== aktiv && eintraege.some(e => e.id === id)) open(id);
+  });
 }
 document.addEventListener('DOMContentLoaded', start);
 """
@@ -1179,15 +1333,80 @@ def _zaehler(eintraege: List[dict]) -> Tuple[int, int]:
     return geprueft, gesamt
 
 
+def _zeilen_werte(zeile: dict) -> Dict[str, object]:
+    return {"e1": zeile.get("events"), "n1": zeile.get("n_treatment"),
+            "e2": zeile.get("events_control"), "n2": zeile.get("n_control")}
+
+
+def _pruefe(db_pfad: str, text_id: str, start, werte: Dict[str, object],
+            pico: dict, quote: str = "", text: str = "") -> dict:
+    """Plausibilitaetspruefung gegen den gedruckten Tabellenkopf (read-only)."""
+    if not text:
+        _tid, text = _volltext(db_pfad, [str(text_id or "")])
+    if not text:
+        return {"befunde": [], "arme": [], "korrektur": None, "zuordnung": "",
+                "kopf": "", "ohne_text": True}
+    try:
+        start = int(start) if start not in (None, "") else -1
+    except (TypeError, ValueError):
+        start = -1
+    if start < 0 and quote:
+        from .extraction import locate_quote
+
+        span = locate_quote(text, quote)
+        start = int(span.start) if span is not None else -1
+    return review_pruefung.pruefe_zeile(text, start, werte, pico, quote)
+
+
+def _befund_stufe(pruefung: Optional[dict]) -> str:
+    stufen = {b.get("stufe") for b in (pruefung or {}).get("befunde") or []}
+    if review_pruefung.FEHLER in stufen:
+        return review_pruefung.FEHLER
+    if review_pruefung.WARNUNG in stufen:
+        return review_pruefung.WARNUNG
+    return ""
+
+
+def _markiere_befunde(zustand: dict, eintraege: List[dict], db_pfad: str) -> int:
+    """Befundstufe je Zeile in die Liste; Rueckgabe: freigegebene mit Fehler."""
+    if not db_pfad:
+        return 0
+    pico = zustand.get("pico") or {}
+    nach_id = {str(z.get("row_id") or ""): z for z in zustand.get("zeilen") or []}
+    offen = 0
+    for eintrag in eintraege:
+        zeile = nach_id.get(eintrag.get("row_id") or "")
+        if eintrag.get("art") == "zeile" and zeile is not None:
+            pruefung = _pruefe(db_pfad, zeile.get("text_id"),
+                               zeile.get("quote_start"), _zeilen_werte(zeile),
+                               pico, str(zeile.get("quote") or ""))
+        elif eintrag.get("vorschlag"):
+            v = eintrag["vorschlag"]
+            pruefung = _pruefe(db_pfad, eintrag.get("text_id"), v.get("start"),
+                               v, pico, str(v.get("quote") or ""))
+        else:
+            continue
+        eintrag["befund"] = _befund_stufe(pruefung)
+        eintrag["befunde"] = [b.get("text") for b in pruefung.get("befunde") or []
+                              if b.get("stufe") == review_pruefung.FEHLER]
+        if zeile is not None and eintrag["befund"] == review_pruefung.FEHLER \
+                and eintrag.get("entscheidung") in review.FREIGABEN \
+                and not zeile.get("befund_ueberstimmt"):
+            offen += 1
+    return offen
+
+
 def _zustand_json(zustand: dict, db_pfad: str = "") -> dict:
     eintraege = _eintraege(zustand)
     geprueft, gesamt = _zaehler(eintraege)
+    pool = _live_pool(zustand)
+    pool["mit_befund"] = _markiere_befunde(zustand, eintraege, db_pfad)
     return {"lauf": zustand.get("lauf") or "",
             "modus": zustand.get("modus") or "hybrid",
             "status": zustand.get("status") or "",
             "pico": zustand.get("pico") or {},
             "eintraege": eintraege, "geprueft": geprueft, "gesamt": gesamt,
-            "pool": _live_pool(zustand)}
+            "pool": pool}
 
 
 # --------------------------------------------------------- Volltext-Zugriff
@@ -1401,7 +1620,13 @@ def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
         paare = [(z, w) for z, w in paare if w is not None]
         if len(paare) != 2:
             continue
-        ordnung = _arm_ordnung(kopf_zellen, text, begriffe)
+        ordnung = dict(_arm_ordnung(kopf_zellen, text, begriffe))
+        # Legende in Klammerform (`placebo (Group C)`) kennt der Reviewer
+        # nicht; die Pruefung loest sie nur bei einheitlichem Befund auf.
+        for zelle in kopf_zellen:
+            if not ordnung.get(zelle) and re.search(r"[nN]\s*=\s*\d", zelle):
+                ordnung[zelle] = review_pruefung._rolle_aus_klammer(
+                    review_pruefung._armname(zelle), text, pico or {})
         arme = []
         for zelle in kopf_zellen:
             treffer = re.search(r"[nN]\s*=\s*(\d{1,4})", zelle)
@@ -1434,8 +1659,12 @@ def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
         elif passt_outcome and ziel is not None and fenster is not None \
                 and int(fenster) != int(ziel):
             rolle = "Zeitfenster-Abweichung"
-        elif passt_outcome:
-            rolle = "Sekundäroutcome"
+        elif review_pruefung._NICHT_EREIGNIS.search(label):
+            rolle = "Nicht-Ereignis"
+        elif passt_outcome and not haupt:
+            # Ohne Hauptzeile ist eine Zeile, die das Review-Outcome nennt,
+            # der erste Kandidat - nicht ein Sekundaeroutcome.
+            rolle = "Outcome-Kandidat"
         else:
             rolle = "Sekundäroutcome"
         aus.append({"label": label, "e1": e_i, "n1": n_i, "e2": e_k,
@@ -1453,8 +1682,10 @@ def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
     haupt_kopf = (haupt or {}).get("kopf_start")
     if haupt_kopf is not None:
         aus = [k for k in aus
-               if k["kopf_start"] == int(haupt_kopf) or k["rolle"] != "Sekundäroutcome"]
-    rang = {"Hauptpool": 0, "Zeitfenster-Abweichung": 1, "Sekundäroutcome": 2}
+               if k["kopf_start"] == int(haupt_kopf)
+               or k["rolle"] not in ("Sekundäroutcome", "Nicht-Ereignis")]
+    rang = {"Hauptpool": 0, "Outcome-Kandidat": 1, "Zeitfenster-Abweichung": 2,
+            "Sekundäroutcome": 3, "Nicht-Ereignis": 4}
     aus.sort(key=lambda k: rang.get(k["rolle"], 3))
     return aus
 
@@ -1585,7 +1816,18 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             vorschlag = absatz.get("vorschlag") or None
     if vorschlag is None:
         vorschlag = next((k for k in kandidaten if k.get("vorschlag")), None)
+    pruefung = None
+    if zeile is not None and text:
+        pruefung = _pruefe(db_pfad, text_id, spans["quote"][0],
+                           _zeilen_werte(zeile), pico,
+                           str(zeile.get("quote") or ""), text)
+    vorschlag_pruefung = None
+    if vorschlag is not None and text:
+        vorschlag_pruefung = _pruefe(db_pfad, text_id, vorschlag.get("start"),
+                                     vorschlag, pico,
+                                     str(vorschlag.get("quote") or ""), text)
     return {"eintrag": eintrag, "zeile": zeile, "text": text,
+            "pruefung": pruefung, "vorschlag_pruefung": vorschlag_pruefung,
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
             "vorschlag": vorschlag,
             "kandidaten": kandidaten, "zeilen_liste": zeilen_liste,
@@ -1681,7 +1923,7 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
     <div class="pool" id="pool-chips">%(pool)s</div>
     <button class="btn" id="btn-vorschau" type="button">Vorschau Metaanalyse</button>
     <button class="btn" id="btn-upload" type="button">+ Studien hochladen</button>
-    <form method="post" action="/freigeben">
+    <form method="post" action="/freigeben" id="form-final">
       <button class="btn primary" type="submit">Finalisieren, R-Check &amp;
       Bericht erstellen</button></form>
   </div>
@@ -1696,6 +1938,8 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
       <button class="tab" data-filter="abstinenz">Abstinenz</button>
       <button class="tab" data-filter="freigegeben">Freigegeben</button>
       <button class="tab" data-filter="abgelehnt">Abgelehnt</button>
+      <button class="tab" data-filter="befund"
+        title="Zeilen und Vorschläge mit Fehlerbefund der Plausibilitätsprüfung">⚠ Befund</button>
     </div>
     <ul class="list" id="list">%(liste)s</ul>
   </aside>
@@ -2024,6 +2268,38 @@ def _vorschau(zustand: dict, verzeichnis=None) -> dict:
             _forest_html(analyse), "hinweis": hinweis, "k": k}
 
 
+def _wahr(wert) -> bool:
+    return str(wert or "").strip().lower() in ("1", "true", "ja", "on", "yes")
+
+
+def _sperre(pruefung: Optional[dict], form: Dict) -> Optional[dict]:
+    """Fehlerbefund sperrt die Freigabe - ausser mit Begruendung.
+
+    Ueberstimmen ist erlaubt (der Mensch entscheidet), aber nie still: es
+    braucht `trotz_befund` und eine nicht leere Notiz, und beides wird an der
+    Zeile gespeichert.
+    """
+    if not review_pruefung.hat_fehler(pruefung):
+        return None
+    if _wahr(form.get("trotz_befund")) and str(form.get("notiz") or "").strip():
+        return None
+    return {"fehler": "Prüfbefund sperrt die Freigabe - Werte korrigieren oder "
+                      "mit Begründung trotzdem freigeben",
+            "sperre": True,
+            "befunde": (pruefung or {}).get("befunde") or [],
+            "korrektur": (pruefung or {}).get("korrektur")}
+
+
+def _vermerke_pruefung(zeile: dict, pruefung: Optional[dict], form: Dict) -> None:
+    zeile["pruefung_befunde"] = [
+        {"stufe": b.get("stufe"), "code": b.get("code"), "text": b.get("text")}
+        for b in (pruefung or {}).get("befunde") or []]
+    if review_pruefung.hat_fehler(pruefung):
+        zeile["befund_ueberstimmt"] = str(form.get("notiz") or "").strip()
+    else:
+        zeile.pop("befund_ueberstimmt", None)
+
+
 def _neue_zeile(zustand: dict, db_pfad: str, form: Dict[str, str]) -> Dict:
     """Eine Zeile fuer eine Abstinenz-Studie manuell anlegen (mit Span)."""
     text_id = str(form.get("text_id") or "")
@@ -2047,8 +2323,21 @@ def _neue_zeile(zustand: dict, db_pfad: str, form: Dict[str, str]) -> Dict:
     g = g_from_2x2(werte["events"], werte["n_treatment"],
                    werte["events_control"], werte["n_control"])
     text = _text_lesen(_db(db_pfad), text_id)
+    pruefung = _pruefe(db_pfad, text_id, start,
+                       {"e1": werte["events"], "n1": werte["n_treatment"],
+                        "e2": werte["events_control"], "n2": werte["n_control"]},
+                       zustand.get("pico") or {}, quote, text)
+    gesperrt = _sperre(pruefung, form)
+    if gesperrt:
+        return gesperrt
+    # Eine zweite Zeile derselben Studie darf die erste nicht verdecken.
+    basis_id = "manuell-%s" % (form.get("pmcid") or text_id)
+    vorhanden = {str(z.get("row_id")) for z in zustand.get("zeilen") or []}
+    row_id, nummer = basis_id, 2
+    while row_id in vorhanden:
+        row_id, nummer = "%s-%d" % (basis_id, nummer), nummer + 1
     zeile = {
-        "row_id": "manuell-%s" % (form.get("pmcid") or text_id),
+        "row_id": row_id,
         "text_id": text_id, "source_id": form.get("source_id") or text_id,
         "pmcid": form.get("pmcid") or "", "titel": form.get("titel") or "",
         "outcome": form.get("outcome") or "", "comparison": form.get("comparison") or "",
@@ -2061,8 +2350,9 @@ def _neue_zeile(zustand: dict, db_pfad: str, form: Dict[str, str]) -> Dict:
         "vergleich_gate": "manuell freigegeben", "vergleich_grund": "",
         "herkunft": "manuell (Abstinenz-Studie)",
         "entscheidung": review.BEARBEITET, "korrigiert": True,
-        "entschieden_am": now_iso(),
+        "entschieden_am": now_iso(), "notiz": str(form.get("notiz") or ""),
     }
+    _vermerke_pruefung(zeile, pruefung, form)
     if text:
         ausschnitt = review.kontext_ausschnitt(text, start, ende)
         zeile.update({"ausschnitt": ausschnitt["ausschnitt"],
@@ -2200,6 +2490,14 @@ def _handler_klasse(lauf: _Lauf):
                 self._zeile(self._rumpf())
             elif pfad == "/api/zitat":
                 self._zitat(self._rumpf())
+            elif pfad == "/api/pruefung":
+                form = self._rumpf()
+                self._json(_pruefe(
+                    lauf.db_pfad, str(form.get("text_id") or ""),
+                    form.get("start"), {k: form.get(k) for k in
+                                        ("e1", "n1", "e2", "n2")},
+                    self._zustand().get("pico") or {},
+                    str(form.get("quote") or "")))
             elif pfad == "/api/upload":
                 self._upload()
             elif pfad == "/freigeben":
@@ -2237,6 +2535,22 @@ def _handler_klasse(lauf: _Lauf):
             if fehler:
                 self._json({"fehler": fehler}, 400)
                 return
+            if entscheidung in review.FREIGABEN:
+                pruefung = _pruefe(lauf.db_pfad, zeile.get("text_id"),
+                                   zeile.get("quote_start"), _zeilen_werte(zeile),
+                                   zustand.get("pico") or {},
+                                   str(zeile.get("quote") or ""))
+                gesperrt = _sperre(pruefung, form)
+                if gesperrt:
+                    # Nichts gespeichert: die Korrektur lebt nur im Speicher.
+                    if weiterleiten:
+                        self._sende(_meldung_seite(
+                            "Freigabe gesperrt", "<p>%s</p>" % html.escape(
+                                "; ".join(b["text"] for b in gesperrt["befunde"]))), 409)
+                    else:
+                        self._json(gesperrt, 409)
+                    return
+                _vermerke_pruefung(zeile, pruefung, form)
             zeile["entscheidung"] = entscheidung
             zeile["notiz"] = str(form.get("notiz") or "")
             if entscheidung == review.BEARBEITET:
@@ -2259,6 +2573,9 @@ def _handler_klasse(lauf: _Lauf):
         def _zeile(self, form: Dict) -> None:
             zustand = self._zustand()
             ergebnis = _neue_zeile(zustand, lauf.db_pfad, form)
+            if ergebnis.get("sperre"):
+                self._json(ergebnis, 409)
+                return
             if ergebnis.get("fehler"):
                 self._json({"fehler": ergebnis["fehler"]}, 400)
                 return
