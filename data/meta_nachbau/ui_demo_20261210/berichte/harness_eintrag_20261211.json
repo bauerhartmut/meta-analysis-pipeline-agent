@@ -1,0 +1,176 @@
+{
+  "eingetragen": [
+    {
+      "pmcid": "PMC13723177",
+      "werte": [
+        5,
+        35,
+        13,
+        35
+      ],
+      "befunde": [],
+      "fehler": false
+    },
+    {
+      "pmcid": "PMC12691621",
+      "werte": [
+        32,
+        174,
+        57,
+        174
+      ],
+      "befunde": [],
+      "fehler": false
+    },
+    {
+      "pmcid": "PMC12922267",
+      "werte": [
+        9,
+        92,
+        19,
+        91
+      ],
+      "befunde": [],
+      "fehler": false
+    },
+    {
+      "pmcid": "PMC11080087",
+      "werte": [
+        3,
+        36,
+        2,
+        36
+      ],
+      "befunde": [
+        "kopf_ohne_arme"
+      ],
+      "fehler": false
+    }
+  ],
+  "uebersprungen": [
+    {
+      "pmcid": "PMC13311750",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13110604",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13585183",
+      "grund": "Andere Fragestellung"
+    },
+    {
+      "pmcid": "PMC13747511",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13085266",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13506365",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13033707",
+      "grund": "Andere Fragestellung"
+    },
+    {
+      "pmcid": "PMC12895303",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13338558",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC11552596",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13299697",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13264202",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13349078",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC10902989",
+      "grund": "gwdg/glm-5.3 antwortet unvollständig (?/165 vs ?/166) - kein Vorschlag."
+    },
+    {
+      "pmcid": "PMC13543350",
+      "grund": "Andere Fragestellung"
+    },
+    {
+      "pmcid": "PMC12495960",
+      "grund": "gwdg/glm-5.3 nennt keine Zahlen für diese Studie."
+    },
+    {
+      "pmcid": "PMC12149363",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC12803695",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13539719",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC12169004",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13374933",
+      "grund": "gwdg/glm-5.3 antwortet unvollständig (14/? vs 25/?) - kein Vorschlag."
+    },
+    {
+      "pmcid": "PMC12729251",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC12571290",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC12539297",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13160344",
+      "grund": "gwdg/glm-5.3 antwortet unvollständig (?/16 vs ?/15) - kein Vorschlag."
+    },
+    {
+      "pmcid": "PMC12636140",
+      "grund": "gwdg/glm-5.3 antwortet unvollständig (?/30 vs ?/30) - kein Vorschlag."
+    },
+    {
+      "pmcid": "PMC13777149",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC13319371",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC12366164",
+      "grund": "Keine Primärstudie"
+    },
+    {
+      "pmcid": "PMC11846162",
+      "grund": "Andere Fragestellung"
+    },
+    {
+      "pmcid": "PMC13066290",
+      "grund": "Keine Primärstudie"
+    }
+  ]
+}

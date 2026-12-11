@@ -784,9 +784,13 @@ function kandidatenHtml(d) {
   }).join('');
 }
 
+/* Hat der Harness die Zeile schon eingetragen, sind die Vorschlaege
+   erledigt: die Zeile selbst ist das Ergebnis, das der Mensch prueft. */
+function harnessZeile(d) { return !!(d.zeile && d.zeile.quelle_art === 'harness_modell'); }
+
 function vorschlagHtml(d) {
   const v = d.vorschlag;
-  if (!v) return '';
+  if (!v || harnessZeile(d)) return '';
   return `<div class="vorschlag-box">
     <div class="kopf"><b>Vorschlag (Prüfung nötig)</b>
       <span class="mono">${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</span>
@@ -798,7 +802,7 @@ function vorschlagHtml(d) {
 
 function modellHtml(d) {
   const m = d.modell;
-  if (!m) return '';
+  if (!m || harnessZeile(d)) return '';
   if (!m.vorschlag) {
     return m.notiz ? `<div class="hint modell-notiz">Modell: ${esc(m.notiz)}</div>` : '';
   }
@@ -2756,7 +2760,8 @@ HERKUNFT_TEXTE = {
     "vorschlag_modell": "Vorschlag (Modell, gespeicherte Antwort)",
     "hand": "von Hand markiert",
 }
-QUELLE_NAMEN = dict(HERKUNFT_TEXTE, lauf="Extraktion im Lauf")
+QUELLE_NAMEN = dict(HERKUNFT_TEXTE, lauf="Extraktion im Lauf",
+                    harness_modell="Harness (Modell), vom Menschen zu prüfen")
 
 
 def _quelle_art(zeile: dict, zustand: dict) -> str:
