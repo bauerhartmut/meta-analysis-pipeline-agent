@@ -95,13 +95,24 @@ details.pico[open] summary { margin-bottom:.3rem; color:var(--ink); }
 .btn.no { background:#4a2321; border-color:#7a3230; }
 .btn.small { font-size:.76rem; padding:.2rem .45rem; }
 
-main.split { display:grid; grid-template-columns:minmax(16rem,22rem) minmax(0,1fr);
-  gap:.8rem; padding:.8rem; height:auto;
-  min-height:calc(100vh - 60px); align-items:start; }
+/* Drei Spalten: Studienliste (einklappbar) | Volltext als A4-Seite |
+   Extraktion. Jede Spalte scrollt fuer sich, die Seite selbst nicht. */
+main.split { display:grid; grid-template-columns:minmax(15rem,19rem) minmax(0,1fr);
+  gap:.8rem; padding:.8rem; height:calc(100vh - var(--kopf, 60px));
+  box-sizing:border-box; align-items:stretch;
+  transition:grid-template-columns .15s ease; }
+main.split.ohne-liste { grid-template-columns:2.2rem minmax(0,1fr); }
+main.split.ohne-liste aside.sidebar > :not(.liste-kopf) { display:none; }
+main.split.ohne-liste .liste-kopf { flex-direction:column; }
+main.split.ohne-liste .liste-kopf .liste-titel { writing-mode:vertical-rl;
+  transform:rotate(180deg); }
+.liste-kopf { display:flex; align-items:center; gap:.4rem; }
+.liste-kopf .liste-titel { font-size:.74rem; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.5px; flex:1; }
+#btn-liste { min-width:1.8rem; }
 /* "Volltext gross": die Extraktionskarte weicht, der Reader nimmt den Platz. */
-main.gross { grid-template-rows:minmax(0,1fr); }
 main.gross section.work > #card { display:none; }
-main.gross section.work { grid-template-rows:minmax(0,1fr); }
+main.gross section.work { grid-template-columns:minmax(0,1fr); }
 aside.sidebar { display:flex; flex-direction:column; gap:.5rem; min-height:0;
   min-width:0; }
 section.work { min-width:0; }
@@ -127,12 +138,15 @@ li .title { color:var(--muted); font-size:.74rem; line-height:1.25;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
   overflow:hidden; }
 
-section.work { display:grid; grid-template-rows:auto auto; gap:.8rem;
-  min-height:0; }
-#card { max-height:38vh; overflow:auto; }
-/* Der Reader hat eine eigene, feste Hoehe und scrollt innen: der Volltext
-   bekommt Platz, egal wie hoch die Extraktionskarte ist. */
-.card.reader { height:clamp(24rem, 60vh, 48rem); }
+section.work { display:grid; gap:.8rem; min-height:0;
+  grid-template-columns:minmax(0, calc(210mm + 1.6rem)) minmax(24rem, 1fr);
+  grid-template-rows:minmax(0,1fr); }
+/* Volltext links als A4-Seite (210 mm breit), Extraktion rechts daneben. */
+.card.reader { order:1; height:auto; min-height:0; }
+#card { order:2; max-height:none; overflow:auto; min-height:0; }
+.card.reader .md, .card.reader pre.text { width:100%; max-width:210mm;
+  margin:0 auto; box-shadow:0 0 0 1px #1c2833, 0 6px 18px rgba(0,0,0,.35); }
+.card.reader .md { padding:1.1rem 1.4rem; }
 .card { background:var(--panel); border:1px solid var(--line); border-radius:10px;
   padding:.7rem .8rem; min-height:0; max-width:100%; overflow:hidden; }
 h2 { font-size:.85rem; margin:0 0 .5rem; text-transform:uppercase;
@@ -163,9 +177,7 @@ h3 { font-size:.8rem; margin:.7rem 0 .35rem; color:var(--muted); }
 .snippet mark { background:#6b5a13; color:#ffe9a8; }
 
 .reader { display:flex; flex-direction:column; min-height:0; }
-main.gross section.work { grid-template-rows:minmax(0,1fr); }
-main.gross .card.reader { height:auto; flex:1; }
-main.gross { height:calc(100vh - 60px); }
+main.gross .card.reader .md, main.gross .card.reader pre.text { max-width:none; }
 .reader-head { display:flex; gap:.4rem; align-items:center; flex-wrap:wrap;
   margin-bottom:.45rem; }
 .reader-head .grow { flex:1; min-width:10rem; }
@@ -322,8 +334,15 @@ pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
   gap:.4rem; align-items:center; font-size:.78rem; padding:.1rem 0; }
 .forest svg { display:block; width:100%; height:18px; }
 .empty { color:var(--muted); font-size:.8rem; }
+/* Zu schmal fuer A4 plus Karte: Karte oben, Volltext darunter. */
+@media (max-width: 1350px) {
+  section.work { grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(30rem,1fr); overflow:auto; }
+  #card { order:1; max-height:45vh; }
+  .card.reader { order:2; }
+}
 @media (max-width: 900px) {
-  main.split { grid-template-columns:minmax(0,1fr); height:auto; }
+  main.split, main.split.ohne-liste { grid-template-columns:minmax(0,1fr); height:auto; }
   .zeilen table { table-layout:fixed; }
   .zeilen td, .zeilen th { overflow-wrap:anywhere; }
   .pico-grid { grid-template-columns:1fr 1fr; max-width:none; }
@@ -572,7 +591,7 @@ function renderKarte(d) {
       <button class="btn ok" id="btn-ok">Freigeben <kbd>A</kbd></button>
       <button class="btn" id="btn-edit">Korrigiert freigeben <kbd>S</kbd></button>
       <button class="btn no" id="btn-no">Ablehnen <kbd>R</kbd></button>
-      <span class="hint">J/K: nächste/vorherige Studie · /: Suche</span>
+      <span class="hint">J/K: nächste/vorherige Studie · /: Suche · L: Liste</span>
     </div>
     <div class="ueberstimmen" id="ueberstimmen">
       <input type="text" id="notiz" placeholder="Begründung, warum der Befund nicht zutrifft (Pflicht)">
@@ -1040,6 +1059,7 @@ document.addEventListener('keydown', (ev) => {
   else if (taste === 'j') { weiter(1); ev.preventDefault(); }
   else if (taste === 'k') { weiter(-1); ev.preventDefault(); }
   else if (taste === '/') { $('search').focus(); ev.preventDefault(); }
+  else if (taste === 'l' && window.__liste) { window.__liste(); ev.preventDefault(); }
 });
 
 /* ------------------------------------------------------------------ Modale */
@@ -1127,6 +1147,25 @@ function start() {
     drop.addEventListener('drop', (ev) => dateienHochladen(ev.dataTransfer.files));
     drop.onclick = () => $('datei').click();
   }
+  // Die Kopfzeile bricht je nach Breite um: ihre echte Hoehe bestimmt,
+  // wie viel Platz die drei Spalten haben.
+  const kopfHoehe = () => {
+    const kopf = document.querySelector('header');
+    if (kopf) document.documentElement.style.setProperty('--kopf', kopf.offsetHeight + 'px');
+  };
+  kopfHoehe();
+  window.addEventListener('resize', kopfHoehe);
+  const haupt = document.querySelector('main.split');
+  const setzeListe = (zu) => {
+    haupt.classList.toggle('ohne-liste', zu);
+    $('btn-liste').textContent = zu ? '»' : '«';
+    try { localStorage.setItem('review-liste-zu', zu ? '1' : '0'); } catch (_) {}
+  };
+  let listeZu = false;
+  try { listeZu = localStorage.getItem('review-liste-zu') === '1'; } catch (_) {}
+  setzeListe(listeZu);
+  $('btn-liste').onclick = () => setzeListe(!haupt.classList.contains('ohne-liste'));
+  window.__liste = () => $('btn-liste').click();
   $('btn-gross').onclick = () => {
     const haupt = document.querySelector('main.split');
     haupt.classList.toggle('gross');
@@ -1930,6 +1969,11 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
 </header>
 <main class="split">
   <aside class="sidebar">
+    <div class="liste-kopf">
+      <button class="btn small" id="btn-liste" type="button"
+        title="Studienliste ein-/ausklappen (L)">«</button>
+      <span class="liste-titel">Studien</span>
+    </div>
     <input type="text" id="search" placeholder="Suche: PMCID oder Titel">
     <div class="tabs">
       <button class="tab active" data-filter="alle">Alle</button>
