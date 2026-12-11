@@ -1,0 +1,503 @@
+{
+ "zusammenfassung": {
+  "lauf": "Dexmedetomidin und POD (UI-Demo)",
+  "verzeichnis": "data/meta_nachbau/ui_demo_20261210",
+  "geprueft_am": "2026-12-11T11:55:34.095057+00:00",
+  "zeilen": 5,
+  "freigegeben": 5,
+  "freigegeben_mit_fehler": 3,
+  "vorschlaege": 8,
+  "vorschlaege_mit_fehler": 6
+ },
+ "eintraege": [
+  {
+   "art": "zeile",
+   "quelle": "PMC13641108",
+   "text_id": "df7774a1e3fe162d3f6bc7c8a921a5fc",
+   "entscheidung": "human_approved",
+   "werte": {
+    "e1": 7,
+    "n1": 47,
+    "e2": 17,
+    "n2": 49
+   },
+   "span_ok": true,
+   "quote": "There was less delirium during the initial 5 postoperative days in patients assigned to dexmedetomidine (14.9%, 7 of 47 patients) than in those given placebo (34.7%, 17 of 49 patients)",
+   "kopf": "",
+   "arme": [],
+   "zuordnung": "",
+   "korrektur": null,
+   "befunde": [],
+   "fehler": false
+  },
+  {
+   "art": "zeile",
+   "quelle": "PMC13450604",
+   "text_id": "2b38a5773a7e5814f7208224baad32dc",
+   "entscheidung": "human_approved",
+   "werte": {
+    "e1": 32,
+    "n1": 410,
+    "e2": 17,
+    "n2": 425
+   },
+   "span_ok": true,
+   "quote": "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |",
+   "kopf": "|  | Propofol Group n=412 | Dexmedetomidine Group n=422 | P value |",
+   "arme": [
+    {
+     "name": "Propofol Group",
+     "n": 412,
+     "e": 32,
+     "p": 7.8,
+     "rolle": ""
+    },
+    {
+     "name": "Dexmedetomidine Group",
+     "n": 422,
+     "e": 17,
+     "p": 4.0,
+     "rolle": "i"
+    }
+   ],
+   "zuordnung": "Prozentprobe (E/n passt nur in einer Belegung zum gedruckten Prozentwert)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "n_abweichung",
+     "text": "Eingetragene Fallzahlen 410/425 stehen so nicht im Kopf; gedruckt ist Propofol Group n=412 / Dexmedetomidine Group n=422"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "zeile",
+   "quelle": "PMC13496124",
+   "text_id": "b1e4ed4f8186238fa01d63d9eb866a47",
+   "entscheidung": "human_edited",
+   "werte": {
+    "e1": 12,
+    "n1": 116,
+    "e2": 24,
+    "n2": 116
+   },
+   "span_ok": true,
+   "quote": "According to the ITT analysis, the dexmedetomidine group had a lower incidence of POD than the placebo group (10.3% [12/116] vs 20.7% [24/116]",
+   "kopf": "",
+   "arme": [],
+   "zuordnung": "",
+   "korrektur": null,
+   "befunde": [],
+   "fehler": false
+  },
+  {
+   "art": "zeile",
+   "quelle": "PMC13439613",
+   "text_id": "c5a0150751e465d78596913d19f1c9b3",
+   "entscheidung": "human_edited",
+   "werte": {
+    "e1": 1,
+    "n1": 100,
+    "e2": 1,
+    "n2": 100
+   },
+   "span_ok": true,
+   "quote": "| Postoperative delirium (n, %) | 1 (1.0%) | 1 (1.0%) | RR 1.00 | 1.000 |",
+   "kopf": "| Outcome | OFA (n = 98) | OA (n = 97) | Effect estimate (95% CI) | P value |",
+   "arme": [
+    {
+     "name": "OFA",
+     "n": 98,
+     "e": 1,
+     "p": 1.0,
+     "rolle": "i"
+    },
+    {
+     "name": "OA",
+     "n": 97,
+     "e": 1,
+     "p": 1.0,
+     "rolle": ""
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "n_abweichung",
+     "text": "Eingetragene Fallzahlen 100/100 stehen so nicht im Kopf; gedruckt ist OFA n=98 / OA n=97"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "zeile",
+   "quelle": "PMC12574253",
+   "text_id": "97ac1a64309513ccfb31f08fe5350acc",
+   "entscheidung": "human_edited",
+   "werte": {
+    "e1": 20,
+    "n1": 74,
+    "e2": 10,
+    "n2": 77
+   },
+   "span_ok": true,
+   "quote": "| Incidence of POD [n (%)] | 20 (27%) | 10 (13%) | 0.045* |",
+   "kopf": "|  | Midazolam group (n = 73) | Dexmedetomidine group (n = 72) | P value |",
+   "arme": [
+    {
+     "name": "Midazolam group",
+     "n": 73,
+     "e": 20,
+     "p": 27.0,
+     "rolle": ""
+    },
+    {
+     "name": "Dexmedetomidine group",
+     "n": 72,
+     "e": 10,
+     "p": 13.0,
+     "rolle": "i"
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "n_abweichung",
+     "text": "Eingetragene Fallzahlen 74/77 stehen so nicht im Kopf; gedruckt ist Midazolam group n=73 / Dexmedetomidine group n=72"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC13641108",
+   "text_id": "df7774a1e3fe162d3f6bc7c8a921a5fc",
+   "entscheidung": "",
+   "werte": {
+    "e1": 7,
+    "n1": 47,
+    "e2": 17,
+    "n2": 49
+   },
+   "span_ok": true,
+   "quote": "There was less delirium during the initial 5 postoperative days in patients assigned to dexmedetomidine (14.9%, 7 of 47 patients) than in those given placebo (34.7%, 17 of 49 patients)",
+   "kopf": "",
+   "arme": [],
+   "zuordnung": "",
+   "korrektur": null,
+   "befunde": [],
+   "fehler": false
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC13450604",
+   "text_id": "2b38a5773a7e5814f7208224baad32dc",
+   "entscheidung": "",
+   "werte": {
+    "e1": 32,
+    "n1": 410,
+    "e2": 17,
+    "n2": 425
+   },
+   "span_ok": true,
+   "quote": "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |",
+   "kopf": "|  | Propofol Group n=412 | Dexmedetomidine Group n=422 | P value |",
+   "arme": [
+    {
+     "name": "Propofol Group",
+     "n": 412,
+     "e": 32,
+     "p": 7.8,
+     "rolle": ""
+    },
+    {
+     "name": "Dexmedetomidine Group",
+     "n": 422,
+     "e": 17,
+     "p": 4.0,
+     "rolle": "i"
+    }
+   ],
+   "zuordnung": "Prozentprobe (E/n passt nur in einer Belegung zum gedruckten Prozentwert)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "n_abweichung",
+     "text": "Eingetragene Fallzahlen 410/425 stehen so nicht im Kopf; gedruckt ist Propofol Group n=412 / Dexmedetomidine Group n=422"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC13496124",
+   "text_id": "b1e4ed4f8186238fa01d63d9eb866a47",
+   "entscheidung": "",
+   "werte": {
+    "e1": 12,
+    "n1": 116,
+    "e2": 24,
+    "n2": 116
+   },
+   "span_ok": true,
+   "quote": "According to the ITT analysis, the dexmedetomidine group had a lower incidence of POD than the placebo group (10.3% [12/116] vs 20.7% [24/116]",
+   "kopf": "",
+   "arme": [],
+   "zuordnung": "",
+   "korrektur": null,
+   "befunde": [],
+   "fehler": false
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC12922267",
+   "text_id": "f17277748632a32342e2ad73c9ad01d5",
+   "entscheidung": "",
+   "werte": {
+    "e1": 83,
+    "n1": 92,
+    "e2": 72,
+    "n2": 91
+   },
+   "span_ok": true,
+   "quote": "| No Delirium (0) | 83 (90.2%) | 72 (79.1%) |",
+   "kopf": "| Delirium Severity | Group D(n = 92) | Group C(n = 91) |",
+   "arme": [
+    {
+     "name": "Group D",
+     "n": 92,
+     "e": 83,
+     "p": 90.2,
+     "rolle": "i"
+    },
+    {
+     "name": "Group C",
+     "n": 91,
+     "e": 72,
+     "p": 79.1,
+     "rolle": "k"
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "nicht_ereignis",
+     "text": "Zeile 'No Delirium (0)' zaehlt Patienten ohne Ereignis - fuer die 2x2-Tafel gilt die Ereigniszeile"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC12495960",
+   "text_id": "4c74da731dff8aa3ae6079699ff3d210",
+   "entscheidung": "",
+   "werte": {
+    "e1": 19,
+    "n1": 92,
+    "e2": 46,
+    "n2": 92
+   },
+   "span_ok": true,
+   "quote": "| Incidence of emergence deliriumb | 19 (20.7%) | 46 (50.0%) | RR = 0.413 (0.263, 0.648) | <0.001 |",
+   "kopf": "| Variables | Esketamine-dex Group (n = 92) | Control Group (n = 92) | EstimatedEffect Size (95% CI) | P value |",
+   "arme": [
+    {
+     "name": "Esketamine-dex Group",
+     "n": 92,
+     "e": 19,
+     "p": 20.7,
+     "rolle": ""
+    },
+    {
+     "name": "Control Group",
+     "n": 92,
+     "e": 46,
+     "p": 50.0,
+     "rolle": "k"
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "intervention",
+     "text": "Kein Arm im Kopf ('Esketamine-dex Group', 'Control Group') nennt die PICO-Intervention 'Dexmedetomidine'"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC13439613",
+   "text_id": "c5a0150751e465d78596913d19f1c9b3",
+   "entscheidung": "",
+   "werte": {
+    "e1": 1,
+    "n1": 100,
+    "e2": 1,
+    "n2": 100
+   },
+   "span_ok": true,
+   "quote": "| Postoperative delirium (n, %) | 1 (1.0%) | 1 (1.0%) | RR 1.00 | 1.000 |",
+   "kopf": "| Outcome | OFA (n = 98) | OA (n = 97) | Effect estimate (95% CI) | P value |",
+   "arme": [
+    {
+     "name": "OFA",
+     "n": 98,
+     "e": 1,
+     "p": 1.0,
+     "rolle": "i"
+    },
+    {
+     "name": "OA",
+     "n": 97,
+     "e": 1,
+     "p": 1.0,
+     "rolle": ""
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "n_abweichung",
+     "text": "Eingetragene Fallzahlen 100/100 stehen so nicht im Kopf; gedruckt ist OFA n=98 / OA n=97"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC13777149",
+   "text_id": "37cb3aee5a50dd5623e64d9ed90af123",
+   "entscheidung": "",
+   "werte": {
+    "e1": 7,
+    "n1": 60,
+    "e2": 9,
+    "n2": 61
+   },
+   "span_ok": true,
+   "quote": "| Ye et al., 2024 | 7 (11.7%) | 9 (14.8%) | 3.1 (−9.0 to 15.1) | 0.616 | The incidence of postoperative delirium was 11.7% (7 of 60 patients) in the OFA group and 14.8% (9 of 61 patients) in the OBA group (P=0.616), with no statistically significant difference observed. |",
+   "kopf": "| Author (Year)[192021] | OFA Group | OBA Group | Risk Difference (95% CI) | P | Findings |",
+   "arme": [
+    {
+     "name": "OFA Group",
+     "n": null,
+     "e": 7,
+     "p": 11.7,
+     "rolle": ""
+    },
+    {
+     "name": "OBA Group",
+     "n": null,
+     "e": 9,
+     "p": 14.8,
+     "rolle": ""
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "uebersicht",
+     "text": "Zeile stammt aus einer Studien-Uebersicht (Ye et al., 2024) - keine Primaerdaten dieser Quelle"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('OFA Group', 'OBA Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    },
+    {
+     "stufe": "fehler",
+     "code": "intervention",
+     "text": "Kein Arm im Kopf ('OFA Group', 'OBA Group') nennt die PICO-Intervention 'Dexmedetomidine'"
+    }
+   ],
+   "fehler": true
+  },
+  {
+   "art": "vorschlag",
+   "quelle": "PMC12574253",
+   "text_id": "97ac1a64309513ccfb31f08fe5350acc",
+   "entscheidung": "",
+   "werte": {
+    "e1": 20,
+    "n1": 74,
+    "e2": 10,
+    "n2": 77
+   },
+   "span_ok": true,
+   "quote": "| Incidence of POD [n (%)] | 20 (27%) | 10 (13%) | 0.045* |",
+   "kopf": "|  | Midazolam group (n = 73) | Dexmedetomidine group (n = 72) | P value |",
+   "arme": [
+    {
+     "name": "Midazolam group",
+     "n": 73,
+     "e": 20,
+     "p": 27.0,
+     "rolle": ""
+    },
+    {
+     "name": "Dexmedetomidine group",
+     "n": 72,
+     "e": 10,
+     "p": 13.0,
+     "rolle": "i"
+    }
+   ],
+   "zuordnung": "Spaltenposition (gleiche Zellzahl in Kopf und Zeile)",
+   "korrektur": null,
+   "befunde": [
+    {
+     "stufe": "fehler",
+     "code": "n_abweichung",
+     "text": "Eingetragene Fallzahlen 74/77 stehen so nicht im Kopf; gedruckt ist Midazolam group n=73 / Dexmedetomidine group n=72"
+    },
+    {
+     "stufe": "fehler",
+     "code": "komparator",
+     "text": "Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+    }
+   ],
+   "fehler": true
+  }
+ ]
+}

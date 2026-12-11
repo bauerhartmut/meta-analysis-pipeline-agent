@@ -25,6 +25,37 @@ I² = 78,9 %, tau² = 0,2268, Q = 18,915 (df = 4).
 Die Vorschau liegt unter `/api/preview` (auch `/api/preview.md` und
 `/api/preview.html`).
 
+## Korrektur 2026-12-11: drei der fuenf Freigaben sind falsch
+
+Die Freigaben unten stammen aus `scripts/demo_vorschlaege_annehmen.py`, das
+den Reviewer **gespielt** hat: es hat fuenf Prozent-Vorschlaege ungeprueft als
+`human_edited` angenommen. Die Prozent-Rueckrechnung hat dabei Spalte 1 als
+Interventionsarm angenommen und den gedruckten Tabellenkopf ignoriert. Die
+Plausibilitaetspruefung (`research_agent/meta/review_pruefung.py`, Artefakt
+`data/meta_nachbau/ui_demo_20261210/berichte/plausibilitaet_20261211.md`)
+findet:
+
+| Studie | freigegeben | gedruckt im Kopf | Befund |
+|---|---|---|---|
+| PMC13450604 | 32/410 vs 17/425 | Propofol n=412: 32 · Dexmedetomidine n=422: 17 | Arme vertauscht, n gerundet statt gedruckt, aktiver Komparator (Propofol) |
+| PMC13439613 | 1/100 vs 1/100 | OFA n=98: 1 · OA n=97: 1 | n gerundet, opioidfreie gegen opioidbasierte Anaesthesie - weder Dexmedetomidin- noch Placeboarm |
+| PMC12574253 | 20/74 vs 10/77 | Midazolam n=73: 20 · Dexmedetomidine n=72: 10 | Arme vertauscht, n gerundet, aktiver Komparator (Midazolam) |
+
+Korrekt sind PMC13641108 (7/47 vs 17/49) und PMC13496124 (12/116 vs 24/116).
+Der gepoolte Effekt mit k = 5 unten ist damit **nicht gueltig**; mit
+Placebo-Komparator bleiben zwei belegte Zeilen. Von den offenen Vorschlaegen
+traegt PMC12922267 die Nicht-Ereigniszeile `No Delirium` (richtig waere
+`Delirium, n (%)` 9/92 vs 19/91, Placebo laut Legende), PMC13777149 eine
+Zeile aus einer Uebersichtsarbeit, PMC12495960 eine Kombination
+Esketamin+Dexmedetomidin.
+
+Die Review-Oberflaeche sperrt seit diesem Stand eine Freigabe mit
+Fehlerbefund (nur mit Begruendung ueberstimmbar), markiert betroffene
+Eintraege mit `⚠ Befund` und zeigt im Kopf, wie viele Pool-Zeilen einen
+offenen Befund haben. Am Review-Zustand (`review.json`) wurde nichts
+geaendert - die Ruecknahme der drei Freigaben ist eine menschliche
+Entscheidung.
+
 ## Freigegebene Zeilen (mit gedrucktem Beleg)
 
 | Studie | Titel | E1/n1 | E2/n2 | Beleg (Anfang) | Status |
