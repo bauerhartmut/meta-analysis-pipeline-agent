@@ -1,6 +1,6 @@
 # Plausibilitaetspruefung Dexmedetomidin und POD (UI-Demo)
 
-Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:55:34.095057+00:00.
+Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T12:36:35.876464+00:00.
 
 - Zeilen: 5, davon freigegeben 5, freigegeben mit Fehlerbefund **3**
 - Vorschlaege: 8, mit Fehlerbefund 6
@@ -18,7 +18,7 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm Dexmedetomidine Group: n=422, E=17, Rolle=i
 - Zuordnung: Prozentprobe (E/n passt nur in einer Belegung zum gedruckten Prozentwert)
 - **FEHLER** (n_abweichung): Eingetragene Fallzahlen 410/425 stehen so nicht im Kopf; gedruckt ist Propofol Group n=412 / Dexmedetomidine Group n=422
-- **FEHLER** (komparator): Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (komparator): Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen
 
 ## zeile PMC13496124 - 12/116 vs 24/116 (human_edited)
 
@@ -33,7 +33,7 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm OA: n=97, E=1, Rolle=nicht belegt
 - Zuordnung: Spaltenposition (gleiche Zellzahl in Kopf und Zeile)
 - **FEHLER** (n_abweichung): Eingetragene Fallzahlen 100/100 stehen so nicht im Kopf; gedruckt ist OFA n=98 / OA n=97
-- **FEHLER** (komparator): Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (komparator): Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen
 
 ## zeile PMC12574253 - 20/74 vs 10/77 (human_edited)
 
@@ -43,7 +43,7 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm Dexmedetomidine group: n=72, E=10, Rolle=i
 - Zuordnung: Spaltenposition (gleiche Zellzahl in Kopf und Zeile)
 - **FEHLER** (n_abweichung): Eingetragene Fallzahlen 74/77 stehen so nicht im Kopf; gedruckt ist Midazolam group n=73 / Dexmedetomidine group n=72
-- **FEHLER** (komparator): Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (komparator): Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen
 
 ## vorschlag PMC13641108 - 7/47 vs 17/49 (offen)
 
@@ -58,7 +58,7 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm Dexmedetomidine Group: n=422, E=17, Rolle=i
 - Zuordnung: Prozentprobe (E/n passt nur in einer Belegung zum gedruckten Prozentwert)
 - **FEHLER** (n_abweichung): Eingetragene Fallzahlen 410/425 stehen so nicht im Kopf; gedruckt ist Propofol Group n=412 / Dexmedetomidine Group n=422
-- **FEHLER** (komparator): Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (komparator): Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen
 
 ## vorschlag PMC13496124 - 12/116 vs 24/116 (offen)
 
@@ -72,7 +72,7 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm Group D: n=92, E=83, Rolle=i
 - Arm Group C: n=91, E=72, Rolle=k
 - Zuordnung: Spaltenposition (gleiche Zellzahl in Kopf und Zeile)
-- **FEHLER** (nicht_ereignis): Zeile 'No Delirium (0)' zaehlt Patienten ohne Ereignis - fuer die 2x2-Tafel gilt die Ereigniszeile
+- **FEHLER** (nicht_ereignis): Zeile 'No Delirium (0)' zählt Patienten ohne Ereignis - für die 2x2-Tafel gilt die Ereigniszeile
 
 ## vorschlag PMC12495960 - 19/92 vs 46/92 (offen)
 
@@ -91,7 +91,7 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm OA: n=97, E=1, Rolle=nicht belegt
 - Zuordnung: Spaltenposition (gleiche Zellzahl in Kopf und Zeile)
 - **FEHLER** (n_abweichung): Eingetragene Fallzahlen 100/100 stehen so nicht im Kopf; gedruckt ist OFA n=98 / OA n=97
-- **FEHLER** (komparator): Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (komparator): Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen
 
 ## vorschlag PMC13777149 - 7/60 vs 9/61 (offen)
 
@@ -100,8 +100,8 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm OFA Group: n=None, E=7, Rolle=nicht belegt
 - Arm OBA Group: n=None, E=9, Rolle=nicht belegt
 - Zuordnung: Spaltenposition (gleiche Zellzahl in Kopf und Zeile)
-- **FEHLER** (uebersicht): Zeile stammt aus einer Studien-Uebersicht (Ye et al., 2024) - keine Primaerdaten dieser Quelle
-- **FEHLER** (komparator): Kein Arm im Kopf ('OFA Group', 'OBA Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (uebersicht): Zeile stammt aus einer Studien-Übersicht (Ye et al., 2024) - keine Primärdaten dieser Quelle
+- **FEHLER** (komparator): Kein Arm im Kopf ('OFA Group', 'OBA Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen
 - **FEHLER** (intervention): Kein Arm im Kopf ('OFA Group', 'OBA Group') nennt die PICO-Intervention 'Dexmedetomidine'
 
 ## vorschlag PMC12574253 - 20/74 vs 10/77 (offen)
@@ -112,4 +112,4 @@ Read-only gegen `review.json` und den Volltext-Cache; geprueft am 2026-12-11T11:
 - Arm Dexmedetomidine group: n=72, E=10, Rolle=i
 - Zuordnung: Spaltenposition (gleiche Zellzahl in Kopf und Zeile)
 - **FEHLER** (n_abweichung): Eingetragene Fallzahlen 74/77 stehen so nicht im Kopf; gedruckt ist Midazolam group n=73 / Dexmedetomidine group n=72
-- **FEHLER** (komparator): Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen
+- **FEHLER** (komparator): Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen

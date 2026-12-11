@@ -174,3 +174,74 @@ def test_leseansicht_behaelt_leere_kopfzelle_und_markiert_schiefe_zeile():
     assert kopf.count("<th>") == 4 and "<th></th>" in kopf
     zeilen = html_text.split("<tbody>")[1].split("</tr>")
     assert "data-schief" in zeilen[0] and "data-schief" not in zeilen[1]
+
+
+def test_herkunft_erkennt_rueckrechnung_und_empfiehlt_klartext():
+    text = ("Table 2\n"
+            "|  | Propofol Group n=412 | Dexmedetomidine Group n=422 | P value |\n"
+            "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |\n")
+    zeile = "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |"
+    p = pruefe_zeile(text, _start(text, zeile),
+                     {"e1": 32, "n1": 410, "e2": 17, "n2": 425}, PICO, zeile)
+    assert p["felder"]["e1"]["status"] == "gedruckt"
+    assert p["felder"]["n1"]["status"] == "gerechnet"
+    assert p["felder"]["n1"]["soll"] == 412
+    assert "32 / 7,8 %" in p["felder"]["n1"]["text"]
+    assert p["felder"]["n2"]["soll"] == 422 and "4,0 %" in p["felder"]["n2"]["text"]
+    assert p["was_tun"]["aktion"] == "ablehnen"
+    assert p["was_tun"]["grund"] == "falscher_vergleich"
+    assert p["was_tun"]["verbessern"]
+
+
+def test_was_tun_kopfwerte_bei_vertauschten_armen():
+    text = ("Table 2\n"
+            "|  | Placebo Group n=412 | Dexmedetomidine Group n=422 | P value |\n"
+            "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |\n")
+    zeile = "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |"
+    p = pruefe_zeile(text, _start(text, zeile),
+                     {"e1": 32, "n1": 410, "e2": 17, "n2": 425}, PICO, zeile)
+    assert p["was_tun"]["aktion"] == "kopfwerte"
+    ok = pruefe_zeile(text, _start(text, zeile),
+                      {"e1": 17, "n1": 422, "e2": 32, "n2": 412}, PICO, zeile)
+    assert ok["was_tun"]["stufe"] == "ok"
+
+
+def test_lernsignale_ordnen_altbestand_dem_vorschlag_zu_und_speichern_grund(tmp_path):
+    from research_agent.meta import review_ui
+
+    (tmp_path / "berichte").mkdir(parents=True)
+    text = ("Table 2\n"
+            "|  | Propofol Group n=412 | Dexmedetomidine Group n=422 | P value |\n"
+            "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |\n")
+    zeile = "| Delirium |  | 32(7.8%) | 17(4.0%) | 0.021 |"
+    db = Database(str(tmp_path / "lauf.db"))
+    db.save_source_text("t1", text, kind="xml", origin_url="", sections=[])
+    start = text.index(zeile)
+    review.schreibe_review(tmp_path, {
+        "lauf": "L", "modus": "hybrid", "status": review.STATUS_WARTET,
+        "pico": PICO,
+        "zeilen": [{"row_id": "manuell-PMC1", "source_id": "PMC1", "pmcid": "PMC1",
+                    "text_id": "t1", "events": 32, "n_treatment": 410,
+                    "events_control": 17, "n_control": 425, "quote": zeile,
+                    "quote_start": start, "quote_end": start + len(zeile),
+                    "herkunft": "manuell (Abstinenz-Studie)",
+                    "entscheidung": review.BEARBEITET}],
+        "abstinenz": [{"source_id": "PMC1", "pmcid": "PMC1", "text_id": "t1",
+                       "vorschlag": {"e1": 32, "n1": 410, "e2": 17, "n2": 425,
+                                     "quote": zeile, "start": start}}]})
+    signale = review_ui.lernsignale(review.lade_review(tmp_path),
+                                    str(tmp_path / "lauf.db"))
+    assert signale["quellen"][0]["quelle"] == "Vorschlag (Rückrechnung aus Prozent)"
+    assert signale["quellen"][0]["mit_fehler"] == 1
+    assert {a["code"] for a in signale["fehlerarten"]} == {"komparator", "n_abweichung"}
+    info = review_ui.starte(tmp_path, None, lauf="L", db_pfad=str(tmp_path / "lauf.db"),
+                            port=0, blockierend=False, log=lambda *_: None)
+    try:
+        status, _ = _post(info["url"], "api/entscheidung", {
+            "row_id": "manuell-PMC1", "entscheidung": review.ABGELEHNT,
+            "grund": "falscher_vergleich"})
+        assert status == 200
+    finally:
+        review_ui.stoppe(info.get("server"))
+    gespeichert = review.lade_review(tmp_path)["zeilen"][0]
+    assert gespeichert["ablehnungsgrund"] == "falscher_vergleich"

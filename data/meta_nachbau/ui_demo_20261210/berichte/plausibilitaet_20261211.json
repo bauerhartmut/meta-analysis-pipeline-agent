@@ -2,7 +2,7 @@
  "zusammenfassung": {
   "lauf": "Dexmedetomidin und POD (UI-Demo)",
   "verzeichnis": "data/meta_nachbau/ui_demo_20261210",
-  "geprueft_am": "2026-12-11T11:55:34.095057+00:00",
+  "geprueft_am": "2026-12-11T12:36:35.876464+00:00",
   "zeilen": 5,
   "freigegeben": 5,
   "freigegeben_mit_fehler": 3,
@@ -50,6 +50,8 @@
      "n": 412,
      "e": 32,
      "p": 7.8,
+     "p_text": "7,8",
+     "n_aus_prozent": 410,
      "rolle": ""
     },
     {
@@ -57,6 +59,8 @@
      "n": 422,
      "e": 17,
      "p": 4.0,
+     "p_text": "4,0",
+     "n_aus_prozent": 425,
      "rolle": "i"
     }
    ],
@@ -71,7 +75,7 @@
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     }
    ],
    "fehler": true
@@ -116,6 +120,8 @@
      "n": 98,
      "e": 1,
      "p": 1.0,
+     "p_text": "1,0",
+     "n_aus_prozent": 100,
      "rolle": "i"
     },
     {
@@ -123,6 +129,8 @@
      "n": 97,
      "e": 1,
      "p": 1.0,
+     "p_text": "1,0",
+     "n_aus_prozent": 100,
      "rolle": ""
     }
    ],
@@ -137,7 +145,7 @@
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     }
    ],
    "fehler": true
@@ -162,6 +170,8 @@
      "n": 73,
      "e": 20,
      "p": 27.0,
+     "p_text": "27",
+     "n_aus_prozent": 74,
      "rolle": ""
     },
     {
@@ -169,6 +179,8 @@
      "n": 72,
      "e": 10,
      "p": 13.0,
+     "p_text": "13",
+     "n_aus_prozent": 77,
      "rolle": "i"
     }
    ],
@@ -183,7 +195,7 @@
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     }
    ],
    "fehler": true
@@ -228,6 +240,8 @@
      "n": 412,
      "e": 32,
      "p": 7.8,
+     "p_text": "7,8",
+     "n_aus_prozent": 410,
      "rolle": ""
     },
     {
@@ -235,6 +249,8 @@
      "n": 422,
      "e": 17,
      "p": 4.0,
+     "p_text": "4,0",
+     "n_aus_prozent": 425,
      "rolle": "i"
     }
    ],
@@ -249,7 +265,7 @@
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('Propofol Group', 'Dexmedetomidine Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     }
    ],
    "fehler": true
@@ -294,6 +310,8 @@
      "n": 92,
      "e": 83,
      "p": 90.2,
+     "p_text": "90,2",
+     "n_aus_prozent": 92,
      "rolle": "i"
     },
     {
@@ -301,6 +319,8 @@
      "n": 91,
      "e": 72,
      "p": 79.1,
+     "p_text": "79,1",
+     "n_aus_prozent": 91,
      "rolle": "k"
     }
    ],
@@ -310,7 +330,7 @@
     {
      "stufe": "fehler",
      "code": "nicht_ereignis",
-     "text": "Zeile 'No Delirium (0)' zaehlt Patienten ohne Ereignis - fuer die 2x2-Tafel gilt die Ereigniszeile"
+     "text": "Zeile 'No Delirium (0)' zählt Patienten ohne Ereignis - für die 2x2-Tafel gilt die Ereigniszeile"
     }
    ],
    "fehler": true
@@ -335,6 +355,8 @@
      "n": 92,
      "e": 19,
      "p": 20.7,
+     "p_text": "20,7",
+     "n_aus_prozent": 92,
      "rolle": ""
     },
     {
@@ -342,6 +364,8 @@
      "n": 92,
      "e": 46,
      "p": 50.0,
+     "p_text": "50,0",
+     "n_aus_prozent": 92,
      "rolle": "k"
     }
    ],
@@ -376,6 +400,8 @@
      "n": 98,
      "e": 1,
      "p": 1.0,
+     "p_text": "1,0",
+     "n_aus_prozent": 100,
      "rolle": "i"
     },
     {
@@ -383,6 +409,8 @@
      "n": 97,
      "e": 1,
      "p": 1.0,
+     "p_text": "1,0",
+     "n_aus_prozent": 100,
      "rolle": ""
     }
    ],
@@ -397,7 +425,7 @@
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('OFA', 'OA') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     }
    ],
    "fehler": true
@@ -422,6 +450,8 @@
      "n": null,
      "e": 7,
      "p": 11.7,
+     "p_text": "11,7",
+     "n_aus_prozent": 60,
      "rolle": ""
     },
     {
@@ -429,6 +459,8 @@
      "n": null,
      "e": 9,
      "p": 14.8,
+     "p_text": "14,8",
+     "n_aus_prozent": 61,
      "rolle": ""
     }
    ],
@@ -438,12 +470,12 @@
     {
      "stufe": "fehler",
      "code": "uebersicht",
-     "text": "Zeile stammt aus einer Studien-Uebersicht (Ye et al., 2024) - keine Primaerdaten dieser Quelle"
+     "text": "Zeile stammt aus einer Studien-Übersicht (Ye et al., 2024) - keine Primärdaten dieser Quelle"
     },
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('OFA Group', 'OBA Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('OFA Group', 'OBA Group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     },
     {
      "stufe": "fehler",
@@ -473,6 +505,8 @@
      "n": 73,
      "e": 20,
      "p": 27.0,
+     "p_text": "27",
+     "n_aus_prozent": 74,
      "rolle": ""
     },
     {
@@ -480,6 +514,8 @@
      "n": 72,
      "e": 10,
      "p": 13.0,
+     "p_text": "13",
+     "n_aus_prozent": 77,
      "rolle": "i"
     }
    ],
@@ -494,7 +530,7 @@
     {
      "stufe": "fehler",
      "code": "komparator",
-     "text": "Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand pruefen"
+     "text": "Kein Arm im Kopf ('Midazolam group', 'Dexmedetomidine group') ist als PICO-Vergleich 'Placebo' belegt (Kopf oder Legende) - aktiver Komparator oder Legende von Hand prüfen"
     }
    ],
    "fehler": true

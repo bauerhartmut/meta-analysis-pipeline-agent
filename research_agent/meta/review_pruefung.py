@@ -277,6 +277,15 @@ def _zuordnung(kopf: dict, zellen: List[str], ereignisse: List[dict]
 
 def pruefe_zeile(text: str, start: int, werte: Dict[str, object],
                  pico: Optional[dict] = None, quote: str = "") -> dict:
+    """Befunde plus Klartext: Herkunft je Feld und was jetzt zu tun ist."""
+    aus = _pruefe_zeile_roh(text, start, werte, pico, quote)
+    aus["felder"] = feld_herkunft(aus, werte)
+    aus["was_tun"] = was_tun(aus, pico or {})
+    return aus
+
+
+def _pruefe_zeile_roh(text: str, start: int, werte: Dict[str, object],
+                      pico: Optional[dict] = None, quote: str = "") -> dict:
     """Befunde fuer eine 2x2-Zeile; `werte` mit e1, n1, e2, n2.
 
     Rueckgabe: `befunde`, `kopf`, `caption`, `arme` (Name, n, gelesenes E,
@@ -303,19 +312,19 @@ def pruefe_zeile(text: str, start: int, werte: Dict[str, object],
     if _NICHT_EREIGNIS.search(label):
         befunde.append(_befund(
             FEHLER, "nicht_ereignis",
-            "Zeile '%s' zaehlt Patienten ohne Ereignis - fuer die 2x2-Tafel "
+            "Zeile '%s' zählt Patienten ohne Ereignis - für die 2x2-Tafel "
             "gilt die Ereigniszeile" % label[:60]))
     if _UEBERSICHT_LABEL.search(label) or (
             kopf["kopf_zellen"] and _UEBERSICHT_KOPF.match(kopf["kopf_zellen"][0])):
         befunde.append(_befund(
             FEHLER, "uebersicht",
-            "Zeile stammt aus einer Studien-Uebersicht (%s) - keine "
-            "Primaerdaten dieser Quelle" % label[:60]))
+            "Zeile stammt aus einer Studien-Übersicht (%s) - keine "
+            "Primärdaten dieser Quelle" % label[:60]))
     arme = kopf["arme"]
     if not arme:
         befunde.append(_befund(
             WARNUNG, "kopf_ohne_arme",
-            "Tabellenkopf nennt keine zwei Arme - Armnamen von Hand pruefen"))
+            "Tabellenkopf nennt keine zwei Arme - Armnamen von Hand prüfen"))
         return aus
     gedruckt_n = sorted(a["n"] for a in arme if a["n"])
     if len(gedruckt_n) == 2 and sorted((n1, n2)) != gedruckt_n:
@@ -334,6 +343,12 @@ def pruefe_zeile(text: str, start: int, werte: Dict[str, object],
             "name": arm["name"], "n": arm["n"],
             "e": zelle["e"] if zelle else None,
             "p": zelle["p"] if zelle else None,
+            "p_text": (("%%.%df" % zelle["stellen"]) % zelle["p"]).replace(".", ",")
+                      if zelle and zelle["p"] is not None else "",
+            # Was eine Rueckrechnung aus dem Prozentwert ergaebe - damit die
+            # Oberflaeche "gerechnet statt gedruckt" erkennen kann.
+            "n_aus_prozent": (int(round(zelle["e"] / (zelle["p"] / 100.0)))
+                              if zelle and zelle["p"] else None),
             "rolle": rollen.get(arm["zelle"], "")})
     aus["zuordnung"] = art
     arm_i = [a for a in aus["arme"] if a["rolle"] == "i"]
@@ -363,7 +378,7 @@ def pruefe_zeile(text: str, start: int, werte: Dict[str, object],
                 FEHLER, "komparator",
                 "Kein Arm im Kopf (%s) ist als PICO-Vergleich '%s' belegt "
                 "(Kopf oder Legende) - aktiver Komparator oder Legende von "
-                "Hand pruefen" % (namen, vergleich)))
+                "Hand prüfen" % (namen, vergleich)))
         if not arm_i:
             befunde.append(_befund(
                 FEHLER, "intervention",
@@ -399,12 +414,171 @@ def _pruefe_prosa(text: str, start, quote: str, pico: dict,
         befunde.append(_befund(
             WARNUNG, "komparator_prosa",
             "Der Beleg nennt den PICO-Vergleich '%s' nicht - Komparator "
-            "von Hand pruefen" % pico.get("comparison")))
+            "von Hand prüfen" % pico.get("comparison")))
+
+
+def _zahl(wert) -> Optional[int]:
+    try:
+        return int(wert)
+    except (TypeError, ValueError):
+        return None
+
+
+def _de(wert: Optional[float]) -> str:
+    return ("%g" % wert).replace(".", ",") if wert is not None else "?"
+
+
+def feld_herkunft(pruefung: dict, werte: Dict[str, object]) -> Dict[str, dict]:
+    """Je Feld (e1, n1, e2, n2): woher die Zahl stammt - in Klartext.
+
+    `status`: `gedruckt` (steht so in der Tabelle), `gerechnet` (entspricht
+    nur einer Rückrechnung aus dem Prozentwert), `abweichend` (steht so
+    nirgends), `unbekannt` (keine Tabelle zum Abgleich, etwa Fließtext).
+    `soll`: der gedruckte Wert, wenn er eindeutig ist.
+    """
+    arme = pruefung.get("arme") or []
+    aus: Dict[str, dict] = {}
+    for e_feld, n_feld in (("e1", "n1"), ("e2", "n2")):
+        e, n = _zahl(werte.get(e_feld)), _zahl(werte.get(n_feld))
+        passende = [a for a in arme if a.get("e") is not None and a["e"] == e]
+        arm = passende[0] if len(passende) == 1 else None
+        if not arme:
+            aus[e_feld] = {"status": "unbekannt",
+                           "text": "kein Tabellenkopf zum Abgleich"}
+            aus[n_feld] = dict(aus[e_feld])
+            continue
+        if arm is not None:
+            aus[e_feld] = {"status": "gedruckt", "arm": arm["name"],
+                           "text": "gedruckt in der Spalte %s" % arm["name"]}
+        elif len(passende) > 1:
+            aus[e_feld] = {"status": "gedruckt",
+                           "text": "gedruckt (beide Arme haben %s)" % e}
+        else:
+            aus[e_feld] = {"status": "abweichend",
+                           "text": "steht in keiner Armspalte dieser Zeile"}
+        gedruckt = [a for a in arme if a.get("n") is not None]
+        if arm is not None and arm.get("n") is not None:
+            if n == arm["n"]:
+                aus[n_feld] = {"status": "gedruckt", "arm": arm["name"],
+                               "text": "gedruckt im Kopf: %s n=%d"
+                               % (arm["name"], arm["n"])}
+            elif n is not None and n == arm.get("n_aus_prozent"):
+                aus[n_feld] = {
+                    "status": "gerechnet", "soll": arm["n"], "arm": arm["name"],
+                    "text": "zurückgerechnet aus %s / %s %% = %s - nicht "
+                            "gedruckt; im Kopf steht %s n=%d"
+                            % (arm["e"], arm.get("p_text") or _de(arm["p"]), n,
+                               arm["name"], arm["n"])}
+            else:
+                aus[n_feld] = {"status": "abweichend", "soll": arm["n"],
+                               "arm": arm["name"],
+                               "text": "weicht ab; im Kopf steht %s n=%d"
+                               % (arm["name"], arm["n"])}
+        elif n is not None and any(a["n"] == n for a in gedruckt):
+            aus[n_feld] = {"status": "gedruckt", "text": "gedruckt im Kopf"}
+        elif gedruckt:
+            aus[n_feld] = {"status": "abweichend",
+                           "text": "steht nicht im Kopf (gedruckt: %s)" % ", ".join(
+                               "%s n=%d" % (a["name"], a["n"]) for a in gedruckt)}
+        else:
+            aus[n_feld] = {"status": "unbekannt",
+                           "text": "Kopf druckt keine Fallzahl"}
+    return aus
+
+
+# Was ein Befund fuer den Menschen heißt - und fuer die Verbesserung der
+# Extraktion. `aktion` steuert den Knopf in der Oberfläche.
+BEFUND_TEXTE = {
+    "uebersicht": {
+        "aktion": "ablehnen", "grund": "keine_primaerdaten",
+        "kurz": "Die Zahlen stammen aus einer Übersichtstabelle einer anderen Arbeit.",
+        "verbessern": "Zeilen mit 'et al.' oder Autor/Jahr-Kopf nicht als "
+                      "Primärdaten vorschlagen (Review-Artikel erkennen)."},
+    "komparator": {
+        "aktion": "ablehnen", "grund": "falscher_vergleich",
+        "kurz": "Kein Arm ist als Vergleich '{vergleich}' belegt - die Studie "
+                "beantwortet eine andere Frage oder die Legende fehlt.",
+        "verbessern": "Vorschläge nur bei aufgelösten Armrollen; aktive "
+                      "Komparatoren im Screening ausschließen."},
+    "intervention": {
+        "aktion": "ablehnen", "grund": "falsche_intervention",
+        "kurz": "Kein Arm nennt die Intervention '{intervention}'.",
+        "verbessern": "Kombinationen und fremde Interventionen im Screening "
+                      "markieren."},
+    "nicht_ereignis": {
+        "aktion": "andere_zeile", "grund": "falsche_zeile",
+        "kurz": "Die Zeile zählt Patienten OHNE Ereignis. Gebraucht wird die "
+                "Zeile mit den Ereignissen.",
+        "verbessern": "Negierte Labels ('No ...', 'non-', '-free') nie als "
+                      "Ereigniszeile vorschlagen."},
+    "arme_vertauscht": {
+        "aktion": "kopfwerte", "grund": "arme_vertauscht",
+        "kurz": "Interventions- und Kontrollarm sind vertauscht.",
+        "verbessern": "Armzuordnung aus Kopf/Legende lesen, nie 'Spalte 1 = "
+                      "Intervention' annehmen."},
+    "n_abweichung": {
+        "aktion": "kopfwerte", "grund": "n_falsch",
+        "kurz": "Die Fallzahlen stehen so nicht im Tabellenkopf.",
+        "verbessern": "Gedrucktes n aus dem Tabellenkopf bevorzugen; Rückrechnung "
+                      "aus Prozent nur ohne Kopf und als Vorschlag."},
+    "e_abweichung": {
+        "aktion": "kopfwerte", "grund": "e_falsch",
+        "kurz": "Die Ereigniszahlen passen nicht zu den Spalten.",
+        "verbessern": "Zellen über den Kopf zuordnen, nicht über die Reihenfolge."},
+    "spalten_widerspruch": {
+        "aktion": "prüfen", "grund": "spalten_unklar",
+        "kurz": "Spaltenposition und Prozentwerte widersprechen sich.",
+        "verbessern": "Tabellenlayout prüfen (verschobene Zellen)."},
+}
+
+
+def was_tun(pruefung: dict, pico: dict) -> dict:
+    """Eine Empfehlung in Klartext: Überschrift, Erklärung, Aktion."""
+    codes = [b.get("code") for b in pruefung.get("befunde") or []
+             if b.get("stufe") == FEHLER]
+    felder = pruefung.get("felder") or {}
+    platz = {"vergleich": pico.get("comparison") or "?",
+             "intervention": pico.get("intervention") or "?"}
+    if not codes:
+        warnungen = [b for b in pruefung.get("befunde") or []
+                     if b.get("stufe") == WARNUNG]
+        if warnungen:
+            return {"stufe": WARNUNG, "aktion": "prüfen", "grund": "",
+                    "titel": "Bitte von Hand prüfen",
+                    "saetze": [b["text"] for b in warnungen], "verbessern": []}
+        return {"stufe": "ok", "aktion": "freigeben", "grund": "",
+                "titel": "Die Zahlen passen zum gedruckten Text",
+                "saetze": ["Kopf, Arme und Fallzahlen stimmen überein."
+                           if pruefung.get("arme") else
+                           "Kein Widerspruch gefunden (Fließtext-Beleg)."],
+                "verbessern": []}
+    reihenfolge = ["uebersicht", "komparator", "intervention", "nicht_ereignis",
+                   "arme_vertauscht", "n_abweichung", "e_abweichung",
+                   "spalten_widerspruch"]
+    haupt = next((c for c in reihenfolge if c in codes), codes[0])
+    text = BEFUND_TEXTE.get(haupt, {"aktion": "prüfen", "grund": haupt,
+                                    "kurz": "", "verbessern": ""})
+    aktion = text["aktion"]
+    if aktion == "kopfwerte" and not pruefung.get("korrektur"):
+        aktion = "prüfen"
+    saetze = [text["kurz"].format(**platz)] if text["kurz"] else []
+    for name in ("n1", "n2"):
+        feld = felder.get(name) or {}
+        if feld.get("status") in ("gerechnet", "abweichend"):
+            saetze.append("%s: %s" % (name, feld["text"]))
+    titel = {"ablehnen": "Diese Zeile gehört nicht in den Pool",
+             "kopfwerte": "Zahlen korrigieren - die Tabelle druckt andere Werte",
+             "andere_zeile": "Falsche Tabellenzeile gewählt",
+             "prüfen": "Bitte von Hand prüfen"}[aktion]
+    return {"stufe": FEHLER, "aktion": aktion, "grund": text["grund"],
+            "titel": titel, "saetze": saetze,
+            "verbessern": [BEFUND_TEXTE[c]["verbessern"] for c in codes
+                           if c in BEFUND_TEXTE]}
 
 
 def hat_fehler(pruefung: Optional[dict]) -> bool:
     return any(b.get("stufe") == FEHLER for b in (pruefung or {}).get("befunde") or [])
 
 
-__all__ = ["FEHLER", "WARNUNG", "HINWEIS", "tabellen_kopf", "pruefe_zeile",
-           "hat_fehler"]
+__all__ = ["FEHLER", "WARNUNG", "HINWEIS", "BEFUND_TEXTE", "tabellen_kopf",
+           "pruefe_zeile", "feld_herkunft", "was_tun", "hat_fehler"]

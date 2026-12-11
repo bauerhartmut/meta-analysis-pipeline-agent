@@ -232,6 +232,27 @@ pre.text mark.hit.current { background:#c48c10; color:#1a1204; }
 .md tr.hl-quote[data-schief] td:first-child::after,
 .md tr.kandidat[data-schief] td:first-child::after { content:" ≠ Kopf";
   color:var(--warn); font-size:.68rem; }
+.was-tun { border-radius:10px; padding:.6rem .75rem; margin:0 0 .7rem;
+  border:1px solid #2f6b4c; background:#13261b; }
+.was-tun.fehler { border-color:var(--bad); background:#2a1515; }
+.was-tun.warnung { border-color:var(--warn); background:#262010; }
+.was-tun .titel { font-size:.95rem; font-weight:700; margin-bottom:.25rem; }
+.was-tun p { margin:.15rem 0; font-size:.8rem; }
+.was-tun .knoepfe { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.45rem;
+  align-items:center; }
+.was-tun details { margin-top:.4rem; font-size:.74rem; color:var(--muted); }
+.was-tun details li { margin:.15rem 0; }
+.herkunft { font-size:.68rem; margin-top:.2rem; line-height:1.3; color:var(--muted); }
+.herkunft.st-gedruckt { color:#9fd9b8; }
+.herkunft.st-gerechnet, .herkunft.st-abweichend { color:#f2c2c1; }
+.herkunft button { font-size:.66rem; padding:0 .3rem; margin-left:.25rem; }
+input.feld-falsch { border-color:var(--bad); box-shadow:0 0 0 1px var(--bad); }
+.lern table { border-collapse:collapse; width:100%; margin:.4rem 0 1rem; }
+.lern th, .lern td { border:1px solid #cbd2d9; padding:.3rem .45rem; text-align:left;
+  vertical-align:top; font-size:.8rem; }
+.lern th { background:#eef2f6; }
+.lern .schlecht { color:#a12622; font-weight:700; }
+.lern .gut { color:#1d6b42; font-weight:700; }
 .flag { font-size:.68rem; padding:.08rem .35rem; border-radius:999px;
   border:1px solid; margin-left:.3rem; }
 .flag.fehler { color:#f2c2c1; border-color:var(--bad); background:#331a19; }
@@ -543,6 +564,7 @@ function renderKarte(d) {
   const span = (z.quote_start !== undefined && z.quote_end !== undefined)
     ? `${z.quote_start}:${z.quote_end}` : (d.span || '–');
   $('card').innerHTML = `
+    ${wasTunHtml(d)}
     <h2>Extraktion &amp; Doppellektüre</h2>
     <div class="grid2">
       <div class="arm">
@@ -551,11 +573,13 @@ function renderKarte(d) {
         <div class="fields">
           <div class="field"><label for="e1">Ereignisse (E1)
             <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
-            <input type="number" id="e1" min="0" value="${z.events ?? ''}"></div>
+            <input type="number" id="e1" min="0" value="${z.events ?? ''}">
+            <div class="herkunft" id="h-e1"></div></div>
           <div class="field"><label for="n1">Gesamt (n1)
             <button class="jump" data-sprung="n1"
               title="Zur Fallzahl im Tabellenkopf">↧ Text</button></label>
-            <input type="number" id="n1" min="0" value="${z.n_treatment ?? ''}"></div>
+            <input type="number" id="n1" min="0" value="${z.n_treatment ?? ''}">
+            <div class="herkunft" id="h-n1"></div></div>
         </div>
       </div>
       <div class="arm">
@@ -564,11 +588,13 @@ function renderKarte(d) {
         <div class="fields">
           <div class="field"><label for="e2">Ereignisse (E2)
             <button class="jump" data-sprung="quote" title="Zur Wertzeile im Volltext">↧ Text</button></label>
-            <input type="number" id="e2" min="0" value="${z.events_control ?? ''}"></div>
+            <input type="number" id="e2" min="0" value="${z.events_control ?? ''}">
+            <div class="herkunft" id="h-e2"></div></div>
           <div class="field"><label for="n2">Gesamt (n2)
             <button class="jump" data-sprung="n2"
               title="Zur Fallzahl im Tabellenkopf">↧ Text</button></label>
-            <input type="number" id="n2" min="0" value="${z.n_control ?? ''}"></div>
+            <input type="number" id="n2" min="0" value="${z.n_control ?? ''}">
+            <div class="herkunft" id="h-n2"></div></div>
         </div>
       </div>
     </div>
@@ -580,7 +606,7 @@ function renderKarte(d) {
       <div><span>Komparator-Gate:</span> <b>${esc(gate)}</b> ${gateGrund ? '· ' + esc(gateGrund) : ''}</div>
       <div><span>Span:</span> <b>${esc(spanOk)}</b> <span class="mono">${esc(span)}</span></div>
       <div><span>Quelle:</span> <span class="mono">${esc(z.text_id || d.text_id || '–')}</span></div>
-      <div><span>Herkunft:</span> ${esc(z.herkunft || d.herkunft || 'Extraktion')}</div>
+      <div><span>Quelle der Zahlen:</span> <b>${esc(d.quelle || z.herkunft || d.herkunft || 'Extraktion')}</b></div>
     </div>
     ${z.ausschnitt || d.ausschnitt ? `<div class="quote-feld"><div class="zeile"
       data-sprung="quote" title="Klick: zur Wertzeile im Volltext springen">${d.snippet_html || esc(z.ausschnitt || '')}</div></div>` : ''}
@@ -600,6 +626,8 @@ function renderKarte(d) {
     <div class="error" id="fehler"></div>`;
   ['e1','n1','e2','n2'].forEach(id => { const el = $(id); if (el) el.oninput = () => { renderCalc(); pruefeLive(); }; });
   renderCalc();
+  renderHerkunft(d.pruefung || (istZeile ? null : d.vorschlag_pruefung));
+  bindeWasTun(d);
   if ($('btn-ok')) $('btn-ok').onclick = () => entscheiden('human_approved', false);
   if ($('btn-edit')) $('btn-edit').onclick = () => entscheiden('human_edited', true);
   if ($('btn-no')) $('btn-no').onclick = () => entscheiden('human_rejected', false);
@@ -621,11 +649,12 @@ function zeigeSperre(ergebnis, wiederholen) {
   bindeKorrektur($('fehler'), ergebnis.korrektur);
 }
 
-async function entscheiden(entscheidung, mitZahlen, trotz) {
+async function entscheiden(entscheidung, mitZahlen, trotz, grund) {
   if (!daten) return;
   const z = daten.zeile;
   if (!z) return;
   const koerper = {row_id: z.row_id, entscheidung: entscheidung};
+  if (grund) { koerper.grund = grund; koerper.notiz = 'Ablehnung: ' + grund; }
   if (trotz) { koerper.trotz_befund = true; koerper.notiz = $('notiz').value; }
   if (mitZahlen) {
     koerper.events = $('e1').value; koerper.n_treatment = $('n1').value;
@@ -667,7 +696,7 @@ async function manuellFreigeben(trotz) {
     outcome: (S.pico || {}).outcome || '', comparison: (S.pico || {}).comparison || '',
     events: $('e1').value, n_treatment: $('n1').value,
     events_control: $('e2').value, n_control: $('n2').value,
-    quote: pendingSpan.quote};
+    quote: pendingSpan.quote, herkunft: pendingSpan.herkunft || 'hand'};
   if (trotz === true) { koerper.trotz_befund = true; koerper.notiz = $('notiz').value; }
   const antwort = await fetch('/api/zeile', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -711,6 +740,110 @@ function vorschlagHtml(d) {
         title="Zahlen ins 2x2 uebernehmen und Zeile anlegen">Als Zeile übernehmen</button></div>
     <div class="hint">${esc(v.herleitung || '')}</div>
     ${pruefungHtml(d.vorschlag_pruefung, 'Prüfung des Vorschlags gegen den Tabellenkopf')}</div>`;
+}
+
+/* ------------------------------------------------------- Was tun? (Klartext) */
+const GRUND_TEXT = {falscher_vergleich: 'falscher Vergleich', falsche_intervention:
+  'falsche Intervention', keine_primaerdaten: 'keine Primärdaten', falsche_zeile:
+  'falsche Tabellenzeile'};
+
+function wasTunHtml(d) {
+  const p = d.zeile ? d.pruefung : d.vorschlag_pruefung;
+  const w = p && p.was_tun;
+  if (!w) return '';
+  const istZeile = !!d.zeile;
+  const vorsatz = istZeile ? '' : '<p><b>Zum Vorschlag:</b></p>';
+  const saetze = (w.saetze || []).map(t => `<p>${esc(t)}</p>`).join('');
+  let knoepfe = '';
+  if (w.aktion === 'ablehnen' && istZeile) {
+    knoepfe = `<button class="btn no" type="button" data-wt="ablehnen">Ablehnen: ${esc(GRUND_TEXT[w.grund] || w.grund)}</button>`;
+  } else if (w.aktion === 'ablehnen') {
+    knoepfe = '<span class="hint">Vorschlag nicht übernehmen; die Studie bleibt Abstinenz.</span>';
+  } else if (w.aktion === 'kopfwerte') {
+    knoepfe = `<button class="btn ok" type="button" data-wt="kopfwerte">Gedruckte Werte eintragen</button>
+      <span class="hint">danach "Korrigiert freigeben" (S)</span>`;
+  } else if (w.aktion === 'andere_zeile') {
+    knoepfe = '<button class="btn" type="button" data-wt="kandidaten">Richtige Zeile in der Kandidatenliste wählen ↓</button>';
+  } else if (w.aktion === 'freigeben' && istZeile) {
+    knoepfe = '<span class="hint">Freigeben mit A, wenn der Beleg die Frage trifft.</span>';
+  }
+  const verbessern = (w.verbessern || []).length ? `<details><summary>Was an der
+    Extraktion zu ändern ist (${w.verbessern.length})</summary><ul>` +
+    w.verbessern.map(t => `<li>${esc(t)}</li>`).join('') + '</ul></details>' : '';
+  const symbol = w.stufe === 'fehler' ? '⚠' : (w.stufe === 'warnung' ? '△' : '✓');
+  return `<div class="was-tun ${esc(w.stufe)}"><div class="titel">${symbol} ${esc(w.titel)}</div>
+    ${vorsatz}${saetze}<div class="knoepfe">${knoepfe}</div>${verbessern}</div>`;
+}
+
+function bindeWasTun(d) {
+  const p = d.zeile ? d.pruefung : d.vorschlag_pruefung;
+  const w = (p && p.was_tun) || {};
+  document.querySelectorAll('#card [data-wt]').forEach(btn => {
+    btn.onclick = () => {
+      const art = btn.dataset.wt;
+      if (art === 'ablehnen') entscheiden('human_rejected', false, false, w.grund);
+      else if (art === 'kopfwerte' && p.korrektur) {
+        ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = p.korrektur[k]; });
+        renderCalc(); pruefeLive();
+        $('fehler').textContent = 'Gedruckte Werte eingetragen - mit "Korrigiert freigeben" (S) speichern.';
+      } else if (art === 'kandidaten' && $('kandidaten')) {
+        $('kandidaten').scrollIntoView({behavior: 'smooth', block: 'center'});
+      }
+    };
+  });
+}
+
+/* Unter jedem Zahlenfeld: woher die Zahl stammt. */
+function renderHerkunft(p) {
+  const felder = (p && p.felder) || {};
+  ['e1', 'n1', 'e2', 'n2'].forEach(name => {
+    const ziel = $('h-' + name), feld = felder[name], eingabe = $(name);
+    if (!ziel) return;
+    if (eingabe) eingabe.classList.toggle('feld-falsch',
+      !!feld && (feld.status === 'gerechnet' || feld.status === 'abweichend'));
+    if (!feld) { ziel.className = 'herkunft'; ziel.innerHTML = ''; return; }
+    const symbol = {gedruckt: '✓', gerechnet: '✗', abweichend: '✗', unbekannt: '?'}[feld.status] || '';
+    ziel.className = 'herkunft st-' + feld.status;
+    ziel.innerHTML = `${symbol} ${esc(feld.text)}` + (feld.soll !== undefined && feld.soll !== null
+      ? `<button class="btn small" type="button" data-soll="${esc(feld.soll)}">${esc(feld.soll)} eintragen</button>` : '');
+    const knopf = ziel.querySelector('[data-soll]');
+    if (knopf) knopf.onclick = () => { eingabe.value = knopf.dataset.soll; renderCalc(); pruefeLive(); };
+  });
+}
+
+/* ------------------------------------------------------------ Lernsignale */
+async function zeigeLernsignale() {
+  oeffneModal('lern-modal');
+  const ziel = $('lern-inhalt');
+  ziel.innerHTML = '<p>Werte die Zeilen aus …</p>';
+  try {
+    const l = await (await fetch('/api/lernsignale')).json();
+    const quellen = (l.quellen || []).map(q => {
+      const anteil = q.zeilen ? q.mit_fehler / q.zeilen : 0;
+      return `<tr><td>${esc(q.quelle)}</td><td>${q.zeilen}</td>
+        <td class="gut">${q.sauber}</td>
+        <td class="${q.mit_fehler ? 'schlecht' : ''}">${q.mit_fehler} (${Math.round(anteil * 100)} %)</td>
+        <td>${q.abgelehnt}</td></tr>`;
+    }).join('');
+    const arten = (l.fehlerarten || []).map(a => `<tr><td><b>${esc(a.kurz || a.code)}</b>
+      <div class="hint">${esc(a.code)}</div></td><td>${a.anzahl}</td>
+      <td>${esc(a.verbessern || '–')}</td><td>${(a.beispiele || []).map(esc).join('<br>')}</td></tr>`).join('');
+    ziel.innerHTML = `
+      <p>Jede Zeile im Pool hat eine <b>Quelle</b>: die Stufe, die ihre Zahlen geliefert hat.
+      Die Prüfung vergleicht die Zahlen mit dem gedruckten Tabellenkopf. Eine Quelle mit vielen
+      Fehlerbefunden ist die Stelle, an der die Extraktion verbessert werden muss.
+      Ein Sprachmodell ist an diesen Zahlen nur beteiligt, wenn die Quelle "Extraktion im Lauf" heißt.</p>
+      <h3>1. Welche Quelle liefert falsche Zahlen?</h3>
+      <table><thead><tr><th>Quelle der Zahlen</th><th>Zeilen</th><th>ohne Befund</th>
+        <th>mit Fehlerbefund</th><th>abgelehnt</th></tr></thead><tbody>${quellen ||
+        '<tr><td colspan="5">Noch keine Zeilen.</td></tr>'}</tbody></table>
+      <h3>2. Welche Fehler, und was ist an der Extraktion zu ändern?</h3>
+      <table><thead><tr><th>Fehlerart</th><th>Anzahl</th><th>Verbesserung der Extraktion</th>
+        <th>Beispiele</th></tr></thead><tbody>${arten ||
+        '<tr><td colspan="4">Keine Fehlerbefunde.</td></tr>'}</tbody></table>`;
+  } catch (fehler) {
+    ziel.innerHTML = `<p class="error">${esc(fehler.message)}</p>`;
+  }
 }
 
 /* ------------------------------------------------- Plausibilitaetspruefung */
@@ -765,6 +898,7 @@ function pruefeLive() {
         headers: {'Content-Type': 'application/json'}, body: JSON.stringify(koerper)});
       if (!antwort.ok) return;
       const p = await antwort.json();
+      renderHerkunft(p);
       $('pruefung').innerHTML = pruefungHtml(p, pendingSpan
         ? 'Prüfung der markierten Zeile' : 'Plausibilitätsprüfung (Kopf, Arme, Fallzahlen)');
       bindeKorrektur($('pruefung'), p.korrektur);
@@ -823,7 +957,8 @@ function bindeKarte() {
       if (!v) return;
       ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = v[k]; });
       renderCalc();
-      pendingSpan = {quote: v.quote, start: v.start, end: v.ende};
+      pendingSpan = {quote: v.quote, start: v.start, end: v.ende,
+        herkunft: v.art === 'prosa' ? 'vorschlag_prosa' : 'vorschlag_prozent'};
       $('selection').textContent = 'Vorschlag aus Prozenten: Armnamen prüfen, '
         + 'dann "Zeile manuell" bestätigen.';
       pruefeLive();
@@ -842,7 +977,8 @@ function uebernehmeKandidat(i) {
   $('e1').value = k.e1; $('n1').value = k.n1;
   $('e2').value = k.e2; $('n2').value = k.n2;
   renderCalc();
-  pendingSpan = {quote: k.quote, start: k.start, end: k.ende};
+  pendingSpan = {quote: k.quote, start: k.start, end: k.ende,
+    herkunft: k.vorschlag ? 'vorschlag_prozent' : 'kandidat'};
   $('selection').textContent = `Kandidat übernommen: ${k.label} · ` +
     `${k.start}:${k.ende} · Prüfung zeichengleich`;
   pruefeLive();
@@ -1172,6 +1308,7 @@ function start() {
     $('btn-gross').classList.toggle('aktiv', haupt.classList.contains('gross'));
   };
   $('btn-vorschau').onclick = zeigeVorschau;
+  $('btn-lern').onclick = zeigeLernsignale;
   if ($('form-final')) $('form-final').onsubmit = (ev) => {
     const n = (S.pool || {}).mit_befund || 0;
     if (n && !confirm(`${n} freigegebene Zeile(n) haben einen Fehlerbefund ohne `
@@ -1867,6 +2004,8 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                                      str(vorschlag.get("quote") or ""), text)
     return {"eintrag": eintrag, "zeile": zeile, "text": text,
             "pruefung": pruefung, "vorschlag_pruefung": vorschlag_pruefung,
+            "quelle": (QUELLE_NAMEN.get(_quelle_art(zeile, zustand), "")
+                       if zeile is not None else ""),
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
             "vorschlag": vorschlag,
             "kandidaten": kandidaten, "zeilen_liste": zeilen_liste,
@@ -1961,6 +2100,8 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
       <span class="txt" id="progress-text">%(geprueft)d von %(gesamt)d geprüft</span></div>
     <div class="pool" id="pool-chips">%(pool)s</div>
     <button class="btn" id="btn-vorschau" type="button">Vorschau Metaanalyse</button>
+    <button class="btn" id="btn-lern" type="button"
+      title="Welche Extraktionsstufe liefert falsche Zahlen - und was daran zu ändern ist">Lernsignale</button>
     <button class="btn" id="btn-upload" type="button">+ Studien hochladen</button>
     <form method="post" action="/freigeben" id="form-final">
       <button class="btn primary" type="submit">Finalisieren, R-Check &amp;
@@ -2031,6 +2172,18 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
     <div class="fuss">
       <span class="hint">Die Datei wird im Lauf gespeichert, als Volltext registriert und
         deterministisch gelesen. Die Doppellektüre mit Modell läuft nur im Hybrid-Lauf.</span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="lern-modal" role="dialog" aria-label="Lernsignale">
+  <div class="box">
+    <div class="kopf"><h2>Lernsignale: was die Prüfung über die Extraktion sagt</h2>
+      <button class="btn small" data-zu="lern-modal" type="button">Schließen</button></div>
+    <div class="rumpf"><div class="vorschau lern" id="lern-inhalt"></div></div>
+    <div class="fuss">
+      <a class="btn small" href="/api/lernsignale" download="lernsignale.json">JSON herunterladen</a>
+      <span class="hint">Nur Zählung der Zeilen dieses Laufs; jede Zahl ist über die Liste nachprüfbar.</span>
     </div>
   </div>
 </div>
@@ -2312,6 +2465,82 @@ def _vorschau(zustand: dict, verzeichnis=None) -> dict:
             _forest_html(analyse), "hinweis": hinweis, "k": k}
 
 
+# Woher die Zahlen einer manuell angelegten Zeile stammen. Das ist das
+# Lernsignal: welche Stufe hat den Wert geliefert, den der Mensch prueft?
+HERKUNFT_TEXTE = {
+    "vorschlag_prozent": "Vorschlag (Rückrechnung aus Prozent)",
+    "vorschlag_prosa": "Vorschlag (Zahlen aus dem Ergebnistext)",
+    "kandidat": "Kandidat (Tabellenzeile unter Armkopf)",
+    "hand": "von Hand markiert",
+}
+QUELLE_NAMEN = dict(HERKUNFT_TEXTE, lauf="Extraktion im Lauf")
+
+
+def _quelle_art(zeile: dict, zustand: dict) -> str:
+    """Quelle einer Zeile - auch fuer Zeilen von vor dieser Kennzeichnung.
+
+    Altbestand: stimmt die Zeile mit dem Vorschlag ihrer Abstinenz ueberein,
+    stammt sie aus diesem Vorschlag (so hat das Demo-Skript sie angelegt).
+    """
+    if zeile.get("quelle_art"):
+        return str(zeile["quelle_art"])
+    if not str(zeile.get("herkunft") or "").startswith("manuell"):
+        return "lauf"
+    vier = tuple(zeile.get(k) for k in ("events", "n_treatment",
+                                         "events_control", "n_control"))
+    for eintrag in zustand.get("abstinenz") or []:
+        v = eintrag.get("vorschlag") or {}
+        if str(eintrag.get("source_id")) != str(zeile.get("source_id")):
+            continue
+        if tuple(v.get(k) for k in ("e1", "n1", "e2", "n2")) == vier:
+            return "vorschlag_prosa" if v.get("art") == "prosa" else "vorschlag_prozent"
+    return "hand"
+
+
+def lernsignale(zustand: dict, db_pfad: str) -> dict:
+    """Was die Review-Entscheidungen ueber die Extraktion verraten.
+
+    Je Quelle (Lauf, Prozent-Vorschlag, Prosa-Vorschlag, Kandidat, Hand):
+    wie viele Zeilen sauber sind, wie viele einen Fehlerbefund tragen, wie
+    viele abgelehnt wurden. Je Fehlerart: Anzahl, Beispiele und was an der
+    Extraktion zu aendern ist. Nur Zaehlung, keine Schaetzung.
+    """
+    pico = zustand.get("pico") or {}
+    quellen: Dict[str, Dict[str, object]] = {}
+    arten: Dict[str, Dict[str, object]] = {}
+    for zeile in zustand.get("zeilen") or []:
+        art = _quelle_art(zeile, zustand)
+        pruefung = _pruefe(db_pfad, zeile.get("text_id"), zeile.get("quote_start"),
+                           _zeilen_werte(zeile), pico, str(zeile.get("quote") or ""))
+        codes = sorted({b.get("code") for b in pruefung.get("befunde") or []
+                        if b.get("stufe") == review_pruefung.FEHLER})
+        q = quellen.setdefault(art, {"quelle": QUELLE_NAMEN.get(art, art),
+                                     "zeilen": 0, "sauber": 0, "mit_fehler": 0,
+                                     "abgelehnt": 0})
+        q["zeilen"] += 1
+        if zeile.get("entscheidung") == review.ABGELEHNT:
+            q["abgelehnt"] += 1
+        if codes:
+            q["mit_fehler"] += 1
+        elif zeile.get("entscheidung") != review.ABGELEHNT:
+            q["sauber"] += 1
+        grund = str(zeile.get("ablehnungsgrund") or "")
+        for code in codes or ([grund] if grund else []):
+            eintrag = arten.setdefault(code, {
+                "code": code, "anzahl": 0, "beispiele": [],
+                "kurz": (review_pruefung.BEFUND_TEXTE.get(code) or {}).get(
+                    "kurz", "").format(vergleich=pico.get("comparison") or "?",
+                                       intervention=pico.get("intervention") or "?"),
+                "verbessern": (review_pruefung.BEFUND_TEXTE.get(code) or {}).get(
+                    "verbessern", "")})
+            eintrag["anzahl"] += 1
+            eintrag["beispiele"].append("%s (%s)" % (
+                zeile.get("pmcid") or zeile.get("source_id"), QUELLE_NAMEN.get(art, art)))
+    return {"quellen": sorted(quellen.values(), key=lambda q: -q["zeilen"]),
+            "fehlerarten": sorted(arten.values(), key=lambda a: -a["anzahl"]),
+            "pico": pico}
+
+
 def _wahr(wert) -> bool:
     return str(wert or "").strip().lower() in ("1", "true", "ja", "on", "yes")
 
@@ -2392,7 +2621,10 @@ def _neue_zeile(zustand: dict, db_pfad: str, form: Dict[str, str]) -> Dict:
         "quote_start": start, "quote_end": ende,
         "verifikation": "ok (manuell, zeichengleich)",
         "vergleich_gate": "manuell freigegeben", "vergleich_grund": "",
-        "herkunft": "manuell (Abstinenz-Studie)",
+        "herkunft": HERKUNFT_TEXTE.get(str(form.get("herkunft") or ""),
+                                       "manuell (Abstinenz-Studie)"),
+        "quelle_art": str(form.get("herkunft") or "hand")
+        if str(form.get("herkunft") or "") in HERKUNFT_TEXTE else "hand",
         "entscheidung": review.BEARBEITET, "korrigiert": True,
         "entschieden_am": now_iso(), "notiz": str(form.get("notiz") or ""),
     }
@@ -2491,6 +2723,9 @@ def _handler_klasse(lauf: _Lauf):
                 return
             if pfad == "/api/zustand":
                 self._json(_zustand_json(self._zustand(), lauf.db_pfad))
+                return
+            if pfad == "/api/lernsignale":
+                self._json(lernsignale(self._zustand(), lauf.db_pfad))
                 return
             if pfad == "/api/pool":
                 self._json(_live_pool(self._zustand()))
@@ -2597,6 +2832,10 @@ def _handler_klasse(lauf: _Lauf):
                 _vermerke_pruefung(zeile, pruefung, form)
             zeile["entscheidung"] = entscheidung
             zeile["notiz"] = str(form.get("notiz") or "")
+            if entscheidung == review.ABGELEHNT and form.get("grund"):
+                zeile["ablehnungsgrund"] = str(form.get("grund"))
+            elif entscheidung != review.ABGELEHNT:
+                zeile.pop("ablehnungsgrund", None)
             if entscheidung == review.BEARBEITET:
                 zeile["korrigiert"] = True
             review.schreibe_review(lauf.verzeichnis, zustand)
