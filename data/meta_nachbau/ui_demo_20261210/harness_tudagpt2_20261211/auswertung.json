@@ -1,0 +1,1368 @@
+{
+  "urteile_verifiziert": {
+    "teilweise": 4,
+    "falsch": 2,
+    "still_ok": 24,
+    "verpasst": 3,
+    "zahl_ohne_sollwert": 7
+  },
+  "urteile_modell_roh": {
+    "richtig": 6,
+    "falsch": 2,
+    "zahl_ohne_sollwert": 14,
+    "still_ok": 17,
+    "teilweise": 1
+  },
+  "studien": [
+    {
+      "source_id": "PMC13641108",
+      "ursache": "mit_zeile",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        7,
+        47,
+        17,
+        49
+      ],
+      "urteil_roh": "richtig",
+      "verifiziert": [
+        7,
+        null,
+        17,
+        null
+      ],
+      "gedruckt": [
+        7,
+        47,
+        17,
+        49
+      ],
+      "urteil": "teilweise",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 17.0,
+          "raw": "17 (34.7)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13641108_table_04_cell_00_01"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 7.0,
+          "raw": "7 (14.9)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13641108_table_04_cell_00_02"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13450604",
+      "ursache": "mit_zeile",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        32,
+        422,
+        null,
+        null
+      ],
+      "urteil_roh": "falsch",
+      "verifiziert": [
+        32,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": [
+        17,
+        422,
+        32,
+        412
+      ],
+      "urteil": "falsch",
+      "zellen": [
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 32.0,
+          "raw": "32(7.8%)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13450604_table_02_cell_00_02"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13496124",
+      "ursache": "mit_zeile",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        12,
+        116,
+        26,
+        116
+      ],
+      "urteil_roh": "falsch",
+      "verifiziert": [
+        12,
+        116,
+        26,
+        116
+      ],
+      "gedruckt": [
+        12,
+        116,
+        24,
+        116
+      ],
+      "urteil": "falsch",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 26.0,
+          "raw": "26/116 (22.4)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13496124_table_02_row_07"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 116.0,
+          "raw": "116",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13496124_table_02_row_07"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 12.0,
+          "raw": "12/116 (10.3)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13496124_table_02_row_07"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 116.0,
+          "raw": "116",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13496124_table_02_row_07"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13439613",
+      "ursache": "mit_zeile",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        1,
+        98,
+        1,
+        97
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 1.0,
+          "raw": "1 (1.0%)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13439613_table_03_cell_17_02"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 1.0,
+          "raw": "1 (1.0%)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13439613_table_03_cell_17_01"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC12574253",
+      "ursache": "mit_zeile",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        10,
+        72,
+        20,
+        73
+      ],
+      "urteil_roh": "richtig",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": [
+        10,
+        72,
+        20,
+        73
+      ],
+      "urteil": "verpasst",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13311750",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13723177",
+      "ursache": "zahlen_ungelesen",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        5,
+        35,
+        13,
+        35
+      ],
+      "urteil_roh": "richtig",
+      "verifiziert": [
+        null,
+        null,
+        13,
+        null
+      ],
+      "gedruckt": [
+        5,
+        35,
+        13,
+        35
+      ],
+      "urteil": "teilweise",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 13.0,
+          "raw": "13 (37.1)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13723177_table_03_cell_10_02"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 5.0,
+          "raw": "5 (14.3)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13723177_table_03_cell_10_01"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13110604",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13585183",
+      "ursache": "andere_frage",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        158,
+        null,
+        158
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13747511",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        289,
+        2686,
+        426,
+        2750
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        289,
+        2686,
+        426,
+        2750
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 426.0,
+          "raw": "426",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13747511_section_abschnitt_047"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 2750.0,
+          "raw": "2750",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13747511_section_abschnitt_047"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 289.0,
+          "raw": "289",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13747511_section_abschnitt_047"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 2686.0,
+          "raw": "2686",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13747511_section_abschnitt_047"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13085266",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13506365",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        1065,
+        null,
+        1138
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        1138
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 1138.0,
+          "raw": "1138",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13506365_table_02_cell_03_01"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13033707",
+      "ursache": "andere_frage",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        7,
+        50,
+        26,
+        53
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 26.0,
+          "raw": "26 (49.1%)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13033707_table_02_cell_01_01"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 7.0,
+          "raw": "7 (14%)*#",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13033707_table_02_cell_01_03"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC12895303",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13338558",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC11552596",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        183,
+        null,
+        183
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        183,
+        null,
+        183
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 183.0,
+          "raw": "183",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC11552596_section_abschnitt_006"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 183.0,
+          "raw": "183",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC11552596_section_abschnitt_006"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13299697",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12691621",
+      "ursache": "zahlen_ungelesen",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        32,
+        174,
+        57,
+        174
+      ],
+      "urteil_roh": "richtig",
+      "verifiziert": [
+        32,
+        null,
+        57,
+        null
+      ],
+      "gedruckt": [
+        32,
+        174,
+        57,
+        174
+      ],
+      "urteil": "teilweise",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 57.0,
+          "raw": "57 (32.8)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12691621_table_03_cell_00_02"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 32.0,
+          "raw": "32 (18.4)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12691621_table_03_cell_00_01"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13264202",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13349078",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC10902989",
+      "ursache": "zahlen_ungelesen",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        165,
+        null,
+        166
+      ],
+      "urteil_roh": "teilweise",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": [
+        20,
+        null,
+        20,
+        null
+      ],
+      "urteil": "verpasst",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12922267",
+      "ursache": "zahlen_ungelesen",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        9,
+        92,
+        19,
+        91
+      ],
+      "urteil_roh": "richtig",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": [
+        9,
+        92,
+        19,
+        91
+      ],
+      "urteil": "verpasst",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 19.0,
+          "raw": "19 (20.88)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12922267_table_02_cell_00_02"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 9.0,
+          "raw": "9 (9.78)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12922267_table_02_cell_00_01"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13543350",
+      "ursache": "andere_frage",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12495960",
+      "ursache": "nur_fliesstext",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12149363",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12803695",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13539719",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        5.1,
+        null,
+        9.1,
+        null
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12169004",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 1,
+      "modell_roh": [
+        null,
+        35,
+        null,
+        null
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        35,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 35.0,
+          "raw": "35",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12169004_section_abschnitt_003"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13374933",
+      "ursache": "nur_fliesstext",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        14,
+        null,
+        25,
+        null
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 25.0,
+          "raw": "25",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13374933_section_abschnitt_040"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 14.0,
+          "raw": "14",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13374933_section_abschnitt_040"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC12729251",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC11080087",
+      "ursache": "zahlen_ungelesen",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        3,
+        36,
+        2,
+        36
+      ],
+      "urteil_roh": "richtig",
+      "verifiziert": [
+        3,
+        null,
+        2,
+        null
+      ],
+      "gedruckt": [
+        3,
+        36,
+        2,
+        36
+      ],
+      "urteil": "teilweise",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 2.0,
+          "raw": "2 (5.6%)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC11080087_table_02_cell_01_03"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 3.0,
+          "raw": "3 (8.3%)",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC11080087_table_02_cell_01_01"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC12571290",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC12539297",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13160344",
+      "ursache": "nichts_gefunden",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        16,
+        null,
+        15
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        7,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "intervention_events",
+          "arm": "intervention",
+          "value": 7.0,
+          "raw": "7",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13160344_table_07_cell_03_01"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC12636140",
+      "ursache": "nur_fliesstext",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        30,
+        null,
+        30
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        13,
+        30
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "comparator_events",
+          "arm": "comparator",
+          "value": 13.0,
+          "raw": "13",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12636140_table_01_cell_07_01"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 30.0,
+          "raw": "30",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12636140_table_01_cell_00_01"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 30.0,
+          "raw": "30",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC12636140_table_01_cell_00_03"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13777149",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        7,
+        60,
+        9,
+        61
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": [
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 61.0,
+          "raw": "61",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13777149_table_03_row_01"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        },
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 60.0,
+          "raw": "60",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13777149_table_03_row_01"
+          ],
+          "verification": "INSUFFICIENT_EVIDENCE"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC13319371",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 2,
+      "modell_roh": [
+        null,
+        50,
+        null,
+        50
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        50,
+        null,
+        50
+      ],
+      "gedruckt": null,
+      "urteil": "zahl_ohne_sollwert",
+      "zellen": [
+        {
+          "field": "comparator_group_size",
+          "arm": "comparator",
+          "value": 50.0,
+          "raw": "50",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13319371_section_abschnitt_002"
+          ],
+          "verification": "VERIFIED"
+        },
+        {
+          "field": "intervention_group_size",
+          "arm": "intervention",
+          "value": 50.0,
+          "raw": "50",
+          "timepoint": null,
+          "evidence_ids": [
+            "PMC13319371_section_abschnitt_002"
+          ],
+          "verification": "VERIFIED"
+        }
+      ]
+    },
+    {
+      "source_id": "PMC12366164",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC11846162",
+      "ursache": "andere_frage",
+      "status": "ok",
+      "roh_zellen": 4,
+      "modell_roh": [
+        9,
+        62,
+        27,
+        61
+      ],
+      "urteil_roh": "zahl_ohne_sollwert",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    },
+    {
+      "source_id": "PMC13066290",
+      "ursache": "keine_primaerstudie",
+      "status": "ok",
+      "roh_zellen": 0,
+      "modell_roh": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "urteil_roh": "still_ok",
+      "verifiziert": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gedruckt": null,
+      "urteil": "still_ok",
+      "zellen": []
+    }
+  ]
+}

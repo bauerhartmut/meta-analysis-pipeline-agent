@@ -1,0 +1,13 @@
+{
+  "modell": "gwdg/glm-5.3",
+  "reasoning_effort": "low",
+  "temperatur": 0.0,
+  "records": 40,
+  "neu_geschrieben": 40,
+  "sekunden": 315.7,
+  "prompt_tokens": 92169,
+  "completion_tokens": 4054,
+  "status": {
+    "ok": 40
+  }
+}
