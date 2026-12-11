@@ -37,7 +37,8 @@ from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
 from urllib.parse import parse_qs
 
-from . import pooling, review, review_markdown, review_pruefung, review_upload
+from . import (pooling, review, review_markdown, review_pruefung, review_upload,
+               review_ursache)
 from .convert import g_from_2x2, log_or_from_2x2
 from ..models import now_iso
 
@@ -253,6 +254,13 @@ input.feld-falsch { border-color:var(--bad); box-shadow:0 0 0 1px var(--bad); }
 .lern th { background:#eef2f6; }
 .lern .schlecht { color:#a12622; font-weight:700; }
 .lern .gut { color:#1d6b42; font-weight:700; }
+ul.list li.gruppe { cursor:default; background:#121a21; color:var(--muted);
+  font-size:.7rem; text-transform:uppercase; letter-spacing:.5px;
+  padding:.35rem .55rem; position:sticky; top:0; z-index:1; }
+ul.list li.gruppe b { color:var(--ink); }
+.badge.u-zahlen_ungelesen { color:#f3dca0; border-color:var(--warn); }
+.badge.u-nur_fliesstext { color:#f3dca0; border-color:#6b5a13; }
+.badge.u-keine_primaerstudie, .badge.u-andere_frage { opacity:.65; }
 .flag { font-size:.68rem; padding:.08rem .35rem; border-radius:999px;
   border:1px solid; margin-left:.3rem; }
 .flag.fehler { color:#f2c2c1; border-color:var(--bad); background:#331a19; }
@@ -405,11 +413,12 @@ function zaehleFilter() {
   alle.forEach(e => { zahlen[e.filter] = (zahlen[e.filter] || 0) + 1; });
   zahlen.alle = alle.length;
   zahlen.befund = alle.filter(e => e.befund === 'fehler').length;
+  zahlen.zahlen = alle.filter(e => e.ursache === 'zahlen_ungelesen').length;
   document.querySelectorAll('.tabs .tab[data-filter]').forEach(btn => {
     const name = btn.dataset.filter;
     const text = {alle:'Alle', offen:'Offen', vorschlag:'Vorschlag',
                   abstinenz:'Abstinenz', freigegeben:'Freigegeben',
-                  abgelehnt:'Abgelehnt', befund:'⚠ Befund'}[name] || name;
+                  abgelehnt:'Abgelehnt', befund:'⚠ Befund', zahlen:'Zahlen da'}[name] || name;
     btn.textContent = `${text} (${zahlen[name] || 0})`;
   });
 }
@@ -486,6 +495,7 @@ function sichtbar() {
   if (typeof zaehleFilter === 'function') zaehleFilter();
   return eintraege.filter(e => {
     if (filter === 'befund') { if (e.befund !== 'fehler') return false; }
+    else if (filter === 'zahlen') { if (e.ursache !== 'zahlen_ungelesen') return false; }
     else if (filter !== 'alle' && e.filter !== filter) return false;
     if (!suche) return true;
     const t = (e.pmcid + ' ' + (e.titel || '') + ' ' + (e.grund || '')).toLowerCase();
@@ -500,16 +510,46 @@ function flagge(e) {
     || 'Warnung der Plausibilitätsprüfung')}">${text}</span>`;
 }
 
-function renderListe() {
-  const liste = sichtbar();
-  $('list').innerHTML = liste.length ? liste.map(e => `
-    <li data-id="${esc(e.id)}" class="${e.id === aktiv ? 'active' : ''}">
+const URSACHE_KURZ = {zahlen_ungelesen: 'Zahlen da', nur_fliesstext: 'Fließtext',
+  nichts_gefunden: 'Nichts gefunden', andere_frage: 'Andere Frage',
+  keine_primaerstudie: 'Keine Studie'};
+
+/* Zeilen und Vorschlaege zuerst, dann die Abstinenzen nach Ursache - die
+   Gruppen mit Arbeit oben. Innerhalb einer Gruppe bleibt die Laufreihenfolge. */
+function geordnet(liste) {
+  const rang = (e) => e.ursache_rang === undefined ? -1 : e.ursache_rang;
+  return liste.map((e, i) => [e, i]).sort((a, b) =>
+    (rang(a[0]) - rang(b[0])) || (a[1] - b[1])).map(x => x[0]);
+}
+
+function eintragHtml(e) {
+  const badge = e.ursache
+    ? `<span class="badge u-${esc(e.ursache)}">${esc(URSACHE_KURZ[e.ursache] || 'Abstinenz')}</span>`
+    : `<span class="badge ${statusKlasse(e.status || e.entscheidung)}">${statusText(e.status || e.entscheidung)}</span>`;
+  return `<li data-id="${esc(e.id)}" class="${e.id === aktiv ? 'active' : ''}">
       <div class="row1">
-        <span class="pmc">${esc(e.pmcid || e.id)}</span>
-        <span class="badge ${statusKlasse(e.status || e.entscheidung)}">${statusText(e.status || e.entscheidung)}</span>${flagge(e)}
+        <span class="pmc">${esc(e.pmcid || e.id)}</span>${badge}${flagge(e)}
       </div>
-      <div class="title">${esc(e.titel || e.grund || '')}</div>
-    </li>`).join('') : '<li><span class="empty">Kein Eintrag für diesen Filter.</span></li>';
+      <div class="title">${esc(e.ursache_text || e.titel || e.grund || '')}</div>
+    </li>`;
+}
+
+function renderListe() {
+  const liste = geordnet(sichtbar());
+  const anzahl = {};
+  liste.forEach(e => { if (e.ursache) anzahl[e.ursache] = (anzahl[e.ursache] || 0) + 1; });
+  let gruppe = null;
+  const teile = [];
+  liste.forEach(e => {
+    const neu = e.ursache ? e.ursache : (e.art === 'zeile' ? 'zeilen' : 'vorschlag');
+    if (neu !== gruppe && e.ursache) {
+      teile.push(`<li class="gruppe">${esc(e.ursache_titel)} <b>(${anzahl[e.ursache]})</b></li>`);
+    }
+    gruppe = neu;
+    teile.push(eintragHtml(e));
+  });
+  $('list').innerHTML = teile.length ? teile.join('')
+    : '<li><span class="empty">Kein Eintrag für diesen Filter.</span></li>';
   liste.forEach(e => {
     const li = $('list').querySelector(`li[data-id="${e.id}"]`);
     if (li) li.onclick = () => open(e.id);
@@ -747,12 +787,28 @@ const GRUND_TEXT = {falscher_vergleich: 'falscher Vergleich', falsche_interventi
   'falsche Intervention', keine_primaerdaten: 'keine Primärdaten', falsche_zeile:
   'falsche Tabellenzeile'};
 
+function ursacheHtml(d) {
+  const u = d.ursache;
+  if (!u || d.zeile) return '';
+  let knopf = '';
+  if (u.zeile && u.zeile.start >= 0) {
+    knopf = `<button class="btn" type="button" data-wt="springen">Zur Stelle im Volltext ↧</button>
+      <span class="hint">dort markieren, Zahlen eintragen, "Zeile manuell"</span>`;
+  } else if (u.art === 'keine_primaerstudie' || u.art === 'andere_frage') {
+    knopf = '<span class="hint">Nichts zu tun - die Studie bleibt zu Recht draußen.</span>';
+  }
+  const stufe = u.art === 'zahlen_ungelesen' || u.art === 'nur_fliesstext' ? 'warnung' : 'ok';
+  return `<div class="was-tun ${stufe}"><div class="titel">${esc(u.titel)}</div>
+    <p>${esc(u.text)}</p><div class="knoepfe">${knopf}</div></div>`;
+}
+
 function wasTunHtml(d) {
   const p = d.zeile ? d.pruefung : d.vorschlag_pruefung;
   const w = p && p.was_tun;
-  if (!w) return '';
+  if (!w) return ursacheHtml(d);
   const istZeile = !!d.zeile;
-  const vorsatz = istZeile ? '' : '<p><b>Zum Vorschlag:</b></p>';
+  const vorsatz = istZeile ? '' : (d.ursache ? `<p><b>${esc(d.ursache.titel)}:</b>
+    ${esc(d.ursache.text)}</p>` : '<p><b>Zum Vorschlag:</b></p>');
   const saetze = (w.saetze || []).map(t => `<p>${esc(t)}</p>`).join('');
   let knoepfe = '';
   if (w.aktion === 'ablehnen' && istZeile) {
@@ -766,6 +822,10 @@ function wasTunHtml(d) {
     knoepfe = '<button class="btn" type="button" data-wt="kandidaten">Richtige Zeile in der Kandidatenliste wählen ↓</button>';
   } else if (w.aktion === 'freigeben' && istZeile) {
     knoepfe = '<span class="hint">Freigeben mit A, wenn der Beleg die Frage trifft.</span>';
+  } else if (!istZeile && d.vorschlag && (w.aktion === 'freigeben' || w.aktion === 'pruefen')) {
+    knoepfe = `<button class="btn ok" type="button" data-wt="anlegen">Zeile prüfen und anlegen</button>
+      <span class="hint">${esc(d.vorschlag.e1)}/${esc(d.vorschlag.n1)} vs
+      ${esc(d.vorschlag.e2)}/${esc(d.vorschlag.n2)} · der Beleg wird zeichengleich geprüft</span>`;
   }
   const verbessern = (w.verbessern || []).length ? `<details><summary>Was an der
     Extraktion zu ändern ist (${w.verbessern.length})</summary><ul>` +
@@ -788,6 +848,16 @@ function bindeWasTun(d) {
         $('fehler').textContent = 'Gedruckte Werte eingetragen - mit "Korrigiert freigeben" (S) speichern.';
       } else if (art === 'kandidaten' && $('kandidaten')) {
         $('kandidaten').scrollIntoView({behavior: 'smooth', block: 'center'});
+      } else if (art === 'springen' && d.ursache && d.ursache.zeile) {
+        springeZuSpan([d.ursache.zeile.start, d.ursache.zeile.ende], 'kandidat');
+      } else if (art === 'anlegen' && d.vorschlag) {
+        const v = d.vorschlag;
+        ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = v[k]; });
+        renderCalc();
+        pendingSpan = {quote: v.quote, start: v.start, end: v.ende,
+          herkunft: v.art === 'kandidat' ? 'kandidat'
+            : (v.art === 'prosa' ? 'vorschlag_prosa' : 'vorschlag_prozent')};
+        manuellFreigeben();
       }
     };
   });
@@ -958,7 +1028,8 @@ function bindeKarte() {
       ['e1', 'n1', 'e2', 'n2'].forEach(k => { if ($(k)) $(k).value = v[k]; });
       renderCalc();
       pendingSpan = {quote: v.quote, start: v.start, end: v.ende,
-        herkunft: v.art === 'prosa' ? 'vorschlag_prosa' : 'vorschlag_prozent'};
+        herkunft: v.art === 'kandidat' ? 'kandidat'
+          : (v.art === 'prosa' ? 'vorschlag_prosa' : 'vorschlag_prozent')};
       $('selection').textContent = 'Vorschlag aus Prozenten: Armnamen prüfen, '
         + 'dann "Zeile manuell" bestätigen.';
       pruefeLive();
@@ -1177,7 +1248,7 @@ function markiere(text, stellen, laenge, aktivIndex) {
 
 /* ---------------------------------------------------------------- Steuerung */
 function weiter(schritt) {
-  const liste = sichtbar();
+  const liste = geordnet(sichtbar());
   if (!liste.length) return;
   let i = liste.findIndex(e => e.id === aktiv);
   if (i < 0) i = 0;
@@ -1326,7 +1397,7 @@ function start() {
   });
   // Direktlink `#<id>` oeffnet eine Studie (Befund teilen, Screenshot).
   const anker = decodeURIComponent((location.hash || '').slice(1));
-  const ziel = eintraege.find(e => e.id === anker) || sichtbar()[0];
+  const ziel = eintraege.find(e => e.id === anker) || geordnet(sichtbar())[0];
   if (ziel) open(ziel.id);
   window.addEventListener('hashchange', () => {
     const id = decodeURIComponent((location.hash || '').slice(1));
@@ -1543,6 +1614,27 @@ def _befund_stufe(pruefung: Optional[dict]) -> str:
     return ""
 
 
+_URSACHE_CACHE: Dict[tuple, dict] = {}
+
+
+def _ursache(db_pfad: str, text_id: str, quelle: str, pico: dict) -> dict:
+    """Warum die Studie ohne Zeile blieb (Volltexte sind unveraenderlich:
+    der Cache haengt an Text-ID und PICO)."""
+    schluessel = (db_pfad, str(text_id or ""), str(quelle or ""),
+                  json.dumps(pico or {}, sort_keys=True))
+    if schluessel not in _URSACHE_CACHE:
+        _tid, text = _volltext(db_pfad, [str(text_id or ""), str(quelle or "")])
+        if not text:
+            ergebnis = {"art": review_ursache.NICHTS,
+                        "titel": review_ursache.TITEL[review_ursache.NICHTS],
+                        "text": "Kein Volltext im Cache."}
+        else:
+            ergebnis = review_ursache.ordne_ein(text, pico or {},
+                                               _kandidaten(text, pico or {}, None))
+        _URSACHE_CACHE[schluessel] = ergebnis
+    return _URSACHE_CACHE[schluessel]
+
+
 def _markiere_befunde(zustand: dict, eintraege: List[dict], db_pfad: str) -> int:
     """Befundstufe je Zeile in die Liste; Rueckgabe: freigegebene mit Fehler."""
     if not db_pfad:
@@ -1552,6 +1644,12 @@ def _markiere_befunde(zustand: dict, eintraege: List[dict], db_pfad: str) -> int
     offen = 0
     for eintrag in eintraege:
         zeile = nach_id.get(eintrag.get("row_id") or "")
+        if eintrag.get("art") in ("abstinenz", "kandidat") and not eintrag.get("vorschlag"):
+            u = _ursache(db_pfad, eintrag.get("text_id"), eintrag.get("pmcid"), pico)
+            eintrag.update({"ursache": u["art"], "ursache_titel": u["titel"],
+                            "ursache_text": u["text"],
+                            "ursache_rang": review_ursache.RANG.get(u["art"], 9)})
+            continue
         if eintrag.get("art") == "zeile" and zeile is not None:
             pruefung = _pruefe(db_pfad, zeile.get("text_id"),
                                zeile.get("quote_start"), _zeilen_werte(zeile),
@@ -1754,7 +1852,9 @@ def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
     except Exception:
         return []
     begriffe = pico_begriffe(pico or {})
-    muster = outcome_muster(begriffe.get("outcome") or [])
+    # Kernwoerter ("delirium", "POD") statt aller Outcome-Woerter: sonst
+    # wird jede Zeile mit "surgery" oder "Postoperative" Outcome-Kandidat.
+    muster = review_ursache.kern_muster(pico) or outcome_muster(begriffe.get("outcome") or [])
     ziel = _stunden(str((pico or {}).get("outcome") or ""))
     haupt_vier = None
     if haupt:
@@ -1992,6 +2092,14 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             vorschlag = absatz.get("vorschlag") or None
     if vorschlag is None:
         vorschlag = next((k for k in kandidaten if k.get("vorschlag")), None)
+    ursache = None
+    if zeile is None and text:
+        ursache = _ursache(db_pfad, text_id, eintrag.get("pmcid"), pico)
+        if vorschlag is None and ursache.get("kandidat"):
+            k = ursache["kandidat"]
+            vorschlag = dict(k, art="kandidat", vorschlag=True,
+                             herleitung="Tabellenzeile '%s' unter dem Armkopf `%s`"
+                             % (k.get("label"), (k.get("kopf") or "")[:120]))
     pruefung = None
     if zeile is not None and text:
         pruefung = _pruefe(db_pfad, text_id, spans["quote"][0],
@@ -2004,6 +2112,7 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                                      str(vorschlag.get("quote") or ""), text)
     return {"eintrag": eintrag, "zeile": zeile, "text": text,
             "pruefung": pruefung, "vorschlag_pruefung": vorschlag_pruefung,
+            "ursache": ursache,
             "quelle": (QUELLE_NAMEN.get(_quelle_art(zeile, zustand), "")
                        if zeile is not None else ""),
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
@@ -2120,6 +2229,8 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
       <button class="tab active" data-filter="alle">Alle</button>
       <button class="tab" data-filter="offen">Offen</button>
       <button class="tab" data-filter="vorschlag">Vorschlag</button>
+      <button class="tab" data-filter="zahlen"
+        title="Abstinenzen, bei denen die Tabelle passende Zahlen druckt">Zahlen da</button>
       <button class="tab" data-filter="abstinenz">Abstinenz</button>
       <button class="tab" data-filter="freigegeben">Freigegeben</button>
       <button class="tab" data-filter="abgelehnt">Abgelehnt</button>
