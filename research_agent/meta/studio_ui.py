@@ -583,7 +583,9 @@ function zeigeStrategie(s) {
     text += " · Treffer eng: " + s.treffer_eng;
   if (s.treffer_weit !== null && s.treffer_weit !== undefined)
     text += " · Treffer weit: " + s.treffer_weit;
+  if (s.design === "beobachtung") text += " · Prognosefrage: kein RCT-Filter";
   if (s.hinweis) text += " · " + s.hinweis;
+  if (s.design_hinweis) text += " · " + s.design_hinweis;
   $("strat-info").textContent = text;
 }
 
@@ -627,6 +629,11 @@ async function zeigeProjekt(slug) {
       <div class="query" id="strat-eng"></div>
       <label>Erweiterte Synonym-Query (Stufe 2)</label>
       <div class="query" id="strat-weit"></div>
+      <div class="reihe" style="margin-top:.5rem">
+        <button class="btn" id="btn-vorschau">Trefferzahl pruefen</button>
+        <span class="hinweis" id="vorschau-info">Zaehlt die Treffer beider
+          Queries in Europe PMC, ohne Modell und ohne Lauf.</span>
+      </div>
       <div class="hinweis" id="strat-info"></div>
       <h3>Pipeline-Schritte</h3>
       ${meta.schritte.map(e => schrittHtml(e[0], {titel: e[1], hilfe: e[2]}, s[e[0]])).join("")}
@@ -688,6 +695,24 @@ async function zeigeProjekt(slug) {
   };
 
   zeigeStrategie(d.suchstrategie);
+
+  if ($("btn-vorschau")) $("btn-vorschau").onclick = async () => {
+    const info = $("vorschau-info");
+    info.textContent = "Pruefe Europe PMC ...";
+    try {
+      const v = await api(
+        `/api/projekte/${encodeURIComponent(slug)}/suchvorschau`,
+        {method: "POST"});
+      const teile = [
+        "Treffer eng: " + (v.treffer_eng === null ? "?" : v.treffer_eng),
+        "Synonym: " + (v.treffer_weit === null ? "?" : v.treffer_weit)];
+      if (v.design === "beobachtung") teile.push("ohne RCT-Filter");
+      if (v.fehler) teile.push("Fehler: " + v.fehler);
+      info.textContent = teile.join(" · ");
+      if (v.treffer_eng === 0 && v.treffer_weit === 0)
+        info.textContent += " · Pruefe die Begriffe: beide Queries finden nichts.";
+    } catch (fehler) { info.textContent = fehler.message; }
+  };
 
   const drop = $("drop");
   drop.onclick = () => $("datei").click();
@@ -1063,6 +1088,9 @@ def _handler_klasse(studio: _Studio):
                         status = projects.lauf_status(kennung, basis)
                         self._json(_beende_pause(status))
                         return
+                    if aktion == "suchvorschau":
+                        self._json(_suchvorschau(kennung, basis))
+                        return
                 self._fehler("unbekannter Pfad: %s" % pfad, 404)
             except FileNotFoundError as exc:
                 self._fehler(str(exc), 404)
@@ -1095,6 +1123,34 @@ def _projekt_kurz(projekt: dict) -> dict:
     return {k: projekt.get(k) for k in
             ("slug", "name", "beschreibung", "pfad", "these", "pico",
              "max_studien", "modus", "schritte", "geaendert", "angelegt")}
+
+
+def _suchvorschau(kennung: str, basis=None) -> dict:
+    """Trefferzahlen beider Queries vor dem Lauf (ohne Modell, ohne Datensaetze)."""
+    projekt = projects.lade_projekt(kennung, basis)
+    strategie = projects.suchstrategie_fuer_anzeige(projekt)
+    aus = {
+        "query_eng": str(strategie.get("query_eng") or ""),
+        "query_weit": str(strategie.get("query_weit") or ""),
+        "design": str(strategie.get("design") or ""),
+        "design_hinweis": str(strategie.get("design_hinweis") or ""),
+        "treffer_eng": None, "treffer_weit": None, "fehler": "",
+    }
+    fehler = []
+    if aus["query_eng"]:
+        try:
+            aus["treffer_eng"] = projects.trefferzahl_leicht(aus["query_eng"])
+        except Exception as exc:              # Netz: die Zahl fehlt, der Rest bleibt
+            fehler.append("eng: %s" % (exc,))
+    if aus["query_weit"] and aus["query_weit"] != aus["query_eng"]:
+        try:
+            aus["treffer_weit"] = projects.trefferzahl_leicht(aus["query_weit"])
+        except Exception as exc:
+            fehler.append("weit: %s" % (exc,))
+    elif aus["query_weit"]:
+        aus["treffer_weit"] = aus["treffer_eng"]
+    aus["fehler"] = "; ".join(fehler)
+    return aus
 
 
 def _beende_pause(status: dict, timeout: float = 5.0) -> dict:
