@@ -884,6 +884,18 @@ def _ist_deutsch(*texte: str) -> bool:
     return False
 
 
+def _feld_ist_englisch(text: str) -> bool:
+    """Steht in dem Feld schon Englisch? Dann bleibt es als Phrase stehen.
+
+    Geprueft wird gegen die englischen Zielwoerter des Lexikons. Ein deutsches
+    Feld wie `postoperatives Delir` faellt durch und wird uebersetzt.
+    """
+    woerter = re.findall(r"[A-Za-z][A-Za-z\-]{1,}", str(text or ""))
+    if not woerter:
+        return False
+    return all(wort.lower() in ENGLISCHE_WOERTER for wort in woerter)
+
+
 def _uebersetze_offline(text: str) -> List[str]:
     """Deutsche Begriffe ohne Modell ins Englische bringen.
 
@@ -1023,7 +1035,7 @@ def erzeuge_englische_suchstrategie(frage: str,
     (`query_weit`). Ohne Modell arbeitet ein lokales Fachwoerterbuch; das ist
     der Offline-Fallback.
     """
-    from .literature import fallback_query, pico_begriffe
+    from .literature import fallback_query
 
     melde = log or (lambda text: None)
     felder = {feld: str((pico or {}).get(feld) or "").strip()
@@ -1046,8 +1058,15 @@ def erzeuge_englische_suchstrategie(frage: str,
                     for feld in PICO_FELDER}
         quelle = "uebernommen"
     if not begriffe:
-        begriffe = {feld: _uebersetze_offline(felder[feld])
-                    for feld in PICO_FELDER}
+        # Feldweise entscheiden: ein schon englisches Feld bleibt als Phrase
+        # stehen (`early childhood IQ`), ein deutsches wird uebersetzt. Sonst
+        # zerlegt das Woerterbuch englische Phrasen in `early` und `academic`.
+        begriffe = {}
+        for feld in PICO_FELDER:
+            if _feld_ist_englisch(felder[feld]):
+                begriffe[feld] = [re.sub(r"\s+", " ", felder[feld]).strip(" .")]
+            else:
+                begriffe[feld] = _uebersetze_offline(felder[feld])
     begriffe = {feld: list(dict.fromkeys(werte or []))
                 for feld, werte in begriffe.items()}
     begriffe, doppelt = _begriffe_ohne_doppelte(begriffe)
@@ -1059,8 +1078,11 @@ def erzeuge_englische_suchstrategie(frage: str,
 
     eng = {feld: ", ".join(begriffe.get(feld, [])[:1]) for feld in PICO_FELDER}
     weit = {feld: ", ".join(begriffe.get(feld, [])) for feld in PICO_FELDER}
-    query_eng = fallback_query(pico_begriffe(eng)) if any(eng.values()) else ""
-    query_weit = fallback_query(pico_begriffe(weit)) if any(weit.values()) else ""
+    # Phrasen bleiben zusammen: `fallback_query` bekommt ganze Begriffe.
+    query_eng = (fallback_query({f: begriffe.get(f, [])[:1] for f in PICO_FELDER})
+                 if any(eng.values()) else "")
+    query_weit = (fallback_query({f: list(begriffe.get(f, [])) for f in PICO_FELDER})
+                  if any(weit.values()) else "")
     if deutsch and not any(eng.values()):
         hinweis = "keine englische Uebersetzung gefunden: PICO bitte auf Englisch "
         melde(hinweis)
@@ -1090,7 +1112,7 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
     `begriffe` traegt je Feld eine kommagetrennte Liste; der erste Begriff ist
     der Primaerbegriff.
     """
-    from .literature import fallback_query, pico_begriffe
+    from .literature import fallback_query
 
     alt = dict(strategie or {})
     neu = {feld: [teil.strip() for teil in str(begriffe.get(feld) or "").split(",")
@@ -1103,8 +1125,10 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
         "intervention_en": neu["intervention"],
         "comparison_en": neu["comparison"],
         "outcome_en": neu["outcome"],
-        "query_eng": fallback_query(pico_begriffe(eng)) if any(eng.values()) else "",
-        "query_weit": fallback_query(pico_begriffe(weit)) if any(weit.values()) else "",
+        "query_eng": (fallback_query({f: neu[f][:1] for f in PICO_FELDER})
+                      if any(eng.values()) else ""),
+        "query_weit": (fallback_query({f: neu[f] for f in PICO_FELDER})
+                       if any(weit.values()) else ""),
         "quelle": "bearbeitet",
     })
     return alt

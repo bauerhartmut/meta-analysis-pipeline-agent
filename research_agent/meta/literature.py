@@ -93,6 +93,29 @@ def pico_begriffe(pico: Optional[Dict[str, str]]) -> Dict[str, List[str]]:
     return aus
 
 
+def pico_phrasen(pico: Optional[Dict[str, str]]) -> Dict[str, List[str]]:
+    """Begriffe je PICO-Feld als ganze Phrasen, fuer die Suchabfrage.
+
+    Anders als `pico_begriffe` zerlegt diese Sicht die Eingabe nicht in
+    Einzelwoerter: `early childhood IQ` bleibt eine Phrase. Einzelwoerter wie
+    `early` oder `achievement` treffen fast jede randomisierte Studie (Lauf
+    20261213_174346: 285 Treffer, ueberwiegend fachfremd).
+    """
+    felder = ("population", "intervention", "comparison", "outcome")
+    aus: Dict[str, List[str]] = {}
+    for feld in felder:
+        roh = str((pico or {}).get(feld) or "")
+        werte: List[str] = []
+        for teil in re.split(r"[,;]", roh):
+            sauber = re.sub(r"\s+", " ", teil).strip(" .")
+            if len(sauber) < 4 or sauber.lower() in STOPPWOERTER:
+                continue
+            if sauber not in werte:
+                werte.append(sauber)
+        aus[feld] = werte
+    return aus
+
+
 def fallback_query(begriffe: Dict[str, List[str]],
                    mit_design: bool = True) -> str:
     """Suchabfrage aus den PICO-Woertern, ohne Modell.
@@ -142,8 +165,9 @@ async def baue_suchstring(llm, forschungsfrage: str,
     Eine Antwort ohne `OPEN_ACCESS` wird verworfen: der Lauf braucht freie
     Volltexte, sonst ist jede Extrahierung ein Abbruch.
     """
-    begriffe = pico_begriffe(pico)
-    ersatz = fallback_query(begriffe)
+    # Die Abfrage behaelt Phrasen zusammen; die Vorpruefung arbeitet weiter
+    # mit Einzelwoertern (`pico_begriffe`).
+    ersatz = fallback_query(pico_phrasen(pico))
     if llm is None:
         return {"query": ersatz, "quelle": "regel",
                 "hinweis": "kein Modell im Lauf: Abfrage aus den PICO-Woertern"}
@@ -432,7 +456,7 @@ def kandidaten_dict(response: Sequence[dict]) -> Dict[str, dict]:
 
 
 __all__ = [
-    "EPMC_REST", "abrufen", "pico_begriffe", "fallback_query",
+    "EPMC_REST", "abrufen", "pico_begriffe", "pico_phrasen", "fallback_query",
     "baue_suchstring", "baue_synonym_suchstring", "suche_zweistufig",
     "suche", "screening_regel", "hole_volltext", "kandidaten_dict",
 ]

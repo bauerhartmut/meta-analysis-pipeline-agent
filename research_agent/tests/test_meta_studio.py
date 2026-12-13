@@ -415,8 +415,24 @@ def test_doppelte_pico_gruppe_erscheint_nicht_zweimal():
     assert strategie["intervention_en"] == ["early childhood IQ",
                                             "early cognitive ability"]
     assert strategie["comparison_en"] == []
-    assert strategie["query_eng"].count('TITLE_ABS:"early"') == 1
+    assert strategie["query_eng"] == (
+        '(TITLE_ABS:"early childhood IQ") AND '
+        '(TITLE_ABS:"academic achievement") AND '
+        'PUB_TYPE:"Randomized Controlled Trial" AND OPEN_ACCESS:Y AND HAS_FT:Y')
     assert "comparison wiederholt" in strategie["hinweis"]
+
+
+def test_phrasen_bleiben_in_der_query_zusammen():
+    from research_agent.meta.literature import fallback_query, pico_phrasen
+    phrasen = pico_phrasen({"intervention": "early childhood IQ, cognitive ability",
+                            "comparison": "",
+                            "outcome": "academic achievement; school grades"})
+    assert phrasen["intervention"] == ["early childhood IQ", "cognitive ability"]
+    assert phrasen["outcome"] == ["academic achievement", "school grades"]
+    query = fallback_query(phrasen)
+    assert 'TITLE_ABS:"early childhood IQ"' in query
+    assert "TITLE_ABS:\"early\" " not in query
+    assert "OPEN_ACCESS:Y" in query and "HAS_FT:Y" in query
 
 
 def test_woerterbuch_entwurf_wird_frisch_abgeleitet(basis):
