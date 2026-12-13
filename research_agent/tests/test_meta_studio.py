@@ -595,3 +595,16 @@ def test_statuskarte_hat_kacheln_fuer_gefunden_und_geladen():
     html = studio_ui.seite()
     assert "st-gefunden" in html and "Studien gefunden" in html
     assert "st-geladen" in html and "davon heruntergeladen" in html
+
+
+def test_projektliste_findet_projekte_neben_der_basis(tmp_path):
+    # Das IQ-Projekt liegt in data/IQundSchule/<slug>, nicht in data/projekte.
+    basis = tmp_path / "data" / "projekte"
+    basis.mkdir(parents=True)
+    thema = tmp_path / "data" / "IQundSchule"
+    thema.mkdir()
+    direkt = projects.neues_projekt("Direkt", basis=basis)
+    daneben = projects.neues_projekt("Daneben", basis=thema)
+    slugs = {p["slug"] for p in projects.liste_projekte(basis)}
+    assert direkt["slug"] in slugs
+    assert daneben["slug"] in slugs

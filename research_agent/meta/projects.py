@@ -282,14 +282,31 @@ def oeffne_oder_anlegen(slug_oder_pfad, basis=None, name: str = "") -> dict:
 
 
 def liste_projekte(basis=None) -> List[dict]:
-    """Alle Projekte unter der Basis, zuletzt geaenderte zuerst."""
+    """Alle Projekte unter der Basis, zuletzt geaenderte zuerst.
+
+    Gesucht wird auch neben der Basis: das Studio legt Projekte ausserdem als
+    `data/<Thema>/<Projekt>` an (z. B. `data/IQundSchule/einfluss-von-iq-...`).
+    Ohne diesen Blick fehlte ein solches Projekt in der Liste, und es liess
+    sich nicht mehr oeffnen.
+    """
     aus: List[dict] = []
     basis_ordner = _ordner(basis)
     if not basis_ordner.is_dir():
         return aus
-    for ordner in sorted(basis_ordner.iterdir()):
+    kandidaten = list(sorted(basis_ordner.iterdir()))
+    for muster in ("*/" + PROJEKT_DATEI, "*/*/" + PROJEKT_DATEI):
+        for datei in sorted(basis_ordner.parent.glob(muster)):
+            if "laeufe" in datei.parts or "uploads" in datei.parts:
+                continue
+            kandidaten.append(datei.parent)
+    gesehen: set = set()
+    for ordner in kandidaten:
         if not (ordner / PROJEKT_DATEI).is_file():
             continue
+        schluessel = str(ordner.resolve()).lower()
+        if schluessel in gesehen:
+            continue
+        gesehen.add(schluessel)
         try:
             aus.append(lade_projekt(ordner, basis_ordner))
         except (FileNotFoundError, ValueError):
