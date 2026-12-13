@@ -589,3 +589,9 @@ def test_volltexte_und_gefunde_studien_werden_gezaehlt(tmp_path):
     kennzahlen = studio_ui._review_kennzahlen({"lauf_verzeichnis": str(lauf)})
     assert kennzahlen["volltexte"] == 2
     assert kennzahlen["gefunden"] == 4
+
+
+def test_statuskarte_hat_kacheln_fuer_gefunden_und_geladen():
+    html = studio_ui.seite()
+    assert "st-gefunden" in html and "Studien gefunden" in html
+    assert "st-geladen" in html and "davon heruntergeladen" in html

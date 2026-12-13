@@ -365,6 +365,8 @@ function statusRahmen() {
       <button class="btn" id="st-beenden" style="display:none">Lauf beenden</button></div>
     <div class="kacheln">
       ${kachel("st-studien", "Studien gelesen")}
+      ${kachel("st-gefunden", "Studien gefunden")}
+      ${kachel("st-geladen", "davon heruntergeladen")}
       ${kachel("st-dauer", "Laufzeit")}
       ${kachel("st-modus", "Modus")}
       ${kachel("st-modell", "Modell")}
@@ -406,17 +408,17 @@ function statusAktualisiere(s) {
   const balkenKlasse = "balken" + (z === "laeuft" ? " laeuft" : "");
   if (balken.className !== balkenKlasse) balken.className = balkenKlasse;
 
-  /* Waehrend der Suche nennt die Zeile, wie viele Studien gefunden sind und
-     wie viele davon schon heruntergeladen wurden; die Zahl der Studien steht
-     erst am Ende. */
-  const fortschritt = (z === "laeuft" && (s.gefunden || s.volltexte))
-    ? " · " + (s.gefunden || 0) + " Studien gefunden, "
-      + (s.volltexte || 0) + " davon heruntergeladen" : "";
-  setzeText("st-schritt", (s.schritt ? "Schritt: " + s.schritt
-    : "Noch kein Schritt. Ein Lauf startet die Suche.") + fortschritt);
+  setzeText("st-schritt", s.schritt ? "Schritt: " + s.schritt
+    : "Noch kein Schritt. Ein Lauf startet die Suche.");
   const logs = Array.isArray(s.logs) ? s.logs : [];
   setzeText("st-zuletzt", logs.length ? "Zuletzt: " + logs[logs.length - 1] : "");
   setzeText("st-studien", String(s.studien || 0));
+  /* Gefunden und heruntergeladen stehen als eigene Kacheln: die Studienzahl
+     selbst kommt erst am Ende eines Laufs. */
+  setzeText("st-gefunden", (s.gefunden === null || s.gefunden === undefined)
+    ? "–" : String(s.gefunden));
+  setzeText("st-geladen", (s.volltexte === null || s.volltexte === undefined)
+    ? "–" : String(s.volltexte));
   setzeText("st-dauer", (z === "laeuft" || z === "wartet")
     ? (dauerText(s.gestartet, null) || "–")
     : (dauerText(s.gestartet, s.beendet) || "–"));
