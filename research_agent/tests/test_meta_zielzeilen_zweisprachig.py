@@ -74,6 +74,25 @@ def test_modell_uebersetzt_einmal_und_der_cache_traegt(tmp_path):
     assert zweit["outcome_englisch"] == erst["outcome_englisch"]
 
 
+def test_englische_pico_kostet_keinen_modellaufruf():
+    modell = _Modell('{"outcome": ["academic achievement"]}')
+    pico_en = {"population": "school-age children",
+               "intervention": "early childhood IQ",
+               "comparison": "IQ", "outcome": "academic achievement"}
+    begriffe = asyncio.run(L.zweisprachige_begriffe(pico_en, modell))
+    assert modell.aufrufe == 0
+    assert begriffe["uebersetzung"][0] == "pico-englisch"
+    assert "academic" in begriffe["outcome_englisch"] or \
+        "academic achievement" in begriffe["outcome_englisch"]
+
+
+def test_deutsche_pico_erkennt_die_sprache():
+    assert L.sieht_deutsch_aus("Kinder im Schulalter")
+    assert L.sieht_deutsch_aus("frühkindlicher IQ")
+    assert not L.sieht_deutsch_aus("school-age children")
+    assert not L.sieht_deutsch_aus("academic achievement")
+
+
 def test_cache_gilt_nur_fuer_dieselbe_pico(tmp_path):
     cache = tmp_path / L.UEBERSETZUNG_CACHE
     asyncio.run(L.zweisprachige_begriffe(PICO, None, cache))

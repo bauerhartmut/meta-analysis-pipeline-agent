@@ -186,6 +186,27 @@ def _englisches_objekt(text: str) -> Dict[str, List[str]]:
     return {}
 
 
+# Woerter, die eine deutsche Formulierung verraten. Ein Suchlauf uebergibt die
+# PICO schon englisch (`_strategie_fuer_lauf`); dann waere jede Uebersetzung
+# ein bezahlter Aufruf ohne Wirkung.
+DEUTSCHE_WOERTER = frozenset("""
+der die das den dem des und oder mit ohne bei fuer für vom von zum zur
+im in am an auf aus ist sind nicht keine kein hoher hohe hohes
+kind kinder jugendliche schueler schüler schule schulleistung schulnoten
+schulabschluss fruehkindlicher frühkindlicher kognitive faehigkeiten
+fähigkeiten starke staerker stärker niedriger geringer patienten
+behandlung therapie wirksamkeit""".split())
+
+
+def sieht_deutsch_aus(text: str) -> bool:
+    """Deutsche Formulierung? Umlaute oder ein deutsches Funktionswort."""
+    roh = str(text or "").lower()
+    if re.search(r"[äöüß]", roh):
+        return True
+    return any(wort in DEUTSCHE_WOERTER
+               for wort in re.findall(r"[a-zäöüß]+", roh))
+
+
 def _liste_englisch(begriffe: Sequence[str]) -> List[str]:
     """Englische Fassungen aus der Wortliste; unbekannte Woerter bleiben weg."""
     aus: List[str] = []
@@ -241,6 +262,11 @@ async def englische_felder(pico: Optional[Dict[str, str]], llm=None,
         woerter = _liste_englisch(deutsch.get(feld) or [])
         if woerter:
             ersatz[feld] = woerter
+    if not any(sieht_deutsch_aus((pico or {}).get(feld)) for feld in PICO_FELDER):
+        return {"felder": {feld: list(deutsch.get(feld) or [])
+                           for feld in PICO_FELDER},
+                "quelle": "pico-englisch",
+                "hinweis": "die PICO ist schon englisch"}
     gespeichert = lese_uebersetzung(cache_pfad, pico)
     if gespeichert:
         return gespeichert
