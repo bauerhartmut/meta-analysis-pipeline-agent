@@ -797,6 +797,10 @@ DE_EN_EINZEL: Dict[str, Tuple[str, ...]] = {
     "schulabschlu": ("educational attainment", "high school graduation"),
     "schulleistung": ("academic achievement", "school achievement"),
     "schulnote": ("school grades", "grades"),
+    "schulnot": ("school grades", "grades"),
+    "schulnoten": ("school grades", "grades"),
+    "schulalter": ("school age",),
+    "schulabschl": ("educational attainment", "high school graduation"),
     "intelligenz": ("intelligence",),
     "iq": ("IQ", "intelligence"),
     "fr\u00fchkindlich": ("early childhood",),
@@ -978,6 +982,29 @@ def _uebersetzung_modell(llm, frage: str, pico: Dict[str, str]) -> Dict[str, Lis
     return _parse_uebersetzung(roh)
 
 
+def _begriffe_ohne_doppelte(begriffe: Dict[str, List[str]]
+                            ) -> Tuple[Dict[str, List[str]], List[str]]:
+    """Ein Feld leeren, dessen Begriffe mit einem frueheren Feld gleich sind.
+
+    Angezeigt wird damit genau das, was in der Query steht: eine doppelte
+    Gruppe erscheint nicht als zweiter Suchblock.
+    """
+    gesehen: set = set()
+    aus: Dict[str, List[str]] = {}
+    doppelt: List[str] = []
+    for feld in PICO_FELDER:
+        werte = [str(w).strip() for w in (begriffe.get(feld) or [])
+                 if str(w).strip()]
+        klein = {w.lower() for w in werte}
+        if klein and klein <= gesehen:
+            aus[feld] = []                 # steht schon in einem anderen Feld
+            doppelt.append(feld)
+            continue
+        gesehen |= klein
+        aus[feld] = werte
+    return aus, doppelt
+
+
 def _signatur(frage: str, pico: Dict[str, str]) -> str:
     roh = json.dumps({"frage": frage or "", "pico": pico or {}},
                      ensure_ascii=False, sort_keys=True)
@@ -1017,11 +1044,18 @@ def erzeuge_englische_suchstrategie(frage: str,
         begriffe = {feld: [teil.strip() for teil in
                            re.split(r"[,;]", felder[feld]) if teil.strip()]
                     for feld in PICO_FELDER}
+        quelle = "uebernommen"
     if not begriffe:
         begriffe = {feld: _uebersetze_offline(felder[feld])
                     for feld in PICO_FELDER}
     begriffe = {feld: list(dict.fromkeys(werte or []))
                 for feld, werte in begriffe.items()}
+    begriffe, doppelt = _begriffe_ohne_doppelte(begriffe)
+    if doppelt:
+        satz = "%s wiederholt einen anderen Block und faellt aus der Suche" % (
+            ", ".join(doppelt))
+        hinweis = (hinweis + " · " + satz) if hinweis else satz
+        melde(satz)
 
     eng = {feld: ", ".join(begriffe.get(feld, [])[:1]) for feld in PICO_FELDER}
     weit = {feld: ", ".join(begriffe.get(feld, [])) for feld in PICO_FELDER}
@@ -1074,6 +1108,32 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
         "quelle": "bearbeitet",
     })
     return alt
+
+
+def suchstrategie_fuer_anzeige(projekt: dict) -> dict:
+    """Englische Strategie fuer die Anzeige, abgeleitet aus deutscher These/PICO.
+
+    Das Studio zeigt die Begriffe sofort, ohne Knopf und ohne Netz: die
+    Ableitung nutzt nur das Woerterbuch. Eine gespeicherte Fassung gilt nur,
+    solange ihre Signatur zu These und PICO passt; eigene Begriffe des Nutzers
+    bleiben stehen.
+    """
+    frage = projekt.get("these") or ""
+    pico = {feld: str((projekt.get("pico") or {}).get(feld) or "")
+            for feld in PICO_FELDER}
+    gespeichert = dict(projekt.get("suchstrategie") or {})
+    if gespeichert.get("quelle") == "bearbeitet" and gespeichert.get("begriffe"):
+        return gespeichert                      # eigene Begriffe nicht ersetzen
+    # Eine Woerterbuch-Fassung wird frisch abgeleitet: so wirken neue
+    # Lexikon-Eintraege sofort und alte Reste verschwinden.
+    if (gespeichert.get("signatur") == _signatur(frage, pico)
+            and gespeichert.get("query_eng")
+            and gespeichert.get("quelle") in ("bearbeitet", "modell",
+                                              "uebernommen")):
+        return gespeichert
+    if not any(pico.values()):
+        return gespeichert                      # ohne PICO nichts zu ableiten
+    return erzeuge_englische_suchstrategie(frage, pico, mit_modell=False)
 
 
 def _trefferzahl(query: str, timeout: int = 30, versuche: int = 2) -> int:
@@ -1314,8 +1374,13 @@ def _strategie_fuer_lauf(projekt: dict, *, mit_modell: bool, llm,
         _log(status, "Suchstrategie: kein PICO - der Kern sucht mit der Frage")
         return frage, dict(pico)
     gespeichert = dict(projekt.get("suchstrategie") or {})
-    if (gespeichert.get("signatur") == _signatur(frage, pico)
-            and gespeichert.get("query_eng")):
+    # Nur eigene Begriffe oder eine Modellfassung wiederverwenden: eine
+    # Woerterbuch-Fassung aus der Anzeige wird mit Modell neu uebersetzt.
+    wiederverwendbar = (gespeichert.get("signatur") == _signatur(frage, pico)
+                        and gespeichert.get("query_eng")
+                        and (gespeichert.get("quelle") in ("bearbeitet", "modell")
+                             or not mit_modell))
+    if wiederverwendbar:
         strategie = gespeichert
         _log(status, "Suchstrategie: gespeicherte Fassung uebernommen (%s)"
              % (strategie.get("quelle") or "gespeichert"))

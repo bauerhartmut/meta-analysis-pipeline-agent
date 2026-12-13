@@ -524,8 +524,14 @@ async function ladeBerichte(slug) {
   } catch (fehler) { /* egal */ }
 }
 
+const QUELLEN = {lexikon: "aus der deutschen Beschreibung abgeleitet",
+                 modell: "vom Modell uebersetzt",
+                 uebernommen: "englische Eingabe uebernommen",
+                 bearbeitet: "von dir bearbeitet"};
+
 function zeigeStrategie(s) {
   s = s || {};
+  S.strategie = s;
   const begriffe = s.begriffe || {};
   ["population", "intervention", "comparison", "outcome"].forEach(f => {
     const feld = $("en-" + f);
@@ -535,11 +541,11 @@ function zeigeStrategie(s) {
   if ($("en-query-weit")) $("en-query-weit").value = s.query_weit || "";
   if (!$("strat-info")) return;
   if (!s.query_eng) {
-    $("strat-info").textContent = "Noch keine englische Strategie. Sie entsteht "
-      + "beim Start des Laufs oder mit 'Aus PICO erzeugen'.";
+    $("strat-info").textContent = "Noch keine englische Strategie. Fuelle oben "
+      + "These und PICO; daraus leitet das Studio die Begriffe ab.";
     return;
   }
-  let text = "Quelle: " + (s.quelle || "-");
+  let text = "Quelle: " + (QUELLEN[s.quelle] || s.quelle || "-");
   if (s.gewaehlt) text += " · gewaehlte Stufe: " + s.gewaehlt;
   if (s.treffer_eng !== null && s.treffer_eng !== undefined)
     text += " · Treffer eng: " + s.treffer_eng;
@@ -590,9 +596,10 @@ async function zeigeProjekt(slug) {
 
     <div class="card">
       <h2>Suchstrategie (englisch)</h2>
-      <div class="hinweis">Europe PMC traegt nur englische Titel. Diese
-        Begriffe gehen in die Suche. Der erste Begriff je Feld ist der
-        Primaerbegriff, weitere sind Synonyme.</div>
+      <div class="hinweis">Diese Begriffe leitet das Studio aus deiner
+        deutschen These und PICO ab; du kannst sie aendern. Europe PMC traegt
+        nur englische Titel. Der erste Begriff je Feld ist der Primaerbegriff,
+        weitere sind Synonyme.</div>
       <div class="grid">
         <div><label>Population (en)</label><input type="text" id="en-population"></div>
         <div><label>Intervention (en)</label><input type="text" id="en-intervention"></div>
@@ -604,7 +611,7 @@ async function zeigeProjekt(slug) {
       <label>Erweiterte Synonym-Query (Stufe 2)</label>
       <textarea id="en-query-weit" readonly></textarea>
       <div class="reihe" style="margin-top:.6rem">
-        <button class="btn blau" id="btn-strat-erzeugen">Aus PICO erzeugen</button>
+        <button class="btn blau" id="btn-strat-erzeugen">Aus These und PICO neu ableiten</button>
         <button class="btn primary" id="btn-strat-speichern">Begriffe speichern</button>
         <span class="hinweis" id="strat-hinweis"></span>
       </div>
@@ -656,6 +663,11 @@ async function zeigeProjekt(slug) {
                  outcome: $("p-outcome").value}})});
       $("speicher-hinweis").textContent = "Gespeichert.";
       setTimeout(() => { if ($("speicher-hinweis")) $("speicher-hinweis").textContent = ""; }, 2500);
+      // Neue deutsche Beschreibung: englische Begriffe gleich mit ableiten.
+      // Eigene Bearbeitungen bleiben stehen.
+      const alt = S.strategie || {};
+      if (!alt.query_eng || alt.quelle !== "bearbeitet")
+        await strategieSenden("erzeugen");
     } catch (fehler) { $("speicher-hinweis").textContent = fehler.message; }
   };
 
@@ -672,7 +684,8 @@ async function zeigeProjekt(slug) {
             outcome_en: $("en-outcome").value})});
       zeigeStrategie(antwort.suchstrategie);
       $("strat-hinweis").textContent = aktion === "erzeugen"
-        ? "Aus PICO erzeugt." : "Gespeichert. Der naechste Lauf nutzt diese Begriffe.";
+        ? "Aus These und PICO abgeleitet."
+        : "Gespeichert. Der naechste Lauf nutzt diese Begriffe.";
     } catch (fehler) { $("strat-hinweis").textContent = fehler.message; }
   };
   $("btn-strat-erzeugen").onclick = () => strategieSenden("erzeugen");
@@ -1142,7 +1155,9 @@ def _projekt_detail(slug_oder_pfad, basis=None, anlegen: bool = False) -> dict:
     projekt = lader(slug_oder_pfad, basis)
     return {"projekt": _projekt_kurz(projekt),
             "neu_angelegt": bool(projekt.get("neu_angelegt")),
-            "suchstrategie": projekt.get("suchstrategie") or {},
+            # Die englischen Begriffe werden aus der deutschen These/PICO
+            # abgeleitet, damit sie ohne Knopfdruck in der Anzeige stehen.
+            "suchstrategie": projects.suchstrategie_fuer_anzeige(projekt),
             "uploads": projects.projekt_dateien(projekt, "uploads"),
             "volltexte": projects.projekt_dateien(projekt, "volltexte"),
             "laeufe": list(projekt.get("laeufe") or []),

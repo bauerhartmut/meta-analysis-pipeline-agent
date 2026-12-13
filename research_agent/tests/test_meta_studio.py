@@ -360,3 +360,72 @@ def test_suchstrategie_wird_im_projekt_gespeichert(basis):
     erneut = projects.lade_projekt(projekt["pfad"])
     assert erneut["suchstrategie"]["deutsch"] is True
     assert erneut["suchstrategie"]["signatur"] == strategie["signatur"]
+
+
+def test_anzeige_leitet_englisch_aus_deutscher_pico_ab(basis):
+    projekt = projects.neues_projekt("Delir", basis=basis,
+                                     these="Senkt Dexmedetomidin das Delir?")
+    projekt = projects.konfiguriere(projekt["pfad"], pico=DE_PICO, basis=basis)
+    strategie = projects.suchstrategie_fuer_anzeige(projekt)
+    assert strategie["quelle"] == "lexikon"
+    assert strategie["query_eng"]
+    assert strategie["intervention_en"][0] == "dexmedetomidine"
+    # Die Anzeige leitet nur ab; gespeichert wird erst auf Knopfdruck.
+    assert not (projects.lade_projekt(projekt["pfad"]).get("suchstrategie") or {})
+
+
+def test_anzeige_behaelt_eigene_begriffe(basis):
+    projekt = projects.neues_projekt("Delir", basis=basis,
+                                     these="Senkt Dexmedetomidin das Delir?")
+    projekt = projects.konfiguriere(projekt["pfad"], pico=DE_PICO, basis=basis)
+    eigene = projects.strategie_aus_begriffen(
+        {"population": "adults", "intervention": "dexmedetomidine, precedex",
+         "comparison": "placebo", "outcome": "delirium"},
+        projects.erzeuge_englische_suchstrategie(
+            projekt["these"], DE_PICO, mit_modell=False))
+    projekt = projects.setze_suchstrategie(projekt["pfad"], eigene)
+    assert projects.suchstrategie_fuer_anzeige(projekt)["begriffe"]["intervention"] == [
+        "dexmedetomidine", "precedex"]
+
+
+def test_anzeige_erneuert_ableitung_bei_geaenderter_pico(basis):
+    projekt = projects.neues_projekt("Delir", basis=basis,
+                                     these="Senkt Dexmedetomidin das Delir?")
+    projekt = projects.konfiguriere(projekt["pfad"], pico=DE_PICO, basis=basis)
+    alt = projects.erzeuge_englische_suchstrategie(
+        projekt["these"], DE_PICO, mit_modell=False)
+    projekt = projects.setze_suchstrategie(projekt["pfad"], alt)
+    projekt = projects.konfiguriere(projekt["pfad"], pico={
+        "population": "Erwachsene nach Operation",
+        "intervention": "Ondansetron",
+        "comparison": "Placebo",
+        "outcome": "Uebelkeit"}, basis=basis)
+    neu = projects.suchstrategie_fuer_anzeige(projekt)
+    assert neu["signatur"] != alt["signatur"]
+    assert neu["query_eng"] != alt["query_eng"]
+
+
+def test_doppelte_pico_gruppe_erscheint_nicht_zweimal():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Wie stark beeinflusst fruehkindlicher IQ die Schulleistung?",
+        {"population": "Kinder",
+         "intervention": "fr\u00fchkindlicher IQ",
+         "comparison": "niedrigerer fr\u00fchkindlicher IQ",
+         "outcome": "Schulleistung"}, mit_modell=False)
+    assert strategie["intervention_en"] == ["early childhood IQ",
+                                            "early cognitive ability"]
+    assert strategie["comparison_en"] == []
+    assert strategie["query_eng"].count('TITLE_ABS:"early"') == 1
+    assert "comparison wiederholt" in strategie["hinweis"]
+
+
+def test_woerterbuch_entwurf_wird_frisch_abgeleitet(basis):
+    projekt = projects.neues_projekt("Delir", basis=basis,
+                                     these="Senkt Dexmedetomidin das Delir?")
+    projekt = projects.konfiguriere(projekt["pfad"], pico=DE_PICO, basis=basis)
+    alt = projects.erzeuge_englische_suchstrategie(
+        projekt["these"], DE_PICO, mit_modell=False)
+    alt["begriffe"]["population"] = ["adults", "Schulalter"]
+    projekt = projects.setze_suchstrategie(projekt["pfad"], alt)
+    frisch = projects.suchstrategie_fuer_anzeige(projekt)
+    assert "Schulalter" not in frisch["begriffe"]["population"]
