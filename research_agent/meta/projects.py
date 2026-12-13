@@ -36,6 +36,7 @@ Lauf-Protokoll, und die Zeile bleibt draussen.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 import json
 import os
 import re
@@ -43,6 +44,7 @@ import socket
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Callable, Dict, List, Optional, Tuple
@@ -130,6 +132,11 @@ def _ordner(basis: Optional[Path]) -> Path:
     return Path(basis) if basis else PROJEKTE_DIR
 
 
+def _ist_pfad(text: str) -> bool:
+    """Wahr fuer einen absoluten Pfad, falsch fuer einen Slug."""
+    return bool(text) and Path(text).is_absolute()
+
+
 def projekt_pfad(slug_oder_pfad, basis=None) -> Path:
     """Projektordner zu Slug, Pfad oder Projekt-Dict (ohne Existenzpruefung)."""
     if isinstance(slug_oder_pfad, dict):
@@ -137,6 +144,9 @@ def projekt_pfad(slug_oder_pfad, basis=None) -> Path:
     roh = str(slug_oder_pfad or "").strip()
     kandidat = Path(roh)
     if kandidat.is_dir() and (kandidat / PROJEKT_DATEI).is_file():
+        return kandidat
+    # Ein absoluter Pfad bleibt ein Pfad; nur ein Slug landet in der Basis.
+    if _ist_pfad(roh):
         return kandidat
     return _ordner(basis) / kandidat.name
 
@@ -155,6 +165,7 @@ def _standard_projekt(name: str, beschreibung: str = "",
         "these": "",
         "pico": {"population": "", "intervention": "", "comparison": "",
                  "outcome": ""},
+        "suchstrategie": {},
         "max_studien": 8,
         "modus": "hybrid",
         "schritte": dict(SCHRITT_STANDARD),
@@ -207,7 +218,7 @@ def neues_projekt(name: str, beschreibung: str = "", basis=None,
     """Legt einen Projektordner mit den vier Unterordnern an."""
     if not str(name or "").strip():
         raise ValueError("Projektname fehlt")
-    basis_ordner = _ordner(basis)
+    basis_ordner = _ordner(basis).resolve()
     basis_ordner.mkdir(parents=True, exist_ok=True)
     grund = slug(name)
     kennung, nummer = grund, 1
@@ -243,6 +254,31 @@ def lade_projekt(slug_oder_pfad, basis=None) -> dict:
     aus["pfad"] = str(ordner).replace("\\", "/")
     aus["slug"] = ordner.name
     return aus
+
+
+def oeffne_oder_anlegen(slug_oder_pfad, basis=None, name: str = "") -> dict:
+    """Laedt ein Projekt; fehlt der Ordner, wird er angelegt.
+
+    Ein fehlender Ordner ist hier kein Fehler: die Oberflaeche oeffnet ein
+    Projekt, das es noch nicht gibt, und legt es mit `projekt.json` und den
+    vier Unterordnern an. Das Ergebnis traegt dann `neu_angelegt: True`
+    (`angelegt` in `projekt.json` ist bereits der Zeitstempel).
+    """
+    if isinstance(slug_oder_pfad, dict):
+        slug_oder_pfad = (slug_oder_pfad.get("pfad")
+                          or slug_oder_pfad.get("slug") or "")
+    if not str(slug_oder_pfad or "").strip():
+        raise ValueError("Projektname fehlt")
+    ordner = Path(projekt_pfad(slug_oder_pfad, basis)).resolve()
+    if (ordner / PROJEKT_DATEI).is_file():
+        return lade_projekt(ordner, basis)
+    titel = str(name or "").strip() or ordner.name.replace("-", " ").strip()
+    for unter in UNTERORDNER:
+        (ordner / unter).mkdir(parents=True, exist_ok=True)
+    projekt = _standard_projekt(titel or "Projekt", "", ordner)
+    projekt = speichere_projekt(projekt)
+    projekt["neu_angelegt"] = True
+    return projekt
 
 
 def liste_projekte(basis=None) -> List[dict]:
@@ -520,9 +556,23 @@ def speichere_secrets(daten: dict, pfad=None) -> dict:
 
 
 def _key_aus_env(provider: str) -> str:
-    if provider == "hrz":
-        return str(os.environ.get("TUDAGPT_API_KEY") or "")
-    return ""
+    """Schluessel aus der Umgebung - oder aus der Konfiguration des Kerns.
+
+    Der Kern liest `TUDAGPT_API_KEY` ueber `config` (dort auch aus `.env`).
+    Das Studio nutzt denselben Wert, statt einen zweiten Schlüssel zu
+    verlangen; die Datei `data/.studio_secrets.json` hat Vorrang.
+    """
+    if provider != "hrz":
+        return ""
+    aus_env = str(os.environ.get("TUDAGPT_API_KEY") or "")
+    if aus_env:
+        return aus_env
+    try:
+        from .. import config as config_mod
+
+        return str(getattr(config_mod.get_config(), "tudagpt_api_key", "") or "")
+    except Exception:
+        return ""
 
 
 def aktiver_provider(pfad=None, schluessel: Optional[str] = None) -> dict:
@@ -554,7 +604,7 @@ def oeffentliche_einstellungen(pfad=None) -> dict:
            "env_key_hrz": bool(_key_aus_env("hrz"))}
     for schluessel in ("hrz", "eigene"):
         eintrag = dict(daten.get(schluessel) or {})
-        echt = str(eintrag.get("api_key") or "")
+        echt = str(eintrag.get("api_key") or "") or _key_aus_env(schluessel)
         aus[schluessel] = {
             "name": eintrag.get("name") or "",
             "base_url": eintrag.get("base_url") or "",
@@ -705,6 +755,394 @@ def freier_port(host: str = "127.0.0.1") -> int:
         return int(sock.getsockname()[1])
 
 
+# -------------------------------------------------------------- Suchstrategie
+# Der Kern sucht mit den PICO-Woertern. Europe PMC traegt nur englische Titel:
+# deutsche Eingaben finden dort fast nichts (gemessen: 1 gegen 294 Treffer).
+# Diese Stufe uebersetzt die Elemente, baut eine enge und eine weite Query und
+# prueft die Trefferzahl, bevor der Lauf startet.
+PICO_FELDER = ("population", "intervention", "comparison", "outcome")
+
+EUROPE_PMC_SUCHE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
+MINDEST_TREFFER = 3
+
+# Funktionswoerter und Allerweltsbegriffe: sie trennen keine Studien.
+DE_STOPP = frozenset("""
+ der die das den dem des ein eine einer eines einem einen und oder aber
+ bei beim vom von mit ohne nach vor aus fuer ueber unter ist sind war
+ werden wird wurde wurden hat haben hatte hoher hohe hohes hohen niedriger
+ niedrige niedriges niedrigeren stark starke starker starken schwer schwere
+ schweren schlimm schlimmer versus gegen rate raten studie studien suche
+ lauf frage
+""".split())
+
+# Deutscher Stamm -> englische Begriffe, der erste ist der Primaerbegriff.
+DE_EN_EINZEL: Dict[str, Tuple[str, ...]] = {
+    "delir": ("delirium",),
+    "delirium": ("delirium",),
+    "placebo": ("placebo",),
+    "dexmedetomidin": ("dexmedetomidine", "precedex"),
+    "dexmedetomidine": ("dexmedetomidine", "precedex"),
+    "ondansetron": ("ondansetron", "zofran"),
+    "ketamin": ("ketamine",),
+    "melatonin": ("melatonin",),
+    "koffein": ("caffeine",),
+    "propofol": ("propofol",),
+    "\u00fcbelkeit": ("nausea",),
+    "erbrechen": ("vomiting", "emesis"),
+    "schmerz": ("pain",),
+    "angst": ("anxiety",),
+    "depression": ("depression",),
+    "schlaf": ("sleep",),
+    "schulabschluss": ("educational attainment", "high school graduation"),
+    "schulabschlu": ("educational attainment", "high school graduation"),
+    "schulleistung": ("academic achievement", "school achievement"),
+    "schulnote": ("school grades", "grades"),
+    "intelligenz": ("intelligence",),
+    "iq": ("IQ", "intelligence"),
+    "fr\u00fchkindlich": ("early childhood",),
+    "kognitiv": ("cognitive",),
+    "f\u00e4higkeit": ("ability",),
+    "kind": ("children", "child"),
+    "jugendlich": ("adolescents", "adolescent"),
+    "erwachsen": ("adults", "adult"),
+    "patient": ("patients", "patient"),
+    "operation": ("surgery", "surgical"),
+    "narkose": ("anesthesia", "anaesthesia"),
+    "sterblichkeit": ("mortality",),
+    "komplikation": ("complications", "complication"),
+    "wirkung": ("efficacy", "effect"),
+    "dosis": ("dose", "dosing"),
+    "therapie": ("therapy", "treatment"),
+    "risiko": ("risk",),
+    "h\u00e4ufigkeit": ("incidence", "frequency"),
+    "schulabschlussquote": ("graduation rate",),
+}
+
+# Zusammengesetzte Begriffe: Stammfolge -> englische Begriffe (erster = primär).
+DE_EN_PHRASEN: Tuple[Tuple[Tuple[str, ...], Tuple[str, ...]], ...] = (
+    (("postoperativ", "delir"), ("postoperative delirium", "POD")),
+    (("postoperativ", "\u00fcbelkeit"), ("postoperative nausea and vomiting",
+                                         "PONV")),
+    (("postoperativ", "erbrechen"), ("postoperative nausea and vomiting",
+                                     "PONV")),
+    (("\u00fcbelkeit", "erbrechen"), ("postoperative nausea and vomiting",
+                                    "PONV")),
+    (("fr\u00fchkindlich", "iq"), ("early childhood IQ", "early cognitive ability")),
+    (("kognitiv", "f\u00e4higkeit"), ("cognitive ability", "cognitive function")),
+    (("schul", "abschluss"), ("educational attainment",
+                             "high school graduation")),
+    (("randomisiert", "studie"), ("randomized controlled trial", "RCT")),
+)
+
+
+def _stamm(wort: str) -> str:
+    """Grober deutscher Wortstamm fuer den Lexikonvergleich."""
+    w = str(wort or "").lower().strip("-.,;:()")
+    if w == "delirium":
+        return "delir"
+    for endung in ("ungen", "ung", "es", "en", "er", "em", "e", "s"):
+        if w.endswith(endung) and len(w) - len(endung) >= 4:
+            return w[:-len(endung)]
+    return w
+
+
+# Alle englischen Woerter des Lexikons: sie sind kein Deutsch-Beweis.
+ENGLISCHE_WOERTER = set()
+for _werte in DE_EN_EINZEL.values():
+    for _begriff in _werte:
+        ENGLISCHE_WOERTER.update(_begriff.lower().split())
+for _muster, _werte in DE_EN_PHRASEN:
+    for _begriff in _werte:
+        ENGLISCHE_WOERTER.update(_begriff.lower().split())
+
+
+def _ist_deutsch(*texte: str) -> bool:
+    """Deutsch erkannt an Umlauten, Funktionswoertern oder deutschen Staemmen.
+
+    Ein englisches Wort, das im Lexikon als Ziel steht, zaehlt nie als Beweis:
+    sonst gaelte `dexmedetomidine` als deutsch, weil `dexmedetomidin` ein
+    Schluessel ist.
+    """
+    text = " ".join(str(t or "") for t in texte).strip().lower()
+    if not text:
+        return False
+    if re.search(r"[\u00e4\u00f6\u00fc\u00df]", text):
+        return True
+    for wort in re.findall(r"[a-z]{2,}", text):
+        if wort in DE_STOPP:
+            return True
+        if wort in ENGLISCHE_WOERTER:
+            continue
+        if _stamm(wort) in DE_EN_EINZEL:
+            return True
+        if re.search(r"(ung|keit|heit|schaft|lich|isch)$", wort):
+            return True
+    return False
+
+
+def _uebersetze_offline(text: str) -> List[str]:
+    """Deutsche Begriffe ohne Modell ins Englische bringen.
+
+    Erst Phrasen (zwei oder drei Stämme), dann Einzelwoerter. Unbekannte
+    ASCII-Woerter bleiben stehen: das sind oft Wirkstoffnamen. Alles andere
+    faellt weg, damit kein deutscher Rest in die Abfrage rutscht.
+    """
+    roh = re.findall(r"[A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df][A-Za-z\u00c4\u00d6\u00dc\u00e4\u00f6\u00fc\u00df\-]{1,}",
+                     str(text or ""))
+    woerter = [(w, _stamm(w)) for w in roh]
+    aus: List[str] = []
+    i = 0
+    while i < len(woerter):
+        treffer = None
+        for laenge in (3, 2):
+            if i + laenge > len(woerter):
+                continue
+            folge = tuple(woerter[i + k][1] for k in range(laenge))
+            for muster, begriffe in DE_EN_PHRASEN:
+                if folge == muster:
+                    treffer = (laenge, begriffe)
+                    break
+            if treffer:
+                break
+        if treffer:
+            for begriff in treffer[1]:
+                if begriff not in aus:
+                    aus.append(begriff)
+            i += treffer[0]
+            continue
+        wort, stamm = woerter[i]
+        i += 1
+        if wort.lower() in DE_STOPP or stamm in DE_STOPP:
+            continue
+        eintrag = DE_EN_EINZEL.get(stamm) or DE_EN_EINZEL.get(wort.lower())
+        if eintrag:
+            for begriff in eintrag:
+                if begriff not in aus:
+                    aus.append(begriff)
+            continue
+        if re.fullmatch(r"[A-Za-z][A-Za-z\-]{1,}", wort) and (
+                len(wort) >= 4 or wort.isupper()):
+            if wort not in aus:
+                aus.append(wort)
+    return aus
+
+
+def _parse_uebersetzung(roh: str) -> Dict[str, List[str]]:
+    """JSON-Antwort des Modells lesen und pruefen."""
+    text = re.sub(r"```[a-z]*", " ", str(roh or "")).strip()
+    start, ende = text.find("{"), text.rfind("}")
+    if start < 0 or ende <= start:
+        raise ValueError("kein JSON in der Antwort")
+    daten = json.loads(text[start:ende + 1])
+    if not isinstance(daten, dict):
+        raise ValueError("JSON ist kein Objekt")
+    aus: Dict[str, List[str]] = {}
+    for feld in PICO_FELDER:
+        wert = daten.get(feld)
+        if wert is None:
+            wert = daten.get(feld + "_en")
+        if isinstance(wert, str):
+            wert = re.split(r"[,;]", wert)
+        begriffe: List[str] = []
+        for eintrag in (wert or []):
+            sauber = str(eintrag or "").strip().strip('"').strip()
+            if not sauber or len(sauber) > 80:
+                continue
+            if re.search(r"[\u00e4\u00f6\u00fc\u00df]", sauber.lower()):
+                continue          # deutscher Rest: nicht in die Abfrage
+            if sauber.lower() not in [b.lower() for b in begriffe]:
+                begriffe.append(sauber)
+        aus[feld] = begriffe[:4]
+    if not aus.get("intervention") or not aus.get("outcome"):
+        raise ValueError("Intervention oder Outcome fehlt")
+    return aus
+
+
+def _uebersetzung_modell(llm, frage: str, pico: Dict[str, str]) -> Dict[str, List[str]]:
+    """Ein Modellaufruf: deutsche PICO-Elemente samt Synonymen auf Englisch."""
+    pico_text = "\n".join("%s: %s" % (feld, pico.get(feld) or "-")
+                          for feld in PICO_FELDER)
+    messages = [
+        {"role": "system", "content": (
+            "You turn the PICO elements of a medical review question into "
+            "English search terms. Answer with JSON only, no explanation.")},
+        {"role": "user", "content": (
+            "Question: %s\n%s\n\nReturn exactly this JSON shape: "
+            "{\"population\": [\"...\"], \"intervention\": [\"...\"], "
+            "\"comparison\": [\"...\"], \"outcome\": [\"...\"]}\n"
+            "Put the primary English term first and up to three English "
+            "synonyms after it. Use English only, no German words, terms of "
+            "one to four words." % (frage or "-", pico_text))},
+    ]
+    roh = asyncio.run(llm.chat(messages, temperature=0.1, max_tokens=400))
+    return _parse_uebersetzung(roh)
+
+
+def _signatur(frage: str, pico: Dict[str, str]) -> str:
+    roh = json.dumps({"frage": frage or "", "pico": pico or {}},
+                     ensure_ascii=False, sort_keys=True)
+    return hashlib.sha1(roh.encode("utf-8")).hexdigest()[:16]
+
+
+def erzeuge_englische_suchstrategie(frage: str,
+                                    pico: Optional[Dict[str, str]],
+                                    mit_modell: bool = True, llm=None,
+                                    log: Optional[Callable[[str], None]] = None
+                                    ) -> dict:
+    """Deutsche These und PICO in eine englische Suchstrategie bringen.
+
+    Ergebnis traegt die englischen Begriffe (`population_en` ...), eine enge
+    Primaer-Query (`query_eng`) und eine erweiterte Synonym-Query
+    (`query_weit`). Ohne Modell arbeitet ein lokales Fachwoerterbuch; das ist
+    der Offline-Fallback.
+    """
+    from .literature import fallback_query, pico_begriffe
+
+    melde = log or (lambda text: None)
+    felder = {feld: str((pico or {}).get(feld) or "").strip()
+              for feld in PICO_FELDER}
+    deutsch = _ist_deutsch(frage, *felder.values())
+    begriffe: Dict[str, List[str]] = {}
+    quelle, hinweis = "lexikon", ""
+    if mit_modell and llm is not None and any(felder.values()):
+        try:
+            begriffe = _uebersetzung_modell(llm, frage, felder)
+            quelle = "modell"
+        except Exception as exc:      # sichtbar machen, dann Lexikon nutzen
+            hinweis = "Modelluebersetzung fehlgeschlagen (%r): Lexikon genutzt" % (
+                exc,)
+            melde(hinweis)
+    if not begriffe and not deutsch:
+        # Schon englisch: die Felder unveraendert uebernehmen, nichts raten.
+        begriffe = {feld: [teil.strip() for teil in
+                           re.split(r"[,;]", felder[feld]) if teil.strip()]
+                    for feld in PICO_FELDER}
+    if not begriffe:
+        begriffe = {feld: _uebersetze_offline(felder[feld])
+                    for feld in PICO_FELDER}
+    begriffe = {feld: list(dict.fromkeys(werte or []))
+                for feld, werte in begriffe.items()}
+
+    eng = {feld: ", ".join(begriffe.get(feld, [])[:1]) for feld in PICO_FELDER}
+    weit = {feld: ", ".join(begriffe.get(feld, [])) for feld in PICO_FELDER}
+    query_eng = fallback_query(pico_begriffe(eng)) if any(eng.values()) else ""
+    query_weit = fallback_query(pico_begriffe(weit)) if any(weit.values()) else ""
+    if deutsch and not any(eng.values()):
+        hinweis = "keine englische Uebersetzung gefunden: PICO bitte auf Englisch "
+        melde(hinweis)
+    return {
+        "signatur": _signatur(frage, felder),
+        "deutsch": deutsch,
+        "quelle": quelle,
+        "hinweis": hinweis,
+        "frage_en": "",
+        "pico_original": dict(felder),
+        "pico_en": eng,
+        "pico_weit": weit,
+        "begriffe": begriffe,
+        "population_en": begriffe.get("population", []),
+        "intervention_en": begriffe.get("intervention", []),
+        "comparison_en": begriffe.get("comparison", []),
+        "outcome_en": begriffe.get("outcome", []),
+        "query_eng": query_eng,
+        "query_weit": query_weit,
+    }
+
+
+def strategie_aus_begriffen(begriffe: Dict[str, str],
+                            strategie: Optional[dict] = None) -> dict:
+    """Suchstrategie aus bearbeiteten Begriffen neu bauen (ohne Netz, ohne Modell).
+
+    `begriffe` traegt je Feld eine kommagetrennte Liste; der erste Begriff ist
+    der Primaerbegriff.
+    """
+    from .literature import fallback_query, pico_begriffe
+
+    alt = dict(strategie or {})
+    neu = {feld: [teil.strip() for teil in str(begriffe.get(feld) or "").split(",")
+                  if teil.strip()] for feld in PICO_FELDER}
+    eng = {feld: ", ".join(neu[feld][:1]) for feld in PICO_FELDER}
+    weit = {feld: ", ".join(neu[feld]) for feld in PICO_FELDER}
+    alt.update({
+        "pico_en": eng, "pico_weit": weit, "begriffe": neu,
+        "population_en": neu["population"],
+        "intervention_en": neu["intervention"],
+        "comparison_en": neu["comparison"],
+        "outcome_en": neu["outcome"],
+        "query_eng": fallback_query(pico_begriffe(eng)) if any(eng.values()) else "",
+        "query_weit": fallback_query(pico_begriffe(weit)) if any(weit.values()) else "",
+        "quelle": "bearbeitet",
+    })
+    return alt
+
+
+def _trefferzahl(query: str, timeout: int = 30, versuche: int = 2) -> int:
+    """Trefferzahl einer Europe-PMC-Abfrage (nur die Zahl, kein Datensatz)."""
+    if not str(query or "").strip():
+        return 0
+    ziel = EUROPE_PMC_SUCHE + "?" + urllib.parse.urlencode(
+        {"query": query, "format": "json", "pageSize": 1})
+    letzter: Optional[Exception] = None
+    for i in range(max(1, versuche)):
+        anfrage = urllib.request.Request(
+            ziel, headers={"User-Agent": "meta-analysis-studio/1.0"})
+        try:
+            with urllib.request.urlopen(anfrage, timeout=timeout) as antwort:
+                daten = json.loads(antwort.read().decode("utf-8"))
+            return int(daten.get("hitCount") or 0)
+        except Exception as exc:      # Netzfehler: erneut, dann sichtbar scheitern
+            letzter = exc
+            time.sleep(1.5 * (i + 1))
+    raise RuntimeError("Trefferzahl nicht abrufbar: %r" % (letzter,))
+
+
+def waehle_suchstrategie(strategie: dict, zaehle=None,
+                         mindest: int = MINDEST_TREFFER,
+                         log: Optional[Callable[[str], None]] = None) -> dict:
+    """Stufe 1 eng, bei zu wenig Treffern Stufe 2 mit Synonymen.
+
+    `zaehle` ist fuer Tests austauschbar. Netzfehler sind kein Grund fuer
+    einen Abbruch: dann bleibt die enge Query.
+    """
+    zaehle = zaehle or _trefferzahl
+    melde = log or (lambda text: None)
+    aus = dict(strategie or {})
+    aus.update({"gewaehlt": "eng", "pico_aktiv": aus.get("pico_en") or {},
+                "query": aus.get("query_eng") or "", "treffer_eng": None,
+                "treffer_weit": None, "stufen": []})
+    try:
+        aus["treffer_eng"] = int(zaehle(aus["query"]))
+    except Exception as exc:
+        aus["stufen"].append("Trefferpruefung eng fehlgeschlagen (%r)" % (exc,))
+        melde("Suchstrategie: Trefferpruefung fehlgeschlagen (%r) - eng bleibt"
+              % (exc,))
+        return aus
+    aus["stufen"].append("eng: %d Treffer" % aus["treffer_eng"])
+    if aus["treffer_eng"] >= int(mindest) or not aus.get("query_weit"):
+        return aus
+    if aus["query_weit"] == aus["query"]:
+        return aus
+    try:
+        aus["treffer_weit"] = int(zaehle(aus["query_weit"]))
+    except Exception as exc:
+        aus["stufen"].append("Trefferpruefung weit fehlgeschlagen (%r)" % (exc,))
+        melde("Suchstrategie: Synonym-Query nicht pruefbar (%r) - eng bleibt"
+              % (exc,))
+        return aus
+    aus["stufen"].append("weit: %d Treffer" % aus["treffer_weit"])
+    if aus["treffer_weit"] > aus["treffer_eng"]:
+        aus.update({"gewaehlt": "weit", "pico_aktiv": aus.get("pico_weit") or {},
+                    "query": aus["query_weit"]})
+    return aus
+
+
+def setze_suchstrategie(slug_oder_pfad, strategie: dict, basis=None) -> dict:
+    """Suchstrategie im Projekt ablegen (fuer die Anzeige im Studio)."""
+    projekt = lade_projekt(slug_oder_pfad, basis)
+    projekt["suchstrategie"] = dict(strategie or {})
+    return speichere_projekt(projekt)
+
+
 # -------------------------------------------------------------------- Laeufe
 _LAEUFE: Dict[str, dict] = {}
 _LOCK = threading.RLock()
@@ -715,7 +1153,7 @@ def _leerer_status(projekt: dict) -> dict:
             "lauf_verzeichnis": "", "zustand": "leerlauf", "schritt": "",
             "studien": 0, "review_url": "", "gestartet": "", "beendet": "",
             "ergebnis": {}, "fehler": "", "logs": [], "modus": "",
-            "konfiguration": {}, "uploads": [],
+            "konfiguration": {}, "uploads": [], "suchstrategie": {},
             "schritte": dict(projekt.get("schritte") or SCHRITT_STANDARD)}
 
 
@@ -862,6 +1300,65 @@ def _konfiguriere(projekt: dict, status: dict) -> dict:
     return provider
 
 
+def _strategie_fuer_lauf(projekt: dict, *, mit_modell: bool, llm,
+                         status: dict) -> Tuple[str, Dict[str, str]]:
+    """Englische Suchstrategie bestimmen, Treffer pruefen, im Projekt ablegen.
+
+    Eine gespeicherte Fassung mit gleicher Signatur wird wiederverwendet:
+    eigene Begriffe bleiben so erhalten, und es kostet keinen Modellaufruf.
+   """
+    frage = projekt.get("these") or ""
+    pico = {feld: str((projekt.get("pico") or {}).get(feld) or "")
+            for feld in PICO_FELDER}
+    if not any(pico.values()):
+        _log(status, "Suchstrategie: kein PICO - der Kern sucht mit der Frage")
+        return frage, dict(pico)
+    gespeichert = dict(projekt.get("suchstrategie") or {})
+    if (gespeichert.get("signatur") == _signatur(frage, pico)
+            and gespeichert.get("query_eng")):
+        strategie = gespeichert
+        _log(status, "Suchstrategie: gespeicherte Fassung uebernommen (%s)"
+             % (strategie.get("quelle") or "gespeichert"))
+    else:
+        strategie = erzeuge_englische_suchstrategie(
+            frage, pico, mit_modell=mit_modell, llm=llm,
+            log=lambda text: _log(status, text))
+        _log(status, "Suchstrategie: %s (%s)"
+             % ("deutsch erkannt, uebersetzt" if strategie.get("deutsch")
+                else "bereits englisch", strategie.get("quelle") or "-"))
+    auswahl = waehle_suchstrategie(
+        strategie, log=lambda text: _log(status, text))
+    if auswahl.get("query_eng"):
+        _log(status, "Query eng (%s Treffer): %s"
+             % (auswahl.get("treffer_eng"), auswahl.get("query_eng")))
+    if auswahl.get("treffer_weit") is not None:
+        _log(status, "Query weit (%s Treffer): %s"
+             % (auswahl.get("treffer_weit"), strategie.get("query_weit")))
+    if auswahl.get("gewaehlt") == "weit":
+        _log(status, "Stufe 1 unter %d Treffern: Synonym-Query wird genutzt"
+             % MINDEST_TREFFER)
+    for schluessel in ("treffer_eng", "treffer_weit", "gewaehlt", "query",
+                       "stufen"):
+        strategie[schluessel] = auswahl.get(schluessel)
+    status["suchstrategie"] = {k: strategie.get(k) for k in (
+        "deutsch", "quelle", "hinweis", "pico_en", "pico_weit", "begriffe",
+        "query_eng", "query_weit", "treffer_eng", "treffer_weit", "gewaehlt",
+        "query", "stufen", "signatur")}
+    try:
+        setze_suchstrategie(projekt.get("pfad") or projekt.get("slug"),
+                            strategie)
+        projekt["suchstrategie"] = strategie
+    except (OSError, ValueError) as exc:
+        _log(status, "Suchstrategie nicht gespeichert (%r)" % (exc,))
+    pico_aktiv = dict(auswahl.get("pico_aktiv") or strategie.get("pico_en") or {})
+    if any(pico_aktiv.values()):
+        pico_aktiv = {feld: str(pico_aktiv.get(feld) or "") for feld in PICO_FELDER}
+        _log(status, "PICO fuer die Suche: " + "; ".join(
+            "%s=%s" % (feld, pico_aktiv.get(feld) or "-") for feld in PICO_FELDER))
+        return frage, pico_aktiv
+    return frage, dict(pico)
+
+
 def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
     """Der volle Kern-Lauf mit Europe-PMC-Suche."""
     from .orchestrator import run_autonomous_meta_analysis
@@ -888,8 +1385,10 @@ def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
     status["schritt"] = "Suche und Screening"
     _log(status, "Suchlauf: Europe PMC, hoechstens %d Studien"
          % int(projekt.get("max_studien") or 8))
+    frage, pico_fuer_lauf = _strategie_fuer_lauf(
+        projekt, mit_modell=mit_modell, llm=llm, status=status)
     ergebnis = asyncio.run(run_autonomous_meta_analysis(
-        projekt.get("these") or "", dict(projekt.get("pico") or {}),
+        frage, pico_fuer_lauf,
         lauf_dir, max_studien=int(projekt.get("max_studien") or 8),
         mit_modell=mit_modell,
         mit_r=bool(schritte.get("r_metafor_abgleich")), modus=modus,
@@ -1210,6 +1709,9 @@ __all__ = [
     "PROJEKTE_DIR", "NACHBAU_DIR", "SECRETS_DATEI", "PROJEKT_DATEI",
     "SCHRITTE", "SCHRITT_KEYS", "SCHRITT_STANDARD", "MODI", "MODUS_TEXTE",
     "HRZ_BASE", "HRZ_MODELLE", "slug", "neues_projekt", "lade_projekt",
+    "oeffne_oder_anlegen", "erzeuge_englische_suchstrategie",
+    "strategie_aus_begriffen", "waehle_suchstrategie",
+    "setze_suchstrategie", "MINDEST_TREFFER",
     "speichere_projekt", "liste_projekte", "projekt_dateien",
     "entdeckte_laeufe", "konfiguriere", "speichere_upload",
     "importiere_uploads", "standard_einstellungen", "maskiere", "lade_secrets",

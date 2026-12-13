@@ -247,3 +247,116 @@ def test_cli_studio_befehl_startet_die_oberflaeche(monkeypatch):
     monkeypatch.setattr(studio_ui, "starte", fake_starte)
     assert cli.main(["studio", "--port", "8799"]) == 0
     assert aufrufe["port"] == 8799
+
+
+# ------------------------------------------------------- Suchstrategie DE -> EN
+DE_PICO = {
+    "population": "Erwachsene nach Operation",
+    "intervention": "Dexmedetomidin",
+    "comparison": "Placebo",
+    "outcome": "postoperatives Delir",
+}
+
+
+def test_suchstrategie_uebersetzt_deutsch_ohne_modell():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    assert strategie["deutsch"] is True
+    assert strategie["quelle"] == "lexikon"
+    assert strategie["intervention_en"][0] == "dexmedetomidine"
+    assert "precedex" in strategie["intervention_en"]
+    assert strategie["outcome_en"][0] == "postoperative delirium"
+    assert "POD" in strategie["outcome_en"]
+    assert 'TITLE_ABS:"dexmedetomidine"' in strategie["query_eng"]
+    assert "precedex" not in strategie["query_eng"]
+    assert "precedex" in strategie["query_weit"]
+    assert strategie["query_eng"] != strategie["query_weit"]
+
+
+def test_suchstrategie_laesst_englische_eingaben_stehen():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Does dexmedetomidine reduce delirium?",
+        {"population": "adults", "intervention": "dexmedetomidine",
+         "comparison": "placebo", "outcome": "postoperative delirium"},
+        mit_modell=False)
+    assert strategie["deutsch"] is False
+    assert strategie["intervention_en"] == ["dexmedetomidine"]
+    assert strategie["outcome_en"] == ["postoperative delirium"]
+
+
+def test_synonym_fallback_wenn_stufe_eins_zu_wenig_treffer_hat():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    gesehen = []
+
+    def zaehle(query):
+        gesehen.append(query)
+        return 0 if "precedex" not in query else 41
+
+    gewaehlt = projects.waehle_suchstrategie(strategie, zaehle=zaehle)
+    assert gewaehlt["gewaehlt"] == "weit"
+    assert gewaehlt["treffer_eng"] == 0
+    assert gewaehlt["treffer_weit"] == 41
+    assert gesehen == [strategie["query_eng"], strategie["query_weit"]]
+    assert gewaehlt["query"] == strategie["query_weit"]
+    assert "precedex" in gewaehlt["pico_aktiv"]["intervention"]
+
+
+def test_enge_query_bleibt_bei_genug_treffern():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    gesehen = []
+
+    def zaehle(query):
+        gesehen.append(query)
+        return 12
+
+    gewaehlt = projects.waehle_suchstrategie(strategie, zaehle=zaehle)
+    assert gewaehlt["gewaehlt"] == "eng"
+    assert gewaehlt["treffer_eng"] == 12
+    assert gesehen == [strategie["query_eng"]]
+    assert gewaehlt["query"] == strategie["query_eng"]
+
+
+def test_trefferpruefung_ohne_netz_behaelt_die_enge_query():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    meldungen = []
+
+    def zaehle(query):
+        raise RuntimeError("kein Netz")
+
+    gewaehlt = projects.waehle_suchstrategie(strategie, zaehle=zaehle,
+                                             log=meldungen.append)
+    assert gewaehlt["gewaehlt"] == "eng"
+    assert gewaehlt["treffer_eng"] is None
+    assert any("fehlgeschlagen" in m for m in meldungen)
+
+
+def test_bearbeitete_begriffe_bauen_die_query_neu():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    neu = projects.strategie_aus_begriffen(
+        {"population": "adults", "intervention": "dexmedetomidine, precedex",
+         "comparison": "placebo", "outcome": "delirium"}, strategie)
+    assert neu["quelle"] == "bearbeitet"
+    assert neu["intervention_en"] == ["dexmedetomidine", "precedex"]
+    assert "precedex" in neu["query_weit"]
+    assert "precedex" not in neu["query_eng"]
+
+
+def test_suchstrategie_wird_im_projekt_gespeichert(basis):
+    projekt = projects.neues_projekt("Delir", basis=basis,
+                                     these="Senkt Dexmedetomidin das Delir?")
+    strategie = projects.erzeuge_englische_suchstrategie(
+        projekt["these"], DE_PICO, mit_modell=False)
+    gespeichert = projects.setze_suchstrategie(projekt["pfad"], strategie)
+    assert gespeichert["suchstrategie"]["query_eng"] == strategie["query_eng"]
+    erneut = projects.lade_projekt(projekt["pfad"])
+    assert erneut["suchstrategie"]["deutsch"] is True
+    assert erneut["suchstrategie"]["signatur"] == strategie["signatur"]

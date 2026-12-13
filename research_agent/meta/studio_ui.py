@@ -23,10 +23,12 @@ from __future__ import annotations
 
 import json
 import threading
+import urllib.error
+import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Callable, Dict, Optional
-from urllib.parse import parse_qs
+from urllib.parse import parse_qs, unquote
 
 from . import projects
 from .review_upload import zerlege_multipart
@@ -114,14 +116,59 @@ textarea { min-height:4.5rem; resize:vertical; }
 pre.bericht { background:#0a1016; border:1px solid var(--line);
   border-radius:8px; padding:.7rem .8rem; font-size:.78rem;
   white-space:pre-wrap; max-height:70vh; overflow:auto; }
+/* Live-Status: Bewegung zeigt nur den Zustand, der Text sagt dasselbe. */
+@keyframes puls { 0% { box-shadow:0 0 0 0 rgba(47,158,107,.5); }
+  70% { box-shadow:0 0 0 9px rgba(47,158,107,0); }
+  100% { box-shadow:0 0 0 0 rgba(47,158,107,0); } }
+@keyframes streifen { from { background-position:0 0; }
+  to { background-position:32px 0; } }
+@keyframes dreh { to { transform:rotate(360deg); } }
+@keyframes einblenden { from { opacity:0; transform:translateY(3px); }
+  to { opacity:1; transform:none; } }
+.dot { width:9px; height:9px; border-radius:50%; background:var(--muted);
+  display:inline-block; flex:none; }
+.dot.laeuft { background:var(--accent); animation:puls 1.6s infinite; }
+.dot.wartet { background:var(--accent2); animation:puls 2.2s infinite; }
+.dot.fertig { background:var(--accent); }
+.dot.fehler, .dot.abgebrochen { background:var(--bad); }
+.kopf { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; }
+.kopf .zustand { font-weight:600; }
+.balken { height:8px; border-radius:999px; background:#0d141a;
+  border:1px solid var(--line); overflow:hidden; margin:.6rem 0 .35rem; }
+.balken .fuell { height:100%; width:0; border-radius:999px;
+  background:linear-gradient(90deg,#2f9e6b,#3b82f6);
+  transition:width .8s ease; }
+.balken.laeuft .fuell { background-image:repeating-linear-gradient(120deg,
+  rgba(255,255,255,.20) 0 8px,transparent 8px 16px);
+  background-size:32px 100%; animation:streifen 1.1s linear infinite; }
+.pillen { display:flex; gap:.3rem; flex-wrap:wrap; margin:.2rem 0 .5rem; }
+.pille { font-size:.7rem; padding:.12rem .45rem; border-radius:999px;
+  border:1px solid var(--line); color:var(--muted); }
+.pille.fertig { color:#bfe9d1; border-color:#2f6b4c; }
+.pille.tut { color:#04121f; background:var(--accent);
+  border-color:var(--accent); font-weight:600; }
+.ring { width:13px; height:13px; border-radius:50%; display:inline-block;
+  border:2px solid #2a3641; border-top-color:var(--accent);
+  animation:dreh .9s linear infinite; vertical-align:-2px; }
+.kacheln { display:grid; gap:.5rem; grid-template-columns:repeat(4,1fr);
+  margin:.6rem 0 .2rem; }
+.kachel { background:#0d141a; border:1px solid var(--line);
+  border-radius:8px; padding:.45rem .55rem; }
+.kachel .zahl { font-size:1.15rem; font-weight:600; overflow:hidden;
+  text-overflow:ellipsis; white-space:nowrap; }
+.kachel .titel { font-size:.7rem; color:var(--muted); }
+.kachel .zusatz { font-size:.7rem; color:var(--muted); }
+.log-zeile { animation:einblenden .3s ease-out; }
 @media (max-width: 820px) {
   .grid, .grid.drei { grid-template-columns:1fr; }
+  .kacheln { grid-template-columns:1fr 1fr; }
 }
 """
 
 JS = r"""
 const S = {projekte: [], projekt: null, status: null, config: null,
-           meta: null, ansicht: "projekte", timer: null, modelle: []};
+           meta: null, ansicht: "projekte", timer: null, modelle: [],
+           neuGeoeffnet: {}, logAnzahl: 0, logLauf: ""};
 
 const $ = (id) => document.getElementById(id);
 const esc = (t) => String(t === null || t === undefined ? "" : t)
@@ -149,8 +196,31 @@ function projektKarte(p) {
       <div class="klein muted">${esc(p.beschreibung || "ohne Beschreibung")}
         · ${esc(p.modus)} · max. ${esc(p.max_studien)} Studien · ${esc(p.slug)}</div>
     </div>
-    <button class="btn blau" data-oeffnen="${esc(p.slug)}">Oeffnen</button></li>`;
+    <button class="btn blau" data-oeffnen="${esc(p.pfad || p.slug)}">Oeffnen</button></li>`;
 }
+
+/* Fertige Beispiele: dichotome 2x2-Endpunkte aus RCTs, also das, was der
+   Statistik-Kern poolt. Ein Klick legt Projekt, These und PICO an. */
+const PRESETS = [
+  {name: "Dexmedetomidin vs. Placebo bei postoperativem Delirium",
+   text: "RCT, dichotomer Endpunkt: Delir ja/nein je Arm",
+   these: "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir bei Erwachsenen nach Operation?",
+   pico: {population: "Erwachsene nach Operation",
+          intervention: "Dexmedetomidin", comparison: "Placebo",
+          outcome: "postoperatives Delir"}},
+  {name: "Ondansetron vs. Placebo bei PONV",
+   text: "RCT, dichotomer Endpunkt: Uebelkeit und Erbrechen je Arm",
+   these: "Senkt Ondansetron gegen Placebo die Rate an postoperativer Uebelkeit und Erbrechen?",
+   pico: {population: "Erwachsene nach Operation",
+          intervention: "Ondansetron", comparison: "Placebo",
+          outcome: "postoperative Uebelkeit und Erbrechen"}},
+  {name: "Ketamin vs. Placebo bei Depression",
+   text: "RCT, dichotomer Endpunkt: Ansprechen ja/nein je Arm",
+   these: "Erhoeht Ketamin gegen Placebo die Ansprechrate bei therapieresistenter Depression?",
+   pico: {population: "Erwachsene mit Depression",
+          intervention: "Ketamin", comparison: "Placebo",
+          outcome: "Ansprechen der Depression"}},
+];
 
 async function zeigeProjekte() {
   nav("projekte");
@@ -174,6 +244,16 @@ async function zeigeProjekte() {
       <div class="hinweis">Ein Projekt bekommt einen eigenen Ordner mit
         <code>projekt.json</code>, <code>uploads/</code>,
         <code>volltexte/</code> und <code>berichte/</code>.</div>
+      <h3>Was der Kern auswertet</h3>
+      <div class="hinweis">Der Statistik-Kern poolt dichotome 2x2-Endpunkte:
+        Ereignisse pro Arm aus randomisierten Studien. Mittelwerte und
+        Korrelationen poolt er nicht. Deutsche Eingaben werden vor der Suche
+        ins Englische uebersetzt.</div>
+      <h3>Beispiele mit einem Klick</h3>
+      <div class="reihe">${PRESETS.map((p, i) =>
+        `<button class="btn blau" data-preset="${i}">${esc(p.name)}</button>`).join("")}</div>
+      <div class="hinweis">Ein Klick legt das Projekt an, traegt These und PICO
+        ein und oeffnet es.</div>
     </div>
     <div class="card">
       <h2>Projekte (${S.projekte.length})</h2>
@@ -200,11 +280,26 @@ async function zeigeProjekte() {
         body: JSON.stringify({name: $("neu-name").value,
                               beschreibung: $("neu-text").value,
                               basis: $("neu-basis").value})});
-      await oeffneProjekt(projekt.slug);
+      await oeffneProjekt(projekt.pfad || projekt.slug);
     } catch (fehler) { alert(fehler.message); }
   };
   document.querySelectorAll("[data-oeffnen]").forEach(b =>
     b.onclick = () => oeffneProjekt(b.dataset.oeffnen));
+  document.querySelectorAll("[data-preset]").forEach(b => b.onclick = async () => {
+    const vorlage = PRESETS[Number(b.dataset.preset)];
+    try {
+      const projekt = await api("/api/projekte", {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({name: vorlage.name, beschreibung: vorlage.text,
+                              these: vorlage.these,
+                              basis: $("neu-basis").value})});
+      await api(`/api/projekte/${encodeURIComponent(projekt.pfad || projekt.slug)}/konfiguration`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({these: vorlage.these, pico: vorlage.pico,
+                              max_studien: 8, modus: "hybrid"})});
+      await oeffneProjekt(projekt.pfad || projekt.slug);
+    } catch (fehler) { alert(fehler.message); }
+  });
 }
 
 /* --------------------------------------------------------- Projektansicht */
@@ -220,39 +315,186 @@ function statusKlasse(z) {
     .includes(z) ? z : "";
 }
 
-function statusHtml(s) {
-  if (!s) return `<p class="muted">Noch kein Lauf.</p>`;
-  const k = statusKlasse(s.zustand);
-  let h = `<div class="reihe"><span class="badge ${k}">${esc(s.zustand)}</span>
-    <span class="klein muted">Lauf ${esc(s.lauf_id || "–")} · Modus
-    ${esc(s.modus || "–")}</span></div>`;
-  h += `<div class="hinweis">Schritt: <b>${esc(s.schritt || "–")}</b>
-    · gelesene Studien: <b>${esc(s.studien || 0)}</b></div>`;
-  if (s.konfiguration && s.konfiguration.modell)
-    h += `<div class="hinweis">Modell: ${esc(s.konfiguration.modell)}
-      (${esc(s.konfiguration.provider || "")})</div>`;
-  if (s.fehler) h += `<div class="fehler">${esc(s.fehler)}</div>`;
-  if (s.review_url) {
-    h += `<div class="hinweis ok">Review-Workbench offen:
-      <a href="${esc(s.review_url)}" target="_blank" rel="noopener">${esc(s.review_url)}</a></div>
-      <div class="iframe-box"><iframe src="${esc(s.review_url)}"
-        title="Review-Workbench"></iframe></div>`;
+const PHASEN = [["Suche und Screening", "Suche"],
+  ["Volltexte lesen", "Volltexte"], ["Gate und Validierung", "Gate"],
+  ["Review", "Review"], ["Pooling und Manuskript", "Pooling"],
+  ["abgeschlossen", "Fertig"]];
+const ZUSTAND_TEXT = {laeuft: "Laeuft", wartet: "Wartet auf dich",
+  fertig: "Fertig", fehler: "Fehler", abgebrochen: "Abgebrochen",
+  leerlauf: "Bereit"};
+
+function phaseIndex(schritt) {
+  const s = String(schritt || "");
+  if (!s) return -1;
+  if (s === "Vorbereitung") return 0;
+  if (s === "Review vorbereitet") return 3;
+  return PHASEN.findIndex(p => p[0] === s);
+}
+
+function dauerText(von, bis) {
+  const a = Date.parse(von || "");
+  const b = bis ? Date.parse(bis) : Date.now();
+  if (!a || !b || b < a) return "";
+  let s = Math.round((b - a) / 1000);
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
+  s = s % 60;
+  return (h ? h + " h " : "") + (h || m ? m + " min " : "") + s + " s";
+}
+
+/* Rahmen genau einmal bauen. Ein Neuaufbau bei jedem Poll wuerde flackern
+   und die eingebettete Workbench jedes Mal neu laden. */
+function statusRahmen() {
+  const kachel = (id, titel) => `<div class="kachel">
+    <div class="zahl" id="${id}">–</div><div class="titel">${titel}</div></div>`;
+  $("status").innerHTML = `
+    <div class="kopf"><span class="dot" id="st-dot"></span>
+      <span class="zustand" id="st-zustand">Bereit</span>
+      <span class="klein muted" id="st-lauf"></span></div>
+    <div class="pillen">${PHASEN.map((p, i) =>
+      `<span class="pille" id="pille-${i}">${esc(p[1])}</span>`).join("")}</div>
+    <div class="balken" id="st-balken"><div class="fuell" id="st-fuell"></div></div>
+    <div class="hinweis" id="st-schritt"></div>
+    <div class="hinweis" id="st-zuletzt"></div>
+    <div class="reihe"><span class="hinweis" id="st-hinweis"></span>
+      <button class="btn" id="st-beenden" style="display:none">Lauf beenden</button></div>
+    <div class="kacheln">
+      ${kachel("st-studien", "Studien gelesen")}
+      ${kachel("st-dauer", "Laufzeit")}
+      ${kachel("st-modus", "Modus")}
+      ${kachel("st-modell", "Modell")}
+    </div>
+    <div id="st-fehler"></div>
+    <div id="st-ergebnis" class="hinweis"></div>
+    <div id="st-review"></div>
+    <div class="logs" id="logs"></div>`;
+  S.logLauf = "";
+  S.logAnzahl = 0;
+  $("st-beenden").onclick = () => beendePause(
+    (S.projekt && (S.projekt.pfad || S.projekt.slug)) || "");
+}
+
+function setzeText(id, text) {
+  const el = $(id);
+  if (el && el.textContent !== text) el.textContent = text;
+}
+
+function statusAktualisiere(s) {
+  if (!s) return;
+  if (!$("st-zustand")) statusRahmen();
+  const z = s.zustand || "leerlauf";
+  $("st-dot").className = "dot " + statusKlasse(z);
+  setzeText("st-zustand", ZUSTAND_TEXT[z] || z);
+  setzeText("st-lauf", `Lauf ${s.lauf_id || "–"} · Modus ${s.modus || "–"}`);
+
+  const idx = phaseIndex(s.schritt);
+  PHASEN.forEach((p, i) => {
+    const el = $("pille-" + i);
+    if (!el) return;
+    const klasse = "pille" + (i === idx ? " tut" : (idx >= 0 && i < idx ? " fertig" : ""));
+    if (el.className !== klasse) el.className = klasse;
+  });
+  const prozent = idx < 0 ? 0 : Math.round((idx + 1) / PHASEN.length * 100);
+  const fuell = $("st-fuell");
+  if (fuell.style.width !== prozent + "%") fuell.style.width = prozent + "%";
+  const balken = $("st-balken");
+  const balkenKlasse = "balken" + (z === "laeuft" ? " laeuft" : "");
+  if (balken.className !== balkenKlasse) balken.className = balkenKlasse;
+
+  setzeText("st-schritt", s.schritt ? "Schritt: " + s.schritt
+    : "Noch kein Schritt. Ein Lauf startet die Suche.");
+  const logs = Array.isArray(s.logs) ? s.logs : [];
+  setzeText("st-zuletzt", logs.length ? "Zuletzt: " + logs[logs.length - 1] : "");
+  setzeText("st-studien", String(s.studien || 0));
+  setzeText("st-dauer", (z === "laeuft" || z === "wartet")
+    ? (dauerText(s.gestartet, null) || "–")
+    : (dauerText(s.gestartet, s.beendet) || "–"));
+  setzeText("st-modus", s.modus || "–");
+  const k = s.konfiguration || {};
+  setzeText("st-modell", k.modell || "–");
+  $("st-modell").title = k.modell
+    ? k.modell + (k.provider ? " (" + k.provider + ")" : "") : "";
+
+  const fehler = $("st-fehler");
+  const fehlerText = s.fehler ? String(s.fehler) : "";
+  if (fehler.textContent !== fehlerText) {
+    fehler.textContent = fehlerText;
+    fehler.className = fehlerText ? "fehler" : "";
   }
   const e = s.ergebnis || {};
-  if (e.gepoolt !== undefined || e.status) {
-    h += `<div class="hinweis">Ergebnis: k = ${esc(e.gepoolt ?? "–")},
-      g = ${esc(e.g === null || e.g === undefined ? "–" : Number(e.g).toFixed(3))},
-      Blocker = ${esc(e.blocker ?? "–")}</div>`;
+  const ergebnisText = (e.gepoolt !== undefined || e.status)
+    ? ("Ergebnis: k = " + (e.gepoolt ?? "–") + ", g = "
+       + (e.g === null || e.g === undefined ? "–" : Number(e.g).toFixed(3))
+       + ", Blocker = " + (e.blocker ?? "–"))
+    : "";
+  setzeText("st-ergebnis", ergebnisText);
+  $("st-ergebnis").className = ergebnisText ? "hinweis" : "";
+
+  // Die Workbench gilt nur waehrend der Pause; danach ist ihr Port zu.
+  const url = (z === "wartet") ? (s.review_url || "") : "";
+  const box = $("st-review");
+  const beenden = $("st-beenden");
+  if (beenden) {
+    beenden.style.display = (z === "wartet" && !s.zeilen_gesamt) ? "" : "none";
   }
-  h += `<pre class="logs">${esc((s.logs || []).join("\n") || "keine Ausgabe")}</pre>`;
-  return h;
+  const pause = $("st-hinweis");
+  let pauseText = "";
+  if (z === "wartet" && s.treffer === 0)
+    pauseText = "Die Suche fand 0 Treffer. Europe PMC findet nur englische "
+      + "Titel: trage PICO auf Englisch ein. Es gibt hier nichts zu pruefen.";
+  else if (z === "wartet" && s.zeilen_gesamt === 0)
+    pauseText = "Die Suche fand " + s.treffer + " Treffer, aber keine Zeile mit "
+      + "gedruckten 2x2-Zahlen. Es gibt nichts freizugeben.";
+  else if (z === "wartet")
+    pauseText = "Wartet auf deine Freigabe in der Workbench.";
+  setzeText("st-hinweis", pauseText);
+  pause.className = "hinweis" + (pauseText && s.zeilen_gesamt === 0 ? " warnung" : "");
+
+  if (box.dataset.url !== url) {         /* nur bei Wechsel neu bauen */
+    box.dataset.url = url;
+    box.innerHTML = url
+      ? `<div class="hinweis ok">Review-Workbench offen:
+         <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></div>
+         <div class="iframe-box"><iframe src="${esc(url)}"
+           title="Review-Workbench"></iframe></div>`
+      : "";
+  }
+  logZeilen(logs, s.lauf_id);
+}
+
+function logZeilen(alle, laufId) {
+  const box = $("logs");
+  if (!box) return;
+  if (S.logLauf !== (laufId || "") || alle.length < (S.logAnzahl || 0)) {
+    box.innerHTML = "";
+    S.logLauf = laufId || "";
+    S.logAnzahl = 0;
+  }
+  for (let i = S.logAnzahl || 0; i < alle.length; i++) {
+    const zeile = document.createElement("div");
+    zeile.className = "log-zeile";
+    zeile.textContent = alle[i];
+    box.appendChild(zeile);
+  }
+  if (alle.length !== (S.logAnzahl || 0)) {
+    S.logAnzahl = alle.length;
+    box.scrollTop = box.scrollHeight;
+  }
+}
+
+async function beendePause(slug) {
+  if (!slug) return;
+  try {
+    await api(`/api/projekte/${encodeURIComponent(slug)}/abbrechen`,
+              {method: "POST"});
+    await aktualisiereStatus(slug);
+  } catch (fehler) { alert(fehler.message); }
 }
 
 async function aktualisiereStatus(slug) {
   try {
     const status = await api(`/api/projekte/${encodeURIComponent(slug)}/status`);
     S.status = status;
-    if ($("status")) $("status").innerHTML = statusHtml(status);
+    if ($("status")) statusAktualisiere(status);
     if ($("btn-start"))
       $("btn-start").disabled = !!(status.laeuft || status.zustand === "wartet");
     if (status.zustand === "fertig" || status.zustand === "fehler") {
@@ -282,9 +524,42 @@ async function ladeBerichte(slug) {
   } catch (fehler) { /* egal */ }
 }
 
+function zeigeStrategie(s) {
+  s = s || {};
+  const begriffe = s.begriffe || {};
+  ["population", "intervention", "comparison", "outcome"].forEach(f => {
+    const feld = $("en-" + f);
+    if (feld) feld.value = (begriffe[f] || []).join(", ");
+  });
+  if ($("en-query-eng")) $("en-query-eng").value = s.query_eng || "";
+  if ($("en-query-weit")) $("en-query-weit").value = s.query_weit || "";
+  if (!$("strat-info")) return;
+  if (!s.query_eng) {
+    $("strat-info").textContent = "Noch keine englische Strategie. Sie entsteht "
+      + "beim Start des Laufs oder mit 'Aus PICO erzeugen'.";
+    return;
+  }
+  let text = "Quelle: " + (s.quelle || "-");
+  if (s.gewaehlt) text += " · gewaehlte Stufe: " + s.gewaehlt;
+  if (s.treffer_eng !== null && s.treffer_eng !== undefined)
+    text += " · Treffer eng: " + s.treffer_eng;
+  if (s.treffer_weit !== null && s.treffer_weit !== undefined)
+    text += " · Treffer weit: " + s.treffer_weit;
+  if (s.hinweis) text += " · " + s.hinweis;
+  $("strat-info").textContent = text;
+}
+
 async function zeigeProjekt(slug) {
   nav("pipeline");
   const d = await api(`/api/projekte/${encodeURIComponent(slug)}`);
+  // Ab hier ist der Projektpfad die Kennung; ein Slug faende ein Projekt in
+  // einem eigenen Basisordner nicht mehr.
+  slug = d.projekt.pfad || slug;
+  if (location.hash !== "#projekt/" + encodeURIComponent(slug))
+    location.replace("#projekt/" + encodeURIComponent(slug));
+  if (!S.neuGeoeffnet) S.neuGeoeffnet = {};
+  if (d.neu_angelegt) S.neuGeoeffnet[slug] = true;
+  const neuAngelegt = !!S.neuGeoeffnet[slug];
   S.projekt = d.projekt; S.meta = d.meta;
   const p = d.projekt;
   const s = p.schritte || {};
@@ -292,6 +567,8 @@ async function zeigeProjekt(slug) {
   $("inhalt").innerHTML = `
     <div class="card">
       <h2>${esc(p.name)} <span class="badge">${esc(p.slug)}</span></h2>
+      ${neuAngelegt ? `<div class="hinweis ok">Der Projektordner war nicht
+        vorhanden und wurde neu angelegt.</div>` : ""}
       <label>Forschungsthese / Forschungsfrage</label>
       <textarea id="these">${esc(p.these || "")}</textarea>
       <div class="grid" style="margin-top:.6rem">
@@ -309,6 +586,29 @@ async function zeigeProjekt(slug) {
         <button class="btn primary" id="btn-speichern">Konfiguration speichern</button>
         <span class="hinweis" id="speicher-hinweis"></span>
       </div>
+    </div>
+
+    <div class="card">
+      <h2>Suchstrategie (englisch)</h2>
+      <div class="hinweis">Europe PMC traegt nur englische Titel. Diese
+        Begriffe gehen in die Suche. Der erste Begriff je Feld ist der
+        Primaerbegriff, weitere sind Synonyme.</div>
+      <div class="grid">
+        <div><label>Population (en)</label><input type="text" id="en-population"></div>
+        <div><label>Intervention (en)</label><input type="text" id="en-intervention"></div>
+        <div><label>Comparison (en)</label><input type="text" id="en-comparison"></div>
+        <div><label>Outcome (en)</label><input type="text" id="en-outcome"></div>
+      </div>
+      <label>Enge Query (Stufe 1)</label>
+      <textarea id="en-query-eng" readonly></textarea>
+      <label>Erweiterte Synonym-Query (Stufe 2)</label>
+      <textarea id="en-query-weit" readonly></textarea>
+      <div class="reihe" style="margin-top:.6rem">
+        <button class="btn blau" id="btn-strat-erzeugen">Aus PICO erzeugen</button>
+        <button class="btn primary" id="btn-strat-speichern">Begriffe speichern</button>
+        <span class="hinweis" id="strat-hinweis"></span>
+      </div>
+      <div class="hinweis" id="strat-info"></div>
     </div>
 
     <div class="card">
@@ -359,6 +659,25 @@ async function zeigeProjekt(slug) {
     } catch (fehler) { $("speicher-hinweis").textContent = fehler.message; }
   };
 
+  zeigeStrategie(d.suchstrategie);
+  const strategieSenden = async (aktion) => {
+    try {
+      const antwort = await api(
+        `/api/projekte/${encodeURIComponent(slug)}/suchstrategie`, {
+          method: "POST", headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({aktion,
+            population_en: $("en-population").value,
+            intervention_en: $("en-intervention").value,
+            comparison_en: $("en-comparison").value,
+            outcome_en: $("en-outcome").value})});
+      zeigeStrategie(antwort.suchstrategie);
+      $("strat-hinweis").textContent = aktion === "erzeugen"
+        ? "Aus PICO erzeugt." : "Gespeichert. Der naechste Lauf nutzt diese Begriffe.";
+    } catch (fehler) { $("strat-hinweis").textContent = fehler.message; }
+  };
+  $("btn-strat-erzeugen").onclick = () => strategieSenden("erzeugen");
+  $("btn-strat-speichern").onclick = () => strategieSenden("speichern");
+
   const drop = $("drop");
   drop.onclick = () => $("datei").click();
   drop.ondragover = (ev) => { ev.preventDefault(); drop.classList.add("aktiv"); };
@@ -378,7 +697,7 @@ async function zeigeProjekt(slug) {
   };
 
   await aktualisiereStatus(slug);
-  $("status").innerHTML = statusHtml(S.status);
+  statusAktualisiere(S.status);
   await ladeBerichte(slug);
   if (S.status && S.status.laeuft) startePolling(slug);
 }
@@ -519,7 +838,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
   if (b.dataset.ziel === "projekte") { location.hash = ""; zeigeProjekte(); }
   if (b.dataset.ziel === "config") { location.hash = "config"; zeigeConfig(); }
   if (b.dataset.ziel === "pipeline") {
-    if (S.projekt) { location.hash = "projekt/" + S.projekt.slug; zeigeProjekt(S.projekt.slug); }
+    if (S.projekt) { location.hash = "projekt/" + encodeURIComponent(S.projekt.pfad || S.projekt.slug); zeigeProjekt(S.projekt.pfad || S.projekt.slug); }
     else zeigeProjekte();
   }
 });
@@ -620,7 +939,9 @@ def _handler_klasse(studio: _Studio):
                 self.path.split("?")[1] if "?" in self.path else "").items()}
             try:
                 if pfad in ("/", "/index.html"):
-                    self._sende(seite())
+                    # Kein Browser-Cache: nach einem Neustart soll die Seite
+                    # immer zum laufenden Code passen.
+                    self._sende(seite(), kopf={"Cache-Control": "no-store"})
                     return
                 if pfad == "/api/meta":
                     self._json(_meta())
@@ -646,12 +967,15 @@ def _handler_klasse(studio: _Studio):
                     return
                 teile = [t for t in pfad.split("/") if t]
                 if len(teile) >= 3 and teile[0] == "api" and teile[1] == "projekte":
-                    kennung = teile[2]
+                    kennung = unquote(teile[2])
                     if len(teile) == 3:
-                        self._json(_projekt_detail(kennung, basis))
+                        # Ein fehlender Ordner wird beim Oeffnen angelegt.
+                        self._json(_projekt_detail(kennung, basis, anlegen=True))
                         return
                     if teile[3] == "status":
-                        self._json(projects.lauf_status(kennung, basis))
+                        status = projects.lauf_status(kennung, basis)
+                        status.update(_review_kennzahlen(status))
+                        self._json(status)
                         return
                     if teile[3] == "bericht":
                         if abfrage.get("pfad"):
@@ -684,8 +1008,9 @@ def _handler_klasse(studio: _Studio):
                     return
                 if pfad == "/api/projekte/oeffnen":
                     daten = self._rumpf()
-                    projekt = projects.lade_projekt(
-                        str(daten.get("pfad") or daten.get("slug") or ""), basis)
+                    projekt = projects.oeffne_oder_anlegen(
+                        unquote(str(daten.get("pfad") or daten.get("slug") or "")),
+                        basis, name=str(daten.get("name") or ""))
                     self._json(_projekt_kurz(projekt))
                     return
                 if pfad == "/api/config":
@@ -703,7 +1028,7 @@ def _handler_klasse(studio: _Studio):
                 teile = [t for t in pfad.split("/") if t]
                 if (len(teile) == 4 and teile[0] == "api"
                         and teile[1] == "projekte"):
-                    kennung, aktion = teile[2], teile[3]
+                    kennung, aktion = unquote(teile[2]), teile[3]
                     if aktion == "konfiguration":
                         daten = self._rumpf()
                         projekt = projects.konfiguriere(
@@ -722,6 +1047,27 @@ def _handler_klasse(studio: _Studio):
                         return
                     if aktion == "upload":
                         self._json(_upload(kennung), 201)
+                        return
+                    if aktion == "suchstrategie":
+                        daten = self._rumpf()
+                        projekt = projects.lade_projekt(kennung, basis)
+                        if str(daten.get("aktion") or "") == "erzeugen":
+                            strategie = projects.erzeuge_englische_suchstrategie(
+                                projekt.get("these") or "",
+                                projekt.get("pico") or {}, mit_modell=False)
+                        else:
+                            begriffe = {feld: str(daten.get(feld + "_en") or "")
+                                        for feld in projects.PICO_FELDER}
+                            strategie = projects.strategie_aus_begriffen(
+                                begriffe, projekt.get("suchstrategie") or {})
+                        gespeichert = projects.setze_suchstrategie(
+                            kennung, strategie, basis)
+                        self._json({"suchstrategie":
+                                    gespeichert.get("suchstrategie") or {}})
+                        return
+                    if aktion == "abbrechen":
+                        status = projects.lauf_status(kennung, basis)
+                        self._json(_beende_pause(status))
                         return
                 self._fehler("unbekannter Pfad: %s" % pfad, 404)
             except FileNotFoundError as exc:
@@ -757,9 +1103,46 @@ def _projekt_kurz(projekt: dict) -> dict:
              "max_studien", "modus", "schritte", "geaendert", "angelegt")}
 
 
-def _projekt_detail(slug_oder_pfad, basis=None) -> dict:
-    projekt = projects.lade_projekt(slug_oder_pfad, basis)
+def _beende_pause(status: dict, timeout: float = 5.0) -> dict:
+    """Schickt 'Abbrechen' an die Review-Workbench des laufenden Laufs."""
+    url = str(status.get("review_url") or "").strip()
+    if not url:
+        raise ValueError("Kein offener Review-Lauf")
+    ziel = url.rstrip("/") + "/abbrechen"
+    anfrage = urllib.request.Request(
+        ziel, data=b"{}", method="POST",
+        headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(anfrage, timeout=timeout) as antwort:
+            return {"ok": True, "status": antwort.status, "workbench": ziel}
+    except (urllib.error.URLError, OSError) as exc:
+        raise ValueError("Workbench nicht erreichbar: %r" % (exc,))
+
+
+def _review_kennzahlen(status: dict) -> dict:
+    """Treffer und Zeilen aus `review.json` des Laufs, nur zur Anzeige."""
+    aus = {"treffer": None, "zeilen_gesamt": None, "suchstring": ""}
+    ordner = Path(str(status.get("lauf_verzeichnis") or ""))
+    datei = ordner / "berichte" / "review.json"
+    if not datei.is_file():
+        return aus
+    try:
+        daten = json.loads(datei.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return aus
+    suche = daten.get("suche") or {}
+    aus["treffer"] = int(suche.get("nach_deduplizierung") or 0)
+    aus["zeilen_gesamt"] = len(daten.get("zeilen") or [])
+    aus["suchstring"] = str(((suche.get("q1") or {}).get("query")) or "")
+    return aus
+
+
+def _projekt_detail(slug_oder_pfad, basis=None, anlegen: bool = False) -> dict:
+    lader = projects.oeffne_oder_anlegen if anlegen else projects.lade_projekt
+    projekt = lader(slug_oder_pfad, basis)
     return {"projekt": _projekt_kurz(projekt),
+            "neu_angelegt": bool(projekt.get("neu_angelegt")),
+            "suchstrategie": projekt.get("suchstrategie") or {},
             "uploads": projects.projekt_dateien(projekt, "uploads"),
             "volltexte": projects.projekt_dateien(projekt, "volltexte"),
             "laeufe": list(projekt.get("laeufe") or []),
