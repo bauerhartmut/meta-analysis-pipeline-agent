@@ -92,6 +92,18 @@ poolbar"). Das ist ein kleiner Umbau in der Analyseausgabe, ohne Netz und
 ohne Modell. Nutzen: der Mensch sieht die 48 Zeilen und kann eine Auswahl
 von Hand pruefen, statt eine leere Liste zu sehen.
 
+### Umgesetzt (13.12.2026)
+
+`orchestrator._verworfene_als_review` legt jede verworfene Zielzeile als
+Review-Zeile an und haengt sie an `refused` an, mit `herkunft = "zieltor"`.
+Der Grund wird lesbar: aus "keine Ereigniszahlen fuer beide Arme" wird bei
+`effect_type = r` der Satz "Korrelation ohne Fallzahl - nicht poolbar"; das
+Outcome der Zeile steht in Klammern dahinter. Die Oberflaeche zeigt damit
+eine begruendete Zeile statt einer leeren Liste.
+
+Der Gate-Zaehler bleibt getrennt (`refused_gate`), damit der Bericht nicht
+zweimal zaehlt.
+
 ## 3. Werkzeuge
 
 - `scripts/pruefe_outcome_tor.py <lauf-ordner>`: die Messung oben,

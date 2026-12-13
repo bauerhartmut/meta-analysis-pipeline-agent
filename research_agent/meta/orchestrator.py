@@ -469,6 +469,69 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
     return {"usable": usable, "refused": refused, "verworfen": verworfen}
 
 
+# Grund einer verworfenen Zielzeile, so wie ihn ein Mensch lesen soll.
+GRUND_KORRELATION = "Korrelation ohne Fallzahl - nicht poolbar"
+
+
+def _abstinenz_grund(grund: str, effect_type: str = "",
+                     outcome: str = "") -> str:
+    """Lesbarer Grund fuer die Oberflaeche; nennt das Outcome der Zeile.
+
+    `keine Ereigniszahlen fuer beide Arme` heisst bei einer Korrelation
+    nichts: dort gibt es keine Arme. Der Grund nennt deshalb die Art.
+    """
+    text = str(grund or "").strip()
+    art = str(effect_type or "").strip().lower()
+    if art == "r" and text.startswith("keine Ereigniszahlen"):
+        text = GRUND_KORRELATION
+    benannt = str(outcome or "").strip()
+    if benannt and text:
+        return "%s (%s)" % (text, benannt[:60])
+    return text or benannt[:60]
+
+
+def _verworfene_als_review(verworfen: List[dict],
+                           rows: Optional[List[dict]] = None) -> List[dict]:
+    """Verworfene Zielzeilen als Zeile am Plausibilitätsgate, mit Grund.
+
+    Diese Zeilen erreichen `standardize` nicht. Ohne diesen Schritt fehlten
+    sie in `refused`, und die Oberflaeche zeigt nur eine leere Liste, obwohl
+    der Lauf Werte gelesen hat (Lauf 20261213_203943: 98 Zeilen, 0 sichtbar).
+    `herkunft = 'zieltor'` trennt sie von den Zeilen, die das Gate geprueft
+    hat; der Bericht zaehlt beide getrennt.
+    """
+    art_je_id = {str(r.get("id") or ""): r for r in rows or []}
+    aus: List[dict] = []
+    for e in verworfen or []:
+        row = art_je_id.get(str(e.get("id") or "")) or {}
+        outcome = str(e.get("outcome") or "")
+        aus.append({
+            "label": "%s: %s" % (e.get("source_id"), outcome[:60]),
+            "source_id": e.get("source_id"), "row_id": e.get("id"),
+            "outcome": outcome, "comparison": row.get("comparison"),
+            "scale": "", "est": None, "se": None,
+            "events": row.get("events"),
+            "events_control": row.get("events_control"),
+            "n_treatment": row.get("n_treatment"),
+            "n_control": row.get("n_control"),
+            "effect": row.get("effect"), "effect_type": row.get("effect_type"),
+            "quote": row.get("quote"),
+            "quote_start": int(row.get("quote_start") or -1),
+            "quote_end": int(row.get("quote_end") or -1),
+            "design": row.get("design"), "population": row.get("population"),
+            "disputed": int(row.get("disputed") or 0),
+            "study_id": row.get("study_id") or "",
+            "n_source": row.get("n_source") or "",
+            "abgeleitet": False, "kopfzeile": "", "kopf_start": -1,
+            "gelesener_effekt": row.get("effect"),
+            "extraction_kind": row.get("extraction_kind") or "llm",
+            "reason": _abstinenz_grund(e.get("grund") or "",
+                                       row.get("effect_type") or "", outcome),
+            "herkunft": "zieltor",
+        })
+    return aus
+
+
 def _wende_freigaben(usable: List[dict],
                      entscheidungen: Optional[Dict[str, dict]],
                      modus: str = "autonom"):
@@ -674,6 +737,8 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
     usable, ohne_freigabe = _wende_freigaben(pruef["usable"], entscheidungen,
                                            modus)
     refused = list(pruef["refused"]) + ohne_freigabe
+    zieltor = _verworfene_als_review(pruef.get("verworfen") or [],
+                                     db.get_study_effects() or [])
     armpruefung = pruef["armpruefung"]
     counts = screening.prisma_counts(db, topic)
 
@@ -752,7 +817,8 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
         "leave_one_out": loo, "egger": egg,
         "pool_lnor": pool_or, "pool_lnor_hksj": pool_or_hksj,
         "gewichte": gewichte, "stichproben": stichproben,
-        "usable": usable, "refused": refused,
+        "usable": usable, "refused": refused + zieltor,
+        "refused_gate": refused, "refused_zieltor": zieltor,
         "verworfen_ziel": pruef.get("verworfen") or [],
         "validierung": {"status": validierung["status"],
                         "blockers": validierung["blockers"],
@@ -1531,9 +1597,16 @@ def _review_zustand(db, verzeichnis: Path, topic: str, forschungsfrage: str,
     abstinenz = [{"source_id": e.get("source_id"),
                   "grund": e.get("reason") or "kein Effektwert"}
                  for e in vorpruefung.get("refused") or []]
-    abstinenz += [{"source_id": e.get("source_id"),
-                   "grund": e.get("grund") or "ohne verifizierten Beleg"}
-                  for e in vorpruefung.get("verworfen") or []]
+    art_je_id = {str(r.get("id") or ""): r
+                 for r in db.get_study_effects() or []}
+    abstinenz += [{
+        "source_id": e.get("source_id"),
+        "outcome": e.get("outcome") or "",
+        "grund": _abstinenz_grund(
+            e.get("grund") or "ohne verifizierten Beleg",
+            (art_je_id.get(str(e.get("id") or "")) or {}).get("effect_type") or "",
+            e.get("outcome") or ""),
+    } for e in vorpruefung.get("verworfen") or []]
     abstinenz += [{"source_id": e.get("source_id"),
                    "grund": "Quarantaene: %s" % (e.get("rejection_reason")
                                                  or "Zitat nicht im Text")}

@@ -602,9 +602,15 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
             if str(grund).strip().lower().startswith("2x2"):
                 continue
             z.append(f"| {_zitat(grund, 120) or '-'} | {_num(anzahl, 0)} |")
+    # `refused` traegt seit dem 13.12.2026 auch die verworfenen Zielzeilen
+    # (`herkunft = zieltor`). Fuer den Gate-Zaehler gilt weiter nur, was das
+    # Gate selbst geprueft hat - sonst zaehlt der Bericht Zeilen doppelt.
+    gate_zeilen = (analyse.get("refused_gate")
+                   if analyse.get("refused_gate") is not None
+                   else analyse.get("refused") or [])
     z += ["", f"Ausgeschlossen ohne poolbare Zeile: "
           f"{len(analyse.get('verworfen_ziel') or [])} Zielzeilen mit Grund, "
-          f"{len(analyse.get('refused') or [])} Zeilen am Plausibilitätsgate."
+          f"{len(gate_zeilen)} Zeilen am Plausibilitätsgate."
           if (analyse.get("verworfen_ziel") is not None
               or analyse.get("refused") is not None) else "", ""]
 
