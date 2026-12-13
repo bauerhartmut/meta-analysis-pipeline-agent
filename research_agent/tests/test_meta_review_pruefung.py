@@ -150,16 +150,22 @@ def test_api_sperrt_fehlerhafte_freigabe_und_erlaubt_begruendung(tmp_path):
         status, antwort = _post(info["url"], "api/zeile", dict(
             koerper, events=17, n_treatment=422, events_control=32, n_control=412))
         assert status == 200 and antwort["row_id"] == "manuell-PMC1"
+        # Eine zu kurze Begruendung ueberstimmt die Sperre nicht.
+        status, _ = _post(info["url"], "api/zeile", dict(
+            koerper, trotz_befund=True, notiz="Testfall"))
+        assert status == 409
         # Zweite Zeile derselben Studie: eigene ID, mit Begruendung ueberstimmt.
         status, antwort = _post(info["url"], "api/zeile", dict(
-            koerper, trotz_befund=True, notiz="Testfall"))
+            koerper, trotz_befund=True,
+            notiz="Testfall: Rundungsfehler im Tabellenkopf"))
         assert status == 200 and antwort["row_id"] == "manuell-PMC1-2"
         assert antwort["pool"]["mit_befund"] == 0
     finally:
         review_ui.stoppe(info.get("server"))
     zeilen = review.lade_review(tmp_path)["zeilen"]
     assert [z["row_id"] for z in zeilen] == ["manuell-PMC1", "manuell-PMC1-2"]
-    assert zeilen[1]["befund_ueberstimmt"] == "Testfall"
+    assert zeilen[1]["befund_ueberstimmt"] == (
+        "Testfall: Rundungsfehler im Tabellenkopf")
     assert any(b["code"] == "arme_vertauscht" for b in zeilen[1]["pruefung_befunde"])
 
 

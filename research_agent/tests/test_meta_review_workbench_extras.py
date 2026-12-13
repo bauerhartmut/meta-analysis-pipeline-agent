@@ -390,3 +390,131 @@ def test_multipart_zerlegung_und_endungen():
     assert (kind, fehler) == ("markdown", "") and text.startswith("# Titel")
     _, _, fehler = review_upload.text_aus_datei("a.docx", b"x")
     assert "nicht unterstuetzt" in fehler
+
+
+# ------------------------------ Entscheidung: Zeitstempel und Begruendung
+def _entscheidungs_lauf(tmp_path):
+    """Lauf mit drei sauberen Zeilen und einer Zeile mit Pruefbefund."""
+    (tmp_path / "berichte").mkdir(parents=True)
+    db = Database(str(tmp_path / "lauf.db"))
+    db.save_source_text("q1", TEXT, kind="text", origin_url="", sections=[])
+    start = TEXT.index(ZITAT)
+
+    def zeile(row_id, n1=60):
+        return {"row_id": row_id, "text_id": "q1", "pmcid": row_id,
+                "titel": row_id, "outcome": "delirium",
+                "events": 6, "n_treatment": n1, "events_control": 12,
+                "n_control": 60, "quote": ZITAT,
+                "quote_start": start, "quote_end": start + len(ZITAT),
+                "verifikation": "ok", "vergleich_gate": "ok",
+                "entscheidung": review.OFFEN}
+
+    zustand = {
+        "lauf": "Entscheidungs-Test", "modus": "hybrid",
+        "status": review.STATUS_WARTET,
+        "pico": {"population": "Older adults", "intervention": "esketamine",
+                 "comparison": "placebo", "outcome": "delirium innerhalb drei Tage"},
+        "zeilen": [zeile("sauber"), zeile("bearbeitet"), zeile("abgelehnt"),
+                   zeile("befund", n1=62)],
+        "abstinenz": [],
+    }
+    review.schreibe_review(tmp_path, zustand)
+    info = review_ui.starte(tmp_path, None, lauf="Entscheidungs-Test",
+                            db_pfad=str(tmp_path / "lauf.db"), port=0,
+                            blockierend=False, log=lambda *_: None)
+    return tmp_path, info
+
+
+def _post_json(url, daten):
+    import urllib.error
+    import urllib.request
+
+    anfrage = urllib.request.Request(
+        url + "api/entscheidung", data=json.dumps(daten).encode("utf-8"),
+        method="POST", headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(anfrage, timeout=20) as antwort:
+            return antwort.status, json.loads(antwort.read().decode("utf-8"))
+    except urllib.error.HTTPError as fehler:
+        return fehler.code, json.loads(fehler.read().decode("utf-8"))
+
+
+def _zeitstempel(wert):
+    from datetime import datetime, timezone
+
+    assert wert, "entschieden_am fehlt"
+    zeit = datetime.fromisoformat(str(wert))
+    assert zeit.tzinfo is not None
+    assert zeit.utcoffset().total_seconds() == 0, "kein UTC-Offset"
+    assert abs((datetime.now(timezone.utc) - zeit).total_seconds()) < 300
+
+
+def test_jede_entscheidung_schreibt_utc_zeitstempel(tmp_path):
+    basis, info = _entscheidungs_lauf(tmp_path)
+    faelle = (("sauber", review.FREIGEGEBEN),
+              ("bearbeitet", review.BEARBEITET),
+              ("abgelehnt", review.ABGELEHNT))
+    try:
+        for row_id, entscheidung in faelle:
+            koerper = {"row_id": row_id, "entscheidung": entscheidung}
+            if entscheidung == review.BEARBEITET:
+                koerper.update({"events": 6, "n_treatment": 60,
+                                "events_control": 12, "n_control": 60,
+                                "quote": ZITAT})
+            if entscheidung == review.ABGELEHNT:
+                koerper["grund"] = "falscher Vergleich"
+            status, ergebnis = _post_json(info["url"], koerper)
+            assert status == 200, ergebnis
+    finally:
+        review_ui.stoppe(info.get("server"))
+    nach = {z["row_id"]: z for z in review.lade_review(basis)["zeilen"]}
+    for row_id, entscheidung in faelle:
+        assert nach[row_id]["entscheidung"] == entscheidung
+        _zeitstempel(nach[row_id]["entschieden_am"])
+
+
+def test_ueberstimmen_mit_einem_zeichen_bleibt_gesperrt(tmp_path):
+    basis, info = _entscheidungs_lauf(tmp_path)
+    try:
+        status, ergebnis = _post_json(info["url"], {
+            "row_id": "befund", "entscheidung": review.FREIGEGEBEN,
+            "trotz_befund": True, "notiz": "n"})
+        assert status == 409 and ergebnis["sperre"] is True, ergebnis
+        assert ergebnis["min_zeichen"] == 15
+        assert "mindestens 15" in ergebnis["fehler"]
+    finally:
+        review_ui.stoppe(info.get("server"))
+    zeile = next(z for z in review.lade_review(basis)["zeilen"]
+                 if z["row_id"] == "befund")
+    assert zeile["entscheidung"] == review.OFFEN
+    assert "befund_ueberstimmt" not in zeile
+    assert zeile.get("entschieden_am") is None
+
+
+def test_ueberstimmen_mit_begruendung_gibt_frei(tmp_path):
+    basis, info = _entscheidungs_lauf(tmp_path)
+    begruendung = "Kopfzahl 62 ist ein Tippfehler im Fliesstext"
+    try:
+        status, ergebnis = _post_json(info["url"], {
+            "row_id": "befund", "entscheidung": review.FREIGEGEBEN,
+            "trotz_befund": True, "notiz": begruendung})
+        assert status == 200, ergebnis
+        assert ergebnis["pool"]["k"] == 1
+    finally:
+        review_ui.stoppe(info.get("server"))
+    zeile = next(z for z in review.lade_review(basis)["zeilen"]
+                 if z["row_id"] == "befund")
+    assert zeile["entscheidung"] == review.FREIGEGEBEN
+    assert zeile["befund_ueberstimmt"] == begruendung
+    _zeitstempel(zeile["entschieden_am"])
+
+
+def test_sperre_verlangt_15_zeichen_begruendung():
+    pruefung = {"befunde": [{"stufe": "fehler", "code": "n_abweichung",
+                             "text": "Fallzahl passt nicht zum Kopf"}]}
+    kurz = review_ui._sperre(pruefung, {"trotz_befund": True,
+                                        "notiz": "x" * 14})
+    assert kurz and kurz["sperre"] is True and kurz["min_zeichen"] == 15
+    assert review_ui._sperre(pruefung, {"trotz_befund": True,
+                                        "notiz": "x" * 15}) is None
+    assert review_ui._sperre(None, {}) is None

@@ -370,10 +370,14 @@ ul.list li.gruppe b { color:var(--ink); }
 .empty { color:var(--muted); font-size:.8rem; }
 /* Zu schmal fuer A4 plus Karte: Karte oben, Volltext darunter. */
 @media (max-width: 1350px) {
+  /* Karte oben, Volltext darunter. Beide Zeilen wachsen mit dem Inhalt und
+     die Spalte scrollt; eine 1fr-Zeile quetscht die Karte sonst auf wenige
+     Pixel (1264x625: 24 px). */
   section.work { grid-template-columns:minmax(0,1fr);
-    grid-template-rows:auto minmax(30rem,1fr); overflow:auto; }
-  #card { order:1; max-height:45vh; }
-  .card.reader { order:2; }
+    grid-template-rows:max-content minmax(30rem,1fr); align-content:start;
+    overflow:auto; }
+  #card { order:1; max-height:none; min-height:0; overflow:visible; }
+  .card.reader { order:2; min-height:30rem; }
 }
 @media (max-width: 900px) {
   main.split, main.split.ohne-liste { grid-template-columns:minmax(0,1fr); height:auto; }
@@ -674,7 +678,8 @@ function renderKarte(d) {
       <span class="hint">J/K: nächste/vorherige Studie · /: Suche · L: Liste</span>
     </div>
     <div class="ueberstimmen" id="ueberstimmen">
-      <input type="text" id="notiz" placeholder="Begründung, warum der Befund nicht zutrifft (Pflicht)">
+      <input type="text" id="notiz" minlength="15"
+        placeholder="Begründung, warum der Befund nicht zutrifft (mindestens 15 Zeichen)">
       <button class="btn" id="btn-trotz" type="button">Trotz Befund freigeben</button>
     </div>
     <div class="error" id="fehler"></div>`;
@@ -686,12 +691,20 @@ function renderKarte(d) {
   if ($('btn-edit')) $('btn-edit').onclick = () => entscheiden('human_edited', true);
   if ($('btn-no')) $('btn-no').onclick = () => entscheiden('human_rejected', false);
   if ($('btn-trotz')) $('btn-trotz').onclick = () => {
-    if (!$('notiz').value.trim()) { $('fehler').textContent = 'Begründung fehlt.'; return; }
+    const begruendung = $('notiz').value.trim();
+    if (begruendung.length < MIN_BEGRUENDUNG) {
+      $('fehler').textContent = 'Begründung zu kurz: mindestens ' +
+        MIN_BEGRUENDUNG + ' Zeichen.';
+      $('notiz').focus();
+      return;
+    }
     if (letzteSperre) letzteSperre(true);
   };
   bindeKarte();
 }
 
+// Muss zu review_ui.UEBERSTIMMEN_MIN passen.
+const MIN_BEGRUENDUNG = 15;
 let letzteSperre = null;
 
 function zeigeSperre(ergebnis, wiederholen) {
@@ -709,7 +722,15 @@ async function entscheiden(entscheidung, mitZahlen, trotz, grund) {
   if (!z) return;
   const koerper = {row_id: z.row_id, entscheidung: entscheidung};
   if (grund) { koerper.grund = grund; koerper.notiz = 'Ablehnung: ' + grund; }
-  if (trotz) { koerper.trotz_befund = true; koerper.notiz = $('notiz').value; }
+  if (trotz) {
+    const begruendung = $('notiz').value.trim();
+    if (begruendung.length < MIN_BEGRUENDUNG) {
+      $('fehler').textContent = 'Begründung zu kurz: mindestens ' +
+        MIN_BEGRUENDUNG + ' Zeichen.';
+      return;
+    }
+    koerper.trotz_befund = true; koerper.notiz = begruendung;
+  }
   if (mitZahlen) {
     koerper.events = $('e1').value; koerper.n_treatment = $('n1').value;
     koerper.events_control = $('e2').value; koerper.n_control = $('n2').value;
@@ -751,7 +772,15 @@ async function manuellFreigeben(trotz) {
     events: $('e1').value, n_treatment: $('n1').value,
     events_control: $('e2').value, n_control: $('n2').value,
     quote: pendingSpan.quote, herkunft: pendingSpan.herkunft || 'hand'};
-  if (trotz === true) { koerper.trotz_befund = true; koerper.notiz = $('notiz').value; }
+  if (trotz === true) {
+    const begruendung = $('notiz').value.trim();
+    if (begruendung.length < MIN_BEGRUENDUNG) {
+      $('fehler').textContent = 'Begründung zu kurz: mindestens ' +
+        MIN_BEGRUENDUNG + ' Zeichen.';
+      return;
+    }
+    koerper.trotz_befund = true; koerper.notiz = begruendung;
+  }
   const antwort = await fetch('/api/zeile', {
     method: 'POST', headers: {'Content-Type': 'application/json'},
     body: JSON.stringify(koerper)});
@@ -2833,20 +2862,32 @@ def _wahr(wert) -> bool:
     return str(wert or "").strip().lower() in ("1", "true", "ja", "on", "yes")
 
 
+# Mindestlaenge der Begruendung beim Ueberstimmen eines Fehlerbefunds.
+UEBERSTIMMEN_MIN = 15
+
+
 def _sperre(pruefung: Optional[dict], form: Dict) -> Optional[dict]:
     """Fehlerbefund sperrt die Freigabe - ausser mit Begruendung.
 
     Ueberstimmen ist erlaubt (der Mensch entscheidet), aber nie still: es
-    braucht `trotz_befund` und eine nicht leere Notiz, und beides wird an der
-    Zeile gespeichert.
+    braucht `trotz_befund` und eine Begruendung mit mindestens
+    `UEBERSTIMMEN_MIN` Zeichen, und beides wird an der Zeile gespeichert.
     """
     if not review_pruefung.hat_fehler(pruefung):
         return None
-    if _wahr(form.get("trotz_befund")) and str(form.get("notiz") or "").strip():
+    notiz = str(form.get("notiz") or "").strip()
+    if _wahr(form.get("trotz_befund")) and len(notiz) >= UEBERSTIMMEN_MIN:
         return None
-    return {"fehler": "Prüfbefund sperrt die Freigabe - Werte korrigieren oder "
-                      "mit Begründung trotzdem freigeben",
+    if _wahr(form.get("trotz_befund")):
+        grund = ("Überstimmen braucht eine Begründung mit mindestens %d Zeichen "
+                 "(eingegeben: %d) - kein bloßes Kürzel" % (UEBERSTIMMEN_MIN,
+                                                            len(notiz)))
+    else:
+        grund = ("Prüfbefund sperrt die Freigabe - Werte korrigieren oder "
+                 "mit Begründung trotzdem freigeben")
+    return {"fehler": grund,
             "sperre": True,
+            "min_zeichen": UEBERSTIMMEN_MIN,
             "befunde": (pruefung or {}).get("befunde") or [],
             "korrektur": (pruefung or {}).get("korrektur")}
 
@@ -3120,6 +3161,9 @@ def _handler_klasse(lauf: _Lauf):
                 _vermerke_pruefung(zeile, pruefung, form)
             zeile["entscheidung"] = entscheidung
             zeile["notiz"] = str(form.get("notiz") or "")
+            # Jede Entscheidung bekommt einen UTC-Zeitstempel: der Audit-Pfad
+            # haengt daran, und ein Freigabezeitpunkt bleibt nie leer.
+            zeile["entschieden_am"] = now_iso()
             if entscheidung == review.ABGELEHNT and form.get("grund"):
                 zeile["ablehnungsgrund"] = str(form.get("grund"))
             elif entscheidung != review.ABGELEHNT:
