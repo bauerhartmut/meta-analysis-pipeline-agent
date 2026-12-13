@@ -159,6 +159,29 @@ Zusatzwort bleiben 226 - eine handhabbare Menge für Screening.
 6. Nach jeder Prompt-Änderung die gespeicherte Strategie neu ableiten, sonst
    läuft das Studio mit dem alten Stand weiter.
 
+## Was danach gebaut wurde (Query-Builder Version 2)
+
+| Regel | Umsetzung |
+|---|---|
+| Keine Richtungswörter | `ohne_richtungswoerter` streicht `high`, `low`, `hoher`, `niedrigerer` … |
+| Phrase plus Wörter | bis 3 Wörter: Phrase **und** Einzelwörter per UND |
+| Lange Phrasen | mehr als 3 Wörter: nur Kernwörter, mit UND verbunden |
+| Vergleich kein UND-Block | Placebo/Kontrolle fallen weg; fachlicher Vergleich ist ODER-Variante |
+| Design | Prognosefrage: kein RCT-Filter, Hinweis im Studio |
+| Cache | `QUERY_BUILDER_VERSION` steckt in der Signatur |
+| Klammerprüfung | `query_problem` verwirft unsaubere Abfragen vor dem Absenden |
+
+Gemessen mit der neuen Abfrage für die IQ-Frage am 13.12.2026:
+
+| Stufe | vorher | nachher |
+|---|---:|---:|
+| enge Query | 0 | **6** |
+| Synonym-Query | 0 | **494** |
+
+Die Zahl 6 ist klein, aber sie ist der ehrliche Stand für eine Phrase, die es
+kaum gibt. Die 494 zeigen, wie viel die Synonyme beitragen; ob sie das Thema
+treffen, entscheidet das Screening.
+
 ## Grenzen dieser Diagnose
 
 - Gemessen wurden Trefferzahlen, keine Abstracts. Ob die 1347 Treffer die

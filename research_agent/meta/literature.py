@@ -117,35 +117,154 @@ def pico_phrasen(pico: Optional[Dict[str, str]]) -> Dict[str, List[str]]:
     return aus
 
 
+# Richtungs- und Vergleichswoerter beschreiben eine Gruppe, kein Konzept.
+# In einer Suchphrase sind sie tot: die Phrase `high early childhood IQ` gibt
+# es in Europe PMC nicht (0 Treffer, Diagnose 20261213).
+RICHTUNGSWOERTER = frozenset("""
+high higher highest low lower lowest increased increase decreased decrease
+reduced reduce elevated stronger weaker
+hoch hohe hoher hohes hoehere hoeher hoeheres hoechste hoechster
+niedrig niedrige niedriger niedriges niedrigerer niedrigeren niederiger
+stark starke starker starkes staerker staerkere staerkeres starken
+gering geringe geringer geringes geringere geringeren
+gestiegen gesunken gesteigert verringert vermindert erhoeht
+höher höhere höheres höchste höchster
+stärker stärkere stärkeres erhöht erhöhte
+""".split())
+
+# Standard-Vergleiche: sie gehoeren nicht in die Suchabfrage. Placebo steht
+# in fast jeder randomisierten Studie und unterscheidet nichts;
+# `niedrigere ...-Gruppe` ist die andere Haelfte derselben Intervention.
+_STANDARD_VERGLEICH = re.compile(
+    r"\b(placebo|control|controlled|sham|no treatment|usual care|"
+    r"standard care|waiting list|kontrolle|kontrollgruppe|scheinbehandlung|"
+    r"standardtherapie|uebliche versorgung|übliche versorgung|nichts|"
+    r"niedrig|niedrige|niedriger|low)\b", re.I)
+
+# Design-Erkennung: prognostische Fragen brauchen keinen RCT-Filter.
+_RANDOMISIERT = re.compile(r"(randomis|randomi[sz]ed|\brct\b|randomly)", re.I)
+_BEOBACHTUNG = re.compile(
+    r"(beeinfluss|einfluss|zusammenhang|korrel|prädikt|praedikt|vorhersag|"
+    r"prognos|association|predict|correlat|risikofaktor|risk factor|"
+    r"frühkindlich|fruehkindlich|kindheit|childhood|schulabschluss|"
+    r"schulleistung|schulnoten|educational attainment)", re.I)
+
+
+def ohne_richtungswoerter(text: str) -> str:
+    """Begriff ohne Richtungswoerter (`high early childhood IQ` -> `early childhood IQ`).
+
+    Die Richtung ist eine Aussage ueber den Vergleich, kein Suchbegriff.
+    """
+    woerter = [w for w in re.sub(r"\s+", " ", str(text or "")).split()
+               if w.strip("(),.;:\"'").lower() not in RICHTUNGSWOERTER]
+    return " ".join(woerter).strip(" .,;")
+
+
+def begriff_varianten(term: str, mit_locker: bool = True) -> List[str]:
+    """Suchvarianten eines Begriffs: Phrase und lockere Einzelwoerter.
+
+    Bis drei Woerter: die Phrase. Laengere Begriffe werden in ihre Kernwoerter
+    zerlegt, mit UND verbunden. `mit_locker` haengt zusaetzlich die lockere
+    Variante an (alle Kernwoerter per UND): sie faengt Abstracts, die die
+    Phrase anders formulieren - `"early childhood IQ"` hat 3 Treffer,
+    `childhood` UND `IQ` 2953 (Diagnose 20261213).
+    """
+    sauber = ohne_richtungswoerter(term)
+    woerter = [w for w in re.split(r"[\s\-]+", sauber)
+               if len(w) > 1 and w.lower() not in STOPPWOERTER]
+    if not woerter:
+        return []
+    if len(woerter) == 1:
+        return ['TITLE_ABS:"%s"' % woerter[0]]
+    aus: List[str] = []
+    if len(woerter) <= 3:
+        aus.append('TITLE_ABS:"%s"' % " ".join(woerter))
+    if len(woerter) > 3 or mit_locker:
+        aus.append("(" + " AND ".join("TITLE_ABS:%s" % w
+                                       for w in woerter[:4]) + ")")
+    return list(dict.fromkeys(aus))
+
+
+def erkenne_design(frage: str, pico: Optional[Dict[str, str]] = None) -> Dict:
+    """RCT-Frage oder Beobachtungs-/Prognosefrage?
+
+    Randomisierte Studien liefern 2x2-Zahlen. Prognosefragen ("sagt ein hoher
+    fruehkindlicher IQ den Schulabschluss voraus?") kommen aus Kohorten; ein
+    harter RCT-Filter wuerde dort jede Studie entfernen.
+    """
+    text = " ".join([str(frage or "")]
+                    + [str((pico or {}).get(f) or "")
+                       for f in ("population", "intervention", "comparison",
+                                 "outcome")])
+    if _RANDOMISIERT.search(text):
+        return {"design": "rct", "rct_filter": True,
+                "grund": "Frage nennt Randomisierung"}
+    if _BEOBACHTUNG.search(text):
+        return {"design": "beobachtung", "rct_filter": False,
+                "grund": "Prognose-/Beobachtungsfrage: kein RCT-Filter",
+                "hinweis": ("Ohne RCT-Filter: die Frage liefert Kohorten- und "
+                            "Zwillingsstudien. Dichotome 2x2-Zahlen sind dort "
+                            "selten; das Pooling braucht meist Korrelationen.")}
+    return {"design": "rct", "rct_filter": True,
+            "grund": "klinische Intervention angenommen"}
+
+
+def _gruppe(term_liste: List[str]) -> str:
+    """ODER-Gruppe aus Begriffen.
+
+    Der erste Begriff bringt auch die lockere Wortvariante mit; die Synonyme
+    nur ihre Phrase. So bleibt die Abfrage kurz genug fuer Europe PMC.
+    """
+    teile: List[str] = []
+    for nummer, term in enumerate(term_liste[:8]):
+        for variante in begriff_varianten(term, mit_locker=(nummer == 0)):
+            if variante not in teile:
+                teile.append(variante)
+    if not teile:
+        return ""
+    if len(teile) == 1:
+        return teile[0]
+    return "(" + " OR ".join(teile) + ")"
+
+
 def fallback_query(begriffe: Dict[str, List[str]],
                    mit_design: bool = True) -> str:
     """Suchabfrage aus den PICO-Woertern, ohne Modell.
 
     Intervention und Outcome werden je als ODER-Gruppe verbunden; die
     Population bleibt aussen vor, weil sie fast jede Studie matcht und die
-    Trefferliste nur vergroessert. Das Design-Gate ist der RCT-Filter von
-    Europe PMC - er gehoert zur Frage (dichotome Endpunkte aus randomisierten
-    Studien), nicht zur Zahl.
-    """
-    def gruppe(feld: str) -> str:
-        woerter = begriffe.get(feld) or []
-        if not woerter:
-            return ""
-        # Titel/Abstract, nicht Volltext: sonst matcht jede Studie, die das
-        # Wort irgendwo im Methodenteil nennt (Lauf autonom_e2e_20261210:
-        # 42 Treffer, davon 3 mit der Intervention im Titel).
-        return "(" + " OR ".join('TITLE_ABS:"%s"' % w for w in woerter[:8]) \
-            + ")"
+    Trefferliste nur vergroessert.
 
-    teile = [t for t in (gruppe("intervention"), gruppe("outcome"),
-                         gruppe("comparison")) if t]
-    if not teile:
+    Die **Vergleichsgruppe ist kein eigener UND-Block**: ein Abstract enthaelt
+    nicht gleichzeitig "hoher IQ" und "niedriger IQ" (Lauf 20261213_181805:
+    0 Treffer). Ein Standard-Vergleich (Placebo, Kontrolle) faellt ganz aus der
+    Abfrage; ein fachlicher Vergleich wird als ODER-Variante der Intervention
+    angehaengt. Geprueft wird er im Komparator-Gate, nicht in der Suche.
+
+    `mit_design` setzt den RCT-Filter von Europe PMC - nur wenn die Frage
+    randomisierte Evidenz verlangt (`erkenne_design`).
+    """
+    def als_liste(wert) -> List[str]:
+        if isinstance(wert, str):
+            return [wert]
+        return [str(t) for t in (wert or [])]
+
+    intervention = als_liste(begriffe.get("intervention"))
+    vergleich = als_liste(begriffe.get("comparison"))
+    zusatz = [t for t in vergleich
+              if ohne_richtungswoerter(t)
+              and not _STANDARD_VERGLEICH.search(t)
+              and ohne_richtungswoerter(t).lower()
+              not in {ohne_richtungswoerter(i).lower() for i in intervention}]
+    gruppen = [g for g in (_gruppe(intervention + zusatz),
+                           _gruppe(als_liste(begriffe.get("outcome")))) if g]
+    if not gruppen:
         return ""
     if mit_design:
-        teile.append('PUB_TYPE:"Randomized Controlled Trial"')
-    teile.append("OPEN_ACCESS:Y")
-    teile.append("HAS_FT:Y")
-    return " AND ".join(teile)
+        gruppen.append('PUB_TYPE:"Randomized Controlled Trial"')
+    gruppen.append("OPEN_ACCESS:Y")
+    gruppen.append("HAS_FT:Y")
+    return " AND ".join(gruppen)
 
 
 _UND = re.compile(r"\band\b", re.I)
@@ -173,8 +292,8 @@ async def _chat_mit_wiederholung(llm, messages, *, temperature: float,
             await asyncio.sleep(pause)
 
 
-def _klammergrund(query: str) -> str:
-    """Warum eine Modell-Abfrage unbrauchbar ist (leer heisst: in Ordnung).
+def query_problem(query: str) -> str:
+    """Warum eine Abfrage unbrauchbar ist (leer heisst: in Ordnung).
 
     Ohne Klammern bindet Europe PMC UND und ODER in eigener Reihenfolge:
     `A AND B OR C` ist nicht `(A AND B) OR C`, und der Filter OPEN_ACCESS
@@ -182,11 +301,27 @@ def _klammergrund(query: str) -> str:
     bekam so eine Abfrage und fand 0 Treffer.
     """
     text = str(query or "")
+    if not text.strip():
+        return "Abfrage ist leer"
     if text.count("(") != text.count(")"):
         return "Klammern nicht ausgeglichen"
-    if "(" not in text and _UND.search(text) and _ODER.search(text):
+    ohne_klammern = text
+    while True:                     # alle Klammergruppen entfernen, innen zuerst
+        rest = re.sub(r"\([^()]*\)", " ", ohne_klammern)
+        if rest == ohne_klammern:
+            break
+        ohne_klammern = rest
+    if _UND.search(ohne_klammern) and _ODER.search(ohne_klammern):
         return "UND und ODER ohne Klammern"
+    for phrase in re.findall(r'"[^"]*"', text):
+        if any(w.strip(".,;:\"'").lower() in RICHTUNGSWOERTER
+               for w in phrase.split()):
+            return "Richtungswort in der Phrase"
     return ""
+
+
+# Alter Name (Tests und Aufrufer): bleibt als Alias bestehen.
+_klammergrund = query_problem
 
 
 def _saeubere_query(roh: str) -> str:
@@ -208,8 +343,11 @@ async def baue_suchstring(llm, forschungsfrage: str,
     Volltexte, sonst ist jede Extrahierung ein Abbruch.
     """
     # Die Abfrage behaelt Phrasen zusammen; die Vorpruefung arbeitet weiter
-    # mit Einzelwoertern (`pico_begriffe`).
-    ersatz = fallback_query(pico_phrasen(pico))
+    # mit Einzelwoertern (`pico_begriffe`). Der RCT-Filter richtet sich nach
+    # der Frage: eine Prognosefrage hat keine randomisierten Studien.
+    design = erkenne_design(forschungsfrage, pico)
+    ersatz = fallback_query(pico_phrasen(pico),
+                            mit_design=bool(design.get("rct_filter")))
     if llm is None:
         return {"query": ersatz, "quelle": "regel",
                 "hinweis": "kein Modell im Lauf: Abfrage aus den PICO-Woertern"}
@@ -248,7 +386,7 @@ async def baue_suchstring(llm, forschungsfrage: str,
         gruende.append("Antwort zu kurz")
     if "OPEN_ACCESS" not in query.upper():
         gruende.append("kein OPEN_ACCESS in der Abfrage")
-    klammer = _klammergrund(query)
+    klammer = query_problem(query)
     if klammer:
         gruende.append(klammer)
     if gruende:
@@ -305,7 +443,7 @@ async def baue_synonym_suchstring(llm, forschungsfrage: str,
         gruende.append("Antwort zu kurz")
     if "OPEN_ACCESS" not in query.upper():
         gruende.append("kein OPEN_ACCESS in der Abfrage")
-    klammer = _klammergrund(query)
+    klammer = query_problem(query)
     if klammer:
         gruende.append(klammer)
     if gruende:

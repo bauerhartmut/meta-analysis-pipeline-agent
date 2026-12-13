@@ -415,10 +415,16 @@ def test_doppelte_pico_gruppe_erscheint_nicht_zweimal():
     assert strategie["intervention_en"] == ["early childhood IQ",
                                             "early cognitive ability"]
     assert strategie["comparison_en"] == []
+    # Richtungswort raus, Phrase plus lockere Woerter, Vergleich kein Block,
+    # Prognosefrage ohne RCT-Filter (Diagnose 20261213).
     assert strategie["query_eng"] == (
-        '(TITLE_ABS:"early childhood IQ") AND '
-        '(TITLE_ABS:"academic achievement") AND '
-        'PUB_TYPE:"Randomized Controlled Trial" AND OPEN_ACCESS:Y AND HAS_FT:Y')
+        '(TITLE_ABS:"early childhood IQ" OR '
+        '(TITLE_ABS:early AND TITLE_ABS:childhood AND TITLE_ABS:IQ)) AND '
+        '(TITLE_ABS:"academic achievement" OR '
+        '(TITLE_ABS:academic AND TITLE_ABS:achievement)) AND '
+        'OPEN_ACCESS:Y AND HAS_FT:Y')
+    assert strategie["design"] == "beobachtung"
+    assert strategie["rct_filter"] is False
     assert "comparison wiederholt" in strategie["hinweis"]
 
 
@@ -445,3 +451,112 @@ def test_woerterbuch_entwurf_wird_frisch_abgeleitet(basis):
     projekt = projects.setze_suchstrategie(projekt["pfad"], alt)
     frisch = projects.suchstrategie_fuer_anzeige(projekt)
     assert "Schulalter" not in frisch["begriffe"]["population"]
+
+
+# ------------------------------------------------ Query-Builder (Diagnose 20261213)
+IQ_PICO = {
+    "population": "Kinder und Jugendliche im Schulalter",
+    "intervention": "hoher frühkindlicher IQ (kognitive Fähigkeiten)",
+    "comparison": "niedrigerer frühkindlicher IQ",
+    "outcome": "Schulleistung, Schulnoten, Schulabschluss",
+}
+IQ_FRAGE = ("Wie stark beeinflusst ein hoher frühkindlicher IQ die Chance einen "
+            "guten Schulabschluss zu haben und in welchen Schulfächern "
+            "schneidet man besser ab.")
+
+
+def test_richtungswort_faellt_aus_dem_begriff():
+    from research_agent.meta.literature import begriff_varianten, ohne_richtungswoerter
+    assert ohne_richtungswoerter("high early childhood IQ") == "early childhood IQ"
+    assert ohne_richtungswoerter("niedrigerer frühkindlicher IQ") == \
+        "frühkindlicher IQ"
+    varianten = " ".join(begriff_varianten("high early childhood IQ"))
+    assert "high" not in varianten
+    assert 'TITLE_ABS:"early childhood IQ"' in varianten
+
+
+def test_richtungswoerter_stehen_nicht_in_der_query():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        IQ_FRAGE, IQ_PICO, mit_modell=False)
+    query = strategie["query_eng"].lower()
+    for wort in ("high", "low", "hoher", "hohe", "niedrigerer"):
+        assert 'title_abs:"%s' % wort not in query
+        assert " %s " % wort not in query
+    assert 'TITLE_ABS:"early childhood IQ"' in strategie["query_eng"]
+
+
+def test_vergleichsgruppe_ist_kein_eigener_und_block():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    query = strategie["query_eng"]
+    assert "placebo" not in query.lower()          # Standardvergleich: draussen
+    # Zwei Suchbloecke (Intervention, Outcome), danach die Filter.
+    assert query.startswith('TITLE_ABS:"dexmedetomidine" AND (')
+    from research_agent.meta.literature import query_problem
+    assert query_problem(query) == ""
+
+
+def test_fachlicher_vergleich_ist_nur_oder_variante():
+    from research_agent.meta.literature import fallback_query
+    query = fallback_query({"intervention": "dexmedetomidine",
+                            "comparison": "clonidine",
+                            "outcome": "delirium"})
+    # Beide Wirkstoffe in einer ODER-Gruppe, kein zweiter UND-Block.
+    assert "(TITLE_ABS:\"dexmedetomidine\" OR TITLE_ABS:\"clonidine\")" in query
+    assert query.count(" AND ") == 4               # 2 Gruppen + RCT + 2 Filter
+
+
+def test_phrase_ueber_drei_woerter_wird_zerlegt():
+    from research_agent.meta.literature import begriff_varianten
+    lang = "postoperative delirium after cardiac surgery"
+    varianten = begriff_varianten(lang)
+    assert varianten, "lange Phrase darf nicht leer werden"
+    assert not any(v.startswith('TITLE_ABS:"') for v in varianten)
+    assert varianten[0].startswith("(TITLE_ABS:postoperative AND")
+    assert "TITLE_ABS:after" not in varianten[0]    # Stoppwort faellt weg
+
+
+def test_klammerpruefung_verwirft_kaputte_queries():
+    from research_agent.meta.literature import query_problem
+    assert query_problem('(TITLE_ABS:"a" AND (TITLE_ABS:"b"') == \
+        "Klammern nicht ausgeglichen"
+    assert query_problem('TITLE_ABS:"a" AND TITLE_ABS:"b" OR TITLE_ABS:"c"') == \
+        "UND und ODER ohne Klammern"
+    assert query_problem('(TITLE_ABS:"a" OR TITLE_ABS:"b") AND OPEN_ACCESS:Y') == ""
+    assert query_problem('TITLE_ABS:"high early childhood IQ"') == \
+        "Richtungswort in der Phrase"
+    assert query_problem("") == "Abfrage ist leer"
+
+
+def test_klinische_frage_behaelt_den_rct_filter():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        "Senkt Dexmedetomidin gegen Placebo die Rate an postoperativem Delir?",
+        DE_PICO, mit_modell=False)
+    assert strategie["design"] == "rct"
+    assert strategie["rct_filter"] is True
+    assert 'PUB_TYPE:"Randomized Controlled Trial"' in strategie["query_eng"]
+
+
+def test_prognosefrage_ohne_rct_filter_mit_hinweis():
+    strategie = projects.erzeuge_englische_suchstrategie(
+        IQ_FRAGE, IQ_PICO, mit_modell=False)
+    assert strategie["design"] == "beobachtung"
+    assert strategie["rct_filter"] is False
+    assert 'PUB_TYPE:"Randomized Controlled Trial"' not in strategie["query_eng"]
+    assert "2x2" in strategie["design_hinweis"]
+
+
+def test_neue_builder_version_verwirft_gespeicherte_strategie(basis):
+    projekt = projects.neues_projekt("Delir", basis=basis,
+                                     these="Senkt Dexmedetomidin das Delir?")
+    projekt = projects.konfiguriere(projekt["pfad"], pico=DE_PICO, basis=basis)
+    alt = projects.erzeuge_englische_suchstrategie(
+        projekt["these"], DE_PICO, mit_modell=False)
+    alt["query_eng"] = 'TITLE_ABS:"alte query" AND OPEN_ACCESS:Y'
+    alt["qb"] = projects.QUERY_BUILDER_VERSION - 1
+    projekt = projects.setze_suchstrategie(projekt["pfad"], alt)
+    frisch = projects.suchstrategie_fuer_anzeige(projekt)
+    assert frisch["qb"] == projects.QUERY_BUILDER_VERSION
+    assert "alte query" not in (frisch.get("query_eng") or "")
+

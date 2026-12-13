@@ -1021,10 +1021,23 @@ def _begriffe_ohne_doppelte(begriffe: Dict[str, List[str]]
     return aus, doppelt
 
 
+# Steigt bei jeder Aenderung am Query-Builder. Die Version steckt im
+# Cache-Schluessel (`signatur`): sonst laeuft das Studio nach einem Fix mit
+# der alten, gespeicherten Suchstrategie weiter (Lauf 20261213_181805).
+QUERY_BUILDER_VERSION = 2
+
+
 def _signatur(frage: str, pico: Dict[str, str]) -> str:
-    roh = json.dumps({"frage": frage or "", "pico": pico or {}},
+    roh = json.dumps({"frage": frage or "", "pico": pico or {},
+                      "qb": QUERY_BUILDER_VERSION},
                      ensure_ascii=False, sort_keys=True)
     return hashlib.sha1(roh.encode("utf-8")).hexdigest()[:16]
+
+
+def _aktuelle_strategie(strategie: dict) -> bool:
+    """Stammt die gespeicherte Fassung vom aktuellen Query-Builder?"""
+    return (int(strategie.get("qb") or 0) == QUERY_BUILDER_VERSION
+            and bool(strategie.get("query_eng")))
 
 
 def erzeuge_englische_suchstrategie(frage: str,
@@ -1039,7 +1052,8 @@ def erzeuge_englische_suchstrategie(frage: str,
     (`query_weit`). Ohne Modell arbeitet ein lokales Fachwoerterbuch; das ist
     der Offline-Fallback.
     """
-    from .literature import fallback_query
+    from .literature import (erkenne_design, fallback_query,
+                             ohne_richtungswoerter, query_problem)
 
     melde = log or (lambda text: None)
     felder = {feld: str((pico or {}).get(feld) or "").strip()
@@ -1073,6 +1087,12 @@ def erzeuge_englische_suchstrategie(frage: str,
                 begriffe[feld] = _uebersetze_offline(felder[feld])
     begriffe = {feld: list(dict.fromkeys(werte or []))
                 for feld, werte in begriffe.items()}
+    # Richtungswoerter beschreiben eine Gruppe, keinen Begriff: `high early
+    # childhood IQ` gibt es in Europe PMC nicht (Diagnose 20261213).
+    begriffe = {feld: [sauber for sauber in
+                       (ohne_richtungswoerter(w) for w in werte)
+                       if len(sauber) >= 2]
+                for feld, werte in begriffe.items()}
     begriffe, doppelt = _begriffe_ohne_doppelte(begriffe)
     if doppelt:
         satz = "%s wiederholt einen anderen Block und faellt aus der Suche" % (
@@ -1082,16 +1102,40 @@ def erzeuge_englische_suchstrategie(frage: str,
 
     eng = {feld: ", ".join(begriffe.get(feld, [])[:1]) for feld in PICO_FELDER}
     weit = {feld: ", ".join(begriffe.get(feld, [])) for feld in PICO_FELDER}
+    design = erkenne_design(frage or "", felder)
+    mit_design = bool(design.get("rct_filter"))
     # Phrasen bleiben zusammen: `fallback_query` bekommt ganze Begriffe.
-    query_eng = (fallback_query({f: begriffe.get(f, [])[:1] for f in PICO_FELDER})
+    query_eng = (fallback_query({f: begriffe.get(f, [])[:1] for f in PICO_FELDER},
+                                mit_design=mit_design)
                  if any(eng.values()) else "")
-    query_weit = (fallback_query({f: list(begriffe.get(f, [])) for f in PICO_FELDER})
+    query_weit = (fallback_query({f: list(begriffe.get(f, [])) for f in PICO_FELDER},
+                                 mit_design=mit_design)
                   if any(weit.values()) else "")
+    eng_problem = query_problem(query_eng) if query_eng else ""
+    weit_problem = query_problem(query_weit) if query_weit else ""
+    if eng_problem:
+        hinweis = "Enge Query nicht gesendet: %s" % eng_problem
+        melde(hinweis)
+        query_eng = ""
+    if weit_problem:
+        zusatz = "Synonym-Query nicht gesendet: %s" % weit_problem
+        hinweis = (hinweis + " · " + zusatz) if hinweis else zusatz
+        melde(zusatz)
+        query_weit = ""
+    if design.get("hinweis"):
+        hinweis = (hinweis + " · " + design["hinweis"]) if hinweis \
+            else design["hinweis"]
+        melde(design["hinweis"])
     if deutsch and not any(eng.values()):
         hinweis = "keine englische Uebersetzung gefunden: PICO bitte auf Englisch "
         melde(hinweis)
     return {
         "signatur": _signatur(frage, felder),
+        "qb": QUERY_BUILDER_VERSION,
+        "design": design.get("design"),
+        "design_grund": design.get("grund"),
+        "design_hinweis": design.get("hinweis") or "",
+        "rct_filter": mit_design,
         "deutsch": deutsch,
         "quelle": quelle,
         "hinweis": hinweis,
@@ -1118,20 +1162,33 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
     """
     from .literature import fallback_query
 
+    from .literature import erkenne_design, ohne_richtungswoerter
+
     alt = dict(strategie or {})
-    neu = {feld: [teil.strip() for teil in str(begriffe.get(feld) or "").split(",")
-                  if teil.strip()] for feld in PICO_FELDER}
+    neu = {feld: [sauber for sauber in
+                  (ohne_richtungswoerter(teil) for teil in
+                   str(begriffe.get(feld) or "").split(",")) if sauber]
+           for feld in PICO_FELDER}
     eng = {feld: ", ".join(neu[feld][:1]) for feld in PICO_FELDER}
     weit = {feld: ", ".join(neu[feld]) for feld in PICO_FELDER}
+    design = erkenne_design(str(alt.get("frage_en") or ""),
+                            {f: ", ".join(neu[f]) for f in PICO_FELDER})
+    mit_design = bool(design.get("rct_filter"))
     alt.update({
+        "qb": QUERY_BUILDER_VERSION,
+        "design": design.get("design"),
+        "design_hinweis": design.get("hinweis") or "",
+        "rct_filter": mit_design,
         "pico_en": eng, "pico_weit": weit, "begriffe": neu,
         "population_en": neu["population"],
         "intervention_en": neu["intervention"],
         "comparison_en": neu["comparison"],
         "outcome_en": neu["outcome"],
-        "query_eng": (fallback_query({f: neu[f][:1] for f in PICO_FELDER})
+        "query_eng": (fallback_query({f: neu[f][:1] for f in PICO_FELDER},
+                                     mit_design=mit_design)
                       if any(eng.values()) else ""),
-        "query_weit": (fallback_query({f: neu[f] for f in PICO_FELDER})
+        "query_weit": (fallback_query({f: neu[f] for f in PICO_FELDER},
+                                      mit_design=mit_design)
                        if any(weit.values()) else ""),
         "quelle": "bearbeitet",
     })
@@ -1150,14 +1207,22 @@ def suchstrategie_fuer_anzeige(projekt: dict) -> dict:
     pico = {feld: str((projekt.get("pico") or {}).get(feld) or "")
             for feld in PICO_FELDER}
     gespeichert = dict(projekt.get("suchstrategie") or {})
-    if gespeichert.get("quelle") == "bearbeitet" and gespeichert.get("begriffe"):
+    if (gespeichert.get("quelle") == "bearbeitet" and gespeichert.get("begriffe")
+            and _aktuelle_strategie(gespeichert)):
         return gespeichert                      # eigene Begriffe nicht ersetzen
+    if (gespeichert.get("quelle") == "bearbeitet" and gespeichert.get("begriffe")
+            and not _aktuelle_strategie(gespeichert)):
+        # Eigene Begriffe bleiben, die Query baut der neue Builder neu.
+        return strategie_aus_begriffen(
+            {feld: ", ".join(gespeichert["begriffe"].get(feld) or [])
+             for feld in PICO_FELDER}, gespeichert)
     # Eine Woerterbuch-Fassung wird frisch abgeleitet: so wirken neue
     # Lexikon-Eintraege sofort und alte Reste verschwinden.
     if (gespeichert.get("signatur") == _signatur(frage, pico)
             and gespeichert.get("query_eng")
             and gespeichert.get("quelle") in ("bearbeitet", "modell",
-                                              "uebernommen")):
+                                              "uebernommen")
+            and _aktuelle_strategie(gespeichert)):
         return gespeichert
     if not any(pico.values()):
         return gespeichert                      # ohne PICO nichts zu ableiten
@@ -1181,6 +1246,32 @@ def _trefferzahl(query: str, timeout: int = 30, versuche: int = 2) -> int:
         except Exception as exc:      # Netzfehler: erneut, dann sichtbar scheitern
             letzter = exc
             time.sleep(1.5 * (i + 1))
+    raise RuntimeError("Trefferzahl nicht abrufbar: %r" % (letzter,))
+
+
+def trefferzahl_leicht(query: str, timeout: int = 30,
+                       versuche: int = 2) -> int:
+    """Trefferzahl fuer die Vorschau im Studio: `resultType=idlist`, pageSize 1.
+
+    Ohne Modell und ohne Datensaetze: Europe PMC zaehlt nur. So sieht der
+    Nutzer die Zahl, bevor ein Lauf startet.
+    """
+    if not str(query or "").strip():
+        return 0
+    ziel = EUROPE_PMC_SUCHE + "?" + urllib.parse.urlencode(
+        {"query": query, "format": "json", "pageSize": 1,
+         "resultType": "idlist"})
+    letzter: Optional[Exception] = None
+    for i in range(max(1, versuche)):
+        anfrage = urllib.request.Request(
+            ziel, headers={"User-Agent": "meta-analysis-studio/1.0"})
+        try:
+            with urllib.request.urlopen(anfrage, timeout=timeout) as antwort:
+                daten = json.loads(antwort.read().decode("utf-8"))
+            return int(daten.get("hitCount") or 0)
+        except Exception as exc:
+            letzter = exc
+            time.sleep(1.0 * (i + 1))
     raise RuntimeError("Trefferzahl nicht abrufbar: %r" % (letzter,))
 
 
@@ -1406,6 +1497,7 @@ def _strategie_fuer_lauf(projekt: dict, *, mit_modell: bool, llm,
     # Woerterbuch-Fassung aus der Anzeige wird mit Modell neu uebersetzt.
     wiederverwendbar = (gespeichert.get("signatur") == _signatur(frage, pico)
                         and gespeichert.get("query_eng")
+                        and _aktuelle_strategie(gespeichert)
                         and (gespeichert.get("quelle") in ("bearbeitet", "modell")
                              or not mit_modell))
     if wiederverwendbar:
