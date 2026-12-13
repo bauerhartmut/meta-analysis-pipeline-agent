@@ -714,3 +714,43 @@ def test_vorschlag_setzt_zahlenmarken_in_der_leseansicht(tmp_path):
     html = daten["lese_html"]
     assert 'id="ziel-w-e1"' in html and 'id="ziel-w-e2"' in html
     assert 'class="ziel wert"' in html
+
+
+# ------------------------------------------------------- Standard-Abschluss
+def test_standard_abschluss_ohne_callback_schreibt_bericht(tmp_path):
+    """Ohne Callback ist "Finalisieren" der Abschluss, kein Hinweis.
+
+    Der Standard-Abschluss pooled die freigegebenen Zeilen, schreibt
+    `analyse.json` und den Volltext und liefert die Kennzahlen fuer die
+    Abschlussseite. R bleibt hier aus: der Test haengt nicht an R.
+    """
+    basis, info = _vorschau_anlegen(tmp_path)
+    try:
+        ergebnis = review_ui._standard_abschluss(basis, str(basis / "lauf.db"),
+                                                 mit_r=False)
+        berichte = basis / "berichte"
+        assert (berichte / "analyse.json").exists()
+        assert (berichte / "metaanalyse_volltext.md").exists()
+        assert ergebnis["k"] == 2
+        assert ergebnis["g"] is not None
+        assert ergebnis["ci_low"] is not None and ergebnis["ci_high"] is not None
+        assert ergebnis["r_abweichung"] is None
+        assert "nicht angefordert" in ergebnis["r_hinweis"]
+        analyse = json.loads((berichte / "analyse.json").read_text(encoding="utf-8"))
+        assert len(analyse["usable"]) == 2
+
+        # Die Abschlussseite zeigt die Zahlen und die drei Downloads.
+        seite = review_ui._ergebnis_seite(ergebnis)
+        assert "Zurück zur Übersicht" in seite
+        for name in review_ui.ABSCHLUSS_DATEIEN:
+            assert "/abschluss/%s" % name in seite
+        assert review_ui._zahl(ergebnis["g"], 3) in seite
+        assert "R `metafor` Gegenrechnung: nicht gerechnet" in seite
+
+        # Und der Server liefert die Dateien aus (kein rohes JSON mehr).
+        markdown = _get(info["url"] + "abschluss/metaanalyse_volltext.md")
+        assert "# " in markdown
+        html_text = _get(info["url"] + "abschluss/metaanalyse_volltext.html")
+        assert "<html" in html_text.lower()
+    finally:
+        review_ui.stoppe(info.get("server"))

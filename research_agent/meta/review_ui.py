@@ -2670,15 +2670,165 @@ def _meldung_seite(titel: str, inhalt: str) -> str:
             "%s</body></html>" % (_esc(titel), CSS, _esc(titel), inhalt))
 
 
+# ---------------------------------------------------------------- Abschluss
+# Feste Namen: die Download-Knoepfe holen nur diese drei Dateien. Ein Pfad
+# aus der Adresse wird nie an das Dateisystem weitergereicht.
+MANUSKRIPT_DATEI = "metaanalyse_volltext.md"
+ABSCHLUSS_DATEIEN = (MANUSKRIPT_DATEI, "metaanalyse_volltext.html",
+                     "analyse.json")
+
+
+def _r_abgleich(berichte: Path, analyse: dict) -> dict:
+    """Gegenrechnung in R `metafor` ueber den bestehenden Pfad des Repos.
+
+    Dieselben yi/vi, die der Harness gepoolt hat. Fehlt R oder `metafor`,
+    bleibt die Abweichung `None` und der Hinweis nennt den Grund - nie 0.
+    """
+    if len(analyse.get("usable") or []) < 2:
+        return {"max_abweichung": None,
+                "hinweis": "weniger als zwei poolbare Zeilen"}
+    try:
+        from .orchestrator import rechnung_in_r
+    except Exception as exc:
+        return {"max_abweichung": None,
+                "hinweis": "R-Pfad des Repos nicht verfuegbar (%r)" % (exc,)}
+    try:
+        return rechnung_in_r(Path(berichte), analyse)
+    except Exception as exc:
+        return {"max_abweichung": None, "hinweis": "R-Aufruf: %r" % (exc,)}
+
+
+def _standard_abschluss(verzeichnis, db_pfad: str = "",
+                        mit_r: bool = True) -> dict:
+    """Abschluss ohne externen Callback: die freigegebenen Zeilen zaehlen.
+
+    Kein Modellaufruf. `convert`/`pooling` rechnen den Pool aus
+    `berichte/review.json`, R `metafor` prueft gegen (wenn vorhanden),
+    `manuscript` schreibt Volltext und Audit-Tabelle. Alles landet in
+    `berichte/`; die Rueckgabe traegt die Kennzahlen fuer die Abschlussseite.
+    """
+    from . import manuscript
+
+    basis = Path(verzeichnis)
+    berichte = basis / manuscript.BERICHTE
+    berichte.mkdir(parents=True, exist_ok=True)
+    zustand = review.lade_review(basis)
+    if not (zustand.get("zeilen") or []):
+        raise ValueError("kein Zwischenstand: berichte/%s fehlt oder ist leer"
+                         % review.REVIEW_DATEI)
+    analyse, lauf, pico = _vorschau_teile(zustand, basis, db_pfad)
+    abgleich = (_r_abgleich(berichte, analyse) if mit_r else
+                {"max_abweichung": None, "hinweis": "R nicht angefordert"})
+    analyse_pfad = berichte / "analyse.json"
+    analyse_pfad.write_text(json.dumps(analyse, ensure_ascii=False, indent=2)
+                            + "\n", encoding="utf-8")
+    text = manuscript.manuskript_text(analyse, lauf, abgleich, lauf["topic"],
+                                      lauf["forschungsfrage"], pico)
+    manuskript = berichte / manuscript.MANUSKRIPT
+    manuskript.write_text(text, encoding="utf-8")
+    audit = berichte / manuscript.AUDIT
+    audit.write_text(manuscript.audit_text(analyse, lauf, abgleich),
+                     encoding="utf-8")
+    pool = analyse.get("pool_reml") or {}
+    return {
+        "ok": True,
+        "verzeichnis": str(basis),
+        "k": pool.get("k") if pool.get("k") is not None
+        else len(analyse.get("usable") or []),
+        "g": pool.get("pooled"),
+        "ci_low": pool.get("hksj_low"),
+        "ci_high": pool.get("hksj_high"),
+        "i2": pool.get("i2"),
+        "tau2": pool.get("tau2_reml"),
+        "r_abweichung": abgleich.get("max_abweichung"),
+        "r_hinweis": abgleich.get("hinweis") or "",
+        "dateien": [str(analyse_pfad), str(manuskript), str(audit)],
+    }
+
+
+_ABSCHLUSS_CSS = """
+.abschluss { max-width: 820px; }
+.abschluss h1 { margin-bottom: 6px; }
+.abschluss .lead { color: #9fb0c0; margin: 0 0 20px; }
+.abschluss .kacheln { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 22px; }
+.abschluss .kachel { background: #1b2027; border: 1px solid #2b333d;
+  border-radius: 10px; padding: 12px 16px; min-width: 140px; }
+.abschluss .kachel span { display: block; font-size: 11px; letter-spacing: .08em;
+  text-transform: uppercase; color: #8a97a3; margin-bottom: 4px; }
+.abschluss .kachel b { font-size: 21px; font-weight: 600; }
+.abschluss .knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0; }
+.abschluss a.btn { display: inline-block; text-decoration: none; padding: 8px 14px;
+  border-radius: 8px; border: 1px solid #39434f; background: #232a33; color: #e6edf3; }
+.abschluss a.btn.primary { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+.abschluss a.btn:hover { border-color: #6b7a8c; }
+.abschluss .r-zeile { color: #9fb0c0; font-size: 13px; margin: 0 0 6px; }
+.abschluss .dateien { color: #7d8b99; font-size: 12px; font-family: ui-monospace, monospace; }
+"""
+
+
 def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
+    """Abschlussseite: Kennzahlen, Download-Knoepfe, Weg zurueck.
+
+    Kein rohes JSON. Der Server laeuft weiter, damit die Uebersicht und die
+    Downloads erreichbar bleiben.
+    """
     if ergebnis is None:
         return _meldung_seite("Freigegeben",
                               "<p>Freigabe ohne Rueckgabe.</p>")
-    text = json.dumps(ergebnis, ensure_ascii=False, indent=2)
-    return _meldung_seite(
-        "Freigegeben und gepoolt",
-        "<p>Pooling, R-Gegenrechnung und Manuskript sind gelaufen. "
-        "Der Server stoppt jetzt.</p><pre>%s</pre>" % html.escape(text))
+    d = dict(ergebnis)
+    k = d.get("k") if d.get("k") is not None else d.get("gepoolt")
+    g = d.get("g")
+    if g is None and isinstance(d.get("pooled"), (int, float)):
+        g = d.get("pooled")
+    abw = d.get("r_abweichung")
+    if abw is None:
+        abw = d.get("max_abweichung_r")
+
+    kacheln = []
+    if k is not None:
+        kacheln.append(("k (gepoolt)", _zahl(k, 0)))
+    if g is not None:
+        kacheln.append(("gepoolter Effekt g", _zahl(g, 3)))
+    if d.get("ci_low") is not None and d.get("ci_high") is not None:
+        kacheln.append(("95 %-KI (HKSJ)", "%s bis %s" % (
+            _zahl(d.get("ci_low"), 3), _zahl(d.get("ci_high"), 3))))
+    if d.get("i2") is not None:
+        kacheln.append(("I²", _zahl(d.get("i2"), 1) + " %"))
+    if d.get("tau2") is not None:
+        kacheln.append(("τ² (REML)", _zahl(d.get("tau2"), 4)))
+    if abw is not None:
+        kacheln.append(("R-Abweichung", "%.1e" % float(abw)))
+    kachel_html = "".join(
+        '<div class="kachel"><span>%s</span><b>%s</b></div>' % (_esc(name), _esc(wert))
+        for name, wert in kacheln) or '<div class="kachel"><span>Pool</span><b>-</b></div>'
+    if abw is not None:
+        r_text = ("R `metafor` Gegenrechnung: größte Abweichung %.1e "
+                  "(Ziel < 1e-5)." % float(abw))
+    else:
+        r_text = ("R `metafor` Gegenrechnung: nicht gerechnet (%s)."
+                  % (d.get("r_hinweis") or "-"))
+    knoepfe = "".join(
+        '<a class="btn%s" href="/abschluss/%s">%s</a>' % (
+            " primary" if i == 0 else "", _esc(name), _esc(text))
+        for i, (name, text) in enumerate((
+            ("metaanalyse_volltext.md", "Bericht als Markdown"),
+            ("metaanalyse_volltext.html", "Bericht als HTML"),
+            ("analyse.json", "analyse.json"))))
+    knoepfe += '<a class="btn" href="/">Zurück zur Übersicht</a>'
+    dateien = ""
+    if d.get("dateien"):
+        dateien = '<p class="dateien">%s</p>' % _esc(
+            " · ".join(str(p) for p in d.get("dateien") or []))
+    inhalt = (
+        '<div class="abschluss"><h1>Abschluss: gepoolt und Bericht erstellt</h1>'
+        '<p class="lead">Die freigegebenen Zeilen sind gepoolt, das '
+        'Literaturverzeichnis steht, der Volltext ist geschrieben. '
+        'Der Server läuft weiter.</p>'
+        '<div class="kacheln">%s</div><p class="r-zeile">%s</p>'
+        '<div class="knoepfe">%s</div>%s</div>'
+        % (kachel_html, _esc(r_text), knoepfe, dateien))
+    return _meldung_seite("Abschluss", "<style>%s</style>%s"
+                          % (_ABSCHLUSS_CSS, inhalt))
 
 
 def _fehler(text: str, zustand: dict) -> str:
@@ -3029,10 +3179,13 @@ def _forest_html(analyse: dict) -> str:
             '<span class="mono">g = 0</span></div></div>' % (breite, achse, achse))
 
 
-def _vorschau(zustand: dict, verzeichnis=None, db_pfad: str = "") -> dict:
-    """Die aktuelle Metaanalyse als Markdown und HTML (ohne Sperren)."""
-    from .manuscript import manuskript_text
+def _vorschau_teile(zustand: dict, verzeichnis=None,
+                    db_pfad: str = "") -> Tuple[dict, dict, dict]:
+    """(Analyse, Lauf-Daten, PICO) fuer Vorschau und Abschluss.
 
+    Dieselbe Rechnung an beiden Stellen: die Vorschau zeigt sie, der
+    Abschluss schreibt sie weg. Zwei Wege waeren zwei Wahrheiten.
+    """
     lauf_datei = _lauf_aus_datei(verzeichnis)
     bibliografie = _bibliografie(zustand, lauf_datei, db_pfad)
     analyse = _vorschau_analyse(zustand, lauf_datei)
@@ -3073,6 +3226,14 @@ def _vorschau(zustand: dict, verzeichnis=None, db_pfad: str = "") -> dict:
              "anzahl_treffer": 1 if eintrag.get("art") == "zeile" else 0,
              "eingeschlossen": eintrag.get("art") == "zeile"}
             for eintrag in _eintraege(zustand)]
+    return analyse, lauf, pico
+
+
+def _vorschau(zustand: dict, verzeichnis=None, db_pfad: str = "") -> dict:
+    """Die aktuelle Metaanalyse als Markdown und HTML (ohne Sperren)."""
+    from .manuscript import manuskript_text
+
+    analyse, lauf, pico = _vorschau_teile(zustand, verzeichnis, db_pfad)
     try:
         text = manuskript_text(analyse, lauf, {}, lauf["topic"],
                                lauf["forschungsfrage"], pico)
@@ -3325,6 +3486,44 @@ def _handler_klasse(lauf: _Lauf):
                 return
             threading.Timer(0.3, server.shutdown).start()
 
+        def _abschluss_datei(self, name: str) -> None:
+            """Artefakte des Abschlusses zum Herunterladen.
+
+            Nur die festen Namen aus `ABSCHLUSS_DATEIEN`: der Pfad aus der
+            Adresse waehlt aus dieser Liste, er wird nie angehaengt.
+            """
+            name = (name or "").strip("/")
+            if name not in ABSCHLUSS_DATEIEN:
+                self._sende(_meldung_seite(
+                    "Unbekannte Datei",
+                    "<p>Verfügbar sind nur %s.</p>" % ", ".join(
+                        "<code>%s</code>" % _esc(n) for n in ABSCHLUSS_DATEIEN)),
+                    404)
+                return
+            berichte = Path(lauf.verzeichnis) / "berichte"
+            markdown = berichte / MANUSKRIPT_DATEI
+            if name.endswith(".html"):
+                if not markdown.exists():
+                    self._sende(_meldung_seite(
+                        "Noch kein Bericht",
+                        "<p>Bitte zuerst finalisieren.</p>"), 404)
+                    return
+                inhalt = review_markdown.text_zu_html(
+                    markdown.read_text(encoding="utf-8"))
+                art = "text/html; charset=utf-8"
+            else:
+                datei = berichte / name
+                if not datei.exists():
+                    self._sende(_meldung_seite(
+                        "Noch kein Bericht",
+                        "<p>Bitte zuerst finalisieren.</p>"), 404)
+                    return
+                inhalt = datei.read_text(encoding="utf-8")
+                art = ("text/markdown; charset=utf-8" if name.endswith(".md")
+                       else "application/json; charset=utf-8")
+            self._sende(inhalt, art=art, kopf={
+                "Content-Disposition": 'attachment; filename="%s"' % name})
+
         def _zustand(self) -> dict:
             return review.lade_review(lauf.verzeichnis)
 
@@ -3355,6 +3554,9 @@ def _handler_klasse(lauf: _Lauf):
             pfad = self.path.split("?")[0]
             if pfad in ("/", "/index.html"):
                 self._sende(seite(self._zustand(), lauf.db_pfad))
+                return
+            if pfad.startswith("/abschluss/"):
+                self._abschluss_datei(pfad[len("/abschluss/"):])
                 return
             if pfad == "/api/zustand":
                 self._json(_zustand_json(self._zustand(), lauf.db_pfad))
@@ -3578,7 +3780,20 @@ def _handler_klasse(lauf: _Lauf):
         def _freigeben(self) -> None:
             lauf.freigegeben = True
             if lauf.bei_freigabe is None:
-                lauf.ergebnis = {"hinweis": "keine Freigabe-Funktion gesetzt"}
+                # Ohne externen Callback ist der Standard-Abschluss der Lauf:
+                # freigegebene Zeilen poolen, in R gegenrechnen, Manuskript
+                # schreiben. Kein Modellaufruf, keine offene Frage.
+                try:
+                    lauf.ergebnis = _standard_abschluss(lauf.verzeichnis,
+                                                        lauf.db_pfad)
+                except Exception as exc:
+                    lauf.fehler = repr(exc)
+                    lauf.freigegeben = False
+                    self._sende(_meldung_seite(
+                        "Abschluss fehlgeschlagen",
+                        "<p>%s</p><p><a href=\"/\">Zurück zur Übersicht</a></p>"
+                        % html.escape(repr(exc))), 500)
+                    return
             else:
                 try:
                     lauf.ergebnis = lauf.bei_freigabe()
@@ -3603,7 +3818,11 @@ def _handler_klasse(lauf: _Lauf):
                 except Exception as exc:
                     lauf.log("Status nicht gespeichert: %r" % (exc,))
             self._sende(_ergebnis_seite(lauf.ergebnis))
-            self._stoppe_spaeter()
+            # Nur der externe Callback beendet den Server: danach fuehrt der
+            # Aufrufer den Lauf weiter. Der Standard-Abschluss laesst ihn
+            # laufen, damit Uebersicht und Downloads erreichbar bleiben.
+            if lauf.bei_freigabe is not None:
+                self._stoppe_spaeter()
 
     return Handler
 
@@ -3615,8 +3834,10 @@ def starte(verzeichnis, bei_freigabe: Optional[Callable[[], dict]] = None, *,
     """Startet die Review-Oberflaeche und wartet auf Freigabe oder Abbruch.
 
     `bei_freigabe` wird beim Klick auf "Finalisieren" aufgerufen; die
-    Rueckgabe ist ein dict, das die Ergebnis-Seite anzeigt. Ohne Funktion
-    zeigt die Seite nur einen Hinweis.
+    Rueckgabe ist ein dict, das die Abschlussseite anzeigt. Ohne Funktion
+    laeuft der Standard-Abschluss: die freigegebenen Zeilen aus
+    `berichte/review.json` werden gepoolt, in R gegengerechnet (wenn
+    vorhanden) und als Manuskript geschrieben. Der Server bleibt dann an.
 
     `blockierend=False` startet den Server in einem Thread und gibt ihn im
     Feld `server` zurueck (Feld `offen` sagt, ob der Review noch laeuft).
