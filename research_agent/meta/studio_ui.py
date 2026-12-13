@@ -111,6 +111,11 @@ textarea { min-height:4.5rem; resize:vertical; }
   border-radius:8px; overflow:hidden; background:#0a1016; }
 .iframe-box iframe { width:100%; height:min(78vh, 900px); border:0;
   display:block; }
+/* Suche auf Englisch: nur Anzeige, kein Feld zum Bearbeiten. */
+.query { background:#0a1016; border:1px solid var(--line); border-radius:8px;
+  padding:.45rem .55rem; font-family:ui-monospace,Consolas,monospace;
+  font-size:.74rem; line-height:1.45; white-space:pre-wrap;
+  word-break:break-word; margin:0 0 .5rem; }
 .hinweis { font-size:.76rem; color:var(--muted); margin:.35rem 0; }
 .ok { color:#9fd9b8; } .fehler { color:#f2c2c1; } .warnung { color:#f3dca0; }
 pre.bericht { background:#0a1016; border:1px solid var(--line);
@@ -531,18 +536,20 @@ const QUELLEN = {lexikon: "aus der deutschen Beschreibung abgeleitet",
 
 function zeigeStrategie(s) {
   s = s || {};
-  S.strategie = s;
   const begriffe = s.begriffe || {};
-  ["population", "intervention", "comparison", "outcome"].forEach(f => {
-    const feld = $("en-" + f);
-    if (feld) feld.value = (begriffe[f] || []).join(", ");
-  });
-  if ($("en-query-eng")) $("en-query-eng").value = s.query_eng || "";
-  if ($("en-query-weit")) $("en-query-weit").value = s.query_weit || "";
   if (!$("strat-info")) return;
+  if ($("strat-begriffe")) {
+    const namen = {population: "Population", intervention: "Intervention",
+                   comparison: "Comparison", outcome: "Outcome"};
+    $("strat-begriffe").textContent = Object.keys(namen)
+      .filter(f => (begriffe[f] || []).length)
+      .map(f => namen[f] + ": " + begriffe[f].join(", ")).join("  ·  ");
+  }
+  if ($("strat-eng")) $("strat-eng").textContent = s.query_eng || "";
+  if ($("strat-weit")) $("strat-weit").textContent = s.query_weit || "";
   if (!s.query_eng) {
-    $("strat-info").textContent = "Noch keine englische Strategie. Fuelle oben "
-      + "These und PICO; daraus leitet das Studio die Begriffe ab.";
+    $("strat-info").textContent = "Noch keine englische Uebersetzung. Fuelle "
+      + "These und PICO; daraus leitet das Studio die Suche ab.";
     return;
   }
   let text = "Quelle: " + (QUELLEN[s.quelle] || s.quelle || "-");
@@ -586,36 +593,22 @@ async function zeigeProjekt(slug) {
         <div><label>Betriebsmodus</label><select id="modus">${
           meta.modi.map(m => `<option value="${esc(m)}" ${m === p.modus ? "selected" : ""}>${esc(m)} - ${esc(meta.modus_texte[m] || "")}</option>`).join("")}</select></div>
       </div>
+      <h3>Suche auf Englisch</h3>
+      <div class="hinweis">Europe PMC traegt nur englische Titel. Das Studio
+        uebersetzt deine deutsche These und PICO. Der erste Begriff je Feld ist
+        der Primaerbegriff, weitere sind Synonyme.</div>
+      <div class="klein" id="strat-begriffe"></div>
+      <label>Enge Query (Stufe 1)</label>
+      <div class="query" id="strat-eng"></div>
+      <label>Erweiterte Synonym-Query (Stufe 2)</label>
+      <div class="query" id="strat-weit"></div>
+      <div class="hinweis" id="strat-info"></div>
       <h3>Pipeline-Schritte</h3>
       ${meta.schritte.map(e => schrittHtml(e[0], {titel: e[1], hilfe: e[2]}, s[e[0]])).join("")}
       <div class="reihe" style="margin-top:.8rem">
         <button class="btn primary" id="btn-speichern">Konfiguration speichern</button>
         <span class="hinweis" id="speicher-hinweis"></span>
       </div>
-    </div>
-
-    <div class="card">
-      <h2>Suchstrategie (englisch)</h2>
-      <div class="hinweis">Diese Begriffe leitet das Studio aus deiner
-        deutschen These und PICO ab; du kannst sie aendern. Europe PMC traegt
-        nur englische Titel. Der erste Begriff je Feld ist der Primaerbegriff,
-        weitere sind Synonyme.</div>
-      <div class="grid">
-        <div><label>Population (en)</label><input type="text" id="en-population"></div>
-        <div><label>Intervention (en)</label><input type="text" id="en-intervention"></div>
-        <div><label>Comparison (en)</label><input type="text" id="en-comparison"></div>
-        <div><label>Outcome (en)</label><input type="text" id="en-outcome"></div>
-      </div>
-      <label>Enge Query (Stufe 1)</label>
-      <textarea id="en-query-eng" readonly></textarea>
-      <label>Erweiterte Synonym-Query (Stufe 2)</label>
-      <textarea id="en-query-weit" readonly></textarea>
-      <div class="reihe" style="margin-top:.6rem">
-        <button class="btn blau" id="btn-strat-erzeugen">Aus These und PICO neu ableiten</button>
-        <button class="btn primary" id="btn-strat-speichern">Begriffe speichern</button>
-        <span class="hinweis" id="strat-hinweis"></span>
-      </div>
-      <div class="hinweis" id="strat-info"></div>
     </div>
 
     <div class="card">
@@ -661,35 +654,15 @@ async function zeigeProjekt(slug) {
                  intervention: $("p-intervention").value,
                  comparison: $("p-comparison").value,
                  outcome: $("p-outcome").value}})});
-      $("speicher-hinweis").textContent = "Gespeichert.";
+      // Neue deutsche Beschreibung: englische Suche gleich mit ableiten.
+      const frisch = await api(`/api/projekte/${encodeURIComponent(slug)}`);
+      zeigeStrategie(frisch.suchstrategie);
+      $("speicher-hinweis").textContent = "Gespeichert, Suche neu uebersetzt.";
       setTimeout(() => { if ($("speicher-hinweis")) $("speicher-hinweis").textContent = ""; }, 2500);
-      // Neue deutsche Beschreibung: englische Begriffe gleich mit ableiten.
-      // Eigene Bearbeitungen bleiben stehen.
-      const alt = S.strategie || {};
-      if (!alt.query_eng || alt.quelle !== "bearbeitet")
-        await strategieSenden("erzeugen");
     } catch (fehler) { $("speicher-hinweis").textContent = fehler.message; }
   };
 
   zeigeStrategie(d.suchstrategie);
-  const strategieSenden = async (aktion) => {
-    try {
-      const antwort = await api(
-        `/api/projekte/${encodeURIComponent(slug)}/suchstrategie`, {
-          method: "POST", headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({aktion,
-            population_en: $("en-population").value,
-            intervention_en: $("en-intervention").value,
-            comparison_en: $("en-comparison").value,
-            outcome_en: $("en-outcome").value})});
-      zeigeStrategie(antwort.suchstrategie);
-      $("strat-hinweis").textContent = aktion === "erzeugen"
-        ? "Aus These und PICO abgeleitet."
-        : "Gespeichert. Der naechste Lauf nutzt diese Begriffe.";
-    } catch (fehler) { $("strat-hinweis").textContent = fehler.message; }
-  };
-  $("btn-strat-erzeugen").onclick = () => strategieSenden("erzeugen");
-  $("btn-strat-speichern").onclick = () => strategieSenden("speichern");
 
   const drop = $("drop");
   drop.onclick = () => $("datei").click();
@@ -1060,23 +1033,6 @@ def _handler_klasse(studio: _Studio):
                         return
                     if aktion == "upload":
                         self._json(_upload(kennung), 201)
-                        return
-                    if aktion == "suchstrategie":
-                        daten = self._rumpf()
-                        projekt = projects.lade_projekt(kennung, basis)
-                        if str(daten.get("aktion") or "") == "erzeugen":
-                            strategie = projects.erzeuge_englische_suchstrategie(
-                                projekt.get("these") or "",
-                                projekt.get("pico") or {}, mit_modell=False)
-                        else:
-                            begriffe = {feld: str(daten.get(feld + "_en") or "")
-                                        for feld in projects.PICO_FELDER}
-                            strategie = projects.strategie_aus_begriffen(
-                                begriffe, projekt.get("suchstrategie") or {})
-                        gespeichert = projects.setze_suchstrategie(
-                            kennung, strategie, basis)
-                        self._json({"suchstrategie":
-                                    gespeichert.get("suchstrategie") or {}})
                         return
                     if aktion == "abbrechen":
                         status = projects.lauf_status(kennung, basis)
