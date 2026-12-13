@@ -22,6 +22,7 @@ Start: `python -m research_agent.meta studio --port 8765`
 from __future__ import annotations
 
 import json
+import sqlite3
 import threading
 import urllib.error
 import urllib.request
@@ -405,10 +406,12 @@ function statusAktualisiere(s) {
   const balkenKlasse = "balken" + (z === "laeuft" ? " laeuft" : "");
   if (balken.className !== balkenKlasse) balken.className = balkenKlasse;
 
-  /* Volltexte sagen waehrend der Suche, dass der Lauf arbeitet: die Zahl
-     der Studien steht erst am Ende. */
-  const fortschritt = (z === "laeuft" && s.volltexte)
-    ? " · Volltexte geholt: " + s.volltexte : "";
+  /* Waehrend der Suche nennt die Zeile, wie viele Studien gefunden sind und
+     wie viele davon schon heruntergeladen wurden; die Zahl der Studien steht
+     erst am Ende. */
+  const fortschritt = (z === "laeuft" && (s.gefunden || s.volltexte))
+    ? " · " + (s.gefunden || 0) + " Studien gefunden, "
+      + (s.volltexte || 0) + " davon heruntergeladen" : "";
   setzeText("st-schritt", (s.schritt ? "Schritt: " + s.schritt
     : "Noch kein Schritt. Ein Lauf startet die Suche.") + fortschritt);
   const logs = Array.isArray(s.logs) ? s.logs : [];
@@ -1173,10 +1176,31 @@ def _beende_pause(status: dict, timeout: float = 5.0) -> dict:
         raise ValueError("Workbench nicht erreichbar: %r" % (exc,))
 
 
+def _gefunden(lauf_ordner: Path) -> Optional[int]:
+    """Kandidaten aus `lauf.db`, nur lesend und ohne den Lauf zu stoeren.
+
+    Die Zahl steht waehrend der Suche noch in keinem Bericht; die Tabelle
+    `screening` bekommt je Kandidat eine Zeile, sobald er geprueft ist.
+    """
+    db = Path(lauf_ordner) / "lauf.db"
+    if not db.exists():
+        return None
+    try:
+        ziel = db.resolve().as_uri() + "?mode=ro"
+        conn = sqlite3.connect(ziel, uri=True, timeout=1.0)
+        try:
+            zeile = conn.execute("select count(*) from screening").fetchone()
+        finally:
+            conn.close()
+    except sqlite3.Error:
+        return None
+    return int(zeile[0]) if zeile else None
+
+
 def _review_kennzahlen(status: dict) -> dict:
     """Treffer und Zeilen aus `review.json` des Laufs, nur zur Anzeige."""
     aus = {"treffer": None, "zeilen_gesamt": None, "suchstring": "",
-           "volltexte": None}
+           "volltexte": None, "gefunden": None}
     ordner = Path(str(status.get("lauf_verzeichnis") or ""))
     volltext_ordner = ordner / "fulltext"
     if volltext_ordner.is_dir():
@@ -1184,6 +1208,8 @@ def _review_kennzahlen(status: dict) -> dict:
             aus["volltexte"] = len(list(volltext_ordner.glob("*.txt")))
         except OSError:
             aus["volltexte"] = None
+    if ordner.is_dir():
+        aus["gefunden"] = _gefunden(ordner)
     datei = ordner / "berichte" / "review.json"
     if not datei.is_file():
         return aus

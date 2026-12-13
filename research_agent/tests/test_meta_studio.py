@@ -573,11 +573,19 @@ def test_vergleich_als_teilmenge_der_intervention_faellt_weg():
     assert 'TITLE_ABS:"early childhood IQ"' in query
 
 
-def test_volltexte_werden_im_status_gezaehlt(tmp_path):
+def test_volltexte_und_gefunde_studien_werden_gezaehlt(tmp_path):
+    import sqlite3
     lauf = tmp_path / "lauf"
     (lauf / "fulltext").mkdir(parents=True)
     (lauf / "berichte").mkdir()
     for name in ("PMC1.txt", "PMC2.txt", "PMC3.xml"):
         (lauf / "fulltext" / name).write_text("x", encoding="utf-8")
+    conn = sqlite3.connect(str(lauf / "lauf.db"))
+    conn.execute("create table screening (id integer primary key, decision text)")
+    conn.executemany("insert into screening (decision) values (?)",
+                     [("include",), ("exclude",), ("include",), ("exclude",)])
+    conn.commit()
+    conn.close()
     kennzahlen = studio_ui._review_kennzahlen({"lauf_verzeichnis": str(lauf)})
     assert kennzahlen["volltexte"] == 2
+    assert kennzahlen["gefunden"] == 4
