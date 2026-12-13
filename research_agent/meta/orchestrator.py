@@ -251,9 +251,31 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
     den die Frage nicht stellt; der Vergleichsname im Modellfeld `comparison`
     traegt diese Pruefung nicht, weil er oft nur den Zeitpunkt nennt
     (belegt im Lauf autonom_e2e_20261210).
+
+    Die Pruefung ist **zweisprachig**: die PICO kommt oft deutsch, die Texte
+    sind englisch (`*_englisch` aus `literature.zweisprachige_begriffe`).
+    Jede Zeile, die draussen bleibt, steht mit Grund in `verworfen` - auch
+    die ohne Outcome-Treffer. Lauf 20261213_190602 verlor 188 gelesene Werte
+    still, weil nur `Schulleistung` geprueft wurde und nicht
+    `academic achievement`.
     """
     muster = outcome_muster(begriffe.get("outcome") or [])
+    muster_en = literature.muster_englisch(begriffe.get("outcome_englisch") or [])
     intervention = outcome_muster(begriffe.get("intervention") or [])
+    intervention_en = literature.muster_englisch(
+        begriffe.get("intervention_englisch") or [])
+    hat_outcome = muster is not None or muster_en is not None
+    hat_intervention = intervention is not None or intervention_en is not None
+
+    def trifft_outcome(text: str) -> bool:
+        return bool((muster is not None and muster.search(text))
+                    or (muster_en is not None and muster_en.search(text)))
+
+    def trifft_intervention(text: str) -> bool:
+        return bool((intervention is not None and intervention.search(text))
+                    or (intervention_en is not None
+                        and intervention_en.search(text)))
+
     rows = db.get_study_effects() or []
     kandidaten, verworfen = [], []
     for row in rows:
@@ -261,8 +283,12 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
             continue          # abgeleitete Zeile: wird aus der Lesezeile gebaut
         outcome = str(row.get("outcome") or "")
         quote = str(row.get("quote") or "")
-        if muster is not None and not (muster.search(outcome) or
-                                       muster.search(quote)):
+        if hat_outcome and not (trifft_outcome(outcome) or trifft_outcome(quote)):
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "Outcome nennt nicht die Frage "
+                                        "(deutsch/englisch)"})
             continue
         quelle = (quellen or {}).get(row.get("source_id") or "", "")
         if not quelle:
@@ -272,7 +298,7 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                               "grund": "kein Quellentext fuer die "
                                         "Vergleichspruefung"})
             continue
-        if intervention is not None and not intervention.search(quelle):
+        if hat_intervention and not trifft_intervention(quelle):
             verworfen.append({"id": row.get("id"),
                               "source_id": row.get("source_id"),
                               "outcome": outcome,
@@ -310,7 +336,7 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
 
     def rang(row: dict):
         outcome = str(row.get("outcome") or "")
-        direkt = 1 if (muster is not None and muster.search(outcome)) else 0
+        direkt = 1 if trifft_outcome(outcome) else 0
         groesse = int(row.get("n_treatment") or 0) + int(row.get("n_control") or 0)
         einig = 0 if int(row.get("disputed") or 0) else 1
         return (einig, direkt, groesse)
@@ -1025,6 +1051,11 @@ async def run_autonomous_meta_analysis(
 
         LLMEngine.set_phase("autonom-e2e")
         llm = LLMEngine()
+
+    # Zweisprachige PICO-Woerter: die Pruefung der Zielzeilen darf nicht an
+    # der Sprache scheitern. Ein Modellaufruf je Lauf, danach der Cache.
+    begriffe = await literature.zweisprachige_begriffe(
+        pico, llm, verzeichnis / literature.UEBERSETZUNG_CACHE)
 
     # 1. Zwei Suchabfragen (je ein Modellaufruf) und Suche ---------------
     suchstring = await literature.baue_suchstring(llm, forschungsfrage, pico)

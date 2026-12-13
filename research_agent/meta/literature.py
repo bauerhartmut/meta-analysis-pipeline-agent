@@ -117,6 +117,204 @@ def pico_phrasen(pico: Optional[Dict[str, str]]) -> Dict[str, List[str]]:
     return aus
 
 
+# ------------------------------------------------ Englische PICO-Begriffe
+# Der Lauf sucht auf Englisch, aber die Zielzeilen wurden nur mit den
+# deutschen PICO-Woertern geprueft: Lauf 20261213_190602 las 188 Werte und
+# warf jede Zeile still weg, weil `Schulleistung` nicht in
+# `academic achievement` steht. Die Uebersetzung laeuft einmal je Lauf;
+# danach gilt der Cache. Faellt der Modellaufruf aus, traegt die Wortliste
+# unten, was sie kennt - ohne Modell ist die Pruefung zweisprachig, aber
+# nicht vollstaendig.
+UEBERSETZUNG_CACHE = "pico_englisch.json"
+PICO_FELDER = ("population", "intervention", "comparison", "outcome")
+
+ENGLISCH_OHNE_MODELL: Dict[str, List[str]] = {
+    "schulleistung": ["academic achievement", "school achievement",
+                      "academic performance", "school performance"],
+    "schulnoten": ["school grades", "grade point average", "GPA"],
+    "schulabschluss": ["educational attainment", "school completion",
+                       "high school graduation"],
+    "fruehkindlicher": ["early childhood"],
+    "frühkindlicher": ["early childhood"],
+    "kindheit": ["childhood"],
+    "kognitive": ["cognitive"],
+    "faehigkeiten": ["abilities"],
+    "fähigkeiten": ["abilities"],
+    "intelligenz": ["intelligence", "cognitive ability"],
+    "gedaechtnis": ["memory"],
+    "gedächtnis": ["memory"],
+    "aufmerksamkeit": ["attention"],
+    "depression": ["depression"],
+    "angst": ["anxiety"],
+    "schmerz": ["pain"],
+    "uebelkeit": ["nausea"],
+    "überlebensrate": ["survival"],
+    "mortalitaet": ["mortality"],
+    "mortalität": ["mortality"],
+}
+
+
+def _englisches_objekt(text: str) -> Dict[str, List[str]]:
+    """Erstes JSON-Objekt der Modellantwort als Feld -> Woerter."""
+    roh = str(text or "")
+    start = roh.find("{")
+    while start >= 0:
+        tiefe = 0
+        for i in range(start, len(roh)):
+            if roh[i] == "{":
+                tiefe += 1
+            elif roh[i] == "}":
+                tiefe -= 1
+                if tiefe == 0:
+                    try:
+                        daten = json.loads(roh[start:i + 1])
+                    except ValueError:
+                        break
+                    if not isinstance(daten, dict):
+                        return {}
+                    aus: Dict[str, List[str]] = {}
+                    for feld in PICO_FELDER:
+                        wert = daten.get(feld)
+                        if isinstance(wert, str):
+                            wert = [wert]
+                        woerter = [str(w).strip() for w in wert or []
+                                   if str(w).strip()]
+                        if woerter:
+                            aus[feld] = woerter
+                    return aus
+        start = roh.find("{", start + 1)
+    return {}
+
+
+def _liste_englisch(begriffe: Sequence[str]) -> List[str]:
+    """Englische Fassungen aus der Wortliste; unbekannte Woerter bleiben weg."""
+    aus: List[str] = []
+    for wort in begriffe or ():
+        for englisch in ENGLISCH_OHNE_MODELL.get(str(wort).lower().strip("."),
+                                                []):
+            if englisch not in aus:
+                aus.append(englisch)
+    return aus
+
+
+def lese_uebersetzung(pfad: Optional[Path], pico: Optional[Dict[str, str]]) -> Dict:
+    """Cache lesen - nur fuer dieselbe PICO; sonst leer."""
+    if not pfad:
+        return {}
+    try:
+        daten = json.loads(Path(pfad).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(daten, dict):
+        return {}
+    if daten.get("pico") != {str(k): str(v) for k, v in (pico or {}).items()}:
+        return {}
+    felder = daten.get("felder")
+    return {"felder": felder, "quelle": daten.get("quelle") or "cache",
+            "hinweis": ""} if isinstance(felder, dict) else {}
+
+
+def schreibe_uebersetzung(pfad: Optional[Path], pico: Optional[Dict[str, str]],
+                          felder: Dict[str, List[str]], quelle: str) -> None:
+    if not pfad:
+        return
+    try:
+        Path(pfad).write_text(json.dumps({
+            "pico": {str(k): str(v) for k, v in (pico or {}).items()},
+            "felder": felder, "quelle": quelle}, ensure_ascii=False, indent=1),
+            encoding="utf-8")
+    except OSError as exc:
+        logger.warning("Uebersetzung nicht gespeichert (%r)", exc)
+
+
+async def englische_felder(pico: Optional[Dict[str, str]], llm=None,
+                           cache_pfad=None) -> Dict:
+    """Englische Fassung der PICO-Woerter: Cache, ein Modellaufruf, Wortliste.
+
+    Rueckgabe: `felder` (Feld -> Woerter), `quelle` (`cache`, `modell`,
+    `liste`, `kein-modell`) und ein `hinweis` fuer den Bericht. Der Aufruf
+    kostet hoechstens einen Modellaufruf je Lauf; Fehler brechen nicht ab.
+    """
+    deutsch = pico_begriffe(pico)
+    ersatz: Dict[str, List[str]] = {}
+    for feld in PICO_FELDER:
+        woerter = _liste_englisch(deutsch.get(feld) or [])
+        if woerter:
+            ersatz[feld] = woerter
+    gespeichert = lese_uebersetzung(cache_pfad, pico)
+    if gespeichert:
+        return gespeichert
+    if llm is None:
+        return {"felder": ersatz, "quelle": "kein-modell",
+                "hinweis": "ohne Modell nur die Woerterliste"}
+    pico_text = "\n".join("%s: %s" % (k, (pico or {}).get(k) or "-")
+                          for k in PICO_FELDER)
+    messages = [
+        {"role": "system", "content": (
+            "You translate the four fields of a review question into the "
+            "English terms that study abstracts and result tables use.\n"
+            "Give one to four short terms per field, no explanation.\n"
+            "Answer with JSON only: "
+            '{"population": [...], "intervention": [...], '
+            '"comparison": [...], "outcome": [...]}')},
+        {"role": "user", "content": pico_text + "\n\nTranslate."},
+    ]
+    quelle, felder = "liste", dict(ersatz)
+    try:
+        roh = await _chat_mit_wiederholung(llm, messages, temperature=0.1,
+                                           max_tokens=300)
+        aus_modell = _englisches_objekt(roh)
+        if aus_modell:
+            quelle = "modell"
+            for feld, woerter in aus_modell.items():
+                zusammen = list(felder.get(feld) or [])
+                for wort in woerter:
+                    if wort not in zusammen:
+                        zusammen.append(wort)
+                felder[feld] = zusammen
+    except Exception as exc:
+        logger.warning("Uebersetzung fehlgeschlagen (%r): Woerterliste", exc)
+        return {"felder": ersatz, "quelle": "liste",
+                "hinweis": "Modellaufruf fehlgeschlagen (%r)" % (exc,)}
+    schreibe_uebersetzung(cache_pfad, pico, felder, quelle)
+    return {"felder": felder, "quelle": quelle, "hinweis": ""}
+
+
+def muster_englisch(begriffe: Sequence[str]) -> Optional[re.Pattern]:
+    """Regex aus ganzen englischen Begriffen - ein Einzelwort trifft zu breit.
+
+    `outcome_muster` zerlegt jeden Begriff in Woerter; fuer Englisch waere das
+    `school` aus `school achievement` und traefe jeden Schulsatz. Hier zaehlt
+    die ganze Phrase.
+    """
+    teile: List[str] = []
+    for begriff in begriffe or ():
+        woerter = [w for w in re.split(r"\W+", str(begriff or "")) if len(w) >= 2]
+        if not woerter:
+            continue
+        # Abkuerzungen wie `GPA` oder `IQ` zaehlen ganz: `\bGPA\b`.
+        kurz = len(woerter) == 1 and woerter[0].isupper() and len(woerter[0]) <= 5
+        if not kurz and len(" ".join(woerter)) < 4:
+            continue
+        teile.append(r"\b" + r"\s+".join(re.escape(w) for w in woerter) + r"\b")
+    if not teile:
+        return None
+    return re.compile("|".join(dict.fromkeys(teile)), re.I)
+
+
+async def zweisprachige_begriffe(pico: Optional[Dict[str, str]], llm=None,
+                                 cache_pfad=None) -> Dict[str, List[str]]:
+    """`pico_begriffe` plus `*_englisch` je Feld - Grundlage der Zeilenpruefung."""
+    begriffe = pico_begriffe(pico)
+    uebersetzt = await englische_felder(pico, llm, cache_pfad)
+    for feld, woerter in (uebersetzt.get("felder") or {}).items():
+        if woerter:
+            begriffe["%s_englisch" % feld] = list(woerter)
+    begriffe["uebersetzung"] = [uebersetzt.get("quelle") or "",
+                                uebersetzt.get("hinweis") or ""]
+    return begriffe
+
+
 # Richtungs- und Vergleichswoerter beschreiben eine Gruppe, kein Konzept.
 # In einer Suchphrase sind sie tot: die Phrase `high early childhood IQ` gibt
 # es in Europe PMC nicht (0 Treffer, Diagnose 20261213).

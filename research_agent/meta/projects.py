@@ -1762,7 +1762,7 @@ async def _upload_lauf_async(projekt: dict, lauf_dir: Path,
     """Upload-Lauf: deterministisch lesen, optional Modell, dann Review/Pool."""
     from ..database import Database
     from . import review, review_ui
-    from .literature import pico_begriffe
+    from .literature import UEBERSETZUNG_CACHE, zweisprachige_begriffe
     from .orchestrator import (_nach_freigabe, _quarantaene, _review_zustand,
                                finalisiere, pruefe_zeilen)
     from .studies import ensure_study_schema
@@ -1778,7 +1778,9 @@ async def _upload_lauf_async(projekt: dict, lauf_dir: Path,
     ensure_study_schema(db)
     topic = projekt.get("these") or "(ohne Forschungsfrage)"
     pico = dict(projekt.get("pico") or {})
-    begriffe = pico_begriffe(pico)
+    # Zweisprachig: die Studien schreiben englisch, die PICO steht deutsch.
+    begriffe = await zweisprachige_begriffe(
+        pico, llm_lesen, Path(lauf_dir) / UEBERSETZUNG_CACHE)
     review.init(db)
     review.setze_status(db, topic, review.STATUS_LAEUFT,
                         "Upload-Lauf ohne Netzsche")
