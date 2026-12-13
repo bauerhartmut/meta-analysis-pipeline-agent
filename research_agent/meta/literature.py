@@ -16,6 +16,7 @@ stehen. Kein Themenwort ist in diesem Modul hartcodiert.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import re
@@ -147,6 +148,47 @@ def fallback_query(begriffe: Dict[str, List[str]],
     return " AND ".join(teile)
 
 
+_UND = re.compile(r"\band\b", re.I)
+_ODER = re.compile(r"\bor\b", re.I)
+
+
+async def _chat_mit_wiederholung(llm, messages, *, temperature: float,
+                                 max_tokens: int, versuche: int = 2,
+                                 pause: float = 2.0):
+    """Ein Modellaufruf; bei Zeitueberschreitung folgt ein zweiter Versuch.
+
+    Der Anbieter bricht selten, aber wenn, dann als Zeitueberschreitung. Ein
+    einzelner Ausfall soll nicht die ganze Uebersetzung auf das Woerterbuch
+    umschalten (Lauf 20261213_180856).
+    """
+    for versuch in range(1, max(1, versuche) + 1):
+        try:
+            return await llm.chat(messages, temperature=temperature,
+                                  max_tokens=max_tokens)
+        except (asyncio.TimeoutError, TimeoutError) as exc:
+            if versuch >= max(1, versuche):
+                raise
+            logger.warning("Modellaufruf in Zeitueberschreitung (%r): "
+                           "zweiter Versuch in %.0f s", exc, pause)
+            await asyncio.sleep(pause)
+
+
+def _klammergrund(query: str) -> str:
+    """Warum eine Modell-Abfrage unbrauchbar ist (leer heisst: in Ordnung).
+
+    Ohne Klammern bindet Europe PMC UND und ODER in eigener Reihenfolge:
+    `A AND B OR C` ist nicht `(A AND B) OR C`, und der Filter OPEN_ACCESS
+    haengt dann womoeglich nur am letzten ODER-Zweig. Lauf 20261213_180856
+    bekam so eine Abfrage und fand 0 Treffer.
+    """
+    text = str(query or "")
+    if text.count("(") != text.count(")"):
+        return "Klammern nicht ausgeglichen"
+    if "(" not in text and _UND.search(text) and _ODER.search(text):
+        return "UND und ODER ohne Klammern"
+    return ""
+
+
 def _saeubere_query(roh: str) -> str:
     """Modellantwort auf eine Zeile bringen (Codezaun, Anfuehrungszeichen)."""
     text = str(roh or "")
@@ -194,7 +236,8 @@ async def baue_suchstring(llm, forschungsfrage: str,
             % (forschungsfrage, pico_text))},
     ]
     try:
-        roh = await llm.chat(messages, temperature=0.2, max_tokens=300)
+        roh = await _chat_mit_wiederholung(llm, messages, temperature=0.2,
+                                           max_tokens=300)
     except Exception as exc:
         logger.warning("Suchstring-Aufruf fehlgeschlagen: %r", exc)
         return {"query": ersatz, "quelle": "regel",
@@ -205,6 +248,9 @@ async def baue_suchstring(llm, forschungsfrage: str,
         gruende.append("Antwort zu kurz")
     if "OPEN_ACCESS" not in query.upper():
         gruende.append("kein OPEN_ACCESS in der Abfrage")
+    klammer = _klammergrund(query)
+    if klammer:
+        gruende.append(klammer)
     if gruende:
         return {"query": ersatz, "quelle": "regel",
                 "hinweis": "Modellantwort verworfen: " + ", ".join(gruende),
@@ -247,7 +293,8 @@ async def baue_synonym_suchstring(llm, forschungsfrage: str,
             % (forschungsfrage, pico_text))},
     ]
     try:
-        roh = await llm.chat(messages, temperature=0.3, max_tokens=300)
+        roh = await _chat_mit_wiederholung(llm, messages, temperature=0.3,
+                                           max_tokens=300)
     except Exception as exc:
         logger.warning("Synonym-Abfrage fehlgeschlagen: %r", exc)
         return {"query": "", "quelle": "keine",
@@ -258,6 +305,9 @@ async def baue_synonym_suchstring(llm, forschungsfrage: str,
         gruende.append("Antwort zu kurz")
     if "OPEN_ACCESS" not in query.upper():
         gruende.append("kein OPEN_ACCESS in der Abfrage")
+    klammer = _klammergrund(query)
+    if klammer:
+        gruende.append(klammer)
     if gruende:
         return {"query": "", "quelle": "keine",
                 "hinweis": "Synonymantwort verworfen: " + ", ".join(gruende),

@@ -108,3 +108,59 @@ def test_synonym_abfrage_nimmt_eine_gefeldete_abfrage():
     ergebnis = asyncio.run(baue_synonym_suchstring(_Modell(), "Frage", {}))
     assert ergebnis["quelle"] == "modell"
     assert "TITLE_ABS:" in ergebnis["query"]
+
+
+# ------------------------------------------------- Modell-Abfrage: Klammern
+from research_agent.meta import literature  # noqa: E402
+
+
+class _FakeLLM:
+    """Modell fuer Tests: gibt die Antworten der Reihe nach zurueck."""
+
+    def __init__(self, antworten):
+        self.antworten = list(antworten)
+        self.aufrufe = 0
+
+    async def chat(self, messages, temperature=0.0, max_tokens=0):
+        self.aufrufe += 1
+        wert = self.antworten.pop(0)
+        if isinstance(wert, Exception):
+            raise wert
+        return wert
+
+
+def test_abfrage_ohne_klammern_wird_verworfen():
+    # Lauf 20261213_180856: UND und ODER ohne Klammern ergab 0 Treffer.
+    llm = _FakeLLM(['TITLE_ABS:"early" AND TITLE_ABS:"school" OR '
+                    'TITLE_ABS:"grades" AND OPEN_ACCESS:Y'])
+    ergebnis = asyncio.run(literature.baue_suchstring(
+        llm, "Frage", {"intervention": "early childhood IQ",
+                       "outcome": "academic achievement"}))
+    assert ergebnis["quelle"] == "regel"
+    assert "Klammern" in ergebnis["hinweis"]
+    assert ergebnis["query"].startswith("(TITLE_ABS")
+
+
+def test_abfrage_mit_klammern_wird_uebernommen():
+    query = ('(TITLE_ABS:"a" OR TITLE_ABS:"b") AND (TITLE_ABS:"c") '
+             'AND OPEN_ACCESS:Y AND HAS_FT:Y')
+    llm = _FakeLLM([query])
+    ergebnis = asyncio.run(literature.baue_suchstring(
+        llm, "Frage", {"intervention": "a", "outcome": "c"}))
+    assert ergebnis["quelle"] == "modell"
+    assert ergebnis["query"] == query
+
+
+def test_unausgeglichene_klammern_werden_verworfen():
+    assert literature._klammergrund('(TITLE_ABS:"a" AND (TITLE_ABS:"b"') != ""
+    assert literature._klammergrund('(TITLE_ABS:"a" OR TITLE_ABS:"b") AND '
+                                    'OPEN_ACCESS:Y') == ""
+
+
+def test_zeitueberschreitung_bekommt_einen_zweiten_versuch():
+    query = '(TITLE_ABS:"a") AND OPEN_ACCESS:Y AND HAS_FT:Y'
+    llm = _FakeLLM([asyncio.TimeoutError("zu langsam"), query])
+    ergebnis = asyncio.run(literature.baue_suchstring(
+        llm, "Frage", {"intervention": "a", "outcome": "c"}))
+    assert llm.aufrufe == 2
+    assert ergebnis["quelle"] == "modell"

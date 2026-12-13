@@ -444,8 +444,7 @@ function statusAktualisiere(s) {
   const pause = $("st-hinweis");
   let pauseText = "";
   if (z === "wartet" && s.treffer === 0)
-    pauseText = "Die Suche fand 0 Treffer. Europe PMC findet nur englische "
-      + "Titel: trage PICO auf Englisch ein. Es gibt hier nichts zu pruefen.";
+    pauseText = nullTrefferText(s);
   else if (z === "wartet" && s.zeilen_gesamt === 0)
     pauseText = "Die Suche fand " + s.treffer + " Treffer, aber keine Zeile mit "
       + "gedruckten 2x2-Zahlen. Es gibt nichts freizugeben.";
@@ -464,6 +463,32 @@ function statusAktualisiere(s) {
       : "";
   }
   logZeilen(logs, s.lauf_id);
+}
+
+/* Warum fand die Suche nichts? Der Text nennt die echten Zahlen und die
+   Query, statt immer auf englische Titel zu tippen. */
+function nullTrefferText(s) {
+  const st = s.suchstrategie || {};
+  const teile = ["Die Suche fand 0 Treffer."];
+  const hatEng = st.treffer_eng !== null && st.treffer_eng !== undefined;
+  if (!hatEng) {
+    teile.push(st.query || s.suchstring
+      ? "Die Trefferpruefung vor dem Start lief in eine Zeitueberschreitung; "
+        + "die enge Query blieb aktiv."
+      : "Der Grund steht im Protokoll unten.");
+  } else {
+    teile.push("Stufe 1 (eng): " + st.treffer_eng + " Treffer.");
+    if (st.treffer_weit !== null && st.treffer_weit !== undefined)
+      teile.push("Stufe 2 (Synonyme): " + st.treffer_weit + " Treffer.");
+  }
+  if (st.deutsch && st.quelle === "lexikon")
+    teile.push("Die Begriffe stammen aus dem Woerterbuch, nicht vom Modell.");
+  if (st.hinweis) teile.push(st.hinweis + ".");
+  const query = String(s.suchstring || st.query || "").trim();
+  if (query) teile.push("Query: " + query + ".");
+  teile.push("Es gibt hier nichts zu pruefen. Pruefe die Begriffe oben, oder "
+    + "nimm eine Frage, die randomisierte Studien hat.");
+  return teile.join(" ");
 }
 
 function logZeilen(alle, laufId) {
