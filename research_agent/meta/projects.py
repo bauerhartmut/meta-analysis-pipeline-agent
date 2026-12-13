@@ -988,7 +988,11 @@ def _uebersetzung_modell(llm, frage: str, pico: Dict[str, str]) -> Dict[str, Lis
             "\"comparison\": [\"...\"], \"outcome\": [\"...\"]}\n"
             "Put the primary English term first and up to three English "
             "synonyms after it. Use English only, no German words, terms of "
-            "one to four words." % (frage or "-", pico_text))},
+            "one to four words.\n"
+            "Never add qualifiers such as high, low, higher, lower, "
+            "increased or reduced: give the plain concept name that appears "
+            "in titles (e.g. \"early childhood IQ\", not \"high early "
+            "childhood IQ\")." % (frage or "-", pico_text))},
     ]
     roh = asyncio.run(llm.chat(messages, temperature=0.1, max_tokens=400))
     return _parse_uebersetzung(roh)
