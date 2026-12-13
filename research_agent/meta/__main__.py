@@ -44,6 +44,13 @@ def _review(args) -> int:
     return 0 if (ergebnis.get("major") or 0) == 0 else 3
 
 
+def _studio(args) -> int:
+    from .studio_ui import starte
+
+    starte(port=args.port, basis=args.basis or None)
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="python -m research_agent.meta",
@@ -85,11 +92,19 @@ def main(argv=None) -> int:
                        help="Behauptungen aus der Markdown-Tabelle lesen")
     audit.add_argument("--ohne-r", action="store_true",
                        help="keine Gegenrechnung in R metafor")
+    studio = unter.add_parser(
+        "studio", help="Meta-Analysis Studio: Projekte, Pipeline, API-Konfiguration")
+    studio.add_argument("--port", type=int, default=8765,
+                        help="Port der Oberflaeche (Bindung nur 127.0.0.1)")
+    studio.add_argument("--basis", default="",
+                        help="Basisordner der Projekte (Standard data/projekte)")
     args = parser.parse_args(argv)
     if args.befehl == "run":
         return _run(args)
     if args.befehl == "review":
         return _review(args)
+    if args.befehl == "studio":
+        return _studio(args)
     parser.print_help()
     return 2
 

@@ -25,6 +25,10 @@ data/_snapshot_before_run.json
 data/finetune.pid
 
 # --- misc artifacts / logs / env ---
+# Zugangsdaten des Meta-Analysis Studio: nur lokal, nie im Repo
+# (data/projekte/ traegt Uploads, Volltexte und Lauf-Datenbanken)
+data/.studio_secrets.json
+data/projekte/
 .env
 .env.*
 !.env.example

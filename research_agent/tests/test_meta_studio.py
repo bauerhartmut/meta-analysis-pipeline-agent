@@ -1,0 +1,249 @@
+"""Tests fuer das Meta-Analysis Studio: Projekte, Toggles, Secrets, Uploads.
+
+Alle Tests laufen ohne Netz und ohne Modell: die Projektbasis und der
+Secrets-Pfad liegen in `tmp_path`, damit kein echter Projektordner und kein
+echter Schluessel beruehrt wird.
+"""
+
+from __future__ import annotations
+
+import json
+import urllib.request
+
+import pytest
+
+from research_agent.meta import projects, studio_ui
+
+
+@pytest.fixture()
+def basis(tmp_path):
+    ordner = tmp_path / "projekte"
+    ordner.mkdir()
+    return ordner
+
+
+@pytest.fixture()
+def secrets_pfad(tmp_path):
+    return tmp_path / "secrets" / ".studio_secrets.json"
+
+
+def test_neues_projekt_legt_ordner_und_datei_an(basis):
+    projekt = projects.neues_projekt("Ondansetron PONV", "Kurz", basis=basis)
+    ordner = basis / "ondansetron-ponv"
+    assert ordner.is_dir()
+    for unter in ("uploads", "volltexte", "berichte", "laeufe"):
+        assert (ordner / unter).is_dir()
+    daten = json.loads((ordner / "projekt.json").read_text(encoding="utf-8"))
+    assert daten["name"] == "Ondansetron PONV"
+    assert daten["modus"] == "hybrid"
+    assert daten["max_studien"] == 8
+    assert set(daten["schritte"]) == set(projects.SCHRITT_KEYS)
+    assert projekt["slug"] == "ondansetron-ponv"
+
+
+def test_zweites_projekt_gleichen_namens_bekommt_eigenen_ordner(basis):
+    erst = projects.neues_projekt("Test", basis=basis)
+    zweit = projects.neues_projekt("Test", basis=basis)
+    assert erst["slug"] != zweit["slug"]
+    assert len(projects.liste_projekte(basis)) == 2
+
+
+def test_projekt_oeffnen_liefert_gespeicherte_these(basis):
+    projects.neues_projekt("Delir", these="Delir unter Propofol",
+                           basis=basis)
+    daten = projects.lade_projekt("delir", basis)
+    assert daten["these"] == "Delir unter Propofol"
+    with pytest.raises(FileNotFoundError):
+        projects.lade_projekt("gibt-es-nicht", basis)
+
+
+def test_schritt_toggles_werden_gespeichert(basis):
+    projects.neues_projekt("Delir", basis=basis)
+    daten = projects.konfiguriere(
+        "delir", basis=basis, these="Frage", max_studien=3, modus="review",
+        pico={"population": "Erwachsene", "intervention": "Propofol",
+              "comparison": "Placebo", "outcome": "Delir"},
+        schritte={"autonome_suche": False,
+                  "r_metafor_abgleich": False})
+    assert daten["schritte"]["autonome_suche"] is False
+    assert daten["schritte"]["r_metafor_abgleich"] is False
+    # Nicht genannte Schritte bleiben auf ihrem Standardwert.
+    assert daten["schritte"]["komparator_gate"] is True
+    assert daten["modus"] == "review"
+    assert daten["max_studien"] == 3
+    assert daten["pico"]["outcome"] == "Delir"
+    erneut = projects.lade_projekt("delir", basis)
+    assert erneut["schritte"]["autonome_suche"] is False
+
+
+def test_unbekannter_schritt_und_modus_werden_abgelehnt(basis):
+    projects.neues_projekt("Delir", basis=basis)
+    with pytest.raises(ValueError):
+        projects.konfiguriere("delir", basis=basis,
+                              schritte={"zauberschritt": True})
+    with pytest.raises(ValueError):
+        projects.konfiguriere("delir", basis=basis, modus="halbautomatisch")
+
+
+def test_entdeckte_laeufe_findet_vorhandene_laufordner(tmp_path):
+    nachbau = tmp_path / "meta_nachbau"
+    (nachbau / "lauf_a" / "berichte").mkdir(parents=True)
+    (nachbau / "lauf_a" / "lauf.db").write_bytes(b"")
+    (nachbau / "lauf_a" / "berichte" / "review.json").write_text(
+        json.dumps({"status": "awaiting_human_review",
+                    "zeilen": [{"row_id": "r1"}, {"row_id": "r2"}]}),
+        encoding="utf-8")
+    (nachbau / "kein_lauf").mkdir()
+    laeufe = projects.entdeckte_laeufe(nachbau=nachbau)
+    assert [e["name"] for e in laeufe] == ["lauf_a"]
+    assert laeufe[0]["status"] == "awaiting_human_review"
+    assert laeufe[0]["zeilen"] == 2
+
+
+def test_api_config_maskiert_schluessel_und_leakt_nicht(basis, secrets_pfad):
+    projekt = projects.neues_projekt("Delir", basis=basis)
+    geheim = "sk-test-1234567890abcd"
+    oeffentlich = projects.setze_einstellungen(
+        {"aktiv": "eigene",
+         "eigene": {"name": "OpenRouter", "base_url": "https://example.test/v1",
+                    "api_key": geheim, "modell": "test/modell"}},
+        secrets_pfad)
+    assert oeffentlich["aktiv"] == "eigene"
+    assert oeffentlich["eigene"]["key_gesetzt"] is True
+    assert geheim not in json.dumps(oeffentlich)
+    assert oeffentlich["eigene"]["api_key"] != geheim
+    assert "\u2026" in oeffentlich["eigene"]["api_key"]
+    # Der echte Schluessel liegt nur in der Secrets-Datei.
+    roh = secrets_pfad.read_text(encoding="utf-8")
+    assert geheim in roh
+    projekt_text = (projekt["pfad"] + "/projekt.json")
+    assert geheim not in open(projekt_text, encoding="utf-8").read()
+    assert "api_key" not in json.load(open(projekt_text, encoding="utf-8"))
+
+
+def test_maskierter_schluessel_bleibt_erhalten(secrets_pfad):
+    projects.setze_einstellungen(
+        {"hrz": {"api_key": "sk-alt-11112222"}}, secrets_pfad)
+    sichtbar = projects.setze_einstellungen(
+        {"hrz": {"api_key": "sk-\u20262222"}}, secrets_pfad)
+    assert sichtbar["hrz"]["key_gesetzt"] is True
+    assert projects.aktiver_provider(secrets_pfad)["api_key"] == "sk-alt-11112222"
+    leer = projects.setze_einstellungen({"hrz": {"api_key": ""}}, secrets_pfad)
+    assert leer["hrz"]["key_gesetzt"] is True
+
+
+def test_modell_je_rolle(secrets_pfad):
+    projects.setze_einstellungen(
+        {"eigene": {"base_url": "https://example.test/v1", "modell": "allg",
+                    "modell_extraktion": "ex", "modell_komparator": "ko"}},
+        secrets_pfad)
+    provider = projects.aktiver_provider(secrets_pfad, "eigene")
+    assert projects.modell_fuer("extraktion", provider) == "ex"
+    assert projects.modell_fuer("komparator", provider) == "ko"
+    provider["modell_extraktion"] = ""
+    assert projects.modell_fuer("extraktion", provider) == "allg"
+
+
+def test_verbindungstest_meldet_modell_und_latenz(monkeypatch, secrets_pfad):
+    projects.setze_einstellungen(
+        {"hrz": {"api_key": "sk-123456789", "modell": "gwdg/test"}},
+        secrets_pfad)
+
+    def fake_http(url, key="", payload=None, timeout=30):
+        assert url.endswith("/chat/completions")
+        assert key == "sk-123456789"
+        assert payload["model"] == "gwdg/test"
+        return 200, {"model": "gwdg/test-antwort"}
+
+    monkeypatch.setattr(projects, "_http_json", fake_http)
+    ergebnis = projects.teste_verbindung(
+        projects.aktiver_provider(secrets_pfad, "hrz"))
+    assert ergebnis["ok"] is True
+    assert ergebnis["modell"] == "gwdg/test-antwort"
+    assert isinstance(ergebnis["latenz_ms"], int)
+    assert "sk-123456789" not in json.dumps(ergebnis)
+
+
+def test_verbindungstest_ohne_schluessel_meldet_grund(secrets_pfad):
+    provider = projects.aktiver_provider(secrets_pfad, "eigene")
+    ergebnis = projects.teste_verbindung(provider)
+    assert ergebnis["ok"] is False
+    assert "Base-URL" in ergebnis["fehler"] or "Schluessel" in ergebnis["fehler"]
+
+
+def test_upload_wird_abgelegt_und_in_volltexte_uebernommen(basis):
+    projects.neues_projekt("Delir", basis=basis)
+    text = ("# Studie 1\n\nDelir unter Propofol gegen Placebo.\n"
+            "| Delir | 11 | 14 |\n")
+    projects.speichere_upload("delir", "studie1.md", text.encode("utf-8"),
+                              basis)
+    dateien = projects.projekt_dateien("delir", "uploads", basis)
+    assert [d["name"] for d in dateien] == ["studie1.md"]
+    bericht = projects.importiere_uploads("delir", basis)
+    assert [e["datei"] for e in bericht["uebernommen"]] == ["studie1.md"]
+    ziel = basis / "delir" / "volltexte" / "studie1.txt"
+    assert ziel.is_file() and "Delir unter Propofol" in ziel.read_text(
+        encoding="utf-8")
+    # Zweiter Aufruf liest nicht neu.
+    zweit = projects.importiere_uploads("delir", basis)
+    assert [e["datei"] for e in zweit["unveraendert"]] == ["studie1.md"]
+
+
+def test_upload_lehnt_fremde_endung_ab(basis):
+    projects.neues_projekt("Delir", basis=basis)
+    with pytest.raises(ValueError):
+        projects.speichere_upload("delir", "schaedlich.exe", b"MZ", basis)
+
+
+def test_lauf_status_ohne_lauf_ist_leerlauf(basis):
+    projects.neues_projekt("Delir", basis=basis)
+    status = projects.lauf_status("delir", basis)
+    assert status["zustand"] == "leerlauf"
+    assert status["laeuft"] is False
+
+
+def test_studio_seite_ist_ohne_cdn_und_zeigt_die_ansichten():
+    html_seite = studio_ui.seite()
+    for wort in ("API &amp; Modelle", "Projekt &amp; Pipeline", "/api/projekte",
+                 "/api/config", "Review-Workbench", "Projekt &amp; Pipeline"):
+        assert wort in html_seite
+    for fremd in ("cdn.", "cdnjs", "googleapis", "unpkg", "jsdelivr"):
+        assert fremd not in html_seite
+
+
+def test_studio_bindet_nur_an_localhost():
+    with pytest.raises(ValueError):
+        studio_ui.starte(host="0.0.0.0", blockierend=False)
+
+
+def test_studio_server_liefert_projektliste(basis, secrets_pfad):
+    projects.neues_projekt("Delir", basis=basis)
+    info = studio_ui.starte(port=0, blockierend=False, basis=basis,
+                            secrets_pfad=secrets_pfad, log=lambda t: None)
+    try:
+        with urllib.request.urlopen(info["url"] + "api/projekte", timeout=10) as a:
+            daten = json.loads(a.read().decode("utf-8"))
+        assert [p["slug"] for p in daten["projekte"]] == ["delir"]
+        with urllib.request.urlopen(info["url"] + "api/config", timeout=10) as a:
+            config = json.loads(a.read().decode("utf-8"))
+        assert config["secrets_datei"] == str(secrets_pfad)
+        with urllib.request.urlopen(info["url"], timeout=10) as a:
+            seite = a.read().decode("utf-8")
+        assert "Meta-Analysis" in seite
+    finally:
+        studio_ui.stoppe(info["server"])
+
+
+def test_cli_studio_befehl_startet_die_oberflaeche(monkeypatch):
+    from research_agent.meta import __main__ as cli
+
+    aufrufe = {}
+
+    def fake_starte(port=8765, basis=None):
+        aufrufe["port"] = port
+        aufrufe["basis"] = basis
+        return {"url": "", "offen": False}
+
+    monkeypatch.setattr(studio_ui, "starte", fake_starte)
+    assert cli.main(["studio", "--port", "8799"]) == 0
+    assert aufrufe["port"] == 8799
