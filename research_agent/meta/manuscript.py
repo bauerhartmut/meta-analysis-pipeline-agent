@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import json
 import math
+import re
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence
 
@@ -110,6 +111,113 @@ def _jahr_von(kandidat: dict) -> int:
         return 0
 
 
+def _jahr_text(kandidat: dict) -> str:
+    """Erscheinungsjahr als Text - oder der Befund, dass es fehlt."""
+    jahr = _jahr_von(kandidat)
+    return str(jahr) if 1900 <= jahr <= 2100 else "nicht erfasst"
+
+
+def _zaehlung(wert, ersatz: str = "nicht erfasst") -> str:
+    """Eine Anzahl als Text. Unbekannt heisst unbekannt, nicht `-`."""
+    text = _num(wert, 0)
+    return ersatz if text == "-" else text
+
+
+# Schreibweisen, die als ASCII-Umschrift in Laeufen stehen. Ersetzt wird nur
+# ein ganzes Wort aus dieser Liste: "Aerosol" bleibt "Aerosol", weil es hier
+# nicht steht. Alles andere bleibt, wie es in den Daten steht.
+UMSCHRIFT = {
+    "praevention": "Prävention",
+    "praeventiv": "präventiv",
+    "aelteren": "älteren",
+    "aeltere": "ältere",
+    "aerztlich": "ärztlich",
+    "aerztlichen": "ärztlichen",
+    "oberflaeche": "Oberfläche",
+    "primaerabfrage": "Primärabfrage",
+    "primaerstudie": "Primärstudie",
+    "primaerstudien": "Primärstudien",
+}
+
+
+def _umlaute(text: str) -> str:
+    """Bekannte ASCII-Umschriften Wort fuer Wort in Umlaute zurueckholen."""
+    if not text:
+        return text
+    aus: List[str] = []
+    for wort in re.split(r"(\W+)", str(text)):
+        ersatz = UMSCHRIFT.get(wort.lower())
+        if ersatz and wort[:1].isupper():
+            ersatz = ersatz[:1].upper() + ersatz[1:]
+        aus.append(ersatz or wort)
+    return "".join(aus)
+
+
+def _autoren_kurz(autoren) -> str:
+    """Bis zu drei Namen, danach `et al.` - ohne Namen bleibt es leer."""
+    teile = [a.strip().rstrip(".") for a in
+             str(autoren or "").replace(";", ",").split(",") if a.strip()]
+    if not teile:
+        return ""
+    if len(teile) > 3:
+        return ", ".join(teile[:3]) + ", et al."
+    return ", ".join(teile)
+
+
+def _und_liste(teile: Sequence[str]) -> str:
+    teile = [t for t in teile if t]
+    if not teile:
+        return ""
+    if len(teile) == 1:
+        return teile[0]
+    return ", ".join(teile[:-1]) + " und " + teile[-1]
+
+
+def _literatur_zeile(label: str, pmcid: str, kandidat: Dict) -> str:
+    """Ein Eintrag des Literaturverzeichnisses, nur aus belegten Feldern.
+
+    Fehlt eine Angabe, wird sie benannt statt mit `-` gefuellt: das
+    Verzeichnis bleibt lesbar und behauptet nichts.
+    """
+    autoren = _autoren_kurz(kandidat.get("authors"))
+    titel = " ".join(str(kandidat.get("title") or "").split()).rstrip(".")
+    journal = " ".join(str(kandidat.get("journal") or "").split())
+    doi = str(kandidat.get("doi") or "").strip()
+    pmid = str(kandidat.get("pmid") or "").strip()
+    jahr = _jahr_von(kandidat)
+    jahr_text = str(jahr) if 1900 <= jahr <= 2100 else ""
+
+    stuecke: List[str] = []
+    if autoren:
+        stuecke.append("%s (%s)." % (autoren, jahr_text) if jahr_text
+                       else "%s." % autoren)
+    if titel:
+        stuecke.append("%s (%s)." % (titel, jahr_text)
+                       if jahr_text and not autoren else "%s." % titel)
+    if journal:
+        stuecke.append("*%s*." % journal)
+    kennungen = []
+    if doi:
+        kennungen.append("DOI: %s" % doi)
+    if pmcid:
+        kennungen.append("PMCID: %s" % pmcid)
+    if pmid:
+        kennungen.append("PMID: %s" % pmid)
+    if kennungen:
+        stuecke.append("; ".join(kennungen) + ".")
+    zeile = ("%s. %s" % (label, " ".join(stuecke))).strip()
+
+    fehlt = [name for name, wert in (("Autoren", autoren), ("Titel", titel),
+                                     ("Journal", journal), ("Jahr", jahr_text),
+                                     ("DOI", doi), ("PMID", pmid)) if not wert]
+    if len(fehlt) == 6:
+        zeile += (" (Autoren, Titel, Journal, Jahr, DOI und PMID sind im Lauf "
+                  "nicht gespeichert; belegt ist der Volltext über den PMCID.)")
+    elif fehlt:
+        zeile += " (%s: im Lauf nicht gespeichert.)" % _und_liste(fehlt)
+    return zeile
+
+
 # --------------------------------------------------------------------------- #
 # Aufbereitung der Daten
 # --------------------------------------------------------------------------- #
@@ -123,8 +231,8 @@ def _pico_tabelle(pico: Dict[str, str]) -> List[str]:
     )
     zeilen = ["| Element | Festlegung |", "|---|---|"]
     for label, namen in felder:
-        wert = _pico_wert(pico, *namen)
-        zeilen.append(f"| {label} | {wert or '- (im Aufruf nicht angegeben)'} |")
+        wert = _umlaute(_pico_wert(pico, *namen))
+        zeilen.append(f"| {label} | {wert or 'im Aufruf nicht angegeben'} |")
     return zeilen
 
 
@@ -188,22 +296,31 @@ def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
                 return int(wert)
         return None
 
+    # Reihenfolge: Gatekeeper eines echten Laufs, dann `lauf.json`, dann die
+    # Zaehler, die die Vorschau selbst aus `review.json` bildet.
     return {
-        "identifiziert": oder(lauf.get("treffer_gesamt"), prisma.get("sources")),
-        "gescreent": oder(lauf.get("exportiert"), prisma.get("assessed")),
-        "ausgeschlossen_abstract": ausgeschlossen_ta if gate else None,
-        "ohne_volltext": ohne_volltext if gate else None,
-        "volltext_geprueft": len(geprueft) if gate else None,
-        "ohne_zahlen": (len(geprueft) - geeignet) if gate else None,
-        "geeignet": geeignet if gate else None,
-        "eingeschlossen": eingeschlossen or None,
+        "identifiziert": oder(lauf.get("treffer_gesamt"),
+                              prisma.get("identifiziert"), prisma.get("sources")),
+        "gescreent": oder(lauf.get("exportiert"), prisma.get("gescreent"),
+                          prisma.get("assessed")),
+        "ausgeschlossen_abstract": oder(ausgeschlossen_ta if gate else None,
+                                        prisma.get("ausgeschlossen_abstract")),
+        "ohne_volltext": oder(ohne_volltext if gate else None,
+                              prisma.get("kein_volltext")),
+        "volltext_geprueft": oder(len(geprueft) if gate else None,
+                                  prisma.get("volltext_geprueft")),
+        "ohne_zahlen": oder((len(geprueft) - geeignet) if gate else None,
+                            prisma.get("ohne_zahlen")),
+        "geeignet": oder(geeignet if gate else None, prisma.get("geeignet")),
+        "eingeschlossen": oder(eingeschlossen, prisma.get("eingeschlossen")),
         # "Davon mit poolbarer Zeile" sind die Studien, deren Zeile gepoolt
         # wurde - nicht `prisma.effects_poolable` (das zaehlt Zeilen des
         # ganzen Korpus, auch verworfene).
-        "poolbar": len({str(z.get("source_id")) for z in
-                        (analyse.get("usable") or [])
-                        if isinstance(z, dict) and z.get("source_id")}) or None,
-        "gepoolt": gepoolt,
+        "poolbar": oder(len({str(z.get("source_id")) for z in
+                             (analyse.get("usable") or [])
+                             if isinstance(z, dict) and z.get("source_id")}),
+                        prisma.get("poolbar")),
+        "gepoolt": oder(gepoolt, prisma.get("gepoolt")),
     }
 
 
@@ -240,8 +357,8 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     abgleich = abgleich or {}
     pico = pico or {}
 
-    thema = (topic or lauf.get("topic") or "Quantitative Synthese").strip()
-    frage = (forschungsfrage or lauf.get("forschungsfrage") or "").strip()
+    thema = _umlaute((topic or lauf.get("topic") or "Quantitative Synthese").strip())
+    frage = _umlaute((forschungsfrage or lauf.get("forschungsfrage") or "").strip())
     lauf_query = (query or lauf.get("query") or "").strip()
     datenbank = (lauf.get("datenbank")
                  or "Europe PMC REST (search, resultType=core)")
@@ -265,10 +382,10 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     r_version = ((abgleich.get("r") or {}).get("version")
                  if isinstance(abgleich.get("r"), dict) else abgleich.get("version"))
 
-    population = _pico_wert(pico, "population")
-    intervention = _pico_wert(pico, "intervention")
-    comparison = _pico_wert(pico, "comparison", "comparator", "control")
-    outcome = _pico_wert(pico, "outcome", "outcomes", "endpoint")
+    population = _umlaute(_pico_wert(pico, "population"))
+    intervention = _umlaute(_pico_wert(pico, "intervention"))
+    comparison = _umlaute(_pico_wert(pico, "comparison", "comparator", "control"))
+    outcome = _umlaute(_pico_wert(pico, "outcome", "outcomes", "endpoint"))
 
     mit_r = bool(abgleich.get("max_abweichung") is not None)
     ohne_analyse = not analyse
@@ -369,18 +486,18 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     if q2:
         z += ["Zweite Abfrage über Synonyme (Wirkstoffklasse, weitere Namen, "
               "Abkürzungen):", "", "```", q2, "```", ""]
-    z += [f"- Treffer insgesamt: **{_num(zaellung.get('identifiziert'), 0)}**",
-          f"- exportiert und gescreent: **{_num(zaellung.get('gescreent'), 0)}**",
+    z += [f"- Treffer insgesamt: **{_zaehlung(zaellung.get('identifiziert'))}**",
+          f"- exportiert und gescreent: **{_zaehlung(zaellung.get('gescreent'))}**",
           ]
     if suche.get("q1") or suche.get("q2"):
         z += [f"- Treffer aus der Primärabfrage: "
-              f"**{_num((suche.get('q1') or {}).get('treffer_gesamt'), 0)}**",
+              f"**{_zaehlung((suche.get('q1') or {}).get('treffer_gesamt'))}**",
               f"- Treffer aus der Synonymabfrage: "
-              f"**{_num((suche.get('q2') or {}).get('treffer_gesamt'), 0)}**",
+              f"**{_zaehlung((suche.get('q2') or {}).get('treffer_gesamt'))}**",
               f"- davon dieselbe Publikation (PMCID/DOI): "
-              f"**{_num(suche.get('ueberschneidung'), 0)}**",
+              f"**{_zaehlung(suche.get('ueberschneidung'))}**",
               f"- nach Deduplizierung: "
-              f"**{_num(suche.get('nach_deduplizierung'), 0)}**"]
+              f"**{_zaehlung(suche.get('nach_deduplizierung'))}**"]
     if lauf.get("abgerufen"):
         z += [f"- Abrufzeitpunkt: {lauf.get('abgerufen')}"]
     z += ["", "### 2.2 Ein- und Ausschlusskriterien", ""]
@@ -438,7 +555,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         # Woher die Datensätze kommen, steht im Fluss - summiert, nicht
         # geglättet: die Ueberschneidung zweier Abfragen ist eine eigene Stufe.
         stufen += [
-            ("Treffer Primaerabfrage", "q1"),
+            ("Treffer Primärabfrage", "q1"),
             ("Treffer Synonymabfrage", "q2"),
             ("Beide Abfragen zusammen", "roh"),
             ("Davon dieselbe Publikation (PMCID/DOI)", "ueberschneidung"),
@@ -474,7 +591,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
                 wert = suche.get("nach_deduplizierung")
         else:
             wert = zaellung.get(schluessel)
-        z.append(f"| {label} | {_num(wert, 0)} |")
+        z.append(f"| {label} | {_zaehlung(wert)} |")
     gruende = prisma.get("excluded_reasons") or {}
     if isinstance(gruende, dict) and gruende:
         z += ["", "Ausschlussgründe aus der Lauf-DB:", "",
@@ -500,15 +617,15 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         zeile = ergebnis_je_quelle.get(sid)
         kandidat = kandidaten.get(_pmcid(sid), {})
         if not zeile:
-            z.append(f"| {kurz.get(sid, sid)} | {_pmcid(sid)} | "
-                     f"{_num(kandidat.get('year'), 0)} | - | - | - | "
-                     "nein (siehe 5.) | - |")
+            z.append("| %s | %s | %s | keine Zeile | keine Zeile | keine Zeile | "
+                     "nein (siehe 5.) | kein Zitat |"
+                     % (kurz.get(sid, sid), _pmcid(sid), _jahr_text(kandidat)))
             continue
         z.append("| %s | %s | %s | %s/%s | %s/%s | %s | ja | \"%s\" |" % (
-            kurz.get(sid, sid), _pmcid(sid), _num(kandidat.get("year"), 0),
+            kurz.get(sid, sid), _pmcid(sid), _jahr_text(kandidat),
             _num(zeile.get("n_treatment"), 0), _num(zeile.get("n_control"), 0),
             _num(zeile.get("events"), 0), _num(zeile.get("events_control"), 0),
-            _zitat(zeile.get("outcome"), 60) or "-",
+            _zitat(zeile.get("outcome"), 60) or "nicht erfasst",
             _zitat(zeile.get("quote"), 160)))
     offen = len(eingeschlossen) - len(usable)
     z += ["", "Die Armzahlen der poolbaren Zeilen stammen aus den Zitaten der "
@@ -542,7 +659,9 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
                        _num(zeile.get("n_control"), 0)),
             _komma(est, 3), _komma(se, 3),
             "[%s; %s]" % (_komma(lo, 3), _komma(hi, 3)),
-            _komma(gewichte.get(str(zeile.get("source_id"))), 1)]
+            (_komma(gewichte.get(str(zeile.get("source_id"))), 1)
+             if gewichte.get(str(zeile.get("source_id"))) is not None
+             else "kein Pool")]
         if mensch:
             werte.append(str(zeile.get("freigabe") or "automatisch"))
         z.append("| " + " | ".join(werte) + " |")
@@ -552,7 +671,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
                  _komma(pool.get("se_hksj"), 3),
                  "[%s; %s]" % (_komma(pool.get("hksj_low"), 3),
                                _komma(pool.get("hksj_high"), 3)),
-                 "100"]
+                 "100,0"]
         if mensch:
             summe.append("")
         z.append("| " + " | ".join(summe) + " |")
@@ -677,19 +796,8 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     if not eingeschlossen:
         z += ["Keine eingeschlossene Studie im Lauf-Verzeichnis.", ""]
     for sid in eingeschlossen:
-        kandidat = kandidaten.get(_pmcid(sid), {})
-        autoren = str(kandidat.get("authors") or "").strip().rstrip(".")
-        teile = [a.strip() for a in autoren.split(",") if a.strip()]
-        if len(teile) > 3:
-            autoren = ", ".join(teile[:3]) + ", et al"
-        if autoren and not autoren.endswith("."):
-            autoren += "."
-        titel = str(kandidat.get("title") or "-").strip().rstrip(".")
-        z.append("%s. %s %s. *%s*. %s. DOI: %s; PMCID: %s; PMID: %s." % (
-            kurz.get(sid, sid), autoren or "-", titel or "-",
-            kandidat.get("journal") or "-", _num(kandidat.get("year"), 0),
-            kandidat.get("doi") or "nicht angegeben", _pmcid(sid),
-            kandidat.get("pmid") or "-"))
+        z.append(_literatur_zeile(kurz.get(sid, sid), _pmcid(sid),
+                                  kandidaten.get(_pmcid(sid), {})))
     z += [""]
 
     # -------------------------------------------------- 7. Reproduzierbarkeit
@@ -700,7 +808,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
           f"  --frage \"{_zitat(frage or thema, 120)}\" \\",
           "  --max-studien %d" % (len(eingeschlossen) or 8),
           "```", ""]
-    z += [f"- Modellaufrufe: {_num(lauf.get('modellaufrufe_gesamt'), 0)}"
+    z += [f"- Modellaufrufe: {_zaehlung(lauf.get('modellaufrufe_gesamt'))}"
           + (f", davon Wiederholungen nach Fehlschlag: "
              f"{len(lauf.get('retries') or [])}"
              if lauf.get("retries") else ""),
@@ -717,7 +825,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
 
     # --------------------------------------- 8. Rolle der Automatisierung
     z += ["## 8. Rolle von Automatisierung und Prüfung", "",
-          "Der Orchestrator legt die Gates fest: Suchstring, Screensung, "
+          "Der Orchestrator legt die Gates fest: Suchstring, Screening, "
           "Volltextprüfung und die Regel, dass nur gedruckte Zellen zählen. "
           "Das Modell liest die Zahlen und liefert das Zitat; es rechnet "
           "nicht. Der Harness prüft jeden Zeichenbereich, konvertiert die "

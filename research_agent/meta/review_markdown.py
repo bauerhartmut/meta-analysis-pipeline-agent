@@ -105,28 +105,51 @@ def _marken_im_block(block: Dict, marken: Sequence[Dict]) -> List[Dict]:
 
 
 # Marken, die als einzelne Textstelle erscheinen. `quote` ist die Wertzeile,
-# `fallzahl` die Fallzahl im Tabellenkopf (n1/n2).
-MARKIERTE = ("quote", "fallzahl")
+# `fallzahl` die Fallzahl im Tabellenkopf (n1/n2), `wert` eine einzelne Zahl
+# eines Vorschlags.
+MARKIERTE = ("quote", "fallzahl", "wert")
 
 
 def _marke_id(marke: Dict) -> str:
     return str(marke.get("id") or "ziel")
 
 
-def _mit_marke(roh: str, block_start: int, marken: Sequence[Dict]) -> str:
-    """Text eines Blocks escapen und die Zitatstelle als `<mark>` setzen."""
-    treffer = [m for m in marken if str(m.get("klasse")) in MARKIERTE]
+def _stellen(roh: str, block_start: int, marken: Sequence[Dict]) -> str:
+    """Alle markierten Stellen eines Texts setzen, ohne Ueberlappung.
+
+    Eine Marke, die eine andere schneidet, faellt weg: sonst entstehen
+    verschachtelte `<mark>`. Ein Absatz mit zwei Zahlen bekommt so zwei
+    eigene Marken, eine Zelle ihre Zitatstelle.
+    """
+    treffer = []
+    for marke in marken:
+        if str(marke.get("klasse")) not in MARKIERTE:
+            continue
+        a = max(0, int(marke["start"]) - block_start)
+        b = min(len(roh), int(marke.get("ende", 0)) - block_start)
+        if b > a:
+            treffer.append((a, b, marke))
     if not treffer:
         return _inline(roh)
-    marke = treffer[0]
-    a = max(0, int(marke["start"]) - block_start)
-    b = min(len(roh), int(marke["ende"]) - block_start)
-    if b <= a:
-        return _inline(roh)
-    return (_inline(roh[:a]) +
-            '<mark class="ziel" id="%s">' % _marke_id(marke) +
-            _inline(roh[a:b]) + "</mark>" +
-            _inline(roh[b:]))
+    treffer.sort(key=lambda t: (t[0], -t[1]))
+    teile: List[str] = []
+    pos = 0
+    for a, b, marke in treffer:
+        if a < pos:
+            continue                       # schneidet die Marke davor
+        klasse = "ziel wert" if str(marke.get("klasse")) == "wert" else "ziel"
+        teile.append(_inline(roh[pos:a]))
+        teile.append('<mark class="%s" id="%s">' % (klasse, _marke_id(marke)))
+        teile.append(_inline(roh[a:b]))
+        teile.append("</mark>")
+        pos = b
+    teile.append(_inline(roh[pos:]))
+    return "".join(teile)
+
+
+def _mit_marke(roh: str, block_start: int, marken: Sequence[Dict]) -> str:
+    """Text eines Blocks escapen und die markierten Stellen setzen."""
+    return _stellen(roh, block_start, marken)
 
 
 def _zellen_mit_start(zeile: str) -> List[Dict]:
@@ -153,21 +176,8 @@ def _zellen_mit_start(zeile: str) -> List[Dict]:
 
 def _zelle_html(zelle: Dict, zeile_start: int,
                 marken: Sequence[Dict]) -> str:
-    """Eine Zelle rendern - mit `<mark>` dort, wo das Zitat liegt."""
-    a = zeile_start + zelle["start"]
-    b = zeile_start + zelle["ende"]
-    for marke in marken:
-        if str(marke.get("klasse")) not in MARKIERTE:
-            continue
-        von, bis = max(a, int(marke["start"])), min(b, int(marke.get("ende", 0)))
-        if bis <= von:
-            continue
-        vor = zelle["text"][:von - a]
-        mitte = zelle["text"][von - a:bis - a]
-        nach = zelle["text"][bis - a:]
-        return (_inline(vor) + '<mark class="ziel" id="%s">' % _marke_id(marke) +
-                _inline(mitte) + "</mark>" + _inline(nach))
-    return _inline(zelle["text"])
+    """Eine Zelle rendern - mit `<mark>` dort, wo eine Marke liegt."""
+    return _stellen(zelle["text"], zeile_start + zelle["start"], marken)
 
 
 def _tabelle_html(block: Dict, text: str, marken: Sequence[Dict]) -> str:
@@ -228,8 +238,9 @@ def zu_html(text: str, marken: Optional[Iterable[Dict]] = None) -> str:
     """Der Volltext als HTML mit Ankern auf den Rohtext.
 
     `marken` sind Spans `{start, ende, klasse}` mit `klasse` in
-    `quote`, `kopf` oder `kandidat`. Nur `quote` bekommt ein `<mark>`;
-    `kopf` und `kandidat` markieren den Block.
+    `quote`, `kopf`, `kandidat`, `fallzahl` oder `wert`. `quote`,
+    `fallzahl` und `wert` bekommen ein `<mark>`; `kopf` und `kandidat`
+    markieren den Block.
     """
     text = text or ""
     marken = [m for m in (marken or []) if isinstance(m, dict)]

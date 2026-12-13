@@ -31,10 +31,11 @@ import html
 import json
 import math
 import re
+import sqlite3
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Callable, Dict, List, Optional, Sequence, Tuple
 from urllib.parse import parse_qs
 
 from . import (pooling, review, review_markdown, review_modell, review_pruefung,
@@ -329,6 +330,24 @@ ul.list li.gruppe b { color:var(--ink); }
 .md tr.hl-kopf { background:var(--kopf); }
 .md tr.kandidat { background:#1a2430; }
 .md mark.ziel { background:#c48c10; color:#1a1204; padding:0 .05rem; }
+/* Eine einzelne Zahl eines Vorschlags: eigene Farbe, damit sie nicht wie
+   die ganze Belegzeile aussieht. */
+.md mark.ziel.wert { background:#3f8f6b; color:#08170f;
+  outline:1px solid #79d6a8; }
+/* Zahlen des Vorschlags sind Knoepfe: Klick springt zur Stelle im Volltext. */
+.vals { font-family:ui-monospace,Consolas,monospace; white-space:nowrap; }
+button.wert { font:inherit; background:#22405c; color:#dff1ff;
+  border:1px solid #3f6c93; border-radius:5px; padding:0 .26rem;
+  font-family:ui-monospace,Consolas,monospace; cursor:pointer; }
+button.wert:hover { background:#2d5a80; }
+button.wert:focus-visible { outline:2px solid #7fb2d8; }
+.wert.tot { color:var(--muted); border-bottom:1px dashed #4a6172;
+  font-family:ui-monospace,Consolas,monospace; cursor:help; }
+.vals .trenner { color:var(--muted); padding:0 .12rem; font-size:.78rem; }
+.vorschlag-box .beleg { font-family:ui-monospace,Consolas,monospace;
+  font-size:.72rem; color:var(--muted); background:#10161d;
+  border-left:2px solid var(--line); padding:.2rem .4rem; margin:.25rem 0;
+  white-space:pre-wrap; }
 .pulse { animation:puls 1.1s ease-out 1; }
 @keyframes puls { 0% { box-shadow:0 0 0 0 rgba(224,167,42,.75); }
   45% { box-shadow:0 0 0 7px rgba(224,167,42,.15); }
@@ -817,15 +836,48 @@ function kandidatenHtml(d) {
    erledigt: die Zeile selbst ist das Ergebnis, das der Mensch prueft. */
 function harnessZeile(d) { return !!(d.zeile && d.zeile.quelle_art === 'harness_modell'); }
 
+/* Jede Zahl eines Vorschlags nennt ihre Stelle im Volltext. Ein Klick
+   springt dorthin und markiert die Ziffern. Ohne belegte Stelle bleibt die
+   Zahl stehen, ist aber nicht klickbar - eine gerechnete Zahl hat keinen
+   Text, an dem sie steht. */
+function wertKnopf(v, name, text) {
+  const st = ((v && v.stellen) || {})[name] || [-1, -1];
+  if (st[0] >= 0 && st[1] > st[0]) {
+    return `<button class="wert" type="button" data-wert="w-${name}"
+      data-von="${st[0]}" data-bis="${st[1]}"
+      title="Klick: ${esc(text)} im Volltext markieren (${st[0]}:${st[1]})">${esc(text)}</button>`;
+  }
+  return `<span class="wert tot" title="Diese Zahl steht nicht wörtlich im Text - sie ist aus gedruckten Werten gerechnet">${esc(text)}</span>`;
+}
+
+function wertPaar(v) {
+  return wertKnopf(v, 'e1', v.e1) + '<span class="trenner">/</span>' +
+    wertKnopf(v, 'n1', v.n1) + ' <span class="trenner">gegen</span> ' +
+    wertKnopf(v, 'e2', v.e2) + '<span class="trenner">/</span>' +
+    wertKnopf(v, 'n2', v.n2);
+}
+
+/* Die Belegstelle des Vorschlags als Text: der Mensch sieht die Zeile, aus
+   der die Zahlen kommen, ohne die Ansicht zu wechseln. */
+function belegHtml(v) {
+  const zitat = String((v && v.quote) || '').replace(/\s+/g, ' ').trim();
+  if (!zitat) return '';
+  return `<div class="beleg" title="Belegstelle des Vorschlags im Volltext">Beleg: ${
+    esc(zitat.slice(0, 240))}${zitat.length > 240 ? ' …' : ''}</div>`;
+}
+
 function vorschlagHtml(d) {
   const v = d.vorschlag;
   if (!v || harnessZeile(d)) return '';
   return `<div class="vorschlag-box">
     <div class="kopf"><b>Vorschlag (Prüfung nötig)</b>
-      <span class="mono">${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</span>
+      <span class="vals">${wertPaar(v)}</span>
       <button class="btn small" data-vorschlag="1" type="button"
         title="Zahlen ins 2x2 uebernehmen und Zeile anlegen">Als Zeile übernehmen</button></div>
     <div class="hint">${esc(v.herleitung || '')}</div>
+    ${belegHtml(v)}
+    <div class="hint">Klick auf eine Zahl: sie wird im Volltext markiert.
+      Zahlen ohne Rahmen sind gerechnet und stehen nicht wörtlich im Text.</div>
     ${pruefungHtml(d.vorschlag_pruefung, 'Prüfung des Vorschlags gegen den Tabellenkopf')}</div>`;
 }
 
@@ -838,10 +890,12 @@ function modellHtml(d) {
   const v = m.vorschlag;
   return `<div class="vorschlag-box modell">
     <div class="kopf"><b>Modell-Vorschlag (${esc(m.modell || '')})</b>
-      <span class="mono">${esc(v.e1)}/${esc(v.n1)} vs ${esc(v.e2)}/${esc(v.n2)}</span>
+      <span class="vals">${wertPaar(v)}</span>
       <button class="btn small" data-modell="1" type="button"
         title="Zahlen ins 2x2 uebernehmen; Freigabe nur ohne Fehlerbefund">Als Zeile übernehmen</button></div>
     <div class="hint">${esc(v.herleitung || '')}</div>
+    ${belegHtml(v)}
+    <div class="hint">Klick auf eine Zahl: sie wird im Volltext markiert.</div>
     ${pruefungHtml(m.pruefung, 'Prüfung des Modell-Vorschlags gegen den Tabellenkopf')}</div>`;
 }
 
@@ -915,8 +969,7 @@ function ohneZeileHtml(d) {
   const eintraege = liste.map(e => {
     const sym = e.w.stufe === 'fehler' ? '⚠' : (e.w.stufe === 'warnung' ? '△' : '✓');
     const label = e.v.label || '';
-    return `<li><b>${esc(e.name)}:</b> <span class="mono">${esc(e.v.e1)}/${esc(e.v.n1)} vs
-      ${esc(e.v.e2)}/${esc(e.v.n2)}</span>${label ? ' aus Zeile „' + esc(label.slice(0, 60)) + '“' : ''}
+    return `<li><b>${esc(e.name)}:</b> <span class="vals">${wertPaar(e.v)}</span>${label ? ' aus Zeile „' + esc(label.slice(0, 60)) + '“' : ''}
       - ${sym} ${esc(e.w.titel || '')}</li>`;
   }).join('');
   let knoepfe = '';
@@ -1149,6 +1202,17 @@ function bindeKarte() {
       ev.preventDefault();
       const ziel = el.dataset.sprung;
       springeZuSpan(daten && daten.spans ? daten.spans[ziel] : null, ziel);
+    };
+  });
+  // Eine Zahl des Vorschlags: eigener Sprung auf die Stelle, eigene Marke.
+  document.querySelectorAll('#card [data-wert]').forEach(btn => {
+    btn.onclick = (ev) => {
+      ev.preventDefault();
+      const von = parseInt(btn.dataset.von, 10);
+      const bis = parseInt(btn.dataset.bis, 10);
+      if (!(von >= 0 && bis > von)) return;
+      if (!springeZuSpan([von, bis], btn.dataset.wert))
+        $('selection').textContent = 'Stelle nicht gefunden - im Rohtext suchen.';
     };
   });
   document.querySelectorAll('#card [data-fuellen]').forEach(btn => {
@@ -2034,6 +2098,34 @@ def _zahl_span(text: str, von: int, bis: int, wert) -> List[int]:
     return [pos, pos + len(zahl)]
 
 
+def _vorschlag_stellen(text: str,
+                       vorschlag: Optional[dict]) -> Dict[str, List[int]]:
+    """Wo die vier Zahlen eines Vorschlags im Volltext stehen.
+
+    Gesucht wird im Belegfenster des Vorschlags (Span der Zeile, sonst ueber
+    das Zitat gefunden). Eine gerechnete Zahl (Prozent-Rueckrechnung) steht
+    dort nicht und bleibt ohne Stelle - lieber kein Sprung als ein falscher.
+    """
+    leer = {name: [-1, -1] for name in ("e1", "n1", "e2", "n2")}
+    if not text or not vorschlag:
+        return leer
+    von = int(vorschlag.get("start") or -1)
+    bis = int(vorschlag.get("ende") or -1)
+    zitat = str(vorschlag.get("quote") or "")
+    if (von < 0 or bis <= von or bis > len(text)
+            or text[von:bis].strip() != zitat.strip()):
+        if not zitat:
+            return leer
+        from .extraction import locate_quote
+
+        span = locate_quote(text, zitat)
+        if span is None:
+            return leer
+        von, bis = int(span.start), int(span.end)
+    return {name: _zahl_span(text, von, bis, vorschlag.get(name))
+            for name in leer}
+
+
 def _kandidaten(text: str, pico: dict, haupt: Optional[dict],
                 haupt_start: int = -1) -> List[dict]:
     """Alle Tabellenzeilen mit zwei Ereigniszellen - auch fremde Endpunkte.
@@ -2270,7 +2362,6 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
     for k in kandidaten:
         marken.append({"start": k["start"], "ende": k["ende"],
                        "klasse": "kandidat"})
-    lese_html = review_markdown.zu_html(text, marken) if text else ""
     haupt_ok = bool(zeile) and str((zeile or {}).get("verifikation") or "").startswith("ok")
     zeilen_liste: List[dict] = []
     if zeile is not None:
@@ -2304,6 +2395,31 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                              % (k.get("label"), (k.get("kopf") or "")[:120]))
     modell = _modell(db_pfad, text_id, eintrag.get("pmcid"), pico, ursache) \
         if text else {}
+    # Jede gedruckte Zahl des Vorschlags bekommt ihre eigene Stelle: der
+    # Mensch springt von der Zahl zum Beleg, statt ihn zu suchen.
+    if vorschlag is not None:
+        vorschlag = dict(vorschlag,
+                         stellen=_vorschlag_stellen(text, vorschlag))
+    if modell and modell.get("vorschlag"):
+        modell = dict(modell, vorschlag=dict(
+            modell["vorschlag"],
+            stellen=_vorschlag_stellen(text, modell["vorschlag"])))
+    # Zahlenmarken nur dort, wo die Zitatmarke sie nicht schon deckt: eine
+    # Marke pro Stelle, sonst faerbt die Zeile die Zahl mit ein.
+    belegt = [(int(m["start"]), int(m.get("ende") or 0)) for m in marken
+              if str(m.get("klasse")) in ("quote", "kopf", "fallzahl")]
+    for vorschlag_daten in (vorschlag, (modell or {}).get("vorschlag")):
+        if not isinstance(vorschlag_daten, dict):
+            continue
+        for name, (a, b) in sorted((vorschlag_daten.get("stellen") or {}).items()):
+            if a < 0 or b <= a:
+                continue
+            if any(s < b and e > a for s, e in belegt):
+                continue
+            marken.append({"start": a, "ende": b, "klasse": "wert",
+                           "id": "ziel-w-" + name})
+            belegt.append((a, b))
+    lese_html = review_markdown.zu_html(text, marken) if text else ""
     pruefung = None
     if zeile is not None and text:
         pruefung = _pruefe(db_pfad, text_id, spans["quote"][0],
@@ -2655,12 +2771,142 @@ def _wende_korrektur(zeile: dict, form: Dict[str, str], db_pfad: str) -> str:
 
 
 # ------------------------------------------------------------------ Vorschau
-def _vorschau_analyse(zustand: dict) -> dict:
+def _lies_json(pfad) -> dict:
+    """JSON lesen; fehlende oder kaputte Datei ergibt {} (kein Absturz)."""
+    try:
+        datei = Path(pfad)
+        if not datei.exists():
+            return {}
+        daten = json.loads(datei.read_text(encoding="utf-8"))
+        return daten if isinstance(daten, dict) else {}
+    except Exception:
+        return {}
+
+
+def _lauf_aus_datei(verzeichnis) -> dict:
+    """`berichte/lauf.json` eines echten Laufs lesen, sonst `kandidaten.json`."""
+    if not verzeichnis:
+        return {}
+    berichte = Path(verzeichnis) / "berichte"
+    lauf = _lies_json(berichte / "lauf.json")
+    if not lauf.get("kandidaten"):
+        ersatz = _lies_json(berichte / "kandidaten.json")
+        if isinstance(ersatz.get("kandidaten"), list):
+            lauf = dict(lauf, kandidaten=ersatz["kandidaten"])
+    return lauf
+
+
+def _bibliografie(zustand: dict, lauf: dict, db_pfad: str) -> Dict[str, dict]:
+    """Bibliografische Angaben je Studie - nur aus lokalen, belegten Quellen.
+
+    Reihenfolge: Kandidatenliste des Laufs (Europe PMC), Tabellen der
+    Lauf-DB (`meta_publications`, `sources`), dann `review.json`. Jede Quelle
+    fuellt nur, was sie belegt; nichts wird ergaenzt oder geschaetzt.
+    """
+    aus: Dict[str, dict] = {}
+
+    def setze(pmcid, name: str, wert) -> None:
+        kennung = str(pmcid or "").split(":")[-1]
+        text = wert if isinstance(wert, (int, float)) else " ".join(str(wert or "").split())
+        if not kennung or text in ("", None):
+            return
+        ziel = aus.setdefault(kennung, {})
+        if ziel.get(name) in (None, ""):
+            ziel[name] = text
+
+    for kandidat in lauf.get("kandidaten") or []:
+        if not isinstance(kandidat, dict):
+            continue
+        for name in ("authors", "title", "journal", "year", "doi", "pmid"):
+            setze(kandidat.get("pmcid"), name, kandidat.get(name))
+    if db_pfad:
+        pfad = Path(db_pfad)
+        verbindung = None
+        if pfad.exists():
+            try:
+                verbindung = sqlite3.connect("file:%s?mode=ro" % pfad.as_posix(),
+                                             uri=True)
+            except Exception:
+                verbindung = None
+        if verbindung is not None:
+            try:
+                for zeile in verbindung.execute(
+                        "select source_id, title, year, journal, doi, pmid "
+                        "from meta_publications"):
+                    for name, wert in zip(("title", "year", "journal",
+                                           "doi", "pmid"), zeile[1:]):
+                        setze(zeile[0], name, wert)
+                for zeile in verbindung.execute(
+                        "select id, title, author, publication_date, doi "
+                        "from sources"):
+                    setze(zeile[0], "title", zeile[1])
+                    setze(zeile[0], "authors", zeile[2])
+                    jahr = str(zeile[3] or "")[:4]
+                    if jahr.isdigit():
+                        setze(zeile[0], "year", int(jahr))
+                    setze(zeile[0], "doi", zeile[4])
+            except Exception:
+                pass
+            finally:
+                verbindung.close()
+    for eintrag in _eintraege(zustand):
+        pmcid = str(eintrag.get("pmcid") or "")
+        titel = " ".join(str(eintrag.get("titel") or "").split())
+        if titel and titel != pmcid:      # der PMCID ist kein Titel
+            setze(pmcid, "title", titel)
+        setze(pmcid, "year", eintrag.get("jahr"))
+    return aus
+
+
+def _suche_normalisiert(suche: dict) -> dict:
+    """`review.json` speichert `q1_treffer`, das Manuskript `q1.treffer_gesamt`."""
+    suche = dict(suche or {})
+    for feld, alt in (("q1", "q1_treffer"), ("q2", "q2_treffer")):
+        if not isinstance(suche.get(feld), dict):
+            suche[feld] = {"query": suche.get(feld) or "",
+                           "treffer_gesamt": suche.get(alt)}
+    return suche
+
+
+def _gewichte_prozent(rows: Sequence[dict], tau2) -> Dict[str, float]:
+    """Random-Effects-Gewichte in Prozent, eine Nachkommastelle.
+
+    w_i = 1 / (SE_i^2 + tau^2), danach w_i / sum(w) * 100. Gerundet wird mit
+    dem groessten Rest, damit die gedruckte Summe genau 100,0 ergibt.
+    """
+    if tau2 is None or not rows:
+        return {}
+    roh: List[float] = []
+    for zeile in rows:
+        try:
+            se = float(zeile.get("se") or 0.0)
+        except (TypeError, ValueError):
+            se = 0.0
+        if se <= 0:
+            return {}
+        roh.append(1.0 / (se * se + float(tau2)))
+    summe = sum(roh)
+    if summe <= 0:
+        return {}
+    prozent = [wert / summe * 100.0 for wert in roh]
+    zehntel = [int(math.floor(wert * 10.0)) for wert in prozent]
+    offen = 1000 - sum(zehntel)
+    reihenfolge = sorted(range(len(prozent)),
+                         key=lambda i: -(prozent[i] * 10.0 - zehntel[i]))
+    for i in reihenfolge[:max(0, offen)]:
+        zehntel[i] += 1
+    return {str(z.get("source_id")): t / 10.0
+            for z, t in zip(rows, zehntel) if z.get("source_id")}
+
+
+def _vorschau_analyse(zustand: dict, lauf: Optional[dict] = None) -> dict:
     """Analyse-Form fuer `manuscript` aus den freigegebenen Zeilen.
 
     Gerechnet wird mit denselben Funktionen wie im Lauf (`convert` und
     `pooling`); fehlt eine Zahl, faellt die Zeile aus `usable`, nicht auf 0.
+    Die Zaehler der PRISMA-Stufen kommen aus `review.json` selbst.
     """
+    lauf = lauf or {}
     frei = review.FREIGABEN
     usable: List[dict] = []
     g_zeilen: List[dict] = []
@@ -2679,28 +2925,54 @@ def _vorschau_analyse(zustand: dict) -> dict:
             continue
         quelle = str(zeile.get("pmcid") or zeile.get("source_id")
                      or zeile.get("row_id") or "")
+        # Dieselbe Schreibweise wie im echten Lauf (`pmc:PMC...`): sonst
+        # zaehlt der Gatekeeper dieselbe Studie ein zweites Mal.
+        if quelle and not quelle.startswith("pmc:"):
+            quelle = "pmc:" + quelle
         usable.append({"label": quelle, "source_id": quelle,
                        "est": g.g, "se": g.se,
                        "events": int(e1), "n_treatment": int(n1),
                        "events_control": int(e2), "n_control": int(n2),
+                       "outcome": zeile.get("outcome") or "",
                        "quote": zeile.get("quote") or "",
                        "quote_start": zeile.get("quote_start") or -1,
+                       "freigabe": ("Mensch (korrigiert)"
+                                    if zeile.get("entscheidung") == review.BEARBEITET
+                                    else "Mensch"),
                        "entscheidung": zeile.get("entscheidung")})
         g_zeilen.append({"label": quelle, "source_id": quelle,
                          "est": g.g, "se": g.se})
         lnor_zeilen.append({"label": quelle, "source_id": quelle,
                             "est": log_or, "se": math.sqrt(var)})
-    zeilen_gesamt = len(zustand.get("zeilen") or [])
-    abstinenz = len(zustand.get("abstinenz") or [])
+    # Zaehler aus dem Zwischenstand: eine Studie ist eine Quelle, eine Zeile
+    # ist eine poolbare 2x2-Tafel. Nichts davon wird geschaetzt.
+    eintraege = _eintraege(zustand)
+    studien = len(eintraege)
+    mit_zeile = {str(z.get("pmcid") or z.get("source_id") or "")
+                 for z in (zustand.get("zeilen") or []) if z}
+    mit_zeile.discard("")
+    gruende: Dict[str, int] = {}
+    for eintrag in eintraege:
+        if str(eintrag.get("pmcid") or "") in mit_zeile:
+            continue
+        grund = " ".join(str(eintrag.get("grund") or "").split())
+        grund = grund or "ohne Grund im Zwischenstand"
+        gruende[grund] = gruende.get(grund, 0) + 1
     analyse: Dict = {
         "usable": usable,
-        "prisma": {"identifiziert": zeilen_gesamt + abstinenz,
-                    "gescreent": zeilen_gesamt + abstinenz,
-                    "ausgeschlossen_abstract": 0,
-                    "kein_volltext": len(zustand.get("entfernt") or []),
-                    "volltext_geprueft": zeilen_gesamt + abstinenz,
-                    "eingeschlossen": zeilen_gesamt + abstinenz,
-                    "gepoolt": len(usable)},
+        "prisma": {
+            "identifiziert": lauf.get("treffer_gesamt") or studien,
+            "gescreent": lauf.get("exportiert") or studien,
+            "ausgeschlossen_abstract": 0,
+            "kein_volltext": 0,
+            "volltext_geprueft": studien,
+            "ohne_zahlen": max(0, studien - len(mit_zeile)),
+            "geeignet": len(mit_zeile),
+            "eingeschlossen": len(mit_zeile),
+            "poolbar": len({str(z.get("source_id")) for z in usable}) or None,
+            "gepoolt": len(usable),
+            "excluded_reasons": gruende,
+        },
         "validierung": {"status": "Vorschau (nicht abgeschlossen)",
                         "blockers": [], "warnings": []},
     }
@@ -2708,9 +2980,10 @@ def _vorschau_analyse(zustand: dict) -> dict:
         pool_g = pooling.pool(g_zeilen, "reml")
         analyse["pool_reml"] = pool_g
         analyse["pool_lnor"] = pooling.pool(lnor_zeilen, "reml")
-        analyse["gewichte"] = {
-            str(z.get("source_id")): z.get("weight")
-            for z in (pool_g.get("rows") or []) if z.get("weight") is not None}
+        tau2 = pool_g.get("tau2_reml")
+        if tau2 is None:
+            tau2 = pool_g.get("tau2")
+        analyse["gewichte"] = _gewichte_prozent(usable, tau2)
     return analyse
 
 
@@ -2756,17 +3029,50 @@ def _forest_html(analyse: dict) -> str:
             '<span class="mono">g = 0</span></div></div>' % (breite, achse, achse))
 
 
-def _vorschau(zustand: dict, verzeichnis=None) -> dict:
+def _vorschau(zustand: dict, verzeichnis=None, db_pfad: str = "") -> dict:
     """Die aktuelle Metaanalyse als Markdown und HTML (ohne Sperren)."""
     from .manuscript import manuskript_text
 
-    analyse = _vorschau_analyse(zustand)
+    lauf_datei = _lauf_aus_datei(verzeichnis)
+    bibliografie = _bibliografie(zustand, lauf_datei, db_pfad)
+    analyse = _vorschau_analyse(zustand, lauf_datei)
     pico = zustand.get("pico") or {}
-    lauf = {"lauf": zustand.get("lauf") or "",
-            "topic": zustand.get("topic") or zustand.get("lauf") or "Metaanalyse",
-            "forschungsfrage": zustand.get("forschungsfrage") or "",
-            "datenbank": "Lauf-Datenbank (Review-Oberflaeche)",
-            "verzeichnis": str(verzeichnis or "")}
+    suche = _suche_normalisiert(zustand.get("suche") or lauf_datei.get("suche") or {})
+    q1 = suche.get("q1")
+    treffer = lauf_datei.get("treffer_gesamt")
+    if treffer in (None, ""):
+        treffer = (q1 or {}).get("treffer_gesamt") if isinstance(q1, dict) else None
+    exportiert = lauf_datei.get("exportiert")
+    if exportiert in (None, ""):
+        exportiert = (analyse.get("prisma") or {}).get("gescreent")
+    lauf = dict(lauf_datei)
+    lauf.update({
+        "lauf": zustand.get("lauf") or "",
+        "topic": (zustand.get("topic") or lauf_datei.get("topic")
+                  or zustand.get("lauf") or "Metaanalyse"),
+        "forschungsfrage": (zustand.get("forschungsfrage")
+                            or lauf_datei.get("forschungsfrage") or ""),
+        "modus": zustand.get("modus") or lauf_datei.get("modus") or "hybrid",
+        "datenbank": (lauf_datei.get("datenbank")
+                      or "Lauf-Datenbank (Review-Oberfläche)"),
+        "suche": suche,
+        "kandidaten": [dict(pmcid=pmcid, **daten)
+                       for pmcid, daten in bibliografie.items()],
+        "treffer_gesamt": treffer,
+        "exportiert": exportiert,
+        # Alle Zeilen der Vorschau hat ein Mensch entschieden: der Pool
+        # besteht nur aus freigegebenen oder korrigierten Zeilen.
+        "freigaben": lauf_datei.get("freigaben") or {
+            "mensch": len(analyse.get("usable") or []), "automatisch": 0},
+        "verzeichnis": str(verzeichnis or ""),
+    })
+    if not lauf.get("gatekeeper"):
+        lauf["gatekeeper"] = [
+            {"pmcid": eintrag.get("pmcid") or eintrag.get("id"),
+             "vorpruefung": "pruefen",
+             "anzahl_treffer": 1 if eintrag.get("art") == "zeile" else 0,
+             "eingeschlossen": eintrag.get("art") == "zeile"}
+            for eintrag in _eintraege(zustand)]
     try:
         text = manuskript_text(analyse, lauf, {}, lauf["topic"],
                                lauf["forschungsfrage"], pico)
@@ -3060,11 +3366,13 @@ def _handler_klasse(lauf: _Lauf):
                 self._json(_live_pool(self._zustand()))
                 return
             if pfad in ("/api/vorschau", "/api/preview"):
-                self._json(_vorschau(self._zustand(), lauf.verzeichnis))
+                self._json(_vorschau(self._zustand(), lauf.verzeichnis,
+                                     lauf.db_pfad))
                 return
             if pfad in ("/api/vorschau.md", "/api/vorschau.html",
                         "/api/preview.md", "/api/preview.html"):
-                vorschau = _vorschau(self._zustand(), lauf.verzeichnis)
+                vorschau = _vorschau(self._zustand(), lauf.verzeichnis,
+                                     lauf.db_pfad)
                 if pfad.endswith(".md"):
                     inhalt = vorschau["markdown"]
                     art = "text/markdown; charset=utf-8"

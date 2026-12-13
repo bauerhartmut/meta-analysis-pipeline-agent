@@ -518,3 +518,199 @@ def test_sperre_verlangt_15_zeichen_begruendung():
     assert review_ui._sperre(pruefung, {"trotz_befund": True,
                                         "notiz": "x" * 15}) is None
     assert review_ui._sperre(None, {}) is None
+
+
+# ------------------------------------ Stellen der einzelnen Vorschlagszahlen
+
+VORSCHLAG_TEXT = ("Delirium nach Esketamin\n\n"
+                  "| Gruppe A (n = 92) | Gruppe B (n = 92) |\n"
+                  "| Delirium | 19 (20.7%) | 46 (50.0%) |\n")
+VORSCHLAG_QUOTE = "| Delirium | 19 (20.7%) | 46 (50.0%) |"
+
+
+def _vorschlag_daten():
+    start = VORSCHLAG_TEXT.index(VORSCHLAG_QUOTE)
+    return {"e1": 19, "n1": 92, "e2": 46, "n2": 92,
+            "quote": VORSCHLAG_QUOTE, "start": start,
+            "ende": start + len(VORSCHLAG_QUOTE)}
+
+
+def test_vorschlag_zahlen_haben_eigene_stellen():
+    stellen = review_ui._vorschlag_stellen(VORSCHLAG_TEXT, _vorschlag_daten())
+    a, b = stellen["e1"]
+    assert VORSCHLAG_TEXT[a:b] == "19"
+    a, b = stellen["e2"]
+    assert VORSCHLAG_TEXT[a:b] == "46"
+    # 92 ist gerechnet: im Beleg steht keine 92, also keine erfundene Stelle.
+    assert stellen["n1"] == [-1, -1] and stellen["n2"] == [-1, -1]
+    # Ein veralteter Start ist kein Grund fuer einen falschen Sprung.
+    alt = dict(_vorschlag_daten(), start=-1, ende=-1)
+    assert review_ui._vorschlag_stellen(VORSCHLAG_TEXT, alt)["e1"] == stellen["e1"]
+
+
+def test_wertmarke_markiert_einzelne_zahl_im_absatz():
+    text = "Die Gruppen hatten 19 (20.7%) und 46 (50.0%) Ereignisse.\n"
+    a, c = text.index("19"), text.index("46")
+    html = review_markdown.zu_html(text, [
+        {"start": a, "ende": a + 2, "klasse": "wert", "id": "ziel-w-e1"},
+        {"start": c, "ende": c + 2, "klasse": "wert", "id": "ziel-w-e2"}])
+    assert html.count('class="ziel wert"') == 2
+    assert 'id="ziel-w-e1"' in html and 'id="ziel-w-e2"' in html
+
+
+# -------------------------------------- Vorschau: Literatur, Gewichte, PRISMA
+
+def _manuskript_analyse():
+    return {
+        "usable": [
+            {"label": "pmc:PMC1", "source_id": "pmc:PMC1", "est": -0.45,
+             "se": 0.20, "events": 12, "n_treatment": 116,
+             "events_control": 24, "n_control": 116,
+             "outcome": "Delirium", "quote": "12 (10.3) / 24 (20.7)",
+             "quote_start": 10, "freigabe": "Mensch"},
+            {"label": "pmc:PMC2", "source_id": "pmc:PMC2", "est": -0.30,
+             "se": 0.25, "events": 5, "n_treatment": 35,
+             "events_control": 13, "n_control": 35,
+             "outcome": "Delirium", "quote": "5 (14.3) / 13 (37.1)",
+             "quote_start": 40, "freigabe": "Mensch"},
+        ],
+        "pool_reml": {"k": 2, "pooled": -0.38, "se": 0.13,
+                      "ci_low": -0.63, "ci_high": -0.13,
+                      "hksj_low": -0.9, "hksj_high": 0.1, "se_hksj": 0.2,
+                      "tau2_reml": 0.0, "tau": 0.0, "i2": 0.0,
+                      "q": 0.2, "df": 1, "p_q": 0.6},
+        "gewichte": {"pmc:PMC1": 60.9, "pmc:PMC2": 39.1},
+        "validierung": {"status": "ok", "blockers": [], "warnings": []},
+    }
+
+
+def _manuskript_lauf():
+    return {
+        "topic": "Testthema", "forschungsfrage": "Senkt X das Delirium?",
+        "modus": "hybrid", "treffer_gesamt": 12, "exportiert": 9,
+        "kandidaten": [
+            {"pmcid": "PMC1", "pmid": "111", "doi": "10.1000/a",
+             "title": "Erste Studie", "year": 2021, "journal": "Journal A",
+             "authors": "Alam M, Shakeri A, Khorsand A, Nasseri K."},
+            {"pmcid": "PMC2", "pmid": "222", "doi": "10.1000/b",
+             "title": "Zweite Studie", "year": 2019, "journal": "Journal B",
+             "authors": "Beispiel B."},
+        ],
+        "gatekeeper": [
+            {"pmcid": "PMC1", "vorpruefung": "pruefen",
+             "anzahl_treffer": 1, "eingeschlossen": True},
+            {"pmcid": "PMC2", "vorpruefung": "pruefen",
+             "anzahl_treffer": 1, "eingeschlossen": True},
+            {"pmcid": "PMC3", "vorpruefung": "pruefen",
+             "anzahl_treffer": 0, "eingeschlossen": False},
+        ],
+        "freigaben": {"mensch": 2, "automatisch": 0},
+        "verzeichnis": "data/meta_nachbau/test",
+    }
+
+
+def test_manuskript_literatur_jahr_und_gewichte_ohne_platzhalter():
+    from research_agent.meta import manuscript
+
+    text = manuscript.manuskript_text(
+        _manuskript_analyse(), _manuskript_lauf(), {}, "Testthema",
+        "Senkt X das Delirium?",
+        {"intervention": "X", "comparison": "Placebo", "outcome": "Delirium"})
+    assert ("S01. Alam M, Shakeri A, Khorsand A, et al. (2021). Erste Studie. "
+            "*Journal A*. DOI: 10.1000/a; PMCID: PMC1; PMID: 111.") in text
+    assert "S02. Beispiel B (2019). Zweite Studie. *Journal B*." in text
+    assert "*-*" not in text and "DOI: nicht angegeben" not in text
+    # Das Jahr steht auch in Tabelle 1.
+    tabelle = text[text.index("### 3.2"):text.index("### 3.3")]
+    assert "| 2021 |" in tabelle and "| 2019 |" in tabelle
+    # Gewichte mit einer Nachkommastelle, Summe 100,0.
+    synthese = text[text.index("### 3.3"):text.index("### 3.4")]
+    assert "| 60,9 |" in synthese and "| 39,1 |" in synthese
+    assert "| 100,0 |" in synthese
+    # Der Tippfehler aus Abschnitt 8 ist weg.
+    assert "Screensung" not in text and "Screening" in text
+
+
+def test_manuskript_ohne_metadaten_benennt_die_luecke():
+    from research_agent.meta import manuscript
+
+    lauf = _manuskript_lauf()
+    lauf["kandidaten"] = []
+    text = manuscript.manuskript_text(
+        _manuskript_analyse(), lauf, {}, "Testthema", "Senkt X das Delirium?", {})
+    zeile = next(z for z in text.splitlines() if z.startswith("S01. "))
+    assert "PMC1" in zeile and "im Lauf nicht gespeichert" in zeile
+    assert "*-" not in zeile and " - " not in zeile
+    tabelle = text[text.index("### 3.2"):text.index("### 3.3")]
+    assert "nicht erfasst" in tabelle
+
+
+def test_vorschau_gewichte_summe_100_komma_eins():
+    zeilen = [{"source_id": "pmc:A", "se": 0.2},
+              {"source_id": "pmc:B", "se": 0.3},
+              {"source_id": "pmc:C", "se": 0.7}]
+    gewichte = review_ui._gewichte_prozent(zeilen, 0.0)
+    assert round(sum(gewichte.values()), 1) == 100.0
+    assert all(abs(w * 10 - round(w * 10)) < 1e-9 for w in gewichte.values())
+    assert review_ui._gewichte_prozent(zeilen, None) == {}
+
+
+def test_vorschau_prisma_zaehler_aus_review_json():
+    zustand = {
+        "lauf": "Vorschau-Test", "modus": "hybrid",
+        "forschungsfrage": "Senkt X das Delirium?",
+        "pico": {"intervention": "X", "comparison": "Placebo",
+                 "outcome": "Delirium"},
+        "suche": {"q1": "X AND delirium", "q1_treffer": 12},
+        "zeilen": [
+            {"pmcid": "PMC1", "events": 12, "n_treatment": 116,
+             "events_control": 24, "n_control": 116, "outcome": "Delirium",
+             "quote": "12 (10.3) / 24 (20.7)", "titel": "Erste Studie",
+             "entscheidung": review.FREIGEGEBEN},
+            {"pmcid": "PMC2", "events": 5, "n_treatment": 35,
+             "events_control": 13, "n_control": 35, "outcome": "Delirium",
+             "quote": "5 (14.3) / 13 (37.1)", "titel": "Zweite Studie",
+             "entscheidung": review.FREIGEGEBEN},
+        ],
+        "abstinenz": [{"source_id": "PMC3", "pmcid": "PMC3",
+                       "titel": "PMC3", "grund": "keine Tabellenzeile"}],
+    }
+    text = review_ui._vorschau(zustand, None)["markdown"]
+    assert "| Identifizierte Datensätze | 12 |" in text
+    assert "| Exportiert und auf Titel/Abstract gescreent | 3 |" in text
+    assert "| Volltexte lokal geprüft | 3 |" in text
+    assert ("| Ausgeschlossen im Volltext: keine gedruckten 2x2-Zahlen | 1 |"
+            in text)
+    assert "| Nach Volltextprüfung geeignet | 2 |" in text
+    assert "| Eingeschlossen | 2 |" in text
+    assert "| Gepoolt | 2 |" in text
+    literatur = text[text.index("## 6."):text.index("## 7.")]
+    assert "Erste Studie" in literatur and "PMC1" in literatur
+    assert "*-*" not in literatur
+    synthese = text[text.index("### 3.3"):text.index("### 3.4")]
+    assert "| 100,0 |" in synthese
+
+
+def test_vorschlag_setzt_zahlenmarken_in_der_leseansicht(tmp_path):
+    db_pfad = str(tmp_path / "lauf.db")
+    db = Database(db_pfad)
+    db.save_source_text("v1", VORSCHLAG_TEXT, kind="text", origin_url="",
+                        sections=[])
+    zustand = {
+        "lauf": "Vorschlag-Test", "modus": "hybrid",
+        "status": review.STATUS_WARTET,
+        "pico": {"intervention": "eskettamin", "comparison": "placebo",
+                 "outcome": "delirium"},
+        "zeilen": [],
+        "abstinenz": [{"source_id": "PMC9", "pmcid": "PMC9",
+                       "titel": "PMC9", "text_id": "v1",
+                       "grund": "keine Tabellenzeile",
+                       "vorschlag": _vorschlag_daten()}],
+    }
+    daten = review_ui._studie(zustand, db_pfad, "abs:PMC9")
+    v = daten["vorschlag"]
+    assert VORSCHLAG_TEXT[slice(*v["stellen"]["e1"])] == "19"
+    assert v["stellen"]["n1"] == [-1, -1]
+    html = daten["lese_html"]
+    assert 'id="ziel-w-e1"' in html and 'id="ziel-w-e2"' in html
+    assert 'class="ziel wert"' in html
