@@ -1,0 +1,379 @@
+{
+  "topic": "Dexmedetomidin und POD (UI-Demo)",
+  "forschungsfrage": "Wirksamkeit von Dexmedetomidin gegen Placebo zur Praevention von postoperativem Delirium (POD) bei aelteren chirurgischen Patientinnen und Patienten - randomisierte kontrollierte Studien",
+  "modus": "hybrid",
+  "datenbank": "Europe PMC REST (search, resultType=core)",
+  "abgerufen": "2026-12-13T11:37:58",
+  "treffer_gesamt": 50,
+  "exportiert": 40,
+  "suche": {
+    "q1": "TITLE_ABS:(dexmedetomidine OR precedex) AND TITLE_ABS:(\"postoperative delirium\" OR \"delirium after surgery\" OR \"post-operative delirium\")",
+    "q2": "TITLE_ABS:(dexmedetomidine OR precedex) AND TITLE_ABS:(\"postoperative delirium\" OR \"delirium after surgery\" OR \"post-operative delirium\") AND (TITLE_ABS:placebo OR TITLE_ABS:\"controlled trial\" OR TITLE_ABS:randomised OR TITLE_ABS:randomized) AND OPEN_ACCESS:Y AND HAS_FT:Y",
+    "q1_treffer": 50,
+    "q2_treffer": 50,
+    "ueberschneidung": 18
+  },
+  "kandidaten": [
+    {
+      "pmcid": "PMC13641108",
+      "pmid": "42840768",
+      "doi": "10.2147/dddt.s598574",
+      "title": "Intraoperative Dexmedetomidine and Postoperative Delirium After Head and Neck Cancer Surgery with Free-Flap Reconstruction: A Secondary Analysis of a Randomized Placebo-Controlled Trial.",
+      "year": 2026,
+      "journal": "Drug design, development and therapy",
+      "authors": "Zhang SJ, Chen Q, Li L, You J, Xie YB."
+    },
+    {
+      "pmcid": "PMC13450604",
+      "pmid": "42569644",
+      "doi": "10.2147/dddt.s613342",
+      "title": "Postoperative Delirium After Dexmedetomidine versus Propofol Sedation in Older Adults Undergoing Hip Fracture Surgery with Spinal Anesthesia: A Randomized Controlled Trial.",
+      "year": 2026,
+      "journal": "Drug design, development and therapy",
+      "authors": "Zhang L, Su Z, Zhang X."
+    },
+    {
+      "pmcid": "PMC13496124",
+      "pmid": "42630921",
+      "doi": "10.2147/dddt.s619935",
+      "title": "Effect of Intranasal Dexmedetomidine on the Night Before Surgery for Postoperative Delirium in Older Patients Undergoing Total Hip or Knee Arthroplasty: A Randomized Clinical Trial.",
+      "year": 2026,
+      "journal": "Drug design, development and therapy",
+      "authors": "Liu Y, Wang K, Zhang Y, Zhang Z, Yin T, Chen Y, Wang C, Chen W, Zhang M, Zhao L, Wu Y, Sun J, Liu S."
+    },
+    {
+      "pmcid": "PMC13439613",
+      "pmid": "42559212",
+      "doi": "10.3389/fmed.2026.1862614",
+      "title": "Effect of opioid-free anesthesia on postoperative recovery in elderly patients undergoing laparoscopic abdominal surgery: a randomized controlled trial.",
+      "year": 2026,
+      "journal": "Frontiers in medicine",
+      "authors": "Zhao Q, Wang Y, Huang F, Xiao Z, Xu X."
+    },
+    {
+      "pmcid": "PMC12574253",
+      "pmid": "41163239",
+      "doi": "10.1186/s13741-025-00607-8",
+      "title": "Comparison of midazolam and dexmedetomidine on postoperative delirium in older patients undergoing total knee replacement under spinal anesthesia.",
+      "year": 2025,
+      "journal": "Perioperative medicine (London, England)",
+      "authors": "Doo A, Joung J, Ko S."
+    },
+    {
+      "pmcid": "PMC13723177",
+      "pmid": "42967138",
+      "doi": "10.2147/dddt.s644667",
+      "title": "Effect of Preoperative Intranasal Dexmedetomidine on Postoperative Myocardial Injury in Patients Undergoing Coronary Artery Bypass Grafting.",
+      "year": 2026,
+      "journal": "Drug design, development and therapy",
+      "authors": "Li Q, Hu S, Fu Y, Shen L, Xiong B, Qi D."
+    },
+    {
+      "pmcid": "PMC12691621",
+      "pmid": "41383396",
+      "doi": "10.2147/dddt.s559012",
+      "title": "Preventive Effect of Preoperative Intranasal Dexmedetomidine for Postoperative Delirium in Elderly Patients with Sleep Disorders Undergoing Major Noncardiac Surgery: A Randomized, Triple-Blind, Placebo-Controlled Trial.",
+      "year": 2025,
+      "journal": "Drug design, development and therapy",
+      "authors": "Chen C, Zhai R, Yang S, Xiong X, Lu J, Tang G, Tang S, Shi Y, Zhu Z, Chen D, Shi J."
+    },
+    {
+      "pmcid": "PMC12922267",
+      "pmid": "41555235",
+      "doi": "10.1186/s12871-026-03609-1",
+      "title": "Effect of continuous intraoperative intravenous dexmedetomidine infusion on postoperative delirium in elderly patients undergoing lower extremity orthopedic surgery under neuraxial anesthesia: a prospective single-center controlled clinical trial.",
+      "year": 2026,
+      "journal": "BMC anesthesiology",
+      "authors": "Gong S, Xia P, Ye Z, Wu K, Ma T, Yan J, Wang Y."
+    },
+    {
+      "pmcid": "PMC11080087",
+      "pmid": "38738208",
+      "doi": "10.5005/jp-journals-10071-24710",
+      "title": "A Comparison of Efficacy between Low-dose Dexmedetomidine and Propofol for Prophylaxis of Postoperative Delirium in Elderly Patients Undergoing Hip Fracture Surgery: A Randomized Controlled Trial.",
+      "year": 2024,
+      "journal": "Indian journal of critical care medicine : peer-reviewed, official publication of Indian Society of Critical Care Medicine",
+      "authors": "Ekkapat G, Kampitak W, Theerasuwipakorn N, Kittipongpattana J, Engsusophon P, Phannajit J, Chokengarmwong N."
+    },
+    {
+      "pmcid": "PMC13311750",
+      "pmid": "42366003",
+      "doi": "10.1136/bmjopen-2026-117750",
+      "title": "Impact of dexmedetomidine administration timing on postoperative delirium in elderly patients with lower limb fractures: a study protocol for a randomised controlled trial.",
+      "year": 2026,
+      "journal": "BMJ open",
+      "authors": "Chen M, Ren Y, Wu X, Yuan W, Ji S, Yang X."
+    },
+    {
+      "pmcid": "PMC13110604",
+      "pmid": "42014143",
+      "doi": "10.1136/bmjopen-2025-110057",
+      "title": "Intranasal dexmedetomidine in reducing postoperative delirium among cardiac surgery patients by improving sleep quality in China (DREAMS): study protocol for a single-centre, double-blind, randomised controlled trial.",
+      "year": 2026,
+      "journal": "BMJ open",
+      "authors": "Zhang Z, Yang X, Qin Y, Gao B, Wang Y, Ji J, Gao J, Huang M, Wang L, Zheng Z, Lei C."
+    },
+    {
+      "pmcid": "PMC13585183",
+      "pmid": "42757376",
+      "doi": "10.2147/dddt.s625517",
+      "title": "Effects of Intranasal Dexmedetomidine on the Night Before Surgery on Postoperative Delirium in Elderly Patients Undergoing Total Knee/Hip Arthroplasty. A Parallel-Arm, Randomized Controlled, Non-Inferiority Trial.",
+      "year": 2026,
+      "journal": "Drug design, development and therapy",
+      "authors": "Chen Y, Wang K, Zhang Y, Zhang Z, Yin T, Liu Y, Wang C, Chen W, Zhang M, Zhao L, Wu Y, Wang X, Liu S."
+    },
+    {
+      "pmcid": "PMC13747511",
+      "pmid": "42994908",
+      "doi": "10.1097/md.0000000000051469",
+      "title": "Effects of opioid-free and opioid-sparing anesthesia on postoperative delirium: A systematic review and meta-analysis.",
+      "year": 2026,
+      "journal": "Medicine",
+      "authors": "Liu T, Geng X, Wang L, Sang R, Huang H."
+    },
+    {
+      "pmcid": "PMC13085266",
+      "pmid": "41796315",
+      "doi": "10.1186/s13063-026-09601-x",
+      "title": "Nocturnal dexmedetomidine infusion versus placebo for prevention of postoperative delirium in elderly patients undergoing hip-fracture surgery: a protocol for a multicentre, randomized, double-blind trial.",
+      "year": 2026,
+      "journal": "Trials",
+      "authors": "Song JC, Zhang GP, Ding T, Lu J, He YY, Meng X."
+    },
+    {
+      "pmcid": "PMC13506365",
+      "pmid": "42656262",
+      "doi": "10.3389/fneur.2026.1895312",
+      "title": "Efficacy and hemodynamic safety of perioperative dexmedetomidine for the prevention of postoperative delirium in elderly patients undergoing cardiac surgery: an updated systematic review and meta-analysis of randomized controlled trials.",
+      "year": 2026,
+      "journal": "Frontiers in neurology",
+      "authors": "Li A, Wu H, Zhang K, Ying J."
+    },
+    {
+      "pmcid": "PMC13033707",
+      "pmid": "41919153",
+      "doi": "10.3389/fmed.2026.1763529",
+      "title": "Effect of preoperative warming combined with dexmedetomidine on postoperative delirium in elderly patients undergoing hip fracture surgery: a randomized controlled trial.",
+      "year": 2026,
+      "journal": "Frontiers in medicine",
+      "authors": "Sun L, Wang H, Ma X, Tang T, Zhai J, Lv S, Yang W."
+    },
+    {
+      "pmcid": "PMC12895303",
+      "pmid": "41690769",
+      "doi": "10.1136/bmj-2025-085539",
+      "title": "Effectiveness of drug interventions to prevent delirium after surgery for older adults: systematic review and network meta-analysis of randomised controlled trials.",
+      "year": 2026,
+      "journal": "BMJ (Clinical research ed.)",
+      "authors": "Luney M, Holdsworth L, Hagana A, Kaminskaite V, Qiu L, Berner J, Pattinson K, Nanchahal J, Collins GS, Costa M."
+    },
+    {
+      "pmcid": "PMC13338558",
+      "pmid": "42403165",
+      "doi": "10.1177/03000605261465578",
+      "title": "Dexmedetomidine for the prevention of postoperative atrial fibrillation: A systematic review and meta-analysis.",
+      "year": 2026,
+      "journal": "The Journal of international medical research",
+      "authors": "Chen YJ, Xu SS, Shen QH, Yu DH."
+    },
+    {
+      "pmcid": "PMC11552596",
+      "pmid": "39515867",
+      "doi": "10.1136/bmjopen-2024-084380",
+      "title": "Effect of perioperative dexmedetomidine on postoperative delirium in patients with brain tumours: a protocol of a randomised controlled trial.",
+      "year": 2024,
+      "journal": "BMJ open",
+      "authors": "Zeng M, Zheng M, Wang J, Li S, Ji N, Peng Y."
+    },
+    {
+      "pmcid": "PMC13299697",
+      "pmid": "42345745",
+      "doi": "10.3390/geriatrics11030070",
+      "title": "The Impact of General Anesthetics on Postoperative Delirium: A Narrative Review Based on Clinical Randomized Controlled Trials from the Last Five Years.",
+      "year": 2026,
+      "journal": "Geriatrics (Basel, Switzerland)",
+      "authors": "Wu JN, Xu JH, Ge JY, Deng BR, Liu XJ."
+    },
+    {
+      "pmcid": "PMC13264202",
+      "pmid": "42294468",
+      "doi": "10.1016/j.jot.2026.101149",
+      "title": "Perioperative interventions in preventing postoperative delirium following orthopaedic surgery in the elderly: a Bayesian network meta-analysis.",
+      "year": 2026,
+      "journal": "Journal of orthopaedic translation",
+      "authors": "Cai X, Shen K, Xiong H, Chen Q, Ma D."
+    },
+    {
+      "pmcid": "PMC13349078",
+      "pmid": "42144647",
+      "doi": "10.1186/s13063-026-09791-4",
+      "title": "The impact of dexmedetomidine on postoperative delirium in obstructive sleep apnea patients (DPOD-OSA): study protocol for a prospective randomized controlled trial.",
+      "year": 2026,
+      "journal": "Trials",
+      "authors": "Li Y, Zhang R, Li N, Wang XY, Zheng L, Xing MW, Zou Y."
+    },
+    {
+      "pmcid": "PMC10902989",
+      "pmid": "38419119",
+      "doi": "10.1186/s13054-024-04842-1",
+      "title": "Prevention of post-operative delirium using an overnight infusion of dexmedetomidine in patients undergoing cardiac surgery: a pragmatic, randomized, double-blind, placebo-controlled trial.",
+      "year": 2024,
+      "journal": "Critical care (London, England)",
+      "authors": "Huet O, Gargadennec T, Oilleau JF, Rozec B, Nesseler N, Bouglé A, Kerforne T, Lasocki S, Eljezi V, Dessertaine G, Amour J, Chapalain X, EXACTUM and the Atlanrea Study Group."
+    },
+    {
+      "pmcid": "PMC13543350",
+      "pmid": "42337809",
+      "doi": "10.1186/s13054-026-06151-1",
+      "title": "Effect of the orexin receptor antagonist, suvorexant, on sleep architecture in the early postoperative period following cardiac surgery: a randomized controlled trial.",
+      "year": 2026,
+      "journal": "Critical care (London, England)",
+      "authors": "Wongtangman K, Reddy Janga S, Azimaraghi O, Khandaker R, Khera T, Leff J, Forest SJ, Suleiman A, Tam C, Spindel S, DeYoung PN, Malhotra A, Subramaniam B, Eikermann M."
+    },
+    {
+      "pmcid": "PMC12495960",
+      "pmid": "41049041",
+      "doi": "10.2147/dddt.s550647",
+      "title": "Combined Esketamine and Dexmedetomidine Decreases the Risk of Postoperative Delirium in Neurosurgical Pediatrics: A Randomized Controlled Trial.",
+      "year": 2025,
+      "journal": "Drug design, development and therapy",
+      "authors": "Wen CY, Bao J, Zhou Y, Mu DL, Ding T."
+    },
+    {
+      "pmcid": "PMC12149363",
+      "pmid": "40490856",
+      "doi": "10.1111/aas.70069",
+      "title": "The Effects of Dexmedetomidine on Postoperative Delirium in Adult Cardiac Surgical Patients: A Bayesian Meta-Analysis and Trial Sequential Analysis.",
+      "year": 2025,
+      "journal": "Acta anaesthesiologica Scandinavica",
+      "authors": "Keith N, Harrowell L, Alexandrou E, Aneman A, Frost SA."
+    },
+    {
+      "pmcid": "PMC12803695",
+      "pmid": "40888048",
+      "doi": "10.1111/anae.16757",
+      "title": "Effect of peri-operative pharmacological interventions on postoperative delirium in patients having cardiac surgery: a systematic review and Bayesian network meta-analysis.",
+      "year": 2026,
+      "journal": "Anaesthesia",
+      "authors": "Queiroz I, Barbosa LM, Gallo Ruelas M, Araújo B, Defante MLR, Tavares AH, Florencio de Mesquita C, Pimentel T, Ximenes Mendes B, Ferreira Felix I, Rivera A, Oliva Morgado Ferreira R, de Oliveira HM, Righetto BB, Smischney NJ, Tong G, Ma D."
+    },
+    {
+      "pmcid": "PMC13539719",
+      "pmid": "42694542",
+      "doi": "10.3389/fmed.2026.1909826",
+      "title": "Perioperative dexmedetomidine plus esketamine for postoperative neurocognitive outcomes: a systematic review and meta-analysis.",
+      "year": 2026,
+      "journal": "Frontiers in medicine",
+      "authors": "Wang ZY, Yuan WJ, Pu J, Yin YB."
+    },
+    {
+      "pmcid": "PMC12169004",
+      "pmid": "",
+      "doi": "",
+      "title": "A Prospective Randomised Study to Compare the Effect of Intraoperative Sedation with Dexmedetomidine versus Ketamine on Postoperative Delirium and Expression of Inflammatory Markers in Elderly Patients Undergoing HIP Surgeries",
+      "year": 2025,
+      "journal": "Indian journal of critical care medicine : peer-reviewed, official publication of Indian Society of Critical Care Medicine",
+      "authors": "Vignesh A, Agrawal G, Pandey M."
+    },
+    {
+      "pmcid": "PMC13374933",
+      "pmid": "40923393",
+      "doi": "10.4103/aam.aam_166_25",
+      "title": "Evaluation of Dexmedetomidine on Delirium in Elderly Patients Postoperatively: A Randomized Controlled Trial.",
+      "year": 2026,
+      "journal": "Annals of African medicine",
+      "authors": "Kisku G, Nitu N, Kumar T, Suman S, Priye S, Singh D, Lakra L."
+    },
+    {
+      "pmcid": "PMC12729251",
+      "pmid": "41311034",
+      "doi": "10.12659/msm.950922",
+      "title": "Effect of Dexmedetomidine Dose on Reducing Delirium in Adults: An Indirect Comparison of Controlled Trials.",
+      "year": 2025,
+      "journal": "Medical science monitor : international medical journal of experimental and clinical research",
+      "authors": "Zhang J, Pang L, Zhu X, Wei K, Jiang X, Liu S."
+    },
+    {
+      "pmcid": "PMC12571290",
+      "pmid": "41160633",
+      "doi": "10.1371/journal.pone.0334094",
+      "title": "Association between intraoperative hypotension during brain tumor resection and postoperative delirium: A secondary analysis of a randomized controlled trial.",
+      "year": 2025,
+      "journal": "PloS one",
+      "authors": "Wu Y, Ren Y, Li S, Zeng M, Wang J, Li M, Peng Y."
+    },
+    {
+      "pmcid": "PMC12539297",
+      "pmid": "40651510",
+      "doi": "10.1016/j.bjane.2025.844662",
+      "title": "Dexmedetomidine for preventing postoperative delirium in neurosurgical patients: a meta-analysis of randomized controlled trials.",
+      "year": 2025,
+      "journal": "Brazilian journal of anesthesiology (Elsevier)",
+      "authors": "Astori V, Arruda BP, Marcarini PG, Natali LD, Meireles MS, Holanda DF."
+    },
+    {
+      "pmcid": "PMC13160344",
+      "pmid": "42113815",
+      "doi": "10.1371/journal.pone.0348763",
+      "title": "Effects of nebulized dexmedetomidine for premedication on the parameters of oxidative and inflammatory stress in children undergoing tonsillotomy and adenoidectomy: A pilot randomized controlled trial.",
+      "year": 2026,
+      "journal": "PloS one",
+      "authors": "Stevanovic VV, Mandras AD, Djuric AA, Soldatovic IA, Bojanin DV, Lukic BL, Stevanovic PD, Stevic MM, Vlahovic AM."
+    },
+    {
+      "pmcid": "PMC12636140",
+      "pmid": "41272708",
+      "doi": "10.1186/s40001-025-03519-x",
+      "title": "Effects of varying-dose dexmedetomidine-assisted anesthesia on postoperative delirium in elderly patients undergoing radical mastectomy for breast cancer: a randomized controlled trial.",
+      "year": 2025,
+      "journal": "European journal of medical research",
+      "authors": "Qiang L, Bin Z, Xiaozhi J, Shanshan Z, Qiaoyan W."
+    },
+    {
+      "pmcid": "PMC13777149",
+      "pmid": "43048211",
+      "doi": "10.4103/joacp.joacp_636_25",
+      "title": "Opioid-free anesthesia versus opioid-based anesthesia on postoperative delirium incidence: A systematic review.",
+      "year": 2026,
+      "journal": "Journal of anaesthesiology, clinical pharmacology",
+      "authors": "Jannati BO, Lestari MI, Liberty IA."
+    },
+    {
+      "pmcid": "PMC13319371",
+      "pmid": "42389053",
+      "doi": "10.1016/j.jatmed.2026.06.002",
+      "title": "Intraoperative blood pressure strategies and neurocognitive outcomes: A systematic review.",
+      "year": 2026,
+      "journal": "Journal of anesthesia and translational medicine",
+      "authors": "Miranda PH, Pérez DP, Aguancha JPM, Ramos MAC, Cadena JSC, Ballesta FJG, Granados JPA."
+    },
+    {
+      "pmcid": "PMC12366164",
+      "pmid": "40830748",
+      "doi": "10.1186/s12871-025-03264-y",
+      "title": "Dexmedetomidine for the prevention of postoperative delirium in patients undergoing cardiac surgery: a systematic review and meta-analysis with trial sequential analysis.",
+      "year": 2025,
+      "journal": "BMC anesthesiology",
+      "authors": "Zhong Y, Ren Z, Gao J, He X, Li Q."
+    },
+    {
+      "pmcid": "PMC11846162",
+      "pmid": "39985018",
+      "doi": "10.1186/s12916-025-03946-x",
+      "title": "Effect of combination of multiple anti-inflammatory drugs strategy on postoperative delirium among older patients undergoing hip fracture surgery: a pilot randomized controlled trial.",
+      "year": 2025,
+      "journal": "BMC medicine",
+      "authors": "Nawan A, Wu Z, Jiang B, Wang G, Zhang W, Feng Y."
+    },
+    {
+      "pmcid": "PMC13066290",
+      "pmid": "41970640",
+      "doi": "10.3389/fpain.2026.1664460",
+      "title": "Dexmedetomidine vs. midazolam-fentanyl for intraoperative analgesia and sedation: a systematic review and meta analysis.",
+      "year": 2026,
+      "journal": "Frontiers in pain research (Lausanne, Switzerland)",
+      "authors": "Hashim HT, Khalifa MA, Shimal AA, Ahmed MJ, Elbadawi MH, Hamzah KA, Mahgoub AMA, Al-Ihribat AR, Mohamed SWS, Mohamed FRR, Khalafalla E, Kamil A, Wagga AI, Shahin AM, Mohammed AH."
+    }
+  ],
+  "quelle": "scripts/importiere_demo_bibliografie.py (Europe PMC REST)"
+}
