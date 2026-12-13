@@ -328,6 +328,84 @@ def muster_englisch(begriffe: Sequence[str]) -> Optional[re.Pattern]:
     return re.compile("|".join(dict.fromkeys(teile)), re.I)
 
 
+# ------------------------------------------------------- Outcome-Familien
+# Studien benennen ihre Endpunkte nach dem Messinstrument, nicht nach dem
+# Oberbegriff der Frage: die Frage sagt `academic achievement`, die Zeile
+# heisst `Follow-up WIAT Math` oder `Key Stage 3 points`. Das Outcome-Tor
+# suchte nur den Wortlaut der Frage und warf Lauf 20261213_203943 deshalb 86
+# von 98 gelesenen Zeilen weg. Jede Familie oeffnet sich nur, wenn ihr
+# Ausloeser in den Outcome-Begriffen der Frage steht - keine feste Liste fuer
+# eine einzelne Frage.
+OUTCOME_FAMILIEN: Dict[str, Dict[str, tuple]] = {
+    "bildung": {
+        "ausloeser": ("achievement", "attainment", "academic", "school",
+                       "education", "grade", "schul", "bildung", "leistung",
+                       "noten", "abschluss"),
+        "begriffe": ("WIAT", "Key Stage", "GPA", "grade", "grades",
+                     "grade point average", "math", "mathematics", "maths",
+                     "reading", "spelling", "comprehension", "literacy",
+                     "numeracy", "test score", "test scores", "exam",
+                     "examination", "standard score", "percentile",
+                     "curriculum", "school subject", "attainment"),
+    },
+    "kognition": {
+        "ausloeser": ("cognition", "cognitive", "memory", "attention",
+                       "intelligence", "iq", "kognition", "gedaechtnis",
+                       "intelligenz", "aufmerksamkeit"),
+        "begriffe": ("MMSE", "MoCA", "IQ", "verbal IQ", "performance IQ",
+                     "cognitive score", "cognitive test", "memory test",
+                     "attention test", "intelligence quotient"),
+    },
+    "psychiatrie": {
+        "ausloeser": ("depression", "anxiety", "delir", "psychosis",
+                       "depress", "angst", "delirium"),
+        "begriffe": ("HAM-D", "HAMD", "MADRS", "PHQ-9", "PHQ", "GAD-7",
+                     "GAD", "BDI", "CAM", "CAM-ICU", "ICDSC",
+                     "response", "remission", "relapse", "Ansprechen"),
+    },
+    "schmerz": {
+        "ausloeser": ("pain", "schmerz", "analges"),
+        "begriffe": ("VAS", "NRS", "pain score", "pain intensity",
+                     "analgesic consumption", "morphine equivalent"),
+    },
+    "uebelkeit": {
+        "ausloeser": ("nausea", "vomiting", "ponv", "uebelkeit", "erbrechen"),
+        "begriffe": ("PONV", "nausea", "vomiting", "emesis", "retching"),
+    },
+    "infektion": {
+        "ausloeser": ("infection", "sepsis", "pneumonia", "wound",
+                       "infektion"),
+        "begriffe": ("SSI", "surgical site infection", "pneumonia",
+                     "sepsis", "bacteraemia", "bloodstream infection"),
+    },
+}
+
+
+def _enthaelt(text: str, wort: str) -> bool:
+    """Steht das Wort als Wortanfang im Text? `iq` trifft nicht `equity`."""
+    return re.search(r"(?<![a-z])" + re.escape(wort), text) is not None
+
+
+def outcome_synonyme(outcome_begriffe: Sequence[str]) -> List[str]:
+    """Messbegriffe, die zu den Outcome-Oberbegriffen der Frage gehoeren.
+
+    Rueckgabe sind zusaetzliche Begriffe fuer das Outcome-Tor. Ohne Ausloeser
+    bleibt die Liste leer: eine Frage nach Mortalitaet oeffnet nicht die
+    Bildungsfamilie.
+    """
+    text = " ".join(str(b) for b in outcome_begriffe or ()).lower()
+    if not text.strip():
+        return []
+    aus: List[str] = []
+    for familie in OUTCOME_FAMILIEN.values():
+        if not any(_enthaelt(text, a) for a in familie["ausloeser"]):
+            continue
+        for begriff in familie["begriffe"]:
+            if begriff.lower() not in [b.lower() for b in aus]:
+                aus.append(begriff)
+    return aus
+
+
 async def zweisprachige_begriffe(pico: Optional[Dict[str, str]], llm=None,
                                  cache_pfad=None) -> Dict[str, List[str]]:
     """`pico_begriffe` plus `*_englisch` je Feld - Grundlage der Zeilenpruefung."""
@@ -338,6 +416,9 @@ async def zweisprachige_begriffe(pico: Optional[Dict[str, str]], llm=None,
             begriffe["%s_englisch" % feld] = list(woerter)
     begriffe["uebersetzung"] = [uebersetzt.get("quelle") or "",
                                 uebersetzt.get("hinweis") or ""]
+    begriffe["outcome_synonyme"] = outcome_synonyme(
+        list(begriffe.get("outcome") or [])
+        + list(begriffe.get("outcome_englisch") or []))
     return begriffe
 
 

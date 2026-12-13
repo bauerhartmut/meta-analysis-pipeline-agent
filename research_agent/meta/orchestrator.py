@@ -261,13 +261,23 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
     """
     muster = outcome_muster(begriffe.get("outcome") or [])
     muster_en = literature.muster_englisch(begriffe.get("outcome_englisch") or [])
+    # Messbegriffe der Outcome-Familie: `WIAT Math` ist Schulleistung, nennt
+    # aber den Wortlaut `academic achievement` nicht.
+    muster_mess = literature.muster_englisch(begriffe.get("outcome_synonyme") or [])
     intervention = outcome_muster(begriffe.get("intervention") or [])
     intervention_en = literature.muster_englisch(
         begriffe.get("intervention_englisch") or [])
-    hat_outcome = muster is not None or muster_en is not None
+    hat_outcome = (muster is not None or muster_en is not None
+                   or muster_mess is not None)
     hat_intervention = intervention is not None or intervention_en is not None
 
     def trifft_outcome(text: str) -> bool:
+        return bool((muster is not None and muster.search(text))
+                    or (muster_en is not None and muster_en.search(text))
+                    or (muster_mess is not None and muster_mess.search(text)))
+
+    def wortlaut_trifft(text: str) -> bool:
+        """Steht der Wortlaut der Frage (deutsch/englisch) im Text?"""
         return bool((muster is not None and muster.search(text))
                     or (muster_en is not None and muster_en.search(text)))
 
@@ -332,11 +342,14 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                               "outcome": outcome,
                               "grund": "Ereignisse groesser als Armzahl"})
             continue
-        kandidaten.append(row)
+        treffer = ("outcome-wortlaut" if wortlaut_trifft(outcome)
+                   or wortlaut_trifft(quote) else "outcome-synonym")
+        kandidaten.append(dict(row, tor_treffer=treffer))
 
     def rang(row: dict):
         outcome = str(row.get("outcome") or "")
-        direkt = 1 if trifft_outcome(outcome) else 0
+        treffer = str(row.get("tor_treffer") or "")
+        direkt = 0 if treffer == "outcome-synonym" else 1
         groesse = int(row.get("n_treatment") or 0) + int(row.get("n_control") or 0)
         einig = 0 if int(row.get("disputed") or 0) else 1
         return (einig, direkt, groesse)
