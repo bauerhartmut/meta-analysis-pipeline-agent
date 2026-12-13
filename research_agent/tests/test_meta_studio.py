@@ -560,3 +560,24 @@ def test_neue_builder_version_verwirft_gespeicherte_strategie(basis):
     assert frisch["qb"] == projects.QUERY_BUILDER_VERSION
     assert "alte query" not in (frisch.get("query_eng") or "")
 
+
+
+def test_vergleich_als_teilmenge_der_intervention_faellt_weg():
+    from research_agent.meta.literature import fallback_query
+    # Modellantwort im Lauf 20261213_190602: comparison = "IQ" zu
+    # intervention = "early childhood IQ". Das ist keine zweite Gruppe.
+    query = fallback_query({"intervention": ["early childhood IQ"],
+                            "comparison": ["IQ"],
+                            "outcome": ["academic achievement"]}, mit_design=False)
+    assert 'TITLE_ABS:"IQ"' not in query
+    assert 'TITLE_ABS:"early childhood IQ"' in query
+
+
+def test_volltexte_werden_im_status_gezaehlt(tmp_path):
+    lauf = tmp_path / "lauf"
+    (lauf / "fulltext").mkdir(parents=True)
+    (lauf / "berichte").mkdir()
+    for name in ("PMC1.txt", "PMC2.txt", "PMC3.xml"):
+        (lauf / "fulltext" / name).write_text("x", encoding="utf-8")
+    kennzahlen = studio_ui._review_kennzahlen({"lauf_verzeichnis": str(lauf)})
+    assert kennzahlen["volltexte"] == 2

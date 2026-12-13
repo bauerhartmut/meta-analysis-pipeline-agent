@@ -405,8 +405,12 @@ function statusAktualisiere(s) {
   const balkenKlasse = "balken" + (z === "laeuft" ? " laeuft" : "");
   if (balken.className !== balkenKlasse) balken.className = balkenKlasse;
 
-  setzeText("st-schritt", s.schritt ? "Schritt: " + s.schritt
-    : "Noch kein Schritt. Ein Lauf startet die Suche.");
+  /* Volltexte sagen waehrend der Suche, dass der Lauf arbeitet: die Zahl
+     der Studien steht erst am Ende. */
+  const fortschritt = (z === "laeuft" && s.volltexte)
+    ? " · Volltexte geholt: " + s.volltexte : "";
+  setzeText("st-schritt", (s.schritt ? "Schritt: " + s.schritt
+    : "Noch kein Schritt. Ein Lauf startet die Suche.") + fortschritt);
   const logs = Array.isArray(s.logs) ? s.logs : [];
   setzeText("st-zuletzt", logs.length ? "Zuletzt: " + logs[logs.length - 1] : "");
   setzeText("st-studien", String(s.studien || 0));
@@ -1171,8 +1175,15 @@ def _beende_pause(status: dict, timeout: float = 5.0) -> dict:
 
 def _review_kennzahlen(status: dict) -> dict:
     """Treffer und Zeilen aus `review.json` des Laufs, nur zur Anzeige."""
-    aus = {"treffer": None, "zeilen_gesamt": None, "suchstring": ""}
+    aus = {"treffer": None, "zeilen_gesamt": None, "suchstring": "",
+           "volltexte": None}
     ordner = Path(str(status.get("lauf_verzeichnis") or ""))
+    volltext_ordner = ordner / "fulltext"
+    if volltext_ordner.is_dir():
+        try:
+            aus["volltexte"] = len(list(volltext_ordner.glob("*.txt")))
+        except OSError:
+            aus["volltexte"] = None
     datei = ordner / "berichte" / "review.json"
     if not datei.is_file():
         return aus

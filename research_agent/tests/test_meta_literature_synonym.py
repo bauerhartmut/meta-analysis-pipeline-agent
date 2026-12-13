@@ -164,3 +164,18 @@ def test_zeitueberschreitung_bekommt_einen_zweiten_versuch():
         llm, "Frage", {"intervention": "a", "outcome": "c"}))
     assert llm.aufrufe == 2
     assert ergebnis["quelle"] == "modell"
+
+
+def test_suchstring_entfernt_den_populationsblock():
+    # Lauf 20261213_190602: die Population in der Kette machte q1 zu 0.
+    query = ('TITLE_ABS:"school-age children" AND TITLE_ABS:"early childhood IQ" '
+             'AND TITLE_ABS:"academic achievement" AND OPEN_ACCESS:Y AND HAS_FT:Y')
+    llm = _FakeLLM([query])
+    ergebnis = asyncio.run(literature.baue_suchstring(
+        llm, "Frage", {"population": "school-age children",
+                       "intervention": "early childhood IQ",
+                       "outcome": "academic achievement"}))
+    assert ergebnis["quelle"] == "modell"
+    assert "school-age children" not in ergebnis["query"]
+    assert "Population" in ergebnis["hinweis"]
+    assert "OPEN_ACCESS:Y" in ergebnis["query"]

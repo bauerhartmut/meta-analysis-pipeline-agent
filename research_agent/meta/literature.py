@@ -251,11 +251,20 @@ def fallback_query(begriffe: Dict[str, List[str]],
 
     intervention = als_liste(begriffe.get("intervention"))
     vergleich = als_liste(begriffe.get("comparison"))
+    intervention_woerter = {w.lower() for i in intervention
+                            for w in ohne_richtungswoerter(i).split()}
+
+    def nur_teilmenge(term: str) -> bool:
+        """Steht der Vergleich schon in der Intervention? `IQ` gegen
+        `early childhood IQ` ist keine zweite Gruppe, sondern dasselbe Wort."""
+        eigene = [w.lower() for w in ohne_richtungswoerter(term).split()
+                  if len(w) > 1]
+        return bool(eigene) and all(w in intervention_woerter for w in eigene)
+
     zusatz = [t for t in vergleich
               if ohne_richtungswoerter(t)
               and not _STANDARD_VERGLEICH.search(t)
-              and ohne_richtungswoerter(t).lower()
-              not in {ohne_richtungswoerter(i).lower() for i in intervention}]
+              and not nur_teilmenge(t)]
     gruppen = [g for g in (_gruppe(intervention + zusatz),
                            _gruppe(als_liste(begriffe.get("outcome")))) if g]
     if not gruppen:
@@ -322,6 +331,51 @@ def query_problem(query: str) -> str:
 
 # Alter Name (Tests und Aufrufer): bleibt als Alias bestehen.
 _klammergrund = query_problem
+
+
+def _und_teile(query: str) -> List[str]:
+    """Die Bloecke einer Abfrage auf oberster AND-Ebene (Klammern bleiben ganz)."""
+    text = str(query or "")
+    teile: List[str] = []
+    tiefe, start = 0, 0
+    for i, zeichen in enumerate(text):
+        if zeichen == "(":
+            tiefe += 1
+        elif zeichen == ")":
+            tiefe -= 1
+        elif tiefe == 0 and text[i:i + 5].upper() == " AND ":
+            teile.append(text[start:i].strip())
+            start = i + 5
+    teile.append(text[start:].strip())
+    return [t for t in teile if t]
+
+
+def entferne_population(query: str, pico: Optional[Dict[str, str]]) -> Tuple[str, str]:
+    """Ein UND-Block, der nur die Population sucht, faellt aus der Abfrage.
+
+    Die Population matcht fast jede Studie und schneidet alles andere weg:
+    Lauf 20261213_190602 fand mit `TITLE_ABS:"school-age children"` in der
+    Kette 0 Treffer, waehrend die Synonymabfrage ohne diesen Block 52 fand.
+    Entfernt wird nur ein Block, der **ausschliesslich** aus Woertern der
+    Population besteht.
+    """
+    pop = " ".join(str((pico or {}).get("population") or "").lower().split())
+    if not pop:
+        return query, ""
+    teile = _und_teile(query)
+    if len(teile) < 3:
+        return query, ""
+    behalten, weg = [], []
+    for teil in teile:
+        roh = re.sub(r'["()]', " ", teil.lower().replace("title_abs:", " "))
+        woerter = [w for w in re.split(r"[\s\-]+", roh) if len(w) > 1]
+        if woerter and all(w in pop for w in woerter):
+            weg.append(teil)
+            continue
+        behalten.append(teil)
+    if not weg:
+        return query, ""
+    return " AND ".join(behalten), "Population aus der Abfrage entfernt"
 
 
 def _saeubere_query(roh: str) -> str:
@@ -393,7 +447,8 @@ async def baue_suchstring(llm, forschungsfrage: str,
         return {"query": ersatz, "quelle": "regel",
                 "hinweis": "Modellantwort verworfen: " + ", ".join(gruende),
                 "modellantwort": query[:300]}
-    return {"query": query, "quelle": "modell", "hinweis": ""}
+    query, hinweis = entferne_population(query, pico)
+    return {"query": query, "quelle": "modell", "hinweis": hinweis}
 
 
 async def baue_synonym_suchstring(llm, forschungsfrage: str,
