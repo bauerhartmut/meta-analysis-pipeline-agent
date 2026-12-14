@@ -225,3 +225,31 @@ def test_v2_spearman_rs_und_rho():
     assert len(gedruckte_korrelationen("Ranks agreed, rs = .41, p < .01.\n")) == 1
     assert len(gedruckte_korrelationen("We found \u03c1 = 0.33.\n")) == 1
     assert gedruckte_korrelationen("The R2 = .40 of the model.\n") == []
+
+
+def test_aggregat_bundeslaender_wird_nicht_ausgewaehlt():
+    r = O._relevanz(_kandidat(
+        "Why are there differences across German states in achievement?",
+        "Intelligence patterns were analyzed at the level of\n16 states."),
+        [], _begriffe())
+    assert r["aggregat"] and "16 states" in r["grund"]
+
+
+def test_aggregat_formeln():
+    for text in ("An Ecological Study of Food Deserts and Achievement",
+                 "results were aggregated to the country level",
+                 "we used country-level data from PISA",
+                 "risk was assessed at the census tract level"):
+        assert O._relevanz(_kandidat("T", text), [], _begriffe())["aggregat"], text
+
+
+def test_laendernennung_ist_kein_aggregat():
+    # Unsicher heisst nicht ausschliessen: PISA-Individualdaten, Laendervergleich
+    # mit Kindern als Einheit, oekologische Validitaet, Schulebene als Zufallseffekt.
+    for text in ("Evidence from PISA 2018 using data from 77 countries",
+                 "schoolchildren from Russia and Kyrgyzstan, two countries",
+                 "settings that lack the ecological validity of a classroom",
+                 "variance at the school level was modelled as a random effect",
+                 "policy at the national level"):
+        r = O._relevanz(_kandidat("T", text), [], _begriffe())
+        assert not r["aggregat"] and r["grund"] == "", text

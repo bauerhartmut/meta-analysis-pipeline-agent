@@ -359,6 +359,24 @@ def _expositionswoerter(begriffe: Optional[Dict]) -> List[str]:
 # `pooled association`): im Beobachtungspfad werden sie nicht ausgewaehlt.
 _UEBERSICHT = re.compile(r"\breview\b|meta-?analy|\bsystematic\b", re.I)
 
+# Aggregierte Analyseeinheit (vorregistriert in analysis/iq_schule_
+# extraktion_20261214/aggregat_vorregistrierung.md): eine Korrelation ueber
+# 16 Bundeslaender (PMC10850557) oder Schulbezirke (PMC4274497) sagt nichts
+# ueber Kinder. Nur eine ausdrueckliche Aggregationsformel schliesst aus; eine
+# blosse Laendernennung (`data from 77 countries`, PISA) oder `ecological
+# validity` nicht - unsicher heisst: nicht ausschliessen.
+_GEBIET = (r"(?:school[- ]district|country|state|province|district|county|"
+           r"municipality|census[- ]tract|city)")
+_GEBIETE = (r"(?:countries|nations|states|provinces|districts|counties|"
+            r"municipalities|census[- ]tracts|cities)")
+_AGGREGAT = re.compile(
+    r"\b(?:at|to) the " + _GEBIET + r"[- ]level\b"
+    r"|\bat the level of (?:the )?(?:\d+ )?" + _GEBIETE + r"\b"
+    r"|\b" + _GEBIET + r"[- ]level (?:data|analys[ie]s|correlations?|"
+    r"associations?|means?|averages?|scores?)\b"
+    r"|\becological (?:study|studies|analys[ie]s|design|correlations?|"
+    r"relationships?|associations?)\b", re.I)
+
 
 def _relevanz(eintrag: dict, treffer: List[dict],
               begriffe: Optional[Dict]) -> Dict:
@@ -399,10 +417,16 @@ def _relevanz(eintrag: dict, treffer: List[dict],
                 if m_expo.search(str(t.get("quote") or "") + " "
                                  + str(t.get("kopf") or "")))
     uebersicht = bool(_UEBERSICHT.search(titel))
+    aggregat = _AGGREGAT.search(" ".join((titel + " " + abstract).split()))
+    grund = ""
+    if uebersicht:
+        grund = "Uebersichtsarbeit (Titel) - nicht ausgewaehlt"
+    elif aggregat:
+        grund = ("aggregierte Analyseeinheit ('%s') - nicht ausgewaehlt"
+                 % aggregat.group(0))
     return {"E": e, "O": o, "K": min(k, 3), "K_roh": k,
-            "uebersicht": uebersicht,
-            "grund": ("Uebersichtsarbeit (Titel) - nicht ausgewaehlt"
-                      if uebersicht else "")}
+            "uebersicht": uebersicht, "aggregat": bool(aggregat),
+            "grund": grund}
 
 
 def _rang_beobachtung(eintrag: dict) -> tuple:
@@ -1611,7 +1635,7 @@ async def run_autonomous_meta_analysis(
             "treffer": treffer[:3],
             "fenster_zeichen": len(fenster_text), "fallback": fallback,
             "geeignet": bool(treffer) and not (relevanz or {}).get(
-                "uebersicht"),
+                "grund"),
             "relevanz": relevanz,
             "befund": ((("Korrelationen gedruckt" if beobachtend
                          else "2x2-Zahlen gedruckt") if treffer
@@ -1620,7 +1644,7 @@ async def run_autonomous_meta_analysis(
                               "keine 2x2-Zahlen im Ergebnisfenster"))),
             "abschnitte": len(abschnitte),
         })
-        if (relevanz or {}).get("uebersicht"):
+        if (relevanz or {}).get("grund"):
             eintrag["befund"] = relevanz["grund"]
 
     geeignet = [e for e in geprueft if e.get("geeignet")]
