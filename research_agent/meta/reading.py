@@ -1692,8 +1692,10 @@ def gedruckte_2x2(text: str, outcome_begriffe: Sequence[str] = (),
 # Gedruckte Korrelation: `r = .30`, `r = 0.30`, `r(405) = -.19`, `r = −0.2`.
 # Nur das Symbol r mit Gleichheitszeichen und Dezimalwert unter 1; `R2` und
 # `r2` sind keine Korrelation und bleiben draussen.
+# v2 (Vorregistrierung detektor_vorregistrierung.md): auch Spearman `rs`,
+# `r_s` und `ρ`.
 _KORRELATION = re.compile(
-    r"(?<![A-Za-z0-9])r\s*(?:\(\s*\d{1,6}\s*\))?\s*=\s*[-−–]?\s*0?\.\d{1,3}")
+    r"(?<![A-Za-z0-9])(?:r(?:_?s)?|\u03c1)\s*(?:\(\s*\d{1,6}\s*\))?\s*=\s*[-−–]?\s*0?\.\d{1,3}")
 
 
 # Caption einer Korrelationstabelle und eine Tabellenzeile mit Dezimalwert
@@ -1703,6 +1705,7 @@ _KORRELATION = re.compile(
 _KORRELATIONS_KOPF = re.compile(
     r"^\s*(?:Table\s+\d+[.:]?\s*)?(?:(?:Pearson|Spearman|Bivariate|Zero-order|"
     r"Partial|Inter)[- ]?)*correlation", re.I)
+_KORRELATIONS_WORT = re.compile(r"correlat", re.I)
 # Eine Zelle, die nur einen Koeffizienten traegt: `0.299 **`, `-.19*`, `.45`.
 _KOEFFIZIENT_ZELLE = re.compile(
     r"^\s*[-\u2212\u2013]?0?\.\d{2,3}\s*\**\s*[\u2020\u2021a-c]?\s*$")
@@ -1725,10 +1728,34 @@ def gedruckte_korrelationen(text: str,
     treffer: List[dict] = []
     letzter_kopf = -99
     kopf_text = ""
-    for index, (zeile, offset) in enumerate(_zeilen_mit_span(body)):
+    zeilen = list(_zeilen_mit_span(body))
+
+    def caption_vor_tabelle(index: int, zeile: str) -> bool:
+        """v2: kurze Zeile mit `correlat` direkt (<= 2 Zeilen) vor einer
+        Tabelle - `Means, standard deviations, and intercorrelations`
+        (PMC9583534). Ein Fliesstextsatz ohne Tabelle danach zaehlt nicht."""
+        if len(zeile.strip()) > 250 or not _KORRELATIONS_WORT.search(zeile):
+            return False
+        for nr in range(index + 1, min(index + 3, len(zeilen))):
+            if not zeilen[nr][0].lstrip().startswith("|"):
+                continue
+            # Die Tabelle muss nach Korrelationen aussehen: mindestens drei
+            # Koeffizientenzellen, sonst traegt ein p-Wert (`0.06`) sie.
+            zellen = 0
+            for folge, _ in zeilen[nr:nr + 30]:
+                if not folge.lstrip().startswith("|"):
+                    break
+                zellen += sum(1 for z in folge.split("|")
+                              if _KOEFFIZIENT_ZELLE.match(z))
+            return zellen >= 3
+        return False
+
+    for index, (zeile, offset) in enumerate(zeilen):
         werte = _KORRELATION.findall(zeile)
         art = "korrelation"
-        if not werte and _KORRELATIONS_KOPF.search(zeile) and "|" not in zeile:
+        if not werte and "|" not in zeile and (
+                _KORRELATIONS_KOPF.search(zeile)
+                or caption_vor_tabelle(index, zeile)):
             letzter_kopf = index
             kopf_text = zeile.strip()[:300]
             continue

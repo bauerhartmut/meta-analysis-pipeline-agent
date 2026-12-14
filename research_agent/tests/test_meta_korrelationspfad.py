@@ -200,3 +200,28 @@ def test_gatekeeper_tabelle_rct_unveraendert():
     assert zeilen == ["| PMCID | Jahr | Treffer | Fenster (Zeichen) | Entscheidung |",
                       "|---|---|---|---|---|",
                       "| PMC1 | 2020 | 2 | 10 | 2x2-Zahlen gedruckt |"]
+
+
+def test_v2_caption_direkt_vor_tabelle():
+    # PMC9583534: Caption beginnt nicht mit `Correlation`.
+    text = ("Means, standard deviations, and intercorrelations for variables.\n"
+            "| |M|SD|1|2|3\n"
+            "|1.MA|106.5|13.4|1| |\n"
+            "|2.IPA|105.2|11.4|0.478 **|1|\n"
+            "|3.RA|107.9|6.8|0.431 **|0.463 **|1\n")
+    treffer = gedruckte_korrelationen(text)
+    assert [t["art"] for t in treffer] == ["korrelationstabelle"] * 2
+    assert "0.478" in treffer[0]["quote"]
+
+
+def test_v2_fliesstext_mit_correlation_oeffnet_keine_ferne_tabelle():
+    text = ("We report correlations below in a later section of the paper.\n"
+            "\n\n\n"
+            "|Age|9.7|0.06\n")
+    assert gedruckte_korrelationen(text) == []
+
+
+def test_v2_spearman_rs_und_rho():
+    assert len(gedruckte_korrelationen("Ranks agreed, rs = .41, p < .01.\n")) == 1
+    assert len(gedruckte_korrelationen("We found \u03c1 = 0.33.\n")) == 1
+    assert gedruckte_korrelationen("The R2 = .40 of the model.\n") == []
