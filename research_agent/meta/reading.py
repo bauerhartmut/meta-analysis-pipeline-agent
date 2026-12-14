@@ -1614,7 +1614,8 @@ def outcome_muster(begriffe: Sequence[str]) -> Optional[re.Pattern]:
     teile: List[str] = []
     for begriff in begriffe or ():
         for wort in re.split(r"\W+", str(begriff or "")):
-            if len(wort) < 3:
+            # Zwei Zeichen zaehlen nur als Abkuerzung (`IQ`), sonst nie.
+            if len(wort) < 2 or (len(wort) == 2 and not wort.isupper()):
                 continue
             if len(wort) <= 4 and wort.isupper():
                 teile.append(r"\b" + re.escape(wort) + r"\b")

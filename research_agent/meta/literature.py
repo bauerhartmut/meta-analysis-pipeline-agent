@@ -138,12 +138,22 @@ def abrufen(url: str, versuche: int = MAX_VERSUCHE,
 
 
 def _begriffe_aus(text: str) -> List[str]:
-    """Woerter eines PICO-Feldes, die in einer Abfrage etwas unterscheiden."""
+    """Woerter eines PICO-Feldes, die in einer Abfrage etwas unterscheiden.
+
+    Abkuerzungen in Grossbuchstaben (2-5 Zeichen: `IQ`, `GPA`, `ADHD`)
+    bleiben in jedem Feld. Sie sind oft das einzige Wort, das die Frage
+    traegt: aus `early childhood IQ` blieben sonst nur `early` und
+    `childhood`, und das Interventionstor pruefte nicht mehr auf IQ
+    (Diagnose analysis/iq_schule_extraktion_20261214).
+    """
     woerter: List[str] = []
     for roh in re.split(r"[,;/]| or | and ", str(text or ""), flags=re.I):
-        for wort in re.findall(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß\-]{2,}",
+        for wort in re.findall(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß\-]*",
                                roh or ""):
-            if wort.lower() in STOPPWOERTER or len(wort) < 4:
+            abkuerzung = wort.isupper() and 2 <= len(wort) <= 5
+            if wort.lower() in STOPPWOERTER:
+                continue
+            if len(wort) < 4 and not abkuerzung:
                 continue
             if wort not in woerter:
                 woerter.append(wort)
