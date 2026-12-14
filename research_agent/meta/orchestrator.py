@@ -469,6 +469,48 @@ def _gatekeeper_tabelle(geprueft: List[dict], beobachtend: bool) -> List[str]:
     return aus
 
 
+# Zieltor v2 (vorregistriert in analysis/iq_schule_extraktion_20261214/
+# zieltor_v2_vorregistrierung.md). Standardisierte Leistungstests zaehlen
+# als Schulleistung, wenn die Outcome-Familie `bildung` greift (Entscheidung
+# des Nutzers, 14.12.2026).
+_LEISTUNGSTESTS = ("reading comprehension", "reading", "math", "mathematics",
+                   "arithmetic", "spelling", "literacy", "numeracy",
+                   "written calculation", "AC-MT")
+# Fallzahl aus Titel/Abstract: nur ein eindeutiger Wert, sonst Abstinenz.
+_STICHPROBE = re.compile(
+    r"\b[Nn]\s*=\s*(\d{1,3}(?:,\d{3})+|\d{2,6})\b"
+    r"|\b(\d{1,3}(?:,\d{3})+|\d{2,6})\s+(?:[A-Za-z-]+\s+){0,2}?"
+    r"(?:students|participants|children|adolescents|pupils|subjects|"
+    r"individuals|schoolchildren)\b")
+
+
+def _n_aus_quelle(text: str) -> Optional[int]:
+    """Eindeutige Stichprobengroesse aus Titel/Abstract oder None."""
+    werte = set()
+    for m in _STICHPROBE.finditer(" ".join(str(text or "").split())):
+        roh = (m.group(1) or m.group(2) or "").replace(",", "")
+        if roh.isdigit():
+            werte.add(int(roh))
+    return werte.pop() if len(werte) == 1 else None
+
+
+def _expositionsmuster_zeile(begriffe: Optional[Dict]):
+    """Exposition fuer die Variablenpruefung einer Korrelationszeile.
+
+    Greift die Expositionsfamilie, zaehlen nur ihre spezifischen Phrasen
+    (keine Einzelwoerter wie `cognitive`, keine Zeitphrasen); sonst bleibt es
+    bei den Expositionswoertern.
+    """
+    expo = _expositionswoerter(begriffe or {})
+    familie = literature._suchfamilie(expo, literature.EXPOSITIONS_SUCHFAMILIEN)
+    if familie:
+        phrasen = list(familie)
+        phrasen += [w + "s" for w in familie if w.endswith("ability")]
+        phrasen = [w.replace("ability" + "s", "abilities") for w in phrasen]
+        return literature.muster_englisch(list(dict.fromkeys(phrasen)))
+    return literature.muster_englisch(expo)
+
+
 def _korrelation_grund(row: dict, trifft_exposition=None) -> str:
     """Leer, wenn die Zeile eine poolbare Korrelation ist - sonst der Grund.
 
@@ -494,8 +536,10 @@ def _korrelation_grund(row: dict, trifft_exposition=None) -> str:
     if n <= 3:
         return GRUND_KORRELATION
     if trifft_exposition is not None:
+        # v2: nur die Variablen der Zeile, nicht das Zitat (PMC13230833:
+        # `physical activity vs academic performance` lief ueber das Zitat).
         text = " ".join(str(row.get(f) or "")
-                        for f in ("outcome", "comparison", "quote"))
+                        for f in ("outcome", "comparison"))
         if not trifft_exposition(text):
             return "Korrelation nennt die Exposition nicht (Zeile)"
     return ""
@@ -532,6 +576,13 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
     intervention = outcome_muster(begriffe.get("intervention") or [])
     intervention_en = literature.muster_englisch(
         begriffe.get("intervention_englisch") or [])
+    beobachtend = _beobachtend(begriffe)
+    muster_test = None
+    if beobachtend and literature._suchfamilie(
+            list(begriffe.get("outcome") or [])
+            + list(begriffe.get("outcome_englisch") or []),
+            literature.OUTCOME_SUCHFAMILIEN):
+        muster_test = literature.muster_englisch(list(_LEISTUNGSTESTS))
     hat_outcome = (muster is not None or muster_en is not None
                    or muster_mess is not None)
     hat_intervention = intervention is not None or intervention_en is not None
@@ -539,7 +590,8 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
     def trifft_outcome(text: str) -> bool:
         return bool((muster is not None and muster.search(text))
                     or (muster_en is not None and muster_en.search(text))
-                    or (muster_mess is not None and muster_mess.search(text)))
+                    or (muster_mess is not None and muster_mess.search(text))
+                    or (muster_test is not None and muster_test.search(text)))
 
     def wortlaut_trifft(text: str) -> bool:
         """Steht der Wortlaut der Frage (deutsch/englisch) im Text?"""
@@ -551,8 +603,7 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                     or (intervention_en is not None
                         and intervention_en.search(text)))
 
-    beobachtend = _beobachtend(begriffe)
-    exposition = (literature.muster_englisch(_expositionswoerter(begriffe))
+    exposition = (_expositionsmuster_zeile(begriffe)
                   if beobachtend else None)
     rows = db.get_study_effects() or []
     kandidaten, verworfen = [], []
@@ -588,6 +639,14 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
             # ist nur eine gedruckte Korrelation r mit Fallzahl n; sie muss
             # die Exposition (Interventionswort) selbst nennen, denn ohne
             # Arme traegt nur die Zeile den Vergleich.
+            if (str(row.get("effect_type") or "").lower() == "r"
+                    and not row.get("n")):
+                n_quelle = _n_aus_quelle(quelle)
+                if n_quelle:
+                    # Gedruckte Gesamtstichprobe (`reported`); die Herkunft
+                    # steht in `n_quelle`, pooling.py bleibt unberuehrt.
+                    row = dict(row, n=n_quelle, n_source="reported",
+                               n_quelle="abstract")
             grund = _korrelation_grund(
                 row, (lambda text: bool(exposition.search(text)))
                 if exposition is not None else None)

@@ -130,8 +130,11 @@ def test_protokoll_folgt_dem_design():
 def test_zeitwort_traegt_keine_exposition():
     # PMC10850557: `early tracking` ist Bildungspolitik, kein frueher IQ.
     zeile = _zeile(outcome="Math achievement at young age",
-                   comparison="State cognitive ability vs early tracking",
+                   comparison="State school policy vs early tracking",
                    quote="cognitive ability and early tracking, grades r = .65")
+    # v2: `cognitive ability` zaehlt als Exposition, aber nur in den Variablen
+    # der Zeile; das Zitat traegt sie nicht mehr. Aggregatzeilen haelt die
+    # Auswahlregel `_AGGREGAT` fern.
     ziel, verworfen = O._zielzeilen(_Db([zeile]), _begriffe(), QUELLE)
     assert ziel == []
     assert "Exposition" in verworfen[0]["grund"]
@@ -253,3 +256,24 @@ def test_laendernennung_ist_kein_aggregat():
                  "policy at the national level"):
         r = O._relevanz(_kandidat("T", text), [], _begriffe())
         assert not r["aggregat"] and r["grund"] == "", text
+
+
+def test_v2_n_aus_abstract_nur_eindeutig():
+    assert O._n_aus_quelle("To this end, 212 university students, 154 females") == 212
+    assert O._n_aus_quelle("The study included 221 adolescents with high BMI") == 221
+    assert O._n_aus_quelle("N = 221 at T1 and 300 children at T2") is None
+    assert O._n_aus_quelle("no sample size here") is None
+
+
+def test_v2_exposition_nur_in_variablen():
+    b = O.mit_design({"intervention": ["IQ"], "outcome": ["academic achievement"]},
+                     "beobachtung")
+    m = O._expositionsmuster_zeile(b)
+    zeile = {"effect_type": "r", "effect": 0.315, "n": 221,
+             "outcome": "T2 academic performance",
+             "comparison": "T1 extracurricular physical activity vs T2 academic performance",
+             "quote": "|T2 academic performance|0.315|0.439 cognitive abilities"}
+    assert O._korrelation_grund(zeile, lambda t: bool(m.search(t))) != ""
+    zeile["comparison"] = "T2 cognitive abilities vs T2 academic performance"
+    assert O._korrelation_grund(zeile, lambda t: bool(m.search(t))) == ""
+    assert not m.search("cognitive flexibility")
