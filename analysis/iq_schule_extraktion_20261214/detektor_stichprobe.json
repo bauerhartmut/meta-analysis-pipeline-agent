@@ -1,0 +1,206 @@
+{
+ "seed": 20261214,
+ "dev": [
+  "PMC10409269",
+  "PMC10453080",
+  "PMC10532248",
+  "PMC10626479",
+  "PMC10850557",
+  "PMC11051028",
+  "PMC11347583",
+  "PMC11391039",
+  "PMC11627452",
+  "PMC11676032",
+  "PMC11693832",
+  "PMC11784796",
+  "PMC12200001",
+  "PMC12293728",
+  "PMC12295058",
+  "PMC12387745",
+  "PMC12470879",
+  "PMC12488089",
+  "PMC12522843",
+  "PMC12798832",
+  "PMC12812794",
+  "PMC12973891",
+  "PMC13217998",
+  "PMC13241175",
+  "PMC13490195",
+  "PMC13570906",
+  "PMC13680516",
+  "PMC13701648",
+  "PMC2839522",
+  "PMC3807618",
+  "PMC4274497",
+  "PMC4474805",
+  "PMC4874207",
+  "PMC5037185",
+  "PMC5175510",
+  "PMC5407946",
+  "PMC5504250",
+  "PMC5835523",
+  "PMC5847536",
+  "PMC5873379",
+  "PMC6161509",
+  "PMC6198503",
+  "PMC6480719",
+  "PMC6526434",
+  "PMC6732159",
+  "PMC6892766",
+  "PMC6963451",
+  "PMC7422740",
+  "PMC7573358",
+  "PMC7589140",
+  "PMC8149879",
+  "PMC8341591",
+  "PMC8573607",
+  "PMC9036222",
+  "PMC9140156",
+  "PMC9313785",
+  "PMC9465416",
+  "PMC9539936",
+  "PMC9582364",
+  "PMC9583534",
+  "PMC9710535",
+  "PMC9785841",
+  "PMC9932079",
+  "PMC9994354"
+ ],
+ "pruef_grundgesamtheit": [
+  "PMC10247831",
+  "PMC10393420",
+  "PMC10770252",
+  "PMC11273920",
+  "PMC11385848",
+  "PMC11931035",
+  "PMC12194088",
+  "PMC12352357",
+  "PMC12469510",
+  "PMC12654285",
+  "PMC12706065",
+  "PMC12711950",
+  "PMC12906851",
+  "PMC13144611",
+  "PMC13167873",
+  "PMC13282731",
+  "PMC13288871",
+  "PMC13318364",
+  "PMC13337892",
+  "PMC13420795",
+  "PMC13421242",
+  "PMC13481313",
+  "PMC13592700",
+  "PMC13652873",
+  "PMC13662111",
+  "PMC13785927",
+  "PMC13793007",
+  "PMC1783658",
+  "PMC3395934",
+  "PMC3667098",
+  "PMC5388736",
+  "PMC5448237",
+  "PMC5767320",
+  "PMC5995396",
+  "PMC6018141",
+  "PMC6162510",
+  "PMC6276664",
+  "PMC6436069",
+  "PMC6539436",
+  "PMC6929531",
+  "PMC7171653",
+  "PMC8206254",
+  "PMC8234310",
+  "PMC8314289",
+  "PMC8706271",
+  "PMC8711768",
+  "PMC8748826",
+  "PMC8934574",
+  "PMC9280396",
+  "PMC9368297",
+  "PMC9794199",
+  "PMC9796500",
+  "PMC9888055"
+ ],
+ "stichprobe": [
+  {
+   "pmcid": "PMC10393420",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC10393420.txt"
+  },
+  {
+   "pmcid": "PMC10770252",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC10770252.txt"
+  },
+  {
+   "pmcid": "PMC11273920",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC11273920.txt"
+  },
+  {
+   "pmcid": "PMC11385848",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC11385848.txt"
+  },
+  {
+   "pmcid": "PMC11931035",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC11931035.txt"
+  },
+  {
+   "pmcid": "PMC12352357",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC12352357.txt"
+  },
+  {
+   "pmcid": "PMC12706065",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC12706065.txt"
+  },
+  {
+   "pmcid": "PMC13282731",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_174346/fulltext/PMC13282731.txt"
+  },
+  {
+   "pmcid": "PMC13420795",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_174346/fulltext/PMC13420795.txt"
+  },
+  {
+   "pmcid": "PMC13481313",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_174346/fulltext/PMC13481313.txt"
+  },
+  {
+   "pmcid": "PMC13793007",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_174346/fulltext/PMC13793007.txt"
+  },
+  {
+   "pmcid": "PMC5995396",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC5995396.txt"
+  },
+  {
+   "pmcid": "PMC6162510",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC6162510.txt"
+  },
+  {
+   "pmcid": "PMC6276664",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC6276664.txt"
+  },
+  {
+   "pmcid": "PMC6539436",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC6539436.txt"
+  },
+  {
+   "pmcid": "PMC8234310",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC8234310.txt"
+  },
+  {
+   "pmcid": "PMC8314289",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261213_190602/fulltext/PMC8314289.txt"
+  },
+  {
+   "pmcid": "PMC9280396",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC9280396.txt"
+  },
+  {
+   "pmcid": "PMC9796500",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC9796500.txt"
+  },
+  {
+   "pmcid": "PMC9888055",
+   "pfad": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_114809/fulltext/PMC9888055.txt"
+  }
+ ]
+}
