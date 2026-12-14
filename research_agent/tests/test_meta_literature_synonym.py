@@ -3,7 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import threading
+import time
+from contextlib import contextmanager
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
+import pytest
+
+from research_agent.meta import literature
 from research_agent.meta.literature import baue_synonym_suchstring, suche_zweistufig
 
 
@@ -179,3 +186,116 @@ def test_suchstring_entfernt_den_populationsblock():
     assert "school-age children" not in ergebnis["query"]
     assert "Population" in ergebnis["hinweis"]
     assert "OPEN_ACCESS:Y" in ergebnis["query"]
+
+
+# ---------------------------------------------------------------------------
+# Volltext-Abruf: parallel, hartes Gesamtlimit, Wiederholung nach 503
+# ---------------------------------------------------------------------------
+
+@contextmanager
+def _server(handler):
+    """Kleiner HTTP-Server auf einem freien Port; liefert seine Basis-URL."""
+    server = ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server.daemon_threads = True
+    faden = threading.Thread(target=server.serve_forever, daemon=True)
+    faden.start()
+    try:
+        yield "http://127.0.0.1:%d" % server.server_address[1]
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+class _StillerHandler(BaseHTTPRequestHandler):
+    def log_message(self, *args):  # kein Rauschen im Testlauf
+        return
+
+
+def test_abrufen_wiederholt_nach_zwei_503(tmp_path, monkeypatch):
+    """Der dritte Versuch liefert die Datei, die ersten zwei antworten 503."""
+    monkeypatch.setattr(literature, "BACKOFF_SEKUNDEN", (0.0, 0.0, 0.0, 0.0))
+
+    class Handler(_StillerHandler):
+        aufrufe = 0
+
+        def do_GET(self):
+            Handler.aufrufe += 1
+            if Handler.aufrufe <= 2:
+                self.send_response(503)
+                self.send_header("Retry-After", "0")
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
+            inhalt = b"<article>angekommen</article>"
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(inhalt)))
+            self.end_headers()
+            self.wfile.write(inhalt)
+
+    with _server(Handler) as basis:
+        ergebnis = literature.abrufen(basis + "/PMC1/fullTextXML")
+    assert ergebnis == b"<article>angekommen</article>"
+    assert Handler.aufrufe == 3
+
+
+def test_abrufen_bricht_bei_langsamem_troepfeln_nach_dem_gesamtlimit_ab(monkeypatch):
+    """Troepfelt der Server, greift das harte Limit, nicht nur die Lesepause."""
+    gestoppt = threading.Event()
+
+    class Handler(_StillerHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Length", "100000")
+            self.end_headers()
+            try:
+                while not gestoppt.wait(0.2):
+                    self.wfile.write(b"x")
+                    self.wfile.flush()
+            except (BrokenPipeError, ConnectionResetError):
+                pass
+
+    with _server(Handler) as basis:
+        start = time.monotonic()
+        with pytest.raises(RuntimeError) as fehler:
+            literature.abrufen(basis + "/PMC1/fullTextXML", versuche=1,
+                               timeout=5, gesamt_limit=1.0)
+        vergangen = time.monotonic() - start
+        gestoppt.set()
+    assert "Gesamtlimit" in str(fehler.value)
+    assert vergangen < 6.0, "der Abruf haengt trotz Gesamtlimit (%.1f s)" % vergangen
+
+
+def _xml(zeichen: int = 6000) -> bytes:
+    """PMC-aehnliches XML, das als Text deutlich ueber 5000 Zeichen ergibt."""
+    absatz = "<p>%s</p>" % ("Ergebnis der Studie mit Zahlen. " * 3)
+    anzahl = max(1, zeichen // len(absatz) + 1)
+    return ("<article><body>%s</body></article>" % (absatz * anzahl)).encode(
+        "utf-8")
+
+
+def test_hole_volltexte_laedt_vier_studien_parallel(tmp_path, monkeypatch):
+    """Vier Abrufe gleichzeitig: die Gesamtzeit bleibt unter der Summe."""
+    inhalt = _xml()
+
+    class Handler(_StillerHandler):
+        def do_GET(self):
+            time.sleep(0.6)          # je Anfrage 0,6 s Wartezeit
+            self.send_response(200)
+            self.send_header("Content-Type", "application/xml")
+            self.send_header("Content-Length", str(len(inhalt)))
+            self.end_headers()
+            self.wfile.write(inhalt)
+
+    with _server(Handler) as basis:
+        monkeypatch.setattr(literature, "EPMC_REST", basis)
+        start = time.monotonic()
+        ergebnis = literature.hole_volltexte(
+            ["PMC1", "PMC2", "PMC3", "PMC4"], tmp_path, max_workers=4)
+        vergangen = time.monotonic() - start
+    assert set(ergebnis) == {"PMC1", "PMC2", "PMC3", "PMC4"}
+    for pmcid, eintrag in ergebnis.items():
+        assert not eintrag["fehler"], (pmcid, eintrag["fehler"])
+        assert len(eintrag["text"]) > 5000
+        assert (tmp_path / ("%s.txt" % pmcid)).is_file()
+    # Nacheinander waeren es 4 x 0,6 s = 2,4 s; parallel bleibt es bei ~0,6 s.
+    assert vergangen < 1.8, "nicht parallel geladen (%.1f s)" % vergangen

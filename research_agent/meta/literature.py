@@ -19,10 +19,14 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import random
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
@@ -32,6 +36,16 @@ logger = logging.getLogger(__name__)
 
 EPMC_REST = "https://www.ebi.ac.uk/europepmc/webservices/rest"
 USER_AGENT = "meta-harness/1.0 (autonome-metaanalyse)"
+
+# Europe PMC antwortet traege und zeitweise gar nicht. Drei Grenzen gelten:
+# je Lesevorgang 15 s, je Anfrage hart 60 s (auch gegen langsames Troepfeln) und
+# hoechstens 5 Versuche mit wachsendem Abstand. Vier Volltexte laufen parallel.
+SOCKET_SEKUNDEN = 15.0
+GESAMT_SEKUNDEN = 60.0
+MAX_VERSUCHE = 5
+BACKOFF_SEKUNDEN = (2.0, 5.0, 12.0, 25.0)
+PARALLEL = 4
+WIEDERHOLBAR = frozenset({429, 500, 502, 503, 504})
 
 # Woerter, die in einer Suchabfrage nichts unterscheiden.
 STOPPWOERTER = frozenset("""
@@ -47,17 +61,79 @@ _PROTOKOLL = re.compile(r"\bprotocol\b|study design|rationale and design|"
                         r"\bdesign of\b|\bstudy protocol\b", re.I)
 
 
-def abrufen(url: str, versuche: int = 3, timeout: int = 90) -> bytes:
-    """HTTP-Abruf mit zwei Wiederholungen; scheitert sichtbar, nie still."""
-    letzter: Optional[Exception] = None
-    for i in range(max(1, versuche)):
+def _retry_after(antwort) -> Optional[float]:
+    """Sekunden aus dem `Retry-After`-Kopf (Zahl oder Datum), sonst None."""
+    kopf = ""
+    try:
+        kopf = str(antwort.headers.get("Retry-After") or "").strip()
+    except Exception:
+        return None
+    if not kopf:
+        return None
+    try:
+        return max(0.0, float(kopf))
+    except ValueError:
+        pass
+    try:
+        return max(0.0, parsedate_to_datetime(kopf).timestamp() - time.time())
+    except Exception:
+        return None
+
+
+def _wartezeit(versuch: int, antwort=None) -> float:
+    """Wartezeit vor dem naechsten Versuch: Backoff plus Streuung."""
+    stelle = min(max(1, int(versuch)), len(BACKOFF_SEKUNDEN)) - 1
+    basis = max(0.0, float(BACKOFF_SEKUNDEN[stelle]))
+    gewuenscht = _retry_after(antwort) if antwort is not None else None
+    if gewuenscht is not None:
+        return max(basis, min(gewuenscht, 120.0))
+    return basis + random.uniform(0.0, basis * 0.25)
+
+
+def abrufen(url: str, versuche: int = MAX_VERSUCHE,
+            timeout: float = SOCKET_SEKUNDEN,
+            gesamt_limit: float = GESAMT_SEKUNDEN) -> bytes:
+    """HTTP-Abruf mit hartem Gesamtlimit und Wiederholung.
+
+    Ein Zeitlimit nur je Lesevorgang reicht nicht: haelt der Server die
+    Verbindung offen und schickt alle paar Sekunden ein Byte, laeuft jeder
+    einzelne Lesevorgang durch und der Abruf haengt endlos (Lauf
+    20261214_114809: 26 Minuten fuer eine 120-KB-Datei). Deshalb misst der
+    Leseschleife die Uhrzeit seit dem Start und bricht nach `gesamt_limit` ab.
+    Bei 429/5xx wird mit wachsendem Abstand erneut versucht.
+    """
+    letzter: Optional[BaseException] = None
+    for i in range(max(1, int(versuche))):
+        start = time.monotonic()
+        antwort = None
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as antwort:
-                return antwort.read()
-        except Exception as exc:  # Netzfehler: erneut, dann sichtbar scheitern
+                # `read1` liefert, was da ist, statt auf die volle Menge zu
+                # warten; nur so greift die Uhr auch bei langsamen Troepfeln.
+                lesen = getattr(antwort, "read1", antwort.read)
+                teile: List[bytes] = []
+                while True:
+                    vergangen = time.monotonic() - start
+                    if vergangen > gesamt_limit:
+                        raise TimeoutError(
+                            "Gesamtlimit %.0f s ueberschritten (%.0f s)"
+                            % (gesamt_limit, vergangen))
+                    stueck = lesen(65536)
+                    if not stueck:
+                        break
+                    teile.append(stueck)
+                return b"".join(teile)
+        except urllib.error.HTTPError as exc:
             letzter = exc
-            time.sleep(1.5 * (i + 1))
+            if exc.code not in WIEDERHOLBAR or i + 1 >= versuche:
+                break
+            time.sleep(_wartezeit(i + 1, exc))
+        except Exception as exc:  # Zeitueberschreitung, Netzfehler
+            letzter = exc
+            if i + 1 >= versuche:
+                break
+            time.sleep(_wartezeit(i + 1, antwort))
     raise RuntimeError("Abruf fehlgeschlagen: %s (%r)" % (url, letzter))
 
 
@@ -991,6 +1067,39 @@ def hole_volltext(pmcid: str, ordner: Path) -> Dict:
             "zeichen": len(text), "fehler": "", "aus_cache": False}
 
 
+def hole_volltexte(pmcids: Sequence[str], ordner: Path,
+                    max_workers: int = PARALLEL) -> Dict[str, Dict]:
+    """Mehrere Volltexte holen, bis zu `max_workers` gleichzeitig.
+
+    Jeder Abruf oeffnet seine eigene Verbindung, deshalb braucht kein Thread
+    eine eigene Sitzung. Geschrieben wird nur in die eigene Datei je PMCID
+    (`PMC1.txt`, `PMC1.xml`), also gibt es keine gemeinsame Datei und keinen
+    Sperrbedarf. Die Datenbank fasst diese Funktion nicht an: die Auswertung
+    laeuft danach im aufrufenden Thread.
+    """
+    kennungen = [k for k in dict.fromkeys(pmcids or []) if k]
+    ergebnis: Dict[str, Dict] = {}
+    if not kennungen:
+        return ergebnis
+    if max_workers <= 1 or len(kennungen) == 1:
+        for pmcid in kennungen:
+            ergebnis[pmcid] = hole_volltext(pmcid, ordner)
+        return ergebnis
+    with ThreadPoolExecutor(max_workers=min(int(max_workers), len(kennungen))) \
+            as pool:
+        auftraege = {pool.submit(hole_volltext, pmcid, ordner): pmcid
+                     for pmcid in kennungen}
+        for auftrag in as_completed(auftraege):
+            pmcid = auftraege[auftrag]
+            try:
+                ergebnis[pmcid] = auftrag.result()
+            except Exception as exc:  # ein Fehler stoppt die anderen nicht
+                ergebnis[pmcid] = {"pmcid": pmcid, "text": "", "pfad": "",
+                                   "zeichen": 0, "fehler": repr(exc),
+                                   "aus_cache": False}
+    return ergebnis
+
+
 def kandidaten_dict(response: Sequence[dict]) -> Dict[str, dict]:
     """Kandidaten nach PMCID, plus Schreibweise ohne Praefix."""
     aus: Dict[str, dict] = {}
@@ -1006,5 +1115,6 @@ def kandidaten_dict(response: Sequence[dict]) -> Dict[str, dict]:
 __all__ = [
     "EPMC_REST", "abrufen", "pico_begriffe", "pico_phrasen", "fallback_query",
     "baue_suchstring", "baue_synonym_suchstring", "suche_zweistufig",
-    "suche", "screening_regel", "hole_volltext", "kandidaten_dict",
+    "suche", "screening_regel", "hole_volltext", "hole_volltexte",
+    "kandidaten_dict",
 ]

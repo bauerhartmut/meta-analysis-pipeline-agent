@@ -1297,10 +1297,15 @@ async def run_autonomous_meta_analysis(
                for e in geprueft if e.get("pmcid")}
 
     # 3. Volltexte und Gatekeeper ----------------------------------------
-    for eintrag in geprueft:
-        if eintrag["vorpruefung"] != "pruefen":
-            continue
-        geholt = literature.hole_volltext(eintrag["pmcid"], volltexte)
+    # Die Volltexte laufen parallel (Europe PMC antwortet langsam); ausgewertet
+    # wird danach in diesem Thread, damit keine Datenbankschreibvorgaenge
+    # gleichzeitig laufen.
+    zu_laden = [e for e in geprueft if e["vorpruefung"] == "pruefen"]
+    geholt_alle = literature.hole_volltexte(
+        [e.get("pmcid") or "" for e in zu_laden], volltexte)
+    for eintrag in zu_laden:
+        geholt = geholt_alle.get(eintrag.get("pmcid") or "") or {
+            "fehler": "kein Abrufergebnis"}
         if geholt.get("fehler"):
             eintrag["vorpruefung"] = "kein_volltext"
             eintrag["vorpruefung_grund"] = "Volltext: %s" % geholt["fehler"]
