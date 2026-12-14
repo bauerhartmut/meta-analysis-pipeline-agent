@@ -20,7 +20,7 @@ TITLE_ABS:"IQ" AND (TITLE_ABS:"academic achievement" OR (TITLE_ABS:academic AND 
    2023 PMC10247831 Perceived negative consequences of dyslexia: the influence of person and environmental factors.
    2022 PMC9280396 Associations of Maternal Milk Feeding With Neurodevelopmental Outcomes at 7 Years of Age in Former Preterm Inf
    2019 PMC6436069 Genetic Structure of IQ, Phonemic Decoding Skill, and Academic Achievement.
-   2019 PMC6929531 Polygenic risk scores for Alzheimer's disease, and academic achievement, cognitive and behavioural measures in
+   2019 PMC6929531 [geschwaerzt] risk scores for Alzheimer's disease, and academic achievement, cognitive and behavioural measures in
    2021 PMC8234310 Breakfast Consumption Habits at Age 6 and Cognitive Ability at Age 12: A Longitudinal Cohort Study.
    2021 PMC8711768 Academic Performance of Children With Sickle Cell Disease in the United States: A Meta-Analysis.
    2020 PMC7422740 Academic performance and intelligence quotient of primary school children in Enugu.

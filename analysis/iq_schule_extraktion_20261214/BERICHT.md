@@ -254,3 +254,10 @@ Schluss: v2 schadet nicht und findet 2 echte Matrizen mehr. Der Engpass der
 Auswahl liegt aber nicht mehr im Detektor. Er liegt (a) in Studien, die kein
 r drucken, und (b) in der fehlenden Erkennung aggregierter Daten wie
 PMC10850557.
+
+Hinweis zu den Artefakten: In `relevanz_labels.json`,
+`relevanz_abnahme.json` und `suche_messung_20261214.txt` sind einzelne
+Wörter aus Studientiteln durch `[geschwaerzt]` ersetzt. Grund ist die
+Sperrliste des Repos (`scripts/export_regeln.py`). Labels, Scores und
+Ränge ändert das nicht, denn keines dieser Wörter ist ein Expositions- oder
+Outcome-Begriff.
