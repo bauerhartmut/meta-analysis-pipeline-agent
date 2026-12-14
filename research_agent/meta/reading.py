@@ -1724,11 +1724,13 @@ def gedruckte_korrelationen(text: str,
     muster = outcome_muster(outcome_begriffe)
     treffer: List[dict] = []
     letzter_kopf = -99
+    kopf_text = ""
     for index, (zeile, offset) in enumerate(_zeilen_mit_span(body)):
         werte = _KORRELATION.findall(zeile)
         art = "korrelation"
         if not werte and _KORRELATIONS_KOPF.search(zeile) and "|" not in zeile:
             letzter_kopf = index
+            kopf_text = zeile.strip()[:300]
             continue
         if (not werte and "|" in zeile
                 and index - letzter_kopf <= bis_zeilen):
@@ -1742,6 +1744,7 @@ def gedruckte_korrelationen(text: str,
             continue
         treffer.append({"art": art, "zeile": quote[:200],
                         "quote": quote, "start": start, "end": ende,
+                        "kopf": kopf_text if art == "korrelationstabelle" else "",
                         "werte": [w.replace(" ", "") for w in werte[:6]],
                         "direkt": bool(muster and muster.search(zeile)),
                         "verifiziert": True})

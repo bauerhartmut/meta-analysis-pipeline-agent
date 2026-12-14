@@ -158,3 +158,45 @@ def test_erwaehnung_oeffnet_keine_tabelle():
     text = ("We computed Pearson correlations between all measures.\n"
             "|Age (yrs.)| |9.77 \u00b1 1.4|8.78 \u00b1 1.34|0.06\n")
     assert gedruckte_korrelationen(text) == []
+
+
+def _kandidat(titel, abstract="", treffer=0, jahr=2020, pmcid="PMC1"):
+    return {"pmcid": pmcid, "title": titel, "abstract": abstract,
+            "anzahl_treffer": treffer, "year": jahr}
+
+
+def test_relevanz_titel_vor_trefferzahl():
+    b = _begriffe()
+    viel = _kandidat("Music education and executive functions", treffer=31,
+                     pmcid="PMC2")
+    nah = _kandidat("IQ and academic achievement in primary school", treffer=1,
+                    pmcid="PMC3")
+    for e in (viel, nah):
+        e["relevanz"] = O._relevanz(e, [], b)
+    assert sorted([viel, nah], key=O._rang_beobachtung)[0]["pmcid"] == "PMC3"
+
+
+def test_relevanz_zaehlt_korrelation_mit_expositionswort():
+    b = _begriffe()
+    e = _kandidat("Children in school")
+    treffer = [{"quote": "|IQ|IQ percentile|0.299 **", "kopf": ""},
+               {"quote": "|Age|0.12", "kopf": "Correlations of IQ and grades"},
+               {"quote": "|Age|0.12", "kopf": "Correlations of age"}]
+    r = O._relevanz(e, treffer, b)
+    assert r["K"] == 2
+
+
+def test_uebersicht_wird_nicht_ausgewaehlt():
+    r = O._relevanz(_kandidat("IQ and academic achievement: a meta-analysis"),
+                    [], _begriffe())
+    assert r["uebersicht"] is True and "Uebersicht" in r["grund"]
+
+
+def test_gatekeeper_tabelle_rct_unveraendert():
+    zeilen = O._gatekeeper_tabelle([{"pmcid": "PMC1", "year": 2020,
+                                     "vorpruefung": "pruefen",
+                                     "anzahl_treffer": 2, "fenster_zeichen": 10,
+                                     "befund": "2x2-Zahlen gedruckt"}], False)
+    assert zeilen == ["| PMCID | Jahr | Treffer | Fenster (Zeichen) | Entscheidung |",
+                      "|---|---|---|---|---|",
+                      "| PMC1 | 2020 | 2 | 10 | 2x2-Zahlen gedruckt |"]

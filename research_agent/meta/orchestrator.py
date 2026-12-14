@@ -355,6 +355,96 @@ def _expositionswoerter(begriffe: Optional[Dict]) -> List[str]:
     return list(dict.fromkeys(kern or alle))
 
 
+# Uebersichtsarbeiten zaehlen Primaerstudien doppelt (PMC13490195 meldet eine
+# `pooled association`): im Beobachtungspfad werden sie nicht ausgewaehlt.
+_UEBERSICHT = re.compile(r"\breview\b|meta-?analy|\bsystematic\b", re.I)
+
+
+def _relevanz(eintrag: dict, treffer: List[dict],
+              begriffe: Optional[Dict]) -> Dict:
+    """Relevanz eines Kandidaten im Beobachtungspfad (deterministisch).
+
+    Regel vorregistriert in analysis/iq_schule_extraktion_20261214/
+    relevanz_vorregistrierung.md: E/O = Exposition/Outcome im Titel (2)
+    oder nur im Abstract (1); K = Korrelationszeilen, deren Zeile oder
+    Caption ein Expositionswort traegt (hoechstens 3); Uebersichtsarbeiten
+    werden nicht ausgewaehlt. Die rohe Trefferzahl entscheidet nur noch bei
+    Gleichstand.
+    """
+    b = begriffe or {}
+    expo = _expositionswoerter(b)
+    expo = expo + [w for w in literature._suchfamilie(
+        expo, literature.EXPOSITIONS_SUCHFAMILIEN) if w not in expo]
+    outcome = list(b.get("outcome") or []) + [
+        w for w in (b.get("outcome_englisch") or [])
+        if w not in (b.get("outcome") or [])]
+    outcome = outcome + [w for w in literature._suchfamilie(
+        outcome, literature.OUTCOME_SUCHFAMILIEN) if w not in outcome]
+    m_expo = literature.muster_englisch(expo)
+    m_out = literature.muster_englisch(outcome)
+    titel = str(eintrag.get("title") or "")
+    abstract = str(eintrag.get("abstract") or "")
+
+    def punkte(muster) -> int:
+        if muster is None:
+            return 0
+        if muster.search(titel):
+            return 2
+        return 1 if muster.search(abstract) else 0
+
+    e, o = punkte(m_expo), punkte(m_out)
+    k = 0
+    if m_expo is not None:
+        k = sum(1 for t in treffer or []
+                if m_expo.search(str(t.get("quote") or "") + " "
+                                 + str(t.get("kopf") or "")))
+    uebersicht = bool(_UEBERSICHT.search(titel))
+    return {"E": e, "O": o, "K": min(k, 3), "K_roh": k,
+            "uebersicht": uebersicht,
+            "grund": ("Uebersichtsarbeit (Titel) - nicht ausgewaehlt"
+                      if uebersicht else "")}
+
+
+def _rang_beobachtung(eintrag: dict) -> tuple:
+    """Sortierschluessel der vorregistrierten Relevanzregel."""
+    r = eintrag.get("relevanz") or {}
+    e, o = int(r.get("E") or 0), int(r.get("O") or 0)
+    return (-(1 if e > 0 and o > 0 else 0), -int(r.get("K") or 0), -(e + o),
+            -int(eintrag.get("anzahl_treffer") or 0),
+            -int(eintrag.get("year") or 0), eintrag.get("pmcid") or "")
+
+
+def _gatekeeper_tabelle(geprueft: List[dict], beobachtend: bool) -> List[str]:
+    """Tabelle fuer 03_gatekeeper.md; der RCT-Pfad bleibt zeilengleich."""
+    zeilen = [e for e in geprueft if e.get("vorpruefung") == "pruefen"]
+
+    def entscheidung(e):
+        return ("**eingeschlossen**" if e.get("eingeschlossen")
+                else (e.get("befund") or e.get("vorpruefung") or ""))
+    if not beobachtend:
+        return ["| PMCID | Jahr | Treffer | Fenster (Zeichen) | Entscheidung |",
+                "|---|---|---|---|---|"] + [
+            "| %s | %s | %d | %d | %s |" % (
+                e.get("pmcid") or "-", e.get("year") or "-",
+                int(e.get("anzahl_treffer") or 0),
+                int(e.get("fenster_zeichen") or 0), entscheidung(e))
+            for e in zeilen]
+    aus = ["Im Beobachtungspfad entscheidet die Relevanz (E/O: Exposition/"
+           "Outcome im Titel 2, nur im Abstract 1; K: Korrelationszeilen mit "
+           "Expositionswort, hoechstens 3), nicht die Trefferzahl.", "",
+           "| PMCID | Jahr | Treffer | Relevanz | Fenster (Zeichen) | "
+           "Entscheidung |", "|---|---|---|---|---|---|"]
+    for e in zeilen:
+        r = e.get("relevanz") or {}
+        aus.append("| %s | %s | %d | %s | %d | %s |" % (
+            e.get("pmcid") or "-", e.get("year") or "-",
+            int(e.get("anzahl_treffer") or 0),
+            "E%d O%d K%d" % (r.get("E") or 0, r.get("O") or 0, r.get("K") or 0)
+            if r else "-",
+            int(e.get("fenster_zeichen") or 0), entscheidung(e)))
+    return aus
+
+
 def _korrelation_grund(row: dict, trifft_exposition=None) -> str:
     """Leer, wenn die Zeile eine poolbare Korrelation ist - sonst der Grund.
 
@@ -1511,6 +1601,8 @@ async def run_autonomous_meta_analysis(
             fallback = ((fallback + "; ") if fallback else "") + \
                 "Treffer ausserhalb des Ergebnisfensters"
         treffer.sort(key=lambda t: not t.get("direkt"))
+        relevanz = (_relevanz(eintrag, treffer, begriffe) if beobachtend
+                    else None)
         eintrag.update({
             "zeichen": len(text), "volltext": True,
             "anzahl_treffer": len(treffer),
@@ -1518,7 +1610,9 @@ async def run_autonomous_meta_analysis(
                                 if t.get("art") == "paar"),
             "treffer": treffer[:3],
             "fenster_zeichen": len(fenster_text), "fallback": fallback,
-            "geeignet": bool(treffer),
+            "geeignet": bool(treffer) and not (relevanz or {}).get(
+                "uebersicht"),
+            "relevanz": relevanz,
             "befund": ((("Korrelationen gedruckt" if beobachtend
                          else "2x2-Zahlen gedruckt") if treffer
                         else ("keine Korrelation im Ergebnisfenster"
@@ -1526,15 +1620,23 @@ async def run_autonomous_meta_analysis(
                               "keine 2x2-Zahlen im Ergebnisfenster"))),
             "abschnitte": len(abschnitte),
         })
+        if (relevanz or {}).get("uebersicht"):
+            eintrag["befund"] = relevanz["grund"]
 
     geeignet = [e for e in geprueft if e.get("geeignet")]
     # Auswahl in fester Reihenfolge: gedruckte `Ereignisse/N`-Paare zuerst
     # (nur die sind eine 2x2-Zeile), dann alle Treffer, dann Jahr. Zaehlwerte
     # im Fliesstext sind keine Tabelle und sollen die Auswahl nicht tragen.
     # Kein Wert und kein Modell entscheidet ueber die Auswahl.
-    geeignet.sort(key=lambda e: (-int(e.get("anzahl_paare") or 0),
-                                 -int(e.get("anzahl_treffer") or 0),
-                                 -int(e.get("year") or 0), e.get("pmcid") or ""))
+    if beobachtend:
+        # Relevanz statt Trefferzahl: 31 r-Zeilen ueber Bildungspolitik je
+        # Bundesland (PMC10850557) standen sonst vor jeder IQ-Studie.
+        geeignet.sort(key=_rang_beobachtung)
+    else:
+        geeignet.sort(key=lambda e: (-int(e.get("anzahl_paare") or 0),
+                                     -int(e.get("anzahl_treffer") or 0),
+                                     -int(e.get("year") or 0),
+                                     e.get("pmcid") or ""))
     gewaehlt = geeignet[:max(1, int(max_studien))]
     for eintrag in geprueft:
         eintrag["eingeschlossen"] = any(eintrag.get("pmcid") == g.get("pmcid")
@@ -1561,14 +1663,7 @@ async def run_autonomous_meta_analysis(
         + "Die Pruefung zeigt nur Anwesenheit; "
         "die Zuordnung Arm/Zahl macht die Doppellektuere, ihr Zitat prueft "
         "`validation.py`.", "",
-        "| PMCID | Jahr | Treffer | Fenster (Zeichen) | Entscheidung |",
-        "|---|---|---|---|---|",
-    ] + ["| %s | %s | %d | %d | %s |" % (
-        e.get("pmcid") or "-", e.get("year") or "-",
-        int(e.get("anzahl_treffer") or 0), int(e.get("fenster_zeichen") or 0),
-        "**eingeschlossen**" if e.get("eingeschlossen")
-        else (e.get("befund") or e.get("vorpruefung") or ""))
-        for e in geprueft if e.get("vorpruefung") == "pruefen"]) + "\n")
+    ] + _gatekeeper_tabelle(geprueft, beobachtend)) + "\n")
 
     # 4. Doppellektuere mit Span-Pruefung --------------------------------
     bericht_lesung = []
