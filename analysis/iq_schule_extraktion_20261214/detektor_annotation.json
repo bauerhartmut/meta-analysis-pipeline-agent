@@ -1,0 +1,108 @@
+{
+ "protokoll": "detektor_vorregistrierung.md",
+ "annotation": [
+  {
+   "pmcid": "PMC10393420",
+   "label": "N",
+   "beleg": "nur zitierte genetische Korrelation 0.23 (Z.120), kein beobachtetes bivariates r"
+  },
+  {
+   "pmcid": "PMC10770252",
+   "label": "Y",
+   "beleg": "Table 2: Pearson r zwischen T1/T2 (Z.119-124), 0.452 usw."
+  },
+  {
+   "pmcid": "PMC11273920",
+   "label": "Y",
+   "beleg": "Fliesstext Z.55: r = 0.691"
+  },
+  {
+   "pmcid": "PMC11385848",
+   "label": "Y",
+   "beleg": "Tabelle Z.111: r = -0.25 (Uebersicht, zitierte Werte gedruckt)"
+  },
+  {
+   "pmcid": "PMC11931035",
+   "label": "N",
+   "beleg": "Korrelationsmatrix nur als sjPlot-Grafik erwaehnt (Z.119), Tabellen nur F/eta2"
+  },
+  {
+   "pmcid": "PMC12352357",
+   "label": "N",
+   "beleg": "nur Regressionstabellen (R2, beta), kein r gedruckt"
+  },
+  {
+   "pmcid": "PMC12706065",
+   "label": "N",
+   "beleg": "Pfadkoeffizienten/t-Werte (Z.278), keine bivariaten r"
+  },
+  {
+   "pmcid": "PMC13282731",
+   "label": "N",
+   "beleg": "kein Korrelationskoeffizient gedruckt"
+  },
+  {
+   "pmcid": "PMC13420795",
+   "label": "N",
+   "beleg": "kein Treffer der Suchbegriffe"
+  },
+  {
+   "pmcid": "PMC13481313",
+   "label": "N",
+   "beleg": "kein Treffer der Suchbegriffe"
+  },
+  {
+   "pmcid": "PMC13793007",
+   "label": "Y",
+   "beleg": "Fliesstext Z.332: r = -0.218 (Unicode-Minus)"
+  },
+  {
+   "pmcid": "PMC5995396",
+   "label": "Y",
+   "beleg": "Fliesstext Z.33 r = .20; Tabelle Z.99ff. aggregierte r"
+  },
+  {
+   "pmcid": "PMC6162510",
+   "label": "N",
+   "beleg": "kein Treffer der Suchbegriffe"
+  },
+  {
+   "pmcid": "PMC6276664",
+   "label": "N",
+   "beleg": "nur Methodenzeile, kein r gedruckt"
+  },
+  {
+   "pmcid": "PMC6539436",
+   "label": "N",
+   "beleg": "kein Treffer der Suchbegriffe"
+  },
+  {
+   "pmcid": "PMC8234310",
+   "label": "N",
+   "beleg": "nur Zitat 'positive correlation' ohne Zahl (Z.262)"
+  },
+  {
+   "pmcid": "PMC8314289",
+   "label": "N",
+   "beleg": "kein Treffer der Suchbegriffe"
+  },
+  {
+   "pmcid": "PMC9280396",
+   "label": "N",
+   "beleg": "kein Korrelationskoeffizient gedruckt"
+  },
+  {
+   "pmcid": "PMC9796500",
+   "label": "N",
+   "beleg": "Korrelationen nur im Supplement (Z.111)"
+  },
+  {
+   "pmcid": "PMC9888055",
+   "label": "Y",
+   "beleg": "Table 3 Spearman-Matrix (Z.140-146) ohne 'r ='"
+  }
+ ],
+ "Y": 6,
+ "N": 14,
+ "U": 0
+}
