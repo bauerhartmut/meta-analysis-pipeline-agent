@@ -1497,18 +1497,22 @@ def _konfiguriere(projekt: dict, status: dict) -> dict:
 
 
 def _strategie_fuer_lauf(projekt: dict, *, mit_modell: bool, llm,
-                         status: dict) -> Tuple[str, Dict[str, str]]:
+                         status: dict) -> Tuple[str, Dict[str, str], dict]:
     """Englische Suchstrategie bestimmen, Treffer pruefen, im Projekt ablegen.
 
     Eine gespeicherte Fassung mit gleicher Signatur wird wiederverwendet:
     eigene Begriffe bleiben so erhalten, und es kostet keinen Modellaufruf.
+
+    Rueckgabe: Frage, PICO fuer die Suche und die vollstaendige Strategie.
+    Der Lauf gibt die Strategie an den Kern weiter und sendet damit genau die
+    Abfrage, deren Trefferzahl die Vorschau zeigt (Lauf 20261214_101944).
    """
     frage = projekt.get("these") or ""
     pico = {feld: str((projekt.get("pico") or {}).get(feld) or "")
             for feld in PICO_FELDER}
     if not any(pico.values()):
         _log(status, "Suchstrategie: kein PICO - der Kern sucht mit der Frage")
-        return frage, dict(pico)
+        return frage, dict(pico), {}
     gespeichert = dict(projekt.get("suchstrategie") or {})
     # Nur eigene Begriffe oder eine Modellfassung wiederverwenden: eine
     # Woerterbuch-Fassung aus der Anzeige wird mit Modell neu uebersetzt.
@@ -1557,8 +1561,8 @@ def _strategie_fuer_lauf(projekt: dict, *, mit_modell: bool, llm,
         pico_aktiv = {feld: str(pico_aktiv.get(feld) or "") for feld in PICO_FELDER}
         _log(status, "PICO fuer die Suche: " + "; ".join(
             "%s=%s" % (feld, pico_aktiv.get(feld) or "-") for feld in PICO_FELDER))
-        return frage, pico_aktiv
-    return frage, dict(pico)
+        return frage, pico_aktiv, strategie
+    return frage, dict(pico), strategie
 
 
 def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
@@ -1587,14 +1591,18 @@ def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
     status["schritt"] = "Suche und Screening"
     _log(status, "Suchlauf: Europe PMC, hoechstens %d Studien"
          % int(projekt.get("max_studien") or 8))
-    frage, pico_fuer_lauf = _strategie_fuer_lauf(
+    frage, pico_fuer_lauf, strategie = _strategie_fuer_lauf(
         projekt, mit_modell=mit_modell, llm=llm, status=status)
+    if strategie.get("query"):
+        _log(status, "Verbindliche Abfrage aus der Vorschau: %s"
+             % strategie["query"])
     ergebnis = asyncio.run(run_autonomous_meta_analysis(
         frage, pico_fuer_lauf,
         lauf_dir, max_studien=int(projekt.get("max_studien") or 8),
         mit_modell=mit_modell,
         mit_r=bool(schritte.get("r_metafor_abgleich")), modus=modus,
-        review_port=port, llm=llm, log=log))
+        review_port=port, llm=llm, log=log,
+        suchstrategie=strategie or None))
     if modus == "hybrid":
         status["review_url"] = "http://127.0.0.1:%d/" % port
     return ergebnis

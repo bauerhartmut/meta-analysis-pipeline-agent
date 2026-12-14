@@ -608,3 +608,69 @@ def test_projektliste_findet_projekte_neben_der_basis(tmp_path):
     slugs = {p["slug"] for p in projects.liste_projekte(basis)}
     assert direkt["slug"] in slugs
     assert daneben["slug"] in slugs
+
+
+# -------------------- Lauf und Vorschau senden dieselbe Abfrage (20261214)
+def test_lauf_sendet_die_abfrage_der_vorschau(basis, monkeypatch):
+    """Vorschau und Lauf muessen dieselbe Abfrage und denselben rct_filter nutzen.
+
+    Lauf 20261214_101944: die Vorschau zeigte 61 Treffer, der Lauf fand 0, weil
+    das Modell die Abfrage neu erfand und einen RCT-Filter anhaengte.
+    """
+    from research_agent.meta import orchestrator
+
+    projekt = projects.neues_projekt("IQ und Schule", basis=basis)
+    projekt = projects.konfiguriere(
+        projekt["pfad"], these=IQ_FRAGE, pico=IQ_PICO, basis=basis,
+        schritte={"doppellektuere_extraktion": False,
+                  "komparator_gate": False})
+    vorschau = projects.suchstrategie_fuer_anzeige(projekt)
+    assert vorschau["rct_filter"] is False
+    monkeypatch.setattr(projects, "_trefferzahl", lambda query, **kw: 61)
+
+    gesehen = {}
+
+    async def fake_run(frage, pico, verzeichnis, **kwargs):
+        gesehen.update(kwargs)
+        gesehen["frage"] = frage
+        return {}
+
+    monkeypatch.setattr(orchestrator, "run_autonomous_meta_analysis", fake_run)
+    status = projects._leerer_status(projekt)
+    lauf = basis / "lauf"
+    lauf.mkdir()
+    projects._such_lauf(projekt, lauf, status)
+
+    plan = gesehen["suchstrategie"]
+    assert plan["query"] in (vorschau["query_eng"], vorschau["query_weit"])
+    assert plan["rct_filter"] is False
+    assert "PUB_TYPE" not in plan["query"]
+
+
+def test_rct_filter_false_entfernt_pub_type_aus_der_abfrage():
+    from research_agent.meta import orchestrator
+
+    strategie = {
+        "query": ('TITLE_ABS:"early childhood IQ" AND '
+                  'PUB_TYPE:"Randomized Controlled Trial" AND OPEN_ACCESS:Y'),
+        "query_eng": "", "query_weit": "", "gewaehlt": "eng",
+        "rct_filter": False, "design": "beobachtung",
+    }
+    plan = orchestrator._suchplan_aus_strategie(strategie)
+    assert plan["entfernt"] is True
+    assert "PUB_TYPE" not in plan["query"]
+    # Eine Interventionsfrage behaelt ihren RCT-Filter.
+    strategie["rct_filter"] = True
+    assert 'PUB_TYPE:"Randomized Controlled Trial"' in \
+        orchestrator._suchplan_aus_strategie(strategie)["query"]
+
+
+def test_zweite_stufe_laeuft_als_zweite_abfrage_mit():
+    from research_agent.meta import orchestrator
+
+    plan = orchestrator._suchplan_aus_strategie({
+        "query_eng": 'TITLE_ABS:"a" AND OPEN_ACCESS:Y',
+        "query_weit": 'TITLE_ABS:"b" AND OPEN_ACCESS:Y',
+        "gewaehlt": "weit", "rct_filter": True, "design": "rct"})
+    assert plan["query"] == 'TITLE_ABS:"b" AND OPEN_ACCESS:Y'
+    assert plan["zweit"] == 'TITLE_ABS:"a" AND OPEN_ACCESS:Y'

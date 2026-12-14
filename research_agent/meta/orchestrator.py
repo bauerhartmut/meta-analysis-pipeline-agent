@@ -145,6 +145,51 @@ def _normalisiere(text: str) -> str:
     return text
 
 
+_RCT_FILTER_TERM = re.compile(
+    r'\s*AND\s+PUB_TYPE:\s*"Randomized Controlled Trial"', re.I)
+
+
+def _suchplan_aus_strategie(strategie: Dict) -> Dict:
+    """Abfrageplan aus der im Studio geprueften Suchstrategie.
+
+    Die Vorschau im Studio zeigt eine Trefferzahl fuer `query_eng` bzw.
+    `query_weit`. Der Lauf muss genau diese Abfrage senden, sonst sagt die
+    Zahl nichts ueber den Lauf aus (Lauf 20261214_101944: Vorschau 61, Lauf 0).
+
+    `rct_filter=False` heisst: die Frage ist beobachtend, es gibt keine
+    randomisierten Studien. Dann faellt `PUB_TYPE:"Randomized Controlled
+    Trial"` aus der Abfrage, auch wenn eine Modellabfrage ihn traegt.
+    """
+    eng = str(strategie.get("query_eng") or "").strip()
+    weit = str(strategie.get("query_weit") or "").strip()
+    gewaehlt = str(strategie.get("gewaehlt") or "").strip()
+    query = str(strategie.get("query") or "").strip()
+    if not query:
+        query = weit if (gewaehlt == "weit" and weit) else (eng or weit)
+    # Die andere Stufe laeuft als zweite Abfrage mit; doppelte Treffer
+    # entfernt `literature.suche_zweistufig` per PMCID/DOI.
+    zweit = eng if query == weit else weit
+    if not zweit or zweit == query:
+        zweit = ""
+    entfernt = False
+    if strategie.get("rct_filter") is False:
+        for name in ("query", "zweit"):
+            wert = query if name == "query" else zweit
+            sauber = _RCT_FILTER_TERM.sub("", wert).strip()
+            if sauber != wert:
+                entfernt = True
+                if name == "query":
+                    query = sauber
+                else:
+                    zweit = sauber
+    return {"query": query, "zweit": zweit, "entfernt": entfernt,
+            "rct_filter": strategie.get("rct_filter"),
+            "design": strategie.get("design") or "",
+            "quelle": str(strategie.get("quelle") or "gespeichert"),
+            "hinweis": "gepruefte Studio-Strategie (design=%s)"
+                       % (strategie.get("design") or "-")}
+
+
 def _protokoll_text(forschungsfrage: str, pico: Dict[str, str],
                     query: str) -> str:
     """Protokoll vor der ersten Zahl - deterministisch aus Frage und PICO."""
@@ -1094,12 +1139,18 @@ async def run_autonomous_meta_analysis(
         arbeitsverzeichnis, max_studien: int = 8,
         mit_modell: bool = True, mit_r: bool = True,
         modus: str = "autonom", review_port: int = 8765,
-        llm=None, log=print) -> Dict:
+        llm=None, log=print, suchstrategie: Optional[dict] = None) -> Dict:
     """Vollstaendige Metaanalyse, autonom oder mit menschlicher Pruefung.
 
     `pico` traegt die vier PICO-Felder; alles Weitere (zwei Suchabfragen,
     Screening, Gatekeeper, Lesung, Pool, Manuskript) folgt aus ihnen und
     aus dem Text.
+
+    `suchstrategie` bindet die Suchabfragen: kommt die im Studio gepruefte
+    Fassung (`query_eng`, `query_weit`, `rct_filter`), wird genau diese
+    gesendet und kein Modell mehr gefragt. Sonst erfindet das Modell die
+    Abfrage neu und die Trefferzahl aus der Vorschau gilt nicht mehr
+    (Lauf 20261214_101944: 61 in der Vorschau, 0 im Lauf).
 
     `modus='autonom'` laeuft bis `metaanalyse_volltext.md` durch.
     `modus='hybrid'` haelt nach Extraktion, Vergleichs-Gate und
@@ -1136,16 +1187,35 @@ async def run_autonomous_meta_analysis(
     begriffe = await literature.zweisprachige_begriffe(
         pico, llm, verzeichnis / literature.UEBERSETZUNG_CACHE)
 
-    # 1. Zwei Suchabfragen (je ein Modellaufruf) und Suche ---------------
-    suchstring = await literature.baue_suchstring(llm, forschungsfrage, pico)
+    # 1. Zwei Suchabfragen und Suche --------------------------------------
+    # Mit `suchstrategie` gilt die gepruefte Fassung; ohne sie schreibt das
+    # Modell je eine Abfrage fuer PICO-Worte und Synonyme.
+    plan = _suchplan_aus_strategie(suchstrategie) if suchstrategie else None
+    if plan and plan["query"]:
+        suchstring = {"query": plan["query"], "quelle": "projekt",
+                      "hinweis": plan["hinweis"]}
+        zweitstring = ({"query": plan["zweit"], "quelle": "projekt",
+                        "hinweis": "zweite Stufe derselben Strategie"}
+                       if plan["zweit"] else
+                       {"query": "", "quelle": "keine",
+                        "hinweis": "die gepruefte Strategie hat keine zweite "
+                                   "Abfrage"})
+        log("Suchabfrage aus dem Projekt (%s): %s"
+            % (plan["quelle"], plan["query"]))
+        if plan["entfernt"]:
+            log("RCT-Filter aus der Abfrage entfernt: design=%s"
+                % (plan.get("design") or "-"))
+    else:
+        suchstring = await literature.baue_suchstring(llm, forschungsfrage, pico)
+        # Zweite Abfrage ueber Synonyme (Wirkstoffklasse, INN, Handelsname,
+        # Abkuerzungen) und Zusammenfuehrung per PMCID/DOI. Ohne Modell oder
+        # ohne brauchbare Antwort bleibt es bei der Primaerabfrage; das steht
+        # dann als Hinweis im Suchbericht, statt mit einer erfundenen Abfrage
+        # zu taeuschen.
+        zweitstring = await literature.baue_synonym_suchstring(
+            llm, forschungsfrage, pico)
     query = suchstring.get("query") or ""
     suchergebnis = literature.suche(query)
-    # Zweite Abfrage ueber Synonyme (Wirkstoffklasse, INN, Handelsname,
-    # Abkuerzungen) und Zusammenfuehrung per PMCID/DOI. Ohne Modell oder ohne
-    # brauchbare Antwort bleibt es bei der Primaerabfrage; das steht dann als
-    # Hinweis im Suchbericht, statt mit einer erfundenen Abfrage zu taeuschen.
-    zweitstring = await literature.baue_synonym_suchstring(
-        llm, forschungsfrage, pico)
     zweit_ergebnis = (literature.suche(zweitstring["query"])
                       if zweitstring.get("query") else
                       {"query": "", "kandidaten": [], "treffer_gesamt": 0,
