@@ -1,0 +1,274 @@
+{
+ "protokoll": "aggregat_vorregistrierung.md",
+ "quelle": "Titel + erste 4000 Zeichen",
+ "A": 1,
+ "I": 52,
+ "U": 0,
+ "annotation": [
+  {
+   "pmcid": "PMC10247831",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC10393420",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC10770252",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC11273920",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC11385848",
+   "label": "I",
+   "beleg": "Uebersicht/Meta-Analyse (Einheit Studie, keine Gebietseinheit); separat ausgeschlossen"
+  },
+  {
+   "pmcid": "PMC11931035",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC12194088",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC12352357",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC12469510",
+   "label": "I",
+   "beleg": "Cluster-RCT in vier Schulen, Outcome je Kind"
+  },
+  {
+   "pmcid": "PMC12654285",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC12706065",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC12711950",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC12906851",
+   "label": "I",
+   "beleg": "Literaturuebersicht (Einheit Studie, keine Gebietseinheit)"
+  },
+  {
+   "pmcid": "PMC13144611",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13167873",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13282731",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13288871",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13318364",
+   "label": "I",
+   "beleg": "Cluster-RCT in 136 Zentren, Outcome je Kleinkind"
+  },
+  {
+   "pmcid": "PMC13337892",
+   "label": "I",
+   "beleg": "Meta-Analyse (Einheit Studie, keine Gebietseinheit)"
+  },
+  {
+   "pmcid": "PMC13420795",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13421242",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13481313",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13592700",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13652873",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13662111",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13785927",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC13793007",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC1783658",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC3395934",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC3667098",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC5388736",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC5448237",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC5767320",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC5995396",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC6018141",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC6162510",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC6276664",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC6436069",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC6539436",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC6929531",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC7171653",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC8206254",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC8234310",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC8314289",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC8706271",
+   "label": "I",
+   "beleg": "Schueler-Fixed-Effects (N = 3436), landesweit repraesentativ, Einheit Schueler"
+  },
+  {
+   "pmcid": "PMC8711768",
+   "label": "I",
+   "beleg": "Meta-Analyse; Vergleich mit nationalen Quoten nur als Referenz"
+  },
+  {
+   "pmcid": "PMC8748826",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC8934574",
+   "label": "A",
+   "beleg": "Bleirisiko-Bewertung 'at the census tract level'; Korrelationen ueber Gebiete"
+  },
+  {
+   "pmcid": "PMC9280396",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC9368297",
+   "label": "I",
+   "beleg": "Survey aus drei Regionen, Einheit Person (n = 7186)"
+  },
+  {
+   "pmcid": "PMC9794199",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC9796500",
+   "label": "I",
+   "beleg": "Titel/Abstract: Einheit Person (Kind, Studierende, Patient)"
+  },
+  {
+   "pmcid": "PMC9888055",
+   "label": "I",
+   "beleg": "zwei Laender verglichen, Einheit Schulkind (N = 732)"
+  }
+ ]
+}
