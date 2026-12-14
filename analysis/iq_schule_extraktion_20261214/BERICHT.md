@@ -127,3 +127,25 @@ Auswahl sortiert weiter nach der Trefferzahl.
 Näherung: Die DB enthält keine Abstracts. `quellen` ist deshalb Titel plus
 Volltextanfang (4000 Zeichen). Im Lauf werden Titel und Abstract der
 Suchantwort verwendet.
+
+## Nachtrag 2: Ende-zu-Ende-Probe von `finalisiere` (Scratch-Kopie)
+
+`e2e_probe.py` fügt auf einer zweiten Scratch-Kopie die synthetische Zeile
+`SYNTH-1` ein (PMC9036222, r = 0,40, n = 300). Sie ist ein **Testdatum,
+keine Lesung**, und dient nur dazu, k = 2 zu erzwingen. Danach läuft
+`finalisiere` mit `llm=None` und ohne R.
+
+Ergebnis:
+
+- k = 2.
+- Stichproben mit n = 407 und n = 300 werden gespeichert, `fehler` ist leer.
+- `lauf_ergebnis.json` enthält `skala = fisher_z` und `g = None`.
+- Die Bezeichnungen sind richtig: `05_validierung.md`, Audit-Tabelle und
+  Manuskript nennen Fisher-z und r, nirgends g.
+- Der Probelauf hat einen Fehler im Manuskript aufgedeckt (`TypeError`,
+  doppeltes `+`). Er ist behoben.
+
+Offen: Der 2x2-Methodenabsatz im Manuskript bleibt stehen. Davor steht der
+Hinweis, dass er für diesen Lauf nicht gilt. Die Review-Oberfläche erhält
+`effect`/`n`/`scale` jetzt in den Zeilendaten. Ob sie diese Felder auch
+anzeigt, ist nicht geprüft.
