@@ -1,0 +1,82 @@
+# Warum der IQ-Schulleistungs-Lauf keine Zahl liefert
+
+Lauf: `data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_151250`
+(Modus hybrid, max. 20 Studien). Diagnose read-only auf einer DB-Kopie mit
+`diagnose.py`; alle Zahlen stehen in `diagnose.json`.
+
+## Kurzfassung
+
+Das Modell **hat extrahiert**: 277 Zeilen (237 distinkte Werte) aus 15 von
+20 Volltexten. Verloren gingen sie danach, in der Auswertung. Die Auswertung
+ist fest auf **RCT mit dichotomem Endpunkt (2x2-Tafel)** gebaut. Die Frage ist
+beobachtend; die Studien drucken Korrelationen und Regressionsgewichte.
+Drei Sperren wirken nacheinander, **jede allein reicht für 0 Zeilen**:
+
+| # | Sperre | Ort | Wirkung im Lauf |
+|---|---|---|---|
+| 1 | Outcome-Tor | `meta/orchestrator.py::_zielzeilen` | 142 Zeilen (zum Teil berechtigt: EEG, BMI, Selbstkonzept) |
+| 2 | Interventions-/Kontrolltor (Titel/Abstract) | ebenda, `_KONTROLLE` | 122 + 13 Zeilen |
+| 3 | 2x2-Pflicht: `events`/`events_control` je Arm | ebenda | **277 von 277**, wenn 1 und 2 abgeschaltet sind |
+
+Dazu kommen 9 Zeilen in Quarantäne (Zitat nicht zeichengleich). Sie stehen
+im Review doppelt: 286 Abstinenzeinträge bei 277 Zeilen.
+
+## Befunde im Einzelnen
+
+**1. Die gelesenen Werte passen nicht zum Auswertungspfad.** Effekttypen: beta
+134, r 77, other 58, OR 2, z 2, mean_diff 2, d 2. `events` und `events_control`
+sind in **keiner** Zeile befüllt (0/277). Der echte Torcode mit abgeschalteten
+PICO-Toren verwirft alle 277 mit „keine Ereigniszahlen für beide Arme“.
+
+**2. Das Designflag erreicht die Auswertung nicht.** Die Suchstrategie erkennt
+richtig `design = beobachtung`, `rct_filter = false`. Der Hinweis lautet sogar:
+„das Pooling braucht meist Korrelationen“. Verwendet wird das Flag aber nur in
+`_suchplan_aus_strategie` (RCT-Filter aus der Abfrage). Protokoll
+(`00_protokoll.md`: „randomisierte kontrollierte Studie“, „dichotomer
+Endpunkt“), Gatekeeper (`Ereignisse/N`-Paare) und `_zielzeilen` bleiben im
+RCT-2x2-Modus. `pooling.py` hätte einen Fisher-z-Pfad für r (Z. 325), den
+`_zielzeilen` aber nie erreicht.
+
+**3. Das Interventionstor prüft das falsche Wort.** Aus der PICO-Intervention
+`early childhood IQ` macht `pico_begriffe` die Wörter `["early", "childhood"]`.
+`IQ` fällt als zu kurz heraus, die Comparison `IQ` wird zu `[]`. Das Tor fragt
+also nur, ob im Abstract „early“ oder „childhood“ steht, und nicht, ob IQ
+vorkommt. Das ist der Grund für die 122 Verwerfungen „Studie nennt die
+Intervention nicht“.
+
+**4. Das Kontrolltor setzt einen Kontrollarm voraus.** `_KONTROLLE` sucht
+placebo/control/sham/usual care. Beobachtungsstudien haben keinen Kontrollarm.
+Im Volltextanfang trifft das Muster 1 von 20 Quellen.
+
+**5. Der Gatekeeper wählt nach 2x2-Mustern, nicht nach Relevanz.**
+Eingeschlossen wurde, was viele `x/N`-Paare im Ergebnisfenster hat. Darunter
+sind Studien zu EEG-Power, Sensorik bei Autismus/ADHS, Migration und
+Bundesland-Intelligenz.
+
+## Was ein Korrelationspfad heute fände (kontrafaktisch)
+
+33 r-Zeilen mit n stammen aus 5 Quellen. Wirklich IQ→Schulleistung ist
+**nur PMC5175510**: IQ-Perzentil gegen Arabisch r = 0,299 und Arithmetik
+r = 0,186, n = 407. Durch die Doppellektüre sind das 4 Zeilen, aber **2
+distinkte Werte aus 1 Studie**. Die übrigen r sind thematisch daneben (BMI–IQ,
+Fehlzeiten, psychosoziale Skalen, Bundesland-Daten). Die 134 beta-Werte sind
+adjustierte Koeffizienten und ohne weitere Arbeit nicht mit r poolbar. Eine
+Tor-Korrektur allein liefert also **keine** Metaanalyse. Ebenso nötig ist eine
+engere Suche.
+
+## Nebenbefunde
+
+- PMC7422740: `TypeError: '<=' not supported between 'float' and 'NoneType'`
+  (4 Modellaufrufe, 0 Zeilen). Das ist ein Codefehler, kein Lesefehler.
+- 0 Zeilen trotz Volltext: PMC6198503, PMC12812794, PMC13570906,
+  PMC13241175. Nur hier hat das Modell tatsächlich nichts gelesen.
+- `unbekannter Effekttyp 'd'` (2 Zeilen), obwohl ein d→g-Pfad existiert.
+- Die Nachstellung des Tors mit dem echten Code ergibt 142/124/11 statt
+  142/122/13 im Lauf. Der Grund: Die Abstracts der Suchantwort stehen nicht in
+  der DB. Ersatzweise wurde `sources.content` verwendet.
+
+## Nicht getan
+
+Es gab keinen Netzlauf und keine Codeänderung. Die Tore sind in
+`meta/orchestrator.py` (getrackt) implementiert. Eine Änderung braucht
+Freigabe.

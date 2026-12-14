@@ -1,0 +1,153 @@
+{
+ "lauf": "data/IQundSchule/einfluss-von-iq-auf-schulleistung-2/laeufe/20261214_151250",
+ "inventar": {
+  "zeilen": 277,
+  "distinkte_werte": 237,
+  "quellen_mit_zeilen": 15,
+  "quellen_im_volltext": 20,
+  "effekttyp": [
+   [
+    "beta",
+    134
+   ],
+   [
+    "r",
+    77
+   ],
+   [
+    "other",
+    58
+   ],
+   [
+    "or",
+    2
+   ],
+   [
+    "z",
+    2
+   ],
+   [
+    "mean_diff",
+    2
+   ],
+   [
+    "d",
+    2
+   ]
+  ],
+  "befuellt": {
+   "effect": 222,
+   "se": 86,
+   "ci_low": 44,
+   "n": 172,
+   "events": 0,
+   "events_control": 0,
+   "n_treatment": 4,
+   "n_control": 4,
+   "arm1_mean": 27,
+   "arm2_mean": 27
+  },
+  "rejection_reason": [
+   [
+    "",
+    232
+   ],
+   [
+    "kein Effektwert gelesen",
+    33
+   ],
+   [
+    "kein verifizierter Zitatbeleg (Quarantaene der Pipeline)",
+    9
+   ],
+   [
+    "unbekannter Effekttyp 'd'",
+    2
+   ],
+   [
+    "Richtung fehlt (was 'höher' bedeutet)",
+    1
+   ]
+  ]
+ },
+ "tor_echt": {
+  "begriffe_intervention": [
+   "early",
+   "childhood"
+  ],
+  "begriffe_comparison": [],
+  "begriffe_outcome": [
+   "academic",
+   "achievement"
+  ],
+  "zielzeilen": 0,
+  "verworfen": [
+   [
+    "Outcome nennt nicht die Frage",
+    142
+   ],
+   [
+    "Studie nennt die Intervention nicht",
+    124
+   ],
+   [
+    "Studie nennt keine Kontrollbedingung",
+    11
+   ]
+  ],
+  "hinweis": "quellen = Titel + sources.content; der Lauf nutzte Titel + Abstract der Suchantwort (nicht in der DB)"
+ },
+ "tor_kontrafaktisch_ohne_pico": {
+  "zielzeilen": 0,
+  "verworfen": [
+   [
+    "keine Ereigniszahlen fuer beide Arme",
+    277
+   ]
+  ]
+ },
+ "lauf_review_abstinenz": [
+  [
+   "Outcome nennt nicht die Frage",
+   142
+  ],
+  [
+   "Studie nennt die Intervention nicht",
+   122
+  ],
+  [
+   "Studie nennt keine Kontrollbedingung",
+   13
+  ],
+  [
+   "Quarantaene: Zitat nicht im Text",
+   9
+  ]
+ ],
+ "lauf_review_zeilen": 0,
+ "korrelationen_mit_n": {
+  "zeilen": 33,
+  "quellen": [
+   [
+    "pmc:PMC5175510",
+    16
+   ],
+   [
+    "pmc:PMC10850557",
+    8
+   ],
+   [
+    "pmc:PMC11051028",
+    4
+   ],
+   [
+    "pmc:PMC12488089",
+    3
+   ],
+   [
+    "pmc:PMC6732159",
+    2
+   ]
+  ]
+ }
+}
