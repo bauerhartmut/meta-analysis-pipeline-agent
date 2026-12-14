@@ -149,3 +149,59 @@ Offen: Der 2x2-Methodenabsatz im Manuskript bleibt stehen. Davor steht der
 Hinweis, dass er für diesen Lauf nicht gilt. Die Review-Oberfläche erhält
 `effect`/`n`/`scale` jetzt in den Zeilendaten. Ob sie diese Felder auch
 anzeigt, ist nicht geprüft.
+
+## Nachtrag 3: Suche und Auswahl nach Relevanz (14.12.2026)
+
+### Suche (Query-Builder 3, nur `design = beobachtung`)
+
+- Die Zeitwörter fallen aus dem Expositionsblock (`early childhood IQ` wird
+  zu `IQ`).
+- Die weite Abfrage bekommt eigene Such-Familien. Für die Exposition sind das
+  intelligence quotient, general intelligence, intelligence test und
+  (general) cognitive ability. Für das Outcome sind es school/academic
+  achievement/performance, educational attainment, school grades und GPA.
+- Die Tor-Messbegriffe (math, reading, percentile) gehören nicht in die Suche.
+- Messung mit drei Zählabfragen bei Europe PMC
+  (`suche_messung_20261214.txt`):
+
+  | Abfrage | Treffer |
+  |---|---|
+  | eng | 61, so viele wie bisher; die alte Modellabfrage enthielt `IQ` schon |
+  | weit, mit nacktem `intelligence` | 1110 (emotional/artificial intelligence), verworfen |
+  | weit, bereinigt | 466 |
+
+- Für diese Frage wählt der Lauf weiter die enge Abfrage (61 ≥ Mindestzahl).
+  Die Suche ist hier nicht der Engpass.
+- Die Versionserhöhung erzwingt, dass ein neuer Lauf die neue Abfrage
+  verwendet.
+
+### Auswahl (vorregistriert in `relevanz_vorregistrierung.md`, Commit 4409663)
+
+Ergebnis (`relevanz_abnahme.json`, In-Sample, 64 Volltexte, davon 32 mit
+gedruckter Korrelation geeignet):
+
+| Kriterium | Soll | Ist | |
+|---|---|---|---|
+| T-Titel in den Top 20 | ≥ 8 | **7** (alt: 2) | **verfehlt** |
+| Übersichtsarbeiten in den Top 20 | 0 | 0 | erfüllt |
+| Rang PMC5175510 | berichten | 2 | |
+| Rang PMC10850557 | berichten | **1** | |
+
+Warum Kriterium 1 verfehlt wird:
+
+- **7 von 16 T-Studien werden gar nicht ausgewählt.** Der
+  Korrelationsdetektor findet bei ihnen keine gedruckte Korrelation:
+  PMC10532248, PMC7422740, PMC9583534, PMC9539936, PMC10453080, PMC9785841,
+  PMC6963451. Sie drucken Regressionen oder Korrelationsmatrizen ohne
+  Caption „Correlation…“, oder sie sind Essays. Das ist der größte Hebel,
+  aber er muss neu vorregistriert werden.
+- **PMC10850557 bleibt auf Rang 1.** Im Titel stehen „cognitive ability“ und
+  „student achievement“. Dass die Daten auf Bundesländer aggregiert sind,
+  erkennt der Score nicht. Das Zieltor verwirft die Zeile später trotzdem
+  (Exposition fehlt in der Zeile), aber sie belegt einen Platz unter den 20
+  ausgewählten Studien.
+
+Den Score habe ich nach der Messung nicht nachjustiert. Er ist aktiv, weil
+er auf demselben Maß klar besser abschneidet als die alte Sortierung nach
+Trefferzahl (7 gegen 2 T-Titel, keine Übersicht). Das vorregistrierte Ziel
+erreicht er aber nicht.
