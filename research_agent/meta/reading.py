@@ -1689,6 +1689,65 @@ def gedruckte_2x2(text: str, outcome_begriffe: Sequence[str] = (),
     return treffer
 
 
+# Gedruckte Korrelation: `r = .30`, `r = 0.30`, `r(405) = -.19`, `r = −0.2`.
+# Nur das Symbol r mit Gleichheitszeichen und Dezimalwert unter 1; `R2` und
+# `r2` sind keine Korrelation und bleiben draussen.
+_KORRELATION = re.compile(
+    r"(?<![A-Za-z0-9])r\s*(?:\(\s*\d{1,6}\s*\))?\s*=\s*[-−–]?\s*0?\.\d{1,3}")
+
+
+# Caption einer Korrelationstabelle und eine Tabellenzeile mit Dezimalwert
+# unter 1 (`|IQ|IQ percentile|0.299 **|0.186 **`, PMC5175510 Table 5).
+# Die Caption *beginnt* mit der Korrelation (optional `Table 5.`); ein Satz,
+# der Korrelationen nur erwaehnt, oeffnet keine Tabelle.
+_KORRELATIONS_KOPF = re.compile(
+    r"^\s*(?:Table\s+\d+[.:]?\s*)?(?:(?:Pearson|Spearman|Bivariate|Zero-order|"
+    r"Partial|Inter)[- ]?)*correlation", re.I)
+# Eine Zelle, die nur einen Koeffizienten traegt: `0.299 **`, `-.19*`, `.45`.
+_KOEFFIZIENT_ZELLE = re.compile(
+    r"^\s*[-\u2212\u2013]?0?\.\d{2,3}\s*\**\s*[\u2020\u2021a-c]?\s*$")
+
+
+def gedruckte_korrelationen(text: str,
+                            outcome_begriffe: Sequence[str] = (),
+                            bis_zeilen: int = 15) -> List[dict]:
+    """Zeilen mit gedruckter Korrelation r, jede mit verifiziertem Span.
+
+    Gegenstueck zu `gedruckte_2x2` fuer beobachtende Fragen: eine Kohorte
+    druckt `r = .30` oder eine Korrelationstabelle, keine
+    `Ereignisse/N`-Paare. Tabellenform: eine Zeile mit `|` und Dezimalwerten
+    bis `bis_zeilen` Zeilen unter einer Zeile, die `correlat...` nennt.
+    Auch das ist nur eine **Anwesenheitspruefung**; was korreliert wird,
+    entscheidet die Doppellektuere und danach das Zieltor.
+    """
+    body = text or ""
+    muster = outcome_muster(outcome_begriffe)
+    treffer: List[dict] = []
+    letzter_kopf = -99
+    for index, (zeile, offset) in enumerate(_zeilen_mit_span(body)):
+        werte = _KORRELATION.findall(zeile)
+        art = "korrelation"
+        if not werte and _KORRELATIONS_KOPF.search(zeile) and "|" not in zeile:
+            letzter_kopf = index
+            continue
+        if (not werte and "|" in zeile
+                and index - letzter_kopf <= bis_zeilen):
+            werte = [z.strip() for z in zeile.split("|")
+                     if _KOEFFIZIENT_ZELLE.match(z)]
+            art = "korrelationstabelle"
+        if not werte:
+            continue
+        quote, start, ende = _span(zeile, offset)
+        if not quote or body[start:ende] != quote:
+            continue
+        treffer.append({"art": art, "zeile": quote[:200],
+                        "quote": quote, "start": start, "end": ende,
+                        "werte": [w.replace(" ", "") for w in werte[:6]],
+                        "direkt": bool(muster and muster.search(zeile)),
+                        "verifiziert": True})
+    return treffer
+
+
 def zwei_mal_zwei_beleg(text: str, ev_t: int, ev_c: int, n_t: int, n_c: int,
                         outcome_begriffe: Sequence[str] = (),
                         maximum: int = 5) -> List[dict]:

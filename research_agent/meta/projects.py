@@ -1789,6 +1789,10 @@ async def _upload_lauf_async(projekt: dict, lauf_dir: Path,
     # Zweisprachig: die Studien schreiben englisch, die PICO steht deutsch.
     begriffe = await zweisprachige_begriffe(
         pico, llm_lesen, Path(lauf_dir) / UEBERSETZUNG_CACHE)
+    # Design aus der Studio-Strategie: `beobachtung` -> Korrelationspfad.
+    from .orchestrator import mit_design
+    begriffe = mit_design(begriffe, str(
+        (projekt.get("suchstrategie") or {}).get("design") or "rct"))
     review.init(db)
     review.setze_status(db, topic, review.STATUS_LAEUFT,
                         "Upload-Lauf ohne Netzsche")

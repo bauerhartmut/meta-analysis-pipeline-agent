@@ -39,8 +39,9 @@ from ..database import Database
 from ..models import gen_id, now_iso
 from . import literature, manuscript, screening, validation
 from .convert import log_or_from_2x2
-from .pooling import egger, leave_one_out, pool, standardize
+from .pooling import SCALE_Z, egger, leave_one_out, pool, standardize
 from .reading import (abgeleitete_2x2_zeile, ergebnisfenster, gedruckte_2x2,
+                      gedruckte_korrelationen,
                       outcome_muster, zwei_mal_zwei_beleg)
 from . import review
 from .studies import (ensure_study_schema, link_publication_to_study,
@@ -191,8 +192,14 @@ def _suchplan_aus_strategie(strategie: Dict) -> Dict:
 
 
 def _protokoll_text(forschungsfrage: str, pico: Dict[str, str],
-                    query: str) -> str:
-    """Protokoll vor der ersten Zahl - deterministisch aus Frage und PICO."""
+                    query: str, design: str = "rct") -> str:
+    """Protokoll vor der ersten Zahl - deterministisch aus Frage und PICO.
+
+    `design='beobachtung'` schreibt das Protokoll des Korrelationspfads:
+    Kohorten- und Querschnittsstudien, gedruckte Korrelation r mit n,
+    Fisher-z. Das RCT-Protokoll passte nicht zu einer Prognosefrage
+    (Lauf 20261214_151250).
+    """
     felder = (("population", "Population"), ("intervention", "Intervention"),
               ("comparison", "Comparison"), ("outcome", "Outcome"))
     zeilen = [
@@ -202,6 +209,34 @@ def _protokoll_text(forschungsfrage: str, pico: Dict[str, str],
     ]
     for schluessel, name in felder:
         zeilen.append("| %s | %s |" % (name, (pico or {}).get(schluessel) or "-"))
+    if design == DESIGN_BEOBACHTUNG:
+        zeilen += [
+            "", "## Einschlusskriterien", "",
+            "- Beobachtungsstudie (Kohorte, Querschnitt, Registerdaten) mit "
+            "Exposition und Outcome derselben Personen,",
+            "- Korrelation r zwischen Exposition und Outcome mit Fallzahl n "
+            "im Volltext gedruckt,",
+            "- Volltext frei zugaenglich (Europe PMC, Open Access).",
+            "", "## Ausschlusskriterien", "",
+            "- kein freier Volltext,",
+            "- nur adjustierte Regressionsgewichte (beta) oder Odds Ratios "
+            "ohne Korrelation,",
+            "- Korrelation ohne Fallzahl oder ohne Nennung der Exposition in "
+            "der Zeile.",
+            "", "## Primaeres Outcome", "",
+            "Zusammenhang Exposition - %s als Korrelation r. Gepoolt wird "
+            "Fisher-z (z = atanh r, SE = 1/sqrt(n - 3)); berichtet wird der "
+            "gepoolte Wert zurueck nach r (tanh). Je Studie geht eine Zeile "
+            "in den Pool." % ((pico or {}).get("outcome") or "-"),
+            "", "## Suchstring (vor dem Screening festgelegt)", "", "```",
+            query or "-", "```", "",
+            "## Geplante Zaehlungen", "",
+            "Gefunden (Europe PMC), gescreent (Titel/Abstract), ausgeschlossen "
+            "mit Grund, im Volltext geprueft, eingeschlossen, davon poolbar, "
+            "gepoolt. Random-Effects-Modell mit REML-Schaetzer, Hartung-Knapp-"
+            "Sidak-Intervall, I^2, tau^2, Q, Egger-Test und Leave-one-out.",
+        ]
+        return "\n".join(zeilen) + "\n"
     zeilen += [
         "", "## Einschlusskriterien", "",
         "- randomisierte kontrollierte Studie (einzeln oder geclustert) mit "
@@ -281,6 +316,85 @@ def _extractor_klasse():
 
 
 # ------------------------------------------------------------------- Analyse
+# Design der Frage, wie die Suchstrategie es erkannt hat. Es reist in
+# `begriffe["design"]` mit, weil `begriffe` jeden Schritt erreicht - auch
+# den zweiten Aufruf nach der menschlichen Freigabe.
+DESIGN_BEOBACHTUNG = "beobachtung"
+
+
+def _beobachtend(begriffe: Optional[Dict]) -> bool:
+    """Beobachtende Frage (Kohorte/Querschnitt): Korrelationspfad statt 2x2."""
+    return DESIGN_BEOBACHTUNG in ((begriffe or {}).get("design") or [])
+
+
+def mit_design(begriffe: Dict, design: str) -> Dict:
+    """`begriffe` um das Design der Frage ergaenzen (`rct`/`beobachtung`)."""
+    aus = dict(begriffe or {})
+    if design:
+        aus["design"] = [str(design)]
+    return aus
+
+
+# Zeit- und Alterswoerter sagen, *wann* eine Exposition gemessen wird, nicht
+# *was* sie ist. Auf Zeilenebene traegt sonst `early` aus `early tracking`
+# eine Korrelation von Bildungspolitik als IQ-Zeile (PMC10850557, Diagnose
+# analysis/iq_schule_extraktion_20261214).
+_ZEITWOERTER = frozenset("""
+early late later earlier childhood infancy infant infants toddler toddlers
+preschool kindergarten adolescence adolescent adolescents adult adulthood
+baseline prenatal postnatal neonatal juvenile youth
+frueh frueher fruehe frueheren fruehkindlich fruehkindliche fruehkindlicher
+früh früher frühe frühkindlich frühkindliche frühkindlicher
+kindheit kindlich kindliche kindlicher jugend jugendlich jugendliche
+spaet spaeter spät später erwachsen erwachsene
+""".split())
+
+
+def _expositionswoerter(begriffe: Optional[Dict]) -> List[str]:
+    """Interventionswoerter ohne Zeit-/Alters- und Richtungswoerter.
+
+    Bleibt nichts uebrig, gelten alle Woerter (lieber zu streng als leer).
+    """
+    alle = list((begriffe or {}).get("intervention") or []) + list(
+        (begriffe or {}).get("intervention_englisch") or [])
+    kern = [w for w in alle
+            if str(w).lower() not in _ZEITWOERTER
+            and str(w).lower() not in literature.RICHTUNGSWOERTER]
+    return list(dict.fromkeys(kern or alle))
+
+
+def _korrelation_grund(row: dict, trifft_exposition=None) -> str:
+    """Leer, wenn die Zeile eine poolbare Korrelation ist - sonst der Grund.
+
+    Poolbar heisst: Effekttyp `r`, Wert in [-1, 1], Fallzahl n > 3 (Fisher-z)
+    und die Exposition steht in Outcome, Vergleich oder Zitat der Zeile.
+    Regressionsgewichte (beta) bleiben draussen: sie sind adjustiert und
+    nicht ohne weitere Annahmen mit r vergleichbar.
+    """
+    art = str(row.get("effect_type") or "").strip().lower()
+    if art != "r":
+        return ("Effekttyp '%s' im Beobachtungspfad nicht poolbar "
+                "(nur Korrelation r mit n)" % (art or "-"))
+    try:
+        wert = float(row.get("effect"))
+    except (TypeError, ValueError):
+        return "kein Effektwert gelesen"
+    if not -1.0 <= wert <= 1.0:
+        return "r ausserhalb [-1, 1]"
+    try:
+        n = int(row.get("n"))
+    except (TypeError, ValueError):
+        n = 0
+    if n <= 3:
+        return GRUND_KORRELATION
+    if trifft_exposition is not None:
+        text = " ".join(str(row.get(f) or "")
+                        for f in ("outcome", "comparison", "quote"))
+        if not trifft_exposition(text):
+            return "Korrelation nennt die Exposition nicht (Zeile)"
+    return ""
+
+
 def _zielzeilen(db, begriffe: Dict[str, List[str]],
                 quellen: Optional[Dict[str, str]] = None
                 ) -> Tuple[List[dict], List[dict]]:
@@ -331,6 +445,9 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                     or (intervention_en is not None
                         and intervention_en.search(text)))
 
+    beobachtend = _beobachtend(begriffe)
+    exposition = (literature.muster_englisch(_expositionswoerter(begriffe))
+                  if beobachtend else None)
     rows = db.get_study_effects() or []
     kandidaten, verworfen = [], []
     for row in rows:
@@ -359,6 +476,23 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                               "outcome": outcome,
                               "grund": "Studie nennt die Intervention nicht "
                                         "(Titel/Abstract)"})
+            continue
+        if beobachtend:
+            # Beobachtungspfad: keine Arme, keine Kontrollbedingung. Poolbar
+            # ist nur eine gedruckte Korrelation r mit Fallzahl n; sie muss
+            # die Exposition (Interventionswort) selbst nennen, denn ohne
+            # Arme traegt nur die Zeile den Vergleich.
+            grund = _korrelation_grund(
+                row, (lambda text: bool(exposition.search(text)))
+                if exposition is not None else None)
+            if grund:
+                verworfen.append({"id": row.get("id"),
+                                  "source_id": row.get("source_id"),
+                                  "outcome": outcome, "grund": grund})
+                continue
+            treffer = ("outcome-wortlaut" if wortlaut_trifft(outcome)
+                       or wortlaut_trifft(quote) else "outcome-synonym")
+            kandidaten.append(dict(row, tor_treffer=treffer))
             continue
         if not _KONTROLLE.search(quelle):
             verworfen.append({"id": row.get("id"),
@@ -395,7 +529,8 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         outcome = str(row.get("outcome") or "")
         treffer = str(row.get("tor_treffer") or "")
         direkt = 0 if treffer == "outcome-synonym" else 1
-        groesse = int(row.get("n_treatment") or 0) + int(row.get("n_control") or 0)
+        groesse = (int(row.get("n") or 0) if beobachtend else
+                   int(row.get("n_treatment") or 0) + int(row.get("n_control") or 0))
         einig = 0 if int(row.get("disputed") or 0) else 1
         return (einig, direkt, groesse)
 
@@ -484,7 +619,7 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
             "events": row.get("events"),
             "events_control": row.get("events_control"),
             "n_treatment": row.get("n_treatment"),
-            "n_control": row.get("n_control"),
+            "n_control": row.get("n_control"), "n": row.get("n"),
             "effect": row.get("effect"), "effect_type": row.get("effect_type"),
             "quote": row.get("quote"),
             "quote_start": int(row.get("quote_start") or -1),
@@ -512,6 +647,23 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
         else:
             usable.append(eintrag)
     return {"usable": usable, "refused": refused, "verworfen": verworfen}
+
+
+def _als_r(pool_ergebnis: Dict) -> Dict:
+    """Gepoolten Fisher-z-Wert nach r zuruecktransformieren (tanh).
+
+    Gerechnet und berichtet wird auf der z-Skala; r ist nur die lesbare
+    Fassung. Fehlt ein Wert, bleibt er None (nie 0).
+    """
+    def r(wert):
+        return None if wert is None else math.tanh(float(wert))
+    return {"k": pool_ergebnis.get("k"),
+            "r": r(pool_ergebnis.get("pooled")),
+            "ci_low": r(pool_ergebnis.get("ci_low")),
+            "ci_high": r(pool_ergebnis.get("ci_high")),
+            "hksj_low": r(pool_ergebnis.get("hksj_low")),
+            "hksj_high": r(pool_ergebnis.get("hksj_high")),
+            "skala": "Fisher-z, zurueck nach r (tanh)"}
 
 
 # Grund einer verworfenen Zielzeile, so wie ihn ein Mensch lesen soll.
@@ -558,7 +710,7 @@ def _verworfene_als_review(verworfen: List[dict],
             "events": row.get("events"),
             "events_control": row.get("events_control"),
             "n_treatment": row.get("n_treatment"),
-            "n_control": row.get("n_control"),
+            "n_control": row.get("n_control"), "n": row.get("n"),
             "effect": row.get("effect"), "effect_type": row.get("effect_type"),
             "quote": row.get("quote"),
             "quote_start": int(row.get("quote_start") or -1),
@@ -743,7 +895,13 @@ async def pruefe_zeilen(db, topic: str, begriffe: Dict[str, List[str]],
     std = _standardisierte(db, begriffe, quellen, korrekturen=korrekturen)
     usable, refused = std["usable"], std["refused"]
     armpruefung: Dict = {"ausgefuehrt": False, "entfernt": []}
-    if usable and llm is not None:
+    if usable and _beobachtend(begriffe):
+        # Eine Korrelation hat keine Arme; die Armpruefung fragt nach
+        # Intervention und Kontrolle und wuerde jede Zeile verwerfen. Der
+        # Vergleich steht hier in der Zeile selbst (`_korrelation_grund`).
+        armpruefung["hinweis"] = ("Beobachtungspfad: keine Arme, "
+                                  "Armpruefung entfaellt")
+    elif usable and llm is not None:
         entscheidungen = await _arm_pruefung(llm, pico or {}, usable, quellen,
                                              log=log)
         armpruefung["ausgefuehrt"] = True
@@ -795,6 +953,8 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
     pool_or = pool(ln_or, "reml") if len(ln_or) >= 2 else None
     pool_or_hksj = pool(ln_or, "hksj") if len(ln_or) >= 2 else None
 
+    pool_r = _als_r(pool_reml) if _beobachtend(begriffe) else None
+
     tau2 = pool_reml.get("tau2_reml")
     gewichte: Dict[str, float] = {}
     if tau2 is not None and usable:
@@ -821,7 +981,16 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
         try:
             if not studien_id:
                 raise ValueError("keine Studie zur Quelle registriert")
-            if kopf:
+            if u.get("scale") == SCALE_Z and u.get("n"):
+                # Korrelation: eine Gesamtfallzahl, keine Arme.
+                eintrag["n"] = int(u["n"])
+                set_study_sample(
+                    db, studien_id, n_total=int(u["n"]),
+                    quote=str(u.get("quote") or ""),
+                    quote_start=int(u.get("quote_start") or -1),
+                    quote_end=int(u.get("quote_end") or -1),
+                    n_source="reported")
+            elif kopf:
                 # Armzahlen in der Kopfzeile, Ereignisse in der Wertzeile:
                 # zwei Belege, wie `table_reported` sie verlangt.
                 set_study_sample(
@@ -861,6 +1030,8 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
         "pool_reml": pool_reml, "pool_hksj": pool_hksj,
         "leave_one_out": loo, "egger": egg,
         "pool_lnor": pool_or, "pool_lnor_hksj": pool_or_hksj,
+        "pool_r": pool_r,
+        "design": "beobachtung" if _beobachtend(begriffe) else "rct",
         "gewichte": gewichte, "stichproben": stichproben,
         "usable": usable, "refused": refused + zieltor,
         "refused_gate": refused, "refused_zieltor": zieltor,
@@ -1186,6 +1357,10 @@ async def run_autonomous_meta_analysis(
     # der Sprache scheitern. Ein Modellaufruf je Lauf, danach der Cache.
     begriffe = await literature.zweisprachige_begriffe(
         pico, llm, verzeichnis / literature.UEBERSETZUNG_CACHE)
+    # Design der Frage (Studio-Strategie): `beobachtung` schaltet den
+    # Korrelationspfad ein - Protokoll, Gatekeeper, Zieltor und Pool.
+    design = str((suchstrategie or {}).get("design") or "rct")
+    begriffe = mit_design(begriffe, design)
 
     # 1. Zwei Suchabfragen und Suche --------------------------------------
     # Mit `suchstrategie` gilt die gepruefte Fassung; ohne sie schreibt das
@@ -1223,7 +1398,8 @@ async def run_autonomous_meta_analysis(
                        "hinweis": zweitstring.get("hinweis") or ""})
     gesamt = literature.suche_zweistufig(suchergebnis, zweit_ergebnis)
     kandidaten = gesamt.get("kandidaten") or []
-    protokoll = _protokoll_text(forschungsfrage, pico, query)
+    protokoll = _protokoll_text(forschungsfrage, pico, query,
+                                design=design)
     # Das Protokoll liegt im Lauf-Verzeichnis (`berichte/00_protokoll.md`) und
     # wird vor der ersten Zahl geschrieben. `screening.protocol_path` legt es
     # dagegen neben der Datenbank in einem `data/reviews`-Baum ab; in einem
@@ -1300,6 +1476,7 @@ async def run_autonomous_meta_analysis(
     # Die Volltexte laufen parallel (Europe PMC antwortet langsam); ausgewertet
     # wird danach in diesem Thread, damit keine Datenbankschreibvorgaenge
     # gleichzeitig laufen.
+    beobachtend = _beobachtend(begriffe)
     zu_laden = [e for e in geprueft if e["vorpruefung"] == "pruefen"]
     geholt_alle = literature.hole_volltexte(
         [e.get("pmcid") or "" for e in zu_laden], volltexte)
@@ -1320,7 +1497,13 @@ async def run_autonomous_meta_analysis(
         else:
             start = int(fenster.get("start") or 0)
             fallback = fenster.get("fallback") or ""
-        treffer = gedruckte_2x2(fenster_text, begriffe.get("outcome") or [])
+        if beobachtend:
+            # Beobachtungspfad: gesucht wird eine gedruckte Korrelation
+            # (`r = .30`), keine `Ereignisse/N`-Paare.
+            treffer = gedruckte_korrelationen(fenster_text,
+                                              begriffe.get("outcome") or [])
+        else:
+            treffer = gedruckte_2x2(fenster_text, begriffe.get("outcome") or [])
         for t in treffer:
             t["start"] = start + t.pop("start", 0)
             t["quote_start"], t["quote_end"] = t["start"], \
@@ -1328,8 +1511,11 @@ async def run_autonomous_meta_analysis(
         if not treffer:
             # Zweiter, engerer Durchgang: nur `a/N`-Paare. Eine Zahlenzeile
             # ohne Kopf waere im Fliesstext nicht belegbar.
-            treffer = gedruckte_2x2(text, begriffe.get("outcome") or [],
-                                    nur_paare=True)
+            treffer = (gedruckte_korrelationen(text,
+                                               begriffe.get("outcome") or [])
+                       if beobachtend else
+                       gedruckte_2x2(text, begriffe.get("outcome") or [],
+                                     nur_paare=True))
             fallback = ((fallback + "; ") if fallback else "") + \
                 "Treffer ausserhalb des Ergebnisfensters"
         treffer.sort(key=lambda t: not t.get("direkt"))
@@ -1341,8 +1527,11 @@ async def run_autonomous_meta_analysis(
             "treffer": treffer[:3],
             "fenster_zeichen": len(fenster_text), "fallback": fallback,
             "geeignet": bool(treffer),
-            "befund": ("2x2-Zahlen gedruckt" if treffer
-                       else "keine 2x2-Zahlen im Ergebnisfenster"),
+            "befund": ((("Korrelationen gedruckt" if beobachtend
+                         else "2x2-Zahlen gedruckt") if treffer
+                        else ("keine Korrelation im Ergebnisfenster"
+                              if beobachtend else
+                              "keine 2x2-Zahlen im Ergebnisfenster"))),
             "abschnitte": len(abschnitte),
         })
 
@@ -1371,10 +1560,13 @@ async def run_autonomous_meta_analysis(
         (e.get("vorpruefung_grund") or e.get("vorpruefung") or "")[:80])
         for e in geprueft]) + "\n")
     _write(berichte, "03_gatekeeper.md", "\n".join([
-        "# Schritt 3: Gatekeeper (2x2-Zahlen gedruckt?)", "",
+        ("# Schritt 3: Gatekeeper (Korrelation r gedruckt?)" if beobachtend
+         else "# Schritt 3: Gatekeeper (2x2-Zahlen gedruckt?)"), "",
         "Geprueft wird deterministisch im gespeicherten Volltext, im "
         "Ergebnisfenster aus `reading.ergebnisfenster`: steht dort eine Zeile "
-        "mit zwei `Ereignisse/N`-Paaren? Die Pruefung zeigt nur Anwesenheit; "
+        + ("mit einer gedruckten Korrelation (`r = .30`)? " if beobachtend
+           else "mit zwei `Ereignisse/N`-Paaren? ")
+        + "Die Pruefung zeigt nur Anwesenheit; "
         "die Zuordnung Arm/Zahl macht die Doppellektuere, ihr Zitat prueft "
         "`validation.py`.", "",
         "| PMCID | Jahr | Treffer | Fenster (Zeichen) | Entscheidung |",
@@ -1400,7 +1592,9 @@ async def run_autonomous_meta_analysis(
             studien_id = "STUDY-%s" % pmcid
             register_study(db, studien_id,
                            first_publication_doi=kandidat.get("doi") or "",
-                           design="randomized controlled trial")
+                           design=("observational study"
+                                   if _beobachtend(begriffe)
+                                   else "randomized controlled trial"))
             register_publication(db, "PUB-%s" % pmcid,
                                  doi=kandidat.get("doi") or "",
                                  pmid=kandidat.get("pmid") or "",
@@ -1527,7 +1721,12 @@ async def finalisiere(db, verzeichnis: Path, berichte: Path, llm,
         f"- Blocker: {len(daten['validierung']['blockers'])}",
         f"- Warnungen: {len(daten['validierung']['warnings'])}",
         f"- k gepoolt: {daten['pool_reml'].get('k')}",
-        f"- g (REML): {_komma(daten['pool_reml'].get('pooled'), 4)}",
+        (f"- Fisher-z (REML): {_komma(daten['pool_reml'].get('pooled'), 4)}"
+         f"; zurueck nach r: {_komma((daten.get('pool_r') or {}).get('r'), 4)}"
+         f" (HKSJ-KI r: {_komma((daten.get('pool_r') or {}).get('hksj_low'), 4)}"
+         f" bis {_komma((daten.get('pool_r') or {}).get('hksj_high'), 4)})"
+         if daten.get("design") == "beobachtung" else
+         f"- g (REML): {_komma(daten['pool_reml'].get('pooled'), 4)}"),
         f"- HKSJ-KI: {_komma(daten['pool_reml'].get('hksj_low'), 4)} bis "
         f"{_komma(daten['pool_reml'].get('hksj_high'), 4)}",
         f"- I^2: {_komma(daten['pool_reml'].get('i2'), 1)} %, tau^2: "
@@ -1610,7 +1809,13 @@ async def finalisiere(db, verzeichnis: Path, berichte: Path, llm,
         "eingeschlossen": len(gewaehlt),
         "gepoolt": (daten.get("pool_reml") or {}).get("k"),
         "freigaben": freigaben,
-        "g": (daten.get("pool_reml") or {}).get("pooled"),
+        "design": daten.get("design") or "rct",
+        "skala": ("fisher_z" if daten.get("design") == "beobachtung" else "g"),
+        "g": (None if daten.get("design") == "beobachtung"
+              else (daten.get("pool_reml") or {}).get("pooled")),
+        "fisher_z": ((daten.get("pool_reml") or {}).get("pooled")
+                     if daten.get("design") == "beobachtung" else None),
+        "r": (daten.get("pool_r") or {}).get("r"),
         "i2": (daten.get("pool_reml") or {}).get("i2"),
         "tau2": (daten.get("pool_reml") or {}).get("tau2_reml"),
         "validierung": daten["validierung"]["status"],
