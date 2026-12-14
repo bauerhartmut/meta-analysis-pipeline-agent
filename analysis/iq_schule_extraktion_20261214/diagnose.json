@@ -73,9 +73,12 @@
  "tor_echt": {
   "begriffe_intervention": [
    "early",
-   "childhood"
+   "childhood",
+   "IQ"
   ],
-  "begriffe_comparison": [],
+  "begriffe_comparison": [
+   "IQ"
+  ],
   "begriffe_outcome": [
    "academic",
    "achievement"
@@ -88,14 +91,68 @@
    ],
    [
     "Studie nennt die Intervention nicht",
-    124
+    77
    ],
    [
     "Studie nennt keine Kontrollbedingung",
-    11
+    53
+   ],
+   [
+    "keine Ereigniszahlen fuer beide Arme",
+    5
    ]
   ],
-  "hinweis": "quellen = Titel + sources.content; der Lauf nutzte Titel + Abstract der Suchantwort (nicht in der DB)"
+  "hinweis": "quellen = Titel + Volltextanfang (4000 Zeichen); der Lauf nutzte Titel + Abstract der Suchantwort (nicht in der DB)"
+ },
+ "korrelationspfad": {
+  "zielzeilen": 1,
+  "verworfen": [
+   [
+    "Outcome nennt nicht die Frage",
+    142
+   ],
+   [
+    "Studie nennt die Intervention nicht",
+    77
+   ],
+   [
+    "Effekttyp 'beta' im Beobachtungspfad nicht poolbar",
+    30
+   ],
+   [
+    "Effekttyp 'other' im Beobachtungspfad nicht poolbar",
+    12
+   ],
+   [
+    "Korrelation ohne Fallzahl - nicht poolbar",
+    11
+   ],
+   [
+    "Korrelation nennt die Exposition nicht",
+    1
+   ]
+  ],
+  "usable": [
+   {
+    "source_id": "pmc:PMC5175510",
+    "outcome": "Mid-year Arabic score",
+    "comparison": "IQ percentile vs. Mid-year Arabic scores",
+    "r": 0.299,
+    "n": 407,
+    "scale": "fisher_z"
+   }
+  ],
+  "refused": [],
+  "pool_k": 1,
+  "pool_r": {
+   "k": 1,
+   "r": null,
+   "ci_low": null,
+   "ci_high": null,
+   "hksj_low": null,
+   "hksj_high": null,
+   "skala": "Fisher-z, zurueck nach r (tanh)"
+  }
  },
  "tor_kontrafaktisch_ohne_pico": {
   "zielzeilen": 0,

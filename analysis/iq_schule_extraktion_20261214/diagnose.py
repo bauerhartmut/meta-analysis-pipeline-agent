@@ -50,8 +50,16 @@ def main(db_pfad: str, lauf: str) -> dict:
             z["rejection_reason"] or "" for z in zeilen).most_common(),
     }
     begriffe = asyncio.run(literature.zweisprachige_begriffe(PICO, None, None))
-    quellen = {sid: " ".join([t or "", s or ""]) for sid, t, s in con.execute(
-        "select id,title,coalesce(nullif(content,''),summary) from sources")}
+    # Die DB traegt keine Abstracts (sources.content leer). Naeherung an
+    # Titel/Abstract der Suchantwort: Titel + Volltextanfang (4000 Zeichen).
+    volltext = Path(lauf) / "fulltext"
+    anfang = {}
+    for sid, pfad in con.execute("select source_id, path from source_texts"):
+        datei = volltext / Path(pfad or "").name
+        if datei.exists():
+            anfang[sid] = datei.read_text(encoding="utf-8", errors="replace")[:4000]
+    quellen = {sid: " ".join([t or "", anfang.get(sid, "")]) for sid, t in
+               con.execute("select id,title from sources")}
     db = Database(db_pfad)
     ziel, verworfen = O._zielzeilen(db, begriffe, quellen)
     echt = {"begriffe_intervention": begriffe.get("intervention"),
@@ -59,8 +67,8 @@ def main(db_pfad: str, lauf: str) -> dict:
             "begriffe_outcome": begriffe.get("outcome"),
             "zielzeilen": len(ziel),
             "verworfen": collections.Counter(kurz(v["grund"]) for v in verworfen).most_common(),
-            "hinweis": "quellen = Titel + sources.content; der Lauf nutzte "
-                       "Titel + Abstract der Suchantwort (nicht in der DB)"}
+            "hinweis": "quellen = Titel + Volltextanfang (4000 Zeichen); der Lauf "
+                       "nutzte Titel + Abstract der Suchantwort (nicht in der DB)"}
     # Kontrafaktisch: kein PICO-Wort, jede Quelle nennt eine Kontrolle.
     ziel2, verw2 = O._zielzeilen(db, {}, {k: "control" for k in quellen})
     ohne_tore = {"zielzeilen": len(ziel2),
@@ -70,7 +78,25 @@ def main(db_pfad: str, lauf: str) -> dict:
     # Korrelationen mit n: was ein r-Pfad faende.
     r_n = [z for z in zeilen if z["effect_type"] == "r" and z["effect"] is not None and z["n"]]
     r_quellen = collections.Counter(z["source_id"] for z in r_n).most_common()
+    # Korrelationspfad (ab Commit nach 33be224): design = beobachtung.
+    from research_agent.meta.pooling import pool
+    begriffe_b = O.mit_design(begriffe, "beobachtung")
+    ziel_b, verw_b = O._zielzeilen(db, begriffe_b, quellen)
+    std = O._standardisierte(db, begriffe_b, quellen)
+    pool_b = pool(std["usable"], "reml")
+    korrelationspfad = {
+        "zielzeilen": len(ziel_b),
+        "verworfen": collections.Counter(kurz(v["grund"]) for v in verw_b).most_common(),
+        "usable": [{"source_id": u["source_id"], "outcome": u["outcome"],
+                    "comparison": u.get("comparison"), "r": u["effect"],
+                    "n": u.get("n"), "scale": u["scale"]} for u in std["usable"]],
+        "refused": [{"source_id": u["source_id"], "outcome": u["outcome"],
+                     "grund": u.get("reason")} for u in std["refused"]],
+        "pool_k": pool_b.get("k"),
+        "pool_r": O._als_r(pool_b) if pool_b.get("k") else None,
+    }
     return {"lauf": str(lauf), "inventar": inventar, "tor_echt": echt,
+            "korrelationspfad": korrelationspfad,
             "tor_kontrafaktisch_ohne_pico": ohne_tore,
             "lauf_review_abstinenz": lauf_abst, "lauf_review_zeilen": len(review["zeilen"]),
             "korrelationen_mit_n": {"zeilen": len(r_n), "quellen": r_quellen}}

@@ -80,3 +80,50 @@ engere Suche.
 Es gab keinen Netzlauf und keine Codeänderung. Die Tore sind in
 `meta/orchestrator.py` (getrackt) implementiert. Eine Änderung braucht
 Freigabe.
+
+## Nachtrag: Korrelationspfad gebaut, Abnahme offline (14.12.2026)
+
+Umgesetzt (ohne Netzlauf, `pooling.py` unverändert):
+
+- **Wortfilter:** `IQ` bleibt erhalten (`literature._begriffe_aus`,
+  `reading.outcome_muster`). Intervention ist jetzt `[early, childhood, IQ]`,
+  Comparison `[IQ]`.
+- **Designflag:** `suchstrategie.design` wird über `begriffe["design"]`
+  weitergereicht und erreicht so auch den zweiten Aufruf nach der Freigabe.
+- **Beobachtungspfad:**
+  - Das Protokoll beschreibt Kohorte bzw. Querschnitt, r mit n und Fisher-z.
+  - Der Gatekeeper sucht gedruckte Korrelationen (`r = .30`) oder
+    Korrelationstabellen unter einer Caption, die mit „Correlation…“ beginnt.
+  - Das Zieltor lässt nur r mit n > 3 durch und braucht die Exposition in der
+    Zeile. Zeit- und Alterswörter wie `early` oder `childhood` zählen dabei
+    nicht. Ein Kontrolltor gibt es nicht.
+  - Die Armprüfung entfällt.
+  - Die Stichprobe wird als Gesamt-n gespeichert.
+  - Der Pool wird nach r zurücktransformiert (tanh).
+
+Ergebnis auf der DB-Kopie mit dem echten Code (`diagnose.json`,
+`korrelationspfad`):
+
+| Grund | Zeilen |
+|---|---|
+| Outcome nennt nicht die Frage | 142 |
+| Studie nennt die Intervention nicht | 77 |
+| Effekttyp `beta` nicht poolbar | 30 |
+| Effekttyp `other` nicht poolbar | 12 |
+| Korrelation ohne Fallzahl | 11 |
+| Korrelation nennt die Exposition nicht | 1 (PMC10850557, Bildungspolitik je Bundesland) |
+| **Zielzeile** | **1**: PMC5175510, IQ-Perzentil gegen Arabisch, r = 0,299, n = 407 |
+
+k = 1 bedeutet: Es gibt keinen Pool. Das ist das richtige Ergebnis, kein
+Fehler. Vor der Verschärfung des Expositionstests lief die Zeile aus
+PMC10850557 durch (`early` aus „early tracking“) und ergab einen falschen Pool
+mit k = 2.
+
+Der Gatekeeper-Detektor findet PMC5175510 erst mit der Tabellenerkennung, denn
+die Studie druckt r nur in Table 5. Er trifft 35 von 64 PMC-Volltexten dieses
+Laufs, ist also eine Anwesenheitsprüfung und keine Relevanzprüfung. Die
+Auswahl sortiert weiter nach der Trefferzahl.
+
+Näherung: Die DB enthält keine Abstracts. `quellen` ist deshalb Titel plus
+Volltextanfang (4000 Zeichen). Im Lauf werden Titel und Abstract der
+Suchantwort verwendet.
