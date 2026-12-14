@@ -261,3 +261,55 @@ Wörter aus Studientiteln durch `[geschwaerzt]` ersetzt. Grund ist die
 Sperrliste des Repos (`scripts/export_regeln.py`). Labels, Scores und
 Ränge ändert das nicht, denn keines dieser Wörter ist ein Expositions- oder
 Outcome-Begriff.
+
+## Nachtrag 5: Regel gegen aggregierte Daten (vorregistriert, ea12d70)
+
+**Regel** (`_AGGREGAT` in `research_agent/meta/orchestrator.py`, nur im
+Beobachtungspfad): Ein Kandidat wird nicht ausgewählt, wenn Titel oder
+Abstract eine **ausdrückliche** Aggregationsformel enthalten. Als solche
+zählen:
+
+- „at/to the X level“
+- „at the level of (N) Xs“
+- „X-level data/analyses/correlations/means/scores“
+- „ecological study/analysis/design/correlation/relationship/association“
+
+X ist dabei eine Gebietseinheit: Land, Bundesland, Provinz, Bezirk,
+Schulbezirk, County, Gemeinde, Census Tract oder Stadt.
+
+Bewusst **nicht** ausgeschlossen werden bloße Ländernennungen („data from
+77 countries“), „ecological validity“, „at the school level“ (Zufallseffekt
+in Mehrebenenmodellen) und „at the national level“. Der Grund steht in
+`03_gatekeeper.md`, der RCT-Pfad bleibt unverändert.
+
+**Ablauf:**
+
+1. Vorregistrierung (ea12d70).
+2. Annotation aller 53 Prüftexte (b40401d): 1 A, 52 I, 0 U.
+3. Entwurf auf dem Entwicklungsset.
+
+**Ergebnis** (`aggregat_abnahme.json`):
+
+| Prüfset (53) | TP | FN | FP | TN |
+|---|---|---|---|---|
+| Regel | 1 | 0 | 0 | 52 |
+
+- **Kriterium 1** (FP ≤ 1): bestanden mit 0 von 52.
+- **Kriterium 2** (jeder A-Text): formal bestanden, 1 von 1. **Dieser
+  Treffer ist nicht unabhängig.** „census tract“ kommt im Entwicklungsset
+  nicht vor. Ich habe es in die Liste der Gebietseinheiten aufgenommen, als
+  ich den A-Fall im Prüfset (PMC8934574, „at the census tract level“) aus der
+  Annotation schon kannte. Belastbar ist damit nur Kriterium 1. Auch dort
+  gilt eine Einschränkung: Die Abstracts der Prüftexte waren mir von der
+  Annotation bekannt.
+- **Entwicklungsset (deskriptiv):** 3 Texte ausgeschlossen.
+  - PMC10850557: „at the level of 16 states“
+  - PMC4274497: „Ecological Study“
+  - PMC9994354: „to the country level“ (PISA-Länderdaten, N = 77)
+- **Rangliste:** PMC5175510 steht jetzt auf Rang 1 (vorher Rang 2,
+  PMC10850557 auf Rang 1). In den Top 20 stehen weiter 7 T-Titel; das
+  Kriterium ≥ 8 aus Nachtrag 3 bleibt verfehlt. PMC9994354 trug selbst das
+  Label T und fällt nun zu Recht heraus.
+- **Messskript angeglichen:** `relevanz_abnahme.py` rechnete die Eignung mit
+  der alten Bedingung (nur Übersicht). Es nutzt jetzt wie der Gatekeeper das
+  Feld `grund`.

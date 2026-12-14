@@ -1,0 +1,335 @@
+{
+ "pruefset": {
+  "TP": 1,
+  "FN": 0,
+  "FP": 0,
+  "TN": 52
+ },
+ "kriterium_1_fp_hoechstens_1": true,
+ "kriterium_2_jeder_A_text": true,
+ "je_text": [
+  {
+   "pmcid": "PMC10247831",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC10393420",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC10770252",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC11273920",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC11385848",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC11931035",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12194088",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12352357",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12469510",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12654285",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12706065",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12711950",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC12906851",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13144611",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13167873",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13282731",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13288871",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13318364",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13337892",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13420795",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13421242",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13481313",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13592700",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13652873",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13662111",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13785927",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC13793007",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC1783658",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC3395934",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC3667098",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC5388736",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC5448237",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC5767320",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC5995396",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC6018141",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC6162510",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC6276664",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC6436069",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC6539436",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC6929531",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC7171653",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8206254",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8234310",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8314289",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8706271",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8711768",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8748826",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC8934574",
+   "label": "A",
+   "aggregat": true,
+   "grund": "aggregierte Analyseeinheit ('at the census tract level') - nicht ausgewaehlt"
+  },
+  {
+   "pmcid": "PMC9280396",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC9368297",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC9794199",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC9796500",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  },
+  {
+   "pmcid": "PMC9888055",
+   "label": "I",
+   "aggregat": false,
+   "grund": ""
+  }
+ ],
+ "dev_ausgeschlossen": {
+  "PMC10850557": "aggregierte Analyseeinheit ('at the level of 16 states') - nicht ausgewaehlt",
+  "PMC4274497": "aggregierte Analyseeinheit ('Ecological Study') - nicht ausgewaehlt",
+  "PMC9994354": "aggregierte Analyseeinheit ('to the country level') - nicht ausgewaehlt"
+ }
+}

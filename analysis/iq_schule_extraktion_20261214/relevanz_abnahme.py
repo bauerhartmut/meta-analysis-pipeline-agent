@@ -36,7 +36,7 @@ for lab in labels:
          "year": jahr.get(lab["pmcid"]) or 0, "anzahl_treffer": len(treffer),
          "label": lab["label"], "alt": lab["alt_eingeschlossen"]}
     e["relevanz"] = O._relevanz(e, treffer, begriffe)
-    e["geeignet"] = bool(treffer) and not e["relevanz"]["uebersicht"]
+    e["geeignet"] = bool(treffer) and not e["relevanz"]["grund"]  # wie Gatekeeper
     kandidaten.append(e)
 geeignet = sorted([e for e in kandidaten if e["geeignet"]], key=O._rang_beobachtung)
 top = geeignet[:20]
