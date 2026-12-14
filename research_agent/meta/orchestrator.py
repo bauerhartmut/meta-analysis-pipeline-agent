@@ -339,15 +339,7 @@ def mit_design(begriffe: Dict, design: str) -> Dict:
 # *was* sie ist. Auf Zeilenebene traegt sonst `early` aus `early tracking`
 # eine Korrelation von Bildungspolitik als IQ-Zeile (PMC10850557, Diagnose
 # analysis/iq_schule_extraktion_20261214).
-_ZEITWOERTER = frozenset("""
-early late later earlier childhood infancy infant infants toddler toddlers
-preschool kindergarten adolescence adolescent adolescents adult adulthood
-baseline prenatal postnatal neonatal juvenile youth
-frueh frueher fruehe frueheren fruehkindlich fruehkindliche fruehkindlicher
-früh früher frühe frühkindlich frühkindliche frühkindlicher
-kindheit kindlich kindliche kindlicher jugend jugendlich jugendliche
-spaet spaeter spät später erwachsen erwachsene
-""".split())
+_ZEITWOERTER = literature.ZEITWOERTER
 
 
 def _expositionswoerter(begriffe: Optional[Dict]) -> List[str]:

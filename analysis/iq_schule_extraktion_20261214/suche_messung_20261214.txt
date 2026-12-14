@@ -1,0 +1,81 @@
+== eng_neu Treffer 61
+TITLE_ABS:"IQ" AND (TITLE_ABS:"academic achievement" OR (TITLE_ABS:academic AND TITLE_ABS:achievement)) AND OPEN_ACCESS:Y AND HAS_FT:Y
+   2025 PMC13241175 Sensory Processing Modalities and Their Associations With Academic Achievement in Autism and Attention Deficit
+   2025 PMC12798832 Does WISC-V scatter matter when it comes to academic achievement in neurodevelopmental disorders? It depends.
+   2025 PMC12470879 Understanding How Intelligence and Academic Underachievement Relate to Life Satisfaction Among Adolescents wit
+   2026 PMC12812794 Executive function predicts academic and social skills in autistic kindergartners based on a multimodal approa
+   2025 PMC12488089 The double burden of malnutrition and its impact on academic achievement and cognitive function in students of
+   2024 PMC11391039 Neurocognition and academic achievement among bereaved children in the Generation R Cohort.
+   2026 PMC13570906 Co-occurring Symptoms of ADHD, Autism, Oppositional Defiant Disorder, and Academic Impairment in Referred and 
+   2024 PMC11676032 Increasing IQ Test Scores and Decreasing <i>g</i>: The Flynn Effect and Decreasing Positive Manifold Strengths
+   2022 PMC9796500 The association of early life stress with IQ-achievement discrepancy in children: A population-based study.
+   2022 PMC9465416 Intelligence, emotional intelligence, and emo-sensory intelligence: Which one is a better predictor of univers
+   2025 PMC12293728 Cognitive, Behavioral, and Learning Profiles of Children with Above-Average Cognitive Functioning: Insights fr
+   2025 PMC11931035 Anxiety in youth with and without specific learning disorders: exploring the relationships with inhibitory con
+   2025 PMC12387745 Resting-State Electroencephalogram (EEG) as a Biomarker of Learning Disabilities in Children-A Systematic Revi
+   2022 PMC9794199 Associations between executive function and early math and literacy skills in preschool children.
+   2022 PMC9313785 Child mental health problems as a risk factor for academic underachievement: A multi-informant, population-bas
+   2023 PMC10532248 Do Cognitive-Achievement Relations Vary by General Ability Level?
+   2023 PMC9994354 Is the SES and academic achievement relationship mediated by cognitive ability? Evidence from PISA 2018 using 
+   2023 PMC10247831 Perceived negative consequences of dyslexia: the influence of person and environmental factors.
+   2022 PMC9280396 Associations of Maternal Milk Feeding With Neurodevelopmental Outcomes at 7 Years of Age in Former Preterm Inf
+   2019 PMC6436069 Genetic Structure of IQ, Phonemic Decoding Skill, and Academic Achievement.
+   2019 PMC6929531 Polygenic risk scores for Alzheimer's disease, and academic achievement, cognitive and behavioural measures in
+   2021 PMC8234310 Breakfast Consumption Habits at Age 6 and Cognitive Ability at Age 12: A Longitudinal Cohort Study.
+   2021 PMC8711768 Academic Performance of Children With Sickle Cell Disease in the United States: A Meta-Analysis.
+   2020 PMC7422740 Academic performance and intelligence quotient of primary school children in Enugu.
+   2022 PMC8934574 Spatial Analysis and Lead-Risk Assessment of Philadelphia, USA.
+== weit_neu Treffer 1110
+(TITLE_ABS:"IQ" OR TITLE_ABS:"cognitive ability" OR TITLE_ABS:"intellectual potential" OR TITLE_ABS:"average IQ" OR TITLE_ABS:"cognitive deficit" OR TITLE_ABS:"intelligence" OR TITLE_ABS:"intelligence quotient" OR TITLE_ABS:"general cognitive ability") AND (TITLE_ABS:"academic achievement" OR (TITLE_ABS:academic AND TITLE_ABS:achievement) OR TITLE_ABS:"school performance" OR TITLE_ABS:"educational attainment" OR TITLE_ABS:"school achievement" OR TITLE_ABS:"academic performance" OR TITLE_ABS:"school grades" OR TITLE_ABS:"grade point average") AND OPEN_ACCESS:Y AND HAS_FT:Y
+   2026 PMC13845644 Association Between Emotional Intelligence and Academic Achievement Among Bangladeshi University Students: A C
+   2026 PMC13706448 &lt;i&gt;When&lt;/i&gt;, &lt;i&gt;How&lt;/i&gt;, and &lt;i&gt;If&lt;/i&gt; Intelligence Testing Matters for Ac
+   2026 PMC13220428 The association of artificial intelligence use on academic stress and academic achievement among nursing stude
+   2025 PMC12668348 Optimizing academic achievement: The synergetic effects of emotional intelligence and psychological capital.
+   2026 PMC13490195 Meta-analysis of cognitive, emotional, and behavioral predictors of academic achievement in higher education s
+   2026 PMC12973891 Exploring cognitive ability and non-cognitive intelligence associated with preclinical academic performance: a
+   2025 PMC12470879 Understanding How Intelligence and Academic Underachievement Relate to Life Satisfaction Among Adolescents wit
+   2026 PMC13812047 The psychological dynamics of AI in education: how bright traits and dark apprehensions relate to perceived ac
+   2026 PMC13374164 Impact of multimodal AI literacy, critical thinking, and resilience on academic performance in early childhood
+   2026 PMC13207499 The Distinct Roles of Personal and Perceived School Intelligence Mindsets in Learning Motivation and Achieveme
+   2026 PMC13430715 Investigating the associations between AI-Based educational tool utilization, academic procrastination, academ
+   2025 PMC12295058 Cognitive Ability and Non-Ability Trait Predictors of Academic Achievement: A Four-Year Longitudinal Study.
+   2026 PMC13503579 Pathways linking AI dependence to psychological distress: the mediating role of self-esteem and the role of ac
+   2026 PMC13144611 Perceived peer support and academic achievement among university students: the chain mediating roles of emotio
+   2026 PMC13021780 The effect of generative artificial intelligence literacy on academic achievement: the mediating role of acade
+   2025 PMC12387236 The Role of Emotional Intelligence and Frustration Intolerance in the Academic Performance of University Stude
+   2026 PMC13777351 Children's neurodevelopment at school age after hysterosalpingography with iodinated contrast: a cohort study.
+   2025 PMC12295880 The Predictive Role of Contemporary Filial Piety and Academic Achievement on Multidimensional Emotional Intell
+   2025 PMC12380806 The effects of physical exercise on college students' academic achievement: the chain mediating role of emotio
+   2026 PMC12975490 Digital media use and cognitive networks in medical students: linking screen time with intelligence and academ
+   2025 PMC13241175 Sensory Processing Modalities and Their Associations With Academic Achievement in Autism and Attention Deficit
+   2025 PMC12798832 Does WISC-V scatter matter when it comes to academic achievement in neurodevelopmental disorders? It depends.
+   2026 PMC13413045 Trait Emotional Intelligence and English Language Achievement Among University EFL Learners: A Global and Dime
+   2025 PMC12387738 Introduction to Special Issue "Neurocognitive Processes: Measurement, Connections to Academic Achievement and 
+   2025 PMC11771061 Research motivation as a mediating variable between system intelligence, academic grit, and academic achieveme
+== weit_neu_2 Treffer 466
+(TITLE_ABS:"IQ" OR TITLE_ABS:"cognitive ability" OR TITLE_ABS:"intellectual potential" OR TITLE_ABS:"average IQ" OR TITLE_ABS:"cognitive deficit" OR TITLE_ABS:"intelligence quotient" OR TITLE_ABS:"general intelligence" OR TITLE_ABS:"intelligence test") AND (TITLE_ABS:"academic achievement" OR (TITLE_ABS:academic AND TITLE_ABS:achievement) OR TITLE_ABS:"school performance" OR TITLE_ABS:"educational attainment" OR TITLE_ABS:"school achievement" OR TITLE_ABS:"academic performance" OR TITLE_ABS:"school grades" OR TITLE_ABS:"grade point average") AND OPEN_ACCESS:Y AND HAS_FT:Y
+   2026 PMC13490195 Meta-analysis of cognitive, emotional, and behavioral predictors of academic achievement in higher education s
+   2026 PMC13144611 Perceived peer support and academic achievement among university students: the chain mediating roles of emotio
+   2026 PMC12973891 Exploring cognitive ability and non-cognitive intelligence associated with preclinical academic performance: a
+   2025 PMC12470879 Understanding How Intelligence and Academic Underachievement Relate to Life Satisfaction Among Adolescents wit
+   2025 PMC12295058 Cognitive Ability and Non-Ability Trait Predictors of Academic Achievement: A Four-Year Longitudinal Study.
+   2025 PMC13241175 Sensory Processing Modalities and Their Associations With Academic Achievement in Autism and Attention Deficit
+   2025 PMC12798832 Does WISC-V scatter matter when it comes to academic achievement in neurodevelopmental disorders? It depends.
+   2025 PMC12522843 The relationship between physical activity and academic achievement in medical students: a single-institution 
+   2025 PMC12488089 The double burden of malnutrition and its impact on academic achievement and cognitive function in students of
+   2026 PMC13701648 Homework Responsibility and Parent-Adolescent Communication: Maternal and Paternal Associations with Academic 
+   2025 PMC12466569 Association Between Academic, Cognitive and Health-Related Variables with Academic Stress in Health Sciences U
+   2026 PMC13777351 Children's neurodevelopment at school age after hysterosalpingography with iodinated contrast: a cohort study.
+   2024 PMC11391039 Neurocognition and academic achievement among bereaved children in the Generation R Cohort.
+   2026 PMC13217998 Defining psychological giftedness: a reflexive thematic analysis of experts' and counsellors' perspectives.
+   2026 PMC12864940 Longitudinal associations between cognitive ability and socioeconomic status are partially genetic in nature.
+   2024 PMC11385848 Psychosocial determinants of academic achievement in Ethiopian higher education students, 2024. Systematic rev
+   2026 PMC13207994 Hidden Potential: An Exploratory Study of the Prevalence of Twice-Exceptional Students in Saudi Arabia.
+   2025 PMC12200001 The development and effectiveness of ability based model intervention on emotional intelligence in final year 
+   2026 PMC13184039 Correlation analysis between visual factors and academic performance in Chinese children.
+   2025 PMC12574547 The effect of processing speed on academic fluency in children with neurodevelopmental disorders.
+   2026 PMC13141098 Cognitive skills in children and adolescents with type 1 diabetes: a scoping review and meta-analysis.
+   2022 PMC9539936 Analysis of the effect of cognitive ability on academic achievement: Moderating role of self-monitoring.
+   2023 PMC11218607 Relationship Between Emotional Intelligence and Academic Performance Among Medical Students at University of T
+   2026 PMC12812794 Executive function predicts academic and social skills in autistic kindergartners based on a multimodal approa
+   2024 PMC11347583 Investigating the relationship between CSAT scores and prefrontal fNIRS signals during cognitive tasks using a

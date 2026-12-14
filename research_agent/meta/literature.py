@@ -618,8 +618,71 @@ def _gruppe(term_liste: List[str]) -> str:
     return "(" + " OR ".join(teile) + ")"
 
 
+# Zeit- und Alterswoerter sagen, *wann* gemessen wird, nicht *was*. In der
+# Beobachtungssuche verengen sie nur (`early childhood IQ`: 3 Treffer als
+# Phrase), im Zieltor tragen sie falsche Zeilen (`early tracking`,
+# PMC10850557). Diagnose analysis/iq_schule_extraktion_20261214.
+ZEITWOERTER = frozenset("""
+early late later earlier childhood infancy infant infants toddler toddlers
+preschool kindergarten adolescence adolescent adolescents adult adulthood
+baseline prenatal postnatal neonatal juvenile youth
+frueh frueher fruehe frueheren fruehkindlich fruehkindliche fruehkindlicher
+früh früher frühe frühkindlich frühkindliche frühkindlicher
+kindheit kindlich kindliche kindlicher jugend jugendlich jugendliche
+spaet spaeter spät später erwachsen erwachsene
+""".split())
+
+
+def ohne_zeitwoerter(text: str) -> str:
+    """Begriff ohne Zeit-/Alterswoerter (`early childhood IQ` -> `IQ`)."""
+    woerter = [w for w in re.sub(r"\s+", " ", str(text or "")).split()
+               if w.strip("(),.;:\"'").lower() not in ZEITWOERTER]
+    return " ".join(woerter).strip(" .,;")
+
+
+# Such-Familien fuer beobachtende Fragen - bewusst getrennt von den
+# Tor-Familien (`OUTCOME_FAMILIEN`): `math`, `reading`, `percentile` sind im
+# Tor ein Messbegriff, in der Suche ziehen sie Dyskalkulie- und
+# Testnormpapiere herein. Hier stehen nur Phrasen, die den Begriff selbst
+# benennen. Ausgeloest wird ueber Woerter der Frage, nie fest verdrahtet.
+EXPOSITIONS_SUCHFAMILIEN: Dict[str, Dict[str, tuple]] = {
+    "intelligenz": {
+        "ausloeser": ("iq", "intelligence", "intelligenz",
+                       "cognitive ability", "kognitive faehigkeit",
+                       "kognitive fähigkeit"),
+        # Kein nacktes `intelligence`: es zieht `emotional intelligence` und
+        # `artificial intelligence` herein (1110 statt ~100 Treffer,
+        # Messung 14.12.2026 in analysis/iq_schule_extraktion_20261214).
+        "begriffe": ("IQ", "intelligence quotient", "general intelligence",
+                     "intelligence test", "cognitive ability",
+                     "general cognitive ability"),
+    },
+}
+OUTCOME_SUCHFAMILIEN: Dict[str, Dict[str, tuple]] = {
+    "bildung": {
+        "ausloeser": ("achievement", "attainment", "academic", "school",
+                       "schul", "bildung", "noten", "abschluss", "grades"),
+        "begriffe": ("academic achievement", "school achievement",
+                     "academic performance", "school performance",
+                     "educational attainment", "school grades",
+                     "grade point average"),
+    },
+}
+
+
+def _suchfamilie(begriffe: Sequence[str], familien: Dict) -> List[str]:
+    """Phrasen der ausgeloesten Such-Familien (leer ohne Ausloeser)."""
+    text = " ".join(str(b) for b in begriffe or ()).lower()
+    aus: List[str] = []
+    for familie in familien.values():
+        if any(_enthaelt(text, a) for a in familie["ausloeser"]):
+            aus += [b for b in familie["begriffe"] if b not in aus]
+    return aus
+
+
 def fallback_query(begriffe: Dict[str, List[str]],
-                   mit_design: bool = True) -> str:
+                   mit_design: bool = True, design: str = "",
+                   synonyme: bool = False) -> str:
     """Suchabfrage aus den PICO-Woertern, ohne Modell.
 
     Intervention und Outcome werden je als ODER-Gruppe verbunden; die
@@ -634,6 +697,12 @@ def fallback_query(begriffe: Dict[str, List[str]],
 
     `mit_design` setzt den RCT-Filter von Europe PMC - nur wenn die Frage
     randomisierte Evidenz verlangt (`erkenne_design`).
+
+    `design='beobachtung'` schaerft die Suche fuer Zusammenhangsfragen:
+    Zeitwoerter fallen aus dem Expositionsblock (`early childhood IQ` ->
+    `IQ`), und mit `synonyme` kommen die Such-Familien von Exposition und
+    Outcome dazu (`intelligence`, `school achievement`, ...). Ohne
+    `design` bleibt die Abfrage byte-gleich.
     """
     def als_liste(wert) -> List[str]:
         if isinstance(wert, str):
@@ -656,8 +725,21 @@ def fallback_query(begriffe: Dict[str, List[str]],
               if ohne_richtungswoerter(t)
               and not _STANDARD_VERGLEICH.search(t)
               and not nur_teilmenge(t)]
+    outcome = als_liste(begriffe.get("outcome"))
+    if design == "beobachtung":
+        exposition = [k for k in (ohne_zeitwoerter(ohne_richtungswoerter(t))
+                                  for t in intervention + zusatz) if k]
+        exposition = list(dict.fromkeys(exposition or intervention))
+        if synonyme:
+            exposition += [b for b in _suchfamilie(exposition,
+                                                   EXPOSITIONS_SUCHFAMILIEN)
+                           if b.lower() not in {e.lower() for e in exposition}]
+            outcome = outcome + [b for b in _suchfamilie(
+                outcome, OUTCOME_SUCHFAMILIEN)
+                if b.lower() not in {o.lower() for o in outcome}]
+        intervention, zusatz = exposition, []
     gruppen = [g for g in (_gruppe(intervention + zusatz),
-                           _gruppe(als_liste(begriffe.get("outcome")))) if g]
+                           _gruppe(outcome)) if g]
     if not gruppen:
         return ""
     if mit_design:

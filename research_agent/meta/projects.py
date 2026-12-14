@@ -1041,7 +1041,7 @@ def _begriffe_ohne_doppelte(begriffe: Dict[str, List[str]]
 # Steigt bei jeder Aenderung am Query-Builder. Die Version steckt im
 # Cache-Schluessel (`signatur`): sonst laeuft das Studio nach einem Fix mit
 # der alten, gespeicherten Suchstrategie weiter (Lauf 20261213_181805).
-QUERY_BUILDER_VERSION = 2
+QUERY_BUILDER_VERSION = 3
 
 
 def _signatur(frage: str, pico: Dict[str, str]) -> str:
@@ -1122,11 +1122,13 @@ def erzeuge_englische_suchstrategie(frage: str,
     design = erkenne_design(frage or "", felder)
     mit_design = bool(design.get("rct_filter"))
     # Phrasen bleiben zusammen: `fallback_query` bekommt ganze Begriffe.
+    art = str(design.get("design") or "")
     query_eng = (fallback_query({f: begriffe.get(f, [])[:1] for f in PICO_FELDER},
-                                mit_design=mit_design)
+                                mit_design=mit_design, design=art)
                  if any(eng.values()) else "")
     query_weit = (fallback_query({f: list(begriffe.get(f, [])) for f in PICO_FELDER},
-                                 mit_design=mit_design)
+                                 mit_design=mit_design, design=art,
+                                 synonyme=True)
                   if any(weit.values()) else "")
     eng_problem = query_problem(query_eng) if query_eng else ""
     weit_problem = query_problem(query_weit) if query_weit else ""
@@ -1202,10 +1204,13 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
         "comparison_en": neu["comparison"],
         "outcome_en": neu["outcome"],
         "query_eng": (fallback_query({f: neu[f][:1] for f in PICO_FELDER},
-                                     mit_design=mit_design)
+                                     mit_design=mit_design,
+                                     design=str(design.get("design") or ""))
                       if any(eng.values()) else ""),
         "query_weit": (fallback_query({f: neu[f] for f in PICO_FELDER},
-                                      mit_design=mit_design)
+                                      mit_design=mit_design,
+                                      design=str(design.get("design") or ""),
+                                      synonyme=True)
                        if any(weit.values()) else ""),
         "quelle": "bearbeitet",
     })

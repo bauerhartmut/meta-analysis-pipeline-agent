@@ -415,11 +415,12 @@ def test_doppelte_pico_gruppe_erscheint_nicht_zweimal():
     assert strategie["intervention_en"] == ["early childhood IQ",
                                             "early cognitive ability"]
     assert strategie["comparison_en"] == []
-    # Richtungswort raus, Phrase plus lockere Woerter, Vergleich kein Block,
-    # Prognosefrage ohne RCT-Filter (Diagnose 20261213).
+    # Richtungswort raus, Vergleich kein Block, Prognosefrage ohne RCT-Filter
+    # (Diagnose 20261213). Seit Query-Builder 3 fallen in der
+    # Beobachtungssuche auch die Zeitwoerter: `early childhood IQ` -> `IQ`
+    # (analysis/iq_schule_extraktion_20261214).
     assert strategie["query_eng"] == (
-        '(TITLE_ABS:"early childhood IQ" OR '
-        '(TITLE_ABS:early AND TITLE_ABS:childhood AND TITLE_ABS:IQ)) AND '
+        'TITLE_ABS:"IQ" AND '
         '(TITLE_ABS:"academic achievement" OR '
         '(TITLE_ABS:academic AND TITLE_ABS:achievement)) AND '
         'OPEN_ACCESS:Y AND HAS_FT:Y')
@@ -482,7 +483,8 @@ def test_richtungswoerter_stehen_nicht_in_der_query():
     for wort in ("high", "low", "hoher", "hohe", "niedrigerer"):
         assert 'title_abs:"%s' % wort not in query
         assert " %s " % wort not in query
-    assert 'TITLE_ABS:"early childhood IQ"' in strategie["query_eng"]
+    # Beobachtungsfrage: Zeitwoerter fallen, der Kernbegriff bleibt.
+    assert strategie["query_eng"].startswith('TITLE_ABS:"IQ" AND')
 
 
 def test_vergleichsgruppe_ist_kein_eigener_und_block():
