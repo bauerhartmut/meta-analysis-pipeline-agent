@@ -1,0 +1,299 @@
+{
+ "alt_commit": "c8489c5",
+ "kennzahlen": {
+  "alt": {
+   "TP": 6,
+   "FN": 0,
+   "FP": 1,
+   "TN": 13,
+   "recall": 1.0
+  },
+  "neu": {
+   "TP": 6,
+   "FN": 0,
+   "FP": 1,
+   "TN": 13,
+   "recall": 1.0
+  }
+ },
+ "abnahme": {
+  "kriterium_1_recall": true,
+  "kriterium_2_fp": true
+ },
+ "je_text": [
+  {
+   "detektor": "alt",
+   "pmcid": "PMC10393420",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC10770252",
+   "label": "Y",
+   "treffer": 11
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC11273920",
+   "label": "Y",
+   "treffer": 2
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC11385848",
+   "label": "Y",
+   "treffer": 2
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC11931035",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC12352357",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC12706065",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC13282731",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC13420795",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC13481313",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC13793007",
+   "label": "Y",
+   "treffer": 1
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC5995396",
+   "label": "Y",
+   "treffer": 3
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC6162510",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC6276664",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC6539436",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC8234310",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC8314289",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC9280396",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC9796500",
+   "label": "N",
+   "treffer": 2
+  },
+  {
+   "detektor": "alt",
+   "pmcid": "PMC9888055",
+   "label": "Y",
+   "treffer": 2
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC10393420",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC10770252",
+   "label": "Y",
+   "treffer": 11
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC11273920",
+   "label": "Y",
+   "treffer": 2
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC11385848",
+   "label": "Y",
+   "treffer": 2
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC11931035",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC12352357",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC12706065",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC13282731",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC13420795",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC13481313",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC13793007",
+   "label": "Y",
+   "treffer": 1
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC5995396",
+   "label": "Y",
+   "treffer": 3
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC6162510",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC6276664",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC6539436",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC8234310",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC8314289",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC9280396",
+   "label": "N",
+   "treffer": 0
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC9796500",
+   "label": "N",
+   "treffer": 2
+  },
+  {
+   "detektor": "neu",
+   "pmcid": "PMC9888055",
+   "label": "Y",
+   "treffer": 2
+  }
+ ],
+ "dev_fehlschlaege": {
+  "PMC10532248": {
+   "alt": 0,
+   "neu": 0
+  },
+  "PMC7422740": {
+   "alt": 0,
+   "neu": 0
+  },
+  "PMC9583534": {
+   "alt": 0,
+   "neu": 10
+  },
+  "PMC9539936": {
+   "alt": 0,
+   "neu": 12
+  },
+  "PMC10453080": {
+   "alt": 0,
+   "neu": 0
+  },
+  "PMC9785841": {
+   "alt": 0,
+   "neu": 0
+  },
+  "PMC6963451": {
+   "alt": 0,
+   "neu": 0
+  }
+ },
+ "dev_texte_mit_treffer": {
+  "alt": 35,
+  "neu": 38
+ }
+}

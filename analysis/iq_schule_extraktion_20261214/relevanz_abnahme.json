@@ -1,5 +1,5 @@
 {
- "geeignet": 32,
+ "geeignet": 35,
  "von": 64,
  "top20_T": 7,
  "alt20_T": 2,
@@ -11,8 +11,6 @@
  "T_ohne_korrelation": [
   "PMC10532248",
   "PMC7422740",
-  "PMC9583534",
-  "PMC9539936",
   "PMC10453080",
   "PMC9785841",
   "PMC6963451"
@@ -210,6 +208,16 @@
   },
   {
    "rang": 20,
+   "pmcid": "PMC11051028",
+   "label": "F",
+   "E": 1,
+   "O": 1,
+   "K": 1,
+   "treffer": 1,
+   "titel": "Examining the Existence of Cognitive Thresholds in Highly Quantitative College Courses."
+  },
+  {
+   "rang": 21,
    "pmcid": "PMC4474805",
    "label": "F",
    "E": 1,
@@ -219,7 +227,27 @@
    "titel": "Effects of Mathematics Anxiety and Mathematical Metacognition on Word Problem Solving in C"
   },
   {
-   "rang": 21,
+   "rang": 22,
+   "pmcid": "PMC9539936",
+   "label": "T",
+   "E": 2,
+   "O": 2,
+   "K": 0,
+   "treffer": 12,
+   "titel": "Analysis of the effect of cognitive ability on academic achievement: Moderating role of se"
+  },
+  {
+   "rang": 23,
+   "pmcid": "PMC9583534",
+   "label": "T",
+   "E": 2,
+   "O": 2,
+   "K": 0,
+   "treffer": 10,
+   "titel": "The effect of cognitive ability on academic achievement: The mediating role of self-discip"
+  },
+  {
+   "rang": 24,
    "pmcid": "PMC12295058",
    "label": "T",
    "E": 2,
@@ -229,7 +257,7 @@
    "titel": "Cognitive Ability and Non-Ability Trait Predictors of Academic Achievement: A Four-Year Lo"
   },
   {
-   "rang": 22,
+   "rang": 25,
    "pmcid": "PMC11693832",
    "label": "F",
    "E": 2,
@@ -239,7 +267,7 @@
    "titel": "How smart is my child? The judgment accuracy of parents regarding their children's cogniti"
   },
   {
-   "rang": 23,
+   "rang": 26,
    "pmcid": "PMC12798832",
    "label": "T",
    "E": 1,
@@ -249,7 +277,7 @@
    "titel": "Does WISC-V scatter matter when it comes to academic achievement in neurodevelopmental dis"
   },
   {
-   "rang": 24,
+   "rang": 27,
    "pmcid": "PMC13570906",
    "label": "F",
    "E": 1,
@@ -259,7 +287,17 @@
    "titel": "Co-occurring Symptoms of ADHD, Autism, Oppositional Defiant Disorder, and Academic Impairm"
   },
   {
-   "rang": 25,
+   "rang": 28,
+   "pmcid": "PMC9582364",
+   "label": "F",
+   "E": 1,
+   "O": 2,
+   "K": 0,
+   "treffer": 8,
+   "titel": "Educational attainment polygenic scores, socioeconomic factors, and cortical structure in "
+  },
+  {
+   "rang": 29,
    "pmcid": "PMC12812794",
    "label": "F",
    "E": 1,
@@ -269,17 +307,7 @@
    "titel": "Executive function predicts academic and social skills in autistic kindergartners based on"
   },
   {
-   "rang": 26,
-   "pmcid": "PMC9582364",
-   "label": "F",
-   "E": 1,
-   "O": 2,
-   "K": 0,
-   "treffer": 1,
-   "titel": "Educational attainment polygenic scores, socioeconomic factors, and cortical structure in "
-  },
-  {
-   "rang": 27,
+   "rang": 30,
    "pmcid": "PMC4274497",
    "label": "F",
    "E": 1,
@@ -289,7 +317,7 @@
    "titel": "An ecological study of food desert prevalence and 4th grade academic achievement in new yo"
   },
   {
-   "rang": 28,
+   "rang": 31,
    "pmcid": "PMC2839522",
    "label": "F",
    "E": 1,
@@ -299,7 +327,17 @@
    "titel": "Does childhood executive function predict adolescent functional outcomes in girls with ADH"
   },
   {
-   "rang": 29,
+   "rang": 32,
+   "pmcid": "PMC13680516",
+   "label": "F",
+   "E": 1,
+   "O": 1,
+   "K": 0,
+   "treffer": 7,
+   "titel": "Children's Cognitive Abilities Moderate Parent/Teacher Agreement on Internalizing and Exte"
+  },
+  {
+   "rang": 33,
    "pmcid": "PMC12200001",
    "label": "F",
    "E": 1,
@@ -309,17 +347,7 @@
    "titel": "The development and effectiveness of ability based model intervention on emotional intelli"
   },
   {
-   "rang": 30,
-   "pmcid": "PMC13680516",
-   "label": "F",
-   "E": 1,
-   "O": 1,
-   "K": 0,
-   "treffer": 1,
-   "titel": "Children's Cognitive Abilities Moderate Parent/Teacher Agreement on Internalizing and Exte"
-  },
-  {
-   "rang": 31,
+   "rang": 34,
    "pmcid": "PMC8149879",
    "label": "F",
    "E": 1,
@@ -329,7 +357,7 @@
    "titel": "Voxel and surface based whole brain analysis shows reading skill associated grey matter ab"
   },
   {
-   "rang": 32,
+   "rang": 35,
    "pmcid": "PMC6198503",
    "label": "F",
    "E": 1,
@@ -437,21 +465,6 @@
   },
   {
    "pmcid": "PMC11347583",
-   "label": "F",
-   "grund": "keine Korrelation gedruckt"
-  },
-  {
-   "pmcid": "PMC9583534",
-   "label": "T",
-   "grund": "keine Korrelation gedruckt"
-  },
-  {
-   "pmcid": "PMC9539936",
-   "label": "T",
-   "grund": "keine Korrelation gedruckt"
-  },
-  {
-   "pmcid": "PMC11051028",
    "label": "F",
    "grund": "keine Korrelation gedruckt"
   },

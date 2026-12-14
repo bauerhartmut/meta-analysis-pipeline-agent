@@ -205,3 +205,52 @@ Den Score habe ich nach der Messung nicht nachjustiert. Er ist aktiv, weil
 er auf demselben Maß klar besser abschneidet als die alte Sortierung nach
 Trefferzahl (7 gegen 2 T-Titel, keine Übersicht). Das vorregistrierte Ziel
 erreicht er aber nicht.
+
+## Nachtrag 4: Korrelationsdetektor v2 (vorregistriert, 4fc32b7)
+
+Was v2 ändert:
+
+- **Caption vor der Tabelle:** Eine kurze Zeile mit „correlat…“ (höchstens
+  250 Zeichen) zählt jetzt auch dann als Caption, wenn sie nicht mit
+  „Correlation“ beginnt. Sie muss aber direkt, höchstens 2 Zeilen, vor einer
+  Tabelle stehen, und die Tabelle muss mindestens 3 Koeffizientenzellen
+  haben. Typischer Fall: „Means, standard deviations, and
+  intercorrelations“.
+- **Fließtext:** Zusätzlich werden `rs`, `r_s` und `ρ` erkannt.
+
+Ablauf: Vorregistrierung (4fc32b7). Danach Annotation der Prüfstichprobe
+(284aa8b). Die Commit-Nachricht nennt dort „7 Y, 13 N“, richtig sind laut
+JSON 6 Y und 14 N. Erst danach habe ich v2 auf dem Entwicklungsset entworfen
+und die Abnahme gerechnet. Die Schwelle von 3 Koeffizientenzellen kam nach
+der ersten Abnahme hinzu. Auslöser war ein vorhandener Unit-Test (ein
+Fließtextsatz vor einer p-Wert-Tabelle), nicht das Prüfset. Die neu
+gerechnete Abnahme ist gleich geblieben.
+
+Ergebnis (`detektor_abnahme.json`, alt = c8489c5):
+
+| | TP | FN | FP | TN | Recall |
+|---|---|---|---|---|---|
+| alt | 6 | 0 | 1 | 13 | 1,0 |
+| neu | 6 | 0 | 1 | 13 | 1,0 |
+
+- **Formal bestanden:** Kriterium 1 über die Klausel „Recall = 1,0“,
+  Kriterium 2 mit FP 1 ≤ 1 + 1.
+- **Inhaltlich ohne Aussage:** Schon der alte Detektor erreicht auf der
+  Prüfstichprobe Recall 1,0. Ein Unterschied zwischen den Fassungen lässt
+  sich dort nicht messen.
+- **Der „FP“ ist ein Annotationsfehler:** PMC9796500 druckt `r = −0.08` und
+  `r = .94`, getrennt durch geschützte Leerzeichen. Die ASCII-Suche bei der
+  Annotation hat das übersehen. Die committete Annotation bleibt unverändert.
+  Korrigiert lautet das Ergebnis für beide Detektoren TP 7 und FP 0.
+- **Entwicklungsset (deskriptiv):** 2 der 7 Fehlschläge werden jetzt erkannt
+  (PMC9583534, PMC9539936). Die übrigen 5 drucken kein r: Regressionen, MDS,
+  Chi-Quadrat oder Essay. Texte mit Treffer: 35, jetzt 38 von 64.
+- **Relevanz-Rangliste mit v2 (In-Sample):** Weiterhin 7 T-Titel in den
+  Top 20. Die 2 neu erkannten Studien rücken nicht unter die ersten 20, weil
+  ihre Korrelationszeilen kein Expositionswort tragen (Matrixkürzel wie
+  „MA“ oder „IPA“). PMC10850557 bleibt auf Rang 1.
+
+Schluss: v2 schadet nicht und findet 2 echte Matrizen mehr. Der Engpass der
+Auswahl liegt aber nicht mehr im Detektor. Er liegt (a) in Studien, die kein
+r drucken, und (b) in der fehlenden Erkennung aggregierter Daten wie
+PMC10850557.
