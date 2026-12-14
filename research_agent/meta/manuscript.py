@@ -369,6 +369,10 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     prisma = analyse.get("prisma") or {}
 
     pool = analyse.get("pool_reml") or {}
+    # Korrelationspfad: gepoolt wird Fisher-z, lesbar ist r (tanh). Ein z-Wert
+    # darf nie als g erscheinen.
+    beob = analyse.get("design") == "beobachtung"
+    pool_r = analyse.get("pool_r") or {}
     hksj = analyse.get("pool_hksj") or {}
     lnor = analyse.get("pool_lnor") or {}
     lnor_h = analyse.get("pool_lnor_hksj") or {}
@@ -432,7 +436,17 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
           "Publikationsbias über den Egger-Test, Sensitivität über "
           "Leave-one-out" + (", Gegenrechnung in R `metafor`" if mit_r else "")
           + ".", ""]
-    if k:
+    if k and beob:
+        z += [f"**Ergebnisse.** {len(eingeschlossen) or '-'} Studien wurden "
+              f"eingeschlossen, {k} davon mit einer poolbaren Korrelation r. "
+              f"Gepoolt auf der Fisher-z-Skala: "
+              f"**{_komma(pool.get('pooled'), 3)}**; zurück nach r: "
+              f"**{_komma(pool_r.get('r'), 3)}** (95 %-KI "
+              f"{_komma(pool_r.get('hksj_low'), 3)} bis "
+              f"{_komma(pool_r.get('hksj_high'), 3)}; HKSJ), "
+              f"I² = {_komma(pool.get('i2'), 1)} %, "
+              f"τ² = {_komma(pool.get('tau2_reml'), 4)} (z-Skala).", ""]
+    elif k:
         z += [f"**Ergebnisse.** {len(eingeschlossen) or '-'} Studien wurden "
               f"eingeschlossen, {k} davon mit einer poolbaren 2x2-Zeile. Der "
               f"gepoolte Effekt beträgt **{_komma(pool.get('pooled'), 3)}** "
@@ -533,6 +547,14 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
                  % len(entfernt) if entfernt else
                  "alle Zeilen wurden bestätigt."), ""]
     z += ["### 2.4 Statistisches Modell", ""]
+    if beob:
+        z += ["Beobachtende Frage: gepoolt werden gedruckte Korrelationen r "
+              "mit Fallzahl n auf der Fisher-z-Skala (z = atanh r, "
+              "SE = 1/√(n − 3)). Je Studie geht eine Zeile in den Pool. "
+              "Berichtet wird der gepoolte Wert zurück nach r (tanh). "
+              "Regressionsgewichte (beta) werden nicht gepoolt. Die "
+              "folgenden Angaben zu 2x2-Tafeln gelten für diesen Lauf nicht.",
+              ""]
     z += ["2x2-Tafeln werden mit `meta/convert.py` über ln(OR) und den "
           "Faktor √3/π nach Hedges' g gebracht (J-Korrektur nach Hedges "
           "1981). Die Zellen sind die gedruckten Ereigniszahlen und "
@@ -693,6 +715,11 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
               "freigegebene Zeile(n). Offene Zeilen wurden ausgeschlossen; "
               "sie stehen mit Grund in Abschnitt 5.", ""]
     if pool.get("pooled") is not None:
+        if beob:
+            z += [f"- Zurück nach r (tanh): **{_komma(pool_r.get('r'), 4)}**, "
+                  f"95 %-KI (HKSJ) {_komma(pool_r.get('hksj_low'), 4)} bis "
+                  f"{_komma(pool_r.get('hksj_high'), 4)}. Die folgenden "
+                  "Zeilen stehen auf der Fisher-z-Skala."]
         z += [f"- Gepoolter Effekt (REML): **{_komma(pool.get('pooled'), 4)}**, "
               f"SE {_komma(pool.get('se'), 4)}.",
               f"- 95 %-KI (HKSJ): {_komma(pool.get('hksj_low'), 4)} bis "
@@ -755,10 +782,14 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         z += [f"Die gepoolte Schätzung liegt bei {_komma(pool.get('pooled'), 3)} "
               f"({_komma(pool.get('hksj_low'), 3)} bis "
               f"{_komma(pool.get('hksj_high'), 3)}). " + _richtung(pool) +
-              " Das Vorzeichen ist skalenabhängig zu lesen: Tabelle 2 nennt "
-              "die Skala je Zeile, und ein negatives g bedeutet einen "
-              "niedrigeren Wert in der Interventionsgruppe als in der "
-              "Kontrollgruppe.", ""]
+              (" Der Wert steht auf der Fisher-z-Skala; zurück nach r: "
+                 f"{_komma(pool_r.get('r'), 3)}. Ein positives r bedeutet: "
+                 "höhere Exposition geht mit höherem Outcome einher."
+                 if beob else
+                 " Das Vorzeichen ist skalenabhängig zu lesen: Tabelle 2 nennt "
+                 "die Skala je Zeile, und ein negatives g bedeutet einen "
+                 "niedrigeren Wert in der Interventionsgruppe als in der "
+                 "Kontrollgruppe."), ""]
     else:
         z += ["Ohne gepoolten Wert beschreibt die Diskussion die Einzelstudien "
               "und die Gründe, aus denen keine Synthese möglich war.", ""]
@@ -863,8 +894,10 @@ def audit_text(analyse: dict, lauf: dict, abgleich: dict) -> str:
     usable = [z for z in (analyse.get("usable") or []) if isinstance(z, dict)]
     eingeschlossen = _eingeschlossene(analyse, lauf)
     kurz = _kurzlabels(eingeschlossen)
+    skala = "Fisher-z" if analyse.get("design") == "beobachtung" else "g"
     a = ["# Audit-Tabelle (manuelle Gegenprüfung)", "",
-         "| Studie | PMCID | E1/n1 | E2/n2 | g | SE | ln(OR) | Zitat (Anfang) |",
+         "| Studie | PMCID | E1/n1 | E2/n2 | %s | SE | ln(OR) | Zitat (Anfang) |"
+         % skala,
          "|---|---|---|---|---|---|---|---|"]
     for zeile in usable:
         sid = str(zeile.get("source_id") or "")
