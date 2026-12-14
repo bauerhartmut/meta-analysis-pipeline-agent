@@ -1,0 +1,389 @@
+{
+ "regel": "relevanz_vorregistrierung.md",
+ "labels": [
+  {
+   "pmcid": "PMC13241175",
+   "titel": "Sensory Processing Modalities and Their Associations With Academic Achievement in Autism and Attention Deficit/Hyperactivity Disorder.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC12798832",
+   "titel": "Does WISC-V scatter matter when it comes to academic achievement in neurodevelopmental disorders? It depends.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12470879",
+   "titel": "Understanding How Intelligence and Academic Underachievement Relate to Life Satisfaction Among Adolescents with and Without a Migration Background.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12812794",
+   "titel": "Executive function predicts academic and social skills in autistic kindergartners based on a multimodal approach.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC12488089",
+   "titel": "The double burden of malnutrition and its impact on academic achievement and cognitive function in students of rural India.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC11391039",
+   "titel": "Neurocognition and academic achievement among bereaved children in the Generation R Cohort.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC13570906",
+   "titel": "Co-occurring Symptoms of ADHD, Autism, Oppositional Defiant Disorder, and Academic Impairment in Referred and Community Children.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC11676032",
+   "titel": "Increasing IQ Test Scores and Decreasing <i>g</i>: The Flynn Effect and Decreasing Positive Manifold Strengths in Austria (2005-2018).",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9465416",
+   "titel": "Intelligence, emotional intelligence, and emo-sensory intelligence: Which one is a better predictor of university students' academic success?",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12293728",
+   "titel": "Cognitive, Behavioral, and Learning Profiles of Children with Above-Average Cognitive Functioning: Insights from an Italian Clinical Sample.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12387745",
+   "titel": "Resting-State Electroencephalogram (EEG) as a Biomarker of Learning Disabilities in Children-A Systematic Review.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC9710535",
+   "titel": "Association between maternal reflective function and preschool children's cognitive abilities.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9313785",
+   "titel": "Child mental health problems as a risk factor for academic underachievement: A multi-informant, population-based study.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC6526434",
+   "titel": "Intelligence and Verbal Short-Term Memory/Working Memory: Their Interrelationships from Childhood to Young Adulthood and Their Impact on Academic Achievement.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC10532248",
+   "titel": "Do Cognitive-Achievement Relations Vary by General Ability Level?",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9994354",
+   "titel": "Is the SES and academic achievement relationship mediated by cognitive ability? Evidence from PISA 2018 using data from 77 countries.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC7422740",
+   "titel": "Academic performance and intelligence quotient of primary school children in Enugu.",
+   "label": "T",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC7589140",
+   "titel": "Learning Abilities in a Population of Italian Healthy Preterm Children at the End of Primary School.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC8149879",
+   "titel": "Voxel and surface based whole brain analysis shows reading skill associated grey matter abnormalities in dyslexia.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC5175510",
+   "titel": "Academic Achievement and Psychosocial Profile of Egyptian Primary School Children in South Sinai.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC7573358",
+   "titel": "Interests and Strengths in Autism, Useful but Misunderstood: A Pragmatic Case-Study.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC6198503",
+   "titel": "Characterization of autism spectrum disorder and neurodevelopmental profiles in youth with XYY syndrome.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC6480719",
+   "titel": "Multiple Intelligences in Teaching and Education: Lessons Learned from Neuroscience.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC5835523",
+   "titel": "Longitudinal Analysis of Music Education on Executive Functions in Primary School Children.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC4274497",
+   "titel": "An ecological study of food desert prevalence and 4th grade academic achievement in new york state school districts.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC8341591",
+   "titel": "Assessing math anxiety in elementary schoolchildren through a Spanish version of the Scale for Early Mathematics Anxiety (SEMA).",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC6732159",
+   "titel": "Risk Factors for School Absenteeism and Dropout: A Meta-Analytic Review.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC6161509",
+   "titel": "Age is no barrier: predictors of academic success in older learners.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC2839522",
+   "titel": "Does childhood executive function predict adolescent functional outcomes in girls with ADHD?",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC5504250",
+   "titel": "Deficits in Approximate Number System Acuity and Mathematical Abilities in 6.5-Year-Old Children Born Extremely Preterm.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC5847536",
+   "titel": "Gestational cytokine concentrations and neurocognitive development at 7 years.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC6892766",
+   "titel": "Towards a Better Understanding of Cognitive Deficits in Absence Epilepsy: a Systematic Review and Meta-Analysis.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC5407946",
+   "titel": "Early postnatal illness severity scores predict neurodevelopmental impairments at 10 years of age in children born extremely preterm.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC3807618",
+   "titel": "Prenatal alcohol exposure and offspring cognition and school performance. A 'Mendelian randomization' natural experiment.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC4474805",
+   "titel": "Effects of Mathematics Anxiety and Mathematical Metacognition on Word Problem Solving in Children with and without Mathematical Learning Difficulties.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC5037185",
+   "titel": "Differences in Learning Strategies, Goal Orientations, and Self-Concept between Overachieving, Normal-Achieving, and Underachieving Secondary Students.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC4874207",
+   "titel": "Does n-3 LCPUFA supplementation during pregnancy increase the IQ of children at school age? Follow-up of a randomised controlled trial.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC5873379",
+   "titel": "Education and employment outcomes of young adults with a history of developmental language disorder.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC13490195",
+   "titel": "Meta-analysis of cognitive, emotional, and behavioral predictors of academic achievement in higher education students.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC13701648",
+   "titel": "Homework Responsibility and Parent-Adolescent Communication: Maternal and Paternal Associations with Academic and Psychological Adjustment Among Chinese Adolescents.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC12295058",
+   "titel": "Cognitive Ability and Non-Ability Trait Predictors of Academic Achievement: A Four-Year Longitudinal Study.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12522843",
+   "titel": "The relationship between physical activity and academic achievement in medical students: a single-institution cross-sectional study in Sudan.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12973891",
+   "titel": "Exploring cognitive ability and non-cognitive intelligence associated with preclinical academic performance: a study of Thai medical students.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC13217998",
+   "titel": "Defining psychological giftedness: a reflexive thematic analysis of experts' and counsellors' perspectives.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC11347583",
+   "titel": "Investigating the relationship between CSAT scores and prefrontal fNIRS signals during cognitive tasks using a quantum annealing algorithm.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC12200001",
+   "titel": "The development and effectiveness of ability based model intervention on emotional intelligence in final year medical students: A randomized control trial.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9583534",
+   "titel": "The effect of cognitive ability on academic achievement: The mediating role of self-discipline and the moderating role of planning.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9539936",
+   "titel": "Analysis of the effect of cognitive ability on academic achievement: Moderating role of self-monitoring.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC13680516",
+   "titel": "Children's Cognitive Abilities Moderate Parent/Teacher Agreement on Internalizing and Externalizing Psychopathology.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC11693832",
+   "titel": "How smart is my child? The judgment accuracy of parents regarding their children's cognitive ability.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC11051028",
+   "titel": "Examining the Existence of Cognitive Thresholds in Highly Quantitative College Courses.",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC9140156",
+   "titel": "The Relationship between Motor Coordination Ability, Cognitive Ability, and Academic Achievement in Japanese Children with Autism Spectrum Disorder and Attention Deficit/Hyperactivity Disorder.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC11784796",
+   "titel": "Enhancing e-learning through AI: advanced techniques for optimizing student performance.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC10453080",
+   "titel": "Academic Performance in Institutionalized and Noninstitutionalized Children: The Role of Cognitive Ability and Negative Lability.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC8573607",
+   "titel": "Educational and economic returns to cognitive ability in low- and middle-income countries: A systematic review.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9785841",
+   "titel": "Multidimensional Scaling of Cognitive Ability and Academic Achievement Scores.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9932079",
+   "titel": "Contribution of sustained attention abilities to real-world academic skills in children.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC10409269",
+   "titel": "Cognition and education benefits of increased hemoglobin and blood oxygenation in children with sickle cell disease.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC9582364",
+   "titel": "Educational attainment polygenic scores, socioeconomic factors, and cortical structure in children and adolescents.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC10626479",
+   "titel": "Uncovering Differential Item Functioning effects using MIMIC and mediated MIMIC models.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC10850557",
+   "titel": "Why are there differences across German states in student achievement and cognitive ability?",
+   "label": "F",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC9036222",
+   "titel": "Processes Underlying the Relation between Cognitive Ability and Curiosity with Academic Performance: A Mediation Analysis for Epistemic Behavior in a Five-Year Longitudinal Study.",
+   "label": "T",
+   "alt_eingeschlossen": true
+  },
+  {
+   "pmcid": "PMC11627452",
+   "titel": "Five-year neurodevelopmental assessment of extremely preterm or extremely low birthweight infants: Association with school performance.",
+   "label": "F",
+   "alt_eingeschlossen": false
+  },
+  {
+   "pmcid": "PMC6963451",
+   "titel": "What We Know, Are Still Getting Wrong, and Have Yet to Learn about the Relationships among the SAT, Intelligence and Achievement.",
+   "label": "T",
+   "alt_eingeschlossen": false
+  }
+ ]
+}
