@@ -1,0 +1,196 @@
+{
+ "zielzeilen": [
+  {
+   "source_id": "pmc:PMC9465416",
+   "outcome": "Academic Achievement (AA)",
+   "comparison": "AA and IQ",
+   "r": 0.18,
+   "n": 212,
+   "n_quelle": "abstract",
+   "zitat": "AA had a significant relationship with IQ ( r = 0.18, p < 0.01), the overall EQ ( r = 0.12, p < 0.05), and its general mood subconstruct ( r = 0.12, p < 0.05), and the auditory subconstruct of ESQ ( r"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT written calculation",
+   "comparison": "IQ vs AC-MT written calculation",
+   "r": 0.22,
+   "n": 82,
+   "n_quelle": "abstract",
+   "zitat": "|12. AC-MT written calculation|0.04|0.22|−0.18|0.14|0.06|−0.2|0.05|−0.29|0.23|0.37|0.11|---| | | | | | | | | |"
+  },
+  {
+   "source_id": "pmc:PMC5175510",
+   "outcome": "Mid-year Arabic score",
+   "comparison": "IQ percentile vs Mid-year Arabic scores",
+   "r": 0.299,
+   "n": 407,
+   "n_quelle": "zeile",
+   "zitat": "|IQ|IQ percentile|0.299 **|0.186 **"
+  },
+  {
+   "source_id": "pmc:PMC9036222",
+   "outcome": "Secondary academic performance (GPA)",
+   "comparison": "Cognitive ability (T1) vs. Secondary academic performance (T3)",
+   "r": 0.39,
+   "n": 1964,
+   "n_quelle": "abstract",
+   "zitat": "Secondary academic performance obtained at T3 was significantly predicted by both cognitive ability and curiosity, with a larger correlation coefficient for the former compared to the latter ( r = 0.3"
+  },
+  {
+   "source_id": "pmc:PMC13230833",
+   "outcome": "T2 academic performance",
+   "comparison": "T2 cognitive abilities vs T2 academic performance",
+   "r": 0.439,
+   "n": 221,
+   "n_quelle": "abstract",
+   "zitat": "|T2 academic performance|64.44|22.06|0.315**|− 0.166*|0.439*|1"
+  }
+ ],
+ "usable": [
+  {
+   "source_id": "pmc:PMC9465416",
+   "r": 0.18,
+   "n": 212,
+   "scale": "fisher_z"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "r": 0.22,
+   "n": 82,
+   "scale": "fisher_z"
+  },
+  {
+   "source_id": "pmc:PMC5175510",
+   "r": 0.299,
+   "n": 407,
+   "scale": "fisher_z"
+  },
+  {
+   "source_id": "pmc:PMC9036222",
+   "r": 0.39,
+   "n": 1964,
+   "scale": "fisher_z"
+  },
+  {
+   "source_id": "pmc:PMC13230833",
+   "r": 0.439,
+   "n": 221,
+   "scale": "fisher_z"
+  }
+ ],
+ "refused": [],
+ "k": 5,
+ "pool_z": null,
+ "ci": [
+  0.2297258828098292,
+  0.43626864274065325
+ ],
+ "pool_r": {
+  "k": 5,
+  "r": 0.3212113741838811,
+  "ci_low": 0.22576822330057783,
+  "ci_high": 0.41054675983222744,
+  "hksj_low": 0.1834719799493154,
+  "hksj_high": 0.4465809227427355,
+  "skala": "Fisher-z, zurueck nach r (tanh)"
+ },
+ "i2": 74.97481784763959,
+ "verworfen": [
+  [
+   "Outcome nennt nicht die Frage",
+   84
+  ],
+  [
+   "Effekttyp 'beta' im Beobachtungspfad nicht poolbar",
+   36
+  ],
+  [
+   "Korrelation nennt die Exposition nicht",
+   24
+  ],
+  [
+   "Effekttyp 'mean_diff' im Beobachtungspfad nicht poolbar",
+   16
+  ],
+  [
+   "Effekttyp 'd' im Beobachtungspfad nicht poolbar",
+   11
+  ],
+  [
+   "Effekttyp 'other' im Beobachtungspfad nicht poolbar",
+   7
+  ]
+ ],
+ "iq_r_zeilen_verworfen": [
+  {
+   "source_id": "pmc:PMC9036222",
+   "outcome": "Cognitive ability and curiosity correlation",
+   "comparison": "Bivariate correlation T1",
+   "r": 0.27,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT accuracy",
+   "comparison": "IQ vs AC-MT accuracy",
+   "r": 0.22,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT accuracy",
+   "comparison": "IQ vs. AC-MT accuracy",
+   "r": 0.22,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT number knowledge",
+   "comparison": "IQ vs AC-MT number knowledge",
+   "r": 0.24,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT number knowledge",
+   "comparison": "IQ vs. AC-MT number knowledge",
+   "r": 0.24,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT speed",
+   "comparison": "IQ vs AC-MT speed",
+   "r": 0.23,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and AC-MT speed",
+   "comparison": "IQ vs. AC-MT speed",
+   "r": 0.23,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and BDE",
+   "comparison": "IQ vs. BDE",
+   "r": 0.13,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and Battery for Developmental Dyscalculia (BDE)",
+   "comparison": "IQ vs Battery for Developmental Dyscalculia",
+   "r": 0.13,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  },
+  {
+   "source_id": "pmc:PMC7589140",
+   "outcome": "Correlation between IQ and Visual-motor integration tot",
+   "comparison": "IQ vs. Visual-motor integration tot",
+   "r": 0.25,
+   "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+  }
+ ]
+}

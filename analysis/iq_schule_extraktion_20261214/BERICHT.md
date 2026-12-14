@@ -313,3 +313,66 @@ in Mehrebenenmodellen) und „at the national level“. Der Grund steht in
 - **Messskript angeglichen:** `relevanz_abnahme.py` rechnete die Eignung mit
   der alten Bedingung (nur Übersicht). Es nutzt jetzt wie der Gatekeeper das
   Feld `grund`.
+
+## Nachtrag 6: Lauf 20261214_223217 (27B) und Zieltor v2 (vorregistriert, dbb22f1)
+
+**Lauf:** Modell `hessian.ai/Qwen3.8-27B`, übernommen aus den
+Studio-Einstellungen.
+
+- **Kandidaten:** 145, aus der engen Abfrage (61 Treffer) und der
+  Zweitabfrage (480 Treffer, davon 84 Datensätze).
+- **Gelesen:** Top 20.
+- **Extrahiert:** 199 Zeilen, davon 69 r. Kein Fehlschlag beim Lesen.
+- **Pool:** keiner. Der Lauf wartet im Hybridmodus auf die Review.
+
+Nachgerechnet auf einer DB-Kopie: Das Modell hat die IQ-Korrelationen
+gelesen. Verloren gingen sie danach im Code:
+
+- 24 r-Zeilen ohne n
+- Leistungstests (AC-MT, Lesen) nicht als Outcome erkannt
+- ein Fehlgriff: bei PMC13230833 lief die Exposition über das Zitat statt
+  über die Variablen
+
+**Zieltor v2:**
+
+1. Die Exposition wird nur in Outcome und Vergleich der Zeile geprüft,
+   anhand der Phrasen der Expositionsfamilie.
+2. Standardisierte Leistungstests zählen als Schulleistung. Das hat der
+   Nutzer entschieden.
+3. Fehlt n in der Zeile, wird es aus Titel und Abstract übernommen, aber
+   nur bei einem einzigen eindeutigen Wert. Es wird als `reported` mit
+   `n_quelle = abstract` markiert. `pooling.py` bleibt unverändert.
+
+**Probe** (`zieltor_v2_probe.py`, In-Sample, deskriptiv):
+
+| Studie | Zeile | r | n (Herkunft) |
+|---|---|---|---|
+| PMC9465416 | IQ ↔ academic achievement | 0,18 | 212 (Abstract) |
+| PMC7589140 | IQ ↔ AC-MT written calculation | 0,22 | 82 (Abstract) |
+| PMC5175510 | IQ percentile ↔ Mid-year Arabic | 0,299 | 407 (Zeile) |
+| PMC9036222 | Cognitive ability T1 ↔ GPA T3 | 0,39 | 1964 (Abstract) |
+| PMC13230833 | Cognitive abilities ↔ academic performance | 0,439 | 221 (Abstract) |
+
+Ergebnis: **k = 5, r = 0,32** (REML 0,23–0,41; HKSJ 0,18–0,45), I² = 75 %.
+
+Muss-Kriterien:
+
+- Alle 4 übernommenen n stehen wörtlich im Abstract.
+- Alle 5 Zeilen nennen IQ oder kognitive Fähigkeit als Variable.
+- Die beiden Matrixwerte habe ich am Tabellenkopf geprüft: Spalte 2 = IQ
+  bzw. Spalte 3 = cognitive abilities.
+- Keine Quarantänezeile ist im Pool.
+
+Einschränkungen:
+
+- **In-Sample:** Die Regeln entstanden an diesem Lauf.
+- **Gesamt-N statt Paar-N:** Das Abstract-N ist die Gesamtstichprobe. Für
+  das Korrelationspaar kann es kleiner sein (PMC9036222 hat drei Wellen über
+  fünf Jahre), dann ist der Standardfehler zu klein.
+- **Heterogene Populationen:** darunter Frühgeborene (PMC7589140),
+  Kinder mit hohem BMI (PMC13230833) und Studierende (PMC9465416).
+- **Zeilenwahl je Studie deterministisch:** Bei PMC7589140 fiel sie auf
+  written calculation (0,22), nicht auf reading comprehension (0,28).
+- **Folge der Phrasenregel:** Eine Aggregatzeile mit „State cognitive
+  ability“ besteht jetzt das Zeilentor. Solche Studien hält nur die
+  Auswahlregel `_AGGREGAT` fern.
