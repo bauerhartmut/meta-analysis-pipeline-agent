@@ -1260,6 +1260,12 @@ class _Server(ThreadingHTTPServer):
     daemon_threads = True
 
 
+# Name des PCs im eigenen Tailnet. Der Zugriff von aussen laeuft ueber
+# `tailscale serve`; das Studio bindet weiterhin nur an 127.0.0.1.
+# Siehe docs/studio_zugriff.md.
+TAILNET_HOST = "desktop-kajfm1n.tail74c3b0.ts.net"
+
+
 def starte(host: str = "127.0.0.1", port: int = 8765, *,
            blockierend: bool = True, basis=None, secrets_pfad=None,
            log: Callable[[str], None] = print) -> dict:
@@ -1277,6 +1283,8 @@ def starte(host: str = "127.0.0.1", port: int = 8765, *,
     echter_port = int(server.server_address[1])
     url = "http://%s:%d/" % (server.server_address[0], echter_port)
     log("Meta-Analysis Studio: %s" % url)
+    log("Von aussen (Tailnet): https://%s/ - nach 'tailscale serve --bg %d'"
+        % (TAILNET_HOST, echter_port))
     ergebnis = {"url": url, "port": echter_port, "offen": True}
     if blockierend:
         try:
