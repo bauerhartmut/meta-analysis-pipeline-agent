@@ -1802,8 +1802,19 @@ async def run_autonomous_meta_analysis(
     # gleichzeitig laufen.
     beobachtend = _beobachtend(begriffe)
     zu_laden = [e for e in geprueft if e["vorpruefung"] == "pruefen"]
+    # Volltexte frueherer Laeufe desselben Projekts zuerst (gleicher Artikel,
+    # kein Abruf); danach Abruf mit Nachlauf fuer Fehlschlaege.
+    fremde_caches = sorted(p for p in verzeichnis.parent.glob("*/fulltext")
+                           if p.resolve() != volltexte.resolve())
     geholt_alle = literature.hole_volltexte(
-        [e.get("pmcid") or "" for e in zu_laden], volltexte)
+        [e.get("pmcid") or "" for e in zu_laden], volltexte,
+        cache_ordner=fremde_caches, log=log)
+    herkunft = {}
+    for g in geholt_alle.values():
+        k = ("nachlauf" if g.get("nachlauf") and not g.get("fehler")
+             else g.get("herkunft") or ("fehler" if g.get("fehler") else "abruf"))
+        herkunft[k] = herkunft.get(k, 0) + 1
+    log("Volltexte: %s" % ", ".join("%s %d" % kv for kv in sorted(herkunft.items())))
     for eintrag in zu_laden:
         geholt = geholt_alle.get(eintrag.get("pmcid") or "") or {
             "fehler": "kein Abrufergebnis"}

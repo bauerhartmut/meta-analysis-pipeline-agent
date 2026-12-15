@@ -21,6 +21,7 @@ import json
 import logging
 import random
 import re
+import shutil
 import time
 import urllib.error
 import urllib.parse
@@ -45,6 +46,13 @@ GESAMT_SEKUNDEN = 60.0
 MAX_VERSUCHE = 5
 BACKOFF_SEKUNDEN = (2.0, 5.0, 12.0, 25.0)
 PARALLEL = 4
+# Nachlauf fuer gescheiterte Volltexte: nach einer Pause einzeln und mit
+# laengeren Zeitlimits. Europe PMC faellt teils laenger aus, als die fuenf
+# schnellen Versuche von `abrufen` abdecken (Lauf 20261215_103159: 45
+# Volltexte mit Timeout/502).
+NACHLAUF_PAUSE = 30.0
+NACHLAUF_SOCKET = 30.0
+NACHLAUF_GESAMT = 120.0
 WIEDERHOLBAR = frozenset({429, 500, 502, 503, 504})
 
 # Woerter, die in einer Suchabfrage nichts unterscheiden.
@@ -1125,11 +1133,38 @@ def screening_regel(kandidat: dict, begriffe: Dict[str, List[str]]
     return "pruefen", ""
 
 
-def hole_volltext(pmcid: str, ordner: Path) -> Dict:
+def _aus_fremdem_cache(pmcid: str, ziel: Path,
+                       cache_ordner: Sequence[Path]) -> bool:
+    """Volltext aus einem anderen Lauf desselben Projekts uebernehmen.
+
+    Kopiert wird nur ein Text ueber 5000 Zeichen (dieselbe Schwelle wie der
+    eigene Cache), dazu das XML, wenn vorhanden. Der Artikel ist derselbe;
+    der Lauf spart den Abruf und haengt nicht an der Verfuegbarkeit der API.
+    """
+    for ordner in cache_ordner or []:
+        quelle = Path(ordner)
+        if quelle.resolve() == ziel.resolve():
+            continue
+        txt = quelle / ("%s.txt" % pmcid)
+        if txt.exists() and txt.stat().st_size > 5000:
+            shutil.copy2(txt, ziel / txt.name)
+            xml = quelle / ("%s.xml" % pmcid)
+            if xml.exists():
+                shutil.copy2(xml, ziel / xml.name)
+            return True
+    return False
+
+
+def hole_volltext(pmcid: str, ordner: Path,
+                  cache_ordner: Sequence[Path] = (),
+                  socket: float = SOCKET_SEKUNDEN,
+                  gesamt: float = GESAMT_SEKUNDEN) -> Dict:
     """Volltext-XML holen und als Text ablegen (gecacht, mit Grund bei Fehler).
 
     Ein vorhandener Text ueber 5000 Zeichen wird nicht erneut geladen: der
     Lauf soll wiederholbar sein, ohne die Quelle ein zweites Mal zu belasten.
+    `cache_ordner` sind die Volltextordner anderer Laeufe; ein Treffer dort
+    ersetzt den Abruf.
     """
     from ..coverage.manager import _xml_to_text
 
@@ -1137,14 +1172,19 @@ def hole_volltext(pmcid: str, ordner: Path) -> Dict:
     ziel.mkdir(parents=True, exist_ok=True)
     txt = ziel / ("%s.txt" % pmcid)
     xml_pfad = ziel / ("%s.xml" % pmcid)
+    uebernommen = False
+    if not (txt.exists() and txt.stat().st_size > 5000):
+        uebernommen = _aus_fremdem_cache(pmcid, ziel, cache_ordner)
     if txt.exists() and txt.stat().st_size > 5000:
         return {"pmcid": pmcid, "text": txt.read_text(encoding="utf-8"),
                 "pfad": str(txt), "zeichen": txt.stat().st_size,
-                "fehler": "", "aus_cache": True}
+                "fehler": "", "aus_cache": True,
+                "herkunft": "anderer_lauf" if uebernommen else "cache"}
     try:
         if not xml_pfad.exists():
             xml_pfad.write_bytes(abrufen("%s/%s/fullTextXML" % (EPMC_REST,
-                                                               pmcid)))
+                                                               pmcid),
+                                         timeout=socket, gesamt_limit=gesamt))
         text = _xml_to_text(xml_pfad.read_text(encoding="utf-8",
                                                errors="replace"))
     except Exception as exc:
@@ -1160,7 +1200,39 @@ def hole_volltext(pmcid: str, ordner: Path) -> Dict:
 
 
 def hole_volltexte(pmcids: Sequence[str], ordner: Path,
-                    max_workers: int = PARALLEL) -> Dict[str, Dict]:
+                    max_workers: int = PARALLEL,
+                    cache_ordner: Sequence[Path] = (),
+                    nachlauf_pause: float = NACHLAUF_PAUSE,
+                    log=None) -> Dict[str, Dict]:
+    """Volltexte holen; gescheiterte Abrufe bekommen einen Nachlauf.
+
+    Nach der parallelen Runde werden Fehlschlaege nach `nachlauf_pause`
+    Sekunden einzeln und mit laengeren Zeitlimits erneut geholt. Das
+    Ergebnis traegt dann `nachlauf: True`.
+    """
+    ergebnis = _hole_volltexte_runde(pmcids, ordner, max_workers, cache_ordner)
+    offen = [k for k, v in ergebnis.items() if v.get("fehler")
+             and "zu kurz" not in str(v.get("fehler"))]
+    if offen:
+        if log:
+            log("Volltext-Nachlauf: %d Abrufe nach %.0f s erneut"
+                % (len(offen), nachlauf_pause))
+        if nachlauf_pause > 0:
+            time.sleep(nachlauf_pause)
+        for pmcid in offen:
+            neu = hole_volltext(pmcid, ordner, cache_ordner,
+                                socket=NACHLAUF_SOCKET, gesamt=NACHLAUF_GESAMT)
+            neu["nachlauf"] = True
+            if neu.get("fehler"):
+                neu["fehler"] = "%s; Nachlauf: %s" % (
+                    ergebnis[pmcid].get("fehler"), neu["fehler"])
+            ergebnis[pmcid] = neu
+    return ergebnis
+
+
+def _hole_volltexte_runde(pmcids: Sequence[str], ordner: Path,
+                          max_workers: int = PARALLEL,
+                          cache_ordner: Sequence[Path] = ()) -> Dict[str, Dict]:
     """Mehrere Volltexte holen, bis zu `max_workers` gleichzeitig.
 
     Jeder Abruf oeffnet seine eigene Verbindung, deshalb braucht kein Thread
@@ -1175,11 +1247,12 @@ def hole_volltexte(pmcids: Sequence[str], ordner: Path,
         return ergebnis
     if max_workers <= 1 or len(kennungen) == 1:
         for pmcid in kennungen:
-            ergebnis[pmcid] = hole_volltext(pmcid, ordner)
+            ergebnis[pmcid] = hole_volltext(pmcid, ordner, cache_ordner)
         return ergebnis
     with ThreadPoolExecutor(max_workers=min(int(max_workers), len(kennungen))) \
             as pool:
-        auftraege = {pool.submit(hole_volltext, pmcid, ordner): pmcid
+        auftraege = {pool.submit(hole_volltext, pmcid, ordner, cache_ordner):
+                     pmcid
                      for pmcid in kennungen}
         for auftrag in as_completed(auftraege):
             pmcid = auftraege[auftrag]
