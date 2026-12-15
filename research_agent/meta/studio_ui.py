@@ -579,6 +579,11 @@ function zeigeStrategie(s) {
       .filter(f => (begriffe[f] || []).length)
       .map(f => namen[f] + ": " + begriffe[f].join(", ")).join("  ·  ");
   }
+  for (const f of ["population", "intervention", "comparison", "outcome"]) {
+    const feld = $("b-" + f);
+    if (feld && document.activeElement !== feld)
+      feld.value = (begriffe[f] || []).join(", ");
+  }
   if ($("strat-eng")) $("strat-eng").textContent = s.query_eng || "";
   if ($("strat-weit")) $("strat-weit").textContent = s.query_weit || "";
   if (!s.query_eng) {
@@ -634,6 +639,22 @@ async function zeigeProjekt(slug) {
         uebersetzt deine deutsche These und PICO. Der erste Begriff je Feld ist
         der Primaerbegriff, weitere sind Synonyme.</div>
       <div class="klein" id="strat-begriffe"></div>
+      <details id="eigene-begriffe" style="margin:.4rem 0">
+        <summary>Suchbegriffe selbst festlegen</summary>
+        <div class="hinweis">Englisch, kommagetrennt; der erste Begriff je Feld
+          ist der Primaerbegriff. Phrasen bleiben zusammen. Alle Felder leeren
+          und uebernehmen = wieder automatisch ableiten.</div>
+        <div class="grid">
+          <div><label>Population</label><input type="text" id="b-population"></div>
+          <div><label>Intervention / Exposition</label><input type="text" id="b-intervention"></div>
+          <div><label>Comparison</label><input type="text" id="b-comparison"></div>
+          <div><label>Outcome</label><input type="text" id="b-outcome"></div>
+        </div>
+        <div class="reihe" style="margin-top:.4rem">
+          <button class="btn" id="btn-begriffe">Begriffe uebernehmen</button>
+          <span class="hinweis" id="begriffe-info"></span>
+        </div>
+      </details>
       <label>Enge Query (Stufe 1)</label>
       <div class="query" id="strat-eng"></div>
       <label>Erweiterte Synonym-Query (Stufe 2)</label>
@@ -704,6 +725,20 @@ async function zeigeProjekt(slug) {
   };
 
   zeigeStrategie(d.suchstrategie);
+
+  if ($("btn-begriffe")) $("btn-begriffe").onclick = async () => {
+    const info = $("begriffe-info");
+    const begriffe = {};
+    for (const f of ["population", "intervention", "comparison", "outcome"])
+      begriffe[f] = $("b-" + f).value;
+    try {
+      const s = await api(`/api/projekte/${encodeURIComponent(slug)}/begriffe`, {
+        method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({begriffe})});
+      zeigeStrategie(s);
+      info.textContent = "Uebernommen. Jetzt Trefferzahl pruefen.";
+    } catch (fehler) { info.textContent = fehler.message; }
+  };
 
   if ($("btn-vorschau")) $("btn-vorschau").onclick = async () => {
     const info = $("vorschau-info");
@@ -1096,6 +1131,12 @@ def _handler_klasse(studio: _Studio):
                     if aktion == "abbrechen":
                         status = projects.lauf_status(kennung, basis)
                         self._json(_beende_pause(status))
+                        return
+                    if aktion == "begriffe":
+                        daten = self._rumpf()
+                        self._json(projects.setze_eigene_begriffe(
+                            kennung, daten.get("begriffe") if isinstance(
+                                daten.get("begriffe"), dict) else {}, basis))
                         return
                     if aktion == "suchvorschau":
                         self._json(_suchvorschau(kennung, basis))
