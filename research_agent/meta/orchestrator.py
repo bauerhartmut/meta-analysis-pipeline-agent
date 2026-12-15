@@ -494,6 +494,87 @@ def _n_aus_quelle(text: str) -> Optional[int]:
     return werte.pop() if len(werte) == 1 else None
 
 
+# Tabellenregel fuer n (tabellen_n_vorregistrierung.md): deaktiviert, bis
+# die Out-of-Sample-Abnahme vorliegt; die In-Sample-Abnahme verfehlte ihr
+# Muss-Kriterium (tabellen_n_abnahme.json).
+TABELLEN_N_AKTIV = False
+
+
+def _ganzzahl(zelle: str) -> Optional[int]:
+    roh = str(zelle or "").strip().replace(",", "")
+    return int(roh) if roh.isdigit() else None
+
+
+def _koeffizient(zelle: str) -> Optional[Tuple[float, int]]:
+    """Gedruckter Koeffizient einer Zelle: (Betrag, Nachkommastellen)."""
+    roh = str(zelle or "").replace("*", "").replace("\u2212", "-").strip()
+    m = re.fullmatch(r"-?(\d*)\.(\d+)", roh)
+    if not m:
+        return None
+    return abs(float(roh)), len(m.group(2))
+
+
+def _n_aus_tabelle(volltext: str, quote_start, effekt) -> Optional[Tuple[int, str]]:
+    """Fallzahl einer r-Zeile aus ihrer Pipe-Tabelle (vorregistriert).
+
+    Stufe `tabelle_paar`: min(Zeilen-N, Spalten-N), wenn der Partner der
+    r-Zelle eindeutig ist; Stufe `tabelle_zeile`: Zeilen-N als Obergrenze.
+    Jede Mehrdeutigkeit ergibt None (der Abstract-Fallback folgt).
+    """
+    try:
+        start = int(quote_start)
+        r = abs(float(effekt))
+    except (TypeError, ValueError):
+        return None
+    if not volltext or start < 0 or start >= len(volltext):
+        return None
+    zeilen = volltext.split("\n")
+    pos, idx = 0, -1
+    for i, z in enumerate(zeilen):
+        if pos <= start <= pos + len(z):
+            idx = i
+            break
+        pos += len(z) + 1
+    if idx < 0 or not zeilen[idx].lstrip().startswith("|"):
+        return None
+    oben = idx
+    while oben > 0 and zeilen[oben - 1].lstrip().startswith("|"):
+        oben -= 1
+    unten = idx
+    while unten + 1 < len(zeilen) and zeilen[unten + 1].lstrip().startswith("|"):
+        unten += 1
+    if oben == idx:
+        return None                       # die Fundzeile ist selbst der Kopf
+    zellen = lambda z: z.strip().split("|")
+    kopf = zellen(zeilen[oben])
+    n_spalten = [i for i, c in enumerate(kopf) if c.strip() in ("N", "n")]
+    if len(n_spalten) != 1:
+        return None
+    ns = n_spalten[0]
+    fund = zellen(zeilen[idx])
+    n_zeile = _ganzzahl(fund[ns]) if ns < len(fund) else None
+    if not n_zeile or n_zeile < 4:
+        return None
+    r_zellen = []
+    for i, c in enumerate(fund):
+        if i == ns or i < 2:
+            continue
+        k = _koeffizient(c)
+        if k is not None and round(r, k[1]) == round(k[0], k[1]):
+            r_zellen.append(i)
+    if len(r_zellen) == 1 and r_zellen[0] < len(kopf):
+        j = kopf[r_zellen[0]].strip()
+        if j.isdigit():
+            partner = [zellen(zeilen[i]) for i in range(oben + 1, unten + 1)
+                       if re.match(r"\s*%s\s*[:.]" % j,
+                                   (zellen(zeilen[i]) + ["", ""])[1])]
+            if len(partner) == 1 and ns < len(partner[0]):
+                n_partner = _ganzzahl(partner[0][ns])
+                if n_partner and n_partner >= 4:
+                    return min(n_zeile, n_partner), "tabelle_paar"
+    return n_zeile, "tabelle_zeile"
+
+
 def _expositionsmuster_zeile(begriffe: Optional[Dict]):
     """Exposition fuer die Variablenpruefung einer Korrelationszeile.
 
@@ -641,8 +722,27 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
             # Arme traegt nur die Zeile den Vergleich.
             if (str(row.get("effect_type") or "").lower() == "r"
                     and not row.get("n")):
+                # Vorrang: n aus der Tabelle der Zeile, dann das Abstract
+                # (tabellen_n_vorregistrierung.md).
+                volltext_r = ""
+                try:
+                    text_id = row.get("source_text_id") or ""
+                    if not text_id:
+                        sq = db.get_source_text_for_source(
+                            row.get("source_id") or "")
+                        text_id = (sq or {}).get("id", "")
+                    volltext_r = (db.read_source_text(text_id) or ""
+                                  if text_id else "")
+                except AttributeError:
+                    volltext_r = ""        # DB ohne Volltextzugriff
+                tab = (_n_aus_tabelle(volltext_r, row.get("quote_start"),
+                                      row.get("effect"))
+                       if TABELLEN_N_AKTIV else None)
                 n_quelle = _n_aus_quelle(quelle)
-                if n_quelle:
+                if tab:
+                    row = dict(row, n=tab[0], n_source="reported",
+                               n_quelle=tab[1])
+                elif n_quelle:
                     # Gedruckte Gesamtstichprobe (`reported`); die Herkunft
                     # steht in `n_quelle`, pooling.py bleibt unberuehrt.
                     row = dict(row, n=n_quelle, n_source="reported",

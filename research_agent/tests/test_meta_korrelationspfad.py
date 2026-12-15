@@ -321,3 +321,42 @@ def test_review_n_feld_nur_fuer_korrelationen(monkeypatch):
     assert zeile["n"] == 10 and not zeile.get("korrigiert")
     # Ohne Handkorrektur reist kein n in die Korrekturen.
     assert O._korrekturen({"zeilen": [dict(_r_zeile(), korrigiert=True)]})["z1"]["n"] is None
+
+
+# --- Tabellenregel fuer n (tabellen_n_vorregistrierung.md) ---------------
+
+_MATRIX = ("Text davor.\n"
+           "| |N|1|2|3\n"
+           "|1: Cognitive ability (T1)|1940| | | \n"
+           "|2: Curiosity (T1)|1662|0.27 **| | \n"
+           "|3: Secondary GPA (T3)|421|0.39 **|0.20 **| \n"
+           "Text danach.")
+
+
+def _start(text, stueck):
+    return text.index(stueck)
+
+
+def test_tabelle_paar_nimmt_das_kleinere_n():
+    assert O._n_aus_tabelle(_MATRIX, _start(_MATRIX, "|3: Secondary"), 0.39) \
+        == (421, "tabelle_paar")
+    # Partner Zeile 1 hat 1940, Zeile 2 hat 1662: min mit 421 bleibt 421;
+    # umgekehrt bestimmt der Partner das n.
+    assert O._n_aus_tabelle(_MATRIX, _start(_MATRIX, "|2: Curiosity"), 0.27) \
+        == (1662, "tabelle_paar")
+
+
+def test_tabelle_mehrdeutiger_r_wert_gibt_obergrenze():
+    text = _MATRIX.replace("0.20 **", "0.39 **")
+    assert O._n_aus_tabelle(text, _start(text, "|3: Secondary"), 0.39) \
+        == (421, "tabelle_zeile")
+
+
+def test_tabelle_abstiniert_ohne_eindeutige_n_spalte():
+    ohne = _MATRIX.replace("| |N|", "| |M|")
+    assert O._n_aus_tabelle(ohne, _start(ohne, "|3: Secondary"), 0.39) is None
+    doppelt = _MATRIX.replace("| |N|1|2|3", "| |N|n|2|3")
+    assert O._n_aus_tabelle(doppelt, _start(doppelt, "|3: Secondary"), 0.39) is None
+    # Zitat im Fliesstext: keine Tabellenzeile, keine Tabellenregel.
+    assert O._n_aus_tabelle(_MATRIX, 0, 0.39) is None
+    assert O._n_aus_tabelle(_MATRIX, _start(_MATRIX, "| |N|"), 0.39) is None
