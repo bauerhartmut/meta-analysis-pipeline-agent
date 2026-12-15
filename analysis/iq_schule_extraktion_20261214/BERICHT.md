@@ -471,3 +471,25 @@ Nachstellung mit dem Ersatzszenario „eng“.
 
 **Einordnung.** Beide Regeln sind an diesen Läufen entstanden. Die Abnahme
 ist deskriptiv. Erst ein neuer Lauf ist eine Prüfung an neuen Daten.
+
+## Nachtrag 9: Volltextabruf mit Lauf-Cache und Nachlauf (15.12.2026)
+
+**Ausgangslage:** `abrufen` versucht jeden Abruf bereits bis zu 5-mal, mit
+Backoff 2/5/12/25 s, zusammen etwa 45 s. Der Ausfall bei Europe PMC hielt
+länger an. Im 397B-Lauf fehlten 47 Volltexte, im 27B-Lauf 22.
+
+**Neu:**
+- **Cache über Läufe.** Vor dem Abruf sucht der Lauf den Text in den
+  `fulltext/`-Ordnern früherer Läufe desselben Projekts. Übernommen wird
+  er nur ab 5000 Zeichen, dieselbe Schwelle wie beim eigenen Cache. Das
+  Ergebnis trägt dann `herkunft = anderer_lauf`.
+- **Nachlauf.** Gescheiterte Abrufe werden nach 30 s Pause einzeln
+  wiederholt, mit Zeitlimit 30 s je Lesevorgang und 120 s gesamt. Scheitert
+  auch der Nachlauf, nennt der Fehler beide Gründe.
+- **Log.** Der Lauf meldet die Herkunft der Volltexte: Cache, anderer Lauf,
+  Abruf, Nachlauf oder Fehler.
+
+**Nachgerechnet:** Der Cache hätte im 397B-Lauf 43 der 47 fehlenden
+Volltexte übernommen.
+
+**Tests:** 5 neue, volle Suite 2184 bestanden, 2 übersprungen.
