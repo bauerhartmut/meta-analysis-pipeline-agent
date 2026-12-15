@@ -65,7 +65,9 @@ def main() -> None:
                             "beobachtung")
     db = Database(str(db_pfad))
     review.init(db)
-    vorpruefung = O._standardisierte(db, begriffe, quellen)
+    # Wie im echten Lauf: pruefe_zeilen liefert usable + armpruefung.
+    vorpruefung = asyncio.run(O.pruefe_zeilen(db, topic, begriffe, quellen,
+                                              llm=None, pico=pico))
     berichte = ZIEL / "berichte"
     zustand = O._review_zustand(db, ZIEL, topic, frage, pico, {}, geprueft, [],
                                 quellen, begriffe, vorpruefung, [])
@@ -76,13 +78,14 @@ def main() -> None:
     protokoll = O._protokoll_text(frage, pico, "", design="beobachtung")
 
     def bei_freigabe() -> dict:
-        entscheidungen = review.lade_entscheidungen(db, topic)
-        erg = asyncio.run(O.finalisiere(
+        # Wie im echten Lauf: Entscheidungen lesen, Korrekturen (auch n)
+        # erneut durch die Gates schicken, dann poolen (_nach_freigabe).
+        erg = asyncio.run(O._nach_freigabe(
             db, ZIEL, berichte, None, False, topic=topic, forschungsfrage=frage,
             pico=pico, query="", suchstring={}, suchergebnis={}, geprueft=geprueft,
-            gewaehlt=[], geeignet=[], kandidaten=[], begriffe=begriffe, quellen=quellen,
-            stats={}, retries=[], protokoll=protokoll, quarantaene=[],
-            vorpruefung=vorpruefung, modus="hybrid", entscheidungen=entscheidungen))
+            gewaehlt=[], geeignet=[], kandidaten=[], begriffe=begriffe,
+            quellen=quellen, stats={}, retries=[], protokoll=protokoll,
+            quarantaene=[], vorpruefung=vorpruefung))
         return {"status": review.STATUS_FERTIG, "gepoolt": erg.get("gepoolt"),
                 "g": erg.get("g"), "blocker": erg.get("blocker"),
                 "manuskript": (erg.get("dateien") or {}).get("manuskript")}
