@@ -493,3 +493,31 @@ länger an. Im 397B-Lauf fehlten 47 Volltexte, im 27B-Lauf 22.
 Volltexte übernommen.
 
 **Tests:** 5 neue, volle Suite 2184 bestanden, 2 übersprungen.
+
+## Nachtrag 10: Finaler Lauf 20261215_115030 (27B), finalisiert 12:47 UTC+1
+
+Details: `lauf_final_pruefung.md`.
+
+**Review durch den Nutzer:**
+- 4 Zeilen wurden freigegeben.
+- PMC9036222 wurde korrigiert auf n = 421 (`hand`).
+- Ergebnis (k = 5): r = **0,298**, 95 %-KI (HKSJ) 0,195–0,395, I² = 51,5 %.
+- Die unabhängige Gegenrechnung in R `metafor` stimmt überein; die größte
+  Abweichung ist 2,9e-06.
+
+**Einschränkung:** Zwei der fünf gepoolten Zeilen sind nach der Prüfung
+gegen den Volltext fehlerhaft. Finalisiert wurde vor der Prüfempfehlung.
+- **PMC13230833, r = 0,306:** körperliche Aktivität ↔ kognitive Fähigkeit,
+  also nicht IQ ↔ Schulleistung.
+- **PMC12470879, r = 0,31:** Teilgruppe mit Migrationshintergrund
+  (n ≈ 375), gepoolt mit dem n der Gesamtstichprobe (695).
+- Ohne diese beiden Zeilen (k = 3): r = 0,278, HKSJ −0,04 bis 0,54.
+  Gerechnet ist das mit dem Pooling-Modul auf denselben Werten, nicht im
+  Lauf.
+
+**Lücken für eine künftige Vorregistrierung:**
+1. Das Zieltor prüft nicht, ob die Exposition eine der beiden
+   korrelierten Variablen ist.
+2. Schulfachnoten fehlen im Outcome-Tor („Mid-year Arabic score“). Die
+   Benennung durch das Modell schwankt zwischen Läufen.
+3. Ein Teilgruppen-r wird mit dem Gesamt-n kombiniert.
