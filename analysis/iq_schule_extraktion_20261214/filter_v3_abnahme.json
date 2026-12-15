@@ -1,0 +1,565 @@
+{
+  "alt_commit": "869bcce",
+  "laeufe": {
+    "27B_223217": {
+      "deterministisch": {
+        "ohne_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC7589140",
+              0.22,
+              82,
+              "abstract"
+            ],
+            [
+              "pmc:PMC5175510",
+              0.299,
+              407,
+              "zeile"
+            ],
+            [
+              "pmc:PMC9036222",
+              0.39,
+              1964,
+              "abstract"
+            ],
+            [
+              "pmc:PMC13230833",
+              0.439,
+              221,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [],
+          "zitatrand": []
+        },
+        "mit_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC7589140",
+              0.22,
+              82,
+              "abstract"
+            ],
+            [
+              "pmc:PMC5175510",
+              0.299,
+              407,
+              "zeile"
+            ],
+            [
+              "pmc:PMC9036222",
+              0.39,
+              1964,
+              "abstract"
+            ],
+            [
+              "pmc:PMC13230833",
+              0.439,
+              221,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [],
+          "zitatrand": [
+            {
+              "id": "a90102dc1389",
+              "source_id": "pmc:PMC7589140",
+              "start": 23809,
+              "zitat": "14. AC-MT accuracy|−0.22|0.22|−0.06|0.53 **|0.06|0.31|0.44 *|0.33|0.52 *|0.52 *|0.42 *|0.28|0.69 **|---"
+            },
+            {
+              "id": "75c0835e2d24",
+              "source_id": "pmc:PMC7589140",
+              "start": 23809,
+              "zitat": "14. AC-MT accuracy|−0.22|0.22|−0.06|0.53 **|0.06|0.31|0.44 *|0.33|0.52 *|0.52 *|0.42 *|0.28|0.69 **|---"
+            },
+            {
+              "id": "c2471e06189a",
+              "source_id": "pmc:PMC7589140",
+              "start": 23693,
+              "zitat": "13. AC-MT number knowledge|−0.31|0.24|0.03|0.32|0.1|0.14|0.41 *|0.04|0.41|0.52 *|0.02|0.45 *|---"
+            },
+            {
+              "id": "bd67dfe5d9e3",
+              "source_id": "pmc:PMC7589140",
+              "start": 23930,
+              "zitat": "15. AC-MT speed|−0.02|0.23|−0.21|0.26|−0.11|0.02|−0.02|−0.03|0.45 *|0.24|0.2|0.49 *|0.36|0.42 *|---"
+            },
+            {
+              "id": "0cfbbee986c7",
+              "source_id": "pmc:PMC7589140",
+              "start": 23930,
+              "zitat": "15. AC-MT speed|−0.02|0.23|−0.21|0.26|−0.11|0.02|−0.02|−0.03|0.45 *|0.24|0.2|0.49 *|0.36|0.42 *|---"
+            },
+            {
+              "id": "6eff9a460101",
+              "source_id": "pmc:PMC7589140",
+              "start": 23581,
+              "zitat": "12. AC-MT written calculation|0.04|0.22|−0.18|0.14|0.06|−0.2|0.05|−0.29|0.23|0.37|0.11|---"
+            },
+            {
+              "id": "efb82deebd5d",
+              "source_id": "pmc:PMC7589140",
+              "start": 22815,
+              "zitat": "5. Reading text comprehension|0.04|0.28 *|0.29 *|0.30 **|---"
+            },
+            {
+              "id": "35665b090cfb",
+              "source_id": "pmc:PMC7589140",
+              "start": 22815,
+              "zitat": "5. Reading text comprehension|0.04|0.28 *|0.29 *|0.30 **|---"
+            }
+          ]
+        }
+      },
+      "eng": {
+        "ohne_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC7589140",
+              0.22,
+              82,
+              "abstract"
+            ],
+            [
+              "pmc:PMC5175510",
+              0.299,
+              407,
+              "zeile"
+            ]
+          ],
+          "interventionsfilter": [
+            "pmc:PMC11051028",
+            "pmc:PMC13230833",
+            "pmc:PMC13701648",
+            "pmc:PMC9036222"
+          ],
+          "zitatrand": []
+        },
+        "mit_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC7589140",
+              0.22,
+              82,
+              "abstract"
+            ],
+            [
+              "pmc:PMC5175510",
+              0.299,
+              407,
+              "zeile"
+            ],
+            [
+              "pmc:PMC9036222",
+              0.39,
+              1964,
+              "abstract"
+            ],
+            [
+              "pmc:PMC13230833",
+              0.439,
+              221,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [],
+          "zitatrand": [
+            {
+              "id": "a90102dc1389",
+              "source_id": "pmc:PMC7589140",
+              "start": 23809,
+              "zitat": "14. AC-MT accuracy|−0.22|0.22|−0.06|0.53 **|0.06|0.31|0.44 *|0.33|0.52 *|0.52 *|0.42 *|0.28|0.69 **|---"
+            },
+            {
+              "id": "75c0835e2d24",
+              "source_id": "pmc:PMC7589140",
+              "start": 23809,
+              "zitat": "14. AC-MT accuracy|−0.22|0.22|−0.06|0.53 **|0.06|0.31|0.44 *|0.33|0.52 *|0.52 *|0.42 *|0.28|0.69 **|---"
+            },
+            {
+              "id": "c2471e06189a",
+              "source_id": "pmc:PMC7589140",
+              "start": 23693,
+              "zitat": "13. AC-MT number knowledge|−0.31|0.24|0.03|0.32|0.1|0.14|0.41 *|0.04|0.41|0.52 *|0.02|0.45 *|---"
+            },
+            {
+              "id": "bd67dfe5d9e3",
+              "source_id": "pmc:PMC7589140",
+              "start": 23930,
+              "zitat": "15. AC-MT speed|−0.02|0.23|−0.21|0.26|−0.11|0.02|−0.02|−0.03|0.45 *|0.24|0.2|0.49 *|0.36|0.42 *|---"
+            },
+            {
+              "id": "0cfbbee986c7",
+              "source_id": "pmc:PMC7589140",
+              "start": 23930,
+              "zitat": "15. AC-MT speed|−0.02|0.23|−0.21|0.26|−0.11|0.02|−0.02|−0.03|0.45 *|0.24|0.2|0.49 *|0.36|0.42 *|---"
+            },
+            {
+              "id": "6eff9a460101",
+              "source_id": "pmc:PMC7589140",
+              "start": 23581,
+              "zitat": "12. AC-MT written calculation|0.04|0.22|−0.18|0.14|0.06|−0.2|0.05|−0.29|0.23|0.37|0.11|---"
+            },
+            {
+              "id": "efb82deebd5d",
+              "source_id": "pmc:PMC7589140",
+              "start": 22815,
+              "zitat": "5. Reading text comprehension|0.04|0.28 *|0.29 *|0.30 **|---"
+            },
+            {
+              "id": "35665b090cfb",
+              "source_id": "pmc:PMC7589140",
+              "start": 22815,
+              "zitat": "5. Reading text comprehension|0.04|0.28 *|0.29 *|0.30 **|---"
+            }
+          ]
+        }
+      }
+    },
+    "397B_103159": {
+      "deterministisch": {
+        "ohne_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC9036222",
+              0.39,
+              1964,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [],
+          "zitatrand": []
+        },
+        "mit_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC9036222",
+              0.39,
+              1964,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [],
+          "zitatrand": [
+            {
+              "id": "ecb7f7ef328e",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "f53a2f3bb518",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "59793dbca70b",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "29999be599a2",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "45d0ad333ce6",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "e3132da1458c",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "8d31060b27d5",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "fc529a6b3fef",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "0c74e4b559c1",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "cc17f2a97d78",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "d53a3cf6c954",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            },
+            {
+              "id": "aee339b76aeb",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            },
+            {
+              "id": "18f0a5f40a5e",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "bbf9fa205608",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "45141fa15fd1",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "3d4d6273eb26",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "0696b3b6a1c2",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "81c23d31b5ee",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "23e6479e2975",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            },
+            {
+              "id": "fc2c2bb8f3cd",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            }
+          ]
+        }
+      },
+      "eng": {
+        "ohne_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [
+            "pmc:PMC9036222"
+          ],
+          "zitatrand": []
+        },
+        "mit_regeln": {
+          "usable": [
+            [
+              "pmc:PMC9465416",
+              0.18,
+              212,
+              "abstract"
+            ],
+            [
+              "pmc:PMC9036222",
+              0.39,
+              1964,
+              "abstract"
+            ]
+          ],
+          "interventionsfilter": [],
+          "zitatrand": [
+            {
+              "id": "ecb7f7ef328e",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "f53a2f3bb518",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "59793dbca70b",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "29999be599a2",
+              "source_id": "pmc:PMC5175510",
+              "start": 14359,
+              "zitat": "IQ percentile|0.299 **|0.186 **"
+            },
+            {
+              "id": "45d0ad333ce6",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "e3132da1458c",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "8d31060b27d5",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "fc529a6b3fef",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "0c74e4b559c1",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "cc17f2a97d78",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "d53a3cf6c954",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            },
+            {
+              "id": "aee339b76aeb",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            },
+            {
+              "id": "18f0a5f40a5e",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "bbf9fa205608",
+              "source_id": "pmc:PMC5175510",
+              "start": 14448,
+              "zitat": "Attention scores|-0.449 **|-0.257 **"
+            },
+            {
+              "id": "45141fa15fd1",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "3d4d6273eb26",
+              "source_id": "pmc:PMC5175510",
+              "start": 14486,
+              "zitat": "Externalization scores|-0.414 **|-0.242 **"
+            },
+            {
+              "id": "0696b3b6a1c2",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "81c23d31b5ee",
+              "source_id": "pmc:PMC5175510",
+              "start": 14405,
+              "zitat": "Internalization scores|-0.49 **|-0.326 **"
+            },
+            {
+              "id": "23e6479e2975",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            },
+            {
+              "id": "fc2c2bb8f3cd",
+              "source_id": "pmc:PMC5175510",
+              "start": 14530,
+              "zitat": "Total psychosocial scores|-0.501 **|-0.305 **"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "vorbedingung_eng": {
+    "PMC9036222 scheitert ohne Regel 1 am Interventionsfilter (397B)": true
+  }
+}

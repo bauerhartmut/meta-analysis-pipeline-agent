@@ -420,3 +420,54 @@ lief auf der Laufkopie `20261214_223217_zieltor_v2`.
 - Quelle: `berichte/metaanalyse_volltext.md` der Kopie.
 - Offen: Der Methodenabsatz des Manuskripts nennt noch die
   2x2-Volltextprüfung. Das ist nur Text, die Zahlen sind nicht betroffen.
+
+## Nachtrag 8: Offline-Klärung nach dem 397B-Lauf, Filter v3 (vorregistriert, 869bcce)
+
+**Korrektur zu Nachtrag 6/7.** Das In-Sample-Ergebnis k = 5 (r = 0,318)
+hätte der echte Lauf so nicht geliefert.
+- Meine Proben nutzten als Quellentext Titel plus die ersten 4000 Zeichen
+  des Volltexts. Der echte Lauf nutzt Titel plus Abstract.
+- Im echten 27B-Lauf blockierte der Interventionsfilter auf Studienebene
+  vier Studien: PMC9036222, PMC13230833, PMC11051028 und PMC13701648. Zwei
+  davon (PMC9036222 und PMC13230833) sind Teil des k = 5-Pools.
+- Ihre Abstracts sagen „cognitive ability“, nicht „IQ“.
+- Die Nachstellung mit echten Abstracts (Europe PMC) und engen Begriffen
+  reproduziert beide echten Läufe exakt (`filter_v3_abnahme.json`).
+
+**(c) Abweichende Auswahl (5 von 20 gleich).** Die Ursache ist eine Störung
+bei Europe PMC, nicht das Modell.
+- Alle 12 Studien, die nur der 27B-Lauf auswählte, scheiterten im
+  397B-Lauf am Volltextabruf: 11× Timeout, 1× HTTP 502.
+- Ohne Volltext blieben im 397B-Lauf 46 Studien, im 27B-Lauf 21.
+- Die Relevanzwerte der 56 gemeinsamen Studien sind in beiden Läufen
+  identisch.
+- **Folge:** Der 397B-Lauf ist kein sauberer Modellvergleich. Das Urteil
+  „397B ist restriktiver“ ist **nicht belegt**: Die 16 leeren Studien hat
+  27B größtenteils nie gelesen.
+
+**(a) Interventionsfilter, Regel 1.** Im Beobachtungspfad zählt jetzt auch
+die Expositionsfamilie.
+- Szenario eng, 27B-Kopie: 3 → 5 poolbare Studien.
+- Szenario eng, 397B-Kopie: 1 → 2.
+- Muss erfüllt: Alle vier neu zugelassenen Studien führen „cognitive
+  ability“ als Variable. Grenzfall: Bei PMC13701648 ist sie Outcome, nicht
+  Exposition. Die Zeilenprüfung des Zieltors v2 bleibt als zweite Hürde.
+
+**(b) Zitatrand, Regel 2.**
+- 28 Zeilen bekommen einen Span: 8 im 27B-Lauf (PMC7589140) und 20 im
+  397B-Lauf (PMC5175510).
+- Muss erfüllt: Alle 28 Spans treffen die Wertzeile.
+- PMC5175510 kommt im 397B-Lauf trotzdem nicht in den Pool. Die Zeilen
+  tragen kein n, und das Abstract nennt mehrere Zahlen („407 students
+  (210 … and 197 …)“). Die Regel abstiniert hier korrekt.
+- Abweichung von der Vorregistrierung: Die Markierung `zitat_rand = 1`
+  für nicht gerettete Zeilen ist nicht umgesetzt. `study_effects` hat
+  diese Spalte nicht, und die Tabelle liegt in der geschützten Datenbank.
+  Gerettete Zeilen meldet stattdessen das Lauf-Log.
+
+**Regel 3.** Der Lauf schreibt `berichte/begriffe.json`. Die Modellbegriffe
+der beiden bisherigen Läufe sind verloren. Deshalb arbeitet die
+Nachstellung mit dem Ersatzszenario „eng“.
+
+**Einordnung.** Beide Regeln sind an diesen Läufen entstanden. Die Abnahme
+ist deskriptiv. Erst ein neuer Lauf ist eine Prüfung an neuen Daten.
