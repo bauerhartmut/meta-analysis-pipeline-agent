@@ -650,11 +650,12 @@ function renderKarte(d) {
         <div class="field"><label>r <button class="jump" data-sprung="quote"
           title="Zur Wertzeile im Volltext">↧ Text</button></label>
           <div class="mono">${esc(z.effect ?? '–')}</div></div>
-        <div class="field"><label>n</label>
-          <div class="mono">${esc(z.n ?? '–')}</div>
+        <div class="field"><label for="nr">n (korrigierbar, Beleg im Text)</label>
+          <input type="number" id="nr" min="4" value="${z.n ?? ''}">
           <div class="herkunft">${z.n_quelle === 'abstract'
             ? 'n aus dem Abstract (Gesamtstichprobe) – im Text prüfen'
-            : 'n aus der Zeile'}</div></div>
+            : (z.n_quelle === 'hand' ? 'n von Hand korrigiert (im Text belegt)'
+            : 'n aus der Zeile')}</div></div>
         <div class="field"><label>Skala</label>
           <div class="mono">${esc(z.scale || 'Fisher-z')}</div></div>
       </div></div>` : ''}
@@ -769,6 +770,7 @@ async function entscheiden(entscheidung, mitZahlen, trotz, grund) {
   if (mitZahlen) {
     koerper.events = $('e1').value; koerper.n_treatment = $('n1').value;
     koerper.events_control = $('e2').value; koerper.n_control = $('n2').value;
+    if (z.effect_type === 'r' && $('nr')) koerper.n = $('nr').value;
     koerper.quote = z.quote;
   }
   if (pendingSpan) {
@@ -2910,6 +2912,31 @@ def _wende_korrektur(zeile: dict, form: Dict[str, str], db_pfad: str) -> str:
             continue
         zeile[name] = int(str(roh).strip())
         geaendert = True
+    roh_n = form.get("n")
+    if (roh_n is not None and str(roh_n).strip() != ""
+            and str(zeile.get("effect_type") or "").lower() == "r"):
+        try:
+            n_neu = int(str(roh_n).strip())
+        except ValueError:
+            return "'n' ist keine ganze Zahl"
+        if n_neu <= 3:
+            return "n muss groesser als 3 sein (Fisher-z)"
+        if n_neu != zeile.get("n"):
+            # Textbeleg: die Zahl muss als ganze Zahl im Volltext stehen.
+            text = ""
+            try:
+                from ..database import Database
+
+                if db_pfad:
+                    text = Database(str(db_pfad)).read_source_text(
+                        str(zeile.get("text_id") or "")) or ""
+            except Exception:
+                text = ""
+            if not re.search(r"(?<!\d)(?<!\d[.,])%d(?!\d)(?![.,]\d)" % n_neu, text):
+                return "n = %d steht nicht im Volltext - kein Beleg" % n_neu
+            zeile["n"] = n_neu
+            zeile["n_quelle"] = "hand"
+            geaendert = True
     neues_zitat = form.get("quote")
     if neues_zitat is not None and str(neues_zitat) != str(zeile.get("quote") or ""):
         start, ende, fehler = _pruefe_zitat(db_pfad, zeile.get("text_id"),

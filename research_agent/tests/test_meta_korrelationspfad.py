@@ -277,3 +277,47 @@ def test_v2_exposition_nur_in_variablen():
     zeile["comparison"] = "T2 cognitive abilities vs T2 academic performance"
     assert O._korrelation_grund(zeile, lambda t: bool(m.search(t))) == ""
     assert not m.search("cognitive flexibility")
+
+
+# --- Review: n einer Korrelationszeile von Hand korrigieren ---------------
+
+def _r_zeile():
+    return {"row_id": "z1", "text_id": "t1", "effect_type": "r",
+            "effect": 0.39, "n": 1964, "n_quelle": "abstract"}
+
+
+def _mit_text(monkeypatch, text):
+    from research_agent import database
+    monkeypatch.setattr(database.Database, "__init__", lambda self, p: None)
+    monkeypatch.setattr(database.Database, "read_source_text",
+                        lambda self, tid: text)
+
+
+def test_review_n_korrektur_mit_textbeleg(monkeypatch):
+    from research_agent.meta import review_ui
+    _mit_text(monkeypatch, "|9: Secondary GPA (T3)|421|0.39 **|")
+    zeile = _r_zeile()
+    assert review_ui._wende_korrektur(zeile, {"n": "421"}, "x.db") == ""
+    assert zeile["n"] == 421 and zeile["n_quelle"] == "hand"
+    assert zeile["korrigiert"] is True
+    assert O._korrekturen({"zeilen": [zeile]})["z1"]["n"] == 421
+
+
+def test_review_n_korrektur_ohne_beleg_abgelehnt(monkeypatch):
+    from research_agent.meta import review_ui
+    # 4210 und 0.421 sind kein Beleg fuer 421.
+    _mit_text(monkeypatch, "N = 4210 and r = 0.421")
+    zeile = _r_zeile()
+    assert "nicht im Volltext" in review_ui._wende_korrektur(zeile, {"n": "421"}, "x.db")
+    assert zeile["n"] == 1964 and not zeile.get("korrigiert")
+    assert review_ui._wende_korrektur(zeile, {"n": "3"}, "x.db")
+
+
+def test_review_n_feld_nur_fuer_korrelationen(monkeypatch):
+    from research_agent.meta import review_ui
+    _mit_text(monkeypatch, "n = 50")
+    zeile = {"row_id": "z2", "text_id": "t1", "effect_type": "OR", "n": 10}
+    assert review_ui._wende_korrektur(zeile, {"n": "50"}, "x.db") == ""
+    assert zeile["n"] == 10 and not zeile.get("korrigiert")
+    # Ohne Handkorrektur reist kein n in die Korrekturen.
+    assert O._korrekturen({"zeilen": [dict(_r_zeile(), korrigiert=True)]})["z1"]["n"] is None

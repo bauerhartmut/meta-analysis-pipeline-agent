@@ -741,6 +741,11 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
                          "n_control"):
                 if neu.get(feld) is not None:
                     row[feld] = neu[feld]
+            if neu.get("n") is not None:
+                # Von Hand korrigierte, im Text belegte Fallzahl (r-Zeile).
+                row["n"] = int(neu["n"])
+                row["n_source"] = "reported"
+                row["n_quelle"] = "hand"
             if neu.get("quote"):
                 row["quote"] = neu["quote"]
                 row["quote_start"] = int(neu.get("quote_start") or -1)
@@ -2100,6 +2105,8 @@ def _korrekturen(zustand: dict) -> Dict[str, dict]:
             "events_control": zeile.get("events_control"),
             "n_treatment": zeile.get("n_treatment"),
             "n_control": zeile.get("n_control"),
+            # Korrelationspfad: korrigierte Fallzahl (Textbeleg in der UI).
+            "n": zeile.get("n") if zeile.get("n_quelle") == "hand" else None,
             "quote": zeile.get("quote"),
             "quote_start": zeile.get("quote_start"),
             "quote_end": zeile.get("quote_end")}
