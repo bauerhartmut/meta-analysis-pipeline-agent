@@ -410,3 +410,13 @@ PMC9036222 bleibt bei 1964.
   Erweiterung auf Fließtextzitate bräuchte eine eigene Vorregistrierung.
 - Die Out-of-Sample-Messung erfolgt offline auf einer Kopie der 397B-DB,
   als Vollerhebung nach der Vorregistrierung.
+
+**Menschliche Review und Finalisierung (15.12.2026, 09:30 UTC).** Die Review
+lief auf der Laufkopie `20261214_223217_zieltor_v2`.
+- Vier Zeilen wurden freigegeben (`human_approved`).
+- PMC9036222 wurde korrigiert (`human_edited`): n = 421, `n_quelle = hand`.
+- Ergebnis (In-Sample, k = 5): r = **0,318**, 95 %-KI (HKSJ) 0,179–0,445,
+  I² = 68,2 %, τ² = 0,0096 (z-Skala), Q = 12,58 (df = 4, p = 0,0135).
+- Quelle: `berichte/metaanalyse_volltext.md` der Kopie.
+- Offen: Der Methodenabsatz des Manuskripts nennt noch die
+  2x2-Volltextprüfung. Das ist nur Text, die Zahlen sind nicht betroffen.
