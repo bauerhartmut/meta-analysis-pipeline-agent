@@ -521,3 +521,30 @@ gegen den Volltext fehlerhaft. Finalisiert wurde vor der Prüfempfehlung.
 2. Schulfachnoten fehlen im Outcome-Tor („Mid-year Arabic score“). Die
    Benennung durch das Modell schwankt zwischen Läufen.
 3. Ein Teilgruppen-r wird mit dem Gesamt-n kombiniert.
+
+## Nachtrag 11: Endergebnis nach korrigierter Review (15.12.2026, 12:5x)
+
+Die Review lief auf der Kopie `20261215_115030_review2` (Skript
+`review_kopie_oeffnen.py`). Die Kopie nutzt dieselben Begriffe
+(`begriffe.json`) und echten Abstracts wie der Lauf. Sie reproduziert die
+5 Review-Zeilen des Laufs.
+
+**Entscheidungen:**
+- Freigegeben: PMC9465416 (r = 0,18; n = 212) und PMC7589140 (0,22; 82).
+- Korrigiert: PMC9036222 (0,39; n = 421, `hand`).
+- Abgelehnt: PMC12470879 (Teilgruppen-r mit Gesamt-n) und PMC13230833
+  (falsches Variablenpaar).
+
+**Endergebnis (k = 3):** r = **0,278**, 95 %-KI (HKSJ) **−0,036 bis
+0,542**, I² = 75,7 %, τ² = 0,0134 (z-Skala).
+- Das Intervall schließt 0 ein. Mit drei Studien ist der Befund schwach.
+- Der Punktschätzer liegt im Bereich der Literatur zu IQ und
+  Schulleistung, das Ergebnis ist aber nicht belastbar.
+- Quelle: `berichte/metaanalyse_volltext.md` der Kopie. Gerechnet wurde
+  lokal ohne R. Die drei Werte sind dieselben, die im Lauf mit `metafor`
+  gegengerechnet wurden; dort waren sie Teil von k = 5.
+
+**Vorfall:** Im ersten Durchgang auf der Kopie wurde PMC9036222 statt
+PMC12470879 abgelehnt (r = 0,255). Zudem verwarf das Skript die frühere
+Korrektur n = 421. Das Skript übernimmt Handkorrekturen jetzt aus
+`review.json`.

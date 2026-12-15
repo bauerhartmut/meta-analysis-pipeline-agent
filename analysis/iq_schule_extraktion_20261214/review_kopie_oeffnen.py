@@ -45,6 +45,11 @@ def main(lauf_id: str, abstracts: str, port: int = 8799) -> None:
     ziel = PROJEKT / "laeufe" / (lauf_id + "_review2")
     soll = json.loads((quelle / "berichte/review.json").read_text(encoding="utf-8"))
     kopiere(quelle, ziel)
+    # Fruehere Handkorrekturen (n, Zahlen, Zitat) leben in review.json; der
+    # Neuaufbau unten wuerde sie verwerfen. Erst die Kopie, sonst der Lauf.
+    vorher = json.loads((ziel / "berichte/review.json").read_text(encoding="utf-8"))
+    korrigiert = {str(z["row_id"]): z for z in (vorher.get("zeilen") or [])
+                  + (soll.get("zeilen") or []) if z.get("korrigiert")}
     ab = json.loads(Path(abstracts).read_text(encoding="utf-8"))
     projekt = json.loads((PROJEKT / "projekt.json").read_text(encoding="utf-8"))
     pico = {k: str((projekt.get("pico") or {}).get(k) or "")
@@ -73,6 +78,19 @@ def main(lauf_id: str, abstracts: str, port: int = 8799) -> None:
     berichte = ziel / "berichte"
     zustand = O._review_zustand(db, ziel, topic, frage, pico, {}, geprueft, [],
                                 quellen, begriffe, vorpruefung, [])
+    uebernommen = 0
+    for zeile in zustand["zeilen"]:
+        alt = korrigiert.get(str(zeile.get("row_id")))
+        if alt:
+            for feld in ("n", "n_quelle", "events", "events_control", "n_treatment",
+                         "n_control", "quote", "quote_start", "quote_end",
+                         "korrigiert", "entscheidung", "notiz"):
+                if feld in alt:
+                    zeile[feld] = alt[feld]
+            uebernommen += 1
+    if uebernommen:
+        review.schreibe_review(ziel, zustand)
+        print("Handkorrekturen uebernommen: %d" % uebernommen, flush=True)
     review.setze_status(db, topic, review.STATUS_WARTET,
                         "%d Zeilen zur Pruefung (Kopie)" % len(zustand["zeilen"]))
     protokoll = O._protokoll_text(frage, pico, "", design="beobachtung")
