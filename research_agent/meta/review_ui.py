@@ -642,7 +642,23 @@ function renderKarte(d) {
   $('card').innerHTML = `
     ${wasTunHtml(d)}
     <h2>Extraktion &amp; Doppellektüre</h2>
-    <div class="grid2">
+    ${z.effect_type === 'r' ? `<div class="arm korrelation">
+      <h4>Korrelation (Beobachtungspfad)</h4>
+      <div class="name">Vergleich: <b>${esc(z.comparison || '–')}</b></div>
+      <div class="name">Outcome: <b>${esc(z.outcome || '–')}</b></div>
+      <div class="fields">
+        <div class="field"><label>r <button class="jump" data-sprung="quote"
+          title="Zur Wertzeile im Volltext">↧ Text</button></label>
+          <div class="mono">${esc(z.effect ?? '–')}</div></div>
+        <div class="field"><label>n</label>
+          <div class="mono">${esc(z.n ?? '–')}</div>
+          <div class="herkunft">${z.n_quelle === 'abstract'
+            ? 'n aus dem Abstract (Gesamtstichprobe) – im Text prüfen'
+            : 'n aus der Zeile'}</div></div>
+        <div class="field"><label>Skala</label>
+          <div class="mono">${esc(z.scale || 'Fisher-z')}</div></div>
+      </div></div>` : ''}
+    <div class="grid2"${z.effect_type === 'r' ? ' style="display:none"' : ''}>
       <div class="arm">
         <h4>Interventionsarm</h4>
         <div class="name">Armname laut Kopfzeile: <b>${esc(armI)}</b></div>
@@ -1184,8 +1200,10 @@ function zeilenListeHtml(d) {
     zeilen.map((z, i) => `<tr>
       <td class="zeile-name" data-sprung-start="${z.start}" data-sprung-ende="${z.ende}"
         title="Klick: im Volltext anspringen">${esc(z.label || '—')}</td>
-      <td class="mono">${esc(z.e1)}/${esc(z.n1)}</td>
-      <td class="mono">${esc(z.e2)}/${esc(z.n2)}</td>
+      ${z.effect_type === 'r'
+        ? `<td class="mono" colspan="2">r ${esc(z.r)} · n ${esc(z.n)}</td>`
+        : `<td class="mono">${esc(z.e1)}/${esc(z.n1)}</td>
+      <td class="mono">${esc(z.e2)}/${esc(z.n2)}</td>`}
       <td>${esc(z.fenster_text || '–')}</td>
       <td><span class="rolle ${klasse(z.rolle)}">${esc(z.rolle)}</span></td>
     </tr>`).join('') + '</tbody></table>';
@@ -2369,6 +2387,8 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             "label": _zeilen_label(str(zeile.get("quote") or "")) or "Hauptzeile",
             "e1": zeile.get("events"), "n1": zeile.get("n_treatment"),
             "e2": zeile.get("events_control"), "n2": zeile.get("n_control"),
+            "effect_type": zeile.get("effect_type") or "",
+            "r": zeile.get("effect"), "n": zeile.get("n"),
             "quote": zeile.get("quote") or "",
             "start": spans["quote"][0], "ende": spans["quote"][1],
             "fenster_text": "",
