@@ -376,3 +376,37 @@ Einschränkungen:
 - **Folge der Phrasenregel:** Eine Aggregatzeile mit „State cognitive
   ability“ besteht jetzt das Zeilentor. Solche Studien hält nur die
   Auswahlregel `_AGGREGAT` fern.
+
+## Nachtrag 7: Review der 5 Zeilen und Fallzahl aus der Tabelle (15.12.2026)
+
+**Gegenprüfung gegen den Volltext.** Geprüft habe ich, also Claude, nicht
+die menschliche Review. Die Freigabe in der Oberfläche steht noch aus.
+
+| Studie | r | n im Pool | Befund |
+|---|---|---|---|
+| PMC9465416 | 0,18 | 212 | ✓ 220 Bögen zurück, 8 ungültig |
+| PMC7589140 | 0,22 | 82 | ✓ 22 + 60 Kinder |
+| PMC5175510 | 0,299 | 407 | ✓ n aus der Zeile |
+| PMC9036222 | 0,39 | 1964 | ✗ Tabellen-n der Note: 421 |
+| PMC13230833 | 0,439 | 221 | ✓ auch in der Tabellenunterschrift |
+
+**PMC9036222 nachgerechnet:** Mit n = 421 statt 1964 bleibt der Pool fast
+gleich. r geht von 0,321 auf 0,318, das HKSJ-KI liegt bei 0,18–0,45, und I²
+sinkt von 75 % auf 68 %.
+
+**Review-Oberfläche (c2f0b2f).** Bei Korrelationszeilen ist n jetzt
+korrigierbar. Eine Korrektur gilt nur mit Textbeleg: Die Zahl muss als
+ganze Zahl im Volltext stehen. Sie wird als `n_quelle = hand` markiert.
+
+**Tabellenregel (vorregistriert, 28ed704).** Die In-Sample-Abnahme steht in
+`tabellen_n_abnahme.json`. Ihr Muss-Kriterium ist **nicht erfüllt**:
+PMC9036222 bleibt bei 1964.
+- Grund: Das Modell zitiert dort den Fließtextsatz, nicht die
+  Tabellenzeile. Die Regel greift nur für Zitate in einer Pipe-Tabelle.
+- Die anderen beiden Tabellenzitate haben keine N-Spalte. Die Regel
+  abstiniert dort korrekt; eine falsche Zuordnung gab es nicht.
+- Die Regel bleibt deshalb deaktiviert (`TABELLEN_N_AKTIV = False`).
+- Sie wird nicht nachträglich auf den Entwicklungsfall angepasst. Eine
+  Erweiterung auf Fließtextzitate bräuchte eine eigene Vorregistrierung.
+- Die Out-of-Sample-Messung erfolgt offline auf einer Kopie der 397B-DB,
+  als Vollerhebung nach der Vorregistrierung.

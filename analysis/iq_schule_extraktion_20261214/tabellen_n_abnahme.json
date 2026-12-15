@@ -1,0 +1,50 @@
+{
+  "kopie": "lauf_223217_kopie_probe.db",
+  "zeilen": [
+    {
+      "pmcid": "PMC9465416",
+      "r": 0.18,
+      "n": 212,
+      "stufe": "abstract",
+      "zitat_in_pipe_tabelle": false,
+      "fundzeile": "In order to find possible relationships between the variables of the study, Pearson Product-Moment Correlation was used. Based on Table 2 , AA had a significant"
+    },
+    {
+      "pmcid": "PMC7589140",
+      "r": 0.22,
+      "n": 82,
+      "stufe": "abstract",
+      "zitat_in_pipe_tabelle": true,
+      "fundzeile": "|12. AC-MT written calculation|0.04|0.22|−0.18|0.14|0.06|−0.2|0.05|−0.29|0.23|0.37|0.11|---| | | | | | | | | | "
+    },
+    {
+      "pmcid": "PMC5175510",
+      "r": 0.299,
+      "n": 407,
+      "stufe": "zeile",
+      "zitat_in_pipe_tabelle": true,
+      "fundzeile": "|IQ|IQ percentile|0.299 **|0.186 **"
+    },
+    {
+      "pmcid": "PMC9036222",
+      "r": 0.39,
+      "n": 1964,
+      "stufe": "abstract",
+      "zitat_in_pipe_tabelle": false,
+      "fundzeile": "Regarding academic performance, a differential pattern emerged for secondary and tertiary education. Secondary academic performance obtained at T3 was significa"
+    },
+    {
+      "pmcid": "PMC13230833",
+      "r": 0.439,
+      "n": 221,
+      "stufe": "abstract",
+      "zitat_in_pipe_tabelle": true,
+      "fundzeile": "|T2 academic performance|64.44|22.06|0.315**|− 0.166*|0.439*|1"
+    }
+  ],
+  "muss": {
+    "PMC9036222 erhaelt 421 mit tabelle_paar": false,
+    "PMC5175510 behaelt 407 aus der Zeile": true
+  },
+  "bestanden": false
+}
