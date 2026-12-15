@@ -360,3 +360,91 @@ def test_tabelle_abstiniert_ohne_eindeutige_n_spalte():
     # Zitat im Fliesstext: keine Tabellenzeile, keine Tabellenregel.
     assert O._n_aus_tabelle(_MATRIX, 0, 0.39) is None
     assert O._n_aus_tabelle(_MATRIX, _start(_MATRIX, "| |N|"), 0.39) is None
+
+
+# --- Filter v3 (filter_v3_vorregistrierung.md) -----------------------------
+
+def _eng(design="beobachtung"):
+    return O.mit_design({"outcome": ["academic", "achievement"],
+                         "outcome_englisch": ["academic achievement"],
+                         "outcome_synonyme": ["math"],
+                         "intervention": ["IQ"],
+                         "intervention_englisch": ["early childhood", "IQ"]},
+                        design)
+
+
+def test_v3_interventionsfilter_kennt_die_expositionsfamilie():
+    quelle = {"pmc:PMC1": "Cognitive ability and curiosity predict academic "
+                          "achievement in a five-year longitudinal study."}
+    zeile = _zeile(comparison="Cognitive ability T1 vs academic achievement T3",
+                   quote="Achievement was predicted by cognitive ability, r = .39 (n = 421).")
+    ziel, verworfen = O._zielzeilen(_Db([zeile]), _eng(), quelle)
+    assert [z["id"] for z in ziel] == ["r1"], verworfen
+
+
+def test_v3_interventionsfilter_rct_pfad_unveraendert():
+    quelle = {"pmc:PMC1": "Cognitive ability and academic achievement."}
+    _, verworfen = O._zielzeilen(_Db([_zeile()]), _eng("rct"), quelle)
+    assert any("Intervention" in v["grund"] for v in verworfen)
+
+
+class _RandDb:
+    """Minimal-DB fuer _zitatrand: eine Zeile, ein Volltext."""
+
+    def __init__(self, zeile, text):
+        import sqlite3
+        self.text = text
+        self.con = sqlite3.connect(":memory:")
+        self.con.execute("create table study_effects (id text, quote text, "
+                         "quote_start int, quote_end int)")
+        self.con.execute("insert into study_effects values (?,?,?,?)",
+                         (zeile["id"], zeile["quote"], -1, -1))
+        self.zeile = zeile
+
+    def get_study_effects(self):
+        return [self.zeile]
+
+    def get_source_text_for_source(self, sid):
+        return {"id": "t1"}
+
+    def read_source_text(self, tid):
+        return self.text
+
+    def _conn(self):
+        return self.con
+
+    def gespeichert(self):
+        return self.con.execute("select quote, quote_start, quote_end "
+                                "from study_effects").fetchone()
+
+
+_TABELLE = "Kopf\n|IQ|IQ percentile|0.299 **|0.186 **\n|Attention|-0.4|-0.2\n"
+
+
+def test_v3_zitatrand_rettet_eindeutigen_treffer():
+    db = _RandDb({"id": "z1", "source_id": "pmc:PMC1", "effect": 0.299,
+                  "quote": "|IQ percentile|0.299 **|0.186 **| ",
+                  "quote_start": -1, "rejection_reason": ""}, _TABELLE)
+    gerettet = O._zitatrand(db)
+    kurz = "IQ percentile|0.299 **|0.186 **"
+    assert [g["id"] for g in gerettet] == ["z1"]
+    start = _TABELLE.index(kurz)
+    assert db.gespeichert() == (kurz, start, start + len(kurz))
+
+
+def test_v3_zitatrand_aendert_nie_das_innere_und_braucht_den_wert():
+    # Inneres abweichend: kein Treffer, keine Rettung.
+    db = _RandDb({"id": "z1", "source_id": "pmc:PMC1", "effect": 0.299,
+                  "quote": "|IQ percentile| 0.299 **|0.186 **|",
+                  "quote_start": -1, "rejection_reason": ""}, _TABELLE)
+    assert O._zitatrand(db) == []
+    # Wert steht nicht im gekuerzten Zitat: keine Rettung.
+    db = _RandDb({"id": "z1", "source_id": "pmc:PMC1", "effect": 0.5,
+                  "quote": "|IQ percentile|0.299 **|0.186 **|",
+                  "quote_start": -1, "rejection_reason": ""}, _TABELLE)
+    assert O._zitatrand(db) == []
+    # Mehrdeutig (zweimal im Text): keine Rettung.
+    db = _RandDb({"id": "z1", "source_id": "pmc:PMC1", "effect": 0.299,
+                  "quote": "|IQ percentile|0.299 **|0.186 **|",
+                  "quote_start": -1, "rejection_reason": ""}, _TABELLE * 2)
+    assert O._zitatrand(db) == []

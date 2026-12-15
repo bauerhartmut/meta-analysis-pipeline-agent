@@ -679,13 +679,16 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         return bool((muster is not None and muster.search(text))
                     or (muster_en is not None and muster_en.search(text)))
 
-    def trifft_intervention(text: str) -> bool:
-        return bool((intervention is not None and intervention.search(text))
-                    or (intervention_en is not None
-                        and intervention_en.search(text)))
-
     exposition = (_expositionsmuster_zeile(begriffe)
                   if beobachtend else None)
+
+    def trifft_intervention(text: str) -> bool:
+        # Beobachtungspfad: auch die Expositionsfamilie zaehlt (Filter v3,
+        # Regel 1); die Modelluebersetzung der Intervention schwankt je Lauf.
+        return bool((intervention is not None and intervention.search(text))
+                    or (intervention_en is not None
+                        and intervention_en.search(text))
+                    or (exposition is not None and exposition.search(text)))
     rows = db.get_study_effects() or []
     kandidaten, verworfen = [], []
     for row in rows:
@@ -1043,6 +1046,54 @@ def _ln_or(zeile: dict) -> Optional[dict]:
         return None
     return {"label": zeile["label"], "source_id": zeile["source_id"],
             "est": log_or, "se": math.sqrt(var), "note": note}
+
+
+_ZITATRAND = " \t\r\n|"
+
+
+def _zitatrand(db) -> List[dict]:
+    """Zitate ohne Span am Rand von `|` und Leerraum befreien (Filter v3).
+
+    Nur der Rand, nie das Innere. Uebernommen wird der Span nur, wenn das
+    gekuerzte Zitat (mindestens 12 Zeichen, mit dem gelesenen Effektwert als
+    Text) genau einmal zeichengleich im Volltext steht.
+    """
+    rows = db.get_study_effects() or []
+    offen = [r for r in rows
+             if int(r.get("quote_start") if r.get("quote_start") is not None
+                    else -1) < 0
+             and not str(r.get("rejection_reason") or "").strip()
+             and str(r.get("quote") or "").strip(_ZITATRAND)
+             != str(r.get("quote") or "")]
+    gerettet: List[dict] = []
+    texte: Dict[str, str] = {}
+    for row in offen:
+        kurz = str(row.get("quote") or "").strip(_ZITATRAND)
+        wert = row.get("effect")
+        if len(kurz) < 12 or wert in (None, ""):
+            continue
+        if not any(f in kurz for f in {str(wert), ("%g" % float(wert)),
+                                       ("%g" % float(wert)).replace("0.", ".", 1)}):
+            continue
+        quelle = str(row.get("source_id") or "")
+        if quelle not in texte:
+            try:
+                st = db.get_source_text_for_source(quelle) or {}
+                texte[quelle] = db.read_source_text(st.get("id", "")) or ""
+            except AttributeError:
+                texte[quelle] = ""
+        text = texte[quelle]
+        if not text or text.count(kurz) != 1:
+            continue
+        start = text.index(kurz)
+        with db._conn() as conn:
+            conn.execute(
+                "UPDATE study_effects SET quote = ?, quote_start = ?, "
+                "quote_end = ? WHERE id = ?",
+                (kurz, start, start + len(kurz), row["id"]))
+        gerettet.append({"id": row["id"], "source_id": quelle,
+                         "start": start, "zitat": kurz})
+    return gerettet
 
 
 def _quarantaene(db) -> List[dict]:
@@ -1632,6 +1683,8 @@ async def run_autonomous_meta_analysis(
     # Korrelationspfad ein - Protokoll, Gatekeeper, Zieltor und Pool.
     design = str((suchstrategie or {}).get("design") or "rct")
     begriffe = mit_design(begriffe, design)
+    # Filter v3, Regel 3: die Begriffe des Laufs festhalten (Nachstellung).
+    _write(berichte, "begriffe.json", begriffe)
 
     # 1. Zwei Suchabfragen und Suche --------------------------------------
     # Mit `suchstrategie` gilt die gepruefte Fassung; ohne sie schreibt das
@@ -1932,6 +1985,9 @@ async def run_autonomous_meta_analysis(
            if retries else [])) + "\n")
 
     # 5. Zwischenstand (hybrid) oder direkt zum Manuskript (autonom) ------
+    zitatrand = _zitatrand(db)
+    if zitatrand:
+        log("Zitatrand: %d Zeilen mit Span nach Randkuerzung" % len(zitatrand))
     quarantaene = _quarantaene(db)
     if quarantaene:
         with (berichte / "04_extraktion.md").open("a", encoding="utf-8") as f:
