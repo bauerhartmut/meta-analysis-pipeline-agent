@@ -546,7 +546,10 @@ _BEOBACHTUNG = re.compile(
     r"(beeinfluss|einfluss|zusammenhang|korrel|prädikt|praedikt|vorhersag|"
     r"prognos|association|predict|correlat|risikofaktor|risk factor|"
     r"frühkindlich|fruehkindlich|kindheit|childhood|schulabschluss|"
-    r"schulleistung|schulnoten|educational attainment)", re.I)
+    r"schulleistung|schulnoten|educational attainment|"
+    # "haengt ... zusammen" (Projekt schlafqualitaet, 15.12.2026)
+    r"h(?:\u00e4|ae)ng\w*\b[^.?!]{0,200}?\bzusammen\b|zusammenh(?:\u00e4|ae)ng)",
+    re.I)
 
 
 def ohne_richtungswoerter(text: str) -> str:

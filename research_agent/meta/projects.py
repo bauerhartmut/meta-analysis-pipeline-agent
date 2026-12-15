@@ -913,6 +913,32 @@ def _feld_ist_englisch(text: str) -> bool:
     return all(wort.lower() in ENGLISCHE_WOERTER for wort in woerter)
 
 
+def _teile(text: str) -> List[str]:
+    return [re.sub(r"\s+", " ", teil).strip(" .")
+            for teil in re.split(r"[,;]", str(text or "")) if teil.strip(" .")]
+
+
+def _englische_begriffe(text: str) -> Optional[List[str]]:
+    """Englische Begriffe eines Feldes, ohne zu uebersetzen - oder None.
+
+    Eine englische Klammer gewinnt: `wahrgenommener Stress (PSS, perceived
+    stress)` ergibt `PSS`, `perceived stress`. Ein Feld ohne deutsche Zeichen,
+    Woerter oder Staemme bleibt stehen, auch mit Abkuerzungen wie `PSQI`, die
+    das Lexikon nicht kennt. Kommas trennen Begriffe; der erste ist der
+    Primaerbegriff. Sonst None: dann uebersetzt das Woerterbuch.
+    """
+    text = str(text or "").strip()
+    if not text:
+        return None
+    klammern = re.findall(r"\(([^()]*)\)", text)
+    for inhalt in klammern:
+        if inhalt.strip() and not _ist_deutsch(inhalt) and re.search(r"[A-Za-z]", inhalt):
+            return _teile(inhalt) or None
+    if _feld_ist_englisch(text) or not _ist_deutsch(text):
+        return _teile(text) or None
+    return None
+
+
 def _uebersetze_offline(text: str) -> List[str]:
     """Deutsche Begriffe ohne Modell ins Englische bringen.
 
@@ -1098,10 +1124,9 @@ def erzeuge_englische_suchstrategie(frage: str,
         # zerlegt das Woerterbuch englische Phrasen in `early` und `academic`.
         begriffe = {}
         for feld in PICO_FELDER:
-            if _feld_ist_englisch(felder[feld]):
-                begriffe[feld] = [re.sub(r"\s+", " ", felder[feld]).strip(" .")]
-            else:
-                begriffe[feld] = _uebersetze_offline(felder[feld])
+            englisch = _englische_begriffe(felder[feld])
+            begriffe[feld] = (englisch if englisch is not None
+                              else _uebersetze_offline(felder[feld]))
     begriffe = {feld: list(dict.fromkeys(werte or []))
                 for feld, werte in begriffe.items()}
     # Richtungswoerter beschreiben eine Gruppe, keinen Begriff: `high early
@@ -1173,7 +1198,8 @@ def erzeuge_englische_suchstrategie(frage: str,
 
 
 def strategie_aus_begriffen(begriffe: Dict[str, str],
-                            strategie: Optional[dict] = None) -> dict:
+                            strategie: Optional[dict] = None,
+                            frage: str = "") -> dict:
     """Suchstrategie aus bearbeiteten Begriffen neu bauen (ohne Netz, ohne Modell).
 
     `begriffe` traegt je Feld eine kommagetrennte Liste; der erste Begriff ist
@@ -1190,8 +1216,13 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
            for feld in PICO_FELDER}
     eng = {feld: ", ".join(neu[feld][:1]) for feld in PICO_FELDER}
     weit = {feld: ", ".join(neu[feld]) for feld in PICO_FELDER}
-    design = erkenne_design(str(alt.get("frage_en") or ""),
+    # Das Design folgt der These, nicht nur den Begriffen: `sleep quality`
+    # allein verraet keine Beobachtungsfrage (Projekt schlafqualitaet).
+    design = erkenne_design(" ".join(t for t in (frage, str(alt.get("frage_en") or ""))
+                                     if t),
                             {f: ", ".join(neu[f]) for f in PICO_FELDER})
+    for alt_zahl in ("treffer_eng", "treffer_weit", "gewaehlt", "query", "stufen"):
+        alt.pop(alt_zahl, None)                 # Zahlen der alten Queries
     mit_design = bool(design.get("rct_filter"))
     alt.update({
         "qb": QUERY_BUILDER_VERSION,
@@ -1217,6 +1248,35 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
     return alt
 
 
+def setze_eigene_begriffe(slug_oder_pfad, begriffe: Dict[str, str],
+                          basis=None) -> dict:
+    """Eigene englische Suchbegriffe speichern (Studio: "Begriffe uebernehmen").
+
+    `begriffe` traegt je PICO-Feld eine kommagetrennte Liste, der erste
+    Begriff ist der Primaerbegriff. Alle Felder leer: zurueck zur
+    automatischen Ableitung. Die Signatur bindet die Begriffe an These und
+    PICO; der Lauf nutzt sie, solange beide unveraendert sind.
+    """
+    projekt = lade_projekt(slug_oder_pfad, basis)
+    frage = projekt.get("these") or ""
+    pico = {feld: str((projekt.get("pico") or {}).get(feld) or "")
+            for feld in PICO_FELDER}
+    roh = {feld: str((begriffe or {}).get(feld) or "").strip()
+           for feld in PICO_FELDER}
+    if not any(roh.values()):
+        projekt["suchstrategie"] = {}
+        speichere_projekt(projekt)
+        return suchstrategie_fuer_anzeige(projekt)
+    neu = strategie_aus_begriffen(roh, suchstrategie_fuer_anzeige(projekt),
+                                  frage=frage)
+    if not neu.get("query_eng"):
+        raise ValueError("Mit diesen Begriffen entsteht keine Query")
+    neu["signatur"] = _signatur(frage, pico)
+    projekt["suchstrategie"] = neu
+    speichere_projekt(projekt)
+    return neu
+
+
 def suchstrategie_fuer_anzeige(projekt: dict) -> dict:
     """Englische Strategie fuer die Anzeige, abgeleitet aus deutscher These/PICO.
 
@@ -1237,7 +1297,7 @@ def suchstrategie_fuer_anzeige(projekt: dict) -> dict:
         # Eigene Begriffe bleiben, die Query baut der neue Builder neu.
         return strategie_aus_begriffen(
             {feld: ", ".join(gespeichert["begriffe"].get(feld) or [])
-             for feld in PICO_FELDER}, gespeichert)
+             for feld in PICO_FELDER}, gespeichert, frage=frage)
     # Eine Woerterbuch-Fassung wird frisch abgeleitet: so wirken neue
     # Lexikon-Eintraege sofort und alte Reste verschwinden.
     if (gespeichert.get("signatur") == _signatur(frage, pico)
@@ -1931,7 +1991,7 @@ __all__ = [
     "SCHRITTE", "SCHRITT_KEYS", "SCHRITT_STANDARD", "MODI", "MODUS_TEXTE",
     "HRZ_BASE", "HRZ_MODELLE", "slug", "neues_projekt", "lade_projekt",
     "oeffne_oder_anlegen", "erzeuge_englische_suchstrategie",
-    "strategie_aus_begriffen", "waehle_suchstrategie",
+    "strategie_aus_begriffen", "setze_eigene_begriffe", "waehle_suchstrategie",
     "setze_suchstrategie", "MINDEST_TREFFER",
     "speichere_projekt", "liste_projekte", "projekt_dateien",
     "entdeckte_laeufe", "konfiguriere", "speichere_upload",
