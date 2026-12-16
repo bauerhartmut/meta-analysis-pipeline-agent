@@ -1,0 +1,112 @@
+{
+  "phrasen_schlaf": {
+    "intervention_phrasen": [
+      "sleep quality",
+      "PSQI"
+    ],
+    "outcome_phrasen": [
+      "perceived stress",
+      "PSS",
+      "wahrgenommener Stress"
+    ]
+  },
+  "M1": {
+    "mit_ziel": 47,
+    "abgedeckt": 42,
+    "fehlend": [
+      "PMC13861263",
+      "PMC13793168",
+      "PMC13701454",
+      "PMC13117767",
+      "PMC13445875"
+    ],
+    "muss_mind_40": true,
+    "soll_42": true
+  },
+  "M2": {
+    "zieltor_mit_k": [
+      {
+        "id": "ca319bb7833a",
+        "source_id": "pmc:PMC12235964",
+        "effect": 0.4,
+        "n": 476,
+        "outcome": "Perceived stress",
+        "comparison": "Sleep quality (global) vs Stress (Pearson correlation)"
+      },
+      {
+        "id": "7f6e35ab8c6f",
+        "source_id": "pmc:PMC13463745",
+        "effect": 0.475,
+        "n": 623,
+        "outcome": "Perceived stress",
+        "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)"
+      },
+      {
+        "id": "8149a55ec647",
+        "source_id": "pmc:PMC13163972",
+        "effect": 0.235,
+        "n": 708,
+        "outcome": "Sleep quality and perceived stress correlation",
+        "comparison": "PSQI score vs PSS-10 score"
+      }
+    ],
+    "richtige_drin": {
+      "pmc:PMC12235964 0.4": true,
+      "pmc:PMC13463745 0.475": true,
+      "pmc:PMC13163972 0.235": true
+    },
+    "falsche_draussen": {
+      "pmc:PMC12235964 0.35": true,
+      "pmc:PMC13463745 -0.353": true
+    },
+    "neu_gegenueber_wortkonstrukten": [],
+    "weg_gegenueber_wortkonstrukten": [],
+    "verworfen_gruende_mit_k": [
+      "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)",
+      "Korrelation nennt das Outcome nicht (Zeile)",
+      "Korrelation nennt die Exposition nicht (Zeile)",
+      "Korrelation ohne Fallzahl - nicht poolbar",
+      "Outcome nennt nicht die Frage (deutsch/englisch)",
+      "kein Effektwert gelesen"
+    ]
+  },
+  "M3": {
+    "anzahl": 0,
+    "beispiele": []
+  },
+  "M4": {
+    "phrasen_iq": {
+      "intervention_phrasen": [
+        "early childhood IQ"
+      ],
+      "outcome_phrasen": [
+        "academic achievement"
+      ]
+    },
+    "freigegebene_drin": {
+      "pmc:PMC9465416": true,
+      "pmc:PMC7589140": true,
+      "pmc:PMC9036222": false
+    },
+    "identisch": false,
+    "nur_mit_k": [],
+    "nur_ohne_k": [
+      {
+        "id": "aeec3f145988",
+        "source_id": "pmc:PMC9036222",
+        "effect": 0.39,
+        "n": 1964,
+        "outcome": "Secondary academic performance prediction by cognitive ability",
+        "comparison": "Cognitive ability (T1) vs. Secondary academic performance (T3)"
+      },
+      {
+        "id": "d7fd9d22fe1f",
+        "source_id": "pmc:PMC13230833",
+        "effect": 0.439,
+        "n": 221,
+        "outcome": "correlation between T2 cognitive abilities and T2 academic performance",
+        "comparison": "T2 cognitive abilities vs T2 academic performance"
+      }
+    ]
+  }
+}

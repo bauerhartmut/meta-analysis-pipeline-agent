@@ -220,3 +220,31 @@ def test_v2_aus_nutzt_altes_fenster(monkeypatch):
     monkeypatch.setattr(O, "LESEFENSTER_V2_AKTIV", False)
     text = "Results\n\nSleep quality and stress r = 0.3."
     assert O._lesetext(text, [], {"design": ["beobachtung"]}) == O._lesetext(text, [])
+
+
+# --- Regel K: Konstrukt-Phrasen (konstrukte_vorregistrierung.md) ---------
+
+_STRATEGIE = {"pico_original": {"intervention": "Schlafqualit\u00e4t (PSQI, sleep quality)",
+                                "outcome": "wahrgenommener Stress (PSS, perceived stress)"},
+              "begriffe": {"intervention": ["sleep quality", "poor sleep", "PSQI"],
+                           "outcome": ["perceived stress", "psychological stress", "PSS"]}}
+
+
+def test_k_schalter_aus():
+    assert O.KONSTRUKT_PHRASEN_AKTIV is False
+
+
+def test_k_phrasen_aus_pico_und_abkuerzungen():
+    p = O.konstrukt_phrasen({"intervention": "sleep quality",
+                             "outcome": "perceived stress"}, _STRATEGIE)
+    assert p["intervention_phrasen"][:2] == ["sleep quality", "PSQI"]
+    assert "PSS" in p["outcome_phrasen"]
+    assert "poor sleep" not in p["intervention_phrasen"]
+    assert "psychological stress" not in p["outcome_phrasen"]
+
+
+def test_k_muster_phrase_und_abkuerzung():
+    m = O._phrasenmuster(["sleep quality", "PSQI"])
+    assert m.search("Sleep  Quality was poor") and m.search("PSQI global score")
+    assert not m.search("quality of life") and not m.search("psqi")
+    assert O._phrasenmuster(["PSS"]).search("PSS-10 total")

@@ -344,11 +344,13 @@ def _konstrukte(begriffe: Optional[Dict]):
     if not begriffe or not _beobachtend(begriffe):
         return None
     expo = _expositionsmuster_zeile(begriffe)
-    out = [m for m in (outcome_muster(begriffe.get("outcome") or []),
-                       literature.muster_englisch(
-                           begriffe.get("outcome_englisch") or []),
-                       literature.muster_englisch(
-                           begriffe.get("outcome_synonyme") or []))
+    phrasen = _phrasen(begriffe, "outcome")
+    out = [m for m in ((phrasen,) if phrasen is not None else
+                       (outcome_muster(begriffe.get("outcome") or []),
+                        literature.muster_englisch(
+                            begriffe.get("outcome_englisch") or [])))
+           + (literature.muster_englisch(
+               begriffe.get("outcome_synonyme") or []),)
            if m is not None]
     if expo is None or not out:
         return None
@@ -618,6 +620,66 @@ _TEILGRUPPE = re.compile(
 
 PAARWAHL_D1_AKTIV = False      # Regel D1: Paarwahl im Zitat (Fliesstext)
 
+# Regel K (analysis/schlaf_regeln_20261216/konstrukte_vorregistrierung.md):
+# Konstrukte als Phrasen und PICO-Abkuerzungen statt Einzelwoerter.
+KONSTRUKT_PHRASEN_AKTIV = False
+_ABKUERZUNG = re.compile(r"^[A-Z0-9][A-Z0-9\-]{1,5}$")
+
+
+def konstrukt_phrasen(pico: Optional[Dict], suchstrategie: Optional[Dict]
+                      ) -> Dict[str, List[str]]:
+    """`intervention_phrasen` und `outcome_phrasen` nach Regel K.
+
+    Quellen: das englische PICO-Feld des Laufs (ganz), nicht deutsche Teile
+    aus `pico_original` (Klammern und Kommateile), Abkuerzungen aus
+    `suchstrategie.begriffe`. Weitere Modell-Synonyme bleiben draussen.
+    """
+    strategie = suchstrategie or {}
+    original = strategie.get("pico_original") or {}
+    liste = strategie.get("begriffe") or {}
+    aus: Dict[str, List[str]] = {}
+    for feld in ("intervention", "outcome"):
+        werte: List[str] = []
+        kandidaten = [str((pico or {}).get(feld) or "")]
+        roh = str(original.get(feld) or "")
+        teile = re.findall(r"\(([^()]*)\)", roh) + [re.sub(r"\([^()]*\)", " ", roh)]
+        for teil in teile:
+            kandidaten += re.split(r"[,;]", teil)
+        kandidaten += [str(w) for w in (liste.get(feld) or [])
+                       if _ABKUERZUNG.match(str(w).strip())]
+        try:
+            from .projects import _ist_deutsch
+        except Exception:                     # pragma: no cover
+            _ist_deutsch = literature.sieht_deutsch_aus
+        for k in kandidaten:
+            k = re.sub(r"\s+", " ", k).strip(" .")
+            if (len(k) < 2 or literature.sieht_deutsch_aus(k)
+                    or (not _ABKUERZUNG.match(k) and _ist_deutsch(k))):
+                continue
+            if k not in werte:
+                werte.append(k)
+        aus["%s_phrasen" % feld] = werte
+    return aus
+
+
+def _phrasenmuster(werte) -> Optional["re.Pattern"]:
+    """Phrasen ohne Gross-/Kleinschreibung, Abkuerzungen mit; Wortgrenzen."""
+    teile = []
+    for w in werte or []:
+        w = str(w).strip()
+        if not w:
+            continue
+        kern = r"\s+".join(re.escape(x) for x in w.split())
+        teile.append(r"\b%s\b" % kern if _ABKUERZUNG.match(w)
+                     else r"(?i:\b%s\b)" % kern)
+    return re.compile("|".join(teile)) if teile else None
+
+
+def _phrasen(begriffe: Optional[Dict], feld: str) -> Optional["re.Pattern"]:
+    if not KONSTRUKT_PHRASEN_AKTIV or not begriffe:
+        return None
+    return _phrasenmuster(begriffe.get("%s_phrasen" % feld) or [])
+
 _D1_ZAHL = r"[-\u2212\u2013]?\s*(?:0?\.\d+|1(?:\.0+)?)"
 _D1_MASS = (r"(?P<m>\br\b|\u03c1|\brho\b)\s*=\s*(?P<v>" + _D1_ZAHL + r")"
             r"(?P<mehr>\s*(?:,|and)\s*" + _D1_ZAHL + r")?")
@@ -776,6 +838,16 @@ def _expositionsmuster_zeile(begriffe: Optional[Dict]):
     """
     expo = _expositionswoerter(begriffe or {})
     familie = literature._suchfamilie(expo, literature.EXPOSITIONS_SUCHFAMILIEN)
+    phrasen = _phrasen(begriffe, "intervention")
+    if phrasen is not None:
+        # Regel K: Phrasen der PICO, dazu die Familie, falls sie greift.
+        if not familie:
+            return phrasen
+        fam = list(familie) + [w + "s" for w in familie if w.endswith("ability")]
+        fam = [w.replace("ability" + "s", "abilities") for w in fam]
+        fam_muster = literature.muster_englisch(list(dict.fromkeys(fam)))
+        return re.compile("(?:%s)|(?:%s)" % (phrasen.pattern, fam_muster.pattern)
+                          if fam_muster is not None else phrasen.pattern)
     if familie:
         phrasen = list(familie)
         phrasen += [w + "s" for w in familie if w.endswith("ability")]
@@ -856,6 +928,13 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
             + list(begriffe.get("outcome_englisch") or []),
             literature.OUTCOME_SUCHFAMILIEN):
         muster_test = literature.muster_englisch(list(_LEISTUNGSTESTS))
+    out_phrasen = _phrasen(begriffe, "outcome") if beobachtend else None
+    int_phrasen = _phrasen(begriffe, "intervention") if beobachtend else None
+    if out_phrasen is not None:
+        # Regel K: Phrasen statt Einzelwoerter; kuratierte Listen bleiben.
+        muster, muster_en = out_phrasen, None
+    if int_phrasen is not None:
+        intervention, intervention_en = int_phrasen, None
     hat_outcome = (muster is not None or muster_en is not None
                    or muster_mess is not None)
     hat_intervention = intervention is not None or intervention_en is not None
@@ -1904,6 +1983,8 @@ async def run_autonomous_meta_analysis(
     # Korrelationspfad ein - Protokoll, Gatekeeper, Zieltor und Pool.
     design = str((suchstrategie or {}).get("design") or "rct")
     begriffe = mit_design(begriffe, design)
+    if KONSTRUKT_PHRASEN_AKTIV and design == "beobachtung":
+        begriffe.update(konstrukt_phrasen(pico, suchstrategie))
     # Filter v3, Regel 3: die Begriffe des Laufs festhalten (Nachstellung).
     _write(berichte, "begriffe.json", begriffe)
 
