@@ -270,7 +270,9 @@ def _protokoll_text(forschungsfrage: str, pico: Dict[str, str],
 # Lesefenster V2 (analysis/schlaf_regeln_20261216/lesefenster_vorregistrierung
 # .md, Ergebnis lesefenster_ergebnis.md): dreistufig statt hart bei 22.000
 # Zeichen. Aus, bis ein Lauf mit Modell den Ertrag zeigt.
-LESEFENSTER_V2_AKTIV = False
+# An seit 16.12.2026: Messung 42/47 mit Regel K2 (lesefenster_ergebnis.md,
+# konstrukte_ergebnis.md). Wirkt nur im Beobachtungspfad mit Konstrukten.
+LESEFENSTER_V2_AKTIV = True
 LESE_BUDGET_V2 = 32000
 _V2_WERT = re.compile(r"(?<![A-Za-z])(?:r|\u03c1|rho)\s*[=:]\s*"
                       r"[-\u2212\u2013]?\s*0?\.\d+", re.I)

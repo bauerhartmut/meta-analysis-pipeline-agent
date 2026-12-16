@@ -197,8 +197,8 @@ def test_d1_schalter_aus():
 
 # --- Lesefenster V2 (lesefenster_vorregistrierung.md) ----------------------
 
-def test_v2_schalter_aus():
-    assert O.LESEFENSTER_V2_AKTIV is False
+def test_v2_schalter_an():
+    assert O.LESEFENSTER_V2_AKTIV is True
 
 
 def test_v2_stufe2_sammelt_korrelationsabsaetze_ohne_literatur():
