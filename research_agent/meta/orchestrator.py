@@ -1163,6 +1163,10 @@ def _standardisierte(db, begriffe: Dict[str, List[str]],
                 row["n"] = int(neu["n"])
                 row["n_source"] = "reported"
                 row["n_quelle"] = "hand"
+            if neu.get("effect") is not None:
+                # Von Hand korrigiertes r: est/se rechnet `standardize` neu.
+                row["effect"] = float(neu["effect"])
+                row["r_quelle"] = "hand"
             if neu.get("quote"):
                 row["quote"] = neu["quote"]
                 row["quote_start"] = int(neu.get("quote_start") or -1)
@@ -2590,6 +2594,8 @@ def _korrekturen(zustand: dict) -> Dict[str, dict]:
             "n_control": zeile.get("n_control"),
             # Korrelationspfad: korrigierte Fallzahl (Textbeleg in der UI).
             "n": zeile.get("n") if zeile.get("n_quelle") == "hand" else None,
+            # Korrelationspfad: korrigiertes r (Wert im Zitat belegt, UI).
+            "effect": zeile.get("effect") if zeile.get("r_quelle") == "hand" else None,
             "quote": zeile.get("quote"),
             "quote_start": zeile.get("quote_start"),
             "quote_end": zeile.get("quote_end")}

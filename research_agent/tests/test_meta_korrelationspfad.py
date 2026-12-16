@@ -448,3 +448,60 @@ def test_v3_zitatrand_aendert_nie_das_innere_und_braucht_den_wert():
                   "quote": "|IQ percentile|0.299 **|0.186 **|",
                   "quote_start": -1, "rejection_reason": ""}, _TABELLE * 2)
     assert O._zitatrand(db) == []
+
+
+# --- Review: r korrigieren (Wert im Zitat) und Fundstelle von n -----------
+
+def test_review_r_korrektur_nur_mit_wert_im_zitat(monkeypatch):
+    from research_agent.meta import review_ui
+    _mit_text(monkeypatch, "|r| |0.531|0.498|")
+    zeile = dict(_r_zeile(), effect=0.441, quote="|r|0.723|0.441|0.670|")
+    # Wert nicht im Zitat: abgelehnt, nichts geaendert.
+    assert "nicht im Zitat" in review_ui._wende_korrektur(zeile, {"r": "0.531"}, "x.db")
+    assert zeile["effect"] == 0.441 and not zeile.get("korrigiert")
+    # Neues Zitat und r in einem Schritt: angenommen.
+    monkeypatch.setattr(review_ui, "_pruefe_zitat", lambda db, tid, q: (0, len(q), ""))
+    assert review_ui._wende_korrektur(
+        zeile, {"r": "0.531", "quote": "|r| |0.531|0.498|"}, "x.db") == ""
+    assert zeile["effect"] == 0.531 and zeile["r_quelle"] == "hand"
+    assert zeile["effect_modell"] == 0.441 and zeile["korrigiert"] is True
+    assert O._korrekturen({"zeilen": [zeile]})["z1"]["effect"] == 0.531
+
+
+def test_review_r_vorzeichen_und_bereich(monkeypatch):
+    from research_agent.meta import review_ui
+    _mit_text(monkeypatch, "")
+    zeile = dict(_r_zeile(), effect=0.2, quote="r = -0.35 and r = .41")
+    assert "nicht im Zitat" in review_ui._wende_korrektur(zeile, {"r": "0.35"}, "x.db")
+    assert review_ui._wende_korrektur(zeile, {"r": "-0.35"}, "x.db") == ""
+    assert zeile["effect"] == -0.35
+    zeile = dict(_r_zeile(), effect=0.2, quote="r = .41")
+    assert review_ui._wende_korrektur(zeile, {"r": "0.41"}, "x.db") == ""
+    assert review_ui._wende_korrektur(dict(_r_zeile()), {"r": "1.2"}, "x.db")
+    # Unveraendertes r ist keine Korrektur.
+    zeile = dict(_r_zeile(), quote="r = 0.39")
+    assert review_ui._wende_korrektur(zeile, {"r": "0.39"}, "x.db") == ""
+    assert not zeile.get("korrigiert")
+    assert O._korrekturen({"zeilen": [dict(_r_zeile(), korrigiert=True)]})["z1"]["effect"] is None
+
+
+def test_n_beleg_bevorzugt_etikett_und_tausender():
+    from research_agent.meta import review_ui
+    text = ("We had 300 forms. ... Fig. 2 matrix (n = 300). Among 1,297 students; "
+            "total 13000.")
+    b = review_ui._n_beleg(text, 300, anker=0)
+    assert b["anzahl"] == 2 and b["art"].startswith("mit Etikett")
+    assert text[b["span"][0]:b["span"][1]] == "300" and "n = 300" in b["kontext"]
+    b = review_ui._n_beleg(text, 1297)
+    assert b["anzahl"] == 1 and text[b["span"][0]:b["span"][1]] == "1,297"
+    assert review_ui._n_beleg(text, 130)["anzahl"] == 0
+
+
+def test_review_r_korrektur_haelt_est_se_passend(monkeypatch):
+    import math
+    from research_agent.meta import review_ui
+    _mit_text(monkeypatch, "")
+    zeile = dict(_r_zeile(), effect=0.2, n=103, est=0.2027, se=0.1, quote="r = .41")
+    assert review_ui._wende_korrektur(zeile, {"r": "0.41"}, "x.db") == ""
+    assert abs(zeile["est"] - math.atanh(0.41)) < 1e-12
+    assert abs(zeile["se"] - 0.1) < 1e-12

@@ -647,15 +647,23 @@ function renderKarte(d) {
       <div class="name">Vergleich: <b>${esc(z.comparison || '–')}</b></div>
       <div class="name">Outcome: <b>${esc(z.outcome || '–')}</b></div>
       <div class="fields">
-        <div class="field"><label>r <button class="jump" data-sprung="quote"
+        <div class="field"><label for="rr">r (korrigierbar, Wert im Zitat)
+          <button class="jump" data-sprung="quote"
           title="Zur Wertzeile im Volltext">↧ Text</button></label>
-          <div class="mono">${esc(z.effect ?? '–')}</div></div>
-        <div class="field"><label for="nr">n (korrigierbar, Beleg im Text)</label>
+          <input type="number" id="rr" min="-0.999" max="0.999" step="0.001"
+            value="${z.effect ?? ''}">
+          <div class="herkunft">${z.r_quelle === 'hand'
+            ? 'r von Hand korrigiert (Modell: ' + esc(z.effect_modell ?? '–') + ')'
+            : 'r aus der Doppellektüre'}</div></div>
+        <div class="field"><label for="nr">n (korrigierbar, Beleg im Text)
+          <button class="jump" data-sprung="n"
+          title="Zur Fundstelle der Fallzahl im Volltext">↧ Text</button></label>
           <input type="number" id="nr" min="4" value="${z.n ?? ''}">
           <div class="herkunft">${z.n_quelle === 'abstract'
             ? 'n aus dem Abstract (Gesamtstichprobe) – im Text prüfen'
             : (z.n_quelle === 'hand' ? 'n von Hand korrigiert (im Text belegt)'
-            : 'n aus der Zeile')}</div></div>
+            : 'n aus der Zeile')}</div>
+          <div class="herkunft" id="n-beleg">${nBelegText(d.n_beleg)}</div></div>
         <div class="field"><label>Skala</label>
           <div class="mono">${esc(z.scale || 'Fisher-z')}</div></div>
       </div></div>` : ''}
@@ -771,6 +779,7 @@ async function entscheiden(entscheidung, mitZahlen, trotz, grund) {
     koerper.events = $('e1').value; koerper.n_treatment = $('n1').value;
     koerper.events_control = $('e2').value; koerper.n_control = $('n2').value;
     if (z.effect_type === 'r' && $('nr')) koerper.n = $('nr').value;
+    if (z.effect_type === 'r' && $('rr')) koerper.r = $('rr').value;
     koerper.quote = z.quote;
   }
   if (pendingSpan) {
@@ -1325,6 +1334,14 @@ function elementZuSpan(start, ende, rolle) {
     return s <= start && e >= (ende || start);
   });
   return passt.length ? passt[passt.length - 1] : null;
+}
+
+// Fundstelle der Fallzahl n (Korrelationspfad): Kontext und Zahl der Stellen.
+function nBelegText(b) {
+  if (!b) return '';
+  if (!b.anzahl) return 'n steht nicht als Zahl im Volltext – Beleg fehlt';
+  return `Beleg ${esc(b.art)}: „…${esc(b.kontext)}…“` +
+    (b.anzahl > 1 ? ` · ${b.anzahl} Stellen im Text` : '');
 }
 
 function springeZuSpan(span, rolle) {
@@ -2325,6 +2342,63 @@ def _fallzahl_im_kopf(text: str, kopf_start: int, kopf_zeile: str,
     return [pos, pos + len(zahl)]
 
 
+def _n_muster(n: int) -> "re.Pattern":
+    """Ganze Zahl n wie gedruckt: 1297, 1,297, 1 297 (auch schmales Leerzeichen)."""
+    roh = str(int(n))
+    varianten = [re.escape(roh)]
+    if len(roh) > 3:
+        kopf, rest = roh[:-3], roh[-3:]
+        varianten += [re.escape(kopf) + r"[,\u2009\u202f ]" + re.escape(rest)]
+    return re.compile(r"(?<![\d.,])(?:%s)(?![\d]|[.,]\d)" % "|".join(varianten))
+
+
+_N_ETIKETT = re.compile(r"\b[nN]\s*[=:]\s*$|\b(?:sample|total|participants|"
+                        r"students|respondents)\b[^.]{0,30}$", re.I)
+
+
+def _n_beleg(text: str, n, anker: int = -1) -> dict:
+    """Wo steht die Fallzahl einer r-Zeile im Volltext?
+
+    Bevorzugt eine Stelle mit Etikett (`n = 300`, `N = 300`, `300 students`
+    zaehlt nicht, nur davor stehende Woerter), dann die naechste zum Zitat.
+    Rueckgabe: span (oder [-1, -1]), Anzahl Fundstellen, Kontext, Art.
+    """
+    leer = {"span": [-1, -1], "anzahl": 0, "kontext": "", "art": "kein Treffer"}
+    try:
+        zahl = int(n)
+    except (TypeError, ValueError):
+        return leer
+    if not text or zahl <= 0:
+        return leer
+    treffer = list(_n_muster(zahl).finditer(text))
+    if not treffer:
+        return leer
+
+    def etikett(m) -> bool:
+        return bool(_N_ETIKETT.search(text[max(0, m.start() - 40):m.start()]))
+
+    def rang(m):
+        abstand = abs(m.start() - anker) if anker >= 0 else m.start()
+        return (0 if etikett(m) else 1, abstand)
+
+    beste = min(treffer, key=rang)
+    a, b = beste.start(), beste.end()
+    kontext = re.sub(r"\s+", " ", text[max(0, a - 60):min(len(text), b + 40)]).strip()
+    return {"span": [a, b], "anzahl": len(treffer), "kontext": kontext,
+            "art": "mit Etikett (n = ...)" if etikett(beste) else "ohne Etikett"}
+
+
+def _r_muster(wert: str) -> Optional["re.Pattern"]:
+    """Korrelationswert wie gedruckt: 0.531, .531, 0,531; Vorzeichen bindend."""
+    roh = str(wert).strip().replace(",", ".").replace("\u2212", "-")
+    m = re.fullmatch(r"(-?)0?\.(\d{1,4})", roh)
+    if not m:
+        return None
+    minus, ziffern = m.group(1), m.group(2)
+    vorzeichen = r"[-\u2212\u2013]\s*" if minus else r"(?<![-\u2212\u2013\d])(?<![-\u2212\u2013]\s)"
+    return re.compile(vorzeichen + r"0?[.,\u00b7]" + ziffern + r"(?!\d)")
+
+
 def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
     """Alles, was die Detailansicht braucht: Zeile, Volltext, Spans."""
     eintraege = _eintraege(zustand)
@@ -2336,7 +2410,8 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                   str(eintrag.get("row_id") or eintrag.get("pmcid"))), None)
     text_id, text = _volltext(db_pfad, _kandidaten_ids(eintrag, zeile))
     spans = {"quote": [-1, -1], "kopf": [-1, -1],
-             "n1": [-1, -1], "n2": [-1, -1]}
+             "n1": [-1, -1], "n2": [-1, -1], "n": [-1, -1]}
+    n_beleg = None
     if zeile is not None and text:
         start = int(zeile.get("quote_start") or -1)
         ende = int(zeile.get("quote_end") or -1)
@@ -2360,6 +2435,10 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             spans["n2"] = _fallzahl_im_kopf(text, kopf_start, kopf_text,
                                             str(zeile.get("arm_k") or ""),
                                             zeile.get("n_control"))
+        if str(zeile.get("effect_type") or "").lower() == "r":
+            # Korrelationspfad: Fundstelle der Fallzahl n im Volltext.
+            n_beleg = _n_beleg(text, zeile.get("n"), spans["quote"][0])
+            spans["n"] = list(n_beleg["span"])
     ausschnitt = ""
     if zeile is not None:
         ausschnitt = ausschnitt_html(str(zeile.get("ausschnitt") or ""),
@@ -2375,7 +2454,7 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
                        "klasse": "kopf"})
     # Die Fallzahl steht im Tabellenkopf ("Group E N=130"), nicht in der
     # Wertzeile. Ein eigener Span macht den Sprung von n1/n2 ehrlich.
-    for name in ("n1", "n2"):
+    for name in ("n1", "n2", "n"):
         if spans[name][0] >= 0:
             marken.append({"start": spans[name][0], "ende": spans[name][1],
                            "klasse": "fallzahl", "id": "ziel-" + name})
@@ -2458,6 +2537,7 @@ def _studie(zustand: dict, db_pfad: str, eintrag_id: str) -> dict:
             "quelle": (QUELLE_NAMEN.get(_quelle_art(zeile, zustand), "")
                        if zeile is not None else ""),
             "text_id": text_id, "spans": spans, "snippet_html": ausschnitt,
+            "n_beleg": n_beleg,
             "vorschlag": vorschlag,
             "kandidaten": kandidaten, "zeilen_liste": zeilen_liste,
             "lese_html": lese_html,
@@ -2937,6 +3017,18 @@ def _wende_korrektur(zeile: dict, form: Dict[str, str], db_pfad: str) -> str:
             zeile["n"] = n_neu
             zeile["n_quelle"] = "hand"
             geaendert = True
+    roh_r = form.get("r")
+    r_neu = None
+    if (roh_r is not None and str(roh_r).strip() != ""
+            and str(zeile.get("effect_type") or "").lower() == "r"):
+        try:
+            r_neu = float(str(roh_r).strip().replace(",", "."))
+        except ValueError:
+            return "'r' ist keine Zahl"
+        if not -1 < r_neu < 1:
+            return "r muss zwischen -1 und 1 liegen"
+        if zeile.get("effect") is not None and abs(r_neu - float(zeile["effect"])) < 1e-12:
+            r_neu = None                     # unveraendert
     neues_zitat = form.get("quote")
     if neues_zitat is not None and str(neues_zitat) != str(zeile.get("quote") or ""):
         start, ende, fehler = _pruefe_zitat(db_pfad, zeile.get("text_id"),
@@ -2962,6 +3054,30 @@ def _wende_korrektur(zeile: dict, form: Dict[str, str], db_pfad: str) -> str:
                           "ausschnitt_start": ausschnitt["ausschnitt_start"],
                           "ausschnitt_ende": ausschnitt["ausschnitt_ende"]})
         geaendert = True
+    if r_neu is not None:
+        # Textbeleg: der neue Wert muss im (ggf. eben uebernommenen) Zitat
+        # stehen, nicht nur irgendwo im Volltext - Wert und Stelle gehoeren
+        # zusammen.
+        muster = _r_muster(str(roh_r))
+        zitat = str(zeile.get("quote") or "")
+        if muster is None:
+            return "r = %s: bitte als Dezimalzahl wie gedruckt eingeben (z. B. 0.531)" % roh_r
+        if not muster.search(zitat):
+            return ("r = %s steht nicht im Zitat - erst die Zeile im Volltext "
+                    "markieren und 'Beleg übernehmen'" % roh_r)
+        zeile.setdefault("effect_modell", zeile.get("effect"))
+        zeile["effect"] = r_neu
+        zeile["r_quelle"] = "hand"
+        geaendert = True
+    if geaendert and str(zeile.get("effect_type") or "").lower() == "r" \
+            and (r_neu is not None or zeile.get("n_quelle") == "hand"):
+        # Anzeige in review.json passend halten (Fisher-z); der Pool im Lauf
+        # rechnet est/se ohnehin mit `standardize` neu.
+        try:
+            zeile["est"] = math.atanh(float(zeile["effect"]))
+            zeile["se"] = 1.0 / math.sqrt(int(zeile["n"]) - 3)
+        except (KeyError, TypeError, ValueError):
+            pass
     if geaendert:
         zeile["korrigiert"] = True
     return ""
