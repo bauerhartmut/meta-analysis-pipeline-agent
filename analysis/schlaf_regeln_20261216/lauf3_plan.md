@@ -45,3 +45,25 @@ der Review, ohne erneuten Lauf.
    von Hand gezählt.
 4. **Ergebnis:** k, gepooltes r, KI nach HKSJ und I². Bei k < 3 wird keine
    Aussage zur Effektstärke gemacht.
+
+## Start
+
+Lauf `20261216_142219` wurde am 16.12.2026 um 14:22 gestartet, HEAD
+`0ca73a4`.
+
+Vorab geprüft:
+
+- `MINDEST_TREFFER` ist 3, die enge Query gilt also.
+- Das gespeicherte Design ist `beobachtung`.
+- Die K2-Phrasen sind gesetzt: sleep quality, PSQI, perceived stress, PSS,
+  stress level, psychological stress.
+- Die Schalter stehen wie oben, und `research_agent/` hat keine lokalen
+  Änderungen.
+- Das Log bestätigt: Die Strategie wurde übernommen (bearbeitet), die enge
+  Query hat 218 Treffer.
+
+Nachtrag zu Auswertungspunkt 3, festgelegt vor jeder Auswertung: Der Block
+„students“ trifft auch Schülerinnen und Schüler, und das Zieltor prüft die
+Population nicht. Deshalb werden Zieltor-Zeilen, deren Population keine
+Studierenden sind, getrennt gezählt. Sie gelten weder als Erfolg noch als
+Fehler von K2 oder V2.
