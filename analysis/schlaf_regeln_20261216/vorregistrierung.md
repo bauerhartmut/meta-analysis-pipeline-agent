@@ -1,0 +1,132 @@
+# Vorregistrierung: drei Zieltor-Regeln aus dem IQ-Projekt
+
+Stand: 16.12.2026, geschrieben während Lauf `schlafqualitaet/20261216_110525`
+in „Suche und Screening“ stand. Bis zum Commit dieser Datei wurde keine
+extrahierte Zeile, kein Effektwert und kein Volltext dieses Laufs gelesen.
+Bekannt waren nur die Telemetrie (Modell `gwdg/glm-5.3`, Lexikon-Übersetzung,
+höchstens 20 Studien) und die Trefferzahlen der Vorschau (eng 183, weit 688).
+
+## Ausgangslage
+
+Der Lauf ist **ohne** die Regeln gestartet. Geprüft wird deshalb offline: auf
+einer Kopie der Lauf-DB wird `_zielzeilen` einmal ohne und einmal mit jeder
+Regel ausgeführt (gleiche `begriffe.json`, gleiche Quellentexte aus Titel und
+Abstract). Gemessen wird nur der Unterschied zwischen den beiden Ausgaben. Das
+Vorgehen ist dasselbe wie bei `filter_v3_abnahme.py`.
+
+Die Fehlfälle aus dem IQ-Projekt (PMC13230833, PMC5175510, PMC12470879)
+dienen nur als Regressionstests. Als Validierung zählen sie nicht, denn die
+Regeln wurden an ihnen entworfen.
+
+## Die drei Regeln
+
+Jede Regel hängt an einem eigenen Schalter in `research_agent/meta/
+orchestrator.py`. Alle drei Schalter stehen auf `False`, bis die Abnahme
+unten bestanden ist.
+
+### Regel A: Variablenpaar-Bindung (`VARIABLENPAAR_AKTIV`)
+
+Nur im Beobachtungspfad, nur für Zeilen mit `effect_type == "r"`.
+
+- **Bisher:** Das Outcome-Tor prüft `outcome` **oder** `quote`. Die
+  Exposition prüft `outcome` und `comparison`.
+- **Neu:** Auch das Outcome muss in den **Variablenfeldern der Zeile**
+  stehen, also in `outcome` oder `comparison`. Der Treffer allein im Zitat
+  zählt nicht mehr.
+- **Grund im Ausschluss:** „Korrelation nennt das Outcome nicht (Zeile)“.
+- **Anlass:** In PMC13230833 kamen Outcome-Wörter nur im Zitat vor. Die
+  Variablen der Zeile waren körperliche Aktivität und kognitive Fähigkeit.
+
+### Regel B: Fachspezifische Leistungsmaße (`FACHNOTEN_AKTIV`)
+
+Nur wenn die Outcome-Familie `bildung` greift, also nicht bei Stress.
+
+- **Neu:** Zu `_LEISTUNGSTESTS` kommen Fachnoten und Fachscores. Das Muster
+  ist ein Schulfach aus einer festen Liste, gefolgt von `score`, `grade`,
+  `mark` oder `achievement`, jeweils auch im Plural.
+- **Fachliste:** mathematics, math, maths, arithmetic, reading, writing,
+  spelling, language, English, Arabic, German, French, Spanish, Chinese,
+  science, biology, chemistry, physics, history, geography.
+- **Zusätzlich:** `GPA`, `grade point average` und `school grades`.
+- **Anlass:** PMC5175510 („Mid-year Arabic score“) fiel aus dem Tor.
+
+### Regel C: Teilgruppen-Schutz beim Abstract-n (`TEILGRUPPEN_N_AKTIV`)
+
+Nur im Beobachtungspfad, nur wenn die Zeile kein eigenes n hat und n aus
+dem Abstract käme.
+
+- **Neu:** Kein Abstract-n, wenn `outcome`, `comparison` oder `quote` der
+  Zeile einen Teilgruppenmarker enthält. Die Zeile bleibt dann ohne n
+  (`GRUND_KORRELATION`) und kann in der Review mit belegtem n korrigiert
+  werden.
+- **Marker:**
+  - Wörter: boys, girls, male(s), female(s), men, women, subgroup,
+    subsample, stratified, migrant, migration background, native,
+    first-year, freshmen, sophomore(s), junior(s), senior(s).
+  - Muster: `grade \d+`, `year \d+`, `sample \d+`, `study \d+`, `cohort \d+`,
+    `wave \d+`, `group [A-Z\d]`, `aged? \d+`.
+- **Anlass:** PMC12470879. Dort galt r für die Teilgruppe mit
+  Migrationshintergrund, gepoolt wurde mit dem Gesamt-n aus dem Abstract.
+
+## Abnahme auf Lauf 20261216_110525
+
+### Stichprobe
+
+Die Stichprobe steht vor dem Lesen fest: alle Zeilen, deren Status (Kandidat
+oder verworfen) oder deren n sich durch eine Regel ändert. Dazu kommen alle
+Zeilen, die ohne Regeln in die Review gelangen. Gezogen wird nichts, es gibt
+keine Auswahl über bekannte Treffer.
+
+### Handprüfung
+
+Jede Zeile der Stichprobe wird gegen den Volltext geprüft.
+
+- **Regel A:** Sind die beiden korrelierten Variablen Schlafqualität (PSQI
+  oder sleep quality) und wahrgenommener Stress (PSS oder perceived stress)?
+  Ergebnis ist „richtiges Paar“, „falsches Paar“ oder „unklar“.
+- **Regel C:** Gilt r für die Gesamtstichprobe, deren n im Abstract steht?
+  Ergebnis ist „Gesamt“, „Teilgruppe“ oder „unklar“.
+
+„Unklar“ zählt bei beiden Regeln gegen die Regel.
+
+### Kriterien
+
+**Regel A**
+
+- **Muss:** Die Regel entfernt **keine** Zeile mit richtigem Paar.
+- **Soll:** Mindestens eine entfernte Zeile hat ein falsches Paar.
+- Entfernt die Regel gar nichts, ist sie hier „nicht prüfbar“.
+
+**Regel C**
+
+- **Muss:** Nach der Regel trägt **keine** Review-Zeile ein Abstract-n zu
+  einem Teilgruppen-r.
+- **Soll:** Höchstens ein Drittel der blockierten Zeilen ist in Wahrheit
+  „Gesamt“. Abstinenz kostet Daten, ist aber kein Fehler.
+- Blockiert die Regel nichts, ist sie hier „nicht prüfbar“.
+
+**Regel B**
+
+Bei Stress als Outcome greift die Familie `bildung` nicht. Die Regel ist in
+diesem Lauf **voraussichtlich nicht prüfbar**. Ein fehlender Treffer gilt
+nicht als Bestätigung. Sie bleibt aus, bis ein Lauf mit Notenbezug sie prüft.
+
+### Entscheidung
+
+- **Muss und Soll erfüllt:** Der Schalter geht mit eigenem Commit auf
+  `True`.
+- **Muss erfüllt, „nicht prüfbar“:** Der Schalter bleibt `False`, das wird
+  dokumentiert.
+- **Muss verfehlt:** Der Schalter bleibt `False`, und die Regel wird
+  überarbeitet und neu vorregistriert.
+
+## Nicht Teil der Regeln
+
+- **Vorzeichenrisiko:** Ein höherer PSQI-Wert heißt schlechterer Schlaf, ein
+  höherer PSS-Wert mehr Stress. Erwartet ist also ein positives r. Berichtet
+  eine Studie eine Schlafqualitätsskala, auf der „höher = besser“ gilt, kehrt
+  sich das Vorzeichen um. Das wird in der Review je Zeile geprüft und
+  vermerkt. Eine automatische Regel dafür ist hier nicht vorregistriert.
+- **Population:** Die Query schränkt nicht auf Studierende ein. Studien mit
+  anderer Population werden in der Review abgelehnt. Gezählt wird das als
+  „Population passt nicht“, nicht als Regelwirkung.
