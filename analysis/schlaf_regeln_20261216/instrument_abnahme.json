@@ -1,0 +1,67 @@
+{
+  "basis_reproduziert": true,
+  "basis_abweichungen": {},
+  "M1": {
+    "PMC10594478": {
+      "id": "6057fe9db69e",
+      "effect": 0.531,
+      "n": 72,
+      "outcome": "Sleep Quality vs Self-Perceived Stress",
+      "comparison": "Sleep quality (PSQI) vs Self-Perceived Stress (PSS)"
+    },
+    "PMC10594478_ok": true,
+    "PMC13362819": null,
+    "PMC13362819_ok": true
+  },
+  "M2": {
+    "geprueft": 18,
+    "abweichend": {
+      "pmc:PMC11853987": {
+        "vorher": {
+          "id": "c58534b3ace9",
+          "effect": 0.477,
+          "n": 955,
+          "outcome": "Sleep quality",
+          "comparison": "Sleep quality and perceived stress"
+        },
+        "nachher": {
+          "id": "101392bf5b54",
+          "effect": 0.477,
+          "n": 955,
+          "outcome": "sleep quality",
+          "comparison": "Pittsburgh Sleep Quality Index (PSQI) and Perceived Stress Scale (PPS)"
+        }
+      }
+    },
+    "verloren": []
+  },
+  "M3": {
+    "i1_verworfen": 2,
+    "i1_studien": [
+      "pmc:PMC13362819"
+    ],
+    "i1_beispiele": [
+      {
+        "source_id": "pmc:PMC13362819",
+        "outcome": "Correlation between change in sleep quality and change in perceived stress"
+      },
+      {
+        "source_id": "pmc:PMC13362819",
+        "outcome": "Sleep quality and perceived stress association"
+      }
+    ],
+    "umgewaehlt_gesamt": [
+      "pmc:PMC10594478",
+      "pmc:PMC11853987",
+      "pmc:PMC13362819"
+    ]
+  },
+  "M4": {
+    "freigegebene_drin": {
+      "pmc:PMC9465416": true,
+      "pmc:PMC7589140": true,
+      "pmc:PMC9036222": true
+    },
+    "identisch": true
+  }
+}

@@ -260,3 +260,30 @@ def test_k2_outcome_mit_strategie_und_suchfamilie():
     s = O.konstrukt_phrasen({"outcome": "perceived stress"}, _STRATEGIE)
     assert "psychological stress" in s["outcome_phrasen"]
     assert "academic performance" not in s["outcome_phrasen"]
+
+
+# --- Regel I: Instrumentwahl (instrument_vorregistrierung.md) -------------
+
+def test_i_schalter_aus():
+    assert O.INSTRUMENTWAHL_AKTIV is False
+
+
+def test_i1_veraenderungsmarker_nur_im_variablentext():
+    assert O._VERAENDERUNG.search(O._variablentext({"comparison": "PSQI and \u0394PSS"}))
+    assert O._VERAENDERUNG.search("change in perceived stress")
+    assert O._VERAENDERUNG.search("pre-post difference")
+    assert not O._VERAENDERUNG.search("Sleep quality and perceived stress")
+    # Das Zitat zaehlt nicht.
+    assert not O._VERAENDERUNG.search(O._variablentext(
+        {"outcome": "Sleep quality", "quote": "changes in stress"}))
+
+
+def test_i2_i3_instrumentwert_und_partiell():
+    kern = O._kerninstrumente({"intervention_phrasen": ["sleep quality", "PSQI"],
+                               "outcome_phrasen": ["perceived stress", "PSS"]})
+    psqi = {"comparison": "Sleep quality (PSQI) vs Self-Perceived Stress (PSS)"}
+    ais = {"comparison": "Sleep quality (AIS) vs Self-Perceived Stress (PSS)"}
+    assert O._instrumentwert(psqi, kern) == 2 and O._instrumentwert(ais, kern) == 1
+    assert O._instrumentwert({"comparison": "AIS total vs PSS-14 total"}, kern) == 1
+    assert O._PARTIELL.search("Sleep quality (PSQI) vs PSS controlling for anxiety")
+    assert not O._PARTIELL.search("Sleep quality (PSQI) vs PSS")

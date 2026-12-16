@@ -689,6 +689,39 @@ def _phrasenmuster(werte) -> Optional["re.Pattern"]:
     return re.compile("|".join(teile)) if teile else None
 
 
+# Regel I (analysis/schlaf_regeln_20261216/instrument_vorregistrierung.md):
+# Veraenderungswerte verwerfen (I1), Kerninstrument (I2) und nullte Ordnung
+# (I3) je Studie bevorzugen. Geprueft wird nur der Variablentext.
+INSTRUMENTWAHL_AKTIV = False
+_VERAENDERUNG = re.compile(
+    r"[\u0394\u2206]|\bchanges?\s+in\b|\bchange\s+scores?\b|"
+    r"\bdifference\s+scores?\b|\bpre\s*[-\u2013]\s*post\b|\bfrom\s+baseline\b",
+    re.I)
+_PARTIELL = re.compile(r"\bcontrolling\b|\bcontrolled\s+for\b|\badjusted\b|"
+                       r"\bpartial\b|\bcovariat", re.I)
+
+
+def _variablentext(row: Dict) -> str:
+    return " ".join(str(row.get(f) or "") for f in ("outcome", "comparison"))
+
+
+def _kerninstrumente(begriffe: Optional[Dict]) -> List["re.Pattern"]:
+    """Je Konstrukt ein Muster aus den Abkuerzungen der K2-Phrasen."""
+    aus = []
+    for feld in ("intervention", "outcome"):
+        abk = [w for w in (begriffe or {}).get("%s_phrasen" % feld) or []
+               if _ABKUERZUNG.match(str(w).strip())]
+        muster = _phrasenmuster(abk) if abk else None
+        if muster is not None:
+            aus.append(muster)
+    return aus
+
+
+def _instrumentwert(row: Dict, kern: List["re.Pattern"]) -> int:
+    text = _variablentext(row)
+    return sum(1 for m in kern if m.search(text))
+
+
 def _phrasen(begriffe: Optional[Dict], feld: str) -> Optional["re.Pattern"]:
     if not KONSTRUKT_PHRASEN_AKTIV or not begriffe:
         return None
@@ -1022,6 +1055,16 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                               "grund": "Korrelation nennt das Outcome nicht "
                                         "(Zeile)"})
             continue
+        if (INSTRUMENTWAHL_AKTIV and beobachtend
+                and str(row.get("effect_type") or "").lower() == "r"
+                and _VERAENDERUNG.search(_variablentext(row))):
+            # Regel I1: Korrelation von Veraenderungswerten (PMC13362819).
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "Korrelation von Veraenderungswerten "
+                                        "(Regel I1)"})
+            continue
         if beobachtend:
             # Beobachtungspfad: keine Arme, keine Kontrollbedingung. Poolbar
             # ist nur eine gedruckte Korrelation r mit Fallzahl n; sie muss
@@ -1114,7 +1157,14 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         groesse = (int(row.get("n") or 0) if beobachtend else
                    int(row.get("n_treatment") or 0) + int(row.get("n_control") or 0))
         einig = 0 if int(row.get("disputed") or 0) else 1
+        if INSTRUMENTWAHL_AKTIV and beobachtend:
+            # Regel I2/I3: Kerninstrument, dann nullte Ordnung (PMC10594478).
+            return (einig, _instrumentwert(row, kern),
+                    0 if _PARTIELL.search(_variablentext(row)) else 1,
+                    direkt, groesse)
         return (einig, direkt, groesse)
+
+    kern = _kerninstrumente(begriffe) if INSTRUMENTWAHL_AKTIV else []
 
     beste: Dict[str, dict] = {}
     for row in kandidaten:
