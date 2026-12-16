@@ -622,7 +622,8 @@ PAARWAHL_D1_AKTIV = False      # Regel D1: Paarwahl im Zitat (Fliesstext)
 
 # Regel K (analysis/schlaf_regeln_20261216/konstrukte_vorregistrierung.md):
 # Konstrukte als Phrasen und PICO-Abkuerzungen statt Einzelwoerter.
-KONSTRUKT_PHRASEN_AKTIV = False
+# An seit 16.12.2026: Abnahme K2 bestanden (konstrukte_ergebnis.md).
+KONSTRUKT_PHRASEN_AKTIV = True
 _ABKUERZUNG = re.compile(r"^[A-Z0-9][A-Z0-9\-]{1,5}$")
 
 

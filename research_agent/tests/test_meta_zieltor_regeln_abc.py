@@ -230,8 +230,8 @@ _STRATEGIE = {"pico_original": {"intervention": "Schlafqualit\u00e4t (PSQI, slee
                            "outcome": ["perceived stress", "psychological stress", "PSS"]}}
 
 
-def test_k_schalter_aus():
-    assert O.KONSTRUKT_PHRASEN_AKTIV is False
+def test_k_schalter_an():
+    assert O.KONSTRUKT_PHRASEN_AKTIV is True
 
 
 def test_k_phrasen_aus_pico_und_abkuerzungen():
