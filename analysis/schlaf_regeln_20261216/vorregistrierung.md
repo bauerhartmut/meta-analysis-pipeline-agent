@@ -150,3 +150,98 @@ Die Abnahme gilt für den neuen Lauf. Regeln, Stichprobe und Kriterien
 bleiben unverändert. Bis zu diesem Eintrag wurde keine Zeile und kein
 Effektwert des neuen Laufs gelesen; bekannt war nur die Telemetrie (u. a.
 „Zitatrand: 9 Zeilen“).
+
+## Regel D1: Paarwahl im Zitat (Fließtext) (`PAARWAHL_D1_AKTIV`)
+
+Nachgetragen am 16.12.2026 nach Sicht der 3 Review-Zeilen von Lauf
+`20261216_120450`. Diese 3 Zeilen sind bekannt. Alle anderen Zeilen des
+Laufs waren beim Commit dieses Abschnitts ungelesen.
+
+### Anwendungsbereich
+
+- Nur im Beobachtungspfad.
+- Nur auf r-Zeilen, deren Variablenpaar Regel A **nicht** besteht.
+- Das Zitat der Zeile ist bereits im Volltext gefunden; ohne Span greift die
+  Regel nicht.
+- D1 ändert die Extraktion nicht. `extraction.py` bleibt unberührt, es gibt
+  keine Modellaufrufe.
+
+### Zerlegung
+
+Das Zitat wird in Paare (Variable 1, Variable 2, Maß, Wert) zerlegt.
+Zulässig sind nur diese drei expliziten Muster, jeweils innerhalb eines
+Satzes:
+
+1. `between A and B (was|were|of)? (r|ρ|rho) = v`
+2. `A and B were (positively|negatively)? correlated (… r|ρ|rho = v)`
+3. `A (was|were)? correlated with B (… r|ρ|rho = v)`
+
+Weitere Regeln für die Zerlegung:
+
+- Als Maß gelten nur r und ρ (rho). Kendalls τ, β, OR und alles andere
+  zerlegt die Regel nicht. ρ wird als `mass="rho"` markiert.
+- Ein Muster mit mehreren Werten (`r = .40 and .35`) gilt als nicht
+  eindeutig und wird nicht zerlegt.
+
+### Auswahl
+
+- Jedes Paar wird gegen die Konstrukte der Frage geprüft. Konstrukte sind
+  ausschließlich die Begriffe aus `berichte/begriffe.json` des Laufs.
+  Exposition sind die Interventionsbegriffe (deutsch und englisch),
+  Outcome die Outcome-Begriffe (deutsch, englisch und Synonyme). Neue
+  Synonyme kommen nicht hinzu.
+- Exposition und Outcome dürfen in beliebiger Reihenfolge stehen. Jedes
+  muss in genau einer der beiden Variablen des Paares stehen.
+- **Genau ein** Paar trifft beide Konstrukte: Es ersetzt Wert, `comparison`
+  und `outcome` der Zeile. Die Zeile trägt dann `paar_quelle="zitat_d1"`
+  und `mass` und durchläuft das Zieltor erneut, einschließlich Regel A.
+- **Null oder mehr als ein** Treffer: Die Regel abstiniert, und die Zeile
+  bleibt verworfen.
+- Größe, Vorzeichen und Signifikanz des Werts spielen bei der Auswahl
+  keine Rolle.
+
+### Fallzahl
+
+Regel C gilt unverändert. Ein n aus dem Abstract gibt es nur ohne
+Teilgruppenmarker in `outcome`, `comparison` oder `quote`.
+
+### Abnahme auf einer Kopie von Lauf 20261216_120450
+
+**Stichprobe:** alle Zeilen, die D1 neu paart. Gezogen wird nichts.
+
+**Handprüfung** gegen den Volltext, je Zeile:
+
+- Sind die beiden Variablen des Paares Schlafqualität und wahrgenommener
+  Stress?
+- Gehört der Wert zu genau diesem Paar?
+- Ergebnis ist „richtig“, „falsch“ oder „unklar“. „Unklar“ zählt als
+  „falsch“.
+
+**Muss:** **0** falsche Paare unter allen neu gepaarten Zeilen.
+
+**Soll:** mindestens **3** neu gewonnene, von Hand als richtig bestätigte
+Paare.
+
+- **Gezählt wird ohne PMC12235964.** Diese Studie war der Entwicklungsfall
+  der Regel. Sie zählt nur als Regressionstest, weder für das Soll noch für
+  das Muss.
+- Gezählt werden distinkte Studien, nicht Zeilen. Mehrere neu gepaarte
+  Zeilen derselben Studie zählen als ein Paar.
+
+**Entscheidung:**
+
+- Muss verfehlt: Der Schalter bleibt aus, und die Regel wird überarbeitet
+  und neu vorregistriert.
+- Muss erfüllt, aber weniger als 3 Paare: Die Regel gilt als „nicht
+  prüfbar“ und bleibt aus.
+- Muss und Soll erfüllt: Der Schalter wird mit eigenem Commit
+  eingeschaltet.
+
+### Nicht Teil von D1
+
+- **D2:** Korrelationsmatrizen und Tabellen (Zeilenlabel, Spalte,
+  Fußnoten). Fall PMC13463745.
+- **Mehrpaar-Extraktion im Prompt:** Sie ändert den geschützten Kern und
+  braucht Modellaufrufe.
+
+Beides wird gesondert vorregistriert.
