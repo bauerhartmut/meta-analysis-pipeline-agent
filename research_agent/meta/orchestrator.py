@@ -499,6 +499,35 @@ def _n_aus_quelle(text: str) -> Optional[int]:
 # Muss-Kriterium (tabellen_n_abnahme.json).
 TABELLEN_N_AKTIV = False
 
+# Drei Regeln aus dem IQ-Projekt (analysis/schlaf_regeln_20261216/
+# vorregistrierung.md). Aus, bis die Abnahme auf Lauf schlafqualitaet/
+# 20261216_110525 vorliegt.
+VARIABLENPAAR_AKTIV = False     # Regel A: Outcome in den Variablen der r-Zeile
+FACHNOTEN_AKTIV = False         # Regel B: Fachnoten zaehlen als Schulleistung
+TEILGRUPPEN_N_AKTIV = False     # Regel C: kein Abstract-n fuer Teilgruppen-r
+
+_FACHNOTEN = re.compile(
+    r"\b(?:mathematics|maths?|arithmetic|reading|writing|spelling|language|"
+    r"english|arabic|german|french|spanish|chinese|science|biology|"
+    r"chemistry|physics|history|geography)\s+"
+    r"(?:scores?|grades?|marks?|achievement)\b"
+    r"|\bGPA\b|\bgrade point average\b|\bschool grades\b", re.I)
+_TEILGRUPPE = re.compile(
+    r"\b(?:boys|girls|males?|females?|men|women|subgroups?|subsamples?|"
+    r"stratified|migrants?|migration background|native|first-year|freshmen|"
+    r"sophomores?|juniors?|seniors?)\b"
+    r"|\b(?:grade|year|sample|study|cohort|wave)\s+\d+\b"
+    r"|\bgroup\s+[A-Z\d]\b|\baged?\s+\d+", re.I)
+
+
+def _teilgruppenmarker(row: dict) -> str:
+    """Erster Teilgruppenmarker in Outcome, Vergleich oder Zitat - sonst leer."""
+    for feld in ("outcome", "comparison", "quote"):
+        m = _TEILGRUPPE.search(str(row.get(feld) or ""))
+        if m:
+            return m.group(0)
+    return ""
+
 
 def _ganzzahl(zelle: str) -> Optional[int]:
     roh = str(zelle or "").strip().replace(",", "")
@@ -672,7 +701,9 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         return bool((muster is not None and muster.search(text))
                     or (muster_en is not None and muster_en.search(text))
                     or (muster_mess is not None and muster_mess.search(text))
-                    or (muster_test is not None and muster_test.search(text)))
+                    or (muster_test is not None and muster_test.search(text))
+                    or (muster_test is not None and FACHNOTEN_AKTIV
+                        and _FACHNOTEN.search(text)))
 
     def wortlaut_trifft(text: str) -> bool:
         """Steht der Wortlaut der Frage (deutsch/englisch) im Text?"""
@@ -718,6 +749,17 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                               "grund": "Studie nennt die Intervention nicht "
                                         "(Titel/Abstract)"})
             continue
+        if (beobachtend and VARIABLENPAAR_AKTIV and hat_outcome
+                and str(row.get("effect_type") or "").lower() == "r"
+                and not trifft_outcome(" ".join(
+                    str(row.get(f) or "") for f in ("outcome", "comparison")))):
+            # Regel A: das Zitat traegt das Variablenpaar nicht (PMC13230833).
+            verworfen.append({"id": row.get("id"),
+                              "source_id": row.get("source_id"),
+                              "outcome": outcome,
+                              "grund": "Korrelation nennt das Outcome nicht "
+                                        "(Zeile)"})
+            continue
         if beobachtend:
             # Beobachtungspfad: keine Arme, keine Kontrollbedingung. Poolbar
             # ist nur eine gedruckte Korrelation r mit Fallzahl n; sie muss
@@ -742,6 +784,16 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                                       row.get("effect"))
                        if TABELLEN_N_AKTIV else None)
                 n_quelle = _n_aus_quelle(quelle)
+                marker = (_teilgruppenmarker(row)
+                          if TEILGRUPPEN_N_AKTIV and n_quelle and not tab else "")
+                if marker:
+                    # Regel C: Gesamt-n passt nicht zu einem Teilgruppen-r.
+                    verworfen.append({"id": row.get("id"),
+                                      "source_id": row.get("source_id"),
+                                      "outcome": outcome,
+                                      "grund": "Abstract-n blockiert: Teilgruppe "
+                                                "('%s')" % marker})
+                    continue
                 if tab:
                     row = dict(row, n=tab[0], n_source="reported",
                                n_quelle=tab[1])
