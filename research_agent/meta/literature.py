@@ -693,8 +693,13 @@ def _suchfamilie(begriffe: Sequence[str], familien: Dict) -> List[str]:
 
 def fallback_query(begriffe: Dict[str, List[str]],
                    mit_design: bool = True, design: str = "",
-                   synonyme: bool = False) -> str:
+                   synonyme: bool = False,
+                   population: Optional[Sequence[str]] = None) -> str:
     """Suchabfrage aus den PICO-Woertern, ohne Modell.
+
+    `population` (Liste, Standard None) haengt einen eigenen UND-Block mit
+    allen Populationsbegriffen an. Nur wenn die Strategie es verlangt
+    (`population_in_query`); ohne Angabe bleibt die Abfrage byte-gleich.
 
     Intervention und Outcome werden je als ODER-Gruppe verbunden; die
     Population bleibt aussen vor, weil sie fast jede Studie matcht und die
@@ -753,6 +758,10 @@ def fallback_query(begriffe: Dict[str, List[str]],
                            _gruppe(outcome)) if g]
     if not gruppen:
         return ""
+    if population:
+        block = _gruppe([str(p) for p in population if str(p).strip()])
+        if block:
+            gruppen.append(block)
     if mit_design:
         gruppen.append('PUB_TYPE:"Randomized Controlled Trial"')
     gruppen.append("OPEN_ACCESS:Y")

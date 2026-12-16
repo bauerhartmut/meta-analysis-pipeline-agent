@@ -1224,6 +1224,9 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
     for alt_zahl in ("treffer_eng", "treffer_weit", "gewaehlt", "query", "stufen"):
         alt.pop(alt_zahl, None)                 # Zahlen der alten Queries
     mit_design = bool(design.get("rct_filter"))
+    # Population als eigener UND-Block, nur auf ausdruecklichen Wunsch
+    # (Projekt schlafqualitaet, dritter Lauf: "students").
+    pop = list(neu["population"]) if alt.get("population_in_query") else None
     alt.update({
         "qb": QUERY_BUILDER_VERSION,
         "design": design.get("design"),
@@ -1236,12 +1239,13 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
         "outcome_en": neu["outcome"],
         "query_eng": (fallback_query({f: neu[f][:1] for f in PICO_FELDER},
                                      mit_design=mit_design,
-                                     design=str(design.get("design") or ""))
+                                     design=str(design.get("design") or ""),
+                                     population=pop)
                       if any(eng.values()) else ""),
         "query_weit": (fallback_query({f: neu[f] for f in PICO_FELDER},
                                       mit_design=mit_design,
                                       design=str(design.get("design") or ""),
-                                      synonyme=True)
+                                      synonyme=True, population=pop)
                        if any(weit.values()) else ""),
         "quelle": "bearbeitet",
     })
@@ -1249,7 +1253,8 @@ def strategie_aus_begriffen(begriffe: Dict[str, str],
 
 
 def setze_eigene_begriffe(slug_oder_pfad, begriffe: Dict[str, str],
-                          basis=None) -> dict:
+                          basis=None,
+                          population_in_query: Optional[bool] = None) -> dict:
     """Eigene englische Suchbegriffe speichern (Studio: "Begriffe uebernehmen").
 
     `begriffe` traegt je PICO-Feld eine kommagetrennte Liste, der erste
@@ -1267,8 +1272,10 @@ def setze_eigene_begriffe(slug_oder_pfad, begriffe: Dict[str, str],
         projekt["suchstrategie"] = {}
         speichere_projekt(projekt)
         return suchstrategie_fuer_anzeige(projekt)
-    neu = strategie_aus_begriffen(roh, suchstrategie_fuer_anzeige(projekt),
-                                  frage=frage)
+    basis_strategie = dict(suchstrategie_fuer_anzeige(projekt))
+    if population_in_query is not None:
+        basis_strategie["population_in_query"] = bool(population_in_query)
+    neu = strategie_aus_begriffen(roh, basis_strategie, frage=frage)
     if not neu.get("query_eng"):
         raise ValueError("Mit diesen Begriffen entsteht keine Query")
     neu["signatur"] = _signatur(frage, pico)

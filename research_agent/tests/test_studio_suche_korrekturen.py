@@ -56,3 +56,26 @@ def test_eigene_begriffe_speichern_und_zuruecksetzen(tmp_path):
     assert anzeige["quelle"] == "bearbeitet"
     leer = P.setze_eigene_begriffe(projekt["slug"], {}, basis=tmp_path)
     assert leer.get("quelle") != "bearbeitet"
+
+
+def test_population_block_nur_auf_wunsch():
+    from research_agent.meta.literature import fallback_query
+    b = {"intervention": ["sleep quality"], "outcome": ["perceived stress"]}
+    ohne = fallback_query(b, mit_design=False, design="beobachtung")
+    mit = fallback_query(b, mit_design=False, design="beobachtung",
+                         population=["students", "undergraduates"])
+    assert "students" not in ohne
+    assert mit.replace(' AND (TITLE_ABS:"students" OR TITLE_ABS:"undergraduates")',
+                       "") == ohne
+
+
+def test_strategie_population_flag():
+    from research_agent.meta import projects as P
+    b = {"population": "students", "intervention": "sleep quality",
+         "comparison": "", "outcome": "perceived stress"}
+    ohne = P.strategie_aus_begriffen(b, {}, frage="Wie haengt X mit Y zusammen?")
+    mit = P.strategie_aus_begriffen(b, {"population_in_query": True},
+                                    frage="Wie haengt X mit Y zusammen?")
+    assert "students" not in ohne["query_eng"]
+    assert 'TITLE_ABS:"students"' in mit["query_eng"]
+    assert 'TITLE_ABS:"students"' in mit["query_weit"]
