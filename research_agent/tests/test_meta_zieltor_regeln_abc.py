@@ -46,9 +46,10 @@ def _begriffe():
                         "beobachtung")
 
 
-def test_schalter_stehen_auf_aus():
-    assert not (O.VARIABLENPAAR_AKTIV or O.FACHNOTEN_AKTIV
-                or O.TEILGRUPPEN_N_AKTIV)
+def test_schalterstand():
+    # A ist nach bestandener Abnahme an (abnahme.md); B und C bleiben aus.
+    assert O.VARIABLENPAAR_AKTIV is True
+    assert not (O.FACHNOTEN_AKTIV or O.TEILGRUPPEN_N_AKTIV)
 
 
 # --- Regel A: Variablenpaar ------------------------------------------------
@@ -60,7 +61,8 @@ _FALSCHES_PAAR = _zeile(
           "which in turn predicted academic achievement.")
 
 
-def test_a_aus_laesst_falsches_paar_durch():
+def test_a_aus_laesst_falsches_paar_durch(monkeypatch):
+    monkeypatch.setattr(O, "VARIABLENPAAR_AKTIV", False)
     ziel, _ = O._zielzeilen(_Db([_FALSCHES_PAAR]), _begriffe(), QUELLE)
     assert [z["id"] for z in ziel] == ["r1"]
 

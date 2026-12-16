@@ -502,7 +502,9 @@ TABELLEN_N_AKTIV = False
 # Drei Regeln aus dem IQ-Projekt (analysis/schlaf_regeln_20261216/
 # vorregistrierung.md). Aus, bis die Abnahme auf Lauf schlafqualitaet/
 # 20261216_110525 vorliegt.
-VARIABLENPAAR_AKTIV = False     # Regel A: Outcome in den Variablen der r-Zeile
+# Regel A ist eingeschaltet: Abnahme bestanden (abnahme.md, Lauf
+# 20261216_120450: 2 falsche Paare entfernt, 0 richtige), Freigabe 16.12.2026.
+VARIABLENPAAR_AKTIV = True      # Regel A: Outcome in den Variablen der r-Zeile
 FACHNOTEN_AKTIV = False         # Regel B: Fachnoten zaehlen als Schulleistung
 TEILGRUPPEN_N_AKTIV = False     # Regel C: kein Abstract-n fuer Teilgruppen-r
 
