@@ -240,7 +240,8 @@ def test_k_phrasen_aus_pico_und_abkuerzungen():
     assert p["intervention_phrasen"][:2] == ["sleep quality", "PSQI"]
     assert "PSS" in p["outcome_phrasen"]
     assert "poor sleep" not in p["intervention_phrasen"]
-    assert "psychological stress" not in p["outcome_phrasen"]
+    # K2: Outcome-Synonyme der Strategie zaehlen, bei der Exposition nicht.
+    assert "psychological stress" in p["outcome_phrasen"]
 
 
 def test_k_muster_phrase_und_abkuerzung():
@@ -248,3 +249,14 @@ def test_k_muster_phrase_und_abkuerzung():
     assert m.search("Sleep  Quality was poor") and m.search("PSQI global score")
     assert not m.search("quality of life") and not m.search("psqi")
     assert O._phrasenmuster(["PSS"]).search("PSS-10 total")
+
+
+def test_k2_outcome_mit_strategie_und_suchfamilie():
+    iq = {"pico_original": {"outcome": "Schulleistung, Schulnoten"},
+          "begriffe": {"outcome": ["academic achievement", "school grades"]}}
+    p = O.konstrukt_phrasen({"outcome": "academic achievement"}, iq)
+    assert "academic performance" in p["outcome_phrasen"]
+    assert "school grades" in p["outcome_phrasen"]
+    s = O.konstrukt_phrasen({"outcome": "perceived stress"}, _STRATEGIE)
+    assert "psychological stress" in s["outcome_phrasen"]
+    assert "academic performance" not in s["outcome_phrasen"]

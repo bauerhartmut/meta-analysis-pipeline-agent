@@ -658,6 +658,17 @@ def konstrukt_phrasen(pico: Optional[Dict], suchstrategie: Optional[Dict]
                 continue
             if k not in werte:
                 werte.append(k)
+        if feld == "outcome":
+            # K2: alle Outcome-Begriffe der Strategie (ganz) und die Phrasen
+            # der ausgeloesten Outcome-Suchfamilie (`academic performance`).
+            zusatz = [str(w) for w in (liste.get("outcome") or [])]
+            zusatz += literature._suchfamilie(
+                werte + zusatz + [str((pico or {}).get("outcome") or "")],
+                literature.OUTCOME_SUCHFAMILIEN)
+            for k in zusatz:
+                k = re.sub(r"\s+", " ", k).strip(" .")
+                if len(k) >= 2 and k not in werte:
+                    werte.append(k)
         aus["%s_phrasen" % feld] = werte
     return aus
 

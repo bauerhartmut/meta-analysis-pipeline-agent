@@ -54,3 +54,35 @@ Mit Regel A (an) erreicht im IQ-Projekt bei PMC13230833 die Zeile
 das Zieltor. Vorher stand dort die falsche Zeile zu körperlicher
 Aktivität. Bei Wortkonstrukten wäre das also das richtige Paar dieser
 Studie. Es wurde nicht von Hand gegen den Volltext geprüft.
+
+---
+
+# Ergebnis K2 (16.12.2026)
+
+Vorregistrierung: Abschnitt K2 in `konstrukte_vorregistrierung.md`.
+Rohdaten: `konstrukte_abnahme.json` (überschrieben mit dem K2-Lauf).
+
+**Gebildete Outcome-Phrasen**
+
+- **Schlaf:** perceived stress, PSS, (wahrgenommener Stress), stress level,
+  psychological stress
+- **IQ:** academic achievement, school grades, school completion, school
+  achievement, academic performance, school performance, educational
+  attainment, grade point average
+
+| Kriterium | Ergebnis | Bewertung |
+|---|---|---|
+| M1 V2-Abdeckung | 42 von 47 | Muss ✓, Soll ✓ |
+| M2 richtige Paare | 3 von 3 | Muss ✓ |
+| M2 falsche Paare draußen | 2 von 2 | Muss ✓ |
+| M2 neue oder entfernte Zeilen | 0 / 0 | Muss ✓, keine Handprüfung nötig |
+| M3 Kollisionen | 0 | beschreibend |
+| M4 IQ freigegebene Zeilen | 3 von 3 | Muss ✓ (Regressionstest, In-Sample) |
+| M4 identisch | ja | Soll ✓ |
+| Tests | 2214 bestanden, 2 übersprungen | Muss ✓ |
+
+**Entscheidung:** Alle Muss-Kriterien sind erfüllt. K2 und V2 werden nach
+der vorab erteilten Freigabe eingeschaltet, jeder Schalter mit eigenem
+Commit.
+
+Die unabhängige Prüfung von K2 und V2 ist der dritte Schlaf-Lauf.

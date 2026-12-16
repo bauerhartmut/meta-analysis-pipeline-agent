@@ -7,7 +7,9 @@
     "outcome_phrasen": [
       "perceived stress",
       "PSS",
-      "wahrgenommener Stress"
+      "wahrgenommener Stress",
+      "stress level",
+      "psychological stress"
     ]
   },
   "M1": {
@@ -80,33 +82,23 @@
         "early childhood IQ"
       ],
       "outcome_phrasen": [
-        "academic achievement"
+        "academic achievement",
+        "school grades",
+        "school completion",
+        "school achievement",
+        "academic performance",
+        "school performance",
+        "educational attainment",
+        "grade point average"
       ]
     },
     "freigegebene_drin": {
       "pmc:PMC9465416": true,
       "pmc:PMC7589140": true,
-      "pmc:PMC9036222": false
+      "pmc:PMC9036222": true
     },
-    "identisch": false,
+    "identisch": true,
     "nur_mit_k": [],
-    "nur_ohne_k": [
-      {
-        "id": "aeec3f145988",
-        "source_id": "pmc:PMC9036222",
-        "effect": 0.39,
-        "n": 1964,
-        "outcome": "Secondary academic performance prediction by cognitive ability",
-        "comparison": "Cognitive ability (T1) vs. Secondary academic performance (T3)"
-      },
-      {
-        "id": "d7fd9d22fe1f",
-        "source_id": "pmc:PMC13230833",
-        "effect": 0.439,
-        "n": 221,
-        "outcome": "correlation between T2 cognitive abilities and T2 academic performance",
-        "comparison": "T2 cognitive abilities vs T2 academic performance"
-      }
-    ]
+    "nur_ohne_k": []
   }
 }
