@@ -130,3 +130,23 @@ nicht als Bestätigung. Sie bleibt aus, bis ein Lauf mit Notenbezug sie prüft.
 - **Population:** Die Query schränkt nicht auf Studierende ein. Studien mit
   anderer Population werden in der Review abgelehnt. Gezählt wird das als
   „Population passt nicht“, nicht als Regelwirkung.
+
+## Abweichung 1 (16.12.2026, 12:28, vor Einsicht in Zeilen)
+
+Lauf `20261216_110525` (`gwdg/glm-5.3`) wurde um 12:03 abgebrochen. Das
+Modell war überlastet („All instances … at max capacity“, 503 und leere
+Antworten), und die Extraktion kam nicht voran. Mit Freigabe des Nutzers
+wurde der Lauf neu gestartet:
+
+- **Neuer Lauf:** `20261216_120450`, Modell `gwdg/qwen3.5-397b-a17b`. Das
+  Modell ist nur im Speicher des Startskripts gesetzt; die Studio-Einstellung
+  bleibt unverändert.
+- **Andere Query:** Diesmal gelang die Modellübersetzung. Gesucht wurde
+  `"sleep quality"` AND `"perceived stress"` (1087 Treffer) statt
+  `"PSQI"` AND `"PSS"` (183 Treffer).
+- **Volltexte:** 57 aus dem Cache, 58 neu geladen, 1 fehlgeschlagen.
+
+Die Abnahme gilt für den neuen Lauf. Regeln, Stichprobe und Kriterien
+bleiben unverändert. Bis zu diesem Eintrag wurde keine Zeile und kein
+Effektwert des neuen Laufs gelesen; bekannt war nur die Telemetrie (u. a.
+„Zitatrand: 9 Zeilen“).
