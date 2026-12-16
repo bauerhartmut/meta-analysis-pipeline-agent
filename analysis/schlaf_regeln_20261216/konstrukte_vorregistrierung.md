@@ -116,3 +116,50 @@ werden aufgelistet, ein Kriterium gibt es dafür nicht.
 - **Muss verfehlt:** Regel K bleibt aus und wird überarbeitet.
 - **V2:** Das Lesefenster V2 wird erst eingeschaltet, wenn M1 mit
   eingeschalteter Regel K erfüllt ist.
+
+---
+
+# K2: Überarbeitung nach verfehltem M4 (16.12.2026)
+
+Anlass ist `konstrukte_ergebnis.md`. Die Phrase `academic achievement` traf
+„Secondary academic performance“ nicht (PMC9036222, IQ-Projekt).
+
+**Methodischer Status:** Der Fehlfall ist bekannt. Das IQ-Projekt ist für K2
+deshalb nur noch ein **Regressionstest** und keine unabhängige Prüfung. Die
+unabhängige Prüfung ist der dritte Schlaf-Lauf.
+
+## Änderung gegenüber K (Schalter bleibt `KONSTRUKT_PHRASEN_AKTIV`)
+
+- **Exposition:** unverändert. Phrasen und Abkürzungen nach K, dazu die
+  Expositionsfamilie, falls sie greift.
+- **Outcome:** Zu den Phrasen nach K kommen hinzu:
+  1. **alle Outcome-Begriffe der Strategie** (`suchstrategie.begriffe.
+     outcome`), ganz, ohne Zerlegung, zum Beispiel „stress level“ und
+     „psychological stress“. Bei der Exposition bleiben die Synonyme des
+     Modells weiterhin draußen.
+  2. **die Phrasen der ausgelösten Outcome-Suchfamilie**
+     (`literature.OUTCOME_SUCHFAMILIEN`, Auslöser wie bisher). Die Familie
+     „bildung“ enthält schon „academic performance“, „school performance“,
+     „educational attainment“ und weitere. Die gemeinsame Liste wird nicht
+     geändert, Läufe ohne K2 bleiben gleich.
+  3. wie bisher `outcome_synonyme` und die Leistungstests.
+- In `begriffe.json` steht die erweiterte Liste als `outcome_phrasen`.
+
+## Abnahme K2
+
+Kriterien wie bei K (M1 bis M4), mit derselben Grenze, demselben Skript
+`konstrukte_abnahme.py` und denselben Kopien.
+
+- **M1:** Muss mindestens 40, Soll 42 von 47.
+- **M2:** wie K. Zusätzlich gilt: Jede Zeile, die durch die breitere
+  Outcome-Liste neu ins Zieltor kommt, wird von Hand geprüft. Kein falsches
+  Paar darf neu hinzukommen.
+- **M4 (Regression):** Die drei freigegebenen IQ-Zeilen bleiben im
+  Zieltor, und alle Tests laufen durch.
+
+## Entscheidung
+
+- **Alle Muss erfüllt:** Mit Freigabe des Nutzers (erteilt am 16.12.2026
+  für den Fall, dass die Prüfung besteht) werden K2 und V2 eingeschaltet,
+  jeder Schalter mit eigenem Commit.
+- **Muss verfehlt:** Beide Schalter bleiben aus.
