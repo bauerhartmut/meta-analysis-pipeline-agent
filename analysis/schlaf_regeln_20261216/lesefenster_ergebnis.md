@@ -63,3 +63,28 @@ Bei 18 Studien hat V0 keine Zielstelle im Fenster:
   nicht.
 - **Heuristik:** Die Zielstelle misst Anwesenheit, keine richtige
   Zuordnung.
+
+## Nachtrag: Gegenprüfung der eingebauten Fassung
+
+Skript: `lesefenster_umsetzung_check.py`. Rohdaten:
+`lesefenster_umsetzung_check.json`.
+
+V2 ist in `orchestrator.py` eingebaut (`LESEFENSTER_V2_AKTIV = False`).
+Anders als die Messung nimmt die eingebaute Fassung die Begriffe des Laufs
+aus `begriffe.json`. In diesem Lauf sind das die Einzelwörter „sleep“,
+„quality“, „perceived“ und „stress“.
+
+Gemessen gegen dieselben Phrasen-Zielstellen wie oben:
+
+- Die eingebaute Fassung deckt **34 von 47** Studien ab. Die Messung kam auf
+  42, das heutige Fenster auf 29.
+- Die Stufen verteilen sich gleich: 32 Studien in Stufe 1, 29 in Stufe 2.
+  Stufe 3 tritt nicht auf.
+- Die 8 fehlenden Studien nennen die Skalen nur als **PSQI** und **PSS**.
+  Diese Abkürzungen fehlen in `begriffe.json`, obwohl sie in der PICO des
+  Projekts stehen. Darum wird die Zielstelle nicht erkannt und die falsche
+  Stufe gewählt.
+
+**Folge:** Bevor V2 eingeschaltet wird, müssen die Konstrukte Phrasen und
+Abkürzungen aus der PICO tragen. Das betrifft auch Zieltor, Regel A und D1
+(siehe `abnahme.md`, Befund 2). Es wird gesondert vorregistriert.

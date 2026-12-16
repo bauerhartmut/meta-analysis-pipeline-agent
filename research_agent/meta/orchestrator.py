@@ -267,8 +267,102 @@ def _protokoll_text(forschungsfrage: str, pico: Dict[str, str],
     return "\n".join(zeilen) + "\n"
 
 
-def _lesetext(text: str, abschnitte: List[dict]) -> Tuple[str, str]:
+# Lesefenster V2 (analysis/schlaf_regeln_20261216/lesefenster_vorregistrierung
+# .md, Ergebnis lesefenster_ergebnis.md): dreistufig statt hart bei 22.000
+# Zeichen. Aus, bis ein Lauf mit Modell den Ertrag zeigt.
+LESEFENSTER_V2_AKTIV = False
+LESE_BUDGET_V2 = 32000
+_V2_WERT = re.compile(r"(?<![A-Za-z])(?:r|\u03c1|rho)\s*[=:]\s*"
+                      r"[-\u2212\u2013]?\s*0?\.\d+", re.I)
+_V2_DEZ = re.compile(r"[-\u2212\u2013]?\d?\.\d+")
+_V2_MARKER = re.compile(r"(?<![A-Za-z])(?:r|\u03c1|rho)\s*[=:]|correlat", re.I)
+
+
+def _v2_zielstellen(text: str, sperre, trifft_e, trifft_o) -> List[Tuple[int, int]]:
+    """Saetze mit r/rho und beiden Konstrukten; Tabellenzeilen mit einem
+    Konstrukt als Label, >= 2 Dezimalzahlen und dem anderen Konstrukt in
+    +-4000 Zeichen. Das Literaturverzeichnis (`sperre`) zaehlt nicht."""
+    aus, pos = [], 0
+    for satz in re.split(r"(?<=[.!?])\s+|\n", text):
+        i = text.find(satz, pos)
+        pos = max(pos, i)
+        if i < 0 or not satz or any(a <= i < e for a, e in sperre):
+            continue
+        e, o = bool(trifft_e(satz)), bool(trifft_o(satz))
+        if "|" in satz:
+            if (e or o) and len(_V2_DEZ.findall(satz)) >= 2:
+                umfeld = text[max(0, i - 4000): i + len(satz) + 4000]
+                if (trifft_o if e else trifft_e)(umfeld):
+                    aus.append((i, i + len(satz)))
+            continue
+        if e and o and _V2_WERT.search(satz):
+            aus.append((i, i + len(satz)))
+    return aus
+
+
+def _lesetext_v2(text: str, abschnitte: List[dict], trifft_e,
+                 trifft_o) -> Tuple[str, str]:
+    """Stufe 1: Ergebnisfenster ganz, wenn <= LESE_BUDGET_V2 und mit
+    Zielstelle. Stufe 2: Absaetze und Tabellen mit Korrelationsmarker und
+    einem Konstrukt aus dem ganzen Text ohne Literatur, in Textreihenfolge
+    bis LESE_BUDGET_V2. Was danach nicht passt, nennt die Herkunft (Stufe 3:
+    in der Messung 0 von 61 Studien)."""
+    sperre = [(int(s.get("start", 0)), int(s.get("end", 0)))
+              for s in abschnitte or [] if s.get("is_references")]
+    ziel = _v2_zielstellen(text, sperre, trifft_e, trifft_o)
+    fenster = ergebnisfenster(text, abschnitte)
+    inhalt = fenster.get("text") or ""
+    start = int(fenster.get("start", -1))
+    if (inhalt and start >= 0 and len(inhalt) <= LESE_BUDGET_V2
+            and any(start <= s < start + len(inhalt) for s, _ in ziel)):
+        return inhalt, "V2 Stufe 1: Ergebnisfenster ganz (%d Zeichen)" % len(inhalt)
+    teile, summe, rest, pos = [], 0, 0, 0
+    for absatz in re.split(r"\n\s*\n|\n(?=\|)|(?<=\|)\n(?!\|)", text):
+        i = text.find(absatz, pos)
+        if i < 0:
+            continue
+        pos = i + len(absatz)
+        if any(a <= i < e for a, e in sperre):
+            continue
+        if _V2_MARKER.search(absatz) and (trifft_e(absatz) or trifft_o(absatz)):
+            if summe + len(absatz) <= LESE_BUDGET_V2:
+                teile.append(absatz)
+                summe += len(absatz)
+            else:
+                rest += len(absatz)
+    if not teile:
+        return _lesetext(text, abschnitte)
+    herkunft = "V2 Stufe 2: %d Korrelationsabsaetze (%d Zeichen)" % (
+        len(teile), summe)
+    if rest:
+        herkunft += ", %d Zeichen nicht gelesen (Stufe 3)" % rest
+    return "\n\n".join(teile), herkunft
+
+
+def _konstrukte(begriffe: Optional[Dict]):
+    """Exposition und Outcome als Suchfunktionen (nur Beobachtungspfad)."""
+    if not begriffe or not _beobachtend(begriffe):
+        return None
+    expo = _expositionsmuster_zeile(begriffe)
+    out = [m for m in (outcome_muster(begriffe.get("outcome") or []),
+                       literature.muster_englisch(
+                           begriffe.get("outcome_englisch") or []),
+                       literature.muster_englisch(
+                           begriffe.get("outcome_synonyme") or []))
+           if m is not None]
+    if expo is None or not out:
+        return None
+    return (lambda s: bool(expo.search(s)),
+            lambda s: any(m.search(s) for m in out))
+
+
+def _lesetext(text: str, abschnitte: List[dict],
+              begriffe: Optional[Dict] = None) -> Tuple[str, str]:
     """Das Ergebnisfenster (mit den direkt folgenden Tabellenzeilen)."""
+    if LESEFENSTER_V2_AKTIV and begriffe is not None:
+        konstrukte = _konstrukte(begriffe)
+        if konstrukte is not None:
+            return _lesetext_v2(text, abschnitte, *konstrukte)
     fenster = ergebnisfenster(text, abschnitte)
     inhalt = fenster.get("text") or ""
     if not inhalt:
@@ -2055,7 +2149,7 @@ async def run_autonomous_meta_analysis(
         for kandidat in gewaehlt:
             pmcid = kandidat["pmcid"]
             text_id, source_id, text, abschnitte, lese, herkunft = \
-                _vorbereiten(db, kandidat, volltexte)
+                _vorbereiten(db, kandidat, volltexte, begriffe)
             studien_id = "STUDY-%s" % pmcid
             register_study(db, studien_id,
                            first_publication_doi=kandidat.get("doi") or "",
@@ -2528,7 +2622,8 @@ def _abschnitte(text: str) -> List[dict]:
         return []
 
 
-def _vorbereiten(db, kandidat: dict, volltexte: Path):
+def _vorbereiten(db, kandidat: dict, volltexte: Path,
+                 begriffe: Optional[Dict] = None):
     """Volltext normalisieren, speichern und das Lesefenster bestimmen."""
     pmcid = kandidat["pmcid"]
     text = _normalisiere((volltexte / ("%s.txt" % pmcid))
@@ -2538,7 +2633,7 @@ def _vorbereiten(db, kandidat: dict, volltexte: Path):
         "pmc:%s" % pmcid, text, kind="xml",
         origin_url="%s/%s/fullTextXML" % (literature.EPMC_REST, pmcid),
         sections=abschnitte)
-    lese, herkunft = _lesetext(text, abschnitte)
+    lese, herkunft = _lesetext(text, abschnitte, begriffe)
     return (str((zeile or {}).get("id", "")), "pmc:%s" % pmcid, text,
             abschnitte, lese, herkunft)
 

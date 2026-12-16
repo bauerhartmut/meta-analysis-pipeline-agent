@@ -193,3 +193,30 @@ def test_d1_mehrere_werte_nicht_eindeutig():
 
 def test_d1_schalter_aus():
     assert O.PAARWAHL_D1_AKTIV is False
+
+
+# --- Lesefenster V2 (lesefenster_vorregistrierung.md) ----------------------
+
+def test_v2_schalter_aus():
+    assert O.LESEFENSTER_V2_AKTIV is False
+
+
+def test_v2_stufe2_sammelt_korrelationsabsaetze_ohne_literatur():
+    text = ("Introduction\n\nSleep matters.\n\nResults\n\n"
+            + "Methods text. " * 3000
+            + "\n\nSleep quality and perceived stress were correlated (r = 0.41)."
+            + "\n\nReferences\n\nSmith found stress r = 0.9 with sleep.")
+    ab = [{"key": "results", "start": 0, "end": len(text) - 60,
+           "is_references": False},
+          {"key": "references", "start": len(text) - 60, "end": len(text),
+           "is_references": True}]
+    lese, herkunft = O._lesetext_v2(text, ab, lambda s: "sleep" in s.lower(),
+                                    lambda s: "stress" in s.lower())
+    assert "r = 0.41" in lese and "r = 0.9" not in lese
+    assert herkunft.startswith("V2 Stufe 2")
+
+
+def test_v2_aus_nutzt_altes_fenster(monkeypatch):
+    monkeypatch.setattr(O, "LESEFENSTER_V2_AKTIV", False)
+    text = "Results\n\nSleep quality and stress r = 0.3."
+    assert O._lesetext(text, [], {"design": ["beobachtung"]}) == O._lesetext(text, [])

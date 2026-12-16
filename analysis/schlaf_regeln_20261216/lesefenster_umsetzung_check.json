@@ -1,0 +1,445 @@
+{
+  "zusammenfassung": {
+    "studien": 61,
+    "mit_ziel": 47,
+    "abdeckung_umsetzung": 34,
+    "abdeckung_messung_v2": 42,
+    "abdeckung_messung_v0": 29,
+    "laenge_mittel": 13251,
+    "laenge_max": 31264,
+    "stufen": {
+      "V2 Stufe 1": 32,
+      "V2 Stufe 2": 29
+    },
+    "stufe3": 0
+  },
+  "studien": [
+    {
+      "pmcid": "PMC13759433",
+      "ziel": 2,
+      "im_fenster": 2,
+      "laenge": 18544,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (18544 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13810644",
+      "ziel": 28,
+      "im_fenster": 11,
+      "laenge": 8113,
+      "herkunft": "V2 Stufe 2: 18 Korrelationsabsaetze (8079 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13634819",
+      "ziel": 4,
+      "im_fenster": 0,
+      "laenge": 4349,
+      "herkunft": "V2 Stufe 2: 4 Korrelationsabsaetze (4343 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13866237",
+      "ziel": 5,
+      "im_fenster": 2,
+      "laenge": 5271,
+      "herkunft": "V2 Stufe 2: 8 Korrelationsabsaetze (5257 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13468451",
+      "ziel": 1,
+      "im_fenster": 1,
+      "laenge": 16890,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (16890 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13695545",
+      "ziel": 5,
+      "im_fenster": 5,
+      "laenge": 15939,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (15939 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13463745",
+      "ziel": 10,
+      "im_fenster": 6,
+      "laenge": 23644,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (23644 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13268891",
+      "ziel": 1,
+      "im_fenster": 1,
+      "laenge": 20104,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (20104 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13304382",
+      "ziel": 14,
+      "im_fenster": 1,
+      "laenge": 4201,
+      "herkunft": "V2 Stufe 2: 4 Korrelationsabsaetze (4195 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13861263",
+      "ziel": 4,
+      "im_fenster": 0,
+      "laenge": 13844,
+      "herkunft": "V2 Stufe 2: 11 Korrelationsabsaetze (13824 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13355655",
+      "ziel": 6,
+      "im_fenster": 2,
+      "laenge": 8252,
+      "herkunft": "V2 Stufe 2: 8 Korrelationsabsaetze (8238 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13825543",
+      "ziel": 3,
+      "im_fenster": 3,
+      "laenge": 30712,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (30712 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13163972",
+      "ziel": 15,
+      "im_fenster": 2,
+      "laenge": 8450,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (8450 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13190130",
+      "ziel": 12,
+      "im_fenster": 0,
+      "laenge": 219,
+      "herkunft": "V2 Stufe 2: 1 Korrelationsabsaetze (219 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13577347",
+      "ziel": 1,
+      "im_fenster": 0,
+      "laenge": 10164,
+      "herkunft": "V2 Stufe 2: 8 Korrelationsabsaetze (10150 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13362819",
+      "ziel": 8,
+      "im_fenster": 7,
+      "laenge": 7281,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (7281 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12927809",
+      "ziel": 5,
+      "im_fenster": 1,
+      "laenge": 5768,
+      "herkunft": "V2 Stufe 2: 5 Korrelationsabsaetze (5760 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13162984",
+      "ziel": 3,
+      "im_fenster": 3,
+      "laenge": 28207,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (28207 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12811583",
+      "ziel": 14,
+      "im_fenster": 14,
+      "laenge": 13175,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (13175 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13673445",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 26288,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (26288 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12900322",
+      "ziel": 5,
+      "im_fenster": 0,
+      "laenge": 6179,
+      "herkunft": "V2 Stufe 2: 7 Korrelationsabsaetze (6167 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13462080",
+      "ziel": 10,
+      "im_fenster": 0,
+      "laenge": 1892,
+      "herkunft": "V2 Stufe 2: 1 Korrelationsabsaetze (1892 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13664856",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 7898,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (7898 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12603120",
+      "ziel": 6,
+      "im_fenster": 1,
+      "laenge": 13906,
+      "herkunft": "V2 Stufe 2: 10 Korrelationsabsaetze (13888 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13027997",
+      "ziel": 7,
+      "im_fenster": 0,
+      "laenge": 6923,
+      "herkunft": "V2 Stufe 2: 7 Korrelationsabsaetze (6911 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13711728",
+      "ziel": 14,
+      "im_fenster": 14,
+      "laenge": 30293,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (30293 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13144074",
+      "ziel": 1,
+      "im_fenster": 1,
+      "laenge": 2424,
+      "herkunft": "V2 Stufe 2: 4 Korrelationsabsaetze (2418 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13276604",
+      "ziel": 4,
+      "im_fenster": 0,
+      "laenge": 4748,
+      "herkunft": "V2 Stufe 2: 5 Korrelationsabsaetze (4740 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13024258",
+      "ziel": 6,
+      "im_fenster": 3,
+      "laenge": 7991,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (7991 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13398291",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 4356,
+      "herkunft": "V2 Stufe 2: 4 Korrelationsabsaetze (4350 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12840590",
+      "ziel": 5,
+      "im_fenster": 2,
+      "laenge": 3172,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (3172 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12235964",
+      "ziel": 5,
+      "im_fenster": 5,
+      "laenge": 19336,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (19336 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12652963",
+      "ziel": 2,
+      "im_fenster": 1,
+      "laenge": 5241,
+      "herkunft": "V2 Stufe 2: 8 Korrelationsabsaetze (5227 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13793168",
+      "ziel": 3,
+      "im_fenster": 0,
+      "laenge": 13683,
+      "herkunft": "V2 Stufe 2: 15 Korrelationsabsaetze (13655 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13422170",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 30194,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (30194 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13285201",
+      "ziel": 4,
+      "im_fenster": 2,
+      "laenge": 22514,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (22514 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12430172",
+      "ziel": 6,
+      "im_fenster": 5,
+      "laenge": 13857,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (13857 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13340403",
+      "ziel": 8,
+      "im_fenster": 8,
+      "laenge": 26480,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (26480 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12159011",
+      "ziel": 1,
+      "im_fenster": 1,
+      "laenge": 16485,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (16485 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12888433",
+      "ziel": 20,
+      "im_fenster": 2,
+      "laenge": 25697,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (25697 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12917686",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 3792,
+      "herkunft": "V2 Stufe 2: 10 Korrelationsabsaetze (3774 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13500595",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 13140,
+      "herkunft": "V2 Stufe 2: 7 Korrelationsabsaetze (13128 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13701454",
+      "ziel": 8,
+      "im_fenster": 0,
+      "laenge": 14201,
+      "herkunft": "V2 Stufe 2: 10 Korrelationsabsaetze (14183 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12255079",
+      "ziel": 8,
+      "im_fenster": 7,
+      "laenge": 6288,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (6288 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12822886",
+      "ziel": 8,
+      "im_fenster": 2,
+      "laenge": 16671,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (16671 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13631644",
+      "ziel": 2,
+      "im_fenster": 2,
+      "laenge": 29003,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (29003 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13626913",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 29801,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (29801 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13291141",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 12660,
+      "herkunft": "V2 Stufe 2: 16 Korrelationsabsaetze (12630 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13117767",
+      "ziel": 13,
+      "im_fenster": 0,
+      "laenge": 12965,
+      "herkunft": "V2 Stufe 2: 10 Korrelationsabsaetze (12947 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13445875",
+      "ziel": 2,
+      "im_fenster": 0,
+      "laenge": 6723,
+      "herkunft": "V2 Stufe 2: 6 Korrelationsabsaetze (6713 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13567378",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 31264,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (31264 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13061083",
+      "ziel": 7,
+      "im_fenster": 6,
+      "laenge": 12859,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (12859 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13205323",
+      "ziel": 9,
+      "im_fenster": 1,
+      "laenge": 7374,
+      "herkunft": "V2 Stufe 2: 5 Korrelationsabsaetze (7366 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12202416",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 20280,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (20280 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13311313",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 1503,
+      "herkunft": "V2 Stufe 2: 1 Korrelationsabsaetze (1503 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13167946",
+      "ziel": 5,
+      "im_fenster": 0,
+      "laenge": 8968,
+      "herkunft": "V2 Stufe 2: 7 Korrelationsabsaetze (8956 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13642699",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 2442,
+      "herkunft": "V2 Stufe 2: 2 Korrelationsabsaetze (2440 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13754169",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 10388,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (10388 Zeichen)"
+    },
+    {
+      "pmcid": "PMC13114223",
+      "ziel": 0,
+      "im_fenster": 0,
+      "laenge": 1985,
+      "herkunft": "V2 Stufe 2: 2 Korrelationsabsaetze (1983 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12577090",
+      "ziel": 3,
+      "im_fenster": 3,
+      "laenge": 26983,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (26983 Zeichen)"
+    },
+    {
+      "pmcid": "PMC12732505",
+      "ziel": 7,
+      "im_fenster": 3,
+      "laenge": 6361,
+      "herkunft": "V2 Stufe 1: Ergebnisfenster ganz (6361 Zeichen)"
+    }
+  ]
+}
