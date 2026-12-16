@@ -1,0 +1,1629 @@
+{
+  "zusammenfassung": {
+    "studien": 61,
+    "volltext": 61,
+    "mit_ziel": 47,
+    "v0": {
+      "abdeckung": 29,
+      "rauschen": 2,
+      "laenge_mittel": 16221,
+      "laenge_max": 22000
+    },
+    "v1": {
+      "abdeckung": 38,
+      "rauschen": 2,
+      "laenge_mittel": 19255,
+      "laenge_max": 32000
+    },
+    "v2": {
+      "abdeckung": 42,
+      "rauschen": 7,
+      "laenge_mittel": 12576,
+      "laenge_max": 31357
+    },
+    "v0_ursachen": {
+      "abgeschnitten": 10,
+      "ausserhalb": 8
+    },
+    "v2_zweiter_abschnitt": 0,
+    "v2_stufe2": 29
+  },
+  "studien": [
+    {
+      "pmcid": "PMC13759433",
+      "zeichen": 32313,
+      "ergebnisfenster": 18544,
+      "zielstellen": 2,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 18544,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 18544,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 18544,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13810644",
+      "zeichen": 67405,
+      "ergebnisfenster": 43775,
+      "zielstellen": 28,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 11,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 7196,
+        "ziel": 12,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13634819",
+      "zeichen": 80621,
+      "ergebnisfenster": 30393,
+      "zielstellen": 4,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 30393,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 30393,
+        "ziel": 1,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13866237",
+      "zeichen": 59454,
+      "ergebnisfenster": 37435,
+      "zielstellen": 5,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 5257,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13468451",
+      "zeichen": 69379,
+      "ergebnisfenster": 16890,
+      "zielstellen": 1,
+      "zielarten": [
+        "satz"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 16890,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 16890,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 16890,
+        "ziel": 1,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13695545",
+      "zeichen": 27213,
+      "ergebnisfenster": 15939,
+      "zielstellen": 5,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 15939,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 15939,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 15939,
+        "ziel": 5,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13463745",
+      "zeichen": 44155,
+      "ergebnisfenster": 23644,
+      "zielstellen": 10,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 23644,
+        "ziel": 6,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 23644,
+        "ziel": 6,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13268891",
+      "zeichen": 48213,
+      "ergebnisfenster": 20104,
+      "zielstellen": 1,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 20104,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 20104,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 20104,
+        "ziel": 1,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13304382",
+      "zeichen": 30888,
+      "ergebnisfenster": 2138,
+      "zielstellen": 14,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 2138,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 2138,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4195,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13861263",
+      "zeichen": 61133,
+      "ergebnisfenster": 9575,
+      "zielstellen": 4,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 9575,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 9575,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 15775,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13355655",
+      "zeichen": 56544,
+      "ergebnisfenster": 40878,
+      "zielstellen": 6,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 8173,
+        "ziel": 2,
+        "rauschen": 6
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13825543",
+      "zeichen": 56288,
+      "ergebnisfenster": 30712,
+      "zielstellen": 3,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 30712,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 30712,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13163972",
+      "zeichen": 53052,
+      "ergebnisfenster": 8450,
+      "zielstellen": 15,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 8450,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 8450,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 8450,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13190130",
+      "zeichen": 34352,
+      "ergebnisfenster": 17551,
+      "zielstellen": 12,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 17551,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 17551,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 17551,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13577347",
+      "zeichen": 89832,
+      "ergebnisfenster": 59815,
+      "zielstellen": 1,
+      "zielarten": [
+        "satz"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 1,
+        "rauschen": 2
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 1,
+        "rauschen": 2
+      },
+      "v2": {
+        "laenge": 6128,
+        "ziel": 1,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13362819",
+      "zeichen": 48923,
+      "ergebnisfenster": 7281,
+      "zielstellen": 8,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 7281,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 7281,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 7281,
+        "ziel": 7,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12927809",
+      "zeichen": 58543,
+      "ergebnisfenster": 33956,
+      "zielstellen": 5,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4710,
+        "ziel": 1,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13162984",
+      "zeichen": 46055,
+      "ergebnisfenster": 28207,
+      "zielstellen": 3,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 28207,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 28207,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC12811583",
+      "zeichen": 41711,
+      "ergebnisfenster": 13175,
+      "zielstellen": 14,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 13175,
+        "ziel": 14,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 13175,
+        "ziel": 14,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 13175,
+        "ziel": 14,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13673445",
+      "zeichen": 46824,
+      "ergebnisfenster": 26288,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 26288,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 3748,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12900322",
+      "zeichen": 67874,
+      "ergebnisfenster": 15533,
+      "zielstellen": 5,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 15533,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 15533,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 6737,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13462080",
+      "zeichen": 35427,
+      "ergebnisfenster": 4272,
+      "zielstellen": 10,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 4272,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 4272,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4272,
+        "ziel": 4,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13664856",
+      "zeichen": 51270,
+      "ergebnisfenster": 7898,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 7898,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 7898,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 7623,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12603120",
+      "zeichen": 43638,
+      "ergebnisfenster": 0,
+      "zielstellen": 6,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 6,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 13888,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13027997",
+      "zeichen": 52033,
+      "ergebnisfenster": 10100,
+      "zielstellen": 7,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 10100,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 10100,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 10100,
+        "ziel": 7,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13711728",
+      "zeichen": 54950,
+      "ergebnisfenster": 30293,
+      "zielstellen": 14,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 30293,
+        "ziel": 14,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 30293,
+        "ziel": 14,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13144074",
+      "zeichen": 38657,
+      "ergebnisfenster": 17528,
+      "zielstellen": 1,
+      "zielarten": [
+        "satz"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 17528,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 17528,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 2418,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13276604",
+      "zeichen": 40449,
+      "ergebnisfenster": 24187,
+      "zielstellen": 4,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 24187,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 24187,
+        "ziel": 4,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13024258",
+      "zeichen": 42875,
+      "ergebnisfenster": 7991,
+      "zielstellen": 6,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 7991,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 7991,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 7991,
+        "ziel": 3,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13398291",
+      "zeichen": 36628,
+      "ergebnisfenster": 5751,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 5751,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 5751,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4273,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12840590",
+      "zeichen": 34200,
+      "ergebnisfenster": 3172,
+      "zielstellen": 5,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 3172,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 3172,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 3172,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12235964",
+      "zeichen": 34445,
+      "ergebnisfenster": 19336,
+      "zielstellen": 5,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 19336,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 19336,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 19336,
+        "ziel": 5,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12652963",
+      "zeichen": 32559,
+      "ergebnisfenster": 1336,
+      "zielstellen": 2,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 1336,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 1336,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4506,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13793168",
+      "zeichen": 68709,
+      "ergebnisfenster": 44744,
+      "zielstellen": 3,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 8540,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13422170",
+      "zeichen": 51160,
+      "ergebnisfenster": 30194,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 30194,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 2626,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13285201",
+      "zeichen": 44520,
+      "ergebnisfenster": 22514,
+      "zielstellen": 4,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 22514,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 22514,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12430172",
+      "zeichen": 50984,
+      "ergebnisfenster": 13857,
+      "zielstellen": 6,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 13857,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 13857,
+        "ziel": 5,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 13857,
+        "ziel": 5,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13340403",
+      "zeichen": 43459,
+      "ergebnisfenster": 26480,
+      "zielstellen": 8,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 26480,
+        "ziel": 8,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 26480,
+        "ziel": 8,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12159011",
+      "zeichen": 29764,
+      "ergebnisfenster": 16485,
+      "zielstellen": 1,
+      "zielarten": [
+        "satz"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 16485,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 16485,
+        "ziel": 1,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 16485,
+        "ziel": 1,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12888433",
+      "zeichen": 49197,
+      "ergebnisfenster": 25697,
+      "zielstellen": 20,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 25697,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 25697,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC12917686",
+      "zeichen": 33559,
+      "ergebnisfenster": 12701,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 12701,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 12701,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 3009,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13500595",
+      "zeichen": 59291,
+      "ergebnisfenster": 3016,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 3016,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 3016,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 13128,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13701454",
+      "zeichen": 61583,
+      "ergebnisfenster": 10991,
+      "zielstellen": 8,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 10991,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 10991,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 14564,
+        "ziel": 0,
+        "rauschen": 1
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC12255079",
+      "zeichen": 28723,
+      "ergebnisfenster": 6288,
+      "zielstellen": 8,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 6288,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 6288,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 6288,
+        "ziel": 7,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12822886",
+      "zeichen": 33212,
+      "ergebnisfenster": 16671,
+      "zielstellen": 8,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 16671,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 16671,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 16671,
+        "ziel": 2,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13631644",
+      "zeichen": 47771,
+      "ergebnisfenster": 29003,
+      "zielstellen": 2,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 29003,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 29003,
+        "ziel": 2,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13626913",
+      "zeichen": 56789,
+      "ergebnisfenster": 29801,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 29801,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4233,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13291141",
+      "zeichen": 60777,
+      "ergebnisfenster": 19191,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 19191,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 19191,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 9330,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13117767",
+      "zeichen": 55939,
+      "ergebnisfenster": 20644,
+      "zielstellen": 13,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 20644,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 20644,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 13616,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v0_ursache": "ausserhalb"
+    },
+    {
+      "pmcid": "PMC13445875",
+      "zeichen": 62399,
+      "ergebnisfenster": 43028,
+      "zielstellen": 2,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 9682,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13567378",
+      "zeichen": 76600,
+      "ergebnisfenster": 31264,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 31264,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 5948,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13061083",
+      "zeichen": 34643,
+      "ergebnisfenster": 12859,
+      "zielstellen": 7,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 12859,
+        "ziel": 6,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 12859,
+        "ziel": 6,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 12859,
+        "ziel": 6,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13205323",
+      "zeichen": 39686,
+      "ergebnisfenster": 5713,
+      "zielstellen": 9,
+      "zielarten": [
+        "satz",
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 5713,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 5713,
+        "ziel": 7,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 5713,
+        "ziel": 7,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12202416",
+      "zeichen": 34119,
+      "ergebnisfenster": 20280,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 20280,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 20280,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 5105,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13311313",
+      "zeichen": 33019,
+      "ergebnisfenster": 22093,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 22093,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 2660,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13167946",
+      "zeichen": 57818,
+      "ergebnisfenster": 31357,
+      "zielstellen": 5,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 31357,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 31357,
+        "ziel": 4,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC13642699",
+      "zeichen": 50606,
+      "ergebnisfenster": 33935,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 32000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 2440,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13754169",
+      "zeichen": 58505,
+      "ergebnisfenster": 10388,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 10388,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 10388,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 4175,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC13114223",
+      "zeichen": 60496,
+      "ergebnisfenster": 19442,
+      "zielstellen": 0,
+      "zielarten": [],
+      "v2_stufe": 2,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 19442,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 19442,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 2967,
+        "ziel": 0,
+        "rauschen": 0
+      }
+    },
+    {
+      "pmcid": "PMC12577090",
+      "zeichen": 40320,
+      "ergebnisfenster": 26983,
+      "zielstellen": 3,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 22000,
+        "ziel": 0,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 26983,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 26983,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v0_ursache": "abgeschnitten"
+    },
+    {
+      "pmcid": "PMC12732505",
+      "zeichen": 44179,
+      "ergebnisfenster": 6361,
+      "zielstellen": 7,
+      "zielarten": [
+        "tabelle"
+      ],
+      "v2_stufe": 1,
+      "v2_rest": 0,
+      "v0": {
+        "laenge": 6361,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v1": {
+        "laenge": 6361,
+        "ziel": 3,
+        "rauschen": 0
+      },
+      "v2": {
+        "laenge": 6361,
+        "ziel": 3,
+        "rauschen": 0
+      }
+    }
+  ]
+}
