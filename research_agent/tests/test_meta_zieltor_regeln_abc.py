@@ -125,3 +125,69 @@ def test_c_an_laesst_gesamtstichprobe_durch(monkeypatch):
     monkeypatch.setattr(O, "TEILGRUPPEN_N_AKTIV", True)
     ziel, _ = O._zielzeilen(_Db([_zeile(n=None)]), _begriffe(), QUELLE)
     assert ziel[0]["n"] == 695
+
+
+# --- Regel D1: Paarwahl im Zitat (Regressionsfall PMC12235964) ---------------
+
+_SCHLAF_QUELLE = {"pmc:PMC1": "Sleep quality, perceived stress and academic "
+                              "burnout among 476 university students."}
+
+
+def _schlaf_begriffe():
+    return O.mit_design({"intervention": ["sleep", "quality"],
+                         "intervention_englisch": ["sleep", "quality"],
+                         "outcome": ["perceived", "stress"],
+                         "outcome_englisch": ["perceived", "stress"],
+                         "outcome_synonyme": []}, "beobachtung")
+
+
+_BURNOUT = _zeile(outcome="Academic burnout", effect=0.35, n=476, quote_start=10,
+                  comparison="Pearson's correlation between total sleep quality "
+                             "score and academic burnout",
+                  quote="The correlation between the total sleep quality score "
+                        "and perceived stress was r = 0.40, and between sleep "
+                        "quality and academic burnout was r = 0.35.")
+
+
+def test_d1_aus_aendert_nichts(monkeypatch):
+    monkeypatch.setattr(O, "VARIABLENPAAR_AKTIV", True)
+    ziel, verworfen = O._zielzeilen(_Db([_BURNOUT]), _schlaf_begriffe(),
+                                    _SCHLAF_QUELLE)
+    assert ziel == [] and "Outcome nicht" in verworfen[0]["grund"]
+
+
+def test_d1_an_waehlt_das_zielpaar(monkeypatch):
+    monkeypatch.setattr(O, "VARIABLENPAAR_AKTIV", True)
+    monkeypatch.setattr(O, "PAARWAHL_D1_AKTIV", True)
+    ziel, _ = O._zielzeilen(_Db([_BURNOUT]), _schlaf_begriffe(), _SCHLAF_QUELLE)
+    assert len(ziel) == 1
+    z = ziel[0]
+    assert z["effect"] == 0.40 and z["paar_quelle"] == "zitat_d1"
+    assert z["mass"] == "r" and z["outcome"] == "perceived stress"
+
+
+def test_d1_abstiniert_bei_zwei_zielpaaren(monkeypatch):
+    monkeypatch.setattr(O, "VARIABLENPAAR_AKTIV", True)
+    monkeypatch.setattr(O, "PAARWAHL_D1_AKTIV", True)
+    zeile = dict(_BURNOUT, quote="Sleep quality and perceived stress were "
+                 "correlated (r = 0.40). Sleep quality was correlated with "
+                 "stress (r = 0.30).")
+    ziel, _ = O._zielzeilen(_Db([zeile]), _schlaf_begriffe(), _SCHLAF_QUELLE)
+    assert ziel == []
+
+
+def test_d1_ohne_span_greift_nicht(monkeypatch):
+    monkeypatch.setattr(O, "VARIABLENPAAR_AKTIV", True)
+    monkeypatch.setattr(O, "PAARWAHL_D1_AKTIV", True)
+    ziel, _ = O._zielzeilen(_Db([dict(_BURNOUT, quote_start=-1)]),
+                            _schlaf_begriffe(), _SCHLAF_QUELLE)
+    assert ziel == []
+
+
+def test_d1_mehrere_werte_nicht_eindeutig():
+    assert O._d1_paare("Stress was correlated with sleep quality "
+                       "(r = .40 and .35)") == []
+
+
+def test_d1_schalter_aus():
+    assert O.PAARWAHL_D1_AKTIV is False

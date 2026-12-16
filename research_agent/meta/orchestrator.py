@@ -520,6 +520,73 @@ _TEILGRUPPE = re.compile(
     r"|\bgroup\s+[A-Z\d]\b|\baged?\s+\d+", re.I)
 
 
+PAARWAHL_D1_AKTIV = False      # Regel D1: Paarwahl im Zitat (Fliesstext)
+
+_D1_ZAHL = r"[-\u2212\u2013]?\s*(?:0?\.\d+|1(?:\.0+)?)"
+_D1_MASS = (r"(?P<m>\br\b|\u03c1|\brho\b)\s*=\s*(?P<v>" + _D1_ZAHL + r")"
+            r"(?P<mehr>\s*(?:,|and)\s*" + _D1_ZAHL + r")?")
+_D1_VAR = r"[^,;()]{2,80}?"
+_D1_MUSTER = [
+    re.compile(r"\bbetween\s+(?:the\s+)?(?P<a>" + _D1_VAR + r")\s+and\s+"
+               r"(?P<b>" + _D1_VAR + r")\s*(?:\b(?:was|were|of|is)\b\s*)?\(?\s*"
+               + _D1_MASS, re.I),
+    re.compile(r"(?P<a>[A-Za-z]" + _D1_VAR + r")\s+and\s+(?P<b>" + _D1_VAR
+               + r")\s+were\s+(?:(?:also|positively|negatively|weakly|"
+               r"moderately|strongly|significantly)\s+)*(?:inter)?correlated"
+               r"[^.;]{0,40}?" + _D1_MASS, re.I),
+    re.compile(r"(?P<a>[A-Za-z]" + _D1_VAR + r")\s+(?:(?:was|were)\s+)?"
+               r"(?:(?:positively|negatively|weakly|moderately|strongly|"
+               r"significantly)\s+)*correlated\s+with\s+(?P<b>" + _D1_VAR
+               + r")\b\s*\(\s*(?:[^()]{0,30}?[,;]\s*)?" + _D1_MASS, re.I),
+]
+
+
+def _d1_paare(quote: str) -> List[Tuple[str, str, str, float]]:
+    """Explizite Paare (A, B, Mass, Wert) aus einem Zitat, je Satz.
+
+    Nur r und rho; ein Muster mit mehreren Werten (`r = .40 and .35`) gilt
+    als nicht eindeutig und faellt weg.
+    """
+    text = re.sub(r"[\s\u2009\u00a0\u202f]+", " ", str(quote or ""))
+    paare = []
+    for satz in re.split(r"(?<=[.!?])\s+(?=[A-Z])", text):
+        for muster in _D1_MUSTER:
+            for m in muster.finditer(satz):
+                if m.group("mehr"):
+                    continue
+                roh = re.sub(r"\s+", "", m.group("v")).replace(
+                    "\u2212", "-").replace("\u2013", "-")
+                try:
+                    wert = float(roh)
+                except ValueError:
+                    continue
+                mass = "r" if m.group("m").lower() == "r" else "rho"
+                paare.append((m.group("a").strip(), m.group("b").strip(),
+                              mass, wert))
+    return list(dict.fromkeys(paare))
+
+
+def _d1_paarwahl(row: dict, trifft_expo, trifft_out) -> Optional[dict]:
+    """Regel D1: genau ein Paar des Zitats nennt Exposition und Outcome."""
+    try:
+        if int(row.get("quote_start")) < 0:
+            return None
+    except (TypeError, ValueError):
+        return None
+    treffer = []
+    for a, b, mass, wert in _d1_paare(row.get("quote") or ""):
+        e = (bool(trifft_expo(a)), bool(trifft_expo(b)))
+        o = (bool(trifft_out(a)), bool(trifft_out(b)))
+        if sum(e) != 1 or sum(o) != 1 or e == o:
+            continue
+        treffer.append((a, b, mass, wert, b if o[1] else a))
+    if len(treffer) != 1:
+        return None
+    a, b, mass, wert, out = treffer[0]
+    return dict(row, effect=wert, comparison="%s vs %s" % (a, b),
+                outcome=out, paar_quelle="zitat_d1", mass=mass)
+
+
 def _teilgruppenmarker(row: dict) -> str:
     """Erster Teilgruppenmarker in Outcome, Vergleich oder Zitat - sonst leer."""
     for feld in ("outcome", "comparison", "quote"):
@@ -749,10 +816,16 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
                               "grund": "Studie nennt die Intervention nicht "
                                         "(Titel/Abstract)"})
             continue
-        if (beobachtend and VARIABLENPAAR_AKTIV and hat_outcome
-                and str(row.get("effect_type") or "").lower() == "r"
-                and not trifft_outcome(" ".join(
-                    str(row.get(f) or "") for f in ("outcome", "comparison")))):
+        a_verfehlt = (beobachtend and hat_outcome
+                      and str(row.get("effect_type") or "").lower() == "r"
+                      and not trifft_outcome(" ".join(
+                          str(row.get(f) or "")
+                          for f in ("outcome", "comparison"))))
+        if a_verfehlt and PAARWAHL_D1_AKTIV and exposition is not None:
+            neu = _d1_paarwahl(row, exposition.search, trifft_outcome)
+            if neu is not None:
+                row, outcome, a_verfehlt = neu, str(neu.get("outcome") or ""), False
+        if a_verfehlt and VARIABLENPAAR_AKTIV:
             # Regel A: das Zitat traegt das Variablenpaar nicht (PMC13230833).
             verworfen.append({"id": row.get("id"),
                               "source_id": row.get("source_id"),
