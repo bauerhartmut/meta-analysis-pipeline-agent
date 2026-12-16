@@ -1,0 +1,1490 @@
+{
+  "lauf": "20261216_120450",
+  "varianten": {
+    "basis": {
+      "zieltor": [
+        {
+          "id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.35,
+          "n": 476,
+          "outcome": "Academic burnout",
+          "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": -0.353,
+          "n": 623,
+          "outcome": "Dispositional mindfulness",
+          "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+          "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+        },
+        {
+          "id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "verworfen_gruende": [
+        "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)",
+        "Korrelation nennt die Exposition nicht (Zeile)",
+        "Korrelation ohne Fallzahl - nicht poolbar",
+        "Outcome nennt nicht die Frage (deutsch/englisch)",
+        "kein Effektwert gelesen"
+      ],
+      "verworfen": [
+        {
+          "id": "d47480616259",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "9d59b6b1e2fd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "78a7dfc6f92c",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "30984c3698c1",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "5adec4267e3e",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "ffa4f198bfa0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "a6e9935c0ecd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "16d8ccce1bb0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "14bd6b8e17d8",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "1dfcbab49232",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Korrelation nennt die Exposition nicht (Zeile)"
+        },
+        {
+          "id": "1838d0391953",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "8a283f0a73ec",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "3b29d2665f2c",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "bcd16ca2cfbe",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "760bcfce9fa8",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f15abe0f2948",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "ae41122333ea",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "a82918941aac",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "8cc4ea57ae05",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "be68beaa4867",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "7a8c5b95f2b9",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "183ff6811df4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "5c9a28726a2b",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d73e5a0d5cd4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "e5e97936b733",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f96fee7066bb",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "9e24dd498af0",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "781d40201820",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "2f67b9ed7423",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "4f758b6ec1f6",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "48cfb869f3b4",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82bfe87d1699",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "b42d886cfcbe",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d8b042757732",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f998ea778f7c",
+          "source_id": "pmc:PMC12603120",
+          "grund": "kein Effektwert gelesen"
+        },
+        {
+          "id": "dd8804968c74",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        }
+      ],
+      "review": [
+        {
+          "row_id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.35,
+          "n": 476,
+          "n_quelle": "",
+          "outcome": "Academic burnout",
+          "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "row_id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": -0.353,
+          "n": 623,
+          "n_quelle": "",
+          "outcome": "Dispositional mindfulness",
+          "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+          "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+        },
+        {
+          "row_id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "n_quelle": "",
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ]
+    },
+    "A": {
+      "zieltor": [
+        {
+          "id": "ca319bb7833a",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.4,
+          "n": 476,
+          "outcome": "Perceived stress",
+          "comparison": "Sleep quality (global) vs Stress (Pearson correlation)",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "id": "7f6e35ab8c6f",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": 0.475,
+          "n": 623,
+          "outcome": "Perceived stress",
+          "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+          "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+        },
+        {
+          "id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "verworfen_gruende": [
+        "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)",
+        "Korrelation nennt das Outcome nicht (Zeile)",
+        "Korrelation nennt die Exposition nicht (Zeile)",
+        "Korrelation ohne Fallzahl - nicht poolbar",
+        "Outcome nennt nicht die Frage (deutsch/englisch)"
+      ],
+      "verworfen": [
+        {
+          "id": "d47480616259",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "9d59b6b1e2fd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "78a7dfc6f92c",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "30984c3698c1",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "5adec4267e3e",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "ffa4f198bfa0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "a6e9935c0ecd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "16d8ccce1bb0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "14bd6b8e17d8",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "1dfcbab49232",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Korrelation nennt die Exposition nicht (Zeile)"
+        },
+        {
+          "id": "1838d0391953",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "8a283f0a73ec",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "3b29d2665f2c",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "bcd16ca2cfbe",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "760bcfce9fa8",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f15abe0f2948",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "ae41122333ea",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "a82918941aac",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "8cc4ea57ae05",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "be68beaa4867",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "7a8c5b95f2b9",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "183ff6811df4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "5c9a28726a2b",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d73e5a0d5cd4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "e5e97936b733",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f96fee7066bb",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "9e24dd498af0",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "781d40201820",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "2f67b9ed7423",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "4f758b6ec1f6",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "48cfb869f3b4",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82bfe87d1699",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "b42d886cfcbe",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d8b042757732",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f998ea778f7c",
+          "source_id": "pmc:PMC12603120",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "dd8804968c74",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82e8c4b4fc7e",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        }
+      ],
+      "review": [
+        {
+          "row_id": "ca319bb7833a",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.4,
+          "n": 476,
+          "n_quelle": "",
+          "outcome": "Perceived stress",
+          "comparison": "Sleep quality (global) vs Stress (Pearson correlation)",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "row_id": "7f6e35ab8c6f",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": 0.475,
+          "n": 623,
+          "n_quelle": "",
+          "outcome": "Perceived stress",
+          "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+          "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+        },
+        {
+          "row_id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "n_quelle": "",
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "aenderungen": {
+        "entfernt": [
+          {
+            "id": "b0a51476c6cf",
+            "source_id": "pmc:PMC12235964",
+            "effect_type": "r",
+            "effect": 0.35,
+            "n": 476,
+            "outcome": "Academic burnout",
+            "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+            "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+          },
+          {
+            "id": "e066732f880a",
+            "source_id": "pmc:PMC13463745",
+            "effect_type": "r",
+            "effect": -0.353,
+            "n": 623,
+            "outcome": "Dispositional mindfulness",
+            "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+            "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+          }
+        ],
+        "neu": [
+          {
+            "id": "ca319bb7833a",
+            "source_id": "pmc:PMC12235964",
+            "effect_type": "r",
+            "effect": 0.4,
+            "n": 476,
+            "outcome": "Perceived stress",
+            "comparison": "Sleep quality (global) vs Stress (Pearson correlation)",
+            "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+          },
+          {
+            "id": "7f6e35ab8c6f",
+            "source_id": "pmc:PMC13463745",
+            "effect_type": "r",
+            "effect": 0.475,
+            "n": 623,
+            "outcome": "Perceived stress",
+            "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+            "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+          }
+        ],
+        "geaendert": []
+      }
+    },
+    "C": {
+      "zieltor": [
+        {
+          "id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.35,
+          "n": 476,
+          "outcome": "Academic burnout",
+          "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": -0.353,
+          "n": 623,
+          "outcome": "Dispositional mindfulness",
+          "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+          "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+        },
+        {
+          "id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "verworfen_gruende": [
+        "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)",
+        "Korrelation nennt die Exposition nicht (Zeile)",
+        "Korrelation ohne Fallzahl - nicht poolbar",
+        "Outcome nennt nicht die Frage (deutsch/englisch)",
+        "kein Effektwert gelesen"
+      ],
+      "verworfen": [
+        {
+          "id": "d47480616259",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "9d59b6b1e2fd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "78a7dfc6f92c",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "30984c3698c1",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "5adec4267e3e",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "ffa4f198bfa0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "a6e9935c0ecd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "16d8ccce1bb0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "14bd6b8e17d8",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "1dfcbab49232",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Korrelation nennt die Exposition nicht (Zeile)"
+        },
+        {
+          "id": "1838d0391953",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "8a283f0a73ec",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "3b29d2665f2c",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "bcd16ca2cfbe",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "760bcfce9fa8",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f15abe0f2948",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "ae41122333ea",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "a82918941aac",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "8cc4ea57ae05",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "be68beaa4867",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "7a8c5b95f2b9",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "183ff6811df4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "5c9a28726a2b",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d73e5a0d5cd4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "e5e97936b733",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f96fee7066bb",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "9e24dd498af0",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "781d40201820",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "2f67b9ed7423",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "4f758b6ec1f6",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "48cfb869f3b4",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82bfe87d1699",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "b42d886cfcbe",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d8b042757732",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f998ea778f7c",
+          "source_id": "pmc:PMC12603120",
+          "grund": "kein Effektwert gelesen"
+        },
+        {
+          "id": "dd8804968c74",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        }
+      ],
+      "review": [
+        {
+          "row_id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.35,
+          "n": 476,
+          "n_quelle": "",
+          "outcome": "Academic burnout",
+          "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "row_id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": -0.353,
+          "n": 623,
+          "n_quelle": "",
+          "outcome": "Dispositional mindfulness",
+          "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+          "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+        },
+        {
+          "row_id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "n_quelle": "",
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "aenderungen": {
+        "entfernt": [],
+        "neu": [],
+        "geaendert": []
+      }
+    },
+    "A+D1": {
+      "zieltor": [
+        {
+          "id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.4,
+          "n": 476,
+          "outcome": "perceived stress",
+          "comparison": "total sleep quality score vs perceived stress",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35.",
+          "paar_quelle": "zitat_d1",
+          "mass": "r"
+        },
+        {
+          "id": "7f6e35ab8c6f",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": 0.475,
+          "n": 623,
+          "outcome": "Perceived stress",
+          "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+          "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+        },
+        {
+          "id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "verworfen_gruende": [
+        "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)",
+        "Korrelation nennt das Outcome nicht (Zeile)",
+        "Korrelation nennt die Exposition nicht (Zeile)",
+        "Korrelation ohne Fallzahl - nicht poolbar",
+        "Outcome nennt nicht die Frage (deutsch/englisch)"
+      ],
+      "verworfen": [
+        {
+          "id": "d47480616259",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "9d59b6b1e2fd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "78a7dfc6f92c",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "30984c3698c1",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "5adec4267e3e",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "ffa4f198bfa0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "a6e9935c0ecd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "16d8ccce1bb0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "14bd6b8e17d8",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "1dfcbab49232",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Korrelation nennt die Exposition nicht (Zeile)"
+        },
+        {
+          "id": "1838d0391953",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "8a283f0a73ec",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "3b29d2665f2c",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "bcd16ca2cfbe",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "760bcfce9fa8",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f15abe0f2948",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "ae41122333ea",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "a82918941aac",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "8cc4ea57ae05",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "be68beaa4867",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "7a8c5b95f2b9",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "183ff6811df4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "5c9a28726a2b",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d73e5a0d5cd4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "e5e97936b733",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f96fee7066bb",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "9e24dd498af0",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "781d40201820",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "2f67b9ed7423",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "4f758b6ec1f6",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "48cfb869f3b4",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82bfe87d1699",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "b42d886cfcbe",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d8b042757732",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f998ea778f7c",
+          "source_id": "pmc:PMC12603120",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "dd8804968c74",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82e8c4b4fc7e",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        }
+      ],
+      "review": [
+        {
+          "row_id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.4,
+          "n": 476,
+          "n_quelle": "",
+          "outcome": "perceived stress",
+          "comparison": "total sleep quality score vs perceived stress",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "row_id": "7f6e35ab8c6f",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": 0.475,
+          "n": 623,
+          "n_quelle": "",
+          "outcome": "Perceived stress",
+          "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+          "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+        },
+        {
+          "row_id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "n_quelle": "",
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "aenderungen": {
+        "entfernt": [
+          {
+            "id": "e066732f880a",
+            "source_id": "pmc:PMC13463745",
+            "effect_type": "r",
+            "effect": -0.353,
+            "n": 623,
+            "outcome": "Dispositional mindfulness",
+            "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+            "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+          }
+        ],
+        "neu": [
+          {
+            "id": "7f6e35ab8c6f",
+            "source_id": "pmc:PMC13463745",
+            "effect_type": "r",
+            "effect": 0.475,
+            "n": 623,
+            "outcome": "Perceived stress",
+            "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+            "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+          }
+        ],
+        "geaendert": [
+          {
+            "vorher": {
+              "id": "b0a51476c6cf",
+              "source_id": "pmc:PMC12235964",
+              "effect_type": "r",
+              "effect": 0.35,
+              "n": 476,
+              "outcome": "Academic burnout",
+              "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+              "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+            },
+            "nachher": {
+              "id": "b0a51476c6cf",
+              "source_id": "pmc:PMC12235964",
+              "effect_type": "r",
+              "effect": 0.4,
+              "n": 476,
+              "outcome": "perceived stress",
+              "comparison": "total sleep quality score vs perceived stress",
+              "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35.",
+              "paar_quelle": "zitat_d1",
+              "mass": "r"
+            }
+          }
+        ]
+      }
+    },
+    "A+C+D1": {
+      "zieltor": [
+        {
+          "id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.4,
+          "n": 476,
+          "outcome": "perceived stress",
+          "comparison": "total sleep quality score vs perceived stress",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35.",
+          "paar_quelle": "zitat_d1",
+          "mass": "r"
+        },
+        {
+          "id": "7f6e35ab8c6f",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": 0.475,
+          "n": 623,
+          "outcome": "Perceived stress",
+          "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+          "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+        },
+        {
+          "id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "verworfen_gruende": [
+        "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)",
+        "Korrelation nennt das Outcome nicht (Zeile)",
+        "Korrelation nennt die Exposition nicht (Zeile)",
+        "Korrelation ohne Fallzahl - nicht poolbar",
+        "Outcome nennt nicht die Frage (deutsch/englisch)"
+      ],
+      "verworfen": [
+        {
+          "id": "d47480616259",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "9d59b6b1e2fd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "78a7dfc6f92c",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "30984c3698c1",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "5adec4267e3e",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "ffa4f198bfa0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "a6e9935c0ecd",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "16d8ccce1bb0",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "14bd6b8e17d8",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "1dfcbab49232",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Korrelation nennt die Exposition nicht (Zeile)"
+        },
+        {
+          "id": "1838d0391953",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Outcome nennt nicht die Frage (deutsch/englisch)"
+        },
+        {
+          "id": "e066732f880a",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "8a283f0a73ec",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "3b29d2665f2c",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "bcd16ca2cfbe",
+          "source_id": "pmc:PMC13163972",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "760bcfce9fa8",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f15abe0f2948",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "ae41122333ea",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "a82918941aac",
+          "source_id": "pmc:PMC12840590",
+          "grund": "Korrelation ohne Fallzahl - nicht poolbar"
+        },
+        {
+          "id": "8cc4ea57ae05",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "be68beaa4867",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "7a8c5b95f2b9",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "183ff6811df4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "5c9a28726a2b",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d73e5a0d5cd4",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "e5e97936b733",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f96fee7066bb",
+          "source_id": "pmc:PMC12235964",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "9e24dd498af0",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "781d40201820",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "2f67b9ed7423",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "4f758b6ec1f6",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "48cfb869f3b4",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82bfe87d1699",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "b42d886cfcbe",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "d8b042757732",
+          "source_id": "pmc:PMC13793168",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "f998ea778f7c",
+          "source_id": "pmc:PMC12603120",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        },
+        {
+          "id": "dd8804968c74",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Effekttyp 'beta' im Beobachtungspfad nicht poolbar (nur Korrelation r mit n)"
+        },
+        {
+          "id": "82e8c4b4fc7e",
+          "source_id": "pmc:PMC13463745",
+          "grund": "Korrelation nennt das Outcome nicht (Zeile)"
+        }
+      ],
+      "review": [
+        {
+          "row_id": "b0a51476c6cf",
+          "source_id": "pmc:PMC12235964",
+          "effect_type": "r",
+          "effect": 0.4,
+          "n": 476,
+          "n_quelle": "",
+          "outcome": "perceived stress",
+          "comparison": "total sleep quality score vs perceived stress",
+          "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+        },
+        {
+          "row_id": "7f6e35ab8c6f",
+          "source_id": "pmc:PMC13463745",
+          "effect_type": "r",
+          "effect": 0.475,
+          "n": 623,
+          "n_quelle": "",
+          "outcome": "Perceived stress",
+          "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+          "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+        },
+        {
+          "row_id": "8149a55ec647",
+          "source_id": "pmc:PMC13163972",
+          "effect_type": "r",
+          "effect": 0.235,
+          "n": 708,
+          "n_quelle": "",
+          "outcome": "Sleep quality and perceived stress correlation",
+          "comparison": "PSQI score vs PSS-10 score",
+          "quote": "Sleep quality and perceived stress were also weakly intercorrelated (rho = 0.235, p < 0.001), suggesting that poor sleep and elevated stress tend to co-occur."
+        }
+      ],
+      "aenderungen": {
+        "entfernt": [
+          {
+            "id": "e066732f880a",
+            "source_id": "pmc:PMC13463745",
+            "effect_type": "r",
+            "effect": -0.353,
+            "n": 623,
+            "outcome": "Dispositional mindfulness",
+            "comparison": "Table 2 correlation between Poor sleep quality and Dispositional mindfulness",
+            "quote": "|Perceived stress|28.96 (7.85)|1|—|—|—\n|2 Work engagement|25.51 (10.50)|−0.559 *|1|—|—\n|3 Poor sleep quality|8.61 (3.55)|0.475 *|−0.341 *|1| \n|4 Dispositional mindfulness|115.98 (9.06)|−0.686 *|0.449 *|−0.353 *|1"
+          }
+        ],
+        "neu": [
+          {
+            "id": "7f6e35ab8c6f",
+            "source_id": "pmc:PMC13463745",
+            "effect_type": "r",
+            "effect": 0.475,
+            "n": 623,
+            "outcome": "Perceived stress",
+            "comparison": "Pearson's correlation between Perceived Stress Scale (PSS) and Pittsburgh Sleep Quality Index (PSQI)",
+            "quote": "Perceived stress was negatively correlated with work engagement ( r  = −0.559, p  < 0.001) and dispositional mindfulness ( r  = −0.686, p  < 0.001) and positively correlated with poor sleep quality ( r  = 0.475, p  < 0.001)."
+          }
+        ],
+        "geaendert": [
+          {
+            "vorher": {
+              "id": "b0a51476c6cf",
+              "source_id": "pmc:PMC12235964",
+              "effect_type": "r",
+              "effect": 0.35,
+              "n": 476,
+              "outcome": "Academic burnout",
+              "comparison": "Pearson's correlation between total sleep quality score and academic burnout",
+              "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35."
+            },
+            "nachher": {
+              "id": "b0a51476c6cf",
+              "source_id": "pmc:PMC12235964",
+              "effect_type": "r",
+              "effect": 0.4,
+              "n": 476,
+              "outcome": "perceived stress",
+              "comparison": "total sleep quality score vs perceived stress",
+              "quote": "The correlation between the total sleep quality score and perceived stress was r = 0.40, and between sleep quality and academic burnout was r = 0.35.",
+              "paar_quelle": "zitat_d1",
+              "mass": "r"
+            }
+          }
+        ]
+      }
+    }
+  }
+}
