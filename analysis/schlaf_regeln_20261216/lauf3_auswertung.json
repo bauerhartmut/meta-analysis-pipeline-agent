@@ -1,0 +1,380 @@
+{
+  "trichter": {
+    "treffer": 218,
+    "volltexte": "abruf 63, anderer_lauf 46, fehler 1",
+    "gatekeeper_geprueft": 110,
+    "gatekeeper_eingeschlossen": 50,
+    "gelesen": 50,
+    "mit_zeilen": 39,
+    "zeilen_extrahiert": 442,
+    "quarantaene": 16,
+    "review": 20,
+    "freigegeben": 20
+  },
+  "lesefenster": {
+    "gelesen": 50,
+    "mit_zielstelle": 33,
+    "zielstelle_im_fenster": 27,
+    "fehlend": [
+      "PMC12273034",
+      "PMC10342613",
+      "PMC10887844",
+      "PMC13861263",
+      "PMC12664194",
+      "PMC10254597"
+    ],
+    "begriffe_phrasen": {
+      "intervention_phrasen": [
+        "sleep quality",
+        "PSQI"
+      ],
+      "outcome_phrasen": [
+        "perceived stress",
+        "PSS",
+        "wahrgenommener Stress",
+        "stress level",
+        "psychological stress"
+      ]
+    }
+  },
+  "zeilen": [
+    {
+      "pmcid": "PMC13362819",
+      "r": 0.33,
+      "n": 40,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende (gesund, Universitaet)",
+      "mass": "Korrelation von Veraenderungen (PSQI, Delta-PSS), einarmige Prae-Post-Studie"
+    },
+    {
+      "pmcid": "PMC13870342",
+      "r": 0.286,
+      "n": 243,
+      "n_quelle": "zeile",
+      "spearman": true,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC13825543",
+      "r": 0.464,
+      "n": 300,
+      "n_quelle": "zeile",
+      "spearman": true,
+      "population": "gemischt: 6 Gruppen zu je 50, davon 3 Gruppen Aerzte (Residents, Interns), 3 Gruppen Studierende",
+      "mass": "PSQI x PSS-14 (Spearman), Gesamtstichprobe n = 300"
+    },
+    {
+      "pmcid": "PMC10454638",
+      "r": 0.57,
+      "n": 32,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC13462080",
+      "r": 0.439,
+      "n": 233,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC13468451",
+      "r": 0.43,
+      "n": 1297,
+      "n_quelle": "abstract",
+      "spearman": true,
+      "population": "Studierende (Griechenland)",
+      "mass": "Spearman rho; n = 1297 laut Methoden, Tabelle 1 nennt n = 1279"
+    },
+    {
+      "pmcid": "PMC12235964",
+      "r": 0.4,
+      "n": 476,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC10594478",
+      "r": 0.441,
+      "n": 72,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende (Pflege, Valencia)",
+      "mass": "AIS x PSS (r = 0,441); dieselbe Tabelle 3 nennt PSQI x PSS r = 0,531"
+    },
+    {
+      "pmcid": "PMC12652963",
+      "r": 0.28,
+      "n": 144,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC12603120",
+      "r": 0.281,
+      "n": 1040,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC10830648",
+      "r": 0.305,
+      "n": 1021,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC10342613",
+      "r": 0.363,
+      "n": 701,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC11385478",
+      "r": 0.38,
+      "n": 8178,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC11853987",
+      "r": 0.477,
+      "n": 955,
+      "n_quelle": "abstract",
+      "spearman": false,
+      "population": "Studierende (College)",
+      "mass": "Pearson; n = 955 gueltige Frageboegen, Korrelation auf Gesamtstichprobe"
+    },
+    {
+      "pmcid": "PMC13017797",
+      "r": 0.372,
+      "n": 679,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende (Medizin)",
+      "mass": "Stress mit eigener Skala (SF-36/CCSMHS-basiert), nicht PSS; r = 0,372 aus Tabelle 2, Zitat ohne Zahl"
+    },
+    {
+      "pmcid": "PMC12900322",
+      "r": 0.366,
+      "n": 2317,
+      "n_quelle": "abstract",
+      "spearman": false,
+      "population": "Studierende (College)",
+      "mass": "n = 2317 laut Volltext (N = 2317)"
+    },
+    {
+      "pmcid": "PMC13577347",
+      "r": 0.35,
+      "n": 637,
+      "n_quelle": "zeile",
+      "spearman": false,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC13163972",
+      "r": 0.235,
+      "n": 708,
+      "n_quelle": "zeile",
+      "spearman": true,
+      "population": "Studentinnen (Medizin, Pflege), nur Frauen",
+      "mass": "PSQI x PSS-10 (Spearman rho)"
+    },
+    {
+      "pmcid": "PMC13861263",
+      "r": 0.612,
+      "n": 42,
+      "n_quelle": "zeile",
+      "spearman": true,
+      "population": "Studierende",
+      "mass": "PSQI/Schlafqualitaet x PSS"
+    },
+    {
+      "pmcid": "PMC12554725",
+      "r": 0.372,
+      "n": 796,
+      "n_quelle": "zeile",
+      "spearman": true,
+      "population": "Studierende (Bachelor bis Promotion)",
+      "mass": "AIS x PSS-14 (Spearman)"
+    }
+  ],
+  "ohne_handbefund": [],
+  "sensitivitaet": {
+    "haupt": {
+      "k": 20,
+      "r": 0.3725,
+      "ki": [
+        0.3357,
+        0.4081
+      ],
+      "pi": [
+        0.2383,
+        0.4927
+      ],
+      "tau2": 0.00462,
+      "I2_Q": 73.6,
+      "I2_metafor": 79.4,
+      "Q": 71.85,
+      "ohne": [],
+      "ersetze": {}
+    },
+    "S1_mass": {
+      "k": 17,
+      "r": 0.372,
+      "ki": [
+        0.3292,
+        0.4134
+      ],
+      "pi": [
+        0.2245,
+        0.5029
+      ],
+      "tau2": 0.00534,
+      "I2_Q": 77.6,
+      "I2_metafor": 83.1,
+      "Q": 71.29,
+      "ohne": [
+        "PMC13362819",
+        "PMC10594478",
+        "PMC12554725"
+      ],
+      "ersetze": {}
+    },
+    "S1b_psqi_statt_ais": {
+      "k": 18,
+      "r": 0.3762,
+      "ki": [
+        0.3331,
+        0.4178
+      ],
+      "pi": [
+        0.2261,
+        0.5089
+      ],
+      "tau2": 0.00561,
+      "I2_Q": 77.0,
+      "I2_metafor": 83.1,
+      "Q": 74.05,
+      "ohne": [
+        "PMC13362819",
+        "PMC12554725"
+      ],
+      "ersetze": {
+        "PMC10594478": 0.531
+      }
+    },
+    "S1c_mass_ohne_eigene_stressskala": {
+      "k": 16,
+      "r": 0.3725,
+      "ki": [
+        0.3259,
+        0.4173
+      ],
+      "pi": [
+        0.215,
+        0.5111
+      ],
+      "tau2": 0.00596,
+      "I2_Q": 79.0,
+      "I2_metafor": 84.7,
+      "Q": 71.29,
+      "ohne": [
+        "PMC13362819",
+        "PMC10594478",
+        "PMC12554725",
+        "PMC13017797"
+      ],
+      "ersetze": {}
+    },
+    "S2_n_abstract": {
+      "k": 17,
+      "r": 0.3569,
+      "ki": [
+        0.3172,
+        0.3954
+      ],
+      "pi": [
+        0.2373,
+        0.4658
+      ],
+      "tau2": 0.00339,
+      "I2_Q": 66.4,
+      "I2_metafor": 69.2,
+      "Q": 47.68,
+      "ohne": [
+        "PMC13468451",
+        "PMC11853987",
+        "PMC12900322"
+      ],
+      "ersetze": {}
+    },
+    "S3_population": {
+      "k": 19,
+      "r": 0.3676,
+      "ki": [
+        0.3304,
+        0.4037
+      ],
+      "pi": [
+        0.2362,
+        0.4858
+      ],
+      "tau2": 0.00435,
+      "I2_Q": 73.6,
+      "I2_metafor": 78.9,
+      "Q": 68.13,
+      "ohne": [
+        "PMC13825543"
+      ],
+      "ersetze": {}
+    },
+    "S4_alle_einschraenkungen": {
+      "k": 12,
+      "r": 0.3432,
+      "ki": [
+        0.2906,
+        0.3937
+      ],
+      "pi": [
+        0.2112,
+        0.4629
+      ],
+      "tau2": 0.00353,
+      "I2_Q": 73.8,
+      "I2_metafor": 72.4,
+      "Q": 41.99,
+      "ohne": [
+        "PMC13362819",
+        "PMC10594478",
+        "PMC12554725",
+        "PMC13017797",
+        "PMC13468451",
+        "PMC11853987",
+        "PMC12900322",
+        "PMC13825543"
+      ],
+      "ersetze": {}
+    }
+  }
+}
