@@ -740,6 +740,10 @@ _LATENT = re.compile(r"\blatent\b|\bstructural(?:\s+equation)?\s+model|"
                      re.I)
 _LATENT_KUERZEL = re.compile(r"\bCFA\b|\bSEM\b")
 GLEICHSTAND_R_DIFFERENZ = 0.005
+# Regel V (analysis/gleichstand_20261217/vorregistrierung_vermerk.md): nur
+# Vermerk, keine Umwahl. Schluessel nur aus Regel I (einig, Instrumentwert,
+# nullte Ordnung); die Wahl der Zeile bleibt unveraendert.
+GLEICHSTAND_VERMERK_AKTIV = False
 
 
 def _skalenwert(row: Dict) -> int:
@@ -1221,6 +1225,38 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         alt = beste.get(quelle)
         if alt is None or rang(row) > rang(alt):
             beste[quelle] = row
+    if (GLEICHSTAND_VERMERK_AKTIV and not GLEICHSTAND_AKTIV
+            and INSTRUMENTWAHL_AKTIV and beobachtend):
+        # Regel V: gleicher I-Rang, anderes r -> vermerken, nicht waehlen.
+        def v_schluessel(row):
+            return (0 if int(row.get("disputed") or 0) else 1,
+                    _instrumentwert(row, kern),
+                    0 if _PARTIELL.search(_variablentext(row)) else 1)
+
+        for quelle, sieger in list(beste.items()):
+            try:
+                r_sieger = float(sieger.get("effect"))
+            except (TypeError, ValueError):
+                continue
+            alternativen, gesehen = [], []
+            for row in kandidaten:
+                if (row is sieger or (row.get("source_id") or "") != quelle
+                        or v_schluessel(row) != v_schluessel(sieger)):
+                    continue
+                try:
+                    r_alt = float(row.get("effect"))
+                except (TypeError, ValueError):
+                    continue
+                if abs(r_alt - r_sieger) <= GLEICHSTAND_R_DIFFERENZ:
+                    continue
+                if any(abs(r_alt - g) <= GLEICHSTAND_R_DIFFERENZ for g in gesehen):
+                    continue  # Duplikat einer schon vermerkten Alternative
+                gesehen.append(r_alt)
+                alternativen.append({"id": row.get("id"), "effect": r_alt,
+                                     "variablentext": _variablentext(row)[:200],
+                                     "latent": _ist_latent(row)})
+            if alternativen:
+                beste[quelle] = dict(sieger, gleichstand=alternativen)
     if GLEICHSTAND_AKTIV and INSTRUMENTWAHL_AKTIV and beobachtend:
         # Regel G3: gleicher Inhaltsrang, anderes r -> vermerken, nicht waehlen.
         for quelle, sieger in list(beste.items()):

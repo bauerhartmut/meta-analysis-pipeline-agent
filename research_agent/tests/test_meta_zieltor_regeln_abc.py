@@ -372,3 +372,41 @@ def test_g2_manifest_und_g3_vermerk(monkeypatch):
     z = aus["pmc:PMC1"]
     assert z["id"] == "a"                          # groesse waehlt
     assert [g["id"] for g in z["gleichstand"]] == ["b"]   # Duplikat c nicht
+
+
+# --- Regel V: nur Vermerk (analysis/gleichstand_20261217/vorregistrierung_vermerk.md)
+
+def test_v_schalter_aus():
+    assert O.GLEICHSTAND_VERMERK_AKTIV is False
+
+
+def _v_lauf(rows, monkeypatch, an):
+    monkeypatch.setattr(O, "GLEICHSTAND_VERMERK_AKTIV", an)
+    return _g_lauf(rows, monkeypatch, an=False)
+
+
+def test_v_waehlt_wie_vorher_und_vermerkt(monkeypatch):
+    rows = [_r("f1", "mindfulness FFMQ-DES vs perceived stress PSS", -0.32, n=500),
+            _r("f2", "mindfulness FFMQ-NJ vs perceived stress PSS", -0.48, n=499),
+            _r("f3", "mindfulness FFMQ-NJ vs perceived stress PSS", -0.48, n=499),
+            _r("l1", "mindfulness FFMQ vs perceived stress PSS (latent variables)", -0.44, n=499)]
+    aus = _v_lauf(rows, monkeypatch, False)
+    if "pmc:PMC1" not in aus:
+        pytest.skip("Zieltor laesst die Testzeilen nicht durch")
+    vorher = aus["pmc:PMC1"]
+    assert "gleichstand" not in vorher
+    nachher = _v_lauf(rows, monkeypatch, True)["pmc:PMC1"]
+    assert nachher["id"] == vorher["id"]                       # V1: Wahl gleich
+    assert {k: v for k, v in nachher.items() if k != "gleichstand"} == vorher
+    alt = nachher["gleichstand"]
+    assert sorted(a["effect"] for a in alt) == [-0.48, -0.44]  # Duplikat f3 nicht
+    assert [a["latent"] for a in alt if a["effect"] == -0.44] == [True]
+
+
+def test_v_kein_vermerk_bei_ungleichem_i_rang(monkeypatch):
+    rows = [_r("a", "mindfulness FFMQ vs perceived stress PSS", -0.50),
+            _r("b", "mindfulness vs perceived stress PSS", -0.30)]
+    aus = _v_lauf(rows, monkeypatch, True)
+    if "pmc:PMC1" not in aus:
+        pytest.skip("Zieltor laesst die Testzeilen nicht durch")
+    assert aus["pmc:PMC1"]["id"] == "a" and "gleichstand" not in aus["pmc:PMC1"]
