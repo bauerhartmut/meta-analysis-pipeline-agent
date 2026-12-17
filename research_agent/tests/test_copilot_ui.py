@@ -390,3 +390,22 @@ def test_parse_antwort():
     assert "fehler" in dialog.parse_antwort({"antwort": "a", "aktionen": "x"})
     p = dialog.parse_antwort({"antwort": "a", "aktionen": [1, 2, 3, 4, 5]})
     assert len(p["aktionen"]) == 3 and p["zuviel"] == 2
+
+
+def test_gleichstand_alternativen_bekommen_zitat_und_n(tmp_path):
+    import sqlite3
+    db = tmp_path / "x.db"
+    con = sqlite3.connect(str(db))
+    con.execute("create table study_effects (id text, quote text, n integer)")
+    con.execute("insert into study_effects values ('a1', 'r = -0.44 (CFA)', 252)")
+    con.commit()
+    con.close()
+    assert kontext._belege(str(db), ["a1", "fehlt"]) == {"a1": {"quote": "r = -0.44 (CFA)", "n": 252}}
+    assert kontext._belege("", ["a1"]) == {}
+    from research_agent.meta.copilot import dialog
+    k = {"pmcid": "PMC1", "jahr": 1, "titel": "t", "zeilen": [], "verworfen": [],
+         "verworfen_gesamt": 0, "volltext_ausschnitt": {"ausschnitt": "x"},
+         "regel_v": {"verfuegbar": True, "hinweis": "", "gleichstand": [
+             {"id": "a1", "effect": -0.44, "latent": False, "variablentext": "v",
+              "quote": "r = -0.44 (CFA)", "n": 252}]}}
+    assert "Zitat: r = -0.44 (CFA)" in dialog.kontext_text(k)

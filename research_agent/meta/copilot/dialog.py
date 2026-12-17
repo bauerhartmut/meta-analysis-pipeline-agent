@@ -91,9 +91,9 @@ def kontext_text(k: dict) -> str:
         z.append("- kein Gleichstand")
     else:
         for g in rv["gleichstand"]:
-            z.append("- Alternative %s: r=%s, latent=%s, Variablentext: %s" % (
-                g.get("id"), g.get("effect"), bool(g.get("latent")),
-                _kuerze(g.get("variablentext"), 200)))
+            z.append("- Alternative %s: r=%s, n=%s, latent=%s, Variablentext: %s | Zitat: %s" % (
+                g.get("id"), g.get("effect"), g.get("n", "?"), bool(g.get("latent")),
+                _kuerze(g.get("variablentext"), 200), _kuerze(g.get("quote"), 400)))
     if k["verworfen"]:
         z += ["", "Verworfene Zeilen dieser Studie (%d insgesamt):" % k["verworfen_gesamt"]]
         z += ["- %s | %s | Grund: %s" % (v.get("id"), _kuerze(v.get("outcome"), 100),
@@ -149,7 +149,7 @@ def standard_llm() -> LlmFn:
     LLMEngine.set_phase("copilot")
 
     def rufe(msgs: List[Dict[str, str]]) -> Any:
-        return asyncio.run(llm.chat_json(msgs, temperature=0.2, max_tokens=1500))
+        return asyncio.run(llm.chat_json(msgs, temperature=0.2, max_tokens=4000))
     return rufe
 
 

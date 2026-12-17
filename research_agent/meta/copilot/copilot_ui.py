@@ -148,7 +148,7 @@ async function oeffne(pmcid) {
   else { const b = el('div', 'box gleich');
     b.append(el('div', '', 'Gleichrangige Alternativen (die Wahl blieb unverändert; das System entscheidet hier nicht):'));
     const ta = el('table'); ta.append(Object.assign(el('tr'), {innerHTML: '<th>id</th><th>r</th><th>Variablentext</th><th>latent</th>'}));
-    rv.gleichstand.forEach((g) => { const r = el('tr'); [g.id, zahl(g.effect), g.variablentext, g.latent ? 'ja (Hinweis)' : 'nein'].forEach((x) => r.append(el('td', '', x))); ta.append(r); });
+    rv.gleichstand.forEach((g) => { const r = el('tr'); [g.id, zahl(g.effect), (g.variablentext || '') + (g.quote ? '  | Zitat: ' + g.quote : ''), g.latent ? 'ja (Hinweis)' : 'nein'].forEach((x) => r.append(el('td', '', x))); ta.append(r); });
     b.append(ta); if (!rv.zielzeile_ist_review_zeile) b.append(el('div', 'klein', 'Hinweis: Die Zielzeile der Regel (' + rv.zielzeile_id + ') ist nicht die Zeile in der Review (Review vor Regel V oder von Hand geändert).'));
     b.append(el('div', 'klein', 'latent = Hinweis aus dem Variablentext (z. B. CFA, latent). Fehlt der Hinweis, kann die Zeile trotzdem latent sein.')); out.append(b); }
   out.append(el('h2', '', 'Aktionskarten'), Object.assign(el('div'), {id: 'karten'}));

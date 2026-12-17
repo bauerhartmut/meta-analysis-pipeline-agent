@@ -118,6 +118,26 @@ def liste(zustand: dict, db_pfad: str, verzeichnis) -> List[dict]:
     return aus
 
 
+def _belege(db_pfad: str, ids: List[str]) -> Dict[str, dict]:
+    """Zitat und n der Gleichstands-Alternativen (lesend, aus study_effects)."""
+    aus: Dict[str, dict] = {}
+    if not ids or not db_pfad or not Path(db_pfad).exists():
+        return aus
+    con = sqlite3.connect("file:%s?mode=ro" % Path(db_pfad).as_posix(), uri=True)
+    try:
+        for i in ids:
+            try:
+                z = con.execute("select quote, n from study_effects where id=?",
+                                (str(i),)).fetchone()
+            except sqlite3.Error:
+                z = None
+            if z:
+                aus[str(i)] = {"quote": str(z[0] or "")[:400], "n": z[1]}
+    finally:
+        con.close()
+    return aus
+
+
 def lade_kontext(zustand: dict, pmcid: str, db_pfad: str, verzeichnis,
                  rand: int = 700) -> dict:
     """Alles, was das Modell und die Oberflaeche zu einer Studie sehen."""
@@ -130,8 +150,11 @@ def lade_kontext(zustand: dict, pmcid: str, db_pfad: str, verzeichnis,
     sig = rv["je_quelle"].get(quelle)
     regel = {"verfuegbar": rv["verfuegbar"], "hinweis": rv["hinweis"],
              "zielzeile_id": (sig or {}).get("zielzeile_id"),
-             "gleichstand": (sig or {}).get("gleichstand") or [],
+             "gleichstand": [dict(g) for g in (sig or {}).get("gleichstand") or []],
              "in_review": [str(z.get("row_id")) for z in zeilen]}
+    belege = _belege(db_pfad, [g.get("id") for g in regel["gleichstand"]])
+    for g in regel["gleichstand"]:
+        g.update(belege.get(str(g.get("id")), {}))
     regel["zielzeile_ist_review_zeile"] = (
         sig is not None and sig["zielzeile_id"] in regel["in_review"])
     verworfen = rv["verworfen"].get(quelle, [])
