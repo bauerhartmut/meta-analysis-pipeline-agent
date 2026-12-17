@@ -676,13 +676,15 @@ def test_vorschau_prisma_zaehler_aus_review_json():
                        "titel": "PMC3", "grund": "keine Tabellenzeile"}],
     }
     text = review_ui._vorschau(zustand, None)["markdown"]
-    assert "| Identifizierte Datensätze | 12 |" in text
+    assert "| Identifizierte Datensätze (beide Abfragen) | 12 |" in text
+    assert "| Identifizierte Datensätze | 12 |" not in text
     assert "| Exportiert und auf Titel/Abstract gescreent | 3 |" in text
     assert "| Volltexte lokal geprüft | 3 |" in text
     assert ("| Ausgeschlossen im Volltext: keine gedruckten 2x2-Zahlen | 1 |"
             in text)
     assert "| Nach Volltextprüfung geeignet | 2 |" in text
-    assert "| Eingeschlossen | 2 |" in text
+    assert "| Eingeschlossen und gelesen | 2 |" in text
+    assert "Rechenprobe des Flusses" in text
     assert "| Gepoolt | 2 |" in text
     literatur = text[text.index("## 6."):text.index("## 7.")]
     assert "Erste Studie" in literatur and "PMC1" in literatur

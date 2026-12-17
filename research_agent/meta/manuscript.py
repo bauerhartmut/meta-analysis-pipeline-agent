@@ -24,7 +24,7 @@ import json
 import math
 import re
 from pathlib import Path
-from typing import Dict, List, Optional, Sequence
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from .convert import log_or_from_2x2
 
@@ -279,15 +279,35 @@ def _kurzlabels(eingeschlossen: Sequence[str]) -> Dict[str, str]:
 def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
     """Zaehlungen aus Gatekeeper und Analyse; unbekannte Stufen bleiben None."""
     prisma = analyse.get("prisma") or {}
-    gate = [e for e in (lauf.get("gatekeeper") or []) if isinstance(e, dict)]
+    # Nur Eintraege mit Vorpruefung sind ein Gatekeeper-Befund; Offline-
+    # Proben tragen Listen ohne dieses Feld, sie ergaeben falsche Nullen.
+    gate = [e for e in (lauf.get("gatekeeper") or [])
+            if isinstance(e, dict) and e.get("vorpruefung")]
     geprueft = [e for e in gate if str(e.get("vorpruefung") or "") == "pruefen"]
     ausgeschlossen_ta = sum(1 for e in gate
                             if str(e.get("vorpruefung") or "") == "ausgeschlossen")
     ohne_volltext = sum(1 for e in gate
                         if str(e.get("vorpruefung") or "") == "kein_volltext")
-    geeignet = sum(1 for e in geprueft
-                   if int(e.get("anzahl_treffer") or 0) > 0)
-    eingeschlossen = len(_eingeschlossene(analyse, lauf))
+    mit_treffer = [e for e in geprueft if int(e.get("anzahl_treffer") or 0) > 0]
+    # Die Relevanzregel schliesst Uebersichtsarbeiten und aggregierte
+    # Einheiten trotz Treffer aus; ihr Befund endet auf "nicht ausgewaehlt".
+    regel = [e for e in mit_treffer
+             if str(e.get("befund") or "").endswith("nicht ausgewaehlt")]
+    geeignet = len(mit_treffer) - len(regel)
+    gelesen = sum(1 for e in geprueft if e.get("eingeschlossen"))
+    ein_ids = set(_eingeschlossene(analyse, lauf))
+    eingeschlossen = len(ein_ids)
+    usable_q = {str(z.get("source_id")) for z in (analyse.get("usable") or [])
+                if isinstance(z, dict) and z.get("source_id")}
+    gate_q = {str(z.get("source_id")) for z in (analyse.get("refused_gate")
+                                                 or [])
+              if isinstance(z, dict) and z.get("source_id")} - usable_q
+    gate_q &= ein_ids
+    ziel_q = {str(z.get("source_id")) for z in (analyse.get("verworfen_ziel")
+                                                 or [])
+              if isinstance(z, dict) and z.get("source_id")} - usable_q - gate_q
+    ziel_q &= ein_ids
+    mit_analyse = analyse.get("verworfen_ziel") is not None
     gepoolt = (analyse.get("pool_reml") or {}).get("k")
 
     def oder(*werte):
@@ -307,12 +327,23 @@ def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
                                         prisma.get("ausgeschlossen_abstract")),
         "ohne_volltext": oder(ohne_volltext if gate else None,
                               prisma.get("kein_volltext")),
+        # Mit PMCID, aber leerem Volltext (Abruf), nicht "kein PMCID".
+        "volltext_leer": sum(1 for e in gate
+                             if str(e.get("vorpruefung") or "") == "kein_volltext"
+                             and str(e.get("pmcid") or "").strip()),
         "volltext_geprueft": oder(len(geprueft) if gate else None,
                                   prisma.get("volltext_geprueft")),
-        "ohne_zahlen": oder((len(geprueft) - geeignet) if gate else None,
+        "ohne_zahlen": oder((len(geprueft) - len(mit_treffer)) if gate else None,
                             prisma.get("ohne_zahlen")),
+        "mit_treffer": len(mit_treffer) if gate else None,
+        "regel_ausgeschlossen": len(regel) if gate else None,
         "geeignet": oder(geeignet if gate else None, prisma.get("geeignet")),
+        "obergrenze": (geeignet - gelesen) if gate else None,
         "eingeschlossen": oder(eingeschlossen, prisma.get("eingeschlossen")),
+        "ohne_lesung": (eingeschlossen - len(usable_q) - len(gate_q)
+                        - len(ziel_q)) if mit_analyse else None,
+        "ohne_zielzeile": len(ziel_q) if mit_analyse else None,
+        "ohne_freigabe": len(gate_q) if mit_analyse else None,
         # "Davon mit poolbarer Zeile" sind die Studien, deren Zeile gepoolt
         # wurde - nicht `prisma.effects_poolable` (das zaehlt Zeilen des
         # ganzen Korpus, auch verworfene).
@@ -322,6 +353,59 @@ def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
                         prisma.get("poolbar")),
         "gepoolt": oder(gepoolt, prisma.get("gepoolt")),
     }
+
+
+def _rechenprobe(suche: dict, zaellung: Dict[str, Optional[int]]) -> str:
+    """Jeder Uebergang des Flusses: vorige Stufe minus Abgaenge = naechste.
+
+    Was nicht aufgeht, wird benannt - der Bericht glaettet keine Luecke.
+    """
+    def zahl(wert):
+        try:
+            return int(wert) if wert not in (None, "") else None
+        except (TypeError, ValueError):
+            return None
+
+    q1, q2 = suche.get("q1") or {}, suche.get("q2") or {}
+    ea, eb = zahl(q1.get("exportiert")), zahl(q2.get("exportiert"))
+    export = (ea or 0) + (eb or 0) if (ea is not None or eb is not None) else None
+    w = {k: zahl(v) for k, v in zaellung.items()}
+    regel = w.get("regel_ausgeschlossen") or 0
+    uebergaenge = [
+        ("Export", "Deduplizierung", export,
+         [zahl(suche.get("ueberschneidung"))], zahl(suche.get("nach_deduplizierung"))),
+        ("Deduplizierung", "Screening", zahl(suche.get("nach_deduplizierung")),
+         [], w.get("gescreent")),
+        ("Screening", "Volltextprüfung", w.get("gescreent"),
+         [w.get("ausgeschlossen_abstract"), w.get("ohne_volltext")],
+         w.get("volltext_geprueft")),
+        ("Volltextprüfung", "geeignet", w.get("volltext_geprueft"),
+         [w.get("ohne_zahlen"), regel], w.get("geeignet")),
+        ("geeignet", "eingeschlossen", w.get("geeignet"),
+         [w.get("obergrenze")], w.get("eingeschlossen")),
+        ("eingeschlossen", "poolbar", w.get("eingeschlossen"),
+         [w.get("ohne_lesung"), w.get("ohne_zielzeile"), w.get("ohne_freigabe")],
+         w.get("poolbar")),
+    ]
+    geprueft, fehler = 0, []
+    for von, nach, start, abgaenge, ziel in uebergaenge:
+        if start is None or ziel is None or any(a is None for a in abgaenge):
+            continue
+        geprueft += 1
+        rest = start - sum(abgaenge)
+        if rest != ziel:
+            fehler.append(f"{von} → {nach}: {start}"
+                          + "".join(f" − {a}" for a in abgaenge)
+                          + f" = {rest}, berichtet {ziel}")
+    if not geprueft:
+        return "Rechenprobe des Flusses: keine Stufe vollständig erfasst."
+    if fehler:
+        return ("Rechenprobe des Flusses: " + "; ".join(fehler)
+                + f" ({len(fehler)} von {geprueft} Übergängen gehen nicht auf).")
+    return ("Rechenprobe des Flusses: "
+            + (f"alle {geprueft} Übergänge gehen auf" if geprueft > 1
+               else "der eine prüfbare Übergang geht auf")
+            + " (vorige Stufe minus Abgänge = nächste Stufe).")
 
 
 def _richtung(pool: dict) -> str:
@@ -597,51 +681,81 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     z += ["## 3. Ergebnisse", "", "### 3.1 PRISMA-Selektionsfluss", ""]
     z += ["| Stufe | Anzahl |", "|---|---|"]
     suche = lauf.get("suche") or {}
-    stufen = []
-    if suche.get("q1") or suche.get("q2"):
-        # Woher die Datensätze kommen, steht im Fluss - summiert, nicht
-        # geglättet: die Ueberschneidung zweier Abfragen ist eine eigene Stufe.
-        stufen += [
-            ("Treffer Primärabfrage", "q1"),
-            ("Treffer Synonymabfrage", "q2"),
-            ("Beide Abfragen zusammen", "roh"),
-            ("Davon dieselbe Publikation (PMCID/DOI)", "ueberschneidung"),
-            ("Nach Deduplizierung", "nach_deduplizierung"),
-        ]
+    q1, q2 = suche.get("q1") or {}, suche.get("q2") or {}
+
+    def zahl(wert) -> Optional[int]:
+        try:
+            return int(wert) if wert not in (None, "") else None
+        except (TypeError, ValueError):
+            return None
+
+    # Jede Stufe ist (Label, Wert, Pflicht). Neue Stufen ohne Wert (alte
+    # Laeufe) entfallen, statt als "nicht erfasst" den Fluss zu fuellen.
+    stufen: List[Tuple[str, Optional[int], bool]] = []
+    export = None
+    if q1 or q2:
+        # Woher die Datensaetze kommen, steht im Fluss - summiert, nicht
+        # geglaettet: Exportgrenze und Ueberschneidung sind eigene Stufen.
+        a, b = zahl(q1.get("treffer_gesamt")), zahl(q2.get("treffer_gesamt"))
+        roh = (a or 0) + (b or 0) if (a is not None or b is not None) else None
+        stufen += [("Treffer Primärabfrage", a, True),
+                   ("Treffer Synonymabfrage", b, True),
+                   ("Identifizierte Datensätze (beide Abfragen)", roh, True)]
+        ea, eb = zahl(q1.get("exportiert")), zahl(q2.get("exportiert"))
+        if ea is not None or eb is not None:
+            export = (ea or 0) + (eb or 0)
+            stufen += [("Nicht exportiert (Exportgrenze je Abfrage)",
+                        roh - export if roh is not None else None, True),
+                       ("Exportiert aus beiden Abfragen", export, True)]
+        stufen += [("Davon dieselbe Publikation (PMCID/DOI)",
+                    zahl(suche.get("ueberschneidung")), True),
+                   ("Nach Deduplizierung", zahl(suche.get("nach_deduplizierung")),
+                    True)]
+    if export is None:
+        if not (q1 or q2):
+            stufen += [("Identifizierte Datensätze",
+                        zaellung.get("identifiziert"), True)]
+        stufen += [("Exportiert und auf Titel/Abstract gescreent",
+                    zaellung.get("gescreent"), True)]
+    else:
+        stufen += [("Auf Titel/Abstract gescreent", zaellung.get("gescreent"),
+                    True)]
     stufen += [
-        ("Identifizierte Datensätze", "identifiziert"),
-        ("Exportiert und auf Titel/Abstract gescreent", "gescreent"),
-        ("Ausgeschlossen auf Titel/Abstract", "ausgeschlossen_abstract"),
-        ("Kein freier Volltext (kein PMCID)", "ohne_volltext"),
-        ("Volltexte lokal geprüft", "volltext_geprueft"),
+        ("Ausgeschlossen auf Titel/Abstract",
+         zaellung.get("ausgeschlossen_abstract"), True),
+        ("Kein freier Volltext (kein PMCID oder Volltext leer)"
+         if zaellung.get("volltext_leer") else
+         "Kein freier Volltext (kein PMCID)", zaellung.get("ohne_volltext"), True),
+        ("Volltexte lokal geprüft", zaellung.get("volltext_geprueft"), True),
         (("Ausgeschlossen im Volltext: keine gedruckte Korrelation"
           if beob else
           "Ausgeschlossen im Volltext: keine gedruckten 2x2-Zahlen"),
-         "ohne_zahlen"),
-        ("Nach Volltextprüfung geeignet", "geeignet"),
-        ("Eingeschlossen", "eingeschlossen"),
-        (("Davon mit poolbarer Korrelation" if beob else
-          "Davon mit poolbarer 2x2-Zeile"), "poolbar"),
-        ("Gepoolt", "gepoolt"),
+         zaellung.get("ohne_zahlen"), True),
+        (("Mit gedruckter Korrelation" if beob else "Mit gedruckten 2x2-Zahlen"),
+         zaellung.get("mit_treffer") if zaellung.get("regel_ausgeschlossen")
+         else None, False),
+        ("Ausgeschlossen nach Relevanzregel (Übersichtsarbeit oder "
+         "aggregierte Einheit)", zaellung.get("regel_ausgeschlossen") or None,
+         False),
+        ("Nach Volltextprüfung geeignet", zaellung.get("geeignet"), True),
+        ("Nicht gelesen: Obergrenze der Studienzahl (Relevanzrang)",
+         zaellung.get("obergrenze"), False),
+        ("Eingeschlossen und gelesen", zaellung.get("eingeschlossen"), True),
+        ("Keine Zeile erreichte das Zieltor (keine Lesung oder Quarantäne)",
+         zaellung.get("ohne_lesung"), False),
+        ("Alle Zeilen am Zieltor verworfen", zaellung.get("ohne_zielzeile"),
+         False),
+        ("Zeile am Plausibilitätsgate oder ohne Freigabe verworfen",
+         zaellung.get("ohne_freigabe"), False),
+        (("Mit poolbarer Korrelation" if beob else
+          "Davon mit poolbarer 2x2-Zeile"), zaellung.get("poolbar"), True),
+        ("Gepoolt", zaellung.get("gepoolt"), True),
     ]
-    for label, schluessel in stufen:
-        if schluessel in ("q1", "q2", "roh", "ueberschneidung",
-                          "nach_deduplizierung"):
-            if schluessel == "q1":
-                wert = (suche.get("q1") or {}).get("treffer_gesamt")
-            elif schluessel == "q2":
-                wert = (suche.get("q2") or {}).get("treffer_gesamt")
-            elif schluessel == "roh":
-                a = (suche.get("q1") or {}).get("treffer_gesamt")
-                b = (suche.get("q2") or {}).get("treffer_gesamt")
-                wert = ((int(a or 0) + int(b or 0))
-                        if (a is not None or b is not None) else None)
-            elif schluessel == "ueberschneidung":
-                wert = suche.get("ueberschneidung")
-            else:
-                wert = suche.get("nach_deduplizierung")
-        else:
-            wert = zaellung.get(schluessel)
+    werte: Dict[str, Optional[int]] = {}
+    for label, wert, pflicht in stufen:
+        werte[label] = wert
+        if wert is None and not pflicht:
+            continue
         z.append(f"| {label} | {_zaehlung(wert)} |")
     gruende = prisma.get("excluded_reasons") or {}
     if isinstance(gruende, dict) and gruende:
@@ -653,6 +767,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
             if str(grund).strip().lower().startswith("2x2"):
                 continue
             z.append(f"| {_zitat(grund, 120) or '-'} | {_num(anzahl, 0)} |")
+    z += ["", _rechenprobe(suche, zaellung)]
     # `refused` traegt seit dem 13.12.2026 auch die verworfenen Zielzeilen
     # (`herkunft = zieltor`). Fuer den Gate-Zaehler gilt weiter nur, was das
     # Gate selbst geprueft hat - sonst zaehlt der Bericht Zeilen doppelt.

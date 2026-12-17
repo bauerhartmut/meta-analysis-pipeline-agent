@@ -67,3 +67,74 @@ def test_rct_bericht_behaelt_2x2_saetze():
     assert "randomisierte kontrollierte Studien" in text
     assert "2x2-Tafeln werden mit `meta/convert.py`" in text
     assert "| Intervention | sleep quality |" in text
+
+
+# --- PRISMA-Fluss: Exportgrenze, Relevanzregel, Obergrenze, Rechenprobe ----
+
+def _prisma_lauf():
+    gate = ([{"pmcid": "PMC1", "vorpruefung": "pruefen", "anzahl_treffer": 2,
+              "eingeschlossen": True},
+             {"pmcid": "PMC2", "vorpruefung": "pruefen", "anzahl_treffer": 1,
+              "eingeschlossen": True},
+             {"pmcid": "PMC3", "vorpruefung": "pruefen", "anzahl_treffer": 1,
+              "eingeschlossen": True},
+             # geeignet, aber ueber der Obergrenze
+             {"pmcid": "PMC4", "vorpruefung": "pruefen", "anzahl_treffer": 1,
+              "eingeschlossen": False, "befund": "Korrelationen gedruckt"},
+             # Treffer, aber Relevanzregel
+             {"pmcid": "PMC5", "vorpruefung": "pruefen", "anzahl_treffer": 1,
+              "eingeschlossen": False,
+              "befund": "Uebersichtsarbeit (Titel) - nicht ausgewaehlt"},
+             {"pmcid": "PMC6", "vorpruefung": "pruefen", "anzahl_treffer": 0},
+             {"pmcid": "PMC7", "vorpruefung": "kein_volltext"},
+             {"pmcid": "", "vorpruefung": "kein_volltext"},
+             {"pmcid": "PMC9", "vorpruefung": "ausgeschlossen"}])
+    lauf = _lauf()
+    lauf.update({"gatekeeper": gate, "treffer_gesamt": 30, "exportiert": 9,
+                 "suche": {"q1": {"treffer_gesamt": 20, "exportiert": 6},
+                           "q2": {"treffer_gesamt": 10, "exportiert": 5},
+                           "ueberschneidung": 2, "nach_deduplizierung": 9}})
+    return lauf
+
+
+def _prisma_analyse():
+    a = _analyse("beobachtung")
+    a["verworfen_ziel"] = [{"id": "z1", "source_id": "pmc:PMC3",
+                            "grund": "beta"}]
+    a["refused_gate"] = []
+    return a
+
+
+def test_prisma_fluss_geht_auf():
+    text = M.manuskript_text(_prisma_analyse(), _prisma_lauf(), {}, "", "",
+                             _PICO)
+    for zeile in ("| Identifizierte Datensätze (beide Abfragen) | 30 |",
+                  "| Nicht exportiert (Exportgrenze je Abfrage) | 19 |",
+                  "| Exportiert aus beiden Abfragen | 11 |",
+                  "| Nach Deduplizierung | 9 |",
+                  "| Kein freier Volltext (kein PMCID oder Volltext leer) | 2 |",
+                  "| Volltexte lokal geprüft | 6 |",
+                  "| Ausgeschlossen im Volltext: keine gedruckte Korrelation | 1 |",
+                  "| Mit gedruckter Korrelation | 5 |",
+                  "| Nach Volltextprüfung geeignet | 4 |",
+                  "| Nicht gelesen: Obergrenze der Studienzahl (Relevanzrang) | 1 |",
+                  "| Eingeschlossen und gelesen | 3 |",
+                  "| Alle Zeilen am Zieltor verworfen | 1 |",
+                  "| Mit poolbarer Korrelation | 2 |"):
+        assert zeile in text, zeile
+    assert "| Beide Abfragen zusammen |" not in text
+    assert "Rechenprobe des Flusses: alle 6 Übergänge gehen auf" in text
+
+
+def test_prisma_rechenprobe_benennt_luecke():
+    lauf = _prisma_lauf()
+    lauf["suche"]["nach_deduplizierung"] = 10  # 11 - 2 = 9, nicht 10
+    text = M.manuskript_text(_prisma_analyse(), lauf, {}, "", "", _PICO)
+    assert "Export → Deduplizierung: 11 − 2 = 9, berichtet 10" in text
+
+
+def test_gatekeeper_ohne_vorpruefung_gibt_keine_nullen():
+    lauf = _prisma_lauf()
+    lauf["gatekeeper"] = [{"pmcid": "PMC1"}, {"pmcid": "PMC2"}]
+    text = M.manuskript_text(_prisma_analyse(), lauf, {}, "", "", _PICO)
+    assert "| Volltexte lokal geprüft | nicht erfasst |" in text
