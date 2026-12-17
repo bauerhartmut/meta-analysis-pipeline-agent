@@ -16,7 +16,8 @@ Lesereihenfolge (Abschnitt „Was der Test nicht zeigt“).
 | k | 9 (N = 8 354) |
 | r (zurück aus Fisher-z) | −0,480 |
 | 95 %-KI (HKSJ) | −0,639 bis −0,282 |
-| 95 %-Prädiktionsintervall (r) | −0,846 bis 0,195 |
+| 95 %-Prädiktionsintervall (r), wie im Bericht (t mit k − 2 df) | −0,851 bis 0,212 |
+| zum Vergleich: metafor `predict()` (t mit k − 1 df) | −0,846 bis 0,195 |
 | I² Q-basiert / nach metafor (τ²-basiert) | 96,8 % / 98,6 % |
 | τ² (z-Skala) | 0,087 |
 | Egger (k < 10, schwach) | p = 0,46 |
@@ -40,22 +41,30 @@ Laufstörungen:
 - Die Trefferprüfung beim Start bekam von Europe PMC ein 503; die enge Query
   blieb, wie vorgesehen.
 - 10 Volltexte waren nicht abrufbar.
-- Viermal kam ein Rate-Limit 429 vom Modell. Alle 50 Studien sind trotzdem
-  gelesen.
+- Zweimal kam ein Rate-Limit 429 vom Modell (vier Versuche in zwei Episoden).
+  Alle 50 Studien sind trotzdem gelesen.
 
 ## Kriterien
 
 | Kriterium | Befund | erfüllt |
 |---|---|---|
 | K1 Vorzeichen | r = −0,480, z = −0,523; keine Zeile mit r > 0, also keine Umkodierungsprüfung nötig | ja |
-| K2 Rücktransformation | tanh-Abweichung 0 (≤ 1e-9); Prädiktionsintervall im Bericht auf der r-Skala; metafor 7,5e-7 | ja |
-| K3 Veränderungswerte | keine Veränderungs- oder Interventionszeile im Pool; alle 9 gepoolten Zeilen sind Querschnittskorrelationen (am Volltext geprüft); keine Post-Interventions-Korrelation | ja |
-| K4 Instrumentwahl | keine Studie, in der eine Zeile mit höherem Instrumentwert übergangen wurde | ja |
+| K2 Rücktransformation | tanh-Abweichung 0 (≤ 1e-9) für Wert, KI und Prädiktionsintervall; Prädiktionsintervall im Bericht auf der r-Skala; metafor 7,5e-7 (Schätzer, KI, τ², I², Q) | ja, Einschränkung siehe unten |
+| K3 Veränderungswerte | keine Veränderungs- oder Interventionszeile im Pool; alle 9 gepoolten Zeilen sind Querschnittskorrelationen (je Zitat und Fundstelle am Volltext geprüft; PMC8656828: Online-Umfrage, n = 235 aus der MAAS-PSS-Regression, R² = 0,32 passt zu r = −0,567); keine Post-Interventions-Korrelation | ja |
+| K4 Instrumentwahl | mit der Regel konsistent: keine Studie, in der eine extrahierte Zeile mit höherem Instrumentwert übergangen wurde. Gemessen mit derselben Funktion `_instrumentwert` auf den DB-Zeilen, ohne Kontrolllauf des Zieltors, also keine unabhängige Prüfung | ja |
 | K5 PRISMA-Rechenprobe | „alle 5 unabhängig prüfbaren Übergänge gehen auf“ | ja |
 | K6 Gate | 0 Blocker | ja |
 | K7 Berichtssprache | keine RCT-/2×2-Begriffe außerhalb der Literatur; I² mit beiden Definitionen | ja |
 
 ## Was der Test nicht zeigt
+
+0. **Das Prädiktionsintervall ist nicht gegen metafor geprüft.** Die
+   Gegenrechnung deckt Schätzer, KI, τ², I² und Q ab, nicht das
+   Prädiktionsintervall. Die Pipeline nutzt t mit k − 2 Freiheitsgraden
+   (Higgins/Riley), metafor `predict()` nach Knapp-Hartung k − 1. Nachgerechnet:
+   df 7 ergibt −0,851 bis 0,212 (Bericht), df 8 ergibt −0,846 bis 0,195
+   (metafor). Das ist eine Konventionsfrage, kein Rechenfehler. K2 ist im
+   vorregistrierten Wortlaut erfüllt; der Bericht sollte die Konvention nennen.
 
 1. **Regel I1 wurde nicht ausgelöst.**
    - 13 Zeilen tragen einen Veränderungsmarker im Variablentext, zum Beispiel
@@ -93,7 +102,9 @@ Laufstörungen:
 
 ## Explorative Sensitivität (nicht vorregistriert)
 
-Gerechnet mit R metafor (REML, HKSJ):
+Gerechnet mit R metafor (REML, HKSJ); Prädiktionsintervalle hier nach
+metafor-Konvention (k − 1 df), daher in der Zeile „alle“ leicht anders als im
+Bericht:
 
 | Variante | k | r | KI | Prädiktionsintervall | I² Q / metafor |
 |---|---|---|---|---|---|

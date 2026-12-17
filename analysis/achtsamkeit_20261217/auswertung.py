@@ -43,7 +43,8 @@ BEFUNDE = {
                     "mass": "FFMQ-Gesamt x CPSS-Gesamt (Spalte 1-3), -0,83 in der "
                             "richtigen Spalte", "art": "Querschnitt"},
     "PMC8656828": {"population": "Studierende",
-                   "mass": "MAAS x PSS", "art": "Querschnitt"},
+                   "mass": "MAAS x PSS; n = 235 aus der MAAS-PSS-Regression "
+                           "(R2 = 0,32), Online-Umfrage N = 257", "art": "Querschnitt"},
     "PMC13645706": {"population": "Studierende",
                     "mass": "Achtsamkeit x PSS-Dimension Helplessness (Spearman); "
                             "keine PSS-Gesamtskala, Dimension Self-Efficacy -0,70",
@@ -107,7 +108,8 @@ def trichter(kopie: Path, log: str, ergebnis: dict) -> dict:
         "geeignet": ergebnis.get("geeignet"), "eingeschlossen": ergebnis.get("eingeschlossen"),
         "volltexte_log": (re.search(r"Volltexte: ([^\n]+)", log) or [None, None])[1],
         "trefferpruefung_503": "HTTPError 503" in log,
-        "rate_limit_429": len(re.findall(r"error 429", log)),
+        "rate_limit_429_versuche": len(re.findall(r"error 429", log)),
+        "rate_limit_429_episoden": len(re.findall(r"error 429 \(attempt 1/", log)),
         "gelesen": len(gelesen), "mit_zeilen": sum(n > 0 for _, n in gelesen),
         "zeilen_extrahiert": sum(n for _, n in gelesen),
         "review": len(review["zeilen"]),

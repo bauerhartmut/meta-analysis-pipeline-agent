@@ -8,7 +8,8 @@
   "eingeschlossen": 50,
   "volltexte_log": "abruf 83, fehler 10, nachlauf 18",
   "trefferpruefung_503": true,
-  "rate_limit_429": 4,
+  "rate_limit_429_versuche": 4,
+  "rate_limit_429_episoden": 2,
   "gelesen": 50,
   "mit_zeilen": 21,
   "zeilen_extrahiert": 317,
@@ -315,7 +316,7 @@
   },
   "PMC8656828": {
    "population": "Studierende",
-   "mass": "MAAS x PSS",
+   "mass": "MAAS x PSS; n = 235 aus der MAAS-PSS-Regression (R2 = 0,32), Online-Umfrage N = 257",
    "art": "Querschnitt"
   },
   "PMC13645706": {
