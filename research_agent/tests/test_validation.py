@@ -145,6 +145,37 @@ class ValidationStatusTest(unittest.TestCase):
         self.assertTrue(any(b["rule"] == "poolable_quote_text_missing"
                             for b in result["blockers"]))
 
+    def test_lost_text_outside_design_pool_warns_only(self):
+        # Eine Zeile, die das Zieltor des Designpfads verworfen hat (z. B.
+        # beta im Korrelationspfad), kann nicht in den Pool: fehlender Text
+        # ist dort eine Warnung, kein Blocker.
+        _seed_source(self.db)
+        _seed_raw_effect(self.db, "src1", "txt_lost", "orphan1",
+                         start=5, end=35, quote="needed fewer sick days")
+        result = run_validation(self.db, live_ids=[])
+        self.assertEqual(result["status"], STATUS_NEEDS_REVIEW)
+        self.assertFalse(result["blockers"])
+        self.assertTrue(any(w["rule"] == "unverifiable_but_not_poolable"
+                            for w in result["warnings"]))
+        self.assertEqual(result["checks"]["effect_quotes"]["live_rows"], 0)
+
+    def test_lost_text_inside_design_pool_still_blocks(self):
+        _seed_source(self.db)
+        _seed_raw_effect(self.db, "src1", "txt_lost", "orphan1",
+                         start=5, end=35, quote="needed fewer sick days")
+        result = run_validation(self.db, live_ids=["orphan1"])
+        self.assertEqual(result["status"], STATUS_BLOCKED)
+        self.assertTrue(any(b["rule"] == "poolable_quote_text_missing"
+                            for b in result["blockers"]))
+
+    def test_quote_mismatch_blocks_even_outside_design_pool(self):
+        # Ein beschaedigter Span ist ein Store-Defekt, kein Poolbefund.
+        _seed_source(self.db)
+        _seed_raw_effect(self.db, "src1", "txt_src1", "bad1",
+                         start=5, end=20, quote="WRONG QUOTED SPAN")
+        result = run_validation(self.db, live_ids=[])
+        self.assertEqual(result["status"], STATUS_BLOCKED)
+
     def test_missing_rob_warns_only(self):
         _seed_source(self.db)
         _seed_spanned_effect(self.db, "src1", DOC, "txt_src1")

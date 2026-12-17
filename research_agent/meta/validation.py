@@ -61,7 +61,7 @@ def _text_for(db, text_id: str) -> str:
 
 
 def _verify_effect_quotes(
-    db, limit: int = _MAX_QUOTE_VERIFICATIONS
+    db, limit: int = _MAX_QUOTE_VERIFICATIONS, live_ids=None
 ) -> Tuple[List[dict], List[dict], Dict[str, int]]:
     """Re-check stored effect quotes against the stored document text.
 
@@ -74,6 +74,12 @@ def _verify_effect_quotes(
     never be poolable. Phase 8 added the quote term to POOLABLE and to
     standardize; this layer now guards the closed contract (defence in
     depth - a rollback would resurface here as a blocker).
+
+    ``live_ids`` couples the gate to the design path: when given, only rows
+    the run's target gate (Zieltor) kept are live for pooling. A row the
+    Zieltor discarded (e.g. a beta row on the correlation path) cannot reach
+    the pool, so a lost text body there is a warning, not a blocker. ``None``
+    keeps the store-only rule.
     """
     try:
         from .extraction import locate_quote  # the same verifier
@@ -106,6 +112,8 @@ def _verify_effect_quotes(
                        and (row.get("se") is not None
                             or (row.get("ci_low") is not None
                                 and row.get("ci_high") is not None)))
+        if live_ids is not None and str(row.get("id") or "") not in live_ids:
+            is_poolable = False
         # Sprint 30: Bildlesungen (evidence_kind == "vision_read") haben
         # keinen Textzitat-Span - der locate_quote-Check wuerde die Zeile
         # sinnlos als "unbelegt" werten. Statt dessen deterministische
@@ -259,9 +267,18 @@ def release_gate_status(blockers: List[dict], warnings: List[dict]) -> str:
     return STATUS_MACHINE_VALIDATED
 
 
-def run_validation(db) -> dict:
-    """Run every deterministic check and grade one release-gate status."""
-    quote_blockers, quote_warnings, quote_counts = _verify_effect_quotes(db)
+def run_validation(db, live_ids=None) -> dict:
+    """Run every deterministic check and grade one release-gate status.
+
+    ``live_ids``: row ids the run's design path can still pool (Zieltor
+    output). ``None`` judges poolability from the store alone.
+    """
+    if live_ids is not None:
+        live_ids = {str(i) for i in live_ids}
+    quote_blockers, quote_warnings, quote_counts = _verify_effect_quotes(
+        db, live_ids=live_ids)
+    if live_ids is not None:
+        quote_counts["live_rows"] = len(live_ids)
     if int(quote_counts.get("checked") or 0) < int(
             quote_counts.get("total") or 0):
         quote_warnings.append({

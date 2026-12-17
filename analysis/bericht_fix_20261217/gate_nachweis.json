@@ -1,0 +1,26 @@
+{
+ "lauf": "schlafqualitaet/20261216_142219 (Kopie)",
+ "gepoolte_zeilen": 20,
+ "alt_store_regel": {
+  "status": "blocked",
+  "blocker": 9,
+  "warnungen": 31,
+  "blocker_regeln": {
+   "poolable_quote_text_missing": 9
+  },
+  "warn_regeln": {
+   "unverifiable_but_not_poolable": 30,
+   "effects_without_rob": 1
+  }
+ },
+ "neu_designpfad": {
+  "status": "needs_review",
+  "blocker": 0,
+  "warnungen": 40,
+  "blocker_regeln": {},
+  "warn_regeln": {
+   "unverifiable_but_not_poolable": 39,
+   "effects_without_rob": 1
+  }
+ }
+}

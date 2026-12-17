@@ -1712,7 +1712,13 @@ async def analysiere(db, topic: str, begriffe: Dict[str, List[str]],
             eintrag["fehler"] = repr(exc)
         stichproben.append(eintrag)
 
-    validierung = validation.run_validation(db)
+    # Das Gate prueft, was dieser Designpfad poolen kann: die Zeilen, die
+    # Zieltor, Armpruefung und Freigabe passiert haben. Vom Zieltor
+    # verworfene Zeilen (z. B. beta im Korrelationspfad) warnen nur.
+    # Fehlt einer Poolzeile die row_id, bleibt die alte Store-Regel.
+    live = [str(u.get("row_id")) for u in usable if u.get("row_id")]
+    validierung = validation.run_validation(
+        db, live_ids=live if len(live) == len(usable) else None)
     validation.record_validation(db, validierung)
 
     return {
