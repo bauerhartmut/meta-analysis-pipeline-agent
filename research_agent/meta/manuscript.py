@@ -307,7 +307,21 @@ def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
                                                  or [])
               if isinstance(z, dict) and z.get("source_id")} - usable_q - gate_q
     ziel_q &= ein_ids
+    # RCT-Pfad: Zeilen, die die Armpruefung entfernt hat (Abschnitt 2.3a).
+    arm_q = {str(e.get("source_id")) for e in
+             ((analyse.get("armpruefung") or {}).get("entfernt") or [])
+             if isinstance(e, dict) and e.get("source_id")}
+    arm_q = (arm_q & ein_ids) - usable_q - gate_q - ziel_q
     mit_analyse = analyse.get("verworfen_ziel") is not None
+    # `effects_with_source` zaehlt alle Quellen mit Zeilen in der Lauf-DB.
+    # Eine Teilmenge der Eingeschlossenen ist das nur, wenn der Gatekeeper
+    # den Einschluss festgelegt hat (nur sie werden gelesen).
+    ews = prisma.get("effects_with_source")
+    lesung_gezaehlt = (bool(gate) and ews is not None
+                       and 0 <= int(ews) <= eingeschlossen)
+
+    def nie_negativ(wert):
+        return wert if wert is None or wert >= 0 else None
     gepoolt = (analyse.get("pool_reml") or {}).get("k")
 
     def oder(*werte):
@@ -340,8 +354,17 @@ def _prisma_zaehlung(analyse: dict, lauf: dict) -> Dict[str, Optional[int]]:
         "geeignet": oder(geeignet if gate else None, prisma.get("geeignet")),
         "obergrenze": (geeignet - gelesen) if gate else None,
         "eingeschlossen": oder(eingeschlossen, prisma.get("eingeschlossen")),
-        "ohne_lesung": (eingeschlossen - len(usable_q) - len(gate_q)
-                        - len(ziel_q)) if mit_analyse else None,
+        # Unabhaengig gezaehlt: eingeschlossene Quellen ohne jede Effektzeile
+        # in der Lauf-DB (`prisma.effects_with_source`). Nur ohne diese Zahl
+        # bleibt die Differenz - dann ist der Uebergang keine Probe.
+        "ohne_lesung": nie_negativ(
+            (eingeschlossen - int(ews)) if lesung_gezaehlt
+            else eingeschlossen - len(usable_q) - len(gate_q) - len(ziel_q)
+            - len(arm_q)) if mit_analyse else None,
+        "ohne_armpruefung": len(arm_q) if (mit_analyse and arm_q) else None,
+        "_lesung_gezaehlt": lesung_gezaehlt,
+        "_mit_analyse": mit_analyse,
+        "_aus_gate": bool(gate),
         "ohne_zielzeile": len(ziel_q) if mit_analyse else None,
         "ohne_freigabe": len(gate_q) if mit_analyse else None,
         # "Davon mit poolbarer Zeile" sind die Studien, deren Zeile gepoolt
@@ -369,7 +392,7 @@ def _rechenprobe(suche: dict, zaellung: Dict[str, Optional[int]]) -> str:
     q1, q2 = suche.get("q1") or {}, suche.get("q2") or {}
     ea, eb = zahl(q1.get("exportiert")), zahl(q2.get("exportiert"))
     export = (ea or 0) + (eb or 0) if (ea is not None or eb is not None) else None
-    w = {k: zahl(v) for k, v in zaellung.items()}
+    w = {k: zahl(v) for k, v in zaellung.items() if not k.startswith("_")}
     regel = w.get("regel_ausgeschlossen") or 0
     uebergaenge = [
         ("Export", "Deduplizierung", export,
@@ -379,13 +402,17 @@ def _rechenprobe(suche: dict, zaellung: Dict[str, Optional[int]]) -> str:
         ("Screening", "Volltextprüfung", w.get("gescreent"),
          [w.get("ausgeschlossen_abstract"), w.get("ohne_volltext")],
          w.get("volltext_geprueft")),
+        # Aus dem Gatekeeper gezaehlt gilt dieser Uebergang per Definition;
+        # er ist dann keine Probe und zaehlt nicht mit.
         ("Volltextprüfung", "geeignet", w.get("volltext_geprueft"),
-         [w.get("ohne_zahlen"), regel], w.get("geeignet")),
+         [w.get("ohne_zahlen"), regel],
+         None if zaellung.get("_aus_gate") else w.get("geeignet")),
         ("geeignet", "eingeschlossen", w.get("geeignet"),
          [w.get("obergrenze")], w.get("eingeschlossen")),
         ("eingeschlossen", "poolbar", w.get("eingeschlossen"),
-         [w.get("ohne_lesung"), w.get("ohne_zielzeile"), w.get("ohne_freigabe")],
-         w.get("poolbar")),
+         [w.get("ohne_lesung"), w.get("ohne_zielzeile"),
+          w.get("ohne_armpruefung") or 0, w.get("ohne_freigabe")],
+         w.get("poolbar") if zaellung.get("_lesung_gezaehlt") else None),
     ]
     geprueft, fehler = 0, []
     for von, nach, start, abgaenge, ziel in uebergaenge:
@@ -401,10 +428,12 @@ def _rechenprobe(suche: dict, zaellung: Dict[str, Optional[int]]) -> str:
         return "Rechenprobe des Flusses: keine Stufe vollständig erfasst."
     if fehler:
         return ("Rechenprobe des Flusses: " + "; ".join(fehler)
-                + f" ({len(fehler)} von {geprueft} Übergängen gehen nicht auf).")
+                + f" ({len(fehler)} von {geprueft} unabhängig prüfbaren "
+                  "Übergängen gehen nicht auf).")
     return ("Rechenprobe des Flusses: "
-            + (f"alle {geprueft} Übergänge gehen auf" if geprueft > 1
-               else "der eine prüfbare Übergang geht auf")
+            + (f"alle {geprueft} unabhängig prüfbaren Übergänge gehen auf"
+               if geprueft > 1
+               else "der eine unabhängig prüfbare Übergang geht auf")
             + " (vorige Stufe minus Abgänge = nächste Stufe).")
 
 
@@ -738,13 +767,17 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
          "aggregierte Einheit)", zaellung.get("regel_ausgeschlossen") or None,
          False),
         ("Nach Volltextprüfung geeignet", zaellung.get("geeignet"), True),
-        ("Nicht gelesen: Obergrenze der Studienzahl (Relevanzrang)",
+        (("Nicht gelesen: Obergrenze der Studienzahl (Relevanzrang)" if beob
+          else "Nicht gelesen: Obergrenze der Studienzahl (Rangfolge)"),
          zaellung.get("obergrenze"), False),
         ("Eingeschlossen und gelesen", zaellung.get("eingeschlossen"), True),
-        ("Keine Zeile erreichte das Zieltor (keine Lesung oder Quarantäne)",
-         zaellung.get("ohne_lesung"), False),
+        (("Ohne Effektzeile in der Lauf-DB" if zaellung.get("_lesung_gezaehlt")
+          else "Übrige ohne Zeile am Zieltor (als Differenz)"),
+         zaellung.get("ohne_lesung"), bool(zaellung.get("_mit_analyse"))),
         ("Alle Zeilen am Zieltor verworfen", zaellung.get("ohne_zielzeile"),
          False),
+        ("Alle Zeilen in der Armprüfung entfernt",
+         zaellung.get("ohne_armpruefung"), False),
         ("Zeile am Plausibilitätsgate oder ohne Freigabe verworfen",
          zaellung.get("ohne_freigabe"), False),
         (("Mit poolbarer Korrelation" if beob else

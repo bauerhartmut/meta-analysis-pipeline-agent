@@ -102,6 +102,8 @@ def _prisma_analyse():
     a["verworfen_ziel"] = [{"id": "z1", "source_id": "pmc:PMC3",
                             "grund": "beta"}]
     a["refused_gate"] = []
+    # Unabhaengige Zaehlung: alle 3 eingeschlossenen Quellen tragen Zeilen.
+    a["prisma"] = {"effects_with_source": 3}
     return a
 
 
@@ -123,7 +125,48 @@ def test_prisma_fluss_geht_auf():
                   "| Mit poolbarer Korrelation | 2 |"):
         assert zeile in text, zeile
     assert "| Beide Abfragen zusammen |" not in text
-    assert "Rechenprobe des Flusses: alle 6 Übergänge gehen auf" in text
+    assert "| Ohne Effektzeile in der Lauf-DB | 0 |" in text
+    # Volltext -> geeignet gilt aus dem Gatekeeper per Definition und zaehlt
+    # nicht; die uebrigen 5 sind unabhaengig.
+    assert ("Rechenprobe des Flusses: alle 5 unabhängig prüfbaren "
+            "Übergänge gehen auf") in text
+
+
+def test_prisma_rechenprobe_prueft_zieltor_abgaenge_unabhaengig():
+    a = _prisma_analyse()
+    a["prisma"] = {"effects_with_source": 2}  # eine Quelle ohne Zeile
+    text = M.manuskript_text(a, _prisma_lauf(), {}, "", "", _PICO)
+    assert "eingeschlossen → poolbar: 3 − 1 − 1 − 0 − 0 = 1, berichtet 2" in text
+
+
+def test_prisma_db_zaehlung_ueber_einschluss_wird_nicht_negativ():
+    # Die Lauf-DB zaehlt mehr Quellen mit Zeilen als eingeschlossen sind:
+    # dann ist die Zahl keine Teilmenge, es gilt die Differenz.
+    a = _prisma_analyse()
+    a["prisma"] = {"effects_with_source": 9}
+    text = M.manuskript_text(a, _prisma_lauf(), {}, "", "", _PICO)
+    assert "| Übrige ohne Zeile am Zieltor (als Differenz) | 0 |" in text
+    assert not re.search(r"\| -\d+ \|", text)
+
+
+def test_prisma_armpruefung_ist_eigene_stufe():
+    a = _prisma_analyse()
+    a["design"] = "rct"
+    a["verworfen_ziel"] = []
+    a["armpruefung"] = {"ausgefuehrt": True,
+                        "entfernt": [{"source_id": "pmc:PMC3"}]}
+    text = M.manuskript_text(a, _prisma_lauf(), {}, "", "", _PICO)
+    assert "| Alle Zeilen in der Armprüfung entfernt | 1 |" in text
+    assert "| Nicht gelesen: Obergrenze der Studienzahl (Rangfolge) | 1 |" in text
+    assert "alle 5 unabhängig prüfbaren Übergänge gehen auf" in text
+
+
+def test_prisma_ohne_unabhaengige_zaehlung_ist_differenz():
+    a = _prisma_analyse()
+    del a["prisma"]
+    text = M.manuskript_text(a, _prisma_lauf(), {}, "", "", _PICO)
+    assert "| Übrige ohne Zeile am Zieltor (als Differenz) | 0 |" in text
+    assert "alle 4 unabhängig prüfbaren Übergänge gehen auf" in text
 
 
 def test_prisma_rechenprobe_benennt_luecke():
