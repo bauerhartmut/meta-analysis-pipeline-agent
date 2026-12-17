@@ -68,3 +68,9 @@ Prüfkriterien des Tests vorregistrieren, bevor ein Wert gelesen wird:
 - I2: MAAS/FFMQ × PSS vor anderen Skalen
 - Rechenprobe geht auf
 - Gate ohne Blocker aus verworfenen Zeilen
+
+## Start
+
+Lauf `20261217_104623` wurde am 17.12.2026 um 10:46 gestartet, nach der
+Vorregistrierung (`9e2cf9b`), mit Modell `gwdg/qwen3.5-397b-a17b` im Modus
+hybrid. `research_agent/` war ohne lokale Änderungen.
