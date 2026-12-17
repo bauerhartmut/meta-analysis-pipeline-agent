@@ -222,10 +222,10 @@ def _literatur_zeile(label: str, pmcid: str, kandidat: Dict) -> str:
 # Aufbereitung der Daten
 # --------------------------------------------------------------------------- #
 
-def _pico_tabelle(pico: Dict[str, str]) -> List[str]:
+def _pico_tabelle(pico: Dict[str, str], beob: bool = False) -> List[str]:
     felder = (
         ("Population", ("population",)),
-        ("Intervention", ("intervention",)),
+        ("Exposition" if beob else "Intervention", ("intervention",)),
         ("Comparison", ("comparison", "comparator", "control")),
         ("Outcome", ("outcome", "outcomes", "endpoint")),
     )
@@ -404,7 +404,9 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
               "Ergebnisabschnitte nennen diesen Befund statt Zahlen.", ""]
     else:
         z += [herkunft + "Verzeichnis `berichte/`. Alle Zahlen stammen aus "
-              "`analyse.json`, `lauf.json` und den gedruckten 2x2-Zellen; "
+              "`analyse.json`, `lauf.json` und den "
+              + ("gedruckten Korrelationen r mit Fallzahl n; " if beob else
+                 "gedruckten 2x2-Zellen; ")
               + ("die Gegenrechnung aus `05_metafor_abgleich.md`. "
                  if mit_r else "eine R-Gegenrechnung liegt nicht vor. "), ""]
 
@@ -416,7 +418,8 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     if population:
         bezug.append(f"Population: {population}")
     if intervention:
-        bezug.append(f"Intervention: {intervention}")
+        bezug.append(("Exposition: " if beob else "Intervention: ")
+                     + intervention)
     if comparison:
         bezug.append(f"Vergleich: {comparison}")
     if outcome:
@@ -425,12 +428,18 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     z += [f"**Hintergrund.** {hintergrund} "
           + ("Die Synthese folgt diesen Festlegungen: " + "; ".join(bezug) + ". "
              if bezug else "")
-          + "Ein belastbarer Schätzwert setzt voraus, dass jede Primärstudie "
-            "ihre Rohdaten selbst druckt - Armzahlen und Ereigniszahlen je "
-            "Arm - und dass jede gelesene Zahl im Text auffindbar bleibt.", ""]
+          + ("Ein belastbarer Schätzwert setzt voraus, dass jede "
+             "Primärstudie die Korrelation r zwischen beiden Konstrukten und "
+             "ihre Fallzahl n selbst druckt, und dass jede gelesene Zahl im "
+             "Text auffindbar bleibt." if beob else
+             "Ein belastbarer Schätzwert setzt voraus, dass jede Primärstudie "
+             "ihre Rohdaten selbst druckt - Armzahlen und Ereigniszahlen je "
+             "Arm - und dass jede gelesene Zahl im Text auffindbar bleibt."),
+          ""]
     z += ["**Methoden.** Systematische Suche in " + datenbank + ", "
           "deterministische Titel- und Abstract-Prüfung, Volltextprüfung auf "
-          "gedruckte 2x2-Ereigniszahlen, Doppellektüre mit "
+          + ("gedruckte Korrelationen r, " if beob else
+             "gedruckte 2x2-Ereigniszahlen, ") + "Doppellektüre mit "
           "span-verifizierten Zitaten, Random-Effects-Modell (REML, "
           "Hartung-Knapp-Sidak), Heterogenität über I², τ² und Q, "
           "Publikationsbias über den Egger-Test, Sensitivität über "
@@ -475,7 +484,8 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     z += [f"Gegenstand dieser Arbeit ist die folgende Frage: {hintergrund}", ""]
     z += ["Eine quantitative Synthese ist nur so gut wie ihre Rohdaten. "
           "Deshalb prüft der Ablauf hier zuerst, ob die Primärstudie die "
-          "Zellen überhaupt druckt, und liest erst danach. Jede Zahl trägt "
+          + ("Korrelation" if beob else "Zellen")
+          + " überhaupt druckt, und liest erst danach. Jede Zahl trägt "
           "das wörtliche Zitat, aus dem sie stammt; der Zeichenbereich wird "
           "gegen den gespeicherten Volltext geprüft. Wo zwei unabhängige "
           "Lesungen sich widersprechen, bleibt die Zeile strittig und geht "
@@ -484,7 +494,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         z += ["Das Protokoll wurde vor der ersten gepoolten Zahl "
               "festgeschrieben und danach nicht geändert "
               "(`00_protokoll.md`).", ""]
-    z += ["**PICO**", ""] + _pico_tabelle(pico) + [""]
+    z += ["**PICO**", ""] + _pico_tabelle(pico, beob) + [""]
 
     # ------------------------------------------------------------ 2. Methoden
     z += ["## 2. Methoden", "", "### 2.1 Datenbank und Suchstring", ""]
@@ -515,7 +525,22 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     if lauf.get("abgerufen"):
         z += [f"- Abrufzeitpunkt: {lauf.get('abgerufen')}"]
     z += ["", "### 2.2 Ein- und Ausschlusskriterien", ""]
-    z += ["Eingeschlossen wurden randomisierte kontrollierte Studien"
+    if beob:
+        z += ["Eingeschlossen wurden Beobachtungsstudien (Querschnitt oder "
+              "Kohorte), die eine Korrelation r zwischen "
+              + (f"„{intervention}“" if intervention else "der Exposition")
+              + " und "
+              + (f"„{outcome}“" if outcome else "dem Ziel-Outcome")
+              + (f" in der Population „{population}“" if population else "")
+              + " mit Fallzahl n im Volltext drucken. Ausgeschlossen wurden "
+                "fehlende freie Volltexte, Studien ohne gedruckte Korrelation "
+                "(nur Regressionsgewichte, Mittelwertvergleiche, Odds Ratios "
+                "oder Grafiken), Korrelationen ohne Fallzahl und "
+                "Korrelationen, deren Variablen eines der beiden Konstrukte "
+                "nicht nennen. Je Studie geht eine Korrelation in den Pool.",
+              ""]
+    else:
+        z += ["Eingeschlossen wurden randomisierte kontrollierte Studien"
           + (f" zur Intervention „{intervention}“" if intervention else "")
           + (f" gegen „{comparison}“" if comparison else "")
           + ", bei denen beide Armzahlen und beide Ereigniszahlen"
@@ -553,14 +578,14 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
               "SE = 1/√(n − 3)). Je Studie geht eine Zeile in den Pool. "
               "Berichtet wird der gepoolte Wert zurück nach r (tanh). "
               "Regressionsgewichte (beta) werden nicht gepoolt. Die "
-              "folgenden Angaben zu 2x2-Tafeln gelten für diesen Lauf nicht.",
-              ""]
-    z += ["2x2-Tafeln werden mit `meta/convert.py` über ln(OR) und den "
-          "Faktor √3/π nach Hedges' g gebracht (J-Korrektur nach Hedges "
-          "1981). Die Zellen sind die gedruckten Ereigniszahlen und "
-          "Armzahlen; die Umrechnung rechnet der Harness, nicht das Modell. "
-          "Wo das Modell zusätzlich eine Ratio lieferte, wurde sie nicht "
-          "gepoolt. Gepoolt wird mit `meta/pooling.py`: Random Effects, τ² "
+              "Umrechnung rechnet der Harness, nicht das Modell.", ""]
+    z += [("" if beob else
+           "2x2-Tafeln werden mit `meta/convert.py` über ln(OR) und den "
+           "Faktor √3/π nach Hedges' g gebracht (J-Korrektur nach Hedges "
+           "1981). Die Zellen sind die gedruckten Ereigniszahlen und "
+           "Armzahlen; die Umrechnung rechnet der Harness, nicht das Modell. "
+           "Wo das Modell zusätzlich eine Ratio lieferte, wurde sie nicht "
+           "gepoolt. ") + "Gepoolt wird mit `meta/pooling.py`: Random Effects, τ² "
           "per REML, Intervall nach Hartung-Knapp-Sidak, dazu I², Q und τ². "
           "Publikationsbias: Egger-Test. Sensitivität: Leave-one-out."
           + (f" Die unabhängige Gegenrechnung läuft in R `metafor` "
@@ -589,10 +614,14 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         ("Ausgeschlossen auf Titel/Abstract", "ausgeschlossen_abstract"),
         ("Kein freier Volltext (kein PMCID)", "ohne_volltext"),
         ("Volltexte lokal geprüft", "volltext_geprueft"),
-        ("Ausgeschlossen im Volltext: keine gedruckten 2x2-Zahlen", "ohne_zahlen"),
+        (("Ausgeschlossen im Volltext: keine gedruckte Korrelation"
+          if beob else
+          "Ausgeschlossen im Volltext: keine gedruckten 2x2-Zahlen"),
+         "ohne_zahlen"),
         ("Nach Volltextprüfung geeignet", "geeignet"),
         ("Eingeschlossen", "eingeschlossen"),
-        ("Davon mit poolbarer 2x2-Zeile", "poolbar"),
+        (("Davon mit poolbarer Korrelation" if beob else
+          "Davon mit poolbarer 2x2-Zeile"), "poolbar"),
         ("Gepoolt", "gepoolt"),
     ]
     for label, schluessel in stufen:
@@ -638,8 +667,9 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
 
     # -------------------------------------------------------- 3.2 Tabelle 1
     z += ["### 3.2 Tabelle 1: Studiencharakteristika", ""]
-    z += ["| Studie | PMCID | Jahr | Arme (n1/n2) | Ereignisse (E1/E2) | "
-          "Outcome | Poolbar | Belegzitat |",
+    z += [("| Studie | PMCID | Jahr | n | r | " if beob else
+           "| Studie | PMCID | Jahr | Arme (n1/n2) | Ereignisse (E1/E2) | ")
+          + "Outcome | Poolbar | Belegzitat |",
           "|---|---|---|---|---|---|---|---|"]
     for sid in eingeschlossen:
         zeile = ergebnis_je_quelle.get(sid)
@@ -649,6 +679,13 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
                      "nein (siehe 5.) | kein Zitat |"
                      % (kurz.get(sid, sid), _pmcid(sid), _jahr_text(kandidat)))
             continue
+        if beob:
+            z.append("| %s | %s | %s | %s | %s | %s | ja | \"%s\" |" % (
+                kurz.get(sid, sid), _pmcid(sid), _jahr_text(kandidat),
+                _num(zeile.get("n"), 0), _komma(zeile.get("effect"), 3),
+                _zitat(zeile.get("outcome"), 60) or "nicht erfasst",
+                _zitat(zeile.get("quote"), 160)))
+            continue
         z.append("| %s | %s | %s | %s/%s | %s/%s | %s | ja | \"%s\" |" % (
             kurz.get(sid, sid), _pmcid(sid), _jahr_text(kandidat),
             _num(zeile.get("n_treatment"), 0), _num(zeile.get("n_control"), 0),
@@ -656,7 +693,8 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
             _zitat(zeile.get("outcome"), 60) or "nicht erfasst",
             _zitat(zeile.get("quote"), 160)))
     offen = len(eingeschlossen) - len(usable)
-    z += ["", "Die Armzahlen der poolbaren Zeilen stammen aus den Zitaten der "
+    z += ["", ("Die Fallzahlen n" if beob else "Die Armzahlen")
+          + " der poolbaren Zeilen stammen aus den Zitaten der "
           "Doppellektüre und wurden zusätzlich als Stichprobe im "
           "Studienregister gespeichert (`meta/studies.py`). "
           + (f"{offen} eingeschlossene Studie(n) tragen keine poolbare Zeile; "
@@ -668,7 +706,9 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     # Im hybriden Lauf steht an jeder Zeile, wer sie freigegeben hat. Eine
     # Zeile ohne Freigabe ist nicht im Pool; sie erscheint hier nicht.
     mensch = str(lauf.get("modus") or "autonom") == "hybrid"
-    kopf = ("| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |"
+    kopf = (("| Studie | n | r | Fisher-z | SE | 95 %-KI (z) | Gewicht (%) |"
+             if beob else
+             "| Studie | E1/n1 | E2/n2 | Effekt | SE | 95 %-KI | Gewicht (%) |")
             + (" Freigabe |" if mensch else ""))
     z += [kopf, "|---" * (8 if mensch else 7) + "|"]
     for zeile in usable:
@@ -681,10 +721,12 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
             pass
         werte = [
             kurz.get(str(zeile.get("source_id")), str(zeile.get("source_id"))),
-            "%s/%s" % (_num(zeile.get("events"), 0),
-                       _num(zeile.get("n_treatment"), 0)),
-            "%s/%s" % (_num(zeile.get("events_control"), 0),
-                       _num(zeile.get("n_control"), 0)),
+            *([_num(zeile.get("n"), 0), _komma(zeile.get("effect"), 3)]
+              if beob else
+              ["%s/%s" % (_num(zeile.get("events"), 0),
+                          _num(zeile.get("n_treatment"), 0)),
+               "%s/%s" % (_num(zeile.get("events_control"), 0),
+                          _num(zeile.get("n_control"), 0))]),
             _komma(est, 3), _komma(se, 3),
             "[%s; %s]" % (_komma(lo, 3), _komma(hi, 3)),
             (_komma(gewichte.get(str(zeile.get("source_id"))), 1)
@@ -694,7 +736,8 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
             werte.append(str(zeile.get("freigabe") or "automatisch"))
         z.append("| " + " | ".join(werte) + " |")
     if usable:
-        summe = ["**Gepoolt (REML, HKSJ)**", "", "",
+        summe = ["**Gepoolt (REML, HKSJ)**", "",
+                 ("**%s**" % _komma(pool_r.get("r"), 3)) if beob else "",
                  "**%s**" % _komma(pool.get("pooled"), 3),
                  _komma(pool.get("se_hksj"), 3),
                  "[%s; %s]" % (_komma(pool.get("hksj_low"), 3),
@@ -794,12 +837,21 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
         z += ["Ohne gepoolten Wert beschreibt die Diskussion die Einzelstudien "
               "und die Gründe, aus denen keine Synthese möglich war.", ""]
     z += ["**Methodische Stärken.** Jede Zahl hat ein wörtliches Zitat mit "
-          "Zeichenbereich im gespeicherten Volltext. Die Zuordnung Zahl zu "
-          "Arm kommt aus zwei unabhängigen Lesungen; Widersprüche werden "
-          "nicht gemittelt, sondern ausgeschlossen. Der Gatekeeper hat vor "
-          "der Extraktion geprüft, dass die 2x2-Zahlen überhaupt gedruckt "
-          "sind - Studien ohne gedruckte Armzahlen wurden nicht ersetzt und "
-          "nicht geschätzt. Die Pooling-Kennzahlen wurden"
+          "Zeichenbereich im gespeicherten Volltext. "
+          + ("Die Zuordnung der Korrelation zu den beiden Konstrukten kommt "
+             "aus zwei unabhängigen Lesungen; Widersprüche werden nicht "
+             "gemittelt, sondern ausgeschlossen. Der Gatekeeper hat vor der "
+             "Extraktion geprüft, dass im Ergebnisteil überhaupt eine "
+             "Korrelation gedruckt ist - Studien ohne gedruckte Korrelation "
+             "oder ohne Fallzahl wurden nicht ersetzt und nicht geschätzt. "
+             if beob else
+             "Die Zuordnung Zahl zu "
+             "Arm kommt aus zwei unabhängigen Lesungen; Widersprüche werden "
+             "nicht gemittelt, sondern ausgeschlossen. Der Gatekeeper hat vor "
+             "der Extraktion geprüft, dass die 2x2-Zahlen überhaupt gedruckt "
+             "sind - Studien ohne gedruckte Armzahlen wurden nicht ersetzt und "
+             "nicht geschätzt. ")
+          + "Die Pooling-Kennzahlen wurden"
           + (" unabhängig in R `metafor` nachgerechnet."
              if mit_r else " im Harness selbst gerechnet."), ""]
 
@@ -816,7 +868,17 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     if k:
         z.append(f"- k = {k} ist klein; Intervall und Heterogenitätsmaße "
                  "sind entsprechend unsicher.")
-    if offen > 0:
+    if beob:
+        z.append("- Korrelationen aus Beobachtungsdaten zeigen einen "
+                 "Zusammenhang, keine Wirkungsrichtung; Störgrößen sind "
+                 "nicht bereinigt.")
+    if offen > 0 and beob:
+        z.append(f"- {offen} der {len(eingeschlossen)} eingeschlossenen "
+                 "Studien tragen keine poolbare Korrelation: das Zieltor "
+                 "fand keine Zeile mit r und n für beide Konstrukte, oder die "
+                 "Zeile wurde in der Prüfung nicht freigegeben. Sie bleiben "
+                 "in Tabelle 1 belegt, gehen aber nicht in den Pool.")
+    elif offen > 0:
         z.append(f"- {offen} der {len(eingeschlossen)} eingeschlossenen "
                  "Studien tragen keine poolbare Effektzeile: die 2x2-Tafel "
                  "steht nicht in einer Zeile mit beiden Armen, der "
@@ -863,10 +925,15 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     # --------------------------------------- 8. Rolle der Automatisierung
     z += ["## 8. Rolle von Automatisierung und Prüfung", "",
           "Der Orchestrator legt die Gates fest: Suchstring, Screening, "
-          "Volltextprüfung und die Regel, dass nur gedruckte Zellen zählen. "
-          "Das Modell liest die Zahlen und liefert das Zitat; es rechnet "
-          "nicht. Der Harness prüft jeden Zeichenbereich, konvertiert die "
-          "2x2-Tafeln und pooled die Zeilen. Eine unabhängige Rechnung"
+          + ("Volltextprüfung und die Regel, dass nur gedruckte Werte "
+             "zählen. Das Modell liest die Zahlen und liefert das Zitat; es "
+             "rechnet nicht. Der Harness prüft jeden Zeichenbereich, rechnet "
+             "r nach Fisher-z um und pooled die Zeilen. Eine unabhängige "
+             "Rechnung" if beob else
+             "Volltextprüfung und die Regel, dass nur gedruckte Zellen zählen. "
+             "Das Modell liest die Zahlen und liefert das Zitat; es rechnet "
+             "nicht. Der Harness prüft jeden Zeichenbereich, konvertiert die "
+             "2x2-Tafeln und pooled die Zeilen. Eine unabhängige Rechnung")
           + (" in R `metafor` prüft die Pooling-Kennzahlen nach."
              if mit_r else " außerhalb des Harness liegt nicht vor.")
           + " Diese Arbeitsteilung ist Teil des Ergebnisses: Kein Schritt "
@@ -894,12 +961,31 @@ def audit_text(analyse: dict, lauf: dict, abgleich: dict) -> str:
     usable = [z for z in (analyse.get("usable") or []) if isinstance(z, dict)]
     eingeschlossen = _eingeschlossene(analyse, lauf)
     kurz = _kurzlabels(eingeschlossen)
-    skala = "Fisher-z" if analyse.get("design") == "beobachtung" else "g"
-    a = ["# Audit-Tabelle (manuelle Gegenprüfung)", "",
+    beob = analyse.get("design") == "beobachtung"
+    skala = "Fisher-z" if beob else "g"
+    if beob:
+        # Korrelationspfad: keine Arme, keine 2x2-Zellen; nachgerechnet wird
+        # z = atanh(r) und SE = 1/sqrt(n - 3).
+        a = ["# Audit-Tabelle (manuelle Gegenprüfung)", "",
+             "| Studie | PMCID | n | r | Fisher-z | SE | atanh(r) | "
+             "Zitat (Anfang) |",
+             "|---|---|---|---|---|---|---|---|"]
+        for zeile in usable:
+            sid = str(zeile.get("source_id") or "")
+            try:
+                nach = _komma(math.atanh(float(zeile.get("effect"))), 4)
+            except (TypeError, ValueError):
+                nach = "-"
+            a.append("| %s | %s | %s | %s | %s | %s | %s | \"%s\" |" % (
+                kurz.get(sid, sid), _pmcid(sid), _num(zeile.get("n"), 0),
+                _komma(zeile.get("effect"), 3), _komma(zeile.get("est"), 4),
+                _komma(zeile.get("se"), 4), nach,
+                _zitat(zeile.get("quote"), 120)))
+    a = a if beob else ["# Audit-Tabelle (manuelle Gegenprüfung)", "",
          "| Studie | PMCID | E1/n1 | E2/n2 | %s | SE | ln(OR) | Zitat (Anfang) |"
          % skala,
          "|---|---|---|---|---|---|---|---|"]
-    for zeile in usable:
+    for zeile in ([] if beob else usable):
         sid = str(zeile.get("source_id") or "")
         log_or, _var, note = log_or_from_2x2(
             zeile.get("events"), zeile.get("n_treatment"),

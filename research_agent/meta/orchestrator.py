@@ -1936,7 +1936,11 @@ def rechnung_in_r(berichte: Path, daten: Dict) -> Dict:
         "# Schritt 5b: unabhaengige Gegenrechnung in R `metafor`", "",
         "R %s (`rma`, `method=\"REML\"`, `test=\"knha\"`). Eingabe ist "
         "`metafor_eingabe.csv`: genau die yi/vi-Werte, die der Harness "
-        "gepoolt hat, plus die gedruckten 2x2-Zellen." % r.get("version", "?"),
+        "gepoolt hat, plus %s." % (
+            r.get("version", "?"),
+            "die gedruckten Korrelationen r mit Fallzahl n"
+            if daten.get("design") == "beobachtung"
+            else "die gedruckten 2x2-Zellen"),
         "", "| Kennzahl | R `metafor` | Harness | Abweichung |",
         "|---|---|---|---|",
         "| k | %s | %s | - |" % (r.get("k"), reml.get("k")),
@@ -2290,7 +2294,9 @@ async def run_autonomous_meta_analysis(
         + ("mit einer gedruckten Korrelation (`r = .30`)? " if beobachtend
            else "mit zwei `Ereignisse/N`-Paaren? ")
         + "Die Pruefung zeigt nur Anwesenheit; "
-        "die Zuordnung Arm/Zahl macht die Doppellektuere, ihr Zitat prueft "
+        + ("die Zuordnung Konstrukt/Zahl" if beobachtend
+           else "die Zuordnung Arm/Zahl")
+        + " macht die Doppellektuere, ihr Zitat prueft "
         "`validation.py`.", "",
     ] + _gatekeeper_tabelle(geprueft, beobachtend)) + "\n")
 
