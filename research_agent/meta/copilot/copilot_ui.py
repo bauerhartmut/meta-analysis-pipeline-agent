@@ -157,7 +157,7 @@ async function oeffne(pmcid) {
   const v = el('details'); v.append(el('summary', '', 'Verworfene Zeilen dieser Studie (' + d.verworfen_gesamt + ')'));
   const tv = el('table'); d.verworfen.forEach((x) => { const r = el('tr'); [x.id, x.outcome, x.grund].forEach((y) => r.append(el('td', '', y))); tv.append(r); }); v.append(tv); out.append(v);
   out.append(formular(d));
-  const c = el('div', 'box chat'); c.append(el('b', '', 'Chat'), el('div', 'klein', 'Noch nicht angebunden (kommt mit dialog.py). Bis dahin: Aktionskarten von Hand.')); out.append(c);
+  out.append(await chat(d.pmcid));
   await karten(); await liste();
 }
 
@@ -175,6 +175,27 @@ function formular(d) {
   b2.onclick = async () => { const res = await api('/api/copilot/aktion', {tool: 'exclude_study', args: {pmcid: d.pmcid, exclusion_code: cs.value, reason: g2.value}});
     m.textContent = res.ok ? '' : (res.fehler || 'abgelehnt'); await karten(); await status(); };
   f.append(el('div'), b, el('hr'), el('label', '', 'Ausschlusscode'), cs, b2, m); return f;
+}
+
+async function chat(pmcid) {
+  const box = el('div', 'box'); box.append(el('b', '', 'Chat zu ' + pmcid));
+  const log = el('div'); box.append(log);
+  const v = await api('/api/copilot/verlauf/' + encodeURIComponent(pmcid));
+  const zeige = (rolle, text) => { let t = text; if (rolle !== 'nutzer') { try { t = JSON.parse(text).antwort || text; } catch (e) {} }
+    const m = el('div', rolle === 'nutzer' ? 'klein' : '', (rolle === 'nutzer' ? 'Du: ' : 'Copilot: ') + t); m.style.margin = '6px 0'; log.append(m); };
+  (v.verlauf || []).forEach((m) => zeige(m.rolle, m.inhalt));
+  const feld = el('textarea'); feld.rows = 2; feld.placeholder = 'Frage zu dieser Studie (z. B. Welche Alternative passt zur Frage und warum?)'; feld.maxLength = 2000;
+  const ok = el('button', 'primar', 'Senden'); const fehler = el('div', 'fehler'); const hinweis = el('div', 'klein');
+  ok.onclick = async () => { const text = feld.value.trim(); if (!text) return; ok.disabled = true; fehler.textContent = ''; hinweis.textContent = 'Modell antwortet ...';
+    zeige('nutzer', text); const d = await api('/api/copilot/frage', {pmcid: pmcid, text: text}); hinweis.textContent = ''; ok.disabled = false;
+    if (!d.ok) { fehler.textContent = d.fehler || 'Fehler'; return; }
+    feld.value = ''; zeige('modell', JSON.stringify({antwort: d.antwort}));
+    hinweis.textContent = d.dauer_s + ' s, ' + d.tokens + ' Tokens, ' + (d.karten || []).length + ' Karte(n)';
+    (d.abgelehnt || []).forEach((a) => log.append(el('div', 'fehler', 'Vom System abgelehnt (' + a.tool + '): ' + a.grund)));
+    (d.vorschlaege || []).forEach((vs) => { const b = el('div', 'box'); b.append(el('div', 'klein', 'Code-Vorschlag: ' + vs.title + ' - ' + vs.description));
+      const kn = el('button', '', 'Als Notiz speichern'); kn.onclick = async () => { const r = await api('/api/copilot/vorschlag', vs); kn.textContent = r.ok ? 'gespeichert: ' + r.datei : (r.fehler || 'Fehler'); kn.disabled = true; }; b.append(kn); log.append(b); });
+    await karten(); await status(); };
+  box.append(feld, ok, hinweis, fehler); return box;
 }
 
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }

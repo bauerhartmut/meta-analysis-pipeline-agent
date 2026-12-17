@@ -14,7 +14,7 @@ from urllib.parse import unquote
 
 from .. import review
 from . import aktionen as A
-from . import copilot_ui, kontext, neupoolen
+from . import copilot_ui, dialog, kontext, neupoolen
 import threading
 from .audit import AuditLog
 
@@ -26,7 +26,8 @@ def _zust(lauf) -> dict:
     z = getattr(lauf, "_copilot", None)
     if z is None:
         z = {"speicher": A.AktionsSpeicher(), "audit": AuditLog(lauf.verzeichnis),
-             "neu": {"laeuft": False, "ergebnis": None}}
+             "neu": {"laeuft": False, "ergebnis": None}, "verlauf": {},
+             "frage_sperre": threading.Lock(), "llm_fn": None}
         lauf._copilot = z
     return z
 
@@ -88,6 +89,16 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
         if pfad == "/api/copilot/aktionen":
             h._json({"aktionen": _zust(lauf)["speicher"].offene()})
             return True
+        if pfad == "/api/copilot/metriken":
+            h._json(dialog.metriken(lauf.verzeichnis))
+            return True
+        if pfad.startswith("/api/copilot/verlauf/"):
+            pmcid = unquote(pfad[len("/api/copilot/verlauf/"):]).upper()
+            if not _STUDIE.fullmatch(pmcid):
+                h._json({"fehler": "keine PMC-Nummer"}, 400)
+                return True
+            h._json({"verlauf": _zust(lauf)["verlauf"].get(pmcid, [])})
+            return True
         if pfad.startswith("/api/copilot/studie/"):
             pmcid = unquote(pfad[len("/api/copilot/studie/"):]).upper()
             if not _STUDIE.fullmatch(pmcid):
@@ -112,7 +123,27 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
         if not erg["ok"]:
             h._json(erg, 400)
             return True
+        erg["aktion"]["quelle"] = "hand"
         h._json({"ok": True, "aktion": z["speicher"].lege_ab(erg["aktion"])})
+        return True
+    if pfad == "/api/copilot/frage":
+        body = h._rumpf()
+        pmcid = str(body.get("pmcid") or "").upper()
+        if not _STUDIE.fullmatch(pmcid):
+            h._json({"ok": False, "fehler": "keine PMC-Nummer"}, 400)
+            return True
+        if not z["frage_sperre"].acquire(blocking=False):
+            h._json({"ok": False, "fehler": "es laeuft schon eine Modellanfrage"}, 409)
+            return True
+        try:
+            erg = dialog.frage_stellen(
+                h._zustand(), pmcid, body.get("text"), db_pfad=lauf.db_pfad,
+                verzeichnis=lauf.verzeichnis,
+                verlauf=z["verlauf"].setdefault(pmcid, []), speicher=z["speicher"],
+                llm_fn=z["llm_fn"])
+        finally:
+            z["frage_sperre"].release()
+        h._json(erg, 200 if erg.get("ok") else 502)
         return True
     if pfad == "/api/copilot/neupoolen":
         antwort, code = _starte_neupoolen(lauf)
@@ -136,6 +167,10 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                                 db_pfad=lauf.db_pfad,
                                 db_protokoll=_db_protokoll(lauf))
         erg = dict(erg, karte_status=karte["status"])
+        dialog.protokolliere(lauf.verzeichnis, {
+            "ereignis": "karte", "aktion_id": karte["id"], "pmcid": karte["pmcid"],
+            "quelle": karte.get("quelle", "hand"), "tool": karte["tool"],
+            "status": karte["status"], "fehler": (erg.get("fehler") or "")[:200]})
         h._json(erg, 200 if erg.get("ok") else 409)
         return True
     return False
