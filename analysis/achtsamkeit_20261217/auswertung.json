@@ -1,0 +1,438 @@
+{
+ "trichter": {
+  "treffer_q1": 197,
+  "treffer_q2": 215,
+  "nach_deduplizierung": 113,
+  "volltext_geprueft": 101,
+  "geeignet": 50,
+  "eingeschlossen": 50,
+  "volltexte_log": "abruf 83, fehler 10, nachlauf 18",
+  "trefferpruefung_503": true,
+  "rate_limit_429": 4,
+  "gelesen": 50,
+  "mit_zeilen": 21,
+  "zeilen_extrahiert": 317,
+  "review": 9,
+  "freigegeben": 9,
+  "gepoolt": 9
+ },
+ "K1": {
+  "r": -0.4799678773090357,
+  "z": -0.5229425389642394,
+  "r_negativ": true,
+  "positive_zeilen": [],
+  "erfuellt": true
+ },
+ "K2": {
+  "max_abweichung_tanh": 0.0,
+  "pi_r": [
+   -0.851,
+   0.212
+  ],
+  "pi_im_bericht_r_skala": true,
+  "metafor_max_abweichung": 7.479386795877785e-07,
+  "erfuellt": true
+ },
+ "K3": {
+  "zeilen_mit_veraenderungsmarker": 13,
+  "davon_effekttyp": [
+   "d",
+   "g",
+   "smd",
+   "z"
+  ],
+  "davon_im_pool": [],
+  "davon_verworfen_durch": [
+   "Effekttyp 'd' im Beobachtungspfad nicht poolbar (nur Korrela",
+   "Effekttyp 'g' im Beobachtungspfad nicht poolbar (nur Korrela",
+   "Effekttyp 'smd' im Beobachtungspfad nicht poolbar (nur Korre",
+   "Outcome nennt nicht die Frage (deutsch/englisch)"
+  ],
+  "durch_I1_verworfen": 0,
+  "I1_faelschlich_verworfen": 0,
+  "veraenderung_erst_in_review": 0,
+  "gepoolte_zeilen_art": {
+   "PMC10111382": "Querschnitt",
+   "PMC8516329": "Querschnitt",
+   "PMC13825528": "Querschnitt",
+   "PMC10987724": "Querschnitt",
+   "PMC8656828": "Querschnitt",
+   "PMC13645706": "Querschnitt",
+   "PMC9774252": "Querschnitt",
+   "PMC13506468": "Querschnitt",
+   "PMC13856045": "Querschnitt"
+  },
+  "post_interventions_korrelationen": [],
+  "erfuellt": true,
+  "hinweis": "I1 wurde nicht ausgeloest: alle Veraenderungszeilen waren keine Korrelationen (smd, g, d, z) und fielen frueher heraus."
+ },
+ "K4": {
+  "kern": [
+   "\\bMAAS\\b|\\bFFMQ\\b",
+   "\\bPSS\\b"
+  ],
+  "je_studie": {
+   "pmc:PMC10111382": {
+    "gewaehlt": "50b01d4d28d3",
+    "r": -0.076,
+    "instrumentwert": 0,
+    "max_kandidat": 0,
+    "kandidaten": 2,
+    "verschiedene_r_bei_gleichstand": [
+     -0.076
+    ]
+   },
+   "pmc:PMC8516329": {
+    "gewaehlt": "c7a3386aa929",
+    "r": -0.321,
+    "instrumentwert": 2,
+    "max_kandidat": 2,
+    "kandidaten": 8,
+    "verschiedene_r_bei_gleichstand": [
+     -0.483,
+     -0.367,
+     -0.321,
+     -0.182
+    ]
+   },
+   "pmc:PMC13825528": {
+    "gewaehlt": "e6a9f66183f6",
+    "r": -0.57,
+    "instrumentwert": 0,
+    "max_kandidat": 0,
+    "kandidaten": 2,
+    "verschiedene_r_bei_gleichstand": [
+     -0.57
+    ]
+   },
+   "pmc:PMC10987724": {
+    "gewaehlt": "1f0c4196b995",
+    "r": -0.83,
+    "instrumentwert": 1,
+    "max_kandidat": 1,
+    "kandidaten": 14,
+    "verschiedene_r_bei_gleichstand": [
+     -0.83
+    ]
+   },
+   "pmc:PMC8656828": {
+    "gewaehlt": "2c99e905a3e3",
+    "r": -0.567,
+    "instrumentwert": 2,
+    "max_kandidat": 2,
+    "kandidaten": 3,
+    "verschiedene_r_bei_gleichstand": [
+     -0.567
+    ]
+   },
+   "pmc:PMC13645706": {
+    "gewaehlt": "f04c4a2e59e1",
+    "r": -0.54,
+    "instrumentwert": 0,
+    "max_kandidat": 0,
+    "kandidaten": 4,
+    "verschiedene_r_bei_gleichstand": [
+     -0.7,
+     -0.54
+    ]
+   },
+   "pmc:PMC9774252": {
+    "gewaehlt": "56d579f7691d",
+    "r": -0.4,
+    "instrumentwert": 0,
+    "max_kandidat": 0,
+    "kandidaten": 3,
+    "verschiedene_r_bei_gleichstand": [
+     -0.4
+    ]
+   },
+   "pmc:PMC13506468": {
+    "gewaehlt": "1a102c28072b",
+    "r": -0.39,
+    "instrumentwert": 0,
+    "max_kandidat": 0,
+    "kandidaten": 3,
+    "verschiedene_r_bei_gleichstand": [
+     -0.44,
+     -0.39
+    ]
+   },
+   "pmc:PMC13856045": {
+    "gewaehlt": "51a8d3d03db2",
+    "r": -0.381,
+    "instrumentwert": 0,
+    "max_kandidat": 0,
+    "kandidaten": 3,
+    "verschiedene_r_bei_gleichstand": [
+     -0.411,
+     -0.381
+    ]
+   }
+  },
+  "verletzt": [],
+  "erfuellt": true,
+  "gleichstand_mit_verschiedenen_r": [
+   "pmc:PMC8516329",
+   "pmc:PMC13645706",
+   "pmc:PMC13506468",
+   "pmc:PMC13856045"
+  ]
+ },
+ "K5": {
+  "rechenprobe": "Rechenprobe des Flusses: alle 5 unabhängig prüfbaren Übergänge gehen auf (vorige Stufe minus Abgänge = nächste Stufe).",
+  "erfuellt": true
+ },
+ "K6": {
+  "status": "needs_review",
+  "blocker": 0,
+  "blocker_ausserhalb_pool": [],
+  "erfuellt": true
+ },
+ "K7": {
+  "verbotene_begriffe_ausser_literatur": [],
+  "i2_beide_definitionen": true,
+  "erfuellt": true
+ },
+ "ergebnis": "bestanden",
+ "beschreibend": {
+  "k": 9,
+  "r": -0.4799678773090357,
+  "ki_hksj_r": [
+   -0.6386628360900759,
+   -0.28210987238402696
+  ],
+  "pi_r": [
+   -0.851,
+   0.212
+  ],
+  "I2_Q": 96.80260916641485,
+  "I2_metafor": 98.556566443141,
+  "tau2": 0.08736722417630959,
+  "egger": {
+   "available": true,
+   "k": 9,
+   "intercept": 3.194492568215452,
+   "se": 4.12665970343676,
+   "t": 0.7741109754106981,
+   "p": 0.46420277348596006,
+   "slope": -0.6407734778497048,
+   "note": "k < 10: der Test ist schwach, ein nicht-signifikantes Ergebnis beweist keine Symmetrie"
+  },
+  "zeilen": [
+   {
+    "pmcid": "PMC10111382",
+    "r": -0.076,
+    "n": 330,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC8516329",
+    "r": -0.321,
+    "n": 524,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC13825528",
+    "r": -0.57,
+    "n": 3638,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC10987724",
+    "r": -0.83,
+    "n": 173,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC8656828",
+    "r": -0.567,
+    "n": 235,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC13645706",
+    "r": -0.54,
+    "n": 1269,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC9774252",
+    "r": -0.4,
+    "n": 763,
+    "n_quelle": "abstract"
+   },
+   {
+    "pmcid": "PMC13506468",
+    "r": -0.39,
+    "n": 253,
+    "n_quelle": "zeile"
+   },
+   {
+    "pmcid": "PMC13856045",
+    "r": -0.381,
+    "n": 1169,
+    "n_quelle": "zeile"
+   }
+  ],
+  "nicht_studierende": [
+   "PMC13825528"
+  ],
+  "lesefenster": {
+   "gelesen": 50,
+   "mit_zielstelle": 31,
+   "zielstelle_im_fenster": 24,
+   "fehlend": [
+    "PMC13777622",
+    "PMC12273034",
+    "PMC12847346",
+    "PMC12897579",
+    "PMC9566146",
+    "PMC13366608",
+    "PMC12184913"
+   ]
+  }
+ },
+ "befunde": {
+  "PMC10111382": {
+   "population": "Studierende (Pflege, Brasilien)",
+   "mass": "dispositionelle Achtsamkeit x PSS, Pearson, Tabelle mit KI; Spalte korrekt",
+   "art": "Querschnitt"
+  },
+  "PMC8516329": {
+   "population": "Studierende (College)",
+   "mass": "FFMQ-Facette Describing x PSS; Tabelle druckt keine FFMQ-Gesamtskala, aber CAMS-R x PSS = -0,686 (nicht extrahiert); Facetten AWA -0,367, NJ -0,483, NR -0,182",
+   "art": "Querschnitt"
+  },
+  "PMC13825528": {
+   "population": "NICHT Studierende: 3638 Schuelerinnen und Schueler (Mittel- und Oberstufe, China)",
+   "mass": "Achtsamkeit x PSS (Cohen), Pearson",
+   "art": "Querschnitt"
+  },
+  "PMC10987724": {
+   "population": "Studierende",
+   "mass": "FFMQ-Gesamt x CPSS-Gesamt (Spalte 1-3), -0,83 in der richtigen Spalte",
+   "art": "Querschnitt"
+  },
+  "PMC8656828": {
+   "population": "Studierende",
+   "mass": "MAAS x PSS",
+   "art": "Querschnitt"
+  },
+  "PMC13645706": {
+   "population": "Studierende",
+   "mass": "Achtsamkeit x PSS-Dimension Helplessness (Spearman); keine PSS-Gesamtskala, Dimension Self-Efficacy -0,70",
+   "art": "Querschnitt"
+  },
+  "PMC9774252": {
+   "population": "Studierende (763, China)",
+   "mass": "Trait Mindfulness x PSS-10; n aus Abstract und Methoden (763)",
+   "art": "Querschnitt"
+  },
+  "PMC13506468": {
+   "population": "Studierende",
+   "mass": "Nonreactive mindfulness (Facette) x Perceived stress; manifeste Korrelation -0,39 gewaehlt, latente -0,44 verworfen",
+   "art": "Querschnitt"
+  },
+  "PMC13856045": {
+   "population": "Studierende (1169, China)",
+   "mass": "Achtsamkeit x DASS-21-Stress-Subskala, NICHT PSS",
+   "art": "Querschnitt"
+  }
+ },
+ "explorativ_sensitivitaet": {
+  "haupt": {
+   "k": 9,
+   "r": -0.48,
+   "ki": [
+    -0.6387,
+    -0.2821
+   ],
+   "pi": [
+    -0.8464,
+    0.1949
+   ],
+   "tau2": 0.08737,
+   "I2_Q": 96.8,
+   "I2_metafor": 98.6,
+   "ohne": []
+  },
+  "E1_ohne_nicht_studierende": {
+   "k": 8,
+   "r": -0.4678,
+   "ki": [
+    -0.6501,
+    -0.2345
+   ],
+   "pi": [
+    -0.8606,
+    0.2739
+   ],
+   "tau2": 0.09827,
+   "I2_Q": 96.2,
+   "I2_metafor": 98.2,
+   "ohne": [
+    "PMC13825528"
+   ]
+  },
+  "E2_ohne_nicht_pss": {
+   "k": 8,
+   "r": -0.492,
+   "ki": [
+    -0.668,
+    -0.264
+   ],
+   "pi": [
+    -0.8687,
+    0.2454
+   ],
+   "tau2": 0.09851,
+   "I2_Q": 96.8,
+   "I2_metafor": 98.6,
+   "ohne": [
+    "PMC13856045"
+   ]
+  },
+  "E3_ohne_facetten_oder_dimensionen": {
+   "k": 6,
+   "r": -0.5084,
+   "ki": [
+    -0.7383,
+    -0.1726
+   ],
+   "pi": [
+    -0.9167,
+    0.4192
+   ],
+   "tau2": 0.13097,
+   "I2_Q": 97.7,
+   "I2_metafor": 99.0,
+   "ohne": [
+    "PMC8516329",
+    "PMC13645706",
+    "PMC13506468"
+   ]
+  },
+  "E4_alle": {
+   "k": 4,
+   "r": -0.5229,
+   "ki": [
+    -0.8669,
+    0.1585
+   ],
+   "pi": [
+    -0.9768,
+    0.786
+   ],
+   "tau2": 0.21183,
+   "I2_Q": 98.0,
+   "I2_metafor": 98.6,
+   "ohne": [
+    "PMC13825528",
+    "PMC13856045",
+    "PMC8516329",
+    "PMC13645706",
+    "PMC13506468"
+   ]
+  }
+ }
+}
