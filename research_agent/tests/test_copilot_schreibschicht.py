@@ -355,3 +355,23 @@ def test_vorschlag_nur_notizdatei(tmp_path):
     b = A.schreibe_vorschlag(tmp_path, {"title": "x", "description": "z"}, jetzt=t)
     assert a["ok"] and not b["ok"] and "existiert" in b["fehler"]
     assert not A.schreibe_vorschlag(tmp_path, {"title": "", "description": "y"})["ok"]
+
+
+def test_update_schreibt_offen_ins_db_protokoll(lauf, monkeypatch):
+    _echter_pruefer(monkeypatch)
+    gemerkt = []
+    karte = A.bereite_vor(review.lade_review(lauf), W.UPDATE, _args(),
+                          db_pfad="x.db")["aktion"]
+    erg = A.uebernehmen(lauf, karte, AuditLog(lauf), db_pfad="x.db",
+                        db_protokoll=lambda r, e, n: gemerkt.append((r, e)))
+    assert erg["ok"] and gemerkt == [("z1", review.OFFEN)]
+
+
+def test_speichere_entscheidung_offen_ist_protokollierbar(tmp_path):
+    from research_agent.database import Database
+    db = Database(str(tmp_path / "d.db"))
+    review.speichere_entscheidung(db, "L", "r1", review.FREIGEGEBEN)
+    review.speichere_entscheidung(db, "L", "r1", review.OFFEN, "x")
+    assert review.lade_entscheidungen(db, "L")["r1"]["entscheidung"] == review.OFFEN
+    with pytest.raises(ValueError):
+        review.speichere_entscheidung(db, "L", "r1", "quatsch")

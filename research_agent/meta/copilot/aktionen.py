@@ -254,10 +254,15 @@ def uebernehmen(verzeichnis, aktion: dict, audit: AuditLog, *, db_pfad: str = ""
         return _fehler("review.json nicht geschrieben: %r" % (exc,))
 
     aktion["status"] = "uebernommen"
-    if name == W.AUSSCHLUSS and db_protokoll is not None:
-        for row_id in neue:                          # DB ist Protokoll, kein Gate
+    if db_protokoll is not None:
+        # DB ist Protokoll, kein Gate: Ausschluss -> abgelehnt, Update -> offen
+        # (die Zeile braucht eine neue Freigabe), damit DB und review.json
+        # nicht auseinanderlaufen.
+        ent, notiz = ((review.ABGELEHNT, args["reason"]) if name == W.AUSSCHLUSS
+                      else (review.OFFEN, "copilot: Update, neue Freigabe noetig"))
+        for row_id in neue:
             try:
-                db_protokoll(row_id, review.ABGELEHNT, args["reason"])
+                db_protokoll(row_id, ent, notiz)
             except Exception:                        # noqa: BLE001
                 pass
     return {"ok": True, "audit_seq": geschrieben["seq"],

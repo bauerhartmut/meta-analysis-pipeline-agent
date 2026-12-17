@@ -44,6 +44,9 @@ ABGELEHNT = "human_rejected"
 BEARBEITET = "human_edited"
 
 ENTSCHEIDUNGEN = (FREIGEGEBEN, BEARBEITET, ABGELEHNT)
+# Protokollierbar ist zusaetzlich die Ruecknahme auf "offen" (Copilot-Update);
+# die Oberflaeche nimmt weiterhin nur ENTSCHEIDUNGEN entgegen.
+PROTOKOLLIERBAR = ENTSCHEIDUNGEN + (OFFEN,)
 FREIGABEN = (FREIGEGEBEN, BEARBEITET)
 
 REVIEW_DATEI = "review.json"
@@ -105,7 +108,7 @@ def aktueller_status(db, lauf: str) -> str:
 def speichere_entscheidung(db, lauf: str, row_id: str, entscheidung: str,
                            notiz: str = "") -> dict:
     """Eine menschliche Entscheidung zu einer Zeile (append-only)."""
-    if entscheidung not in ENTSCHEIDUNGEN:
+    if entscheidung not in PROTOKOLLIERBAR:
         raise ValueError("unbekannte Entscheidung '%s'" % entscheidung)
     init(db)
     zeile = {"id": gen_id(), "lauf": lauf or "", "row_id": row_id or "",
