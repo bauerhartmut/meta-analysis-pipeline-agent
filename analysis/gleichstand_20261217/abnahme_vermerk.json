@@ -1,0 +1,304 @@
+{
+ "A1": {
+  "studien": 10,
+  "ids_gleich": true,
+  "zeilen_gleich_bis_auf_feld": true,
+  "verloren": [],
+  "vermerke": {
+   "pmc:PMC8516329": {
+    "gewaehlt": {
+     "id": "c7a3386aa929",
+     "r": -0.321,
+     "n": 524,
+     "variablentext": "Perceived Stress FFMQ-DES vs. PSS"
+    },
+    "alternativen": [
+     {
+      "id": "8150f12505a0",
+      "effect": -0.367,
+      "variablentext": "Perceived Stress FFMQ-AWA vs. PSS",
+      "latent": false
+     },
+     {
+      "id": "af9057012231",
+      "effect": -0.483,
+      "variablentext": "Perceived Stress FFMQ-NJ vs. PSS",
+      "latent": false
+     },
+     {
+      "id": "bce541bb4a0c",
+      "effect": -0.182,
+      "variablentext": "Perceived Stress FFMQ-NR vs. PSS",
+      "latent": false
+     }
+    ]
+   },
+   "pmc:PMC9257563": {
+    "gewaehlt": {
+     "id": "f8e93a7fc0af",
+     "r": -0.029,
+     "n": 524,
+     "variablentext": "Perceived Stress FFMQ-OBS vs PSS"
+    },
+    "alternativen": [
+     {
+      "id": "c22649a44828",
+      "effect": -0.321,
+      "variablentext": "Perceived Stress FFMQ-DES vs PSS",
+      "latent": false
+     },
+     {
+      "id": "1be16b863a3d",
+      "effect": -0.483,
+      "variablentext": "Perceived Stress FFMQ-NJ vs PSS",
+      "latent": false
+     },
+     {
+      "id": "47cfcee0a427",
+      "effect": -0.182,
+      "variablentext": "Perceived Stress FFMQ-NR vs PSS",
+      "latent": false
+     },
+     {
+      "id": "0bd055dfe5bb",
+      "effect": -0.367,
+      "variablentext": "Perceived Stress FFMQ-AWA vs PSS",
+      "latent": false
+     }
+    ]
+   },
+   "pmc:PMC13645706": {
+    "gewaehlt": {
+     "id": "f04c4a2e59e1",
+     "r": -0.54,
+     "n": 1269,
+     "variablentext": "Perceived Stress–Helplessness (PS_H) Spearman correlation with Mindfulness"
+    },
+    "alternativen": [
+     {
+      "id": "9229c47ab7cb",
+      "effect": -0.7,
+      "variablentext": "Perceived Stress–Self-Efficacy (PS_SE) Spearman correlation with Mindfulness",
+      "latent": false
+     }
+    ]
+   },
+   "pmc:PMC13506468": {
+    "gewaehlt": {
+     "id": "1a102c28072b",
+     "r": -0.39,
+     "n": 253,
+     "variablentext": "Perceived stress Nonreactive mindfulness"
+    },
+    "alternativen": [
+     {
+      "id": "d26e58ddbcd2",
+      "effect": -0.44,
+      "variablentext": "Perceived stress Correlation between perceived stress and nonreactive mindfulness",
+      "latent": false
+     }
+    ]
+   },
+   "pmc:PMC13856045": {
+    "gewaehlt": {
+     "id": "51a8d3d03db2",
+     "r": -0.381,
+     "n": 1169,
+     "variablentext": "Psychological stress Mindfulness vs. Psychological stress"
+    },
+    "alternativen": [
+     {
+      "id": "23b4ff6536ad",
+      "effect": -0.411,
+      "variablentext": "Psychological stress Mindfulness vs. Psychological stress (latent variables)",
+      "latent": true
+     }
+    ]
+   }
+  },
+  "anzahl_vermerke": 5,
+  "anteil_vermerke": 0.5
+ },
+ "S3": {
+  "studien": 20,
+  "ids_gleich": true,
+  "zeilen_gleich_bis_auf_feld": true,
+  "verloren": [],
+  "vermerke": {},
+  "anzahl_vermerke": 0,
+  "anteil_vermerke": 0.0
+ },
+ "S2": {
+  "studien": 3,
+  "ids_gleich": true,
+  "zeilen_gleich_bis_auf_feld": true,
+  "verloren": [],
+  "vermerke": {},
+  "anzahl_vermerke": 0,
+  "anteil_vermerke": 0.0
+ },
+ "IQ": {
+  "studien": 6,
+  "ids_gleich": true,
+  "zeilen_gleich_bis_auf_feld": true,
+  "verloren": [],
+  "vermerke": {
+   "pmc:PMC12470879": {
+    "gewaehlt": {
+     "id": "1c27b43a72b5",
+     "r": 0.31,
+     "n": 695,
+     "variablentext": "Association between IQ and grade average Students with migration background"
+    },
+    "alternativen": [
+     {
+      "id": "f3903833da22",
+      "effect": 0.21,
+      "variablentext": "Association between IQ and grade average Students without migration background",
+      "latent": false
+     },
+     {
+      "id": "9b19b9ddb969",
+      "effect": 0.05,
+      "variablentext": "Association between IQ-grade discrepancy and life satisfaction Students without migration background",
+      "latent": false
+     },
+     {
+      "id": "39fe4b5b114e",
+      "effect": 0.11,
+      "variablentext": "Association between IQ-grade discrepancy and life satisfaction Students with migration background",
+      "latent": false
+     },
+     {
+      "id": "ddd0e8df9504",
+      "effect": -0.02,
+      "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (above break point) Total sample",
+      "latent": false
+     },
+     {
+      "id": "31100bdff5f4",
+      "effect": 0.0,
+      "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (above break point) Students without migration background",
+      "latent": false
+     },
+     {
+      "id": "06baaecd8340",
+      "effect": -0.08,
+      "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (above break point) Students with migration background",
+      "latent": false
+     },
+     {
+      "id": "11c36859946a",
+      "effect": 0.1,
+      "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (below break point) Total sample",
+      "latent": false
+     },
+     {
+      "id": "e677abb27016",
+      "effect": 0.03,
+      "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (below break point) Students without migration background",
+      "latent": false
+     },
+     {
+      "id": "f8b0a7b93664",
+      "effect": 0.15,
+      "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (below break point) Students with migration background",
+      "latent": false
+     }
+    ]
+   },
+   "pmc:PMC7589140": {
+    "gewaehlt": {
+     "id": "31325aabd6b7",
+     "r": 0.22,
+     "n": 82,
+     "variablentext": "Correlation between IQ and AC-MT written calculation IQ vs. AC-MT written calculation"
+    },
+    "alternativen": [
+     {
+      "id": "d0bfbd067b89",
+      "effect": -0.3,
+      "variablentext": "Correlation between IQ and Reading non-words speed IQ vs. Reading non-words speed",
+      "latent": false
+     },
+     {
+      "id": "c67fffcb2d0d",
+      "effect": 0.28,
+      "variablentext": "Correlation between IQ and Reading text comprehension IQ vs. Reading text comprehension",
+      "latent": false
+     }
+    ]
+   },
+   "pmc:PMC5175510": {
+    "gewaehlt": {
+     "id": "05bf3fd3fa2f",
+     "r": 0.299,
+     "n": 407,
+     "variablentext": "Mid-year Arabic score IQ percentile vs. Mid-year Arabic scores"
+    },
+    "alternativen": [
+     {
+      "id": "50072a2d8a6d",
+      "effect": 0.186,
+      "variablentext": "Mid-year Arithmetic score IQ percentile vs. Mid-year Arithmetic scores",
+      "latent": false
+     }
+    ]
+   }
+  },
+  "anzahl_vermerke": 3,
+  "anteil_vermerke": 0.5
+ },
+ "RCT": {
+  "ondansetron": {
+   "zieltor_gleich": true,
+   "verworfen_gleich": true,
+   "studien": 0
+  },
+  "dexmedetomidin": {
+   "zieltor_gleich": true,
+   "verworfen_gleich": true,
+   "studien": 4
+  }
+ },
+ "M2": {
+  "pmc:PMC8516329": true,
+  "pmc:PMC13645706": true,
+  "pmc:PMC13506468": true,
+  "pmc:PMC13856045": true
+ },
+ "M2_alternativen": {
+  "pmc:PMC8516329": [
+   [
+    -0.367,
+    false
+   ],
+   [
+    -0.483,
+    false
+   ],
+   [
+    -0.182,
+    false
+   ]
+  ],
+  "pmc:PMC13645706": [
+   [
+    -0.7,
+    false
+   ]
+  ],
+  "pmc:PMC13506468": [
+   [
+    -0.44,
+    false
+   ]
+  ],
+  "pmc:PMC13856045": [
+   [
+    -0.411,
+    true
+   ]
+  ]
+ }
+}
