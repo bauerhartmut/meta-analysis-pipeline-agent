@@ -1,0 +1,271 @@
+"""Copilot: Kontext, Routen im Review-Server, Export-Sperre bei `dirty`."""
+from __future__ import annotations
+
+import json
+import time
+import urllib.error
+import urllib.request
+
+import pytest
+
+from research_agent.meta import review, review_ui
+from research_agent.meta.copilot import aktionen as A
+from research_agent.meta.copilot import kontext, sperre
+
+TEXT = "Table 2: perceived stress and mindfulness, r = -0.54 (n = 1269); r = -0.70."
+ZITAT = "perceived stress and mindfulness, r = -0.54 (n = 1269)"
+
+
+def _zeile(row_id="z1", pmcid="PMC1111", **mehr):
+    z = {"row_id": row_id, "pmcid": pmcid, "source_id": "pmc:" + pmcid,
+         "text_id": "t1", "titel": "Studie " + pmcid, "jahr": 2025,
+         "effect_type": "r", "effect": -0.7, "n": 1200,
+         "outcome": "Perceived stress", "comparison": "Mindfulness vs stress",
+         "quote": "r = -0.70", "quote_start": 0, "quote_end": 9,
+         "entscheidung": review.FREIGEGEBEN, "n_quelle": ""}
+    z.update(mehr)
+    return z
+
+
+@pytest.fixture(autouse=True)
+def _kein_cache():
+    kontext._CACHE.clear()
+    yield
+    kontext._CACHE.clear()
+
+
+@pytest.fixture
+def lauf(tmp_path):
+    review.schreibe_review(tmp_path, {
+        "lauf": "L1", "status": "awaiting_human_review",
+        "zeilen": [_zeile(), _zeile("z2", "PMC2222", effect=-0.3, n=500)]})
+    return tmp_path
+
+
+def _volltext(monkeypatch):
+    from research_agent import database
+    monkeypatch.setattr(database.Database, "__init__", lambda self, p: None)
+    monkeypatch.setattr(database.Database, "read_source_text", lambda self, tid: TEXT)
+    monkeypatch.setattr(review_ui, "_pruefe_zitat",
+                        lambda db, tid, q: (TEXT.find(q), TEXT.find(q) + len(q), "")
+                        if q in TEXT else (None, None, "Zitat steht nicht im Volltext"))
+
+
+# --- Kontext ---------------------------------------------------------------
+
+def test_kontext_ohne_begriffe_sagt_nicht_berechnet(lauf):
+    d = kontext.lade_kontext(review.lade_review(lauf), "PMC1111", "", lauf)
+    assert d["regel_v"]["verfuegbar"] is False
+    assert "keine Lauf-Datenbank" in d["regel_v"]["hinweis"]
+    assert d["regel_v"]["gleichstand"] == []
+    assert [z["row_id"] for z in d["zeilen"]] == ["z1"]
+    assert "fehler" in kontext.lade_kontext(review.lade_review(lauf), "PMC9", "", lauf)
+
+
+def test_kontext_und_liste_zeigen_gleichstand_und_latent(lauf, monkeypatch):
+    gleich = [{"id": "a1", "effect": -0.44, "variablentext": "Stress CFA", "latent": True}]
+    monkeypatch.setattr(kontext, "regel_v", lambda db, v: {
+        "verfuegbar": True, "hinweis": "", "verworfen": {"pmc:PMC1111": [
+            {"id": "x", "outcome": "o", "grund": "Korrelation ohne Fallzahl"}]},
+        "je_quelle": {"pmc:PMC1111": {"zielzeile_id": "z1", "effect": -0.7,
+                                      "gleichstand": gleich}}})
+    d = kontext.lade_kontext(review.lade_review(lauf), "PMC1111", "", lauf)
+    assert d["regel_v"]["gleichstand"] == gleich and d["regel_v"]["zielzeile_ist_review_zeile"]
+    assert d["verworfen_gesamt"] == 1 and d["verworfen"][0]["grund"].startswith("Korrelation")
+    zeilen = {s["pmcid"]: s for s in kontext.liste(review.lade_review(lauf), "", lauf)}
+    assert zeilen["PMC1111"]["gleichstand"] == 1 and zeilen["PMC1111"]["latent"] is True
+    assert zeilen["PMC2222"]["gleichstand"] == 0 and zeilen["PMC2222"]["latent"] is False
+
+
+def test_regel_v_aus_dem_zieltor_und_gemerkt(lauf, monkeypatch):
+    from research_agent.meta import orchestrator as O
+    (lauf / "berichte" / "begriffe.json").write_text("{}", encoding="utf-8")
+    db = lauf / "lauf.db"
+    db.write_bytes(b"")
+    aufrufe = []
+
+    def _ziel(self_db, begriffe, quellen):
+        aufrufe.append(1)
+        return ([{"id": "z1", "source_id": "pmc:PMC1111", "effect": -0.7,
+                  "gleichstand": [{"id": "a", "effect": -0.5}]}],
+                [{"id": "v", "source_id": "pmc:PMC1111", "outcome": "o", "grund": "g"}])
+
+    monkeypatch.setattr(O, "_zielzeilen", _ziel)
+    monkeypatch.setattr(kontext, "_quellen", lambda p: {})
+    from research_agent import database
+    monkeypatch.setattr(database.Database, "__init__", lambda self, p: None)
+    erg = kontext.regel_v(str(db), lauf)
+    assert erg["verfuegbar"] and erg["je_quelle"]["pmc:PMC1111"]["gleichstand"][0]["id"] == "a"
+    assert erg["verworfen"]["pmc:PMC1111"][0]["grund"] == "g"
+    kontext.regel_v(str(db), lauf)
+    assert len(aufrufe) == 1                   # zweiter Aufruf aus dem Gedaechtnis
+
+
+def test_regel_v_fehler_wird_angezeigt_nicht_verschluckt(lauf, monkeypatch):
+    from research_agent.meta import orchestrator as O
+    (lauf / "berichte" / "begriffe.json").write_text("{}", encoding="utf-8")
+    (lauf / "lauf.db").write_bytes(b"")
+    monkeypatch.setattr(O, "_zielzeilen", lambda *a: 1 / 0)
+    monkeypatch.setattr(kontext, "_quellen", lambda p: {})
+    from research_agent import database
+    monkeypatch.setattr(database.Database, "__init__", lambda self, p: None)
+    erg = kontext.regel_v(str(lauf / "lauf.db"), lauf)
+    assert erg["verfuegbar"] is False and "nicht berechnet" in erg["hinweis"]
+
+
+# --- sperre ----------------------------------------------------------------
+
+def _berichte(lauf, *, usable=("z1", "z2"), abw=1e-7, probe="Rechenprobe des Flusses: "
+              "alle 5 unabhängig prüfbaren Übergänge gehen auf (vorige Stufe ...)."):
+    b = lauf / "berichte"
+    (b / "analyse.json").write_text(json.dumps(
+        {"usable": [{"row_id": r} for r in usable], "refused": []}), encoding="utf-8")
+    time.sleep(0.01)
+    if abw is not None:
+        (b / "metafor_abgleich.json").write_text(json.dumps({"max_abweichung": abw}),
+                                                 encoding="utf-8")
+    (b / "metaanalyse_volltext.md").write_text("Text\n" + probe + "\n", encoding="utf-8")
+
+
+def test_sperre_pruefungen(lauf):
+    _berichte(lauf)
+    assert sperre.pruefe_nach_pooling(lauf)["gruende"] == []
+    _berichte(lauf, usable=("z1",))                                 # alte Analyse
+    assert "Pooling" in " ".join(sperre.pruefe_nach_pooling(lauf)["gruende"])
+    _berichte(lauf, abw=1e-3)
+    assert not sperre.pruefe_nach_pooling(lauf)["metafor"]
+    _berichte(lauf, probe="Rechenprobe des Flusses: X → Y: 5 − 1 = 4, berichtet 3 "
+                          "(1 von 5 unabhängig prüfbaren Übergängen gehen nicht auf).")
+    assert not sperre.pruefe_nach_pooling(lauf)["prisma_probe"]
+    _berichte(lauf, probe="Rechenprobe des Flusses: keine Stufe vollständig erfasst.")
+    assert not sperre.pruefe_nach_pooling(lauf)["prisma_probe"]
+
+
+def test_nach_abschluss_setzt_nur_bei_allen_dreien_sauber(lauf):
+    z = review.lade_review(lauf)
+    A.setze_dirty(z, "test")
+    review.schreibe_review(lauf, z)
+    _berichte(lauf, abw=None)                                       # keine Gegenrechnung
+    ok, gruende = sperre.nach_abschluss(lauf)
+    assert not ok and any("R-metafor" in g for g in gruende)
+    assert A.ist_dirty(review.lade_review(lauf))
+    _berichte(lauf)
+    assert sperre.nach_abschluss(lauf) == (True, [])
+    assert not A.ist_dirty(review.lade_review(lauf))
+
+
+# --- HTTP ------------------------------------------------------------------
+
+def _anfrage(url, pfad, daten=None, json_typ=True):
+    kopf = {"Content-Type": "application/json"} if json_typ else \
+        {"Content-Type": "application/x-www-form-urlencoded"}
+    req = urllib.request.Request(
+        url + pfad, data=None if daten is None else json.dumps(daten).encode("utf-8"),
+        method="GET" if daten is None else "POST", headers=kopf if daten is not None else {})
+    try:
+        with urllib.request.urlopen(req, timeout=10) as a:
+            roh = a.read().decode("utf-8")
+            return a.status, (json.loads(roh) if roh.startswith("{") else roh)
+    except urllib.error.HTTPError as e:
+        roh = e.read().decode("utf-8")
+        return e.code, (json.loads(roh) if roh.startswith("{") else roh)
+
+
+@pytest.fixture
+def server(lauf, monkeypatch):
+    _volltext(monkeypatch)
+    info = review_ui.starte(lauf, None, lauf="L1", db_pfad=str(lauf / "lauf.db"),
+                            port=0, blockierend=False, log=lambda *_: None)
+    yield lauf, info["url"].rstrip("/")
+    info["server"].shutdown()
+
+
+def _args(**mehr):
+    a = {"pmcid": "PMC1111", "r": -0.54, "n": 1269, "measure_x": "MAAS",
+         "measure_y": "PSS", "source_quote": ZITAT, "reason": "Gesamtwert gedruckt"}
+    a.update(mehr)
+    return a
+
+
+def test_seite_status_liste(server):
+    lauf, url = server
+    code, seite = _anfrage(url, "/copilot")
+    assert code == 200 and "Copilot-Review" in seite and "/api/copilot/liste" in seite
+    code, st = _anfrage(url, "/api/copilot/status")
+    assert code == 200 and st["dirty"] is False and st["audit"]["ok"] and st["offene_karten"] == 0
+    code, d = _anfrage(url, "/api/copilot/liste")
+    assert code == 200 and {s["pmcid"] for s in d["studien"]} == {"PMC1111", "PMC2222"}
+    assert _anfrage(url, "/api/copilot/studie/PMC1111")[0] == 200
+    assert _anfrage(url, "/api/copilot/studie/PMC0000")[0] == 404
+    assert _anfrage(url, "/api/copilot/studie/x%27%3B--")[0] == 400
+
+
+def test_post_ohne_json_wird_abgelehnt(server):
+    lauf, url = server
+    code, d = _anfrage(url, "/api/copilot/aktion", {"tool": "exclude_study", "args": {}},
+                       json_typ=False)
+    assert code == 415 and "application/json" in d["fehler"]
+
+
+def test_karte_uebernehmen_sperrt_export_bis_abschluss(server, monkeypatch):
+    lauf, url = server
+    vorher = (lauf / "berichte" / "review.json").read_text(encoding="utf-8")
+    code, d = _anfrage(url, "/api/copilot/aktion", {"tool": "update_study_row",
+                                                    "args": _args()})
+    assert code == 200 and d["ok"]
+    karte = d["aktion"]
+    # Karte erzeugen schreibt nichts
+    assert (lauf / "berichte" / "review.json").read_text(encoding="utf-8") == vorher
+    assert _anfrage(url, "/api/copilot/aktionen")[1]["aktionen"][0]["id"] == karte["id"]
+    code, d = _anfrage(url, "/api/copilot/aktion/%s/uebernehmen" % karte["id"], {})
+    assert code == 200 and d["ok"] and d["pool_status"] == "dirty"
+    st = _anfrage(url, "/api/copilot/status")[1]
+    assert st["dirty"] and st["export_gesperrt"] and st["audit"]["eintraege"] == 1
+    # Exporte gesperrt (Abschlussdateien und Vorschau-Download)
+    assert _anfrage(url, "/abschluss/analyse.json")[0] == 409
+    assert _anfrage(url, "/api/vorschau.md")[0] == 409
+    assert _anfrage(url, "/api/vorschau.html")[0] == 409
+    # Abschluss mit Stub: Dateien passen -> wieder sauber
+    monkeypatch.setattr(review_ui, "_standard_abschluss",
+                        lambda *a, **k: _berichte_ok(lauf))
+    req = urllib.request.Request(url + "/freigeben", data=b"", method="POST")
+    with urllib.request.urlopen(req, timeout=10) as a:
+        assert a.status == 200
+    assert not _anfrage(url, "/api/copilot/status")[1]["dirty"]
+    assert _anfrage(url, "/abschluss/analyse.json")[0] == 200
+
+
+def _berichte_ok(lauf):
+    z = review.lade_review(lauf)
+    frei = [str(r["row_id"]) for r in z["zeilen"] if r.get("entscheidung") in review.FREIGABEN]
+    _berichte(lauf, usable=tuple(frei))
+    return {"ok": True}
+
+
+def test_abschluss_mit_fehlender_pruefung_bleibt_dirty(server, monkeypatch):
+    lauf, url = server
+    z = review.lade_review(lauf)
+    A.setze_dirty(z, "test")
+    review.schreibe_review(lauf, z)
+    monkeypatch.setattr(review_ui, "_standard_abschluss",
+                        lambda *a, **k: (_berichte(lauf, abw=None) or {"ok": True}))
+    req = urllib.request.Request(url + "/freigeben", data=b"", method="POST")
+    with urllib.request.urlopen(req, timeout=10) as a:
+        seite = a.read().decode("utf-8")
+    assert "bleibt gesperrt" in seite and "R-metafor" in seite
+    assert _anfrage(url, "/api/copilot/status")[1]["dirty"]
+    assert _anfrage(url, "/abschluss/analyse.json")[0] == 409
+
+
+def test_verwerfen_und_unbekannte_karte(server):
+    lauf, url = server
+    d = _anfrage(url, "/api/copilot/aktion", {"tool": "update_study_row",
+                                              "args": _args()})[1]["aktion"]
+    code, e = _anfrage(url, "/api/copilot/aktion/%s/verwerfen" % d["id"], {})
+    assert code == 200 and e["karte_status"] == "verworfen"
+    assert _anfrage(url, "/api/copilot/aktion/%s/uebernehmen" % d["id"], {})[0] == 409
+    assert _anfrage(url, "/api/copilot/aktion/abcdef123456/uebernehmen", {})[0] == 404
+    assert not _anfrage(url, "/api/copilot/status")[1]["dirty"]
+    code, e = _anfrage(url, "/api/copilot/aktion", {"tool": "update_study_row",
+                                                    "args": _args(r=5)})
+    assert code == 400 and "zwischen -1 und 1" in e["fehler"]

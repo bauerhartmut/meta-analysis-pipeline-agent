@@ -2921,8 +2921,14 @@ def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
     if d.get("dateien"):
         dateien = '<p class="dateien">%s</p>' % _esc(
             " · ".join(str(p) for p in d.get("dateien") or []))
+    warnung = ""
+    if d.get("pool_dirty"):
+        warnung = ('<p class="r-zeile" style="color:#f2cc60">Pool bleibt gesperrt '
+                   '(dirty), die Downloads sind gesperrt: %s</p>'
+                   % _esc("; ".join(str(g) for g in d["pool_dirty"])))
     inhalt = (
         '<div class="abschluss"><h1>Abschluss: gepoolt und Bericht erstellt</h1>'
+        + warnung +
         '<p class="lead">Die freigegebenen Zeilen sind gepoolt, das '
         'Literaturverzeichnis steht, der Volltext ist geschrieben. '
         'Der Server läuft weiter.</p>'
@@ -3656,6 +3662,8 @@ def _handler_klasse(lauf: _Lauf):
             Adresse waehlt aus dieser Liste, er wird nie angehaengt.
             """
             name = (name or "").strip("/")
+            if self._export_gesperrt():
+                return
             if name not in ABSCHLUSS_DATEIEN:
                 self._sende(_meldung_seite(
                     "Unbekannte Datei",
@@ -3713,8 +3721,28 @@ def _handler_klasse(lauf: _Lauf):
             self._json(daten)
 
         # --------------------------------------------------------------- GET
+        def _copilot(self, methode: str, pfad: str) -> bool:
+            if pfad != "/copilot" and not pfad.startswith("/api/copilot"):
+                return False
+            from .copilot import routen
+
+            return routen.behandle(self, lauf, methode, pfad)
+
+        def _export_gesperrt(self) -> bool:
+            """Export nur bei sauberem Pool (Copilot-Aenderungen seit dem Pooling)."""
+            from .copilot import aktionen as copilot_aktionen
+
+            gesperrt, grund = copilot_aktionen.export_gesperrt(self._zustand())
+            if gesperrt:
+                self._sende(_meldung_seite(
+                    "Export gesperrt", "<p>%s</p><p><a href=\"/\">Zurück zur "
+                    "Übersicht</a> und dort finalisieren.</p>" % html.escape(grund)), 409)
+            return gesperrt
+
         def do_GET(self):                        # noqa: N802 (HTTP-API)
             pfad = self.path.split("?")[0]
+            if self._copilot("GET", pfad):
+                return
             if pfad in ("/", "/index.html"):
                 self._sende(seite(self._zustand(), lauf.db_pfad))
                 return
@@ -3736,6 +3764,8 @@ def _handler_klasse(lauf: _Lauf):
                 return
             if pfad in ("/api/vorschau.md", "/api/vorschau.html",
                         "/api/preview.md", "/api/preview.html"):
+                if self._export_gesperrt():
+                    return
                 vorschau = _vorschau(self._zustand(), lauf.verzeichnis,
                                      lauf.db_pfad)
                 if pfad.endswith(".md"):
@@ -3763,6 +3793,8 @@ def _handler_klasse(lauf: _Lauf):
         # -------------------------------------------------------------- POST
         def do_POST(self):                       # noqa: N802 (HTTP-API)
             pfad = self.path.split("?")[0]
+            if self._copilot("POST", pfad):
+                return
             if pfad == "/entscheidung":
                 self._entscheidung(self._rumpf(), weiterleiten=True)
             elif pfad == "/api/entscheidung":
@@ -3980,6 +4012,15 @@ def _handler_klasse(lauf: _Lauf):
                             "Freigabe ueber die Review-Oberflaeche")
                 except Exception as exc:
                     lauf.log("Status nicht gespeichert: %r" % (exc,))
+            try:
+                from .copilot import sperre
+
+                sauber, gruende = sperre.nach_abschluss(lauf.verzeichnis)
+                if not sauber:
+                    lauf.log("Pool bleibt dirty: " + "; ".join(gruende))
+                    lauf.ergebnis = dict(lauf.ergebnis or {}, pool_dirty=gruende)
+            except Exception as exc:      # Anzeige-Hilfe, kein Abschluss-Gate
+                lauf.log("Pool-Status nicht geprueft: %r" % (exc,))
             self._sende(_ergebnis_seite(lauf.ergebnis))
             # Nur der externe Callback beendet den Server: danach fuehrt der
             # Aufrufer den Lauf weiter. Der Standard-Abschluss laesst ihn
