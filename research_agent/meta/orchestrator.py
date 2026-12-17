@@ -692,7 +692,7 @@ def _phrasenmuster(werte) -> Optional["re.Pattern"]:
 # Regel I (analysis/schlaf_regeln_20261216/instrument_vorregistrierung.md):
 # Veraenderungswerte verwerfen (I1), Kerninstrument (I2) und nullte Ordnung
 # (I3) je Studie bevorzugen. Geprueft wird nur der Variablentext.
-INSTRUMENTWAHL_AKTIV = False
+INSTRUMENTWAHL_AKTIV = True
 _VERAENDERUNG = re.compile(
     r"[\u0394\u2206]|\bchanges?\s+in\b|\bchange\s+scores?\b|"
     r"\bdifference\s+scores?\b|\bpre\s*[-\u2013]\s*post\b|\bfrom\s+baseline\b",

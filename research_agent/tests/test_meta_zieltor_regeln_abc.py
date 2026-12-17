@@ -264,8 +264,8 @@ def test_k2_outcome_mit_strategie_und_suchfamilie():
 
 # --- Regel I: Instrumentwahl (instrument_vorregistrierung.md) -------------
 
-def test_i_schalter_aus():
-    assert O.INSTRUMENTWAHL_AKTIV is False
+def test_i_schalter_an():
+    assert O.INSTRUMENTWAHL_AKTIV is True
 
 
 def test_i1_veraenderungsmarker_nur_im_variablentext():
