@@ -73,8 +73,22 @@ async function status() {
       'Audit: ' + (s.audit ? s.audit.eintraege : '?') + ' Eintr.' + (s.audit && s.audit.ok ? '' : ' (Kette defekt)')),
     ' ', el('span', 'badge', 'offene Karten: ' + (s.offene_karten || 0)));
   const b = $('#sperre');
-  b.style.display = s.export_gesperrt ? 'block' : 'none';
-  b.textContent = s.export_gesperrt ? s.export_hinweis + ' (auf der alten Review-Seite: Finalisieren)' : '';
+  b.textContent = '';
+  const np = s.neupoolen || {};
+  if (s.export_gesperrt) {
+    b.append(el('span', '', s.export_hinweis + ' '));
+    const kn = el('button', 'primar', np.laeuft ? 'Rechnet ...' : 'Neu poolen'); kn.disabled = !!np.laeuft;
+    kn.onclick = async () => { kn.disabled = true; const d = await api('/api/copilot/neupoolen', {}); if (!d.ok) kn.disabled = false; setTimeout(status, 1500); };
+    b.append(kn);
+  }
+  const e = np.ergebnis;
+  if (e && !np.laeuft) {
+    const t = e.ok ? ('Neu gepoolt: k = ' + zahl(e.k) + ', r = ' + zahl(e.r) + (e.sauber ? ' (Pool sauber)' : ' - bleibt gesperrt: ' + (e.gruende || []).join('; '))
+      + ((e.offene_studien || []).length ? ' | nicht im Pool (offen): ' + e.offene_studien.join(', ') : ''))
+      : ('Neu-Pooling gescheitert: ' + (e.fehler || ''));
+    b.append(el('div', e.ok && e.sauber ? 'klein' : 'fehler', t));
+  }
+  b.style.display = (s.export_gesperrt || (e && !np.laeuft)) ? 'block' : 'none';
 }
 
 async function liste() {

@@ -269,3 +269,63 @@ def test_verwerfen_und_unbekannte_karte(server):
     code, e = _anfrage(url, "/api/copilot/aktion", {"tool": "update_study_row",
                                                     "args": _args(r=5)})
     assert code == 400 and "zwischen -1 und 1" in e["fehler"]
+
+
+# --- Neu-Pooling -------------------------------------------------------------
+
+def test_neupoolen_eingaben_und_freigaben(tmp_path):
+    from research_agent.meta.copilot import neupoolen as N
+    b = tmp_path / "berichte"
+    b.mkdir()
+    (b / "lauf.json").write_text(json.dumps({
+        "topic": "T", "forschungsfrage": "F", "pico": {"population": "p"},
+        "query": "q", "query_quelle": "projekt", "exportiert": 2,
+        "suche": {"q1": {"treffer_gesamt": 3}, "q2": None,
+                  "ueberschneidung": 0, "nach_deduplizierung": 2},
+        "datenbank": "epmc", "abgerufen": "heute", "treffer_gesamt": 3,
+        "kandidaten": [{"pmcid": "PMC1", "title": "A", "abstract": "B"},
+                       {"pmcid": "PMC2", "title": "C", "abstract": "D"}],
+        "gatekeeper": [{"pmcid": "PMC1", "vorpruefung": "pruefen", "befund": "",
+                        "eingeschlossen": True, "anzahl_treffer": 1}],
+        "modellaufrufe_gesamt": 7, "tokens_gesamt": 9, "retries": [], "protokoll": "x"}),
+        encoding="utf-8")
+    (b / "lauf_ergebnis.json").write_text(json.dumps(
+        {"eingeschlossen": 1, "geeignet": 1}), encoding="utf-8")
+    (b / "begriffe.json").write_text("{}", encoding="utf-8")
+    ein = N._eingaben(b)
+    assert ein["quellen"] == {"pmc:PMC1": "A B", "pmc:PMC2": "C D"}
+    assert ein["geprueft"][0]["vorpruefung"] == "pruefen" and len(ein["kandidaten"]) == 2
+    assert ein["stats"] == {"total_calls": 7, "total_tokens": 9}
+    z = {"zeilen": [{"row_id": "a", "entscheidung": review.OFFEN},
+                    {"row_id": "b", "entscheidung": review.FREIGEGEBEN}]}
+    assert N._entscheidungen(z)["a"]["entscheidung"] == review.OFFEN
+    sicher = N._sichere(b)
+    assert (sicher / "lauf.json").exists() and sicher.parent == b
+
+
+def test_neupoolen_endpunkt_status_und_sperre(server, monkeypatch):
+    import threading
+    from research_agent.meta.copilot import neupoolen as N
+    lauf, url = server
+    frei, los = threading.Event(), threading.Event()
+
+    def stub(verz, db, **kw):
+        los.set()
+        frei.wait(5)
+        return {"ok": True, "sauber": True, "gruende": [], "k": 9, "r": -0.48,
+                "offene_studien": []}
+
+    monkeypatch.setattr(N, "neu_poolen", stub)
+    monkeypatch.setattr(N, "laeuft", lambda: los.is_set() and not frei.is_set())
+    code, d = _anfrage(url, "/api/copilot/neupoolen", {})
+    assert code == 202 and d["ok"]
+    assert los.wait(5)
+    assert _anfrage(url, "/api/copilot/neupoolen", {})[0] == 409     # parallel gesperrt
+    assert _anfrage(url, "/api/copilot/status")[1]["neupoolen"]["laeuft"] is True
+    frei.set()
+    for _ in range(50):
+        st = _anfrage(url, "/api/copilot/status")[1]["neupoolen"]
+        if st["ergebnis"]:
+            break
+        time.sleep(0.1)
+    assert st["ergebnis"]["k"] == 9 and st["laeuft"] is False

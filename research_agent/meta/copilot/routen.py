@@ -14,7 +14,8 @@ from urllib.parse import unquote
 
 from .. import review
 from . import aktionen as A
-from . import copilot_ui, kontext
+from . import copilot_ui, kontext, neupoolen
+import threading
 from .audit import AuditLog
 
 _AKTION = re.compile(r"/api/copilot/aktion/([0-9a-f]{6,64})/(uebernehmen|verwerfen)")
@@ -24,7 +25,8 @@ _STUDIE = re.compile(r"PMC\d{4,9}")
 def _zust(lauf) -> dict:
     z = getattr(lauf, "_copilot", None)
     if z is None:
-        z = {"speicher": A.AktionsSpeicher(), "audit": AuditLog(lauf.verzeichnis)}
+        z = {"speicher": A.AktionsSpeicher(), "audit": AuditLog(lauf.verzeichnis),
+             "neu": {"laeuft": False, "ergebnis": None}}
         lauf._copilot = z
     return z
 
@@ -38,7 +40,26 @@ def _status(lauf) -> dict:
             "export_gesperrt": gesperrt, "export_hinweis": grund,
             "audit": {"ok": ok, "grund": audit_grund, "eintraege": anzahl,
                       "letzter_hash": letzter},
-            "offene_karten": len(_zust(lauf)["speicher"].offene())}
+            "offene_karten": len(_zust(lauf)["speicher"].offene()),
+            "neupoolen": dict(_zust(lauf)["neu"], laeuft=neupoolen.laeuft())}
+
+
+def _starte_neupoolen(lauf) -> tuple:
+    z = _zust(lauf)["neu"]
+    if neupoolen.laeuft() or z["laeuft"]:
+        return {"ok": False, "fehler": "Neu-Pooling laeuft bereits"}, 409
+    z.update(laeuft=True, ergebnis=None)
+
+    def arbeit():
+        try:
+            z["ergebnis"] = neupoolen.neu_poolen(lauf.verzeichnis, lauf.db_pfad)
+        except Exception as exc:       # noqa: BLE001 - Status statt Absturz
+            z["ergebnis"] = {"ok": False, "fehler": repr(exc)}
+        finally:
+            z["laeuft"] = False
+
+    threading.Thread(target=arbeit, daemon=True).start()
+    return {"ok": True, "gestartet": True}, 202
 
 
 def _db_protokoll(lauf):
@@ -92,6 +113,10 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
             h._json(erg, 400)
             return True
         h._json({"ok": True, "aktion": z["speicher"].lege_ab(erg["aktion"])})
+        return True
+    if pfad == "/api/copilot/neupoolen":
+        antwort, code = _starte_neupoolen(lauf)
+        h._json(antwort, code)
         return True
     if pfad == "/api/copilot/vorschlag":
         erg = A.schreibe_vorschlag(lauf.verzeichnis, h._rumpf())
