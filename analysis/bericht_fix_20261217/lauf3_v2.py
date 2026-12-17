@@ -56,8 +56,8 @@ def main(db_kopie: str):
         % (commit, alt["status"], len(alt["blockers"]), len(alt["warnings"]),
            neu["status"], len(neu["blockers"]), len(neu["warnings"])))
     zeilen = text.split("\n")
-    # Hinweis direkt unter Titel und Untertitel (Zeilen 0-2).
-    zeilen[3:3] = [hinweis, ""]
+    # Hinweis unter Titel, Untertitel und Leerzeile (Zeilen 0-3).
+    zeilen[4:4] = [hinweis, ""]
     if ZIEL.exists():
         raise SystemExit(f"{ZIEL} existiert schon - nicht ueberschrieben.")
     ZIEL.write_text("\n".join(zeilen), encoding="utf-8")
