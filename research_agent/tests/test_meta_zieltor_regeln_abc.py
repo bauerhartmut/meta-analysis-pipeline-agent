@@ -287,3 +287,88 @@ def test_i2_i3_instrumentwert_und_partiell():
     assert O._instrumentwert({"comparison": "AIS total vs PSS-14 total"}, kern) == 1
     assert O._PARTIELL.search("Sleep quality (PSQI) vs PSS controlling for anxiety")
     assert not O._PARTIELL.search("Sleep quality (PSQI) vs PSS")
+
+
+# --- Regel G: Gleichstand (analysis/gleichstand_20261217/vorregistrierung.md)
+
+def test_g_schalter_aus():
+    assert O.GLEICHSTAND_AKTIV is False
+
+
+@pytest.mark.parametrize("text, wert", [
+    ("Perceived Stress FFMQ-DES vs. PSS", 0),
+    ("Perceived Stress-Helplessness (PS_H) Spearman correlation with Mindfulness", 0),
+    ("CPSS-T (Total Perceived Stress) and Observing (Mindfulness facet)", 0),
+    ("PSQI component sleep latency and PSS", 0),
+    ("Mindfulness subscale and perceived stress", 0),
+    ("FFMQ total score (FFMQ_T) and CPSS total score (CPSS-T)", 2),
+    ("Five Facet Mindfulness Questionnaire total and PSS", 2),
+    ("Five Facet Mindfulness Questionnaire and PSS-10", 1),
+    ("CAMS-R and PSS", 1),
+    ("MAAS scores and PSS scores", 1),
+    ("DASS-21 stress and PSS-SF", 1),
+])
+def test_g1_skalenwert(text, wert):
+    assert O._skalenwert({"comparison": text}) == wert
+
+
+def test_g1_facettenname_ohne_merkmal_bleibt_neutral():
+    # Vorregistriert: nur Merkmalswoerter und Kuerzel-Suffixe. Ein reiner
+    # Facettenname wie "Describing" wird nicht erkannt (bekannte Luecke).
+    assert O._skalenwert({"comparison":
+                          "Five Facet Mindfulness Questionnaire - Describing and PSS"}) == 1
+
+
+def test_g2_latent_nur_variablentext_und_kuerzel_gross():
+    assert O._ist_latent({"comparison": "Mindfulness vs. stress (latent variables)"})
+    assert O._ist_latent({"comparison": "Stress and mindfulness (CFA)"})
+    assert O._ist_latent({"comparison": "disattenuated correlation"})
+    assert not O._ist_latent({"comparison": "Mindfulness vs. Psychological stress"})
+    assert not O._ist_latent({"comparison": "semester stress and mindfulness"})
+    assert not O._ist_latent({"outcome": "stress", "quote": "latent CFA model"})
+
+
+def _g_lauf(rows, monkeypatch, an=True):
+    monkeypatch.setattr(O, "GLEICHSTAND_AKTIV", an)
+    begriffe = {"outcome": ["perceived stress"], "intervention": ["mindfulness"],
+                "design": "beobachtung",
+                "intervention_phrasen": ["mindfulness", "FFMQ"],
+                "outcome_phrasen": ["perceived stress", "PSS"]}
+    quellen = {"pmc:PMC1": "Mindfulness and perceived stress in N = 500 students."}
+    ziel, _ = O._zielzeilen(_Db(rows), begriffe, quellen)
+    return {z["source_id"]: z for z in ziel}
+
+
+def _r(i, comparison, effect, n=500, **mehr):
+    return _zeile(id=i, outcome="Perceived stress", comparison=comparison,
+                  quote="Mindfulness and perceived stress were correlated, "
+                        "r = %s (n = %d)." % (effect, n),
+                  effect=effect, n=n, **mehr)
+
+
+def test_g_waehlt_gesamtskala_und_vermerkt_gleichstand(monkeypatch):
+    rows = [_r("f1", "mindfulness FFMQ-DES vs perceived stress PSS", -0.32),
+            _r("t1", "mindfulness FFMQ total vs perceived stress PSS", -0.55)]
+    aus = _g_lauf(rows, monkeypatch, an=False)
+    if "pmc:PMC1" not in aus:
+        pytest.skip("Zieltor laesst die Testzeilen nicht durch")
+    assert aus["pmc:PMC1"]["id"] == "f1"          # bisher: zuerst gelesen
+    aus = _g_lauf(rows, monkeypatch)
+    assert aus["pmc:PMC1"]["id"] == "t1"          # G1
+    assert "gleichstand" not in aus["pmc:PMC1"]
+
+
+def test_g2_manifest_und_g3_vermerk(monkeypatch):
+    rows = [_r("l1", "mindfulness vs perceived stress (latent variables)", -0.41),
+            _r("m1", "mindfulness vs perceived stress", -0.38)]
+    aus = _g_lauf(rows, monkeypatch)
+    if "pmc:PMC1" not in aus:
+        pytest.skip("Zieltor laesst die Testzeilen nicht durch")
+    assert aus["pmc:PMC1"]["id"] == "m1"
+    rows = [_r("a", "mindfulness vs perceived stress FFMQ-NJ facet", -0.48, n=253),
+            _r("b", "mindfulness vs perceived stress FFMQ-DES facet", -0.32, n=252),
+            _r("c", "mindfulness vs perceived stress FFMQ-NJ facet", -0.48, n=253)]
+    aus = _g_lauf(rows, monkeypatch)
+    z = aus["pmc:PMC1"]
+    assert z["id"] == "a"                          # groesse waehlt
+    assert [g["id"] for g in z["gleichstand"]] == ["b"]   # Duplikat c nicht

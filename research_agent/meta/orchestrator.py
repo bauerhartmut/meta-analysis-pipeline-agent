@@ -722,6 +722,44 @@ def _instrumentwert(row: Dict, kern: List["re.Pattern"]) -> int:
     return sum(1 for m in kern if m.search(text))
 
 
+# Regel G (analysis/gleichstand_20261217/vorregistrierung.md): wo Regel I
+# gleichsteht, Gesamtskala vor Teilskala (G1) und manifest vor latent (G2);
+# verbleibende inhaltliche Gleichstaende werden vermerkt, nicht entschieden
+# (G3). Geprueft wird nur der Variablentext.
+GLEICHSTAND_AKTIV = False
+_TEILSKALA_WORT = re.compile(
+    r"\bsub-?scales?\b|(?<!five )(?<!five-)\bfacets?\b|\bdimensions?\b|"
+    r"\bdomains?\b|\bcomponents?\b", re.I)
+_SKALA_SUFFIX = re.compile(r"\b[A-Z]{2,}[-_]([A-Z]{1,4})\b")
+_GESAMT_SUFFIX = {"T", "TOT"}
+_KEINE_TEILSKALA_SUFFIX = {"T", "TOT", "R", "SF"}
+_GESAMT_WORT = re.compile(r"\btotal\b|\boverall\b|\bglobal\b|\bcomposite\b|"
+                          r"\bsum\s+score\b", re.I)
+_LATENT = re.compile(r"\blatent\b|\bstructural(?:\s+equation)?\s+model|"
+                     r"disattenuat|\bcorrected\s+for\s+(?:attenuation|unreliability)",
+                     re.I)
+_LATENT_KUERZEL = re.compile(r"\bCFA\b|\bSEM\b")
+GLEICHSTAND_R_DIFFERENZ = 0.005
+
+
+def _skalenwert(row: Dict) -> int:
+    """G1: 0 Teilskala, 1 neutral, 2 Gesamtskala (Mischfall gilt als 0)."""
+    text = _variablentext(row)
+    suffixe = [m.group(1) for m in _SKALA_SUFFIX.finditer(text)]
+    if _TEILSKALA_WORT.search(text) or any(
+            x not in _KEINE_TEILSKALA_SUFFIX for x in suffixe):
+        return 0
+    if _GESAMT_WORT.search(text) or any(x in _GESAMT_SUFFIX for x in suffixe):
+        return 2
+    return 1
+
+
+def _ist_latent(row: Dict) -> bool:
+    """G2: latente Korrelation laut Variablentext."""
+    text = _variablentext(row)
+    return bool(_LATENT.search(text) or _LATENT_KUERZEL.search(text))
+
+
 def _phrasen(begriffe: Optional[Dict], feld: str) -> Optional["re.Pattern"]:
     if not KONSTRUKT_PHRASEN_AKTIV or not begriffe:
         return None
@@ -1159,10 +1197,21 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         einig = 0 if int(row.get("disputed") or 0) else 1
         if INSTRUMENTWAHL_AKTIV and beobachtend:
             # Regel I2/I3: Kerninstrument, dann nullte Ordnung (PMC10594478).
+            if GLEICHSTAND_AKTIV:
+                # Regel G1/G2 nur innerhalb gleichen I-Rangs.
+                return inhalt(row) + (direkt, groesse)
             return (einig, _instrumentwert(row, kern),
                     0 if _PARTIELL.search(_variablentext(row)) else 1,
                     direkt, groesse)
         return (einig, direkt, groesse)
+
+    def inhalt(row: dict):
+        # Inhaltliche Rangteile; nur sie entscheiden, ob ein Gleichstand
+        # vorliegt (G3). direkt und groesse waehlen nur den Gewinner.
+        return (0 if int(row.get("disputed") or 0) else 1,
+                _instrumentwert(row, kern),
+                0 if _PARTIELL.search(_variablentext(row)) else 1,
+                _skalenwert(row), 0 if _ist_latent(row) else 1)
 
     kern = _kerninstrumente(begriffe) if INSTRUMENTWAHL_AKTIV else []
 
@@ -1172,6 +1221,27 @@ def _zielzeilen(db, begriffe: Dict[str, List[str]],
         alt = beste.get(quelle)
         if alt is None or rang(row) > rang(alt):
             beste[quelle] = row
+    if GLEICHSTAND_AKTIV and INSTRUMENTWAHL_AKTIV and beobachtend:
+        # Regel G3: gleicher Inhaltsrang, anderes r -> vermerken, nicht waehlen.
+        for quelle, sieger in list(beste.items()):
+            schluessel = inhalt(sieger)
+            try:
+                r_sieger = float(sieger.get("effect"))
+            except (TypeError, ValueError):
+                continue
+            alternativen = []
+            for row in kandidaten:
+                if (row is sieger or (row.get("source_id") or "") != quelle
+                        or inhalt(row) != schluessel):
+                    continue
+                try:
+                    r_alt = float(row.get("effect"))
+                except (TypeError, ValueError):
+                    continue
+                if abs(r_alt - r_sieger) > GLEICHSTAND_R_DIFFERENZ:
+                    alternativen.append({"id": row.get("id"), "effect": r_alt})
+            if alternativen:
+                beste[quelle] = dict(sieger, gleichstand=alternativen)
     return list(beste.values()), verworfen
 
 
