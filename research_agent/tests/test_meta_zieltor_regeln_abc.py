@@ -376,8 +376,8 @@ def test_g2_manifest_und_g3_vermerk(monkeypatch):
 
 # --- Regel V: nur Vermerk (analysis/gleichstand_20261217/vorregistrierung_vermerk.md)
 
-def test_v_schalter_aus():
-    assert O.GLEICHSTAND_VERMERK_AKTIV is False
+def test_v_schalter_an():
+    assert O.GLEICHSTAND_VERMERK_AKTIV is True
 
 
 def _v_lauf(rows, monkeypatch, an):

@@ -743,7 +743,7 @@ GLEICHSTAND_R_DIFFERENZ = 0.005
 # Regel V (analysis/gleichstand_20261217/vorregistrierung_vermerk.md): nur
 # Vermerk, keine Umwahl. Schluessel nur aus Regel I (einig, Instrumentwert,
 # nullte Ordnung); die Wahl der Zeile bleibt unveraendert.
-GLEICHSTAND_VERMERK_AKTIV = False
+GLEICHSTAND_VERMERK_AKTIV = True
 
 
 def _skalenwert(row: Dict) -> int:
