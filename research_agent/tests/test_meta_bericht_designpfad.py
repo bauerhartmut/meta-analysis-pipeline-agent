@@ -181,3 +181,18 @@ def test_gatekeeper_ohne_vorpruefung_gibt_keine_nullen():
     lauf["gatekeeper"] = [{"pmcid": "PMC1"}, {"pmcid": "PMC2"}]
     text = M.manuskript_text(_prisma_analyse(), lauf, {}, "", "", _PICO)
     assert "| Volltexte lokal geprüft | nicht erfasst |" in text
+
+
+def test_praediktionsintervall_auf_r_skala_und_i2_beschriftet():
+    a = _analyse("beobachtung")
+    a["pool_reml"].update({"pi_low": 0.24282938713109753,
+                           "pi_high": 0.5397365205525768, "i2": 73.554})
+    abgleich = {"max_abweichung": 1e-7,
+                "r": {"I2_metafor": 79.380, "version": "5.2.1"}}
+    text = M.manuskript_text(a, _lauf(), abgleich, "", "", _PICO)
+    assert ("95 %-Prädiktionsintervall, zurück nach r (tanh): 0,238 bis "
+            "0,493 (z-Skala: 0,243 bis 0,540)") in text
+    assert "Prädiktionsintervall r 0,238 bis 0,493" in text
+    assert ("I² = 73,6 % (Q-basiert, (Q − df)/Q), 79,4 % nach R `metafor` "
+            "(τ²-basiert, REML)") in text
+    assert "Prediction Interval" not in text

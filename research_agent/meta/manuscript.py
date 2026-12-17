@@ -505,6 +505,22 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     outcome = _umlaute(_pico_wert(pico, "outcome", "outcomes", "endpoint"))
 
     mit_r = bool(abgleich.get("max_abweichung") is not None)
+    # Zwei I²-Definitionen: der Harness rechnet I² aus Q ((Q - df)/Q), R
+    # `metafor` aus tau² (REML). Beide stehen beschriftet nebeneinander.
+    r_block = abgleich.get("r") if isinstance(abgleich.get("r"), dict) else {}
+    i2_metafor = r_block.get("I2_metafor", r_block.get("I2"))
+
+    def i2_satz() -> str:
+        text = f"I² = {_komma(pool.get('i2'), 1)} % (Q-basiert, (Q − df)/Q)"
+        if i2_metafor is not None:
+            text += (f", {_komma(i2_metafor, 1)} % nach R `metafor` "
+                     "(τ²-basiert, REML)")
+        return text
+
+    def tanh_oder_none(wert):
+        return None if wert is None else math.tanh(float(wert))
+    pi_r = (tanh_oder_none(pool.get("pi_low")),
+            tanh_oder_none(pool.get("pi_high")))
     ohne_analyse = not analyse
 
     # ---------------------------------------------------------------- Titel
@@ -565,8 +581,9 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
               f"**{_komma(pool.get('pooled'), 3)}**; zurück nach r: "
               f"**{_komma(pool_r.get('r'), 3)}** (95 %-KI "
               f"{_komma(pool_r.get('hksj_low'), 3)} bis "
-              f"{_komma(pool_r.get('hksj_high'), 3)}; HKSJ), "
-              f"I² = {_komma(pool.get('i2'), 1)} %, "
+              f"{_komma(pool_r.get('hksj_high'), 3)}; HKSJ; 95 %-"
+              f"Prädiktionsintervall r {_komma(pi_r[0], 3)} bis "
+              f"{_komma(pi_r[1], 3)}), " + i2_satz() + ", "
               f"τ² = {_komma(pool.get('tau2_reml'), 4)} (z-Skala).", ""]
     elif k:
         z += [f"**Ergebnisse.** {len(eingeschlossen) or '-'} Studien wurden "
@@ -574,7 +591,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
               f"gepoolte Effekt beträgt **{_komma(pool.get('pooled'), 3)}** "
               f"(95 %-KI {_komma(pool.get('hksj_low'), 3)} bis "
               f"{_komma(pool.get('hksj_high'), 3)}; HKSJ), "
-              f"I² = {_komma(pool.get('i2'), 1)} %, "
+              + i2_satz() + ", "
               f"τ² = {_komma(pool.get('tau2_reml'), 4)}."
               + (f" Auf der ln(OR)-Skala: {_komma(lnor.get('pooled'), 3)} "
                  f"(95 %-KI {_komma(lnor.get('hksj_low'), 3)} bis "
@@ -919,11 +936,15 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
               f"bis {_komma(pool.get('ci_high'), 4)}.",
               f"- τ² = {_komma(pool.get('tau2_reml'), 4)}, "
               f"τ = {_komma(pool.get('tau'), 4)}, "
-              f"I² = {_komma(pool.get('i2'), 1)} %, "
+              + i2_satz() + ", "
               f"Q = {_komma(pool.get('q'), 3)} (df = {_num(pool.get('df'), 0)}, "
               f"p = {_num(pool.get('p_q'), 4)}).",
-              f"- Prediction Interval: {_komma(pool.get('pi_low'), 3)} bis "
-              f"{_komma(pool.get('pi_high'), 3)}."]
+              (f"- 95 %-Prädiktionsintervall, zurück nach r (tanh): "
+               f"{_komma(pi_r[0], 3)} bis {_komma(pi_r[1], 3)} "
+               f"(z-Skala: {_komma(pool.get('pi_low'), 3)} bis "
+               f"{_komma(pool.get('pi_high'), 3)})." if beob else
+               f"- Prediction Interval: {_komma(pool.get('pi_low'), 3)} bis "
+               f"{_komma(pool.get('pi_high'), 3)}.")]
         if lnor and lnor.get("pooled") is not None:
             z.append(f"- Zweite Skala (ln(OR), REML): "
                      f"{_komma(lnor.get('pooled'), 4)}, 95 %-KI "
@@ -939,7 +960,7 @@ def manuskript_text(analyse: dict, lauf: dict, abgleich: dict,
     # --------------------------------------- 3.4 Heterogenitaet, Bias, LOO
     z += ["### 3.4 Heterogenität, Sensitivität und Publikationsbias", ""]
     if pool.get("pooled") is not None:
-        z += [f"I² = {_komma(pool.get('i2'), 1)} %, "
+        z += [i2_satz() + ", "
               f"τ² = {_komma(pool.get('tau2_reml'), 4)}. Egger-Test: "
               + (f"Intercept {_komma(egger.get('intercept'), 3)}, "
                  f"t = {_komma(egger.get('t'), 3)}, "
