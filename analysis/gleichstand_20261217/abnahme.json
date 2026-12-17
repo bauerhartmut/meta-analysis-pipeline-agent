@@ -1,0 +1,1151 @@
+{
+ "A1": {
+  "zieltor_studien": 10,
+  "basis_reproduziert": true,
+  "basis_abweichungen": {},
+  "review_studien": 9,
+  "umgewaehlt": {},
+  "verloren": [],
+  "gleichstaende": {
+   "pmc:PMC8516329": {
+    "id": "c7a3386aa929",
+    "r": -0.321,
+    "n": 524,
+    "variablentext": "Perceived Stress FFMQ-DES vs. PSS",
+    "skalenwert": 0,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "8150f12505a0",
+      "effect": -0.367
+     },
+     {
+      "id": "af9057012231",
+      "effect": -0.483
+     },
+     {
+      "id": "bce541bb4a0c",
+      "effect": -0.182
+     },
+     {
+      "id": "84fcd3abb843",
+      "effect": -0.367
+     },
+     {
+      "id": "2e4724bc0393",
+      "effect": -0.483
+     },
+     {
+      "id": "504bc1c02933",
+      "effect": -0.182
+     }
+    ]
+   },
+   "pmc:PMC9257563": {
+    "id": "f8e93a7fc0af",
+    "r": -0.029,
+    "n": 524,
+    "variablentext": "Perceived Stress FFMQ-OBS vs PSS",
+    "skalenwert": 0,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "c22649a44828",
+      "effect": -0.321
+     },
+     {
+      "id": "1be16b863a3d",
+      "effect": -0.483
+     },
+     {
+      "id": "47cfcee0a427",
+      "effect": -0.182
+     },
+     {
+      "id": "0bd055dfe5bb",
+      "effect": -0.367
+     },
+     {
+      "id": "89d3816c2f87",
+      "effect": -0.321
+     },
+     {
+      "id": "fa275a2eb453",
+      "effect": -0.483
+     },
+     {
+      "id": "dd7d964623c0",
+      "effect": -0.182
+     },
+     {
+      "id": "9e83310ef82b",
+      "effect": -0.367
+     }
+    ]
+   },
+   "pmc:PMC13645706": {
+    "id": "f04c4a2e59e1",
+    "r": -0.54,
+    "n": 1269,
+    "variablentext": "Perceived Stress–Helplessness (PS_H) Spearman correlation with Mindfulness",
+    "skalenwert": 0,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "9229c47ab7cb",
+      "effect": -0.7
+     },
+     {
+      "id": "fd27d07a9fcb",
+      "effect": -0.7
+     }
+    ]
+   },
+   "pmc:PMC13506468": {
+    "id": "1a102c28072b",
+    "r": -0.39,
+    "n": 253,
+    "variablentext": "Perceived stress Nonreactive mindfulness",
+    "skalenwert": 1,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "d26e58ddbcd2",
+      "effect": -0.44
+     }
+    ]
+   }
+  },
+  "in_review_umgewaehlt": [],
+  "klassifikation_m3": [
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "c7a3386aa929",
+    "r": -0.321,
+    "variablentext": "Perceived Stress FFMQ-DES vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "8150f12505a0",
+    "r": -0.367,
+    "variablentext": "Perceived Stress FFMQ-AWA vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "af9057012231",
+    "r": -0.483,
+    "variablentext": "Perceived Stress FFMQ-NJ vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "bce541bb4a0c",
+    "r": -0.182,
+    "variablentext": "Perceived Stress FFMQ-NR vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "87d611cf3665",
+    "r": -0.321,
+    "variablentext": "wahrgenommener Stress FFMQ-DES vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "84fcd3abb843",
+    "r": -0.367,
+    "variablentext": "wahrgenommener Stress FFMQ-AWA vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "2e4724bc0393",
+    "r": -0.483,
+    "variablentext": "wahrgenommener Stress FFMQ-NJ vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC8516329",
+    "id": "504bc1c02933",
+    "r": -0.182,
+    "variablentext": "wahrgenommener Stress FFMQ-NR vs. PSS",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13645706",
+    "id": "9229c47ab7cb",
+    "r": -0.7,
+    "variablentext": "Perceived Stress–Self-Efficacy (PS_SE) Spearman correlation with Mindfulness",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13645706",
+    "id": "f04c4a2e59e1",
+    "r": -0.54,
+    "variablentext": "Perceived Stress–Helplessness (PS_H) Spearman correlation with Mindfulness",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13645706",
+    "id": "fd27d07a9fcb",
+    "r": -0.7,
+    "variablentext": "Perceived Stress–Self-Efficacy (PS_SE) and Mindfulness Spearman correlation between PS_SE and Mindfulness",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13645706",
+    "id": "c27da77b22d7",
+    "r": -0.54,
+    "variablentext": "Perceived Stress–Helplessness (PS_H) and Mindfulness Spearman correlation between PS_H and Mindfulness",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13856045",
+    "id": "23b4ff6536ad",
+    "r": -0.411,
+    "variablentext": "Psychological stress Mindfulness vs. Psychological stress (latent variables)",
+    "skalenwert": 1,
+    "latent": true
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "1f0c4196b995",
+    "r": -0.83,
+    "variablentext": "Perceived Stress Correlation between FFMQ total score (FFMQ_T) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "c927d7fea4f4",
+    "r": -0.53,
+    "variablentext": "Perceived Stress Correlation between Perceived Stress dimension (2–1 Global) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "1317b8868c45",
+    "r": -0.85,
+    "variablentext": "Perceived Stress Correlation between Mental Suboptimal Health dimension (2–3 Mental) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "ecc00133ef1e",
+    "r": -0.78,
+    "variablentext": "Perceived Stress Correlation between Social Suboptimal Health dimension (2–4 Social) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "fd65c3fd55ba",
+    "r": -0.85,
+    "variablentext": "Perceived Stress Correlation between Total Suboptimal Health score (2–5 SHMS-T) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "f9eee9a58a12",
+    "r": -0.43,
+    "variablentext": "Perceived Stress Correlation between Observing facet (3–1 Observing) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "ab40334bcccf",
+    "r": -0.64,
+    "variablentext": "Perceived Stress Correlation between Describing facet (3–2 Describing) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "295bcd17299b",
+    "r": -0.76,
+    "variablentext": "Perceived Stress Correlation between Acting with awareness facet (3–3 Acting with awareness) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "2c5d2292572a",
+    "r": -0.46,
+    "variablentext": "Perceived Stress Correlation between Non-judging facet (3–4 Non-judging) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "1ddcdb2c731c",
+    "r": -0.3,
+    "variablentext": "Perceived Stress Correlation between Non-reacting facet (3–5 Non-reacting) and CPSS total score (1–3 CPSS-T)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "a01478ce10d6",
+    "r": -0.85,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Mental (Mental Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "f4d0136988be",
+    "r": -0.75,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Physical (Physical Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "8d37f9c2805d",
+    "r": -0.78,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Social (Social Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "f01ce99cf3bb",
+    "r": -0.85,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and SHMS-T (Total Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "72d3410b56b6",
+    "r": -0.43,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Observing (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "0c6d3fe7e533",
+    "r": -0.64,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Describing (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "829b1b4c54a3",
+    "r": -0.76,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Acting with awareness (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "eb922276b613",
+    "r": -0.46,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Non-judging (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "8140fe63245b",
+    "r": -0.3,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Non-reacting (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "4a9e1fe506c4",
+    "r": -0.83,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and FFMQ_T (Total Mindfulness)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "a36c2e5b64f4",
+    "r": -0.85,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Mental (Psychological Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "297f253d12e7",
+    "r": -0.75,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Physical (Physiological Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "6d9c6dae9ec5",
+    "r": -0.78,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Social (Social Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "4fd465fb6620",
+    "r": -0.85,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and SHMS-T (Total Suboptimal Health)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "9bb352135d11",
+    "r": -0.43,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Observing (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "31328475aaf4",
+    "r": -0.64,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Describing (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "4c9c9b3983c7",
+    "r": -0.76,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Acting with awareness (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "878a20125583",
+    "r": -0.46,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Non-judging (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "22f105145aec",
+    "r": -0.3,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and Non-reacting (Mindfulness facet)",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10987724",
+    "id": "754530fb0724",
+    "r": -0.83,
+    "variablentext": "Perceived Stress Correlation between CPSS-T (Total Perceived Stress) and FFMQ_T (Total Mindfulness)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13506468",
+    "id": "4d64aaaa3494",
+    "r": -0.44,
+    "variablentext": "Perceived stress Nonreactive mindfulness (CFA covariance/correlation)",
+    "skalenwert": 1,
+    "latent": true
+   }
+  ],
+  "verteilung_m4": {
+   "zeilen_r": 178,
+   "skalenwert_0": 54,
+   "skalenwert_1": 91,
+   "skalenwert_2": 33,
+   "latent": 2
+  },
+  "entwurfsfaelle": {
+   "pmc:PMC13856045": {
+    "vorher": {
+     "id": "51a8d3d03db2",
+     "r": -0.381,
+     "n": 1169,
+     "variablentext": "Psychological stress Mindfulness vs. Psychological stress",
+     "skalenwert": 1,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "51a8d3d03db2",
+     "r": -0.381,
+     "n": 1169,
+     "variablentext": "Psychological stress Mindfulness vs. Psychological stress",
+     "skalenwert": 1,
+     "latent": false,
+     "gleichstand": null
+    }
+   },
+   "pmc:PMC10987724": {
+    "vorher": {
+     "id": "1f0c4196b995",
+     "r": -0.83,
+     "n": 173,
+     "variablentext": "Perceived Stress Correlation between FFMQ total score (FFMQ_T) and CPSS total score (1–3 CPSS-T)",
+     "skalenwert": 2,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "1f0c4196b995",
+     "r": -0.83,
+     "n": 173,
+     "variablentext": "Perceived Stress Correlation between FFMQ total score (FFMQ_T) and CPSS total score (1–3 CPSS-T)",
+     "skalenwert": 2,
+     "latent": false,
+     "gleichstand": null
+    }
+   },
+   "pmc:PMC8516329": {
+    "vorher": {
+     "id": "c7a3386aa929",
+     "r": -0.321,
+     "n": 524,
+     "variablentext": "Perceived Stress FFMQ-DES vs. PSS",
+     "skalenwert": 0,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "c7a3386aa929",
+     "r": -0.321,
+     "n": 524,
+     "variablentext": "Perceived Stress FFMQ-DES vs. PSS",
+     "skalenwert": 0,
+     "latent": false,
+     "gleichstand": [
+      {
+       "id": "8150f12505a0",
+       "effect": -0.367
+      },
+      {
+       "id": "af9057012231",
+       "effect": -0.483
+      },
+      {
+       "id": "bce541bb4a0c",
+       "effect": -0.182
+      },
+      {
+       "id": "84fcd3abb843",
+       "effect": -0.367
+      },
+      {
+       "id": "2e4724bc0393",
+       "effect": -0.483
+      },
+      {
+       "id": "504bc1c02933",
+       "effect": -0.182
+      }
+     ]
+    }
+   },
+   "pmc:PMC13645706": {
+    "vorher": {
+     "id": "f04c4a2e59e1",
+     "r": -0.54,
+     "n": 1269,
+     "variablentext": "Perceived Stress–Helplessness (PS_H) Spearman correlation with Mindfulness",
+     "skalenwert": 0,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "f04c4a2e59e1",
+     "r": -0.54,
+     "n": 1269,
+     "variablentext": "Perceived Stress–Helplessness (PS_H) Spearman correlation with Mindfulness",
+     "skalenwert": 0,
+     "latent": false,
+     "gleichstand": [
+      {
+       "id": "9229c47ab7cb",
+       "effect": -0.7
+      },
+      {
+       "id": "fd27d07a9fcb",
+       "effect": -0.7
+      }
+     ]
+    }
+   },
+   "pmc:PMC13506468": {
+    "vorher": {
+     "id": "1a102c28072b",
+     "r": -0.39,
+     "n": 253,
+     "variablentext": "Perceived stress Nonreactive mindfulness",
+     "skalenwert": 1,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "1a102c28072b",
+     "r": -0.39,
+     "n": 253,
+     "variablentext": "Perceived stress Nonreactive mindfulness",
+     "skalenwert": 1,
+     "latent": false,
+     "gleichstand": [
+      {
+       "id": "d26e58ddbcd2",
+       "effect": -0.44
+      }
+     ]
+    }
+   }
+  }
+ },
+ "S3": {
+  "zieltor_studien": 20,
+  "basis_reproduziert": false,
+  "basis_abweichungen": {
+   "pmc:PMC13362819": [
+    "4b4a69fb6d4e",
+    null
+   ],
+   "pmc:PMC10594478": [
+    "fcde19e9b5bf",
+    "6057fe9db69e"
+   ],
+   "pmc:PMC11853987": [
+    "c58534b3ace9",
+    "101392bf5b54"
+   ]
+  },
+  "review_studien": 20,
+  "umgewaehlt": {},
+  "verloren": [],
+  "gleichstaende": {},
+  "in_review_umgewaehlt": [],
+  "klassifikation_m3": [
+   {
+    "source_id": "pmc:PMC10454638",
+    "id": "9515b4ee4e9e",
+    "r": 0.57,
+    "variablentext": "Perceived Stress PSS-10 Score (Perceived Stress) vs Overall sleep quality",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10454638",
+    "id": "ee73973034b9",
+    "r": 0.57,
+    "variablentext": "Perceived Stress PSS-10 Score (Perceived Stress) vs Overall sleep quality",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC10454638",
+    "id": "b2ed471e6231",
+    "r": 0.57,
+    "variablentext": "Perceived Stress PSS-10 Score vs Overall sleep quality (PSQI)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12235964",
+    "id": "7e2dd46bfe06",
+    "r": 0.4,
+    "variablentext": "Perceived stress Sleep quality (global) vs. Stress (Pearson correlation)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12235964",
+    "id": "e97857f6d1a3",
+    "r": 0.4,
+    "variablentext": "Perceived stress Pearson correlation between Sleep quality (global) and Stress",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12235964",
+    "id": "e96503f5ed97",
+    "r": 0.35,
+    "variablentext": "Academic burnout Pearson correlation between Sleep quality (global) and Academic burnout",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13870342",
+    "id": "58b634b3aa5e",
+    "r": 0.286,
+    "variablentext": "Global PSQI score Spearman's rank correlation between Perceived stress (PSS) total score and Global PSQI score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13870342",
+    "id": "32e72e43e535",
+    "r": 0.286,
+    "variablentext": "Global PSQI score Spearman's rank correlation between Perceived stress (PSS) total score and Global PSQI score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13870342",
+    "id": "acb985bcc87a",
+    "r": 0.316,
+    "variablentext": "Global PSQI score Spearman's rank correlation between Perceived dyspnea (mDBS) Score and Global PSQI score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "1d81c0fdbb95",
+    "r": 0.464,
+    "variablentext": "PSQI total score Spearman correlation with PSS-14 score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "babb53ee7311",
+    "r": 0.275,
+    "variablentext": "PSQI total score Correlation with monthly on-call shifts among residents",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "b9b141df8e0b",
+    "r": 0.464,
+    "variablentext": "PSQI total score PSQI total score vs PSS-14 score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "24be6fb78536",
+    "r": 0.275,
+    "variablentext": "PSQI total score Monthly on-call shifts vs PSQI scores among residents",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "b8c06460ceb9",
+    "r": 0.464,
+    "variablentext": "PSQI total score PSQI total score vs PSS-14 score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "d9d8892cbee9",
+    "r": 0.427,
+    "variablentext": "PSQI total score PSQI total score vs Screen use in bed",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "8b52e60d1ab9",
+    "r": 0.37,
+    "variablentext": "PSQI total score PSQI total score vs ESS score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "1f67c3e62136",
+    "r": 0.242,
+    "variablentext": "PSQI total score PSQI total score vs Eating before sleep",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "0c7cd586c2df",
+    "r": 0.193,
+    "variablentext": "PSQI total score PSQI total score vs Screen use before sleep",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "14d85f931b1e",
+    "r": -0.522,
+    "variablentext": "PSQI total score PSQI total score vs Self-reported sleep duration",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13825543",
+    "id": "7c17a448a09e",
+    "r": 0.275,
+    "variablentext": "PSQI total score Monthly on-call shifts vs PSQI scores (among residents)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12554725",
+    "id": "ecfe5652eb5f",
+    "r": 0.372,
+    "variablentext": "Sleep quality and stress level association Spearman correlation between AIS total score and PSS-14 total score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12900322",
+    "id": "d68867fda7bc",
+    "r": 0.259,
+    "variablentext": "Sleep quality Pearson product-moment correlation analysis between SAS-SV and PSQI",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12900322",
+    "id": "95ac8fb0997b",
+    "r": 0.408,
+    "variablentext": "Perceived stress Pearson product-moment correlation analysis between SAS-SV and PSS-10",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13462080",
+    "id": "ac84395dcf63",
+    "r": 0.439,
+    "variablentext": "Perceived Stress (PSS total score) Correlation with PSQI total score",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC13462080",
+    "id": "2460bb784ca7",
+    "r": 0.439,
+    "variablentext": "Perceived Stress (PSS total score) PSQI total score",
+    "skalenwert": 2,
+    "latent": false
+   }
+  ],
+  "verteilung_m4": {
+   "zeilen_r": 219,
+   "skalenwert_0": 2,
+   "skalenwert_1": 191,
+   "skalenwert_2": 26,
+   "latent": 0
+  }
+ },
+ "S1": {
+  "zieltor_studien": 0,
+  "basis_reproduziert": "nicht anwendbar",
+  "umgewaehlt": {},
+  "verloren": [],
+  "gleichstaende": {},
+  "in_review_umgewaehlt": [],
+  "klassifikation_m3": [],
+  "verteilung_m4": {
+   "zeilen_r": 0,
+   "skalenwert_0": 0,
+   "skalenwert_1": 0,
+   "skalenwert_2": 0,
+   "latent": 0
+  }
+ },
+ "S2": {
+  "zieltor_studien": 3,
+  "basis_reproduziert": "nicht anwendbar",
+  "umgewaehlt": {},
+  "verloren": [],
+  "gleichstaende": {},
+  "in_review_umgewaehlt": [],
+  "klassifikation_m3": [
+   {
+    "source_id": "pmc:PMC12235964",
+    "id": "ca319bb7833a",
+    "r": 0.4,
+    "variablentext": "Perceived stress Sleep quality (global) vs Stress (Pearson correlation)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12235964",
+    "id": "8d7451a38e74",
+    "r": 0.4,
+    "variablentext": "Perceived stress Pearson's correlation between total sleep quality score and perceived stress",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12235964",
+    "id": "b0a51476c6cf",
+    "r": 0.35,
+    "variablentext": "Academic burnout Pearson's correlation between total sleep quality score and academic burnout",
+    "skalenwert": 2,
+    "latent": false
+   }
+  ],
+  "verteilung_m4": {
+   "zeilen_r": 18,
+   "skalenwert_0": 0,
+   "skalenwert_1": 15,
+   "skalenwert_2": 3,
+   "latent": 0
+  }
+ },
+ "IQ": {
+  "zieltor_studien": 6,
+  "basis_reproduziert": false,
+  "basis_abweichungen": {
+   "pmc:PMC13230833": [
+    "596f491249f8",
+    "d7fd9d22fe1f"
+   ]
+  },
+  "review_studien": 5,
+  "umgewaehlt": {
+   "pmc:PMC12470879": {
+    "vorher": {
+     "id": "1c27b43a72b5",
+     "r": 0.31,
+     "n": 695,
+     "variablentext": "Association between IQ and grade average Students with migration background",
+     "skalenwert": 1,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "11c36859946a",
+     "r": 0.1,
+     "n": 401,
+     "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (below break point) Total sample",
+     "skalenwert": 2,
+     "latent": false,
+     "gleichstand": [
+      {
+       "id": "ddd0e8df9504",
+       "effect": -0.02
+      }
+     ]
+    }
+   },
+   "pmc:PMC7589140": {
+    "vorher": {
+     "id": "31325aabd6b7",
+     "r": 0.22,
+     "n": 82,
+     "variablentext": "Correlation between IQ and AC-MT written calculation IQ vs. AC-MT written calculation",
+     "skalenwert": 0,
+     "latent": false,
+     "gleichstand": null
+    },
+    "nachher": {
+     "id": "d0bfbd067b89",
+     "r": -0.3,
+     "n": 82,
+     "variablentext": "Correlation between IQ and Reading non-words speed IQ vs. Reading non-words speed",
+     "skalenwert": 1,
+     "latent": false,
+     "gleichstand": [
+      {
+       "id": "c67fffcb2d0d",
+       "effect": 0.28
+      },
+      {
+       "id": "06000702df29",
+       "effect": 0.28
+      }
+     ]
+    }
+   }
+  },
+  "verloren": [],
+  "gleichstaende": {
+   "pmc:PMC12470879": {
+    "id": "11c36859946a",
+    "r": 0.1,
+    "n": 401,
+    "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (below break point) Total sample",
+    "skalenwert": 2,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "ddd0e8df9504",
+      "effect": -0.02
+     }
+    ]
+   },
+   "pmc:PMC7589140": {
+    "id": "d0bfbd067b89",
+    "r": -0.3,
+    "n": 82,
+    "variablentext": "Correlation between IQ and Reading non-words speed IQ vs. Reading non-words speed",
+    "skalenwert": 1,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "c67fffcb2d0d",
+      "effect": 0.28
+     },
+     {
+      "id": "06000702df29",
+      "effect": 0.28
+     }
+    ]
+   },
+   "pmc:PMC5175510": {
+    "id": "05bf3fd3fa2f",
+    "r": 0.299,
+    "n": 407,
+    "variablentext": "Mid-year Arabic score IQ percentile vs. Mid-year Arabic scores",
+    "skalenwert": 1,
+    "latent": false,
+    "gleichstand": [
+     {
+      "id": "50072a2d8a6d",
+      "effect": 0.186
+     }
+    ]
+   }
+  },
+  "in_review_umgewaehlt": [
+   "pmc:PMC12470879",
+   "pmc:PMC7589140"
+  ],
+  "klassifikation_m3": [
+   {
+    "source_id": "pmc:PMC9465416",
+    "id": "7586b68546ee",
+    "r": 0.12,
+    "variablentext": "Academic Achievement (AA) AA and overall EQ",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12470879",
+    "id": "f5e3fec71e3a",
+    "r": 0.1,
+    "variablentext": "life satisfaction correlation with IQ-grade discrepancy below break point (total sample)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12470879",
+    "id": "996ad59ad895",
+    "r": -0.02,
+    "variablentext": "life satisfaction correlation with IQ-grade discrepancy above break point (total sample)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12470879",
+    "id": "46997e80f302",
+    "r": 0.1,
+    "variablentext": "life satisfaction correlation with IQ-grade discrepancy below break point (total sample)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12470879",
+    "id": "0c875a044430",
+    "r": -0.02,
+    "variablentext": "life satisfaction correlation with IQ-grade discrepancy above break point (total sample)",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12470879",
+    "id": "11c36859946a",
+    "r": 0.1,
+    "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (below break point) Total sample",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC12470879",
+    "id": "ddd0e8df9504",
+    "r": -0.02,
+    "variablentext": "Correlation between IQ-grade discrepancy and life satisfaction (above break point) Total sample",
+    "skalenwert": 2,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC7589140",
+    "id": "31325aabd6b7",
+    "r": 0.22,
+    "variablentext": "Correlation between IQ and AC-MT written calculation IQ vs. AC-MT written calculation",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC7589140",
+    "id": "dd8f6d859d7d",
+    "r": 0.24,
+    "variablentext": "Correlation between IQ and AC-MT number knowledge IQ vs. AC-MT number knowledge",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC7589140",
+    "id": "44988fbbf77f",
+    "r": 0.22,
+    "variablentext": "Correlation between IQ and AC-MT accuracy IQ vs. AC-MT accuracy",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC7589140",
+    "id": "884c97ed3f8d",
+    "r": 0.23,
+    "variablentext": "Correlation between IQ and AC-MT speed IQ vs. AC-MT speed",
+    "skalenwert": 0,
+    "latent": false
+   },
+   {
+    "source_id": "pmc:PMC7589140",
+    "id": "82f54035b6b2",
+    "r": 0.22,
+    "variablentext": "Correlation: IQ and AC-MT written calculation IQ vs. AC-MT written calculation",
+    "skalenwert": 0,
+    "latent": false
+   }
+  ],
+  "verteilung_m4": {
+   "zeilen_r": 119,
+   "skalenwert_0": 5,
+   "skalenwert_1": 103,
+   "skalenwert_2": 11,
+   "latent": 0
+  }
+ },
+ "M1": {
+  "PMC13856045_manifest_0381": true,
+  "PMC10987724_083": true,
+  "gleichstand_gesetzt": {
+   "pmc:PMC8516329": true,
+   "pmc:PMC13645706": true,
+   "pmc:PMC13506468": true
+  },
+  "werte_unveraendert": {
+   "pmc:PMC8516329": true,
+   "pmc:PMC13645706": true,
+   "pmc:PMC13506468": true
+  }
+ }
+}
