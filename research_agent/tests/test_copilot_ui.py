@@ -417,7 +417,8 @@ def test_seite_hat_chatleiste_handfeld_und_markierknoepfe():
 
     s = copilot_ui.seite("L1")
     for teil in ('id="chat"', 'id="chatknopf"', "Wert von Hand ändern",
-                 "Beleg übernehmen (r)", "Als Beleg für n", "An Copilot senden",
+                 "Beleg übernehmen (r)", "Als Beleg für n",
+                 "Beleg für r löschen", "Beleg für n löschen", "An Copilot senden",
                  "/api/copilot/volltext/"):
         assert teil in s, teil
 

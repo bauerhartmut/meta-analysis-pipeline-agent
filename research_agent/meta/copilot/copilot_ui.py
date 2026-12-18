@@ -225,8 +225,10 @@ function werte(d) {
   const q = feld(box, 'Beleg für r (nur durch Markieren im Volltext)', '', 'textarea'); q.readOnly = true; q.rows = 2;
   const alt = el('div', 'leiste'); const nimm = el('button', '', 'Aktuellen Beleg verwenden');
   nimm.onclick = () => { q.value = z.quote || ''; pruefe(); };
-  alt.append(el('span', 'klein', 'Aktuell: ' + kurz(z.quote || '-')), nimm); box.append(alt);
+  alt.append(el('span', 'klein', 'Aktuell: ' + kurz(z.quote || '-')), nimm); const weg = (ziel, text) => { const b2 = el('button', '', text); b2.onclick = () => { ziel().value = ''; pruefe(); }; return b2; };
+  alt.append(weg(() => q, 'Beleg für r löschen')); box.append(alt);
   const nq = feld(box, 'Beleg für n (nur nötig, wenn n neu ist und nicht im Beleg für r steht)', '', 'textarea'); nq.readOnly = true; nq.rows = 1;
+  const nl = el('div', 'leiste'); nl.append(weg(() => nq, 'Beleg für n löschen')); box.append(nl);
   const g = feld(box, 'Grund', '');
   const mehr = el('details'); mehr.append(el('summary', 'klein', 'Messnotiz (optional)')); box.append(mehr);
   const x = feld(mehr, 'Messung X', ''), y = feld(mehr, 'Messung Y', '');
