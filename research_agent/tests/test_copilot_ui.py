@@ -416,11 +416,11 @@ def test_seite_hat_chatleiste_handfeld_und_markierknoepfe():
     from research_agent.meta.copilot import copilot_ui
 
     s = copilot_ui.seite("L1")
-    for teil in ('id="chat"', 'id="chatknopf"', "Wert von Hand ändern",
-                 "Beleg übernehmen (r)", "Als Beleg für n",
-                 "Beleg für r löschen", "Beleg für n löschen", "An Copilot senden",
-                 "/api/copilot/volltext/"):
+    for teil in ('id="chat"', 'id="chatknopf"', 'id="links"', 'id="mitte"', 'id="rechts"',
+                 "Als Beleg für r", "Als Beleg für n", "An den Chat", "Wert ändern",
+                 "löschen", "Zum Text", "/api/copilot/freigeben", "/api/copilot/volltext/"):
         assert teil in s, teil
+    assert s.count("innerHTML") == 0
 
 
 def test_volltext_wird_an_der_belegstelle_geteilt(lauf, monkeypatch):
@@ -485,3 +485,60 @@ def test_markierte_stelle_geht_als_datenblock_ans_modell(lauf, monkeypatch):
     assert "[Markierung: r = -0.70]" in verlauf[0]["inhalt"]
     nein = dialog.frage_stellen(zustand, "PMC1111", "und?", markierung="erfunden", **kw)
     assert not nein["ok"] and "Markierung" in nein["fehler"] and len(gesehen) == 1
+
+
+# --- Angaben, Fundstellen, Freigeben ----------------------------------------
+
+def test_stelle_zaehlt_wie_der_browser_und_meldet_fehlende():
+    from research_agent.meta.copilot import angaben
+
+    text = "\U0001d45f Werte: perceived stress was\nrelated to mindfulness here. r = -.54"
+    s = angaben.stelle(text, "r = -.54")
+    assert s["von"] == text.find("r = -.54") + 1          # ein Zeichen zaehlt doppelt
+    umbruch = angaben.stelle(text, "perceived stress was related to mindfulness")
+    assert umbruch["von"] is not None
+    assert angaben.stelle(text, "steht so nirgends im Text")["von"] is None
+
+
+def test_studie_liefert_angaben_mit_fundstellen(server):
+    lauf, url = server
+    d = _anfrage(url, "/api/copilot/studie/PMC1111")[1]
+    a = {x["schluessel"]: x for x in d["angaben"]}
+    assert set(a) == {"r", "n", "messung"} and a["r"]["aenderbar"]
+    assert a["r"]["belege"][0]["zitat"] == "r = -0.70"
+    assert a["n"]["belege"] == []                        # kein Zitat mit n = 1200
+
+
+def test_freigeben_schreibt_audit_und_setzt_dirty(lauf):
+    from research_agent.meta.copilot.audit import AuditLog
+
+    z = review.lade_review(lauf)
+    z["zeilen"][0]["entscheidung"] = review.OFFEN
+    review.schreibe_review(lauf, z)
+    audit = AuditLog(lauf)
+
+    def ok(*a):
+        return None
+
+    alt = A.freigeben(lauf, "z1", {"effect": -0.5, "n": 1200}, audit, pruefung=ok)
+    assert not alt["ok"] and "neu laden" in alt["fehler"]
+    gesperrt = A.freigeben(lauf, "z1", {"effect": -0.7, "n": 1200}, audit,
+                           pruefung=lambda *a: {"sperre": True, "fehler": "Befund"})
+    assert gesperrt["sperre"] and audit.pruefe()[2] == 0
+    d = A.freigeben(lauf, "z1", {"effect": -0.7, "n": 1200}, audit, pruefung=ok)
+    assert d["ok"] and d["entscheidung"] == review.FREIGEGEBEN
+    neu = review.lade_review(lauf)
+    assert neu["zeilen"][0]["entscheidung"] == review.FREIGEGEBEN and A.ist_dirty(neu)
+    assert audit.pruefe()[:3] == (True, "", 1)
+    nochmal = A.freigeben(lauf, "z1", {"effect": -0.7, "n": 1200}, audit, pruefung=ok)
+    assert not nochmal["ok"] and "nicht offen" in nochmal["fehler"]
+
+
+def test_stelle_nimmt_die_gespeicherte_position():
+    from research_agent.meta.copilot import angaben
+
+    text = "r = -0.70 in Tabelle 1. Spaeter noch einmal: r = -0.70."
+    zweite = text.rfind("r = -0.70")
+    assert angaben.stelle(text, "r = -0.70")["von"] == 0
+    assert angaben.stelle(text, "r = -0.70", zweite)["von"] == zweite
+    assert angaben.stelle(text, "r = -0.70", 3)["von"] == 0          # Position veraltet

@@ -20,7 +20,7 @@ _CACHE: Dict[tuple, dict] = {}
 ZEILEN_FELDER = ("row_id", "effect", "effect_type", "n", "n_quelle", "r_quelle",
                  "outcome", "comparison", "quote", "entscheidung", "notiz",
                  "ablehnungsgrund", "korrigiert", "messung_notiz", "verifikation",
-                 "pruefung_befunde")
+                 "pruefung_befunde", "n_zitat", "quote_start")
 
 
 def _mtime(pfad: Path) -> float:

@@ -309,6 +309,77 @@ def uebernehmen(verzeichnis, aktion: dict, audit: AuditLog, *, db_pfad: str = ""
             "audit_hash": geschrieben["hash"], "pool_status": DIRTY}
 
 
+# --------------------------------------------------------------- Freigeben
+def _standard_pruefung(zeile: dict, pico: dict, form: dict, db_pfad: str):
+    """Dieselbe Plausibilitaetspruefung und Sperre wie auf der alten Seite."""
+    from .. import review_ui
+
+    pruefung = review_ui._pruefe(db_pfad, zeile.get("text_id"), zeile.get("quote_start"),
+                                 review_ui._zeilen_werte(zeile), pico,
+                                 str(zeile.get("quote") or ""))
+    sperre = review_ui._sperre(pruefung, form)
+    if not sperre:
+        review_ui._vermerke_pruefung(zeile, pruefung, form)
+    return sperre
+
+
+def freigeben(verzeichnis, row_id: str, erwartet: dict, audit: AuditLog, *,
+              db_pfad: str = "", notiz: str = "", trotz_befund: bool = False,
+              db_protokoll: Optional[Callable[[str, str, str], None]] = None,
+              pruefung: Optional[Callable] = None) -> dict:
+    """Der Klick auf "Freigeben". Kein Modellwerkzeug: nur ein Mensch ruft das.
+
+    `erwartet` sind r und n, wie die Seite sie gezeigt hat (Veraltet-Pruefung).
+    """
+    zustand = review.lade_review(verzeichnis)
+    zeile = next((z for z in zustand.get("zeilen") or []
+                  if str(z.get("row_id")) == str(row_id)), None)
+    if zeile is None:
+        return _fehler("unbekannte Zeile: %s" % row_id)
+    if str(zeile.get("entscheidung") or review.OFFEN) != review.OFFEN:
+        return _fehler("die Zeile ist nicht offen (%s)" % zeile.get("entscheidung"))
+    if ((erwartet or {}).get("effect") != zeile.get("effect")
+            or (erwartet or {}).get("n") != zeile.get("n")):
+        return _fehler("die Zeile hat sich geaendert: Seite neu laden")
+    neu = copy.deepcopy(zeile)
+    form = {"notiz": str(notiz or "").strip(), "trotz_befund": bool(trotz_befund)}
+    sperre = (pruefung or _standard_pruefung)(neu, zustand.get("pico") or {}, form, db_pfad)
+    if sperre:
+        return dict(sperre, ok=False)
+    ent = review.BEARBEITET if neu.get("korrigiert") else review.FREIGEGEBEN
+    neu["entscheidung"] = ent
+    neu["notiz"] = form["notiz"] or str(zeile.get("notiz") or "")
+    neu["entschieden_am"] = now_iso()
+    neu.pop("ablehnungsgrund", None)
+
+    pmcid = str(zeile.get("pmcid"))
+    try:
+        geschrieben = audit.anhaengen({
+            "origin": "copilot", "action": "freigeben", "pmcid": pmcid,
+            "row_ids": [str(row_id)], "lauf": str(zustand.get("lauf") or ""),
+            "before": {str(row_id): _schnappschuss(zeile)},
+            "after": {str(row_id): _schnappschuss(neu)},
+            "source_quote": str(neu.get("quote") or ""),
+            "befund_ueberstimmt": neu.get("befund_ueberstimmt", ""),
+            "reason": form["notiz"] or "Freigabe per Klick",
+            "approved_by": "human_click"})
+    except AuditFehler as exc:
+        return _fehler("Audit nicht geschrieben, nichts geaendert: %s" % exc)
+    zeile.clear()
+    zeile.update(neu)
+    setze_dirty(zustand, "copilot: freigeben %s" % pmcid)
+    try:
+        review.schreibe_review(verzeichnis, zustand)
+    except Exception as exc:                        # noqa: BLE001 - Rueckmeldung
+        return _fehler("review.json nicht geschrieben: %r" % (exc,))
+    if db_protokoll is not None:
+        try:
+            db_protokoll(str(row_id), ent, neu["notiz"])
+        except Exception:                            # noqa: BLE001
+            pass
+    return {"ok": True, "entscheidung": ent, "audit_seq": geschrieben["seq"]}
+
+
 # --------------------------------------------------------------- Pool-Status
 def setze_dirty(zustand: dict, grund: str) -> None:
     zustand[POOL_STATUS] = DIRTY
@@ -368,6 +439,6 @@ def schreibe_vorschlag(verzeichnis, args: Any, jetzt: Optional[datetime] = None)
     return {"ok": True, "datei": "berichte/%s/%s" % (VORSCHLAGS_ORDNER, pfad.name)}
 
 
-__all__ = ["bereite_vor", "uebernehmen", "verwerfen", "AktionsSpeicher",
+__all__ = ["bereite_vor", "uebernehmen", "verwerfen", "freigeben", "AktionsSpeicher",
            "setze_dirty", "ist_dirty", "export_gesperrt", "setze_sauber",
            "schreibe_vorschlag", "POOL_STATUS", "DIRTY", "SAUBER"]

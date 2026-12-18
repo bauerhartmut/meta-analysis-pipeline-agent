@@ -14,7 +14,7 @@ from urllib.parse import unquote
 
 from .. import review
 from . import aktionen as A
-from . import copilot_ui, dialog, kontext, neupoolen
+from . import angaben, copilot_ui, dialog, kontext, neupoolen
 import threading
 from .audit import AuditLog
 
@@ -87,7 +87,8 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                                               lauf.verzeichnis)})
             return True
         if pfad == "/api/copilot/aktionen":
-            h._json({"aktionen": _zust(lauf)["speicher"].offene()})
+            h._json({"aktionen": angaben.fuer_karten(
+                h._zustand(), _zust(lauf)["speicher"].offene(), lauf.db_pfad)})
             return True
         if pfad == "/api/copilot/metriken":
             h._json(dialog.metriken(lauf.verzeichnis))
@@ -114,6 +115,9 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                 return True
             daten = kontext.lade_kontext(h._zustand(), pmcid, lauf.db_pfad,
                                          lauf.verzeichnis)
+            if "fehler" not in daten:
+                daten.update(angaben.baue(daten, angaben.volltext(
+                    h._zustand(), pmcid, lauf.db_pfad)))
             h._json(daten, 404 if "fehler" in daten else 200)
             return True
         return False
@@ -134,6 +138,24 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
             return True
         erg["aktion"]["quelle"] = "hand"
         h._json({"ok": True, "aktion": z["speicher"].lege_ab(erg["aktion"])})
+        return True
+    if pfad == "/api/copilot/freigeben":
+        body = h._rumpf()
+        erg = A.freigeben(lauf.verzeichnis, str(body.get("row_id") or ""),
+                          body.get("erwartet") or {}, z["audit"], db_pfad=lauf.db_pfad,
+                          notiz=body.get("notiz") or "",
+                          trotz_befund=body.get("trotz_befund") is True,
+                          db_protokoll=_db_protokoll(lauf))
+        h._json(erg, 200 if erg.get("ok") else 409)
+        return True
+    if pfad == "/api/copilot/stelle":
+        body = h._rumpf()
+        pmcid = str(body.get("pmcid") or "").upper()
+        if not _STUDIE.fullmatch(pmcid):
+            h._json({"fehler": "keine PMC-Nummer"}, 400)
+            return True
+        h._json(angaben.stelle(angaben.volltext(h._zustand(), pmcid, lauf.db_pfad),
+                               str(body.get("zitat") or "")[:2000]))
         return True
     if pfad == "/api/copilot/frage":
         body = h._rumpf()
