@@ -1,6 +1,7 @@
 """Copilot: Kontext, Routen im Review-Server, Export-Sperre bei `dirty`."""
 from __future__ import annotations
 
+import base64
 import json
 import time
 import urllib.error
@@ -712,3 +713,24 @@ def test_angekuendigte_karte_ohne_block(lauf, zweite):
     log = (lauf / "berichte" / dialog.LOG_DATEI).read_text(encoding="utf-8").splitlines()
     eintrag = json.loads(log[-1])
     assert eintrag["modell"] == "m1" and eintrag["nachgefragt"]
+
+
+def test_bild_geht_ans_gewaehlte_modell_wenn_es_bilder_liest(lauf, monkeypatch):
+    from research_agent.meta.copilot import copilot_ui, dialog
+
+    gewaehlt = []
+
+    def fabrik(modell=None):
+        gewaehlt.append(modell)
+        return lambda msgs: {"antwort": "ok", "aktionen": []}
+
+    monkeypatch.setattr(dialog, "standard_llm", fabrik)
+    kw = dict(db_pfad="", verzeichnis=lauf, verlauf=[], speicher=A.AktionsSpeicher())
+    png = "data:image/png;base64," + base64.b64encode(b"\x89PNG123").decode()
+    for wunsch, erwartet in (("gwdg/glm-5.3-flash", "gwdg/glm-5.3-flash"),
+                             ("gwdg/glm-5.3", dialog.BILD_MODELL), ("fremd/x", dialog.BILD_MODELL)):
+        erg = dialog.frage_stellen(review.lade_review(lauf), "PMC1111", "x", modell=wunsch, bild=png, **kw)
+        assert erg["ok"] and erg["bild_modell"] == erwartet == gewaehlt[-1]
+    assert len(set(dialog.CHAT_MODELLE)) == len(dialog.CHAT_MODELLE)
+    seite = copilot_ui.seite("L1")
+    assert "__MODELLE__" not in seite and "(nicht multimodal)" in seite

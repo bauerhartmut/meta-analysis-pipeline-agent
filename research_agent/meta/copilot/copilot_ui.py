@@ -10,6 +10,9 @@ einem Klick (Karte uebernehmen oder Freigeben).
 from __future__ import annotations
 
 import html
+import json
+
+from .dialog import MODELLE
 
 _CSS = """
 :root { color-scheme: dark; }
@@ -508,8 +511,8 @@ async function chat(pmcid) {
   CHAT = {haenge: (text) => { zeigeChat(true); haenge(text); feld.focus(); }};
   const feld = el('textarea'); feld.rows = 3; feld.placeholder = 'Frage zu dieser Studie. Enter sendet, Umschalt+Enter macht eine neue Zeile, Strg+V fügt ein Bild ein.'; feld.maxLength = 2000;
   const wahl = el('select');
-  [['gwdg/qwen3.8-27b', 'qwen3.8-27b (schnell)'], ['gwdg/glm-5.3-flash', 'glm-5.3-flash (schnell)'], ['gwdg/glm-5.3', 'glm-5.3 (zurzeit langsam)']]
-    .forEach(([wert, name]) => wahl.append(Object.assign(el('option', '', name), {value: wert})));
+  __MODELLE__.forEach(([name, bild]) => wahl.append(Object.assign(
+    el('option', '', name + (bild ? ' (multimodal)' : ' (nicht multimodal)')), {value: name})));
   wahl.value = localStorage.getItem('copilot_modell') || 'gwdg/qwen3.8-27b';
   wahl.onchange = () => localStorage.setItem('copilot_modell', wahl.value);
   const ok = el('button', 'primar', 'Senden'); const fehler = el('div', 'fehler'); const hinweis = el('div', 'klein');
@@ -543,7 +546,7 @@ async function chat(pmcid) {
     (d.vorschlaege || []).forEach((vs) => { const b = el('div', 'box'); b.append(el('div', 'klein', 'Code-Vorschlag: ' + vs.title + ' - ' + vs.description));
       const kn = el('button', '', 'Als Notiz speichern'); kn.onclick = async () => { const r = await api('/api/copilot/vorschlag', vs); kn.textContent = r.ok ? 'gespeichert: ' + r.datei : (r.fehler || 'Fehler'); kn.disabled = true; }; b.append(kn); log.append(b); });
     await karten(); await status(); };
-  box.append(anhang, bildbox, feld, el('label', '', 'Modell (bei Bildern immer qwen3.8-27b)'), wahl, el('div'), ok, hinweis, fehler);
+  box.append(anhang, bildbox, feld, el('label', '', 'Modell'), wahl, el('div'), ok, hinweis, fehler);
 }
 
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }
@@ -587,7 +590,8 @@ def seite(lauf: str = "") -> str:
             "<div class=\"sperre\" id=\"sperre\"></div>"
             "<main>%s<aside id=\"chat\"><p class=\"klein\">Studie links wählen, um zu chatten.</p>"
             "</aside></main><script>%s</script></body></html>"
-            % (_CSS, html.escape(lauf or ""), zonen, _JS))
+            % (_CSS, html.escape(lauf or ""), zonen,
+               _JS.replace("__MODELLE__", json.dumps(list(MODELLE)))))
 
 
 __all__ = ["seite"]

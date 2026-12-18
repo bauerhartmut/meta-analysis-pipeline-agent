@@ -45,6 +45,8 @@ def stroeme(llm, msgs: List[Dict], modell: str, max_tokens: int = 4000) -> Itera
     rumpf = {"model": modell, "messages": msgs, "temperature": 0.2,
              "max_tokens": max_tokens, "stream": True,
              "stream_options": {"include_usage": True}, "reasoning_effort": "none"}
+    if "mistral-large" in modell:          # erlaubt nur low/medium/high, nicht "none"
+        del rumpf["reasoning_effort"]
     if "glm" in modell.lower():
         # GLM denkt im Textmodus trotz reasoning_effort lange auf Englisch nach (Probe
         # am 18.12.: ueber 60 s). Ein leerer, schon geschlossener Denkblock beendet das.

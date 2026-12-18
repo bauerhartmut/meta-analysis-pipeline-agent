@@ -35,13 +35,52 @@ MAX_ANTWORT = 3000
 MAX_MARKIERUNG = 2000
 MARKE = "@@AKTIONEN"
 MARKIERUNG_RAND = 300
-# Das Textmodell des Laufs liest keine Bilder; Fragen mit Bild gehen an dieses.
+# Liest das gewaehlte Modell keine Bilder, gehen Fragen mit Bild an dieses.
 # Probe am 18.12.: Zahl im Testbild richtig gelesen (qwen3.5-397b: eine Ziffer falsch).
 BILD_MODELL = "gwdg/qwen3.8-27b"
-# Waehlbar im Chat, der erste ist voreingestellt. Probe am 18.12. mit demselben Prompt:
-# flash 1,5 s bis zum ersten Stueck, qwen 1,7 s, glm-5.3 ueber 55 s (Ursache unbekannt).
-# Gleicher Kartenwunsch: qwen 8 von 8 mit Karte, flash 4 von 5 beantworteten.
-CHAT_MODELLE = ("gwdg/qwen3.8-27b", "gwdg/glm-5.3-flash", "gwdg/glm-5.3")
+# Waehlbar im Chat, der erste ist voreingestellt: (Name, liest Bilder). Probe am 18.12. je Modell mit
+# Zufallszahl bzw. farbigen Quadraten. Nicht dabei: Embedding-Modelle und
+# hessian.ai/hIP_1.0-Gemma/gemma-4-31B-it (Server antwortete mit 502).
+# Kartenwunsch in einer Probe: qwen3.8-27b 8 von 8, glm-5.3-flash 4 von 5 beantworteten.
+MODELLE = (
+    ("gwdg/qwen3.8-27b", True),
+    ("gwdg/glm-5.3-flash", True),
+    ("gwdg/deepseek-v4-flash-0731", False),
+    ("gwdg/deepseek-v4.1-flash-1017", True),
+    ("gwdg/eurollm-22b-instruct-2512", False),
+    ("gwdg/gemma-4-31b-it", True),
+    ("gwdg/glm-5.3", False),
+    ("gwdg/meta-llama-3.1-8b-instruct", False),
+    ("gwdg/mistral-large-4-1t-a52b", True),
+    ("gwdg/qwen3-30b-a3b-instruct-2507", False),
+    ("gwdg/qwen3-coder-next", False),
+    ("gwdg/qwen3-omni-30b-a3b-instruct", True),
+    ("gwdg/qwen3.5-397b-a17b", True),
+    ("gwdg/qwen3.6-35b-a3b", True),
+    ("Auto", True),
+    ("hessian.ai/alephalpha-kolibri/Kolibri-1", False),
+    ("hessian.ai/gemma-4-31B-it", True),
+    ("hessian.ai/GLM-5.2-AWQ-INT4", False),
+    ("hessian.ai/hIP_1.0-Gemma/Gemma-31B:Latest", True),
+    ("hessian.ai/hIP_1.0-Ministral/Ministral-14B:Latest", True),
+    ("hessian.ai/hIP_1.0-Ministral/Ministral-3-14B-Instruct-2512", True),
+    ("hessian.ai/hIP_1.0-Mistral/Mistral-Medium-3.5-128B", True),
+    ("hessian.ai/hIP_1.0-Mistral/Mistral-Medium:Latest", True),
+    ("hessian.ai/leo-hessianai-13b-chat", False),
+    ("hessian.ai/Ministral-3-14B-Instruct-2512", True),
+    ("hessian.ai/Mistral-Medium-3.5-128B", True),
+    ("hessian.ai/occiglot-7b-eu5-instruct", False),
+    ("hessian.ai/qwen3-vl-30b-a3b-instruct-awq", True),
+    ("hessian.ai/Qwen3.8-27B", True),
+    ("hessian.ai/Qwen3.8/Qwen-27B:Latest", True),
+    ("hessian.ai/Qwen3.8/Qwen3.8-27B", True),
+    ("hessian.ai/Qwen3.8/qwen3.8-27b", True),
+    ("hessian.ai/Qwen4/Qwen4-35B-A3B", True),
+    ("hessian.ai/zai-glm-flash/GLM-5.3-Flash", True),
+    ("hessian.ai/zai-glm-flash/GLM-Flash:Latest", True),
+)
+CHAT_MODELLE = tuple(name for name, _ in MODELLE)
+MIT_BILD = frozenset(name for name, bild in MODELLE if bild)
 # Manchmal kuendigt das Modell eine Karte an und schickt keinen Block.
 KARTE_ANGEKUENDIGT = re.compile(
     r"karte[^.?!\n]{0,40}\b(vorbereitet|angelegt|erstellt|vorgeschlagen)"
@@ -348,9 +387,11 @@ def frage_stellen(zustand: dict, pmcid: str, frage: str, *, db_pfad: str, verzei
         inhalt = [{"type": "text", "text": inhalt + "\n\n" + BILD_HINWEIS},
                   {"type": "image_url", "image_url": {"url": bild}}]
     t0, tok0 = time.monotonic(), _tokens()
-    name_modell, nachgefragt = "", False
+    name_modell, nachgefragt, wahl = "", False, None
     try:
-        wahl = BILD_MODELL if bild else (modell if modell in CHAT_MODELLE else None)
+        wahl = modell if modell in CHAT_MODELLE else None
+        if bild and wahl not in MIT_BILD:
+            wahl = BILD_MODELL
         llm_fn = llm_fn or (standard_llm(wahl) if wahl else standard_llm())
         name_modell = getattr(llm_fn, "modell", "")
         schritt("Frage an %s gesendet" % (name_modell or "das Modell"))
@@ -425,7 +466,7 @@ def frage_stellen(zustand: dict, pmcid: str, frage: str, *, db_pfad: str, verzei
     return {"ok": True, "antwort": p["antwort"], "karten": karten, "abgelehnt": abgelehnt,
             "vorschlaege": vorschlaege, "dauer_s": dauer, "tokens": tokens,
             "schritte": schritte,
-            "bild_modell": BILD_MODELL if bild else ""}
+            "bild_modell": (wahl or name_modell) if bild else ""}
 
 
 # ------------------------------------------------------------------ Metriken
