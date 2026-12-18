@@ -409,3 +409,80 @@ def test_gleichstand_alternativen_bekommen_zitat_und_n(tmp_path):
              {"id": "a1", "effect": -0.44, "latent": False, "variablentext": "v",
               "quote": "r = -0.44 (CFA)", "n": 252}]}}
     assert "Zitat: r = -0.44 (CFA)" in dialog.kontext_text(k)
+
+
+# --- Volltext, Markierung, Werte von Hand -----------------------------------
+def test_seite_hat_chatleiste_handfeld_und_markierknoepfe():
+    from research_agent.meta.copilot import copilot_ui
+
+    s = copilot_ui.seite("L1")
+    for teil in ('id="chat"', 'id="chatknopf"', "Wert von Hand ändern",
+                 "Beleg übernehmen (r)", "Als Beleg für n", "An Copilot senden",
+                 "/api/copilot/volltext/"):
+        assert teil in s, teil
+
+
+def test_volltext_wird_an_der_belegstelle_geteilt(lauf, monkeypatch):
+    monkeypatch.setattr(review_ui, "_volltext", lambda db, ids: ("t1", TEXT))
+    zustand = review.lade_review(lauf)
+    zustand["zeilen"][0].update(quote=ZITAT, quote_start=None, quote_end=None)
+    d = kontext.lade_volltext(zustand, "PMC1111", "db")
+    assert d["beleg"] == ZITAT and d["vor"] + d["beleg"] + d["nach"] == TEXT
+    zustand["zeilen"][0]["quote"] = "steht nicht da"
+    d = kontext.lade_volltext(zustand, "PMC1111", "db")
+    assert d == {"vor": TEXT, "beleg": "", "nach": ""}
+
+
+def test_r_gedruckt_behaelt_schlussnullen_und_vorzeichen():
+    assert A.r_gedruckt(-0.7, "rs = \u22120.70 for PS_SE") == "-0.70"
+    assert A.r_gedruckt(0.5, "r = .500") == "0.500"
+    assert A.r_gedruckt(-0.54, "r = -0.54") == "-0.54"
+    assert A.r_gedruckt(0.54, "r = -0.54") is None
+    assert A.r_gedruckt(-0.7, "rs = -0.71") is None
+
+
+def test_karte_von_hand_braucht_r_und_neues_n_im_beleg(lauf, monkeypatch):
+    _volltext(monkeypatch)
+    from research_agent.meta.copilot import routen
+
+    zustand = review.lade_review(lauf)
+    basis = {"pmcid": "PMC1111", "r": -0.54, "n": 1269, "measure_x": "",
+             "measure_y": "", "reason": "Test"}
+    ohne_r = A.bereite_vor(zustand, "update_study_row",
+                           dict(basis, source_quote="perceived stress"), db_pfad="db")
+    assert not ohne_r["ok"] and "nicht im Zitat" in ohne_r["fehler"]
+    args = dict(basis, source_quote="r = -0.54")
+    assert "markiere" in routen._n_beleg_fehlt(zustand, "update_study_row", args)
+    args["n_quote"] = "(n = 1269)"
+    assert routen._n_beleg_fehlt(zustand, "update_study_row", args) == ""
+    karte = A.bereite_vor(zustand, "update_study_row", args, db_pfad="db")
+    assert karte["ok"], karte
+    assert any(d["feld"] == "n_zitat" for d in karte["aktion"]["diff"])
+    falsch = A.bereite_vor(zustand, "update_study_row",
+                           dict(args, n_quote="r = -0.70"), db_pfad="db")
+    assert not falsch["ok"] and "n-Beleg" in falsch["fehler"]
+
+
+def test_markierte_stelle_geht_als_datenblock_ans_modell(lauf, monkeypatch):
+    _volltext(monkeypatch)
+    from research_agent.meta.copilot import dialog
+
+    monkeypatch.setattr(review_ui, "_db", lambda p: None)
+    monkeypatch.setattr(review_ui, "_text_lesen", lambda db, tid: TEXT)
+    gesehen = []
+
+    def llm(msgs):
+        gesehen.append(msgs)
+        return {"antwort": "ok", "aktionen": []}
+
+    verlauf = []
+    kw = dict(db_pfad="", verzeichnis=lauf, verlauf=verlauf,
+              speicher=A.AktionsSpeicher(), llm_fn=llm)
+    zustand = review.lade_review(lauf)
+    erg = dialog.frage_stellen(zustand, "PMC1111", "passt das?", markierung="r = -0.70", **kw)
+    assert erg["ok"], erg
+    letzte = gesehen[0][-1]["content"]
+    assert letzte.startswith("passt das?") and "<<<MARKIERUNG\nr = -0.70\nMARKIERUNG>>>" in letzte
+    assert "[Markierung: r = -0.70]" in verlauf[0]["inhalt"]
+    nein = dialog.frage_stellen(zustand, "PMC1111", "und?", markierung="erfunden", **kw)
+    assert not nein["ok"] and "Markierung" in nein["fehler"] and len(gesehen) == 1

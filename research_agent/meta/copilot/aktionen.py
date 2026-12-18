@@ -35,7 +35,7 @@ DIRTY, SAUBER = "dirty", "sauber"
 # Felder, die eine Karte beobachtet und im Audit festhaelt.
 SCHNAPPSCHUSS = ("effect", "n", "n_quelle", "r_quelle", "quote", "quote_start",
                  "quote_end", "entscheidung", "ablehnungsgrund", "notiz",
-                 "korrigiert", "messung_notiz")
+                 "korrigiert", "messung_notiz", "n_zitat")
 VORSCHLAGS_ORDNER = "copilot_vorschlaege"
 
 
@@ -54,6 +54,26 @@ def _r_text(r: float) -> str:
     return text + "0" if text.endswith(".") else text
 
 
+def r_gedruckt(r: float, zitat: str) -> Optional[str]:
+    """r in der Schreibweise des Zitats (-0.7 -> "-0.70"), sonst None.
+
+    Das Vorzeichen ist bindend. Schlussnullen gehoeren zum gedruckten Wert.
+    """
+    ziffern = _r_text(abs(r)).partition(".")[2].rstrip("0")
+    minus = r < 0
+    vorzeichen = (r"[-\u2212\u2013]\s*" if minus
+                  else r"(?<![-\u2212\u2013\d])(?<![-\u2212\u2013]\s)")
+    m = re.search(vorzeichen + r"0?[.,\u00b7](" + ziffern + r"0*)(?!\d)",
+                  str(zitat or ""))
+    if not ziffern or not m or len(m.group(1)) > 4:
+        return None
+    return ("-" if minus else "") + "0." + m.group(1)
+
+
+def steht_als_zahl(n: int, text: str) -> bool:
+    return bool(re.search(r"(?<!\d)(?<!\d[.,])%d(?!\d)(?![.,]\d)" % n, str(text or "")))
+
+
 def _zeilen_zu(zustand: dict, pmcid: str) -> List[dict]:
     return [z for z in zustand.get("zeilen") or [] if str(z.get("pmcid")) == pmcid]
 
@@ -70,16 +90,32 @@ def _rechne_update(zeile: dict, args: dict, db_pfad: str,
         return None, "die Zeile ist keine Korrelation (effect_type %s)" % (
             zeile.get("effect_type"),)
     neu = copy.deepcopy(zeile)
-    form = {"r": _r_text(args["r"]), "n": str(args["n"]),
-            "quote": args["source_quote"]}
+    gedruckt = r_gedruckt(args["r"], args["source_quote"])
+    if gedruckt is None:
+        return None, ("r = %s steht nicht im Zitat: markiere im Volltext die Stelle "
+                      "mit dem Wert" % _r_text(args["r"]))
+    form = {"r": gedruckt, "n": str(args["n"]), "quote": args["source_quote"]}
     grund = pruefer(neu, form, db_pfad)
     if grund:
         return None, grund
+    n_zitat = args.get("n_quote")
+    if n_zitat:
+        if not steht_als_zahl(args["n"], n_zitat):
+            return None, "n = %d steht nicht im n-Beleg" % args["n"]
+        from .. import review_ui
+
+        grund = review_ui._pruefe_zitat(db_pfad, zeile.get("text_id"), n_zitat)[2]
+        if grund:
+            return None, "n-Beleg: " + grund
+        neu["n_zitat"] = n_zitat
     notiz = {"x": args["measure_x"], "y": args["measure_y"]}
-    wirksam = any(neu.get(k) != zeile.get(k) for k in ("effect", "n", "quote"))
-    if not wirksam and zeile.get("messung_notiz") == notiz:
+    wirksam = any(neu.get(k) != zeile.get(k)
+                  for k in ("effect", "n", "quote", "n_zitat"))
+    mit_notiz = bool(notiz["x"] or notiz["y"])
+    if not wirksam and (not mit_notiz or zeile.get("messung_notiz") == notiz):
         return None, "keine Aenderung: r, n, Zitat und Messnotiz sind schon so"
-    neu["messung_notiz"] = notiz
+    if mit_notiz:
+        neu["messung_notiz"] = notiz
     neu["korrigiert"] = True
     if str(neu.get("entscheidung") or review.OFFEN) in review.FREIGABEN:
         neu["entscheidung"] = review.OFFEN     # neu pruefen, nicht still weiterlaufen

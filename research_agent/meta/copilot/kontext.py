@@ -138,6 +138,33 @@ def _belege(db_pfad: str, ids: List[str]) -> Dict[str, dict]:
     return aus
 
 
+def lade_volltext(zustand: dict, pmcid: str, db_pfad: str) -> dict:
+    """Der ganze Volltext, geteilt an der Belegstelle: {vor, beleg, nach}."""
+    zeilen = [z for z in zustand.get("zeilen") or [] if str(z.get("pmcid")) == pmcid]
+    if not zeilen:
+        return {"fehler": "zu %s gibt es keine Zeile in der Review" % pmcid}
+    erste = zeilen[0]
+    try:
+        from .. import review_ui
+
+        _tid, text = review_ui._volltext(
+            db_pfad, review_ui._kandidaten_ids(
+                {"pmcid": pmcid, "text_id": erste.get("text_id")}, erste))
+    except Exception as exc:                    # noqa: BLE001
+        return {"fehler": "Volltext nicht lesbar: %r" % (exc,)}
+    if not text:
+        return {"fehler": "kein Volltext"}
+    zitat = str(erste.get("quote") or "")
+    start, ende = erste.get("quote_start"), erste.get("quote_end")
+    if not (isinstance(start, int) and isinstance(ende, int)
+            and 0 <= start < ende and text[start:ende] == zitat):
+        start = text.find(zitat) if zitat else -1
+        ende = start + len(zitat)
+    if start < 0:
+        return {"vor": text, "beleg": "", "nach": ""}
+    return {"vor": text[:start], "beleg": text[start:ende], "nach": text[ende:]}
+
+
 def lade_kontext(zustand: dict, pmcid: str, db_pfad: str, verzeichnis,
                  rand: int = 700) -> dict:
     """Alles, was das Modell und die Oberflaeche zu einer Studie sehen."""
@@ -178,4 +205,4 @@ def lade_kontext(zustand: dict, pmcid: str, db_pfad: str, verzeichnis,
             "volltext_ausschnitt": ausschnitt, "volltext_zeichen": len(text)}
 
 
-__all__ = ["regel_v", "liste", "lade_kontext"]
+__all__ = ["regel_v", "liste", "lade_kontext", "lade_volltext"]

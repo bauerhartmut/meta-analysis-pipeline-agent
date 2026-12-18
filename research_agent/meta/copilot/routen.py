@@ -73,6 +73,21 @@ def _db_protokoll(lauf):
     return schreibe
 
 
+def _n_beleg_fehlt(zustand: dict, tool, args) -> str:
+    """Karten von Hand: ein geaendertes n braucht eine markierte Stelle."""
+    if tool != "update_study_row" or not isinstance(args, dict):
+        return ""
+    n = args.get("n")
+    if isinstance(n, bool) or not isinstance(n, int) or args.get("n_quote"):
+        return ""                        # die Schemapruefung meldet den Rest
+    zeilen = [z for z in zustand.get("zeilen") or []
+              if str(z.get("pmcid")) == str(args.get("pmcid"))]
+    if (len(zeilen) == 1 and zeilen[0].get("n") != n
+            and not A.steht_als_zahl(n, str(args.get("source_quote") or ""))):
+        return "n = %d ist neu: markiere im Volltext die Stelle mit n" % n
+    return ""
+
+
 def behandle(h, lauf, methode: str, pfad: str) -> bool:
     """True, wenn die Route hier behandelt wurde."""
     if methode == "GET":
@@ -99,6 +114,14 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                 return True
             h._json({"verlauf": _zust(lauf)["verlauf"].get(pmcid, [])})
             return True
+        if pfad.startswith("/api/copilot/volltext/"):
+            pmcid = unquote(pfad[len("/api/copilot/volltext/"):]).upper()
+            if not _STUDIE.fullmatch(pmcid):
+                h._json({"fehler": "keine PMC-Nummer"}, 400)
+                return True
+            daten = kontext.lade_volltext(h._zustand(), pmcid, lauf.db_pfad)
+            h._json(daten, 404 if "fehler" in daten else 200)
+            return True
         if pfad.startswith("/api/copilot/studie/"):
             pmcid = unquote(pfad[len("/api/copilot/studie/"):]).upper()
             if not _STUDIE.fullmatch(pmcid):
@@ -118,7 +141,12 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
     z = _zust(lauf)
     if pfad == "/api/copilot/aktion":
         body = h._rumpf()
-        erg = A.bereite_vor(h._zustand(), body.get("tool"), body.get("args"),
+        zustand = h._zustand()
+        grund = _n_beleg_fehlt(zustand, body.get("tool"), body.get("args"))
+        if grund:
+            h._json({"ok": False, "fehler": grund}, 400)
+            return True
+        erg = A.bereite_vor(zustand, body.get("tool"), body.get("args"),
                             db_pfad=lauf.db_pfad)
         if not erg["ok"]:
             h._json(erg, 400)
@@ -140,7 +168,7 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                 h._zustand(), pmcid, body.get("text"), db_pfad=lauf.db_pfad,
                 verzeichnis=lauf.verzeichnis,
                 verlauf=z["verlauf"].setdefault(pmcid, []), speicher=z["speicher"],
-                llm_fn=z["llm_fn"])
+                llm_fn=z["llm_fn"], markierung=body.get("zitat"))
         finally:
             z["frage_sperre"].release()
         h._json(erg, 200 if erg.get("ok") else 502)

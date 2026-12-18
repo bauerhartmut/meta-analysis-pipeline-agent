@@ -36,7 +36,7 @@ SCHEMAS: Dict[str, Dict[str, Any]] = {
                         "geschrieben, bis der Mensch die Aktionskarte bestaetigt.",
         "pflicht": ["pmcid", "r", "n", "measure_x", "measure_y",
                     "source_quote", "reason"],
-        "optional": [],
+        "optional": ["n_quote"],
         "felder": {
             "pmcid": "PMC-Nummer der Studie, z. B. PMC8516329",
             "r": "Korrelation wie gedruckt, hoechstens 4 Nachkommastellen",
@@ -45,6 +45,8 @@ SCHEMAS: Dict[str, Dict[str, Any]] = {
             "measure_y": "Messinstrument oder Konstrukt Y (nur Notiz)",
             "source_quote": "woertliches Zitat aus dem Volltext, enthaelt r",
             "reason": "Begruendung in einem Satz",
+            "n_quote": "optional: woertliches Zitat aus dem Volltext, enthaelt n "
+                       "(wenn n nicht in source_quote steht)",
         },
     },
     AUSSCHLUSS: {
@@ -137,14 +139,15 @@ def pruefe_aufruf(name: Any, args: Any) -> Tuple[Optional[Dict[str, Any]], str]:
         "pmcid": lambda v: _pmcid(v),
         "r": _r,
         "n": _n,
-        "measure_x": lambda v: _text(v, "measure_x", maximal=200),
-        "measure_y": lambda v: _text(v, "measure_y", maximal=200),
+        "measure_x": lambda v: _text(v, "measure_x", maximal=200, leer_ok=True),
+        "measure_y": lambda v: _text(v, "measure_y", maximal=200, leer_ok=True),
         "reason": lambda v: _text(v, "reason", maximal=1000),
         "title": lambda v: _text(v, "title", maximal=120),
         "description": lambda v: _text(v, "description", maximal=4000),
         "file_hint": lambda v: _text(v, "file_hint", maximal=200),
         "example_pmcid": lambda v: _pmcid(v, "example_pmcid"),
         "source_quote": lambda v: _text(v, "source_quote", maximal=2000),
+        "n_quote": lambda v: _text(v, "n_quote", maximal=2000),
     }
     for feld, wert in args.items():
         if feld == "exclusion_code":
