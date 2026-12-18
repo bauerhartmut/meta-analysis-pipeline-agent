@@ -79,6 +79,10 @@ class Agent:
         auftrag = self.nachricht if befohlen else ""
         if name in (W.FREIGEBEN, W.POOLEN) and not befohlen:
             return self._nein(name, "dafuer fehlt ein woertlicher Auftrag: frage mit frage_nutzer", args)
+        if (name == W.FREIGEBEN and sauber.get("trotz_befund")
+                and not re.search(r"trotz|befund", self.nachricht, re.IGNORECASE)):
+            return self._nein(name, "trotz_befund verlangt der Mensch ausdruecklich: nenne den Befund "
+                              "und frage mit frage_nutzer", args, befohlen)
         if name == W.POOLEN:
             if self.poolen is None:
                 return self._nein(name, "hier nicht verfuegbar", args)

@@ -144,3 +144,16 @@ def test_behauptung_ohne_aufruf_wird_nachgefragt_und_aufruf_kommt_in_den_verlauf
 def test_behauptung_bleibt_ohne_aufruf_dann_sagt_es_das_system(lauf):
     erg, _, _ = _schleife(lauf, [iter(["Die Zeile ist freigegeben."]), iter(["keine"])], "gib frei")
     assert "nichts geschrieben" in erg["antwort"] and not erg["ausgefuehrt"]
+
+
+def test_befund_wird_nur_auf_ausdruecklichen_wunsch_ueberstimmt(lauf, monkeypatch):
+    monkeypatch.setattr(A, "_standard_pruefung",
+                        lambda z, p, form, db: None if form["trotz_befund"] else {"fehler": "Befund"})
+    z = review.lade_review(lauf)
+    z["zeilen"][0]["entscheidung"] = review.OFFEN
+    review.schreibe_review(lauf, z)
+    args = {"pmcid": "PMC1111", "trotz_befund": True, "notiz": "x"}
+    r = _agent(lauf, "Gib die Zeile frei").tue("freigeben", dict(args, auftrag="Gib die Zeile frei"))
+    assert r["art"] == "abgelehnt" and _z(lauf)["entscheidung"] == review.OFFEN
+    r = _agent(lauf, "Gib sie trotz Befund frei").tue("freigeben", dict(args, auftrag="trotz Befund frei"))
+    assert r["art"] == "ausgefuehrt"
