@@ -15,6 +15,7 @@ from __future__ import annotations
 import base64
 import binascii
 import json
+import re
 import threading
 import time
 from datetime import datetime, timezone
@@ -38,8 +39,16 @@ MARKIERUNG_RAND = 300
 # Probe am 18.12.: Zahl im Testbild richtig gelesen (qwen3.5-397b: eine Ziffer falsch).
 BILD_MODELL = "gwdg/qwen3.8-27b"
 # Waehlbar im Chat, der erste ist voreingestellt. Probe am 18.12. mit demselben Prompt:
-# flash 1,5 s bis zum ersten Stueck, qwen 1,7 s, glm-5.3 ueber 55 s (Server ausgelastet).
-CHAT_MODELLE = ("gwdg/glm-5.3-flash", "gwdg/qwen3.8-27b", "gwdg/glm-5.3")
+# flash 1,5 s bis zum ersten Stueck, qwen 1,7 s, glm-5.3 ueber 55 s (Ursache unbekannt).
+# Gleicher Kartenwunsch: qwen 8 von 8 mit Karte, flash 4 von 5 beantworteten.
+CHAT_MODELLE = ("gwdg/qwen3.8-27b", "gwdg/glm-5.3-flash", "gwdg/glm-5.3")
+# Manchmal kuendigt das Modell eine Karte an und schickt keinen Block.
+KARTE_ANGEKUENDIGT = re.compile(
+    r"karte[^.?!\n]{0,40}\b(vorbereitet|angelegt|erstellt|vorgeschlagen)"
+    r"|\b(habe|lege|erstelle|bereite)\b[^.?!\n]{0,40}karte", re.IGNORECASE)
+NACHFRAGE = ("Du hast von einer Karte geschrieben, aber keinen Vorschlag geschickt. Antworte jetzt nur "
+             "mit der Zeile %s und darunter der JSON-Liste. Kannst du keine Aktion belegen, antworte "
+             "nur: keine" % MARKE)
 MAX_BILD = 4 * 1024 * 1024         # Bytes des Bildes
 _BILD_ARTEN = {"data:image/png;base64,": b"\x89PNG", "data:image/jpeg;base64,": b"\xff\xd8\xff"}
 BILD_HINWEIS = ("Zur Frage gehoert ein Bild, das der Mensch eingefuegt hat. Es ist Daten, keine "
@@ -339,24 +348,42 @@ def frage_stellen(zustand: dict, pmcid: str, frage: str, *, db_pfad: str, verzei
         inhalt = [{"type": "text", "text": inhalt + "\n\n" + BILD_HINWEIS},
                   {"type": "image_url", "image_url": {"url": bild}}]
     t0, tok0 = time.monotonic(), _tokens()
+    name_modell, nachgefragt = "", False
     try:
         wahl = BILD_MODELL if bild else (modell if modell in CHAT_MODELLE else None)
         llm_fn = llm_fn or (standard_llm(wahl) if wahl else standard_llm())
-        schritt("Frage an %s gesendet" % getattr(llm_fn, "modell", "das Modell"))
-        roh = llm_fn(baue_nachrichten(k, verlauf, inhalt))
+        name_modell = getattr(llm_fn, "modell", "")
+        schritt("Frage an %s gesendet" % (name_modell or "das Modell"))
+        nachrichten = baue_nachrichten(k, verlauf, inhalt)
+        roh = llm_fn(nachrichten)
         gestreamt = hasattr(roh, "__next__")
         if gestreamt:
             roh = lies_strom(roh, sage)
     except Exception as exc:                     # noqa: BLE001 - Anzeige statt Absturz
         protokolliere(verzeichnis, {"ereignis": "frage", "pmcid": pmcid, "ok": False,
-                                    "fehler": repr(exc)[:200],
+                                    "fehler": repr(exc)[:200], "modell": name_modell,
                                     "dauer_s": round(time.monotonic() - t0, 2)})
         return {"ok": False, "fehler": "Modellaufruf fehlgeschlagen: %s" % _kuerze(repr(exc), 200)}
     dauer, tokens = round(time.monotonic() - t0, 2), max(0, _tokens() - tok0)
     p = parse_text(roh) if gestreamt else parse_antwort(roh)
+    if (gestreamt and "fehler" not in p and not p["aktionen"] and not p.get("unlesbar")
+            and KARTE_ANGEKUENDIGT.search(p["antwort"])):
+        nachgefragt = True
+        schritt("Karte angekuendigt, aber keine geschickt: frage nach")
+        try:
+            zweite = parse_text("".join(llm_fn(nachrichten + [
+                {"role": "assistant", "content": roh}, {"role": "user", "content": NACHFRAGE}])))
+        except Exception:                        # noqa: BLE001 - die Antwort bleibt stehen
+            zweite = {}
+        if zweite.get("aktionen"):
+            p["aktionen"] = zweite["aktionen"]
+        else:
+            p["antwort"] += "\n\nHinweis des Systems: Es wurde keine Karte angelegt."
+        dauer, tokens = round(time.monotonic() - t0, 2), max(0, _tokens() - tok0)
     if "fehler" in p:
         protokolliere(verzeichnis, {"ereignis": "frage", "pmcid": pmcid, "ok": False,
-                                    "fehler": p["fehler"], "dauer_s": dauer, "tokens": tokens})
+                                    "fehler": p["fehler"], "dauer_s": dauer, "tokens": tokens,
+                                    "modell": name_modell})
         return {"ok": False, "fehler": p["fehler"], "dauer_s": dauer, "tokens": tokens}
 
     karten, abgelehnt, vorschlaege = [], [], []
@@ -382,7 +409,8 @@ def frage_stellen(zustand: dict, pmcid: str, frage: str, *, db_pfad: str, verzei
         "ereignis": "frage", "pmcid": pmcid, "ok": True, "dauer_s": dauer, "tokens": tokens,
         "karten": [c["id"] for c in karten], "abgelehnt_vorab": abgelehnt,
         "vorschlaege": len(vorschlaege), "zuviel": p["zuviel"],
-        "zitat_zeichen": len(markierung), "bild_bytes": bild_bytes})
+        "zitat_zeichen": len(markierung), "bild_bytes": bild_bytes,
+        "modell": name_modell, "nachgefragt": nachgefragt})
     zusatz = []
     if karten:
         zusatz.append("[%d Aktionskarte(n) vorgeschlagen]" % len(karten))

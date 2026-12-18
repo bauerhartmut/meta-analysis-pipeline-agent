@@ -508,9 +508,9 @@ async function chat(pmcid) {
   CHAT = {haenge: (text) => { zeigeChat(true); haenge(text); feld.focus(); }};
   const feld = el('textarea'); feld.rows = 3; feld.placeholder = 'Frage zu dieser Studie. Enter sendet, Umschalt+Enter macht eine neue Zeile, Strg+V fügt ein Bild ein.'; feld.maxLength = 2000;
   const wahl = el('select');
-  [['gwdg/glm-5.3-flash', 'glm-5.3-flash (schnell)'], ['gwdg/qwen3.8-27b', 'qwen3.8-27b (schnell)'], ['gwdg/glm-5.3', 'glm-5.3 (zurzeit langsam)']]
+  [['gwdg/qwen3.8-27b', 'qwen3.8-27b (schnell)'], ['gwdg/glm-5.3-flash', 'glm-5.3-flash (schnell)'], ['gwdg/glm-5.3', 'glm-5.3 (zurzeit langsam)']]
     .forEach(([wert, name]) => wahl.append(Object.assign(el('option', '', name), {value: wert})));
-  wahl.value = localStorage.getItem('copilot_modell') || 'gwdg/glm-5.3-flash';
+  wahl.value = localStorage.getItem('copilot_modell') || 'gwdg/qwen3.8-27b';
   wahl.onchange = () => localStorage.setItem('copilot_modell', wahl.value);
   const ok = el('button', 'primar', 'Senden'); const fehler = el('div', 'fehler'); const hinweis = el('div', 'klein');
   feld.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!ok.disabled) ok.click(); } };

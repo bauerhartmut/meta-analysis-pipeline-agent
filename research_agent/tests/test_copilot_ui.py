@@ -690,3 +690,25 @@ def test_chatmodell_nur_aus_der_liste(lauf, monkeypatch):
     assert gewaehlt == [dialog.CHAT_MODELLE[0], None]
     seite = copilot_ui.seite("L1")
     assert all(m in seite for m in dialog.CHAT_MODELLE)
+
+
+@pytest.mark.parametrize("zweite", ["keine", '@@AKTIONEN\n[{"tool": "erfunden", "args": {}}]'])
+def test_angekuendigte_karte_ohne_block(lauf, zweite):
+    from research_agent.meta.copilot import dialog
+
+    antworten = ["Karte vorbereitet. Bitte klicken.", zweite]
+
+    def llm(msgs):
+        return iter([antworten.pop(0)])
+    llm.modell = "m1"
+    erg = dialog.frage_stellen(review.lade_review(lauf), "PMC1111", "lege eine Karte an",
+                               db_pfad="", verzeichnis=lauf, verlauf=[],
+                               speicher=A.AktionsSpeicher(), llm_fn=llm)
+    assert erg["ok"] and not antworten and not erg["karten"]
+    if zweite == "keine":
+        assert "keine Karte angelegt" in erg["antwort"]
+    else:                                   # der nachgereichte Vorschlag wird geprueft
+        assert erg["abgelehnt"][0]["tool"] == "erfunden"
+    log = (lauf / "berichte" / dialog.LOG_DATEI).read_text(encoding="utf-8").splitlines()
+    eintrag = json.loads(log[-1])
+    assert eintrag["modell"] == "m1" and eintrag["nachgefragt"]
