@@ -41,6 +41,24 @@ def stelle(text: str, zitat: str, ab=None) -> dict:
     return aus
 
 
+HERKUNFT = {"abstract": "n aus dem Abstract (Gesamtstichprobe): im Text pruefen",
+            "hand": "n von Hand korrigiert"}
+
+
+def fundstelle_n(text: str, n, ab=None) -> dict:
+    """Wahrscheinliche Stelle mit n, wie auf der alten Seite. Kein Beleg."""
+    from .. import review_ui
+
+    b = review_ui._n_beleg(text, n, ab if isinstance(ab, int) else -1)
+    if not b.get("anzahl"):
+        return {}
+    von, bis = b["span"]
+    return {"zitat": b.get("kontext") or str(n), "von": _u16(text, von),
+            "bis": _u16(text, bis), "ungefaehr": False,
+            "titel": "Vermutete Stelle, nicht als Beleg gespeichert (%d im Text)"
+                     % b["anzahl"]}
+
+
 def volltext(zustand: dict, pmcid: str, db_pfad: str) -> str:
     from . import kontext
 
@@ -64,11 +82,19 @@ def baue(daten: dict, text: str) -> dict:
         n, n_zitat = z.get("n"), str(z.get("n_zitat") or "")
         if not n_zitat and isinstance(n, int) and steht_als_zahl(n, zitat):
             n_zitat = zitat
-        angaben.append({
-            "schluessel": "n", "titel": "Stichprobe n" + zusatz, "wert": n,
-            "aenderbar": eine,
-            "belege": [stelle(text, n_zitat, z.get("quote_start") if n_zitat == zitat else None)]
-            if n_zitat else []})
+        belege = ([stelle(text, n_zitat, z.get("quote_start") if n_zitat == zitat else None)]
+                  if n_zitat else [])
+        if not belege:
+            vermutet = fundstelle_n(text, n, z.get("quote_start"))
+            belege = [vermutet] if vermutet else []
+        karte_n = {"schluessel": "n", "titel": "Stichprobe n" + zusatz, "wert": n,
+                   "aenderbar": eine, "belege": belege}
+        herkunft = HERKUNFT.get(str(z.get("n_quelle") or ""))
+        if herkunft:
+            karte_n["hinweis"] = herkunft
+        if not belege:
+            karte_n["hinweis"] = "n steht nicht als Zahl im Volltext: Beleg fehlt"
+        angaben.append(karte_n)
 
         notiz = z.get("messung_notiz") or {}
         mass = " | ".join(str(z.get(k)) for k in ("outcome", "comparison") if z.get(k))

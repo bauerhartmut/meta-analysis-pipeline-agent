@@ -66,6 +66,7 @@ mark { background: #5a4a00; color: #fff; padding: 0 2px; }
 .volltext { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12.5px;
   background: #101419; padding: 12px 16px; }
 mark.ziel { background: #9a6b00; outline: 2px solid #f2cc60; }
+mark .zahl { background: #fff; color: #000; font-weight: 700; padding: 0 1px; }
 mark.such { background: #1f4f8f; }
 button { background: #232a33; color: #e6edf3; border: 1px solid #39434f; border-radius: 7px;
   padding: 5px 12px; cursor: pointer; }
@@ -140,10 +141,11 @@ async function liste() {
 function knopf(text, tun, cls) { const b = el('button', cls || '', text); b.onclick = tun; return b; }
 
 // Jedes Zitat der Angaben und Karten laeuft hier durch: so hat jedes einen Sprungknopf.
-function beleg(b, titel) {
+function beleg(b, titel, gesucht) {
+  titel = titel || b.titel;
   const box = el('div', 'beleg'); box.append(el('div', '', (titel ? titel + ': ' : '') + '"' + kurz(b.zitat) + '"'));
   if (b.von === null || b.von === undefined) box.append(el('div', 'fehler', 'Stelle im Text nicht gefunden'));
-  else box.append(knopf(b.ungefaehr ? '↧ Zum Text (ungefähr)' : '↧ Zum Text', () => springe(b.von, b.bis)));
+  else box.append(knopf(b.ungefaehr ? '↧ Zum Text (ungefähr)' : '↧ Zum Text', () => springe(b.von, b.bis, gesucht)));
   return box;
 }
 
@@ -153,7 +155,7 @@ function angabe(a) {
   const k = block(a.titel);
   k.append(el('div', 'wert' + (typeof a.wert === 'string' ? ' lang' : ''), zahl(a.wert)));
   if (a.hinweis) k.append(el('div', 'klein', a.hinweis));
-  a.belege.forEach((b) => k.append(beleg(b)));
+  a.belege.forEach((b) => k.append(beleg(b, '', {art: a.schluessel, wert: a.wert})));
   if (!a.belege.length && !a.hinweis) k.append(el('div', 'klein', 'Kein Zitat hinterlegt.'));
   if (a.aenderbar) k.append(knopf('Ändern', () => FORM && FORM.zeige()));
   return k;
@@ -168,7 +170,7 @@ function karte(a) {
   const k = block('Vorschlag: ' + (a.tool === 'update_study_row' ? 'Zeile ändern' : 'Studie ausschließen'), 'karte');
   a.diff.forEach((d) => { const z = el('div', 'aender'); z.append(el('b', '', FELD[d.feld] || d.feld),
     el('div', 'alt', lesbar(d.feld, d.alt)), el('div', '', 'neu: ' + lesbar(d.feld, d.neu))); k.append(z); });
-  (a.belege || []).forEach((b) => k.append(beleg(b, b.titel)));
+  (a.belege || []).forEach((b) => k.append(beleg(b, b.titel, b.titel === 'Beleg' ? {art: 'r', wert: a.args.r} : {art: 'n', wert: a.args.n})));
   k.append(el('div', 'klein', 'Grund: ' + a.reason));
   const fehler = el('div', 'fehler'); const ja = knopf('Übernehmen', null, 'primar'); const nein = knopf('Verwerfen');
   const tu = async (was) => { ja.disabled = nein.disabled = true;
@@ -193,7 +195,8 @@ function schritte() {
   const offen = STUDIE.zeilen.filter((z) => (z.entscheidung || 'offen') === 'offen');
   const jetzt = KARTEN ? 2 : offen.length ? (offen.some((z) => z.korrigiert) ? 3 : 1) : DIRTY ? 4 : 0;
   ['1 Prüfen', '2 Ändern', '3 Freigeben', '4 Neu poolen'].forEach((t, i) => box.append(el('span', 'schritt' + (i + 1 === jetzt ? ' jetzt' : ''), t)));
-  if (!jetzt) box.append(el('span', 'ok', ' Studie erledigt'));
+  if (!jetzt) box.append((STUDIE.alternativen || []).length
+    ? el('span', 'badge warn', 'freigegeben, Alternativen ansehen') : el('span', 'ok', ' Studie erledigt'));
 }
 
 // ------------------------------------------------------------ Freigeben
@@ -232,14 +235,26 @@ function zeichne(art) {
   if (marken.length === 2 && VT.suche[0] < VT.ziel[1] && VT.ziel[0] < VT.suche[1]) marken.splice(art === 'ziel' ? 1 : 0, 1);
   marken.sort((a, b) => a[0][0] - b[0][0]).forEach(([bereich, cls]) => {
     box.append(document.createTextNode(VT.text.slice(pos, bereich[0])));
-    const m = el('mark', cls, VT.text.slice(bereich[0], bereich[1])); box.append(m); pos = bereich[1];
+    const m = el('mark', cls); box.append(m); pos = bereich[1];
+    const w = cls === 'ziel' ? VT.wert : null;
+    if (w && w[0] >= bereich[0] && w[1] <= bereich[1]) m.append(document.createTextNode(VT.text.slice(bereich[0], w[0])),
+      el('span', 'zahl', VT.text.slice(w[0], w[1])), document.createTextNode(VT.text.slice(w[1], bereich[1])));
+    else m.textContent = VT.text.slice(bereich[0], bereich[1]);
     if (cls === art) sprung = m; });
   box.append(document.createTextNode(VT.text.slice(pos)));
   const rahmen = $('#textrahmen');
   if (sprung) rahmen.scrollTop += sprung.getBoundingClientRect().top - rahmen.getBoundingClientRect().top - 80;
 }
 
-function springe(von, bis) { if (!VT.text) return; VT.ziel = [von, bis]; zeichne('ziel'); }
+// Der Wert selbst wird im Zitat hervorgehoben: Alternativen teilen sich oft eine Tabellenzeile.
+function springe(von, bis, gesucht) {
+  if (!VT.text) return;
+  VT.ziel = [von, bis]; VT.wert = null;
+  const m = gesucht ? muster(gesucht.art, Number(gesucht.wert)) : null;
+  const treffer = m && m.exec(VT.text.slice(von, bis));
+  if (treffer) VT.wert = [von + treffer.index, von + treffer.index + treffer[0].length];
+  zeichne('ziel');
+}
 
 function finde(q) {
   if (!q) return false;
@@ -312,13 +327,16 @@ async function volltext(pmcid) {
 
 // ------------------------------------------------------------ Werte von Hand
 const zahlR = (s) => Number(String(s).trim().replace(/[\u2212\u2013]/g, '-').replace(',', '.'));
-function rImZitat(r, q) {
-  if (!Number.isFinite(r) || r === 0 || Math.abs(r) >= 1) return false;
-  const z = Math.abs(r).toFixed(4).split('.')[1].replace(/0+$/, '');
-  const vz = r < 0 ? '[-\\u2212\\u2013]\\s*' : '(?<![-\\u2212\\u2013\\d])(?<![-\\u2212\\u2013]\\s)';
-  return new RegExp(vz + '0?[.,\\u00b7]' + z + '0*(?!\\d)').test(q);
+// Suchmuster fuer einen gedruckten Wert ('r' oder 'n'); null, wenn keiner moeglich ist.
+function muster(art, v) {
+  if (art === 'n') return Number.isInteger(v) ? new RegExp('(?<!\\d)(?<!\\d[.,])' + v + '(?!\\d)(?![.,]\\d)') : null;
+  if (art !== 'r' || !Number.isFinite(v) || v === 0 || Math.abs(v) >= 1) return null;
+  const z = Math.abs(v).toFixed(4).split('.')[1].replace(/0+$/, '');
+  const vz = v < 0 ? '[-\\u2212\\u2013]\\s*' : '(?<![-\\u2212\\u2013\\d])(?<![-\\u2212\\u2013]\\s)';
+  return new RegExp(vz + '0?[.,\\u00b7]' + z + '0*(?!\\d)');
 }
-const nImZitat = (n, q) => Number.isInteger(n) && new RegExp('(?<!\\d)(?<!\\d[.,])' + n + '(?!\\d)(?![.,]\\d)').test(q);
+const passt = (art, v, q) => { const m = muster(art, v); return !!m && m.test(q); };
+const rImZitat = (r, q) => passt('r', r, q), nImZitat = (n, q) => passt('n', n, q);
 
 // Formular "Wert ändern": zu Beginn verborgen, geoeffnet durch Ändern, Wählen
 // oder eine Markierung. Es steht rechts neben dem Text.
@@ -379,7 +397,7 @@ function alternative(a) {
   const k = block('Alternative (Gleichstand)', 'gleich');
   k.append(el('div', 'wert', 'r = ' + zahl(a.r) + (a.n === null || a.n === undefined ? '' : ', n = ' + zahl(a.n))));
   k.append(el('div', 'klein', a.text + (a.latent ? ' (Hinweis: latent)' : '')));
-  a.belege.forEach((b) => k.append(beleg(b)));
+  a.belege.forEach((b) => k.append(beleg(b, '', {art: 'r', wert: a.r})));
   if (a.waehlbar) k.append(knopf('Wählen', () => FORM && FORM.waehle(a)));
   return k;
 }

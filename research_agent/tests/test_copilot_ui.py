@@ -542,3 +542,42 @@ def test_stelle_nimmt_die_gespeicherte_position():
     assert angaben.stelle(text, "r = -0.70")["von"] == 0
     assert angaben.stelle(text, "r = -0.70", zweite)["von"] == zweite
     assert angaben.stelle(text, "r = -0.70", 3)["von"] == 0          # Position veraltet
+
+
+def test_n_ohne_zitat_bekommt_eine_vermutete_stelle():
+    from research_agent.meta.copilot import angaben
+
+    text = "We surveyed N = 1200 students. r = -0.70"
+    daten = {"zeilen": [{"row_id": "z1", "effect": -0.7, "n": 1200, "quote": "r = -0.70",
+                         "n_quelle": "abstract"}]}
+    n = {a["schluessel"]: a for a in angaben.baue(daten, text)["angaben"]}["n"]
+    assert n["belege"][0]["von"] == text.index("1200")
+    assert "nicht als Beleg" in n["belege"][0]["titel"] and "Abstract" in n["hinweis"]
+    daten["zeilen"][0]["n"] = 999
+    n = {a["schluessel"]: a for a in angaben.baue(daten, text)["angaben"]}["n"]
+    assert n["belege"] == [] and "fehlt" in n["hinweis"]
+
+
+def test_freigeben_trotz_befund_nur_mit_begruendung(server, monkeypatch):
+    from research_agent.meta.copilot.audit import AuditLog
+
+    lauf, url = server
+    z = review.lade_review(lauf)
+    z["zeilen"][0]["entscheidung"] = review.OFFEN
+    review.schreibe_review(lauf, z)
+    monkeypatch.setattr(review_ui, "_pruefe", lambda *a, **k: {"befunde": [
+        {"stufe": review_ui.review_pruefung.FEHLER, "code": "x", "text": "Testbefund"}]})
+    basis = {"row_id": "z1", "erwartet": {"effect": -0.7, "n": 1200}}
+
+    code, d = _anfrage(url, "/api/copilot/freigeben", basis)
+    assert code == 409 and d["sperre"] and d["befunde"][0]["text"] == "Testbefund"
+    code, d = _anfrage(url, "/api/copilot/freigeben",
+                       dict(basis, trotz_befund=True, notiz="kurz"))
+    assert code == 409 and not d["ok"]
+    assert AuditLog(lauf).pruefe()[2] == 0
+    grund = "Wert am PDF geprueft, Befund trifft nicht zu"
+    code, d = _anfrage(url, "/api/copilot/freigeben",
+                       dict(basis, trotz_befund=True, notiz=grund))
+    assert code == 200 and d["ok"], d
+    assert AuditLog(lauf).eintraege()[-1]["befund_ueberstimmt"] == grund
+    assert review.lade_review(lauf)["zeilen"][0]["entscheidung"] == review.FREIGEGEBEN
