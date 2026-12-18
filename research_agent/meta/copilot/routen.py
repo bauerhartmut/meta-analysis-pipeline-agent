@@ -171,7 +171,8 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                 h._zustand(), pmcid, body.get("text"), db_pfad=lauf.db_pfad,
                 verzeichnis=lauf.verzeichnis,
                 verlauf=z["verlauf"].setdefault(pmcid, []), speicher=z["speicher"],
-                llm_fn=z["llm_fn"], markierung=body.get("zitat"))
+                llm_fn=z["llm_fn"], markierung=body.get("zitat"),
+                bild=body.get("bild"))
         finally:
             z["frage_sperre"].release()
         h._json(erg, 200 if erg.get("ok") else 502)

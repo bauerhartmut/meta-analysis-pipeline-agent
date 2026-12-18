@@ -581,3 +581,35 @@ def test_freigeben_trotz_befund_nur_mit_begruendung(server, monkeypatch):
     assert code == 200 and d["ok"], d
     assert AuditLog(lauf).eintraege()[-1]["befund_ueberstimmt"] == grund
     assert review.lade_review(lauf)["zeilen"][0]["entscheidung"] == review.FREIGEGEBEN
+
+
+def test_bild_geht_ans_bildmodell_und_wird_nicht_gespeichert(lauf, monkeypatch):
+    import base64
+
+    from research_agent.meta.copilot import dialog
+
+    bild = "data:image/png;base64," + base64.b64encode(b"\x89PNG\r\n\x1a\nabc").decode()
+    gesehen, modelle = [], []
+
+    def fabrik(modell=None):
+        modelle.append(modell)
+
+        def rufe(msgs):
+            gesehen.append(msgs)
+            return {"antwort": "ok", "aktionen": []}
+        return rufe
+
+    monkeypatch.setattr(dialog, "standard_llm", fabrik)
+    verlauf = []
+    kw = dict(db_pfad="", verzeichnis=lauf, verlauf=verlauf, speicher=A.AktionsSpeicher())
+    zustand = review.lade_review(lauf)
+    erg = dialog.frage_stellen(zustand, "PMC1111", "was steht da?", bild=bild, **kw)
+    assert erg["ok"] and erg["bild_modell"] == dialog.BILD_MODELL == modelle[0]
+    teile = gesehen[0][-1]["content"]
+    assert teile[1]["image_url"]["url"] == bild and "KEIN Beleg" in teile[0]["text"]
+    assert verlauf[0]["inhalt"].endswith("[Bild]") and "base64" not in str(verlauf)
+    assert "base64" not in (lauf / "berichte" / dialog.LOG_DATEI).read_text(encoding="utf-8")
+    for falsch in ("data:text/html;base64,PGE+", "data:image/png;base64,###",
+                   "data:image/png;base64," + base64.b64encode(b"kein png").decode()):
+        assert not dialog.frage_stellen(zustand, "PMC1111", "x", bild=falsch, **kw)["ok"]
+    assert len(gesehen) == 1
