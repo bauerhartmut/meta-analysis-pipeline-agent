@@ -219,6 +219,11 @@ class AktionsSpeicher:
         with self._sperre:
             return self._karten.get(str(aktion_id))
 
+    def zu(self, pmcid: str) -> List[dict]:
+        """Alle Karten einer Studie, auch erledigte."""
+        with self._sperre:
+            return [a for a in self._karten.values() if a["pmcid"] == pmcid]
+
     def offene(self) -> List[dict]:
         with self._sperre:
             return [a for a in self._karten.values() if a["status"] == "offen"]

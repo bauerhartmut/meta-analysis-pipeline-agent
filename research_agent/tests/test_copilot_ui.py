@@ -483,7 +483,7 @@ def test_markierte_stelle_geht_als_datenblock_ans_modell(lauf, monkeypatch):
     erg = dialog.frage_stellen(zustand, "PMC1111", "passt das?", markierung="r = -0.70", **kw)
     assert erg["ok"], erg
     letzte = gesehen[0][-1]["content"]
-    assert letzte.startswith("passt das?") and "<<<MARKIERUNG\nr = -0.70\nMARKIERUNG>>>" in letzte
+    assert "passt das?" in letzte and "<<<MARKIERUNG\nr = -0.70\nMARKIERUNG>>>" in letzte
     assert "[Markierung: r = -0.70]" in verlauf[0]["inhalt"]
     nein = dialog.frage_stellen(zustand, "PMC1111", "und?", markierung="erfunden", **kw)
     assert not nein["ok"] and "Markierung" in nein["fehler"] and len(gesehen) == 1
@@ -734,3 +734,53 @@ def test_bild_geht_ans_gewaehlte_modell_wenn_es_bilder_liest(lauf, monkeypatch):
     assert len(set(dialog.CHAT_MODELLE)) == len(dialog.CHAT_MODELLE)
     seite = copilot_ui.seite("L1")
     assert "__MODELLE__" not in seite and "(nicht multimodal)" in seite
+
+
+def test_copilot_kennt_seine_aenderung_und_nimmt_sie_zurueck(lauf, monkeypatch):
+    from research_agent.meta.copilot import dialog
+
+    _volltext(monkeypatch)
+    z = review.lade_review(lauf)
+    z["zeilen"][0].update(quote="r = -0.70", effect=-0.7, n=1269)
+    review.schreibe_review(lauf, z)
+    speicher, verlauf, gesehen = A.AktionsSpeicher(), [], []
+
+    def llm(msgs):
+        gesehen.append(msgs)
+        return {"antwort": "Vorschlag.", "aktionen": [{"tool": "update_study_row", "args": _args(
+            row_id="z1", source_quote="r = -0.54", n_quote="(n = 1269)", measure_y="Anderes")}]}
+    kw = dict(db_pfad="db", verzeichnis=lauf, verlauf=verlauf, speicher=speicher, llm_fn=llm)
+    erg = dialog.frage_stellen(review.lade_review(lauf), "PMC1111", "aendere", **kw)
+    assert "Bisher wurde nichts geaendert" in gesehen[-1][-1]["content"]
+    assert "r=-0.54 n=1269 Anderes" in verlauf[-1]["inhalt"]
+    karte = erg["karten"][0]
+    assert A.uebernehmen(lauf, karte, A.AuditLog(lauf), db_pfad="db")["ok"]
+
+    dialog.frage_stellen(review.lade_review(lauf), "PMC1111", "mach es rueckgaengig", **kw)
+    stand = gesehen[-1][-1]["content"]
+    assert "vorher: r=-0.7, n=1269, Zitat: r = -0.70" in stand
+    assert "nachher: r=-0.54, n=1269" in stand and "bestaetigt und geschrieben" in stand
+    zurueck = A.bereite_vor(review.lade_review(lauf), "update_study_row", _args(
+        r=-0.7, n=1269, source_quote="r = -0.70"), db_pfad="db")
+    assert zurueck["ok"], zurueck
+
+
+def test_angebot_einer_karte_loest_keine_nachfrage_aus():
+    from research_agent.meta.copilot import dialog
+
+    assert not dialog.karte_angekuendigt("Sag Bescheid, dann lege ich die Aktionskarte dazu.")
+    assert not dialog.karte_angekuendigt("Soll ich eine Karte erstellen?")
+    assert dialog.karte_angekuendigt("Karte vorbereitet. Wenn du willst, pruefe sie.")
+
+
+def test_unlesbarer_kartenblock_wird_einmal_nachgefragt(lauf):
+    from research_agent.meta.copilot import dialog
+
+    antworten = ["Karte folgt.\n@@AKTIONEN\n[{kaputt", '@@AKTIONEN\n[{"tool": "erfunden", "args": {}}]']
+
+    def llm(msgs):
+        return iter([antworten.pop(0)])
+    llm.modell = "m1"
+    erg = dialog.frage_stellen(review.lade_review(lauf), "PMC1111", "aendere", db_pfad="",
+                               verzeichnis=lauf, verlauf=[], speicher=A.AktionsSpeicher(), llm_fn=llm)
+    assert not antworten and [a["tool"] for a in erg["abgelehnt"]] == ["erfunden"]
