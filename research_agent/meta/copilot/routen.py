@@ -9,6 +9,7 @@ einer fremden Seite kann das nicht senden.
 """
 from __future__ import annotations
 
+import json
 import re
 from urllib.parse import unquote
 
@@ -71,6 +72,28 @@ def _db_protokoll(lauf):
         if db is not None:
             review.speichere_entscheidung(db, lauf.lauf, row_id, entscheidung, notiz)
     return schreibe
+
+
+def _strom_antwort(h):
+    """Beginnt eine Antwort aus JSON-Zeilen und gibt die Sendefunktion zurueck."""
+    h.send_response(200)
+    h.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
+    h.send_header("Cache-Control", "no-store")
+    h.send_header("Connection", "close")
+    h.end_headers()
+    h.close_connection = True
+    weg = []
+
+    def melde(ereignis: dict) -> None:
+        if weg:
+            return
+        try:
+            h.wfile.write((json.dumps(ereignis, ensure_ascii=False, default=str) + "\n")
+                          .encode("utf-8"))
+            h.wfile.flush()
+        except OSError:                # Seite geschlossen: zu Ende rechnen, nur still
+            weg.append(True)
+    return melde
 
 
 def behandle(h, lauf, methode: str, pfad: str) -> bool:
@@ -166,15 +189,24 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
         if not z["frage_sperre"].acquire(blocking=False):
             h._json({"ok": False, "fehler": "es laeuft schon eine Modellanfrage"}, 409)
             return True
+        melde = _strom_antwort(h) if body.get("strom") is True else None
         try:
             erg = dialog.frage_stellen(
                 h._zustand(), pmcid, body.get("text"), db_pfad=lauf.db_pfad,
                 verzeichnis=lauf.verzeichnis,
                 verlauf=z["verlauf"].setdefault(pmcid, []), speicher=z["speicher"],
                 llm_fn=z["llm_fn"], markierung=body.get("zitat"),
-                bild=body.get("bild"))
+                bild=body.get("bild"), melde=melde,
+                modell=body.get("modell"))
+        except Exception as exc:       # noqa: BLE001 - im Strom gibt es keinen Status mehr
+            if melde is None:
+                raise
+            erg = {"ok": False, "fehler": "Fehler: %r" % (exc,)}
         finally:
             z["frage_sperre"].release()
+        if melde is not None:
+            melde(dict(erg, typ="ende"))
+            return True
         h._json(erg, 200 if erg.get("ok") else 502)
         return True
     if pfad == "/api/copilot/neupoolen":

@@ -170,7 +170,8 @@ def _anfrage(url, pfad, daten=None, json_typ=True):
     try:
         with urllib.request.urlopen(req, timeout=10) as a:
             roh = a.read().decode("utf-8")
-            return a.status, (json.loads(roh) if roh.startswith("{") else roh)
+            zeilen = "ndjson" in (a.headers.get("Content-Type") or "")
+            return a.status, (json.loads(roh) if roh.startswith("{") and not zeilen else roh)
     except urllib.error.HTTPError as e:
         roh = e.read().decode("utf-8")
         return e.code, (json.loads(roh) if roh.startswith("{") else roh)
@@ -613,3 +614,79 @@ def test_bild_geht_ans_bildmodell_und_wird_nicht_gespeichert(lauf, monkeypatch):
                    "data:image/png;base64," + base64.b64encode(b"kein png").decode()):
         assert not dialog.frage_stellen(zustand, "PMC1111", "x", bild=falsch, **kw)["ok"]
     assert len(gesehen) == 1
+
+
+# --- Streaming --------------------------------------------------------------
+
+def test_parse_text_und_anfuehrungszeichen():
+    from research_agent.meta.copilot import dialog
+
+    p = dialog.parse_text('In Zeile „Perceived stress" steht r = -0.54.')
+    assert p["antwort"].endswith("r = -0.54.") and p["aktionen"] == []
+    p = dialog.parse_text('Vorschlag:\n@@AKTIONEN\n```json\n[{"tool": "x", "args": {}}]\n```')
+    assert p["antwort"] == "Vorschlag:" and p["aktionen"][0]["tool"] == "x"
+    assert dialog.parse_text("Text\n@@AKTIONEN\n[kaputt")["unlesbar"]
+    assert dialog.parse_text('{"antwort": "alt", "aktionen": []}')["antwort"] == "alt"
+    assert "fehler" in dialog.parse_text("  ")
+
+
+def test_strom_zeigt_den_vorschlagsblock_nie():
+    from research_agent.meta.copilot import dialog, strom
+
+    ereignisse = []
+    ganz = dialog.lies_strom(iter(["Hallo @", "@AKT", "IONEN\n[]"]), ereignisse.append)
+    assert "".join(e["text"] for e in ereignisse if e["typ"] == "text") == "Hallo "
+    assert ganz == "Hallo @@AKTIONEN\n[]"
+    nutzung = {}
+    zeilen = [b'data: {"choices":[{"delta":{"content":"A"}}]}\n', b"\n",
+              b'data: {"choices":[],"usage":{"prompt_tokens":3}}\n', b"data: [DONE]\n"]
+    assert list(strom.teile(zeilen, nutzung)) == ["A"] and nutzung["prompt_tokens"] == 3
+
+
+def test_frage_als_strom_ueber_http(server, monkeypatch):
+    from research_agent.meta.copilot import dialog
+
+    lauf, url = server
+    monkeypatch.setattr(dialog, "standard_llm",
+                        lambda modell=None: (lambda msgs: iter(["Die Werte ", "passen."])))
+    code, roh = _anfrage(url, "/api/copilot/frage",
+                         {"pmcid": "PMC1111", "text": "stimmt das?", "strom": True})
+    e = [json.loads(z) for z in str(roh if isinstance(roh, str) else json.dumps(roh)).splitlines()]
+    assert code == 200 and e[-1]["typ"] == "ende" and e[-1]["ok"]
+    assert "".join(x["text"] for x in e if x["typ"] == "text") == "Die Werte passen."
+    assert any("Studie gelesen" in x["text"] for x in e if x["typ"] == "schritt")
+    v = _anfrage(url, "/api/copilot/verlauf/PMC1111")[1]["verlauf"]
+    assert v[-1]["inhalt"] == "Die Werte passen." and v[-1]["schritte"]
+
+
+def test_nachdenken_wird_nie_gezeigt():
+    from research_agent.meta.copilot import dialog
+
+    ereignisse = []
+    ganz = dialog.lies_strom(iter(["<thi", "nk>secret", " plan</th", "ink>Ja, r passt."]),
+                             ereignisse.append)
+    sichtbar = "".join(e["text"] for e in ereignisse if e["typ"] == "text")
+    assert sichtbar == "Ja, r passt."
+    assert "Modell denkt nach" in [e["text"] for e in ereignisse if e["typ"] == "schritt"]
+    assert dialog.parse_text(ganz)["antwort"] == "Ja, r passt."
+    assert dialog.ohne_denken("r < 0 ist negativ") == "r < 0 ist negativ"
+    assert dialog.ohne_denken("<th>") == "<th>"
+
+
+def test_chatmodell_nur_aus_der_liste(lauf, monkeypatch):
+    from research_agent.meta.copilot import copilot_ui, dialog
+
+    gewaehlt = []
+
+    def fabrik(modell=None):
+        gewaehlt.append(modell)
+        return lambda msgs: {"antwort": "ok", "aktionen": []}
+
+    monkeypatch.setattr(dialog, "standard_llm", fabrik)
+    kw = dict(db_pfad="", verzeichnis=lauf, verlauf=[], speicher=A.AktionsSpeicher())
+    zustand = review.lade_review(lauf)
+    for wunsch in (dialog.CHAT_MODELLE[0], "fremd/modell"):
+        assert dialog.frage_stellen(zustand, "PMC1111", "x", modell=wunsch, **kw)["ok"]
+    assert gewaehlt == [dialog.CHAT_MODELLE[0], None]
+    seite = copilot_ui.seite("L1")
+    assert all(m in seite for m in dialog.CHAT_MODELLE)

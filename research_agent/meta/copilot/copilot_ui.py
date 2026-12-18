@@ -37,6 +37,12 @@ main.ohne-liste #links { display: none; }
   background: #171c22; border-left: 2px solid #1f6feb; padding: 12px 14px; overflow-y: auto; display: none; }
 #chat.offen { display: block; }
 #chatlog { margin: 8px 0; }
+.nachricht { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; }
+.taten { font-size: 12px; color: #8a97a3; margin: 6px 0; }
+.taten summary { font-weight: 400; margin: 0; }
+.taten ul { margin: 4px 0; padding-left: 18px; }
+.punkte { color: #f0883e; display: inline-block; margin-right: 6px; animation: puls 1.2s ease-in-out infinite; }
+@keyframes puls { 50% { opacity: .25; } }
 .anhang img { display: block; max-width: 100%; max-height: 180px; margin: 4px 0; }
 .anhang { border: 1px solid #1f6feb; border-radius: 6px; padding: 6px 8px; margin: 6px 0; font-size: 12px; }
 .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -459,9 +465,25 @@ async function chat(pmcid) {
   const kopf = el('div', 'leiste'); const zu = el('button', '', 'Schließen'); zu.onclick = () => zeigeChat(false);
   kopf.append(el('b', '', 'Chat zu ' + pmcid), zu);
   const log = el('div'); log.id = 'chatlog'; box.append(kopf, log);
-  const zeige = (rolle, text) => { let t = text; if (rolle !== 'nutzer') { try { t = JSON.parse(text).antwort || text; } catch (e) {} }
-    const m = el('div', rolle === 'nutzer' ? 'klein' : '', (rolle === 'nutzer' ? 'Du: ' : 'Copilot: ') + t); m.style.margin = '6px 0'; log.append(m); };
-  (v.verlauf || []).forEach((m) => zeige(m.rolle, m.inhalt));
+  const unten = () => { $('#chat').scrollTop = $('#chat').scrollHeight; };
+  const zeige = (rolle, text) => { let t = text || '';
+    if (rolle !== 'nutzer' && t.startsWith('{')) { try { t = JSON.parse(t).antwort || t; } catch (e) {} }
+    const m = el('div', 'nachricht' + (rolle === 'nutzer' ? ' klein' : ''), (rolle === 'nutzer' ? 'Du: ' : 'Copilot: ') + t);
+    log.append(m); unten(); return m; };
+  // Was gerade passiert und was passiert ist: aufklappbare Liste echter Schritte.
+  const taten = () => {
+    const box = el('details', 'taten'); const kopf = el('summary'); const liste = el('ul');
+    const punkte = el('span', 'punkte', '•••'); const jetzt = el('span', '', 'Startet'); const zeit = el('span');
+    kopf.append(punkte, jetzt, zeit); box.append(kopf, liste); log.append(box);
+    const start = Date.now(); const uhr = setInterval(() => { zeit.textContent = ' ' + Math.round((Date.now() - start) / 1000) + ' s'; }, 500);
+    return {
+      schritt: (t) => { jetzt.textContent = t; liste.append(el('li', '', t)); unten(); },
+      ende: (dauer) => { clearInterval(uhr); punkte.remove(); const n = liste.children.length;
+        jetzt.textContent = n + (n === 1 ? ' Schritt' : ' Schritte'); zeit.textContent = dauer ? ', ' + dauer + ' s' : ''; }};
+  };
+  (v.verlauf || []).forEach((m) => {
+    if (m.schritte) { const t = taten(); m.schritte.forEach(t.schritt); t.ende(m.dauer_s); }
+    zeige(m.rolle, m.inhalt); });
   let stelle = '';
   const anhang = el('div');
   const haenge = (text) => { stelle = text; anhang.textContent = '';
@@ -485,20 +507,43 @@ async function chat(pmcid) {
     if (i) { e.preventDefault(); lies(i.getAsFile()); } };
   CHAT = {haenge: (text) => { zeigeChat(true); haenge(text); feld.focus(); }};
   const feld = el('textarea'); feld.rows = 3; feld.placeholder = 'Frage zu dieser Studie. Enter sendet, Umschalt+Enter macht eine neue Zeile, Strg+V fügt ein Bild ein.'; feld.maxLength = 2000;
+  const wahl = el('select');
+  [['gwdg/glm-5.3-flash', 'glm-5.3-flash (schnell)'], ['gwdg/qwen3.8-27b', 'qwen3.8-27b (schnell)'], ['gwdg/glm-5.3', 'glm-5.3 (zurzeit langsam)']]
+    .forEach(([wert, name]) => wahl.append(Object.assign(el('option', '', name), {value: wert})));
+  wahl.value = localStorage.getItem('copilot_modell') || 'gwdg/glm-5.3-flash';
+  wahl.onchange = () => localStorage.setItem('copilot_modell', wahl.value);
   const ok = el('button', 'primar', 'Senden'); const fehler = el('div', 'fehler'); const hinweis = el('div', 'klein');
   feld.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!ok.disabled) ok.click(); } };
   ok.onclick = async () => { const text = feld.value.trim() || (bild ? 'Was zeigt das Bild zu dieser Studie?' : stelle ? 'Was sagt die markierte Stelle zu dieser Studie?' : ''); if (!text) return;
-    ok.disabled = true; fehler.textContent = ''; hinweis.textContent = 'Modell antwortet ...';
+    ok.disabled = true; fehler.textContent = ''; hinweis.textContent = '';
     zeige('nutzer', text + (stelle ? ' [Markierung: ' + kurz(stelle) + ']' : '') + (bild ? ' [Bild]' : ''));
-    const d = await api('/api/copilot/frage', {pmcid: pmcid, text: text, zitat: stelle, bild: bild}); hinweis.textContent = ''; ok.disabled = false;
-    if (!d.ok) { fehler.textContent = d.fehler || 'Fehler'; return; }
-    feld.value = ''; haenge(''); setzeBild(''); zeige('modell', JSON.stringify({antwort: d.antwort}));
+    feld.value = '';
+    const t = taten(); let antwort = null, d = {ok: false, fehler: 'Verbindung abgebrochen'};
+    const ereignis = (e) => {
+      if (e.typ === 'schritt') t.schritt(e.text);
+      else if (e.typ === 'text') { if (!antwort) antwort = zeige('modell', ''); antwort.textContent += e.text; unten(); }
+      else if (e.typ === 'ende') d = e; };
+    try {
+      const res = await fetch('/api/copilot/frage', {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({pmcid: pmcid, text: text, zitat: stelle, bild: bild, modell: wahl.value, strom: true})});
+      if (!(res.headers.get('Content-Type') || '').includes('ndjson')) d = await res.json();
+      else {
+        const leser = res.body.getReader(), dekoder = new TextDecoder(); let rest = '';
+        for (;;) { const {done, value} = await leser.read(); if (done) break;
+          rest += dekoder.decode(value, {stream: true}); const zeilen = rest.split('\n'); rest = zeilen.pop();
+          zeilen.filter(Boolean).forEach((z) => ereignis(JSON.parse(z))); }
+      }
+    } catch (e) { d = {ok: false, fehler: 'Verbindung abgebrochen: ' + e.message}; }
+    t.ende(d.dauer_s); hinweis.textContent = ''; ok.disabled = false;
+    if (!d.ok) { if (!feld.value) feld.value = text; fehler.textContent = d.fehler || 'Fehler'; return; }
+    feld.value = ''; haenge(''); setzeBild('');
+    if (antwort) antwort.textContent = 'Copilot: ' + d.antwort; else zeige('modell', d.antwort);
     hinweis.textContent = d.dauer_s + ' s, ' + d.tokens + ' Tokens, ' + (d.karten || []).length + ' Karte(n)' + (d.bild_modell ? ' · Bild gelesen von ' + d.bild_modell : '');
     (d.abgelehnt || []).forEach((a) => log.append(el('div', 'fehler', 'Vom System abgelehnt (' + a.tool + '): ' + a.grund)));
     (d.vorschlaege || []).forEach((vs) => { const b = el('div', 'box'); b.append(el('div', 'klein', 'Code-Vorschlag: ' + vs.title + ' - ' + vs.description));
       const kn = el('button', '', 'Als Notiz speichern'); kn.onclick = async () => { const r = await api('/api/copilot/vorschlag', vs); kn.textContent = r.ok ? 'gespeichert: ' + r.datei : (r.fehler || 'Fehler'); kn.disabled = true; }; b.append(kn); log.append(b); });
     await karten(); await status(); };
-  box.append(anhang, bildbox, feld, ok, hinweis, fehler);
+  box.append(anhang, bildbox, feld, el('label', '', 'Modell (bei Bildern immer qwen3.8-27b)'), wahl, el('div'), ok, hinweis, fehler);
 }
 
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }
