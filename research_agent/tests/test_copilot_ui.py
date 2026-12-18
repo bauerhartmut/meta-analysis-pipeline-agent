@@ -443,8 +443,6 @@ def test_r_gedruckt_behaelt_schlussnullen_und_vorzeichen():
 
 def test_karte_von_hand_braucht_r_und_neues_n_im_beleg(lauf, monkeypatch):
     _volltext(monkeypatch)
-    from research_agent.meta.copilot import routen
-
     zustand = review.lade_review(lauf)
     basis = {"pmcid": "PMC1111", "r": -0.54, "n": 1269, "measure_x": "",
              "measure_y": "", "reason": "Test"}
@@ -452,9 +450,9 @@ def test_karte_von_hand_braucht_r_und_neues_n_im_beleg(lauf, monkeypatch):
                            dict(basis, source_quote="perceived stress"), db_pfad="db")
     assert not ohne_r["ok"] and "nicht im Zitat" in ohne_r["fehler"]
     args = dict(basis, source_quote="r = -0.54")
-    assert "markiere" in routen._n_beleg_fehlt(zustand, "update_study_row", args)
+    ohne_n = A.bereite_vor(zustand, "update_study_row", args, db_pfad="db")
+    assert not ohne_n["ok"] and "markiere" in ohne_n["fehler"]
     args["n_quote"] = "(n = 1269)"
-    assert routen._n_beleg_fehlt(zustand, "update_study_row", args) == ""
     karte = A.bereite_vor(zustand, "update_study_row", args, db_pfad="db")
     assert karte["ok"], karte
     assert any(d["feld"] == "n_zitat" for d in karte["aktion"]["diff"])

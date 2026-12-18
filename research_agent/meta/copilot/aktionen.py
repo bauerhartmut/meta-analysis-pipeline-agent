@@ -99,6 +99,10 @@ def _rechne_update(zeile: dict, args: dict, db_pfad: str,
     if grund:
         return None, grund
     n_zitat = args.get("n_quote")
+    if (args["n"] != zeile.get("n") and not n_zitat
+            and not steht_als_zahl(args["n"], args["source_quote"])):
+        return None, ("n = %d ist neu: markiere im Volltext die Stelle mit n (n_quote)"
+                      % args["n"])
     if n_zitat:
         if not steht_als_zahl(args["n"], n_zitat):
             return None, "n = %d steht nicht im n-Beleg" % args["n"]
