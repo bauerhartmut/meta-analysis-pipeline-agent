@@ -22,7 +22,7 @@ from ...models import now_iso
 
 AUDIT_DATEI = "copilot_audit_log.jsonl"
 NULL_HASH = "0" * 64
-ERLAUBT_VON = ("human_click",)
+ERLAUBT_VON = ("human_click", "human_instruction")
 PFLICHT = ("origin", "action", "pmcid", "before", "after", "reason", "approved_by")
 
 
@@ -87,7 +87,9 @@ class AuditLog:
         if eintrag["origin"] != "copilot":
             raise AuditFehler("origin muss 'copilot' sein")
         if eintrag["approved_by"] not in ERLAUBT_VON:
-            raise AuditFehler("approved_by muss 'human_click' sein")
+            raise AuditFehler("approved_by muss human_click oder human_instruction sein")
+        if eintrag["approved_by"] == "human_instruction" and not str(eintrag.get("auftrag") or "").strip():
+            raise AuditFehler("human_instruction braucht die Worte des Auftrags")
         if not str(eintrag.get("reason") or "").strip():
             raise AuditFehler("reason darf nicht leer sein")
         if eintrag["action"] == "update_study_row" \

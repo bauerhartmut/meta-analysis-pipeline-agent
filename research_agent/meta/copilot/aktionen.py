@@ -142,6 +142,15 @@ def _rechne_ausschluss(zeile: dict, args: dict) -> Tuple[Optional[dict], str]:
     return neu, ""
 
 
+def _rechne_aufnahme(zeile: dict, args: dict) -> Tuple[Optional[dict], str]:
+    if zeile.get("entscheidung") != review.ABGELEHNT:
+        return None, "die Zeile ist nicht ausgeschlossen"
+    neu = copy.deepcopy(zeile)
+    neu.update(entscheidung=review.OFFEN, ablehnungsgrund="", notiz=args["reason"])
+    neu.pop("entschieden_am", None)
+    return neu, ""
+
+
 def _diff(vorher: dict, nachher: dict) -> List[dict]:
     aus = []
     for feld in SCHNAPPSCHUSS:
@@ -172,15 +181,17 @@ def bereite_vor(zustand: dict, name: str, args: Any, *, db_pfad: str = "",
     pruefer = pruefer or _standard_pruefer
 
     if name == W.UPDATE:
+        if sauber.get("row_id"):
+            zeilen = [z for z in zeilen if str(z.get("row_id")) == sauber["row_id"]]
         if len(zeilen) != 1:
-            return _fehler("%s hat %d Zeilen: eine Aenderung braucht genau eine"
+            return _fehler("%s hat %d passende Zeilen: eine Aenderung braucht genau eine (row_id)"
                            % (pmcid, len(zeilen)))
         neu, grund = _rechne_update(zeilen[0], sauber, db_pfad, pruefer)
         paare = [(zeilen[0], neu)] if neu else []
     else:
         paare, grund = [], ""
         for z in zeilen:
-            neu, g = _rechne_ausschluss(z, sauber)
+            neu, g = (_rechne_ausschluss if name == W.AUSSCHLUSS else _rechne_aufnahme)(z, sauber)
             if neu:
                 paare.append((z, neu))
             else:
@@ -240,9 +251,9 @@ def verwerfen(aktion: dict) -> dict:
 # --------------------------------------------------------------- Uebernehmen
 def uebernehmen(verzeichnis, aktion: dict, audit: AuditLog, *, db_pfad: str = "",
                 pruefer: Optional[Pruefer] = None,
-                db_protokoll: Optional[Callable[[str, str, str], None]] = None
-                ) -> dict:
-    """Der Klick. Gibt `{"ok": True, ...}` oder `{"ok": False, "fehler": ...}`."""
+                db_protokoll: Optional[Callable[[str, str, str], None]] = None,
+                auftrag: str = "") -> dict:
+    """Der Klick oder (mit `auftrag`) der ausdrueckliche Auftrag. Gibt `{"ok": True, ...}` oder `{"ok": False, "fehler": ...}`."""
     if aktion.get("status") != "offen":
         return _fehler("die Karte ist nicht mehr offen (%s)" % aktion.get("status"))
     pruefer = pruefer or _standard_pruefer
@@ -261,7 +272,8 @@ def uebernehmen(verzeichnis, aktion: dict, audit: AuditLog, *, db_pfad: str = ""
         if name == W.UPDATE:
             neu, grund = _rechne_update(live, args, db_pfad, pruefer)
         else:
-            neu, grund = _rechne_ausschluss(live, args)
+            neu, grund = (_rechne_ausschluss if name == W.AUSSCHLUSS
+                          else _rechne_aufnahme)(live, args)
         if grund:
             return _fehler(grund)
         neue[row_id] = neu
@@ -273,7 +285,7 @@ def uebernehmen(verzeichnis, aktion: dict, audit: AuditLog, *, db_pfad: str = ""
         "before": {r: _schnappschuss(zeilen[r]) for r in neue},
         "after": {r: _schnappschuss(n) for r, n in neue.items()},
         "source_quote": aktion.get("source_quote", ""), "reason": aktion["reason"],
-        "approved_by": "human_click"}
+        "approved_by": "human_instruction" if auftrag else "human_click", "auftrag": auftrag}
     try:
         geschrieben = audit.anhaengen(eintrag)      # zuerst das Protokoll
     except AuditFehler as exc:
@@ -304,7 +316,7 @@ def uebernehmen(verzeichnis, aktion: dict, audit: AuditLog, *, db_pfad: str = ""
         # (die Zeile braucht eine neue Freigabe), damit DB und review.json
         # nicht auseinanderlaufen.
         ent, notiz = ((review.ABGELEHNT, args["reason"]) if name == W.AUSSCHLUSS
-                      else (review.OFFEN, "copilot: Update, neue Freigabe noetig"))
+                      else (review.OFFEN, "copilot: neue Freigabe noetig"))
         for row_id in neue:
             try:
                 db_protokoll(row_id, ent, notiz)
@@ -331,7 +343,7 @@ def _standard_pruefung(zeile: dict, pico: dict, form: dict, db_pfad: str):
 def freigeben(verzeichnis, row_id: str, erwartet: dict, audit: AuditLog, *,
               db_pfad: str = "", notiz: str = "", trotz_befund: bool = False,
               db_protokoll: Optional[Callable[[str, str, str], None]] = None,
-              pruefung: Optional[Callable] = None) -> dict:
+              pruefung: Optional[Callable] = None, auftrag: str = "") -> dict:
     """Der Klick auf "Freigeben". Kein Modellwerkzeug: nur ein Mensch ruft das.
 
     `erwartet` sind r und n, wie die Seite sie gezeigt hat (Veraltet-Pruefung).
@@ -366,8 +378,8 @@ def freigeben(verzeichnis, row_id: str, erwartet: dict, audit: AuditLog, *,
             "after": {str(row_id): _schnappschuss(neu)},
             "source_quote": str(neu.get("quote") or ""),
             "befund_ueberstimmt": neu.get("befund_ueberstimmt", ""),
-            "reason": form["notiz"] or "Freigabe per Klick",
-            "approved_by": "human_click"})
+            "reason": form["notiz"] or ("Freigabe auf Auftrag" if auftrag else "Freigabe per Klick"),
+            "approved_by": "human_instruction" if auftrag else "human_click", "auftrag": auftrag})
     except AuditFehler as exc:
         return _fehler("Audit nicht geschrieben, nichts geaendert: %s" % exc)
     zeile.clear()

@@ -17,7 +17,13 @@ from typing import Any, Dict, List, Optional, Tuple
 UPDATE = "update_study_row"
 AUSSCHLUSS = "exclude_study"
 VORSCHLAG = "propose_code_patch"
-SCHREIBEND = (UPDATE, AUSSCHLUSS)          # brauchen die Bestaetigung per Klick
+AUFNAHME = "include_study"
+FREIGEBEN = "freigeben"
+POOLEN = "neu_poolen"
+LISTE = "list_studies"
+OEFFNEN = "open_study"
+FRAGE = "frage_nutzer"
+SCHREIBEND = (UPDATE, AUSSCHLUSS, AUFNAHME)   # Auftrag des Menschen oder Karte
 
 # Feste Liste: das Modell waehlt, es erfindet keine Codes.
 AUSSCHLUSSCODES = (
@@ -36,7 +42,7 @@ SCHEMAS: Dict[str, Dict[str, Any]] = {
                         "geschrieben, bis der Mensch die Aktionskarte bestaetigt.",
         "pflicht": ["pmcid", "r", "n", "measure_x", "measure_y",
                     "source_quote", "reason"],
-        "optional": ["n_quote"],
+        "optional": ["n_quote", "row_id", "auftrag"],
         "felder": {
             "pmcid": "PMC-Nummer der Studie, z. B. PMC8516329",
             "r": "Korrelation wie gedruckt, hoechstens 4 Nachkommastellen",
@@ -47,19 +53,53 @@ SCHEMAS: Dict[str, Dict[str, Any]] = {
             "reason": "Begruendung in einem Satz",
             "n_quote": "optional: woertliches Zitat aus dem Volltext, enthaelt n "
                        "(wenn n nicht in source_quote steht)",
+            "row_id": "optional: Zeile, noetig bei mehreren Zeilen der Studie",
+            "auftrag": "woertlich die Worte der Nachricht, mit denen der Mensch das verlangt",
         },
     },
     AUSSCHLUSS: {
         "beschreibung": "Schliesst eine Studie aus der Review aus (alle Zeilen "
                         "werden abgelehnt), nach Bestaetigung.",
         "pflicht": ["pmcid", "exclusion_code", "reason"],
-        "optional": ["source_quote"],
+        "optional": ["source_quote", "auftrag"],
         "felder": {
             "pmcid": "PMC-Nummer der Studie",
             "exclusion_code": "einer aus: " + ", ".join(AUSSCHLUSSCODES),
             "reason": "Begruendung in einem Satz",
             "source_quote": "optional: Zitat, das den Grund belegt",
+            "auftrag": "woertlich die Worte des Menschen, die das verlangen",
         },
+    },
+    AUFNAHME: {
+        "beschreibung": "Nimmt einen Ausschluss zurueck: die Zeilen sind wieder offen.",
+        "pflicht": ["pmcid", "reason"], "optional": ["auftrag"],
+        "felder": {"pmcid": "PMC-Nummer", "reason": "Begruendung in einem Satz",
+                   "auftrag": "woertlich die Worte des Menschen, die das verlangen"},
+    },
+    FREIGEBEN: {
+        "beschreibung": "Gibt eine offene Zeile frei. Nur auf Auftrag.",
+        "pflicht": ["pmcid", "auftrag"], "optional": ["row_id", "notiz", "trotz_befund"],
+        "felder": {"pmcid": "PMC-Nummer", "auftrag": "woertlich die Worte des Menschen",
+                   "row_id": "Zeile, noetig bei mehreren", "notiz": "Begruendung",
+                   "trotz_befund": "true nur, wenn der Mensch trotz Befund freigeben will"},
+    },
+    POOLEN: {
+        "beschreibung": "Rechnet Pooling, R-Gegenrechnung und PRISMA neu (ohne Modell). Nur auf Auftrag.",
+        "pflicht": ["auftrag"], "optional": [],
+        "felder": {"auftrag": "woertlich die Worte des Menschen"},
+    },
+    LISTE: {"beschreibung": "Alle Studien des Laufs mit Stand.", "pflicht": [], "optional": [],
+            "felder": {}},
+    OEFFNEN: {"beschreibung": "Zeilen, Alternativen und Textausschnitt einer anderen Studie.",
+              "pflicht": ["pmcid"], "optional": [], "felder": {"pmcid": "PMC-Nummer"}},
+    FRAGE: {
+        "beschreibung": "Stellt dem Menschen eine Frage mit Antworten zum Anklicken. Fuer eigene "
+                        "Vorschlaege und wenn etwas unklar ist.",
+        "pflicht": ["frage", "optionen"], "optional": ["empfohlen"],
+        "felder": {"frage": "die Frage, fuer sich verstaendlich",
+                   "optionen": "2 bis 4 kurze Antworten als Liste; eine Antwort, die eine Aenderung "
+                               "ausloest, nennt Studie und Wert",
+                   "empfohlen": "optional: Nummer der empfohlenen Antwort (ab 1)"},
     },
     VORSCHLAG: {
         "beschreibung": "Notiert einen Verbesserungsvorschlag fuer den Code in "
@@ -119,6 +159,14 @@ def _n(wert: Any) -> Tuple[Optional[int], str]:
     return int(wert), ""
 
 
+def _optionen(wert: Any) -> Tuple[Optional[list], str]:
+    if not isinstance(wert, list) or not 2 <= len(wert) <= 4:
+        return None, "'optionen' braucht 2 bis 4 Antworten"
+    aus = [_text(o, "optionen", maximal=200) for o in wert]
+    grund = next((g for _, g in aus if g), "")
+    return (None, grund) if grund else ([o for o, _ in aus], "")
+
+
 def pruefe_aufruf(name: Any, args: Any) -> Tuple[Optional[Dict[str, Any]], str]:
     """(bereinigte Argumente, Fehlergrund). Genau eines von beiden ist leer."""
     if not isinstance(name, str) or name not in SCHEMAS:
@@ -148,6 +196,15 @@ def pruefe_aufruf(name: Any, args: Any) -> Tuple[Optional[Dict[str, Any]], str]:
         "example_pmcid": lambda v: _pmcid(v, "example_pmcid"),
         "source_quote": lambda v: _text(v, "source_quote", maximal=2000),
         "n_quote": lambda v: _text(v, "n_quote", maximal=2000),
+        "row_id": lambda v: _text(v, "row_id", maximal=100),
+        "auftrag": lambda v: _text(v, "auftrag", maximal=2000),
+        "notiz": lambda v: _text(v, "notiz", maximal=1000, leer_ok=True),
+        "frage": lambda v: _text(v, "frage", maximal=600),
+        "optionen": _optionen,
+        "empfohlen": lambda v: ((v, "") if type(v) is int and 1 <= v <= 4
+                                else (None, "'empfohlen' ist eine Nummer von 1 bis 4")),
+        "trotz_befund": lambda v: ((v, "") if isinstance(v, bool)
+                                   else (None, "'trotz_befund' ist true oder false")),
     }
     for feld, wert in args.items():
         if feld == "exclusion_code":

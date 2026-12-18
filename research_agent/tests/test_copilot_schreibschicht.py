@@ -105,9 +105,10 @@ def test_ausschluss_code_nur_aus_liste():
                        "reason": "x", "source_quote": ""})[1]
 
 
-def test_schema_fuer_modell_nennt_alle_drei():
+def test_schema_fuer_modell_nennt_alle_werkzeuge():
     assert [s["name"] for s in W.schema_fuer_modell()] == [
-        W.UPDATE, W.AUSSCHLUSS, W.VORSCHLAG]
+        W.UPDATE, W.AUSSCHLUSS, W.AUFNAHME, W.FREIGEBEN, W.POOLEN, W.LISTE, W.OEFFNEN,
+        W.FRAGE, W.VORSCHLAG]
 
 
 # --- audit ------------------------------------------------------------------

@@ -74,6 +74,13 @@ th { color: #8a97a3; font-weight: 500; }
 .box.gleich { border-color: #d29922; }
 .box.karte { border-color: #1f6feb; }
 .klein { color: #8a97a3; font-size: 12px; }
+.frage { border: 1px solid #1f6feb; border-radius: 12px; background: #1b2330; padding: 12px; margin: 10px 0; }
+.frage .titelzeile { margin-bottom: 8px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.frage button { display: flex; gap: 10px; align-items: baseline; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; }
+.frage button:hover:not(:disabled) { border-color: #1f6feb; background: #1f2b3d; }
+.frage button.gewaehlt { border-color: #2ea043; background: #17301f; opacity: 1; }
+.taste { flex: none; min-width: 20px; text-align: center; border: 1px solid #39434f; border-radius: 5px; font-size: 12px; color: #9fb0c0; }
+.empfohlen { flex: none; margin-left: auto; font-size: 11px; color: #7ee787; }
 mark { background: #5a4a00; color: #fff; padding: 0 2px; }
 .volltext { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12.5px;
   background: #101419; padding: 12px 16px; }
@@ -484,9 +491,23 @@ async function chat(pmcid) {
       ende: (dauer) => { clearInterval(uhr); punkte.remove(); const n = liste.children.length;
         jetzt.textContent = n + (n === 1 ? ' Schritt' : ' Schritte'); zeit.textContent = dauer ? ', ' + dauer + ' s' : ''; }};
   };
+  // Fragefenster: Antworten zum Anklicken (oder Ziffer 1-4), sonst unten frei antworten.
+  let offeneFrage = null;
+  const zeigeFrage = (f) => {
+    const k = el('div', 'frage'); k.append(el('div', 'titelzeile', f.frage));
+    const knoepfe = f.optionen.map((o, i) => { const b = el('button'); b.append(el('span', 'taste', i + 1), el('span', '', o));
+      if (f.empfohlen === i + 1) b.append(el('span', 'empfohlen', 'empfohlen'));
+      b.onclick = () => { if (ok.disabled) return; b.classList.add('gewaehlt'); knoepfe.forEach((x) => { x.disabled = true; });
+        offeneFrage = null; feld.value = o; ok.click(); };
+      k.append(b); return b; });
+    k.append(el('div', 'klein', 'Oder unten selbst antworten.')); log.append(k); offeneFrage = knoepfe; unten(); };
+  document.onkeydown = (e) => { if (!offeneFrage || !$('#chat').classList.contains('offen') || e.ctrlKey || e.altKey || e.metaKey) return;
+    if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && (e.target !== feld || feld.value)) return;
+    const b = offeneFrage['1234'.indexOf(e.key)]; if (b) { e.preventDefault(); b.click(); } };
   (v.verlauf || []).forEach((m) => {
     if (m.schritte) { const t = taten(); m.schritte.forEach(t.schritt); t.ende(m.dauer_s); }
     zeige(m.rolle, m.inhalt); });
+  const letzte = (v.verlauf || []).slice(-1)[0];
   let stelle = '';
   const anhang = el('div');
   const haenge = (text) => { stelle = text; anhang.textContent = '';
@@ -518,7 +539,8 @@ async function chat(pmcid) {
   const ok = el('button', 'primar', 'Senden'); const fehler = el('div', 'fehler'); const hinweis = el('div', 'klein');
   feld.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!ok.disabled) ok.click(); } };
   ok.onclick = async () => { const text = feld.value.trim() || (bild ? 'Was zeigt das Bild zu dieser Studie?' : stelle ? 'Was sagt die markierte Stelle zu dieser Studie?' : ''); if (!text) return;
-    ok.disabled = true; fehler.textContent = ''; hinweis.textContent = '';
+    ok.disabled = true; fehler.textContent = ''; hinweis.textContent = ''; offeneFrage = null;
+    log.querySelectorAll('.frage button').forEach((x) => { x.disabled = true; });
     zeige('nutzer', text + (stelle ? ' [Markierung: ' + kurz(stelle) + ']' : '') + (bild ? ' [Bild]' : ''));
     feld.value = '';
     const t = taten(); let antwort = null, d = {ok: false, fehler: 'Verbindung abgebrochen'};
@@ -545,8 +567,11 @@ async function chat(pmcid) {
     (d.abgelehnt || []).forEach((a) => log.append(el('div', 'fehler', 'Vom System abgelehnt (' + a.tool + '): ' + a.grund)));
     (d.vorschlaege || []).forEach((vs) => { const b = el('div', 'box'); b.append(el('div', 'klein', 'Code-Vorschlag: ' + vs.title + ' - ' + vs.description));
       const kn = el('button', '', 'Als Notiz speichern'); kn.onclick = async () => { const r = await api('/api/copilot/vorschlag', vs); kn.textContent = r.ok ? 'gespeichert: ' + r.datei : (r.fehler || 'Fehler'); kn.disabled = true; }; b.append(kn); log.append(b); });
+    if ((d.ausgefuehrt || []).length) { await alles(); return; }
+    if (d.frage) zeigeFrage(d.frage);
     await karten(); await status(); };
   box.append(anhang, bildbox, feld, el('label', '', 'Modell'), wahl, el('div'), ok, hinweis, fehler);
+  if (letzte && letzte.frage) zeigeFrage(letzte.frage);
 }
 
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }

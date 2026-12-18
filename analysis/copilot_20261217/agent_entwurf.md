@@ -28,3 +28,14 @@ je Nachricht; Ende bei Frage, Karte oder ohne Aktion.
 Belegpflicht fuer r und n bleibt. Neu als **Warnung** (keine Sperre): weder Zitat
 noch measure_y nennen das Outcome der Forschungsfrage (begriffe.json). Eine harte
 Sperre waere eine neue Regel und braucht eine eigene Freigabe.
+
+## Probe mit echten Modellen (auf Kopien, 18.12.)
+Sechs Aufgaben: zuruecknehmen, pruefen, ausschliessen, wieder aufnehmen,
+freigeben, "faellt dir etwas auf".
+- Erster Lauf: beide Modelle meldeten Ausfuehrungen ohne Werkzeugaufruf.
+  Behoben: Aufrufe und Ergebnisse stehen im Verlauf; Behauptung ohne Aufruf wird
+  nachgefragt, sonst vermerkt das System, dass nichts geschrieben wurde.
+- Zweiter Lauf: qwen3.8-27b 4 von 4 Auftraegen ausgefuehrt, keine Aenderung bei
+  den 2 Fragen. glm-5.3-flash verweigerte den Ausschluss; nach Ergaenzung der
+  Regel im dritten Lauf 4 von 4.
+- Je ein Durchlauf an einer Studie; "alle offenen abarbeiten" ist nicht erprobt.

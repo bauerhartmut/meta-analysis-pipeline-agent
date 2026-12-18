@@ -197,7 +197,8 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
                 verlauf=z["verlauf"].setdefault(pmcid, []), speicher=z["speicher"],
                 llm_fn=z["llm_fn"], markierung=body.get("zitat"),
                 bild=body.get("bild"), melde=melde,
-                modell=body.get("modell"))
+                modell=body.get("modell"),
+                poolen=lambda: _starte_neupoolen(lauf), db_protokoll=_db_protokoll(lauf))
         except Exception as exc:       # noqa: BLE001 - im Strom gibt es keinen Status mehr
             if melde is None:
                 raise
