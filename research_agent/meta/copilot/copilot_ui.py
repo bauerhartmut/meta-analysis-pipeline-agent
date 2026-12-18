@@ -25,6 +25,8 @@ header a { color: #7fb4ff; text-decoration: none; margin-left: auto; }
 .badge.warn { border-color: #d29922; color: #f2cc60; }
 .badge.schlecht { border-color: #f85149; color: #ff9b95; }
 main { display: grid; grid-template-columns: 230px minmax(0, 1fr) clamp(300px, 30%, 420px); flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); position: relative; }
+main.ohne-liste { grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 420px); }
+main.ohne-liste #links { display: none; }
 .zone { display: flex; flex-direction: column; min-height: 0; }
 .zonenkopf { padding: 8px 14px; border-bottom: 1px solid #2b333d; background: #181d23; }
 .zonenkopf b { display: block; }
@@ -437,6 +439,13 @@ async function oeffne(pmcid) {
 }
 
 // ------------------------------------------------------------ Chat
+// Studienliste einklappen: mehr Platz fuer den Volltext. Die Wahl bleibt gemerkt.
+function zeigeListe(an) {
+  $('main').classList.toggle('ohne-liste', !an);
+  $('#listenknopf').textContent = an ? 'Studien ausblenden' : 'Studien einblenden';
+  localStorage.setItem('copilot_liste', an ? '1' : '0');
+}
+
 function zeigeChat(an) {
   $('#chat').classList.toggle('offen', an);
   $('#chatknopf').textContent = an ? 'Chat schließen' : 'Chat öffnen';
@@ -478,6 +487,8 @@ async function chat(pmcid) {
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }
 $('#chatknopf').onclick = () => zeigeChat(!$('#chat').classList.contains('offen'));
 zeigeChat(false); werkzeugleiste();
+$('#listenknopf').onclick = () => zeigeListe($('main').classList.contains('ohne-liste'));
+zeigeListe(localStorage.getItem('copilot_liste') !== '0');
 alles(); setInterval(status, 15000);
 """
 
@@ -508,7 +519,7 @@ def seite(lauf: str = "") -> str:
                 "<div class=\"scroll\"><div id=\"detail\"></div></div>"))
     return ("<!doctype html><html lang=\"de\"><head><meta charset=\"utf-8\">"
             "<title>Copilot-Review</title><style>%s</style></head><body>"
-            "<header><h1>Copilot-Review</h1><span class=\"klein\">%s</span>"
+            "<header><button id=\"listenknopf\">Studien ausblenden</button><h1>Copilot-Review</h1><span class=\"klein\">%s</span>"
             "<span id=\"schritte\"></span><span id=\"pool\"></span>"
             "<button id=\"chatknopf\">Chat öffnen</button><a href=\"/\">Alte Review-Seite</a></header>"
             "<div class=\"sperre\" id=\"sperre\"></div>"
