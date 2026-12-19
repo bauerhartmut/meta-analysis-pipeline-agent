@@ -28,16 +28,24 @@ header a { color: #7fb4ff; text-decoration: none; margin-left: auto; }
 .badge.gut { border-color: #2ea043; color: #7ee787; }
 .badge.warn { border-color: #d29922; color: #f2cc60; }
 .badge.schlecht { border-color: #f85149; color: #ff9b95; }
-main { display: grid; grid-template-columns: 230px minmax(0, 1fr) clamp(300px, 30%, 420px); flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); position: relative; }
-main.ohne-liste { grid-template-columns: minmax(0, 1fr) clamp(300px, 30%, 420px); }
-main.ohne-liste #links { display: none; }
+main { --links: 230px; --rechts: clamp(300px, 30%, 420px); display: grid; grid-template-columns: var(--links) minmax(0, 1fr) var(--rechts); flex: 1; min-height: 0; grid-template-rows: minmax(0, 1fr); position: relative; }
+main.ohne-liste { grid-template-columns: minmax(0, 1fr) var(--rechts); }
+main.ohne-liste #links, main.ohne-liste #zieh-links { display: none; }
+.zieher { position: absolute; top: 0; bottom: 0; width: 11px; z-index: 4; cursor: col-resize; touch-action: none; }
+#zieh-links { left: calc(var(--links) - 6px); }
+#zieh-rechts { right: calc(var(--rechts) - 6px); }
+.zieher::after { content: ''; position: absolute; left: 4px; top: 0; bottom: 0; width: 3px; }
+.zieher::before { content: ''; position: absolute; left: 3px; top: calc(50% - 18px); width: 5px; height: 36px; border-radius: 3px; background: #4a5663; z-index: 1; }
+.zieher:hover::after, .zieher:focus-visible::after, .zieher.zieht::after { background: #1f6feb; }
+.zieher:focus { outline: none; }
+body.zieht { user-select: none; cursor: col-resize; }
 .zone { display: flex; flex-direction: column; min-height: 0; }
 .zonenkopf { padding: 8px 14px; border-bottom: 1px solid #2b333d; background: #181d23; }
 .zonenkopf b { display: block; }
 .scroll { flex: 1; overflow-y: auto; min-height: 0; }
 #mitte { border-right: 1px solid #2b333d; }
 #detail { padding: 4px 14px 16px; }
-#chat { position: absolute; top: 0; right: 0; bottom: 0; width: clamp(300px, 30%, 420px); z-index: 3;
+#chat { position: absolute; top: 0; right: 0; bottom: 0; width: var(--rechts); z-index: 3;
   background: #171c22; border-left: 2px solid #1f6feb; padding: 12px 14px; overflow-y: auto; display: none; }
 #chat.offen { display: block; }
 #chatlog { margin: 8px 0; }
@@ -83,7 +91,7 @@ th { color: #8a97a3; font-weight: 500; }
 .taste { flex: none; min-width: 20px; text-align: center; border: 1px solid #39434f; border-radius: 5px; font-size: 12px; color: #9fb0c0; }
 .empfohlen { flex: none; margin-left: auto; font-size: 11px; color: #7ee787; }
 mark { background: #5a4a00; color: #fff; padding: 0 2px; }
-.volltext { white-space: pre-wrap; font-family: ui-monospace, monospace; font-size: 12.5px;
+.volltext { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: 12.5px;
   background: #101419; padding: 12px 16px; }
 mark.ziel { background: #9a6b00; outline: 2px solid #f2cc60; }
 mark .zahl { background: #fff; color: #000; font-weight: 700; padding: 0 1px; }
@@ -579,11 +587,46 @@ async function chat(pmcid) {
   if (letzte && letzte.frage) zeigeFrage(letzte.frage);
 }
 
+// Trennlinien: ziehen, Pfeiltasten oder Doppelklick (Ausgangsbreite). Die Breite bleibt gemerkt.
+const BREITE = {links: [150, 1], rechts: [260, -1]}; const MITTE_MIN = 260;
+function breite(seite) { const z = $('#' + seite); return z.offsetParent === null ? 0 : z.getBoundingClientRect().width; }
+// Merkt sich die Lesestelle im Volltext; der Rueckgabewert stellt sie nach dem Umbruch wieder her.
+function lesestelle() {
+  const f = $('#textrahmen'); const b = f.getBoundingClientRect(); const y = (e) => e.getBoundingClientRect().top;
+  let a = f.querySelector('mark.ziel');
+  if (!a || y(a) < b.top || y(a) > b.bottom) {
+    const p = document.caretPositionFromPoint ? document.caretPositionFromPoint(b.left + 30, b.top + 30) : null;
+    if (!p || !f.contains(p.offsetNode)) return () => {};
+    a = document.createRange(); a.setStart(p.offsetNode, p.offset);
+    if (p.offsetNode.length > p.offset) a.setEnd(p.offsetNode, p.offset + 1); }
+  const vorher = y(a); return () => { f.scrollTop += y(a) - vorher; };
+}
+function setzeBreite(seite, px, merken, zurueck = lesestelle()) {
+  const platz = $('main').clientWidth - breite(seite === 'links' ? 'rechts' : 'links') - MITTE_MIN;
+  const w = Math.round(Math.max(BREITE[seite][0], Math.min(px, platz)));
+  $('main').style.setProperty('--' + seite, w + 'px'); zurueck();
+  if (merken) localStorage.setItem('copilot_breite_' + seite, w);
+}
+function gemerkteBreiten() { ['rechts', 'links'].forEach((s) => {
+  const w = parseInt(localStorage.getItem('copilot_breite_' + s), 10); if (w && breite(s)) setzeBreite(s, w); }); }
+function zieher(seite) {
+  const g = $('#zieh-' + seite); const richtung = BREITE[seite][1]; let start = null;
+  g.onpointerdown = (e) => { if (e.button) return; e.preventDefault(); g.focus(); g.setPointerCapture(e.pointerId);
+    start = [e.clientX, breite(seite), false, lesestelle()]; g.classList.add('zieht'); document.body.classList.add('zieht'); };
+  g.onpointermove = (e) => { if (!start) return; const d = (e.clientX - start[0]) * richtung;
+    if (d) start[2] = true; if (start[2]) setzeBreite(seite, start[1] + d, false, start[3]); };
+  g.onpointerup = g.onpointercancel = () => { if (!start) return; if (start[2]) setzeBreite(seite, breite(seite), true);
+    start = null; g.classList.remove('zieht'); document.body.classList.remove('zieht'); };
+  g.ondblclick = () => { const zurueck = lesestelle(); $('main').style.removeProperty('--' + seite); zurueck(); localStorage.removeItem('copilot_breite_' + seite); };
+  g.onkeydown = (e) => { const d = {ArrowLeft: -24, ArrowRight: 24}[e.key]; if (d) { e.preventDefault(); setzeBreite(seite, breite(seite) + d * richtung, true); } };
+}
+zieher('links'); zieher('rechts'); window.addEventListener('resize', gemerkteBreiten);
+
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }
 $('#chatknopf').onclick = () => zeigeChat(!$('#chat').classList.contains('offen'));
 zeigeChat(false); werkzeugleiste();
-$('#listenknopf').onclick = () => zeigeListe($('main').classList.contains('ohne-liste'));
-zeigeListe(localStorage.getItem('copilot_liste') !== '0');
+$('#listenknopf').onclick = () => { zeigeListe($('main').classList.contains('ohne-liste')); gemerkteBreiten(); };
+zeigeListe(localStorage.getItem('copilot_liste') !== '0'); gemerkteBreiten();
 alles(); setInterval(status, 15000);
 """
 
@@ -619,7 +662,10 @@ def seite(lauf: str = "") -> str:
             "<button id=\"chatknopf\">Chat öffnen</button><a href=\"/\">Alte Review-Seite</a></header>"
             "<div class=\"sperre\" id=\"sperre\"></div>"
             "<main>%s<aside id=\"chat\"><p class=\"klein\">Studie links wählen, um zu chatten.</p>"
-            "</aside></main><script>%s</script></body></html>"
+            "</aside><div class=\"zieher\" id=\"zieh-links\" role=\"separator\" aria-orientation=\"vertical\" "
+            "tabindex=\"0\" aria-label=\"Breite der Studienliste\" title=\"Ziehen: Breite. Doppelklick: zurück\"></div>"
+            "<div class=\"zieher\" id=\"zieh-rechts\" role=\"separator\" aria-orientation=\"vertical\" "
+            "tabindex=\"0\" aria-label=\"Breite von Chat und Angaben\" title=\"Ziehen: Breite. Doppelklick: zurück\"></div></main><script>%s</script></body></html>"
             % (_CSS + formatierung.CSS, html.escape(lauf or ""), zonen,
                formatierung.JS + _JS.replace("__MODELLE__", json.dumps(list(MODELLE)))))
 

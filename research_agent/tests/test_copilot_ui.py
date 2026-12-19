@@ -784,3 +784,11 @@ def test_unlesbarer_kartenblock_wird_einmal_nachgefragt(lauf):
     erg = dialog.frage_stellen(review.lade_review(lauf), "PMC1111", "aendere", db_pfad="",
                                verzeichnis=lauf, verlauf=[], speicher=A.AktionsSpeicher(), llm_fn=llm)
     assert not antworten and [a["tool"] for a in erg["abgelehnt"]] == ["erfunden"]
+
+
+def test_spalten_lassen_sich_ziehen():
+    from research_agent.meta.copilot import copilot_ui
+
+    seite = copilot_ui.seite("L1")
+    assert 'id="zieh-links"' in seite and 'id="zieh-rechts"' in seite
+    assert seite.count("width: var(--rechts)") == 1 and "copilot_breite_" in seite
