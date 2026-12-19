@@ -2040,8 +2040,11 @@ def projekt_berichte(slug_oder_pfad, basis=None) -> List[dict]:
 
 
 def lies_bericht(slug_oder_pfad, relativ: str, basis=None,
-                 max_zeichen: int = 200000) -> str:
-    """Eine Datei aus dem Projektordner lesen - nur innerhalb des Ordners."""
+                 max_zeichen: Optional[int] = 200000) -> str:
+    """Eine Datei aus dem Projektordner lesen - nur innerhalb des Ordners.
+
+    `max_zeichen=None` liest ganz (Download statt Vorschau).
+    """
     projekt = lade_projekt(slug_oder_pfad, basis)
     basis_ordner = Path(projekt["pfad"]).resolve()
     ziel = (basis_ordner / str(relativ or "")).resolve()

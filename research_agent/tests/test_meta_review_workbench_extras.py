@@ -756,3 +756,22 @@ def test_standard_abschluss_ohne_callback_schreibt_bericht(tmp_path):
         assert "<html" in html_text.lower()
     finally:
         review_ui.stoppe(info.get("server"))
+
+
+def test_abschlussseite_bringt_die_dateien_mit_wenn_der_server_endet(tmp_path):
+    import base64
+    import re as _re
+
+    b = tmp_path / "berichte"
+    b.mkdir()
+    (b / "metaanalyse_volltext.md").write_text("# Bericht \u00e4", encoding="utf-8")
+    (b / "analyse.json").write_text("{}", encoding="utf-8")
+    (b / "lauf_ergebnis.json").write_text(json.dumps(
+        {"gepoolt": 13, "r": 0.361, "g": None, "max_abweichung_r": 1.3e-06}), encoding="utf-8")
+    seite = review_ui._ergebnis_seite({"gepoolt": 13, "g": None}, tmp_path)
+    assert "/abschluss/" not in seite and "Server l\u00e4uft weiter" not in seite
+    assert "nicht gerechnet" not in seite and "0,361" in seite.replace(".", ",")
+    dateien = dict(_re.findall(r'download="([^"]+)" href="data:[^,]+,([^"]+)"', seite))
+    assert set(dateien) == set(review_ui.ABSCHLUSS_DATEIEN)
+    assert base64.b64decode(dateien["metaanalyse_volltext.md"]).decode("utf-8") == "# Bericht \u00e4"
+    assert "download=" not in review_ui._ergebnis_seite({"gepoolt": 1, "pool_dirty": ["x"]}, tmp_path)

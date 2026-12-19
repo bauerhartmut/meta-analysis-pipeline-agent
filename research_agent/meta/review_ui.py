@@ -27,6 +27,7 @@ im Server und eingebettetes CSS/JS im Browser. Der Server bindet nur an
 
 from __future__ import annotations
 
+import base64
 import html
 import json
 import math
@@ -2869,12 +2870,38 @@ _ABSCHLUSS_CSS = """
 """
 
 
-def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
+def _dateien_eingebettet(berichte: Path) -> str:
+    """Download-Knoepfe mit dem Inhalt in der Seite, ohne Server nutzbar."""
+    markdown = berichte / MANUSKRIPT_DATEI
+    if not markdown.is_file():
+        return ""
+    text = markdown.read_text(encoding="utf-8")
+    inhalte = [("Bericht als HTML", "metaanalyse_volltext.html", "text/html",
+                review_markdown.text_zu_html(text)),
+               ("Bericht als Markdown", MANUSKRIPT_DATEI, "text/markdown", text)]
+    analyse = berichte / "analyse.json"
+    if analyse.is_file():
+        inhalte.append(("analyse.json", "analyse.json", "application/json",
+                        analyse.read_text(encoding="utf-8")))
+    return "".join(
+        '<a class="btn%s" download="%s" href="data:%s;charset=utf-8;base64,%s">%s</a>' % (
+            " primary" if i == 0 else "", _esc(name), art,
+            base64.b64encode(inhalt.encode("utf-8")).decode("ascii"), _esc(titel))
+        for i, (titel, name, art, inhalt) in enumerate(inhalte))
+
+
+def _ergebnis_seite(ergebnis: Optional[dict], beendet_in: Optional[Path] = None) -> str:
     """Abschlussseite: Kennzahlen, Download-Knoepfe, Weg zurueck.
 
-    Kein rohes JSON. Der Server laeuft weiter, damit die Uebersicht und die
-    Downloads erreichbar bleiben.
+    Kein rohes JSON. Nach dem Standard-Abschluss laeuft der Server weiter.
+    Endet er stattdessen mit dieser Seite, nennt `beendet_in` das
+    Lauf-Verzeichnis: Zahlen und Dateien kommen dann von dort in die Seite.
     """
+    if beendet_in is not None:
+        berichte = Path(beendet_in) / "berichte"
+        ergebnis = dict(_lies_json(berichte / "lauf_ergebnis.json"),
+                        **{k: v for k, v in (ergebnis or {}).items() if v is not None})
+        ergebnis.pop("dateien", None)
     if ergebnis is None:
         return _meldung_seite("Freigegeben",
                               "<p>Freigabe ohne Rueckgabe.</p>")
@@ -2899,6 +2926,8 @@ def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
         kacheln.append(("I²", _zahl(d.get("i2"), 1) + " %"))
     if d.get("tau2") is not None:
         kacheln.append(("τ² (REML)", _zahl(d.get("tau2"), 4)))
+    if g is None and d.get("r") is not None:
+        kacheln.insert(1, ("r (gepoolt)", _zahl(d.get("r"), 3)))
     if abw is not None:
         kacheln.append(("R-Abweichung", "%.1e" % float(abw)))
     kachel_html = "".join(
@@ -2918,6 +2947,11 @@ def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
             ("metaanalyse_volltext.html", "Bericht als HTML"),
             ("analyse.json", "analyse.json"))))
     knoepfe += '<a class="btn" href="/">Zurück zur Übersicht</a>'
+    weiter = "Der Server läuft weiter."
+    if beendet_in is not None:
+        knoepfe = "" if d.get("pool_dirty") else _dateien_eingebettet(berichte)
+        weiter = ("Die Prüfung ist beendet, du kannst diese Seite schließen. "
+                  "Alle Berichte stehen auch im Studio beim Projekt.")
     dateien = ""
     if d.get("dateien"):
         dateien = '<p class="dateien">%s</p>' % _esc(
@@ -2932,10 +2966,10 @@ def _ergebnis_seite(ergebnis: Optional[dict]) -> str:
         + warnung +
         '<p class="lead">Die freigegebenen Zeilen sind gepoolt, das '
         'Literaturverzeichnis steht, der Volltext ist geschrieben. '
-        'Der Server läuft weiter.</p>'
+        '%s</p>'
         '<div class="kacheln">%s</div><p class="r-zeile">%s</p>'
         '<div class="knoepfe">%s</div>%s</div>'
-        % (kachel_html, _esc(r_text), knoepfe, dateien))
+        % (weiter, kachel_html, _esc(r_text), knoepfe, dateien))
     return _meldung_seite("Abschluss", "<style>%s</style>%s"
                           % (_ABSCHLUSS_CSS, inhalt))
 
@@ -4022,7 +4056,8 @@ def _handler_klasse(lauf: _Lauf):
                     lauf.ergebnis = dict(lauf.ergebnis or {}, pool_dirty=gruende)
             except Exception as exc:      # Anzeige-Hilfe, kein Abschluss-Gate
                 lauf.log("Pool-Status nicht geprueft: %r" % (exc,))
-            self._sende(_ergebnis_seite(lauf.ergebnis))
+            self._sende(_ergebnis_seite(
+                lauf.ergebnis, lauf.verzeichnis if lauf.bei_freigabe is not None else None))
             # Nur der externe Callback beendet den Server: danach fuehrt der
             # Aufrufer den Lauf weiter. Der Standard-Abschluss laesst ihn
             # laufen, damit Uebersicht und Downloads erreichbar bleiben.

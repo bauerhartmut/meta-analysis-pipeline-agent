@@ -23,6 +23,7 @@ Start: `python -m research_agent.meta studio --port 8765`
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import threading
 import urllib.error
@@ -643,9 +644,13 @@ async function ladeBerichte(slug) {
   try {
     const daten = await api(`/api/projekte/${encodeURIComponent(slug)}/bericht`);
     if (!$("berichte-liste")) return;
+    const ladeLink = (d, art) => esc(`/api/projekte/${encodeURIComponent(slug)}/bericht?laden=${art}&pfad=${
+      encodeURIComponent(d.pfad)}`);
     $("berichte-liste").innerHTML = (daten.dateien || []).length
       ? (daten.dateien || []).map(d => `<li><a href="#" data-bericht="${esc(d.pfad)}">
-          ${esc(d.name)}</a> <span class="muted klein">${esc(d.bytes)} B</span></li>`).join("")
+          ${esc(d.name)}</a> <span class="muted klein">${esc(d.bytes)} B</span>
+          <a class="klein" href="${ladeLink(d, "1")}" download>Herunterladen</a>${d.name.endsWith(".md")
+            ? ` <a class="klein" href="${ladeLink(d, "html")}" download>als HTML</a>` : ""}</li>`).join("")
       : `<li class="muted">Noch keine Berichte.</li>`;
     document.querySelectorAll("[data-bericht]").forEach(a => a.onclick = async (ev) => {
       ev.preventDefault();
@@ -1103,6 +1108,29 @@ def _handler_klasse(studio: _Studio):
         def _fehler(self, text: str, status: int = 400) -> None:
             self._json({"fehler": str(text)}, status)
 
+        def _lade_herunter(self, kennung: str, abfrage: Dict) -> None:
+            """Bericht als Datei; `laden=html` wandelt Markdown um."""
+            from . import review, review_markdown
+            from .copilot.aktionen import export_gesperrt
+
+            pfad = str(abfrage.get("pfad") or "")
+            teile = pfad.split("/")
+            if len(teile) != 4 or (teile[0], teile[2]) != ("laeufe", "berichte") or ".." in teile:
+                raise ValueError("Nur Berichte eines Laufs lassen sich herunterladen")
+            lauf = Path(projects.lade_projekt(kennung, basis)["pfad"]) / "laeufe" / teile[1]
+            if (lauf / "berichte" / review.REVIEW_DATEI).is_file():
+                gesperrt, grund = export_gesperrt(review.lade_review(lauf))
+                if gesperrt:
+                    self._fehler(grund, 409)
+                    return
+            text = projects.lies_bericht(kennung, pfad, basis, max_zeichen=None)
+            name, art = teile[3], "text/plain; charset=utf-8"
+            if abfrage["laden"] == "html" and name.endswith(".md"):
+                text, name, art = review_markdown.text_zu_html(text), name[:-3] + ".html", "text/html; charset=utf-8"
+            name = re.sub(r"[^A-Za-z0-9._-]", "_", name)
+            self._sende(text, art=art, kopf={
+                "Content-Disposition": 'attachment; filename="%s"' % name})
+
         def _rumpf(self) -> Dict:
             laenge = int(self.headers.get("Content-Length") or 0)
             if laenge <= 0 or laenge > MAX_RUMPF:
@@ -1165,6 +1193,9 @@ def _handler_klasse(studio: _Studio):
                         status = projects.lauf_status(kennung, basis)
                         status.update(_review_kennzahlen(status))
                         self._json(status)
+                        return
+                    if teile[3] == "bericht" and abfrage.get("laden"):
+                        self._lade_herunter(kennung, abfrage)
                         return
                     if teile[3] == "bericht":
                         if abfrage.get("pfad"):

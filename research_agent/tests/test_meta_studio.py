@@ -676,3 +676,30 @@ def test_zweite_stufe_laeuft_als_zweite_abfrage_mit():
         "gewaehlt": "weit", "rct_filter": True, "design": "rct"})
     assert plan["query"] == 'TITLE_ABS:"b" AND OPEN_ACCESS:Y'
     assert plan["zweit"] == 'TITLE_ABS:"a" AND OPEN_ACCESS:Y'
+
+
+def test_berichte_lassen_sich_herunterladen(basis, secrets_pfad):
+    import urllib.error
+    from pathlib import Path
+    from urllib.parse import quote
+
+    projekt = projects.neues_projekt("Ladeprobe", basis=basis)
+    b = Path(projekt["pfad"]) / "laeufe" / "L1" / "berichte"
+    b.mkdir(parents=True)
+    (b / "bericht.md").write_text("# Titel\n" + "x" * 250000, encoding="utf-8")
+    info = studio_ui.starte(port=0, blockierend=False, basis=basis, secrets_pfad=secrets_pfad)
+
+    def hole(pfad, art):
+        return urllib.request.urlopen("%sapi/projekte/%s/bericht?laden=%s&pfad=%s" % (
+            info["url"], projekt["slug"], art, quote(pfad, safe="")), timeout=10)
+    try:
+        a = hole("laeufe/L1/berichte/bericht.md", "1")
+        assert a.headers["Content-Disposition"] == 'attachment; filename="bericht.md"'
+        assert len(a.read()) > 250000        # ganz, nicht nur die Vorschau
+        a = hole("laeufe/L1/berichte/bericht.md", "html")
+        assert 'bericht.html' in a.headers["Content-Disposition"] and b"<h1" in a.read()
+        for falsch in ("projekt.json", "laeufe/../berichte/x.md"):
+            with pytest.raises(urllib.error.HTTPError):
+                hole(falsch, "1")
+    finally:
+        info["server"].shutdown()
