@@ -39,6 +39,7 @@ genannt, weil 36 Studien noch ungelesen sind.
 | B13 | Suche | nur Europe PMC, nur frei verfügbare Volltexte | Auswahlfehler | weitere Datenbanken | teilweise | ja, Zugänge |
 | B14 | Validierung | 41 Warnungen „Dokumenttext fehlt im Store“, 1 Warnung zur fehlenden Qualitätsbewertung | 41 betreffen nicht gepoolte Zeilen; ihre Zitate sind ungeprüft | Volltexte auch dort hinterlegen | ja | nein |
 | B15 | Bericht | keine Qualitätsbewertung, kein GRADE, keine Grafiken | Manuskript unvollständig | ergänzen | Entwurf ja | ja |
+| B16 | S11, PMC12003382 | Gedruckte Mittelwerte liegen außerhalb der Skalen: Sucht 5,77 (SAS-SV: 10 bis 60), Schlaf 25,40 (PSQI: 0 bis 21). Vermutlich vertauscht. | r = 0,40 bleibt gleich, aber ein Berichtsfehler der Primärstudie | in der Qualitätsbewertung vermerken | Skalenprüfung ja | ja |
 
 ## Rückzüge und Korrekturen
 

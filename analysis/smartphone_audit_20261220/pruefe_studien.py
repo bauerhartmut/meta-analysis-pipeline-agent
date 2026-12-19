@@ -45,7 +45,7 @@ STUDIEN = [
       land="China", zeitraum="2024-09 bis 2024-10", alter="18 bis 22", geschlecht="1216 m, 2184 w", design=Q, sucht_skala="MPAI", schlaf_skala="PSQI",
       hoher_wert=SCHLECHT, korrelationsart="Pearson", r_original="0.396", n_bericht=3400, n_geprueft=3400, beleg_ort="Korrelationsmatrix"),
     s("S11", "PMC12003382", 1, ST, ["|Sleep quality|25.40 ± 7.03|−0.04|0.40 **", "a total of 527 valid questionnaires were collected"],
-      "belegt", "r stimmt, n im Bericht ist falsch: 719 wurden angesprochen, 527 ausgewertet.",
+      "belegt", "r stimmt, n im Bericht ist falsch: 719 wurden angesprochen, 527 ausgewertet. Gedruckte Mittelwerte von Sucht und Schlaf liegen außerhalb der Skalen, vermutlich vertauscht; r bleibt davon unberührt.",
       land="China", zeitraum="2023-09", alter="18 bis 22", geschlecht="178 m, 349 w", design=Q, sucht_skala="SAS-SV", schlaf_skala="PSQI",
       hoher_wert=SCHLECHT, korrelationsart="Pearson", r_original="0.40", n_bericht=719, n_geprueft=527, beleg_ort="Korrelationsmatrix"),
     s("S15", "PMC12522340", 1, ST + " (Pflege)", ["the SA score is positively correlated with the SQ score (rₛ = 0.597", "involving 451 nursing students"],
