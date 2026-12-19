@@ -46,10 +46,20 @@ body.zieht { user-select: none; cursor: col-resize; }
 #mitte { border-right: 1px solid #2b333d; }
 #detail { padding: 4px 14px 16px; }
 #chat { position: absolute; top: 0; right: 0; bottom: 0; width: var(--rechts); z-index: 3;
-  background: #171c22; border-left: 2px solid #1f6feb; padding: 12px 14px; overflow-y: auto; display: none; }
-#chat.offen { display: block; }
-#chatlog { margin: 8px 0; }
-.nachricht { white-space: pre-wrap; overflow-wrap: anywhere; margin: 6px 0; }
+  background: #171c22; border-left: 1px solid #2b333d; flex-direction: column; display: none; }
+#chat.offen { display: flex; }
+#chat > p { padding: 0 14px; }
+.chatkopf { display: flex; gap: 8px; align-items: center; padding: 9px 14px; border-bottom: 1px solid #2b333d; }
+.chatkopf b { margin-right: auto; }
+#chatlog { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px; }
+.nachricht { overflow-wrap: anywhere; margin: 6px 0 13px; line-height: 1.5; }
+.nachricht.nutzer { white-space: pre-wrap; background: #1d3550; border-radius: 10px 10px 2px 10px; padding: 7px 11px; margin-left: 35px; }
+.idee { display: block; width: 100%; text-align: left; margin: 6px 0; padding: 8px 10px; }
+.idee:hover { border-color: #1f6feb; background: #1f2b3d; }
+.eingabe { border-top: 1px solid #2b333d; padding: 11px 14px; max-height: 60%; overflow-y: auto; }
+.eingabe textarea { min-height: 67px; display: block; resize: vertical; }
+.eingabe .reihe { display: flex; gap: 8px; margin-top: 7px; }
+.eingabe select { flex: 1; min-width: 0; font-size: 12px; }
 .taten { font-size: 12px; color: #8a97a3; margin: 6px 0; }
 .taten summary { font-weight: 400; margin: 0; }
 .taten ul { margin: 4px 0; padding-left: 18px; }
@@ -472,20 +482,22 @@ function zeigeListe(an) {
 function zeigeChat(an) {
   $('#chat').classList.toggle('offen', an);
   $('#chatknopf').textContent = an ? 'Chat schließen' : 'Chat öffnen';
+  localStorage.setItem('copilot_chat', an ? '1' : '0');
+  const log = $('#chatlog'); if (an && log) log.scrollTop = log.scrollHeight;
 }
 
 async function chat(pmcid) {
   const v = await api('/api/copilot/verlauf/' + encodeURIComponent(pmcid));
   if (pmcid !== aktiv) return;
   const box = $('#chat'); box.textContent = '';
-  const kopf = el('div', 'leiste'); const zu = el('button', '', 'Schließen'); zu.onclick = () => zeigeChat(false);
+  const kopf = el('div', 'chatkopf'); const zu = el('button', '', 'Schließen'); zu.onclick = () => zeigeChat(false);
   kopf.append(el('b', '', 'Chat zu ' + pmcid), zu);
   const log = el('div'); log.id = 'chatlog'; box.append(kopf, log);
-  const unten = () => { $('#chat').scrollTop = $('#chat').scrollHeight; };
+  const unten = () => { log.scrollTop = log.scrollHeight; };
   const zeige = (rolle, text) => { let t = text || '';
     if (rolle !== 'nutzer' && t.startsWith('{')) { try { t = JSON.parse(t).antwort || t; } catch (e) {} }
-    const m = el('div', 'nachricht' + (rolle === 'nutzer' ? ' klein' : ' md'), rolle === 'nutzer' ? 'Du: ' + t : '');
-    if (rolle !== 'nutzer') { log.append(el('div', 'klein', 'Copilot')); markdown(m, t); }
+    const m = el('div', 'nachricht ' + (rolle === 'nutzer' ? 'nutzer' : 'md'), rolle === 'nutzer' ? t : '');
+    if (rolle !== 'nutzer') markdown(m, t);
     log.append(m); unten(); return m; };
   // Was gerade passiert und was passiert ist: aufklappbare Liste echter Schritte.
   const taten = () => {
@@ -537,8 +549,8 @@ async function chat(pmcid) {
   box.onpaste = (e) => { const i = [...(e.clipboardData || {items: []}).items].find((x) => x.type.startsWith('image/'));
     if (i) { e.preventDefault(); lies(i.getAsFile()); } };
   CHAT = {haenge: (text) => { zeigeChat(true); haenge(text); feld.focus(); }};
-  const feld = el('textarea'); feld.rows = 3; feld.placeholder = 'Frage zu dieser Studie. Enter sendet, Umschalt+Enter macht eine neue Zeile, Strg+V fügt ein Bild ein.'; feld.maxLength = 2000;
-  const wahl = el('select');
+  const feld = el('textarea'); feld.rows = 3; feld.placeholder = 'Was soll ich bei dieser Studie tun? Enter sendet, Umschalt+Enter macht eine neue Zeile, Strg+V fügt ein Bild ein.'; feld.setAttribute('aria-label', 'Nachricht'); feld.maxLength = 2000;
+  const wahl = el('select'); wahl.setAttribute('aria-label', 'Modell');
   __MODELLE__.forEach(([name, bild]) => wahl.append(Object.assign(
     el('option', '', name + (bild ? ' (multimodal)' : ' (nicht multimodal)')), {value: name})));
   wahl.value = localStorage.getItem('copilot_modell') || 'gwdg/qwen3.8-27b';
@@ -548,6 +560,7 @@ async function chat(pmcid) {
   ok.onclick = async () => { const text = feld.value.trim() || (bild ? 'Was zeigt das Bild zu dieser Studie?' : stelle ? 'Was sagt die markierte Stelle zu dieser Studie?' : ''); if (!text) return;
     ok.disabled = true; fehler.textContent = ''; hinweis.textContent = ''; offeneFrage = null;
     log.querySelectorAll('.frage button').forEach((x) => { x.disabled = true; });
+    if (ideen) ideen.remove();
     zeige('nutzer', text + (stelle ? ' [Markierung: ' + kurz(stelle) + ']' : '') + (bild ? ' [Bild]' : ''));
     feld.value = '';
     const t = taten(); let antwort = null, bisher = '', geplant = 0, fertig = false, d = {ok: false, fehler: 'Verbindung abgebrochen'};
@@ -580,7 +593,13 @@ async function chat(pmcid) {
     if ((d.ausgefuehrt || []).length) { await alles(); return; }
     if (d.frage) zeigeFrage(d.frage);
     await karten(); await status(); };
-  box.append(anhang, bildbox, feld, el('label', '', 'Modell'), wahl, el('div'), ok, hinweis, fehler);
+  const ideen = (v.verlauf || []).length ? null : el('div');
+  if (ideen) { ideen.append(el('p', 'klein', 'Sag mir, was ich tun soll. Ich prüfe die Studie, ändere Werte mit Beleg aus dem Text, gebe frei oder schließe aus.'));
+    ['Stimmen r und n mit dem Text überein?', 'Gibt es im Text einen passenderen Wert für unsere Frage?'].forEach((t) => {
+      const b = el('button', 'idee', t); b.onclick = () => { if (ok.disabled) return; feld.value = t; ok.click(); }; ideen.append(b); });
+    log.append(ideen); }
+  const eingabe = el('div', 'eingabe'), reihe = el('div', 'reihe'); reihe.append(wahl, ok);
+  eingabe.append(anhang, bildbox, feld, reihe, hinweis, fehler); box.append(eingabe); unten();
   if (letzte && letzte.frage) zeigeFrage(letzte.frage);
 }
 
@@ -621,7 +640,7 @@ zieher('links'); zieher('rechts'); window.addEventListener('resize', gemerkteBre
 
 async function alles() { await status(); await liste(); if (aktiv) await oeffne(aktiv); }
 $('#chatknopf').onclick = () => zeigeChat(!$('#chat').classList.contains('offen'));
-zeigeChat(false); werkzeugleiste();
+zeigeChat(localStorage.getItem('copilot_chat') !== '0'); werkzeugleiste();
 $('#listenknopf').onclick = () => { zeigeListe($('main').classList.contains('ohne-liste')); gemerkteBreiten(); };
 zeigeListe(localStorage.getItem('copilot_liste') !== '0'); gemerkteBreiten();
 alles(); setInterval(status, 15000);

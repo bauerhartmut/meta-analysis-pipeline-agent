@@ -423,6 +423,10 @@ def test_seite_hat_chatleiste_handfeld_und_markierknoepfe():
                  "löschen", "Zum Text", "/api/copilot/freigeben", "/api/copilot/volltext/"):
         assert teil in s, teil
     assert s.count("innerHTML") == 0
+    # Wie im Studio: Verlauf scrollt, die Eingabe steht fest darunter.
+    assert s.index("box.append(kopf, log)") < s.index("box.append(eingabe)")
+    for teil in ("#chatlog { flex: 1;", ".nachricht.nutzer {", "'idee'", "copilot_chat"):
+        assert teil in s, teil
 
 
 def test_volltext_wird_an_der_belegstelle_geteilt(lauf, monkeypatch):
