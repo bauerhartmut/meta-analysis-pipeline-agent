@@ -1,6 +1,6 @@
 """Web-Oberflaeche des Meta-Analysis Studio (nur `127.0.0.1`).
 
-Drei Ansichten, eine Seite, kein CDN und kein Fremd-JavaScript:
+Drei Ansichten und ein Chat, eine Seite, kein CDN und kein Fremd-JavaScript:
 
 * **Projekte** - anlegen, oeffnen, vorhandene Lauf-Ordner aus
   `data/meta_nachbau/` uebernehmen.
@@ -8,6 +8,7 @@ Drei Ansichten, eine Seite, kein CDN und kein Fremd-JavaScript:
   Betriebsmodus, die fuenf Schritt-Toggles, Uploads (Drag & Drop) und die
   Laufsteuerung mit Live-Status. Bei `awaiting_human_review` erscheint die
   bestehende Drei-Spalten-Workbench (`review_ui`) direkt in der Seite.
+* **Chat** - steht neben jeder Ansicht (`copilot/studio_chat.py`).
 * **API & Modelle** - HRZ/GWDG und eine eigene OpenAI-kompatible API,
   Modelle aus `/models` (mit Fallback-Liste) und ein Verbindungstest mit
   Modellname und Latenz.
@@ -32,6 +33,7 @@ from typing import Callable, Dict, Optional
 from urllib.parse import parse_qs, unquote
 
 from . import projects
+from .copilot import studio_chat, studio_chat_ui
 from .review_upload import zerlege_multipart
 
 MAX_RUMPF = 64 * 1024 * 1024
@@ -191,7 +193,7 @@ async function api(pfad, optionen) {
 
 function nav(aktiv) {
   S.ansicht = aktiv;
-  document.querySelectorAll("nav button").forEach(b =>
+  document.querySelectorAll("nav button[data-ziel]").forEach(b =>
     b.classList.toggle("aktiv", b.dataset.ziel === aktiv));
 }
 
@@ -251,9 +253,10 @@ async function zeigeProjekte() {
         <code>projekt.json</code>, <code>uploads/</code>,
         <code>volltexte/</code> und <code>berichte/</code>.</div>
       <h3>Was der Kern auswertet</h3>
-      <div class="hinweis">Der Statistik-Kern poolt dichotome 2x2-Endpunkte:
-        Ereignisse pro Arm aus randomisierten Studien. Mittelwerte und
-        Korrelationen poolt er nicht. Deutsche Eingaben werden vor der Suche
+      <div class="hinweis">Der Statistik-Kern poolt dichotome 2x2-Endpunkte
+        (Ereignisse pro Arm aus randomisierten Studien) und gedruckte
+        Korrelationen r mit Fallzahl n aus Beobachtungsstudien. Mittelwerte
+        poolt er nicht. Deutsche Eingaben werden vor der Suche
         ins Englische uebersetzt.</div>
       <h3>Beispiele mit einem Klick</h3>
       <div class="reihe">${PRESETS.map((p, i) =>
@@ -466,7 +469,8 @@ function statusAktualisiere(s) {
     box.dataset.url = url;
     box.innerHTML = url
       ? `<div class="hinweis ok">Review-Workbench offen:
-         <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a></div>
+         <a href="${esc(url)}" target="_blank" rel="noopener">${esc(url)}</a> ·
+         <a href="${esc(url)}copilot" target="_blank" rel="noopener">Mit Chat prüfen (Copilot)</a></div>
          <div class="iframe-box"><iframe src="${esc(url)}"
            title="Review-Workbench"></iframe></div>`
       : "";
@@ -938,9 +942,11 @@ SEITE = """<!DOCTYPE html>
     <button data-ziel="projekte" class="aktiv">Projekte</button>
     <button data-ziel="pipeline">Projekt &amp; Pipeline</button>
     <button data-ziel="config">API &amp; Modelle</button>
+    __CHATKNOPF__
   </nav>
 </header>
 <main id="inhalt"><p class="muted">Lade Projektliste ...</p></main>
+__CHAT__
 <script>__JS__</script>
 </body></html>
 """
@@ -948,7 +954,10 @@ SEITE = """<!DOCTYPE html>
 
 def seite() -> str:
     """Die eine Seite der Oberflaeche (CSS/JS eingebettet, kein CDN)."""
-    return SEITE.replace("__CSS__", CSS).replace("__JS__", JS)
+    return (SEITE.replace("__CSS__", CSS + studio_chat_ui.CSS)
+            .replace("__CHATKNOPF__", studio_chat_ui.KNOPF)
+            .replace("__CHAT__", studio_chat_ui.HTML)
+            .replace("__JS__", JS + studio_chat_ui.JS))
 
 
 def _json_koerper(wert) -> str:
@@ -964,6 +973,7 @@ class _Studio:
         self.secrets_pfad = secrets_pfad
         self.log = log
         self.server: Optional[ThreadingHTTPServer] = None
+        self.chat = studio_chat.StudioChat(basis, secrets_pfad)
 
 
 def _handler_klasse(studio: _Studio):
@@ -1023,6 +1033,8 @@ def _handler_klasse(studio: _Studio):
                     # immer zum laufenden Code passen.
                     self._sende(seite(), kopf={"Cache-Control": "no-store"})
                     return
+                if studio_chat.behandle(self, studio.chat, "GET", pfad):
+                    return
                 if pfad == "/api/meta":
                     self._json(_meta())
                     return
@@ -1077,6 +1089,8 @@ def _handler_klasse(studio: _Studio):
         def do_POST(self):                       # noqa: N802 (HTTP-API)
             pfad = self.path.split("?")[0]
             try:
+                if studio_chat.behandle(self, studio.chat, "POST", pfad):
+                    return
                 if pfad == "/api/projekte":
                     daten = self._rumpf()
                     projekt = projects.neues_projekt(

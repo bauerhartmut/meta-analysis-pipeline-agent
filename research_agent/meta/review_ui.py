@@ -2627,6 +2627,7 @@ def seite(zustand: dict, db_pfad: str = "") -> str:
     <div><span>Outcome</span>%(out)s</div>
   </div></details>
   <div class="top-right">
+    <a class="btn" href="/copilot">Mit Chat prüfen</a>
     <div class="progress"><div class="bar"><i id="progress-bar"></i></div>
       <span class="txt" id="progress-text">%(geprueft)d von %(gesamt)d geprüft</span></div>
     <div class="pool" id="pool-chips">%(pool)s</div>
