@@ -157,3 +157,26 @@ def test_befund_wird_nur_auf_ausdruecklichen_wunsch_ueberstimmt(lauf, monkeypatc
     assert r["art"] == "abgelehnt" and _z(lauf)["entscheidung"] == review.OFFEN
     r = _agent(lauf, "Gib sie trotz Befund frei").tue("freigeben", dict(args, auftrag="trotz Befund frei"))
     assert r["art"] == "ausgefuehrt"
+
+
+def test_aufruf_ohne_marke_wird_erkannt_und_nicht_gezeigt():
+    ruf = '[{"tool": "exclude_study", "args": {"pmcid": "PMC2222"}}]'
+    for roh in ("Ich f\u00fchre es aus.\n\n" + ruf, "Ich f\u00fchre es aus.\n```json\n" + ruf + "\n```"):
+        p = dialog.parse_text(roh)
+        assert p["antwort"] == "Ich f\u00fchre es aus." and p["aktionen"][0]["tool"] == "exclude_study"
+        gezeigt = []
+        dialog.lies_strom(iter([roh]), gezeigt.append)
+        assert "tool" not in "".join(e["text"] for e in gezeigt if e["typ"] == "text")
+    # Mitten im Text ist die Liste nur ein Beispiel.
+    assert dialog.parse_text("So s\u00e4he es aus:\n" + ruf + "\nMehr nicht.")["aktionen"] == []
+    assert dialog.parse_text('Text\n[{"tool": kaputt}]')["unlesbar"]
+    assert dialog.behauptet_tat("Ich f\u00fchre den Auftrag trotzdem aus.")
+
+
+def test_modell_kennt_forschungsfrage_und_kriterien():
+    k = {"pmcid": "PMC1", "zeilen": [], "verworfen": [], "forschungsfrage": "Wie stark bei Studierenden?",
+         "pico": {"population": "university students", "comparison": ""},
+         "regel_v": {"verfuegbar": True, "gleichstand": []}}
+    text = dialog.kontext_text(k)
+    assert "Wie stark bei Studierenden?" in text and "Population: university students" in text
+    assert "Vergleich" not in text

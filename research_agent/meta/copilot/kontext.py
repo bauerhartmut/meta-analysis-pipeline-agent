@@ -200,6 +200,8 @@ def lade_kontext(zustand: dict, pmcid: str, db_pfad: str, verzeichnis,
     except Exception as exc:                    # noqa: BLE001
         ausschnitt = {"ausschnitt": "", "hinweis": "Volltext nicht lesbar: %r" % (exc,)}
     return {"pmcid": pmcid, "titel": erste.get("titel"), "jahr": erste.get("jahr"),
+            "forschungsfrage": zustand.get("forschungsfrage") or "",
+            "pico": dict(zustand.get("pico") or {}),
             "zeilen": [_schlank(z) for z in zeilen], "regel_v": regel,
             "verworfen": verworfen[:30], "verworfen_gesamt": len(verworfen),
             "volltext_ausschnitt": ausschnitt, "volltext_zeichen": len(text)}

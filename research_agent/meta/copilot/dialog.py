@@ -38,6 +38,8 @@ MAX_RUNDEN = 10                    # Modellaufrufe je Nachricht
 MAX_ANTWORT = 3000
 MAX_MARKIERUNG = 2000
 MARKE = "@@AKTIONEN"
+# Modelle vergessen die Marke manchmal und haengen die Liste direkt an den Text.
+AUFRUF_OHNE_MARKE = re.compile(r'(?:^|\n)[ \t]*(?:```(?:json)?\s*)?(?=\[\s*\{\s*"tool"\s*:)')
 MARKIERUNG_RAND = 300
 # Liest das gewaehlte Modell keine Bilder, gehen Fragen mit Bild an dieses.
 # Probe am 18.12.: Zahl im Testbild richtig gelesen (qwen3.5-397b: eine Ziffer falsch).
@@ -97,7 +99,7 @@ NUR_ANGEBOT = re.compile(r"sag(e)? (mir )?bescheid|soll ich|wenn du|falls du|m(o
 BEHAUPTET = re.compile(
     r"\b(erledigt|ausgeschlossen|freigegeben|zur(ue|\u00fc)ckgenommen|aufgenommen|ge(ae|\u00e4)ndert|"
     r"geschrieben|gestartet|durchgef(ue|\u00fc)hrt)\b|\bfreigabe durch\b|"
-    r"\bich (schlie(ss|\u00df)e|gebe|nehme|setze|poole|(ae|\u00e4)ndere|trage|starte)\b", re.IGNORECASE)
+    r"\bich (schlie(ss|\u00df)e|f(ue|\u00fc)hre|gebe|nehme|setze|poole|(ae|\u00e4)ndere|trage|starte)\b", re.IGNORECASE)
 NICHTS_GETAN = ("Du hast kein Werkzeug aufgerufen, also ist nichts geschehen. Wolltest du etwas tun, "
                 "antworte jetzt nur mit der Zeile %s und darunter der JSON-Liste (mit `auftrag`). "
                 "Sonst antworte nur: keine" % MARKE)
@@ -138,8 +140,10 @@ legst Belege vor.
 - Du erledigst die Arbeit selbst mit den Werkzeugen. Verlangt der Mensch etwas, rufe das Werkzeug \
 auf und setze in `auftrag` woertlich die Worte seiner Nachricht, die es verlangen. Dann wird es \
 sofort ausgefuehrt. Schreibe nie in `auftrag`, was der Mensch nicht getippt hat.
-- Haeltst du einen Auftrag fuer falsch, sage das in einem Satz und fuehre ihn trotzdem aus. Fehlt nur eine Angabe\
+- Haeltst du einen Auftrag fuer falsch, sage das in einem Satz und fuehre ihn trotzdem aus. Fehlt nur eine Angabe \
 wie der Ausschlussgrund, waehle die naechstliegende (sonst "sonstiges").
+- Ob Population und Variablen passen, misst du nur an der Forschungsfrage und den Kriterien im \
+Kontext, nie am Thema der Studie. Eine Studie mit anderer Population gehoert nicht dazu.
 - Eigene Ideen fuehrst du nicht aus: frage mit frage_nutzer. Auch bei Unklarheit fragst du so, mit \
 2 bis 4 Antworten zum Anklicken.
 - Nach deinen Aufrufen bekommst du das ERGEBNIS. Dann machst du weiter, bis der Auftrag erledigt ist, \
@@ -188,8 +192,13 @@ def _kuerze(text: Any, n: int) -> str:
 
 def kontext_text(k: dict) -> str:
     """Der Kontext einer Studie als Text fuer das Modell."""
-    z = ["Studie %s (%s): %s" % (k["pmcid"], k.get("jahr") or "-", _kuerze(k.get("titel"), 200)),
-         "", "Zeilen in der Review:"]
+    pico = k.get("pico") or {}
+    z = ["Forschungsfrage der Meta-Analyse: %s" % (_kuerze(k.get("forschungsfrage"), 400) or "nicht angegeben")]
+    z += ["- %s: %s" % (name, _kuerze(pico[feld], 200)) for feld, name in (
+        ("population", "Population"), ("intervention", "Exposition/Intervention"),
+        ("comparison", "Vergleich"), ("outcome", "Outcome")) if pico.get(feld)]
+    z += ["", "Studie %s (%s): %s" % (k["pmcid"], k.get("jahr") or "-", _kuerze(k.get("titel"), 200)),
+          "", "Zeilen in der Review:"]
     for r in k["zeilen"]:
         z.append("- row_id %s: r=%s, n=%s, Entscheidung=%s | Variablen: %s / %s | Zitat: %s" % (
             r.get("row_id"), r.get("effect"), r.get("n"), r.get("entscheidung") or "offen",
@@ -332,7 +341,13 @@ def ohne_denken(text: str) -> str:
 
 def parse_text(roh: str) -> Dict[str, Any]:
     """Die gestreamte Antwort: Text, danach optional MARKE und eine JSON-Liste."""
-    text, marke, rest = ohne_denken(str(roh or "")).partition(MARKE)
+    sichtbar = ohne_denken(str(roh or ""))
+    text, marke, rest = sichtbar.partition(MARKE)
+    ohne = None if marke else AUFRUF_OHNE_MARKE.search(sichtbar)
+    if ohne:        # nur wenn die Liste die Antwort abschliesst, sonst ist sie ein Beispiel
+        ende = sichtbar[ohne.end():].strip().strip("`").strip()
+        if ende.endswith("]"):
+            text, marke, rest = sichtbar[:ohne.start()], MARKE, ende
     text = text.strip()
     if not marke and text.startswith("{"):          # Modell blieb beim alten JSON
         return parse_antwort(text)
@@ -371,6 +386,9 @@ def lies_strom(stuecke, melde: Callable[[dict], None]) -> str:
             schreibt = True
             melde({"typ": "schritt", "text": "Antwort wird geschrieben"})
         ende = sichtbar.find(MARKE)
+        ohne = AUFRUF_OHNE_MARKE.search(sichtbar) if ende < 0 else None
+        if ohne:
+            ende = ohne.start()
         if ende < 0:                                # Anfang der Marke zurueckhalten
             ende = len(sichtbar)
             for n in range(min(len(MARKE) - 1, len(sichtbar)), 0, -1):
