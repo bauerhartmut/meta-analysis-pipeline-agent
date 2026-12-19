@@ -130,14 +130,19 @@ function ungespeichert() {
   return aus;
 }
 // Zeigt, was der Chat getan hat. Getipptes bleibt stehen, ausser der Chat hat genau dieses Feld geaendert.
-async function wechsle(a) {
-  if (a.ansicht === 'config') { location.hash = 'config'; return zeigeConfig(); }
-  if (a.ansicht === 'projekte') { location.hash = ''; return zeigeProjekte(); }
-  if (pfadOffen() !== a.pfad) return oeffneProjekt(a.pfad);
-  const getippt = ungespeichert(), y = window.scrollY;
+async function wechsle(a, quelle) {
+  if (a.ansicht === 'config') { setzeHash('config'); return mitUebergang(zeigeConfig, quelle, 'API & Modelle'); }
+  if (a.ansicht === 'projekte') { setzeHash(''); return mitUebergang(zeigeProjekte, quelle, 'Projekte'); }
+  if (pfadOffen() !== a.pfad) return oeffneProjekt(a.pfad, quelle, a.titel);
+  const getippt = ungespeichert(), y = window.scrollY, vorher = S.projekt, lief = !!(S.status && S.status.laeuft);
+  const begriffe = $('strat-begriffe').textContent;
   await zeigeProjekt(a.pfad);
   getippt.forEach((g) => { if (alsText(g.wert(S.projekt)) === alsText(g.alt)) g.setze(g.neu); });
   window.scrollTo(0, y);
+  const neu = FELDER.filter(([, , wert]) => alsText(wert(vorher)) !== alsText(wert(S.projekt))).map(([id]) => $(id));
+  if ($('strat-begriffe').textContent !== begriffe) neu.push($('strat-begriffe'));
+  if (!lief && S.status && S.status.laeuft) neu.unshift($('status').closest('.card'));
+  leuchte(neu);
 }
 
 async function sende(t) {
@@ -164,10 +169,10 @@ async function sende(t) {
   fertig = true; clearTimeout(geplant); s.ende(d.dauer_s); senden.disabled = false; $('chat-neu').disabled = false;
   if (!d.ok) { if (!feld.value) feld.value = t; fehler.textContent = d.fehler || 'Fehler'; return; }
   if (antwort) { antwort.textContent = ''; markdown(antwort, d.antwort); }
-  else if (!d.frage || d.antwort !== d.frage.frage) nachricht('modell', d.antwort);
+  else if (!d.frage || d.antwort !== d.frage.frage) antwort = nachricht('modell', d.antwort);
   if (d.frage) zeigeFrage(d.frage);
   unten();
-  if (d.ansicht) { try { await wechsle(d.ansicht); } catch (e) { fehler.textContent = 'Ansicht nicht geladen: ' + e.message; } }
+  if (d.ansicht) { try { await wechsle(d.ansicht, antwort && (antwort.lastElementChild || antwort)); } catch (e) { fehler.textContent = 'Ansicht nicht geladen: ' + e.message; } }
 }
 
 async function lade() {

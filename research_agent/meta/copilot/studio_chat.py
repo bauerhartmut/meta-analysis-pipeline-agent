@@ -309,7 +309,7 @@ class Agent:
         self.ansicht: Optional[dict] = None
 
     def _zeige(self, projekt: dict) -> None:
-        self.ansicht = {"ansicht": "projekt", "pfad": projekt["pfad"]}
+        self.ansicht = {"ansicht": "projekt", "pfad": projekt["pfad"], "titel": projekt["name"]}
 
     @staticmethod
     def _nein(name, grund: str) -> dict:

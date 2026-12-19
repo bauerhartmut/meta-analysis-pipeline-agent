@@ -167,6 +167,16 @@ pre.bericht { background:#0a1016; border:1px solid var(--line);
 .kachel .titel { font-size:.7rem; color:var(--muted); }
 .kachel .zusatz { font-size:.7rem; color:var(--muted); }
 .log-zeile { animation:einblenden .3s ease-out; }
+/* Uebergang: eine Karte fliegt von der Stelle des Klicks oder der Chat-Antwort
+   an ihren Platz; geaenderte Felder leuchten kurz auf. */
+.geist { position:fixed; z-index:30; pointer-events:none; overflow:hidden;
+  border-radius:12px; border:1px solid #4f8ef7; padding:.9rem 1rem;
+  background:linear-gradient(135deg,#1d3550,#173a2c); color:var(--ink);
+  font-size:1rem; font-weight:600; white-space:nowrap; text-overflow:ellipsis;
+  box-shadow:0 18px 50px rgba(0,0,0,.5), 0 0 34px rgba(59,130,246,.35); }
+@keyframes leuchten { 0%,100% { box-shadow:0 0 0 0 rgba(47,158,107,0); }
+  25% { box-shadow:0 0 0 3px var(--accent), 0 0 24px rgba(47,158,107,.55); } }
+.leuchtet { animation:leuchten 1.8s ease-out; border-radius:8px; }
 @media (max-width: 820px) {
   .grid, .grid.drei { grid-template-columns:1fr; }
   .kacheln { grid-template-columns:1fr 1fr; }
@@ -195,6 +205,87 @@ function nav(aktiv) {
   S.ansicht = aktiv;
   document.querySelectorAll("nav button[data-ziel]").forEach(b =>
     b.classList.toggle("aktiv", b.dataset.ziel === aktiv));
+}
+
+/* -------------------------------------------------------------- Uebergaenge */
+/* Wer selbst navigiert, merkt sich das Ziel: `hashchange` zeichnet dann nicht
+   ein zweites Mal (das risse die Animation ab). */
+function setzeHash(h) {
+  location.hash = h;
+  S.gezeigt = location.hash;
+}
+
+const ruhig = () => document.hidden
+  || matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Alte Ansicht tritt zurueck, `tun` zeichnet die neue, deren Karten gestaffelt
+   erscheinen. Mit `quelle` fliegt eine Karte mit `titel` von dort ans Ziel. */
+async function mitUebergang(tun, quelle, titel) {
+  if (ruhig()) return tun();
+  const inhalt = $("inhalt");
+  const kurve = "cubic-bezier(.2,.8,.2,1)";
+  let geist = null, von = null;
+  if (quelle && quelle.isConnected) {
+    const q = quelle.getBoundingClientRect();
+    const hoehe = Math.min(q.height, 64);
+    von = {left: q.left, width: q.width, height: hoehe,
+           top: Math.max(8, Math.min(q.top, innerHeight - hoehe - 8))};
+    geist = document.createElement("div");
+    geist.className = "geist";
+    geist.textContent = titel || "";
+    for (const k in von) geist.style[k] = von[k] + "px";
+    document.body.append(geist);
+    geist.animate([{opacity: 0, transform: "scale(.92)"},
+                   {opacity: 1, transform: "scale(1.03)"}],
+                  {duration: 220, easing: kurve, fill: "forwards"});
+  }
+  const weg = inhalt.animate(
+    [{opacity: 1, transform: "none"}, {opacity: 0, transform: "scale(.98)"}],
+    {duration: 200, easing: "ease-in", fill: "forwards"});
+  // Los geht es, sobald die Ansicht steht; Status und Berichte laden nach.
+  const steht = new Promise(ok => new MutationObserver((_, beobachter) => {
+    beobachter.disconnect(); ok(); }).observe(inhalt, {childList: true}));
+  const fertig = tun();
+  try {
+    await Promise.race([steht, fertig]);
+  } catch (fehler) {
+    if (geist) geist.remove();
+    throw fehler;
+  } finally { weg.cancel(); }
+  window.scrollTo(0, 0);
+  const karten = [...inhalt.querySelectorAll(":scope > .card")];
+  const start = geist ? 260 : 0;
+  const auf = (el, ms, weite) => el.animate(
+    [{opacity: 0, transform: `translateY(${weite}px)`}, {opacity: 1, transform: "none"}],
+    {duration: 420, delay: start + ms, easing: kurve, fill: "backwards"});
+  karten.slice(0, 5).forEach((k, i) => auf(k, i * 70, 18));
+  if (!geist) return fertig;
+  if (!karten.length) { geist.remove(); return fertig; }
+  [...karten[0].querySelectorAll("textarea, .grid > div, h3")].slice(0, 14)
+    .forEach((e, i) => auf(e, 120 + i * 35, 10));
+  const z = karten[0].getBoundingClientRect();
+  const nach = {left: z.left, top: z.top, width: z.width,
+                height: Math.min(z.height, innerHeight - z.top)};
+  const px = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v + "px"]));
+  geist.animate([{...px(von), opacity: 1, offset: 0},
+                 {...px(nach), opacity: 1, offset: .68},
+                 {...px(nach), opacity: 0, offset: 1}],
+                {duration: 780, easing: kurve, fill: "forwards"})
+    .finished.catch(() => {}).then(() => geist.remove());
+  return fertig;
+}
+
+/* Zeigt, was sich geaendert hat; holt das erste Feld bei Bedarf ins Bild. */
+function leuchte(elemente) {
+  const da = elemente.filter(Boolean);
+  if (!da.length) return;
+  const r = da[0].getBoundingClientRect();
+  if (r.top < 60 || r.bottom > innerHeight)
+    da[0].scrollIntoView({block: "center", behavior: ruhig() ? "auto" : "smooth"});
+  da.forEach(e => {
+    e.classList.add("leuchtet");
+    setTimeout(() => e.classList.remove("leuchtet"), 1900);
+  });
 }
 
 /* --------------------------------------------------------------- Projekte */
@@ -293,7 +384,8 @@ async function zeigeProjekte() {
     } catch (fehler) { alert(fehler.message); }
   };
   document.querySelectorAll("[data-oeffnen]").forEach(b =>
-    b.onclick = () => oeffneProjekt(b.dataset.oeffnen));
+    b.onclick = () => oeffneProjekt(b.dataset.oeffnen, b.closest("li"),
+      b.closest("li").querySelector(".name").textContent));
   document.querySelectorAll("[data-preset]").forEach(b => b.onclick = async () => {
     const vorlage = PRESETS[Number(b.dataset.preset)];
     try {
@@ -613,8 +705,10 @@ async function zeigeProjekt(slug) {
   // Ab hier ist der Projektpfad die Kennung; ein Slug faende ein Projekt in
   // einem eigenen Basisordner nicht mehr.
   slug = d.projekt.pfad || slug;
-  if (location.hash !== "#projekt/" + encodeURIComponent(slug))
+  if (location.hash !== "#projekt/" + encodeURIComponent(slug)) {
     location.replace("#projekt/" + encodeURIComponent(slug));
+    S.gezeigt = location.hash;
+  }
   if (!S.neuGeoeffnet) S.neuGeoeffnet = {};
   if (d.neu_angelegt) S.neuGeoeffnet[slug] = true;
   const neuAngelegt = !!S.neuGeoeffnet[slug];
@@ -900,13 +994,14 @@ async function zeigeConfig() {
 }
 
 /* ------------------------------------------------------------------ Start */
-async function oeffneProjekt(slug) {
+async function oeffneProjekt(slug, quelle, titel) {
   if (S.timer) { clearInterval(S.timer); S.timer = null; }
-  location.hash = "projekt/" + encodeURIComponent(slug);
-  await zeigeProjekt(slug);
+  setzeHash("projekt/" + encodeURIComponent(slug));
+  await mitUebergang(() => zeigeProjekt(slug), quelle, titel);
 }
 
 async function start() {
+  S.gezeigt = location.hash;
   const hash = decodeURIComponent((location.hash || "").slice(1));
   try {
     if (hash.startsWith("projekt/")) await zeigeProjekt(hash.slice(8));
@@ -919,14 +1014,16 @@ async function start() {
 }
 
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
-  if (b.dataset.ziel === "projekte") { location.hash = ""; zeigeProjekte(); }
-  if (b.dataset.ziel === "config") { location.hash = "config"; zeigeConfig(); }
+  if (b.dataset.ziel === "projekte") { setzeHash(""); mitUebergang(zeigeProjekte); }
+  if (b.dataset.ziel === "config") { setzeHash("config"); mitUebergang(zeigeConfig); }
   if (b.dataset.ziel === "pipeline") {
-    if (S.projekt) { location.hash = "projekt/" + encodeURIComponent(S.projekt.pfad || S.projekt.slug); zeigeProjekt(S.projekt.pfad || S.projekt.slug); }
-    else zeigeProjekte();
+    if (S.projekt) oeffneProjekt(S.projekt.pfad || S.projekt.slug);
+    else mitUebergang(zeigeProjekte);
   }
 });
-window.addEventListener("hashchange", start);
+window.addEventListener("hashchange", () => {
+  if (location.hash !== S.gezeigt) start();
+});
 start();
 """
 

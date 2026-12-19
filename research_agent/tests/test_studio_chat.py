@@ -51,7 +51,7 @@ def test_oeffnen_findet_das_projekt_und_meldet_die_ansicht(basis):
     p = projects.neues_projekt("Achtsamkeit und Stress", basis=basis)
     c = _chat(basis, _ruf("", ("open_project", {"projekt": "achtsamkeit"})), "Ist offen.")
     e = c.frage("öffne Achtsamkeit")
-    assert e["ansicht"] == {"ansicht": "projekt", "pfad": p["pfad"]} and "Ist offen." in e["antwort"]
+    assert e["ansicht"] == {"ansicht": "projekt", "pfad": p["pfad"], "titel": p["name"]} and "Ist offen." in e["antwort"]
 
 
 def test_tippfehler_legt_keinen_ordner_an(basis):
@@ -243,6 +243,7 @@ def test_seite_traegt_den_chat_ausserhalb_der_ansicht():
     seite = studio_ui.seite()
     assert seite.index('id="chat"') > seite.index("</main>")
     assert "__CHAT" not in seite and "__MODELLE__" not in seite and 'id="chatknopf"' in seite
+    assert "prefers-reduced-motion" in seite            # Uebergaenge lassen sich abschalten
     if shutil.which("node"):
         p = subprocess.run(["node", "--check", "-"], input=studio_ui.JS + studio_chat_ui.JS, text=True,
                            encoding="utf-8", capture_output=True, timeout=20)
