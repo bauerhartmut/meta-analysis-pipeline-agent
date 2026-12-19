@@ -148,7 +148,7 @@ def test_alte_laeufe_werden_nicht_gemeldet(lauf):
 
 
 def test_neustart_meldet_den_abgerissenen_lauf_genau_einmal(lauf, monkeypatch):
-    lauf.nach(0)
+    lauf.w.lage()                                        # die Seite misst oft vor dem ersten Herzschlag
     monkeypatch.setattr(projects, "_LAEUFE", {})
     neu = W.Waechter(lauf.w.basis, lauf.post.append)
     neu.suche_unterbrochene()
@@ -190,6 +190,17 @@ def test_entwarnung_gegen_die_messung_wird_zurueckgewiesen(lauf):
     c = _chat(lauf, BESCHOENIGT, "Alles in Ordnung.")
     e = c.frage("Wieso passiert nichts?")
     assert "in Ordnung" not in e["antwort"] and "seit 7 Minuten kein Fortschritt" in e["antwort"]
+
+
+@pytest.mark.parametrize("frage, antwort, greift", [
+    ("Passt mein Thema?", "Das Thema sieht gut aus.", False),
+    ("L\u00e4uft alles?", "Ja, alles gut.", True),
+    ("Passt mein Thema?", "Der Lauf ist v\u00f6llig normal.", True),
+    ("Was l\u00e4uft?", "Bei Delir ist kein Problem gemessen.", False),
+    ("Was l\u00e4uft?", "Schlaf l\u00e4uft normal.", True),
+    ("Ist das normal?", "Nein, das ist nicht normal, der Lauf h\u00e4ngt.", False)])
+def test_sperre_greift_nur_bei_entwarnung_fuer_den_lauf(frage, antwort, greift):
+    assert C.beruhigt(antwort, frage, ["Schlaf"], ["Delir"]) is greift
 
 
 def test_ohne_problem_bleibt_die_antwort_stehen(lauf):

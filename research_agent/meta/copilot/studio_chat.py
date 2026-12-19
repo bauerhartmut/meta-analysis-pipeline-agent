@@ -261,10 +261,26 @@ def finde_projekt(text: str, basis=None) -> Tuple[Optional[dict], str]:
     return None, "kein Projekt passt zu '%s'" % text[:80]
 
 
-def beruhigt(antwort: str) -> bool:
-    """Klingt die Antwort nach Entwarnung?"""
-    return any(_BERUHIGT.search(s) and not re.search(r"\b(nicht|kann ich .*beurteilen)\b", s, re.IGNORECASE)
-               for s in re.split(r"(?<=[.!?])\s+|\n", antwort))
+_UM_LAUF = re.compile(r"\bl(ae|\u00e4)ufe?\b|\bl(ae|\u00e4)uft\b|\blaufs?\b|\bpassiert\b|\bfortschritt\b|\bdauert\b"
+                      r"|\bh(ae|\u00e4)ngt (er|es|das|der lauf)\b|\bpipeline\b", re.IGNORECASE)
+
+
+def beruhigt(antwort: str, frage: str, sorgen: List[str], gesunde: List[str] = ()) -> bool:
+    """Gibt die Antwort Entwarnung fuer einen Lauf, bei dem ein Problem gemessen ist?
+
+    Nur Saetze ueber Laeufe zaehlen (oder Antworten auf eine Frage danach), und
+    nicht solche, die allein einen Lauf ohne Problem nennen.
+    """
+    for s in re.split(r"(?<=[.!?])\s+|\n", antwort):
+        if not _BERUHIGT.search(s) or re.search(r"\b(nicht|nein)\b|\bbeurteilen\b", s, re.IGNORECASE):
+            continue
+        klein = s.casefold()
+        krank = any(n.casefold() in klein for n in sorgen)
+        if any(n.casefold() in klein for n in gesunde) and not krank:
+            continue
+        if krank or _UM_LAUF.search(s) or _UM_LAUF.search(frage):
+            return True
+    return False
 
 
 def _lauf_text(projekt: dict, lage: Optional[List[dict]] = None) -> str:
@@ -617,7 +633,8 @@ class StudioChat:
                             "also ist nichts geschehen. Wolltest du etwas tun, schicke jetzt die Zeile %s und die "
                             "JSON-Liste. Sonst antworte in einem Satz, ohne etwas zu behaupten." % D.MARKE})
                 continue
-            if sorgen and beruhigt(p["antwort"]):      # Entwarnung gegen die Messung nie stehen lassen
+            if sorgen and beruhigt(p["antwort"], text, [b["name"] for b in sorgen],
+                                   [b["name"] for b in lage if b["ampel"] == Wa.OK]):      # Entwarnung gegen die Messung nie stehen lassen
                 messung = "; ".join("%s: %s" % (b["name"], Wa.zeile(b)) for b in sorgen)
                 if texte and texte[-1] == p["antwort"]:
                     texte.pop()

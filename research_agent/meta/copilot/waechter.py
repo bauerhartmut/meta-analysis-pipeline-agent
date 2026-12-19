@@ -107,6 +107,8 @@ class Waechter:
             g = {"phase": phase, "texte": texte, "bewegt": bewegt, "tempo": [(jetzt, texte)],
                  "gemeldet": {}, "problem": "", "ende": False}
             self._gesehen[s["lauf_id"]] = g
+            # Startmarke fuer `suche_unterbrochene`; hier, weil auch die Seite (`lage`) zuerst messen kann.
+            self._notiere(Path(s["lauf_verzeichnis"]), {"art": "start", "zeit": s.get("gestartet")})
         if phase != g["phase"]:
             g.update(phase=phase, bewegt=jetzt, tempo=[(jetzt, texte)])
         if texte != g["texte"]:
@@ -183,11 +185,8 @@ class Waechter:
                 s = lauf["status"]
                 if not lauf["laeuft"] and s["lauf_id"] not in self._gesehen:
                     continue                           # war schon vor dem Waechter zu Ende
-                neu = s["lauf_id"] not in self._gesehen
                 b = dict(self._miss(lauf), verzeichnis=s["lauf_verzeichnis"])
                 g = self._gesehen[s["lauf_id"]]
-                if neu:
-                    self._notiere(Path(b["verzeichnis"]), {"art": "start", "zeit": s.get("gestartet")})
                 if not lauf["laeuft"]:
                     if not g["ende"]:
                         g["ende"] = True
