@@ -171,6 +171,8 @@ def test_aufruf_ohne_marke_wird_erkannt_und_nicht_gezeigt():
     assert dialog.parse_text("So s\u00e4he es aus:\n" + ruf + "\nMehr nicht.")["aktionen"] == []
     assert dialog.parse_text('Text\n[{"tool": kaputt}]')["unlesbar"]
     assert dialog.behauptet_tat("Ich f\u00fchre den Auftrag trotzdem aus.")
+    assert dialog.behauptet_tat("Die Freigabe f\u00fchre ich trotzdem aus.")
+    assert not dialog.behauptet_tat("Soll ich die Zeile \u00e4ndern?")
 
 
 def test_modell_kennt_forschungsfrage_und_kriterien():

@@ -99,7 +99,8 @@ NUR_ANGEBOT = re.compile(r"sag(e)? (mir )?bescheid|soll ich|wenn du|falls du|m(o
 BEHAUPTET = re.compile(
     r"\b(erledigt|ausgeschlossen|freigegeben|zur(ue|\u00fc)ckgenommen|aufgenommen|ge(ae|\u00e4)ndert|"
     r"geschrieben|gestartet|durchgef(ue|\u00fc)hrt)\b|\bfreigabe durch\b|"
-    r"\bich (schlie(ss|\u00df)e|f(ue|\u00fc)hre|gebe|nehme|setze|poole|(ae|\u00e4)ndere|trage|starte)\b", re.IGNORECASE)
+    r"\bich (schlie(ss|\u00df)e|f(ue|\u00fc)hre|gebe|nehme|setze|poole|(ae|\u00e4)ndere|trage|starte)\b|"
+    r"\b(schlie(ss|\u00df)e|f(ue|\u00fc)hre|gebe|nehme|setze|poole|(ae|\u00e4)ndere|trage|starte) ich\b", re.IGNORECASE)
 NICHTS_GETAN = ("Du hast kein Werkzeug aufgerufen, also ist nichts geschehen. Wolltest du etwas tun, "
                 "antworte jetzt nur mit der Zeile %s und darunter der JSON-Liste (mit `auftrag`). "
                 "Sonst antworte nur: keine" % MARKE)
