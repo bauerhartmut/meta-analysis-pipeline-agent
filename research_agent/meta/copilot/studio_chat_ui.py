@@ -21,7 +21,7 @@ body.zieht { user-select:none; cursor:col-resize; }
 #chat-zieher:focus { outline:none; }
 #chat .chatkopf { display:flex; gap:.5rem; align-items:center; padding:.6rem .9rem;
   border-bottom:1px solid var(--line); }
-#chat .chatkopf b { margin-right:auto; }
+#chat .chatkopf b { margin-right:auto; } #chat .chatkopf .btn { white-space:nowrap; padding-left:.6rem; padding-right:.6rem; }
 #chatlog { flex:1; overflow-y:auto; padding:.8rem .9rem; min-height:0; }
 #chatlog .nachricht { overflow-wrap:anywhere; margin:.4rem 0 .8rem; line-height:1.5; }
 #chatlog .nutzer { white-space:pre-wrap; background:#1d3550; border-radius:10px 10px 2px 10px;
@@ -46,6 +46,23 @@ body.zieht { user-select:none; cursor:col-resize; }
 #chat .taste { flex:none; min-width:20px; text-align:center; border:1px solid var(--line); border-radius:5px;
   font-size:.74rem; color:var(--muted); }
 #chat .empfohlen { flex:none; margin-left:auto; font-size:.7rem; color:#7ee787; }
+#chat .wache { display:flex; gap:.55rem; align-items:baseline; width:100%; font:inherit; font-size:.78rem;
+  text-align:left; color:var(--muted); background:#141a20; border:0; border-bottom:1px solid var(--line);
+  padding:.45rem .9rem; cursor:pointer; }
+#chat .wache b { color:var(--ink); font-weight:600; }
+#chat .wache:disabled { cursor:default; }
+#chat .ampel { flex:none; width:9px; height:9px; border-radius:50%; background:var(--accent); align-self:center;
+  animation:herz 2.4s ease-in-out infinite; }
+#chat .ampel.langsam { background:#f0883e; } #chat .ampel.steht, #chat .ampel.weg { background:#f85149; }
+@keyframes herz { 50% { opacity:.35; transform:scale(.75); } }
+#chatlog .meldung { border-left:3px solid var(--accent); background:#18222a; border-radius:0 10px 10px 0;
+  padding:.55rem .75rem; margin:.6rem 0 .9rem; overflow-wrap:anywhere; line-height:1.5; }
+#chatlog .meldung.problem { border-left-color:#f0883e; background:#272019; }
+#chatlog .meldung .wer { font-size:.74rem; color:var(--muted); margin-bottom:.2rem; }
+#chatlog .meldung .btn { margin-top:.4rem; }
+#chatknopf .neu { display:inline-block; min-width:1.25em; margin-left:.4rem; padding:0 .3em; border-radius:1em;
+  background:#f85149; color:#fff; font-size:.74rem; text-align:center; }
+@media (prefers-reduced-motion: reduce) { #chat .ampel { animation:none; } }
 #chat .eingabe { border-top:1px solid var(--line); padding:.7rem .9rem; }
 #chat .eingabe textarea { min-height:4.2rem; }
 #chat .eingabe .reihe { margin-top:.45rem; flex-wrap:nowrap; }
@@ -61,8 +78,9 @@ KNOPF = '<button id="chatknopf" type="button" aria-expanded="false" aria-control
 HTML = """<aside id="chat" aria-label="Chat">
   <div id="chat-zieher" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Breite des Chats"
     title="Ziehen: Breite. Doppelklick: zurück"></div>
-  <div class="chatkopf"><b>Chat</b><button class="btn" id="chat-neu">Neues Gespräch</button>
+  <div class="chatkopf"><b>Chat</b><button class="btn" id="chat-ping" hidden title="Benachrichtigung, auch wenn du in einem anderen Fenster bist">Ping an</button><button class="btn" id="chat-neu">Neues Gespräch</button>
     <button class="btn" id="chat-zu">Schließen</button></div>
+  <div id="chat-wache" aria-live="off"></div>
   <div id="chatlog"></div>
   <div class="eingabe"><textarea id="chat-feld" maxlength="2000" aria-label="Nachricht"
       placeholder="Was soll ich tun? Enter sendet, Umschalt+Enter macht eine neue Zeile."></textarea>
@@ -81,7 +99,7 @@ let offeneFrage = null;
 function zeigeChat(an) {
   document.body.classList.toggle('mit-chat', an);
   $('chatknopf').classList.toggle('aktiv', an); $('chatknopf').setAttribute('aria-expanded', String(an));
-  if (an) unten();
+  if (an) { unten(); if (!document.hidden) gelesen(); }
 }
 function nachricht(rolle, inhalt) {
   const m = el('div', 'nachricht ' + (rolle === 'nutzer' ? 'nutzer' : 'md'), rolle === 'nutzer' ? inhalt : undefined);
@@ -107,7 +125,7 @@ function zeigeFrage(f) {
 function begruessung() {
   const k = el('div'); k.id = 'chat-ideen';
   k.append(el('p', 'muted', 'Sag mir, was du vorhast. Ich öffne Projekte, lege neue an, stelle sie ein und starte Läufe. '
-    + 'Oder wir reden erst über dein Thema.'));
+    + 'Laufende Läufe überwache ich und melde mich von selbst. ' + 'Oder wir reden erst über dein Thema.'));
   ['Welche Projekte habe ich und wie ist ihr Stand?', 'Ich habe ein Thema und will erst darüber reden.'].forEach((t) => {
     const b = el('button', 'idee', t); b.onclick = () => sende(t); k.append(b); });
   log.append(k);
@@ -150,7 +168,7 @@ async function sende(t) {
   senden.disabled = true; $('chat-neu').disabled = true; fehler.textContent = ''; offeneFrage = null;
   if ($('chat-ideen')) $('chat-ideen').remove();
   log.querySelectorAll('.frage button').forEach((x) => { x.disabled = true; });
-  nachricht('nutzer', t); if (feld.value.trim() === t) feld.value = '';
+  gelesen(); nachricht('nutzer', t); if (feld.value.trim() === t) feld.value = '';
   const s = taten(); let antwort = null, bisher = '', geplant = 0, fertig = false, d = {ok: false, fehler: 'Verbindung abgebrochen'};
   const ereignis = (e) => {
     if (e.typ === 'schritt') s.schritt(e.text);
@@ -175,13 +193,86 @@ async function sende(t) {
   if (d.ansicht) { try { await wechsle(d.ansicht, antwort && (antwort.lastElementChild || antwort)); } catch (e) { fehler.textContent = 'Ansicht nicht geladen: ' + e.message; } }
 }
 
+// ------------------------------------------------ Meldungen, die der Chat von selbst schickt
+let ungelesen = 0, stand = null, verloren = 0;
+const titel = document.title;
+function zaehle() {
+  document.title = (ungelesen ? '(' + ungelesen + ') ' : '') + titel;
+  const k = $('chatknopf'), alt = k.querySelector('.neu'); if (alt) alt.remove();
+  if (ungelesen) k.append(el('span', 'neu', ungelesen));
+}
+const gelesen = () => { ungelesen = 0; zaehle(); };
+const sichtbar = () => !document.hidden && document.hasFocus() && document.body.classList.contains('mit-chat');
+function zeigeMeldung(m) {
+  if ($('chat-ideen')) $('chat-ideen').remove();
+  const amEnde = log.scrollHeight - log.scrollTop - log.clientHeight < 80;
+  const k = el('div', 'meldung ' + (m.schwere || '')); k.append(el('div', 'wer', 'Von selbst gemeldet, ' + m.zeit + ' Uhr'), markdown(el('div', 'md'), m.inhalt));
+  if (m.ansicht) { const b = el('button', 'btn', 'Projekt öffnen'); b.onclick = () => wechsle(m.ansicht, k).catch((e) => { fehler.textContent = e.message; }); k.append(b); }
+  // Waehrend einer Antwort darunter einfuegen, ohne den Leser wegzuschieben.
+  log.append(k); if (amEnde) unten();
+}
+let ton = null;
+document.addEventListener('pointerdown', () => { try { ton = ton || new AudioContext(); } catch (e) {} }, {once: true});
+function klinge() {
+  if (!ton) return;
+  [[660, 0], [880, .16]].forEach(([hz, ab]) => { const o = ton.createOscillator(), g = ton.createGain(), t = ton.currentTime + ab;
+    o.frequency.value = hz; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + .3); o.connect(g).connect(ton.destination); o.start(t); o.stop(t + .32); });
+}
+function pinge(text, marke) {
+  if (!sichtbar()) { ungelesen += 1; zaehle(); }
+  klinge();
+  if (sichtbar() || !('Notification' in window) || Notification.permission !== 'granted') return;
+  try { const n = new Notification('Meta-Analysis Studio', {body: text.replace(/[*`]/g, '').slice(0, 220), tag: marke});
+    n.onclick = () => { window.focus(); zeigeChat(true); unten(); n.close(); }; } catch (e) { /* Handy-Browser erlauben das nur Apps */ }
+}
+function zeigeWache(d) {
+  const w = $('chat-wache'); w.textContent = '';
+  const zeile = (ampel, name, text, pfad) => { const b = el('button', 'wache'), t = el('span'); b.type = 'button';
+    t.append(el('b', '', name), document.createTextNode(' ' + text)); b.append(el('span', 'ampel ' + ampel), t);
+    if (pfad) b.onclick = () => wechsle({ansicht: 'projekt', pfad: pfad, titel: name}, b).catch((e) => { fehler.textContent = e.message; });
+    else b.disabled = true; w.append(b); };
+  if (!d) return zeile('weg', 'Keine Verbindung zum Studio.', 'Ich kann gerade nichts überwachen.');
+  const alt = d.geprueft_vor_s === null || d.geprueft_vor_s > 90;
+  if (d.wache.length && alt) zeile('weg', 'Die Überwachung antwortet nicht.', 'Das Studio muss neu gestartet werden, wenn der Lauf fertig ist.');
+  d.wache.forEach((b) => zeile(b.ampel, b.name, b.phase + (b.stand ? ', ' + b.stand : '')
+    + (b.gruende.length ? ': ' + b.gruende.join('; ') : ''), b.pfad));
+}
+async function herzschlag() {
+  try {
+    const d = await api('/api/chat?seit=' + (stand ? stand.nummer : 0));
+    if (verloren >= 3) pinge('Die Verbindung zum Studio ist wieder da.', 'verbindung');
+    verloren = 0;
+    if (!stand || stand.kennung !== d.kennung) await lade();
+    else if (d.nummer > stand.nummer) { stand.nummer = d.nummer;
+      d.verlauf.forEach((m) => { zeigeMeldung(m); pinge(m.inhalt, 'nr' + d.kennung + m.nr); }); }
+    zeigeWache(d);
+  } catch (e) {
+    verloren += 1;
+    if (verloren === 3) { zeigeWache(null); pinge('Keine Verbindung zum Studio. Ich kann gerade nichts überwachen.', 'verbindung'); }
+  }
+  setTimeout(herzschlag, 5000);
+}
+function zeigePingKnopf() {
+  const k = $('chat-ping'), da = 'Notification' in window && window.isSecureContext;
+  k.hidden = !da || Notification.permission === 'granted';
+  if (da && Notification.permission === 'denied') { k.disabled = true; k.textContent = 'Ping gesperrt';
+    k.title = 'Der Browser blockiert Benachrichtigungen. Erlaube sie über das Symbol links neben der Adresse.'; }
+}
+$('chat-ping').onclick = async () => { const a = await Notification.requestPermission(); zeigePingKnopf();
+  if (a === 'granted') try { new Notification('Meta-Analysis Studio', {body: 'Ab jetzt melde ich mich hier, wenn etwas ist.', tag: 'probe'}); } catch (e) {} };
+document.addEventListener('visibilitychange', () => { if (sichtbar()) gelesen(); });
+window.addEventListener('focus', () => { if (sichtbar()) gelesen(); });
+
 async function lade() {
-  let v = []; try { v = (await api('/api/chat')).verlauf || []; } catch (e) {}
+  let v = []; try { const d = await api('/api/chat'); v = d.verlauf || []; stand = {nummer: d.nummer, kennung: d.kennung}; zeigeWache(d); } catch (e) {}
   log.textContent = '';
   if (!v.length) return begruessung();
-  v.forEach((m) => { if (m.schritte) { const s = taten(); m.schritte.forEach(s.schritt); s.ende(m.dauer_s); }
+  v.forEach((m) => { if (m.rolle === 'waechter') return zeigeMeldung(m);
+    if (m.schritte) { const s = taten(); m.schritte.forEach(s.schritt); s.ende(m.dauer_s); }
     if (!m.frage || m.inhalt !== m.frage.frage) nachricht(m.rolle, m.inhalt); });
   const letzte = v[v.length - 1]; if (letzte.frage) zeigeFrage(letzte.frage);
+  unten();
 }
 
 const setzeBreite = (px) => { const b = Math.round(Math.max(300, Math.min(px, window.innerWidth - 360)));
@@ -213,7 +304,8 @@ document.addEventListener('keydown', (e) => {
   if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && (e.target !== feld || feld.value)) return;
   const b = offeneFrage['1234'.indexOf(e.key)]; if (b) { e.preventDefault(); b.click(); } });
 zeigeChat(hole('studio_chat') ? hole('studio_chat') === '1' : window.innerWidth > 820);
-lade();
+zeigePingKnopf();
+lade().then(() => setTimeout(herzschlag, 5000));
 """
 
 # Eigener Namensraum: das Studio hat eigene Kurzfunktionen ($, esc, api, S).
