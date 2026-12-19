@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import re
+from pathlib import Path
 from urllib.parse import unquote
 
 from .. import review
@@ -33,6 +34,12 @@ def _zust(lauf) -> dict:
     return z
 
 
+def _nie_gerechnet(lauf) -> bool:
+    """Wartender Lauf ohne erstes Ergebnis: den rechnet nur die Freigabe-Route."""
+    return (getattr(lauf, "bei_freigabe", None) is not None
+            and not (Path(lauf.verzeichnis) / "berichte" / "lauf.json").is_file())
+
+
 def _status(lauf) -> dict:
     zustand = review.lade_review(lauf.verzeichnis)
     gesperrt, grund = A.export_gesperrt(zustand)
@@ -40,6 +47,7 @@ def _status(lauf) -> dict:
     return {"pool_status": zustand.get(A.POOL_STATUS) or A.SAUBER,
             "dirty": A.ist_dirty(zustand), "dirty_grund": zustand.get("pool_dirty_grund", ""),
             "export_gesperrt": gesperrt, "export_hinweis": grund,
+            "nie_gerechnet": _nie_gerechnet(lauf),
             "audit": {"ok": ok, "grund": audit_grund, "eintraege": anzahl,
                       "letzter_hash": letzter},
             "offene_karten": len(_zust(lauf)["speicher"].offene()),
@@ -48,6 +56,9 @@ def _status(lauf) -> dict:
 
 def _starte_neupoolen(lauf) -> tuple:
     z = _zust(lauf)["neu"]
+    if _nie_gerechnet(lauf):
+        return {"ok": False, "fehler": "Dieser Lauf wurde noch nie gerechnet. Das startet der "
+                "Mensch mit dem Knopf 'Metaanalyse berechnen' oben auf der Seite."}, 409
     if neupoolen.laeuft() or z["laeuft"]:
         return {"ok": False, "fehler": "Neu-Pooling laeuft bereits"}, 409
     z.update(laeuft=True, ergebnis=None)

@@ -338,6 +338,24 @@ def test_neupoolen_endpunkt_status_und_sperre(server, monkeypatch):
     assert st["ergebnis"]["k"] == 9 and st["laeuft"] is False
 
 
+def test_wartender_lauf_wird_ueber_die_freigabe_erstmals_gerechnet(lauf, monkeypatch):
+    _volltext(monkeypatch)
+    gerechnet = []
+    info = review_ui.starte(lauf, lambda: gerechnet.append(1) or {}, lauf="L1",
+                            db_pfad=str(lauf / "lauf.db"), port=0, blockierend=False,
+                            log=lambda *_: None)
+    url = info["url"].rstrip("/")
+    try:
+        (lauf / "berichte" / "lauf.json").unlink(missing_ok=True)
+        assert _anfrage(url, "/api/copilot/status")[1]["nie_gerechnet"] is True
+        code, d = _anfrage(url, "/api/copilot/neupoolen", {})
+        assert code == 409 and "noch nie gerechnet" in d["fehler"] and not gerechnet
+        (lauf / "berichte" / "lauf.json").write_text("{}", encoding="utf-8")
+        assert _anfrage(url, "/api/copilot/status")[1]["nie_gerechnet"] is False
+    finally:
+        info["server"].shutdown()
+
+
 # --- Dialog ------------------------------------------------------------------
 
 def _stub(antworten):

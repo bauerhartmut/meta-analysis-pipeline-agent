@@ -142,7 +142,11 @@ async function status() {
   const b = $('#sperre');
   b.textContent = '';
   const np = s.neupoolen || {};
-  DIRTY = !!s.dirty; schritte();
+  DIRTY = !!s.dirty;
+  // Der zweite Teil erkennt den Zustand auch an einem Server ohne das Feld `nie_gerechnet`.
+  ERST = !!s.nie_gerechnet || /^Eingaben fehlen.*FileNotFound/.test((np.ergebnis || {}).fehler || '');
+  schritte();
+  if (ERST) { await erstRechnen(b); b.style.display = 'block'; return; }
   if (s.export_gesperrt) {
     b.append(el('span', '', s.export_hinweis + ' '));
     const kn = el('button', 'primar', np.laeuft ? 'Rechnet ...' : 'Neu poolen'); kn.disabled = !!np.laeuft;
@@ -157,6 +161,25 @@ async function status() {
     b.append(el('div', e.ok && e.sauber ? 'klein' : 'fehler', t));
   }
   b.style.display = (s.export_gesperrt || (e && !np.laeuft)) ? 'block' : 'none';
+}
+
+// Erste Berechnung eines wartenden Laufs: dieselbe Freigabe-Route wie auf der alten Seite.
+// Danach ist die Pruefung beendet, deshalb erst mit Rueckfrage.
+let RECHNET = false;
+async function erstRechnen(b) {
+  const studien = (await api('/api/copilot/liste')).studien || [];
+  const offen = studien.filter((s) => (s.entscheidung || 'offen') === 'offen').length;
+  const frei = studien.filter((s) => ['human_approved', 'human_edited'].includes(s.entscheidung)).length;
+  b.textContent = '';
+  b.append(el('span', '', frei + ' von ' + studien.length + ' Studien freigegeben' + (offen ? ', ' + offen + ' noch offen' : '')
+    + '. Gerechnet wird erst, wenn du es startest. '));
+  const f = el('form'); f.method = 'post'; f.action = '/freigeben'; f.style.display = 'inline';
+  const kn = el('button', 'primar', RECHNET ? 'Rechnet ...' : 'Metaanalyse berechnen'); kn.disabled = RECHNET || !frei; f.append(kn);
+  f.onsubmit = (e) => {
+    if (!confirm('Mit ' + frei + ' freigegebenen Studien rechnen?' + (offen ? ' ' + offen + ' offene Studien fehlen dann.' : '')
+      + ' Danach ist die Prüfung dieses Laufs beendet.')) { e.preventDefault(); return; }
+    RECHNET = true; kn.disabled = true; kn.textContent = 'Rechnet ...'; };
+  b.append(f);
 }
 
 async function liste() {
@@ -226,13 +249,13 @@ async function karten() {
 }
 
 // ------------------------------------------------------------ Schritte
-let STUDIE = null, KARTEN = 0, DIRTY = false;
+let STUDIE = null, KARTEN = 0, DIRTY = false, ERST = false;
 function schritte() {
   const box = $('#schritte'); box.textContent = '';
   if (!STUDIE) return;
   const offen = STUDIE.zeilen.filter((z) => (z.entscheidung || 'offen') === 'offen');
   const jetzt = KARTEN ? 2 : offen.length ? (offen.some((z) => z.korrigiert) ? 3 : 1) : DIRTY ? 4 : 0;
-  ['1 Prüfen', '2 Ändern', '3 Freigeben', '4 Neu poolen'].forEach((t, i) => box.append(el('span', 'schritt' + (i + 1 === jetzt ? ' jetzt' : ''), t)));
+  ['1 Prüfen', '2 Ändern', '3 Freigeben', ERST ? '4 Berechnen' : '4 Neu poolen'].forEach((t, i) => box.append(el('span', 'schritt' + (i + 1 === jetzt ? ' jetzt' : ''), t)));
   if (!jetzt) box.append((STUDIE.alternativen || []).length
     ? el('span', 'badge warn', 'freigegeben, Alternativen ansehen') : el('span', 'ok', ' Studie erledigt'));
 }
