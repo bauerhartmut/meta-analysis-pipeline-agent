@@ -100,7 +100,7 @@ class Waechter:
         s, jetzt = lauf["status"], self.uhr()
         g = self._gesehen.get(s["lauf_id"])
         phase = _phase(s)
-        texte = len(list((Path(s["lauf_verzeichnis"]) / "fulltext").glob("*.txt")))
+        texte = projects.anzahl_volltexte(s["lauf_verzeichnis"])
         start = _epoche(s.get("gestartet") or "") or jetzt
         bewegt = s.get("bewegt") or start
         if g is None:

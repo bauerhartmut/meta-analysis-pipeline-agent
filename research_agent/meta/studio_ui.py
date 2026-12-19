@@ -417,7 +417,8 @@ function statusKlasse(z) {
 }
 
 const PHASEN = [["Suche und Screening", "Suche"],
-  ["Volltexte lesen", "Volltexte"], ["Gate und Validierung", "Gate"],
+  ["Volltexte lesen", "Volltexte"], ["Zahlen auslesen", "Auslesen"],
+  ["Gate und Validierung", "Gate"],
   ["Review", "Review"], ["Pooling und Manuskript", "Pooling"],
   ["abgeschlossen", "Fertig"]];
 const ZUSTAND_TEXT = {laeuft: "Laeuft", wartet: "Wartet auf dich",
@@ -428,7 +429,7 @@ function phaseIndex(schritt) {
   const s = String(schritt || "");
   if (!s) return -1;
   if (s === "Vorbereitung") return 0;
-  if (s === "Review vorbereitet") return 3;
+  if (s === "Review vorbereitet") return PHASEN.findIndex(p => p[0] === "Review");
   return PHASEN.findIndex(p => p[0] === s);
 }
 
@@ -507,9 +508,8 @@ function statusAktualisiere(s) {
     : "Noch kein Schritt. Ein Lauf startet die Suche.");
   const logs = Array.isArray(s.logs) ? s.logs : [];
   setzeText("st-zuletzt", logs.length ? "Zuletzt: " + logs[logs.length - 1] : "");
-  setzeText("st-studien", String(s.studien || 0));
-  /* Gefunden und heruntergeladen stehen als eigene Kacheln: die Studienzahl
-     selbst kommt erst am Ende eines Laufs. */
+  const f = s.fortschritt || {};
+  setzeText("st-studien", f.zu_lesen ? `${f.gelesen || 0} von ${f.zu_lesen}` : String(s.studien || 0));
   setzeText("st-gefunden", (s.gefunden === null || s.gefunden === undefined)
     ? "–" : String(s.gefunden));
   setzeText("st-geladen", (s.volltexte === null || s.volltexte === undefined)
@@ -1359,7 +1359,7 @@ def _review_kennzahlen(status: dict) -> dict:
     volltext_ordner = ordner / "fulltext"
     if volltext_ordner.is_dir():
         try:
-            aus["volltexte"] = len(list(volltext_ordner.glob("*.txt")))
+            aus["volltexte"] = projects.anzahl_volltexte(ordner)
         except OSError:
             aus["volltexte"] = None
     if ordner.is_dir():

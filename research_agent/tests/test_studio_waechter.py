@@ -239,3 +239,20 @@ def test_studio_startet_den_waechter_nur_im_echten_betrieb(monkeypatch, basis):
     start.main(["studio", "--port", "1"])
     assert gesehen["waechter"] is True
     assert C.StudioChat(basis).waechter._thread is None
+
+
+def test_anzeige_folgt_dem_lauf_und_zaehlt_keine_arbeitskopien(lauf):
+    def sage(text):
+        projects._log(lauf.status, text)
+        projects._schritt_aus_log(lauf.status, text)
+        return lauf.status["schritt"]
+    assert sage("Volltexte: 3 zu laden") == "Volltexte lesen"
+    assert sage("Volltexte: abruf 2, fehler 1") == "Volltexte lesen"
+    assert sage("Doppellektuere: 2 Studien zu lesen") == "Zahlen auslesen"
+    assert sage("PMC1: 4 Zeilen (2 Aufrufe) ") == "Zahlen auslesen"
+    assert sage("PMC2: 0 Zeilen (2 Aufrufe) ") == "Gate und Validierung"
+    lauf.volltexte(2)
+    (lauf.dir / "fulltext" / ("a1" * 16 + ".txt")).write_text("x", encoding="utf-8")
+    assert projects.anzahl_volltexte(lauf.dir) == 2
+    seite = studio_ui.seite()
+    assert all('["%s"' % x in seite for x in ("Volltexte lesen", "Zahlen auslesen", "Gate und Validierung"))

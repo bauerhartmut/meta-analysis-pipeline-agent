@@ -1485,6 +1485,27 @@ def _zaehle_fortschritt(status: dict, text: str) -> None:
             f["lesefehler"] = f.get("lesefehler", 0) + 1
 
 
+_ARBEITSKOPIE = re.compile(r"^[0-9a-f]{32}\.txt$")
+
+
+def anzahl_volltexte(lauf_dir) -> int:
+    """Geladene Artikel; je gelesener Studie liegt dort auch eine Arbeitskopie."""
+    return sum(1 for p in (Path(lauf_dir) / "fulltext").glob("*.txt")
+               if not _ARBEITSKOPIE.match(p.name))
+
+
+def _schritt_aus_log(status: dict, zeile: str) -> None:
+    """Anzeigeschritt des Suchlaufs aus den Protokollzeilen des Kerns."""
+    f = status.get("fortschritt") or {}
+    if zeile.startswith("Volltexte: ") and zeile.endswith(" zu laden"):
+        status["schritt"] = "Volltexte lesen"
+    elif zeile.startswith("Doppellektuere: "):
+        status["schritt"] = "Zahlen auslesen"
+    elif (status.get("schritt") == "Zahlen auslesen" and f.get("zu_lesen")
+          and f.get("gelesen", 0) >= f["zu_lesen"]):
+        status["schritt"] = "Gate und Validierung"
+
+
 def _log(status: dict, text: str) -> None:
     zeile = "%s %s" % (time.strftime("%H:%M:%S"), str(text))
     with _LOCK:
@@ -1690,6 +1711,7 @@ def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
     def log(text: str) -> None:
         _log(status, text)
         zeile = str(text)
+        _schritt_aus_log(status, zeile)
         if "Pruefung unter" in zeile or "Prüfung unter" in zeile:
             status["zustand"] = "wartet"
             status["review_url"] = "http://127.0.0.1:%d/" % port
