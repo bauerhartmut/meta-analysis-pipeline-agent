@@ -356,6 +356,23 @@ def test_wartender_lauf_wird_ueber_die_freigabe_erstmals_gerechnet(lauf, monkeyp
         info["server"].shutdown()
 
 
+def test_fertiger_bericht_ist_ansehbar_und_bei_aenderung_gesperrt(server):
+    lauf, url = server
+    b = lauf / "berichte"
+    assert _anfrage(url, "/api/copilot/status")[1]["bericht"] is None
+    (b / "metaanalyse_volltext.md").write_text("# Mein Bericht", encoding="utf-8")
+    (b / "lauf_ergebnis.json").write_text('{"gepoolt": 12, "r": 0.3636, "g": null}', encoding="utf-8")
+    assert _anfrage(url, "/api/copilot/status")[1]["bericht"] == {"k": 12, "r": 0.3636, "g": None}
+    import urllib.request
+    a = urllib.request.urlopen(url + "/api/copilot/bericht", timeout=5)
+    assert "attachment" not in (a.headers.get("Content-Disposition") or "") and b"Mein Bericht" in a.read()
+    z = review.lade_review(lauf)
+    A.setze_dirty(z, "test")
+    review.schreibe_review(lauf, z)
+    assert _anfrage(url, "/api/copilot/status")[1]["bericht"] is None
+    assert _anfrage(url, "/api/copilot/bericht")[0] == 409
+
+
 # --- Dialog ------------------------------------------------------------------
 
 def _stub(antworten):

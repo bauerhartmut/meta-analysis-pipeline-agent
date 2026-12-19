@@ -40,6 +40,18 @@ def _nie_gerechnet(lauf) -> bool:
             and not (Path(lauf.verzeichnis) / "berichte" / "lauf.json").is_file())
 
 
+def _bericht(lauf, gesperrt: bool):
+    """Kennzahlen des fertigen Berichts; None, solange es keinen gueltigen gibt."""
+    berichte = Path(lauf.verzeichnis) / "berichte"
+    if gesperrt or not (berichte / "metaanalyse_volltext.md").is_file():
+        return None
+    try:
+        e = json.loads((berichte / "lauf_ergebnis.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        e = {}
+    return {"k": e.get("gepoolt"), "r": e.get("r"), "g": e.get("g")}
+
+
 def _status(lauf) -> dict:
     zustand = review.lade_review(lauf.verzeichnis)
     gesperrt, grund = A.export_gesperrt(zustand)
@@ -47,7 +59,7 @@ def _status(lauf) -> dict:
     return {"pool_status": zustand.get(A.POOL_STATUS) or A.SAUBER,
             "dirty": A.ist_dirty(zustand), "dirty_grund": zustand.get("pool_dirty_grund", ""),
             "export_gesperrt": gesperrt, "export_hinweis": grund,
-            "nie_gerechnet": _nie_gerechnet(lauf),
+            "nie_gerechnet": _nie_gerechnet(lauf), "bericht": _bericht(lauf, gesperrt),
             "audit": {"ok": ok, "grund": audit_grund, "eintraege": anzahl,
                       "letzter_hash": letzter},
             "offene_karten": len(_zust(lauf)["speicher"].offene()),
@@ -115,6 +127,17 @@ def behandle(h, lauf, methode: str, pfad: str) -> bool:
             return True
         if pfad == "/api/copilot/status":
             h._json(_status(lauf))
+            return True
+        if pfad == "/api/copilot/bericht":
+            from .. import review_markdown
+
+            gesperrt, grund = A.export_gesperrt(h._zustand())
+            if _bericht(lauf, gesperrt) is None:
+                h._json({"fehler": grund or "noch kein Bericht"}, 409 if gesperrt else 404)
+                return True
+            h._sende(review_markdown.text_zu_html((
+                Path(lauf.verzeichnis) / "berichte" / "metaanalyse_volltext.md").read_text(
+                    encoding="utf-8")).replace("<title>Vorschau", "<title>Bericht", 1))
             return True
         if pfad == "/api/copilot/liste":
             h._json({"studien": kontext.liste(h._zustand(), lauf.db_pfad,

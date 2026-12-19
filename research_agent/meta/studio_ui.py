@@ -532,8 +532,9 @@ function statusAktualisiere(s) {
   }
   const e = s.ergebnis || {};
   const ergebnisText = (e.gepoolt !== undefined || e.status)
-    ? ("Ergebnis: k = " + (e.gepoolt ?? "–") + ", g = "
-       + (e.g === null || e.g === undefined ? "–" : Number(e.g).toFixed(3))
+    ? ("Ergebnis: k = " + (e.gepoolt ?? "–") + (e.r !== null && e.r !== undefined && (e.g === null || e.g === undefined)
+         ? ", r = " + Number(e.r).toFixed(3)
+         : ", g = " + (e.g === null || e.g === undefined ? "–" : Number(e.g).toFixed(3)))
        + ", Blocker = " + (e.blocker ?? "–"))
     : "";
   setzeText("st-ergebnis", ergebnisText);
@@ -650,7 +651,7 @@ async function ladeBerichte(slug) {
       ? (daten.dateien || []).map(d => `<li><a href="#" data-bericht="${esc(d.pfad)}">
           ${esc(d.name)}</a> <span class="muted klein">${esc(d.bytes)} B</span>
           <a class="klein" href="${ladeLink(d, "1")}" download>Herunterladen</a>${d.name.endsWith(".md")
-            ? ` <a class="klein" href="${ladeLink(d, "html")}" download>als HTML</a>` : ""}</li>`).join("")
+            ? ` <a class="klein" href="${ladeLink(d, "ansicht")}" target="_blank" rel="noopener">Ansehen</a> <a class="klein" href="${ladeLink(d, "html")}" download>als HTML</a>` : ""}</li>`).join("")
       : `<li class="muted">Noch keine Berichte.</li>`;
     document.querySelectorAll("[data-bericht]").forEach(a => a.onclick = async (ev) => {
       ev.preventDefault();
@@ -1128,6 +1129,9 @@ def _handler_klasse(studio: _Studio):
             if abfrage["laden"] == "html" and name.endswith(".md"):
                 text, name, art = review_markdown.text_zu_html(text), name[:-3] + ".html", "text/html; charset=utf-8"
             name = re.sub(r"[^A-Za-z0-9._-]", "_", name)
+            if abfrage["laden"] == "ansicht" and name.endswith(".md"):
+                self._sende(review_markdown.text_zu_html(text))
+                return
             self._sende(text, art=art, kopf={
                 "Content-Disposition": 'attachment; filename="%s"' % name})
 
@@ -1395,6 +1399,12 @@ def _review_kennzahlen(status: dict) -> dict:
             aus["volltexte"] = None
     if ordner.is_dir():
         aus["gefunden"] = _gefunden(ordner)
+    if status.get("zustand") == "fertig":
+        try:        # nach einem Neu-Pooling gilt die Datei, nicht der Stand vom Laufende
+            aus["ergebnis"] = dict(status.get("ergebnis") or {}, **json.loads(
+                (ordner / "berichte" / "lauf_ergebnis.json").read_text(encoding="utf-8")))
+        except (OSError, ValueError, TypeError):
+            pass
     datei = ordner / "berichte" / "review.json"
     if not datei.is_file():
         return aus

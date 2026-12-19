@@ -114,6 +114,10 @@ input, textarea, select { background: #101419; color: #e6edf3; border: 1px solid
   border-radius: 6px; padding: 4px 6px; width: 100%; font: inherit; }
 label { display: block; margin: 6px 0 2px; color: #9fb0c0; font-size: 12px; }
 .sperre { background: #3a2a00; border-bottom: 1px solid #d29922; padding: 8px 18px; display: none; }
+.sperre.fertig { background: #12271a; border-bottom-color: #2ea043; }
+a.knopf { display: inline-block; margin: 2px 6px 2px 0; padding: 4px 12px; border: 1px solid #39434f; border-radius: 7px;
+  background: #232a33; color: #e6edf3; text-decoration: none; }
+a.knopf.primar { background: #1f6feb; border-color: #1f6feb; color: #fff; margin-left: 8px; }
 .fehler { color: #ff9b95; margin: 6px 0; }
 """
 
@@ -153,14 +157,24 @@ async function status() {
     kn.onclick = async () => { kn.disabled = true; const d = await api('/api/copilot/neupoolen', {}); if (!d.ok) kn.disabled = false; setTimeout(status, 1500); };
     b.append(kn);
   }
-  const e = np.ergebnis;
-  if (e && !np.laeuft) {
+  const e = np.ergebnis, fertig = !np.laeuft && s.bericht;
+  b.classList.toggle('fertig', !!fertig);
+  if (fertig) {
+    const w = s.bericht, wert = w.r !== null && w.r !== undefined ? ', r = ' + zahl(w.r) : w.g !== null && w.g !== undefined ? ', g = ' + zahl(w.g) : '';
+    const link = (text, href, cls) => { const a = el('a', 'knopf ' + (cls || ''), text); a.href = href; return a; };
+    const ansehen = link('Bericht ansehen', '/api/copilot/bericht', 'primar'); ansehen.target = '_blank';
+    b.append(el('b', '', 'Fertig gerechnet: k = ' + zahl(w.k) + wert + '. '), ansehen,
+      link('Als HTML laden', '/abschluss/metaanalyse_volltext.html'), link('Als Markdown laden', '/abschluss/metaanalyse_volltext.md'),
+      el('div', 'klein', 'Alles ist gespeichert, du musst nichts mehr abschließen. Änderst du noch eine Studie, rechnest du danach neu.'
+        + (e && (e.offene_studien || []).length ? ' Nicht im Ergebnis, weil noch offen: ' + e.offene_studien.join(', ') : '')));
+  }
+  if (e && !np.laeuft && !(e.ok && fertig)) {
     const t = e.ok ? ('Neu gepoolt: k = ' + zahl(e.k) + ', r = ' + zahl(e.r) + (e.sauber ? ' (Pool sauber)' : ' - bleibt gesperrt: ' + (e.gruende || []).join('; '))
       + ((e.offene_studien || []).length ? ' | nicht im Pool (offen): ' + e.offene_studien.join(', ') : ''))
       : ('Neu-Pooling gescheitert: ' + (e.fehler || ''));
     b.append(el('div', e.ok && e.sauber ? 'klein' : 'fehler', t));
   }
-  b.style.display = (s.export_gesperrt || (e && !np.laeuft)) ? 'block' : 'none';
+  b.style.display = (s.export_gesperrt || fertig || (e && !np.laeuft)) ? 'block' : 'none';
 }
 
 // Erste Berechnung eines wartenden Laufs: dieselbe Freigabe-Route wie auf der alten Seite.
