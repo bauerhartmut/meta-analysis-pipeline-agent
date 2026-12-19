@@ -239,7 +239,7 @@ def test_cli_studio_befehl_startet_die_oberflaeche(monkeypatch):
 
     aufrufe = {}
 
-    def fake_starte(port=8765, basis=None):
+    def fake_starte(port=8765, basis=None, waechter=False):
         aufrufe["port"] = port
         aufrufe["basis"] = basis
         return {"url": "", "offen": False}

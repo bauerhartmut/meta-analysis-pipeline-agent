@@ -2292,6 +2292,7 @@ async def run_autonomous_meta_analysis(
     # kein Abruf); danach Abruf mit Nachlauf fuer Fehlschlaege.
     fremde_caches = sorted(p for p in verzeichnis.parent.glob("*/fulltext")
                            if p.resolve() != volltexte.resolve())
+    log("Volltexte: %d zu laden" % len(zu_laden))
     geholt_alle = literature.hole_volltexte(
         [e.get("pmcid") or "" for e in zu_laden], volltexte,
         cache_ordner=fremde_caches, log=log)
@@ -2413,6 +2414,7 @@ async def run_autonomous_meta_analysis(
         from ..llm.engine import LLMEngine
 
         klasse = _extractor_klasse()
+        log("Doppellektuere: %d Studien zu lesen" % len(gewaehlt))
         for kandidat in gewaehlt:
             pmcid = kandidat["pmcid"]
             text_id, source_id, text, abschnitte, lese, herkunft = \

@@ -47,7 +47,7 @@ def _review(args) -> int:
 def _studio(args) -> int:
     from .studio_ui import starte
 
-    starte(port=args.port, basis=args.basis or None)
+    starte(port=args.port, basis=args.basis or None, waechter=True)
     return 0
 
 

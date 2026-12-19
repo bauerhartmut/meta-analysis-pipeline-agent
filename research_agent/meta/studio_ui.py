@@ -1420,8 +1420,12 @@ TAILNET_HOST = "desktop-kajfm1n.tail74c3b0.ts.net"
 
 def starte(host: str = "127.0.0.1", port: int = 8765, *,
            blockierend: bool = True, basis=None, secrets_pfad=None,
-           log: Callable[[str], None] = print) -> dict:
-    """Startet die Oberflaeche; bindet nur an `127.0.0.1`."""
+           log: Callable[[str], None] = print, waechter: bool = False) -> dict:
+    """Startet die Oberflaeche; bindet nur an `127.0.0.1`.
+
+    `waechter` startet den Herzschlag, der Laeufe beobachtet und sich im Chat
+    von selbst meldet; `main` schaltet ihn ein.
+    """
     if host not in ("127.0.0.1", "localhost"):
         raise ValueError("Das Studio bindet nur an 127.0.0.1")
     studio = _Studio(basis=basis, secrets_pfad=secrets_pfad, log=log)
@@ -1435,6 +1439,8 @@ def starte(host: str = "127.0.0.1", port: int = 8765, *,
     echter_port = int(server.server_address[1])
     url = "http://%s:%d/" % (server.server_address[0], echter_port)
     log("Meta-Analysis Studio: %s" % url)
+    if waechter:
+        studio.chat.waechter.starte()
     log("Von aussen (Tailnet): https://%s/ - nach 'tailscale serve --bg %d'"
         % (TAILNET_HOST, echter_port))
     ergebnis = {"url": url, "port": echter_port, "offen": True}
@@ -1475,7 +1481,7 @@ def main(argv=None) -> int:
     parser.add_argument("--basis", default="",
                         help="Basisordner der Projekte (Standard data/projekte)")
     args = parser.parse_args(argv)
-    starte(port=args.port, basis=args.basis or None)
+    starte(port=args.port, basis=args.basis or None, waechter=True)
     return 0
 
 

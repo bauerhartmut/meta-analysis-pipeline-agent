@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections import deque
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from email.utils import parsedate_to_datetime
 from pathlib import Path
@@ -98,6 +99,23 @@ def _wartezeit(versuch: int, antwort=None) -> float:
     return basis + random.uniform(0.0, basis * 0.25)
 
 
+# Messwerte der letzten Abrufe fuer den Waechter: (Ende, Dauer, Bytes, Erfolg).
+_NETZ: "deque" = deque(maxlen=500)
+
+
+def _merke_abruf(start: float, menge: int, erfolg: bool) -> None:
+    _NETZ.append((time.time(), time.monotonic() - start, menge, erfolg))
+
+
+def netz_lage(fenster: float = 300.0, jetzt: Optional[float] = None) -> Dict:
+    """Abrufe, Fehlschlaege und mittleres Tempo je Abruf im Zeitfenster."""
+    ab = (time.time() if jetzt is None else jetzt) - fenster
+    letzte = [x for x in list(_NETZ) if x[0] >= ab]
+    sekunden = sum(x[1] for x in letzte)
+    return {"abrufe": len(letzte), "fehler": sum(1 for x in letzte if not x[3]),
+            "kb_s": (sum(x[2] for x in letzte) / 1024 / sekunden) if sekunden else 0.0}
+
+
 def abrufen(url: str, versuche: int = MAX_VERSUCHE,
             timeout: float = SOCKET_SEKUNDEN,
             gesamt_limit: float = GESAMT_SEKUNDEN) -> bytes:
@@ -114,13 +132,13 @@ def abrufen(url: str, versuche: int = MAX_VERSUCHE,
     for i in range(max(1, int(versuche))):
         start = time.monotonic()
         antwort = None
+        teile: List[bytes] = []
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=timeout) as antwort:
                 # `read1` liefert, was da ist, statt auf die volle Menge zu
                 # warten; nur so greift die Uhr auch bei langsamen Troepfeln.
                 lesen = getattr(antwort, "read1", antwort.read)
-                teile: List[bytes] = []
                 while True:
                     vergangen = time.monotonic() - start
                     if vergangen > gesamt_limit:
@@ -131,13 +149,16 @@ def abrufen(url: str, versuche: int = MAX_VERSUCHE,
                     if not stueck:
                         break
                     teile.append(stueck)
+                _merke_abruf(start, sum(map(len, teile)), True)
                 return b"".join(teile)
         except urllib.error.HTTPError as exc:
+            _merke_abruf(start, 0, False)
             letzter = exc
             if exc.code not in WIEDERHOLBAR or i + 1 >= versuche:
                 break
             time.sleep(_wartezeit(i + 1, exc))
         except Exception as exc:  # Zeitueberschreitung, Netzfehler
+            _merke_abruf(start, sum(map(len, teile)), False)
             letzter = exc
             if i + 1 >= versuche:
                 break

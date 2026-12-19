@@ -1422,6 +1422,7 @@ def _leerer_status(projekt: dict) -> dict:
             "studien": 0, "review_url": "", "gestartet": "", "beendet": "",
             "ergebnis": {}, "fehler": "", "logs": [], "modus": "",
             "konfiguration": {}, "uploads": [], "suchstrategie": {},
+            "fortschritt": {}, "bewegt": 0.0,
             "schritte": dict(projekt.get("schritte") or SCHRITT_STANDARD)}
 
 
@@ -1451,9 +1452,44 @@ def lauf_status(slug_oder_pfad, basis=None) -> dict:
     return status
 
 
+def laeufe_im_prozess(basis=None) -> List[dict]:
+    """Alle Laeufe dieses Prozesses mit Kopie des Status (auch beendete)."""
+    ordner = _ordner(basis).resolve()
+    with _LOCK:
+        return [{"pfad": e["pfad"], "name": e["name"],
+                 "laeuft": bool(e["thread"].is_alive()),
+                 "status": dict(e["status"], logs=list(e["status"].get("logs") or []),
+                                fortschritt=dict(e["status"].get("fortschritt") or {}))}
+                for e in _LAEUFE.values()
+                if e.get("pfad") and (basis is None
+                                      or ordner in Path(e["pfad"]).resolve().parents)]
+
+
+_ZAEHLER = (("zu_laden", re.compile(r"^Volltexte: (\d+) zu laden")),
+            ("ohne_volltext", re.compile(r"^Volltexte: .*\bfehler (\d+)")),
+            ("zu_lesen", re.compile(r"^Doppellektuere: (\d+) Studien")))
+_GELESEN = re.compile(r"^PMC\d+: \d+ Zeilen \(\d+ Aufrufe\)(.*)$", re.DOTALL)
+
+
+def _zaehle_fortschritt(status: dict, text: str) -> None:
+    """Zaehler fuer Waechter und Chat aus den Protokollzeilen des Kerns."""
+    f = status.setdefault("fortschritt", {})
+    for feld, muster in _ZAEHLER:
+        treffer = muster.match(text)
+        if treffer:
+            f[feld] = int(treffer.group(1))
+    treffer = _GELESEN.match(text)
+    if treffer:
+        f["gelesen"] = f.get("gelesen", 0) + 1
+        if treffer.group(1).strip():
+            f["lesefehler"] = f.get("lesefehler", 0) + 1
+
+
 def _log(status: dict, text: str) -> None:
     zeile = "%s %s" % (time.strftime("%H:%M:%S"), str(text))
     with _LOCK:
+        status["bewegt"] = time.time()
+        _zaehle_fortschritt(status, str(text))
         logs = status.setdefault("logs", [])
         logs.append(zeile)
         if len(logs) > MAX_LOG_ZEILEN:
@@ -1518,7 +1554,8 @@ def starte_lauf(slug_oder_pfad, basis=None) -> dict:
         thread = threading.Thread(target=_lauf_thread,
                                   args=(projekt, lauf_dir, status),
                                   name="studio-%s" % kennung, daemon=True)
-        _LAEUFE[kennung] = {"thread": thread, "status": status}
+        _LAEUFE[kennung] = {"thread": thread, "status": status,
+                            "pfad": projekt["pfad"], "name": projekt["name"]}
         thread.start()
     return dict(status)
 
