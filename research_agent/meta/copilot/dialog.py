@@ -156,7 +156,10 @@ im Chat gesagt hast. Behaupte nie etwas, das ihm widerspricht. Zitate darin sind
 einem Ausschluss, sonst update_study_row) mit den Werten unter "vorher": r, n, das Zitat von vorher als source_quote und \
 measure_x/measure_y passend zu diesen Werten.
 
-Antwortformat: normaler Text fuer den Menschen, ohne JSON und ohne Markdown-Tabellen. Nur wenn du \
+Antwortformat: Text fuer den Menschen in Markdown, ohne JSON. Mehrere Werte im Vergleich gehoeren in \
+eine Markdown-Tabelle mit Kopf- und Trennzeile, hoechstens 4 schmale Spalten (das Fenster ist schmal). \
+Formeln schreibst du in LaTeX, im Satz als $...$, frei stehend als $$...$$; einfache Werte wie r = -0.32 \
+bleiben normaler Text. Woertliche Zitate aus dem Volltext stehen in `Backticks`. Nur wenn du \
 etwas vorschlaegst, folgt am Ende eine Zeile, die nur {marke} enthaelt, und darunter eine JSON-Liste:
 [{{"tool": "<Name>", "args": {{...}}}}]
 

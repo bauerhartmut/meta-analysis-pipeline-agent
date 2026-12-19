@@ -12,6 +12,7 @@ from __future__ import annotations
 import html
 import json
 
+from . import formatierung
 from .dialog import MODELLE
 
 _CSS = """
@@ -478,7 +479,8 @@ async function chat(pmcid) {
   const unten = () => { $('#chat').scrollTop = $('#chat').scrollHeight; };
   const zeige = (rolle, text) => { let t = text || '';
     if (rolle !== 'nutzer' && t.startsWith('{')) { try { t = JSON.parse(t).antwort || t; } catch (e) {} }
-    const m = el('div', 'nachricht' + (rolle === 'nutzer' ? ' klein' : ''), (rolle === 'nutzer' ? 'Du: ' : 'Copilot: ') + t);
+    const m = el('div', 'nachricht' + (rolle === 'nutzer' ? ' klein' : ' md'), rolle === 'nutzer' ? 'Du: ' + t : '');
+    if (rolle !== 'nutzer') { log.append(el('div', 'klein', 'Copilot')); markdown(m, t); }
     log.append(m); unten(); return m; };
   // Was gerade passiert und was passiert ist: aufklappbare Liste echter Schritte.
   const taten = () => {
@@ -494,8 +496,8 @@ async function chat(pmcid) {
   // Fragefenster: Antworten zum Anklicken (oder Ziffer 1-4), sonst unten frei antworten.
   let offeneFrage = null;
   const zeigeFrage = (f) => {
-    const k = el('div', 'frage'); k.append(el('div', 'titelzeile', f.frage));
-    const knoepfe = f.optionen.map((o, i) => { const b = el('button'); b.append(el('span', 'taste', i + 1), el('span', '', o));
+    const k = el('div', 'frage'); k.append(markdown(el('div', 'titelzeile md'), f.frage));
+    const knoepfe = f.optionen.map((o, i) => { const b = el('button'); b.append(el('span', 'taste', i + 1), inline(el('span', 'md'), o));
       if (f.empfohlen === i + 1) b.append(el('span', 'empfohlen', 'empfohlen'));
       b.onclick = () => { if (ok.disabled) return; b.classList.add('gewaehlt'); knoepfe.forEach((x) => { x.disabled = true; });
         offeneFrage = null; feld.value = o; ok.click(); };
@@ -543,10 +545,11 @@ async function chat(pmcid) {
     log.querySelectorAll('.frage button').forEach((x) => { x.disabled = true; });
     zeige('nutzer', text + (stelle ? ' [Markierung: ' + kurz(stelle) + ']' : '') + (bild ? ' [Bild]' : ''));
     feld.value = '';
-    const t = taten(); let antwort = null, d = {ok: false, fehler: 'Verbindung abgebrochen'};
+    const t = taten(); let antwort = null, bisher = '', geplant = 0, fertig = false, d = {ok: false, fehler: 'Verbindung abgebrochen'};
     const ereignis = (e) => {
       if (e.typ === 'schritt') t.schritt(e.text);
-      else if (e.typ === 'text') { if (!antwort) antwort = zeige('modell', ''); antwort.textContent += e.text; unten(); }
+      else if (e.typ === 'text') { if (!antwort) antwort = zeige('modell', ''); bisher += e.text;
+        if (!geplant) geplant = setTimeout(() => { geplant = 0; if (!fertig) { antwort.textContent = ''; markdown(antwort, bisher); unten(); } }, 60); }
       else if (e.typ === 'ende') d = e; };
     try {
       const res = await fetch('/api/copilot/frage', {method: 'POST', headers: {'Content-Type': 'application/json'},
@@ -559,10 +562,12 @@ async function chat(pmcid) {
           zeilen.filter(Boolean).forEach((z) => ereignis(JSON.parse(z))); }
       }
     } catch (e) { d = {ok: false, fehler: 'Verbindung abgebrochen: ' + e.message}; }
+    fertig = true; clearTimeout(geplant);
+    if (antwort) { antwort.textContent = ''; markdown(antwort, d.ok ? d.antwort : bisher); }
     t.ende(d.dauer_s); hinweis.textContent = ''; ok.disabled = false;
     if (!d.ok) { if (!feld.value) feld.value = text; fehler.textContent = d.fehler || 'Fehler'; return; }
     feld.value = ''; haenge(''); setzeBild('');
-    if (antwort) antwort.textContent = 'Copilot: ' + d.antwort; else zeige('modell', d.antwort);
+    if (!antwort) zeige('modell', d.antwort); unten();
     hinweis.textContent = d.dauer_s + ' s, ' + d.tokens + ' Tokens, ' + (d.karten || []).length + ' Karte(n)' + (d.bild_modell ? ' · Bild gelesen von ' + d.bild_modell : '');
     (d.abgelehnt || []).forEach((a) => log.append(el('div', 'fehler', 'Vom System abgelehnt (' + a.tool + '): ' + a.grund)));
     (d.vorschlaege || []).forEach((vs) => { const b = el('div', 'box'); b.append(el('div', 'klein', 'Code-Vorschlag: ' + vs.title + ' - ' + vs.description));
@@ -615,8 +620,8 @@ def seite(lauf: str = "") -> str:
             "<div class=\"sperre\" id=\"sperre\"></div>"
             "<main>%s<aside id=\"chat\"><p class=\"klein\">Studie links wählen, um zu chatten.</p>"
             "</aside></main><script>%s</script></body></html>"
-            % (_CSS, html.escape(lauf or ""), zonen,
-               _JS.replace("__MODELLE__", json.dumps(list(MODELLE)))))
+            % (_CSS + formatierung.CSS, html.escape(lauf or ""), zonen,
+               formatierung.JS + _JS.replace("__MODELLE__", json.dumps(list(MODELLE)))))
 
 
 __all__ = ["seite"]
