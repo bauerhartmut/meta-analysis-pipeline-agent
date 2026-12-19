@@ -2386,6 +2386,10 @@ async def run_autonomous_meta_analysis(
         "Die Vorpruefung ist deterministisch: nur Datensaetze mit freiem "
         "Volltext, Interventions- und Outcome-Wort im Titel/Abstract werden "
         "geladen.", "",
+        "Quelle ist Europe PMC; bei dessen Ausfall von NCBI (PubMed Central) "
+        "geladen: %s" % (", ".join(sorted(
+            k for k, g in geholt_alle.items()
+            if g.get("herkunft") == "ncbi")) or "keine"), "",
         "| PMCID | Jahr | Zeichen | Volltext | Vorpruefung |",
         "|---|---|---|---|---|",
     ] + ["| %s | %s | %d | %s | %s |" % (

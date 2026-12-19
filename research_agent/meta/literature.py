@@ -17,11 +17,13 @@ stehen. Kein Themenwort ist in diesem Modul hartcodiert.
 from __future__ import annotations
 
 import asyncio
+import gzip
 import json
 import logging
 import random
 import re
 import shutil
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -99,12 +101,23 @@ def _wartezeit(versuch: int, antwort=None) -> float:
     return basis + random.uniform(0.0, basis * 0.25)
 
 
-# Messwerte der letzten Abrufe fuer den Waechter: (Ende, Dauer, Bytes, Erfolg).
+# Zweite Quelle fuer denselben Artikel (PubMed Central bei NCBI). Anlass: Lauf
+# 20261219_220240, Europe PMC antwortete auf Volltexte mit 503; NCBI lieferte
+# 51 fehlende Artikel in 29 s. Vergleich an 8 Artikeln: keine Dezimalzahl aus
+# Text oder Tabellen fehlt; Metadaten und vereinzelt Tabellen stehen woanders.
+NCBI_EFETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
+NCBI_ABSTAND = 0.4                 # NCBI erlaubt ohne Schluessel 3 Abrufe je Sekunde
+ERSTVERSUCH_SEKUNDEN = 20.0        # so lange darf Europe PMC brauchen, bevor NCBI einspringt
+_NCBI_TAKT = threading.Lock()
+_ncbi_zuletzt = 0.0
+
+# Messwerte der letzten Abrufe bei Europe PMC fuer den Waechter: (Ende, Dauer, Bytes, Erfolg).
 _NETZ: "deque" = deque(maxlen=500)
 
 
-def _merke_abruf(start: float, menge: int, erfolg: bool) -> None:
-    _NETZ.append((time.time(), time.monotonic() - start, menge, erfolg))
+def _merke_abruf(url: str, start: float, menge: int, erfolg: bool) -> None:
+    if not url.startswith(NCBI_EFETCH):
+        _NETZ.append((time.time(), time.monotonic() - start, menge, erfolg))
 
 
 def netz_lage(fenster: float = 300.0, jetzt: Optional[float] = None) -> Dict:
@@ -134,7 +147,8 @@ def abrufen(url: str, versuche: int = MAX_VERSUCHE,
         antwort = None
         teile: List[bytes] = []
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            req = urllib.request.Request(url, headers={
+                "User-Agent": USER_AGENT, "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=timeout) as antwort:
                 # `read1` liefert, was da ist, statt auf die volle Menge zu
                 # warten; nur so greift die Uhr auch bei langsamen Troepfeln.
@@ -149,16 +163,17 @@ def abrufen(url: str, versuche: int = MAX_VERSUCHE,
                     if not stueck:
                         break
                     teile.append(stueck)
-                _merke_abruf(start, sum(map(len, teile)), True)
-                return b"".join(teile)
+                _merke_abruf(url, start, sum(map(len, teile)), True)
+                roh = b"".join(teile)
+                return gzip.decompress(roh) if roh[:2] == b"\x1f\x8b" else roh
         except urllib.error.HTTPError as exc:
-            _merke_abruf(start, 0, False)
+            _merke_abruf(url, start, 0, False)
             letzter = exc
             if exc.code not in WIEDERHOLBAR or i + 1 >= versuche:
                 break
             time.sleep(_wartezeit(i + 1, exc))
         except Exception as exc:  # Zeitueberschreitung, Netzfehler
-            _merke_abruf(start, sum(map(len, teile)), False)
+            _merke_abruf(url, start, sum(map(len, teile)), False)
             letzter = exc
             if i + 1 >= versuche:
                 break
@@ -1188,6 +1203,44 @@ def _aus_fremdem_cache(pmcid: str, ziel: Path,
     return False
 
 
+def _europe_pmc_gestoert() -> bool:
+    """Scheiterten in den letzten 2 Minuten die meisten Abrufe bei Europe PMC?"""
+    n = netz_lage(120.0)
+    return n["abrufe"] >= 3 and n["fehler"] >= 0.5 * n["abrufe"]
+
+
+def _von_ncbi(pmcid: str) -> bytes:
+    """Dasselbe Artikel-XML von NCBI; Fehler, wenn dort kein Volltext liegt."""
+    global _ncbi_zuletzt
+    with _NCBI_TAKT:                                   # Startabstand ueber alle Threads
+        warten = _ncbi_zuletzt + NCBI_ABSTAND - time.monotonic()
+        if warten > 0:
+            time.sleep(warten)
+        _ncbi_zuletzt = time.monotonic()
+    roh = abrufen("%s?db=pmc&id=%s" % (NCBI_EFETCH, pmcid[3:]), versuche=2)
+    if b"<body" not in roh:
+        raise ValueError("NCBI: kein Volltext freigegeben")
+    return roh
+
+
+def _volltext_xml(pmcid: str, socket: float, gesamt: float) -> Tuple[bytes, str]:
+    """(XML, Herkunft): kurz Europe PMC, dann NCBI, zuletzt Europe PMC mit allen Versuchen."""
+    url = "%s/%s/fullTextXML" % (EPMC_REST, pmcid)
+    if not _europe_pmc_gestoert():
+        try:
+            return abrufen(url, versuche=1, timeout=socket,
+                           gesamt_limit=min(gesamt, ERSTVERSUCH_SEKUNDEN)), ""
+        except Exception:                              # noqa: BLE001 - Grund steht in `_NETZ`
+            pass
+    try:
+        return _von_ncbi(pmcid), "ncbi"
+    except Exception as exc:                           # noqa: BLE001 - dann bleibt Europe PMC
+        try:
+            return abrufen(url, versuche=2, timeout=socket, gesamt_limit=gesamt), ""
+        except Exception as letzter:
+            raise RuntimeError("%s; NCBI: %r" % (letzter, exc)) from letzter
+
+
 def hole_volltext(pmcid: str, ordner: Path,
                   cache_ordner: Sequence[Path] = (),
                   socket: float = SOCKET_SEKUNDEN,
@@ -1213,11 +1266,11 @@ def hole_volltext(pmcid: str, ordner: Path,
                 "pfad": str(txt), "zeichen": txt.stat().st_size,
                 "fehler": "", "aus_cache": True,
                 "herkunft": "anderer_lauf" if uebernommen else "cache"}
+    quelle = ""
     try:
         if not xml_pfad.exists():
-            xml_pfad.write_bytes(abrufen("%s/%s/fullTextXML" % (EPMC_REST,
-                                                               pmcid),
-                                         timeout=socket, gesamt_limit=gesamt))
+            roh, quelle = _volltext_xml(pmcid, socket, gesamt)
+            xml_pfad.write_bytes(roh)
         text = _xml_to_text(xml_pfad.read_text(encoding="utf-8",
                                                errors="replace"))
     except Exception as exc:
@@ -1228,8 +1281,11 @@ def hole_volltext(pmcid: str, ordner: Path,
                 "fehler": "Volltext im XML leer oder zu kurz",
                 "aus_cache": False}
     txt.write_text(text, encoding="utf-8")
-    return {"pmcid": pmcid, "text": text, "pfad": str(txt),
-            "zeichen": len(text), "fehler": "", "aus_cache": False}
+    ergebnis = {"pmcid": pmcid, "text": text, "pfad": str(txt),
+                "zeichen": len(text), "fehler": "", "aus_cache": False}
+    if quelle:
+        ergebnis["herkunft"] = quelle
+    return ergebnis
 
 
 def hole_volltexte(pmcids: Sequence[str], ordner: Path,

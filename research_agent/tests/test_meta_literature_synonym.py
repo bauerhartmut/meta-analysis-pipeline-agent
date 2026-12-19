@@ -288,6 +288,7 @@ def test_hole_volltexte_laedt_vier_studien_parallel(tmp_path, monkeypatch):
 
     with _server(Handler) as basis:
         monkeypatch.setattr(literature, "EPMC_REST", basis)
+        monkeypatch.setattr(literature, "_NETZ", literature.deque())
         start = time.monotonic()
         ergebnis = literature.hole_volltexte(
             ["PMC1", "PMC2", "PMC3", "PMC4"], tmp_path, max_workers=4)
