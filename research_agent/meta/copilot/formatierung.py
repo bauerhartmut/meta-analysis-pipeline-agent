@@ -32,6 +32,17 @@ CSS = """
 .md th, .md td { overflow-wrap: normal; }
 .md tr:last-child td { border-bottom: 0; }
 .md .formel { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+.volltext .vttab { white-space: normal; overflow-x: auto; margin: 8px 0; border: 1px solid #2b333d; border-radius: 7px; }
+.volltext table { width: auto; min-width: 100%; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.volltext td { white-space: pre-wrap; overflow-wrap: normal; max-width: 280px; border-right: 1px solid #1c232b; }
+.volltext tr:first-child td { background: #1f2630; color: #c5d0da; font-weight: 600; }
+.volltext td:first-child { color: #c5d0da; background: #171c22; }
+.volltext td:first-child:not(.lose), .md .tabelle tr > :first-child { position: sticky; left: 0; z-index: 1; max-width: 160px; }
+.md .tabelle td:first-child { background: #171c22; }
+.volltext td.lose { color: #9fb0c0; max-width: none; }
+.volltext td:has(mark.ziel) { background: #2a2410; }
+.volltext .strich { display: none; }
+.volltext .vtueber { font-weight: 650; font-size: 15px; color: #fff; }
 .md math { font-family: "Cambria Math", "STIX Two Math", math; font-size: 1.12em; }
 """
 
@@ -202,6 +213,60 @@ function markdown(ziel, text) {
     ziel.append(inline(el('div', 'zeilen'), absatz.join('\n')));
   }
   return ziel;
+}
+
+// ------------------------------------------------------------ Volltext
+// Nur die Darstellung aendert sich: der Textinhalt der Elemente ist Zeichen fuer
+// Zeichen der Originaltext (Trennstriche und Umbrueche sind versteckt, nicht weg).
+// Positionen von Belegen, Suche und Markierung gelten deshalb weiter.
+// marken: [[von, bis, klasse]] ohne Ueberlappung; wert: [von, bis] im Beleg oder null.
+function zeichneText(box, text, marken, wert) {
+  const stueck = (ziel, von, bis) => {
+    const grenzen = new Set([von, bis]);
+    marken.forEach((m) => { grenzen.add(m[0]); grenzen.add(m[1]); }); if (wert) wert.forEach((w) => grenzen.add(w));
+    const g = [...grenzen].filter((x) => x >= von && x <= bis).sort((a, b) => a - b); let letzte = null, mark = null;
+    for (let i = 0; i + 1 < g.length; i++) { const [a, b] = [g[i], g[i + 1]]; const t = text.slice(a, b);
+      const m = marken.find((x) => x[0] <= a && b <= x[1]);
+      if (!m) { ziel.append(document.createTextNode(t)); continue; }
+      if (m !== letzte) { mark = el('mark', m[2]); ziel.append(mark); letzte = m; }
+      const zahl = m[2] === 'ziel' && wert && wert[0] <= a && b <= wert[1];
+      mark.append(zahl ? el('span', 'zahl', t) : document.createTextNode(t)); } };
+  const versteckt = (ziel, von, bis) => { if (bis > von) ziel.append(el('span', 'strich', text.slice(von, bis))); };
+  const z = []; for (let p = 0; p <= text.length;) { let e = text.indexOf('\n', p); e = e < 0 ? text.length : e; z.push([p, e]); p = e + 1; }
+  const roh = (k) => text.slice(z[k][0], z[k][1]);
+  const ende = (k) => Math.min(text.length, z[k][1] + 1);   // mit Zeilenumbruch
+  const reihe = (k) => { const s = roh(k).trim(); return s.startsWith('|') ? s.length > 1 : s.split('|').length > 2; };
+  const leer = (k) => k < 0 || k >= z.length || !roh(k).trim();
+  function tabelle(von, bis) {
+    const zeilen = [];
+    for (let k = von; k < bis; k++) { const c = []; let p = z[k][0] + (roh(k).length - roh(k).trimStart().length);
+      if (text[p] === '|') p++;
+      for (let i = p; i <= z[k][1]; i++) if (i === z[k][1] || text[i] === '|') { c.push([p, i]); p = i + 1; }
+      zeilen.push(c); }
+    // Nur Zeilen mit der haeufigsten Zellenzahl stehen in Spalten. Andere (verbundene
+    // Koepfe) bleiben lose: eine geratene Spalte waere eine falsche Zuordnung.
+    const strich = (k) => /^[\s|:-]*-{3}[\s|:-]*$/.test(roh(k));
+    const zahl = {}; zeilen.forEach((c, i) => { if (!strich(von + i)) zahl[c.length] = (zahl[c.length] || 0) + 1; });
+    const n = Number(Object.keys(zahl).sort((a, b) => zahl[b] - zahl[a] || b - a)[0] || 1);
+    const tab = el('table'), rumpf = el('tbody');
+    zeilen.forEach((c, i) => { const k = von + i; const r = el('tr');
+      if (strich(k)) { r.className = 'strich'; const td = el('td'); td.append(text.slice(z[k][0], ende(k))); r.append(td); }
+      else if (c.length !== n) { const td = el('td', 'lose'); td.setAttribute('colspan', n); stueck(td, z[k][0], z[k][1]); versteckt(td, z[k][1], ende(k)); r.append(td); }
+      else { let p = z[k][0]; c.forEach(([a, b], j) => { const td = el('td'); versteckt(td, p, a); stueck(td, a, b); p = b;
+        if (j === n - 1) versteckt(td, b, ende(k)); r.append(td); }); }
+      rumpf.append(r); });
+    tab.append(rumpf); const h = el('div', 'vttab'); h.append(tab); return h;
+  }
+  let offen = 0; const bisher = (p) => { if (p > offen) stueck(box, offen, p); };
+  for (let k = 0; k < z.length; k++) {
+    let m = k; while (m < z.length && reihe(m)) m++;
+    if (m - k >= 2) { bisher(z[k][0]); box.append(tabelle(k, m)); offen = ende(m - 1); k = m - 1; continue; }
+    const s = roh(k).trim(); const raute = /^\s*#{1,6}\s+(?=\S)/.exec(roh(k));
+    if (raute || (s.length > 2 && s.length <= 70 && /^(\d+(\.\d+)*\.?\s+)?\p{Lu}/u.test(s) && !/[.,;:|)\d]$/.test(s) && leer(k + 1) && (leer(k - 1) || reihe(k - 1)))) {
+      bisher(z[k][0]); const u = el('span', 'vtueber'); const ab = z[k][0] + (raute ? raute[0].length : 0);
+      versteckt(u, z[k][0], ab); stueck(u, ab, z[k][1]); box.append(u); offen = z[k][1]; }
+  }
+  bisher(text.length);
 }
 """
 

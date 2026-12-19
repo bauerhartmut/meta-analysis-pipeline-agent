@@ -91,7 +91,7 @@ th { color: #8a97a3; font-weight: 500; }
 .taste { flex: none; min-width: 20px; text-align: center; border: 1px solid #39434f; border-radius: 5px; font-size: 12px; color: #9fb0c0; }
 .empfohlen { flex: none; margin-left: auto; font-size: 11px; color: #7ee787; }
 mark { background: #5a4a00; color: #fff; padding: 0 2px; }
-.volltext { white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: 12.5px;
+.volltext { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 1.55;
   background: #101419; padding: 12px 16px; }
 mark.ziel { background: #9a6b00; outline: 2px solid #f2cc60; }
 mark .zahl { background: #fff; color: #000; font-weight: 700; padding: 0 1px; }
@@ -257,21 +257,18 @@ let VT = {text: '', ziel: null, suche: null, markiert: ''};
 let FORM = null, CHAT = null;
 
 function zeichne(art) {
-  const box = $('#volltext'); box.textContent = ''; let pos = 0, sprung = null;
+  const box = $('#volltext'); box.textContent = '';
   const marken = [[VT.ziel, 'ziel'], [VT.suche, 'such']].filter((m) => m[0]);
   // Ueberlappen beide, gewinnt das, wohin gerade gesprungen wird.
   if (marken.length === 2 && VT.suche[0] < VT.ziel[1] && VT.ziel[0] < VT.suche[1]) marken.splice(art === 'ziel' ? 1 : 0, 1);
-  marken.sort((a, b) => a[0][0] - b[0][0]).forEach(([bereich, cls]) => {
-    box.append(document.createTextNode(VT.text.slice(pos, bereich[0])));
-    const m = el('mark', cls); box.append(m); pos = bereich[1];
-    const w = cls === 'ziel' ? VT.wert : null;
-    if (w && w[0] >= bereich[0] && w[1] <= bereich[1]) m.append(document.createTextNode(VT.text.slice(bereich[0], w[0])),
-      el('span', 'zahl', VT.text.slice(w[0], w[1])), document.createTextNode(VT.text.slice(w[1], bereich[1])));
-    else m.textContent = VT.text.slice(bereich[0], bereich[1]);
-    if (cls === art) sprung = m; });
-  box.append(document.createTextNode(VT.text.slice(pos)));
-  const rahmen = $('#textrahmen');
-  if (sprung) rahmen.scrollTop += sprung.getBoundingClientRect().top - rahmen.getBoundingClientRect().top - 80;
+  zeichneText(box, VT.text, marken.map(([b, cls]) => [b[0], b[1], cls]).sort((a, b) => a[0] - b[0]), VT.wert);
+  const rahmen = $('#textrahmen'); const sprung = art && box.querySelector('mark.' + art);
+  if (!sprung) return;
+  rahmen.scrollTop += sprung.getBoundingClientRect().top - rahmen.getBoundingClientRect().top - 80;
+  // Breite Tabelle: auch seitlich zum Wert.
+  const wert = (art === 'ziel' && box.querySelector('.zahl')) || sprung; const tab = wert.closest('.vttab');
+  if (tab) { const t = tab.getBoundingClientRect(), w = wert.getBoundingClientRect();
+    if (w.right > t.right || w.left < t.left) tab.scrollLeft += w.left - t.left - t.width / 2; }
 }
 
 // Der Wert selbst wird im Zitat hervorgehoben: Alternativen teilen sich oft eine Tabellenzeile.

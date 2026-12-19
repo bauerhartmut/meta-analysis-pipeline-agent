@@ -97,3 +97,50 @@ def test_signifikanzsterne_bleiben_stehen():
     a, b = _html("PSS: −.686**|−.321**|−.367** und .12*, .13*", "**r = −.321**, p")
     assert a == "<div>PSS: −.686**|−.321**|−.367** und .12*, .13*</div>"
     assert b == "<div><strong>r = −.321</strong>, p</div>"
+
+
+TEXT_ENDE = r"""
+document.createTextNode = (t) => { const e = new E('#'); e.k = [String(t)]; e.zeig = () => t.replace(/</g, '&lt;'); return e; };
+const faelle = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const suche = (e, f, aus = []) => { if (typeof e !== 'string') { if (f(e)) aus.push(e); e.k.forEach((x) => suche(x, f, aus)); } return aus; };
+process.stdout.write(JSON.stringify(faelle.map(([t, marken, wert]) => { const b = el('x'); zeichneText(b, t, marken, wert);
+  return {gleich: b.textContent === t, html: b.zeig(), tabellen: suche(b, (e) => e.tag === 'table').length,
+    zeilen: suche(b, (e) => e.tag === 'tr').map((r) => r.k.map((c) => suche(c, (x) => x.className === 'strich').reduce((s, x) => s.replace(x.textContent, ''), c.textContent))),
+    ziel: suche(b, (e) => e.tag === 'mark' && e.className === 'ziel').map((e) => e.textContent),
+    zahl: suche(b, (e) => e.className === 'zahl').map((e) => e.textContent), ueber: suche(b, (e) => e.className === 'vtueber').map((e) => e.textContent)}; })));
+"""
+
+
+def _volltext_js(*faelle):
+    if NODE is None:
+        pytest.skip("Node fehlt")
+    p = subprocess.run([NODE, "-e", STUB + formatierung.JS + TEXT_ENDE], input=json.dumps(faelle),
+                       capture_output=True, text=True, encoding="utf-8", timeout=60)
+    assert p.returncode == 0, p.stderr
+    return json.loads(p.stdout)
+
+
+def test_volltext_tabelle_behaelt_jedes_zeichen_und_die_marken():
+    t = ("Intro | Text.\n\n| |DM|ER\n|ER|0.092|\u2013|\n|A|B\n|---|---|---|\n|PS|\u20130.076 (x)|0.160*\nCorrelations\n\nEnde <b>.")
+    zitat = "|PS|\u20130.076 (x)|0.160*"
+    v = t.index(zitat)
+    w = t.index("0.076")
+    r, ohne = _volltext_js([t, [[v, v + len(zitat), "ziel"]], [w, w + 5]], [t, [], None])
+    assert r["gleich"] and ohne["gleich"] and r["tabellen"] == 1
+    assert r["zeilen"][0] == [" ", "DM", "ER"] and r["zeilen"][-1] == ["PS", "\u20130.076 (x)", "0.160*"]
+    assert ["|ER|0.092|\u2013|"] in r["zeilen"] and ["|A|B"] in r["zeilen"]      # andere Zellenzahl: lose
+    assert "".join(r["ziel"]) == zitat.replace("|", "") and r["zahl"] == ["0.076"]
+    assert r["ueber"] == ["Correlations"] and "&lt;b>" in r["html"]
+
+
+def test_volltext_zufaellig_bleibt_zeichengleich():
+    import random
+
+    z = random.Random(5)
+    faelle = []
+    for _ in range(300):
+        t = "".join(z.choice("|||\n\nab1 -#.*\u2013") for _ in range(z.randrange(120)))
+        a, b = sorted(z.randrange(len(t) + 1) for _ in range(2))
+        c = z.randint(b, len(t))
+        faelle.append([t, [[a, b, "ziel"], [b, c, "such"]], [a, (a + b) // 2]])
+    assert all(r["gleich"] for r in _volltext_js(*faelle, ["", [], None]))
