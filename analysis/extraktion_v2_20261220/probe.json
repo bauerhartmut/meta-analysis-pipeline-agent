@@ -1,0 +1,404 @@
+{
+ "korrelationsteil_v1": {
+  "Wert richtig: bestätigt": 5,
+  "Wert richtig: widersprüchlich": 7,
+  "Wert richtig: nicht automatisiert prüfbar": 9,
+  "Wert falsch: nicht automatisiert prüfbar": 1
+ },
+ "korrelationsteil_v2": {
+  "Wert richtig: bestätigt": 7,
+  "Wert richtig: nicht automatisiert prüfbar": 13,
+  "Wert richtig: widersprüchlich": 1,
+  "Wert falsch: nicht automatisiert prüfbar": 1
+ },
+ "faelschungen": {
+  "Vorzeichen gedreht": {
+   "widersprüchlich": 18
+  },
+  "Ziffer geändert": {
+   "widersprüchlich": 18
+  },
+  "Nachbarzeile": {
+   "widersprüchlich": 15
+  },
+  "Nachbarspalte": {
+   "widersprüchlich": 15
+  },
+  "andere Korrelationsart": {
+   "widersprüchlich": 18
+  },
+  "andere Fallzahl": {
+   "widersprüchlich": 10,
+   "nicht prüfbar": 5
+  },
+  "Richtung gedreht": {
+   "nicht prüfbar": 9,
+   "widersprüchlich": 20
+  },
+  "Umpolung ohne Beleg": {
+   "widersprüchlich": 28,
+   "nicht prüfbar": 2
+  }
+ },
+ "faelle": {
+  "PMC10361753": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC10604906": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC10893754": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC10914330": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [
+    "instrument",
+    "instrument"
+   ],
+   "widersprueche": []
+  },
+  "PMC11059092": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC11431134": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [
+    "sample_size",
+    "scales.variable_a.original_direction",
+    "scales.variable_a.reversal",
+    "scales.variable_b.original_direction",
+    "scales.variable_b.reversal"
+   ],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12070766": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "bestätigt",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12256619": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [
+    "richtung"
+   ],
+   "widersprueche": []
+  },
+  "PMC12403425": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [
+    "sample_size",
+    "scales.variable_a.original_direction",
+    "scales.variable_a.reversal",
+    "scales.variable_b.original_direction",
+    "scales.variable_b.reversal"
+   ],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12615395": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12622686": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12835080": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [
+    "correlation"
+   ],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12866066": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "widersprüchlich",
+    "sample_size": "bestätigt",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": [
+    "wert: in der Zelle steht keine Zahl T2 R6 C7"
+   ]
+  },
+  "PMC13203896": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC13525800": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [
+    "sample_size",
+    "scales.variable_a.original_direction",
+    "scales.variable_a.reversal",
+    "scales.variable_b.original_direction",
+    "scales.variable_b.reversal"
+   ],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC13570035": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "bestätigt",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC13606723": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": {
+    "correlation": "bestätigt",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC13658166": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "bestätigt"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [
+    "fallzahl"
+   ],
+   "widersprueche": []
+  },
+  "PMC8817630": {
+   "wert": "falsch",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC11884112": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [
+    "sample_size",
+    "scales.variable_a.original_direction",
+    "scales.variable_a.reversal",
+    "scales.variable_b.original_direction",
+    "scales.variable_b.reversal"
+   ],
+   "enthaltungen": [
+    "correlation"
+   ],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC12920586": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [
+    "sample_size",
+    "scales.variable_a.original_direction",
+    "scales.variable_a.reversal",
+    "scales.variable_b.original_direction",
+    "scales.variable_b.reversal"
+   ],
+   "enthaltungen": [
+    "correlation"
+   ],
+   "zitatfehler": [],
+   "widersprueche": []
+  },
+  "PMC13833779": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": {
+    "correlation": "nicht automatisiert prüfbar",
+    "sample_size": "nicht automatisiert prüfbar",
+    "scales.variable_a": "nicht automatisiert prüfbar",
+    "scales.variable_b": "nicht automatisiert prüfbar"
+   },
+   "fehlend": [],
+   "enthaltungen": [
+    "correlation"
+   ],
+   "zitatfehler": [
+    "instrument",
+    "richtung",
+    "instrument"
+   ],
+   "widersprueche": []
+  }
+ }
+}

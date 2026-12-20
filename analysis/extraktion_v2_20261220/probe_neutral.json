@@ -1,0 +1,176 @@
+{
+ "zaehlung": {
+  "v1 Wert richtig: bestätigt": 5,
+  "v2 Wert richtig: bestätigt": 7,
+  "v1 Wert richtig: widersprüchlich": 9,
+  "v1 Wert richtig: nicht automatisiert prüfbar": 7,
+  "v2 Wert richtig: nicht automatisiert prüfbar": 12,
+  "v2 Wert richtig: widersprüchlich": 2,
+  "v1 Wert falsch: nicht automatisiert prüfbar": 1,
+  "v2 Wert falsch: nicht automatisiert prüfbar": 1
+ },
+ "faelle": {
+  "PMC10361753": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC10604906": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC10893754": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC10914330": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: der Satz nennt mehrere Werte; die Zuordnung ist nicht maschinell entscheidbar",
+    "korrelationsart: mehrere Korrelationsarten im Dokument: Pearson, Spearman"
+   ]
+  },
+  "PMC11059092": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "beschriftung: Spaltennummer 7 gehört zu 0 Zeilen",
+    "variablenpaar: Beschriftungen lassen sich den Variablen nicht eindeutig zuordnen"
+   ]
+  },
+  "PMC11431134": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: Beschriftungen lassen sich den Variablen nicht eindeutig zuordnen"
+   ]
+  },
+  "PMC12070766": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: der Satz nennt mehrere Werte; die Zuordnung ist nicht maschinell entscheidbar"
+   ]
+  },
+  "PMC12256619": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: Beschriftungen lassen sich den Variablen nicht eindeutig zuordnen"
+   ]
+  },
+  "PMC12403425": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: weitere Zeilen oder Spalten passen ebenso: R5, R7, R9, R11, C4, C5, C6, C7, C8, C9, C10"
+   ]
+  },
+  "PMC12615395": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC12622686": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC12835080": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "wert: mehrere Werte in einem Feld"
+   ]
+  },
+  "PMC12866066": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "widersprüchlich",
+   "gruende": [
+    "wert: in der Zelle steht keine Zahl"
+   ]
+  },
+  "PMC13203896": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: Beschriftungen lassen sich den Variablen nicht eindeutig zuordnen"
+   ]
+  },
+  "PMC13525800": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC13570035": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "variablenpaar: Beschriftungen lassen sich den Variablen nicht eindeutig zuordnen"
+   ]
+  },
+  "PMC13606723": {
+   "wert": "richtig",
+   "v1": "bestätigt",
+   "v2": "bestätigt",
+   "gruende": []
+  },
+  "PMC13658166": {
+   "wert": "richtig",
+   "v1": "widersprüchlich",
+   "v2": "widersprüchlich",
+   "gruende": [
+    "korrelationsart: im Dokument steht: keine Art"
+   ]
+  },
+  "PMC8817630": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "wert: Koeffizient fehlt"
+   ]
+  },
+  "PMC11884112": {
+   "wert": "falsch",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": [
+    "beschriftung: Zeilen- oder Spaltenname nicht genannt",
+    "variablenpaar: Beschriftungen lassen sich den Variablen nicht eindeutig zuordnen",
+    "korrelationsart: nicht angegeben; im Dokument steht: keine Art"
+   ]
+  },
+  "PMC12920586": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": []
+  },
+  "PMC13833779": {
+   "wert": "richtig",
+   "v1": "nicht automatisiert prüfbar",
+   "v2": "nicht automatisiert prüfbar",
+   "gruende": []
+  }
+ }
+}
