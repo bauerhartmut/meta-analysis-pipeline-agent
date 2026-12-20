@@ -1,0 +1,60 @@
+pmcid,population,r,art,n,erwartet,grund
+PMC10361753,schueler,0.261,Pearson,373,ausschluss,High School
+PMC10512032,studierende,,,761,kein_kandidat,nur Gruppenvergleiche
+PMC10599697,studierende,0.45,unklar,160,unsicher,Korrelationsart nicht genannt
+PMC10690946,studierende,0.291,Pearson,2948,kandidat_pearson,Studie 2; gleiche Stichprobe wie PMC13008961 wahrscheinlich
+PMC10900446,studierende,0.243,Pearson,138,kandidat_pearson,Tabellenfuss: ohne Marke a = Pearson
+PMC10914330,schueler,0.291,Spearman,1959,ausschluss,High School; 0.362 gehoert zur Internetsucht
+PMC11120586,studierende,,,1210,kein_kandidat,nur p-Werte und OR
+PMC11221285,jugendliche,,,,ausschluss,Jugendliche
+PMC11293888,andere,,,,ausschluss,Beschaeftigte
+PMC11446206,studierende,mehrere,Pearson,683,unsicher,zwei Wellen: 0.231 und 0.411
+PMC11581836,studierende,,,251,kein_kandidat,nur Anteile
+PMC11583478,studierende,0.286,Pearson,443,kandidat_pearson,Satz mit respectively
+PMC11636538,studierende,,,326,kein_kandidat,Regression
+PMC11654946,erwachsene,,,1200,ausschluss,Haushaltsbefragung
+PMC11687160,studierende,0.462,Spearman,213,unsicher,Schlafskala SCI: hoch = besser; n 213 oder 231; auch Absolventen
+PMC11884112,andere,,,200,ausschluss,aeltere Menschen
+PMC11994133,schueler,,,,ausschluss,High School
+PMC12008721,studierende,,,451,kein_kandidat,Regression
+PMC12012957,studierende,0.39,Pearson,1905,kandidat_pearson,Matrix und Text stimmen
+PMC12070766,jugendliche,,,394,ausschluss,12 bis 18 Jahre
+PMC12077027,jugendliche,,,,ausschluss,Jugendliche mit Depression
+PMC12220172,studierende,0.18,Pearson,346,kandidat_pearson,Matrix ohne Diagonale
+PMC12334166,schueler,,,411,ausschluss,High School
+PMC12373386,studierende,0.60,unklar,321,unsicher,Wert heisst estimated r; Altersangaben widersprechen sich
+PMC12403425,studierende,,,419,kein_kandidat,Nomophobie
+PMC12431251,studierende,0.157,Pearson,407,kandidat_pearson,Undergraduates der Universitaet Surrey
+PMC12475987,studierende,-0.13,Spearman,383,unsicher,Einzelfrage; hoch = besser
+PMC12622686,andere,0.452,Spearman,78,ausschluss,Epilepsie
+PMC12646561,studierende,,,17713,kein_kandidat,nur OR
+PMC12817594,studierende,,,867,kein_kandidat,kein Wert
+PMC12832399,studierende,,,7062,kein_kandidat,nur beta
+PMC12857582,andere,,,,ausschluss,Uebersichtsarbeit
+PMC12900322,studierende,0.259,Pearson,2317,kandidat_pearson,Spearman steht nur im Gutachterbrief
+PMC12920586,studierende,,,1262,kein_kandidat,Kendall tau mit Einzelfragen
+PMC13008961,studierende,,,2948,kein_kandidat,kein r; gleiche Stichprobe wie PMC10690946 wahrscheinlich
+PMC13098857,andere,,,4852,kein_kandidat,Bevoelkerung 15 bis 30
+PMC13183832,studierende,0.320,unklar,1130,unsicher,Art nicht genannt; gleiche Daten wie PMC13635312
+PMC13194402,andere,,,,ausschluss,Uebersichtsarbeit
+PMC13196963,studierende,0.464,Pearson,1842,kandidat_pearson,Pearson in der Bildunterschrift
+PMC13203896,schueler,-0.245,unklar,1645,ausschluss,vierte Klasse
+PMC13221434,andere,,,975,ausschluss,mittleres und hoeheres Alter
+PMC13222477,andere,,,233,ausschluss,Erwachsene mit Kieferbeschwerden
+PMC13295543,studierende,0.31,unklar,1124,unsicher,Korrelationsart nicht genannt
+PMC13299520,erwachsene,,,259,kein_kandidat,Mittelwert 38 Jahre
+PMC13333704,studierende,,,585,kein_kandidat,Regression
+PMC13388836,studierende,,,2587,kein_kandidat,nur partielle Korrelationen
+PMC13410332,studierende,,,331,kein_kandidat,Lebensqualitaet statt Schlaf
+PMC13472799,andere,,,,ausschluss,Uebersichtsarbeit
+PMC13492258,schueler,,,423,ausschluss,Schule
+PMC13606723,erwachsene,0.41,Pearson,155,ausschluss,allgemeine Erwachsene
+PMC13635312,studierende,0.320,unklar,1130,unsicher,Art nicht genannt; gleiche Daten wie PMC13183832; Korrektur betrifft nur Figure 2
+PMC13721738,andere,,,,ausschluss,Schwangere
+PMC13813715,erwachsene,,,20,ausschluss,Intervention ohne r
+PMC13833705,studierende,mehrere,Pearson,2253,unsicher,drei Wellen; T1 0.254; nur Nutzer von Fitness-Apps
+PMC13859427,studierende,,,100,kein_kandidat,Gruppenvergleich
+PMC7794119,studierende,0.242,Spearman,1539,unsicher,rho ohne Methodenangabe; n 1545 oder 1539
+PMC9536879,schueler,,,1678,ausschluss,Middle School
+PMC9852930,studierende,,,552,kein_kandidat,Regression
+PMC9958870,studierende,-0.278,unklar,587,unsicher,Art nicht genannt; hoch = besserer Schlaf
