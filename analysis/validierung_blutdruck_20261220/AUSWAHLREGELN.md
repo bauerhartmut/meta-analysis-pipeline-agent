@@ -66,7 +66,9 @@ Nachgetragen nach der Auswahl, vor jedem Modellaufruf. Keine Regel wurde gelocke
 
 **Auslegungen**
 
-- Bluthochdruck nur als Diagnose ist kein Blutdruckwert: Ausschluss (Rang 64, 82).
+- Bluthochdruck nur als Diagnose ist kein Blutdruckwert: Ausschluss (Rang 64, 82). Ebenso Rang 60: Aktivität steht dort nur als
+  Teilnehmermerkmal nach Blutdruckstufen in der Beschreibungstabelle. Wer das anders sieht, müsste Rang 60 aufnehmen; Rang 63 fiele dann weg,
+  weil beide dasselbe Register nutzen.
 - „Blood pressure“ ohne systolisch oder diastolisch gilt nicht als systolisch: Gruppe O, als strittig markiert (Rang 44, 56).
 - Der Vorrang der Aktivitätsmaße gilt unter den Maßen, für die eine Korrelation gedruckt ist.
 - Korrelationsart „nicht berichtet“, wenn die Arbeit nur „bivariate correlations“ schreibt; „unklar“, wenn sie zwei Verfahren nennt.
@@ -75,7 +77,8 @@ Nachgetragen nach der Auswahl, vor jedem Modellaufruf. Keine Regel wurde gelocke
 
 - **Nicht jede Arbeit wurde ganz gelesen.** Arbeiten wurden über die Stellen beurteilt, an denen Aktivität und Blutdruck zusammen vorkommen.
   Nachdem Gruppe O mit Rang 84 voll war, sortierte `kandidaten_k.py` vor; gelesen wurden nur noch Arbeiten mit Hinweis auf eine gedruckte
-  Korrelation. Einzelne passende Arbeiten können dadurch fehlen. Die Spalte `geprueft` in `studienliste.csv` zeigt je Arbeit, wie beurteilt wurde.
+  Korrelation. Einzelne passende Arbeiten können dadurch fehlen. Ein zweiter Suchlauf über die Tabellen der
+  ausgeschlossenen Arbeiten fand keine weitere passende. Die Spalte `geprueft` in `studienliste.csv` zeigt je Arbeit, wie beurteilt wurde.
 - Arbeiten mit Kindern oder Jugendlichen im Titel wurden am Titel ausgeschlossen.
 - Rang 57 wurde zuerst übersehen und beim Nachprüfen aufgenommen; dadurch fiel Rang 88 heraus, weil Gruppe O damit voll war.
 - Rang 410 war vorgemerkt und fiel heraus: dieselbe Studie an derselben Hochschule wie Rang 161. Den letzten Platz bekam Rang 434.

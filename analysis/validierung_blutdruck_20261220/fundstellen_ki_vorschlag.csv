@@ -34,9 +34,11 @@ PMC10126246;anderer wert;-0.12;T3 R10 C8;variable
 PMC10126246;anderer wert;-0.41;T3 R9 C6;variable
 PMC5545202;korrelation;0.030;T5 R13 C2;
 PMC5545202;korrelationsart;Pearson;P15;
+PMC5545202;fallzahl;6457;P8;
 PMC5545202;anderer wert;0.025;T5 R13 C3;gruppe
 PMC5545202;anderer wert;0.021;T5 R13 C4;gruppe
 PMC5545202;anderer wert;-0.014;T5 R13 C5;gruppe
+PMC5545202;anderer wert;2,611;P8;fallzahl
 PMC5545202;anderer wert;-0.030;T5 R14 C2;variable
 PMC12299693;korrelation;−0.1750;T5 R3 C2;
 PMC12299693;korrelationsart;Spearman;P33;

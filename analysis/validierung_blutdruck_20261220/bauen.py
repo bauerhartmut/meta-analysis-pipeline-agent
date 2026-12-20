@@ -24,10 +24,12 @@ GRUND = {  # von der KI gelesen; alle uebrigen Gruende sind Regeln unten
     208: "Gruppe O schon voll (Korrelation angekündigt, Zahl nicht gedruckt)", 226: "Gruppe O schon voll (nur standardisierte Regression)", 230: "Gruppe O schon voll (nur Regression)",
     240: "Gruppe O schon voll (nur Veränderungen)", 278: "nur nächtlicher Blutdruckabfall", 287: "Gruppe O schon voll (nur signifikante Werte gedruckt)",
     294: "Gruppe O schon voll (systolischer Wert nur in Abbildung)", 326: "Gruppe O schon voll (nur partielle Korrelation)", 380: "Ergebnis nur in Abbildung",
-    385: "Gruppe O schon voll (nur Veränderungen)", 410: "dieselbe Stichprobe wie Rang 161 (Ningbo, PFIC)",
+    385: "Gruppe O schon voll (nur Veränderungen)", 60: "Aktivität nur nach Blutdruckstufen beschrieben, kein Blutdruckwert",
+    225: "Teilnehmende unter 18 (Schulkinder)", 312: "Länderdaten, Aktivität nicht je Person gemessen", 410: "dieselbe Stichprobe wie Rang 161 (Ningbo, PFIC)",
 }
 VOLL_O, VOLL_K = 84, 434
 WELLE = dict.fromkeys(("PMC13429174", "PMC7386627", "PMC11999803"), "baseline")   # Arbeiten mit mehreren Wellen
+N_ERGEBNIS = {"PMC6231816", "PMC7386627", "PMC12299693", "PMC9914767", "PMC8513823", "PMC13027997"}   # sonst gilt die endgueltige Stichprobe
 KINDER = r"(?i)\b(child|children|adolescen\w*|youths?|school|boys|girls|p(a)?ediatric|infants?)\b"
 glatt = lambda x: re.sub(r"-\s+(?=[\d.])", "-", re.sub("[−–]", "-", str(x)))
 
@@ -87,7 +89,7 @@ def grund(z, gewaehlt):
     if r <= VOLL_O:
         return "ausgeschlossen", "kein Zusammenhang zwischen Aktivität und Blutdruck berichtet", "Fundstellen gelesen"
     if spuren(p):
-        return "ausgeschlossen", "keine einfache Korrelation zwischen Aktivität und systolischem Blutdruck gedruckt (Gruppe O voll)", "Fundstellen gelesen"
+        return "ausgeschlossen", "keine einfache Korrelation zwischen Aktivität und systolischem Blutdruck gedruckt (Gruppe O voll)", "vorsortiert, Treffer gesichtet"
     return "ausgeschlossen", "kein Hinweis auf eine gedruckte Korrelation (Gruppe O voll)", "maschinell"
 
 
@@ -110,7 +112,7 @@ if __name__ == "__main__":
 
     schreibe("referenzwerte_ki_vorschlag.csv", [{
         "status": "KI-VORSCHLAG, UNGEPRUEFT", "pmcid": x["pmcid"], "gruppe": x["gruppe"], "variable_a": x["a"], "variable_b": x["b"], "design": x["design"],
-        "korrelation": x["r"] or "nicht berichtet", "grund_wenn_nicht_berichtet": x.get("warum", ""), "korrelationsart": x["art"], "fallzahl": x["n"] or "nicht berichtet",
+        "korrelation": x["r"] or "nicht berichtet", "grund_wenn_nicht_berichtet": x.get("warum", ""), "korrelationsart": x["art"] if x["r"] else "entfällt (keine Korrelation)", "fallzahl": x["n"] or "entfällt (keine Korrelation)", "fallzahl_bezug": "" if not x["n"] else "dieses Ergebnis" if x["pmcid"] in N_ERGEBNIS else "ganze Stichprobe",
         "instrument_aktivitaet": x["instrument"], "skalenrichtung_aktivitaet": x["richtung"], "skalenrichtung_blutdruck": "nicht anwendbar", "umpolung": "nicht berichtet", "strittig": x["strittig"]} for x in REFERENZ])
     schreibe("fundstellen_ki_vorschlag.csv", [f for x in REFERENZ for f in (
         ([{"pmcid": x["pmcid"], "angabe": "korrelation", "wert": x["r"], "stelle": ort(x["stelle"]), "verwechslung": ""}] if x["r"] else [])
@@ -120,9 +122,9 @@ if __name__ == "__main__":
 
     schreibe("fragen.csv", [{"pmcid": x["pmcid"], "variable_a": x["a"], "variable_b": x["b"], "welle": WELLE.get(x["pmcid"], "")} for x in sorted(REFERENZ, key=lambda x: x["rang"])])
     bogen = HIER / "pruefbogen_mensch.csv"
-    leer = ["korrelation", "korrelation_status", "korrelation_fundstelle", "korrelationsart", "messzeitpunkt", "fallzahl", "fallzahl_status", "fallzahl_fundstelle", "instrument_aktivitaet",
+    leer = ["einschluss_erfuellt", "korrelation", "korrelation_status", "korrelation_fundstelle", "korrelationsart", "messzeitpunkt", "fallzahl", "fallzahl_status", "fallzahl_fundstelle", "instrument_aktivitaet",
             "bedeutung_hoher_werte", "umpolung", "unsicher_weil"]
-    if bogen.exists() and any(any(z[f] for f in leer) for z in csv.DictReader(open(bogen, encoding="utf-8-sig"), delimiter=";")):
+    if bogen.exists() and any(any(z.get(f) for f in leer) for z in csv.DictReader(open(bogen, encoding="utf-8-sig"), delimiter=";")):
         print("Pruefbogen ist schon ausgefuellt und bleibt unveraendert")
     else:
         misch = sorted(REFERENZ, key=lambda x: hashlib.sha256(("bogen:" + x["pmcid"]).encode()).hexdigest())   # verraet die Gruppe nicht

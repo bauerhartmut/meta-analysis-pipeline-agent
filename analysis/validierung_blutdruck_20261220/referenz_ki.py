@@ -2,7 +2,7 @@
 
 Wer den Pruefbogen ausfuellt, darf diese Datei vorher nicht lesen.
 Stellen: ("T2", 9, 6) ist Tabelle, Zeile, Spalte im XML-Leser; "P15" ist ein Absatz.
-Arten der Verwechslung: gruppe, messzeitpunkt, variable, kennzahl, textfehler.
+Arten der Verwechslung: gruppe, messzeitpunkt, variable, kennzahl, textfehler, fallzahl.
 """
 NB, NA = "nicht berichtet", "nicht anwendbar"
 SBP = "systolic blood pressure"
@@ -25,16 +25,16 @@ REFERENZ = [
       [("−0.186", "P15", "variable"), ("−0.198", "P15", "variable"), ("0.192", "P15", "variable"), ("6.40", "P19", "kennzahl")], b="office systolic blood pressure"),
     k(103, "PMC6231816", "moderate physical activity (daily diary, days)", "−0.24", ("T1", 32, 4), "Pearson", "T1 Fuss", 32, ("T1", 32, 3), "Tagebuch per App", NB,
       [("−0.34", ("T1", 33, 4), "variable"), ("−0.25", ("T1", 38, 4), "variable"), ("−0.32", ("T1", 8, 4), "variable"), ("0.06", ("T1", 32, 6), "kennzahl")],
-      design="Längsschnitt", strittig="Wiederholte Messungen je Person: zählt n = 32 Personen oder Beobachtungen?"),
+      design="Längsschnitt", strittig="Werte aus wiederholten Messungen zusammengefasst: Es gibt keinen Wert nur für die erste Messung, und offen ist, ob n = 32 Personen oder Beobachtungen zählt."),
     k(158, "PMC7386627", "moderate-to-vigorous physical activity (MVPA)", "-.21", ("T3", 8, 2), NB, "nur „bivariate correlations“, P14", 85, ("T3", 9, 2), "Beschleunigungsmesser", NA,
       [("-.13", ("T3", 24, 2), "messzeitpunkt"), ("-.18", ("T3", 8, 3), "variable"), ("-.21", ("T3", 10, 2), "variable")], design="Längsschnitt",
       strittig="Gleicher Wert auch für den diastolischen Blutdruck. Mindestalter nur indirekt belegt (Polizeibedienstete)."),
     k(161, "PMC10126246", "total physical activity (TPA)", "-0.41", ("T3", 9, 8), "Pearson", "P19", 122, "P2", "Beschleunigungsmesser", NA,
       [("-0.37", ("T3", 9, 7), "variable"), ("-0.12", ("T3", 10, 8), "variable"), ("-0.41", ("T3", 9, 6), "variable")],
       strittig="Gleicher Wert auch für Milchprodukte. Mindestalter nur indirekt belegt (Studentinnen, 20,4 ± 1,4 Jahre)."),
-    k(196, "PMC5545202", "physical activity (kcal/day)", "0.030", ("T5", 13, 2), "Pearson", "P15", None, "", "GPAQ", NB,
-      [("0.025", ("T5", 13, 3), "gruppe"), ("0.021", ("T5", 13, 4), "gruppe"), ("-0.014", ("T5", 13, 5), "gruppe"), ("-0.030", ("T5", 14, 2), "variable")],
-      b="systolic blood pressure in men aged 19-39 years", strittig="Fallzahl dieser Altersgruppe ist nicht gedruckt, nur alle Männer (2.611)."),
+    k(196, "PMC5545202", "physical activity (kcal/day)", "0.030", ("T5", 13, 2), "Pearson", "P15", 6457, "P8", "GPAQ", NB,
+      [("0.025", ("T5", 13, 3), "gruppe"), ("0.021", ("T5", 13, 4), "gruppe"), ("-0.014", ("T5", 13, 5), "gruppe"), ("2,611", "P8", "fallzahl"), ("-0.030", ("T5", 14, 2), "variable")],
+      b="systolic blood pressure in men aged 19-39 years", strittig="Fallzahl dieser Altersgruppe ist nicht gedruckt; nach der Regel gilt die ganze Stichprobe (6.457). Alle Männer: 2.611."),
     k(266, "PMC12299693", "intensive physical effort (minutes/week)", "−0.1750", ("T5", 3, 2), "Spearman", "P33", 56, ("T5", 1, 1), "IPAQ-SF", NB,
       [("−0.0733", ("T6", 3, 2), "gruppe"), ("−0.0639", ("T5", 3, 3), "variable"), ("−0.1821", ("T5", 4, 2), "variable"), ("0.0561", ("T5", 3, 4), "variable")],
       b="systolic blood pressure in women with lower physical activity (Group A)", strittig="Zelle enthält r und p zusammen."),

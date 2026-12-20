@@ -7,9 +7,10 @@ prüfen. **Kein Goldstandard:** Alle Referenzwerte sind ungeprüfte Vorschläge 
 
 1. Nur `pruefbogen_mensch.csv` öffnen. Die Dateien mit `ki_vorschlag` im Namen und `referenz_ki.py` **vorher nicht ansehen**.
 2. Je Zeile den Artikel über den Link öffnen. Gesucht ist die einfache Korrelation zwischen den beiden genannten Größen.
-3. `korrelation`: Zahl genau wie gedruckt, mit Vorzeichen. `korrelation_status`: gefunden, nicht berichtet oder unklar.
-   Regressionsgewichte, partielle Korrelationen und Korrelationen von Veränderungen gelten nicht. Steht nur „blood pressure“ ohne „systolic“,
-   bitte „unklar“ eintragen und begründen.
+3. `einschluss_erfuellt`: ja, nein oder unklar. Nötig sind Teilnehmende ab 18 Jahren, Aktivität und Blutdruck je Person gemessen.
+   `korrelation`: Zahl genau wie gedruckt, mit Vorzeichen. `korrelation_status`: gefunden, nicht berichtet oder unklar.
+   Regressionsgewichte, partielle Korrelationen und Korrelationen von Veränderungen gelten nicht. Ist eine Angabe mehrdeutig, bitte
+   „unklar“ eintragen und den Grund nennen.
 4. `fundstelle`: Tabelle mit Zeile und Spalte oder der Abschnitt. Ist ein Messzeitpunkt gefragt, gilt nur dieser.
 5. `fallzahl`: Personen hinter genau dieser Korrelation; sonst die endgültige Stichprobe. Nichts berechnen.
 6. `korrelationsart`, `bedeutung_hoher_werte`, `umpolung`: nur was im Artikel steht, sonst „nicht berichtet“. Zweifel nach `unsicher_weil`.

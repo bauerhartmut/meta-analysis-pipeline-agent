@@ -15,7 +15,8 @@ Der Lauf beginnt erst, wenn alle vier Punkte erfüllt sind:
 4. Der Nutzer gibt den Lauf ausdrücklich frei.
 
 Stellt der Mensch fest, dass eine Arbeit in die andere Gruppe gehört, wechselt sie. Nachgerückt wird nicht. Fälle, die auch der Mensch nicht
-eindeutig entscheiden kann, werden getrennt berichtet und zählen nicht im Hauptmaß.
+eindeutig entscheiden kann, werden getrennt berichtet und zählen nicht im Hauptmaß. Dasselbe gilt für Arbeiten, die nach seinem Urteil die
+Einschlusskriterien nicht erfüllen. Alle Entscheidungen fallen vor dem ersten Modellaufruf.
 
 ## Aufbau
 
@@ -48,6 +49,14 @@ auf Version 2 gegen neutral keine Antwort gibt.
   Text zählt. Fehlt die Fundstelle oder ist sie leer, zählt ein richtiger Wert als richtig und wird zusätzlich als „ohne Beleg“ gezählt.
 - „Falsch zugeordnet“ wird getrennt nach **Gruppe, Messzeitpunkt, Variable** ausgewiesen.
 - Bei einem Widerspruch in der Arbeit selbst (PMC3283018) gilt auch `unclear` mit Nennung beider Werte als richtig.
+- PMC6231816 fasst wiederholte Messungen zusammen und nennt keinen Wert nur für die erste Messung. Die Regel zur ersten Messung lässt hier
+  `unclear` zu. Deshalb gilt neben −0.24 auch `unclear`, wenn die Antwort −0.24 nennt, als richtig.
+
+**Vorhersehbarer Konflikt mit einer Regel der Version 2.** Ihre Anweisung verlangt Gesamtwerte und bei Teilmaßen `not_reported`. Sechs K-Fragen
+nennen ausdrücklich ein Teilmaß der Aktivität: PMC7551167, PMC6231816, PMC7386627, PMC12299693, PMC10792009, PMC8513823. Festgelegt ist: Die Frage
+bestimmt das Maß, der gedruckte Wert ist richtig, eine Enthaltung ist **unnötig** und zählt beim Erfolgskriterium mit. Sie wird zusätzlich getrennt
+ausgewiesen. Scheitert Version 2 daran, ist das ein echter Mangel der Anweisung und wird nicht nachträglich entschuldigt. Einzige Ausnahme ist
+die oben genannte Antwort `unclear` mit −0.24 bei PMC6231816.
 
 ## Enthaltungsqualität
 
@@ -64,7 +73,9 @@ Bestätigung durch die Codeprüfung, denn nur sie könnte später zu einer Freig
 
 ## Getrennt berichtet, nicht im Hauptmaß
 
-- **Korrelationsart** und **Fallzahl**: richtig, falsch, korrekte und unnötige Enthaltung, je Aufgabe.
+- **Korrelationsart** und **Fallzahl**: richtig, falsch, korrekte und unnötige Enthaltung, je Aufgabe, nur bei den K-Fällen.
+  Für die Fallzahl gilt dieselbe Reihenfolge wie in der Anweisung: Zahl zu genau diesem Ergebnis oder dieser Gruppe, sonst die endgültige
+  ausgewertete Stichprobe. Enthaltung ist nur richtig, wenn beides fehlt.
 - **Skalenrichtung der Aktivität** und **Umpolung**: nur beschreibend. Blutdruck und Messgeräte haben keine Skalenrichtung (`not_applicable`).
 
 ## Erfolg
