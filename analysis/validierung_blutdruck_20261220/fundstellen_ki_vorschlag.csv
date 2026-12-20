@@ -1,0 +1,101 @@
+﻿pmcid;angabe;wert;stelle;verwechslung
+PMC7551167;korrelation;−0.040;T2 R9 C6;
+PMC7551167;korrelationsart;Pearson;P22;
+PMC7551167;fallzahl;62;P11;
+PMC7551167;anderer wert;−0.111;T2 R10 C6;variable
+PMC7551167;anderer wert;0.005;T2 R9 C5;variable
+PMC7551167;anderer wert;−0.107;T2 R9 C4;variable
+PMC7551167;anderer wert;−0.417;T2 R9 C7;variable
+PMC5606041;korrelation;−0.122;P15;
+PMC5606041;korrelationsart;Pearson;P12;
+PMC5606041;fallzahl;151;P14;
+PMC5606041;anderer wert;−0.186;P15;variable
+PMC5606041;anderer wert;−0.198;P15;variable
+PMC5606041;anderer wert;0.192;P15;variable
+PMC5606041;anderer wert;6.40;P19;kennzahl
+PMC6231816;korrelation;−0.24;T1 R32 C4;
+PMC6231816;korrelationsart;Pearson;T1 Fuss;
+PMC6231816;fallzahl;32;T1 R32 C3;
+PMC6231816;anderer wert;−0.34;T1 R33 C4;variable
+PMC6231816;anderer wert;−0.25;T1 R38 C4;variable
+PMC6231816;anderer wert;−0.32;T1 R8 C4;variable
+PMC6231816;anderer wert;0.06;T1 R32 C6;kennzahl
+PMC7386627;korrelation;-.21;T3 R8 C2;
+PMC7386627;korrelationsart;nicht berichtet;nur „bivariate correlations“, P14;
+PMC7386627;fallzahl;85;T3 R9 C2;
+PMC7386627;anderer wert;-.13;T3 R24 C2;messzeitpunkt
+PMC7386627;anderer wert;-.18;T3 R8 C3;variable
+PMC7386627;anderer wert;-.21;T3 R10 C2;variable
+PMC10126246;korrelation;-0.41;T3 R9 C8;
+PMC10126246;korrelationsart;Pearson;P19;
+PMC10126246;fallzahl;122;P2;
+PMC10126246;anderer wert;-0.37;T3 R9 C7;variable
+PMC10126246;anderer wert;-0.12;T3 R10 C8;variable
+PMC10126246;anderer wert;-0.41;T3 R9 C6;variable
+PMC5545202;korrelation;0.030;T5 R13 C2;
+PMC5545202;korrelationsart;Pearson;P15;
+PMC5545202;anderer wert;0.025;T5 R13 C3;gruppe
+PMC5545202;anderer wert;0.021;T5 R13 C4;gruppe
+PMC5545202;anderer wert;-0.014;T5 R13 C5;gruppe
+PMC5545202;anderer wert;-0.030;T5 R14 C2;variable
+PMC12299693;korrelation;−0.1750;T5 R3 C2;
+PMC12299693;korrelationsart;Spearman;P33;
+PMC12299693;fallzahl;56;T5 R1 C1;
+PMC12299693;anderer wert;−0.0733;T6 R3 C2;gruppe
+PMC12299693;anderer wert;−0.0639;T5 R3 C3;variable
+PMC12299693;anderer wert;−0.1821;T5 R4 C2;variable
+PMC12299693;anderer wert;0.0561;T5 R3 C4;variable
+PMC11861477;korrelation;0.022;T4 R4 C2;
+PMC11861477;korrelationsart;Spearman;T4 R1 C1;
+PMC11861477;fallzahl;429;P29;
+PMC11861477;anderer wert;0.030;T4 R4 C4;variable
+PMC11861477;anderer wert;0.045;T4 R4 C8;variable
+PMC11861477;anderer wert;0.026;T4 R5 C2;variable
+PMC11861477;anderer wert;0.646;T4 R4 C3;kennzahl
+PMC10792009;korrelation;0.130;T2 R14 C2;
+PMC10792009;korrelationsart;Spearman;T2 R1 C2;
+PMC10792009;fallzahl;109;P15;
+PMC10792009;anderer wert;0.125;T2 R14 C4;gruppe
+PMC10792009;anderer wert;0.108;T2 R14 C6;gruppe
+PMC10792009;anderer wert;0.038;T2 R15 C2;variable
+PMC10792009;anderer wert;0.109;T2 R11 C2;variable
+PMC9914767;korrelation;−0.079;T4 R11 C2;
+PMC9914767;korrelationsart;Pearson;P22;
+PMC9914767;fallzahl;160;T4 R2 C2;
+PMC9914767;anderer wert;−0.016;T4 R11 C4;gruppe
+PMC9914767;anderer wert;−0.001;T4 R12 C2;variable
+PMC9914767;anderer wert;0.318;T4 R11 C3;kennzahl
+PMC3283018;korrelation;−0.20;T5 R5 C2;
+PMC3283018;korrelationsart;Pearson;T5 Titel;
+PMC3283018;fallzahl;97;P2;
+PMC3283018;anderer wert;0.20;P20;textfehler
+PMC3283018;anderer wert;−0.13;T5 R6 C2;variable
+PMC8513823;korrelation;-.014;T5 R2 C3;
+PMC8513823;korrelationsart;Pearson;T5 Titel;
+PMC8513823;fallzahl;36987;T5 Titel;
+PMC8513823;anderer wert;-.040;T5 R2 C4;variable
+PMC8513823;anderer wert;-.050;T5 R2 C2;variable
+PMC13027997;korrelation;−0.02;T2 R9 C3;
+PMC13027997;korrelationsart;Spearman;P34;
+PMC13027997;fallzahl;165;P38;
+PMC13027997;anderer wert;−0.14;T3 R9 C3;gruppe
+PMC13027997;anderer wert;0.07;T2 R9 C6;variable
+PMC13027997;anderer wert;0.846;T2 R9 C2;kennzahl
+PMC10341426;korrelation;0.14;T2 R2 C8;
+PMC10341426;korrelationsart;unklar;P20;
+PMC10341426;fallzahl;124;P1;
+PMC10341426;anderer wert;0.05;T2 R2 C9;variable
+PMC10341426;anderer wert;−0.30;P23;kennzahl
+PMC13429174;anderer wert;−0.38;T2 R5 C2;messzeitpunkt
+PMC13429174;anderer wert;−0.31;T2 R7 C2;messzeitpunkt
+PMC11999803;anderer wert;−0.12;P22;variable
+PMC11999803;anderer wert;−0.18;P22;variable
+PMC11189183;anderer wert;0.06;T4 R3 C3;variable
+PMC11189183;anderer wert;0.15;T4 R4 C3;variable
+PMC11189183;anderer wert;0.067;P25;variable
+PMC11189183;anderer wert;0.157;P25;variable
+PMC5789015;anderer wert;19.445;T1 R5 C4;kennzahl
+PMC11537630;anderer wert;2.46;T2 R4 C2;kennzahl
+PMC11537630;anderer wert;1.30;T2 R4 C7;kennzahl
+PMC13806279;anderer wert;−0.118;T2 R2 C3;kennzahl
+PMC13806279;anderer wert;−1.62;T2 R2 C6;kennzahl

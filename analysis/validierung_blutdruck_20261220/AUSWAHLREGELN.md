@@ -62,4 +62,24 @@ Kenntnis der Vorschläge geprüft hat. Blutdruck ist keine Skala mit Umpolung; d
 
 ## Abweichungen
 
-Keine.
+Nachgetragen nach der Auswahl, vor jedem Modellaufruf. Keine Regel wurde gelockert.
+
+**Auslegungen**
+
+- Bluthochdruck nur als Diagnose ist kein Blutdruckwert: Ausschluss (Rang 64, 82).
+- „Blood pressure“ ohne systolisch oder diastolisch gilt nicht als systolisch: Gruppe O, als strittig markiert (Rang 44, 56).
+- Der Vorrang der Aktivitätsmaße gilt unter den Maßen, für die eine Korrelation gedruckt ist.
+- Korrelationsart „nicht berichtet“, wenn die Arbeit nur „bivariate correlations“ schreibt; „unklar“, wenn sie zwei Verfahren nennt.
+
+**Anders als geplant**
+
+- **Nicht jede Arbeit wurde ganz gelesen.** Arbeiten wurden über die Stellen beurteilt, an denen Aktivität und Blutdruck zusammen vorkommen.
+  Nachdem Gruppe O mit Rang 84 voll war, sortierte `kandidaten_k.py` vor; gelesen wurden nur noch Arbeiten mit Hinweis auf eine gedruckte
+  Korrelation. Einzelne passende Arbeiten können dadurch fehlen. Die Spalte `geprueft` in `studienliste.csv` zeigt je Arbeit, wie beurteilt wurde.
+- Arbeiten mit Kindern oder Jugendlichen im Titel wurden am Titel ausgeschlossen.
+- Rang 57 wurde zuerst übersehen und beim Nachprüfen aufgenommen; dadurch fiel Rang 88 heraus, weil Gruppe O damit voll war.
+- Rang 410 war vorgemerkt und fiel heraus: dieselbe Studie an derselben Hochschule wie Rang 161. Den letzten Platz bekam Rang 434.
+- Die Volltexte wurden auf Vorrat geladen, auch jenseits von Rang 434. Rang 195 war nicht abrufbar. Für PMC7468767 fehlt die Abrufadresse im
+  Protokoll; die Prüfsumme liegt vor.
+- Rang 429 liegt auch im Bestand des Projekts „schlafqualitaet“, nicht in dem des Smartphone-Schlaf-Projekts. Er bleibt deshalb im Satz.
+- Bei zwei Arbeiten ist das Mindestalter nur indirekt belegt (Rang 158 Polizei, Rang 161 Studentinnen); im Vorschlag als strittig vermerkt.
