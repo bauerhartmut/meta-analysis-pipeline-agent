@@ -3,10 +3,10 @@
  "dateien": {
   "anweisung_neutral.md": "4fe77c56944e9933dad013df93de02d14f4ef71abe37d0fe0a54e5a882939bfd",
   "AUSWAHLREGELN.md": "069db4d08767e94d5d6ac5abb2f63a47adc26b54ae3b5a174599bfdc678a83d8",
-  "auswerten.py": "1d9a29610bd93cfd3c01588effbf0e95e6148435db6086b45828ead37c3b5f16",
-  "AUSWERTUNG.md": "314f3e3e95d59ed97cd22374204c4d6ce0cf1aabd2f88f3a3107ebac19b82155",
+  "auswerten.py": "b95b824a26b7af15e32214524978538f94e83aa01e32890d79bc8a69795f3dd6",
+  "AUSWERTUNG.md": "5f16e6dedf42cc261ee60db6a4cb7277b8723dd7574ec2b322deb5f66cf58945",
   "bauen.py": "531c16e4673907d654f73422202107128b6c6426c5aa569478fa64ff56a91a47",
-  "BENCHMARK_PLAN.md": "a2659f6484ed29ffdf9274fc562e4dc340e82b3d071d98e8c37fc35bce2a4fbf",
+  "BENCHMARK_PLAN.md": "7805eb52859313241ad404396658e7651fc4abc3709e6c28477acde3b4893b15",
   "einfrieren.py": "36c534a5eae962bcbdf6ce427ac6c55c455cad0dcd56121f42ac60b1107ecf54",
   "fragen.csv": "1279a20daa30780dfa2eacca3186f658a0264cdabc49bde6cef1e05328649c07",
   "fundstellen_ki_vorschlag.csv": "5a176f733c8073c3338d5573c4034e858dbb746bc5f04daed0166fa0b35036cc",
@@ -20,7 +20,7 @@
   "studienliste.csv": "dc85d940328b11096107581ee5bbf03fe2cb03c0a17655771ae301e3f836e95a",
   "suche.json": "55b0d8b6cc66f7b20b32c45f119090c46434df2994f7a1e5e579ee63d587c7dd",
   "suche.py": "0525bb9cda6e404bcd0512190410a77b933ba30381f7236e2d7361fb968ab535",
-  "test_auswerten.py": "5646968be6bac3b46bfcb8291b27f2438ec0dc70428eeaf64afeaf86a320585c",
+  "test_auswerten.py": "ef693f218faf4caa1aa2e546e3f9508227c2d742a46ef6f76d459706bfdd26de",
   "version2_eingefroren.json": "cb7e29ef66397d00c10c64561be2925eabe26119c775011d3a9430e71182c270"
  }
 }

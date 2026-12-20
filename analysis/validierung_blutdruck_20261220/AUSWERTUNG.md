@@ -17,12 +17,16 @@ Es lief auf keinem echten Volltext und keiner echten Modellantwort. Der Plan ble
 | Fall | Wertung |
 |---|---|
 | Komma statt Punkt, Leerzeichen, anderes Minuszeichen, fehlende führende Null, Sternchen, `r =` | gleicher Wert |
-| andere Nachkommastellen (−0.1 statt −0.10, oder gerundet) | **falsch**, wie im Plan; zusätzlich gezählt als „nur Nachkommastellen weichen ab“ |
+| nur Nullen am Ende weggelassen (−0.1 statt −0.10) | **richtig**; zusätzlich gezählt als „nur Nullen am Ende weggelassen“ |
+| gerundet (−0.33 statt −0.334) oder Nullen angehängt (−0.10 statt −0.1) | **falsch**; zusätzlich gezählt als „nur Nachkommastellen weichen ab“ |
 | nur das Vorzeichen falsch | **falsch**; zusätzlich gezählt als „nur Vorzeichen falsch“ |
 | `found` ohne Zahl, mit mehreren Zahlen oder außerhalb von −1 bis 1 | falsch, sonstiges |
 | Wert steht nirgends im Text | falsch, sonstiges |
 | `not_reported` oder `unclear`, aber mit Wert | Enthaltung; zusätzlich gezählt |
 | leere Datei, kein lesbares JSON, unbekannter Status | technisch, weder Enthaltung noch falscher Wert; bleibt im Nenner |
+
+Die Regel zu den Nullen am Ende gilt nur für Werte des Modells, nicht für den Bogen. Sie kam am 2026-12-20 auf Vorgabe des Nutzers hinzu, vor jedem Modellaufruf.
+Grund: Die Codeprüfung vergleicht Zahlenwerte und hätte −0.1 statt −0.10 bestätigt, während die Auswertung den Wert als falsch gezählt hätte.
 
 ## Fundstelle bei richtigem Wert
 

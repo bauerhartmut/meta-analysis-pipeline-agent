@@ -158,7 +158,9 @@ def test_bogen_wird_versiegelt(satz):
     (antwort(), "richtig", None), (antwort(wert="\u2212,330"), "richtig", None), (antwort(wert=" -0,330** "), "richtig", None),
     (antwort(ort=None), "richtig", "ohne Beleg"), (antwort(ort="T9 R1 C1"), "richtig", "ohne Beleg"), (antwort(ort="T1 R3 C4"), "richtig", "ohne Beleg"),
     (antwort(ort="T1 R2 C2"), a.ART_OFFEN, "richtiger Wert, andere Fundstelle"), (antwort(ort="P2"), a.ART_OFFEN, "richtiger Wert, andere Fundstelle"),
-    (antwort(wert="0.330"), "falsch, sonstiges", "nur Vorzeichen falsch"), (antwort(wert="-0.33"), "falsch, sonstiges", "nur Nachkommastellen weichen ab"),
+    (antwort(wert="0.330"), "falsch, sonstiges", "nur Vorzeichen falsch"), (antwort(wert="-0.33"), "richtig", "nur Nullen am Ende weggelassen"), (antwort(wert="-0.33", ort=None), "richtig", "ohne Beleg"),
+    (antwort(wert="-0.33", ort="T1 R2 C2"), a.ART_OFFEN, "richtiger Wert, andere Fundstelle"), (antwort(wert="0.33"), "falsch, sonstiges", "nur Vorzeichen falsch"),
+    (antwort(wert="-0.3"), "falsch, sonstiges", "nur Nachkommastellen weichen ab"), (antwort(wert="-0.3300"), "falsch, sonstiges", "nur Nachkommastellen weichen ab"),
     (antwort(wert="0.77", ort="T1 R2 C4"), a.ART_OFFEN, None), (antwort(wert="0.4747"), "falsch, sonstiges", "Wert steht nicht im Text"), (antwort(wert="1.80"), "falsch, sonstiges", "außerhalb von -1 bis 1"),
     (antwort(wert=None), "falsch, sonstiges", "kein einzelner lesbarer Wert"), (antwort(wert="-0.330 / 0.77"), "falsch, sonstiges", "kein einzelner lesbarer Wert"),
     (STILL, "unnötige Enthaltung", None), (antwort("unclear", grund="-0.330 or 0.77"), "unnötige Enthaltung", None), (antwort("not_reported", trotzdem="-0.330"), "unnötige Enthaltung", "Enthaltung nennt trotzdem einen Wert"),
@@ -166,6 +168,24 @@ def test_bogen_wird_versiegelt(satz):
 def test_jede_antwort_hat_genau_eine_klasse(satz, text, klasse, merkmal):
     e = satz.fall(text)
     assert e["klasse"] == klasse and (merkmal in e["merkmale"] if merkmal else not e["merkmale"])
+
+
+@pytest.mark.parametrize("ist, gedruckt, fehlt", [("-0.33", "-0.330", True), ("0.5", "0.500", True), ("0", "0.00", True), ("1", "1.0", True), ("-0.33", "-0.334", False), ("-0.33", "-0.3301", False), ("-0.3", "-0.330", False),
+                                                  ("-0.330", "-0.33", False), ("0.33", "-0.330", False), ("-0.330", "-0.330", False), ("1", "10", False), ("0", "0.05", False)])
+def test_nur_weggelassene_nullen_gelten_als_gleich(ist, gedruckt, fehlt):
+    assert a.endnull_fehlt(ist, gedruckt) is fehlt
+
+
+def test_echte_rundung_bleibt_falsch(tmp_path):
+    s = Satz(tmp_path, r="-0.334")
+    for nr in (1, 2):
+        s.bogen(nr=nr, korrelation="-0.334")
+    x = s.fall(antwort(wert="-0.33"))
+    assert x["klasse"] == a.SONSTIGES and "nur Nachkommastellen weichen ab" in x["merkmale"] and x["codepruefung"] == a.codepruefung.NEIN
+
+
+def test_weggelassene_null_bei_fremdem_wert_geht_an_den_menschen(tmp_path):
+    assert Satz(tmp_path, doppelt="0.120").fall(antwort(wert="0.12", ort="T1 R3 C2"))["klasse"] == a.ART_OFFEN
 
 
 def test_json_zahl_behaelt_ihre_nachkommastellen(satz):
@@ -182,6 +202,8 @@ def test_unklar_zaehlt_nur_bei_den_ausnahmen_und_nur_mit_nennung(satz):
     assert satz.fall(beide, unklar_erlaubt={"ERFUNDEN1": "beide vorzeichen"})["klasse"] == "richtig"
     assert satz.fall(einer, unklar_erlaubt={"ERFUNDEN1": "beide vorzeichen"})["klasse"] == "unnötige Enthaltung"
     assert satz.fall(einer, unklar_erlaubt={"ERFUNDEN1": "wert"})["klasse"] == "richtig"
+    assert satz.fall(antwort("unclear", grund="-0.33 or 0.33"), unklar_erlaubt={"ERFUNDEN1": "beide vorzeichen"})["klasse"] == "richtig"
+    assert satz.fall(antwort("unclear", grund="-0.3"), unklar_erlaubt={"ERFUNDEN1": "wert"})["klasse"] == "unnötige Enthaltung"
     assert satz.fall(antwort("not_reported", grund="-0.330"), unklar_erlaubt={"ERFUNDEN1": "wert"})["klasse"] == "unnötige Enthaltung"
     assert satz.fall(beide, "ERFUNDEN2", unklar_erlaubt={"ERFUNDEN1": "wert"})["klasse"] == "unnötige Enthaltung"
 
@@ -299,9 +321,16 @@ def test_echte_codepruefung_laeuft_mit(satz):
     assert e["ERFUNDEN2"]["v2"]["codepruefung"] == a.codepruefung.JA and e["ERFUNDEN1"]["v2"]["codepruefung"] == a.codepruefung.NEIN
 
 
-def test_strenger_als_die_codepruefung_bei_nachkommastellen(satz):
-    """Bekannte Folge des Plans: Eine weggelassene Endnull ist falsch, die Codepruefung sieht aber denselben Zahlenwert. Dann scheitert Punkt 3."""
+def test_weggelassene_null_laesst_punkt_3_nicht_scheitern(satz):
     e = satz.lauf({"ERFUNDEN1": antwort(wert="-0.33")})
+    x = e["faelle"]["ERFUNDEN1"]["v2"]
+    assert x["klasse"] == "richtig" and x["codepruefung"] == a.codepruefung.JA and "3" not in verfehlt(e)
+    assert e["kennzahlen"]["v2"]["merkmale"] == {"nur Nullen am Ende weggelassen": 1}
+
+
+def test_angehaengte_null_bleibt_falsch_und_kann_bestaetigt_werden(satz):
+    """Bekannte Folge: -0.3300 statt -0.330 behauptet mehr Genauigkeit als gedruckt. Die Codepruefung sieht denselben Zahlenwert."""
+    e = satz.lauf({"ERFUNDEN1": antwort(wert="-0.3300")})
     x = e["faelle"]["ERFUNDEN1"]["v2"]
     assert x["klasse"] == a.SONSTIGES and x["codepruefung"] == a.codepruefung.JA and "3" in verfehlt(e)
 

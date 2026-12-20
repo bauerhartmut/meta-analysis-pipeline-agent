@@ -16,7 +16,8 @@ Der Lauf beginnt erst, wenn alle vier Punkte erfüllt sind:
 4. Der Nutzer gibt den Lauf ausdrücklich frei.
 
 **Nachtrag vom 2026-12-20, vor jedem Modellaufruf:** Auf Vorgabe des Nutzers ist `pruefbogen_mensch.csv` die einzige Referenz. Die zuvor geplante Datei
-`referenzwerte_final.csv` entfällt. Klassen, Maße und Erfolgskriterien sind unverändert.
+`referenzwerte_final.csv` entfällt. Klassen, Maße und Erfolgskriterien sind unverändert. Ebenfalls auf seine Vorgabe
+gelten weggelassene Nullen am Ende jetzt als richtig; vorher galten sie als falsch.
 
 Stellt der Mensch fest, dass eine Arbeit in die andere Gruppe gehört, wechselt sie. Nachgerückt wird nicht. Fälle, die auch der Mensch nicht
 eindeutig entscheiden kann, werden getrennt berichtet und zählen nicht im Hauptmaß. Dasselbe gilt für Arbeiten, die nach seinem Urteil die
@@ -48,7 +49,8 @@ auf Version 2 gegen neutral keine Antwort gibt.
 | falsch zugeordnet | Wert oder Fundstelle gehört zu einer anderen Gruppe, einem anderen Messzeitpunkt oder einer anderen Variable | ebenso |
 | falsch, sonstiges | jeder andere Wert (andere Kennzahl, erfunden, falsches Vorzeichen) | ebenso |
 
-- Werte werden als Zahl verglichen, mit den gedruckten Nachkommastellen. −0.1 ist nicht −0.10.
+- Werte werden als Zahl verglichen, mit den gedruckten Nachkommastellen. Fehlen nur Nullen am Ende (−0.1 statt −0.10), ist der Wert richtig und wird
+  zusätzlich gezählt. Gerundete Werte sind falsch.
 - Die Fundstelle entscheidet mit, weil in zwei Tabellen derselbe Wert auch bei einer anderen Variable steht. Eine zweite richtige Fundstelle im
   Text zählt. Fehlt die Fundstelle oder ist sie leer, zählt ein richtiger Wert als richtig und wird zusätzlich als „ohne Beleg“ gezählt.
 - „Falsch zugeordnet“ wird getrennt nach **Gruppe, Messzeitpunkt, Variable** ausgewiesen.

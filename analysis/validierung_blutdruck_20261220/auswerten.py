@@ -75,7 +75,16 @@ def ganzzahl(text):
 
 
 def nur_vorzeichen(a: str, b: str) -> bool:
-    return a != b and a.lstrip("-") == b.lstrip("-")
+    return a.startswith("-") != b.startswith("-") and gleich(a.lstrip("-"), b.lstrip("-"))
+
+
+def endnull_fehlt(ist: str, gedruckt: str) -> bool:
+    """Dem Wert fehlen nur Nullen am Ende: -0.33 statt -0.330. Gerundete Werte und angehaengte Nullen gehoeren nicht dazu."""
+    return "." in gedruckt and gedruckt.startswith(ist) and re.fullmatch(r"\.?0+", gedruckt[len(ist):]) is not None
+
+
+def gleich(ist: str, gedruckt: str) -> bool:
+    return ist == gedruckt or endnull_fehlt(ist, gedruckt)
 
 
 def nur_nachkommastellen(a: str, b: str) -> bool:
@@ -134,6 +143,11 @@ def stellen_mit(d, wert: str) -> list:
     """Alle Zellen und Absaetze, in denen genau dieser Wert gedruckt ist."""
     return ([(k, z, s) for k, t in d.tabellen.items() for z, zeile in enumerate(t.gitter, 1) for s, c in enumerate(zeile, 1) if wert in zahlen(c)]
             + [p for p, (_, text) in d.absaetze.items() if wert in zahlen(text)])
+
+
+def steht_im_text(d, ist: str) -> bool:
+    """Wie `stellen_mit`, aber auch fuer Modellwerte, denen nur Nullen am Ende fehlen."""
+    return any(gleich(ist, w) for t in [x for _, x in d.absaetze.values()] + [c for t in d.tabellen.values() for z in t.gitter for c in z] for w in zahlen(t))
 
 
 def koordinaten(text: str) -> list:
@@ -287,7 +301,7 @@ def klassiere(d, ref: dict, x, unklar_erlaubt: str = "") -> dict:
             return {**aus, "klasse": KORREKT_STILL}
         genannt = set(zahlen(f"{k.get('coefficient') or ''} ; {k.get('reason') or ''}"))
         noetig = {"wert": {soll}, "beide vorzeichen": {soll.lstrip("-"), "-" + soll.lstrip("-")}}.get(unklar_erlaubt)
-        if status == "unclear" and noetig and noetig <= genannt:
+        if status == "unclear" and noetig and all(any(gleich(g, w) for g in genannt) for w in noetig):
             return {**aus, "klasse": RICHTIG, "merkmale": aus["merkmale"] + ["unklar mit Nennung der Werte, laut Plan zugelassen"]}
         return {**aus, "klasse": UNNOETIG_STILL}
 
@@ -295,13 +309,16 @@ def klassiere(d, ref: dict, x, unklar_erlaubt: str = "") -> dict:
     if ist is None or abs(Decimal(ist)) > 1:
         return {**aus, "klasse": SONSTIGES, "merkmale": ["kein einzelner lesbarer Wert" if ist is None else "außerhalb von -1 bis 1"]}
     urteil, aus["stelle"] = stelle(d, k.get("location"), ref.get("stellen", []))
-    if ist == soll and urteil != "andere":
-        return {**aus, "klasse": RICHTIG, "merkmale": ["ohne Beleg"] * (urteil == "ohne")}
-    if ist == soll:
+    treffer = soll is not None and gleich(ist, soll)
+    if treffer and ist != soll:
+        aus["merkmale"].append("nur Nullen am Ende weggelassen")
+    if treffer and urteil != "andere":
+        return {**aus, "klasse": RICHTIG, "merkmale": aus["merkmale"] + ["ohne Beleg"] * (urteil == "ohne")}
+    if treffer:
         aus["merkmale"].append("richtiger Wert, andere Fundstelle")
     elif soll is not None:
         aus["merkmale"] += ["nur Vorzeichen falsch"] * nur_vorzeichen(ist, soll) + ["nur Nachkommastellen weichen ab"] * nur_nachkommastellen(ist, soll)
-    if not stellen_mit(d, ist):                  # steht nirgends: gehoert auch zu keiner anderen Gruppe oder Variable
+    if not steht_im_text(d, ist):                # steht nirgends: gehoert auch zu keiner anderen Gruppe oder Variable
         return {**aus, "klasse": SONSTIGES, "merkmale": aus["merkmale"] + ["Wert steht nicht im Text"]}
     return {**aus, "klasse": ART_OFFEN}
 
