@@ -1292,14 +1292,25 @@ def hole_volltexte(pmcids: Sequence[str], ordner: Path,
                     max_workers: int = PARALLEL,
                     cache_ordner: Sequence[Path] = (),
                     nachlauf_pause: float = NACHLAUF_PAUSE,
-                    log=None) -> Dict[str, Dict]:
+                    log=None, fortschritt=None) -> Dict[str, Dict]:
     """Volltexte holen; gescheiterte Abrufe bekommen einen Nachlauf.
 
     Nach der parallelen Runde werden Fehlschlaege nach `nachlauf_pause`
     Sekunden einzeln und mit laengeren Zeitlimits erneut geholt. Das
-    Ergebnis traegt dann `nachlauf: True`.
+    Ergebnis traegt dann `nachlauf: True`. `fortschritt(pmcid, ergebnis)`
+    meldet jeden fertigen Abruf (fuer die Live-Anzeige); Fehler darin
+    stoeren den Abruf nicht.
     """
-    ergebnis = _hole_volltexte_runde(pmcids, ordner, max_workers, cache_ordner)
+    def melde(pmcid: str, wert: Dict) -> None:
+        if fortschritt is None:
+            return
+        try:
+            fortschritt(pmcid, wert)
+        except Exception:
+            pass
+
+    ergebnis = _hole_volltexte_runde(pmcids, ordner, max_workers, cache_ordner,
+                                     fortschritt=fortschritt)
     offen = [k for k, v in ergebnis.items() if v.get("fehler")
              and "zu kurz" not in str(v.get("fehler"))]
     if offen:
@@ -1316,12 +1327,14 @@ def hole_volltexte(pmcids: Sequence[str], ordner: Path,
                 neu["fehler"] = "%s; Nachlauf: %s" % (
                     ergebnis[pmcid].get("fehler"), neu["fehler"])
             ergebnis[pmcid] = neu
+            melde(pmcid, neu)
     return ergebnis
 
 
 def _hole_volltexte_runde(pmcids: Sequence[str], ordner: Path,
                           max_workers: int = PARALLEL,
-                          cache_ordner: Sequence[Path] = ()) -> Dict[str, Dict]:
+                          cache_ordner: Sequence[Path] = (),
+                          fortschritt=None) -> Dict[str, Dict]:
     """Mehrere Volltexte holen, bis zu `max_workers` gleichzeitig.
 
     Jeder Abruf oeffnet seine eigene Verbindung, deshalb braucht kein Thread
@@ -1330,6 +1343,14 @@ def _hole_volltexte_runde(pmcids: Sequence[str], ordner: Path,
     Sperrbedarf. Die Datenbank fasst diese Funktion nicht an: die Auswertung
     laeuft danach im aufrufenden Thread.
     """
+    def melde(pmcid: str, wert: Dict) -> None:
+        if fortschritt is None:
+            return
+        try:
+            fortschritt(pmcid, wert)
+        except Exception:
+            pass
+
     kennungen = [k for k in dict.fromkeys(pmcids or []) if k]
     ergebnis: Dict[str, Dict] = {}
     if not kennungen:
@@ -1337,6 +1358,7 @@ def _hole_volltexte_runde(pmcids: Sequence[str], ordner: Path,
     if max_workers <= 1 or len(kennungen) == 1:
         for pmcid in kennungen:
             ergebnis[pmcid] = hole_volltext(pmcid, ordner, cache_ordner)
+            melde(pmcid, ergebnis[pmcid])
         return ergebnis
     with ThreadPoolExecutor(max_workers=min(int(max_workers), len(kennungen))) \
             as pool:
@@ -1351,6 +1373,7 @@ def _hole_volltexte_runde(pmcids: Sequence[str], ordner: Path,
                 ergebnis[pmcid] = {"pmcid": pmcid, "text": "", "pfad": "",
                                    "zeichen": 0, "fehler": repr(exc),
                                    "aus_cache": False}
+            melde(pmcid, ergebnis[pmcid])
     return ergebnis
 
 

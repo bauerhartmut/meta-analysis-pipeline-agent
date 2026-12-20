@@ -2116,7 +2116,8 @@ async def run_autonomous_meta_analysis(
         arbeitsverzeichnis, max_studien: int = 8,
         mit_modell: bool = True, mit_r: bool = True,
         modus: str = "autonom", review_port: int = 8765,
-        llm=None, log=print, suchstrategie: Optional[dict] = None) -> Dict:
+        llm=None, log=print, suchstrategie: Optional[dict] = None,
+        live=None) -> Dict:
     """Vollstaendige Metaanalyse, autonom oder mit menschlicher Pruefung.
 
     `pico` traegt die vier PICO-Felder; alles Weitere (zwei Suchabfragen,
@@ -2152,6 +2153,13 @@ async def run_autonomous_meta_analysis(
     review.setze_status(db, topic, review.STATUS_LAEUFT,
                         "Modus %s, hoechstens %d Studien einschliessen"
                         % (modus, int(max_studien)))
+    if live is not None:
+        try:
+            live.setze_auftrag(thema=topic, pico=pico)
+            live.phase("Suche und Screening",
+                       "Suchabfrage und Screening (Titel/Abstract)")
+        except Exception:
+            pass
 
     if mit_modell and llm is None:
         from ..llm.engine import LLMEngine
@@ -2293,9 +2301,25 @@ async def run_autonomous_meta_analysis(
     fremde_caches = sorted(p for p in verzeichnis.parent.glob("*/fulltext")
                            if p.resolve() != volltexte.resolve())
     log("Volltexte: %d zu laden" % len(zu_laden))
+    if live is not None:
+        try:
+            live.starte_holen([{"pmcid": e.get("pmcid") or "",
+                                "titel": e.get("title") or "",
+                                "jahr": e.get("year")} for e in zu_laden])
+        except Exception:
+            pass
+    hole_kwargs = {}
+    if live is not None:
+        def _volltext_gemeldet(pmcid: str, ergebnis: dict) -> None:
+            daten = ergebnis or {}
+            live.volltext_geholt(
+                pmcid, not daten.get("fehler"),
+                grund=str(daten.get("fehler") or ""),
+                aus_cache=bool(daten.get("aus_cache")))
+        hole_kwargs["fortschritt"] = _volltext_gemeldet
     geholt_alle = literature.hole_volltexte(
         [e.get("pmcid") or "" for e in zu_laden], volltexte,
-        cache_ordner=fremde_caches, log=log)
+        cache_ordner=fremde_caches, log=log, **hole_kwargs)
     herkunft = {}
     for g in geholt_alle.values():
         k = ("nachlauf" if g.get("nachlauf") and not g.get("fehler")
@@ -2419,10 +2443,30 @@ async def run_autonomous_meta_analysis(
 
         klasse = _extractor_klasse()
         log("Doppellektuere: %d Studien zu lesen" % len(gewaehlt))
+        llm_lesen = llm
+        if live is not None:
+            try:
+                from .agent_live import LiveLLM
+
+                live.starte_lesen([{"pmcid": k.get("pmcid") or "",
+                                    "titel": k.get("title") or "",
+                                    "jahr": k.get("year")} for k in gewaehlt])
+                llm_lesen = LiveLLM(llm, live)
+            except Exception:
+                llm_lesen = llm
         for kandidat in gewaehlt:
             pmcid = kandidat["pmcid"]
             text_id, source_id, text, abschnitte, lese, herkunft = \
                 _vorbereiten(db, kandidat, volltexte, begriffe)
+            if live is not None:
+                try:
+                    live.oeffne_studie(pmcid, text_id,
+                                       titel=kandidat.get("title") or "",
+                                       jahr=kandidat.get("year"),
+                                       zeichen=len(text), lesezeichen=len(lese),
+                                       leseherkunft=herkunft)
+                except Exception:
+                    pass
             studien_id = "STUDY-%s" % pmcid
             register_study(db, studien_id,
                            first_publication_doi=kandidat.get("doi") or "",
@@ -2444,7 +2488,7 @@ async def run_autonomous_meta_analysis(
             fehler = ""
             for versuch in (1, 2):
                 vorher = LLMEngine.get_stats()["total_calls"]
-                leser = klasse(llm, db, double_pass=True)
+                leser = klasse(llm_lesen, db, double_pass=True)
                 try:
                     await leser.extract(source_id, lese, topic=topic,
                                         sections=abschnitte,
@@ -2462,6 +2506,12 @@ async def run_autonomous_meta_analysis(
                     log("%s: Wiederholung nach %s" % (pmcid, fehler))
                     fehler = ""
             zeilen = db.get_study_effects(source_id=source_id) or []
+            if live is not None:
+                try:
+                    live.schliesse_studie(pmcid, zeilen, aufrufe=aufrufe,
+                                          fehler=fehler)
+                except Exception:
+                    pass
             bericht_lesung.append({
                 "pmcid": pmcid, "doi": kandidat.get("doi") or "",
                 "jahr": kandidat.get("year"), "titel": kandidat.get("title"),
@@ -2506,6 +2556,12 @@ async def run_autonomous_meta_analysis(
                                             eintrag.get("outcome")))
     # Armpruefung genau einmal: der Mensch sieht dasselbe Ergebnis, das
     # spaeter in den Pool geht.
+    if live is not None:
+        try:
+            live.phase("Gate und Validierung",
+                       "Zitate, Arme und Zielzeilen werden geprüft")
+        except Exception:
+            pass
     vorpruefung = await pruefe_zeilen(db, topic, begriffe, quellen, llm=llm,
                                       pico=pico, log=log)
     gemeinsam = {"topic": topic, "forschungsfrage": forschungsfrage,

@@ -1708,6 +1708,16 @@ def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
     port = freier_port()
     status["review_url"] = ""
 
+    # Live-Bild fuer das Agent-Fenster: der Lauf schreibt Fortschritt und
+    # Modellantworten nach berichte/agent_live.json, die Oberflaeche liest es.
+    from .agent_live import AgentLive
+
+    live = AgentLive(
+        lauf_dir, lauf_id=str(status.get("lauf_id") or ""),
+        thema=projekt.get("these") or "", pico=projekt.get("pico") or {},
+        modell=str((status.get("konfiguration") or {}).get("modell") or ""),
+        modus=modus)
+
     def log(text: str) -> None:
         _log(status, text)
         zeile = str(text)
@@ -1716,26 +1726,40 @@ def _such_lauf(projekt: dict, lauf_dir: Path, status: dict) -> dict:
             status["zustand"] = "wartet"
             status["review_url"] = "http://127.0.0.1:%d/" % port
             status["schritt"] = "Review"
+            live.phase("Review", "Wartet auf deine Prüfung in der Review-Workbench")
+            live.zustand("wartet")
         elif "Hybrid: Zwischenstand" in zeile:
             status["schritt"] = "Review vorbereitet"
+            live.phase("Review", "Review wird vorbereitet")
+        else:
+            live.notiz(zeile)
 
     status["schritt"] = "Suche und Screening"
     _log(status, "Suchlauf: Europe PMC, hoechstens %d Studien"
          % int(projekt.get("max_studien") or 8))
     frage, pico_fuer_lauf, strategie = _strategie_fuer_lauf(
         projekt, mit_modell=mit_modell, llm=llm, status=status)
+    live.setze_auftrag(thema=frage, pico=pico_fuer_lauf)
     if strategie.get("query"):
         _log(status, "Verbindliche Abfrage aus der Vorschau: %s"
              % strategie["query"])
-    ergebnis = asyncio.run(run_autonomous_meta_analysis(
-        frage, pico_fuer_lauf,
-        lauf_dir, max_studien=int(projekt.get("max_studien") or 8),
-        mit_modell=mit_modell,
-        mit_r=bool(schritte.get("r_metafor_abgleich")), modus=modus,
-        review_port=port, llm=llm, log=log,
-        suchstrategie=strategie or None))
+    try:
+        ergebnis = asyncio.run(run_autonomous_meta_analysis(
+            frage, pico_fuer_lauf,
+            lauf_dir, max_studien=int(projekt.get("max_studien") or 8),
+            mit_modell=mit_modell,
+            mit_r=bool(schritte.get("r_metafor_abgleich")), modus=modus,
+            review_port=port, llm=llm, log=log,
+            suchstrategie=strategie or None, live=live))
+    except Exception as exc:
+        live.beende("fehler", "Fehler: %r" % (exc,))
+        raise
     if modus == "hybrid":
         status["review_url"] = "http://127.0.0.1:%d/" % port
+    if (ergebnis or {}).get("status") == "aborted":
+        live.beende("abgebrochen", "Lauf abgebrochen")
+    else:
+        live.beende("fertig", "Lauf abgeschlossen")
     return ergebnis
 
 
@@ -2019,6 +2043,119 @@ async def _upload_lauf_async(projekt: dict, lauf_dir: Path,
     return ergebnis
 
 
+def _agent_live_datei(lauf_ordner: Path) -> Optional[Path]:
+    datei = Path(lauf_ordner) / "berichte" / "agent_live.json"
+    return datei if datei.is_file() else None
+
+
+def agent_live_stand(slug_oder_pfad, basis=None) -> dict:
+    """Live-Bild des Agenten (nur lesend) mit dem Lauf-Status kombiniert.
+
+    Quelle ist `berichte/agent_live.json` des laufenden (oder letzten) Laufs.
+    Fehlt die Datei, bleibt der Stand leer und die Oberflaeche zeigt den
+    Status und das Protokoll aus `lauf_status`.
+    """
+    projekt = lade_projekt(slug_oder_pfad, basis)
+    status = lauf_status(projekt, basis)
+    ordner = Path(str(status.get("lauf_verzeichnis") or ""))
+    datei = _agent_live_datei(ordner) if str(ordner) not in ("", ".") else None
+    if datei is None:
+        # Kein laufender Lauf im Prozess: den letzten Lauf mit Live-Bild nehmen.
+        laeufe = Path(projekt.get("pfad") or "") / "laeufe"
+        kandidaten = sorted(
+            (p for p in laeufe.glob("*/berichte/agent_live.json") if p.is_file()),
+            key=lambda p: p.stat().st_mtime, reverse=True) \
+            if laeufe.is_dir() else []
+        if kandidaten:
+            datei = kandidaten[0]
+            ordner = datei.parents[1]
+    daten: dict = {}
+    if datei is not None:
+        try:
+            roh = json.loads(datei.read_text(encoding="utf-8"))
+            daten = roh if isinstance(roh, dict) else {}
+        except (OSError, ValueError):
+            daten = {}
+    konfig = status.get("konfiguration") or {}
+    lauf = {
+        "lauf_id": status.get("lauf_id") or daten.get("lauf_id") or "",
+        "verzeichnis": str(ordner).replace("\\", "/") if str(ordner) not in ("", ".") else "",
+        "zustand": status.get("zustand") or "leerlauf",
+        "laeuft": bool(status.get("laeuft")),
+        "modus": status.get("modus") or daten.get("modus") or "",
+        "modell": konfig.get("modell") or daten.get("modell") or "",
+        "gestartet": status.get("gestartet") or daten.get("gestartet") or "",
+        "beendet": status.get("beendet") or "",
+        "schritt": status.get("schritt") or daten.get("phase") or "",
+        "fortschritt": status.get("fortschritt") or {},
+        "review_url": status.get("review_url") or "",
+        "logs": list(status.get("logs") or [])[-12:],
+    }
+    daten.setdefault("schema", "agent-live/1")
+    daten["thema"] = daten.get("thema") or projekt.get("these") or ""
+    daten["pico"] = daten.get("pico") or dict(projekt.get("pico") or {})
+    daten.setdefault("studien", [])
+    daten.setdefault("aktuell", {})
+    daten.setdefault("ereignisse", [])
+    daten.setdefault("zaehler", {"aufrufe": 0, "gelesen": 0, "zeilen": 0})
+    if not daten.get("phase"):
+        daten["phase"] = lauf["schritt"] or ""
+    if not daten.get("schritt"):
+        daten["schritt"] = lauf["schritt"] or ""
+    if daten.get("zustand") in (None, "", "laeuft") \
+            and lauf["zustand"] not in (None, "", "laeuft", "leerlauf"):
+        daten["zustand"] = lauf["zustand"]
+    if not daten.get("gestartet"):
+        daten["gestartet"] = lauf["gestartet"]
+    daten["lauf"] = lauf
+    return daten
+
+
+def agent_live_text(slug_oder_pfad, pmcid: str, basis=None) -> dict:
+    """Volltext einer Studie fuer das Agent-Fenster (nur lesend)."""
+    kennung = str(pmcid or "").strip()
+    if not re.fullmatch(r"PMC\d+", kennung):
+        raise ValueError("unbekannte Studie")
+    projekt = lade_projekt(slug_oder_pfad, basis)
+    stand = agent_live_stand(projekt, basis)
+    eintrag = next((s for s in stand.get("studien") or []
+                    if s.get("pmcid") == kennung), None) or {}
+    text_id = str(eintrag.get("text_id") or "")
+    lauf_ordner = Path(str((stand.get("lauf") or {}).get("verzeichnis") or ""))
+    text = ""
+    db_pfad = lauf_ordner / "lauf.db"
+    if db_pfad.is_file():
+        try:
+            import sqlite3
+
+            conn = sqlite3.connect(db_pfad.resolve().as_uri() + "?mode=ro",
+                                   uri=True, timeout=1.0)
+            try:
+                if text_id:
+                    zeile = conn.execute(
+                        "select text from source_texts where id=?",
+                        (text_id,)).fetchone()
+                else:
+                    zeile = conn.execute(
+                        "select text from source_texts where source_id=?",
+                        ("pmc:%s" % kennung,)).fetchone()
+                if zeile and zeile[0]:
+                    text = str(zeile[0])
+            finally:
+                conn.close()
+        except Exception:
+            text = ""
+    if not text:
+        datei = lauf_ordner / "fulltext" / ("%s.txt" % kennung)
+        if datei.is_file():
+            try:
+                text = datei.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                text = ""
+    return {"pmcid": kennung, "text_id": text_id, "text": text,
+            "zeichen": len(text)}
+
+
 def projekt_berichte(slug_oder_pfad, basis=None) -> List[dict]:
     """Berichte und Manuskripte des letzten Laufs (fuer die Ansicht)."""
     projekt = lade_projekt(slug_oder_pfad, basis)
@@ -2068,5 +2205,6 @@ __all__ = [
     "speichere_secrets", "aktiver_provider", "oeffentliche_einstellungen",
     "setze_einstellungen", "modell_fuer", "liste_modelle", "teste_verbindung",
     "wende_provider_an", "freier_port", "starte_lauf", "lauf_status",
+    "agent_live_stand", "agent_live_text",
     "projekt_berichte", "lies_bericht",
 ]

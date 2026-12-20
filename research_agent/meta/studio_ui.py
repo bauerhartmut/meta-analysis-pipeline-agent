@@ -470,6 +470,7 @@ function statusRahmen() {
     </div>
     <div id="st-fehler"></div>
     <div id="st-ergebnis" class="hinweis"></div>
+    <div id="st-agent"></div>
     <div id="st-review"></div>
     <div class="logs" id="logs"></div>`;
   S.logLauf = "";
@@ -539,6 +540,23 @@ function statusAktualisiere(s) {
     : "";
   setzeText("st-ergebnis", ergebnisText);
   $("st-ergebnis").className = ergebnisText ? "hinweis" : "";
+
+  // Agent-Fenster: zeigt waehrend des Laufs, welche Studie offen ist, was
+  // das Modell liest und welche Zitate im Volltext stehen.
+  const kennung = (S.projekt && (S.projekt.pfad || S.projekt.slug)) || s.slug || "";
+  const agentUrl = (z === "laeuft" && kennung)
+    ? "/agent/" + encodeURIComponent(kennung) : "";
+  const agentBox = $("st-agent");
+  if (agentBox && agentBox.dataset.url !== agentUrl) {
+    agentBox.dataset.url = agentUrl;
+    agentBox.innerHTML = agentUrl
+      ? `<div class="hinweis ok">Agent-Fenster: zeigt live die offene Studie,
+           die markierten Zitate und die Lesung des Modells.
+           <a href="${esc(agentUrl)}" target="_blank" rel="noopener">in neuem Tab öffnen</a></div>
+         <div class="iframe-box"><iframe src="${esc(agentUrl)}"
+           title="Agent-Fenster"></iframe></div>`
+      : "";
+  }
 
   // Die Workbench gilt nur waehrend der Pause; danach ist ihr Port zu.
   const url = (z === "wartet") ? (s.review_url || "") : "";
@@ -790,7 +808,8 @@ async function zeigeProjekt(slug) {
       <div class="reihe">
         <button class="btn primary" id="btn-start">Lauf starten</button>
         <span class="hinweis">Der Lauf laeuft im Hintergrund; diese Seite
-          pollt den Status und zeigt bei der Pause die Review-Workbench.</span>
+          pollt den Status und zeigt waehrend des Laufs das Agent-Fenster,
+          bei der Pause die Review-Workbench.</span>
       </div>
       <div id="status"></div>
     </div>
@@ -1187,11 +1206,25 @@ def _handler_klasse(studio: _Studio):
                             schluessel=abfrage.get("provider") or None)))
                     return
                 teile = [t for t in pfad.split("/") if t]
+                if len(teile) == 2 and teile[0] == "agent":
+                    from . import agent_ui
+
+                    self._sende(agent_ui.seite(unquote(teile[1])),
+                                kopf={"Cache-Control": "no-store"})
+                    return
                 if len(teile) >= 3 and teile[0] == "api" and teile[1] == "projekte":
                     kennung = unquote(teile[2])
                     if len(teile) == 3:
                         # Ein fehlender Ordner wird beim Oeffnen angelegt.
                         self._json(_projekt_detail(kennung, basis, anlegen=True))
+                        return
+                    if teile[3] == "agent" and len(teile) == 4:
+                        self._json(projects.agent_live_stand(kennung, basis))
+                        return
+                    if (teile[3] == "agent" and len(teile) == 5
+                            and teile[4] == "text"):
+                        self._json(projects.agent_live_text(
+                            kennung, abfrage.get("pmcid") or "", basis))
                         return
                     if teile[3] == "status":
                         status = projects.lauf_status(kennung, basis)
