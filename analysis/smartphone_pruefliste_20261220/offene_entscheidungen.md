@@ -29,8 +29,8 @@ Stand 2026-12-20. Alle 40 Einträge sind offen. Die Vorschläge stammen von eine
 
 ### zurückstellen (2)
 
-- **S11 PMC12003382** (r = 0.40, n = 527): n = 527 ist belegt (719 ausgefüllt, 192 ausgeschlossen). Aber Table 2 druckt Smartphone addiction 5.77 ± 2.94 (Skala 10 bis 60) und Sleep quality 25.40 ± 7.03 (Skala 0 bis 21). Beides ist auf den genannten Skalen unmöglich. Untereinander getauscht wären sie plausibel; das gemeinsame r bliebe dann 0.40. Belegt ist der Tausch aber nicht, klären können das nur die Autoren.
-- **S13 PMC12450477** (r = 0.248, n = 391): Die Arbeit widerspricht sich bei genau diesen Variablen. SAS-SV je Gruppe: Table 1 37.2 ± 7.2 und 25.7 ± 6.3, Table 3 34.32 ± 8.47 und 28.04 ± 7.93. Die 8.47 ist außerdem unmöglich: Mit Mindestwert 31, gedrucktem Höchstwert 50 und Mittel 34.32 kann die Streuung höchstens etwa 7,2 sein. Schlechter Schlaf bei Süchtigen: im Text 170/187, in Table 3 166/187. PSQI unterscheidet sich zwischen den Gruppen kaum (p = 0.375), was schlecht zu r = 0.248 mit p < 0.001 passt.
+- **S11 PMC12003382** (r = 0.40, n = 527): n = 527 ist belegt (719 ausgefüllt, 192 ausgeschlossen). Aber Table 2 druckt Smartphone addiction 5.77 ± 2.94 (Skala 10 bis 60) und Sleep quality 25.40 ± 7.03 (Skala 0 bis 21). Beides ist auf den genannten Skalen unmöglich. Untereinander getauscht wären sie plausibel; der Wert für Sucht und Schlaf bliebe dann 0.40. Belegt ist der Tausch aber nicht, klären können das nur die Autoren.
+- **S13 PMC12450477** (r = 0.248, n = 391): Die Arbeit widerspricht sich bei genau diesen Variablen. SAS-SV je Gruppe: Table 1 37.2 ± 7.2 und 25.7 ± 6.3, Table 3 34.32 ± 8.47 und 28.04 ± 7.93. Die 8.47 ist außerdem unmöglich: Mit Mindestwert 31, gedrucktem Höchstwert 50 und Mittel 34.32 kann die Streuung höchstens etwa 7,2 sein (Nachrechnung: Wurzel aus (34.32 − 31) × (50 − 34.32) = 7.21). Schlechter Schlaf bei Süchtigen: im Text 170/187, in Table 3 166/187. PSQI unterscheidet sich zwischen den Gruppen kaum (p = 0.375), was schlecht zu r = 0.248 mit p < 0.001 passt.
 
 ### vor Freigabe klären (7)
 
@@ -71,7 +71,7 @@ Hier fehlt nur die Prüfung durch einen Menschen.
 
 ### zurückstellen (3)
 
-- **S14 PMC12513410** (r = 0.126 oder 0.023, n = 89): Zusammenfassung: r = 0.126, p = 0.254. Ergebnisteil: r = 0.023, p = 0.829. Welcher Wert stimmt, geht aus dem Text nicht hervor.
+- **S14 PMC12513410** (r = 0.126 oder 0.023, n = 89): Zusammenfassung: r = 0.126, p = 0.254. Ergebnisteil: r = 0.023, p = 0.829. Welcher Wert stimmt, geht aus dem Text nicht hervor. n = 89 ist aus 106 − 17 errechnet.
 - **PMC12373386** (r = 0.60, n = 321): Table 3 nennt den Wert 'Estimated r'. Wie er geschätzt wurde, steht nicht da. Alter 18 bis 35 in der Zusammenfassung, 18 bis 26 im Methodenteil. Nur Personen mit mindestens 3 Stunden Bildschirmzeit am Tag.
 - **PMC12341427** (r = -0.40, n = 514): Laut Text heißt hoch = schlechterer Schlaf. Dann müsste r bei schlechterem Schlaf positiv sein, gedruckt ist aber -0.40. Korrelationsart nicht genannt.
 

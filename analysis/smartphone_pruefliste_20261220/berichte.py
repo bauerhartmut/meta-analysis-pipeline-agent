@@ -24,9 +24,9 @@ def einzeln(z):
         aus.append(f"- **Satz mit dem Wert:** {q(z['zitat_satz'])}")
     if z["weitere_werte"]:
         aus.append(f"- **Weitere Werte:** `{z['weitere_werte']}`")
-    aus += [f"- **Smartphone:** {z['handy_variable']}. {q(z['handy_beleg'], z['handy_ort'])} Richtung: {q(z['handy_richtung_beleg'])}",
+    aus += [f"- **Smartphone:** {z['handy_variable']}. {q(z['handy_beleg'], z['handy_ort'])} {z['handy_richtung']}: {q(z['handy_richtung_beleg'])}",
             f"- **Schlaf:** {z['schlaf_variable']}. {q(z['schlaf_beleg'], z['schlaf_ort'])}",
-            f"- **Richtung der Schlafskala:** {z['schlaf_richtung']}. {q(z['schlaf_richtung_beleg'])} Umpolung: {z['umpolung']}",
+            f"- **Richtung der Schlafskala:** {z['schlaf_richtung']}. {z['schlaf_richtung_nachweis']}: {q(z['schlaf_richtung_beleg'])} Umpolung: {z['umpolung']}",
             f"- **Korrelationsart:** {z['korrelationsart']}. {q(z['korrelationsart_beleg'], z['korrelationsart_ort'])}",
             f"- **Fallzahl:** {z['n']}, {z['n_bezug']}. {q(z['n_beleg'], z['n_ort'])}",
             f"- **Rückzug, Korrektur, Überschneidung:** {z['status_hinweis']}",
@@ -59,6 +59,11 @@ def schreibe(ordner, vor, offen):
             "Von deinen besonderen Prüfungen gehört nur S11 zu den 22. Alle anderen genannten Studien gehören zu den 18. Sie stehen deshalb in einer eigenen Liste mit denselben Spalten.", "",
             "## Berichtigung", "",
             "Im Abschlussbericht `06_abschlussbericht.md` und in der Lauf-Kopie steht zu PMC11687160, die Skala sei umgekehrt gepolt und das Vorzeichen widersprüchlich. **Das war falsch.** Die Autoren haben die Skala selbst umgepolt. Offen ist dort nur noch die Fallzahl. Die alten Dateien habe ich nicht geändert.", "",
+            "## Skalenrichtung bei den 22", "",
+            *[f"- {t} ({len(m)}): " + (", ".join(m) if "ausdrücklich gedruckt" not in t or "nicht" in t else "alle übrigen")
+              for t in dict.fromkeys(z["schlaf_richtung_nachweis"] for z in vor) for m in [[name(z) for z in vor if z["schlaf_richtung_nachweis"] == t]]], "",
+            "Das betrifft die Schlafskala. Ein Grenzwert wie „PSQI über 5 = schlechter Schlaf“ legt die Richtung nahe, druckt sie aber nicht.", "",
+            "## Überschneidungen", "", "Alle 40 Studien wurden gegen alle 109 gelesenen Volltexte verglichen: Autoren, Ort, Zeitraum und Fallzahl. Auffällige Paare und ihre Bewertung stehen in `ueberschneidungen.json`.", "",
             "## Seitenzahlen", "", "Die Volltexte liegen als XML vor und haben keine Seitenzahlen. Statt einer Seite stehen Tabelle, Zeile, Spalte oder Abschnitt da. Der Seitenbereich des Artikels ist angegeben, soweit vorhanden.", "",
             "## Übersicht: 22 vorgemerkt", "", *uebersicht(vor), "", "## Übersicht: 18 ungeklärt", "", *uebersicht(offen), "",
             "## Die 22 im Einzelnen", "", *[x for z in vor for x in einzeln(z)], "## Die 18 im Einzelnen", "", *[x for z in offen for x in einzeln(z)]]

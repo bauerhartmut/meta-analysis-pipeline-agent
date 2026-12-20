@@ -43,7 +43,25 @@ def saetze(artikel):
                     if q in list(unter.iter("p")) and rw._text(unter.find("title")):
                         ort = f"{kopf} > {rw._text(unter.find('title'))}" if unter is not sec else kopf
                 aus += [(ort, s) for s in rw._saetze(rw._text(q))]
+    for tw in artikel.iter("table-wrap"):       # ganze Tabelle als Beleg, nur fuer Fallzahlen
+        if tw.find(".//table") is not None:
+            aus.append((rw._text(tw.find("label")), rw._text(tw.find(".//table"))))
     return aus
+
+
+def richtung(text, schlaf):
+    """Wie deutlich die Skalenrichtung gedruckt ist."""
+    if text == FEHLT:
+        return "Richtung nicht gedruckt"
+    wort = r"poor|worse|better|bad |greater SA|disorder" if schlaf else r"addict|dependen|risk|severity|tendency|problematic|PSU|SA\b|agree|inclination"
+    ohne = re.sub(r"(?i)or (higher|lower|less|more)|(higher|more|less) than \w+", "", text)
+    if re.search(r"(?i)scores?.*increase.*decreases", text):
+        return "Richtung ausdrücklich gedruckt"
+    if re.search(rf"(?i)(higher|lower|greater|better|worse|increase)[^.]{{0,90}}({wort})", ohne) or re.search(r"(?i)severe difficulty|very poor|terrible to", text):
+        return "Richtung ausdrücklich gedruckt"
+    if re.search(r"(?i)cut-?\s?off|[<>≥]|above|more than|or higher|higher than", text):
+        return "Richtung nur über einen Grenzwert belegt"
+    return "Richtung nicht ausdrücklich gedruckt"
 
 
 def beleg(pmcid, alle, anfang, feld):
@@ -87,8 +105,9 @@ def zelle(pmcid, artikel, tab):
                                  if re.match(rf"{ziffer}(\D|$)", x[0])]
                         if namen:
                             name = f"{spalte} (= {namen[0]})"
-                    if not re.search(r"(?i)sleep|PSQ|SQ|SCI|SD", zeile + name) or not re.search(
-                            r"(?i)phone|SAS|SA\b|PSU|SABAS|SPAS|addiction|Mobile|\(= |Estimated", zeile + name):
+                    schlaf = r"(?i)sleep|PSQ|\bSQI?\b|\bSCI\b|T\d SD\b"
+                    handy = r"(?i)phone|SAS|\bSA\b|\bPSU\b|SABAS|SPAS|Mobile"
+                    if not any(re.search(schlaf, x) and re.search(handy, y) for x, y in ((zeile, name), (name, zeile))) and zeile != "SAS-SV versus PSQI":
                         fehler.append(f"{pmcid}: Zeile/Spalte passt nicht zum Paar: {zeile} / {name}")
                     return f"{nr}, Zeile \"{zeile}\", Spalte \"{name}\"", " | ".join(x for x in z if x), rw._text(tw.find("caption"))
     fehler.append(f"{pmcid}: Zelle nicht gefunden: {tab}")
@@ -136,15 +155,20 @@ def zeile(pmcid):
     fuss = " ".join(rw._text(x) for t in art.iter("table-wrap") if a["tab"] and rw._text(t.find("label")).rstrip(".: ") == a["tab"][0]
                     for x in t.findall("table-wrap-foot"))
     r = a["r"] or d["r_gedruckt"]
-    kern = re.sub(r"^-?0?", "", re.findall(r"-?\d\.\d+", r)[0]).rstrip("0")
-    if a["tab"] and kern not in a["tab"][3]:
+    r = r.replace("−", "-").replace("–", "-")
+    wert = re.findall(r"-?\d\.\d+", r)[0]
+
+    def enthaelt(text):
+        zahlen = re.findall(r"(?<![\d.])-?\d?\.\d+", re.sub(r"(?<=\d),(?=\d)", ".", re.sub("[−–]", "-", text)))
+        return float(wert) in [float(x) for x in zahlen]
+    if a["tab"] and not enthaelt(a["tab"][3]):
         fehler.append(f"{pmcid}: r {r} passt nicht zur Zelle {a['tab'][3]}")
-    if a["satz"] and kern not in satz.replace(",", "."):
+    if a["satz"] and not enthaelt(satz):
         fehler.append(f"{pmcid}: r {r} steht nicht im Satz: {satz[:200]}")
     n = a["n"] or d["n"]
     n_satz, n_ort = beleg(pmcid, alle, a["n_b"], "n")
     if pmcid != "PMC10294134" and not re.search(rf"(?<!\d){n}(?!\d)", n_satz.replace(",", "")) and \
-            not (pmcid == "PMC12513410" or pmcid == "PMC7794119"):
+            pmcid != "PMC12513410":
         fehler.append(f"{pmcid}: n {n} steht nicht im Beleg: {n_satz[:200]}")
     n_art = "steht an der Korrelationstabelle" if a["tab"] and re.search(
         rf"(?i)n\s*=\s*{n}(?!\d)", (zitat_tab + " " + " ".join(rw._text(x) for t in art.iter("table-wrap") if rw._text(t.find("label")).rstrip(".: ") == a["tab"][0]
@@ -165,12 +189,12 @@ def zeile(pmcid):
         "fundstelle": fund + (f"; Satz in: {ort}" if ort else ""), "seite": "nicht bestimmbar (XML ohne Seitenzahlen)" + (f"; Artikel {seiten}" if seiten else ""),
         "zitat_tabelle": zitat_tab, "tabellen_fussnote": fuss, "zitat_satz": "" if satz == FEHLT else satz, "weitere_werte": " ## ".join(weitere),
         "alter_lauf_r_n": f"r {d['original_r']}, n {d['original_n']}" if d["original_r"] is not None else "",
-        "handy_variable": a["h"], "handy_beleg": h, "handy_ort": ho, "handy_richtung_beleg": hr,
+        "handy_variable": a["h"], "handy_beleg": h, "handy_ort": ho, "handy_richtung": richtung(hr, False), "handy_richtung_beleg": hr,
         "schlaf_variable": a["sl"], "schlaf_beleg": sl, "schlaf_ort": so,
         "korrelationsart": a["art"], "korrelationsart_beleg": ar, "korrelationsart_ort": aro,
         "r_gedruckt": r, "vorzeichen": "negativ" if r.startswith("-") else "positiv",
         "n": n, "n_bezug": n_art, "n_beleg": n_satz, "n_ort": n_ort,
-        "schlaf_richtung": a["richtung"], "schlaf_richtung_beleg": sr, "umpolung": a["umpolung"],
+        "schlaf_richtung": a["richtung"], "schlaf_richtung_nachweis": richtung(sr, True), "schlaf_richtung_beleg": sr, "umpolung": a["umpolung"],
         "status_hinweis": ("PubMed: " + ", ".join(ruf) if ruf else "PubMed 2026-12-20: kein Rückzug, keine Korrektur") + (f" | {a['hinweis']}" if a["hinweis"] else ""),
         "probleme": a["probleme"] or "keine gefunden", "ki_vorschlag": a["vorschlag"],
         "mensch_status": "offen", "mensch_r": "", "mensch_n": "", "mensch_name": "", "mensch_datum": "", "mensch_kommentar": ""}

@@ -48,9 +48,14 @@ for datei, soll in daten.items():
         for teil in z["zitat_tabelle"].split(" || ")[-1].split(" | "):
             if teil and glatt(teil) not in roh:
                 fehler.append(f"{p}: Tabellenwert {teil} fehlt im Volltext")
-        for wert in re.findall(r"\d\.\d+", z["r_gedruckt"]):
-            kern = wert[1:].rstrip("0")
-            if kern not in (z["zitat_tabelle"] + z["zitat_satz"] + z["weitere_werte"]).replace(",", "."):
+        belegt = re.sub(r"(?<=\d),(?=\d)", ".", re.sub("[−–]", "-", " ".join((z["zitat_tabelle"], z["zitat_satz"], z["weitere_werte"]))))
+        zahlen = [float(x) for x in re.findall(r"(?<![\d.])-?\d?\.\d+", belegt)]
+        if (z["vorzeichen"] == "negativ") != bool(re.search("[-−–]", z["r_gedruckt"])):
+            fehler.append(f"{p}: Vorzeichen passt nicht zu r")
+        if z["schlaf_richtung"].startswith("hoch =") and z["schlaf_richtung_nachweis"] == "Richtung nicht gedruckt":
+            fehler.append(f"{p}: Skalenrichtung ohne Beleg behauptet")
+        for wert in re.findall(r"-?\d\.\d+", z["r_gedruckt"]):
+            if float(wert) not in zahlen:
                 fehler.append(f"{p}: r {wert} steht in keinem Beleg")
         m = {k: z[k].strip() for k in z if k.startswith("mensch_")}
         if m["mensch_status"] not in ("offen", "freigegeben", "abgelehnt"):

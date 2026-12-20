@@ -1,0 +1,144 @@
+{
+ "verglichen": 109,
+ "paare": [
+  {
+   "paar": [
+    "PMC10624267",
+    "PMC11280214"
+   ],
+   "n": [
+    5075,
+    4670
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "li bo"
+    ],
+    "orte": [],
+    "zeiten": [
+     "September 2022"
+    ]
+   },
+   "bewertung_ki": "ein gemeinsamer Autorenname, andere Hochschulen: keine Überschneidung erkennbar"
+  },
+  {
+   "paar": [
+    "PMC10690946",
+    "PMC13008961"
+   ],
+   "n": [
+    2948,
+    2948
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "li yang",
+     "ye xin"
+    ],
+    "orte": [],
+    "zeiten": []
+   },
+   "bewertung_ki": "gleiche Stichprobe; nur PMC10690946 druckt r, keine Doppelzählung"
+  },
+  {
+   "paar": [
+    "PMC10893754",
+    "PMC13499313"
+   ],
+   "n": [
+    1315,
+    6153
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "li yun"
+    ],
+    "orte": [],
+    "zeiten": []
+   },
+   "bewertung_ki": "nur ein gemeinsamer Autorenname, n 1315 und 6153: keine Überschneidung erkennbar"
+  },
+  {
+   "paar": [
+    "PMC12008721",
+    "PMC12522340"
+   ],
+   "n": [
+    451,
+    451
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "blaak hicham",
+     "haddaouy abdelhadi el",
+     "iziki hayat",
+     "omari fatima el"
+    ],
+    "orte": [
+     "higher institute"
+    ],
+    "zeiten": []
+   },
+   "bewertung_ki": "verdächtig: gleiches Institut, vier gemeinsame Autoren, n 451, 68.7 % Frauen, fast gleiche Quoten, aber andere Erhebungszeit; nur PMC12522340 druckt r"
+  },
+  {
+   "paar": [
+    "PMC12513410",
+    "PMC13222477"
+   ],
+   "n": [
+    89,
+    233
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "adler john r",
+     "muacevic alexander"
+    ],
+    "orte": [],
+    "zeiten": []
+   },
+   "bewertung_ki": "gemeinsame Namen sind Herausgeber der Zeitschrift, keine Autoren"
+  },
+  {
+   "paar": [
+    "PMC12832399",
+    "PMC12900322"
+   ],
+   "n": [
+    7062,
+    2317
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "xiao lishun",
+     "xie yuchen",
+     "yin dehui"
+    ],
+    "orte": [],
+    "zeiten": []
+   },
+   "bewertung_ki": "gleiche Arbeitsgruppe und Universität, Erhebung 2022 und 2025: keine Überschneidung erkennbar"
+  },
+  {
+   "paar": [
+    "PMC13183832",
+    "PMC13635312"
+   ],
+   "n": [
+    1130,
+    1130
+   ],
+   "gemeinsam": {
+    "autoren": [
+     "zhang shiyu"
+    ],
+    "orte": [],
+    "zeiten": [
+     "January 2026"
+    ]
+   },
+   "bewertung_ki": "gleiche Daten: n, Mittelwerte, Streuungen und Korrelationen gleich"
+  }
+ ]
+}
