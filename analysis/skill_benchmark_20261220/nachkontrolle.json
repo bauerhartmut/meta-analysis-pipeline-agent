@@ -1,0 +1,28 @@
+{
+ "neutral": {
+  "zitate": {
+   "woertlich": 171,
+   "Wortlaut anders": 25,
+   "nur Satzzeichen anders": 45
+  },
+  "widerspruch_trotz_richtigem_wert": {
+   "korrelationsart: Zitat steht nicht an der genannten Stelle und nirgends im Text": 6,
+   "beschriftung: Zeile heißt in der Tabelle anders": 2,
+   "messzeitpunkt: gedruckt ist Messung 1, behauptet 1": 1,
+   "wert: in der Zelle steht keine Zahl": 1,
+   "korrelationsart: Pearson kommt im Dokument nicht vor": 1
+  }
+ },
+ "skill": {
+  "zitate": {
+   "woertlich": 150,
+   "nur Satzzeichen anders": 20,
+   "Wortlaut anders": 6
+  },
+  "widerspruch_trotz_richtigem_wert": {
+   "korrelationsart: Zitat steht nicht an der genannten Stelle und nirgends im Text": 6,
+   "beschriftung: Zeile heißt in der Tabelle anders": 2,
+   "wert: in der Zelle steht keine Zahl": 1
+  }
+ }
+}

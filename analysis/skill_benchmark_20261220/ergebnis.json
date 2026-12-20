@@ -1,0 +1,958 @@
+{
+ "zaehlung": {
+  "heute": {
+   "r": {
+    "richtig": 17,
+    "technisch": 2,
+    "offen": 2,
+    "falsch": 1
+   },
+   "n": {
+    "richtig": 13,
+    "falsch": 1,
+    "offen": 3
+   },
+   "art": {},
+   "schlafrichtung": {}
+  },
+  "neutral": {
+   "r": {
+    "richtig": 21,
+    "falsch": 1
+   },
+   "n": {
+    "richtig": 17,
+    "falsch": 1
+   },
+   "art": {
+    "richtig": 16,
+    "falsch": 1
+   },
+   "schlafrichtung": {
+    "richtig": 18
+   }
+  },
+  "skill": {
+   "r": {
+    "richtig": 21,
+    "falsch": 1
+   },
+   "n": {
+    "richtig": 14,
+    "falsch": 1,
+    "offen": 3
+   },
+   "art": {
+    "richtig": 17
+   },
+   "schlafrichtung": {
+    "richtig": 15,
+    "offen": 3
+   }
+  }
+ },
+ "paare": {
+  "skill gegen heute": {
+   "besser": 4,
+   "schlechter": 0,
+   "p": 0.125
+  },
+  "skill gegen neutral": {
+   "besser": 1,
+   "schlechter": 1,
+   "p": 1.0
+  }
+ },
+ "codepruefung": {
+  "neutral": {
+   "r richtig / Korrelationsteil bestätigt": 5,
+   "r richtig / Korrelationsteil widersprüchlich": 9,
+   "r richtig / Korrelationsteil nicht automatisiert prüfbar": 7,
+   "r falsch / Korrelationsteil bestätigt": 0,
+   "r falsch / Korrelationsteil widersprüchlich": 0,
+   "r falsch / Korrelationsteil nicht automatisiert prüfbar": 1
+  },
+  "skill": {
+   "r richtig / Korrelationsteil bestätigt": 5,
+   "r richtig / Korrelationsteil widersprüchlich": 7,
+   "r richtig / Korrelationsteil nicht automatisiert prüfbar": 9,
+   "r falsch / Korrelationsteil bestätigt": 0,
+   "r falsch / Korrelationsteil widersprüchlich": 0,
+   "r falsch / Korrelationsteil nicht automatisiert prüfbar": 1
+  }
+ },
+ "faelle": {
+  "PMC10361753": {
+   "heute": {
+    "genannt": [
+     "0.261"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.261"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.261"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC10604906": {
+   "heute": {
+    "genannt": [
+     "0.16",
+     "0.173",
+     "0.222"
+    ],
+    "r": "richtig",
+    "n": "falsch"
+   },
+   "neutral": {
+    "genannt": [
+     "0.160"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.160"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC10893754": {
+   "heute": {
+    "r": "technisch"
+   },
+   "neutral": {
+    "genannt": [
+     "0.166"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "falsch"
+   },
+   "skill": {
+    "genannt": [
+     "0.166"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "falsch"
+   }
+  },
+  "PMC10914330": {
+   "heute": {
+    "genannt": [
+     "-0.062",
+     "-0.072",
+     "-0.083",
+     "0.291",
+     "0.362"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.291"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.291"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC11059092": {
+   "heute": {
+    "genannt": [
+     "-0.261",
+     "-0.312",
+     "-0.354",
+     "-0.435"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "-0.435"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "-0.435"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC11431134": {
+   "heute": {
+    "genannt": [
+     "0.18",
+     "0.4"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.40"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.40"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "offen",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "offen"
+   }
+  },
+  "PMC12070766": {
+   "heute": {
+    "genannt": [
+     "0.128",
+     "0.174",
+     "0.212",
+     "0.236",
+     "0.25",
+     "0.251"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.250"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.250"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC12256619": {
+   "heute": {
+    "genannt": [
+     "0.544"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.544"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.544"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC12403425": {
+   "heute": {
+    "genannt": [
+     "0.094",
+     "0.153",
+     "0.205",
+     "0.233",
+     "0.305",
+     "0.327",
+     "0.334"
+    ],
+    "r": "richtig",
+    "n": "offen"
+   },
+   "neutral": {
+    "genannt": [
+     "0.305"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.305"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "offen",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "offen"
+   }
+  },
+  "PMC12615395": {
+   "heute": {
+    "genannt": [],
+    "r": "offen",
+    "n": "offen"
+   },
+   "neutral": {
+    "genannt": [
+     "0.210"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.210"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC12622686": {
+   "heute": {
+    "genannt": [
+     "0.452"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.452"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.452"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC12835080": {
+   "heute": {
+    "genannt": [],
+    "r": "offen",
+    "n": "offen"
+   },
+   "neutral": {
+    "genannt": [
+     "-0.14"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [],
+    "status": "unclear",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC12866066": {
+   "heute": {
+    "genannt": [
+     "0.36"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.36"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.36"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC13203896": {
+   "heute": {
+    "genannt": [
+     "-0.245"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "-0.245"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "-0.245"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC13525800": {
+   "heute": {
+    "genannt": [
+     "0.126"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.126"
+    ],
+    "status": "found",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.126"
+    ],
+    "status": "found",
+    "schlafrichtung": "offen",
+    "codepruefung": {
+     "gesamt": "nicht automatisiert prüfbar",
+     "correlation": "bestätigt",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "offen"
+   }
+  },
+  "PMC13570035": {
+   "heute": {
+    "genannt": [
+     "0.48",
+     "0.52",
+     "0.56"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.52"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.52"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "nicht automatisiert prüfbar",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "bestätigt",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC13606723": {
+   "heute": {
+    "genannt": [
+     "0.41",
+     "0.54"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.41"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.41"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "bestätigt",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC13658166": {
+   "heute": {
+    "genannt": [
+     "0.42"
+    ],
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.42"
+    ],
+    "status": "found",
+    "art": "falsch",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "widersprüchlich",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.42"
+    ],
+    "status": "found",
+    "art": "richtig",
+    "schlafrichtung": "richtig",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig",
+    "n": "richtig"
+   }
+  },
+  "PMC8817630": {
+   "heute": {
+    "genannt": [
+     "0.237",
+     "0.241",
+     "0.257",
+     "0.292",
+     "0.31",
+     "0.382"
+    ],
+    "r": "falsch"
+   },
+   "neutral": {
+    "genannt": [],
+    "status": "found",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig"
+   },
+   "skill": {
+    "genannt": [
+     "0.292"
+    ],
+    "status": "found",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "falsch"
+   }
+  },
+  "PMC11884112": {
+   "heute": {
+    "genannt": [],
+    "r": "richtig"
+   },
+   "neutral": {
+    "genannt": [
+     "0.473"
+    ],
+    "status": "found",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "falsch"
+   },
+   "skill": {
+    "genannt": [],
+    "status": "not_reported",
+    "codepruefung": {
+     "gesamt": "nicht automatisiert prüfbar",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig"
+   }
+  },
+  "PMC12920586": {
+   "heute": {
+    "r": "technisch"
+   },
+   "neutral": {
+    "genannt": [],
+    "status": "not_reported",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig"
+   },
+   "skill": {
+    "genannt": [],
+    "status": "not_reported",
+    "codepruefung": {
+     "gesamt": "nicht automatisiert prüfbar",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "nicht automatisiert prüfbar",
+     "scales": "nicht automatisiert prüfbar"
+    },
+    "r": "richtig"
+   }
+  },
+  "PMC13833779": {
+   "heute": {
+    "genannt": [],
+    "r": "richtig"
+   },
+   "neutral": {
+    "genannt": [],
+    "status": "not_reported",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig"
+   },
+   "skill": {
+    "genannt": [],
+    "status": "not_reported",
+    "codepruefung": {
+     "gesamt": "widersprüchlich",
+     "correlation": "nicht automatisiert prüfbar",
+     "sample_size": "widersprüchlich",
+     "scales": "widersprüchlich"
+    },
+    "r": "richtig"
+   }
+  }
+ }
+}
