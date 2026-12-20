@@ -1,0 +1,4938 @@
+{
+ "abfrage": "TITLE_ABS:\"physical activity\" AND TITLE_ABS:\"blood pressure\" AND OPEN_ACCESS:y AND IN_EPMC:y AND LANG:eng AND FIRST_PDATE:[2010-01-01 TO 2026-11-30] AND (LICENSE:\"cc by\" OR LICENSE:\"cc0\") AND (METHODS:pearson OR METHODS:spearman OR ABSTRACT:(correlation OR correlations OR correlated)) NOT PUB_TYPE:\"review\" NOT PUB_TYPE:\"systematic-review\" NOT PUB_TYPE:\"meta-analysis\" NOT PUB_TYPE:\"preprint\" NOT TITLE:protocol",
+ "datum": "2026-12-20",
+ "treffer": 493,
+ "mit_pmcid": 493,
+ "liste": [
+  {
+   "pmcid": "PMC10385901",
+   "pmid": "37512003",
+   "doi": "10.3390/medicina59071191",
+   "title": "The Effect of Ramadan Intermittent Fasting on Food Intake, Anthropometric Indices, and Metabolic Markers among Premenopausal and Postmenopausal Women: A Cross-Sectional Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 1
+  },
+  {
+   "pmcid": "PMC8778312",
+   "pmid": "35056336",
+   "doi": "10.3390/medicina58010028",
+   "title": "Orthostatic Symptoms and Reductions in Cerebral Blood Flow in Long-Haul COVID-19 Patients: Similarities with Myalgic Encephalomyelitis/Chronic Fatigue Syndrome.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 2
+  },
+  {
+   "pmcid": "PMC13448193",
+   "pmid": "42492920",
+   "doi": "10.2196/85339",
+   "title": "Digital Mahjong-Based Cognitive Engagement Intervention for Older Adults: Randomized Controlled Trial.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "JMIR aging",
+   "rang": 3
+  },
+  {
+   "pmcid": "PMC8537969",
+   "pmid": "34684140",
+   "doi": "10.3390/medicina57101103",
+   "title": "The Prevalence of Erectile Dysfunction and Its Association with Cardiovascular Risk Factors in Patients after Myocardial Infarction.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 4
+  },
+  {
+   "pmcid": "PMC12984747",
+   "pmid": "41827522",
+   "doi": "10.3390/healthcare14050568",
+   "title": "Comparison of Different Tests to Assess Cardiorespiratory Capacity in Adult Male Football Players with Intellectual Disability.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 5
+  },
+  {
+   "pmcid": "PMC7551167",
+   "pmid": "32927609",
+   "doi": "10.3390/nu12092750",
+   "title": "Association among Adherence to the Mediterranean Diet, Cardiorespiratory Fitness, Cardiovascular, Obesity, and Anthropometric Variables of Overweight and Obese Middle-Aged and Older Adults.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 6
+  },
+  {
+   "pmcid": "PMC12389375",
+   "pmid": "40871625",
+   "doi": "10.3390/nu17162597",
+   "title": "Association Between Health-Related Behaviors and Health Status and Hydration Status in Polish Adults.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 7
+  },
+  {
+   "pmcid": "PMC5391572",
+   "pmid": "28410579",
+   "doi": "10.1186/s12911-017-0435-3",
+   "title": "Assessing the usability by clinicians of VISION: A hierarchical display of patient-collected physiological information to clinicians.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "BMC medical informatics and decision making",
+   "rang": 8
+  },
+  {
+   "pmcid": "PMC9996853",
+   "pmid": "36890439",
+   "doi": "10.1186/s12872-023-03129-7",
+   "title": "Analysis of status quo and influencing factors for health-promoting lifestyle in the rural populace with high risk of cardiovascular and cerebrovascular diseases.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 9
+  },
+  {
+   "pmcid": "PMC6524382",
+   "pmid": "31003426",
+   "doi": "10.3390/medicina55040111",
+   "title": "The Influence of an Eight-Week Cycloergometer-Based Cardiac Rehabilitation on Serum Antioxidant Status in Men with Coronary Heart Disease: A Prospective Study.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 10
+  },
+  {
+   "pmcid": "PMC10375762",
+   "pmid": "37507659",
+   "doi": "10.1186/s12882-023-03280-5",
+   "title": "Association of age-related declined renal function and osteoporosis based on trabecular bone score in Bushehr Elderly Health (BEH) program.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "BMC nephrology",
+   "rang": 11
+  },
+  {
+   "pmcid": "PMC2831841",
+   "pmid": "20113530",
+   "doi": "10.1186/1471-2296-11-8",
+   "title": "Patient recall of receiving lifestyle advice for overweight and hypertension from their General Practitioner.",
+   "pubYear": "2010",
+   "license": "cc by",
+   "journal": "BMC family practice",
+   "rang": 12
+  },
+  {
+   "pmcid": "PMC8815902",
+   "pmid": "35120179",
+   "doi": "10.1371/journal.pone.0263479",
+   "title": "Blood-derived miRNA levels are not correlated with metabolic or anthropometric parameters in obese pre-diabetic subjects but with systemic inflammation.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 13
+  },
+  {
+   "pmcid": "PMC4229077",
+   "pmid": "25401100",
+   "doi": "10.1155/2014/676235",
+   "title": "Effects of Nitrate Supplementation on Cardiovascular and Autonomic Reactivity in African-American Females.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "ISRN Physiology",
+   "rang": 14
+  },
+  {
+   "pmcid": "PMC11052966",
+   "pmid": "38294621",
+   "doi": "10.1007/s10815-024-03030-y",
+   "title": "The influence of lifestyle and biological factors on semen variability.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of assisted reproduction and genetics",
+   "rang": 15
+  },
+  {
+   "pmcid": "PMC10037417",
+   "pmid": "36901678",
+   "doi": "10.3390/ijerph20054668",
+   "title": "Movement Behavior and Health Outcomes among Sedentary Adults: A Cross-Sectional Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 16
+  },
+  {
+   "pmcid": "PMC8508055",
+   "pmid": "34639495",
+   "doi": "10.3390/ijerph181910190",
+   "title": "Predictors of Arterial Stiffness in Law Enforcement Officers.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 17
+  },
+  {
+   "pmcid": "PMC10620855",
+   "pmid": "37927345",
+   "doi": "10.17179/excli2023-6296",
+   "title": "Risks of obesity and diabetes development in the population of the Ivano-Frankivsk region in Ukraine.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "EXCLI journal",
+   "rang": 18
+  },
+  {
+   "pmcid": "PMC8595277",
+   "pmid": "34803907",
+   "doi": "10.3389/fendo.2021.724873",
+   "title": "Metabolically Abnormal But Normal-Weight Individuals Had a Higher Risk of Type 2 Diabetes Mellitus in a Cohort Study of a Chinese Population.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 19
+  },
+  {
+   "pmcid": "PMC5336240",
+   "pmid": "28257419",
+   "doi": "10.1371/journal.pone.0172890",
+   "title": "Higher levels of physical activity are independently associated with a lower incidence of diabetic retinopathy in Japanese patients with type 2 diabetes: A prospective cohort study, Diabetes Distress and Care Registry at Tenri (DDCRT15).",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 20
+  },
+  {
+   "pmcid": "PMC12985602",
+   "pmid": "41827097",
+   "doi": "10.3390/jcm15051679",
+   "title": "Can Progressive Strength Training Counteract Frailty and Improve Short-Term Autonomic Compensatory Responses During Active Standing Orthostatic Stress? A Pilot Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 21
+  },
+  {
+   "pmcid": "PMC4180351",
+   "pmid": "25217464",
+   "doi": "10.2196/jmir.3340",
+   "title": "A web-based program improves physical activity outcomes in a primary care angina population: randomized controlled trial.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 22
+  },
+  {
+   "pmcid": "PMC6801738",
+   "pmid": "31561424",
+   "doi": "10.3390/ijerph16193596",
+   "title": "The Associations between Mental Well-Being and Adherence to Physical Activity Guidelines in Patients with Cardiovascular Disease: Results from the Scottish Health Survey.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 23
+  },
+  {
+   "pmcid": "PMC13105232",
+   "pmid": "42024557",
+   "doi": "10.2196/81524",
+   "title": "Personalized Smartphone Messaging for Secondary Prevention After Percutaneous Coronary Intervention: Randomized Controlled Trial.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 24
+  },
+  {
+   "pmcid": "PMC11174437",
+   "pmid": "38892547",
+   "doi": "10.3390/nu16111615",
+   "title": "The Impact of Haplotypes of the <i>FTO</i> Gene, Lifestyle, and Dietary Patterns on BMI and Metabolic Syndrome in Polish Young Adult Men.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 25
+  },
+  {
+   "pmcid": "PMC13281225",
+   "pmid": "42338778",
+   "doi": "10.3389/fcogn.2026.1755134",
+   "title": "Examining the associations of self-control with physical fitness, cardiometabolic health, and well-being in young people aged 9-13 years.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in cognition",
+   "rang": 26
+  },
+  {
+   "pmcid": "PMC5606041",
+   "pmid": "29018827",
+   "doi": "10.1155/2017/6232674",
+   "title": "Low Levels of Usual Physical Activity Are Associated with Higher 24 h Blood Pressure in Type 2 Diabetes Mellitus in a Cross-Sectional Study.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "Journal of diabetes research",
+   "rang": 27
+  },
+  {
+   "pmcid": "PMC13429174",
+   "pmid": "42544259",
+   "doi": "10.21542/gcsp.2026.24",
+   "title": "Predicting short-term blood pressure trajectories using lifestyle and behavioural factors: a prospective cohort study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Global cardiology science & practice",
+   "rang": 28
+  },
+  {
+   "pmcid": "PMC3112118",
+   "pmid": "21542910",
+   "doi": "10.1186/1471-2458-11-274",
+   "title": "Volume, patterns, and types of sedentary behavior and cardio-metabolic health in children and adolescents: a cross-sectional study.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 29
+  },
+  {
+   "pmcid": "PMC13052055",
+   "pmid": "41948634",
+   "doi": "10.1002/hsr2.72243",
+   "title": "Stress, Health Behaviors, and Blood Pressure in College Students.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Health science reports",
+   "rang": 30
+  },
+  {
+   "pmcid": "PMC10830845",
+   "pmid": "38304464",
+   "doi": "10.3389/fendo.2024.1292653",
+   "title": "Salivary cardiac-enriched FHL2-interacting protein is associated with higher diastolic-to-systolic-blood pressure ratio, sedentary time and center of pressure displacement in healthy 7-9 years old school-children.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 31
+  },
+  {
+   "pmcid": "PMC7132894",
+   "pmid": "32248841",
+   "doi": "10.1186/s13148-020-00840-6",
+   "title": "DNA methylation age calculators reveal association with diabetic neuropathy in type 1 diabetes.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Clinical epigenetics",
+   "rang": 32
+  },
+  {
+   "pmcid": "PMC10950961",
+   "pmid": "38510349",
+   "doi": "10.3389/fpubh.2024.1338435",
+   "title": "Baseline data and associations between urinary biomarkers of polycyclic aromatic hydrocarbons, blood pressure, hemogram, and lifestyle among wildland firefighters.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 33
+  },
+  {
+   "pmcid": "PMC8399930",
+   "pmid": "34445043",
+   "doi": "10.3390/nu13082883",
+   "title": "Urinary Tartaric Acid, a Biomarker of Wine Intake, Correlates with Lower Total and LDL Cholesterol.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 34
+  },
+  {
+   "pmcid": "PMC8198591",
+   "pmid": "34072554",
+   "doi": "10.3390/ijerph18115858",
+   "title": "The Association of Upper Body Obesity with Insulin Resistance in the Newfoundland Population.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 35
+  },
+  {
+   "pmcid": "PMC9433642",
+   "pmid": "36061539",
+   "doi": "10.3389/fcvm.2022.933972",
+   "title": "Cardiovascular health control in the family health strategy.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 36
+  },
+  {
+   "pmcid": "PMC8899126",
+   "pmid": "35265833",
+   "doi": "10.3389/fspor.2022.800249",
+   "title": "Aging-Related Moderation of the Link Between Compliance With International Physical Activity Recommendations and the Hemodynamic, Structural, and Functional Arterial Status of 3,619 Subjects Aged 3-90 Years.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in sports and active living",
+   "rang": 37
+  },
+  {
+   "pmcid": "PMC6563068",
+   "pmid": "30729733",
+   "doi": "10.1111/ijpo.12512",
+   "title": "Predictors of objectively measured physical activity in 12-month-old infants: A study of linked birth cohort data with electronic health records.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Pediatric obesity",
+   "rang": 38
+  },
+  {
+   "pmcid": "PMC13391423",
+   "pmid": "42495094",
+   "doi": "10.11604/pamj.2026.53.127.45349",
+   "title": "Adherence to medication and gender are associated with uncontrolled hypertension: findings of a cross-sectional study in East-Central Uganda.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "The Pan African medical journal",
+   "rang": 39
+  },
+  {
+   "pmcid": "PMC7468767",
+   "pmid": "32824413",
+   "doi": "10.3390/nu12082471",
+   "title": "Losing Weight after Menopause with Minimal Aerobic Training and Mediterranean Diet.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 40
+  },
+  {
+   "pmcid": "PMC13357189",
+   "pmid": "42445790",
+   "doi": "10.3389/fnut.2026.1805649",
+   "title": "Lower adherence to healthy lifestyle is associated with increased adiposity and cardiovascular risk in youth.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 41
+  },
+  {
+   "pmcid": "PMC6526229",
+   "pmid": "31193345",
+   "doi": "10.1016/j.heliyon.2019.e01566",
+   "title": "Fast food consumption and its associations with heart rate, blood pressure, cognitive function and quality of life. Pilot study.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Heliyon",
+   "rang": 42
+  },
+  {
+   "pmcid": "PMC5198115",
+   "pmid": "27690122",
+   "doi": "10.3390/healthcare4040073",
+   "title": "Effectiveness of a Lifestyle Intervention in Patients with Type 2 Diabetes: The Physical Activity and Nutrition for Diabetes in Alberta (PANDA) Trial.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 43
+  },
+  {
+   "pmcid": "PMC11999803",
+   "pmid": "40248408",
+   "doi": "10.3934/publichealth.2025011",
+   "title": "Reversal for metabolic syndrome criteria following the CHANGE program: What are the driving forces? Results from an intervention community-based study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "AIMS public health",
+   "rang": 44
+  },
+  {
+   "pmcid": "PMC10974713",
+   "pmid": "38542706",
+   "doi": "10.3390/nu16060796",
+   "title": "Associations of Dietary Intake with Cardiovascular Risk in Long-Term \"Plant-Based Eaters\": A Secondary Analysis of a Cross-Sectional Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 45
+  },
+  {
+   "pmcid": "PMC10338052",
+   "pmid": "37448465",
+   "doi": "10.3389/fendo.2023.1193110",
+   "title": "Irisin, in women and men: blood pressure, heart rate, obesity and insulin resistance.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 46
+  },
+  {
+   "pmcid": "PMC11046748",
+   "pmid": "38664804",
+   "doi": "10.1186/s12933-024-02229-8",
+   "title": "Prediction of various insulin resistance indices for the risk of hypertension among military young adults: the CHIEF cohort study, 2014-2020.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Cardiovascular diabetology",
+   "rang": 47
+  },
+  {
+   "pmcid": "PMC12336281",
+   "pmid": "40791286",
+   "doi": "10.1002/hsr2.71141",
+   "title": "A Cross-Sectional Study of the Association of Neck Circumference and Cardiovascular Risk Among Market Women in Ghana.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Health science reports",
+   "rang": 48
+  },
+  {
+   "pmcid": "PMC11979732",
+   "pmid": "40206940",
+   "doi": "10.7759/cureus.80324",
+   "title": "Interrelation Among Anthropometric Indices, Body Composition, Physical Fitness, and Glycated Hemoglobin in a Cohort of Young Female University Students: A Cross-Sectional Study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 49
+  },
+  {
+   "pmcid": "PMC10275610",
+   "pmid": "37332574",
+   "doi": "10.3389/fcvm.2023.1124757",
+   "title": "Prevalence of ideal cardiovascular health and its relationship with relative handgrip strength in rural northeast China.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 50
+  },
+  {
+   "pmcid": "PMC9663430",
+   "pmid": "36376523",
+   "doi": "10.1038/s41598-022-24105-9",
+   "title": "Machine learning based risk prediction for Parkinson's disease with nationwide health screening data.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 51
+  },
+  {
+   "pmcid": "PMC4793648",
+   "pmid": "26980183",
+   "doi": "10.1186/s12966-016-0361-2",
+   "title": "Does duration of physical activity bouts matter for adiposity and metabolic syndrome? A cross-sectional study of older British men.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "The international journal of behavioral nutrition and physical activity",
+   "rang": 52
+  },
+  {
+   "pmcid": "PMC4954735",
+   "pmid": "27409333",
+   "doi": "10.1590/1414-431x20165229",
+   "title": "Does the incremental shuttle walk test require maximal effort in young obese women?",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "Brazilian journal of medical and biological research = Revista brasileira de pesquisas medicas e biologicas",
+   "rang": 53
+  },
+  {
+   "pmcid": "PMC10853428",
+   "pmid": "38344040",
+   "doi": "10.3389/fpubh.2023.1303804",
+   "title": "The influence of extreme thermal stress on the physiological and psychological characteristics of young women who sporadically use the sauna: practical implications for the safe use of the sauna.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 54
+  },
+  {
+   "pmcid": "PMC6918651",
+   "pmid": "31849318",
+   "doi": "10.1186/s12887-019-1855-2",
+   "title": "Active children are less adipose and insulin resistant in early adolescence; evidence from the Mysore Parthenon Cohort.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "BMC pediatrics",
+   "rang": 55
+  },
+  {
+   "pmcid": "PMC11189183",
+   "pmid": "38900755",
+   "doi": "10.1371/journal.pone.0304360",
+   "title": "Relationship between the level of physical activity and body mass index to blood pressure among overweight and obese young adults in the Northern Emirates city: A cross-sectional study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 56
+  },
+  {
+   "pmcid": "PMC5789015",
+   "pmid": "29379137",
+   "doi": "10.1038/s41598-018-20201-x",
+   "title": "Aerobic Exercise for a Duration of 90 min or Longer Per Week may Reduce the Atherogenic Index of Plasma.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 57
+  },
+  {
+   "pmcid": "PMC9655462",
+   "pmid": "36364932",
+   "doi": "10.3390/nu14214671",
+   "title": "A Prospective Study on the Relationship between Iron Supplement Intake, Hemoglobin Concentration, and Risk of Parkinsonism.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 58
+  },
+  {
+   "pmcid": "PMC12270893",
+   "pmid": "40687585",
+   "doi": "10.3389/fendo.2025.1586828",
+   "title": "Using Life's Essential 8 and heavy metal exposure to determine infertility risk in American women: a machine learning prediction model based on the SHAP method.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 59
+  },
+  {
+   "pmcid": "PMC10180957",
+   "pmid": "37432361",
+   "doi": "10.3390/nu15092189",
+   "title": "Waist-to-Height Ratio Is a Stronger Mediator in the Association between DASH Diet and Hypertension: Potential Micro/Macro Nutrients Intake Pathways.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 60
+  },
+  {
+   "pmcid": "PMC11934555",
+   "pmid": "40128675",
+   "doi": "10.1186/s12889-025-22220-6",
+   "title": "Modifiable dementia risk factors in Chilean adults are distinctively associated with social determinants of health. Cross-sectional study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 61
+  },
+  {
+   "pmcid": "PMC7292690",
+   "pmid": "32542156",
+   "doi": "10.7759/cureus.8101",
+   "title": "Impact of a Community-Based Weight Loss Program on Renal Function.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 62
+  },
+  {
+   "pmcid": "PMC11537630",
+   "pmid": "39496004",
+   "doi": "10.1097/md.0000000000040413",
+   "title": "Effects of physical activity on blood pressure and mortality among aged hypertensive patients: A cross-sectional study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Medicine",
+   "rang": 63
+  },
+  {
+   "pmcid": "PMC13161809",
+   "pmid": "42087779",
+   "doi": "10.1017/s1463423626101133",
+   "title": "Assessing knowledge and lifestyle behaviours for hypertension management among adults in urban Ghana: a cross-sectional study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Primary health care research & development",
+   "rang": 64
+  },
+  {
+   "pmcid": "PMC3439347",
+   "pmid": "22695027",
+   "doi": "10.1186/1475-2891-11-41",
+   "title": "Correlation of magnesium intake with metabolic parameters, depression and physical activity in elderly type 2 diabetes patients: a cross-sectional study.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "Nutrition journal",
+   "rang": 65
+  },
+  {
+   "pmcid": "PMC8883975",
+   "pmid": "35225891",
+   "doi": "10.3390/nursrep12010005",
+   "title": "What Is the Relationship between Lifestyle and Frailty Status? Data from the Portuguese Multicentre Descriptive Study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Nursing reports (Pavia, Italy)",
+   "rang": 66
+  },
+  {
+   "pmcid": "PMC13447396",
+   "pmid": "42568642",
+   "doi": "10.1007/s11332-026-01863-x",
+   "title": "Twenty-four-hour movement patterns relate with cardiometabolic health in adults with obesity.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Sport sciences for health",
+   "rang": 67
+  },
+  {
+   "pmcid": "PMC6279844",
+   "pmid": "30547025",
+   "doi": "10.3389/fpubh.2018.00352",
+   "title": "Ideal Cardiovascular Health and Cognitive Test Performance: Testing a Modified Index of Life's Simple 7 Among Older Chinese Adults.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 68
+  },
+  {
+   "pmcid": "PMC8922139",
+   "pmid": "35225819",
+   "doi": "10.2196/32554",
+   "title": "A Smartphone-Based Model of Care to Support Patients With Cardiac Disease Transitioning From Hospital to the Community (TeleClinical Care): Pilot Randomized Controlled Trial.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "JMIR mHealth and uHealth",
+   "rang": 69
+  },
+  {
+   "pmcid": "PMC4111876",
+   "pmid": "25147770",
+   "doi": "10.3402/ijch.v73.23859",
+   "title": "Obesity and obesity-associated cardiometabolic risk factors in indigenous Nenets women from the rural Nenets Autonomous Area and Russian women from Arkhangelsk city.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "International journal of circumpolar health",
+   "rang": 70
+  },
+  {
+   "pmcid": "PMC10530210",
+   "pmid": "37761305",
+   "doi": "10.3390/diagnostics13182938",
+   "title": "The Association of suPAR with Cardiovascular Risk Factors in Young and Healthy Adults.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Diagnostics (Basel, Switzerland)",
+   "rang": 71
+  },
+  {
+   "pmcid": "PMC9608369",
+   "pmid": "36311569",
+   "doi": "10.3389/fpubh.2022.887285",
+   "title": "Prevalence trends of hypertension and influence factors among children and adolescents aged 7-17 years in China, 2011-2015: A serial cross-sectional study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 72
+  },
+  {
+   "pmcid": "PMC5806276",
+   "pmid": "29422041",
+   "doi": "10.1186/s12937-018-0327-0",
+   "title": "Association between empirically derived dietary patterns with blood lipids, fasting blood glucose and blood pressure in adults - the India migration study.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Nutrition journal",
+   "rang": 73
+  },
+  {
+   "pmcid": "PMC3750631",
+   "pmid": "23915140",
+   "doi": "10.1186/1471-2466-13-49",
+   "title": "Reference values for the 6-minute walk test in healthy children and adolescents in Switzerland.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "BMC pulmonary medicine",
+   "rang": 74
+  },
+  {
+   "pmcid": "PMC9100207",
+   "pmid": "35564955",
+   "doi": "10.3390/ijerph19095561",
+   "title": "Effects of Crawling before Walking: Network Interactions and Longitudinal Associations in 7-Year-Old Children.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 75
+  },
+  {
+   "pmcid": "PMC7880281",
+   "pmid": "33436528",
+   "doi": "10.1523/jneurosci.1260-20.2020",
+   "title": "Multimodal Imaging Brain Markers in Early Adolescence Are Linked with a Physically Active Lifestyle.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+   "rang": 76
+  },
+  {
+   "pmcid": "PMC8578885",
+   "pmid": "34777246",
+   "doi": "10.3389/fendo.2021.738570",
+   "title": "Late-Pregnancy Fetal Hypoxia Is Associated With Altered Glucose Metabolism and Adiposity in Young Adult Offspring of Women With Type 1 Diabetes.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 77
+  },
+  {
+   "pmcid": "PMC10292011",
+   "pmid": "37378117",
+   "doi": "10.7759/cureus.39112",
+   "title": "Predictability of the Development of Insulin Resistance Based on the Risk Factors Among Female Medical Students at a Private College in Saudi Arabia.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 78
+  },
+  {
+   "pmcid": "PMC6133272",
+   "pmid": "30204755",
+   "doi": "10.1371/journal.pmed.1002649",
+   "title": "Associations of device-measured physical activity across adolescence with metabolic traits: Prospective cohort study.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "PLoS medicine",
+   "rang": 79
+  },
+  {
+   "pmcid": "PMC3983852",
+   "pmid": "24708760",
+   "doi": "10.1186/1471-2458-14-317",
+   "title": "The influence of lifestyle and gender on sickness absence in Brazilian workers.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 80
+  },
+  {
+   "pmcid": "PMC11466827",
+   "pmid": "39398339",
+   "doi": "10.3389/fendo.2024.1437386",
+   "title": "Associations between cardiovascular health and low thyroid function among US adults: a population-based study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 81
+  },
+  {
+   "pmcid": "PMC8628394",
+   "pmid": "34844564",
+   "doi": "10.1186/s12889-021-12013-y",
+   "title": "Physical inactivity, and its association with hypertension among employees in the district of Colombo.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 82
+  },
+  {
+   "pmcid": "PMC6505487",
+   "pmid": "30506478",
+   "doi": "10.1007/s10484-018-9422-4",
+   "title": "Exploring a 1-Minute Paced Deep-Breathing Measurement of Heart Rate Variability as Part of a Workers' Health Assessment.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Applied psychophysiology and biofeedback",
+   "rang": 83
+  },
+  {
+   "pmcid": "PMC13806279",
+   "pmid": "43092914",
+   "doi": "10.3390/nu18223797",
+   "title": "Physical Activity, Sedentary Behaviour and Nutritional Co-Patterning in Relation to Cardiovascular and Body-Composition Phenotypes in Emerging Adulthood: A Cross-Sectional Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 84
+  },
+  {
+   "pmcid": "PMC10367422",
+   "pmid": "37488472",
+   "doi": "10.1186/s12872-023-03360-2",
+   "title": "Cardiovascular health profiles in adolescents being born term or preterm-results from the EVA-Tyrol study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 85
+  },
+  {
+   "pmcid": "PMC12330285",
+   "pmid": "40777649",
+   "doi": "10.3389/fpubh.2025.1621661",
+   "title": "Relationship between diet, sociodemographic factors, and body composition in students from UNEMI and ESPOCH.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 86
+  },
+  {
+   "pmcid": "PMC9753352",
+   "pmid": "36517881",
+   "doi": "10.1186/s40885-022-00224-3",
+   "title": "Spousal concordance of ideal cardiovascular health metrics: findings from the 2014-2019 Korea National Health and Nutrition Examination Survey.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Clinical hypertension",
+   "rang": 87
+  },
+  {
+   "pmcid": "PMC4567312",
+   "pmid": "26361345",
+   "doi": "10.1371/journal.pone.0137759",
+   "title": "A Comparison of Accelerometer Cut-Points among Individuals with Coronary Artery Disease.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 88
+  },
+  {
+   "pmcid": "PMC9675942",
+   "pmid": "36415391",
+   "doi": "10.7759/cureus.30539",
+   "title": "Prevalence of Obesity and Cardiovascular Risk Factors Among Type 2 Diabetes Mellitus Patients in Al-Khobar, Saudi Arabia.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 89
+  },
+  {
+   "pmcid": "PMC8833136",
+   "pmid": "35093938",
+   "doi": "10.18632/aging.203861",
+   "title": "S-Klotho level and physiological markers of cardiometabolic risk in healthy adult men.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Aging",
+   "rang": 90
+  },
+  {
+   "pmcid": "PMC5815333",
+   "pmid": "29456896",
+   "doi": "10.7717/peerj.4385",
+   "title": "Factors associated with elevated blood pressure or hypertension in Afro-Caribbean youth: a cross-sectional study.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "PeerJ",
+   "rang": 91
+  },
+  {
+   "pmcid": "PMC9298497",
+   "pmid": "35873416",
+   "doi": "10.3389/fnut.2022.894916",
+   "title": "Effect of a Low-Carbohydrate Diet With or Without Exercise on Anxiety and Eating Behavior and Associated Changes in Cardiometabolic Health in Overweight Young Women.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 92
+  },
+  {
+   "pmcid": "PMC11099748",
+   "pmid": "38757378",
+   "doi": "10.1111/cns.14759",
+   "title": "The causal relationship between sarcopenia-related traits and ischemic stroke: Insights from univariable and multivariable Mendelian randomization analyses.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "CNS neuroscience & therapeutics",
+   "rang": 93
+  },
+  {
+   "pmcid": "PMC11989960",
+   "pmid": "40217629",
+   "doi": "10.3390/jcm14072178",
+   "title": "Physical Activity, Physical Fitness and Energy Intake Predict All-Cause Mortality and Age at Death in Extinct Cohorts of Middle-Aged Men Followed-Up for 61 Years.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 94
+  },
+  {
+   "pmcid": "PMC6704543",
+   "pmid": "31439024",
+   "doi": "10.1186/s13293-019-0255-5",
+   "title": "Sex differences in the association between spousal metabolic risk factors with incidence of type 2 diabetes: a longitudinal study of the Iranian population.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Biology of sex differences",
+   "rang": 95
+  },
+  {
+   "pmcid": "PMC3474137",
+   "pmid": "23077467",
+   "doi": "10.3402/ljm.v7i0.19222",
+   "title": "Prevalence and risk factors of obesity and hypertension among students at a central university in the West Bank.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "The Libyan journal of medicine",
+   "rang": 96
+  },
+  {
+   "pmcid": "PMC6263546",
+   "pmid": "30486858",
+   "doi": "10.1186/s13063-018-3022-8",
+   "title": "Statistical analysis plan for the control of blood pressure and risk attenuation-rural Bangladesh, Pakistan, Sri Lanka (COBRA-BPS) trial: a cluster randomized trial for a multicomponent intervention versus usual care in hypertensive patients.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Trials",
+   "rang": 97
+  },
+  {
+   "pmcid": "PMC11462101",
+   "pmid": "39316793",
+   "doi": "10.2196/53759",
+   "title": "Smartphone-Based Digital Peer Support for a Walking Intervention Among Public Officers in Kanagawa Prefecture: Single-Arm Pre- and Postintervention Evaluation.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "JMIR formative research",
+   "rang": 98
+  },
+  {
+   "pmcid": "PMC13461906",
+   "pmid": "42591501",
+   "doi": "10.3389/fnagi.2026.1912213",
+   "title": "Nonlinear association between age and verbal fluency and moderation by adiposity: cross-sectional evidence from the Look Up 8+ study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in aging neuroscience",
+   "rang": 99
+  },
+  {
+   "pmcid": "PMC11212374",
+   "pmid": "38943146",
+   "doi": "10.1186/s12889-024-19189-z",
+   "title": "Association between new Life's Essential 8 and the risk of all-cause and cardiovascular mortality in patients with hypertension: a cohort study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 100
+  },
+  {
+   "pmcid": "PMC3108947",
+   "pmid": "21674000",
+   "doi": "10.1371/journal.pone.0019852",
+   "title": "Immunological and cardiometabolic risk factors in the prediction of type 2 diabetes and coronary events: MONICA/KORA Augsburg case-cohort study.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 101
+  },
+  {
+   "pmcid": "PMC13080249",
+   "pmid": "41994409",
+   "doi": "10.3389/fmolb.2026.1714752",
+   "title": "A prospective observational study of lifestyle behaviors and biomarkers to promote cardiometabolic health in healthcare workers during the COVID-19 pandemic.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in molecular biosciences",
+   "rang": 102
+  },
+  {
+   "pmcid": "PMC6231816",
+   "pmid": "30249576",
+   "doi": "10.2196/mhealth.9378",
+   "title": "Longitudinal Validity and Reliability of Brief Smartphone Self-Monitoring of Diet, Stress, and Physical Activity in a Diverse Sample of Mothers.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "JMIR mHealth and uHealth",
+   "rang": 103
+  },
+  {
+   "pmcid": "PMC12499710",
+   "pmid": "41054148",
+   "doi": "10.1097/md.0000000000044725",
+   "title": "Physiological responses to physical activity: A multi-sensor wearable study across activity intensity, age, gender, body weight, and BMI variability.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Medicine",
+   "rang": 104
+  },
+  {
+   "pmcid": "PMC8157158",
+   "pmid": "34067900",
+   "doi": "10.3390/healthcare9050591",
+   "title": "Tobacco Use and Risk Factors for Hypertensive Individuals in Kenya.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 105
+  },
+  {
+   "pmcid": "PMC7375524",
+   "pmid": "32697789",
+   "doi": "10.1371/journal.pone.0236451",
+   "title": "Metabolic health and its association with lifestyle habits according to nutritional status in Chile: A cross-sectional study from the National Health Survey 2016-2017.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 106
+  },
+  {
+   "pmcid": "PMC3906098",
+   "pmid": "24489797",
+   "doi": "10.1371/journal.pone.0086867",
+   "title": "Ethnic differences in the incidence of hypertension among rural Chinese adults: results from Liaoning Province.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 107
+  },
+  {
+   "pmcid": "PMC5455126",
+   "pmid": "28578665",
+   "doi": "10.1186/s12888-017-1366-3",
+   "title": "Risk factors for dementia in the ninth decade of life and beyond: a study of the Lothian birth cohort 1921.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "BMC psychiatry",
+   "rang": 108
+  },
+  {
+   "pmcid": "PMC12587017",
+   "pmid": "41118643",
+   "doi": "10.2196/72054",
+   "title": "Effectiveness of a Digital Therapy on 6-Month Weight Loss in People With Obesity: The Digital Therapy to Promote Weight Loss in Patients With Obesity by Increasing Their Adherence to Treatment (DEMETRA) Randomized Clinical Trial.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 109
+  },
+  {
+   "pmcid": "PMC5201368",
+   "pmid": "27973414",
+   "doi": "10.3390/ijerph13121227",
+   "title": "Impact of an 8-Month Trial Using Height-Adjustable Desks on Children's Classroom Sitting Patterns and Markers of Cardio-Metabolic and Musculoskeletal Health.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 110
+  },
+  {
+   "pmcid": "PMC4153335",
+   "pmid": "25191598",
+   "doi": "10.1017/jns.2013.37",
+   "title": "Dietary patterns of Pakistani adults and their associations with sociodemographic, anthropometric and life-style factors.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "Journal of nutritional science",
+   "rang": 111
+  },
+  {
+   "pmcid": "PMC12805695",
+   "pmid": "41388409",
+   "doi": "10.1186/s12909-025-08401-2",
+   "title": "Stress in first-year medical students: a multidimensional analysis of emotional Intelligence, empathy, and cardiovascular health.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "BMC medical education",
+   "rang": 112
+  },
+  {
+   "pmcid": "PMC10377025",
+   "pmid": "37509017",
+   "doi": "10.3390/brainsci13071087",
+   "title": "RETRACTED: Neutrophil-Lymphocyte Ratio as a Predictor of Cerebral Small Vessel Disease in a Geriatric Community: The I-Lan Longitudinal Aging Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Brain sciences",
+   "rang": 113
+  },
+  {
+   "pmcid": "PMC3179702",
+   "pmid": "21859453",
+   "doi": "10.1186/1743-7075-8-59",
+   "title": "Dietary total antioxidant capacity is inversely related to central adiposity as well as to metabolic and oxidative stress markers in healthy young adults.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "Nutrition & metabolism",
+   "rang": 114
+  },
+  {
+   "pmcid": "PMC13291893",
+   "pmid": "42334852",
+   "doi": "10.1001/jamanetworkopen.2026.18804",
+   "title": "Maternal Cardiovascular Health During Pregnancy and Offspring Developmental Delay.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "JAMA network open",
+   "rang": 115
+  },
+  {
+   "pmcid": "PMC3113795",
+   "pmid": "21695179",
+   "doi": "10.1371/journal.pone.0020503",
+   "title": "Sedentary behavior is not associated with cardiometabolic risk in adults with abdominal obesity.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 116
+  },
+  {
+   "pmcid": "PMC8463603",
+   "pmid": "34561491",
+   "doi": "10.1038/s41598-021-98472-0",
+   "title": "Hemoglobin and hematocrit levels are positively associated with blood pressure in children and adolescents 10 to 18 years old.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 117
+  },
+  {
+   "pmcid": "PMC12993607",
+   "pmid": "41852393",
+   "doi": "10.3389/frmbi.2025.1592023",
+   "title": "Adherence to Life's Essential 8 enhances gut microbiota diversity and cognitive performance.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in microbiomes",
+   "rang": 118
+  },
+  {
+   "pmcid": "PMC8276470",
+   "pmid": "34256716",
+   "doi": "10.1186/s12872-021-02156-6",
+   "title": "Prevalence and differences of ideal cardiovascular health in urban and rural adolescents in the Region of Tyrol: results from the EVA Tyrol study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 119
+  },
+  {
+   "pmcid": "PMC12940694",
+   "pmid": "41752284",
+   "doi": "10.3390/ijerph23020202",
+   "title": "Impact of 8 Weeks of Moderate- Versus High-Intensity Interval Training on Sleep Quality.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 120
+  },
+  {
+   "pmcid": "PMC12162042",
+   "pmid": "40510259",
+   "doi": "10.1016/j.ajpc.2025.101011",
+   "title": "Carotid intima-media thickness, cardiovascular disease, and risk factors in 29,000 UK Biobank adults.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "American journal of preventive cardiology",
+   "rang": 121
+  },
+  {
+   "pmcid": "PMC6303013",
+   "pmid": "30576347",
+   "doi": "10.1371/journal.pone.0209514",
+   "title": "Prevalence of metabolic disease and correlation to body composition and cardiovascular fitness in adults undergoing fitness assessments.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 122
+  },
+  {
+   "pmcid": "PMC12189633",
+   "pmid": "40564110",
+   "doi": "10.3390/biomedicines13061392",
+   "title": "Immunological Markers of Cardiovascular Pathology in Older Patients.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Biomedicines",
+   "rang": 123
+  },
+  {
+   "pmcid": "PMC3610121",
+   "pmid": "23311702",
+   "doi": "10.1186/1471-2458-13-33",
+   "title": "Vitamin D deficiency among healthy adolescents in Al Ain, United Arab Emirates.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 124
+  },
+  {
+   "pmcid": "PMC9856411",
+   "pmid": "36520436",
+   "doi": "10.1001/jamanetworkopen.2022.47115",
+   "title": "Association Between Psychological Distress and Incident Dementia in a Population-Based Cohort in Finland.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "JAMA network open",
+   "rang": 125
+  },
+  {
+   "pmcid": "PMC7798126",
+   "pmid": "33503191",
+   "doi": "10.6061/clinics/2021/e2350",
+   "title": "Predictors and reference equations for augmentation index, an arterial stiffness marker, in healthy children and adolescents.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Clinics (Sao Paulo, Brazil)",
+   "rang": 126
+  },
+  {
+   "pmcid": "PMC8766760",
+   "pmid": "35069420",
+   "doi": "10.3389/fneur.2021.791545",
+   "title": "Evaluation of a Newly Developed Smartphone App for Risk Factor Management in Young Patients With Ischemic Stroke: A Pilot Study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in neurology",
+   "rang": 127
+  },
+  {
+   "pmcid": "PMC11045882",
+   "pmid": "38681053",
+   "doi": "10.3389/fmed.2024.1342792",
+   "title": "Association between life's essential 8 and periodontitis: a study based on NHANES 2009-2014.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in medicine",
+   "rang": 128
+  },
+  {
+   "pmcid": "PMC11323877",
+   "pmid": "39144417",
+   "doi": "10.7759/cureus.66863",
+   "title": "High-Polyphenol Fruit and Vegetable Consumption and Cardiovascular Disease (CVD) Risk Factors Among Adults in Jeddah, Saudi Arabia.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 129
+  },
+  {
+   "pmcid": "PMC13515542",
+   "pmid": "42646314",
+   "doi": "10.3390/metabo16080578",
+   "title": "Dietary Inflammation, Gut Mycobiota, and Microbial Cross-Kingdom Associations with Cardiovascular Health in Older Adults.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Metabolites",
+   "rang": 130
+  },
+  {
+   "pmcid": "PMC11484298",
+   "pmid": "39421281",
+   "doi": "10.7759/cureus.71672",
+   "title": "Prevalence of Major Risk Factors and Assessment of 10-Year Risk for Cardiovascular Diseases Among Adults in Yaoundé, Cameroon: A Cross-Sectional Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 131
+  },
+  {
+   "pmcid": "PMC3435889",
+   "pmid": "22973238",
+   "doi": "10.3389/fphys.2012.00356",
+   "title": "Cardiovascular autonomic nervous system function and aerobic capacity in type 1 diabetes.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "Frontiers in physiology",
+   "rang": 132
+  },
+  {
+   "pmcid": "PMC8579601",
+   "pmid": "34753499",
+   "doi": "10.1186/s13073-021-00994-9",
+   "title": "The genetic case for cardiorespiratory fitness as a clinical vital sign and the routine prescription of physical activity in healthcare.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Genome medicine",
+   "rang": 133
+  },
+  {
+   "pmcid": "PMC12654550",
+   "pmid": "41295278",
+   "doi": "10.3390/metabo15110692",
+   "title": "Impact of a Lifestyle Intervention on Gut Microbiome Composition: A Quasi-Controlled Before-and-After Analysis.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Metabolites",
+   "rang": 134
+  },
+  {
+   "pmcid": "PMC12843458",
+   "pmid": "41597405",
+   "doi": "10.3390/medicina62010119",
+   "title": "Elevated Blood Pressure and Risk Factors in 19-Year-Olds in Serbia: A Cross-Sectional Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 135
+  },
+  {
+   "pmcid": "PMC13273465",
+   "pmid": "42317407",
+   "doi": "10.1016/j.pmedr.2026.103531",
+   "title": "Effects of 12-month combined aerobic and resistance training on physical fitness, cardiometabolic health and quality of life in middle-aged adults with overweight/obesity at high risk of metabolic syndrome in Poland.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Preventive medicine reports",
+   "rang": 136
+  },
+  {
+   "pmcid": "PMC11218152",
+   "pmid": "38956569",
+   "doi": "10.1186/s12889-024-19269-0",
+   "title": "Study on the relationship and related factors between physical fitness and health behavior of preschool children in southwest China.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 137
+  },
+  {
+   "pmcid": "PMC9601559",
+   "pmid": "36292483",
+   "doi": "10.3390/healthcare10102037",
+   "title": "A Workcation Improves Cardiac Parasympathetic Function during Sleep to Decrease Arterial Stiffness in Workers.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 138
+  },
+  {
+   "pmcid": "PMC11045920",
+   "pmid": "38664878",
+   "doi": "10.1111/1753-0407.13556",
+   "title": "The metabolic effects of habitual leg shaking: A randomized crossover trial.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of diabetes",
+   "rang": 139
+  },
+  {
+   "pmcid": "PMC12750071",
+   "pmid": "41397689",
+   "doi": "10.2196/75953",
+   "title": "The Impact of a Digital Peer-Supported App on Daily Steps and Lifestyle Changes Among Individuals With Prediabetes and Early-Stage Type 2 Diabetes: Prospective, Nonrandomized Controlled Trial.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "JMIR formative research",
+   "rang": 140
+  },
+  {
+   "pmcid": "PMC5424365",
+   "pmid": "28620545",
+   "doi": "10.1186/s40738-017-0034-0",
+   "title": "Cardiovascular risk factors among women with self-reported infertility.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "Fertility research and practice",
+   "rang": 141
+  },
+  {
+   "pmcid": "PMC6230399",
+   "pmid": "30510967",
+   "doi": "10.1155/2018/7134235",
+   "title": "Role of Exercise in Vascular Function and Inflammatory Profile in Age-Related Obesity.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Journal of immunology research",
+   "rang": 142
+  },
+  {
+   "pmcid": "PMC9976520",
+   "pmid": "36859176",
+   "doi": "10.1186/s12887-023-03867-9",
+   "title": "Expression pattern of miR-193a, miR122, miR155, miR-15a, and miR146a in peripheral blood mononuclear cells of children with obesity and their relation to some metabolic and inflammatory biomarkers.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "BMC pediatrics",
+   "rang": 143
+  },
+  {
+   "pmcid": "PMC3110141",
+   "pmid": "21504598",
+   "doi": "10.1186/1476-511x-10-61",
+   "title": "Relationship of oxidized low density lipoprotein with lipid profile and oxidative stress markers in healthy young adults: a translational study.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "Lipids in health and disease",
+   "rang": 144
+  },
+  {
+   "pmcid": "PMC3995605",
+   "pmid": "24621399",
+   "doi": "10.1186/1471-2261-14-35",
+   "title": "Determinants of exercise peak arterial blood pressure, circulatory power, and exercise cardiac power in a population based sample of Finnish male and female aged 30 to 47 years: the Cardiovascular Risk in Young Finns Study.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 145
+  },
+  {
+   "pmcid": "PMC9184414",
+   "pmid": "35325446",
+   "doi": "10.1007/s40618-022-01777-8",
+   "title": "Differences in cardiometabolic risk profiles between Chinese and Finnish older adults with glucose impairment and central obesity.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Journal of endocrinological investigation",
+   "rang": 146
+  },
+  {
+   "pmcid": "PMC13088640",
+   "pmid": "41808098",
+   "doi": "10.1186/s12889-025-25997-8",
+   "title": "Mediator role of physical activity in the relationship between anthropometric indicators and blood pressure in children with normal weight and children with overweight/obesity.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 147
+  },
+  {
+   "pmcid": "PMC6371645",
+   "pmid": "30392401",
+   "doi": "10.1289/ehp2966",
+   "title": "Longitudinal Analysis of Long-Term Air Pollution Levels and Blood Pressure: A Cautionary Tale from the Multi-Ethnic Study of Atherosclerosis.",
+   "pubYear": "2018",
+   "license": "cc0",
+   "journal": "Environmental health perspectives",
+   "rang": 148
+  },
+  {
+   "pmcid": "PMC5086766",
+   "pmid": "27775583",
+   "doi": "10.3390/ijerph13101027",
+   "title": "The Association of Ideal Cardiovascular Health and Atherogenic Index of Plasma in Rural Population: A Cross-Sectional Study from Northeast China.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 149
+  },
+  {
+   "pmcid": "PMC3118243",
+   "pmid": "21600058",
+   "doi": "10.1186/1471-2458-11-362",
+   "title": "Reducing psychological distress and obesity in Australian farmers by promoting physical activity.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 150
+  },
+  {
+   "pmcid": "PMC10348314",
+   "pmid": "37456885",
+   "doi": "10.7717/peerj.15617",
+   "title": "Diet and physical activity and metabolic disorders in patients with schizophrenia and bipolar affective disorder in the Polish population.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "PeerJ",
+   "rang": 151
+  },
+  {
+   "pmcid": "PMC7053613",
+   "pmid": "31918410",
+   "doi": "10.18632/aging.102678",
+   "title": "Increased serum salusin-α by aerobic exercise training correlates with improvements in arterial stiffness in middle-aged and older adults.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Aging",
+   "rang": 152
+  },
+  {
+   "pmcid": "PMC10998408",
+   "pmid": "38580947",
+   "doi": "10.1186/s12889-024-18448-3",
+   "title": "Longitudinal association between fitness and metabolic syndrome: a population-based study over 29 years follow-up.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 153
+  },
+  {
+   "pmcid": "PMC4005440",
+   "pmid": "24829778",
+   "doi": "10.5812/ircmj.14941",
+   "title": "Factors associated with sexual function in Iranian women with type 2 diabetes mellitus: partner relationship as the most important predictor.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Iranian Red Crescent medical journal",
+   "rang": 154
+  },
+  {
+   "pmcid": "PMC10397414",
+   "pmid": "37545582",
+   "doi": "10.3389/fnut.2023.1065578",
+   "title": "Associations of fatty acids composition and estimated desaturase activities in erythrocyte phospholipids with biochemical and clinical indicators of cardiometabolic risk in non-diabetic Serbian women: the role of level of adiposity.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 155
+  },
+  {
+   "pmcid": "PMC9508388",
+   "pmid": "36276412",
+   "doi": "10.34172/hpp.2022.27",
+   "title": "Psycho-behavioral predictors of uncontrolled blood pressure: A case-control study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Health promotion perspectives",
+   "rang": 156
+  },
+  {
+   "pmcid": "PMC10103882",
+   "pmid": "36621779",
+   "doi": "10.1113/ep090813",
+   "title": "Comparison of peripheral and cerebral vascular function between premenopausal, early and late postmenopausal females.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Experimental physiology",
+   "rang": 157
+  },
+  {
+   "pmcid": "PMC7386627",
+   "pmid": "32722703",
+   "doi": "10.1371/journal.pone.0236526",
+   "title": "Stress-buffering effects of physical activity and cardiorespiratory fitness on metabolic syndrome: A prospective study in police officers.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 158
+  },
+  {
+   "pmcid": "PMC13518116",
+   "pmid": "42661633",
+   "doi": "10.3389/fpsyg.2026.1880259",
+   "title": "From indoor psychotherapy and counseling to walk-and-talk: psychological and physiological responses across a fixed sequence of indoor, urban, and nature-based sessions.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in psychology",
+   "rang": 159
+  },
+  {
+   "pmcid": "PMC6555792",
+   "pmid": "31175270",
+   "doi": "10.1038/s41398-019-0502-x",
+   "title": "Cardiac structure and function in patients with schizophrenia taking antipsychotic drugs: an MRI study.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Translational psychiatry",
+   "rang": 160
+  },
+  {
+   "pmcid": "PMC10126246",
+   "pmid": "37113293",
+   "doi": "10.3389/fnut.2023.1013503",
+   "title": "Associations between dairy consumption, physical activity, and blood pressure in Chinese young women.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 161
+  },
+  {
+   "pmcid": "PMC10043391",
+   "pmid": "36998287",
+   "doi": "10.3389/fpubh.2023.1115711",
+   "title": "\"Own doctor\" presence in a web-based lifestyle intervention for adults with obesity and hypertension: A randomized controlled trial.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 162
+  },
+  {
+   "pmcid": "PMC6105619",
+   "pmid": "29884468",
+   "doi": "10.1016/s2213-8587(18)30140-2",
+   "title": "Work stress and risk of death in men and women with and without cardiometabolic disease: a multicohort study.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "The lancet. Diabetes & endocrinology",
+   "rang": 163
+  },
+  {
+   "pmcid": "PMC13726971",
+   "pmid": "42970556",
+   "doi": "10.1371/journal.pone.0361898",
+   "title": "Cardiometabolic risk burden and associated behaviours in schoolchildren aged 7-10 years from public urban schools in the Federal District, Brazil.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 164
+  },
+  {
+   "pmcid": "PMC7015559",
+   "pmid": "32028392",
+   "doi": "10.1097/md.0000000000018820",
+   "title": "Ancestry specific associations of FTO gene variant and metabolic syndrome: A longitudinal ARIC study.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Medicine",
+   "rang": 165
+  },
+  {
+   "pmcid": "PMC4424581",
+   "pmid": "25960775",
+   "doi": "10.1186/1758-5996-6-135",
+   "title": "A descriptive study of health status and health related quality of life in selected outpatients with type 2 diabetes, pathological body mass index and cardiovascular risk in Spain.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 166
+  },
+  {
+   "pmcid": "PMC12061429",
+   "pmid": "40341659",
+   "doi": "10.1371/journal.pone.0322802",
+   "title": "Obesity and its associations with autonomic and cognitive functions in the general population.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 167
+  },
+  {
+   "pmcid": "PMC8927523",
+   "pmid": "35300655",
+   "doi": "10.1186/s12887-022-03201-9",
+   "title": "Relationship between vigorous physical activity and health care costs among adolescents: ABCD Growth Study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "BMC pediatrics",
+   "rang": 168
+  },
+  {
+   "pmcid": "PMC10310946",
+   "pmid": "37396186",
+   "doi": "10.3389/fendo.2023.1191935",
+   "title": "Association of physical activity and sitting with metabolic syndrome and hyperglycemic clamp parameters in adolescents - BRAMS pediatric study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 169
+  },
+  {
+   "pmcid": "PMC3348936",
+   "pmid": "22590532",
+   "doi": "10.1371/journal.pone.0036345",
+   "title": "Objective vs. self-reported physical activity and sedentary time: effects of measurement method on relationships with risk biomarkers.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 170
+  },
+  {
+   "pmcid": "PMC11118944",
+   "pmid": "38790947",
+   "doi": "10.3390/biomedicines12050986",
+   "title": "The Impact of Medical Physical Training and a Structured Personalized Exercise Training Program on Hemodynamic Parameters and Arterial Stiffness in Pregnant Women.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Biomedicines",
+   "rang": 171
+  },
+  {
+   "pmcid": "PMC11963134",
+   "pmid": "40182732",
+   "doi": "10.5114/biolsport.2025.139859",
+   "title": "Recreational soccer and basketball improve anthropometric, body composition and health-related outcomes in overweight and obese young adults: A randomized multi-arm study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Biology of sport",
+   "rang": 172
+  },
+  {
+   "pmcid": "PMC6517932",
+   "pmid": "30934802",
+   "doi": "10.3390/jcm8040422",
+   "title": "\"With Every Step, We Grow Stronger\": The Cardiometabolic Benefits of an Indigenous-Led and Community-Based Healthy Lifestyle Intervention.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 173
+  },
+  {
+   "pmcid": "PMC12287870",
+   "pmid": "40074560",
+   "doi": "10.1002/ehf2.15264",
+   "title": "Atrial fibrillation development in the heart failure population from nationwide British linked electronic health records.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "ESC heart failure",
+   "rang": 174
+  },
+  {
+   "pmcid": "PMC11551013",
+   "pmid": "39530117",
+   "doi": "10.3389/fendo.2024.1449930",
+   "title": "The inverse relationship between Life's Essential 8 and risk of metabolic syndrome: evidence from NHANES 2005-2018.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 175
+  },
+  {
+   "pmcid": "PMC5151137",
+   "pmid": "27955701",
+   "doi": "10.1186/s40101-016-0121-7",
+   "title": "Lifestyle and geographic insights into the distinct gut microbiota in elderly women from two different geographic locations.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "Journal of physiological anthropology",
+   "rang": 176
+  },
+  {
+   "pmcid": "PMC10312044",
+   "pmid": "37394907",
+   "doi": "10.7189/jogh.13.04061",
+   "title": "Altitude and metabolic syndrome in China: Beneficial effects of healthy diet and physical activity.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Journal of global health",
+   "rang": 177
+  },
+  {
+   "pmcid": "PMC9441182",
+   "pmid": "36081979",
+   "doi": "10.7759/cureus.27706",
+   "title": "Assessment of Hydration Status and Blood Pressure in a Tertiary Care Hospital at Al-Khobar.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 178
+  },
+  {
+   "pmcid": "PMC9197430",
+   "pmid": "35711350",
+   "doi": "10.3389/fcvm.2022.901225",
+   "title": "Burden of Aortic Aneurysm and Its Attributable Risk Factors from 1990 to 2019: An Analysis of the Global Burden of Disease Study 2019.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 179
+  },
+  {
+   "pmcid": "PMC7055791",
+   "pmid": "32012098",
+   "doi": "10.2196/16409",
+   "title": "Activity Tracker-Based Metrics as Digital Markers of Cardiometabolic Health in Working Adults: Cross-Sectional Study.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "JMIR mHealth and uHealth",
+   "rang": 180
+  },
+  {
+   "pmcid": "PMC12630680",
+   "pmid": "41258480",
+   "doi": "10.1038/s41598-025-24579-3",
+   "title": "Effect of dietary fiber intake on blood pressure control in type 2 diabetic patients in selected hospitals of Ethiopia.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 181
+  },
+  {
+   "pmcid": "PMC11368134",
+   "pmid": "39224613",
+   "doi": "10.3389/fmed.2024.1430437",
+   "title": "Development of a comprehensive risk prediction model for arterial stiffness assessment in individuals with obesity.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in medicine",
+   "rang": 182
+  },
+  {
+   "pmcid": "PMC7542155",
+   "pmid": "33028919",
+   "doi": "10.1038/s41598-020-73355-y",
+   "title": "Waist-to-height ratio and skipping breakfast are predictive factors for high blood pressure in adolescents.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 183
+  },
+  {
+   "pmcid": "PMC8125757",
+   "pmid": "33925726",
+   "doi": "10.3390/ijerph18094667",
+   "title": "Cardio-Metabolic Risk Factors in Scottish South Asian and Caucasian Youth.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 184
+  },
+  {
+   "pmcid": "PMC7603835",
+   "pmid": "33193991",
+   "doi": "10.11604/pamj.2020.36.338.21215",
+   "title": "The prevalence and associated factors of underweight and overweight/obesity among adults in Kenya: evidence from a national cross-sectional community survey.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "The Pan African medical journal",
+   "rang": 185
+  },
+  {
+   "pmcid": "PMC13312979",
+   "pmid": "42376251",
+   "doi": "10.1155/ijhy/6016519",
+   "title": "Prevalence and Determinants of Abnormal Ambulatory Blood Pressure and Circadian Patterns Among Adults in Ido Ekiti, Nigeria: A Community-Based Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "International journal of hypertension",
+   "rang": 186
+  },
+  {
+   "pmcid": "PMC3380865",
+   "pmid": "22737230",
+   "doi": "10.1371/journal.pone.0039234",
+   "title": "Testosterone is associated with erectile dysfunction: a cross-sectional study in Chinese men.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 187
+  },
+  {
+   "pmcid": "PMC7487878",
+   "pmid": "32944092",
+   "doi": "10.1186/s13098-020-00588-2",
+   "title": "The magnitude of undiagnosed diabetes and Hypertension among adult psychiatric patients receiving antipsychotic treatment.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 188
+  },
+  {
+   "pmcid": "PMC6386329",
+   "pmid": "30858942",
+   "doi": "10.22088/cjim.10.1.55",
+   "title": "Physiological risk factors for cardiovascular disease in middle-aged (40-60 year) adults and their association with dietary intake, Northern Iran.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Caspian journal of internal medicine",
+   "rang": 189
+  },
+  {
+   "pmcid": "PMC13633921",
+   "pmid": "42830796",
+   "doi": "10.1016/j.ajpc.2026.101749",
+   "title": "Neighborhood disadvantage and cardiovascular health in early adolescents in the United States.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "American journal of preventive cardiology",
+   "rang": 190
+  },
+  {
+   "pmcid": "PMC11275121",
+   "pmid": "39062482",
+   "doi": "10.3390/biom14070768",
+   "title": "Concentrations of Glypican-4, Irisin and Total Antioxidant Status in Women with Metabolic Syndrome: Influence of Physical Activity.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Biomolecules",
+   "rang": 191
+  },
+  {
+   "pmcid": "PMC3671133",
+   "pmid": "23711224",
+   "doi": "10.1186/1758-5996-5-26",
+   "title": "Correlations of non-exercise activity thermogenesis to metabolic parameters in Japanese patients with type 2 diabetes.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 192
+  },
+  {
+   "pmcid": "PMC7043011",
+   "pmid": "32069739",
+   "doi": "10.1016/j.envres.2019.109109",
+   "title": "Associations between long-term exposure to air pollution and blood pressure and effect modifications by behavioral factors.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Environmental research",
+   "rang": 193
+  },
+  {
+   "pmcid": "PMC10413547",
+   "pmid": "37558994",
+   "doi": "10.1186/s12889-023-16331-1",
+   "title": "Physical activity and eating behaviors patterns associated with high blood pressure among Chinese children and adolescents.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 194
+  },
+  {
+   "pmcid": "PMC8769252",
+   "pmid": null,
+   "doi": null,
+   "title": "The impact of the March 2020 lockdown on the cardiometabolic risk factors of male forensic and rehabilitation patients",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "BJPsych open",
+   "rang": 195
+  },
+  {
+   "pmcid": "PMC5545202",
+   "pmid": "28715884",
+   "doi": "10.20463/jenb.2017.0026",
+   "title": "Association of daily physical activity level with health-related factors by gender and age-specific differences among Korean adults based on the sixth (2014-2015) Korea national health and nutrition examination survey",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "Journal of exercise nutrition & biochemistry",
+   "rang": 196
+  },
+  {
+   "pmcid": "PMC13245547",
+   "pmid": "42258366",
+   "doi": "10.2196/82438",
+   "title": "Social Partner Effects on Type 2 Diabetes Prevention, Management, and Spillover Health Outcomes: Single-Arm Pre-Post Pilot Intervention.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "JMIR formative research",
+   "rang": 197
+  },
+  {
+   "pmcid": "PMC4527000",
+   "pmid": "26183659",
+   "doi": "10.2196/jmir.3828",
+   "title": "Effect of a Web-Based Behavior Change Program on Weight Loss and Cardiovascular Risk Factors in Overweight and Obese Adults at High Risk of Developing Cardiovascular Disease: Randomized Controlled Trial.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 198
+  },
+  {
+   "pmcid": "PMC9879728",
+   "pmid": "36702558",
+   "doi": "10.14814/phy2.15580",
+   "title": "Response of the carotid artery longitudinal motion to submaximal physical activity in healthy humans-Marked changes already at low workload.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Physiological reports",
+   "rang": 199
+  },
+  {
+   "pmcid": "PMC8067097",
+   "pmid": "33808431",
+   "doi": "10.3390/biom11040517",
+   "title": "Assessment of Selected Clock Proteins (CLOCK and CRY1) and Their Relationship with Biochemical, Anthropometric, and Lifestyle Parameters in Hypertensive Patients.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Biomolecules",
+   "rang": 200
+  },
+  {
+   "pmcid": "PMC9313275",
+   "pmid": "35884371",
+   "doi": "10.3390/cancers14143310",
+   "title": "Physical Fitness and Frailty in Males after Allogeneic Hematopoietic Stem Cell Transplantation in Childhood: A Long-Term Follow-Up Study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Cancers",
+   "rang": 201
+  },
+  {
+   "pmcid": "PMC6566536",
+   "pmid": "31091731",
+   "doi": "10.3390/nu11051070",
+   "title": "Relation between Dietary Habits, Physical Activity, and Anthropometric and Vascular Parameters in Children Attending the Primary School in the Verona South District.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 202
+  },
+  {
+   "pmcid": "PMC8840273",
+   "pmid": "35276957",
+   "doi": "10.3390/nu14030596",
+   "title": "Adherence to the Mediterranean Diet Is Associated with Better Metabolic Features in Youths with Type 1 Diabetes.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 203
+  },
+  {
+   "pmcid": "PMC10915731",
+   "pmid": "38376899",
+   "doi": "10.2196/48557",
+   "title": "A Social Media-Based Mindfulness Psycho-Behavioral Intervention (MCARE) for Patients With Acute Coronary Syndrome: Randomized Controlled Trial.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 204
+  },
+  {
+   "pmcid": "PMC11001575",
+   "pmid": "38267651",
+   "doi": "10.1038/s41371-024-00894-6",
+   "title": "Effects of reduced sedentary time on resting, exercise and post-exercise blood pressure in inactive adults with metabolic syndrome - a six-month exploratory RCT.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of human hypertension",
+   "rang": 205
+  },
+  {
+   "pmcid": "PMC13253279",
+   "pmid": "42293224",
+   "doi": "10.3389/fnut.2026.1750094",
+   "title": "Association of life's essential 8 with pulmonary function impairment: a cross-sectional analysis of the Kailuan study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 206
+  },
+  {
+   "pmcid": "PMC12446093",
+   "pmid": "39134907",
+   "doi": "10.1007/s40615-024-02114-w",
+   "title": "Movement- and Posture-based Measures of Sedentary Patterns and Associations with Metabolic Syndrome in Hispanic/Latino and non-Hispanic Adults.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of racial and ethnic health disparities",
+   "rang": 207
+  },
+  {
+   "pmcid": "PMC12187796",
+   "pmid": "40567975",
+   "doi": "10.3389/fpubh.2025.1580825",
+   "title": "Physical activity and cardiovascular risk in obese older Korean women: effects on obesity, hypertension, and arterial stiffness.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 208
+  },
+  {
+   "pmcid": "PMC4128824",
+   "pmid": "25114788",
+   "doi": "10.1186/2047-1440-3-15",
+   "title": "Active video gaming in patients with renal transplant: a pilot study.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Transplantation research",
+   "rang": 209
+  },
+  {
+   "pmcid": "PMC8965682",
+   "pmid": "35289763",
+   "doi": "10.2196/31501",
+   "title": "The Effect of Wearable Tracking Devices on Cardiorespiratory Fitness Among Inactive Adults: Crossover Study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "JMIR cardio",
+   "rang": 210
+  },
+  {
+   "pmcid": "PMC10663432",
+   "pmid": "38028706",
+   "doi": "10.1002/hsr2.1728",
+   "title": "Work ability and anthropometric indices correlate with cardiovascular risk factors in public sector employees: Cross-sectional study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Health science reports",
+   "rang": 211
+  },
+  {
+   "pmcid": "PMC11722775",
+   "pmid": "39796616",
+   "doi": "10.3390/nu17010182",
+   "title": "Association Between Physical Fitness and Cardiovascular Health in Chilean Schoolchildren from the Metropolitan Region.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 212
+  },
+  {
+   "pmcid": "PMC12433704",
+   "pmid": "40955250",
+   "doi": "10.7759/cureus.90104",
+   "title": "Physical Activity Is Associated With Reduced Mild Depression and Altered Gut Microbiota in Japanese Adult Women.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 213
+  },
+  {
+   "pmcid": "PMC4201204",
+   "pmid": "25349855",
+   "doi": null,
+   "title": "Prevalence of hypertension and associated factors in ahvaz school age children in 2013.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "International journal of community based nursing and midwifery",
+   "rang": 214
+  },
+  {
+   "pmcid": "PMC13211945",
+   "pmid": "42190641",
+   "doi": "10.2196/81118",
+   "title": "Sleep and Cardiovascular Health Among Women With a History of Hypertensive Disorders of Pregnancy: Pilot Observational Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "JMIR cardio",
+   "rang": 215
+  },
+  {
+   "pmcid": "PMC13610414",
+   "pmid": "42796977",
+   "doi": "10.3390/nu18182994",
+   "title": "Vitamin D Status and Multisystem Health Outcomes at 5-6 Years in Very-Low-Birth-Weight Preterm and Term-Born Children: A Cross-Sectional Secondary Analysis of Two Prospective Cohorts.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 216
+  },
+  {
+   "pmcid": "PMC6178151",
+   "pmid": "30356390",
+   "doi": "10.1155/2018/8429891",
+   "title": "Tracking of Blood Pressure in Children and Adolescents in Germany in the Context of Risk Factors for Hypertension.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "International journal of hypertension",
+   "rang": 217
+  },
+  {
+   "pmcid": "PMC3022754",
+   "pmid": "21194421",
+   "doi": "10.1186/1476-511x-9-148",
+   "title": "Blood lipids and adipokines concentrations during a 6-month nutritional and physical activity intervention for metabolic syndrome treatment.",
+   "pubYear": "2010",
+   "license": "cc by",
+   "journal": "Lipids in health and disease",
+   "rang": 218
+  },
+  {
+   "pmcid": "PMC9617423",
+   "pmid": "36307801",
+   "doi": "10.1186/s12889-022-14348-6",
+   "title": "Similarities in cardiometabolic risk factors among random male-female pairs: a large observational study in Japan.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 219
+  },
+  {
+   "pmcid": "PMC4005435",
+   "pmid": "24829773",
+   "doi": "10.5812/ircmj.14601",
+   "title": "A Randomized Trial on the Effect of Razavi's Dietary Pattern on the Components of Metabolic Syndrome.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Iranian Red Crescent medical journal",
+   "rang": 220
+  },
+  {
+   "pmcid": "PMC11479533",
+   "pmid": "39396984",
+   "doi": "10.1186/s12889-024-20301-6",
+   "title": "Function-based risk reduction intervention for lifestyle-related disorders among inactive 40-year-old people: a pilot randomised controlled trial.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 221
+  },
+  {
+   "pmcid": "PMC13113177",
+   "pmid": "42072271",
+   "doi": "10.3390/bioengineering13040477",
+   "title": "Robust Non-Invasive Cardiac Index Prediction via Feature Integration and Data-Augmented Neural Networks.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Bioengineering (Basel, Switzerland)",
+   "rang": 222
+  },
+  {
+   "pmcid": "PMC4488951",
+   "pmid": "25990248",
+   "doi": "10.1186/s12933-015-0220-5",
+   "title": "Normal-weight obesity is associated with increased risk of subclinical atherosclerosis.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Cardiovascular diabetology",
+   "rang": 223
+  },
+  {
+   "pmcid": "PMC11722635",
+   "pmid": "39796621",
+   "doi": "10.3390/nu17010187",
+   "title": "The Power of Movement: Linking Physical Activity with Nutritional Health and Blood Sugar Balance in a Dalmatian Type 2 Diabetic Population.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 224
+  },
+  {
+   "pmcid": "PMC11053461",
+   "pmid": "38674933",
+   "doi": "10.3390/nu16081243",
+   "title": "Dietary Quality Evidenced by the Healthy Eating Index and Cardiovascular Disease Risk Factors in Kuwaiti Schoolchildren.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 225
+  },
+  {
+   "pmcid": "PMC4441997",
+   "pmid": "26064983",
+   "doi": "10.1155/2015/526201",
+   "title": "Daily Physical Activity Assessed by a Triaxial Accelerometer Is Beneficially Associated with Waist Circumference, Serum Triglycerides, and Insulin Resistance in Japanese Patients with Prediabetes or Untreated Early Type 2 Diabetes.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Journal of diabetes research",
+   "rang": 226
+  },
+  {
+   "pmcid": "PMC10238961",
+   "pmid": "37204831",
+   "doi": "10.2196/40818",
+   "title": "A Systematic Analysis of Biological, Sociodemographic, Psychosocial, and Lifestyle Factors Contributing to Work Ability Across the Working Life Span: Cross-sectional Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "JMIR formative research",
+   "rang": 227
+  },
+  {
+   "pmcid": "PMC4963092",
+   "pmid": "27463377",
+   "doi": "10.1371/journal.pone.0160166",
+   "title": "Independent Associations between Sedentary Time, Moderate-To-Vigorous Physical Activity, Cardiorespiratory Fitness and Cardio-Metabolic Health: A Cross-Sectional Study.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 228
+  },
+  {
+   "pmcid": "PMC11355812",
+   "pmid": "39202062",
+   "doi": "10.3390/jpm14080871",
+   "title": "The Effect of Increased Intra-Abdominal Pressure on Hemodynamics in Laparoscopic Cholecystectomy-The Experience of a Single Centre.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of personalized medicine",
+   "rang": 229
+  },
+  {
+   "pmcid": "PMC4670454",
+   "pmid": "26518682",
+   "doi": "10.1007/s00125-015-3756-8",
+   "title": "Prospective associations between sedentary time, physical activity, fitness and cardiometabolic risk factors in people with type 2 diabetes.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "Diabetologia",
+   "rang": 230
+  },
+  {
+   "pmcid": "PMC6103502",
+   "pmid": "30130376",
+   "doi": "10.1371/journal.pmed.1002640",
+   "title": "Metabolic syndrome and risk of Parkinson disease: A nationwide cohort study.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "PLoS medicine",
+   "rang": 231
+  },
+  {
+   "pmcid": "PMC9182320",
+   "pmid": "35679338",
+   "doi": "10.1371/journal.pone.0265362",
+   "title": "Metabolically healthy obesity: Inflammatory biomarkers and adipokines in elderly population.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 232
+  },
+  {
+   "pmcid": "PMC9218212",
+   "pmid": "35757403",
+   "doi": "10.3389/fendo.2022.893142",
+   "title": "GPHB5 Is a Biomarker in Women With Metabolic Syndrome: Results From Cross-Sectional and Intervention Studies.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 233
+  },
+  {
+   "pmcid": "PMC9415832",
+   "pmid": "36014802",
+   "doi": "10.3390/nu14163296",
+   "title": "Body Composition and Metabolic Status of Italian and Spanish University Students: Relationship with Fruit and Vegetable Consumption.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 234
+  },
+  {
+   "pmcid": "PMC11844928",
+   "pmid": "39976511",
+   "doi": "10.1080/15592294.2025.2469205",
+   "title": "Poly-epigenetic scores for cardiometabolic risk factors interact with demographic factors and health behaviors in older US Adults.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Epigenetics",
+   "rang": 235
+  },
+  {
+   "pmcid": "PMC3509395",
+   "pmid": "23067205",
+   "doi": "10.1186/1471-2261-12-89",
+   "title": "High-normal blood pressure and long-term risk of type 2 diabetes: 35-year prospective population based cohort study of men.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 236
+  },
+  {
+   "pmcid": "PMC8176608",
+   "pmid": "34088340",
+   "doi": "10.1186/s13075-021-02540-9",
+   "title": "Clinical risk factors associated with radiographic osteoarthritis progression among people with knee pain: a longitudinal study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Arthritis research & therapy",
+   "rang": 237
+  },
+  {
+   "pmcid": "PMC6843357",
+   "pmid": "31627461",
+   "doi": "10.3390/medicina55100700",
+   "title": "Daily Heart Rate Variability Indices in Subjects with and Without Metabolic Syndrome Before and After the Elimination of the Influence of Day-Time Physical Activity.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 238
+  },
+  {
+   "pmcid": "PMC9381286",
+   "pmid": "35983408",
+   "doi": "10.1155/2022/7165126",
+   "title": "Correlation of the Phase Angle with Muscle Ultrasound and Quality of Life in Obese Females.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Disease markers",
+   "rang": 239
+  },
+  {
+   "pmcid": "PMC9261302",
+   "pmid": "35822058",
+   "doi": "10.3389/fragi.2021.757080",
+   "title": "The Effect of Commercial Activity Tracker Based Physical Activity Intervention on Body Composition and Cardiometabolic Health Among Recent Retirees.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in aging",
+   "rang": 240
+  },
+  {
+   "pmcid": "PMC12109211",
+   "pmid": "40427035",
+   "doi": "10.3390/biomedicines13051208",
+   "title": "Patients with Higher Pulse Wave Velocity Are More Likely to Develop a More Severe Form of Knee Osteoarthritis: Implications for Cardiovascular Risk.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Biomedicines",
+   "rang": 241
+  },
+  {
+   "pmcid": "PMC3721888",
+   "pmid": "20838719",
+   "doi": "10.5830/cvja-2010-022",
+   "title": "Cardiovascular function and psychological distress in urbanised black South Africans: the SABPA study.",
+   "pubYear": "2010",
+   "license": "cc by",
+   "journal": "Cardiovascular journal of Africa",
+   "rang": 242
+  },
+  {
+   "pmcid": "PMC8234117",
+   "pmid": "34205362",
+   "doi": "10.3390/nu13062102",
+   "title": "Individual Diet Modification Reduces the Metabolic Syndrome in Patients Before Pharmacological Treatment.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 243
+  },
+  {
+   "pmcid": "PMC8837025",
+   "pmid": "35160079",
+   "doi": "10.3390/jcm11030628",
+   "title": "Cardiovascular Function and Exercise Capacity in Childhood Cancer Survivors.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 244
+  },
+  {
+   "pmcid": "PMC5075753",
+   "pmid": "27772531",
+   "doi": "10.1186/s12916-016-0703-6",
+   "title": "Association of circulating neuregulin 4 with metabolic syndrome in obese adults: a cross-sectional study.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "BMC medicine",
+   "rang": 245
+  },
+  {
+   "pmcid": "PMC6612412",
+   "pmid": "31279347",
+   "doi": "10.1186/s12944-019-1090-8",
+   "title": "Is the coronary artery calcium score the first-line tool for investigating patients with severe hypercholesterolemia?",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Lipids in health and disease",
+   "rang": 246
+  },
+  {
+   "pmcid": "PMC8951652",
+   "pmid": "35337370",
+   "doi": "10.1186/s13102-022-00440-2",
+   "title": "Adherence to a guided walking program with amelioration of cognitive functions in subjects with schizophrenia even during COVID-19 pandemic.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "BMC sports science, medicine & rehabilitation",
+   "rang": 247
+  },
+  {
+   "pmcid": "PMC8095079",
+   "pmid": "33959099",
+   "doi": "10.3389/fendo.2021.655756",
+   "title": "Body Adiposity, But Not Elements of Objectively Measured Sedentary Behavior or Physical Activity, Is Associated With Circulating Liver Enzymes in Adults With Overweight and Obesity.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 248
+  },
+  {
+   "pmcid": "PMC12608151",
+   "pmid": "41228430",
+   "doi": "10.3390/nu17213357",
+   "title": "Photobiomodulation Acutely Augments Resting Metabolism in Women with Obesity.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 249
+  },
+  {
+   "pmcid": "PMC4359556",
+   "pmid": "25880559",
+   "doi": "10.1186/s12889-015-1528-5",
+   "title": "Anthropometric measurements in childhood and prediction of cardiovascular risk factors in adulthood: Kaunas cardiovascular risk cohort study.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 250
+  },
+  {
+   "pmcid": "PMC4909977",
+   "pmid": "27251878",
+   "doi": "10.2196/mhealth.5328",
+   "title": "Bilingual Text4Walking Food Service Employee Intervention Pilot Study.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "JMIR mHealth and uHealth",
+   "rang": 251
+  },
+  {
+   "pmcid": "PMC7730316",
+   "pmid": "33271891",
+   "doi": "10.3390/ijerph17238944",
+   "title": "Effect of Comprehensive Interventions Including Nutrition Education and Physical Activity on High Blood Pressure among Children: Evidence from School-Based Cluster Randomized Control Trial in China.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 252
+  },
+  {
+   "pmcid": "PMC12658398",
+   "pmid": "41222971",
+   "doi": "10.2196/77063",
+   "title": "Peer-Led Digital Health Lifestyle Intervention in a Low-Income Community at Risk for Cardiovascular Disease (MYCardio-PEER): Mixed Methods Development and Process Evaluation Study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 253
+  },
+  {
+   "pmcid": "PMC8663681",
+   "pmid": "34738913",
+   "doi": "10.2196/29788",
+   "title": "Clinicians and Older Adults' Perceptions of the Utility of Patient-Generated Health Data in Caring for Older Adults: Exploratory Mixed Methods Study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "JMIR aging",
+   "rang": 254
+  },
+  {
+   "pmcid": "PMC9792497",
+   "pmid": "36582382",
+   "doi": "10.3389/fpubh.2022.1009022",
+   "title": "Accuracy of steps measured by smartphones-based WeRun compared with ActiGraph-GT3X accelerometer in free-living conditions.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 255
+  },
+  {
+   "pmcid": "PMC3585333",
+   "pmid": "23469005",
+   "doi": "10.1371/journal.pone.0057496",
+   "title": "Circulating microRNAs and aerobic fitness--the HUNT-Study.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 256
+  },
+  {
+   "pmcid": "PMC12299393",
+   "pmid": "40732956",
+   "doi": "10.3390/nu17142331",
+   "title": "Lifestyle Intervention Improves Metabolic Dysfunction-Associated Steatotic Liver Disease in Children with Down Syndrome.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 257
+  },
+  {
+   "pmcid": "PMC6779594",
+   "pmid": "31637282",
+   "doi": "10.3934/publichealth.2019.3.334",
+   "title": "Prevalence of abdominal obesity and its correlates among adults in a peri-urban population of West Africa.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "AIMS public health",
+   "rang": 258
+  },
+  {
+   "pmcid": "PMC13802928",
+   "pmid": "43089215",
+   "doi": "10.3390/healthcare14223907",
+   "title": "Cardiovascular Risk Factors and Health Behaviours Among Police Officers and Firefighters in Eastern Slovakia.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 259
+  },
+  {
+   "pmcid": "PMC4510896",
+   "pmid": "26217531",
+   "doi": "10.1186/s40608-015-0044-6",
+   "title": "Prevalence of obesity and overweight, its clinical markers and associated factors in a high risk South-Asian population.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "BMC obesity",
+   "rang": 260
+  },
+  {
+   "pmcid": "PMC12661085",
+   "pmid": "41323826",
+   "doi": "10.1002/fsn3.71245",
+   "title": "Dietary Index for Gut Microbiota and Leisure Time Physical Activity: The Potential Combined Protective Impact on Hypertension Risk.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Food science & nutrition",
+   "rang": 261
+  },
+  {
+   "pmcid": "PMC10303306",
+   "pmid": "37374195",
+   "doi": "10.3390/life13061413",
+   "title": "Effects of a Home-Based Physical Activity Program on Blood Biomarkers and Health-Related Quality of Life Indices in Saudi Arabian Type 2 Diabetes Mellitus Patients: A Randomized Controlled Trial.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Life (Basel, Switzerland)",
+   "rang": 262
+  },
+  {
+   "pmcid": "PMC6282155",
+   "pmid": "30596101",
+   "doi": "10.1155/2018/8934534",
+   "title": "Association and Interaction Analysis of Body Mass Index and Triglycerides Level with Blood Pressure in Elderly Individuals in China.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "BioMed research international",
+   "rang": 263
+  },
+  {
+   "pmcid": "PMC13606509",
+   "pmid": "42793597",
+   "doi": "10.3390/healthcare14183059",
+   "title": "Adiposity and Blood Pressure in Children and Adolescents: A National Cross-Sectional Study in China.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 264
+  },
+  {
+   "pmcid": "PMC7055834",
+   "pmid": "32014842",
+   "doi": "10.2196/14221",
+   "title": "Feasibility, Acceptability, and Clinical Effectiveness of a Technology-Enabled Cardiac Rehabilitation Platform (Physical Activity Toward Health-I): Randomized Controlled Trial.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 265
+  },
+  {
+   "pmcid": "PMC12299693",
+   "pmid": "40710520",
+   "doi": "10.3390/metabo15070420",
+   "title": "The Impact of Physical Activity on Metabolic Health and Cognitive Function in Postmenopausal Women: A Cross-Sectional Study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Metabolites",
+   "rang": 266
+  },
+  {
+   "pmcid": "PMC4728593",
+   "pmid": "26690692",
+   "doi": "10.5935/abc.20160006",
+   "title": "Level of Physical Activity and In-Hospital Course of Patients with Acute Coronary Syndrome.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "Arquivos brasileiros de cardiologia",
+   "rang": 267
+  },
+  {
+   "pmcid": "PMC10816888",
+   "pmid": "38256515",
+   "doi": "10.3390/jcm13020384",
+   "title": "Stiffness and Elasticity of Aorta Assessed Using Computed Tomography Angiography as a Marker of Cardiovascular Health-A Cross-Sectional Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 268
+  },
+  {
+   "pmcid": "PMC11790538",
+   "pmid": "39899164",
+   "doi": "10.1007/s44197-025-00356-3",
+   "title": "Assessment of Blood Pressure Control Status Among Hypertensive Patients Attending Rwandan District Hospital NCD Clinics: A Retrospective Follow-Up Study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of epidemiology and global health",
+   "rang": 269
+  },
+  {
+   "pmcid": "PMC10449975",
+   "pmid": "37322405",
+   "doi": "10.1007/s42000-023-00456-4",
+   "title": "Associations between serum vitamin D status and the cardiometabolic profile of patients with obstructive sleep apnea.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Hormones (Athens, Greece)",
+   "rang": 270
+  },
+  {
+   "pmcid": "PMC4427939",
+   "pmid": "25883083",
+   "doi": "10.1186/s13052-015-0126-6",
+   "title": "Childhood overweight and obesity in a region of Italian immigration in Southern Brazil: a cross-sectional study.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Italian journal of pediatrics",
+   "rang": 271
+  },
+  {
+   "pmcid": "PMC13115053",
+   "pmid": "42072787",
+   "doi": "10.3390/diagnostics16081162",
+   "title": "Physical Activity Patterns and Cardiometabolic Risk in Children and Adolescents with Obesity: A Cross-Sectional Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Diagnostics (Basel, Switzerland)",
+   "rang": 272
+  },
+  {
+   "pmcid": "PMC5249148",
+   "pmid": "28107459",
+   "doi": "10.1371/journal.pone.0170471",
+   "title": "Associations of Health Club Membership with Physical Activity and Cardiovascular Health.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 273
+  },
+  {
+   "pmcid": "PMC12423436",
+   "pmid": "40931582",
+   "doi": "10.1002/brb3.70862",
+   "title": "Multiple Demographic, Lifestyle, and Biological Factors Associated With Brain Iron Deposition in the Basal Ganglia: A Comprehensive Analysis of 25,980 UK Biobank Participants.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Brain and behavior",
+   "rang": 274
+  },
+  {
+   "pmcid": "PMC8572205",
+   "pmid": "34173961",
+   "doi": "10.1007/s40618-021-01602-8",
+   "title": "Postprandial glucose and HbA1c are associated with severity of obstructive sleep apnoea in non-diabetic obese subjects.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Journal of endocrinological investigation",
+   "rang": 275
+  },
+  {
+   "pmcid": "PMC10627023",
+   "pmid": "37936960",
+   "doi": "10.1177/20552076231207593",
+   "title": "Detecting the most critical clinical variables of COVID-19 breakthrough infection in vaccinated persons using machine learning.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Digital health",
+   "rang": 276
+  },
+  {
+   "pmcid": "PMC13107762",
+   "pmid": "42026538",
+   "doi": "10.1186/s12889-026-27360-x",
+   "title": "Prevalence and predictors of pediatric high blood pressure: an Egyptian school-based survey.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 277
+  },
+  {
+   "pmcid": "PMC4864358",
+   "pmid": "27166822",
+   "doi": "10.1371/journal.pone.0155116",
+   "title": "Associations of Sleep Quality and Awake Physical Activity with Fluctuations in Nocturnal Blood Pressure in Patients with Cardiovascular Risk Factors.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 278
+  },
+  {
+   "pmcid": "PMC11951185",
+   "pmid": "40161026",
+   "doi": "10.3389/fpubh.2025.1463401",
+   "title": "A physical activity and socioemotional intervention for residents of a large vulnerable community in Brazil during the COVID-19 pandemic: a randomized controlled study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 279
+  },
+  {
+   "pmcid": "PMC11036368",
+   "pmid": "36843503",
+   "doi": "10.1111/cob.12584",
+   "title": "The effect of exercise training level on arterial stiffness after clinically significant weight loss.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Clinical obesity",
+   "rang": 280
+  },
+  {
+   "pmcid": "PMC4208997",
+   "pmid": "25340358",
+   "doi": "10.5888/pcd11.140233",
+   "title": "Correlates of measured prehypertension and hypertension in Latina women living along the US-Mexico border, 2007-2009.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Preventing chronic disease",
+   "rang": 281
+  },
+  {
+   "pmcid": "PMC7575082",
+   "pmid": "33079935",
+   "doi": "10.1371/journal.pone.0240437",
+   "title": "Randomized nutrient bar supplementation improves exercise-associated changes in plasma metabolome in adolescents and adult family members at cardiometabolic risk.",
+   "pubYear": "2020",
+   "license": "cc0",
+   "journal": "PloS one",
+   "rang": 282
+  },
+  {
+   "pmcid": "PMC13736802",
+   "pmid": "42991864",
+   "doi": "10.1162/imag.a.1408",
+   "title": "Intervention on modifiable lifestyle and physiological factors via variational autoencoder reveals changes in functional connectivity-mediated risk for Alzheimer's disease.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Imaging neuroscience (Cambridge, Mass.)",
+   "rang": 283
+  },
+  {
+   "pmcid": "PMC11946096",
+   "pmid": "40293112",
+   "doi": "10.3390/s25061945",
+   "title": "Combining 24-Hour Continuous Monitoring of Time-Locked Heart Rate, Physical Activity and Gait in Older Adults: Preliminary Findings.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Sensors (Basel, Switzerland)",
+   "rang": 284
+  },
+  {
+   "pmcid": "PMC13116693",
+   "pmid": "42074935",
+   "doi": "10.3390/jcm15083134",
+   "title": "Cardiovascular Health Among Employees of a Brazilian Tertiary Hospital Assessed by the Life's Essential 8 Score: A Cross-Sectional Pilot Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 285
+  },
+  {
+   "pmcid": "PMC3776944",
+   "pmid": "24065952",
+   "doi": "10.3389/fendo.2013.00121",
+   "title": "Diabetes and technology for increased activity study: the effects of exercise and technology on heart rate variability and metabolic syndrome risk factors.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 286
+  },
+  {
+   "pmcid": "PMC11824395",
+   "pmid": "39949570",
+   "doi": "10.1155/ije/6305659",
+   "title": "The Effects of Previous Amenorrhea on Endothelial and Vascular Function.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "International journal of endocrinology",
+   "rang": 287
+  },
+  {
+   "pmcid": "PMC8746544",
+   "pmid": "35010936",
+   "doi": "10.3390/nu14010060",
+   "title": "Association between Metabolic Syndrome Diagnosis and the Physical Activity-Sedentary Profile of Adolescents with Obesity: A Complementary Analysis of the Beta-JUDO Study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 288
+  },
+  {
+   "pmcid": "PMC9467912",
+   "pmid": "34285353",
+   "doi": "10.1038/s41371-021-00577-6",
+   "title": "Vitamin D and family history of hypertension in relation to hypertension status among college students.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Journal of human hypertension",
+   "rang": 289
+  },
+  {
+   "pmcid": "PMC11990533",
+   "pmid": "40218881",
+   "doi": "10.3390/nu17071123",
+   "title": "Carbohydrate Quality Is Independently Associated with Cardiometabolic Risk in Chinese Individuals with Impaired Glucose Tolerance.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 290
+  },
+  {
+   "pmcid": "PMC9500796",
+   "pmid": "36144265",
+   "doi": "10.3390/metabo12090861",
+   "title": "Relationship between Cardiometabolic Factors and the Response of Blood Pressure to a One-Year Primary Care Lifestyle Intervention in Metabolic Syndrome Patients.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Metabolites",
+   "rang": 291
+  },
+  {
+   "pmcid": "PMC10890040",
+   "pmid": "38398750",
+   "doi": "10.3390/life14020241",
+   "title": "Lower-Limb Perfusion and Cardiovascular Physiology Are Significantly Improved in Non-Healthy Aged Adults by Regular Home-Based Physical Activities-An Exploratory Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Life (Basel, Switzerland)",
+   "rang": 292
+  },
+  {
+   "pmcid": "PMC4627707",
+   "pmid": "26523291",
+   "doi": "10.13188/2380-6842.1000005",
+   "title": "Differences in Circulating Endothelial Progenitor Cells among Childhood Cancer Survivors Treated with and without Radiation.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Journal of hematology & thrombosis",
+   "rang": 293
+  },
+  {
+   "pmcid": "PMC8277303",
+   "pmid": "34185019",
+   "doi": "10.2196/25591",
+   "title": "Association of Habitual Physical Activity With Home Blood Pressure in the Electronic Framingham Heart Study (eFHS): Cross-sectional Study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 294
+  },
+  {
+   "pmcid": "PMC11020259",
+   "pmid": "38258937",
+   "doi": "10.1093/joccuh/uiad005",
+   "title": "Risk of metabolic syndrome among law enforcement officers due to physical activity and posture behaviors.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of occupational health",
+   "rang": 295
+  },
+  {
+   "pmcid": "PMC6647126",
+   "pmid": "29876653",
+   "doi": "10.1007/s00394-018-1741-y",
+   "title": "Eating patterns of Australian adults: associations with blood pressure and hypertension prevalence.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "European journal of nutrition",
+   "rang": 296
+  },
+  {
+   "pmcid": "PMC3376150",
+   "pmid": "22719980",
+   "doi": "10.1371/journal.pone.0038901",
+   "title": "Low serum glutathione peroxidase activity is associated with increased cardiovascular mortality in individuals with low HDLc's.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 297
+  },
+  {
+   "pmcid": "PMC12341339",
+   "pmid": "40799896",
+   "doi": "10.7759/cureus.87821",
+   "title": "Relationship Between Perceived Stress and Blood Pressure Control in Young Adults With a Family History of Hypertension.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 298
+  },
+  {
+   "pmcid": "PMC10993728",
+   "pmid": "38577274",
+   "doi": "10.3389/fpubh.2024.1339860",
+   "title": "Insulin resistance, C-reactive protein, diastolic to systolic blood pressure ratio and epicardial fat are related to sedentary time, and inversely related to physical activity in school-aged children.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 299
+  },
+  {
+   "pmcid": "PMC10710140",
+   "pmid": "38075980",
+   "doi": "10.3389/fcvm.2023.1252542",
+   "title": "Effect of intermediate-term firewood smoke air pollution on cardiometabolic risk factors and inflammatory markers.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 300
+  },
+  {
+   "pmcid": "PMC9779449",
+   "pmid": "36554642",
+   "doi": "10.3390/ijerph192416763",
+   "title": "The Correlation of Built Environment on Hypertension, and Weight Status amongst Adolescence in Saudi Arabia.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 301
+  },
+  {
+   "pmcid": "PMC3888721",
+   "pmid": "24455256",
+   "doi": "10.1155/2013/248416",
+   "title": "Microalbuminuria, kidney function, and daily physical activity.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "International journal of nephrology",
+   "rang": 302
+  },
+  {
+   "pmcid": "PMC11079127",
+   "pmid": "38726387",
+   "doi": "10.3389/fpsyt.2024.1345159",
+   "title": "Identification of gene networks jointly associated with depressive symptoms and cardiovascular health metrics using whole blood transcriptome in the Young Finns Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in psychiatry",
+   "rang": 303
+  },
+  {
+   "pmcid": "PMC6469122",
+   "pmid": "30991978",
+   "doi": "10.1186/s12889-019-6735-z",
+   "title": "Designing a comprehensive Non-Communicable Diseases (NCD) programme for hypertension and diabetes at primary health care level: evidence and experience from urban Karnataka, South India.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 304
+  },
+  {
+   "pmcid": "PMC3001436",
+   "pmid": "21106050",
+   "doi": "10.1186/1471-2458-10-723",
+   "title": "Do obese but metabolically normal women differ in intra-abdominal fat and physical activity levels from those with the expected metabolic abnormalities? A cross-sectional study.",
+   "pubYear": "2010",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 305
+  },
+  {
+   "pmcid": "PMC11161494",
+   "pmid": "38849465",
+   "doi": "10.1038/s41598-024-63973-1",
+   "title": "Association between Life's Essential 8 and cataract among US adults.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 306
+  },
+  {
+   "pmcid": "PMC7106855",
+   "pmid": "32256715",
+   "doi": "10.1186/s13098-020-00535-1",
+   "title": "Perception of and risk factors for type 2 diabetes among students attending an upstate New York college: a pilot study.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 307
+  },
+  {
+   "pmcid": "PMC5813385",
+   "pmid": "29444663",
+   "doi": "10.1186/s12887-018-1057-3",
+   "title": "Gender-related differences in cardiometabolic risk factors and lifestyle behaviors in treatment-seeking adolescents with severe obesity.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "BMC pediatrics",
+   "rang": 308
+  },
+  {
+   "pmcid": "PMC3660262",
+   "pmid": "23700460",
+   "doi": "10.1371/journal.pone.0064107",
+   "title": "Serum carotenoids reduce progression of early atherosclerosis in the carotid artery wall among Eastern Finnish men.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 309
+  },
+  {
+   "pmcid": "PMC7606879",
+   "pmid": "33195316",
+   "doi": "10.3389/fmed.2020.568796",
+   "title": "Cardiovascular and Quality of Life Outcomes of a 3-Month Physical Exercise Program in Two Brazilian Communities.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Frontiers in medicine",
+   "rang": 310
+  },
+  {
+   "pmcid": "PMC12965608",
+   "pmid": "41790768",
+   "doi": "10.1371/journal.pone.0333148",
+   "title": "Psychosocial hierarchies of modifiable risk for Alzheimer's disease: A networks analysis.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 311
+  },
+  {
+   "pmcid": "PMC5036986",
+   "pmid": "27688985",
+   "doi": "10.7759/cureus.748",
+   "title": "Cardiovascular Disease Death Before Age 65 in 168 Countries Correlated Statistically with Biometrics, Socioeconomic Status, Tobacco, Gender, Exercise, Macronutrients, and Vitamin K.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 312
+  },
+  {
+   "pmcid": "PMC13230269",
+   "pmid": "42228155",
+   "doi": "10.1007/s00394-026-03968-y",
+   "title": "High nutritional knowledge during adolescence is associated with healthier dietary habits in adulthood: a longitudinal cohort study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "European journal of nutrition",
+   "rang": 313
+  },
+  {
+   "pmcid": "PMC13601456",
+   "pmid": "42787326",
+   "doi": "10.1007/s40200-026-02072-6",
+   "title": "A composite activity-sleep index is associated with metabolic syndrome severity in adults with diabetes.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of diabetes and metabolic disorders",
+   "rang": 314
+  },
+  {
+   "pmcid": "PMC3963885",
+   "pmid": "24663506",
+   "doi": "10.1371/journal.pone.0092522",
+   "title": "Epidemiology of masked and white-coat hypertension: the family-based SKIPOGH study.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 315
+  },
+  {
+   "pmcid": "PMC11503376",
+   "pmid": "39449310",
+   "doi": "10.3390/clockssleep6040036",
+   "title": "The Effect of Acute Sleep Extension on Blood Pressure Is Dependent on the Change in Sleep Efficiency.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Clocks & sleep",
+   "rang": 316
+  },
+  {
+   "pmcid": "PMC11861477",
+   "pmid": "40000529",
+   "doi": "10.1186/s40798-025-00821-0",
+   "title": "Effect of Self-reported Physical Activity on Glycaemia and Blood Pressure in Healthy Participants from Bissau: A Cross-sectional Study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Sports medicine - open",
+   "rang": 317
+  },
+  {
+   "pmcid": "PMC6443640",
+   "pmid": "30972022",
+   "doi": "10.3389/fendo.2019.00168",
+   "title": "Unfavorable Associations Between Serum Trimethylamine N-Oxide and L-Carnitine Levels With Components of Metabolic Syndrome in the Newfoundland Population.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 318
+  },
+  {
+   "pmcid": "PMC8985525",
+   "pmid": "35402771",
+   "doi": "10.1089/heq.2021.0137",
+   "title": "Evaluation of a Diabetes Prevention Intervention for Korean American immigrants at Risk for Diabetes.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Health equity",
+   "rang": 319
+  },
+  {
+   "pmcid": "PMC4302076",
+   "pmid": "25526746",
+   "doi": "10.1186/1471-2458-14-1307",
+   "title": "Identifying associations between sedentary time and cardio-metabolic risk factors in working adults using objective and subjective measures: a cross-sectional analysis.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 320
+  },
+  {
+   "pmcid": "PMC10792009",
+   "pmid": "38228769",
+   "doi": "10.1038/s41598-024-52009-3",
+   "title": "Risk factors and prevalence of hypertension in older adults from south-eastern Poland: an observational study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 321
+  },
+  {
+   "pmcid": "PMC3523081",
+   "pmid": "22963077",
+   "doi": "10.1186/1743-7075-9-79",
+   "title": "Dietary glycemic index and glycemic load in relation to HbA1c in Japanese obese adults: a cross-sectional analysis of the Saku Control Obesity Program.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "Nutrition & metabolism",
+   "rang": 322
+  },
+  {
+   "pmcid": "PMC13155584",
+   "pmid": "42101976",
+   "doi": "10.1371/journal.pone.0347538",
+   "title": "Comparative associations of body mass index and waist-to-height ratio with cardiometabolic and functional health risk markers in children aged 6-12 years - the Health Oriented Pedagogical Project (HOPP).",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 323
+  },
+  {
+   "pmcid": "PMC10728710",
+   "pmid": "38125654",
+   "doi": "10.1016/j.obpill.2023.100094",
+   "title": "Effects of an oral biodegradable device used for 12 weeks on weight reduction, cardiovascular risk factors, satiety, snacking, and meal size.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Obesity pillars",
+   "rang": 324
+  },
+  {
+   "pmcid": "PMC12785255",
+   "pmid": "41516941",
+   "doi": "10.3390/healthcare14010010",
+   "title": "Impact of Key Lifestyle Behaviors on Hypertension Control: Implications for Optimizing Patient Management.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 325
+  },
+  {
+   "pmcid": "PMC7871155",
+   "pmid": "33147901",
+   "doi": "10.4178/epih.e2020066",
+   "title": "Comparison between walking and moderate-to-vigorous physical activity: associations with metabolic syndrome components in Korean older adults.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Epidemiology and health",
+   "rang": 326
+  },
+  {
+   "pmcid": "PMC11352061",
+   "pmid": "39200346",
+   "doi": "10.3390/biomedicines12081882",
+   "title": "Metabolic Changes Following Smoking Cessation in Patients with Type 2 Diabetes Mellitus.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Biomedicines",
+   "rang": 327
+  },
+  {
+   "pmcid": "PMC13810638",
+   "pmid": "43101347",
+   "doi": "10.3389/fpubh.2026.1926083",
+   "title": "Health status, hematological profiles, and health-related behaviors among first-year university students in Thailand: implications for health promoting university development.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 328
+  },
+  {
+   "pmcid": "PMC3042918",
+   "pmid": "21276235",
+   "doi": "10.1186/1475-2891-10-12",
+   "title": "A cross-sectional investigation of regional patterns of diet and cardio-metabolic risk in India.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "Nutrition journal",
+   "rang": 329
+  },
+  {
+   "pmcid": "PMC12303359",
+   "pmid": "40690658",
+   "doi": "10.2196/64891",
+   "title": "The Quality and Reliability of Online Videos as an Information Source of Public Health Education for Stroke Prevention in Mainland China: Electronic Media-Based Cross-Sectional Study.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "JMIR infodemiology",
+   "rang": 330
+  },
+  {
+   "pmcid": "PMC12943269",
+   "pmid": "41752762",
+   "doi": "10.3390/medicina62020363",
+   "title": "Utility of the US Metabolic Syndrome Severity Calculator for Group-Level Comparison in Estonia.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 331
+  },
+  {
+   "pmcid": "PMC3840635",
+   "pmid": "24165391",
+   "doi": "10.1186/1471-2458-13-1018",
+   "title": "The effect of physical activity on psychological distress, cortisol and obesity: results of the Farming Fit intervention program.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 332
+  },
+  {
+   "pmcid": "PMC10548210",
+   "pmid": "37799780",
+   "doi": "10.3389/fcvm.2023.1158893",
+   "title": "The mediation role of physical fitness in association between muscle-strengthening physical activities and its component with blood pressure among young adults: considering gender and abnormal blood pressure as moderators, moderate-vigorous physical activity, sleep behavior, sedentary behavior, mental wellbeing and BMI as covariates.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 333
+  },
+  {
+   "pmcid": "PMC7495241",
+   "pmid": "32963643",
+   "doi": "10.1155/2020/3407345",
+   "title": "Cardiorespiratory Fitness as a Correlate of Cardiovascular, Anthropometric, and Physical Risk Factors: Using the Ruffier Test as a Template.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Canadian respiratory journal",
+   "rang": 334
+  },
+  {
+   "pmcid": "PMC12671889",
+   "pmid": "41270115",
+   "doi": "10.1371/journal.pbio.3003498",
+   "title": "Cardiometabolic health and physical robustness map onto distinct patterns of brain structure and neurotransmitter systems.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "PLoS biology",
+   "rang": 335
+  },
+  {
+   "pmcid": "PMC8310945",
+   "pmid": "34322527",
+   "doi": "10.3389/fcvm.2021.683416",
+   "title": "The Cardiovascular and Cerebrovascular Health in North China From 2006 to 2011: Results From the KaiLuan Study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 336
+  },
+  {
+   "pmcid": "PMC12450704",
+   "pmid": "40989822",
+   "doi": "10.3389/fped.2025.1643812",
+   "title": "Longitudinal blood pressure and body mass index in South African adolescents.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in pediatrics",
+   "rang": 337
+  },
+  {
+   "pmcid": "PMC11117091",
+   "pmid": "38784988",
+   "doi": "10.7189/jogh.14.04087",
+   "title": "Association of risk factors for high blood pressure across 46 low- and middle-income countries: A multi-country cross-sectional analysis.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of global health",
+   "rang": 338
+  },
+  {
+   "pmcid": "PMC11276975",
+   "pmid": "39063494",
+   "doi": "10.3390/ijerph21070918",
+   "title": "Association between Depressive Symptoms, Physical Activity, and Health Factors in Hispanic Emerging Adults.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 339
+  },
+  {
+   "pmcid": "PMC12705782",
+   "pmid": "41107509",
+   "doi": "10.1007/s00404-025-08203-3",
+   "title": "Impact of job satisfaction on quality of life in women at the workplace within the cross-sectional Bern Cohort Study 2014 (BeCS-14).",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Archives of gynecology and obstetrics",
+   "rang": 340
+  },
+  {
+   "pmcid": "PMC7368697",
+   "pmid": "32682415",
+   "doi": "10.1186/s12882-020-01948-w",
+   "title": "Association of Single Measurement of dipstick proteinuria with physical performance of military males: the CHIEF study.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "BMC nephrology",
+   "rang": 341
+  },
+  {
+   "pmcid": "PMC9914767",
+   "pmid": "36767104",
+   "doi": "10.3390/ijerph20031739",
+   "title": "Association between Physical Activity, Body Composition, and Metabolic Disorders in Middle-Aged Women of Ksar el Kebir (Morocco).",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 342
+  },
+  {
+   "pmcid": "PMC9588283",
+   "pmid": "36299951",
+   "doi": "10.7759/cureus.29489",
+   "title": "Prevalence of Cardiovascular Risk Factors Among Patients With Diabetes Mellitus Type 2 at King Fahad University Hospital, Saudi Arabia.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 343
+  },
+  {
+   "pmcid": "PMC5526296",
+   "pmid": "28743284",
+   "doi": "10.1186/s12889-017-4617-9",
+   "title": "Hypertension prevalence and influence of basal metabolic rate on blood pressure among adult students in Bangladesh.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 344
+  },
+  {
+   "pmcid": "PMC13426026",
+   "pmid": "42540386",
+   "doi": "10.1002/hsr2.72948",
+   "title": "Associations Between Demographic Characteristics, and Diabetes-Related Knowledge, Attitudes, Practices and Clinical Parameters in People With Diabetes Attending Eye Clinics in Trinidad and Tobago: A Cross-Sectional Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Health science reports",
+   "rang": 345
+  },
+  {
+   "pmcid": "PMC8703998",
+   "pmid": "34946292",
+   "doi": "10.3390/medicina57121346",
+   "title": "The Impact of Marathons on the Recovery of Heart Rate and Blood Pressure in Non-Professional Male Marathoners' (≥45 Years).",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 346
+  },
+  {
+   "pmcid": "PMC13690223",
+   "pmid": "42911934",
+   "doi": "10.1371/journal.pone.0360075",
+   "title": "Association among Dietary Inflammatory Index, sleep quality and nutritional status in fixed daytime and rotating shift workers.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 347
+  },
+  {
+   "pmcid": "PMC10697636",
+   "pmid": "35657131",
+   "doi": "10.20945/2359-3997000000499",
+   "title": "Neck circumference as a predictor of gestational diabetes and risk of adverse outcomes in pregnancy of Brazilian woman with overweight and obesity.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Archives of endocrinology and metabolism",
+   "rang": 348
+  },
+  {
+   "pmcid": "PMC10344419",
+   "pmid": "37456431",
+   "doi": "10.7759/cureus.40379",
+   "title": "Evaluating Neck Circumference as an Independent Predictor of Metabolic Syndrome and Its Components Among Adults: A Population-Based Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 349
+  },
+  {
+   "pmcid": "PMC7714223",
+   "pmid": "33270728",
+   "doi": "10.1371/journal.pone.0243055",
+   "title": "Mortality and risk factors of disease in Nepal: Trend and projections from 1990 to 2040.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 350
+  },
+  {
+   "pmcid": "PMC12579405",
+   "pmid": "41174770",
+   "doi": "10.1186/s40662-025-00459-9",
+   "title": "Localising OCTA changes induced by the isometric hand-grip test to the superficial retina in neovascular age-related macular degeneration.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Eye and vision (London, England)",
+   "rang": 351
+  },
+  {
+   "pmcid": "PMC10684687",
+   "pmid": "38017282",
+   "doi": "10.1038/s41598-023-48253-8",
+   "title": "The association between leisure-time physical activity and blood pressure changes from adolescence to young adulthood: Tehran Lipid and Glucose Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 352
+  },
+  {
+   "pmcid": "PMC10118845",
+   "pmid": "30864629",
+   "doi": "10.20945/2359-3997000000100",
+   "title": "Anthropometric measurements as a potential non-invasive alternative for the diagnosis of metabolic syndrome in adolescents.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Archives of endocrinology and metabolism",
+   "rang": 353
+  },
+  {
+   "pmcid": "PMC11234604",
+   "pmid": "38982471",
+   "doi": "10.1186/s12938-024-01242-y",
+   "title": "Examining temporal changes in model-optimized parameters using longitudinal hemodynamic measurements.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Biomedical engineering online",
+   "rang": 354
+  },
+  {
+   "pmcid": "PMC3734740",
+   "pmid": "20532453",
+   "doi": "10.5830/cvja-2010-025",
+   "title": "The association between anthropometric parameters, the metabolic syndrome and microalbuminuria in black Africans: the SABPA study.",
+   "pubYear": "2010",
+   "license": "cc by",
+   "journal": "Cardiovascular journal of Africa",
+   "rang": 355
+  },
+  {
+   "pmcid": "PMC8656653",
+   "pmid": "34886012",
+   "doi": "10.3390/ijerph182312288",
+   "title": "Accuracy of Non-Exercise Estimated Cardiorespiratory Fitness in Japanese Adults.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 356
+  },
+  {
+   "pmcid": "PMC11719478",
+   "pmid": "39796783",
+   "doi": "10.3390/cancers17010157",
+   "title": "Impact of Early Nutritional Intervention During Cancer Treatment on Dietary Intakes and Cardiometabolic Health in Children and Adolescents.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Cancers",
+   "rang": 357
+  },
+  {
+   "pmcid": "PMC11770017",
+   "pmid": "39872887",
+   "doi": "10.3389/fcvm.2024.1392579",
+   "title": "Prevalence and determinants of ideal cardiovascular health by sex and region-a population-based study in Peru.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 358
+  },
+  {
+   "pmcid": "PMC3977975",
+   "pmid": "24693952",
+   "doi": "10.1186/1756-0500-7-207",
+   "title": "Association of adiponectin with hepatic steatosis: a study of 1,349 subjects in a random population sample.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "BMC research notes",
+   "rang": 359
+  },
+  {
+   "pmcid": "PMC12146185",
+   "pmid": "40492007",
+   "doi": "10.3389/fpubh.2025.1609034",
+   "title": "An observational study on non-communicable disease risk factors among healthcare workers in high-stress environments.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 360
+  },
+  {
+   "pmcid": "PMC4478172",
+   "pmid": "26120506",
+   "doi": "10.1186/s40064-015-1043-2",
+   "title": "A cross-sectional study of Colombian University students' self-perceived lifestyle.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "SpringerPlus",
+   "rang": 361
+  },
+  {
+   "pmcid": "PMC12592208",
+   "pmid": "40903500",
+   "doi": "10.1038/s41371-025-01062-0",
+   "title": "The association between estimated pulse wave velocity and balance function in U.S. adults.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of human hypertension",
+   "rang": 362
+  },
+  {
+   "pmcid": "PMC3932015",
+   "pmid": "24529305",
+   "doi": "10.1186/1471-2431-14-42",
+   "title": "Metabolic syndrome risk score and time expended in moderate to vigorous physical activity in adolescents.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "BMC pediatrics",
+   "rang": 363
+  },
+  {
+   "pmcid": "PMC9294019",
+   "pmid": "35279756",
+   "doi": "10.1007/s00415-022-11061-7",
+   "title": "Macrostructural brain alterations at midlife are connected to cardiovascular and not inherited risk of future dementia: the PREVENT-Dementia study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Journal of neurology",
+   "rang": 364
+  },
+  {
+   "pmcid": "PMC11508218",
+   "pmid": "39457313",
+   "doi": "10.3390/ijerph21101340",
+   "title": "Impact of Weight Status on Hemodynamic Parameters and Aerobic Fitness in School-Aged Children: A Study in a Rural School Community.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 365
+  },
+  {
+   "pmcid": "PMC9475038",
+   "pmid": "36104478",
+   "doi": "10.1038/s41598-022-19684-6",
+   "title": "Total urinary polyphenols and ideal cardiovascular health metrics in Spanish adolescents enrolled in the SI Program: a cross-sectional study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 366
+  },
+  {
+   "pmcid": "PMC7216488",
+   "pmid": "32397990",
+   "doi": "10.1186/s12889-020-08831-1",
+   "title": "Awareness, treatment, and control of hypertension and related factors in adult Iranian population.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 367
+  },
+  {
+   "pmcid": "PMC3589267",
+   "pmid": "23472180",
+   "doi": "10.1371/journal.pone.0058328",
+   "title": "Sedentary behaviour and physical activity in South Asian women: time to review current recommendations?",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 368
+  },
+  {
+   "pmcid": "PMC11050605",
+   "pmid": "38667719",
+   "doi": "10.3390/jcdd11040101",
+   "title": "Associations between Multiple Health Indicators and Carotid Artery Intima-Media Thickness in A Healthy and Active Elderly Population.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of cardiovascular development and disease",
+   "rang": 369
+  },
+  {
+   "pmcid": "PMC8896371",
+   "pmid": "35241101",
+   "doi": "10.1186/s12986-022-00650-y",
+   "title": "Association between dietary saturated fat with cardiovascular disease risk markers and body composition in healthy adults: findings from the cross-sectional BODYCON study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Nutrition & metabolism",
+   "rang": 370
+  },
+  {
+   "pmcid": "PMC13836538",
+   "pmid": "43106180",
+   "doi": "10.1080/15502783.2026.2769224",
+   "title": "Chorioretinal structural and hemodynamic changes after short-duration aerobic exercise in myopia.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of the International Society of Sports Nutrition",
+   "rang": 371
+  },
+  {
+   "pmcid": "PMC9106176",
+   "pmid": "35560141",
+   "doi": "10.1371/journal.pone.0266141",
+   "title": "Women's health status before and during the COVID-19 pandemic in rural Bangladesh: A prospective longitudinal study.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 372
+  },
+  {
+   "pmcid": "PMC7726937",
+   "pmid": "33331490",
+   "doi": "10.11606/s1518-8787.2020054002123",
+   "title": "Analysis of the interrelationships between factors influencing blood pressure in adults.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Revista de saude publica",
+   "rang": 373
+  },
+  {
+   "pmcid": "PMC8717774",
+   "pmid": "34977091",
+   "doi": "10.3389/fmed.2021.788243",
+   "title": "Cardiovascular Autonomic Function Changes and Predictors During a 2-Year Physical Activity Program in Rheumatoid Arthritis: A PARA 2010 Substudy.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in medicine",
+   "rang": 374
+  },
+  {
+   "pmcid": "PMC8441145",
+   "pmid": "34553186",
+   "doi": "10.1016/j.ajpc.2021.100247",
+   "title": "The short physical performance battery and incident heart failure among older women: the OPACH study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "American journal of preventive cardiology",
+   "rang": 375
+  },
+  {
+   "pmcid": "PMC10664655",
+   "pmid": "37993961",
+   "doi": "10.1186/s40814-023-01417-9",
+   "title": "The feasibility of Technology, Application, Self-Management for Kidney (TASK) intervention in post-kidney transplant recipients using a pre/posttest design.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Pilot and feasibility studies",
+   "rang": 376
+  },
+  {
+   "pmcid": "PMC6476955",
+   "pmid": "31040797",
+   "doi": "10.3389/fphys.2019.00452",
+   "title": "Ten-Year Legacy Effects of Three Eight-Month Exercise Training Programs on Cardiometabolic Health Parameters.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Frontiers in physiology",
+   "rang": 377
+  },
+  {
+   "pmcid": "PMC7431623",
+   "pmid": "32850561",
+   "doi": "10.3389/fped.2020.00463",
+   "title": "Short-Term Consequences of Pediatric Anti-cancer Treatment Regarding Blood Pressure, Motor Performance, Physical Activity and Reintegration Into Sports Structures.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Frontiers in pediatrics",
+   "rang": 378
+  },
+  {
+   "pmcid": "PMC4393150",
+   "pmid": "25742955",
+   "doi": "10.14814/phy2.12308",
+   "title": "Slope walking causes short-term changes in soleus H-reflex excitability.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Physiological reports",
+   "rang": 379
+  },
+  {
+   "pmcid": "PMC11678619",
+   "pmid": "39728488",
+   "doi": "10.3390/metabo14120707",
+   "title": "Mediating Effects of Serum Lipids and Physical Activity on Hypertension Management of Urban Elderly Residents in China.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Metabolites",
+   "rang": 380
+  },
+  {
+   "pmcid": "PMC7285410",
+   "pmid": "32566296",
+   "doi": "10.1155/2020/3859472",
+   "title": "A Cross-Sectional Examination of Patterns of Sedentary Behavior and Cardiometabolic Risk in Community-Dwelling Adults Aged 55 Years and Older.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Journal of aging research",
+   "rang": 381
+  },
+  {
+   "pmcid": "PMC11888047",
+   "pmid": "39946716",
+   "doi": "10.2196/60256",
+   "title": "Effects of Individualized Follow-Up With an App Postcardiac Rehabilitation: Five-Year Follow-Up of a Randomized Controlled Trial.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 382
+  },
+  {
+   "pmcid": "PMC13566991",
+   "pmid": "42738996",
+   "doi": "10.3390/nu18172825",
+   "title": "Cross-Sectional Associations of Dietary Pattern, Physical Activity with Hypertension Among Adults in Southwestern Nigeria.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 383
+  },
+  {
+   "pmcid": "PMC3998195",
+   "pmid": "24650495",
+   "doi": "10.1186/1758-5996-6-40",
+   "title": "Serum metabolic profiles in overweight and obese women with and without metabolic syndrome.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 384
+  },
+  {
+   "pmcid": "PMC11835336",
+   "pmid": "39964987",
+   "doi": "10.1371/journal.pone.0318942",
+   "title": "Effect of using home-based dynamic intermittent pneumatic compression therapy during periods of physical activity on functional and vascular health outcomes in chronic stroke: A randomized controlled clinical trial.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 385
+  },
+  {
+   "pmcid": "PMC9652668",
+   "pmid": "36407361",
+   "doi": "10.4314/ahs.v22i2.30",
+   "title": "Hypertension in postmenopausal Indonesian Women: fluctuating Body Mass Index as a potential predictor of decreasing blood pressure.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "African health sciences",
+   "rang": 386
+  },
+  {
+   "pmcid": "PMC13572968",
+   "pmid": "42741566",
+   "doi": "10.1002/hsr2.73256",
+   "title": "Association Between Daily Sitting Time and Cardiometabolic Indicators in Adult Public Servants: A Cross-Sectional Study With Crude and Adjusted Analyses.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Health science reports",
+   "rang": 387
+  },
+  {
+   "pmcid": "PMC7682194",
+   "pmid": "33219117",
+   "doi": "10.1136/bmjdrc-2020-001377",
+   "title": "Low-cost exercise interventions improve long-term cardiometabolic health independently of a family history of type 2 diabetes: a randomized parallel group trial.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "BMJ open diabetes research & care",
+   "rang": 388
+  },
+  {
+   "pmcid": "PMC13283063",
+   "pmid": "42323275",
+   "doi": "10.1002/ejsc.70208",
+   "title": "A 12-week Exercise Intervention Among Older Adults With Chronic Coronary Syndrome: Changes and Associations of Movement Behaviors and Cardiovascular Risk Factors.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "European journal of sport science",
+   "rang": 389
+  },
+  {
+   "pmcid": "PMC2872361",
+   "pmid": "20617051",
+   "doi": "10.3390/ijerph7041649",
+   "title": "Associations between physical activity and health parameters in adolescent pupils in Egypt.",
+   "pubYear": "2010",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 390
+  },
+  {
+   "pmcid": "PMC4096539",
+   "pmid": "25024747",
+   "doi": "10.1186/1758-5996-6-75",
+   "title": "Does family history of metabolic syndrome affect the metabolic profile phenotype in young healthy individuals?",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 391
+  },
+  {
+   "pmcid": "PMC8701390",
+   "pmid": "34948547",
+   "doi": "10.3390/ijerph182412939",
+   "title": "Wii or Kinect? A Pilot Study of the Exergame Effects on Older Adults' Physical Fitness and Psychological Perception.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 392
+  },
+  {
+   "pmcid": "PMC11391778",
+   "pmid": "39267069",
+   "doi": "10.1186/s12889-024-20003-z",
+   "title": "Work hours and the risk of hypertension: the case of Indonesia.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 393
+  },
+  {
+   "pmcid": "PMC8990685",
+   "pmid": "35392823",
+   "doi": "10.1186/s12872-022-02541-9",
+   "title": "Value of estimated pulse wave velocity to identify left ventricular hypertrophy prevalence: insights from a general population.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 394
+  },
+  {
+   "pmcid": "PMC10770648",
+   "pmid": "38187787",
+   "doi": "10.29219/fnr.v67.9855",
+   "title": "Which is the best diet to reduce cardiometabolic risk: dietary counseling or home-delivered diet?",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Food & nutrition research",
+   "rang": 395
+  },
+  {
+   "pmcid": "PMC11355672",
+   "pmid": "39200965",
+   "doi": "10.3390/jcm13164822",
+   "title": "Physical Activity and Urinary Sodium Excretion Circadian Rhythm: A Population-Based Cross-Sectional Pilot Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 396
+  },
+  {
+   "pmcid": "PMC7400164",
+   "pmid": "32659921",
+   "doi": "10.3390/ijerph17144940",
+   "title": "Association of Built Environment with Physical Activity and Physical Fitness in Men and Women Living inside the City Wall of Xi'an, China.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 397
+  },
+  {
+   "pmcid": "PMC3742783",
+   "pmid": "23967168",
+   "doi": "10.1371/journal.pone.0071223",
+   "title": "Association of body mass index with cause specific deaths in Chinese elderly hypertensive patients: Minhang community study.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 398
+  },
+  {
+   "pmcid": "PMC11616732",
+   "pmid": "39634997",
+   "doi": "10.7759/cureus.72994",
+   "title": "Prevalence of Metabolic Syndrome and Its Associated Risk Factors Among Schoolchildren Aged 11-13 Years Living in Thiruvananthapuram District, Kerala, India: A Nested Case-Control Study.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 399
+  },
+  {
+   "pmcid": "PMC4620402",
+   "pmid": "26543489",
+   "doi": "10.1155/2015/976123",
+   "title": "Effects of Tai Chi and Walking Exercises on Weight Loss, Metabolic Syndrome Parameters, and Bone Mineral Density: A Cluster Randomized Controlled Trial.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Evidence-based complementary and alternative medicine : eCAM",
+   "rang": 400
+  },
+  {
+   "pmcid": "PMC13613294",
+   "pmid": "42788339",
+   "doi": "10.7189/jogh.16.04334",
+   "title": "Platelet indices and incident hypertension: effect modification by body mass index in a Chinese cohort.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of global health",
+   "rang": 401
+  },
+  {
+   "pmcid": "PMC8290004",
+   "pmid": "34282189",
+   "doi": "10.1038/s41598-021-94136-1",
+   "title": "Glomerular function in relation to fine airborne particulate matter in a representative population sample.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 402
+  },
+  {
+   "pmcid": "PMC3832360",
+   "pmid": "24260389",
+   "doi": "10.1371/journal.pone.0080417",
+   "title": "Genotype by energy expenditure interaction with metabolic syndrome traits: the Portuguese healthy family study.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 403
+  },
+  {
+   "pmcid": "PMC10131880",
+   "pmid": "36939826",
+   "doi": "10.2196/42896",
+   "title": "Influence of Internet-Based Health Management on Control of Clinical Parameters in Patients With Hypertension: Four-Year Longitudinal Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 404
+  },
+  {
+   "pmcid": "PMC8185615",
+   "pmid": "34028359",
+   "doi": "10.2196/28221",
+   "title": "Intelligent Personalized Exercise Prescription Based on an eHealth Promotion System to Improve Health Outcomes of Middle-Aged and Older Adult Community Dwellers: Pretest-Posttest Study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Journal of medical Internet research",
+   "rang": 405
+  },
+  {
+   "pmcid": "PMC12609692",
+   "pmid": "41228068",
+   "doi": "10.3390/healthcare13212701",
+   "title": "Motivation Relationships with Physical Activity and Resistance Training Engagement, and Health and Fitness of Law Enforcement Officers.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 406
+  },
+  {
+   "pmcid": "PMC12591015",
+   "pmid": "41211242",
+   "doi": "10.24248/eahrj.v9i1.834",
+   "title": "Awareness and Risk Reduction of Hypertension Among Adults in Ilala and Mkuranga Districts, Tanzania.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "The East African health research journal",
+   "rang": 407
+  },
+  {
+   "pmcid": "PMC4987494",
+   "pmid": "27485822",
+   "doi": "10.2196/mhealth.4878",
+   "title": "The Empowering Role of Mobile Apps in Behavior Change Interventions: The Gray Matters Randomized Controlled Trial.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "JMIR mHealth and uHealth",
+   "rang": 408
+  },
+  {
+   "pmcid": "PMC3283018",
+   "pmid": "22368754",
+   "doi": null,
+   "title": "Physical activity and cardiovascular disease risk factors among young and middle-aged men in urban Mwanza, Tanzania.",
+   "pubYear": "2012",
+   "license": "cc by",
+   "journal": "The Pan African medical journal",
+   "rang": 409
+  },
+  {
+   "pmcid": "PMC10008870",
+   "pmid": "36923290",
+   "doi": "10.3389/fphys.2023.1095315",
+   "title": "The effect of Tabata-style functional high-intensity interval training on cardiometabolic health and physical activity in female university students.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in physiology",
+   "rang": 410
+  },
+  {
+   "pmcid": "PMC3857880",
+   "pmid": "24196189",
+   "doi": "10.1007/s00125-013-3069-8",
+   "title": "Association between objectively assessed sedentary time and physical activity with metabolic risk factors among people with recently diagnosed type 2 diabetes.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Diabetologia",
+   "rang": 411
+  },
+  {
+   "pmcid": "PMC5489191",
+   "pmid": "28658266",
+   "doi": "10.1371/journal.pone.0180216",
+   "title": "Post-exercise hypotension and heart rate variability response after water- and land-ergometry exercise in hypertensive patients.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 412
+  },
+  {
+   "pmcid": "PMC8513823",
+   "pmid": "34644321",
+   "doi": "10.1371/journal.pone.0258097",
+   "title": "Relationship between metabolic syndrome and moderate-to-vigorous physical activity among adults 18 years old and over.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 413
+  },
+  {
+   "pmcid": "PMC7648946",
+   "pmid": "33160382",
+   "doi": "10.1186/s12967-020-02592-6",
+   "title": "Low-volume high-intensity interval training improves cardiometabolic health, work ability and well-being in severely obese individuals: a randomized-controlled trial sub-study.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Journal of translational medicine",
+   "rang": 414
+  },
+  {
+   "pmcid": "PMC11393779",
+   "pmid": "39280005",
+   "doi": "10.3389/fendo.2024.1406930",
+   "title": "Acute effects of exercise on macro- and microvasculature in individuals with type 1 diabetes - a secondary outcome analysis.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in endocrinology",
+   "rang": 415
+  },
+  {
+   "pmcid": "PMC8047230",
+   "pmid": "33883838",
+   "doi": "10.4314/ejhs.v30i6.11",
+   "title": "Prevalence and Risk Factors of Prediabetes in Young Saudi Females in a University Setting.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Ethiopian journal of health sciences",
+   "rang": 416
+  },
+  {
+   "pmcid": "PMC11371710",
+   "pmid": "39234072",
+   "doi": "10.3389/fpubh.2024.1427905",
+   "title": "Investigating how blood cadmium levels influence cardiovascular health scores across sexes and dose responses.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in public health",
+   "rang": 417
+  },
+  {
+   "pmcid": "PMC7526153",
+   "pmid": "32993615",
+   "doi": "10.1186/s12902-020-00631-3",
+   "title": "Obesity epidemic in urban Tanzania: a public health calamity in an already overwhelmed and fragmented health system.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "BMC endocrine disorders",
+   "rang": 418
+  },
+  {
+   "pmcid": "PMC12692510",
+   "pmid": "41373313",
+   "doi": "10.3390/healthcare13233097",
+   "title": "Effects of Exercise-Based Cardiac Rehabilitation on Risk Factors, Fitness, and Quality of Life in Patients Undergoing Percutaneous Coronary Intervention: Emergency Department Versus Outpatient Routes.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Healthcare (Basel, Switzerland)",
+   "rang": 419
+  },
+  {
+   "pmcid": "PMC8415396",
+   "pmid": "34485901",
+   "doi": "10.3389/fspor.2021.688383",
+   "title": "Longitudinal Follow-Up on Cardiopulmonary Exercise Capacity Related to Cardio-Metabolic Risk Factors in Children With Renal Transplants.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Frontiers in sports and active living",
+   "rang": 420
+  },
+  {
+   "pmcid": "PMC9657926",
+   "pmid": "36361221",
+   "doi": "10.3390/ijerph192114347",
+   "title": "Cross-Sectional Associations of Body Adiposity, Sedentary Behavior, and Physical Activity with Hemoglobin and White Blood Cell Count.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 421
+  },
+  {
+   "pmcid": "PMC10309093",
+   "pmid": "37318783",
+   "doi": "10.1097/mbp.0000000000000651",
+   "title": "Ambulatory daytime blood pressure versus tonometric blood pressure measurements in the laboratory: effect of posture.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Blood pressure monitoring",
+   "rang": 422
+  },
+  {
+   "pmcid": "PMC12249649",
+   "pmid": "40648770",
+   "doi": "10.3390/jcm14134389",
+   "title": "Prevalence of Metabolic Syndrome Among Students: Associations with Dietary Habits, Physical Activity, and Sociodemographic Factors.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 423
+  },
+  {
+   "pmcid": "PMC7751549",
+   "pmid": "33402989",
+   "doi": "10.4314/ahs.v20i3.46",
+   "title": "Physical activity participation is associated with higher quality of life scores in men with alcohol use disorders: a study from Uganda.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "African health sciences",
+   "rang": 424
+  },
+  {
+   "pmcid": "PMC11999809",
+   "pmid": "40248407",
+   "doi": "10.3934/publichealth.2025015",
+   "title": "Health behavior and disease self-management indicators in patients with cardiovascular diseases using a health app: Findings from an RCT.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "AIMS public health",
+   "rang": 425
+  },
+  {
+   "pmcid": "PMC3841764",
+   "pmid": "24125739",
+   "doi": "10.1136/heartjnl-2013-303678",
+   "title": "Associations of maternal 25-hydroxyvitamin D in pregnancy with offspring cardiovascular risk factors in childhood and adolescence: findings from the Avon Longitudinal Study of Parents and Children.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "Heart (British Cardiac Society)",
+   "rang": 426
+  },
+  {
+   "pmcid": "PMC5781328",
+   "pmid": "29361921",
+   "doi": "10.1186/s12888-018-1609-y",
+   "title": "\"Happy feet\": evaluating the benefits of a 100-day 10,000 step challenge on mental health and wellbeing.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "BMC psychiatry",
+   "rang": 427
+  },
+  {
+   "pmcid": "PMC11491958",
+   "pmid": "39434897",
+   "doi": "10.3389/fnut.2024.1452374",
+   "title": "From Life's Essential 8 to metabolic syndrome: insights from NHANES database and network pharmacology analysis of quercetin.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 428
+  },
+  {
+   "pmcid": "PMC13027997",
+   "pmid": "41900519",
+   "doi": "10.3390/jfmk11010112",
+   "title": "The Role of Muscle Strength, Physical Activity, Perceived Stress, and Sleep Quality in Patients with Hypertension.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of functional morphology and kinesiology",
+   "rang": 429
+  },
+  {
+   "pmcid": "PMC13208612",
+   "pmid": "42195227",
+   "doi": "10.3390/medicina62050974",
+   "title": "Association Between DASH Diet Quality and 24 h Ambulatory Blood Pressure in Treatment-Naive Adults Referred for Diagnostic Monitoring: A Cross-Sectional Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Medicina (Kaunas, Lithuania)",
+   "rang": 430
+  },
+  {
+   "pmcid": "PMC4681816",
+   "pmid": "26770218",
+   "doi": "10.1155/2015/893198",
+   "title": "Assessing factors related to waist circumference and obesity: application of a latent variable model.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "Journal of environmental and public health",
+   "rang": 431
+  },
+  {
+   "pmcid": "PMC12054862",
+   "pmid": "40327706",
+   "doi": "10.1371/journal.pone.0322608",
+   "title": "Whether joint leisure time physical activity and dietary quality alleviates metabolic syndrome and its components: evidence from the National Health and Nutrition Examination Survey (2007-2018).",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 432
+  },
+  {
+   "pmcid": "PMC8261968",
+   "pmid": "34229708",
+   "doi": "10.1186/s12966-021-01156-1",
+   "title": "High-intensity activity is more strongly associated with metabolic health in children compared to sedentary time: a cross-sectional study of the I.Family cohort.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "The international journal of behavioral nutrition and physical activity",
+   "rang": 433
+  },
+  {
+   "pmcid": "PMC10341426",
+   "pmid": "37444090",
+   "doi": "10.3390/ijerph20136242",
+   "title": "Food Insecurity and Blood Pressure in a Multiethnic Population.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 434
+  },
+  {
+   "pmcid": "PMC12968241",
+   "pmid": "41808742",
+   "doi": "10.3389/fresc.2026.1731940",
+   "title": "Hemodynamic responses and functional aerobic capacity in adults: insights from NASA method estimated VO₂.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Frontiers in rehabilitation sciences",
+   "rang": 435
+  },
+  {
+   "pmcid": "PMC4864273",
+   "pmid": "27167372",
+   "doi": "10.1371/journal.pone.0154502",
+   "title": "Joint Association of Screen Time and Physical Activity with Cardiometabolic Risk Factors in a National Sample of Iranian Adolescents: The CASPIANIII Study.",
+   "pubYear": "2016",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 436
+  },
+  {
+   "pmcid": "PMC10943152",
+   "pmid": "38103064",
+   "doi": "10.1007/s00467-023-06248-7",
+   "title": "Physical activity and its impact on cardiovascular health in pediatric kidney transplant recipients.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Pediatric nephrology (Berlin, Germany)",
+   "rang": 437
+  },
+  {
+   "pmcid": "PMC9138160",
+   "pmid": "35624709",
+   "doi": "10.3390/antiox11050844",
+   "title": "Urinary Oxidative Damage Markers and Their Association with Obesity-Related Metabolic Risk Factors.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "rang": 438
+  },
+  {
+   "pmcid": "PMC4578269",
+   "pmid": "26391589",
+   "doi": "10.1186/s12902-015-0047-9",
+   "title": "Variations in levels of IL-6 and TNF-α in type 2 diabetes mellitus between rural and urban Ashanti Region of Ghana.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "BMC endocrine disorders",
+   "rang": 439
+  },
+  {
+   "pmcid": "PMC11595396",
+   "pmid": "39606769",
+   "doi": "10.47626/1679-4435-2023-1211",
+   "title": "Cardiovascular health and workload in university workers.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Revista brasileira de medicina do trabalho : publicacao oficial da Associacao Nacional de Medicina do Trabalho-ANAMT",
+   "rang": 440
+  },
+  {
+   "pmcid": "PMC3123595",
+   "pmid": "21612597",
+   "doi": "10.1186/1471-2458-11-387",
+   "title": "Assessing physical activity and its relationship to cardiovascular risk factors: NHANES 2003-2006.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 441
+  },
+  {
+   "pmcid": "PMC6627822",
+   "pmid": "31167421",
+   "doi": "10.3390/nu11061266",
+   "title": "Consumption of Aged White Wine under a Veil of Flor Reduces Blood Pressure-Increasing Plasma Nitric Oxide in Men at High Cardiovascular Risk.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 442
+  },
+  {
+   "pmcid": "PMC10421276",
+   "pmid": "37571231",
+   "doi": "10.3390/nu15153294",
+   "title": "The Association between Nutrition, Physical Activity, and Cardiometabolic Health at 6 Months following a Hypertensive Pregnancy: A BP<sup>2</sup> Sub-Study.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 443
+  },
+  {
+   "pmcid": "PMC5956962",
+   "pmid": "29769107",
+   "doi": "10.1186/s12889-018-5520-8",
+   "title": "A pedometer-based walking intervention with and without email counseling in general practice: a pilot randomized controlled trial.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 444
+  },
+  {
+   "pmcid": "PMC6627369",
+   "pmid": "31159183",
+   "doi": "10.3390/nu11061240",
+   "title": "Multidisciplinary Integrated Metabolic Rehabilitation in Elderly Obese Patients: Effects on Cardiovascular Risk Factors, Fatigue and Muscle Performance.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 445
+  },
+  {
+   "pmcid": "PMC6210606",
+   "pmid": "30347647",
+   "doi": "10.3390/jcm7100369",
+   "title": "Could Cardiovascular Health Metrics Account for Age and Sex Disparities in Self-Reported Ischemic Heart Disease Prevalence?",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 446
+  },
+  {
+   "pmcid": "PMC5240907",
+   "pmid": "28095501",
+   "doi": "10.1371/journal.pone.0167328",
+   "title": "Birth Weight and Its Relationship with the Cardiac Autonomic Balance in Healthy Children.",
+   "pubYear": "2017",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 447
+  },
+  {
+   "pmcid": "PMC9573222",
+   "pmid": "36235753",
+   "doi": "10.3390/nu14194101",
+   "title": "Influence of Educational Level and Healthy Habits on the Prevalence of Diabesity in a Spanish Working Population.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 448
+  },
+  {
+   "pmcid": "PMC7988584",
+   "pmid": "32991743",
+   "doi": "10.1111/eci.13415",
+   "title": "Physical activity may not be associated with long-term risk of dementia and Alzheimer's disease.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "European journal of clinical investigation",
+   "rang": 449
+  },
+  {
+   "pmcid": "PMC8028185",
+   "pmid": "33827711",
+   "doi": "10.1186/s12889-021-10692-1",
+   "title": "Prevalence of overweight and obesity, and associations with socio-demographic factors in Kuwait.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 450
+  },
+  {
+   "pmcid": "PMC10257080",
+   "pmid": "37300374",
+   "doi": "10.14814/phy2.15699",
+   "title": "Acute and adaptive cardiovascular and metabolic effects of passive heat therapy or high-intensity interval training in patients with severe lower-limb osteoarthritis.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Physiological reports",
+   "rang": 451
+  },
+  {
+   "pmcid": "PMC8186050",
+   "pmid": "34103067",
+   "doi": "10.1186/s12955-021-01797-7",
+   "title": "The association of quality of life and personality characteristics with adolescent metabolic syndrome: a cohort study.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Health and quality of life outcomes",
+   "rang": 452
+  },
+  {
+   "pmcid": "PMC6512114",
+   "pmid": "31060415",
+   "doi": "10.1161/jaha.119.012007",
+   "title": "Drinking Water Salinity, Urinary Macro-Mineral Excretions, and Blood Pressure in the Southwest Coastal Population of Bangladesh.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Journal of the American Heart Association",
+   "rang": 453
+  },
+  {
+   "pmcid": "PMC6797842",
+   "pmid": "31680991",
+   "doi": "10.3389/fphys.2019.01242",
+   "title": "Artificial Neural Network Correlation and Biostatistics Evaluation of Physiological and Molecular Parameters in Healthy Young Individuals Performing Regular Exercise.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Frontiers in physiology",
+   "rang": 454
+  },
+  {
+   "pmcid": "PMC10826212",
+   "pmid": "38287431",
+   "doi": "10.1186/s13102-024-00824-6",
+   "title": "A 6-month exercise intervention clinical trial in women: effects of physical activity on multi-omics biomarkers and health during the first wave of COVID-19 in Korea.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "BMC sports science, medicine & rehabilitation",
+   "rang": 455
+  },
+  {
+   "pmcid": "PMC8774044",
+   "pmid": "35053667",
+   "doi": "10.3390/children9010042",
+   "title": "Adipokines Profile and Inflammation Biomarkers in Prepubertal Population with Obesity and Healthy Metabolic State.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "Children (Basel, Switzerland)",
+   "rang": 456
+  },
+  {
+   "pmcid": "PMC10755870",
+   "pmid": "38162458",
+   "doi": "10.3389/fragi.2023.1279479",
+   "title": "Physical activity has a stronger correlation with arterial stiffness than strength, balance, or BMI in an older population.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Frontiers in aging",
+   "rang": 457
+  },
+  {
+   "pmcid": "PMC7731248",
+   "pmid": "33287310",
+   "doi": "10.3390/ijerph17239012",
+   "title": "Acute FeNO and Blood Pressure Responses to Air Pollution Exposure in Young Adults during Physical Activity.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 458
+  },
+  {
+   "pmcid": "PMC12330117",
+   "pmid": "40775685",
+   "doi": "10.1186/s12872-025-05010-1",
+   "title": "Carotid intima-media thickness and endothelial function in adolescents exposed to alcohol consumption and cigarette smoking in utero: a mediation analysis.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "BMC cardiovascular disorders",
+   "rang": 459
+  },
+  {
+   "pmcid": "PMC10385102",
+   "pmid": "37513626",
+   "doi": "10.3390/nu15143208",
+   "title": "Early-Life Metabolic Traits and Physical Fitness in Tarahumara, Mennonite, and Mestizo Adolescents from Northern Mexico.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 460
+  },
+  {
+   "pmcid": "PMC3635946",
+   "pmid": "23578186",
+   "doi": "10.1186/0778-7367-71-6",
+   "title": "Relationship of physical activity to cardiovascular risk factors in an urban population of Nigerian adults.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "Archives of public health = Archives belges de sante publique",
+   "rang": 461
+  },
+  {
+   "pmcid": "PMC12851955",
+   "pmid": "41624193",
+   "doi": "10.3389/fnut.2025.1717055",
+   "title": "Body composition shapes cardiometabolic risk in children with multifactorial dyslipidemia.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 462
+  },
+  {
+   "pmcid": "PMC10699046",
+   "pmid": "38057709",
+   "doi": "10.1186/s11689-023-09510-z",
+   "title": "The association between cardiovascular health and cognition in adults with Down syndrome.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Journal of neurodevelopmental disorders",
+   "rang": 463
+  },
+  {
+   "pmcid": "PMC10857357",
+   "pmid": "38337641",
+   "doi": "10.3390/nu16030356",
+   "title": "Comparison of Performance in the Six-Minute Walk Test (6MWT) between Overweight/Obese and Normal-Weight Children and Association with Haemodynamic Parameters: A Cross-Sectional Study in Four Primary Schools.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 464
+  },
+  {
+   "pmcid": "PMC4805121",
+   "pmid": "27019843",
+   "doi": "10.14419/ijm.v2i2.3572",
+   "title": "Misconceptions about health and disease prevention behaviors of rural Appalachian Americans.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "International journal of medicine",
+   "rang": 465
+  },
+  {
+   "pmcid": "PMC13404332",
+   "pmid": "42510532",
+   "doi": "10.3390/antiox15070802",
+   "title": "Dietary Anthocyanin Intake and Risk of Metabolic Dysfunction-Associated Steatotic Liver Disease: Results from the NUTRIHEP Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Antioxidants (Basel, Switzerland)",
+   "rang": 466
+  },
+  {
+   "pmcid": "PMC11382331",
+   "pmid": "39252739",
+   "doi": "10.7759/cureus.66561",
+   "title": "Association Between Diet, Physical Activity, Smoking, and Ultra-Processed Food and Cardiovascular Health, Depression, and Sleep Quality.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Cureus",
+   "rang": 467
+  },
+  {
+   "pmcid": "PMC7125458",
+   "pmid": "32280535",
+   "doi": "10.1155/2020/8326207",
+   "title": "Impact of Carotid Endarterectomy on Choroidal Thickness and Volume in Enhanced Depth Optical Coherence Tomography Imaging.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Journal of ophthalmology",
+   "rang": 468
+  },
+  {
+   "pmcid": "PMC12619217",
+   "pmid": "41239477",
+   "doi": "10.1186/s12944-025-02785-2",
+   "title": "Cardiovascular endpoints and psychosocial challenges of lipoprotein(a) of 5726 participants in the ELITE-study over 5 years.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Lipids in health and disease",
+   "rang": 469
+  },
+  {
+   "pmcid": "PMC12500696",
+   "pmid": "41064287",
+   "doi": "10.3389/fnut.2025.1672143",
+   "title": "Serum metabolomic signatures of vegetarians relative to omnivores in a Chinese cohort: associations with cardiometabolic risk factors.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "Frontiers in nutrition",
+   "rang": 470
+  },
+  {
+   "pmcid": "PMC11224152",
+   "pmid": "38974682",
+   "doi": "10.3389/fneur.2024.1365860",
+   "title": "Investigation of vascular risk factor control and secondary prevention medication compliance in acute ischemic stroke.",
+   "pubYear": "2024",
+   "license": "cc by",
+   "journal": "Frontiers in neurology",
+   "rang": 471
+  },
+  {
+   "pmcid": "PMC13324968",
+   "pmid": "42389898",
+   "doi": "10.1111/cob.70096",
+   "title": "A Service Evaluation of a Specialist Multi-Disciplinary Weight Management Service Based in Primary Care Including Long-Term Follow-Up Data.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Clinical obesity",
+   "rang": 472
+  },
+  {
+   "pmcid": "PMC8238960",
+   "pmid": "34183717",
+   "doi": "10.1038/s41598-021-92716-9",
+   "title": "Low-volume cycling training improves body composition and functionality in older people with multimorbidity: a randomized controlled trial.",
+   "pubYear": "2021",
+   "license": "cc by",
+   "journal": "Scientific reports",
+   "rang": 473
+  },
+  {
+   "pmcid": "PMC7767868",
+   "pmid": "33381524",
+   "doi": "10.3389/fcvm.2020.582021",
+   "title": "Nitric Oxide Production in Professional Skiers During Physical Activity at Maximum Load.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Frontiers in cardiovascular medicine",
+   "rang": 474
+  },
+  {
+   "pmcid": "PMC4153886",
+   "pmid": "25159694",
+   "doi": "10.1186/1471-2458-14-877",
+   "title": "An update on the prevalence of metabolic syndrome and its associated factors in rural northeast China.",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "BMC public health",
+   "rang": 475
+  },
+  {
+   "pmcid": "PMC9301546",
+   "pmid": "35793133",
+   "doi": "10.2196/34717",
+   "title": "Estimating Cardiorespiratory Fitness Without Exercise Testing or Physical Activity Status in Healthy Adults: Regression Model Development and Validation.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "JMIR public health and surveillance",
+   "rang": 476
+  },
+  {
+   "pmcid": "PMC7146269",
+   "pmid": "32178303",
+   "doi": "10.3390/nu12030751",
+   "title": "Dietary-Lifestyle Patterns Associated with Adiposity and Metabolic Abnormalities in Adult Men under 40 Years Old: A Cross-Sectional Study (MeDiSH Project).",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 477
+  },
+  {
+   "pmcid": "PMC6683550",
+   "pmid": "31404407",
+   "doi": "10.1186/s13098-019-0458-2",
+   "title": "Myokine-adipokine cross-talk: potential mechanisms for the association between plasma irisin and adipokines and cardiometabolic risk factors in Mexican children with obesity and the metabolic syndrome.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 478
+  },
+  {
+   "pmcid": "PMC10695579",
+   "pmid": "38050230",
+   "doi": "10.1097/md.0000000000036495",
+   "title": "The relationship between physical activity level and balance parameters, muscle strength, fear of falling in patients with hypertension.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Medicine",
+   "rang": 479
+  },
+  {
+   "pmcid": "PMC4055802",
+   "pmid": "24899080",
+   "doi": "10.1186/1475-2891-13-55",
+   "title": "Nutritional profile of Indian vegetarian diets--the Indian Migration Study (IMS).",
+   "pubYear": "2014",
+   "license": "cc by",
+   "journal": "Nutrition journal",
+   "rang": 480
+  },
+  {
+   "pmcid": "PMC5907715",
+   "pmid": "29713387",
+   "doi": "10.1186/s13098-018-0337-2",
+   "title": "Metabolic syndrome among overweight and obese adults in Palestinian refugee camps.",
+   "pubYear": "2018",
+   "license": "cc by",
+   "journal": "Diabetology & metabolic syndrome",
+   "rang": 481
+  },
+  {
+   "pmcid": "PMC12943097",
+   "pmid": "41754126",
+   "doi": "10.3390/nu18040610",
+   "title": "Lifestyle Outcomes Six and Twelve Months After Hypertensive Disorders of Pregnancy: A Blood Pressure Postpartum Sub-Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Nutrients",
+   "rang": 482
+  },
+  {
+   "pmcid": "PMC12244534",
+   "pmid": "40638655",
+   "doi": "10.1371/journal.pone.0327987",
+   "title": "Dose-response relationships of physical activity with bone mineral density and muscle mass in visceral obesity: A metabolic heterogeneity perspective.",
+   "pubYear": "2025",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 483
+  },
+  {
+   "pmcid": "PMC12997353",
+   "pmid": "41859215",
+   "doi": "10.14789/ejmj.jmj25-0041-oa",
+   "title": "Obstructive Sleep Apnea and Subclinical Ischemic Heart Disease Risk in Obese Adults: Findings from an International Cross-Sectional Study.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Juntendo medical journal",
+   "rang": 484
+  },
+  {
+   "pmcid": "PMC4621359",
+   "pmid": "26550489",
+   "doi": "10.1155/2015/498074",
+   "title": "Provider Adherence to National Guidelines for Managing Hypertension in African Americans.",
+   "pubYear": "2015",
+   "license": "cc by",
+   "journal": "International journal of hypertension",
+   "rang": 485
+  },
+  {
+   "pmcid": "PMC7177221",
+   "pmid": "32235631",
+   "doi": "10.3390/ijerph17072332",
+   "title": "Behaviors toward Noncommunicable Diseases Prevention and their Relationship with Physical Health Status among Community-dwelling, Middle-aged and Older women in Indonesia.",
+   "pubYear": "2020",
+   "license": "cc by",
+   "journal": "International journal of environmental research and public health",
+   "rang": 486
+  },
+  {
+   "pmcid": "PMC13362802",
+   "pmid": "42452601",
+   "doi": "10.3390/jcm15135141",
+   "title": "Predicting the Risk of Cardiovascular Diseases in the Elderly Based on Clinical Data and Heart Rate Variability Using Machine Learning.",
+   "pubYear": "2026",
+   "license": "cc by",
+   "journal": "Journal of clinical medicine",
+   "rang": 487
+  },
+  {
+   "pmcid": "PMC3078090",
+   "pmid": "21447192",
+   "doi": "10.1186/1756-0500-4-89",
+   "title": "Farming fit? Dispelling the Australian agrarian myth.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "BMC research notes",
+   "rang": 488
+  },
+  {
+   "pmcid": "PMC9812594",
+   "pmid": "36618903",
+   "doi": "10.1155/2022/4046012",
+   "title": "Quality of Life and Metabolic Indicators of Patients with Type 2 Diabetes: A Cross-Sectional Study in Iran.",
+   "pubYear": "2022",
+   "license": "cc by",
+   "journal": "International journal of endocrinology",
+   "rang": 489
+  },
+  {
+   "pmcid": "PMC3206019",
+   "pmid": "22069461",
+   "doi": "10.1371/journal.pone.0026643",
+   "title": "Video game playing is independently associated with blood pressure and lipids in overweight and obese adolescents.",
+   "pubYear": "2011",
+   "license": "cc by",
+   "journal": "PloS one",
+   "rang": 490
+  },
+  {
+   "pmcid": "PMC10583431",
+   "pmid": "37848999",
+   "doi": "10.1186/s41043-023-00455-6",
+   "title": "Associations between body composition and cardiovascular disease risk in pre- and postmenopausal women.",
+   "pubYear": "2023",
+   "license": "cc by",
+   "journal": "Journal of health, population, and nutrition",
+   "rang": 491
+  },
+  {
+   "pmcid": "PMC3779067",
+   "pmid": "23443581",
+   "doi": "10.1007/s10654-013-9785-z",
+   "title": "Active and passive smoking and the risk of myocardial infarction in 24,968 men and women during 11 year of follow-up: the Tromsø Study.",
+   "pubYear": "2013",
+   "license": "cc by",
+   "journal": "European journal of epidemiology",
+   "rang": 492
+  },
+  {
+   "pmcid": "PMC6327593",
+   "pmid": "30651889",
+   "doi": "10.1186/s11556-018-0207-9",
+   "title": "The Siconolfi step test: a valid and reliable assessment of cardiopulmonary fitness in older men with prostate cancer.",
+   "pubYear": "2019",
+   "license": "cc by",
+   "journal": "European review of aging and physical activity : official journal of the European Group for Research into Elderly and Physical Activity",
+   "rang": 493
+  }
+ ]
+}
