@@ -245,3 +245,4 @@ data/meta_nachbau/**/fulltext/
 
 # Validierungssatz Blutdruck: Volltexte nur lokal, im Repo nur Manifest und Pruefsummen
 analysis/validierung_blutdruck_20261220/volltexte/
+analysis/validierung_blutdruck_20261220/antworten/

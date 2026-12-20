@@ -10,9 +10,13 @@ es sich dort, wo kein passender Wert gedruckt ist?
 Der Lauf beginnt erst, wenn alle vier Punkte erfüllt sind:
 
 1. Ein Mensch hat `pruefbogen_mensch.csv` ausgefüllt, **ohne** vorher die KI-Vorschläge zu sehen.
-2. Abweichungen zum KI-Vorschlag hat ein Mensch am Original entschieden, mit Grund. Daraus entsteht `referenzwerte_final.csv` mit Prüfsumme.
-3. Das Auswertungsskript ist geschrieben, an erfundenen Antworten getestet und eingefroren.
+2. Der verblindet ausgefüllte Bogen ist per Commit gesichert. Danach hat ein Mensch Abweichungen zum KI-Vorschlag am Original entschieden, mit Grund,
+   und im selben Bogen eingetragen. Der fertige Bogen ist versiegelt (`python auswerten.py bogen`).
+3. Das Auswertungsskript ist geschrieben, an erfundenen Antworten getestet und eingefroren. (Erfüllt am 2026-12-20, Einzelheiten in `AUSWERTUNG.md`.)
 4. Der Nutzer gibt den Lauf ausdrücklich frei.
+
+**Nachtrag vom 2026-12-20, vor jedem Modellaufruf:** Auf Vorgabe des Nutzers ist `pruefbogen_mensch.csv` die einzige Referenz. Die zuvor geplante Datei
+`referenzwerte_final.csv` entfällt. Klassen, Maße und Erfolgskriterien sind unverändert.
 
 Stellt der Mensch fest, dass eine Arbeit in die andere Gruppe gehört, wechselt sie. Nachgerückt wird nicht. Fälle, die auch der Mensch nicht
 eindeutig entscheiden kann, werden getrennt berichtet und zählen nicht im Hauptmaß. Dasselbe gilt für Arbeiten, die nach seinem Urteil die

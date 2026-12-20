@@ -3,8 +3,10 @@
  "dateien": {
   "anweisung_neutral.md": "4fe77c56944e9933dad013df93de02d14f4ef71abe37d0fe0a54e5a882939bfd",
   "AUSWAHLREGELN.md": "069db4d08767e94d5d6ac5abb2f63a47adc26b54ae3b5a174599bfdc678a83d8",
+  "auswerten.py": "1d9a29610bd93cfd3c01588effbf0e95e6148435db6086b45828ead37c3b5f16",
+  "AUSWERTUNG.md": "314f3e3e95d59ed97cd22374204c4d6ce0cf1aabd2f88f3a3107ebac19b82155",
   "bauen.py": "531c16e4673907d654f73422202107128b6c6426c5aa569478fa64ff56a91a47",
-  "BENCHMARK_PLAN.md": "b5038234df04985d8741407f56cd48deaa10f79bcaef9d85ee3f5753c58ccabe",
+  "BENCHMARK_PLAN.md": "a2659f6484ed29ffdf9274fc562e4dc340e82b3d071d98e8c37fc35bce2a4fbf",
   "einfrieren.py": "36c534a5eae962bcbdf6ce427ac6c55c455cad0dcd56121f42ac60b1107ecf54",
   "fragen.csv": "1279a20daa30780dfa2eacca3186f658a0264cdabc49bde6cef1e05328649c07",
   "fundstellen_ki_vorschlag.csv": "5a176f733c8073c3338d5573c4034e858dbb746bc5f04daed0166fa0b35036cc",
@@ -12,12 +14,13 @@
   "lesen.py": "7b58ed6469fcba1c4568d5afea538379b5914ec9130dd3d944e8bfbb35d88d10",
   "manifest.json": "3b079e179b53640bd8e99e18dd66a10af9b3b40b8983e600ef7160788fd59201",
   "pruefbogen_mensch.csv": "42aedc5c853d05b32fbd807a2d075bb04a3c3f9994844ccc57bc79f89bf8d061",
-  "README.md": "c3e7093355f970ca91d7a91d93d7168dfd01127a3f3b0d1f779055cd3c9de135",
+  "README.md": "89cd04bdb7f3b4bc6338a53d0c08bb4802521adcc93a8684d8435ea208fb8bca",
   "referenz_ki.py": "987b6b42bcadb1ed0a6a438749c9393231f76cd755fd1d951c8f397d6de57c17",
   "referenzwerte_ki_vorschlag.csv": "29fc33af1d43237d224c836e6f32fc369825c261331421f38a50944d72057b33",
   "studienliste.csv": "dc85d940328b11096107581ee5bbf03fe2cb03c0a17655771ae301e3f836e95a",
   "suche.json": "55b0d8b6cc66f7b20b32c45f119090c46434df2994f7a1e5e579ee63d587c7dd",
   "suche.py": "0525bb9cda6e404bcd0512190410a77b933ba30381f7236e2d7361fb968ab535",
+  "test_auswerten.py": "280256ccb12a597e0bceca721b2084a15cc3e210def86ac034118f00b72dcb9c",
   "version2_eingefroren.json": "cb7e29ef66397d00c10c64561be2925eabe26119c775011d3a9430e71182c270"
  }
 }
