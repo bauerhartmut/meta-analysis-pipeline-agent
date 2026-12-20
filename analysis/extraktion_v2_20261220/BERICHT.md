@@ -9,13 +9,14 @@ Code: `research_agent/meta/extraktion_skills/v2/` · Tests: `research_agent/test
 
 | Thema | Version 1 | Version 2 |
 |---|---|---|
-| Anweisung | Rahmen und drei Skills, 7.297 Zeichen | eine Anweisung, 3.795 Zeichen |
+| Anweisung | Rahmen und drei Skills, 7.297 Zeichen | eine Anweisung, 3.925 Zeichen |
 | Studientext | vollständig, mit Koordinaten | unverändert vollständig, mit Koordinaten |
 | Fallzahl, Skalen | durfte leer bleiben (`null`, `[]`) | Pflichtaufgaben: gefunden, nicht berichtet oder unklar; bei Skalen auch nicht anwendbar |
 | Ausgelassene Angabe | fiel nicht eigens auf | steht in `fehlend`, nie bestätigt |
 | Begründete Enthaltung | vermischt mit „offen“ | steht getrennt in `enthaltungen`, gilt als vollständige Antwort, nie als bestätigt |
 | Fallzahl | Wert je Rolle | ein Wert mit Grundlage: dieses Ergebnis oder Gesamtstichprobe; andere Zahlen getrennt |
 | Skalen | gedruckte und verwendete Richtung vom Modell | Modell nennt ursprüngliche Richtung und Umpolung getrennt; die Richtung im Ergebnis leitet der Code ab, nur wenn beides bestätigt ist |
+| Mehrere Messungen | Modell wählt oder meldet unklar | ohne Vorgabe gilt die erste Messung (deine Methodenentscheidung); eine spätere wird nie bestätigt |
 | Zitat | anderes Anführungszeichen = Widerspruch | Satzzeichenvarianten, Leerzeichen und Auslassungspunkte am Rand sind egal |
 | Zitat und Inhalt | ein Befund | zwei Befunde (`ebene`: zitat oder inhalt) |
 | Nicht gefundenes Zitat | Widerspruch | offen, sichtbar in `zitatfehler`; belegt nichts |
@@ -39,8 +40,8 @@ Version 1 bleibt unverändert im Repo; ein Test vergleicht ihre acht Dateien mit
 
 ## 4. Testergebnisse
 
-- Neue Tests: 58 bestanden, darunter alle acht verlangten Fälle.
-- Gesamte Testsuite: 2562 bestanden, 2 übersprungen (vorher 2504 und 2).
+- Neue Tests: 59 bestanden, darunter alle acht verlangten Fälle.
+- Gesamte Testsuite: 2563 bestanden, 2 übersprungen (vorher 2504 und 2).
 - 835 Projektdateien (Originaldaten, Läufe): verändert keine. Golddaten, Scorer und bestehende Schemas nicht angefasst.
 
 Trockenprobe mit den gespeicherten Benchmark-Antworten (in das neue Format übertragen, nichts ergänzt), Korrelationsteil:
@@ -64,6 +65,9 @@ Absichtlich gefälschte Angaben auf Basis der Skill-Antworten: **keine wurde bes
 | andere Fallzahl | 10 | 5 |
 | Richtung gedreht | 20 | 9 |
 | Umpolung ohne Beleg | 28 | 2 |
+
+Gegenprobe zum Schweigen: Würde das Modell bei allen 22 Studien fälschlich „Fallzahl nicht berichtet“ melden, meldet die Prüfung
+8-mal einen Widerspruch und 14-mal „der Text nennt aber Personenzahlen“. Unbemerkt bleibt kein Fall (`probe_schweigen.json`).
 
 ## 5. Bekannte Grenzen
 

@@ -12,10 +12,10 @@ A. correlation: the coefficient between variable_a and variable_b as printed, wi
    - A regression weight, path coefficient, pilot result or value cited from another study is not the answer.
    - Point to the cell that contains the number, not to its empty mirror cell.
    - type: only if the document names the method for this analysis.
-B. measurement_time: "single" if the variables were measured once. With several waves, use the wave the task names. If it names none, answer "unclear" in A and B and list the same-wave values in "reason".
+B. measurement_time: "single" if the variables were measured once. With several waves, use the wave the task names. If it names none, use the first wave (baseline) for both variables and give its label as printed. If the first wave cannot be identified, answer "unclear" in A and B.
 C. sample_size: the number of people behind exactly this correlation.
    - basis "this_result": printed in the table caption, table note, N column or sentence of the result, or stated for the subgroup the result is limited to.
-   - basis "whole_sample": only the final analysed sample of the study is printed. Use this if nothing more specific exists.
+   - basis "whole_sample": only the final analysed sample of the study is printed. Use this if nothing more specific exists. "not_reported" is right only if neither is printed.
    - other_numbers: every other sample size that could be confused with it (invited, completed, other subgroup, contradicting number).
 D. scales, for variable_a and for variable_b:
    - original_direction: what a higher score means, from a sentence in this document. Knowing the instrument is not evidence, and a cut-off alone is not a direction: answer "not_reported".

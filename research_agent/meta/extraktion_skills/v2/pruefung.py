@@ -238,6 +238,8 @@ def _zeit(d: Dokument, zeit: Dict, zk: List[str], sk: List[str], t: Optional[Tab
         return b(OFFEN, "laut Titel oder Zusammenfassung gab es mehrere Messungen")
     if zeit.get("status") == "single":
         return b(JA, "keine weiteren Messungen erkennbar")
+    if not auftrag and gedruckt and (min(gedruckt) != "1" or re.search(r"\bT0\b", d.text)):
+        return b(OFFEN, "ohne Vorgabe gilt die erste Messung; gedruckt ist eine spätere")
     if zeit.get("status") == "found" and len(gedruckt) == 1 and zw == sw and genannt == gedruckt:
         return b(JA, "Messzeitpunkt stimmt überein")
     return b(OFFEN, "Messzeitpunkt nicht eindeutig")
@@ -272,15 +274,26 @@ def _endgueltige_n(d: Dokument) -> set:
     return {int(x.replace(",", "")) for _, text in d.absaetze.values() for x in re.findall(ENDGUELTIG, text)}
 
 
+PERSONEN = r"(?i)\bn\s?=\s?(\d{1,3}(?:,\d{3})+|\d{2,})(?!\.?\d|\s?%)|(?<![\d.,])(\d{1,3}(?:,\d{3})+|\d{2,})\s(?:\w+\s){0,3}?(?:students|participants|respondents|questionnaires|subjects|adolescents|undergraduates)\b"
+
+
+def _nicht_berichtet(d: Dokument, an: Dict, kennung: str) -> List[Dict]:
+    """Stimmt "nicht berichtet"? Geprueft gegen Tabelle, endgueltige Stichprobe und jede genannte Personenzahl."""
+    if an:
+        return [befund("fallzahl", NEIN, "Modell meldet „nicht berichtet“, an der Tabelle steht eine Fallzahl", kennung, zahlen=sorted(an))]
+    if _endgueltige_n(d):
+        return [befund("fallzahl", NEIN, "Modell meldet „nicht berichtet“, der Text nennt eine endgültige Stichprobe", zahlen=sorted(_endgueltige_n(d)))]
+    stellen = [p for p, (_, text) in d.absaetze.items() if re.search(PERSONEN, text)]
+    return [befund("fallzahl", OFFEN, "Modell meldet „nicht berichtet“, der Text nennt aber Personenzahlen", ", ".join(stellen[:8]))] if stellen else []
+
+
 def pruefe_fallzahl(d: Dokument, g: Dict, k: Dict) -> List[Dict]:
     ort = _dict(k.get("location"))
     t, zeile = d.tabellen.get(str(ort.get("table") or "")), v1.ganzzahl(ort.get("row"))
     an = v1.tabellen_n(t, zeile if zeile and zeile <= len(t.gitter) else None) if t and k.get("status") == "found" else {}
     gelesen = {"an_der_tabelle": {str(n): wo for n, wo in an.items()}}
     if g.get("status") != "found":
-        if g.get("status") == "not_reported" and an:
-            return [befund("fallzahl", NEIN, "Modell meldet „nicht berichtet“, an der Tabelle steht eine Fallzahl", t.kennung, **gelesen)]
-        return []
+        return _nicht_berichtet(d, an, t.kennung if t else "") if g.get("status") == "not_reported" else []
     n = v1.ganzzahl(g.get("value"))
     if n is None:
         return [befund("fallzahl", OFFEN, "als gefunden gemeldet, aber ohne ganze Zahl")]

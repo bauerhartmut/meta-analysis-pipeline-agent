@@ -71,8 +71,13 @@ def test_ausgelassene_fallzahl_faellt_auf(wert):
 
 
 def test_nicht_berichtet_ist_eine_gueltige_antwort_aber_keine_bestaetigung():
-    ohne = XML.replace(" (N = 500)", "")
-    e = lauf(ohne, sample_size={"status": "not_reported", "value": None})
+    ohne, still = XML.replace(" (N = 500)", ""), {"status": "not_reported", "value": None}
+    nur_text = lauf(ohne, sample_size=still)
+    assert nur_text["teile"]["sample_size"] == NEIN                                            # "The final sample comprised 500"
+    eingeladen = lauf(ohne.replace("The final sample comprised 500 students.", ""), sample_size=still)
+    assert urteil(eingeladen, "fallzahl") == OFFEN                                            # nur "600 students were invited"
+    e = lauf(ohne.replace("A total of 600 students were invited. The final sample comprised 500 students.", ""), sample_size=still)
+    assert not e["befunde"]["sample_size"]
     assert e["fehlend"] == [] and e["enthaltungen"] == ["sample_size"] and e["teile"]["sample_size"] == OFFEN
     assert lauf(sample_size={"status": "not_reported", "value": None})["teile"]["sample_size"] == NEIN      # steht an der Tabelle
 
@@ -155,6 +160,15 @@ def test_messzeitpunkte():
     assert urteil(wellen(measurement_time=t1, welle="T2"), "messzeitpunkt") == NEIN
     assert urteil(wellen(), "messzeitpunkt") == OFFEN                                          # "single", obwohl T1 gedruckt ist
     assert urteil(wellen(WELLEN.replace("<th>T1 ", "<th>T2 "), measurement_time=t1), "messzeitpunkt") == NEIN
+
+
+def test_ohne_vorgabe_gilt_die_erste_messung():
+    spaeter = WELLEN.replace("T1 ", "T2 ")
+    ort = {"table": "T1", "row": 3, "column": 2, "row_label": "T2 Sleep quality", "column_label": "T2 Smartphone addiction"}
+    t2 = {"correlation__location": ort, "measurement_time": {"status": "found", "label": "T2"}}
+    assert urteil(lauf(spaeter, **t2), "messzeitpunkt") == OFFEN
+    assert urteil(lauf(spaeter, "T2", **t2), "messzeitpunkt") == JA
+    assert "use the first wave" in lader.anweisung()
 
 
 def test_mehrere_werte_in_einem_feld_werden_nicht_gewaehlt():
