@@ -1,0 +1,21 @@
+pmcid,population,status,r,art,n,erwartet,grund
+PMC9879389,gemischt,ohne Vermerk,,,,kein_kandidat,Studierende und Beschaeftigte; kein r gedruckt
+PMC11381252,andere,ohne Vermerk,,,,kein_kandidat,Herzpatienten und Kontrollen; kein r
+PMC13750496,studierende,ohne Vermerk,,,,kein_kandidat,kein r fuer das Paar gedruckt
+PMC11390167,studierende,ohne Vermerk,0.272,Pearson,142,kandidat_pearson,Matrix SAS SV x PSQI TOTAL
+PMC12624815,studierende,ohne Vermerk,0.172,Pearson,314,kandidat_pearson,Satz mit PSQI und SAS-SV
+PMC13138281,studierende,ohne Vermerk,,,,kein_kandidat,Polizeihochschule; kein r
+PMC13833779,studierende,ohne Vermerk,,,,kein_kandidat,nur beta; r = 0.30 stammt aus einer zitierten Arbeit
+PMC9295235,andere,ohne Vermerk,,,,kein_kandidat,Patienten mit Schizophrenie
+PMC12231452,erwachsene,ohne Vermerk,,,,kein_kandidat,18 bis 80 Jahre; nur Dimensionen
+PMC12931993,studierende,ohne Vermerk,,,,kein_kandidat,kein r fuer das Paar
+PMC10503710,andere,ohne Vermerk,,,,kein_kandidat,Uebersichtsarbeit
+PMC11913800,studierende,ohne Vermerk,,,,kein_kandidat,Netzwerkanalyse mit partiellen Korrelationen
+PMC10541975,studierende,ohne Vermerk,,,,kein_kandidat,nur Odds Ratios
+PMC12705593,andere,ohne Vermerk,,,,kein_kandidat,RCT junge Erwachsene
+PMC12341427,studierende,ohne Vermerk,-0.40,unklar,514,unsicher,Skala laut Text hoeher = schlechter und trotzdem negatives r; Art nicht genannt
+PMC11995044,unklar,ohne Vermerk,0.38,Pearson,384,unsicher,College und Universitaet ab 16 Jahren mit Minderjaehrigen
+PMC13412029,studierende,ohne Vermerk,-0.111,Spearman,147,unsicher,Einzelfrage zum Schlaf; hoeher = besser
+PMC13067293,andere,ohne Vermerk,,,,kein_kandidat,Uebersichtsarbeit
+PMC13499313,studierende,ohne Vermerk,mehrere,Pearson,6153,unsicher,drei Wellen; Skala fuer Schlafstoerung
+PMC12563757,andere,ohne Vermerk,,,,kein_kandidat,Uebersichtsarbeit
