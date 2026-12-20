@@ -1,0 +1,7 @@
+# Artikeltexte fremder Autoren und spaeter Namen der Pruefer: nur lokal
+pruefer_A/
+pruefer_B/
+getrennt_gefuehrt/
+vergleich/
+*_fertig.json
+*_zwischenstand.json

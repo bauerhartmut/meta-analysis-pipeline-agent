@@ -1,0 +1,34 @@
+:root{--t:#1c2430;--l:#5b6675;--r:#d5dbe3;--f:#f5f7fa;--a:#1f5fbf}
+*{box-sizing:border-box}
+body{font:16px/1.55 system-ui,sans-serif;color:var(--t);background:#fff;margin:0 auto;max-width:1000px;padding:24px 20px 80px}
+h1{font-size:1.45rem;line-height:1.3;margin:.2em 0}
+h2{font-size:1.1rem;margin:2em 0 .6em;border-bottom:1px solid var(--r);padding-bottom:.3em}
+a{color:var(--a)}
+.l{color:var(--l)}
+.box{background:var(--f);border:1px solid var(--r);border-radius:8px;padding:12px 16px;margin:12px 0}
+.roll{overflow-x:auto;border:1px solid var(--r);border-radius:8px;padding:4px}
+table{border-collapse:collapse;font-size:.88rem;width:100%}
+td,th{border:1px solid var(--r);padding:5px 8px;text-align:left;vertical-align:top}
+th{background:var(--f)}
+td.reihe{background:#fff6d6}
+td.ziel{background:#ffd84d;font-weight:700;outline:3px solid #b07900}
+mark{padding:1px 2px;border-radius:3px}
+.wert{background:#ffd84d}.n{background:#bfe3ff}.handy{background:#d6f2c4}.schlaf{background:#e6d6ff}.art{background:#ffd0c2}
+.absatz{margin:12px 0;overflow-wrap:anywhere}
+.ort{font-size:.85rem;color:var(--l)}
+summary{cursor:pointer;font-weight:600}
+.leiste{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--r);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:2}
+button,.knopf{font:inherit;padding:8px 14px;border:1px solid var(--a);border-radius:6px;background:#fff;color:var(--a);cursor:pointer}
+#fertig{background:var(--a);color:#fff}
+input[type=text],input[type=date],select,textarea{font:inherit;padding:7px 9px;border:1px solid #9aa5b3;border-radius:6px;width:100%;background:#fff;color:inherit}
+textarea{min-height:70px}
+.studie{border:1px solid var(--r);border-radius:10px;padding:6px 18px 18px;margin:22px 0}
+.studie h2{border:0;margin:.7em 0 .2em}
+.frage{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;padding:9px 0;border-top:1px solid var(--r)}
+.frage>div:first-child{flex:1 1 340px}
+.frage small{color:var(--l);display:block}
+.frage label{margin-right:10px;white-space:nowrap}
+.felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:14px 0}
+.zustand{color:#9a5b00;font-size:.9rem}
+.gut{color:#1d7a3a}
+#meldung{white-space:pre-line}
