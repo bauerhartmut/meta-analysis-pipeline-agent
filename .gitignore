@@ -242,3 +242,6 @@ benchmark_v2/sources/jats_xml/
 
 # Volltexte der Nachbau-Faelle bleiben lokal (Primaertexte, nicht versioniert)
 data/meta_nachbau/**/fulltext/
+
+# Validierungssatz Blutdruck: Volltexte nur lokal, im Repo nur Manifest und Pruefsummen
+analysis/validierung_blutdruck_20261220/volltexte/

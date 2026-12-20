@@ -1,0 +1,20 @@
+{
+ "commit": "c477460da63396e1a73265bbc74958067f555eed",
+ "stand": "Entwicklungsstand, deaktiviert, freigegeben vom Nutzer am 2026-12-20",
+ "hinweis": "SHA-256 mit Zeilenende LF",
+ "dateien": {
+  "research_agent/meta/extraktion_skills/__init__.py": "1bf1b7ef5fe1468891b8ce719fb81542230fe1d671e951667b0300f6727c4018",
+  "research_agent/meta/extraktion_skills/archiv.py": "b76a9cd9c74e540115a626793b22ea50c140e24c07898aa9363228bdaca6c594",
+  "research_agent/meta/extraktion_skills/dokument.py": "289cdab13a222155eec124378b96f9be09164ac790a005319e92d76a12081c06",
+  "research_agent/meta/extraktion_skills/lader.py": "3f3374f6ce053247795223158081b00fd6dd85fc1ea17f6c7af7b790333b943c",
+  "research_agent/meta/extraktion_skills/pruefung.py": "7d323b89995281d62f3ab0b60acfdfe843ed386876d2f455c6ae80c6c7e68752",
+  "research_agent/meta/extraktion_skills/skills/correlation_table.md": "b1036f9dcf31223974d383d73a5488a47fa89fe1858d7786f010d57b52f7daf4",
+  "research_agent/meta/extraktion_skills/skills/sample_size.md": "3babcd63873159f4b2ce457932cbfec5b7e3a3e8d9d75603bd90e39b5fc4aeb8",
+  "research_agent/meta/extraktion_skills/skills/scale_direction.md": "8cacd8b126c776af922e6f72ca12010eaf1a910a1a5041c1af26a3888608195d",
+  "research_agent/meta/extraktion_skills/v2/__init__.py": "b3c4d25a13444f3c681f354c30a3c21c1a7405416b92964d807042545e49fba4",
+  "research_agent/meta/extraktion_skills/v2/anweisung.md": "b5c12abffe838fcc473d8af25a99132f094eb72a23b5f60e0de465e52a606cac",
+  "research_agent/meta/extraktion_skills/v2/lader.py": "15ee4cd2b6582a8dd99f71f7c57c370b47b8db0989842cf8107a303ffab6bf51",
+  "research_agent/meta/extraktion_skills/v2/pruefung.py": "1e04efca2ceacbbc59d275d228285b2553845d277c294c0b2a13d4437693f797",
+  "research_agent/tests/test_extraktion_v2.py": "7634a557721c46762b26a7dafd57b37389f1343f0bb8f828c5a2cf9d0ca5b1ee"
+ }
+}
