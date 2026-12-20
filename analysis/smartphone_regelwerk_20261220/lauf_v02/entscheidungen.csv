@@ -1,0 +1,110 @@
+pmcid,vorher,urteil,aenderung,status,population,r,korrelationsart,n,hoher_wert,gruende,menschliche_freigabe
+PMC10294134,gepoolt r=0.25 n=692,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.250,Pearson,692,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC10361753,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,schueler,0.261,Pearson,373,schlecht,population: Schüler (High School),nötig
+PMC10503710,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: Übersichtsarbeit,nötig
+PMC10512032,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC10541975,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC10599697,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.45; 0.5,unklar,160,schlecht,"korrelation: mehrere verschiedene Werte: 0.45, 0.5 | korrelationsart: Korrelationsart nicht genannt",nötig
+PMC10604906,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,andere,0.160,Pearson,313,schlecht,population: andere Population (middle-aged),nötig
+PMC10624267,"gelesen, nicht gepoolt",unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.355,unklar,5075,schlecht,"korrelationsart: Korrelationsart nicht genannt | bezeichnung: Tabelle nennt nur Smartphone-Nutzung, Skala steht im Text",nötig
+PMC10690946,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.291,unklar,,schlecht,"korrelationsart: Pearson und Spearman genannt (Text) | fallzahl: mehrere Fallzahlen (gesamt): [30, 343, 352, 2948]",nötig
+PMC10840536,gepoolt r=0.39 n=653,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.39,Pearson,653,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC10893754,"gelesen, nicht gepoolt",unsicher,"neu, ungeklärt",ohne Vermerk,unklar,,Spearman,1315,unklar,"population: Minderjährige in der Stichprobe | korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | richtung: Schlafqualität nur mit einer Einzelfrage gemessen",nötig
+PMC10900446,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.243,unklar,138,schlecht,korrelationsart: Pearson und Spearman genannt (Fundstelle),nötig
+PMC10914330,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,schueler,0.362,Spearman,1959,unklar,population: Schüler (high-school),nötig
+PMC11059092,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,jugendliche,-0.435; 0.0003,Pearson,245,gut,population: Jugendliche (Adolescen),nötig
+PMC11120586,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,unklar,1210,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Korrelationsart nicht genannt",nötig
+PMC11143986,gepoolt r=0.419 n=274,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.419,Pearson,274,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC11221285,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,jugendliche,,,,,population: Jugendliche (adolescen),nötig
+PMC11280214,gepoolt r=0.287 n=4670,unsicher,würde zurückgestellt,ohne Vermerk,studierende,0.287,unklar,4670,schlecht,korrelationsart: Korrelationsart nicht genannt,nötig
+PMC11293888,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,Pearson,,schlecht,population: andere Population (Workers),nötig
+PMC11381252,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,unklar,,schlecht,population: andere Population (patients),nötig
+PMC11390167,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.272,Pearson,,schlecht,"fallzahl: mehrere Fallzahlen (gesamt): [40, 119, 142]",nötig
+PMC11431134,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,schueler,,Spearman,,schlecht,population: Schüler (High School),nötig
+PMC11446206,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,683,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen",nötig
+PMC11581836,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC11583478,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | fallzahl: keine Fallzahl erkannt",nötig
+PMC11636538,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC11654946,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,erwachsene,,,,,population: allgemeine Erwachsene,nötig
+PMC11687160,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.462,Spearman,231,gut,richtung: Skalenrichtung nicht eindeutig,nötig
+PMC11884112,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: andere Population (older adults),nötig
+PMC11913800,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC11994133,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,schueler,,,,,population: Schüler (High School),nötig
+PMC11995044,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,unklar,,Pearson,384,schlecht,"population: Hochschule genannt, aber keine Studierenden als Stichprobe | korrelation: Korrelation angedeutet, Zuordnung nicht gelungen",nötig
+PMC12003382,gepoolt r=0.4 n=719,kandidat_pearson,n geändert,ohne Vermerk,studierende,0.40,Pearson,527,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC12008721,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,unklar,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC12012957,nicht gelesen,kandidat_pearson,neuer Kandidat,ohne Vermerk,studierende,0.39,Pearson,1905,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC12070766,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,jugendliche,0.250,Spearman,394,unklar,population: Jugendliche (adolescen),nötig
+PMC12077027,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,jugendliche,,,,,population: Jugendliche (adolescen),nötig
+PMC12220172,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,346,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen",nötig
+PMC12231452,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,unklar,,Pearson,,schlecht,"population: keine Stichprobe erkannt | korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | fallzahl: mehrere Fallzahlen (gesamt): [361, 1540]",nötig
+PMC12256619,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,schueler,,Pearson,,unklar,population: Schüler (high school),nötig
+PMC12334166,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,schueler,,unklar,411,unklar,population: Schüler (high school),nötig
+PMC12341427,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,-0.40,unklar,514,schlecht,"korrelationsart: Korrelationsart nicht genannt | richtung: negativer Wert, Skalenrichtung laut Text: hoch = schlecht",nötig
+PMC12373386,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.60,Pearson,321,schlecht,korrelation: Wert ist als geschätzt bezeichnet,nötig
+PMC12403425,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC12431251,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,erwachsene,0.157,Pearson,,schlecht,"population: Hochschule genannt, aber keine Studierenden als Stichprobe | fallzahl: mehrere Fallzahlen (gesamt): [30, 187]",nötig
+PMC12450477,"gelesen, nicht gepoolt",kandidat_pearson,neuer Kandidat,ohne Vermerk,studierende,0.248,Pearson,391,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC12475987,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,-0.13,Spearman,383,unklar,richtung: Schlafqualität nur mit einer Einzelfrage gemessen,nötig
+PMC12513410,"gelesen, nicht gepoolt",unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.023; 0.126; 0.226,Pearson,,schlecht,"korrelation: mehrere verschiedene Werte: 0.023, 0.126, 0.226 | fallzahl: mehrere Fallzahlen (gesamt): [36, 89]",nötig
+PMC12522340,gepoolt r=0.597 n=451,unsicher,würde zurückgestellt,korrektur,studierende,0.597,Spearman,451,schlecht,"status: Korrektur vorhanden, Hinweis lesen",nötig
+PMC12563757,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,unklar,53,schlecht,population: Übersichtsarbeit,nötig
+PMC12615395,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,jugendliche,0.210,Pearson,,schlecht,population: Jugendliche (adolescen),nötig
+PMC12622686,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,0.452,Spearman,78,unklar,population: andere Population (patients),nötig
+PMC12624815,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,314,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen",nötig
+PMC12646561,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC12705593,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,erwachsene,,unklar,,unklar,"population: Hochschule genannt, aber keine Studierenden als Stichprobe | korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Korrelationsart nicht genannt | fallzahl: keine Fallzahl erkannt | richtung: Skalenrichtung nicht eindeutig",nötig
+PMC12817594,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC12832399,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC12835080,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,jugendliche,,Pearson,2052,unklar,population: Jugendliche (adolescen),nötig
+PMC12835322,"gelesen, nicht gepoolt",unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,unklar,80,unklar,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Pearson und Spearman genannt (Text) | richtung: Skalenrichtung nicht eindeutig",nötig
+PMC12857582,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: Übersichtsarbeit,nötig
+PMC12866066,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,jugendliche,0.36,Pearson,4416,schlecht,population: Jugendliche (adolescen),nötig
+PMC12900322,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.259,unklar,2317,schlecht,korrelationsart: Pearson und Spearman genannt (Text),nötig
+PMC12920586,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,unklar,1262,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Korrelationsart nicht genannt",nötig
+PMC12931993,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC12937498,gepoolt r=0.17 n=447,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.17,Pearson,447,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC13008961,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC13018123,gepoolt r=0.235 n=1276,ausschluss,würde ausgeschlossen,zurueckgezogen,studierende,0.235,Pearson,1276,schlecht,status: zurückgezogen,nötig
+PMC13067293,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: Übersichtsarbeit,nötig
+PMC13098857,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,unklar,,unklar,4852,unklar,"population: keine Stichprobe erkannt | korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Korrelationsart nicht genannt | richtung: Skalenrichtung nicht eindeutig",nötig
+PMC13138281,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,erwachsene,,unklar,,schlecht,population: allgemeine Erwachsene,nötig
+PMC13183832,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.320; 0.178,unklar,1130,schlecht,"korrelation: Tabelle 0.320, Text 0.178 | korrelationsart: Korrelationsart nicht genannt",nötig
+PMC13194402,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: Übersichtsarbeit,nötig
+PMC13196963,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,1842,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen",nötig
+PMC13203896,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,unklar,-0.245,Pearson,1645,gut,"population: keine Stichprobe erkannt | richtung: negativer Wert, Skalenrichtung laut Text: hoch = gut",nötig
+PMC13221434,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: andere Population (Middle-Aged),nötig
+PMC13222477,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: andere Population (patients),nötig
+PMC13291059,gepoolt r=0.447 n=716,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.447,Pearson,716,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC13295543,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,unklar,1124,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Korrelationsart nicht genannt",nötig
+PMC13299520,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,unklar,,unklar,259,unklar,"population: Hochschule genannt, aber keine Studierenden als Stichprobe | korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Pearson und Spearman genannt (Text) | richtung: Skalenrichtung nicht eindeutig",nötig
+PMC13333704,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC13388836,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC13410332,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC13412029,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,-0.111,Spearman,147,unklar,richtung: Schlafqualität nur mit einer Einzelfrage gemessen,nötig
+PMC13438317,gepoolt r=0.22 n=387,kandidat_spearman,getrennt (Spearman),ohne Vermerk,studierende,0.22,Spearman,387,schlecht,korrelation: Satz nennt beide Größen,nötig
+PMC13464903,gepoolt r=0.396 n=3400,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.396,Pearson,3400,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC13472799,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,,,,population: Übersichtsarbeit,nötig
+PMC13492258,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,schueler,,,,,population: Schüler (School Students),nötig
+PMC13499313,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | fallzahl: mehrere Fallzahlen (ausgewertet): [6153, 10639]",nötig
+PMC13525800,"gelesen, nicht gepoolt",unsicher,"neu, ungeklärt",ohne Vermerk,gemischt,0.126,Pearson,1324,schlecht,population: gemischte Stichprobe möglich (general public),nötig
+PMC13570035,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,schueler,0.52,Pearson,400,schlecht,population: Schüler (Secondary School),nötig
+PMC13606723,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,erwachsene,,Pearson,155,schlecht,population: allgemeine Erwachsene,nötig
+PMC13635312,nicht gelesen,unsicher,"neu, ungeklärt",korrektur,studierende,0.320,unklar,1130,schlecht,"status: Korrektur vorhanden, Hinweis lesen | korrelationsart: Korrelationsart nicht genannt",nötig
+PMC13658166,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,schueler,0.42,unklar,612,schlecht,population: Schüler (secondary school),nötig
+PMC13701268,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,schueler,-0.15; -0.17,Pearson,2590,unklar,population: Schüler (middle school),nötig
+PMC13721738,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,Pearson,537,schlecht,population: andere Population (pregnan),nötig
+PMC13750496,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,unklar,200,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Pearson und Spearman genannt (Text)",nötig
+PMC13813715,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,erwachsene,,,,,population: allgemeine Erwachsene,nötig
+PMC13833705,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,0.240; 0.248; 0.252; 0.254; 0.255; 0.274; 0.277; 0.290,Pearson,1786,schlecht,"korrelation: mehrere verschiedene Werte: 0.240, 0.248, 0.252, 0.254, 0.255, 0.274, 0.277, 0.290",nötig
+PMC13833779,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC13859427,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Pearson,,unklar,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | fallzahl: mehrere Fallzahlen (ausgewertet): [21, 100] | richtung: Skalenrichtung nicht eindeutig",nötig
+PMC7794119,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,Spearman,,schlecht,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | fallzahl: keine Fallzahl erkannt",nötig
+PMC8394437,gepoolt r=0.49 n=323,kandidat_pearson,unverändert,ohne Vermerk,studierende,0.49,Pearson,323,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC8611562,"gelesen, nicht gepoolt",kandidat_spearman,neuer Kandidat,ohne Vermerk,studierende,0.388,Spearman,500,schlecht,korrelation: Zeile und Spalte eindeutig,nötig
+PMC8817630,"gelesen, nicht gepoolt",ausschluss,bleibt draußen,ohne Vermerk,jugendliche,0.238,Spearman,1252,schlecht,population: Jugendliche (adolescen),nötig
+PMC9295235,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,andere,,unklar,,schlecht,population: andere Population (schizophreni),nötig
+PMC9536879,nicht gelesen,ausschluss,bleibt draußen,ohne Vermerk,schueler,,Pearson,1647,schlecht,population: Schüler (Middle School),nötig
+PMC9852930,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,studierende,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC9879389,nicht gelesen,kein_kandidat,bleibt draußen,ohne Vermerk,gemischt,,,,,korrelation: keine Korrelation dieses Paares gefunden,nötig
+PMC9958870,nicht gelesen,unsicher,"neu, ungeklärt",ohne Vermerk,studierende,,unklar,587,gut,"korrelation: Korrelation angedeutet, Zuordnung nicht gelungen | korrelationsart: Korrelationsart nicht genannt | richtung: Skalenrichtung nicht eindeutig",nötig

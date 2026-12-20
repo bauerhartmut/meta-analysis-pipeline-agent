@@ -18,7 +18,7 @@ from dataclasses import dataclass, field
 from itertools import combinations
 from typing import Dict, List, Optional, Sequence, Tuple
 
-VERSION = "0.1-schatten"
+VERSION = "0.2-schatten"
 
 AUSSCHLUSS, UNSICHER, KEINER = "ausschluss", "unsicher", "kein_kandidat"
 PEARSON, SPEARMAN = "kandidat_pearson", "kandidat_spearman"
@@ -461,6 +461,42 @@ def _aus_saetzen(artikel, sucht: _Erkenner, schlaf: _Erkenner) -> List[Dict]:
     return funde
 
 
+_R_LOSE = re.compile(r"(?<![\w.])(r ?ₛ|r ?s|rho|ρ|r|R|coefficients?)\s*(\(\d+\)|=|of|:|was)?\s*[-−–]?\s*[01]?[.,]\d{2,4}(?!\d)")
+
+
+def _hinweise(artikel, sucht: _Erkenner, schlaf: _Erkenner) -> List[str]:
+    """Stellen, die nach einer Korrelation des Paares aussehen, aber nicht zuzuordnen sind."""
+    stellen = []
+    # Hier zaehlt jede Spur: Kuerzel auch mit Anhaengsel (PSQIP2, SAS-SF), und
+    # eine Matrix mit der Sucht genuegt, wenn die Arbeit vom Schlaf handelt.
+    kurz = re.compile("|".join([r"SAS(?=[- ]?[A-Z]|P?\d|\b)", r"MPAI", r"PSU"] +
+                               ([sucht.kurz.pattern] if sucht.kurz else [])))
+
+    def spur(text):
+        return sucht.satzteil(text) or bool(kurz.search(text))
+    kopf = " ".join(_text(x) for x in artikel.findall("front/article-meta/title-group") + artikel.findall("front/article-meta/abstract"))
+    vom_schlaf = bool(re.search(r"(?i)sleep", kopf))
+    for tw in artikel.iter("table-wrap"):
+        titel = glatt(_text(tw.find("label")) + " " + _text(tw.find("caption")))
+        ganz = _text(tw)
+        if re.search(r"(?i)regression|mediat|path coeff|indirect effect|moderat|fit ind|hypothes", titel):
+            continue
+        diagonale = sum(any(re.fullmatch(r"1(\.0+)?|[-–—−]", _text(c)) for c in tr) for tr in tw.iter("tr")) >= 2
+        if (diagonale or re.search(r"(?i)correl|pearson|spearman", titel)) and \
+                spur(ganz) and vom_schlaf and re.search(r"0?\.\d\d", ganz):
+            stellen.append(titel[:200])
+    for sec in artikel.findall("front/article-meta/abstract") + artikel.findall("body/sec"):
+        if re.search(r"(?i)introduc|background|discuss|conclu|literature", _text(sec.find("title"))) and \
+                not re.search(r"(?i)result", _text(sec.find("title"))):
+            continue
+        for knoten in [*sec.iter("p"), *sec.iter("caption")]:
+            for satz in _saetze(_text(knoten)):
+                if _R_LOSE.search(satz) and spur(satz) and re.search(r"(?i)sleep|PSQI", satz) and \
+                        not re.search(r"(?i)et al|previous|\[\s*\d+", satz):
+                    stellen.append(satz[:300])
+    return stellen
+
+
 def korrelation(artikel, sucht: Konstrukt = SUCHT, schlaf: Konstrukt = SCHLAF) -> Dict:
     text = _text(artikel)
     es, el = _Erkenner(sucht, text), _Erkenner(schlaf, text)
@@ -480,6 +516,10 @@ def korrelation(artikel, sucht: Konstrukt = SUCHT, schlaf: Konstrukt = SCHLAF) -
         if neben:
             return _befund("korrelation", UNSICHER, "nur Schlafstörung oder Insomnie, kein Schlafqualitätswert",
                            tab[0]["ort"], werte=neben, funde=tab[:6])
+        hinweise = _hinweise(artikel, es, el)
+        if hinweise:
+            return _befund("korrelation", UNSICHER, "Korrelation angedeutet, Zuordnung nicht gelungen",
+                           hinweise[0], werte=[], funde=[], hinweise=hinweise[:6])
         return _befund("korrelation", KEINER, "keine Korrelation dieses Paares gefunden", "", werte=[], funde=[])
     werte = sorted({f["r"] for f in funde}, key=lambda w: (-len(w), w))
     eindeutig = len({zahl(f) for f in funde}) == 1
@@ -492,6 +532,9 @@ def korrelation(artikel, sucht: Konstrukt = SUCHT, schlaf: Konstrukt = SCHLAF) -
     if fremd:
         return _befund("korrelation", UNSICHER, f"Tabelle {werte[0]}, Text {', '.join(fremd)}", stelle,
                        werte=werte + fremd, funde=(funde + satz)[:8])
+    if any(re.search(r"(?i)\bestimated (r\b|correl)", x) for x in
+           [f["umfeld"] for f in tab + satz] + [_text(tw) for tw in artikel.iter("table-wrap")]):
+        return _befund("korrelation", UNSICHER, "Wert ist als geschätzt bezeichnet", stelle, werte=werte[:1], funde=funde[:4])
     schwach = all(f.get("sucht") == "schwach" for f in funde)
     return _befund("korrelation", "ok", "Zeile und Spalte eindeutig" if haupt else "Satz nennt beide Größen",
                    stelle, werte=werte[:1], funde=funde[:4], schwaches_label=schwach)

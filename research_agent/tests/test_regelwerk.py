@@ -88,12 +88,14 @@ def test_satz_ordnet_aufzaehlung_richtig_zu():
             "smartphone addiction was positively correlated with sleep quality (r = 0.23) and anxiety (r = 0.25).")
     assert rw.beurteile(xml(zeilen=ohne, satz=satz))["r"] == ["0.23"]
     parallel = "Physical activity correlated with stress, smartphone addiction and sleep quality (r = -0.21; r = -0.22; r = -0.25)."
-    assert rw.beurteile(xml(zeilen=ohne, satz=parallel))["urteil"] == rw.KEINER
+    e = rw.beurteile(xml(zeilen=ohne, satz=parallel))      # angedeutet, aber kein Wert zugeordnet
+    assert e["urteil"] == rw.UNSICHER and not e["r"]
 
 
 def test_sas_als_angstskala():
     zeilen = [("SAS", "1", "", ""), ("Sleep quality (PSQI)", "0.57", "1", "")]
-    assert rw.beurteile(xml(zeilen=zeilen, satz="We used the Self-Rating Anxiety Scale (SAS)."))["urteil"] == rw.KEINER
+    e = rw.beurteile(xml(zeilen=zeilen, satz="We used the Self-Rating Anxiety Scale (SAS)."))
+    assert e["urteil"] == rw.UNSICHER and not e["r"]
 
 
 def test_skalengrenzen():
@@ -107,6 +109,23 @@ def test_ueberschneidung_nur_mit_beleg():
     c = {"autoren": ["li a"], "orte": ["y university"], "zeiten": [], "n": 900}
     assert [(p["a"], p["b"]) for p in rw.ueberschneidungen({"A": a, "B": b})] == [("A", "B")]
     assert rw.ueberschneidungen({"A": a, "C": c}) == []
+
+
+OHNE = [("Alter", "20", "", "")]
+
+
+def test_nichts_still_uebersehen():
+    respectively = "PSQI scores correlated with SAS-SV and ASRS scores (respectively, r = 0.286, p &lt; 0.001; r = 0.361, p &lt; 0.001)."
+    e = rw.beurteile(xml(satz=respectively, zeilen=OHNE))
+    assert e["urteil"] == rw.UNSICHER and not e["r"] and "0.286" in regel(e, "korrelation")["stelle"]
+    wellen = [("1 SAS P1", "1", "", ""), ("2 BPSP1", "0.506", "1", ""), ("3 PSQIP1", "0.231", "0.473", "1")]
+    assert rw.beurteile(xml(zeilen=wellen))["urteil"] == rw.UNSICHER
+    assert rw.beurteile(xml(satz="Smartphone use was common.", zeilen=OHNE))["urteil"] == rw.KEINER
+
+
+def test_geschaetzter_wert_ist_nicht_klar():
+    e = rw.beurteile(xml(fuss="Estimated r with 95% confidence interval"))
+    assert e["urteil"] == rw.UNSICHER and "geschätzt" in regel(e, "korrelation")["grund"]
 
 
 def test_schattenbetrieb_nirgends_eingebunden():
