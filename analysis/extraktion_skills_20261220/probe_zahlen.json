@@ -1,0 +1,100 @@
+{
+ "gesamt": {
+  "widersprüchlich": 7,
+  "nicht automatisiert prüfbar": 33
+ },
+ "je_pruefung": {
+  "wert": {
+   "bestätigt": 40
+  },
+  "beschriftung": {
+   "bestätigt": 32
+  },
+  "variablenpaar": {
+   "bestätigt": 21,
+   "nicht automatisiert prüfbar": 19
+  },
+  "messzeitpunkt": {
+   "bestätigt": 36,
+   "nicht automatisiert prüfbar": 4
+  },
+  "korrelationsart": {
+   "bestätigt": 30,
+   "widersprüchlich": 2,
+   "nicht automatisiert prüfbar": 8
+  },
+  "n_analysed": {
+   "nicht automatisiert prüfbar": 18,
+   "bestätigt": 19,
+   "widersprüchlich": 2
+  },
+  "n_fuer_ergebnis": {
+   "nicht automatisiert prüfbar": 31,
+   "bestätigt": 9
+  },
+  "instrument:variable_a": {
+   "nicht automatisiert prüfbar": 22,
+   "bestätigt": 18
+  },
+  "richtung:variable_a": {
+   "bestätigt": 18,
+   "nicht automatisiert prüfbar": 22
+  },
+  "umpolung:variable_a": {
+   "bestätigt": 35,
+   "nicht automatisiert prüfbar": 5
+  },
+  "verwendete_richtung:variable_a": {
+   "bestätigt": 18,
+   "nicht automatisiert prüfbar": 22
+  },
+  "instrument:variable_b": {
+   "bestätigt": 35,
+   "nicht automatisiert prüfbar": 5
+  },
+  "richtung:variable_b": {
+   "bestätigt": 26,
+   "nicht automatisiert prüfbar": 14
+  },
+  "umpolung:variable_b": {
+   "bestätigt": 35,
+   "nicht automatisiert prüfbar": 4,
+   "widersprüchlich": 1
+  },
+  "verwendete_richtung:variable_b": {
+   "bestätigt": 26,
+   "nicht automatisiert prüfbar": 14
+  },
+  "mittelwerte": {
+   "widersprüchlich": 7
+  }
+ },
+ "faelschungen": {
+  "Vorzeichen gedreht": {
+   "erkannt": 40
+  },
+  "Ziffer geändert": {
+   "erkannt": 40
+  },
+  "Zeile und Spalte vertauscht": {
+   "erkannt": 23
+  },
+  "Wert der Nachbarzeile, alter Name": {
+   "erkannt": 29
+  },
+  "andere Korrelationsart": {
+   "erkannt": 32
+  },
+  "andere Fallzahl": {
+   "erkannt": 39
+  },
+  "Richtung gedreht": {
+   "erkannt": 28,
+   "nicht bestätigt": 8
+  },
+  "Umpolung ohne Beleg": {
+   "erkannt": 35,
+   "nicht bestätigt": 5
+  }
+ }
+}
