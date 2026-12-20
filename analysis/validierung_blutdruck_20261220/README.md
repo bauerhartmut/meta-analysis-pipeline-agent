@@ -5,8 +5,8 @@ prüfen. **Kein Goldstandard:** Alle Referenzwerte sind ungeprüfte Vorschläge 
 
 ## Für die prüfende Person
 
-1. Nur `pruefbogen_mensch.csv` öffnen. Die Dateien mit `ki_vorschlag` im Namen, `referenz_ki.py`, `BENCHMARK_PLAN.md` und `AUSWERTUNG.md` **vorher nicht
-   ansehen**, sie verraten Werte. In Excel die Spalten als Text behandeln und als „CSV UTF-8“ speichern, sonst verschwinden Nullen und Minuszeichen.
+1. Nur diese README und `pruefbogen_mensch.csv` öffnen. **Jede andere Datei in diesem Ordner kann verraten, ob oder welcher Wert gedruckt ist.**
+   In Excel die Spalten als Text behandeln und als „CSV UTF-8“ speichern, sonst verschwinden Nullen und Minuszeichen.
 2. Je Zeile den Artikel über den Link öffnen. Gesucht ist die einfache Korrelation zwischen den beiden genannten Größen.
 3. `einschluss_erfuellt`: ja, nein oder unklar. Nötig sind Teilnehmende ab 18 Jahren, Aktivität und Blutdruck je Person gemessen.
    `korrelation`: Zahl genau wie gedruckt, mit Vorzeichen. `korrelation_status`: gefunden, nicht berichtet oder unklar.
@@ -17,7 +17,11 @@ prüfen. **Kein Goldstandard:** Alle Referenzwerte sind ungeprüfte Vorschläge 
 6. `korrelationsart`, `bedeutung_hoher_werte`, `umpolung`: nur was im Artikel steht, sonst „nicht berichtet“. Zweifel nach `unsicher_weil`.
 
 Leere Pflichtfelder lehnt das Auswertungsskript ab. Wenn der Bogen fertig ist, nennt `python auswerten.py bogen` alle Lücken auf einmal. Steht ein Wert im
-Artikel mehrfach, listet es die Stellen auf; die richtigen bitte als Koordinate in `korrelation_fundstelle` ergänzen.
+Artikel mehrfach, listet es die Stellen auf; die richtigen bitte als Koordinate in `korrelation_fundstelle` ergänzen. Zeilen mit „gilt NICHT an“ bitte einzeln bestätigen:
+Eine vergessene richtige Stelle würde später als Fehler des Modells zählen.
+
+Reihenfolge: Bogen ausfüllen, per Commit sichern, erst dann mit den KI-Vorschlägen vergleichen. Danach meldet `einfrieren.py` den Bogen und das Siegel als
+verändert. Das ist erwartet.
 
 Ob ein Wert überhaupt gedruckt ist, steht absichtlich nicht im Bogen.
 

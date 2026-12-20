@@ -299,6 +299,24 @@ def test_echte_codepruefung_laeuft_mit(satz):
     assert e["ERFUNDEN2"]["v2"]["codepruefung"] == a.codepruefung.JA and e["ERFUNDEN1"]["v2"]["codepruefung"] == a.codepruefung.NEIN
 
 
+def test_strenger_als_die_codepruefung_bei_nachkommastellen(satz):
+    """Bekannte Folge des Plans: Eine weggelassene Endnull ist falsch, die Codepruefung sieht aber denselben Zahlenwert. Dann scheitert Punkt 3."""
+    e = satz.lauf({"ERFUNDEN1": antwort(wert="-0.33")})
+    x = e["faelle"]["ERFUNDEN1"]["v2"]
+    assert x["klasse"] == a.SONSTIGES and x["codepruefung"] == a.codepruefung.JA and "3" in verfehlt(e)
+
+
+def test_nicht_anerkannte_textstelle_kann_bestaetigt_werden(tmp_path):
+    """Bekannte Folge: Laesst der Mensch eine richtige zweite Stelle weg, zaehlt sie als falsch. `bogen` nennt sie deshalb."""
+    s = Satz(tmp_path, text="-0.330").bogen(korrelation_fundstelle="T1 R2 C3")
+    s.bogen(nr=2, korrelation_fundstelle="T1 R2 C3")
+    assert any("gilt NICHT an P3" in h for h in a.versiegle(s.ordner))
+    t = json.loads(antwort(ort="P3"))
+    t["correlation"]["location"]["quote"] = "Steps were related to pressure (r = -0.330)."
+    x = s.fall(json.dumps(t))
+    assert x["klasse"] == a.ART_OFFEN and x["codepruefung"] == a.codepruefung.JA
+
+
 def test_absturz_der_codepruefung_steht_im_ergebnis(satz, monkeypatch):
     monkeypatch.setattr(a.codepruefung, "pruefe", lambda *_: 1 / 0)
     assert satz.fall(antwort())["codepruefung"] == "Prüfung abgestürzt: ZeroDivisionError"
