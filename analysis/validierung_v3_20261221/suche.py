@@ -87,7 +87,9 @@ def metas():
             zeiger = x["nextCursorMark"]
         protokoll.append({"abfrage": q, "treffer": gesamt, "gelesen": min(n, JE_ABFRAGE), "fehler": fehler})
         print(gesamt, n, fehler)
-    schreib("metas.json", {"abfragen": protokoll, "metaanalysen": aus})
+    (HIER / "zwischenspeicher").mkdir(exist_ok=True)
+    schreib("zwischenspeicher/titel.json", aus)                      # Titel bleiben lokal
+    schreib("metas.json", {"abfragen": protokoll, "metaanalysen": sorted(aus)})
     print("verschiedene:", len(aus))
 
 
