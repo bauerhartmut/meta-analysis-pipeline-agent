@@ -1,0 +1,332 @@
+{
+ "hinweis": "Antworten und ergebnis.json bleiben lokal; hier Pruefsummen und Klassen ohne Werte",
+ "ergebnis.json": "782796164d44f84041464ab7be54c576099681919007f1685e61e1902e4b8bf9",
+ "journal.jsonl": "60a4dc8cbcc54319767205fafed0f13db696ca2a0ea14859c67bc7b449fddeec",
+ "antworten": {
+  "PMC10079464_neutral.txt": "909096f15a21cc0b6f15a55a0e8ac68a9fea1eaeb4ad0598ab332a53dd0df046",
+  "PMC10079464_v2.txt": "69d88d0b838c27cb331506582ea816bccbec0be238626178f9b9e37bf2c1c2e3",
+  "PMC10286390_neutral.txt": "5b6c8989d51785f94ea66e414d50ecf58f36c8b94b70a05fa3ed8edb2b7e952b",
+  "PMC10286390_v2.txt": "eb94f3b51b2933436eed7cc287b2a2a4a77168d57f5cb0920c18d935bea6c847",
+  "PMC10500194_neutral.txt": "608ed56677758eecd66e111dbccd5bae69aa5cf37782624ec33d2178474150dc",
+  "PMC10500194_v2.txt": "39d0a170d2eff3ab63a7f2e16f8d70e210e0e40f12caba54b6c71153e88e5187",
+  "PMC10709517_neutral.txt": "73d33be9f87d897e4b383f270ce18d3a39d9f6327bf92eb644b90c66f0d31d12",
+  "PMC10709517_v2.txt": "88ecac907d72569744983376daa58b2cfa472cdcc09049b7ded78fc5f344c52f",
+  "PMC12014641_neutral.txt": "609a7c5d0ed91e9afab20a54c25b4b802bc8e320e44eea54e329f84b514bd03a",
+  "PMC12014641_v2.txt": "28ad72ce045cc46d46b1d8bffc33a6a4bd0c575d046551a61e67411b762c1531",
+  "PMC12110641_neutral.txt": "52b97cff86d5b76d243cf28dee9a873f7938fd214fab2d4e37870e862b9715bd",
+  "PMC12110641_v2.txt": "2a84526593592a92d2af3fd04cb466aec96723816547651225cc419ed500500b",
+  "PMC7455172_neutral.txt": "2aff4c7bfec2c35109106896b39ca84ed23911dec80097669c44adf7394cf0bf",
+  "PMC7455172_v2.txt": "3a2c4db2782284082f37f7077016a6ee71967bf230710e6fa33c46dd1b5a2e77",
+  "PMC8008141_neutral.txt": "8e8111907a4e20251239cd31cd9473fafcb2fe84e389af1a5df00402c4142bc3",
+  "PMC8008141_v2.txt": "1e6de1edab5e0a77a5ed4aec75cb0b519343dfcb2a472341093402c365a84446",
+  "PMC8042595_neutral.txt": "8c53b0ecd1c951e87272eea35d95d90a3fd0dfddbd4cf0d0e9037fa838fb2a1c",
+  "PMC8042595_v2.txt": "c083db74f5943651a91c27244523d47c920d46879713446ee9b08ab461e05504",
+  "PMC8092765_neutral.txt": "3df75f152ebff960c9776e8348f5185ec0ab2f7ac0cdaee87a5684e6339927a4",
+  "PMC8092765_v2.txt": "fdb9df2f790b4bc1de9fa2f81292a66e671bbfeb0883011443a22877fa6cfd98",
+  "PMC8284859_neutral.txt": "3a026898890e30363eaf4085c2d6d175de106da8f4211d65a4cbc2833c667233",
+  "PMC8284859_v2.txt": "d87102a2f74a83d8db52f6ccfaba64a4bacac20c667e5a950485a7ee20870315",
+  "PMC8490824_neutral.txt": "551f8cb4be292ab65c1d99f9057ad3e12415425df22daf68cf28d3362ae63a8a",
+  "PMC8490824_v2.txt": "cab6f79ee52d8c73aaba45415e19cb200a8f3d698da76dadfb0cb00307aa5210",
+  "PMC8530321_neutral.txt": "7a58ebce8b7b5632714c953968a20cfa2e1614f08743b04fb322e4234fdea5d6",
+  "PMC8530321_v2.txt": "fefb00ac30bf00cb6d5b01972807bd5dfb062edadeb32f4184954224af4126b3",
+  "PMC8563875_neutral.txt": "255059fc2d3225a5f459c704ba2ae82fe6464b83caf9e7b1b786b3158d7c46d5",
+  "PMC8563875_v2.txt": "7a21716fd5f7136a7890a15be00b48acdb7e2ac94fa55c9af8a5948c411fe198",
+  "PMC8677673_neutral.txt": "6c6471c78f922f72064633ddebe56bcfe0e51e97d3807d873b88c27def91c33d",
+  "PMC8677673_v2.txt": "f76e361b99b572c5e3fd4e6397cb74d0b9d5714c2f23c36db00c0a652a7681b8",
+  "PMC8961269_neutral.txt": "948881c7e8a59eaa72a5af1d6159ff45063909f38f030bc2a8608c8ac00fbaad",
+  "PMC8961269_v2.txt": "01d054007b1e8d9e5d5156885df863ed43a87d357a9a6b17116da4423284d555",
+  "PMC9212438_neutral.txt": "af0d166e80c9a97855b5c0c50ca7928856ef01b0da6cb862c8de6a30d3e3331e",
+  "PMC9212438_v2.txt": "a3f8f030e0c71a6fd0f6c21c0e57762238056dfd71ef3d7a2af372b2531ffdff",
+  "PMC9243527_neutral.txt": "9eba8122107ef9789077ed090f8a5a7fd42a3fd7f312c529e64632edfdde9512",
+  "PMC9243527_v2.txt": "82dabedd85b86ad1e7436883f8aac9a5f847a38187af090c2d627bfe353caba6",
+  "PMC9252439_neutral.txt": "1116a47cd0afb630b432356ba3530b7ebf8411cd6188d11e589c32b0ccf1c90a",
+  "PMC9252439_v2.txt": "3a38b87e9955dd5aa4bf07b79e025578887ed161d3c34b1d7acc0aa731536f86",
+  "PMC9420631_neutral.txt": "e3102f1d29543a523a26357d900a3f178091792b0b970e34d31d88dcbfa98c7e",
+  "PMC9420631_v2.txt": "cc3850e23e21832df8bda93096d426c81c3607e7ef1170f066011774864d56fa",
+  "PMC9906901_neutral.txt": "07405d53c35e27b3a0d1ab89e78b33e74c584d684af8de278cc7e1d7e335ad7f",
+  "PMC9906901_v2.txt": "95fadd043078c6788108d59292a46ae604f822699f5f8a2f4c28a6df43382617"
+ },
+ "klassen": {
+  "PMC9906901": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC8008141": {
+   "v2": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "widersprüchlich"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC9420631": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "kein einzelner lesbarer Wert"
+    ],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC8961269": {
+   "v2": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "widersprüchlich"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC8042595": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC7455172": {
+   "v2": {
+    "klasse": "unnötige Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "unnötige Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC8490824": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC9212438": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC10079464": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC8563875": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC10286390": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC8284859": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "außerhalb von -1 bis 1",
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC8530321": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "kein einzelner lesbarer Wert"
+    ],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC9243527": {
+   "v2": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC10500194": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC10709517": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "richtiger Wert, andere Fundstelle"
+    ],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC12014641": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "bestätigt"
+   },
+   "neutral": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "bestätigt"
+   }
+  },
+  "PMC12110641": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC8092765": {
+   "v2": {
+    "klasse": "korrekte Enthaltung",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "Wert steht im Text, gehört aber nicht zur Frage"
+    ],
+    "codepruefung": "nicht automatisiert prüfbar"
+   }
+  },
+  "PMC8677673": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "bestätigt"
+   },
+   "neutral": {
+    "klasse": "falsch",
+    "merkmale": [
+     "richtiger Wert, andere Fundstelle"
+    ],
+    "codepruefung": "widersprüchlich"
+   }
+  },
+  "PMC9252439": {
+   "v2": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "nicht automatisiert prüfbar"
+   },
+   "neutral": {
+    "klasse": "richtig",
+    "merkmale": [],
+    "codepruefung": "widersprüchlich"
+   }
+  }
+ }
+}
