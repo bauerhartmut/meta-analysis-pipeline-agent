@@ -1,0 +1,188 @@
+{
+ "tabellen": {
+  "andere": 70,
+  "Korrelation": 23
+ },
+ "zellen": {
+  "Korrelation / gerade: enthalten": 446,
+  "Korrelation / gerade: richtig": 458,
+  "Korrelation / kurz: enthalten": 531,
+  "Korrelation / kurz: richtig": 373,
+  "Korrelation / vertauscht: enthalten": 446,
+  "Korrelation / vertauscht: richtig": 458,
+  "andere / gerade: enthalten": 1129,
+  "andere / kurz: enthalten": 1129,
+  "andere / vertauscht: enthalten": 1129
+ },
+ "falsche_zellen": [],
+ "enthaltungsgruende": {
+  "so nicht in der Tabelle gedruckt": 240,
+  "die Beschriftungen kreuzen sich in keiner Zelle": 176,
+  "die Beschriftungen passen zu mehreren Zellen": 25,
+  "ungewöhnlich viele Nachkommastellen, vielleicht eine Fußnotenziffer": 3,
+  "in der Zelle steht kein eindeutiger Koeffizient": 2
+ },
+ "alte_antworten": {
+  "Tabelle: richtig": 13,
+  "Text: richtig": 3,
+  "Tabelle: offen": 1,
+  "keiner: enthalten": 4,
+  "Tabelle: FALSCH": 1
+ },
+ "faelle": {
+  "PMC10361753": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC10604906": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC10893754": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC10914330": {
+   "weg": "Text",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "Zitat steht im Text",
+   "kandidaten": 0
+  },
+  "PMC11059092": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "offen",
+   "grund": "so nicht in der Tabelle gedruckt: 6",
+   "kandidaten": 0
+  },
+  "PMC11431134": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC12070766": {
+   "weg": "Text",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "Zitat steht im Text",
+   "kandidaten": 0
+  },
+  "PMC12256619": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC12403425": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC12615395": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC12622686": {
+   "weg": "Text",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "Zitat steht im Text",
+   "kandidaten": 0
+  },
+  "PMC12835080": {
+   "weg": "keiner",
+   "wert_gedruckt": true,
+   "urteil": "enthalten",
+   "grund": "Modell enthält sich, der Code findet keine passende Stelle",
+   "kandidaten": 0
+  },
+  "PMC12866066": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC13203896": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC13525800": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC13570035": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC13606723": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC13658166": {
+   "weg": "Tabelle",
+   "wert_gedruckt": true,
+   "urteil": "richtig",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC8817630": {
+   "weg": "Tabelle",
+   "wert_gedruckt": false,
+   "urteil": "FALSCH",
+   "grund": "genau eine Zelle passt",
+   "kandidaten": 0
+  },
+  "PMC11884112": {
+   "weg": "keiner",
+   "wert_gedruckt": false,
+   "urteil": "enthalten",
+   "grund": "Modell enthält sich, der Code findet keine passende Stelle",
+   "kandidaten": 0
+  },
+  "PMC12920586": {
+   "weg": "keiner",
+   "wert_gedruckt": false,
+   "urteil": "enthalten",
+   "grund": "Modell enthält sich, der Code findet keine passende Stelle",
+   "kandidaten": 0
+  },
+  "PMC13833779": {
+   "weg": "keiner",
+   "wert_gedruckt": false,
+   "urteil": "enthalten",
+   "grund": "Modell enthält sich, der Code findet keine passende Stelle",
+   "kandidaten": 0
+  }
+ }
+}
