@@ -2459,12 +2459,23 @@ async def run_autonomous_meta_analysis(
             text_id, source_id, text, abschnitte, lese, herkunft = \
                 _vorbereiten(db, kandidat, volltexte, begriffe)
             if live is not None:
+                # Lage des Lesefensters im Volltext, damit das Agent-Fenster
+                # zeigt, welcher Teil gelesen wurde. Nur bei eindeutigem
+                # zusammenhaengendem Vorkommen; sonst bleibt es offen.
+                lese_start = lese_ende = -1
+                if lese:
+                    stelle = text.find(lese)
+                    if stelle >= 0 and text.find(lese, stelle + 1) < 0:
+                        lese_start = stelle
+                        lese_ende = stelle + len(lese)
                 try:
                     live.oeffne_studie(pmcid, text_id,
                                        titel=kandidat.get("title") or "",
                                        jahr=kandidat.get("year"),
                                        zeichen=len(text), lesezeichen=len(lese),
-                                       leseherkunft=herkunft)
+                                       leseherkunft=herkunft,
+                                       lese_start=lese_start,
+                                       lese_ende=lese_ende)
                 except Exception:
                     pass
             studien_id = "STUDY-%s" % pmcid

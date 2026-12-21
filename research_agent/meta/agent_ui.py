@@ -87,6 +87,7 @@ h4:first-child { margin-top:0; }
 .btn:disabled { opacity:.4; cursor:not-allowed; }
 .volltext { flex:1; overflow:auto; padding:.6rem .8rem; line-height:1.55;
   white-space:pre-wrap; word-break:break-word; font-size:.8rem; }
+.ausserhalb { opacity:.35; }
 mark.mark { background:rgba(224,167,42,.28); color:inherit;
   border-bottom:2px solid var(--warn); padding:0; }
 mark.mark.roh { background:rgba(59,130,246,.30); border-bottom-color:var(--accent2); }
@@ -245,16 +246,38 @@ function markenAus(text, studie) {
   return aus;
 }
 
-function markiere(text, marken) {
+function markiere(text, marken, fenster) {
+  const fAktiv = !!(fenster && fenster.start >= 0
+    && fenster.ende > fenster.start && fenster.ende <= text.length);
+  const fS = fAktiv ? fenster.start : -1;
+  const fE = fAktiv ? fenster.ende : -1;
+  const roh = (a, b) => {
+    if (b <= a) return "";
+    if (!fAktiv) return esc(text.slice(a, b));
+    let h = "", pos = a;
+    if (pos < fS) {
+      const bis = Math.min(b, fS);
+      h += `<span class="ausserhalb">${esc(text.slice(pos, bis))}</span>`;
+      pos = bis;
+    }
+    if (pos < b && pos >= fS && pos < fE) {
+      const bis = Math.min(b, fE);
+      h += esc(text.slice(pos, bis));
+      pos = bis;
+    }
+    if (pos < b)
+      h += `<span class="ausserhalb">${esc(text.slice(pos, b))}</span>`;
+    return h;
+  };
   let h = "", pos = 0;
   marken.forEach((m, i) => {
     if (m.start < pos) return;
-    h += esc(text.slice(pos, m.start));
+    h += roh(pos, m.start);
     h += `<mark class="mark ${m.art}" data-i="${i}" title="${esc(m.titel || "")}">`
        + esc(text.slice(m.start, m.end)) + "</mark>";
     pos = m.end;
   });
-  return h + esc(text.slice(pos));
+  return h + roh(pos, text.length);
 }
 
 function wertChips(r, mitStatus) {
@@ -358,6 +381,12 @@ function baueRechts(d, studie) {
         ? `<span class="muted klein">${(c.dauer_ms / 1000).toFixed(1).replace(".", ",")} s</span>` : ""}
       ${st}</div>`;
     if (c.fehler) l += `<div class="hinweis fehler">${esc(c.fehler)}</div>`;
+    if (c.status === "fertig" && !(c.zeilen || []).length) {
+      l += `<div class="hinweis">${c.antwort
+        ? "Antwort des Modells (0 Zeilen):"
+        : "Das Modell lieferte 0 Zeilen und keine Antwort."}</div>`;
+      if (c.antwort) l += `<pre class="auszug">${esc(c.antwort)}</pre>`;
+    }
     for (const r of (c.zeilen || [])) {
       l += `<div class="zeile-titel">${esc(r.outcome || "(ohne Outcome)")}</div>`;
       l += wertChips(r, false);
@@ -467,19 +496,28 @@ function zeichne() {
     return;
   }
   const marken = markenAus(text, studie);
-  const meta = `${text.length} Zeichen` + (studie.lesezeichen
-    ? ` · Lesefenster ${studie.lesezeichen} Zeichen` : "")
+  const fS = Number(studie.lese_start), fE = Number(studie.lese_ende);
+  const fenster = (Number.isFinite(fS) && Number.isFinite(fE)
+    && fS >= 0 && fE > fS && fE <= text.length)
+    ? {start: fS, ende: fE} : null;
+  const meta = `${text.length} Zeichen` + (fenster
+    ? ` · Lesefenster Zeichen ${fenster.start}–${fenster.ende} (${studie.lesezeichen || fenster.ende - fenster.start} Zeichen)`
+    : (studie.lesezeichen ? ` · Lesefenster ${studie.lesezeichen} Zeichen` : ""))
     + (studie.leseherkunft ? ` · ${studie.leseherkunft}` : "")
-    + (studie.zeichen ? ` · Volltext ${studie.zeichen} Zeichen` : "");
+    + (studie.zeichen ? ` · Volltext ${studie.zeichen} Zeichen` : "")
+    + (fenster && (fenster.start > 0 || fenster.ende < text.length)
+      ? " · ausgegraut: nicht gelesen" : "");
   $("voll-meta").textContent = meta;
   $("mark-anzahl").textContent = marken.length
     ? marken.length + (marken.length === 1 ? " Markierung" : " Markierungen") : "keine Markierung";
-  const sehr = studie.pmcid + "|" + textId + "|" + marken.map(m => m.start + ":" + m.end + ":" + m.art).join(",");
+  const sehr = studie.pmcid + "|" + textId + "|"
+    + (fenster ? fenster.start + "-" + fenster.ende : "") + "|"
+    + marken.map(m => m.start + ":" + m.end + ":" + m.art).join(",");
   if (S.textSchluessel !== sehr) {
     const box = $("volltext");
     const alterScroll = box.scrollTop;
     const studieNeu = S.textSchluessel.split("|")[0] !== studie.pmcid;
-    box.innerHTML = markiere(text, marken);
+    box.innerHTML = markiere(text, marken, fenster);
     S.textSchluessel = sehr;
     S.markIndex = 0;
     if (studieNeu) springeMarke(0);
@@ -531,7 +569,9 @@ function tick() {
   if (!d) return;
   const lauf = d.lauf || {};
   const z = laufZustand(d);
-  const ende = ["fertig", "fehler", "abgebrochen"].includes(z);
+  // Auch bei "wartet" steht die Uhr: Laufzeit endet mit der letzten
+  // Aktualisierung des Live-Bildes, nicht erst mit dem Review.
+  const ende = ["wartet", "fertig", "fehler", "abgebrochen"].includes(z);
   $("dauer").textContent = "Laufzeit " + (dauer(lauf.gestartet || d.gestartet,
     ende ? (lauf.beendet || d.aktualisiert) : null) || "–");
 }

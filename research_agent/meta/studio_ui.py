@@ -516,9 +516,19 @@ function statusAktualisiere(s) {
     ? "–" : String(s.gefunden));
   setzeText("st-geladen", (s.volltexte === null || s.volltexte === undefined)
     ? "–" : String(s.volltexte));
-  setzeText("st-dauer", (z === "laeuft" || z === "wartet")
-    ? (dauerText(s.gestartet, null) || "–")
-    : (dauerText(s.gestartet, s.beendet) || "–"));
+  // Im Zustand "wartet" steht die Uhr: die Laufzeit endet mit der letzten
+  // Protokollzeile vor der Pause, nicht erst mit dem Review.
+  let dauer = "–";
+  if (z === "laeuft") {
+    dauer = dauerText(s.gestartet, null) || "–";
+  } else if (z === "wartet") {
+    const bewegt = Number(s.bewegt || 0);
+    if (bewegt > 0)
+      dauer = dauerText(s.gestartet, new Date(bewegt * 1000).toISOString()) || "–";
+  } else {
+    dauer = dauerText(s.gestartet, s.beendet) || "–";
+  }
+  setzeText("st-dauer", dauer);
   setzeText("st-modus", s.modus || "–");
   const k = s.konfiguration || {};
   setzeText("st-modell", k.modell || "–");
@@ -541,21 +551,31 @@ function statusAktualisiere(s) {
   setzeText("st-ergebnis", ergebnisText);
   $("st-ergebnis").className = ergebnisText ? "hinweis" : "";
 
-  // Agent-Fenster: zeigt waehrend des Laufs, welche Studie offen ist, was
-  // das Modell liest und welche Zitate im Volltext stehen.
+  // Agent-Fenster: zeigt waehrend des Laufs und danach, welche Studie offen
+  // war, was das Modell gelesen hat und welche Zitate im Volltext stehen.
   const kennung = (S.projekt && (S.projekt.pfad || S.projekt.slug)) || s.slug || "";
-  const agentUrl = (z === "laeuft" && kennung)
+  const agentUrl = (z !== "leerlauf" && kennung)
     ? "/agent/" + encodeURIComponent(kennung) : "";
   const agentBox = $("st-agent");
   if (agentBox && agentBox.dataset.url !== agentUrl) {
     agentBox.dataset.url = agentUrl;
     agentBox.innerHTML = agentUrl
-      ? `<div class="hinweis ok">Agent-Fenster: zeigt live die offene Studie,
-           die markierten Zitate und die Lesung des Modells.
-           <a href="${esc(agentUrl)}" target="_blank" rel="noopener">in neuem Tab öffnen</a></div>
+      ? `<div class="hinweis ok" id="st-agent-hinweis"></div>
          <div class="iframe-box"><iframe src="${esc(agentUrl)}"
            title="Agent-Fenster"></iframe></div>`
       : "";
+  }
+  const agentHinweis = $("st-agent-hinweis");
+  if (agentHinweis && agentUrl) {
+    const text = (z === "laeuft"
+      ? "Agent-Fenster: zeigt live die offene Studie, die markierten Zitate und die Lesung des Modells."
+      : "Agent-Fenster: Stand des Laufs (offene Studie, markierte Zitate, Lesung des Modells).");
+    const key = text + "|" + agentUrl;
+    if (agentHinweis.dataset.key !== key) {
+      agentHinweis.dataset.key = key;
+      agentHinweis.innerHTML = text
+        + ` <a href="${esc(agentUrl)}" target="_blank" rel="noopener">in neuem Tab öffnen</a>`;
+    }
   }
 
   // Die Workbench gilt nur waehrend der Pause; danach ist ihr Port zu.

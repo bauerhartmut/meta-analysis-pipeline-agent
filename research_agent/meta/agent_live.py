@@ -27,6 +27,7 @@ MAX_EREIGNISSE = 150
 MAX_ZITAT = 1200
 MAX_FELD = 240
 MAX_AUFTRAG = 1500
+MAX_ANTWORT = 1500
 
 _PICO_FELDER = ("population", "intervention", "comparison", "outcome")
 _ZAHL_FELDER = ("effect", "se", "ci_low", "ci_high", "ci_level", "n",
@@ -49,6 +50,19 @@ def _text(wert: Any, laenge: int = MAX_FELD) -> str:
     s = "" if wert is None else str(wert)
     s = s.replace("\r\n", "\n").strip()
     return s if len(s) <= laenge else s[:laenge] + " …"
+
+
+def _antwort_text(wert: Any) -> str:
+    """Die Antwort des Modells als kurzer Text (auch bei 0 Zeilen)."""
+    if wert is None:
+        return ""
+    if isinstance(wert, str):
+        return _text(wert, MAX_ANTWORT)
+    try:
+        roh = json.dumps(wert, ensure_ascii=False, default=str)
+    except (TypeError, ValueError):
+        roh = str(wert)
+    return _text(roh, MAX_ANTWORT)
 
 
 def _wert(wert: Any) -> Any:
@@ -243,6 +257,7 @@ class AgentLive:
                      "jahr": e.get("jahr"), "status": "zu_laden",
                      "grund": "", "text_id": "", "zeichen": 0,
                      "lesezeichen": 0, "leseherkunft": "",
+                     "lese_start": -1, "lese_ende": -1,
                      "aufrufe": [], "gespeichert": []}
                     for e in eintraege or [] if e.get("pmcid")]
                 self.daten["aktuell"] = {}
@@ -286,6 +301,7 @@ class AgentLive:
                      "jahr": e.get("jahr"), "status": "wartet",
                      "grund": "", "text_id": "", "zeichen": 0,
                      "lesezeichen": 0, "leseherkunft": "",
+                     "lese_start": -1, "lese_ende": -1,
                      "aufrufe": [], "gespeichert": []}
                     for e in eintraege or [] if e.get("pmcid")]
                 self.daten["aktuell"] = {}
@@ -299,7 +315,8 @@ class AgentLive:
 
     def oeffne_studie(self, pmcid: str, text_id: str = "", *, titel: str = "",
                       jahr=None, zeichen: int = 0, lesezeichen: int = 0,
-                      leseherkunft: str = "") -> None:
+                      leseherkunft: str = "", lese_start: int = -1,
+                      lese_ende: int = -1) -> None:
         with self._sperre:
             try:
                 treffer = self._studie(pmcid)
@@ -307,14 +324,22 @@ class AgentLive:
                     treffer = {"pmcid": pmcid, "titel": _text(titel, 220),
                                "jahr": jahr, "status": "wartet", "grund": "",
                                "text_id": "", "zeichen": 0, "lesezeichen": 0,
-                               "leseherkunft": "", "aufrufe": [],
+                               "leseherkunft": "", "lese_start": -1,
+                               "lese_ende": -1, "aufrufe": [],
                                "gespeichert": []}
                     self.daten["studien"].append(treffer)
+                try:
+                    ls, le = int(lese_start), int(lese_ende)
+                except (TypeError, ValueError):
+                    ls, le = -1, -1
+                if not (0 <= ls < le):
+                    ls, le = -1, -1
                 treffer.update({
                     "status": "offen", "text_id": str(text_id or ""),
                     "zeichen": int(zeichen or 0),
                     "lesezeichen": int(lesezeichen or 0),
-                    "leseherkunft": _text(leseherkunft, 160), "grund": "",
+                    "leseherkunft": _text(leseherkunft, 160),
+                    "lese_start": ls, "lese_ende": le, "grund": "",
                     "begonnen": _uhr()})
                 if titel:
                     treffer["titel"] = _text(titel, 220)
@@ -346,7 +371,8 @@ class AgentLive:
                 self.daten["zaehler"]["aufrufe"] = nr
                 call = {"nr": nr, "pass": int(pass_nr), "begonnen": _uhr(),
                         "dauer_ms": None, "status": "laeuft",
-                        "auftrag": auftrag, "zeilen": [], "fehler": ""}
+                        "auftrag": auftrag, "zeilen": [], "antwort": "",
+                        "fehler": ""}
                 aktuell = dict(self.daten.get("aktuell") or {})
                 pmcid = str(aktuell.get("pmcid") or "")
                 treffer = self._studie(pmcid)
@@ -366,7 +392,7 @@ class AgentLive:
             return nr
 
     def aufruf_ende(self, nr: int, ergebnis=None, fehler: str = "",
-                    dauer_ms: Optional[int] = None) -> None:
+                    dauer_ms: Optional[int] = None, antwort=None) -> None:
         with self._sperre:
             try:
                 aktuell = dict(self.daten.get("aktuell") or {})
@@ -383,6 +409,8 @@ class AgentLive:
                 if call is None:
                     return
                 call["dauer_ms"] = dauer_ms
+                call["antwort"] = _antwort_text(
+                    ergebnis if antwort is None else antwort)
                 pass_nr = int(call.get("pass") or 1)
                 zeilen: List[dict] = []
                 if ergebnis is not None:
@@ -504,7 +532,7 @@ class LiveLLM:
             raise
         try:
             self._live.aufruf_ende(
-                nr, ergebnis=ergebnis,
+                nr, ergebnis=ergebnis, antwort=ergebnis,
                 dauer_ms=int((time.time() - anfang) * 1000))
         except Exception:
             pass

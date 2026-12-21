@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pytest
 
-from research_agent.meta import agent_live, projects, studio_ui
+from research_agent.meta import agent_live, agent_ui, projects, studio_ui
 
 
 def test_agent_live_schreibt_schnappschuss_und_ereignisse(tmp_path):
@@ -27,7 +27,8 @@ def test_agent_live_schreibt_schnappschuss_und_ereignisse(tmp_path):
     live.volltext_geholt("PMC1", True)
     live.starte_lesen([{"pmcid": "PMC1", "titel": "Erste", "jahr": 2024}])
     live.oeffne_studie("PMC1", "tid1", titel="Erste", jahr=2024, zeichen=5000,
-                       lesezeichen=1200, leseherkunft="Ergebnisfenster")
+                       lesezeichen=1200, leseherkunft="Ergebnisfenster",
+                       lese_start=800, lese_ende=2000)
     auftrag = {"system": "Du liest", "user": "Text", "system_zeichen": 9,
                "user_zeichen": 4}
     nr = live.aufruf_start(1, auftrag)
@@ -44,6 +45,8 @@ def test_agent_live_schreibt_schnappschuss_und_ereignisse(tmp_path):
     assert daten["schema"] == agent_live.SCHEMA
     assert daten["phase"] == "Zahlen auslesen"
     assert daten["studien"][0]["status"] == "gelesen"
+    assert daten["studien"][0]["lese_start"] == 800
+    assert daten["studien"][0]["lese_ende"] == 2000
     assert daten["studien"][0]["aufrufe"][0]["pass"] == 1
     assert daten["studien"][0]["aufrufe"][0]["zeilen"][0]["outcome"] == "Schmerz"
     assert daten["studien"][0]["gespeichert"][0]["status"] == "belegt"
@@ -96,7 +99,21 @@ def test_live_llm_haelt_aufruf_und_rohzeilen_fest(tmp_path):
     assert call["zeilen"][0]["outcome"] == "X"
     assert call["zeilen"][0]["status"] == "roh"
     assert call["auftrag"]["user"] == "Text der Studie"
+    assert "effects" in call["antwort"]
     assert call["dauer_ms"] is not None
+
+    class Leer:
+        async def chat_json(self, messages, **kwargs):
+            return []
+
+    huelle_leer = agent_live.LiveLLM(Leer(), live)
+    ergebnis_leer = asyncio.run(huelle_leer.chat_json(msgs))
+    assert ergebnis_leer == []
+    daten = json.loads((tmp_path / "berichte" / "agent_live.json")
+                       .read_text(encoding="utf-8"))
+    leer_call = daten["studien"][0]["aufrufe"][-1]
+    assert leer_call["zeilen"] == []
+    assert leer_call["antwort"] == "[]"
 
     class Boese:
         async def chat_json(self, messages, **kwargs):
@@ -109,6 +126,15 @@ def test_live_llm_haelt_aufruf_und_rohzeilen_fest(tmp_path):
                        .read_text(encoding="utf-8"))
     assert daten["aktuell"]["call"]["status"] == "fehler"
     assert "kaputt" in daten["aktuell"]["call"]["fehler"]
+
+
+def test_antwort_text_kuerzt_und_bleibt_lesbar():
+    lang = "x" * 3000
+    assert agent_live._antwort_text(lang).endswith("…")
+    assert len(agent_live._antwort_text(lang)) <= agent_live.MAX_ANTWORT + 2
+    assert agent_live._antwort_text(None) == ""
+    assert agent_live._antwort_text({"effects": [], "reason": "keine Zahlen"}) == \
+        '{"effects": [], "reason": "keine Zahlen"}'
 
 
 def test_pass_nummer_kommt_aus_dem_systemprompt():
@@ -171,3 +197,7 @@ def test_studio_seite_hat_agent_rahmen():
     seite = studio_ui.seite()
     assert 'id="st-agent"' in seite
     assert "/agent/" in seite
+    assert "st-agent-hinweis" in seite
+    agent_seite = agent_ui.seite("probe")
+    assert "ausserhalb" in agent_seite
+    assert "lese_start" in agent_seite
