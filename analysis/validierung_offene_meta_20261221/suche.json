@@ -1,0 +1,33 @@
+{
+ "datum": "2026-12-21",
+ "hinweis": "Suche und Titelabgleich liefen vor dem Festlegen, nur zur Orientierung, ohne Werte. Eine der fuenf Abfragen (multilevel/three-level) lief in eine Zeitueberschreitung.",
+ "dienst": "Europe PMC",
+ "abfragen_wie_ausgefuehrt": "D='(\"osf.io\" OR \"zenodo.org\" OR \"figshare\" OR \"github.com\" OR \"datadryad\" OR \"data.mendeley\")'\ndef q(s):\n    try:return json.loads(u.urlopen(\"https://www.ebi.ac.uk/europepmc/webservices/rest/search?\"+p.urlencode({\"query\":s,\"format\":\"json\",\"pageSize\":100}),timeout=40).read())\n    except Exception as e:return {\"hitCount\":-1,\"resultList\":{\"result\":[]}}\nQ=['TITLE:(\"meta-analysis\" OR \"meta-analytic\") AND OPEN_ACCESS:y AND IN_EPMC:y AND '+D+' AND (\"Pearson\" OR \"Fisher\\'s z\" OR \"correlation coefficients\" OR \"zero-order\") AND TITLE:('+t+')' for t in\n ('relationship OR relation OR relations','association OR associations','correlates OR correlation OR correlations','predictors OR \"individual differences\" OR personality OR intelligence','\"multilevel\" OR \"three-level\" OR \"link between\" OR \"related to\"')]\n",
+ "treffer": [
+  49,
+  54,
+  15,
+  30,
+  null
+ ],
+ "verschiedene_metaanalysen": 134,
+ "auf_dateien_geprueft": 45,
+ "nicht_aufgenommen": {
+  "ohne Titelspalte": [
+   "v84rt",
+   "g7b3y",
+   "5na46",
+   "54feh",
+   "my4er",
+   "u4ctw",
+   "fj7tc",
+   "fc35j"
+  ],
+  "andere Gruende": {
+   "d4bvu": "nur Literaturangabe als Text, viele umgerechnete Werte",
+   "57hxe": "keine Titelspalte in der Uebersicht",
+   "3zxst": "Gruppenvergleiche mit mehrzeiligem Kopf",
+   "bjr6f": "keine Einzelwerte"
+  }
+ }
+}
