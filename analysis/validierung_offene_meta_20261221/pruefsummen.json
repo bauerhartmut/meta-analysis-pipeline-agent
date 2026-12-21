@@ -1,0 +1,28 @@
+{
+ "hinweis": "SHA-256 mit Zeilenende LF",
+ "dateien": {
+  ".gitignore": "6321ab278f6c1e96e2dc700bcac5b82e076c579ca8bd7bb484724540a7a2349d",
+  "auswahl_erweitert.py": "b82e545a9c3bb4262344548170cbdc80df2a7cc278fde61735887f2e351d4a8c",
+  "auswerten_offen.py": "2f47cacd0956d958da875d9de16a37d81a544410f40627c3a6e4e9a928c62a56",
+  "BENCHMARK_PLAN.md": "bbe4e4523085315bda6bb8c072e9a9a4535b82241274b528acb261750946c181",
+  "einfrieren.py": "291bdfe361c2afd59fdd54ac51aa4d61a3184ce255fac74266c419a13d78bdfa",
+  "fruehere_nutzung.json": "1ae9ea92eb9e3d7c890c8161ee80f0bc6653442d91a744e2fc1d5704d36c1666",
+  "manifest.json": "1e40406ac1eddaa184192ed1cdf269188204002ddf9d864efc1333f2eb651d8e",
+  "README.md": "c7386a0069c3417e529c85284e21533485420a522b875b328662824cd89ba024",
+  "REGELN_ERWEITERUNG.md": "3da268b2a367984d22d3db9cdc8ddf39e4325a7763ba4919c67e13195eff1153",
+  "satz.csv": "a64e69796216d405d1094c8e9b2c5034b3c269ef16abfb4f7926d023d9e9620d",
+  "studienliste.csv": "006305b665662e3b6497fb54802e521b22d7fcaddf2f8592cb79869fbb0fd50b",
+  "suche.json": "07c7920e456094890fa0132bd56a3e47f3fd0abc8e01674d9f81852a6fe0d11c",
+  "test_auswahl_erweitert.py": "99614d99bb8ff6e38f5ebe248582e12729050e8b9afaaeb852ae4f1ac8d9bc5c",
+  "test_auswerten_offen.py": "7112b27e6fd0374bf8e5962af0d0191d8ad4dd4c1c31f2c06ae8c24b89f88d17",
+  "xlsx_lesen.py": "f12783638d99563dcae0d54b7add40a84f5e13694cc1e91d5f8a676bd30a6b92",
+  "zuordnung_pmc.csv": "ab6d321e1823df58c81b28a7392834e77505e407d5bddd4baf65045f47843f75",
+  "validierung_einsamkeit_20261221/auswahl.py": "ab5039a796d45f226da0302eb3102c88ac8c0d7ce526008175b036facbc88a58",
+  "validierung_einsamkeit_20261221/AUSWAHLREGELN.md": "32e4bb973c3dfa5f2636e80f3ecde687efd7c6bbb307a256ee1dd998330fbfed",
+  "validierung_einsamkeit_20261221/manifest.json": "c2f6ba0f8086757b6b2e24f36b2ed84a23097026a78de4a0e7da59e153436936",
+  "validierung_einsamkeit_20261221/satz.csv": "5ca834bb19a061b62bd0d8d20498303641e7dc0095e293a48a3497be924f9b05",
+  "validierung_blutdruck_20261220/auswerten.py": "b95b824a26b7af15e32214524978538f94e83aa01e32890d79bc8a69795f3dd6",
+  "validierung_blutdruck_20261220/anweisung_neutral.md": "4fe77c56944e9933dad013df93de02d14f4ef71abe37d0fe0a54e5a882939bfd",
+  "validierung_blutdruck_20261220/version2_eingefroren.json": "cb7e29ef66397d00c10c64561be2925eabe26119c775011d3a9430e71182c270"
+ }
+}
