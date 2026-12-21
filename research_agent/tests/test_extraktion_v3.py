@@ -114,7 +114,7 @@ def test_welle():
 def test_variable_nur_im_titel():
     t = tabelle([["Group", "Reading", "Reading", "Reading"], ["Group", "N", "r", "P value"]], ["All", "400", "0.52", "0.001"], ["Men", "180", "0.48", "0.002"], kopfzeilen=2)
     assert lies(t, None, "Reading", "All") == "0.52" and lies(t, None, "Reading", "Men", "r") == "0.48"
-    assert lies(t, None, "Reading", "r").startswith("offen") and "keiner Zelle" in lies(t, None, "Reading") and "keiner Zelle" in lies(t, None, "Reading", "All", "P value")
+    assert lies(t, None, "Reading", "r").startswith("offen") and "keiner Zelle" in lies(t, None, "Reading") and lies(t, None, "Reading", "All", "P value") == "offen: passt nur ohne die weitere Beschriftung: P value"
 
 
 # --- Beschriftungen --------------------------------------------------------------------
@@ -318,3 +318,48 @@ def test_nirgends_angeschlossen_und_ohne_netz():
         for k in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
             namen = [a.name for a in k.names] if isinstance(k, ast.Import) else [k.module or ""] if isinstance(k, ast.ImportFrom) and not k.level else []
             assert set(namen) <= {"__future__", "collections", "copy", "dataclasses", "hashlib", "json", "pathlib", "re", "typing"}, (p.name, namen)
+
+
+# --- Nach dem Probelauf: Ueberschrift und ueberfluessige weitere Beschriftung ------------------------
+
+TITEL = tabelle([["Group", "Reading", "Reading", "Reading"], ["Group", "N", "r", "P value"]], ["All", "400", "0.52", "0.001"], ["Men", "180", "0.48", "0.002"],
+                titel="Correlation between tea consumption and reading", kopfzeilen=2)
+
+
+def test_beschriftung_nur_in_der_ueberschrift_gilt_wie_null():
+    assert lies(TITEL, "Tea consumption", "Reading", "All", "r") == lies(TITEL, None, "Reading", "All", "r") == "0.52"
+    e = ablesen.lies_tabelle(TITEL, "Tea consumption", "Reading", ["Men", "r"])
+    assert e.wert == "0.48" and "nur in der Überschrift: Tea consumption" in e.grund
+    assert lies(TITEL, "Tea consumption", "Reading").startswith("offen")                   # ohne weitere Beschriftung keine Achse
+    assert "nur in der Überschrift" in lies(TITEL, "Tea consumption", "between tea", "All")
+    assert "nicht in der Tabelle" in lies(TITEL, "Coffee", "Reading", "All", "r")           # weder Tabelle noch Ueberschrift
+    assert "nicht in der Tabelle" in lies(TITEL, "consum", "Reading", "All", "r")           # nur ein Wortteil der Ueberschrift
+
+
+def test_ueberschrift_zaehlt_nicht_wenn_die_beschriftung_in_der_tabelle_steht():
+    t = tabelle(["", "Tea", "Reading"], ["Tea", "–", ""], ["Reading", "0.31", "–"], titel="Correlations of tea and reading")
+    assert lies(t, "Tea", "Reading") == "0.31"
+
+
+SPALTEN = tabelle([["", "Components", "Components", "Total"], ["", "Words", "Pages", "Total"]], ["Tea", "0.11", "0.12", "0.13"], ["Mood", "0.21", "0.22", "0.23"], kopfzeilen=2)
+
+
+def test_ueberfluessige_weitere_beschriftung_wird_gezeigt_nie_gelesen():
+    assert lies(SPALTEN, "Tea", "Total") == "0.13"
+    e = ablesen.lies_tabelle(SPALTEN, "Tea", "Total", ["Components"])
+    assert (e.zustand, e.wert, e.zellen) == ("offen", None, [(3, 4)]) and "ohne die weitere Beschriftung: Components" in e.grund
+    assert "keiner Zelle" in lies(SPALTEN, "Tea", "Total", "Components", "Words")           # zwei stoeren: kein Hinweis
+    assert "mehreren" in lies(SPALTEN, "Tea", "Components")
+    leer = tabelle([["", "Components", "Total"], ["", "Words", "Total"]], ["Tea", "0.11", ""], kopfzeilen=2)
+    assert "keiner Zelle" in lies(leer, "Tea", "Total", "Components")                       # leere Zelle wird nicht gezeigt
+
+
+def test_hinweis_landet_in_den_kandidaten_und_nie_im_ergebnis():
+    d = dokument.lade(XML.replace("<th>Total</th></tr></thead>", "<th>Total</th></tr></thead>"))
+    e = auswertung.lies(d, antwort(tab="T2", b="Total", weitere=["Words"]), *PAAR)
+    assert (e["zustand"], e["wert"], e["form_v2"]["correlation"]["status"]) == ("offen", None, "unclear")
+    assert e["kandidaten"] == [{"tabelle": "T2", "zellen": [[3, 4]], "wert": "0.13"}]
+
+
+def test_anweisung_verlangt_eine_gemeinsame_zelle():
+    assert "one of its cells belongs to both variables" in lader.anweisung() and "directly at that cell" in lader.anweisung()

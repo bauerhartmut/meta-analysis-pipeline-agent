@@ -2,7 +2,8 @@
 
 Zustaende der Korrelation:
 - gelesen:   Beschriftungen eindeutig, der Code hat den Wert gelesen (oder ein Zitat im Text nennt ihn)
-- offen:     Modell meint, es gibt einen Wert; der Code kann ihn nicht eindeutig lesen
+- offen:     Modell meint, es gibt einen Wert; der Code kann ihn nicht eindeutig lesen (passt nur ohne eine weitere
+             Beschriftung genau eine Zelle, wird sie als Kandidat gezeigt)
 - fraglich:  Modell enthaelt sich, aber an einer Stelle steht ein Wert. Nur Kandidaten fuer den Menschen
 - enthalten: Modell enthaelt sich, der Code findet keine Stelle
 - technisch: Antwort nicht lesbar
@@ -59,6 +60,8 @@ def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
     if status == "found":
         if e:
             zustand, grund = e.zustand, e.grund
+            if e.zustand == ablesen.OFFEN and e.grund.startswith("passt nur ohne"):     # nur ein Hinweis fuer den Menschen
+                kandidaten = [{"tabelle": e.tabelle, "zellen": [list(z) for z in e.zellen], "wert": ablesen.gedruckt(d.tabellen[e.tabelle].zelle(*e.zellen[0]))}]
             if e.zustand == ablesen.GELESEN:
                 (z, s), t = e.zellen[0], d.tabellen[e.tabelle]
                 wert, stelle = e.wert, _stelle(e)

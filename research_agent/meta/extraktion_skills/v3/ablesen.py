@@ -153,30 +153,49 @@ def lies_tabelle(t: Tabelle, a: Optional[str], b: Optional[str], weitere: Sequen
 
     def treffer(namen: Dict[int, List[str]], x: str) -> set:
         return {i for i, k in namen.items() if _ist(x, k, marke)}
+    # Steht eine Beschriftung nicht in der Tabelle, aber als Ganzes in ihrer Ueberschrift, nennt die Ueberschrift die Variable: wie null behandeln.
+    nur_titel = [x for x in genannt if len(normal(x)) >= 3 and not treffer(zeilen, x) and not treffer(kopf, x) and f" {normal(x)} " in f" {normal(t.titel)} "]
+    if nur_titel:
+        if len(nur_titel) == len(genannt):
+            return offen("beide Beschriftungen stehen nur in der Überschrift")
+        genannt = [x for x in genannt if x not in nur_titel]
+        a, b = genannt[0], None
     fuer = {x: (treffer(zeilen, x), treffer(kopf, x)) for x in genannt + zusatz}
     fehlt = [x for x, (z, s) in fuer.items() if not z and not s]
     if fehlt:
         return offen("so nicht in der Tabelle gedruckt: " + "; ".join(fehlt) + (f" ({fehler})" if fehler else ""))
 
-    def zellen(als_zeile: List[str], als_spalte: List[str]) -> set:
+    def zellen(als_zeile: List[str], als_spalte: List[str], zusatz: Sequence[str]) -> set:
         z = set(r_zeilen).intersection(*(fuer[x][0] for x in als_zeile))
         s = set(r_spalten).intersection(*(fuer[x][1] for x in als_spalte))
         paare = {(i, j) for i in z for j in s if j > _namensspalten(t, i)}
         for x in zusatz:                                            # jede weitere Beschriftung muss an der Zelle stehen
             paare = {(i, j) for i, j in paare if i in fuer[x][0] or j in fuer[x][1]}
         return paare
-    if len(genannt) == 2:
-        richtungen = [zellen([a], [b]), zellen([b], [a])]
-    else:
+
+    def richtungen_mit(zusatz: Sequence[str]) -> List[set]:
+        if len(genannt) == 2:
+            return [zellen([a], [b], zusatz), zellen([b], [a], zusatz)]
         # ohne zweite Beschriftung muss eine weitere die andere Achse festlegen
         x = genannt[0]
-        richtungen = [{(i, j) for i, j in zellen([x], []) if any(j in fuer[y][1] for y in zusatz)},
-                      {(i, j) for i, j in zellen([], [x]) if any(i in fuer[y][0] for y in zusatz)}]
+        return [{(i, j) for i, j in zellen([x], [], zusatz) if any(j in fuer[y][1] for y in zusatz)},
+                {(i, j) for i, j in zellen([], [x], zusatz) if any(i in fuer[y][0] for y in zusatz)}]
+    richtungen = richtungen_mit(zusatz)
     for paare in richtungen:
         if len(paare) > 1:
             return offen("die Beschriftungen passen zu mehreren Zellen", sorted(paare))
     orte = sorted(set().union(*richtungen))
     if not orte:
+        # Passt ohne genau eine weitere Beschriftung genau eine gefuellte Zelle, wird sie nur gezeigt, nie gelesen.
+        ohne = {}
+        for x in zusatz:
+            r = richtungen_mit([y for y in zusatz if y != x])
+            voll = sorted(o for o in set().union(*r) if gedruckt(t.zelle(*o))) if all(len(p) <= 1 for p in r) else []
+            if len({v1.koeffizient(gedruckt(t.zelle(*o))) for o in voll}) == 1:
+                ohne[x] = voll
+        if len(ohne) == 1:
+            (x, voll), = ohne.items()
+            return offen(f"passt nur ohne die weitere Beschriftung: {x}", voll)
         return offen("die Beschriftungen kreuzen sich in keiner Zelle" + (f" ({fehler})" if fehler else ""))
     werte = {o: gedruckt(t.zelle(*o)) for o in orte}
     unlesbar = [o for o in orte if werte[o] is None and re.search(r"\d", t.zelle(*o) or "")]
@@ -189,7 +208,8 @@ def lies_tabelle(t: Tabelle, a: Optional[str], b: Optional[str], weitere: Sequen
         return offen("beide Hälften der Tabelle drucken verschiedene Werte", voll)
     if any(len(re.split("[.,]", werte[o])[1].rstrip("0")) > _nachkommastellen(t) for o in voll):
         return offen("ungewöhnlich viele Nachkommastellen, vielleicht eine Fußnotenziffer", voll)
-    return Lesung(GELESEN, "genau eine Zelle passt" if len(voll) == 1 else "beide Hälften drucken denselben Wert", t.kennung, werte[voll[0]], voll)
+    grund = "genau eine Zelle passt" if len(voll) == 1 else "beide Hälften drucken denselben Wert"
+    return Lesung(GELESEN, grund + (f"; nur in der Überschrift: {nur_titel[0]}" if nur_titel else ""), t.kennung, werte[voll[0]], voll)
 
 
 def _namensspalten(t: Tabelle, zeile: int) -> int:

@@ -10,9 +10,10 @@ Tasks
 A. correlation: where the paper prints the coefficient between variable_a and variable_b.
    - Both variables as total scores. If only components or subscales are correlated, answer "not_reported".
    - A regression weight, path coefficient, pilot result or value cited from another study is not the answer.
+   - A table is the answer only if one of its cells belongs to both variables. A table that lists both variables but correlates them only with other variables is not.
    - In a table: name the table and copy the label printed for each variable, from its row or its column. Do not give the value, a row number or a column number, and do not judge whether the cell is filled: the program looks up both directions. If both variables have a label in a correlation table, the answer is "found".
    - Copy each label completely and exactly as printed. A bare column number is not a label: use the name printed next to that number. If a variable has no label because the caption or note names it, use null for it.
-   - other_labels: further printed labels needed to reach exactly one cell, such as a group, a measurement time or the column "r". Otherwise [].
+   - other_labels: further printed labels needed to reach exactly one cell, such as a group, a measurement time or the column "r". Only labels printed directly at that cell's row or column. Otherwise [].
    - Only if no table prints it: give the paragraph, one quoted sentence and the coefficient as printed, with its sign. One value only.
    - type: only if the document names the method for this analysis.
 B. measurement_time: "single" if the variables were measured once. With several waves, use the wave the task names. If it names none, use the first wave (baseline) for both variables and give its label as printed. If the first wave cannot be identified, answer "unclear" in A and B.

@@ -51,3 +51,28 @@ Die Textstelle (PMC12070766) wurde über das Zitat gelesen und war richtig.
 1. Code: Eine Beschriftung, die nicht in der Tabelle, aber in deren Überschrift steht, wie `null` behandeln (PMC13570035).
 2. Code: Passt mit allen weiteren Beschriftungen keine Zelle, aber ohne eine von ihnen genau eine, bleibt es `offen`, wird aber als Kandidat gezeigt; kein Ablesen (PMC11431134).
 3. Anweisung: Steht der Wert nur im Text, ist eine Tabelle ohne Zelle für beide Variablen keine Fundstelle (PMC10914330, PMC12622686).
+
+## Umgesetzt nach dem Lauf (2026-12-22, vom Nutzer freigegeben)
+
+Getestet nur mit erfundenen Tabellen in `research_agent/tests/test_extraktion_v3.py`. Kein Modellaufruf, Version 3 bleibt ausgeschaltet.
+
+1. **Überschrift:** Steht eine Beschriftung nicht in der Tabelle, aber als Ganzes in deren Überschrift, gilt sie wie `null`. Dann muss eine weitere Beschriftung die zweite Achse
+   festlegen, sonst bleibt es `offen`. Ein bloßer Wortteil der Überschrift zählt nicht.
+2. **Überflüssige weitere Beschriftung:** Passt keine Zelle, ohne genau eine der weiteren Beschriftungen aber genau eine gefüllte, bleibt es `offen`. Die Zelle wird nur als
+   Kandidat für einen Menschen gezeigt, nie gelesen. Ein älterer Test erwartete hier „keiner Zelle“; er erwartet jetzt diesen Hinweis, das Ergebnis bleibt `offen`.
+3. **Anweisung:** Eine Tabelle ist nur dann die Fundstelle, wenn eine ihrer Zellen zu beiden Variablen gehört. Weitere Beschriftungen nur, wenn sie direkt an Zeile oder Spalte
+   dieser Zelle stehen.
+
+**Rundlauf** über die 23 Korrelationstabellen: unverändert 458 von 904 Zellen gelesen, 0 falsch.
+
+**Die gespeicherten 22 Antworten neu ausgewertet**, nur beschreibend: Das sind gesehene Fälle, und Änderung 3 wirkt erst bei neuen Antworten.
+
+| | vor den Änderungen | danach |
+|---|---|---|
+| richtig, gedruckter Wert (18) | 14 | **15** (PMC13570035 über die Überschrift) |
+| richtig, ohne passenden Wert (4) | 2 | 2 |
+| falsch | 0 | 0 |
+| Kandidat für einen Menschen | 0 | 1 (PMC11431134, der Kandidat ist der richtige Wert) |
+
+Die beiden Studien ohne passenden Wert, in denen das Modell falsche Zellen nannte, bleiben `offen`, ohne Kandidaten. Ob Änderung 3 die zwei falschen Tabellen verhindert,
+zeigt erst ein Lauf auf ungesehenen Studien.
