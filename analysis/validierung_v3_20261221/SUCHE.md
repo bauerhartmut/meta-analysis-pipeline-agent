@@ -11,8 +11,7 @@ Festgehalten **vor dem Abruf der Volltexte** der Teststudien. Kein Modellaufruf.
 | aufgenommen | 11 Metaanalysen, Spalten und Suchwörter in `datensaetze.py` |
 | abgelehnt | 11 Metaanalysen, je ein Grund in `datensaetze.py` (`ABGELEHNT`) |
 
-**Die 118 Ausfälle gelten nach den Regeln als „nicht gelaufen“ und werden nicht nachgeholt.** Das ist ein Drittel der Suche. Ob ein zweiter Durchgang über genau diese 118 erlaubt wird, wäre eine
-neue Entscheidung; sie müsste vor einem weiteren Blick auf Ergebnisse festgelegt werden.
+**Die 118 Ausfälle galten nach den Regeln zunächst als „nicht gelaufen“.** Das ist ein Drittel der Suche. Sie werden einmal nachgeholt, siehe letzter Abschnitt.
 
 ## Festlegungen vor dem Abruf
 
@@ -31,3 +30,15 @@ Bis hierhin wurde in keiner Teststudie eine Zelle gesucht.
 - **Reihenfolge der Schranken:** Besteht K2 die Gegenprobe nicht, fällt es jetzt vor Vorrang und Höchstzahlen weg. Vorher hätte ein später gestrichener K2-Fall einen K1-Fall verdrängen können.
 - **Zuordnung:** PMID und DOI aus den Verlagslinks der Literaturliste werden gelesen, Sternchen und besondere Bindestriche im Namen stören nicht mehr. Die Regel selbst ist gleich geblieben.
 - **Bekannte Grenze:** `gruppen.py` prüft F erst nach K2. Entfällt K2 ganz, wird eine solche Arbeit nicht mehr auf F geprüft. Das kann F verkleinern, nie vergrößern.
+
+## Nachholen der 118 Ausfälle
+
+Festgehalten **vor der ersten neuen Abfrage**. Der Nutzer hat das Nachholen ausdrücklich freigegeben.
+
+- **Anlass:** Die 118 fielen durch Serverfehler aus, nicht durch eine inhaltliche Prüfung. Liste und Fehler stehen in `nachholen.json`.
+- **Vorwissen, offen gesagt:** Die Entscheidung fiel, nachdem feststand, dass die ersten 236 nicht reichen. Sie liefern 28 neue, frei lizenzierte Arbeiten, davon 20 aus einer Metaanalyse (Sport).
+  Mit höchstens 8 K-Fällen je Metaanalyse sind das höchstens 8 + 8 = 16 statt der nötigen 20. Das folgt allein aus der Zahl der Arbeiten. Kein Volltext einer Teststudie war geladen, keine Zelle gesucht.
+- **Umfang:** genau diese 118, ein Durchgang mit derselben `suche.py` (höchstens drei Versuche je Abruf). Was dann noch ausfällt, bleibt ausgefallen. Die übrigen 236 werden nicht neu abgefragt.
+- **Unverändert:** Suchabfragen, Regeln, Höchst- und Mindestzahlen, die 11 aufgenommenen und die 11 abgelehnten Metaanalysen. Neue Datensätze werden nach denselben Gründen aufgenommen oder abgelehnt
+  und festgeschrieben, bevor ein Volltext einer Teststudie geladen wird.
+- **Danach** folgt genau ein Auswahllauf. Reicht er nicht, ist Stopp.
