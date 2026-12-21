@@ -64,3 +64,22 @@ Festgehalten vor der Zuordnung der neuen Datensätze. Noch immer war kein Vollte
 - **Gleiches Thema:** `iip` und `interpersonal` stammen aus zwei Metaanalysen über interpersonale Probleme. Die Höchstzahlen gelten je Metaanalyse; jede Arbeit zählt trotzdem nur einmal.
 - **Zuordnung:** Die 397 alten Zeilen in `zuordnung_pmc.csv` bleiben unverändert, gefragt wird nur nach den neuen Datensätzen.
 - **Blatt:** Bei mehrblättrigen Dateien wird das Blatt jetzt mit Namen genannt; vorher wurde immer das erste gelesen. Für die alten Datensätze sind die Zeilenzahlen gleich geblieben.
+
+## Ergebnis: Stopp
+
+Die Mindestzahlen sind nicht erreichbar. Das folgt allein aus der Zuordnung. **Es wurde kein Volltext einer Teststudie geladen, keine Zelle gesucht und der Auswahllauf nicht gestartet.**
+
+| Metaanalyse mit mindestens 3 frei lizenzierten Arbeiten | neue Arbeiten | höchstens K | höchstens Fälle (K und O + F) |
+|---|---|---|---|
+| Sport (PMC12380335) | 20 | 8 | 13 |
+| Laufen (PMC11127892) | 7 | 7 | 7 |
+| Mütter (PMC12766785) | 3 | 3 | 3 |
+| **zusammen** | **30** | **18** | **23** |
+| **nötig** | | **20** | **32** |
+
+- Die übrigen 17 aufgenommenen Metaanalysen haben 0 bis 2 frei lizenzierte Arbeiten in PMC. Kein Abruf ist bei der Zuordnung gescheitert.
+- **Bekannter Fehler, ohne Einfluss auf den Stopp:** Namen wie „McEvoy“ werden am Großbuchstaben getrennt, und bei „van …“ gilt nur das erste Wort. Das betrifft wenige Arbeiten. Selbst wenn jede davon
+  frei lizenziert wäre, käme nur Empathie mit höchstens 4 Arbeiten über die Schwelle: höchstens 27 Fälle statt 32. Bei `iip` und `interpersonal` bliebe es bei höchstens 2 und 1 Arbeiten.
+- **Warum kein Auswahllauf, obwohl er vorgesehen war:** Er kann den Stopp nicht mehr ändern. Er würde aber 30 Arbeiten für jeden späteren Satz verbrauchen, denn nach REGELN.md scheidet aus, was in
+  einem Auswahllauf lag. So bleiben sie ungesehen.
+- Nichts wird gelockert und nichts nachgeschoben. Version 2 und 3 bleiben unverändert und ausgeschaltet. Ein neuer Satz braucht eigene, vorher festgelegte Regeln.

@@ -396,3 +396,369 @@ gruppenleistung;7f5bc2b35028c608;;;;nicht in der Literaturliste
 gruppenleistung;30d41f3aef3c6ce3;;;;nicht in der Literaturliste
 gruppenleistung;18970cf27a31afad;;;;nicht in der Literaturliste
 gruppenleistung;1ff81f61d9486ed7;;;;nicht in Europe PMC gefunden
+manie;0198454a9dea9244;;;;nicht in Europe PMC gefunden
+manie;ff1d7a3f447cd498;;;;nicht in der Literaturliste
+manie;48e161edc1fee4af;;;;nicht in der Literaturliste
+laufen_contact_time;b5150216a607ca29;pmid;PMC8281813;Y;
+laufen_contact_time;1229a552e3e47391;;;;nicht in der Literaturliste
+laufen_contact_time;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_contact_time;ba2a270dbdc255e8;;;;nicht in Europe PMC gefunden
+laufen_contact_time;5491b8f124a628e1;pmid;;;kein Volltext in PMC
+laufen_contact_time;c2d221d9c0d97c79;;;;nicht in der Literaturliste
+laufen_contact_time;e1e82c8fa555748a;pmid;;;kein Volltext in PMC
+laufen_contact_time;4c5a641c8e92a9af;;;;nicht in der Literaturliste
+laufen_contact_time;cf93688880edd490;pmid;PMC5473370;Y;
+laufen_contact_time;79aa54c3a813c131;;;;nicht in der Literaturliste
+laufen_contact_time;e47c9d098c8ff9e0;pmid;;;kein Volltext in PMC
+laufen_contact_time;362f3569319d224d;pmid;;;kein Volltext in PMC
+laufen_contact_time;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_contact_time;1bd54753a030a61c;pmid;;;kein Volltext in PMC
+laufen_contact_time;131b65a3147ce911;pmid;PMC7555508;Y;
+laufen_contact_time;906170eaa6a3e343;;;;nicht in der Literaturliste
+laufen_contact_time;42cb12b63b47ad1e;pmid;;;kein Volltext in PMC
+laufen_contact_time;85aa236decf7f7a9;pmid;;;kein Volltext in PMC
+laufen_contact_time;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_contact_time;10874ce0ee160528;pmid;;;kein Volltext in PMC
+laufen_contact_time;bcee8d02a3bb872f;pmid;;;kein Volltext in PMC
+laufen_contact_time;2b7a255e070f5589;;;;nicht in der Literaturliste
+laufen_contact_time;2f61ab7b941839e0;;;;nicht in Europe PMC gefunden
+laufen_contact_time;fc5270325b74a2c4;pmid;;;kein Volltext in PMC
+laufen_contact_time;ac0f598d964a3b6c;pmid;PMC3944563;Y;
+laufen_flight_time;b5150216a607ca29;pmid;PMC8281813;Y;
+laufen_flight_time;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_flight_time;c2d221d9c0d97c79;;;;nicht in der Literaturliste
+laufen_flight_time;4c5a641c8e92a9af;;;;nicht in der Literaturliste
+laufen_flight_time;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_flight_time;42cb12b63b47ad1e;pmid;;;kein Volltext in PMC
+laufen_flight_time;85aa236decf7f7a9;pmid;;;kein Volltext in PMC
+laufen_flight_time;2b7a255e070f5589;;;;nicht in der Literaturliste
+laufen_flight_time;fc5270325b74a2c4;pmid;;;kein Volltext in PMC
+laufen_flight_time;ac0f598d964a3b6c;pmid;PMC3944563;Y;
+laufen_duty_factor;b5150216a607ca29;pmid;PMC8281813;Y;
+laufen_duty_factor;1229a552e3e47391;;;;nicht in der Literaturliste
+laufen_duty_factor;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_duty_factor;c2d221d9c0d97c79;;;;nicht in der Literaturliste
+laufen_duty_factor;e1e82c8fa555748a;pmid;;;kein Volltext in PMC
+laufen_duty_factor;4c5a641c8e92a9af;;;;nicht in der Literaturliste
+laufen_duty_factor;cf93688880edd490;pmid;PMC5473370;Y;
+laufen_duty_factor;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_duty_factor;85aa236decf7f7a9;pmid;;;kein Volltext in PMC
+laufen_swing_time;1229a552e3e47391;;;;nicht in der Literaturliste
+laufen_swing_time;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_swing_time;e1e82c8fa555748a;pmid;;;kein Volltext in PMC
+laufen_swing_time;cf93688880edd490;pmid;PMC5473370;Y;
+laufen_swing_time;362f3569319d224d;pmid;;;kein Volltext in PMC
+laufen_swing_time;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_swing_time;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_swing_time;85aa236decf7f7a9;pmid;;;kein Volltext in PMC
+laufen_swing_time;bcee8d02a3bb872f;pmid;;;kein Volltext in PMC
+laufen_stride_time;1229a552e3e47391;;;;nicht in der Literaturliste
+laufen_stride_time;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_stride_time;e1e82c8fa555748a;pmid;;;kein Volltext in PMC
+laufen_stride_time;362f3569319d224d;pmid;;;kein Volltext in PMC
+laufen_stride_time;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_stride_time;85aa236decf7f7a9;pmid;;;kein Volltext in PMC
+laufen_stride_time;bcee8d02a3bb872f;pmid;;;kein Volltext in PMC
+laufen_cadence;95b637b3cf1d6a1f;pmid;PMC8144128;Y;
+laufen_cadence;b5150216a607ca29;pmid;PMC8281813;Y;
+laufen_cadence;1229a552e3e47391;;;;nicht in der Literaturliste
+laufen_cadence;829a1f9abf1af49f;;;;nicht in Europe PMC gefunden
+laufen_cadence;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_cadence;ba2a270dbdc255e8;;;;nicht in Europe PMC gefunden
+laufen_cadence;5491b8f124a628e1;pmid;;;kein Volltext in PMC
+laufen_cadence;c2d221d9c0d97c79;;;;nicht in der Literaturliste
+laufen_cadence;e1e82c8fa555748a;pmid;;;kein Volltext in PMC
+laufen_cadence;4c5a641c8e92a9af;;;;nicht in der Literaturliste
+laufen_cadence;45481d0b5b6dd0ca;pmid;;;kein Volltext in PMC
+laufen_cadence;cf93688880edd490;pmid;PMC5473370;Y;
+laufen_cadence;79aa54c3a813c131;;;;nicht in der Literaturliste
+laufen_cadence;e47c9d098c8ff9e0;pmid;;;kein Volltext in PMC
+laufen_cadence;362f3569319d224d;pmid;;;kein Volltext in PMC
+laufen_cadence;131b65a3147ce911;pmid;PMC7555508;Y;
+laufen_cadence;906170eaa6a3e343;;;;nicht in der Literaturliste
+laufen_cadence;42cb12b63b47ad1e;pmid;;;kein Volltext in PMC
+laufen_cadence;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_cadence;bcee8d02a3bb872f;pmid;;;kein Volltext in PMC
+laufen_cadence;2b7a255e070f5589;;;;nicht in der Literaturliste
+laufen_cadence;fc5270325b74a2c4;pmid;;;kein Volltext in PMC
+laufen_cadence;ac0f598d964a3b6c;pmid;PMC3944563;Y;
+laufen_stride_length;95b637b3cf1d6a1f;pmid;PMC8144128;Y;
+laufen_stride_length;b5150216a607ca29;pmid;PMC8281813;Y;
+laufen_stride_length;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_stride_length;45481d0b5b6dd0ca;pmid;;;kein Volltext in PMC
+laufen_stride_length;e47c9d098c8ff9e0;pmid;;;kein Volltext in PMC
+laufen_stride_length;362f3569319d224d;pmid;;;kein Volltext in PMC
+laufen_stride_length;42cb12b63b47ad1e;pmid;;;kein Volltext in PMC
+laufen_stride_length;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_stride_length;bcee8d02a3bb872f;pmid;;;kein Volltext in PMC
+laufen_stride_length;ba2a270dbdc255e8;;;;nicht in Europe PMC gefunden
+laufen_stride_length;fc5270325b74a2c4;pmid;;;kein Volltext in PMC
+laufen_vertical_oscillation;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_vertical_oscillation;ba2a270dbdc255e8;;;;nicht in Europe PMC gefunden
+laufen_vertical_oscillation;e1e82c8fa555748a;pmid;;;kein Volltext in PMC
+laufen_vertical_oscillation;45481d0b5b6dd0ca;pmid;;;kein Volltext in PMC
+laufen_vertical_oscillation;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_vertical_oscillation;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_vertical_oscillation;bcee8d02a3bb872f;pmid;;;kein Volltext in PMC
+laufen_vertical_stiffness;b5150216a607ca29;pmid;PMC8281813;Y;
+laufen_vertical_stiffness;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_vertical_stiffness;5491b8f124a628e1;pmid;;;kein Volltext in PMC
+laufen_vertical_stiffness;c2d221d9c0d97c79;;;;nicht in der Literaturliste
+laufen_vertical_stiffness;851452749e281207;pmid;;;kein Volltext in PMC
+laufen_vertical_stiffness;710835caa2ffb3b1;pmid;PMC9273997;Y;
+laufen_vertical_stiffness;a8de78eee6e5423f;;;;nicht in der Literaturliste
+laufen_vertical_stiffness;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_vertical_stiffness;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_leg_stiffness;fd2743b69bd6db2c;pmid;;;kein Volltext in PMC
+laufen_leg_stiffness;5491b8f124a628e1;pmid;;;kein Volltext in PMC
+laufen_leg_stiffness;c2d221d9c0d97c79;;;;nicht in der Literaturliste
+laufen_leg_stiffness;851452749e281207;pmid;;;kein Volltext in PMC
+laufen_leg_stiffness;710835caa2ffb3b1;pmid;PMC9273997;Y;
+laufen_leg_stiffness;4c5a641c8e92a9af;;;;nicht in der Literaturliste
+laufen_leg_stiffness;5f18ef502ef2fc16;;;;nicht in der Literaturliste
+laufen_leg_stiffness;b3efcacc7436c5f0;pmid;;;kein Volltext in PMC
+laufen_leg_stiffness;aea2548afd740de7;pmid;PMC8543686;Y;
+laufen_leg_stiffness;85aa236decf7f7a9;pmid;;;kein Volltext in PMC
+scham;fd541f67ed28ba6d;;;;nicht in Europe PMC gefunden
+scham;7eeedb5d8997bf42;;;;nicht in Europe PMC gefunden
+scham;4858b5fe2280f5b1;;;;nicht in Europe PMC gefunden
+scham;c40854e8cf8deaeb;pmid;;;kein Volltext in PMC
+scham;8c911eee0ae81e81;pmid;;;kein Volltext in PMC
+scham;5e11eb3fa461b476;;;;nicht in der Literaturliste
+scham;c56292b217dbc3df;pmid;PMC1828211;N;
+scham;5a93d04bbbd11cea;;;;nicht in Europe PMC gefunden
+scham;0f839ecea102e94b;;;;nicht in der Literaturliste
+scham;c21ae0ef56a9e4a0;;;;nicht in Europe PMC gefunden
+scham;d9d3fa121c63d5e0;;;;nicht in der Literaturliste
+scham;bcd22e9b56ec46d0;;;;nicht in Europe PMC gefunden
+scham;37f69de2d90c78da;;;;nicht in Europe PMC gefunden
+scham;1a365e4cea22087b;;;;nicht in der Literaturliste
+scham;4a780a6beeccc2dc;;;;nicht in Europe PMC gefunden
+scham;e43bb397ca42ffb4;pmid;;;kein Volltext in PMC
+scham;f544bc4a80bfbac8;;;;nicht in Europe PMC gefunden
+scham;9cfeb51ecf4f783e;;;;nicht in Europe PMC gefunden
+scham;cbf5a9a392ff47b1;;;;nicht in Europe PMC gefunden
+scham;b28321f93d234d91;pmid;;;kein Volltext in PMC
+scham;67911a6b7c7f95e7;;;;nicht in Europe PMC gefunden
+scham;c87fe15d654d77a8;;;;nicht in Europe PMC gefunden
+scham;c8d63ad5c63ff1f4;pmid;;;kein Volltext in PMC
+scham;837db470dad1365e;pmid;PMC10298591;Y;
+scham;368e9d4678ca6aba;;;;nicht in Europe PMC gefunden
+scham;e34e4f8877ed0131;;;;nicht in der Literaturliste
+scham;6a94678d6235440d;;;;nicht in Europe PMC gefunden
+scham;64b8f53da9700347;;;;nicht in Europe PMC gefunden
+scham;1448248dad50aa62;pmid;;;kein Volltext in PMC
+scham;f354c7697f570fbe;pmid;;;kein Volltext in PMC
+scham;541c11d05b58b2dd;pmid;;;kein Volltext in PMC
+scham;c63b13c7ab452aa6;pmid;;;kein Volltext in PMC
+scham;c50503d9b698f008;pmid;PMC9382198;Y;
+scham;af8b63797b1b088c;;;;nicht in der Literaturliste
+scham;e5ee47dbaf5e2544;;;;nicht in Europe PMC gefunden
+scham;0785f9502826f231;pmid;;;kein Volltext in PMC
+scham;685b0a13264e0f08;;;;nicht in der Literaturliste
+scham;ff67989c8bad853e;;;;nicht in Europe PMC gefunden
+scham;948c5d5cdfe49cd0;;;;nicht in Europe PMC gefunden
+scham;f20ab3905369d060;pmid;;;kein Volltext in PMC
+scham;067d064b56c99b0c;;;;nicht in Europe PMC gefunden
+schuld;fd541f67ed28ba6d;;;;nicht in Europe PMC gefunden
+schuld;7eeedb5d8997bf42;;;;nicht in Europe PMC gefunden
+schuld;c40854e8cf8deaeb;pmid;;;kein Volltext in PMC
+schuld;b5ccccf902adfde4;;;;nicht in Europe PMC gefunden
+schuld;5a93d04bbbd11cea;;;;nicht in Europe PMC gefunden
+schuld;73bc81ccdf61305a;pmid;PMC7448288;N;
+schuld;37f69de2d90c78da;;;;nicht in Europe PMC gefunden
+schuld;e43bb397ca42ffb4;pmid;;;kein Volltext in PMC
+schuld;67911a6b7c7f95e7;;;;nicht in Europe PMC gefunden
+schuld;c87fe15d654d77a8;;;;nicht in Europe PMC gefunden
+schuld;837db470dad1365e;pmid;PMC10298591;Y;
+schuld;64b8f53da9700347;;;;nicht in Europe PMC gefunden
+schuld;f354c7697f570fbe;pmid;;;kein Volltext in PMC
+schuld;541c11d05b58b2dd;pmid;;;kein Volltext in PMC
+schuld;c50503d9b698f008;pmid;PMC9382198;Y;
+schuld;434263f713ed2abd;;;;nicht in Europe PMC gefunden
+schuld;e5ee47dbaf5e2544;;;;nicht in Europe PMC gefunden
+schuld;0785f9502826f231;pmid;;;kein Volltext in PMC
+schuld;685b0a13264e0f08;;;;nicht in der Literaturliste
+schuld;752ef6e1d2a5cee9;pmid;;;kein Volltext in PMC
+schuld;067d064b56c99b0c;;;;nicht in Europe PMC gefunden
+iip;3a4fd0f8c8187166;;;;nicht in Europe PMC gefunden
+iip;1c49e3433d2a1b92;;;;nicht in der Literaturliste
+iip;9dc0cb77b8c28255;;;;nicht in der Literaturliste
+iip;7147defbae0390d3;;;;nicht in der Literaturliste
+iip;134455a3838265cd;;;;nicht in der Literaturliste
+iip;6494d0f331698876;;;;nicht in der Literaturliste
+iip;7fdf6e420dd54056;;;;nicht in der Literaturliste
+iip;9a7b2b94b739519e;;;;nicht in der Literaturliste
+iip;32804168b4c893f3;;;;nicht in der Literaturliste
+iip;e463d5a390b9db56;pmid;;;kein Volltext in PMC
+iip;653e2ecd8e62b537;;;;nicht in der Literaturliste
+iip;9c5edcad05e0828b;;;;nicht in der Literaturliste
+iip;292c38d5ff6046d3;;;;nicht in der Literaturliste
+iip;40d109c204e8f968;;;;nicht in der Literaturliste
+iip;b166955a12fdc18a;;;;nicht in der Literaturliste
+iip;9d671dbbbfa2ff75;;;;nicht in der Literaturliste
+iip;711ce271a118cb79;;;;nicht in der Literaturliste
+iip;22d6a74d98175ac4;;;;nicht in der Literaturliste
+iip;bcbc1b34bcf07031;pmid;;;kein Volltext in PMC
+iip;b715eaa3717d1c0e;pmid;;;kein Volltext in PMC
+iip;035e00e58db5b953;;;;nicht in der Literaturliste
+iip;7668b425624a1e5d;;;;nicht in der Literaturliste
+iip;9b10f1fd7fc5874c;;;;nicht in der Literaturliste
+iip;02954b0c2e3f5864;;;;nicht in der Literaturliste
+iip;263f263d0edea0d9;;;;Erstautor und Jahr treffen mehrere Arbeiten
+iip;41549c4a6a9b913e;;;;nicht in der Literaturliste
+iip;85804fc08218f704;;;;nicht in der Literaturliste
+iip;20502da1a51ef6d4;pmid;;;kein Volltext in PMC
+iip;1cf05ff7eb83de44;;;;nicht in der Literaturliste
+iip;dbbf2c0febcbeeed;;;;nicht in der Literaturliste
+iip;9021570b97e0d9cc;pmid;PMC9233957;Y;
+iip;64fd5a2d72844473;;;;nicht in der Literaturliste
+iip;6a285eda57db1522;;;;nicht in der Literaturliste
+iip;512a5e963ce4454e;;;;nicht in der Literaturliste
+iip;0f63b7f539ccc93f;;;;nicht in der Literaturliste
+iip;5191422ed12bd788;;;;nicht in der Literaturliste
+iip;5d9b248b66566701;;;;nicht in der Literaturliste
+iip;546746f205ec72d7;;;;nicht in der Literaturliste
+iip;d69ffd9401f0b64d;;;;nicht in der Literaturliste
+iip;a03aad7a36a604d0;;;;nicht in der Literaturliste
+iip;79635122a91f19e7;pmid;;;kein Volltext in PMC
+iip;9c94fcfa0324c5ab;pmid;;;kein Volltext in PMC
+iip;4d087db702624fd0;;;;nicht in der Literaturliste
+iip;faa80a9326533317;;;;nicht in der Literaturliste
+iip;3aa937551a200f3e;;;;nicht in der Literaturliste
+iip;892847343e8bb5af;;;;nicht in Europe PMC gefunden
+iip;d6c1b085915da829;;;;nicht in der Literaturliste
+iip;f6c0f022fd89f5d3;;;;nicht in der Literaturliste
+iip;713338e0a33e2085;;;;nicht in der Literaturliste
+iip;de29903bc3796936;;;;nicht in Europe PMC gefunden
+iip;38b4fa793b24a86a;pmid;;;kein Volltext in PMC
+iip;2780375af6718817;;;;nicht in der Literaturliste
+iip;a1fc1395f4fa52f0;;;;nicht in der Literaturliste
+iip;78cee298e10d040c;;;;nicht in der Literaturliste
+iip;d4b50a67a95feef9;;;;nicht in der Literaturliste
+iip;2d6a64b223e6fcbd;pmid;PMC6658327;N;
+iip;3c05e5e60d483057;;;;nicht in der Literaturliste
+iip;9c3beb8fe2852504;;;;nicht in der Literaturliste
+iip;7b9656e0d70650ed;pmid;;;kein Volltext in PMC
+iip;a1c2e5189a3ec13e;;;;nicht in der Literaturliste
+iip;32c0123155d2a428;;;;nicht in der Literaturliste
+iip;9bb07f30ae4a89ba;;;;nicht in der Literaturliste
+iip;c32b24f2b2da4a41;;;;nicht in der Literaturliste
+iip;b02444401b4427cd;;;;nicht in der Literaturliste
+iip;7e241e7bd980cac7;;;;nicht in der Literaturliste
+iip;094f3556b8dd72aa;;;;nicht in der Literaturliste
+muetter;6cc1294c417b2ea9;;;;nicht in Europe PMC gefunden
+muetter;a8120970ad94914b;titel;PMC3180882;N;
+muetter;ec48ae6710e00b23;;;;nicht in Europe PMC gefunden
+muetter;f1403c8b23bd87ac;;;;nicht in Europe PMC gefunden
+muetter;0047d6bcf8af4bdd;titel;;;kein Volltext in PMC
+muetter;23d42d87951a0e04;;;;nicht in Europe PMC gefunden
+muetter;4dbfa0bad4c399a0;titel;;;kein Volltext in PMC
+muetter;20498173994de668;;;;nicht in Europe PMC gefunden
+muetter;dd7ff5371c61f881;titel;PMC9732151;N;
+muetter;6fce35c7726f2230;;;;nicht in Europe PMC gefunden
+muetter;3a3fe38c6e656f9f;;;;nicht in Europe PMC gefunden
+muetter;fb46afa1ffb570e5;titel;PMC5026407;N;
+muetter;8ceb98fca2792b16;titel;PMC6129422;N;
+muetter;b45db4ee1261c880;titel;;;kein Volltext in PMC
+muetter;ab547728e8c817bb;;;;nicht in Europe PMC gefunden
+muetter;71f9693958661000;titel;PMC8364874;N;
+muetter;03803e599cfb4b71;titel;;;kein Volltext in PMC
+muetter;110c8302aebb3b5b;;;;nicht in Europe PMC gefunden
+muetter;505a8cc54a686cd1;;;;nicht in Europe PMC gefunden
+muetter;7a755246710f15ec;;;;nicht in Europe PMC gefunden
+muetter;96d951e84957812e;;;;nicht in Europe PMC gefunden
+muetter;2b6f727a7e97bb59;titel;;;kein Volltext in PMC
+muetter;ff9cda72f54dbd12;;;;nicht in Europe PMC gefunden
+muetter;07c8d29c7f9490c3;titel;PMC10783853;Y;
+muetter;4771f74a25431af1;titel;;;kein Volltext in PMC
+muetter;7a39492173d1b61f;titel;PMC8826543;Y;
+muetter;8bc1f19f4e22df3b;titel;;;kein Volltext in PMC
+muetter;8cdd4b4eed11d512;;;;nicht in Europe PMC gefunden
+muetter;1182ef57480d68c8;;;;nicht in Europe PMC gefunden
+muetter;d8c417ad1fcd9b52;;;;nicht in Europe PMC gefunden
+muetter;9af5eaa2ac2d4eac;titel;PMC4770802;N;
+muetter;1d0a8c170a673ad7;titel;;;kein Volltext in PMC
+muetter;24ba352073bd093f;titel;;;kein Volltext in PMC
+muetter;e2c5184dfbbafa6e;;;;nicht in Europe PMC gefunden
+muetter;ce430dfec1c3ac62;titel;PMC10323253;N;
+muetter;cde9e56481df1468;titel;PMC9741014;Y;
+muetter;26dca8685f95896a;titel;PMC8536803;N;
+muetter;70e4cc726693a5f8;;;;nicht in Europe PMC gefunden
+muetter;6075b69925822259;;;;nicht in Europe PMC gefunden
+muetter;188d37998118d75a;titel;PMC6497571;N;
+muetter;6ec67fe2906e3589;;;;nicht in Europe PMC gefunden
+muetter;855123b6730730c4;titel;PMC4326256;N;
+muetter;6e497065f862905d;titel;PMC5529172;N;
+muetter;16e07f02fdaf6b68;;;;nicht in Europe PMC gefunden
+muetter;5b7dc27e296b5aa8;titel;PMC3674200;N;
+muetter;70340577eb06bead;titel;;;kein Volltext in PMC
+mobbing;f791974216dee3a0;;;;nicht in der Literaturliste
+mobbing;0b6bf60db421dd2e;pmid;PMC6812214;Y;
+fuehrung_missbrauch;db71d32f40eb5988;;;;nicht in Europe PMC gefunden
+gesichter;1193e7c352cfd405;pmid;;;kein Volltext in PMC
+gesichter;fea03b63a73712d8;pmid;;;kein Volltext in PMC
+gesichter;61c7f1cd5a9ba9f6;pmid;;;kein Volltext in PMC
+gesichter;20a16dd5144022a6;pmid;;;kein Volltext in PMC
+gesichter;8d5d0b8327244778;pmid;;;kein Volltext in PMC
+gesichter;f7825189aedcb579;;;;nicht in der Literaturliste
+gesichter;76770da9a29cab3e;;;;nicht in der Literaturliste
+gesichter;de0dde03d73a8e8b;;;;nicht in der Literaturliste
+gesichter;bf31862344b4e8fb;;;;nicht in der Literaturliste
+gesichter;c98b49b1044788da;;;;nicht in der Literaturliste
+gesichter;d41adebe0133c30b;;;;nicht in der Literaturliste
+gesichter;53f72466fa17edc3;;;;nicht in der Literaturliste
+gesichter;808e41f3b07f65ca;;;;nicht in der Literaturliste
+gesichter;ad2a33fb9cfc43e3;;;;nicht in der Literaturliste
+sensor;e822a6c11e4134b8;;;;Erstautor und Jahr treffen mehrere Arbeiten
+sensor;55b6e140ea3342ef;;;;Erstautor und Jahr treffen mehrere Arbeiten
+sensor;64b9ffb654d2b880;pmid;PMC7606553;N;
+sensor;8601f1dc862e47a5;pmid;;;kein Volltext in PMC
+sensor;d4630e7a5e29690a;pmid;PMC4211953;N;
+sensor;8767c2e79a208c25;pmid;PMC4265311;N;
+sensor;85242a9fc3fdd22f;pmid;PMC6453759;N;
+sensor;44ccc10b1fb306d7;pmid;;;kein Volltext in PMC
+sensor;68d4a7e914f3b7b5;;;;Erstautor und Jahr treffen mehrere Arbeiten
+alkohol_positive;d10c0ca3cdf1563d;pmid;PMC3050561;N;
+alkohol_positive;98a724b93150bf6a;pmid;;;kein Volltext in PMC
+alkohol_positive;699f8d011e20fca9;pmid;;;kein Volltext in PMC
+alkohol_positive;e8359a7b42a3089d;pmid;;;kein Volltext in PMC
+alkohol_positive;8458d5757df7d9fa;pmid;;;kein Volltext in PMC
+alkohol_positive;27cd29808fd04b18;pmid;PMC4311880;N;
+alkohol_positive;2a0393713a865238;pmid;;;kein Volltext in PMC
+alkohol_positive;7bcaaec5f0a50e3e;pmid;;;kein Volltext in PMC
+alkohol_positive;5e7d8d5bd629ef0f;;;;nicht in Europe PMC gefunden
+alkohol_positive;3ec3e5fa39d5171b;pmid;;;kein Volltext in PMC
+alkohol_positive;596e9a6d722592f3;pmid;PMC4869890;N;
+alkohol_positive;a56adc67a2c4bcf6;pmid;PMC3208123;N;
+alkohol_positive;ec4637d8d47b4257;pmid;;;kein Volltext in PMC
+alkohol_positive;850616429d0d3ace;;;;Erstautor und Jahr treffen mehrere Arbeiten
+alkohol_positive;0ffd5917bc48ab8f;pmid;;;kein Volltext in PMC
+alkohol_positive;96f72ab7ea12ead8;pmid;PMC4775277;N;
+alkohol_positive;b2731943dcc513dc;pmid;PMC5238712;N;
+alkohol_positive;5123dfa6370ac87d;pmid;PMC7196515;N;
+alkohol_positive;d5a40b2cfac87898;pmid;PMC7415722;N;
+alkohol_positive;1b00a4e2d13c213d;pmid;PMC6561497;N;
+alkohol_positive;330feee2cc58b788;pmid;;;kein Volltext in PMC
+alkohol_positive;12460d24de035a61;pmid;PMC4282826;N;
+alkohol_positive;3fc37625111660da;pmid;PMC5962035;N;
+alkohol_negative;b657a176943ef193;;;;nicht in der Literaturliste
+alkohol_negative;e8359a7b42a3089d;pmid;;;kein Volltext in PMC
+alkohol_negative;7bcaaec5f0a50e3e;pmid;;;kein Volltext in PMC
+alkohol_negative;5e7d8d5bd629ef0f;;;;nicht in Europe PMC gefunden
+alkohol_negative;3ec3e5fa39d5171b;pmid;;;kein Volltext in PMC
+alkohol_negative;ec4637d8d47b4257;pmid;;;kein Volltext in PMC
+alkohol_negative;850616429d0d3ace;;;;Erstautor und Jahr treffen mehrere Arbeiten
+alkohol_negative;96f72ab7ea12ead8;pmid;PMC4775277;N;
+alkohol_negative;b2731943dcc513dc;pmid;PMC5238712;N;
+alkohol_negative;5123dfa6370ac87d;pmid;PMC7196515;N;
+alkohol_negative;d5a40b2cfac87898;pmid;PMC7415722;N;
+alkohol_negative;98a724b93150bf6a;pmid;;;kein Volltext in PMC
+alkohol_negative;2a0393713a865238;pmid;;;kein Volltext in PMC
+alkohol_negative;a56adc67a2c4bcf6;pmid;PMC3208123;N;
+alkohol_negative;1b00a4e2d13c213d;pmid;PMC6561497;N;
+alkohol_negative;330feee2cc58b788;pmid;;;kein Volltext in PMC
+alkohol_negative;12460d24de035a61;pmid;PMC4282826;N;
+alkohol_negative;a424867c2552b240;pmid;PMC8316487;N;
+alkohol_negative;596e9a6d722592f3;pmid;PMC4869890;N;
+alkohol_negative;3fc37625111660da;pmid;PMC5962035;N;
