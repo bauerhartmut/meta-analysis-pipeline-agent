@@ -66,7 +66,7 @@ def alte_antwort(p, d, g):
         neu = {"paragraph": ort["paragraph"], "quote": ort.get("quote"), "coefficient": k.get("coefficient")}
     else:
         neu = None
-    e = auswertung.lies(d, json.dumps({"correlation": {"status": k.get("status"), "location": neu}}), g["a"], g["b"])
+    e = auswertung.lies(d, json.dumps({"correlation": {"status": k.get("status"), "location": neu, "reason": k.get("reason")}}), g["a"], g["b"])
     soll = v1.koeffizient(g["r"]) if g["r"] else None
     urteil = ("richtig" if v1.koeffizient(e["wert"]) == soll else "FALSCH") if e["wert"] else e["zustand"]
     return {"weg": "Tabelle" if ort.get("table") else "Text" if ort.get("paragraph") else "keiner", "wert_gedruckt": bool(g["r"]), "urteil": urteil, "grund": e["grund"], "kandidaten": len(e["kandidaten"])}

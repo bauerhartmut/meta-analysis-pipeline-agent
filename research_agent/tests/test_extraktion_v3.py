@@ -187,7 +187,7 @@ def antwort(status="found", a="Tea consumption", b="Reading speed", tab="T1", we
 
 
 def frei(status, ort=None, **mehr):
-    return json.dumps({"correlation": {"status": status, "location": ort, "reason": "", **mehr}})
+    return json.dumps({"correlation": {"status": status, "location": ort, **{"reason": "", **mehr}}})
 
 
 def test_gelesen_und_als_antwort_der_version_2():
@@ -209,6 +209,43 @@ def test_enthaltung_ohne_stelle_wird_nachgesehen():
     assert e["zustand"] == "fraglich" and e["wert"] is None and [k["wert"] for k in e["kandidaten"]] == ["0.310", "0.13"] and e["form_v2"]["correlation"]["status"] == "not_reported"
     f = auswertung.lies(DOK, frei("not_reported"), "tea consumption", "shoe size")
     assert f["zustand"] == "enthalten" and f["kandidaten"] == []
+
+
+GRUND = dokument.lade(XML.replace("Reading speed</td><td>0.310**", "Speed</td><td>0.310**").replace('colspan="3">Reading speed', 'colspan="3">Scores'))
+LANG = ("tea consumption", "average reading speed per minute")
+
+
+@pytest.mark.parametrize("grund,zustand", [
+    ("Table 1, Row 2, Column 2 holds a coefficient, but not for this pair.", "fraglich"),
+    ("See T1 R2 C2.", "fraglich"),
+    ("The paper relates tea consumption to Speed, not to average reading speed.", "fraglich"),
+    ("See T1 R2 C3.", "fraglich"),                           # bei genannter Koordinate genuegt eine verwandte Variable
+    ("See T1 R3 C3.", "fraglich"),
+    ("See T1 R3 C1.", "enthalten"),                          # keine Wertzelle
+    ("See T9 R2 C2 and T1 R9 C9.", "enthalten"),
+    ("Tea consumption is correlated with Mood only.", "enthalten"),
+    ("Only speedy readers drink tea consumption goods.", "enthalten"),
+    ("", "enthalten")])
+def test_begruendung_zeigt_auf_eine_gefuellte_zelle(grund, zustand):
+    e = auswertung.lies(GRUND, frei("not_reported", reason=grund), *LANG)
+    assert (e["zustand"], e["wert"], e["form_v2"]["correlation"]["status"]) == (zustand, None, "not_reported"), e
+    if zustand == "fraglich":
+        assert "Begründung" in e["grund"] and len(e["kandidaten"]) == 1
+
+
+def test_begruendung_auf_leere_zelle_bleibt_enthaltung():
+    leer = dokument.lade(XML.replace("Reading speed</td><td>0.310**", "Speed</td><td>").replace('colspan="3">Reading speed', 'colspan="3">Scores'))
+    for grund in ("See T1 R2 C2.", "Tea consumption and Speed are both listed."):
+        assert auswertung.lies(leer, frei("not_reported", reason=grund), *LANG)["zustand"] == "enthalten"
+
+
+def test_begruendung_auf_leere_spiegelzelle_und_auf_ein_fremdes_paar():
+    d = dokument.lade(XML)
+    d.tabellen = {"T1": UNTEN}
+    e = auswertung.lies(d, frei("not_reported", reason="T1 R2 C3 is empty."), "green tea", "reading fluency")
+    assert e["zustand"] == "fraglich" and e["kandidaten"][0]["zellen"] == [[3, 2]]
+    for paar in (("reading fluency", "shoe size"), ("shoe size", "reading fluency")):
+        assert auswertung.lies(d, frei("not_reported", reason="Only Reading and Mood are correlated."), *paar)["zustand"] == "enthalten"
 
 
 def test_offen_wird_nie_gefuellt():

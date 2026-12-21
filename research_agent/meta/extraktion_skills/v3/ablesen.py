@@ -231,3 +231,40 @@ def moegliche_stellen(d: Dokument, a: str, b: str) -> List[Lesung]:
                 if e.zustand == GELESEN and not teilwert(d, e, [a, b]) and not any(e.zellen == f.zellen and e.tabelle == f.tabelle for f in aus):
                     aus.append(e)
     return aus
+
+
+KOORDINATE = re.compile(r"(?i)\bT(?:able)?\s?(\d+)\W{1,4}R(?:ow)?\s?(\d+)\W{1,4}C(?:ol(?:umn)?)?\s?(\d+)\b")
+
+
+def _verwandt(d: Dokument, variable: str, name: str) -> bool:
+    """Mindestens ein tragendes Wort gemeinsam. Nur gut genug fuer einen Hinweis."""
+    return v1.passt(variable, name, d) or bool(v1._woerter(variable) & v1._woerter(name))
+
+
+def in_begruendung(d: Dokument, grund: str, a: str, b: str) -> List[Lesung]:
+    """Gefuellte Zellen, auf die eine Begruendung selbst zeigt: per Koordinate oder mit zwei gedruckten Beschriftungen."""
+    aus: List[Lesung] = []
+
+    def merke(e: Lesung):
+        if e.zustand == GELESEN and not teilwert(d, e, [a, b]) and not any(e.zellen == f.zellen and e.tabelle == f.tabelle for f in aus):
+            aus.append(e)
+    text = f" {normal(re.sub('[+]', ' plus ', grund))} "
+    for t in d.tabellen.values():
+        if not ist_korrelationstabelle(t):
+            continue
+        kopf = spalten(t)[0]
+        zeilen = {z: v2.zeilenname(t, z) for z in t.datenzeilen()}
+        for nr, z, s in (map(int, m) for m in KOORDINATE.findall(grund)):
+            if t.kennung == f"T{nr}" and zeilen.get(z) and kopf.get(s):
+                x, y = " ".join(zeilen[z]), " ".join(kopf[s])
+                if any(_verwandt(d, v, x + " " + y) for v in (a, b)):
+                    merke(lies_tabelle(t, x, y))                    # auch, wenn nur die leere Spiegelzelle genannt ist
+        marke, namen = _marke(t), set()
+        for k in list(kopf.values()) + list(zeilen.values()):
+            for x in k:                                             # der Name muss als Ganzes in der Begruendung stehen
+                if re.search(r"[A-Za-z]{2}", x) and not R_NAME.match(x.strip()) and any(f" {f} " in text for f in _formen([x], marke)):
+                    namen.add(x)
+        for x in sorted(n for n in namen if _verwandt(d, a, n)):
+            for y in sorted(n for n in namen if _verwandt(d, b, n)):
+                merke(lies_tabelle(t, x, y))
+    return aus

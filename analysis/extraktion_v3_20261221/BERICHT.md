@@ -19,7 +19,7 @@ Stand 2026-12-21. Kein Modellaufruf. Version 3 ist aus und nirgends angeschlosse
 | dasselbe mit vertauschten und mit verkürzten Beschriftungen | null andere Zellen | 0 falsch | 0 falsch |
 | 70 andere Tabellen (Regression, Merkmale), 1.129 Zellen | nichts lesen | 0 gelesen | 0 gelesen |
 | gespeicherte alte Antworten, 22 Studien | kein falscher Wert | **1 falscher, nicht erfüllt** | 0 falsche, 17 richtig, 4 enthalten, 1 offen |
-| eingebaute Fehler im Code | werden gefunden | 27 von 31 | 31 von 31 nach Ergänzung der Tests |
+| eingebaute Fehler im Code | werden gefunden | 27 von 31 | 36 von 36 nach Ergänzung von Code und Tests |
 
 Die 904 Zellen enthalten absichtlich auch p-Werte, Mittelwerte und Regressionsgewichte aus Tabellen mit Korrelationen. Eine Enthaltung ist dort richtig. Gelesen wurden nur Korrelationszellen,
 das wurde über die Spaltennamen nachgesehen. In der einen vollständig gedruckten Matrix stimmten bei allen 45 Paaren beide Hälften überein.
@@ -33,18 +33,22 @@ ihn die neue Diagonalregel selbst; dieser Treffer ist also mit Hilfe entstanden 
    deren Name keinen Gesamtwert, bleibt der Fall jetzt offen. Die Regel entstand an dieser Studie. Dass sie dort greift, ist deshalb kein Beleg für andere Studien.
 2. **Endnullen.** Eine längere Zahl mit Endnull gilt nicht mehr als angeklebte Fußnotenziffer.
 3. **Nummern in Klammern** vor dem Namen werden wie andere Nummern behandelt.
+4. **Begründung des Modells.** Enthält sich das Modell und zeigt seine Begründung auf eine Zelle (Koordinate oder zwei gedruckte Beschriftungen), an deren Kreuzung ein Wert steht, wird der Fall
+   `fraglich`. Vorher blieb das unbemerkt. Gebaut und geprüft nur an erfundenen Tabellen; ob es den bekannten Fall aus dem verbrauchten Satz erkannt hätte, wurde absichtlich nicht geprüft.
 
 ## „Fehlt“, obwohl gedruckt
 
-Das Modell wird nicht mehr gefragt, ob eine Zelle gefüllt ist. Enthält es sich trotzdem, obwohl an den genannten oder an passenden Beschriftungen ein Wert steht, lautet der Zustand `fraglich`.
+Das Modell wird nicht mehr gefragt, ob eine Zelle gefüllt ist. Enthält es sich trotzdem, obwohl an den genannten Beschriftungen, an der Stelle aus seiner Begründung oder an anderen passenden Beschriftungen ein Wert steht, lautet der Zustand `fraglich`.
 Der Wert erscheint nur als Kandidat, im Ergebnis steht keiner. Die Suche ohne genannte Beschriftung findet nur Namen, die wörtlich oder über ein erklärtes Kürzel passen; sie fand
 bei der Studie mit drei Wellen (PMC12835080) nichts, obwohl ein Wert gedruckt ist.
 
 ## Grenzen
 
 - **Unbekannt ist, wie gut das Modell Beschriftungen nennt.** Die neue Anweisung hat noch kein Modell gesehen. Die alten Antworten stammen aus einer anderen Anweisung.
+- **Der Rundlauf prüft die Zeilennamen nicht.** Er bezieht sie aus derselben Funktion der Version 2, die auch der Ableser nutzt. Belegt sind damit nur Spaltenauflösung, Kreuzung und Enthaltung.
+- Vergleiche mit Version 2 dürfen nicht über „von der Codeprüfung bestätigt“ laufen, sondern nur über `variablenpaar`. Vorab festzulegen ist auch, wie `offen` und `fraglich` zählen.
 - Ein falsch benanntes Variablenpaar liest der Code richtig und damit falsch ab. Davor schützt nur die Prüfung `variablenpaar`, die oft offen bleibt.
-- Der Befund „Zelle enthält diesen Wert“ ist bei Version 3 kein unabhängiger Beleg mehr, weil der Code den Wert selbst gelesen hat.
+- Die Befunde „Zelle enthält diesen Wert“ und „Zeile und Spalte heißen so“ sind bei Version 3 keine unabhängigen Belege mehr, weil der Code den Wert selbst gelesen hat.
 - Die neue Anweisung könnte die Enthaltung schwächen, die Stärke der Version 2. Das muss der nächste Test eigens messen.
 - Tabellen ohne erkennbaren Hinweis auf Korrelationen, mit partiellen Korrelationen oder HTMT-Werten werden nicht gelesen. Werte im Fließtext liest weiterhin das Modell.
 - Die 22 Studien sind Entwicklungsmaterial, die Vergleichswerte KI-gelesen. Nichts hier misst die Leistung auf neuen Studien.

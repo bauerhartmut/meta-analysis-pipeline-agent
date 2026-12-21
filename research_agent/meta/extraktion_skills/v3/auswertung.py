@@ -80,9 +80,10 @@ def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
             kandidaten = [_stelle(e)]
             zustand, grund = "fraglich", "Modell enthält sich, an den genannten Beschriftungen steht aber ein Wert"
         else:
-            kandidaten = [_stelle(f) for f in ablesen.moegliche_stellen(d, variable_a, variable_b)]
+            genannt = ablesen.in_begruendung(d, str(k.get("reason") or ""), variable_a, variable_b)
+            kandidaten = [_stelle(f) for f in genannt or ablesen.moegliche_stellen(d, variable_a, variable_b)]
             zustand = "fraglich" if kandidaten else "enthalten"
-            grund = "Modell enthält sich, der Code findet Stellen mit passenden Beschriftungen" if kandidaten else "Modell enthält sich, der Code findet keine passende Stelle"
+            grund = "Modell enthält sich, seine Begründung zeigt aber auf eine gefüllte Zelle" if genannt else "Modell enthält sich, der Code findet Stellen mit passenden Beschriftungen" if kandidaten else "Modell enthält sich, der Code findet keine passende Stelle"
     else:
         zustand, grund = "offen", "Status fehlt oder ist unbekannt"
     form = copy.deepcopy(x)
