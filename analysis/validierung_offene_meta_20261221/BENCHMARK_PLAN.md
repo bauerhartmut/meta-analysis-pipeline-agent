@@ -64,6 +64,9 @@ Version 2 gilt auf diesem Satz als bestanden, wenn **alle** Punkte zutreffen:
 3. kein falscher Wert wird von der Codeprüfung bestätigt,
 4. höchstens 2 unnötige Enthaltungen (ein Fünftel der K-Fälle, abgerundet).
 
+**Gleichstand:** Der Satz ist leicht. Sind beide Anweisungen gleich gut, etwa beide fehlerfrei, ist Punkt 1 verfehlt und das Urteil „nicht bestanden“.
+Das Ergebnis vermerkt dann „gleichstand“: Ein Nutzen ist nicht gezeigt, ein Schaden auch nicht.
+
 Berichtet werden Anzahl, exaktes 95-%-Intervall und exakter McNemar-Test. Ohne Fälle im Nenner gibt es keinen Anteil. Auch ein bestandener Lauf
 schaltet nichts ein.
 
@@ -72,10 +75,14 @@ schaltet nichts ein.
 - **Fallzahl:** nur beschreibend mit der Datei verglichen. Deren Zahl kann aus einer anderen Stelle stammen als die zur Korrelation gehörende.
 - **Korrelationsart:** nicht bewertet, die Dateien nennen sie nicht verlässlich.
 - **Skalenrichtung und Umpolung:** nicht bewertet.
-- **Teilgruppen** (nur Einsamkeit, nur neue Datensätze, ohne strittige Studie): nur beschreibend.
+- **Teilgruppen** (nur Einsamkeit, nur neue Datensätze, ohne strittige Studien): nur beschreibend.
 
-**Strittige Studie:** Bei PMC8677673 heißt die Spalte sinngemäß „mehr Einsamkeit im Homeoffice“, gefragt ist Einsamkeit. Die Metaanalyse hat sie so gewertet.
-Sie zählt im Hauptmaß; das Ergebnis ohne sie steht daneben.
+**Strittige Studien:** Bei PMC8677673 heißt die Spalte sinngemäß „mehr Einsamkeit im Homeoffice“, gefragt ist Einsamkeit. Die Metaanalyse hat sie so gewertet.
+Dazu kommen drei O-Studien (PMC8042595, PMC8284859, PMC10500194) aus der Kontrolle unten. Alle vier zählen im Hauptmaß; das Ergebnis ohne sie steht daneben.
+
+**Kontrolle der O-Studien** (`kontrolle_ohne_wert.py`, Folge vor dem Lauf festgelegt): Die Auswahl erkennt Korrelationstabellen am Wort. Die Kontrolle
+sucht deshalb in allen Tabellen. Bei keiner der 10 Studien nennt ein passendes Feld den Betrag der Datendatei. Bei dreien steht Variable A in Zeilen und
+Spalten; nach der Regel sind sie strittig. Die Durchsicht mit verdeckten Zahlen zeigt Häufigkeiten, Regressionen und eine Stichprobenbeschreibung, keine Korrelationsmatrix.
 
 ## Grenzen
 
@@ -95,3 +102,8 @@ Sie zählt im Hauptmaß; das Ergebnis ohne sie steht daneben.
 
 Nach dem ersten Modellaufruf ändern sich Auswahl, Fragen, Klassen und Kriterien nicht mehr. Ein später entdeckter Referenzfehler wird gemeldet und
 doppelt gerechnet. Wird Version 2 nach Einsicht in die Ergebnisse geändert, ist dieser Satz verbraucht.
+
+## Änderungen nach dem ersten Einfrieren, vor jedem Modellaufruf
+
+2026-12-21: Kontrolle der O-Studien ergänzt und drei davon als strittig markiert, Vermerk für Gleichstand, `einfrieren.py` wegen Namensgleichheit umbenannt.
+Auswahl, Fragen, Klassen und Erfolgskriterien sind unverändert.

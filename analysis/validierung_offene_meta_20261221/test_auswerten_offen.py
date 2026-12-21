@@ -123,9 +123,14 @@ def urteil(e):
     return e["hauptergebnis"]["erfolg"]
 
 
+def test_gleichstand_wird_nur_vermerkt(tmp_path):
+    e = urteil(lauf(tmp_path))
+    assert e["gleichstand bei Punkt 1"] is True and e["urteil"] == "nicht bestanden"
+
+
 def test_bestanden(tmp_path):
     e = urteil(lauf(tmp_path, neutral={"ERFUNDEN6": antwort("0.51", "T1 R2 C2")}))
-    assert e["urteil"] == "bestanden" and "4 höchstens 1 unnötige Enthaltungen" in e["punkte"]
+    assert e["urteil"] == "bestanden" and not e["gleichstand bei Punkt 1"] and "4 höchstens 1 unnötige Enthaltungen" in e["punkte"]
 
 
 @pytest.mark.parametrize("v2, neutral, punkt", [

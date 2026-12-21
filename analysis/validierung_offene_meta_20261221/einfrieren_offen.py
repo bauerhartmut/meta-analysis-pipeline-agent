@@ -1,4 +1,4 @@
-"""`python einfrieren.py neu` schreibt die Pruefsummen, ohne `neu` werden sie geprueft: eigene Dateien, benutzte fremde Dateien, Version 2, Quelldaten, Volltexte."""
+"""`python einfrieren_offen.py neu` schreibt die Pruefsummen, ohne `neu` werden sie geprueft: eigene Dateien, benutzte fremde Dateien, Version 2, Quelldaten, Volltexte."""
 import csv
 import hashlib
 import json

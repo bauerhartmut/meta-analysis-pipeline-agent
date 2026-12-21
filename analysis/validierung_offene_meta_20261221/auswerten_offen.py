@@ -16,7 +16,8 @@ import auswerten as basis
 from auswerten import FALSCH, KORREKT_STILL, RICHTIG, TECHNISCH, UNNOETIG_STILL, Abbruch, anteil
 
 ARME = basis.ARME
-STRITTIG = {"PMC8677673"}                        # Spalte misst „mehr Einsamkeit im Homeoffice“, gefragt ist Einsamkeit
+# PMC8677673: Spalte misst „mehr Einsamkeit im Homeoffice“, gefragt ist Einsamkeit. Die drei anderen: Regel b in kontrolle_ohne_wert.py.
+STRITTIG = {"PMC8677673", "PMC8042595", "PMC8284859", "PMC10500194"}
 ANDERE_STELLE = "richtiger Wert, andere Fundstelle"
 RICHTIGE = (RICHTIG, KORREKT_STILL)
 
@@ -105,7 +106,7 @@ def erfolg(z: dict, n_k: int, n_o: int) -> dict:
               "3 kein falscher Wert von der Codeprüfung bestätigt": q("v2", "davon von der Codeprüfung bestätigt") == 0 if da else None,
               f"4 höchstens {grenze} unnötige Enthaltungen": q("v2", "unnötig enthalten") <= grenze if n_k else None}
     w = punkte.values()
-    return {"punkte": punkte, "urteil": "nicht bestanden" if False in w else "nicht beurteilbar" if None in w else "bestanden"}
+    return {"punkte": punkte, "gleichstand bei Punkt 1": bool(da) and q("v2", "richtige Fälle") == q("neutral", "richtige Fälle"), "urteil": "nicht bestanden" if False in w else "nicht beurteilbar" if None in w else "bestanden"}
 
 
 def rechne(faelle: dict, ref: dict, streng=True) -> dict:
@@ -128,7 +129,7 @@ def auswerten(ordner: Path, satz: list, werte: dict, texte: dict) -> dict:
             e = beurteile(dok[p], ref[p], basis.lies_antwort(roh[p, arm]))
             e["codepruefung"] = None if e["klasse"] == TECHNISCH else basis.korrelationsurteil(dok[p], roh[p, arm], frage)
             faelle.setdefault(p, {})[arm] = e
-    teil = {"nur Einsamkeit (erster Teil)": lambda x: x["datensatz"] == "einsamkeit", "nur neue Datensätze": lambda x: x["datensatz"] != "einsamkeit", "ohne strittige Studie": lambda x: not x["strittig"]}
+    teil = {"nur Einsamkeit (erster Teil)": lambda x: x["datensatz"] == "einsamkeit", "nur neue Datensätze": lambda x: x["datensatz"] != "einsamkeit", "ohne strittige Studien": lambda x: not x["strittig"]}
     aus = {"hauptergebnis": rechne(faelle, ref),
            "nebenrechnung: andere Fundstelle zählt als richtig": rechne(faelle, ref, streng=False),
            "teilgruppen (nur beschreibend)": {n: rechne(faelle, {p: x for p, x in ref.items() if ja(x)}) for n, ja in teil.items()},
@@ -139,15 +140,15 @@ def auswerten(ordner: Path, satz: list, werte: dict, texte: dict) -> dict:
 
 def echte_daten():
     """Satz, Werte je Kennung und Volltexte; vorher muss alles dem eingefrorenen Stand entsprechen."""
-    import einfrieren
-    if fehler := einfrieren.pruefe():
+    import einfrieren_offen
+    if fehler := einfrieren_offen.pruefe():
         raise Abbruch("seit dem Einfrieren verändert: " + ", ".join(fehler))
     import auswahl_erweitert as w
     satz = basis.tabelle(HIER / "satz.csv")
     werte = {z["effect_id"]: (z["ri"], z["ni"]) for z in w.regeln.csv_datei(w.ALT / "quelle" / "ausfuehrlich.csv")}
     for n, s in w.SAETZE.items():
         werte.update({z["effect_id"]: (z["ri"], z["ni"]) for zz in w.zeilen(n, s, w.lies(s)).values() for z in zz})
-    return satz, werte, {z["pmcid"]: einfrieren.volltext(z).read_text(encoding="utf-8") for z in satz}
+    return satz, werte, {z["pmcid"]: einfrieren_offen.volltext(z).read_text(encoding="utf-8") for z in satz}
 
 
 if __name__ == "__main__":
