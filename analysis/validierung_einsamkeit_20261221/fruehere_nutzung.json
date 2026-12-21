@@ -1,0 +1,14 @@
+{
+ "durchsucht": [
+  "data/projekte",
+  "data/bench",
+  "data/meta_nachbau",
+  "benchmark_v2",
+  "public_benchmark",
+  "analysis"
+ ],
+ "dateien": 18376,
+ "hinweis": "Dateinamen ueberall, Inhalte ohne die Volltexte selbst (Literaturlisten)",
+ "pmcids": [],
+ "fundorte": {}
+}
