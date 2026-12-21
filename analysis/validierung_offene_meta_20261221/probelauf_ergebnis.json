@@ -1,0 +1,39 @@
+{
+ "simuliert": true,
+ "modellaufrufe": 0,
+ "pruefungen": {
+  "--hoechstens 5 sendet genau 5": true,
+  "nach dem Absturz fortgesetzt, vorhandene Antworten blieben": true,
+  "fertiger Lauf sendet nichts mehr": true,
+  "jede Anfrage genau so oft wie geplant, keine Antwort doppelt geholt": true,
+  "42 Dateien, Inhalt unveraendert": true,
+  "keine PMC-Nummer und keine Kennung in den Anfragen": true,
+  "nur Anweisung, Frage und Volltext": true,
+  "Auswertung findet in allen 42 Faellen die geplante Klasse": true,
+  "Vorzeichen der Datendatei wird erkannt": true
+ },
+ "lauf": {
+  "erledigt": 42,
+  "von": 42,
+  "beantwortet": 41,
+  "gesendet": 51,
+  "nicht angenommen": 3,
+  "gescheitert": 6,
+  "abgeschnitten": 1
+ },
+ "geplante Klassen": {
+  "v2": {
+   "richtig": 9,
+   "unnötige Enthaltung": 1,
+   "technisch": 1,
+   "korrekte Enthaltung": 10
+  },
+  "neutral": {
+   "technisch": 2,
+   "unnötige Enthaltung": 1,
+   "falsch": 8,
+   "richtig": 4,
+   "korrekte Enthaltung": 6
+  }
+ }
+}

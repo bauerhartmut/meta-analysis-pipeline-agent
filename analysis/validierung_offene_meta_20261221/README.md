@@ -1,6 +1,6 @@
 # Validierungssatz „Korrelationen aus offenen Metaanalysen“
 
-Stand 2026-12-21: fertig und eingefroren. **Kein Modellaufruf, Version 2 ist aus.** Der Lauf wartet auf eine ausdrückliche Freigabe.
+Stand 2026-12-21: Satz, Auswertung und Lauf fertig und eingefroren. **Kein Modellaufruf, Version 2 ist aus.** Der Lauf wartet auf eine ausdrückliche Freigabe.
 
 | Datei | Inhalt |
 |---|---|
@@ -10,6 +10,8 @@ Stand 2026-12-21: fertig und eingefroren. **Kein Modellaufruf, Version 2 ist aus
 | `studienliste.csv` | jede geprüfte neue Arbeit mit Grund für Aufnahme oder Ausschluss |
 | `auswahl_erweitert.py`, `auswerten_offen.py` | Auswahl und Auswertung, Tests jeweils in `test_*.py` |
 | `kontrolle_ohne_wert.py` | Kontrolle, ob bei den O-Studien wirklich kein Wert gedruckt ist |
+| `LAUF.md`, `lauf.py`, `fragen.csv`, `prompts.json` | Laufregeln und Lauf; kennt die Referenz nicht |
+| `probelauf.py`, `nachgestellt.py`, `probelauf_ergebnis.json` | simulierter Lauf von Anfang bis Auswertung |
 | `einfrieren_offen.py`, `pruefsummen.json` | prüft, ob seit dem Einfrieren etwas verändert wurde |
 
 `quelle/`, `volltexte/` und `antworten/` bleiben lokal (keine erklärte Lizenz bzw. fremde Texte).
@@ -17,5 +19,6 @@ Stand 2026-12-21: fertig und eingefroren. **Kein Modellaufruf, Version 2 ist aus
 ```
 python einfrieren_offen.py              # alles unverändert?
 python auswerten_offen.py referenz      # Referenz eindeutig? Nennt keine Werte
+python probelauf.py                     # simulierter Lauf, kostenlos
 python auswerten_offen.py auswerten     # erst nach dem freigegebenen Lauf
 ```
