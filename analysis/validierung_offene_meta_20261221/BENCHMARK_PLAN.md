@@ -84,6 +84,13 @@ Dazu kommen drei O-Studien (PMC8042595, PMC8284859, PMC10500194) aus der Kontrol
 sucht deshalb in allen Tabellen. Bei keiner der 10 Studien nennt ein passendes Feld den Betrag der Datendatei. Bei dreien steht Variable A in Zeilen und
 Spalten; nach der Regel sind sie strittig. Die Durchsicht mit verdeckten Zahlen zeigt Häufigkeiten, Regressionen und eine Stichprobenbeschreibung, keine Korrelationsmatrix.
 
+## Vorhersehbarer Konflikt mit einer Regel der Version 2
+
+Ihre Anweisung verlangt Gesamtwerte und bei Teilmaßen `not_reported`. Die Frage zu **PMC9906901** nennt ausdrücklich eine Unterskala („SF-36 physical
+functioning subscale“). Möglich ist derselbe Konflikt bei PMC9252439, falls „Extraversion“ als Teil der Big Five gelesen wird. Festgelegt ist wie im Blutdruck-Satz:
+Die Frage bestimmt das Maß, der gedruckte Wert ist richtig, eine Enthaltung ist **unnötig** und zählt beim Erfolgskriterium mit. Scheitert Version 2
+daran, ist das ein echter Mangel der Anweisung und wird nicht nachträglich entschuldigt. Der Bericht nennt beide Fälle namentlich.
+
 ## Grenzen
 
 - **Der Satz ist leichter als der Alltag.** Übrig bleiben eher einfache Tabellen, in denen Zeile und Spalte eindeutig zur Frage passen. Arbeiten mit
@@ -106,4 +113,5 @@ doppelt gerechnet. Wird Version 2 nach Einsicht in die Ergebnisse geändert, ist
 ## Änderungen nach dem ersten Einfrieren, vor jedem Modellaufruf
 
 2026-12-21: Kontrolle der O-Studien ergänzt und drei davon als strittig markiert, Vermerk für Gleichstand, `einfrieren.py` wegen Namensgleichheit umbenannt.
+Danach Laufregeln (`LAUF.md`) und der Abschnitt zum vorhersehbaren Konflikt ergänzt; die Bewertung dieser Fälle ändert sich dadurch nicht.
 Auswahl, Fragen, Klassen und Erfolgskriterien sind unverändert.

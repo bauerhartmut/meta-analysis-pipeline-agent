@@ -39,6 +39,11 @@ Obergrenze: 2 Versuche je Aufruf, also höchstens 84 gesendete Anfragen. Ein zwe
 Störungen, einschließlich Abschuss mitten im Aufruf. Danach läuft die eingefrorene Auswertung. Die Antworten sind vorher geplant, also steht fest, was herauskommen
 muss. Alles landet in `probelauf/`, nie in `antworten/`. Wie die Codeprüfung der Version 2 auf den echten Texten urteilt, wird dabei weder ausgegeben noch aufgehoben.
 
+## Start in zwei Schritten
+
+Zuerst `--hoechstens 2` (ein Aufruf je Arm), dann `stand`: Modellname, Abschneiden und Token, keine Werte. Meldet der Anbieter ein anderes Modell oder ist eine
+Antwort abgeschnitten, wird angehalten und berichtet. Sonst folgt der Rest. Die ersten beiden Antworten zählen und werden nicht wiederholt.
+
 ## Befehle
 
 ```
