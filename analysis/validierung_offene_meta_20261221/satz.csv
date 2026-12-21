@@ -1,0 +1,22 @@
+datensatz;pmcid;gruppe;effect_id;variable_a;variable_b;stellen
+einsamkeit;PMC9906901;K;249;loneliness;SF-36 physical functioning subscale;T2 R11 C3 | P29 | P34
+einsamkeit;PMC8008141;K;257;loneliness;self-rated health;T2 R12 C8
+einsamkeit;PMC9420631;O;258;loneliness;self-rated health;
+einsamkeit;PMC8961269;K;262;loneliness;BMI;T2 R5 C5
+einsamkeit;PMC8042595;O;269;loneliness;self-reported BMI;
+einsamkeit;PMC7455172;K;281;loneliness;single-item self-rated health;T1 R11 C5 | P26
+einsamkeit;PMC8490824;K;283;loneliness;Pittsburgh sleep quality index (PSQI);T2 R10 C4 | P29
+einsamkeit;PMC9212438;O;244;loneliness;Children's Somatic Symptoms Inventory (CSSI);
+einsamkeit;PMC10079464;O;198;loneliness;Self-rated health;
+einsamkeit;PMC8563875;O;224;loneliness;Self-rated health;
+einsamkeit;PMC10286390;O;205;loneliness;Number of visits to the GP in the past year;
+einsamkeit;PMC8284859;O;212;loneliness;GP expenditure;
+einsamkeit;PMC8530321;O;332;loneliness;Self-rated health;
+einsamkeit;PMC9243527;K;304;loneliness;Geriatric Locomotive Function Scale;T2 R6 C4
+rueckenmark;PMC10500194;O;rueckenmark:43;pain;depression;
+aufschieben_depression;PMC10709517;K;aufschieben_depression:4;bedtime procrastination;depression;T1 R6 C6
+aufschieben_stress;PMC12014641;K;aufschieben_stress:18;bedtime procrastination;stress;T1 R5 C3 | P25
+aufschieben_depression;PMC12110641;K;aufschieben_depression:6;bedtime procrastination;depression;T2 R7 C7
+arbeit;PMC8092765;O;arbeit:13;loneliness;Job satisfaction;
+arbeit;PMC8677673;K;arbeit:16;loneliness;Job satisfaction;T1 R6 C6
+flow;PMC9252439;K;flow:133;flow;Extraversion;T1 R2 C3
