@@ -1,0 +1,15 @@
+pmcid;gruppe;effect_id;variable_a;variable_b;stellen
+PMC9906901;K;249;loneliness;SF-36 physical functioning subscale;T2 R11 C3 | P29 | P34
+PMC8008141;K;257;loneliness;self-rated health;T2 R12 C8
+PMC9420631;O;258;loneliness;self-rated health;
+PMC8961269;K;262;loneliness;BMI;T2 R5 C5
+PMC8042595;O;269;loneliness;self-reported BMI;
+PMC7455172;K;281;loneliness;single-item self-rated health;T1 R11 C5 | P26
+PMC8490824;K;283;loneliness;Pittsburgh sleep quality index (PSQI);T2 R10 C4 | P29
+PMC9212438;O;244;loneliness;Children's Somatic Symptoms Inventory (CSSI);
+PMC10079464;O;198;loneliness;Self-rated health;
+PMC8563875;O;224;loneliness;Self-rated health;
+PMC10286390;O;205;loneliness;Number of visits to the GP in the past year;
+PMC8284859;O;212;loneliness;GP expenditure;
+PMC8530321;O;332;loneliness;Self-rated health;
+PMC9243527;K;304;loneliness;Geriatric Locomotive Function Scale;T2 R6 C4
