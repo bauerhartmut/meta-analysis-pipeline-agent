@@ -42,3 +42,25 @@ Festgehalten **vor der ersten neuen Abfrage**. Der Nutzer hat das Nachholen ausd
 - **Unverändert:** Suchabfragen, Regeln, Höchst- und Mindestzahlen, die 11 aufgenommenen und die 11 abgelehnten Metaanalysen. Neue Datensätze werden nach denselben Gründen aufgenommen oder abgelehnt
   und festgeschrieben, bevor ein Volltext einer Teststudie geladen wird.
 - **Danach** folgt genau ein Auswahllauf. Reicht er nicht, ist Stopp.
+
+### Ergebnis des Nachholens
+
+Festgehalten vor der Zuordnung der neuen Datensätze. Noch immer war kein Volltext einer Teststudie geladen und keine Zelle gesucht.
+
+| | erster Durchgang | nachgeholt | zusammen |
+|---|---|---|---|
+| Volltexte der Metaanalysen | 236 | 117 von 118 (einmal HTTP 500, bleibt ausgefallen) | 353 von 354 |
+| davon mit Datendateien | 115 | 64 | 179 |
+| Metaanalysen mit passender Tabelle | 22 | 13 | 35 |
+| aufgenommen / abgelehnt | 11 / 11 | 9 / 4 | 20 / 15 |
+
+- **Korrektur, Regel „mindestens 3 Arbeiten“:** REGELN.md nimmt nur Metaanalysen auf, zu denen mindestens 3 frei lizenzierte Arbeiten in PMC liegen. Das war im Code nicht umgesetzt. Es gilt jetzt
+  für alte und neue gleich (`holen.zugelassen`). Gezählt werden verschiedene PMCIDs je Metaanalyse; früher benutzte zählen für diese Schwelle mit, werden aber danach ausgeschlossen.
+- **Damit war die Zahl 16 oben zu hoch.** Von den ersten 11 erfüllt nur Sport die Regel. Der erste Durchgang konnte also höchstens 8 K-Fälle liefern. Am sicheren Stopp ohne Nachholen ändert das nichts.
+- **Umgerechnete Werte, für alle gleich:** Kennzeichnet die Datei umgerechnete, erfragte oder neu berechnete Werte, fallen diese Zeilen weg. Sind sie überwiegend und nicht gekennzeichnet, wird
+  abgelehnt. Ist es der kleinere Teil, wird aufgenommen; bei K muss der Wert ohnehin gedruckt in der Zelle stehen. Das betrifft vor allem Alkohol und Laufen.
+- **Weggelassen** sind außerdem Partialkorrelationen, Längsschnittzeilen (Eltern), einzelne Emotionen (Gesichter), einzelne Kreativitätsmaße (Manie) und auf Körpergröße bezogene Laufmaße.
+  Bei Laufen zählen nur Einzelgrößen, zu denen die Datei mindestens 7 Arbeiten nennt.
+- **Gleiches Thema:** `iip` und `interpersonal` stammen aus zwei Metaanalysen über interpersonale Probleme. Die Höchstzahlen gelten je Metaanalyse; jede Arbeit zählt trotzdem nur einmal.
+- **Zuordnung:** Die 397 alten Zeilen in `zuordnung_pmc.csv` bleiben unverändert, gefragt wird nur nach den neuen Datensätzen.
+- **Blatt:** Bei mehrblättrigen Dateien wird das Blatt jetzt mit Namen genannt; vorher wurde immer das erste gelesen. Für die alten Datensätze sind die Zeilenzahlen gleich geblieben.

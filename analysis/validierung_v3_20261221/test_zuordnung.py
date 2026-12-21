@@ -58,3 +58,33 @@ def test_verlagslinks_und_zeichen_vor_dem_namen():
 <ref><mixed-citation>Doe K. (2019). Tea.<ext-link ext-link-type="doi" xmlns:x="u" x:href="10.1/a"/><ext-link ext-link-type="pmid" xmlns:x="u" x:href="77"/><ext-link ext-link-type="google-scholar" xmlns:x="u" x:href="title=Tea&amp;publication_year=2019"/></mixed-citation></ref></a>""")
     assert l["altenstein|2018"] and holen.vergleich("alten-stein|2018") == "altenstein|2018"
     assert l["doe|2019"] == [{"pmid": "77", "doi": "10.1/a", "titel": "Tea"}]
+
+
+def test_metaanalysen_mit_weniger_als_drei_arbeiten_fallen_weg():
+    z = lambda d, p, frei="Y": {"datensatz": d, "pmcid": p, "frei_lizenziert": frei}
+    drei = [z("empathie_gesamt", "PMC1"), z("empathie_mitgefuehl", "PMC2"), z("empathie_perspektive", "PMC3")]
+    zwei = [z("schlaf", "PMC4"), z("schlaf", "PMC4"), z("schlaf", "PMC5"), z("schlaf", "PMC6", "N")]
+    assert holen.zugelassen(drei + zwei) == {"PMC6525137"}
+
+
+def test_benanntes_blatt_und_neue_spalte(monkeypatch, tmp_path):
+    o = tmp_path / "kandidaten" / "abc1"
+    o.mkdir(parents=True)
+    (o / "datei.csv").write_text("x")
+    monkeypatch.setattr(ds, "HIER", tmp_path)
+    monkeypatch.setattr(ds.suche, "tabellen", lambda p: iter([("Lies mich", {0: "a"}, [{0: "1"}]), ("Daten", {0: "a"}, [{0: "2"}])]))
+    assert ds.lies({"sha": "abc"}) == [{"a": "1"}]
+    assert ds.lies({"sha": "abc", "blatt": "Daten", "neu": lambda z: {"b": z["a"] * 2}}) == [{"a": "2", "b": "22"}]
+
+
+def test_filter_der_neuen_datensaetze():
+    s = ds.SAETZE["mobbing"]
+    z = {"paper_id": "Tee2020", "outcome": "Bullying perpetration", "trait": "Narcissism", "notes": "", "dt_total_source": "na", "r": "0.31", "n": "50"}
+    z |= s["neu"](z)
+    assert list(ds.zeilen("mobbing", s, [z])) == ["tee|2020"]
+    assert not ds.zeilen("mobbing", s, [{**z, "notes": "Beta reported"}]) and not ds.zeilen("mobbing", s, [{**z, "dt_total_source": "Computed"}])
+    s = ds.SAETZE["gesichter"]
+    z = {"Study_ID": "Tee et al., 2020", "Emotion_Type": "Total", "Correlation Type": "Pearson", "information": "Table 2", "notes": "", "Neurocognitive test": "SDMT", "r": "0.31", "n": "50"}
+    assert len(ds.zeilen("gesichter", s, [z])) == 1
+    for anders in ({"information": "CONTACT AUTEURS"}, {"information": "Recalcul\u00e9 \u00e0 partir"}, {"Emotion_Type": "Fear"}, {"Study_ID": "Tee, in preparation"}):
+        assert not ds.zeilen("gesichter", s, [{**z, **anders}])

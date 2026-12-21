@@ -79,8 +79,12 @@ def suche_pmc(angabe: dict):
 
 
 def zuordnen():
-    aus, gesehen = [], {}
+    """Schon zugeordnete Datensaetze bleiben unveraendert stehen; gefragt wird nur nach neuen."""
+    aus, gesehen = liste() if (HIER / "zuordnung_pmc.csv").exists() else [], {}
+    fertig = {z["datensatz"] for z in aus}
     for name, s in ds.SAETZE.items():
+        if name in fertig:
+            continue
         roh = ds.lies(s)
         titel = {ds.schluessel(s, z): s["titel"](z) for z in roh} if "titel" in s else {}
         lit = {} if titel else literatur((HIER / "zwischenspeicher" / f"{s['meta']}.xml").read_text(encoding="utf-8"))
@@ -110,6 +114,15 @@ def liste():
     return list(csv.DictReader(open(HIER / "zuordnung_pmc.csv", encoding="utf-8"), delimiter=";"))
 
 
+def zugelassen(zeilen: list) -> set:
+    """REGELN.md, Aufnahme Nr. 4: Metaanalysen mit mindestens 3 verschiedenen frei lizenzierten Arbeiten in PMC (frueher benutzte zaehlen hier mit)."""
+    je = defaultdict(set)
+    for z in zeilen:
+        if z["frei_lizenziert"] == "Y":
+            je[ds.SAETZE[z["datensatz"]]["meta"]].add(z["pmcid"])
+    return {m for m, p in je.items() if len(p) >= 3}
+
+
 def genutzt() -> set:
     return set((HIER / "zwischenspeicher/genutzt.txt").read_text(encoding="utf-8").split())
 
@@ -117,7 +130,8 @@ def genutzt() -> set:
 def volltexte():
     (HIER / "volltexte").mkdir(exist_ok=True)
     alt, stand, summen = genutzt(), {}, {}
-    for p in sorted({z["pmcid"] for z in liste() if z["frei_lizenziert"] == "Y"}):
+    dabei = zugelassen(liste())
+    for p in sorted({z["pmcid"] for z in liste() if z["frei_lizenziert"] == "Y" and ds.SAETZE[z["datensatz"]]["meta"] in dabei}):
         datei = HIER / "volltexte" / f"{p}.xml"
         if p in alt:
             stand[p] = "schon früher verwendet"

@@ -32,7 +32,7 @@ def stelle_zusammen(je: dict, probe: dict):
 
 def main():
     stand = json.loads((HIER / "volltexte.json").read_text(encoding="utf-8"))
-    alt = holen.genutzt()
+    alt, dabei = holen.genutzt(), holen.zugelassen(holen.liste())
     je, probe, liste = defaultdict(list), {"k1": [0, 0], "k2": [0, 0]}, []
     zeilen = {n: {hashlib.sha256(k.encode()).hexdigest()[:16]: v for k, v in ds.zeilen(n, s).items()} for n, s in ds.SAETZE.items()}
     for z in holen.liste():
@@ -41,6 +41,8 @@ def main():
             pass
         elif z["frei_lizenziert"] != "Y":
             grund = "nicht frei lizenziert"
+        elif s["meta"] not in dabei:
+            grund = "Metaanalyse mit weniger als 3 frei lizenzierten Arbeiten"
         elif p in alt or stand["stand"][p] != "geladen":
             grund = "schon früher verwendet" if p in alt else stand["stand"][p]
         else:
