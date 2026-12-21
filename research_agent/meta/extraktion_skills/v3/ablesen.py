@@ -257,7 +257,7 @@ def in_begruendung(d: Dokument, grund: str, a: str, b: str) -> List[Lesung]:
         for nr, z, s in (map(int, m) for m in KOORDINATE.findall(grund)):
             if t.kennung == f"T{nr}" and zeilen.get(z) and kopf.get(s):
                 x, y = " ".join(zeilen[z]), " ".join(kopf[s])
-                if any(_verwandt(d, v, x + " " + y) for v in (a, b)):
+                if any(_verwandt(d, a, m) and _verwandt(d, b, n) for m, n in ((x, y), (y, x))):    # eine Zelle in der Zeile von A allein ist kein Widerspruch
                     merke(lies_tabelle(t, x, y))                    # auch, wenn nur die leere Spiegelzelle genannt ist
         marke, namen = _marke(t), set()
         for k in list(kopf.values()) + list(zeilen.values()):

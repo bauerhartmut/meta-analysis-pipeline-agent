@@ -19,7 +19,7 @@ Stand 2026-12-21. Kein Modellaufruf. Version 3 ist aus und nirgends angeschlosse
 | dasselbe mit vertauschten und mit verkürzten Beschriftungen | null andere Zellen | 0 falsch | 0 falsch |
 | 70 andere Tabellen (Regression, Merkmale), 1.129 Zellen | nichts lesen | 0 gelesen | 0 gelesen |
 | gespeicherte alte Antworten, 22 Studien | kein falscher Wert | **1 falscher, nicht erfüllt** | 0 falsche, 17 richtig, 4 enthalten, 1 offen |
-| eingebaute Fehler im Code | werden gefunden | 27 von 31 | 36 von 36 nach Ergänzung von Code und Tests |
+| eingebaute Fehler im Code | werden gefunden | 27 von 31 | 38 von 38 nach Ergänzung von Code und Tests |
 
 Die 904 Zellen enthalten absichtlich auch p-Werte, Mittelwerte und Regressionsgewichte aus Tabellen mit Korrelationen. Eine Enthaltung ist dort richtig. Gelesen wurden nur Korrelationszellen,
 das wurde über die Spaltennamen nachgesehen. In der einen vollständig gedruckten Matrix stimmten bei allen 45 Paaren beide Hälften überein.
@@ -34,7 +34,8 @@ ihn die neue Diagonalregel selbst; dieser Treffer ist also mit Hilfe entstanden 
 2. **Endnullen.** Eine längere Zahl mit Endnull gilt nicht mehr als angeklebte Fußnotenziffer.
 3. **Nummern in Klammern** vor dem Namen werden wie andere Nummern behandelt.
 4. **Begründung des Modells.** Enthält sich das Modell und zeigt seine Begründung auf eine Zelle (Koordinate oder zwei gedruckte Beschriftungen), an deren Kreuzung ein Wert steht, wird der Fall
-   `fraglich`. Vorher blieb das unbemerkt. Gebaut und geprüft nur an erfundenen Tabellen; ob es den bekannten Fall aus dem verbrauchten Satz erkannt hätte, wurde absichtlich nicht geprüft.
+   `fraglich`. Vorher blieb das unbemerkt. Beide Beschriftungen müssen zu je einer gefragten Variable passen. Zuerst genügte bei einer Koordinate eine; das hätte richtige
+   Enthaltungen, die eine Zelle in der Zeile von A zitieren, zum Fehlalarm gemacht (nachgebessert vor jedem Modellaufruf). Gebaut und geprüft nur an erfundenen Tabellen; ob es den bekannten Fall aus dem verbrauchten Satz erkannt hätte, wurde absichtlich nicht geprüft.
 
 ## „Fehlt“, obwohl gedruckt
 

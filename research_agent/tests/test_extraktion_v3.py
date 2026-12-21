@@ -219,8 +219,8 @@ LANG = ("tea consumption", "average reading speed per minute")
     ("Table 1, Row 2, Column 2 holds a coefficient, but not for this pair.", "fraglich"),
     ("See T1 R2 C2.", "fraglich"),
     ("The paper relates tea consumption to Speed, not to average reading speed.", "fraglich"),
-    ("See T1 R2 C3.", "fraglich"),                           # bei genannter Koordinate genuegt eine verwandte Variable
-    ("See T1 R3 C3.", "fraglich"),
+    ("See T1 R2 C3.", "enthalten"),                          # nur B passt, die Spalte ist eine fremde Variable
+    ("See T1 R3 C3.", "enthalten"),
     ("See T1 R3 C1.", "enthalten"),                          # keine Wertzelle
     ("See T9 R2 C2 and T1 R9 C9.", "enthalten"),
     ("Tea consumption is correlated with Mood only.", "enthalten"),
@@ -242,10 +242,19 @@ def test_begruendung_auf_leere_zelle_bleibt_enthaltung():
 def test_begruendung_auf_leere_spiegelzelle_und_auf_ein_fremdes_paar():
     d = dokument.lade(XML)
     d.tabellen = {"T1": UNTEN}
-    e = auswertung.lies(d, frei("not_reported", reason="T1 R2 C3 is empty."), "green tea", "reading fluency")
-    assert e["zustand"] == "fraglich" and e["kandidaten"][0]["zellen"] == [[3, 2]]
+    e = auswertung.lies(d, frei("not_reported", reason="T1 R3 C4 is empty."), "reading fluency", "low mood")
+    assert e["zustand"] == "fraglich" and e["kandidaten"][0]["zellen"] == [[4, 3]]
     for paar in (("reading fluency", "shoe size"), ("shoe size", "reading fluency")):
         assert auswertung.lies(d, frei("not_reported", reason="Only Reading and Mood are correlated."), *paar)["zustand"] == "enthalten"
+
+
+def test_richtige_enthaltung_mit_zitierter_zelle_der_anderen_variable_ist_kein_fehlalarm():
+    d = dokument.lade(XML)
+    d.tabellen = {"T1": UNTEN}
+    for grund in ("Table 1, Row 3, Column 2 relates Reading to Tea; perfectionism is not reported.", "T1 R4 C3 is Mood and Reading.", "Reading correlates with Tea and Mood only."):
+        for paar in (("reading fluency", "perfectionism"), ("perfectionism", "reading fluency")):
+            e = auswertung.lies(d, frei("not_reported", reason=grund), *paar)
+            assert (e["zustand"], e["kandidaten"]) == ("enthalten", []), grund
 
 
 def test_offen_wird_nie_gefuellt():
