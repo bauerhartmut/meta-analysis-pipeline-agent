@@ -43,3 +43,18 @@ def test_filter_medien():
 def test_vorrang():
     f = [{"gruppe": g, "effect_id": g} for g in ("F", "K2", "O", "K1")]
     assert waehle.beste(f)["gruppe"] == "K1" and waehle.beste(f[:3])["gruppe"] == "K2" and waehle.beste([f[0], f[2]])["gruppe"] == "O"
+
+
+def test_k2_ohne_bestandene_gegenprobe_verdraengt_nichts():
+    f = lambda p, g: {"pmcid": p, "datensatz": "x", "gruppe": g, "effect_id": p + g}
+    je = {f"PMC{i}": [f(f"PMC{i}", "K2")] for i in range(20)} | {f"PMC{i}": [f(f"PMC{i}", "K1")] for i in range(100, 103)} | {"PMC7": [f("PMC7", "K2"), f("PMC7", "F")]}
+    _, satz, u = waehle.stelle_zusammen(je, {"k1": [0, 100], "k2": [10, 100]})
+    assert not u["k2_gilt"] and u["anzahl"] == {"K1": 3, "F": 1} and len(satz) == 4
+    assert waehle.stelle_zusammen(je, {"k1": [0, 100], "k2": [0, 100]})[2]["anzahl"].get("K2", 0) > 0
+
+
+def test_verlagslinks_und_zeichen_vor_dem_namen():
+    l = holen.literatur("""<a><ref><surname>*Alten\u2010Stein</surname><year>2018</year></ref>
+<ref><mixed-citation>Doe K. (2019). Tea.<ext-link ext-link-type="doi" xmlns:x="u" x:href="10.1/a"/><ext-link ext-link-type="pmid" xmlns:x="u" x:href="77"/><ext-link ext-link-type="google-scholar" xmlns:x="u" x:href="title=Tea&amp;publication_year=2019"/></mixed-citation></ref></a>""")
+    assert l["altenstein|2018"] and holen.vergleich("alten-stein|2018") == "altenstein|2018"
+    assert l["doe|2019"] == [{"pmid": "77", "doi": "10.1/a", "titel": "Tea"}]

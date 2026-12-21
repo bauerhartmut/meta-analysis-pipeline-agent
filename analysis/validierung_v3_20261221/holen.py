@@ -34,23 +34,29 @@ def ascii_klein(t) -> str:
     return unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower().strip()
 
 
+def vergleich(k: str) -> str:
+    """Erstautor|Jahr ohne Binde-, Trenn- und Satzzeichen, weil Verlage sie verschieden setzen."""
+    return re.sub(r"[^a-z0-9|]", "", k)
+
+
 def literatur(xml: str) -> dict:
     """{Erstautor|Jahr: [Angaben]} der Literaturliste. Fehlen Felder, gelten Text und Suchlink des Verlags."""
     aus = defaultdict(list)
     for ref in ET.fromstring(xml).iter("ref"):
         text = " ".join("".join(ref.itertext()).split())
+        ziele = {v: next((w for k, w in e.attrib.items() if k.endswith("href")), "") for e in ref.iter("ext-link") if (v := e.get("ext-link-type")) in ("pmid", "doi")}
         links = [v for e in ref.iter() for k, v in e.attrib.items() if k.endswith("href")]
         such = next((urllib.parse.parse_qs(v, separator="&") for v in links if "publication_year=" in v), {})
         name, jahr, titel = (ref.find(".//" + f) for f in ("surname", "year", "article-title"))
         name = "".join(name.itertext()) if name is not None else re.sub(r"^[\d.\s]+", "", text)
         jahr = "".join(jahr.itertext()) if jahr is not None else such.get("publication_year", [""])[0]
         titel = "".join(titel.itertext()) if titel is not None else such.get("title", [""])[0]
-        ids = {i.get("pub-id-type"): (i.text or "").strip() for i in ref.iter("pub-id")}
+        ids = ziele | {i.get("pub-id-type"): (i.text or "").strip() for i in ref.iter("pub-id")}
         doi = ids.get("doi") or next((urllib.parse.unquote(v.split("doi.org/")[1]) for v in links if "doi.org/" in v), "")
         j = re.search(r"(?:19|20)\d\d", jahr)
-        erst = re.split(r"[\s,_&]", ascii_klein(name))[0]
+        erst = re.split(r"[\s,_&]", ascii_klein(name.lstrip("*† ")))[0]
         if j and erst:
-            aus[f"{erst}|{j[0]}"].append({"pmid": ids.get("pmid", ""), "doi": doi, "titel": titel})
+            aus[vergleich(f"{erst}|{j[0]}")].append({"pmid": ids.get("pmid", ""), "doi": doi, "titel": titel})
     return aus
 
 
@@ -80,7 +86,7 @@ def zuordnen():
         lit = {} if titel else literatur((HIER / "zwischenspeicher" / f"{s['meta']}.xml").read_text(encoding="utf-8"))
         for k in ds.zeilen(name, s, roh):
             f = dict.fromkeys(FELDER, "") | {"datensatz": name, "schluessel": hashlib.sha256(k.encode()).hexdigest()[:16]}
-            angaben = [{"titel": titel[k]}] if titel else lit.get(k, [])
+            angaben = [{"titel": titel[k]}] if titel else lit.get(vergleich(k), [])
             if len(angaben) != 1:
                 f["grund"] = "nicht in der Literaturliste" if not angaben else "Erstautor und Jahr treffen mehrere Arbeiten"
             else:

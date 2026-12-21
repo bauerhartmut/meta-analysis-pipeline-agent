@@ -23,3 +23,11 @@ neue Entscheidung; sie müsste vor einem weiteren Blick auf Ergebnisse festgeleg
   Kennungen, auch bloße Suchtreffer; das ist strenger als nötig. Die Liste bleibt lokal, ihre Prüfsumme steht in `volltexte.json`.
 - **Schwächen, die bleiben:** Ob eine Metaanalyse einen Wert umgerechnet hat, verraten nicht alle Dateien. Bei K bestätigt die gedruckte Zelle den Wert. „identity“ und „sport performance“ sind weite
   Bezeichnungen; passt die Beschriftung nicht eindeutig, entsteht kein K-Fall.
+
+## Änderungen nach dem Festlegen, vor dem Auswahllauf
+
+Bis hierhin wurde in keiner Teststudie eine Zelle gesucht.
+
+- **Reihenfolge der Schranken:** Besteht K2 die Gegenprobe nicht, fällt es jetzt vor Vorrang und Höchstzahlen weg. Vorher hätte ein später gestrichener K2-Fall einen K1-Fall verdrängen können.
+- **Zuordnung:** PMID und DOI aus den Verlagslinks der Literaturliste werden gelesen, Sternchen und besondere Bindestriche im Namen stören nicht mehr. Die Regel selbst ist gleich geblieben.
+- **Bekannte Grenze:** `gruppen.py` prüft F erst nach K2. Entfällt K2 ganz, wird eine solche Arbeit nicht mehr auf F geprüft. Das kann F verkleinern, nie vergrößern.

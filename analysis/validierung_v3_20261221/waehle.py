@@ -21,6 +21,15 @@ def beste(faelle: list) -> dict:
     return min(faelle, key=lambda f: (VORRANG[f["gruppe"]], regeln.rang(f)))
 
 
+def stelle_zusammen(je: dict, probe: dict):
+    """(alle geeigneten, Satz, Urteil). Besteht K2 die Gegenprobe nicht, faellt es vor Vorrang und Hoechstzahlen weg und verdraengt nichts."""
+    k2_gilt = urteil([], tuple(probe["k1"]), tuple(probe["k2"]))["k2_gilt"]
+    offen = [[f for f in faelle if k2_gilt or f["gruppe"] != "K2"] for faelle in je.values()]
+    alle = [beste(f) for f in offen if f]
+    satz = sorted(begrenze(alle), key=lambda f: f["pmcid"])
+    return alle, satz, urteil(satz, tuple(probe["k1"]), tuple(probe["k2"]))
+
+
 def main():
     stand = json.loads((HIER / "volltexte.json").read_text(encoding="utf-8"))
     alt = holen.genutzt()
@@ -48,11 +57,7 @@ def main():
                 if gruppe:
                     je[p].append({"pmcid": p, "datensatz": s["meta"], "gruppe": gruppe, "effect_id": e["effect_id"], "variable_a": s["a"], "variable_b": e["mass"], "stellen": " | ".join(regeln.basis.ort_text(o) for o in e["stellen"])})
         liste.append({**z, "gruppe": gruppe, "grund": grund})
-    alle = [beste(f) for f in je.values()]
-    satz = sorted(begrenze(alle), key=lambda f: f["pmcid"])
-    u = urteil(satz, tuple(probe["k1"]), tuple(probe["k2"]))
-    if not u["k2_gilt"]:
-        satz = [f for f in satz if f["gruppe"] != "K2"]
+    alle, satz, u = stelle_zusammen(je, probe)
     aus = {"geeignet_vor_hoechstzahlen": dict(Counter(f["gruppe"] for f in alle)), "je_metaanalyse": {m: dict(Counter(f["gruppe"] for f in alle if f["datensatz"] == m)) for m in sorted({f["datensatz"] for f in alle})},
            "gegenprobe": probe, "gruende": dict(Counter(z["grund"] for z in liste if z["grund"]).most_common()), **u}
     ds.suche.schreib("auswahl.json", aus)
