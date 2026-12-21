@@ -1,0 +1,45 @@
+"""Zuordnung, Zeilenfilter und Vorrang an erfundenen Angaben. Ohne Netz und ohne die echten Dateien."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import datensaetze as ds
+import holen
+import waehle
+
+LIT = """<a><ref><surname>Mül­ler</surname><year>2012</year><article-title>Tea and speed</article-title><pub-id pub-id-type="pmid">1</pub-id></ref>
+<ref><mixed-citation>Smith J., Doe K. (2015). Running. <ext-link xmlns:x="u" x:href="title=Running far&amp;author=J. Smith&amp;publication_year=2015&amp;"/></mixed-citation></ref>
+<ref><surname>Lee</surname><year>2010a</year></ref><ref><surname>Lee</surname><year>2010b</year></ref></a>"""
+
+
+def test_literatur():
+    l = holen.literatur(LIT.replace("­", ""))
+    assert l["muller|2012"][0]["pmid"] == "1" and l["smith|2015"][0]["titel"] == "Running far" and len(l["lee|2010"]) == 2
+
+
+def test_jede_metaanalyse_hat_genau_eine_entscheidung():
+    assert not {s["meta"] for s in ds.SAETZE.values()} & set(ds.ABGELEHNT) and all(ds.ABGELEHNT.values())
+
+
+def test_a_wird_von_seinem_muster_erkannt_und_ist_kein_teilmass():
+    import re
+    for n, s in ds.SAETZE.items():
+        assert re.search(s["muster"], s["a"]), n
+        assert not re.search(s["teil"], s["a"]), n
+
+
+def test_zitat_titel():
+    assert ds.zitat_titel("Berger, J., & Menon, G. (2014). When it rains. Journal, 1, 2.") == "When it rains"
+
+
+def test_filter_medien():
+    z = {"title": "Tea time", "ri": "0.31", "ni": "50", "contact": "", "description": "correlation between social media use and depression."}
+    s = ds.SAETZE["medien"]
+    assert len(ds.zeilen("medien", s, [z])) == 1
+    for anders in ({"contact": "coefficient provided upon request"}, {"description": "time on instagram"}, {"ri": "1.2"}, {"ri": "NA"}):
+        assert not ds.zeilen("medien", s, [{**z, **anders}])
+
+
+def test_vorrang():
+    f = [{"gruppe": g, "effect_id": g} for g in ("F", "K2", "O", "K1")]
+    assert waehle.beste(f)["gruppe"] == "K1" and waehle.beste(f[:3])["gruppe"] == "K2" and waehle.beste([f[0], f[2]])["gruppe"] == "O"

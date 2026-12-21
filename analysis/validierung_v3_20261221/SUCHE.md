@@ -1,0 +1,25 @@
+# Suche: Verlauf und Auswahl der Datensätze
+
+Festgehalten **vor dem Abruf der Volltexte** der Teststudien. Kein Modellaufruf. Regeln und Schranken aus [REGELN.md](REGELN.md) sind unverändert.
+
+| Schritt | Ergebnis |
+|---|---|
+| gefundene Metaanalysen | 354 |
+| Volltext geladen | 236; bei 118 antwortete der Server dreimal nicht (überwiegend HTTP 500 und 503) |
+| davon mit Datendateien | 115 mit 630 Dateien, 592 verschiedene; 87 weitere Abrufe scheiterten (meist gelöschte oder nicht öffentliche Ablagen) |
+| Datei mit Korrelationsspalte und Angabe der Arbeit | 22 Metaanalysen |
+| aufgenommen | 11 Metaanalysen, Spalten und Suchwörter in `datensaetze.py` |
+| abgelehnt | 11 Metaanalysen, je ein Grund in `datensaetze.py` (`ABGELEHNT`) |
+
+**Die 118 Ausfälle gelten nach den Regeln als „nicht gelaufen“ und werden nicht nachgeholt.** Das ist ein Drittel der Suche. Ob ein zweiter Durchgang über genau diese 118 erlaubt wird, wäre eine
+neue Entscheidung; sie müsste vor einem weiteren Blick auf Ergebnisse festgelegt werden.
+
+## Festlegungen vor dem Abruf
+
+- **Zuordnung:** Titel, wo die Datei einen nennt. Sonst Erstautor und Jahr, wenn sie in der Literaturliste der Metaanalyse genau eine Arbeit treffen; dann PMID, DOI oder gleicher Titel in Europe PMC.
+- **Mehrere Variablen A je Metaanalyse** (etwa Sport und Empathie) zählen für die Höchstzahlen als ein Datensatz. Je Arbeit bleibt eine Frage: K1 vor K2 vor O vor F, dann die kleinste SHA-256.
+- **Weggelassene Zeilen:** umgerechnete Werte, Werte auf Anfrage bei den Autoren, spätere Messzeitpunkte, Teilmaße und Empathie-Zeilen mit genau 0 (oft Platzhalter für „nicht signifikant“).
+- **Schon benutzt** ist jede Arbeit, deren PMCID irgendwo im Repo steht: in Dateinamen überall, in Inhalten ohne die Volltexte selbst (deren Literaturlisten zählen nicht). Das sind 15.412
+  Kennungen, auch bloße Suchtreffer; das ist strenger als nötig. Die Liste bleibt lokal, ihre Prüfsumme steht in `volltexte.json`.
+- **Schwächen, die bleiben:** Ob eine Metaanalyse einen Wert umgerechnet hat, verraten nicht alle Dateien. Bei K bestätigt die gedruckte Zelle den Wert. „identity“ und „sport performance“ sind weite
+  Bezeichnungen; passt die Beschriftung nicht eindeutig, entsteht kein K-Fall.
