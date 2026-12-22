@@ -42,3 +42,13 @@ Die leere Zeile zählt mit, wenn ihre Nummer oder ihr Name auch eine Spalte bene
 - Probe an 1.073 verbrauchten Arbeiten: 168 statt 162 bestätigt, 6 verloren, 9 von 22.168 Gegenproben schlagen an.
 - Geänderte Namenszuordnungen (`probe_namen.py`): Der neue Leser passt in den durchgesehenen Fällen besser zu den Namen der Datenspalten.
 - 74 von 75 Referenzen des ersten Satzes bestätigt er ebenfalls; die Tabelle der letzten (PMC5880346) liest er nicht.
+
+## Zweiter Nachtrag vom 2026-12-22, vor dem ersten Modellaufruf: mehr Vorrat
+
+Der Vorrat wird knapp. PLOS ONE ergab 77 brauchbare Kandidaten, davon 73 nach der Durchsicht. Von 254 geladenen Arbeiten anderer Zeitschriften sind nur 7 brauchbar. Hochgerechnet ergibt das etwa 87 Fälle.
+Das reicht für das Minimum, aber schon ein falscher Wert würde das Fehlerziel unerreichbar machen (nötig: 93 ausgegebene Werte bei einem Fehler).
+
+- **Dazu kommt eine dritte Suche:** dieselben Datenhinweise, andere Wörter für Korrelationen (`ABFRAGEN2` in `quelle.py`), Reihenfolge nach demselben Hash.
+- **Alles Übrige bleibt gleich:** Leser, Auswahl, Bestätigung durch Rohdaten, Ziel 110, Mindestzahl 75. Der dritte Vorrat wird in Blöcken geladen, bis 125 brauchbare Kandidaten vorliegen oder er erschöpft ist.
+- **Folge:** Der Anteil von PLOS ONE steigt voraussichtlich deutlich über die angestrebten 60 %. Das wird im Ergebnis genannt; über andere Verlage sagt der Satz entsprechend wenig.
+- Reihenfolge der Auswahl: andere Zeitschriften zuerst, dann PLOS ONE nach Hash über alle Vorräte.

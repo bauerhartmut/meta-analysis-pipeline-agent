@@ -26,6 +26,9 @@ KORR = '("correlation matrix" OR "bivariate correlations" OR "Pearson correlatio
 FELD = '(questionnaire OR scale OR inventory)'
 GRUND = "OPEN_ACCESS:y AND IN_EPMC:y AND HAS_SUPPL:y"
 ABFRAGEN = [f"{GRUND} AND {DATEN} AND {KORR} NOT {FELD}", f"{GRUND} AND {DATEN2} AND {KORR} NOT {DATEN}"]
+KORR2 = '("correlation analysis" OR "correlation coefficients" OR "Pearson correlation" OR "Spearman correlation" OR "correlations of" OR "inter-correlations" OR "correlation table")'
+JAHRE = [(2006, 2015), (2016, 2017), (2018, 2018), (2019, 2019), (2020, 2020), (2021, 2021), (2022, 2022), (2023, 2023), (2024, 2024), (2025, 2026)]
+ABFRAGEN2 = [f"{GRUND} AND {DATEN} AND {KORR2} NOT {KORR} AND FIRST_PDATE:[{a}-01-01 TO {b}-12-31]" for a, b in JAHRE]          # Nachtrag in REGELN.md: nur mehr Vorrat, gleiche Auswahl
 ENDUNG = re.compile(r"(?i)\.(sav|zsav|dta|csv|tsv|xlsx)$")
 MAX = 15_000_000
 
@@ -81,6 +84,36 @@ def suche():
     (ZW / "titel.json").write_text(json.dumps({p: titel.get(p, {}) for p in neu}, ensure_ascii=False), encoding="utf-8")
     (HIER / "suche.json").write_text(json.dumps({"abfragen": protokoll, "aus_alter_suche": len(set(a[6120:])), "gesperrt_getroffen": len(set(alle) & gesperrt), "ohne_plos_one": sum(not ist_one(p) for p in neu), "reihenfolge": neu}, indent=0), encoding="utf-8", newline="\n")
     print("neu:", len(neu), "davon nicht PLOS ONE:", sum(not ist_one(p) for p in neu), "gesperrt getroffen:", len(set(alle) & gesperrt))
+
+
+def suche2():
+    """Dritter Vorrat nach dem Nachtrag in REGELN.md. Ergebnis in suche2.json, eigene Reihenfolge nach demselben Hash."""
+    def eine(q):
+        marke, treffer, n = "*", {}, 0
+        while True:
+            b, g = hole(EPMC + "search?" + urllib.parse.urlencode({"query": q, "format": "json", "pageSize": 1000, "cursorMark": marke}))
+            if b is None:
+                sys.exit(f"Suche gescheitert: {g}")
+            x = json.loads(b)
+            r = x["resultList"]["result"]
+            n += len(r)
+            treffer.update({y["pmcid"]: {"titel": y.get("title", ""), "zeitschrift": y.get("journalTitle", ""), "jahr": y.get("pubYear", "")} for y in r if y.get("pmcid")})
+            if len(r) < 1000 or x.get("nextCursorMark") in (None, marke):
+                return treffer, {"abfrage": q, "treffer": x["hitCount"], "geladen": n}
+            marke = x["nextCursorMark"]
+    alle, protokoll = {}, []
+    with ThreadPoolExecutor(4) as e:
+        for treffer, p in e.map(eine, ABFRAGEN2):
+            alle.update(treffer)
+            protokoll.append(p)
+            print(p["treffer"], p["geladen"], flush=True)
+    a = json.loads((ALT / "suche.json").read_text())["reihenfolge"]
+    weg = set(json.loads((ALT / "zwischenspeicher/bekannt.json").read_text())) | set(a) | set(json.loads((HIER / "suche.json").read_text())["reihenfolge"])
+    neu = sorted(set(alle) - weg, key=lambda p: hashlib.sha256(("satz2:" + p).encode()).hexdigest())
+    titel = json.loads((ZW / "titel.json").read_text(encoding="utf-8"))
+    (ZW / "titel.json").write_text(json.dumps({**titel, **{p: alle[p] for p in neu}}, ensure_ascii=False), encoding="utf-8")
+    (HIER / "suche2.json").write_text(json.dumps({"abfragen": protokoll, "reihenfolge": neu}, indent=0), encoding="utf-8", newline="\n")
+    print(sum(p["treffer"] for p in protokoll), "Treffer, neu:", len(neu), "nicht PLOS ONE:", sum(alle[p]["zeitschrift"].lower() != "plos one" for p in neu))
 
 
 PLOS = {"pone": "plosone", "pcbi": "ploscompbiol", "pntd": "plosntds", "pgen": "plosgenetics", "pbio": "plosbiology", "ppat": "plospathogens", "pmed": "plosmedicine"}
@@ -184,10 +217,10 @@ def vorauswahl(p):
     return {"stufe": "weiter"} if DATEIVERWEIS.search(t) else {"stufe": "keine Datendatei verlinkt"}
 
 
-def haupt(anfang, anzahl, name):
+def haupt(anfang, anzahl, name, liste="suche.json"):
     from collections import Counter
     sys.path.insert(0, str(HIER))
-    ids = json.loads((HIER / "suche.json").read_text())["reihenfolge"][anfang:anfang + anzahl]
+    ids = json.loads((HIER / liste).read_text())["reihenfolge"][anfang:anfang + anzahl]
     buendel(ids)
     with ProcessPoolExecutor(6) as e:
         aus = dict(zip(ids, e.map(vorauswahl, ids, chunksize=50)))
@@ -211,4 +244,4 @@ def haupt(anfang, anzahl, name):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    suche() if a == ["suche"] else haupt(int(a[1]), int(a[2]), a[3])
+    suche() if a == ["suche"] else suche2() if a == ["suche2"] else haupt(int(a[1]), int(a[2]), *a[3:])
