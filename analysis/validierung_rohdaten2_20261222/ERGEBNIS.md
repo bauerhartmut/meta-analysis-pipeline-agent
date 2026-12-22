@@ -30,15 +30,14 @@ Der Code vermerkte dazu `zuordnung: unbelegt` (kein gemeinsames Wort zwischen Fr
 
 | Ursache | Fälle |
 |---|---|
-| **Modell nennt die richtige Zelle, Code liest sie nicht** | **20** |
-| – Zeile und Spalte nicht zusammengebracht, meist nummerierte Spalten | 15 |
+| **Modell nennt die richtige Zelle, Code liest sie nicht** | **21** |
+| – Zeile und Spalte nicht zusammengebracht, meist nummerierte Spalten | 16 |
 | – Zelleninhalt nicht eindeutig (2) oder zu viele Nachkommastellen (1) | 3 |
 | – Fehlalarm: andere Beschriftung passe besser | 2 |
 | Antwort war kein lesbares JSON (`technisch`) | 2 |
 | Modell enthält sich zu Unrecht | 2 |
-| Zelle nicht gefunden und Antwort beschädigt | 1 |
 
-Keine der Rückfragen hat ein Ergebnis verbessert.
+Keine der 19 Rückfragen hat ein Ergebnis verbessert; eine Antwort darauf war beschädigt, dort zählt die erste.
 
 ## Nebenfrage: Hilft die Codeänderung?
 
