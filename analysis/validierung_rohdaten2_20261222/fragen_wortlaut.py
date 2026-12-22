@@ -141,7 +141,7 @@ VERWORFEN = {
 }
 
 # Die Frage gilt einem Teilmass eines Messinstruments, nicht dessen Gesamtwert.
-TEILMASS = {"PMC8007006", "PMC12121734", "PMC8297779", "PMC11111060", "PMC11093304", "PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
+TEILMASS = {"PMC9286236", "PMC8007006", "PMC12121734", "PMC8297779", "PMC11111060", "PMC11093304", "PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
             "PMC4524595", "PMC6372146", "PMC5302826", "PMC10986941", "PMC12510578", "PMC4580478", "PMC11166278", "PMC12503328", "PMC12463242", "PMC9199960", "PMC12324111", "PMC5955507"}
 
 # Ohne Wert, nach Hash; F zuerst aus anderen Zeitschriften (Obergrenze 60 % je Zeitschrift). B steht in den Kandidaten.
@@ -155,4 +155,11 @@ F = {
     "PMC11585290": "cephalic vein diameter", "PMC12053031": "depression", "PMC6743768": "plasma phospholipid arachidonic acid", "PMC4860298": "persistence",
     "PMC7574440": "ADOS-2 total score", "PMC10622992": "PSRC1 expression", "PMC13870875": "psychological resources", "PMC12948122": "ANG2 level",
     "PMC9360028": "nightmare frequency", "PMC10183160": "reward dependence", "PMC10574102": "abundance of Veillonella rogosae", "PMC8034340": "biomass", "PMC7161572": "Chao index"}
-OF_VERWORFEN = "Einzelitem, Zeitpunkt, Gruppe, Veraenderungswert, Alter steht doch in einer Koeffiziententabelle (PMC4981349) oder unklare Beschriftung"
+# Uebergangen bis zum letzten gewaehlten Fall der Reihenfolge, mit Grund.
+OF_VERWORFEN = {
+    "PMC10044293": "Alter von Bullen und Dosis eines Zusatzes: kein Messwertpaar", "PMC6457549": "Veraenderungswert", "PMC4981349": "Alter steht in einer Koeffiziententabelle, Regel O verletzt",
+    "PMC8699986": "Einzelitem, Differenzwert", "PMC11753638": "Begriffe sind die Einheit, nicht Personen", "PMC8906630": "mehrere Zeitpunkte", "PMC7793267": "Einzelitem",
+    "PMC8231338": "unklare Beschriftung", "PMC6542545": "Zeitpunkt", "PMC5460877": "Datensatzname", "PMC7713599": "p-Wert statt Variable", "PMC10337976": "unklare Beschriftung", "PMC4627092": "Molekuelname, keine Variable",
+    "PMC10362852": "unklare Beschriftung", "PMC12409112": "unklare Beschriftung", "PMC11430163": "getrennt nach Geschlecht", "PMC10679809": "Modellname", "PMC5825170": "Modellname", "PMC11116945": "Gruppe",
+    "PMC8443064": "Modellname", "PMC13429103": "Gruppenvergleich", "PMC6395004": "unklare Beschriftung", "PMC11610465": "Formel statt Name", "PMC7998379": "Gruppe", "PMC7704055": "Modellgroesse, unklare Beschriftung",
+    "PMC6819437": "unklare Beschriftung", "PMC8256811": "Genname, unklare Bezugsgroesse", "PMC9864122": "Einzelitem", "PMC10994486": "Gruppe", "PMC3022652": "Datensatzname"}

@@ -790,7 +790,7 @@
    "Social Satisfaction",
    "Stress"
   ],
-  "teilmass": false,
+  "teilmass": true,
   "plos_one": true,
   "art_nachgerechnet": "spearman",
   "beweis_bit": 133.8,
