@@ -1,7 +1,7 @@
 # Ergebnis: Version 3 gegen Version 3 mit Skill auf 100 ungesehenen Studien
 
 Lauf vom 2026-12-22 nach [PLAN.md](PLAN.md), ein Durchgang, ein Modell (`gwdg/qwen3.5-397b-a17b`), Versionen und Auswertung unverändert seit vor dem Lauf. 200 Antworten und 14 Rückfragen, alle beantwortet;
-drei Anfragen scheiterten zuerst mit HTTP 502 und wurden je einmal wiederholt. Eine Antwort der ersten Runde und eine Rückfrage waren abgeschnitten.
+drei Anfragen scheiterten zuerst mit HTTP 502, drei wurden zuerst mit HTTP 429 (zu viele Anfragen) nicht angenommen; alle sechs wurden danach beantwortet. Eine Antwort der ersten Runde und eine Rückfrage waren abgeschnitten.
 
 ## Hauptergebnis
 
@@ -16,9 +16,10 @@ drei Anfragen scheiterten zuerst mit HTTP 502 und wurden je einmal wiederholt. E
 | **richtig zusammen (100)** | **71** | **85** |
 
 - **Das Fehlerziel ist erreicht, knapp:** Obergrenze 4,9 % bei verlangten 5 %. Ein einziger falscher Wert hätte es verfehlt.
-- **Der Skill ist nachgewiesen besser:** 17 Fälle nur mit Skill richtig, 3 nur ohne, McNemar p = 0,003, und nicht mehr falsche Werte.
-- Gesamtwerte: 33 gegen 34 von 42. Teilmaße: 21 gegen 26 von 33. Der Gewinn beim Finden liegt vor allem bei Teilmaßen.
-- **Vor** der Rückfrage hatte der Skill 84 richtig und 0 von 59 falsch. Die Rückfrage half in 1 von 13 gewerteten Fällen und schadete nie.
+- **Insgesamt ist der Skill nachweisbar besser:** 17 Fälle nur mit Skill richtig, 3 nur ohne, McNemar p = 0,003, und nicht mehr falsche Werte. 8 der 17 sind richtige Enthaltungen.
+- **Beim Finden allein ist der Vorsprung nicht gesichert:** 9 gegen 3 Fälle, p = 0,15 (nach dem Lauf zusätzlich gerechnet).
+- Gesamtwerte: 33 gegen 34 von 42. Teilmaße: 21 gegen 26 von 33. Der Unterschied beim Finden liegt vor allem bei Teilmaßen.
+- **Vor** der Rückfrage hatte der Skill 84 richtig und 0 von 59 falsch. Von 14 Rückfragen half eine (PMC8516302), keine schadete; 13 zählen, die vierzehnte (PMC11864526) wurde abgeschnitten.
 
 ## Die neun falschen Werte der Version 3, am Text angesehen
 
@@ -27,7 +28,17 @@ drei Anfragen scheiterten zuerst mit HTTP 502 und wurden je einmal wiederholt. E
 - **PMC7735630: Fehler in unserem Satz.** Die Arbeit druckt das Paar für zwei Teilstudien; mein Doppel-Check übersah es wegen eines Tippfehlers in der Tabelle („Family Sizie“). Version 3 nannte den Wert der
   ersten Studie, der Skill enthielt sich zu Recht und nannte beide Werte.
 
-**Bereinigt um diesen Fall, neben dem Hauptergebnis:** Version 3 mit 8 falschen von 62, Skill mit 0 von 60; gefunden 54 und 60 von 74. Am Urteil ändert sich nichts.
+## Fehler im Satz
+
+Zwei der 75 Fragen waren nicht eindeutig; beide hat das Modell mit Skill offengelassen:
+
+- **PMC7735630:** zwei Teilstudien, siehe oben.
+- **PMC8274863:** Ich fragte nach der „Wirksamkeit“ der Neubewertung, die Tabelle druckt laut Anmerkung aber die mittlere Belastung. Die Enthaltung war berechtigt.
+
+**Bereinigt, neben dem Hauptergebnis:** Version 3 mit 8 falschen von 62, Skill mit 0 von 60; gefunden 54 und 60 von 73. Am Urteil ändert sich nichts.
+
+Nachprüfung nach dem Lauf: Alle Tabellen der 75 Arbeiten wurden tippfehlertolerant nach beiden Beschriftungen durchsucht. Außer PMC7735630 fand sich ein zweiter Koeffizient nur in PMC13436728
+(0,551 in der Tabelle zur Diskriminanzvalidität, .539 in der eigentlichen Korrelationstabelle). Beide Fassungen nannten den Wert der Korrelationstabelle; der Fall bleibt.
 
 ## Warum dem Skill 15 Werte fehlen
 
@@ -35,10 +46,13 @@ drei Anfragen scheiterten zuerst mit HTTP 502 und wurden je einmal wiederholt. E
 |---|---|
 | Modell nannte beide Beschriftungen richtig, **der Code fand die Zelle nicht** (leere Spiegelzelle, Fußnotenziffer, nummerierte oder doppelte Spalten, Spalten ohne Kopf) | 7: PMC10038312, PMC11198856, PMC6336322, PMC13160334, PMC9621443, PMC9013477, PMC9477296 |
 | Modell nannte beide Beschriftungen richtig, **die Zuordnungsprüfung schlug falsch an** | 4: PMC13674726, PMC7098388, PMC12129150, PMC11864526 |
-| Modell enthielt sich | 3: PMC5894964, PMC7665789 (Anweisung verlangt Gesamtwerte), PMC8274863 |
-| Frage mehrdeutig (siehe oben) | 1: PMC7735630 |
+| Modell enthielt sich, weil die Anweisung Gesamtwerte verlangt | 2: PMC5894964, PMC7665789 |
+| Frage nicht eindeutig (siehe oben) | 2: PMC7735630, PMC8274863 |
 
-**11 der 15 sind Grenzen im Code.** Die Zuordnungsprüfung hat auch in diesem Lauf keinen falschen Wert abgefangen, aber vier richtige blockiert.
+**11 der 15 sind Grenzen im Code.**
+
+**Die Zuordnungsprüfung hat genutzt und geschadet.** In PMC8516302 stoppte sie den falschen Wert −0,72, die Rückfrage führte dann zum richtigen −0,62. Dafür blockierte sie vier richtige Werte. Ohne sie wäre in der
+ersten Antwort 1 von 64 Werten falsch gewesen und das Fehlerziel verfehlt. Sie gehört deshalb verfeinert, nicht abgeschaltet.
 
 ## Was das Ergebnis nicht sagt
 

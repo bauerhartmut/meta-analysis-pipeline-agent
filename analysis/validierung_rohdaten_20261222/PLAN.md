@@ -41,3 +41,7 @@ verdeckt, kein Modell gefragt. Kein Zeilenversatz, kein widersprechender Zweitwe
 
 Es rücken die nächsten nach Hash nach. Dazu kommt die Kennzeichnung `teilmass`: Die Anweisung der Version 3 verlangt Gesamtwerte; bei Fragen nach einem Teilmaß kann sie zur Enthaltung führen.
 Die Fundquote wird deshalb zusätzlich getrennt ausgewiesen. **Hauptmaß bleiben alle 75.**
+
+## Nachtrag nach dem Lauf (2026-12-22)
+
+„Kein widersprechender Zweitwert“ oben war zu weit gefasst: Vor dem Lauf wurden nur Sätze durchsucht, nicht die übrigen Tabellen. PMC7735630 druckt das Paar in zwei Tabellen. Einzelheiten in [ERGEBNIS.md](ERGEBNIS.md).
