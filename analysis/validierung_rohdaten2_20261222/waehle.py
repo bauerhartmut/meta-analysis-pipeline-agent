@@ -1,5 +1,6 @@
-"""Auswahl nach REGELN.md. `python -I waehle.py kandidaten NAME` schreibt Kandidaten ohne Werte fuer den Wortlaut der Fragen (lokal);
-der Wert steht getrennt in zwischenspeicher/werte_NAME.json. Kein Code der Version 1, 2, 3 oder v3s."""
+"""Auswahl nach REGELN.md. `python waehle.py kandidaten NAME ..` schreibt Kandidaten ohne Werte fuer den Wortlaut der Fragen (lokal);
+der Wert steht getrennt in zwischenspeicher/werte.json. Kein Code der Version 1, 2, 3 oder v3s."""
+import difflib
 import hashlib
 import json
 import re
@@ -62,6 +63,39 @@ def stellen(namen, xml):
     return aus
 
 
+def _kern(t):
+    return re.sub(r"[^a-z]", "", re.sub(r"\(.*?\)", "", t.lower())) or re.sub(r"[^a-z0-9]", "", t.lower())
+
+
+def aehnlich(a, b):
+    """Derselbe Name, auch mit Tippfehler."""
+    a, b = _kern(a), _kern(b)
+    return bool(a and b) and (a == b or min(len(a), len(b)) > 4 and difflib.SequenceMatcher(None, a, b).ratio() > .85)
+
+
+def doppelt_gedruckt(xml, tabelle, a, b):
+    """Kennungen anderer Tabellen (oder "mehrfach" in derselben), die beide Namen und Korrelationen drucken."""
+    aus = []
+    for w in (x for x in ET.fromstring(xml).iter() if matrix.lokal(x) == "table-wrap"):
+        g = [z for t in w.iter() if matrix.lokal(t) == "table" for z in matrix.gitter(t)]
+        if not re.search(r"(?i)correl|pearson|spearman|zero.order", matrix.text(w)):
+            continue
+        za, zb = [sum(any(aehnlich(sauber(c), n) for c in z[:2]) for z in g) for n in (a, b)]
+        ka, kb = [any(aehnlich(sauber(c), n) for z in g[:3] for c in z) for n in (a, b)]
+        if (w.get("id") or "") != tabelle:
+            if (za or ka) and (zb or kb) and sum(matrix.koeffizient(c) is not None for z in g for c in z) >= 6:
+                aus.append(w.get("id") or "?")
+        elif za > 1 or zb > 1:
+            aus.append("mehrfach")
+    return aus
+
+
+def anmerkung(xml, tabelle):
+    for w in (x for x in ET.fromstring(xml).iter() if matrix.lokal(x) == "table-wrap" and (x.get("id") or "") == tabelle):
+        return re.sub(r"\d*\.\d+", "#", " ".join(matrix.text(k) for k in w if matrix.lokal(k) == "table-wrap-foot"))[:700]
+    return ""
+
+
 def k1(x):
     p, b = x["pmcid"], x["bestes"]
     aus = {"pmcid": p, "gruppe": "K1", "grund": ""}
@@ -100,8 +134,12 @@ def k1(x):
     if not paare:
         return {**aus, "grund": "kein zulaessiges Paar"}
     _, i, j, wert = min(paare)
+    zweit = doppelt_gedruckt(xml, t["tabelle"], n[i], n[j])
+    if "mehrfach" in zweit:
+        return {**aus, "grund": "Name steht mehrfach in der Tabelle"}
     sp = {v: (namen[gut[zu[v]]], b["texte"].get(str(v), "")) for v in (i, j)}
     return {**aus, "a": n[i], "b": n[j], "daten_a": sp[i], "daten_b": sp[j], "titel_tabelle": t["titel"][:200], "tabelle": t["tabelle"], "stellen": stellen((n[i], n[j]), xml), "alle": [sauber(y)[:50] for y in t["namen"]],
+            "zweite_tabelle": zweit, "anmerkung": anmerkung(xml, t["tabelle"]), "spalten": [[n[v], str(namen[gut[zu[v]]])[:40], str(b["texte"].get(str(v), ""))[:40]] for v in sorted(zu)],
             "wert": wert, "bit": b["bit"], "art": b["art"], "sha256": b["sha256"], "paare": len(paare)}
 
 
@@ -149,14 +187,14 @@ def kandidaten(*namen):
     ab = [x for n in namen for x in json.loads((ZW / f"abgleich_{n}.json").read_text(encoding="utf-8"))]
     ruf = {p: x for n in namen for p, x in json.loads((HIER / f"abruf_{n}.json").read_text()).items()}
     best = {x["pmcid"] for x in ab if x["stufe"] == "bestaetigt"}
-    rest = sorted((p for p, x in ruf.items() if x["stufe"] in ("Datendatei", "keine Datendatei", "keine Datendatei verlinkt") and p not in best), key=lambda p: sha("haupt:" + p))[:400]
+    rest = sorted((p for p, x in ruf.items() if x["stufe"] in ("Datendatei", "keine Datendatei", "keine Datendatei verlinkt") and p not in best), key=lambda p: sha("satz2:" + p))[:400]
     with ProcessPoolExecutor(6) as e:
         k = list(e.map(k1_sicher, [x for x in ab if x["pmcid"] in best]))
         o = list(e.map(ohne_sicher, rest, chunksize=8))
-    k.sort(key=lambda x: sha("haupt:" + x["pmcid"]))
+    k.sort(key=lambda x: sha("satz2:" + x["pmcid"]))
     werte = {x["pmcid"]: {f: x.pop(f) for f in ("wert", "bit", "art", "sha256", "paare")} for x in k if x.get("wert")}
-    (ZW / f"kandidaten_{namen[0]}.json").write_text(json.dumps({"K1": k, "OF": o}, ensure_ascii=False, indent=0), encoding="utf-8")
-    (ZW / f"werte_{namen[0]}.json").write_text(json.dumps(werte, indent=0), encoding="utf-8")
+    (ZW / "kandidaten.json").write_text(json.dumps({"K1": k, "OF": o}, ensure_ascii=False, indent=0), encoding="utf-8")
+    (ZW / "werte.json").write_text(json.dumps(werte, indent=0), encoding="utf-8")
     print("bestaetigt:", len(k), "| K1 brauchbar:", len(werte), "|", Counter(x["grund"] for x in k if x["grund"]))
     print("ohne Wert:", Counter(x["gruppe"] or x["grund"] for x in o))
 

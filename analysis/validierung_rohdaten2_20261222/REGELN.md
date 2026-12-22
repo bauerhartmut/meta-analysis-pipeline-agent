@@ -32,3 +32,13 @@ Verworfen wird nur wegen falscher Referenz oder mehrdeutiger Frage, nie wegen Sc
 ## Grenzen
 
 Wie im ersten Satz: nur Matrizen, die mein Leser versteht und deren Rohdaten beiliegen; keine Werte nur im Fließtext; Fragen von einer KI formuliert; kein Vergleich mit Menschen. Ältere Excel-Dateien (`.xls`) kann der Leser nicht öffnen.
+
+## Nachtrag vom 2026-12-22, vor dem ersten Modellaufruf und vor dem Formulieren der Fragen
+
+Beim Zählen des ersten Blocks fiel auf, dass der Leser untere Dreiecke mit leerer erster Zeile fälschlich als „zwei Dreiecke mit verschiedenen Werten“ aussortiert. Er überging die erste Variable. Berichtigt in `matrix.py`:
+Die leere Zeile zählt mit, wenn ihre Nummer oder ihr Name auch eine Spalte benennt. Eine benannte Spalte ohne eigene Zeile wird eine eigene Variable statt nach der Reihenfolge zugeordnet.
+
+- Anlass war der Aussortierungsgrund, nicht eine Lesung von v3s. Keine Regel der Auswahl ist geändert.
+- Probe an 1.073 verbrauchten Arbeiten: 168 statt 162 bestätigt, 6 verloren, 9 von 22.168 Gegenproben schlagen an.
+- Geänderte Namenszuordnungen (`probe_namen.py`): Der neue Leser passt in den durchgesehenen Fällen besser zu den Namen der Datenspalten.
+- 74 von 75 Referenzen des ersten Satzes bestätigt er ebenfalls; die Tabelle der letzten (PMC5880346) liest er nicht.

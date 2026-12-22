@@ -119,7 +119,14 @@ def eine(g: list, koepfe: int = 0):
         erste = koepfe
     kopf = [" ".join(dict.fromkeys(z[s] for z in g[:erste] if z[s])) for s in range(len(g[0]))]
     letzter = [next((z[s] for z in reversed(g[:erste]) if z[s]), "") for s in range(len(g[0]))]
-    zeilen = [z for z in g[erste:] if any(c for c in z[1:]) and not UNTERZEILE.match(z[1]) and not (len(set(z)) == 1)]
+    # Die erste Variable eines unteren Dreiecks hat oft eine leere Zeile. Sie zaehlt nur, wenn ihre Nummer oder ihr Name auch eine Spalte benennt.
+    leere = next((z for z in reversed(g[max(1, erste - 2):erste + 1]) if z[0] and not any(z[1:])), None)
+    if leere is not None and not (nummer(leere[0]) == 1 and any(nummer(c) == 1 for c in letzter[1:] + kopf[1:]) or norm(leere[0]) and norm(leere[0]) in {norm(c) for c in letzter[1:]}):
+        leere = None
+    if leere is not None and not any(z is leere for z in g[erste:]):
+        erste = next(i for i, z in enumerate(g) if z is leere)
+        kopf = [" ".join(dict.fromkeys(z[s] for z in g[:erste] if z[s])) for s in range(len(g[0]))]
+    zeilen = [z for z in g[erste:] if (z is leere or any(c for c in z[1:])) and not UNTERZEILE.match(z[1]) and not (len(set(z)) == 1)]
     namensspalte = 0
     if zeilen and all(re.fullmatch(r"\W*\d{0,2}\W*", z[0]) for z in zeilen) and any(re.search(r"[A-Za-z]{2}", z[1]) for z in zeilen):
         namensspalte = 1
@@ -138,6 +145,12 @@ def eine(g: list, koepfe: int = 0):
             zuord[s] = nach_name.get(norm(letzter[s]), nach_name.get(norm(kopf[s])))
         elif s in diagonal:
             zuord[s] = diagonal[s]
+        elif nummern and n or norm(letzter[s]) and any(norm(c) in nach_name for c in letzter[1:]):
+            # Andere Spalten sind benannt, diese hat keine Zeile: eigene Variable, wenn sie einen Namen hat, sonst keine Zuordnung.
+            zuord[s] = None
+            if norm(letzter[s]) and not NEBEN.match(letzter[s]):
+                zuord[s] = len(namen)
+                namen.append(letzter[s])
         elif n and 1 <= n <= len(namen):
             zuord[s] = n - 1
         else:
