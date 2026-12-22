@@ -6,7 +6,6 @@ K1 = {
     "PMC5648236": ("perceived status in the Black American sample", "outgroup density"),
     "PMC8130914": ("positive reappraisal coping", "non-judgement facet of mindfulness"),
     "PMC10171683": ("extrinsic goals", "number of friends on social networking sites"),
-    "PMC11142619": ("gender", "value capture"),
     "PMC5085051": ("body mass index", "appearance orientation"),
     "PMC12367113": ("overall satisfaction with hearing aids", "self-efficacy for aided listening"),
     "PMC11006190": ("WOMAC physical function", "WOMAC pain"),
@@ -69,7 +68,7 @@ K1 = {
     "PMC11521264": ("social media addiction", "game addiction"),
     "PMC13193339": ("meaningful work", "flight time"),
     "PMC4277268": ("number of flu shots in the past 2 years", "political views of the parent"),
-    "PMC9199960": ("affective reactivity", "reappraisal"),
+    "PMC9199960": ("affective reactivity in Study 4", "reappraisal"),
     "PMC13792468": ("interaction anxiety", "sedentary behavior"),
     "PMC12324111": ("openness", "extraversion"),
     "PMC9844902": ("vote for the populist right-wing coalition", "right-wing authoritarianism"),
@@ -81,6 +80,19 @@ K1 = {
     "PMC10263355": ("perceived behavioral control", "attitude towards field activities"),
     "PMC9499266": ("growth", "Tobin Q"),
     "PMC11025744": ("human capital", "slack resources"),
+    # dritte Suche, zweiter Block
+    "PMC10642791": ("industry", "age"),
+    "PMC13704850": ("board size", "ownership of the largest shareholder"),
+    "PMC6497236": ("age", "meta-cognition total score"),
+    "PMC10118086": ("type of M&A target", "related transactions"),
+    "PMC12118836": ("top management team size", "international speed"),
+    "PMC10681263": ("level of openness to the outside world", "level of economic development"),
+    "PMC11093304": ("time management problems of internet addiction", "father's rejection"),
+    "PMC8970398": ("change to daily life", "social satisfaction"),
+    "PMC9477355": ("log urban population", "log access to basic sanitation"),
+    "PMC12880682": ("marital status", "COVID-19 stress"),
+    "PMC4912092": ("hand grip strength", "quadriceps strength"),
+    "PMC11627075": ("perceived social support", "coping with stressful situations"),
     # andere Zeitschriften
     "PMC12798192": ("marital status", "sharing of facts about COVID-19 on social media"),
     "PMC11316460": ("main stem diameter", "main stem length"),
@@ -99,6 +111,9 @@ K1 = {
 }
 
 VERWORFEN = {
+    "PMC11142619": "Validitaetstabellen drucken fuer dasselbe Paar weitere Koeffizienten",
+    "PMC12677773": "Validitaetstabelle druckt fuer dasselbe Paar einen weiteren Koeffizienten",
+    "PMC4605675": "Namen und Datenspalten widersprechen sich (affektive und kognitive Empathie vertauscht)",
     "PMC4383381": "Datenspalten ohne Namen, Zuordnung nicht pruefbar",
     "PMC13178886": "Datenspalten ohne Namen, Zuordnung nicht pruefbar",
     "PMC11166352": "gedruckt CKD-EPI, Datenspalte MDRD: andere Formel",
@@ -106,7 +121,7 @@ VERWORFEN = {
 }
 
 # Die Frage gilt einem Teilmass eines Messinstruments, nicht dessen Gesamtwert.
-TEILMASS = {"PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
+TEILMASS = {"PMC11093304", "PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
             "PMC4524595", "PMC6372146", "PMC5302826", "PMC10986941", "PMC12510578", "PMC4580478", "PMC11166278", "PMC12503328", "PMC12463242", "PMC9199960", "PMC12324111", "PMC5955507"}
 
 O, F = {}, {}
