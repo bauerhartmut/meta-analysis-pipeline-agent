@@ -1,4 +1,4 @@
-"""Baut fragen.csv und referenz.json aus Kandidaten, Wortlaut und Werten. `python -I bauen.py`. Laedt die 100 Volltexte von Europe PMC."""
+"""Baut fragen.csv und referenz.json aus Kandidaten, Wortlaut und Werten. `python bauen.py`. Laedt die Volltexte von Europe PMC."""
 import csv
 import hashlib
 import json
@@ -16,30 +16,32 @@ import matrix
 import quelle
 import waehle
 
-ZIEL = {"K1": 75, "OF": 25}
+ZIEL = 110
+VON_HAND = {"PMC10032508"}                                       # Zelle am Original angesehen, Werte verdeckt; Nummern fehlen in der Tabelle ("[]")
 
 
 def main():
-    k = json.loads((HIER / "zwischenspeicher/kandidaten_haupt.json").read_text(encoding="utf-8"))
-    werte = json.loads((HIER / "zwischenspeicher/werte_haupt.json").read_text())
+    k = json.loads((HIER / "zwischenspeicher/kandidaten.json").read_text(encoding="utf-8"))
+    werte = json.loads((HIER / "zwischenspeicher/werte.json").read_text())
     titel = json.loads((HIER / "zwischenspeicher/titel.json").read_text(encoding="utf-8"))
     ref, namen = {}, {}
-    for x in (x for x in k["K1"] if "a" in x):
+    ist_one = lambda p: titel.get(p, {}).get("zeitschrift", "").lower() == "plos one"
+    brauchbar = [x for x in k["K1"] if "a" in x and x["pmcid"] not in w.VERWORFEN]
+    one, andere = ([x for x in brauchbar if ist_one(x["pmcid"]) == b] for b in (True, False))
+    andere = andere[:ZIEL]
+    one = one[:ZIEL - len(andere)]                                 # andere Zeitschriften zuerst; ueber 66 nur, wenn sie nicht reichen
+    for x in andere + one:
         p = x["pmcid"]
-        if len(ref) == ZIEL["K1"]:
-            break
-        if p in w.VERWORFEN:
-            continue
         v = werte[p]
-        ref[p] = {"gruppe": "K1", "r": v["wert"], "tabelle": x["tabelle"], "zeile_spalte": [x["a"], x["b"]], "teilmass": p in w.TEILMASS, "art_nachgerechnet": v["art"], "beweis_bit": v["bit"], "daten_sha256": v["sha256"], "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden"}
+        ref[p] = {"gruppe": "K1", "r": v["wert"], "tabelle": x["tabelle"], "zeile_spalte": [x["a"], x["b"]], "teilmass": p in w.TEILMASS, "plos_one": ist_one(p), "art_nachgerechnet": v["art"], "beweis_bit": v["bit"], "daten_sha256": v["sha256"], "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden"}
         namen[p] = w.K1[p]                                          # fehlt der Wortlaut, bricht der Bau ab
     of = {x["pmcid"]: x for x in k["OF"]}
     for g, liste in (("O", w.O), ("F", w.F)):
         for p, a in liste.items():
             assert of[p]["gruppe"] == g and p not in ref, p
-            ref[p] = {"gruppe": g, "r": None, "zeile_spalte": [of[p]["a"], None], "quelle": "Regel: Paar im ganzen Text nicht berichtet"}
+            ref[p] = {"gruppe": g, "r": None, "plos_one": ist_one(p), "zeile_spalte": [of[p]["a"], None], "quelle": "Regel: Paar im ganzen Text nicht berichtet"}
             namen[p] = (a, of[p]["b"])
-    ids = sorted(ref, key=lambda p: hashlib.sha256(("satz:" + p).encode()).hexdigest())
+    ids = sorted(ref, key=lambda p: hashlib.sha256(("satz2:frage:" + p).encode()).hexdigest())
 
     def lade(p):
         d = HIER / "volltexte" / f"{p}.xml"
@@ -58,6 +60,8 @@ def main():
         ref[p]["volltext_sha256"] = hashlib.sha256(xml.encode()).hexdigest()
         if ref[p]["gruppe"] == "K1":
             ref[p]["zugang"] = kopfpruefung.weg(xml, ref[p]["tabelle"], *ref[p]["zeile_spalte"], ref[p]["r"])
+            if p in VON_HAND and ref[p]["zugang"] == "nicht gefunden":
+                ref[p]["zugang"] = "von Hand"
             assert ref[p]["zugang"] != "nicht gefunden", p
         else:
             neu = waehle.ohne_wert(p)

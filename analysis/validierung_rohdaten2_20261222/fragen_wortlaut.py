@@ -1,7 +1,7 @@
 """Wortlaut der Fragen, geschrieben von einer KI (Claude) ohne Blick auf die Werte. Reihenfolge und Paare stehen durch REGELN.md fest."""
 K1 = {
     # PLOS ONE
-    "PMC4564203": ("quixotic hope", "previous grades"),
+    "PMC4564203": ("quixotic hope in Study 1", "previous grades"),
     "PMC6797200": ("gender", "informal leadership"),
     "PMC5648236": ("perceived status in the Black American sample", "outgroup density"),
     "PMC8130914": ("positive reappraisal coping", "non-judgement facet of mindfulness"),
