@@ -91,3 +91,10 @@ def test_arm_v3s_stellt_bei_offen_genau_eine_rueckfrage(tmp_path):
 def test_falsche_arme_werden_abgelehnt(tmp_path):
     s = satz(tmp_path / "satz")
     assert "zwei verschiedene" in befehl("prompts", "--satz", str(s), "--arme", "v3,v3").stderr
+
+
+def test_ein_einzelner_arm_genuegt(tmp_path):
+    s = satz(tmp_path / "satz")
+    assert befehl("prompts", "--satz", str(s), "--arme", "v3s").returncode == 0
+    assert list(lauf.auftraege(s, ("v3s",))) == ["PMC1_v3s", "PMC2_v3s"]
+    assert befehl("prompts", "--satz", str(s), "--arme", "v3s,v3s").returncode != 0

@@ -1,6 +1,6 @@
 """Vergleichslauf Version 3 gegen Version 2: je Frage zwei Aufrufe. Senden, Journal und Sicherung aus lauf.py des Satzes vom 2026-12-21, unveraendert.
 
-Arme: --arme v2,v3 (Standard) oder z. B. v3,v3s. Arm v3s ist Version 3 mit Skill; bleibt sein Ergebnis `offen` oder `fraglich`, folgt genau eine Rueckfrage (Schluessel ..._v3s_rueck).
+Arme: --arme v2,v3 (Standard) oder z. B. v3,v3s. Ein einzelner Arm geht auch. Arm v3s ist Version 3 mit Skill; bleibt sein Ergebnis `offen` oder `fraglich`, folgt genau eine Rueckfrage (Schluessel ..._v3s_rueck).
 
 `python vergleich.py prompts --satz ORDNER [--arme ..]`             schreibt die Pruefsummen in ORDNER/prompts.json, sendet nichts
 `python vergleich.py bereit --satz ORDNER`                           prueft alles, sendet nichts
@@ -89,8 +89,8 @@ def main():
     p.add_argument("--arme", default=",".join(ARME))
     a = p.parse_args()
     arme = tuple(a.arme.split(","))
-    if len(arme) != 2 or len(set(arme)) != 2 or not set(arme) <= set(LADER):
-        sys.exit(f"--arme braucht zwei verschiedene aus {sorted(LADER)}")
+    if len(arme) not in (1, 2) or len(set(arme)) != len(arme) or not set(arme) <= set(LADER):
+        sys.exit(f"--arme braucht einen oder zwei verschiedene aus {sorted(LADER)}")
     satz = a.satz.resolve()
     ziel = (a.ziel or satz).resolve()
     if a.was == "echt" and (not a.freigegeben or a.url or a.ziel or a.zeit != basis.ZEIT):
