@@ -31,7 +31,7 @@ def main():
         if p in w.VERWORFEN:
             continue
         v = werte[p]
-        ref[p] = {"gruppe": "K1", "r": v["wert"], "tabelle": x["tabelle"], "zeile_spalte": [x["a"], x["b"]], "art_nachgerechnet": v["art"], "beweis_bit": v["bit"], "daten_sha256": v["sha256"], "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden"}
+        ref[p] = {"gruppe": "K1", "r": v["wert"], "tabelle": x["tabelle"], "zeile_spalte": [x["a"], x["b"]], "teilmass": p in w.TEILMASS, "art_nachgerechnet": v["art"], "beweis_bit": v["bit"], "daten_sha256": v["sha256"], "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden"}
         namen[p] = w.K1[p]                                          # fehlt der Wortlaut, bricht der Bau ab
     of = {x["pmcid"]: x for x in k["OF"]}
     for g, liste in (("O", w.O), ("F", w.F)):

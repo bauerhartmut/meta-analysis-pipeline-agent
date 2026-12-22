@@ -5,7 +5,7 @@ Festgelegt am 2026-12-22, **vor jedem Modellaufruf**. Freigabe des Nutzers vom s
 ## Satz
 
 100 ungesehene Arbeiten, je eine Frage: 75 mit gedrucktem Wert (K1), 13 schwere und 12 einfache ohne Wert (O, F). Auswahl nach [REGELN.md](REGELN.md): 6.000 Arbeiten durchgesehen, 162 Matrizen durch Rohdaten
-bestätigt, 97 davon zulässig, 6 wegen des Wortlauts verworfen, die ersten 75 nach Hash genommen. Gegenproben: 6 von 22.544. 92 der 100 Arbeiten stammen aus PLOS ONE.
+bestätigt, 97 davon zulässig, die ersten 75 nach Hash genommen, dabei 8 aus inhaltlichen Gründen übersprungen (`VERWORFEN` in `fragen_wortlaut.py`). Gegenproben: 6 von 22.544. 92 der 100 Arbeiten stammen aus PLOS ONE.
 
 ## Lauf
 
@@ -29,3 +29,15 @@ Wie in [wertung.py](../vergleich_v3_v2/wertung.py): gedruckter Wert mit Vorzeich
 - Jeder falsche Wert wird am Text angesehen. Erweist sich eine Referenz oder Frage als fehlerhaft oder mehrdeutig, **bleibt das Hauptergebnis stehen**; die bereinigte Zahl steht daneben, mit Begründung je Fall.
 - Der Satz ist danach verbraucht. Die übrigen zulässigen Arbeiten und die nicht durchgesehenen 3.472 bleiben für einen nächsten Satz.
 - „Menschliches Niveau“ wird nicht behauptet: Ein Vergleich mit Menschen fehlt.
+
+## Berichtigung vor dem ersten Aufruf (2026-12-22)
+
+Nach dem ersten Einfrieren wurden für alle 75 Fälle sämtliche Datenspaltennamen mit den gedruckten Namen verglichen und der Text nach einem anderen Koeffizienten für dasselbe Paar abgesucht. Werte waren dabei
+verdeckt, kein Modell gefragt. Kein Zeilenversatz, kein widersprechender Zweitwert. Drei Fälle entfallen, weil Referenz oder Frage nicht eindeutig ist, nicht wegen Schwierigkeit:
+
+- **PMC8158923:** Zeile „AGB“ passt zur Datenspalte der Stammmasse, die eine eigene Zeile hat.
+- **PMC7846014:** Die Legende nennt für LLSE die oberen statt der unteren Gliedmaßen.
+- **PMC5757924** (Nachrücker): Die Datenspalten heißen anders als die gedruckten Teilmaße.
+
+Es rücken die nächsten nach Hash nach. Dazu kommt die Kennzeichnung `teilmass`: Die Anweisung der Version 3 verlangt Gesamtwerte; bei Fragen nach einem Teilmaß kann sie zur Enthaltung führen.
+Die Fundquote wird deshalb zusätzlich getrennt ausgewiesen. **Hauptmaß bleiben alle 75.**

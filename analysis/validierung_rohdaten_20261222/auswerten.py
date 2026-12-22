@@ -42,7 +42,7 @@ def main():
         p, a, b = z["pmcid"], z["variable_a"], z["variable_b"]
         g, r = ref[p]["gruppe"], ref[p]["r"]
         d = dokument.lade((HIER / "volltexte" / f"{p}.xml").read_text(encoding="utf-8"))
-        faelle[p] = {"gruppe": g, "referenz": r, "a": a, "b": b, "v3": w.v3_fall(d, text(f"{p}_v3") or "", g, r, a, b),
+        faelle[p] = {"gruppe": g, "teilmass": ref[p].get("teilmass", False), "referenz": r, "a": a, "b": b, "v3": w.v3_fall(d, text(f"{p}_v3") or "", g, r, a, b),
                      "vorher": w.v3s_fall(d, text(f"{p}_v3s") or "", None, g, r, a, b), "v3s": w.v3s_fall(d, text(f"{p}_v3s") or "", text(f"{p}_v3s_rueck"), g, r, a, b)}
     aus = {}
     for arm in ("v3", "vorher", "v3s"):
@@ -52,7 +52,8 @@ def main():
         k = sum(g == "K1" and y["urteil"] == w.RICHTIG for g, y in x)
         n = sum(g == "K1" for g, _ in x)
         aus[arm] = {"ausgegeben": len(gelesen), "falsch": falsch, "falsch_K1": sum(g == "K1" and y["urteil"] == w.FALSCH for g, y in x), "obergrenze_95": round(obergrenze(falsch, len(gelesen), .05), 3),
-                    "gefunden_K1": f"{k} von {n}", "bereich_95": bereich(k, n), "enthalten_O": sum(g == "O" and y["urteil"] == w.RICHTIG for g, y in x), "enthalten_F": sum(g == "F" and y["urteil"] == w.RICHTIG for g, y in x),
+                    "gefunden_K1": f"{k} von {n}", "bereich_95": bereich(k, n),
+                    "gefunden_nach_art": {n2: f"{sum(f[arm]['urteil'] == w.RICHTIG for f in t)} von {len(t)}" for n2, t in (("Gesamtwerte", [f for f in faelle.values() if f["gruppe"] == "K1" and not f["teilmass"]]), ("Teilmass", [f for f in faelle.values() if f["teilmass"]]))}, "enthalten_O": sum(g == "O" and y["urteil"] == w.RICHTIG for g, y in x), "enthalten_F": sum(g == "F" and y["urteil"] == w.RICHTIG for g, y in x),
                     "richtig_gesamt": sum(y["urteil"] == w.RICHTIG for _, y in x), "zustaende_K1": dict(Counter(y["zustand"] for g, y in x if g == "K1")), "zustaende_OF": dict(Counter(y["zustand"] for g, y in x if g != "K1"))}
     besser = sum(f["v3s"]["urteil"] == w.RICHTIG != f["v3"]["urteil"] for f in faelle.values())
     schlechter = sum(f["v3"]["urteil"] == w.RICHTIG != f["v3s"]["urteil"] for f in faelle.values())

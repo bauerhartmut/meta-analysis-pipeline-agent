@@ -42,8 +42,6 @@ K1 = {
     "PMC12002437": ("functional impairment in self-concept", "gender"),
     "PMC12094751": ("agricultural population", "supply rate of agricultural materials"),
     "PMC10564165": ("negative interpretation flexibility", "positive interpretation flexibility"),
-    "PMC7846014": ("lower limb strength and endurance", "performance in basic activities of daily living"),
-    "PMC8158923": ("soil water potential", "aboveground biomass"),
     "PMC5991639": ("mixing cost in accuracy", "switch cost in accuracy"),
     "PMC9733865": ("work engagement of the leader", "education"),
     "PMC12129150": ("objective support", "social support, total score"),
@@ -75,7 +73,6 @@ K1 = {
     "PMC7441828": ("water temperature of the lake", "electric conductivity of the lake water"),
     "PMC11430203": ("psychological distress", "years of work experience"),
     "PMC7067493": ("mastery-avoidance goals in driving", "performance-approach goals in driving"),
-    "PMC5757924": ("health protective behavior: health care", "health protective behavior: interpersonal support"),
     "PMC12129219": ("materialism", "subjective social status"),
     "PMC13160334": ("perceived social support", "social media use"),
     "PMC11230558": ("bank deposits in Sri Lanka", "bank deposits in Pakistan"),
@@ -86,8 +83,14 @@ VERWORFEN = {
     "PMC11344535": "vor und nach dem Versuch gemessen, Zeitpunkt nicht in der Beschriftung",
     "PMC10212118": "Lesefehler: Zeile Optimism entfallen, falscher Name",
     "PMC11964210": "Einzelitem zu einem spaeteren Zeitpunkt",
+    "PMC8158923": "Zeile AGB passt zur Datenspalte Stammmasse, die eine eigene Zeile hat: Zuordnung unklar",
+    "PMC7846014": "Legende der Tabelle nennt LLSE faelschlich obere statt untere Gliedmassen: Frage mehrdeutig",
+    "PMC5757924": "Datenspalten heissen anders als die gedruckten Teilmasse (enviroment, ph): Zuordnung unklar",
     "PMC4181955": "Variable ohne lesbaren Namen",
 }
+# Mindestens eine Variable ist ein Teilmass, Einzelitem oder eine Dimension. Festgelegt vor dem Lauf: Die Anweisung der Version 3 verlangt Gesamtwerte und kann hier zur Enthaltung fuehren.
+TEILMASS = set("""PMC8516302 PMC8248600 PMC7605684 PMC7006897 PMC13489443 PMC7673490 PMC4488934 PMC8638882 PMC12875478 PMC7707570 PMC6093639 PMC12002437 PMC10564165 PMC12129150 PMC9013477 PMC7197850
+PMC9477296 PMC5628884 PMC9499303 PMC7098388 PMC10631696 PMC7451658 PMC9110032 PMC10204958 PMC6051627 PMC10370735 PMC9767343 PMC7665789 PMC5894964 PMC7067493 PMC11075845 PMC8310621 PMC9621443""".split())
 O = {  # B ist immer das Alter
     "PMC8049256": "overaccommodation, as part of trauma-related cognitions", "PMC7595288": "writing self-efficacy", "PMC10914253": "feelings of revenge", "PMC6386369": "negative emotions in thought control",
     "PMC4871558": "cognitive style: language and word forms", "PMC7857615": "depression", "PMC11493249": "pessimism", "PMC12431252": "search for meaning in life", "PMC4520581": "skin conductance level at pain tolerance",

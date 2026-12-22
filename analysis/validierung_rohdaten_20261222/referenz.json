@@ -7,6 +7,7 @@
    "Knowledge Total",
    "Prevention & Care"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 32.3,
   "daten_sha256": "3cd4df22f8838cf7182929d37aefdf21f174bd2fa39cb2d6f8b6140de554d6a5",
@@ -22,6 +23,7 @@
    "Innovative behavior",
    "Monitoring & regulation"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 559.7,
   "daten_sha256": "aea144cdcd4fc6a8df5327d0831604b4092a8ef81e61dc4d131eeee57c74b4c8",
@@ -37,6 +39,7 @@
    "Negative Affect (6)",
    "SE_Anger (1)"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 31.3,
   "daten_sha256": "25aafc2ecc0ed599425db7893f29a5b5f446cd664ed5561df6fe59e0e104466c",
@@ -52,6 +55,7 @@
    "Work self-determination index",
    "Amotivation"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 687.9,
   "daten_sha256": "e6765915c976bacc0e05270ec33209ae6f27e413077725a8c86b3d0c78032352",
@@ -77,6 +81,7 @@
    "HRQoL",
    "DHL"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 62.4,
   "daten_sha256": "3158dd71a2d69f54c472aff67468ca9caedfd1e6ade9f2cb0a4a351a3db107c8",
@@ -92,6 +97,7 @@
    "TDTA",
    "BMI"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 56.2,
   "daten_sha256": "d63fabe1bc801a18efa39c1ae7436df10df256f9a21efb5ce6226f3bd29b91ce",
@@ -107,6 +113,7 @@
    "PreF",
    "FDB"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 166.2,
   "daten_sha256": "08e0302d114f69325f72fe8c9ba834bf283928d62136b824a8c942d0146ce0d6",
@@ -132,6 +139,7 @@
    "Psychological distress",
    "Years of experience"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 59.9,
   "daten_sha256": "64601f98af477635823788739ffc6f133f3990232a9a1399c7839c568df20775",
@@ -157,6 +165,7 @@
    "Interpersonal Communication Competence",
    "Empathy Assessment Scale"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "spearman",
   "beweis_bit": 35.1,
   "daten_sha256": "508427eb2dd648ed5be5cd41f1c33ba91f9260fdb37a079aa7fd5594ced1a305",
@@ -172,6 +181,7 @@
    "4-Accountability",
    "3-Moral Disengagement"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "spearman",
   "beweis_bit": 274.0,
   "daten_sha256": "bf212875184bf2e5b713034f676744bd86bb9b746056094de24926b32c6f6a66",
@@ -187,6 +197,7 @@
    "Progressivity of Taxation",
    "Family Sizie"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 393.4,
   "daten_sha256": "cfbdcd6fd15f7749cb97bc7d9441e85f95b642f04bd311fc82deb5f76a50fc55",
@@ -202,6 +213,7 @@
    "Safety compliance",
    "Transformational leadership"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 86.8,
   "daten_sha256": "b80d592e895b4739065dc91b77528ff4efce3d1c24bca9f9c3dca2f2a6fa30ed",
@@ -227,6 +239,7 @@
    "Smartphone Use Time",
    "Repetitive Negative Thinking"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 35.0,
   "daten_sha256": "f498fd8e903320cbbde93bc053eb88d5344bb5195ff956586486f5e8f5b6d77a",
@@ -252,6 +265,7 @@
    "Negative Flexibility",
    "Positive Flexibility"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 83.0,
   "daten_sha256": "9bfbef817e34a8337fcd25a47d90deed8fba86bb50728862415034be311edc47",
@@ -277,6 +291,7 @@
    "Mental health literacy",
    "Help-seeking behavior"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 31.3,
   "daten_sha256": "df5d0e0e32eb0abc13f582ac642a787697aa586e1d776b612963d3313754ce7e",
@@ -292,6 +307,7 @@
    "Leader work engagement",
    "Education"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 136.7,
   "daten_sha256": "55f4cc652b6afc3d9d754da26cdeb585adde77b048a64178259a2629971092fa",
@@ -307,6 +323,7 @@
    "depression",
    "social support"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 40.7,
   "daten_sha256": "757206977fd630bd88c35283e022e1788d2d7391ec5541de198c815157939d87",
@@ -322,6 +339,7 @@
    "Fearful attachment",
    "Hours of work per week"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 147.5,
   "daten_sha256": "4fa99e4c1f1036e07680cc80b34b74b4be29c73e12a1b4ba23fa8f686838c7a4",
@@ -337,6 +355,7 @@
    "Total lithotripsy time",
    "BMI"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 71.9,
   "daten_sha256": "4d305cd875019aced07cc2c29029e010b26d0e810da3d76dac33ab07aaaee4e8",
@@ -362,6 +381,7 @@
    "AIL(11)",
    "Gender (1)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 464.1,
   "daten_sha256": "72a92b7cf53c6b0455ac7319f5703f5032cf26ca9a376805350f09c31806b448",
@@ -377,6 +397,7 @@
    "Rel. Hum Outside",
    "Temperature Inside"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 396.2,
   "daten_sha256": "c9e56ac8a97f0097cab91ed959dcab96af17fd6504879de3fc05af33e266c026",
@@ -392,6 +413,7 @@
    "Behavior (BH)",
    "Learning Skill (LS)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 27.1,
   "daten_sha256": "4f8f3a8af7f6e39f61e86ffa941372627c92223d26864dda3636378d9a7055ec",
@@ -407,6 +429,7 @@
    "Socioeconomic axis",
    "Percentage of scenarios rated as strongly inappropriate"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 22.6,
   "daten_sha256": "4a2dcbc2faa77f49c200694cd7eb6900692da96529e0f73236e55be9d7db5072",
@@ -422,6 +445,7 @@
    "Etotal_off-campus",
    "Temperature"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 284.7,
   "daten_sha256": "5c7b1f9dbb9c9c6ecf3db9b502656ebbb04b8d744dc289a74da7723fc53a94f9",
@@ -437,6 +461,7 @@
    "Agreeableness",
    "Ecological resilience"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 353.9,
   "daten_sha256": "dc45a01b8969d4f4c9c9dffae023aa7f084e5cf4f09947e3d7be807f983a3ad4",
@@ -462,12 +487,29 @@
    "PRE_JC",
    "LITC"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 61.3,
   "daten_sha256": "420c7b3bfd117894dc9056a597b480db28798200452921fef0c89e9d048d5b3c",
   "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
   "volltext_sha256": "6649bd9a1ac405b6a3362c6c2dcfdf160f96cf2563a02e5f90c0d7292279c1ee",
   "zugang": "name"
+ },
+ "PMC12129219": {
+  "gruppe": "K1",
+  "r": "-0.06",
+  "tabelle": "pone.0324680.t001",
+  "zeile_spalte": [
+   "Materialism value",
+   "SSS"
+  ],
+  "teilmass": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 20.3,
+  "daten_sha256": "3e15345f8cd7795b4aa92180abd999702c821bb7621c9fbdc65a6b154691feb8",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "d6a0554845206b9de60d156dfa4ca4cc1584a0d713d0f519e32675c47bfc142a",
+  "zugang": "nummer"
  },
  "PMC6336322": {
   "gruppe": "K1",
@@ -477,6 +519,7 @@
    "Line trace (LT)",
    "Letter cancellation (LC)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 211.1,
   "daten_sha256": "16c428383117a87aa166e294e2e4343442949ae7987b8642bb43434319f99323",
@@ -492,6 +535,7 @@
    "Cyclothymic",
    "Meteorosensitivity"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 143.9,
   "daten_sha256": "90991eaa6d1e64d8ad006e8fd8db9ed45699045c996a81da4ef0716deedfa92f",
@@ -507,6 +551,7 @@
    "Money Raised (US$)",
    "Egoism"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 94.5,
   "daten_sha256": "5d263d085dc8a4a9075769c8f99f48df8b9b83fce47680eb94838bafe0ae5809",
@@ -514,20 +559,21 @@
   "volltext_sha256": "42e232c044af638420c5264557a2eb1cdc2be228b7fdbf6f5007d07c920b487f",
   "zugang": "nummer"
  },
- "PMC7846014": {
+ "PMC13160334": {
   "gruppe": "K1",
-  "r": "-0.2",
-  "tabelle": "pone.0246275.t003",
+  "r": ".42",
+  "tabelle": "pone.0348566.t002",
   "zeile_spalte": [
-   "LLSE",
-   "BADL"
+   "Perceived Social Support",
+   "Social Media Use"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
-  "beweis_bit": 93.4,
-  "daten_sha256": "49300df896aea75188bd45727247bdbec053e4729cba02eddc2f88b95ec0f5b7",
+  "beweis_bit": 20.5,
+  "daten_sha256": "1adb22759c990a16522148fdba61d63fb09c777a06a4f09154bc2e3cd0fe5c79",
   "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
-  "volltext_sha256": "01991e8194af67d0f0a63a78c7c9304fbeb5856f1dd459a1df3c8b769e60c392",
-  "zugang": "name"
+  "volltext_sha256": "5737e6d3902e30b2c0b22dfa9bd4074f6bf43ee6443bdfc5c179bb60808b83c1",
+  "zugang": "stellung"
  },
  "PMC11753691": {
   "gruppe": "F",
@@ -547,6 +593,7 @@
    "Professional Identity",
    "Resilience"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 113.2,
   "daten_sha256": "240441df1a8d27d572225fe5761c8f58ba52981644defec40e3da3675fd5d786",
@@ -562,6 +609,7 @@
    "Time score",
    "Completion time (s)"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 23.6,
   "daten_sha256": "4b53e65f59f0e8f8204c54a3748fd3843f959eb10d9aeacaeeaca2808500dc77",
@@ -577,6 +625,7 @@
    "SDO",
    "Age"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 92.4,
   "daten_sha256": "3f47e40afea96cc95846d21dbd57bd2956a25a17b40f5e7e820eab6a51b41042",
@@ -602,6 +651,7 @@
    "Evaluation",
    "Controlled motivation"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 105.5,
   "daten_sha256": "32cecfd721576bd36c5d4717ab3e6d953a8c3ef0908fb3ba58d30ab9363d9d36",
@@ -617,6 +667,7 @@
    "Emotional abuse",
    "Caffeine use"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 343.2,
   "daten_sha256": "e7edb433bfbb20140ad37df79f5f3c13033db35f188ca66ca31d72cb60dc7325",
@@ -642,6 +693,7 @@
    "Mixing cost (ACC)",
    "Switch cost (ACC)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 555.4,
   "daten_sha256": "7eaa59a227b19f1905f2779f66abfef19b84e1d294c7ceab997a36e177acb740",
@@ -657,6 +709,7 @@
    "Washing compulsions",
    "Contamination obsessions"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 171.6,
   "daten_sha256": "7226cbfcd5c0b905cf7e418159ef9f792bba61505724e4f795c82a8fc177b64c",
@@ -672,6 +725,7 @@
    "Objective support",
    "SSRS score"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 414.4,
   "daten_sha256": "4efe0a6c52dfb404a17c80c1509861bf4803d2c66e3c08376da04a5ff2fe4f89",
@@ -687,6 +741,7 @@
    "Theory of Mind",
    "Adjusted income (£)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 58.5,
   "daten_sha256": "cf076151ebf52ba579c869b5a4349cec57a211d524e4b27a9d5caed05103aacc",
@@ -702,6 +757,7 @@
    "MAI tot",
    "Unlimited success"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 100.4,
   "daten_sha256": "20a553b4c62d7a373106d9d0676cb06d8e72325f9230637ba34a5cdd0c14df5c",
@@ -717,6 +773,7 @@
    "EES",
    "S-UPPS-P"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 92.2,
   "daten_sha256": "8a2cc778ce20aafd8d9dd1a463c54f7e211b83e48b59a9c5cec3d997b62f1f21",
@@ -762,6 +819,7 @@
    "Imageability",
    "Concreteness"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 88.9,
   "daten_sha256": "a64b8d7b5c978d957d042f071b39dbff19e55bb39ea623a2f4081281f63c039d",
@@ -777,6 +835,7 @@
    "PEEB",
    "PBEB"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 52.6,
   "daten_sha256": "86feed032e30ec45a02537905dc4af3613322512191b4a6bdae65a8c4f7a2f7e",
@@ -802,6 +861,7 @@
    "Prosocial Behavior",
    "Mother age"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 82.7,
   "daten_sha256": "0a38767309abb5a45e5e5ddb0fa2de04c7223fc85b66f8854264ad5a40a5f4b0",
@@ -827,6 +887,7 @@
    "Water temperature (°C)",
    "Electric conductivity (μS.cm)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 32.4,
   "daten_sha256": "e75aaf244d86b6158a5b26e02cea37cfcd4de767fb89886b1469a4f689778459",
@@ -842,6 +903,7 @@
    "Relationships - Work colleagues",
    "Relationship - partner"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "spearman",
   "beweis_bit": 265.5,
   "daten_sha256": "ab6e3853b40a9898483bbb25f1be4067ac458a3106a69ad0ff95fd30beb1f1b9",
@@ -857,6 +919,7 @@
    "EPSSS",
    "EDS"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 58.0,
   "daten_sha256": "7ffd4add38d7bb8b2905e0764f7ae9b188436429844aebf0c39b9801d69c2afb",
@@ -872,6 +935,7 @@
    "Time without relapse",
    "Stress reactivity (SRI)"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 75.8,
   "daten_sha256": "12ba9774c250348c18cf70e7f18a75645d485c3a1d6ccaa753b2892276dae2e5",
@@ -887,6 +951,7 @@
    "SMBQ",
    "CFQ"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 133.7,
   "daten_sha256": "1ad2de4510715051f4ef015fbb21ae8f9d91a8994b8c069d46ae51d54be3658d",
@@ -902,6 +967,7 @@
    "Metaphor Endorsement",
    "Strict Moral Society"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 39.4,
   "daten_sha256": "f3da2f455667d79c73b6a183992fde3e81820ad0200d38fb920c55e08d8d44fa",
@@ -917,6 +983,7 @@
    "AGRPOP",
    "SUPPLY"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 307.0,
   "daten_sha256": "c853169cd28b9c9724a79c78be17c765efbe959216e7a592682529a5abad6a90",
@@ -932,6 +999,7 @@
    "Duration of illness",
    "End line serum cortisol level"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 101.0,
   "daten_sha256": "da16b8e760dd2735bbfc41a050ab6162c2c41d548ee0fa544e42d99a629982ce",
@@ -947,27 +1015,13 @@
    "Mastery-avoidance",
    "Performance-approach"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 209.7,
   "daten_sha256": "77a1b0fd8518db132aa53dd87f621333f4f06d7f4285ca5dbc8a59865789cb6a",
   "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
   "volltext_sha256": "8fc48fd0b7aadeff066a5a9b50fa00d0f5d0414d96118585286556b53ace2ca1",
   "zugang": "nummer"
- },
- "PMC8158923": {
-  "gruppe": "K1",
-  "r": "0.39",
-  "tabelle": "pone.0252154.t002",
-  "zeile_spalte": [
-   "Ψsoil",
-   "AGB"
-  ],
-  "art_nachgerechnet": "pearson",
-  "beweis_bit": 37.6,
-  "daten_sha256": "67c2f91a90af2070b328e286824cf53d02b3f566f1d0b1f692fdfa6725d2dd74",
-  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
-  "volltext_sha256": "6e41b62d750983c8c8298a48539393627ee8ad7e6d8ed5c48fd44a993eed1675",
-  "zugang": "name"
  },
  "PMC6051627": {
   "gruppe": "K1",
@@ -977,6 +1031,7 @@
    "Insomnia",
    "Depression"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 24.4,
   "daten_sha256": "5906c5c2f6e7386a6c2bd05a98b93e8bf8b217fe1ff5fdf76937483e5b4dc718",
@@ -1002,6 +1057,7 @@
    "IGT",
    "MMR"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 22.2,
   "daten_sha256": "e1a6bb3e247f9bd026c49e6a82c726caa74be2bfd25e083489cb76cad4cad191",
@@ -1017,6 +1073,7 @@
    "4Concentration",
    "Confidence"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 66.3,
   "daten_sha256": "5548a06e0f206db932fca922854e9aed032328ceb500dd424ed8ee6fa6b710d1",
@@ -1032,6 +1089,7 @@
    "Environmental uncertainty",
    "PsyCap"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 36.6,
   "daten_sha256": "50d1cc3edc7d5bfd2d471ee5e826a2e3638116d341d563eba74c8428c4b6637c",
@@ -1067,6 +1125,7 @@
    "Organizational commitment (Emotional commitment)",
    "Turnover intention"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 55.3,
   "daten_sha256": "35bc52564e79a3fc0320d3140e273977bcffd799cf0e06be4184aaf66b3be59a",
@@ -1082,6 +1141,7 @@
    "GDP",
    "fdi"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 109.3,
   "daten_sha256": "d0a4bf44e3153b5f832f0d9a318882880c270e3be2245fe17bfbb793baca920a",
@@ -1097,6 +1157,7 @@
    "Facebook Addiction",
    "Anxiety Symptoms"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 26.6,
   "daten_sha256": "cca305f88fc64da6159318939ef2f3c07e51e4ea43f7cde321c81e5ee28394b5",
@@ -1112,6 +1173,7 @@
    "RHD",
    "QDT"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 137.6,
   "daten_sha256": "249b157dcfa8ebcf3ba513c5c21e5d3abb251d9720036470aad86da80394bb7d",
@@ -1127,6 +1189,7 @@
    "video chat time",
    "parent-child interaction"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "spearman",
   "beweis_bit": 209.1,
   "daten_sha256": "0b6e19e0f160973a01594048908dc429f821502be2ad91120c7856a4e14dcb9d",
@@ -1142,6 +1205,7 @@
    "Reappraisal–high",
    "Trait anxiety"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 121.7,
   "daten_sha256": "cb8eff710cff668f561d5dda94a4bbe0ca3d37e5200cab0fc41466743faf9b27",
@@ -1157,6 +1221,7 @@
    "LMX",
    "Level of function"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 146.7,
   "daten_sha256": "dec832540afac648beb979edc08eebee9379ffb02b59d8f197c6024a71210f6d",
@@ -1172,6 +1237,7 @@
    "SPANE_N",
    "SPANE_P"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 32.0,
   "daten_sha256": "3f6b4e46183f3a8d5c1650be2ed50c1b356db5dc1c2ab5b25bf0a166a38121c5",
@@ -1187,6 +1253,7 @@
    "Behavioral Engagement",
    "Introjected Regulation"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 123.5,
   "daten_sha256": "85b6c1892ea3da51cdde69a8c35315592ab66b823df34f088078891d76aa6712",
@@ -1202,6 +1269,7 @@
    "Disability",
    "Health insurance coverage"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 693.1,
   "daten_sha256": "cf37bb643bf368292d34c96d4d585ede36bd8bf124c3d866886e35be82b6243f",
@@ -1217,6 +1285,7 @@
    "ADL",
    "SCFA"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 296.1,
   "daten_sha256": "e6c36c1a696eec102d44cbec86dc99ea989699fd21367ec731311b748633fe24",
@@ -1242,6 +1311,7 @@
    "Fat (%)",
    "BMI"
   ],
+  "teilmass": false,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 34.3,
   "daten_sha256": "7114bb8606cb48ede9fcfca8b526306f076be96b34898604944c3b187b4e705b",
@@ -1267,6 +1337,7 @@
    "Openness to Change",
    "Self-Enhancement"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 210.5,
   "daten_sha256": "30176b69d292a506d76a116dc3c1b14f085f1327741677d24edc0c75c93c3649",
@@ -1282,6 +1353,7 @@
    "WFIRS-S-Self-concept",
    "Gender"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 700.9,
   "daten_sha256": "3387dd071092badfb86c2777056a246a94bd73cf8a2baa984088e4262bf25dff",
@@ -1297,6 +1369,7 @@
    "Entitlement",
    "Exhibitionism"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 125.9,
   "daten_sha256": "93ded687bb263511bf7022d9137b18a40b5af3e8aa4ca76d56cee76fdfd5afb3",
@@ -1312,6 +1385,7 @@
    "Lighting",
    "Legibility"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 147.6,
   "daten_sha256": "06cce86a0b64dd08114c54fcda15281cd2706445c27dabb3e62d0b1722e9fb18",
@@ -1357,6 +1431,7 @@
    "F.AE",
    "Tenure in organiz"
   ],
+  "teilmass": true,
   "art_nachgerechnet": "pearson",
   "beweis_bit": 53.4,
   "daten_sha256": "4313f6070bab023d9e5ee3c00d2cdb3e393482f7333e0f306af518b9f2d44124",
