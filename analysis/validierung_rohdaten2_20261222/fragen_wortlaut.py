@@ -74,6 +74,21 @@ K1 = {
     "PMC12324111": ("openness", "extraversion"),
     "PMC9844902": ("vote for the populist right-wing coalition", "right-wing authoritarianism"),
     "PMC5268460": ("self-efficacy", "task-related anxiety"),
+    # andere Zeitschriften
+    "PMC12798192": ("marital status", "sharing of facts about COVID-19 on social media"),
+    "PMC11316460": ("main stem diameter", "main stem length"),
+    "PMC13312968": ("Meniscus-specific Score (MSS)", "DISCERN score"),
+    "PMC13716940": ("organizational membership", "educated family member"),
+    "PMC12950182": ("involuntary recall of the birth memory", "reliving of the birth memory"),
+    "PMC9266581": ("trait resilience", "BAS fun seeking"),
+    "PMC13733446": ("safety score", "relevance score"),
+    "PMC8180189": ("repetition", "behavior intention"),
+    "PMC4994104": ("dissolved organic phosphorus", "dissolved organic nitrogen"),
+    "PMC10302255": ("seed length", "seed width"),
+    "PMC13629567": ("bone mineral density", "handgrip strength"),
+    "PMC11687749": ("total difficulties", "academic self-efficacy"),
+    "PMC5985772": ("quality of life, environment domain", "quality of life, social domain"),
+    "PMC11974514": ("classmate relations", "depression"),
 }
 
 VERWORFEN = {
@@ -84,7 +99,7 @@ VERWORFEN = {
 }
 
 # Die Frage gilt einem Teilmass eines Messinstruments, nicht dessen Gesamtwert.
-TEILMASS = {"PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
+TEILMASS = {"PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
             "PMC4524595", "PMC6372146", "PMC5302826", "PMC10986941", "PMC12510578", "PMC4580478", "PMC11166278", "PMC12503328", "PMC12463242", "PMC9199960", "PMC12324111", "PMC5955507"}
 
 O, F = {}, {}
