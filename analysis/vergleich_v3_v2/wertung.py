@@ -10,6 +10,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from research_agent.meta.extraktion_skills.v2 import pruefung as v2
 from research_agent.meta.extraktion_skills.v3 import auswertung
+from research_agent.meta.extraktion_skills.v3s import lader as v3s
 
 RICHTIG, FALSCH, NICHT = "richtig", "falsch", "nicht richtig"
 K, OF = ("K1", "K2"), ("O", "F")
@@ -47,6 +48,15 @@ def v3_fall(d, text: str, gruppe: str, gold, a: str, b: str) -> dict:
     if z == "fraglich" and gruppe in K:
         aus["vorschlag_stimmt"] = any(gleich(c.get("wert"), gold) for c in e.get("kandidaten") or [])
     return aus
+
+
+def v3s_fall(d, erste: str, zweite, gruppe: str, gold, a: str, b: str) -> dict:
+    """Wie v3_fall, aber nach hoechstens einer Rueckfrage. `runde` sagt, welche Antwort zaehlt."""
+    if not erste:
+        return {"zustand": "technisch", "wert": None, "urteil": NICHT, "runde": 1}
+    e = v3s.ergebnis(d, a, b, erste, zweite or None)
+    fall = v3_fall(d, erste if e["runde"] == 1 else zweite, gruppe, gold, a, b)
+    return {**fall, "runde": e["runde"]}
 
 
 def mcnemar(nur_v3: int, nur_v2: int) -> float:

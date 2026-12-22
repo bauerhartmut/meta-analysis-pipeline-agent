@@ -57,3 +57,36 @@ def test_referenzspalten_in_fragen_csv_werden_abgelehnt(tmp_path):
     s = satz(tmp_path / "satz")
     (s / "fragen.csv").write_text("pmcid;variable_a;variable_b;welle;gruppe\nPMC1;a;b;;K1\n", encoding="utf-8")
     assert "genau diese Spalten" in befehl("prompts", "--satz", str(s)).stderr
+
+
+def test_arm_v3s_stellt_bei_offen_genau_eine_rueckfrage(tmp_path):
+    s = satz(tmp_path / "satz")
+    assert befehl("prompts", "--satz", str(s), "--arme", "v3,v3s").returncode == 0
+    auf = lauf.auftraege(s, ("v3", "v3s"))
+    assert list(auf) == ["PMC1_v3", "PMC1_v3s", "PMC2_v3s", "PMC2_v3"]
+    from research_agent.tests.test_extraktion_v3 import antwort
+    plan = {k: [antwort()] for k in auf}
+    plan["PMC1_v3s"] = [antwort(a="Tea drinking")]                     # offen -> Rueckfrage
+    plan["PMC1_v3s_rueck"] = [antwort()]
+    gesehen = {}
+
+    def kennung(p):
+        if len(p["messages"]) == 4:
+            gesehen["rueck"] = p["messages"][3]["content"]
+            return "PMC1_v3s_rueck"
+        return {lauf.basis.summe(x): k for k, x in auf.items()}.get(lauf.basis.summe(p), "UNBEKANNT")
+    anbieter = Anbieter(plan, kennung)
+    try:
+        for _ in range(2):                                                 # zweiter Aufruf sendet nichts mehr
+            r = befehl("simulation", "--satz", str(s), "--url", anbieter.url, "--ziel", str(tmp_path / "ziel"), "--zeit", "5", "--arme", "v3,v3s")
+            assert r.returncode == 0, r.stdout[-800:] + r.stderr[-800:]
+    finally:
+        anbieter.zu()
+    assert sorted(k for k, *_ in anbieter.anfragen) == sorted([*auf, "PMC1_v3s_rueck"])
+    assert "Tea drinking" in gesehen["rueck"] and "0.31" not in gesehen["rueck"]
+    assert json.loads((tmp_path / "ziel" / "rueckfragen.json").read_text(encoding="utf-8")).keys() == {"PMC1_v3s_rueck"}
+
+
+def test_falsche_arme_werden_abgelehnt(tmp_path):
+    s = satz(tmp_path / "satz")
+    assert "zwei verschiedene" in befehl("prompts", "--satz", str(s), "--arme", "v3,v3").stderr

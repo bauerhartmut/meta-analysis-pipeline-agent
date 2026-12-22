@@ -311,7 +311,7 @@ def test_nur_aufgabe_a_ist_anders_als_in_version_2():
 
 def test_nirgends_angeschlossen_und_ohne_netz():
     for p in (WURZEL / "research_agent").rglob("*.py"):
-        if PAKET / "v3" not in p.parents and "tests" not in p.parts:
+        if PAKET / "v3" not in p.parents and PAKET / "v3s" not in p.parents and "tests" not in p.parts:     # v3s: eigener Waechter in test_extraktion_v3s.py
             text = p.read_text(encoding="utf-8", errors="replace")
             assert "extraktion_skills.v3" not in text and not (PAKET in p.parents and "v3" in text), p
     for p in (PAKET / "v3").glob("*.py"):

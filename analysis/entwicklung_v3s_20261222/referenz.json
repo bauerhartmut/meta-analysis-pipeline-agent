@@ -1,0 +1,303 @@
+{
+ "PMC10361753": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.261",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC10604906": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.160",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC10893754": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.166",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC10914330": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.291",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC11059092": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "-0.435",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC11431134": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.40",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC11884112": {
+  "satz": "smartphone",
+  "gruppe": "O",
+  "r": null,
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12070766": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.250",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12256619": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.544",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12403425": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.305",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12615395": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.210",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12622686": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.452",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12835080": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "-0.14",
+  "offen_ok": true,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12866066": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.36",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC12920586": {
+  "satz": "smartphone",
+  "gruppe": "O",
+  "r": null,
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC13203896": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "-0.245",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC13525800": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.126",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC13570035": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.52",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC13606723": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": "0.41",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC13658166": {
+  "satz": "smartphone",
+  "gruppe": "K1",
+  "r": ".42",
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC13833779": {
+  "satz": "smartphone",
+  "gruppe": "O",
+  "r": null,
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC8817630": {
+  "satz": "smartphone",
+  "gruppe": "O",
+  "r": null,
+  "offen_ok": false,
+  "quelle": "KI, nicht von einem Menschen bestätigt"
+ },
+ "PMC10079464": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC10286390": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC10500194": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": true,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC10709517": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.292",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC12014641": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.32",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC12110641": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.206",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC7455172": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.01",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8008141": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "-0.06",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8042595": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": true,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8092765": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8284859": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": true,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8490824": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.333",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8530321": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8563875": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8677673": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "-0.09",
+  "strittig": true,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC8961269": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.044",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC9212438": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC9243527": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.170",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC9252439": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "0.384",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC9420631": {
+  "satz": "offen_20261221",
+  "gruppe": "O",
+  "r": null,
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ },
+ "PMC9906901": {
+  "satz": "offen_20261221",
+  "gruppe": "K1",
+  "r": "-0.17",
+  "strittig": false,
+  "quelle": "Betrag aus der Datei der Metaanalyse, Vorzeichen aus der Zelle"
+ }
+}
