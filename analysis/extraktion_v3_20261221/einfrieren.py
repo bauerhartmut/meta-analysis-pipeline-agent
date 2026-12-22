@@ -11,7 +11,7 @@ WURZEL = HIER.parents[1]
 PAKET = "research_agent/meta/extraktion_skills"
 DATEIEN = [f"{PAKET}/{n}" for n in ("__init__.py", "dokument.py", "pruefung.py", "v2/__init__.py", "v2/anweisung.md", "v2/lader.py", "v2/pruefung.py",
                                      "v3/__init__.py", "v3/ablesen.py", "v3/anweisung.md", "v3/auswertung.py", "v3/lader.py",
-                                     "v3s/__init__.py", "v3s/finden.md", "v3s/lader.py")] + [f"research_agent/tests/test_extraktion_{v}.py" for v in ("v2", "v3", "v3s")]
+                                     "v3s/__init__.py", "v3s/finden.md", "v3s/lader.py", "v3s/zuordnung.py")] + [f"research_agent/tests/test_extraktion_{v}.py" for v in ("v2", "v3", "v3s")]
 ZIEL = HIER / "versionen_eingefroren.json"
 
 

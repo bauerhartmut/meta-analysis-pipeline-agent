@@ -1,15 +1,18 @@
 """Prompt der Version 3 mit Skill und die eine Rueckfrage. Standard: aus; dann kommen die bisherigen Nachrichten als dasselbe Objekt zurueck."""
 from __future__ import annotations
 
+import copy
 import hashlib
+import json
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, Optional, Sequence
 
 from ..dokument import Dokument
 from ..v2 import pruefung as v2
-from ..v3 import auswertung
+from ..v3 import ablesen, auswertung
 from ..v3 import lader as v3
+from . import zuordnung
 
 SKILL = Path(__file__).with_name("finden.md")
 
@@ -39,6 +42,7 @@ def nachrichten(bisher: Sequence[Dict], dokument: Dokument, variable_a: str, var
 # Gruende des Codes, in Saetze fuer das Modell uebersetzt. Kein Satz nennt einen Wert, eine Zeile oder eine Spalte.
 # Ohne Satz und damit ohne Rueckfrage bleiben: leere Zelle, unlesbare Zelle, verschiedene Haelften, Fussnotenziffer,
 # ungefragt anderer Wert. Dort hat das Modell die Stelle getroffen; eine Rueckfrage wuerde nur zum Raten draengen.
+VERDACHT = "eine andere gedruckte Beschriftung passt besser zur Frage"
 RUECKFRAGE = [
     ("so nicht in der Tabelle gedruckt", "At least one of your labels is not printed in table {t} in this form: {x}. Copy each label character by character from the row or column, including abbreviations and footnote letters."),
     ("die Beschriftungen kreuzen sich in keiner Zelle", "No cell of table {t} belongs to both of your labels. Check whether the two variables are correlated with each other in this table, or only with other variables."),
@@ -47,6 +51,7 @@ RUECKFRAGE = [
     ("beide Beschriftungen stehen nur in der Überschrift", "Both of your labels are only in the caption of table {t}. Give the label of the row or column for at least one variable."),
     ("die Tabelle ist nicht als Korrelationstabelle erkennbar", "Table {t} is not a correlation table the program can read. If the coefficient is printed in the text, give paragraph, quote and coefficient."),
     ("vielleicht nur ein Teilwert", "The cell at your labels may be a subscale or part score. The task asks for total scores."),
+    (VERDACHT, "Table {t} also prints the label {x}, which is closer to a variable of the task than one of your labels. Check in the methods which label is the variable the task names."),
     ("keine Beschriftung genannt", "For table {t} you gave no label. Give the printed label of each variable, or null only for a variable named in the caption."),
     ("beide Beschriftungen sind gleich", "Both of your labels are the same. Give a different printed label for each variable."),
     ("Tabelle ", "The table you named does not exist. Use the table numbers of the document view."),
@@ -59,8 +64,49 @@ SCHLUSS = ("Search once more following the steps above. \"not_reported\" and \"u
            "Answer with the complete JSON object again.")
 
 
-def rueckfrage(ergebnis: Dict, antwort: str) -> Optional[str]:
-    """Text der einen Rueckfrage, nur bei `offen`, sonst None. Nennt den Grund des Codes, nie einen Wert oder eine Zelle."""
+def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
+    """Wie `auswertung.lies` der Version 3, dazu zwei Schritte: gekuerzte Beschriftungen eindeutig ergaenzen und pruefen,
+    ob die gelesene Zelle zur Frage passt. Ist eine andere Beschriftung naeher an der Frage, wird aus `gelesen` `offen`.
+    `zuordnung`: "belegt", "unbelegt" (kein gemeinsames Wort, auch nicht ueber ein erklaertes Kuerzel) oder None."""
+    x = v2.lies(antwort)
+    k = x.get("correlation") if x else None
+    ort = k.get("location") if isinstance(k, dict) else None
+    t = d.tabellen.get(str(ort.get("table") or "")) if isinstance(ort, dict) else None
+    if t:
+        x = copy.deepcopy(x)
+        ort = x["correlation"]["location"]
+        for n in ("label_a", "label_b"):
+            if isinstance(ort.get(n), str):
+                ort[n] = zuordnung.ergaenze(t, ort[n])
+        antwort = json.dumps(x, ensure_ascii=False)
+    e = {**auswertung.lies(d, antwort, variable_a, variable_b), "zuordnung": None}
+    stelle = e.get("stelle") or {}
+    if e["zustand"] == "gelesen" and stelle.get("tabelle"):
+        lesung = ablesen.Lesung(ablesen.GELESEN, "", stelle["tabelle"], e["wert"], [tuple(z) for z in stelle["zellen"]])
+        naeher, belegt = zuordnung.besser(d, lesung, variable_a, variable_b)
+        e["zuordnung"] = "belegt" if belegt else "unbelegt"
+        if naeher:
+            form = copy.deepcopy(e["form_v2"])
+            form["correlation"].update(status="unclear", coefficient=None, location=None)
+            e.update(zustand="offen", wert=None, stelle=None, grund=f"{VERDACHT}: {naeher}", form_v2=form)
+    return e
+
+
+def _stellen(d: Dokument, kandidaten: Sequence[Dict]) -> str:
+    """Tabelle und Beschriftungen der Stellen, die der Code bei einer Enthaltung sieht. Ohne Wert, ohne Koordinaten."""
+    aus = []
+    for k in kandidaten:
+        t = d.tabellen[k["tabelle"]]
+        z, s = k["zellen"][0]
+        aus.append(f'table {k["tabelle"]}: "{" / ".join(v2.zeilenname(t, z))}" and "{" / ".join(ablesen.spalten(t)[0][s])}"')
+    return "; ".join(dict.fromkeys(aus))
+
+
+def rueckfrage(d: Dokument, ergebnis: Dict, antwort: str) -> Optional[str]:
+    """Text der einen Rueckfrage bei `offen` und `fraglich`, sonst None. Nennt gedruckte Beschriftungen, nie einen Wert oder eine Zelle."""
+    if ergebnis.get("zustand") == "fraglich" and ergebnis.get("kandidaten"):
+        return (f"You abstained, but the program sees labels that may be the two variables: {_stellen(d, ergebnis['kandidaten'])}. "
+                "Check in the methods whether they are the measures the task names. If they are not, keep your answer.\n\n" + SCHLUSS)
     if ergebnis.get("zustand") != "offen":
         return None
     grund = str(ergebnis.get("grund") or "")
@@ -69,7 +115,7 @@ def rueckfrage(ergebnis: Dict, antwort: str) -> Optional[str]:
     tabelle = str(ort.get("table") or "") if isinstance(ort, dict) else ""
     for anfang, satz in RUECKFRAGE:
         if grund.startswith(anfang):
-            return satz.format(t=tabelle or "you named", x=_genannt(ort, grund)) + "\n\n" + SCHLUSS
+            return satz.format(t=tabelle or "you named", x='"' + grund.split(": ", 1)[1] + '"' if anfang == VERDACHT else _genannt(ort, grund)) + "\n\n" + SCHLUSS
     return None
 
 
@@ -91,8 +137,8 @@ def zweite(erste: Sequence[Dict], antwort: str, frage: str) -> list:
 def ergebnis(d: Dokument, variable_a: str, variable_b: str, erste: str, zweite_antwort: Optional[str] = None) -> Dict:
     """Ergebnis nach hoechstens einer Rueckfrage. Gilt die zweite Antwort nicht (technisch), bleibt das erste Ergebnis.
     Beide Antworten bleiben unveraendert; `runde` sagt, welche zaehlt."""
-    e1 = auswertung.lies(d, erste, variable_a, variable_b)
-    if zweite_antwort is None or rueckfrage(e1, erste) is None:
+    e1 = lies(d, erste, variable_a, variable_b)
+    if zweite_antwort is None or rueckfrage(d, e1, erste) is None:
         return {**e1, "runde": 1}
-    e2 = auswertung.lies(d, zweite_antwort, variable_a, variable_b)
+    e2 = lies(d, zweite_antwort, variable_a, variable_b)
     return {**e1, "runde": 1, "zweite_technisch": True} if e2["zustand"] == "technisch" else {**e2, "runde": 2, "erster_grund": e1["grund"]}

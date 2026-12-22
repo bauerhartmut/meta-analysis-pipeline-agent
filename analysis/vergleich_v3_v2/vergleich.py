@@ -1,6 +1,6 @@
 """Vergleichslauf Version 3 gegen Version 2: je Frage zwei Aufrufe. Senden, Journal und Sicherung aus lauf.py des Satzes vom 2026-12-21, unveraendert.
 
-Arme: --arme v2,v3 (Standard) oder z. B. v3,v3s. Arm v3s ist Version 3 mit Skill; bleibt sein Ergebnis `offen`, folgt genau eine Rueckfrage (Schluessel ..._v3s_rueck).
+Arme: --arme v2,v3 (Standard) oder z. B. v3,v3s. Arm v3s ist Version 3 mit Skill; bleibt sein Ergebnis `offen` oder `fraglich`, folgt genau eine Rueckfrage (Schluessel ..._v3s_rueck).
 
 `python vergleich.py prompts --satz ORDNER [--arme ..]`             schreibt die Pruefsummen in ORDNER/prompts.json, sendet nichts
 `python vergleich.py bereit --satz ORDNER`                           prueft alles, sendet nichts
@@ -30,7 +30,6 @@ basis = importlib.util.module_from_spec(_plan)                # Ablage, laufe, s
 _plan.loader.exec_module(basis)
 from research_agent.meta.extraktion_skills import dokument
 from research_agent.meta.extraktion_skills.v2 import lader as lader2
-from research_agent.meta.extraktion_skills.v3 import auswertung as auswertung3
 from research_agent.meta.extraktion_skills.v3 import lader as lader3
 from research_agent.meta.extraktion_skills.v3s import lader as lader3s
 
@@ -66,7 +65,7 @@ def auftraege(satz: Path, arme=ARME) -> dict:
 
 
 def rueckfragen(satz: Path, ab, auf: dict) -> dict:
-    """Zweite Runde des Arms v3s: nur wo die erste Antwort beim Code `offen` bleibt. Haengt am gespeicherten Text, ist also beim Fortsetzen gleich."""
+    """Zweite Runde des Arms v3s: nur wo die erste Antwort beim Code `offen` oder `fraglich` bleibt. Haengt am gespeicherten Text, ist also beim Fortsetzen gleich."""
     aus = {}
     for z in fragen(satz):
         k = f"{z['pmcid']}_v3s"
@@ -74,7 +73,7 @@ def rueckfragen(satz: Path, ab, auf: dict) -> dict:
             continue
         text = (ab.antworten / f"{k}.txt").read_text(encoding="utf-8")
         d = dokument.lade((satz / "volltexte" / f"{z['pmcid']}.xml").read_text(encoding="utf-8"))
-        if text and (frage := lader3s.rueckfrage(auswertung3.lies(d, text, z["variable_a"], z["variable_b"]), text)):
+        if text and (frage := lader3s.rueckfrage(d, lader3s.lies(d, text, z["variable_a"], z["variable_b"]), text)):
             aus[f"{k}_rueck"] = {**auf[k], "messages": lader3s.zweite(auf[k]["messages"], text, frage)}
     return aus
 

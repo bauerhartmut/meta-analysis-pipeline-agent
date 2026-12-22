@@ -59,7 +59,7 @@ def test_v3_fall_mit_echtem_ableser():
 def test_v3s_fall_zaehlt_die_antwort_nach_der_rueckfrage():
     from research_agent.tests.test_extraktion_v3 import DOK, PAAR, antwort, frei
     falsch, richtig = antwort(a="Tea drinking"), antwort()
-    assert w.v3s_fall(DOK, falsch, richtig, "K1", "0.31", *PAAR) == {"zustand": "gelesen", "wert": "0.310", "urteil": w.RICHTIG, "runde": 2}
+    assert w.v3s_fall(DOK, falsch, richtig, "K1", "0.31", *PAAR) == {"zustand": "gelesen", "wert": "0.310", "urteil": w.RICHTIG, "runde": 2, "zuordnung": "belegt"}
     assert w.v3s_fall(DOK, falsch, None, "K1", "0.31", *PAAR)["urteil"] == w.NICHT
     assert w.v3s_fall(DOK, richtig, falsch, "K1", "0.31", *PAAR)["runde"] == 1                 # ohne Anlass zaehlt keine zweite Antwort
     assert w.v3s_fall(DOK, falsch, frei("not_reported"), "O", None, *PAAR)["runde"] == 2

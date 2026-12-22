@@ -68,6 +68,7 @@ def test_arm_v3s_stellt_bei_offen_genau_eine_rueckfrage(tmp_path):
     plan = {k: [antwort()] for k in auf}
     plan["PMC1_v3s"] = [antwort(a="Tea drinking")]                     # offen -> Rueckfrage
     plan["PMC1_v3s_rueck"] = [antwort()]
+    plan["PMC2_v3s"] = [json.dumps({"correlation": {"status": "not_reported", "location": None, "reason": ""}})]     # nichts gedruckt: keine Rueckfrage
     gesehen = {}
 
     def kennung(p):

@@ -2,9 +2,10 @@
 import json
 import re
 
+from research_agent.meta.extraktion_skills import dokument
 from research_agent.meta.extraktion_skills.v3 import lader as v3
-from research_agent.meta.extraktion_skills.v3s import lader
-from research_agent.tests.test_extraktion_v3 import DOK, PAAR, antwort, frei
+from research_agent.meta.extraktion_skills.v3s import lader, zuordnung
+from research_agent.tests.test_extraktion_v3 import DOK, PAAR, antwort, frei, tabelle
 
 
 def test_aus_ist_der_standard_und_v3_bleibt_unveraendert():
@@ -20,23 +21,23 @@ def test_skill_nennt_keine_echten_studien():
     assert not re.search(r"PMC\d|loneliness|sleep|BMI|locomotive|health", text, re.I)
 
 
-def test_rueckfrage_nur_bei_offen():
-    for a, z in ((antwort(), "gelesen"), (frei("not_reported"), None)):
-        e = lader.auswertung.lies(DOK, a, *PAAR)
-        assert lader.rueckfrage(e, a) is None
+def test_rueckfrage_nicht_bei_gelesen():
+    for a in (antwort(),):
+        e = lader.lies(DOK, a, *PAAR)
+        assert lader.rueckfrage(DOK, e, a) is None
     a = antwort(a="Tea drinking")
-    e = lader.auswertung.lies(DOK, a, *PAAR)
-    f = lader.rueckfrage(e, a)
+    e = lader.lies(DOK, a, *PAAR)
+    f = lader.rueckfrage(DOK, e, a)
     assert e["zustand"] == "offen" and "Tea drinking" in f and "table T1" in f and '"not_reported"' in f
 
 
 def test_rueckfrage_nennt_beschriftungen_vollstaendig_auch_mit_klammern():
     a = antwort(a="Tea (cups/day)", b="Speed (wpm)ab")
-    e = lader.auswertung.lies(DOK, a, *PAAR)
-    f = lader.rueckfrage(e, a)
+    e = lader.lies(DOK, a, *PAAR)
+    f = lader.rueckfrage(DOK, e, a)
     assert e["zustand"] == "offen" and '"Tea (cups/day)"' in f and '"Speed (wpm)ab"' in f
     b = antwort(a="Tea consumption", b="Speed (wpm)")
-    f = lader.rueckfrage(lader.auswertung.lies(DOK, b, *PAAR), b)
+    f = lader.rueckfrage(DOK, lader.lies(DOK, b, *PAAR), b)
     assert '"Speed (wpm)"' in f and '"Tea consumption"' not in f          # nur die fehlende Beschriftung
 
 
@@ -46,8 +47,8 @@ def test_skill_folgt_v3_bei_wellen():
 
 def test_rueckfrage_verraet_keinen_wert_und_keine_zelle():
     for a in (antwort(a="Tea drinking"), antwort(b="Mood"), antwort(weitere=["Group A"]), antwort(tab="T9"), frei("found", {"paragraph": "P1", "quote": "nichts", "coefficient": "0.9"})):
-        e = lader.auswertung.lies(DOK, a, *PAAR)
-        f = lader.rueckfrage(e, a)
+        e = lader.lies(DOK, a, *PAAR)
+        f = lader.rueckfrage(DOK, e, a)
         if f:
             assert not re.search(r"\d\.\d|\brow \d|\bcolumn \d|0\.31|\.13", f), f
 
@@ -88,4 +89,44 @@ def test_nirgends_angeschlossen_und_ohne_netz():
     for p in paket.glob("*.py"):
         for k in ast.walk(ast.parse(p.read_text(encoding="utf-8"))):
             namen = [a.name for a in k.names] if isinstance(k, ast.Import) else [k.module or ""] if isinstance(k, ast.ImportFrom) and not k.level else []
-            assert set(namen) <= {"__future__", "dataclasses", "hashlib", "pathlib", "typing"}, (p.name, namen)
+            assert set(namen) <= {"__future__", "dataclasses", "copy", "hashlib", "json", "pathlib", "re", "typing"}, (p.name, namen)
+
+
+MATRIX = tabelle(["Variable", "1", "2", "3", "4"], ["1. Boredom (BPS)", "–", "", "", ""], ["2. Self-rated fitnessc", "−0.21", "–", "", ""],
+                 ["3. Worries about fitness", "0.12", "0.33", "–", ""], ["4. Grip strength", "0.05", "0.44", "0.07", "–"], fuss="a Women. c Good or very good.")
+DM = dokument.Dokument("t", {}, {"T1": MATRIX})
+FRAGE = ("boredom", "self-rated fitness")
+
+
+def test_falsche_nachbarvariable_wird_nicht_gelesen_sondern_nachgefragt():
+    falsch = antwort(a="1. Boredom (BPS)", b="3. Worries about fitness")
+    assert lader.auswertung.lies(DM, falsch, *FRAGE)["wert"] == "0.12"                    # Version 3 merkt es nicht
+    e = lader.lies(DM, falsch, *FRAGE)
+    assert (e["zustand"], e["wert"], e["stelle"], e["form_v2"]["correlation"]["coefficient"]) == ("offen", None, None, None)
+    f = lader.rueckfrage(DM, e, falsch)
+    assert "Self-rated fitnessc" in f and "0.12" not in f and "0.21" not in f
+    assert lader.ergebnis(DM, *FRAGE, falsch, antwort(a="1. Boredom (BPS)", b="2. Self-rated fitnessc"))["wert"] == "-0.21"
+    assert lader.ergebnis(DM, *FRAGE, falsch, falsch)["zustand"] == "offen"               # Beharren macht den Wert nicht gueltig
+
+
+def test_gekuerzte_beschriftung_wird_nur_eindeutig_ergaenzt():
+    e = lader.lies(DM, antwort(a="Boredom", b="Self-rated fitness"), *FRAGE)
+    assert (e["zustand"], e["wert"], e["zuordnung"]) == ("gelesen", "-0.21", "belegt")
+    assert zuordnung.ergaenze(MATRIX, "Grip") == "Grip"                                   # Wortteil reicht nicht
+    ohne = tabelle(["", "1", "2"], ["Self-rated fitnessc", "–", ""], ["Mood", "0.2", "–"])
+    assert zuordnung.ergaenze(ohne, "Self-rated fitness") == "Self-rated fitness"         # Buchstabe nicht erklaert
+    zwei = tabelle(["", "1", "2"], ["Fatigue (work)", "–", ""], ["Fatigue (home)", "0.2", "–"])
+    assert zuordnung.ergaenze(zwei, "Fatigue") == "Fatigue"                               # zwei kommen in Frage
+
+
+def test_fremder_name_ohne_bessere_wahl_bleibt_gelesen_aber_unbelegt():
+    e = lader.lies(DM, antwort(a="1. Boredom (BPS)", b="4. Grip strength"), "boredom", "muscular power")
+    assert (e["zustand"], e["zuordnung"]) == ("gelesen", "unbelegt")
+
+
+def test_enthaltung_mit_passender_stelle_wird_ohne_wert_nachgefragt():
+    a = frei("not_reported")
+    e = lader.lies(DOK, a, *PAAR)
+    f = lader.rueckfrage(DOK, e, a)
+    assert e["zustand"] == "fraglich" and "keep your answer" in f and "0.31" not in f and "0.13" not in f
+    assert lader.ergebnis(DOK, *PAAR, a, a)["wert"] is None and lader.rueckfrage(DOK, lader.lies(DOK, a, "tea consumption", "shoe size"), a) is None

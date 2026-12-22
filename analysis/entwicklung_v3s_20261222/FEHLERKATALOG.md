@@ -16,7 +16,11 @@ Version 2 und die Anweisung ohne Regeln scheitern an denselben 4 von 11 Studien 
 | PMC7455172 | nummerierte Matrix | Zelle in der Begründung genannt, aber enthalten | gefragter Name genauer als der gedruckte, deshalb unnötig enthalten | Code liest den richtigen Wert mit „Loneliness (UCLA)“ und „Self-rated healthd“; ohne den Fußnotenbuchstaben „d“ bleibt es `offen` |
 
 „Version 3 mit richtigen Beschriftungen“ heißt: Die Beschriftungen wurden hier von Hand eingesetzt, um die Obergrenze des Codes zu prüfen. Kein Modell war beteiligt.
-Folge: Zählfehler löst Version 3 durch ihren Aufbau. Der Code verlangt den Fußnotenbuchstaben mit; Skill und Rückfrage sagen das, der Code bleibt unverändert. Was bleibt, ist das **Zuordnen der Variablen** zu ihrem gedruckten Namen.
+**Berichtigung (2026-12-22, vor jedem Modellaufruf):** Daraus folgte hier zunächst, Version 3 löse Zählfehler durch ihren Aufbau. Das stimmt nur, wenn das Modell die richtigen
+Beschriftungen nennt. Mit den damals wirklich genannten Beschriftungen liest Version 3 bei PMC8008141 und PMC9243527 den **falschen Wert als `gelesen`**, siehe
+[nachspielen.py](nachspielen.py). Deshalb kam die Prüfung der Zuordnung dazu.
+
+ Der Code verlangt den Fußnotenbuchstaben mit; Skill und Rückfrage sagen das, der Code bleibt unverändert. Was bleibt, ist das **Zuordnen der Variablen** zu ihrem gedruckten Namen.
 
 ## Entwicklungsstudien Smartphone und Schlaf
 
@@ -36,4 +40,19 @@ Folge: Zählfehler löst Version 3 durch ihren Aufbau. Der Code verlangt den Fu�
 - **Eine Rückfrage** ([lader.py](../../research_agent/meta/extraktion_skills/v3s/lader.py)): Kann der Code nicht ablesen (`offen`), bekommt das Modell den Grund des Codes
   zurück, einmal. Kein Wert, keine Zeile, keine Spalte. Ohne Rückfrage bleiben Fälle, in denen das Modell die Stelle getroffen hat (leere oder unlesbare Zelle,
   verschiedene Hälften): Dort würde eine Rückfrage nur zum Raten drängen.
+- **Prüfung der Zuordnung** ([zuordnung.py](../../research_agent/meta/extraktion_skills/v3s/zuordnung.py)): Druckt dieselbe Tabelle eine Beschriftung, die mehr Wörter der gefragten
+  Variable trägt als die gewählte, wird nicht gelesen, sondern nachgefragt. Der Code wählt nie selbst um. Ohne gemeinsames Wort und ohne bessere Wahl bleibt der Wert, vermerkt als „unbelegt“.
+- **Gekürzte Beschriftungen** werden ergänzt, wenn nur ein in der Fußnote erklärter Buchstabe oder ein Klammerzusatz fehlt und genau eine gedruckte Beschriftung passt.
+- **Rückfrage auch bei `fraglich`:** Enthält sich das Modell, obwohl der Code passende Beschriftungen sieht, nennt die Rückfrage diese Beschriftungen, nie den Wert.
 - Version 3 selbst ist unverändert. Version 3 mit Skill benutzt ihren Code zum Ablesen.
+
+## Nachgespielt mit gespeicherten Antworten, ohne Modellaufruf
+
+| Antworten | Version 3: richtig / falsch | mit Zuordnungsprüfung: richtig / falsch |
+|---|---|---|
+| Probelauf Version 3, 22 Studien | 17 / 0 | 17 / 0 |
+| Version 2, 21 Studien | 18 / 2 | 18 / 0 |
+| ohne Regeln, 21 Studien | 12 / 2 | 12 / 0 |
+
+Alle vier falschen Antworten (zwei Studien, je zwei Anweisungen) werden zu `offen`, kein richtiger Wert geht verloren. Bei Beschriftungen, die auf übliche Art gekürzt sind,
+liest der Code 155 von 529 Zellen, vorher 0, davon 0 falsch. **Kein Beleg:** Die Prüfung wurde an genau diesen Studien entwickelt.

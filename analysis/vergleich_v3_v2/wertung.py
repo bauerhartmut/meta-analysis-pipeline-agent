@@ -36,7 +36,10 @@ def v2_fall(text: str, gruppe: str, gold) -> dict:
 
 
 def v3_fall(d, text: str, gruppe: str, gold, a: str, b: str) -> dict:
-    e = auswertung.lies(d, text or "", a, b) if text else {"zustand": "technisch", "wert": None, "kandidaten": []}
+    return _urteile(auswertung.lies(d, text, a, b) if text else {"zustand": "technisch", "wert": None, "kandidaten": []}, gruppe, gold)
+
+
+def _urteile(e: dict, gruppe: str, gold) -> dict:
     z = e["zustand"]
     if z == "gelesen":
         u = RICHTIG if gruppe in K and gleich(e["wert"], gold) else FALSCH
@@ -55,8 +58,7 @@ def v3s_fall(d, erste: str, zweite, gruppe: str, gold, a: str, b: str) -> dict:
     if not erste:
         return {"zustand": "technisch", "wert": None, "urteil": NICHT, "runde": 1}
     e = v3s.ergebnis(d, a, b, erste, zweite or None)
-    fall = v3_fall(d, erste if e["runde"] == 1 else zweite, gruppe, gold, a, b)
-    return {**fall, "runde": e["runde"]}
+    return {**_urteile(e, gruppe, gold), "runde": e["runde"], "zuordnung": e["zuordnung"]}
 
 
 def mcnemar(nur_v3: int, nur_v2: int) -> float:
