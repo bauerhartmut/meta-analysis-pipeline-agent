@@ -1,5 +1,5 @@
 {
- "commit": "934795f83b83915e2c70f072eb4ea0bd93aa99df",
+ "commit": "886d995bc51009e3c34fc78e2f7627bdbd57272b",
  "stand": "Version 2, 3 und 3 mit Skill, Entwicklungsstand, alle ausgeschaltet",
  "hinweis": "SHA-256 mit Zeilenende LF",
  "dateien": {
@@ -17,10 +17,12 @@
   "research_agent/meta/extraktion_skills/v3/lader.py": "68dcf18b95687b2356841f6f3f0e951c312c8613d79da77fe49a9de0c4fb6d53",
   "research_agent/meta/extraktion_skills/v3s/__init__.py": "3a761c0ae4902fccbf2a93188b040da17a02429cbacedbfadebf2d74b2b366f0",
   "research_agent/meta/extraktion_skills/v3s/finden.md": "ea9ded7738c393e4384ceea12e61293e9dce973c4d462c7b0477a396e1342737",
-  "research_agent/meta/extraktion_skills/v3s/lader.py": "39e7a52c2cdb7f2da1d3ae49b8dc9481b4d9be05336ae88358d3198d1c192f81",
-  "research_agent/meta/extraktion_skills/v3s/zuordnung.py": "c588b93b2e0d7cddc0700db1d2e0cbb5e5584aa01e92b37a8abbe9d04a811dda",
+  "research_agent/meta/extraktion_skills/v3s/lader.py": "f9d058bc0c2d7ec92546b1198cacf772bbb28cb8ff1002f9a2172cc198b2dedb",
+  "research_agent/meta/extraktion_skills/v3s/zuordnung.py": "d0cd44640c552e47f59f77b74b58addc1e4d69ee8399a24778436b42f033873c",
+  "research_agent/meta/extraktion_skills/v3s/aufbau.py": "72c8765490afe53269d184d6c369a3882d791ee8c319eb8acaabef005de670e4",
   "research_agent/tests/test_extraktion_v2.py": "7634a557721c46762b26a7dafd57b37389f1343f0bb8f828c5a2cf9d0ca5b1ee",
   "research_agent/tests/test_extraktion_v3.py": "4d6a8017c36c5d7caae71177a44df05a55f58784a0ae8ea030bde0683dceba66",
-  "research_agent/tests/test_extraktion_v3s.py": "5bd4baaee8eeb56871f4e9c5bd39adb8ca687c05e9d052affc77026ec938b883"
+  "research_agent/tests/test_extraktion_v3s.py": "5bd4baaee8eeb56871f4e9c5bd39adb8ca687c05e9d052affc77026ec938b883",
+  "research_agent/tests/test_extraktion_v3s_aufbau.py": "fa84335b512322342009918bd854d22745e662933599c9daf60cc1d2073c10a9"
  }
 }

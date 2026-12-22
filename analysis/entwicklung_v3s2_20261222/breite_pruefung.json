@@ -1,0 +1,1282 @@
+{
+ "arbeiten": 6000,
+ "zahl": {
+  "Korrelationstabellen": 4071,
+  "Paare gelesen": 9258,
+  "Paare offen": 769,
+  "Tabellen verglichen": 481,
+  "Zellen gleich": 7438,
+  "Zellen gleich, Version 3 ohne Wert": 342,
+  "Zellen verschieden": 359,
+  "davon Version 3 gleich": 8364,
+  "davon Version 3 ohne Wert": 894,
+  "mit Beweis": 559,
+  "ohne unabhaengige Lesung": 76
+ },
+ "abweichend": [
+  [
+   "PMC10830058",
+   "T1",
+   21,
+   21,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "1. RRQ Rumination",
+     "4. SCS Self-judgment",
+     0.635,
+     0.046
+    ],
+    [
+     "5. SCS Common humanity",
+     "8. SCS Over-identification",
+     -0.338,
+     0.684
+    ]
+   ]
+  ],
+  [
+   "PMC11326615",
+   "T3",
+   21,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Gender",
+     "4 Work experience",
+     0.131,
+     0.711
+    ],
+    [
+     "2 Gender",
+     "3 Education",
+     -0.116,
+     -0.068
+    ]
+   ]
+  ],
+  [
+   "PMC11371222",
+   "T7",
+   19,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Clear",
+     "11 Close",
+     0.872,
+     0.722
+    ],
+    [
+     "2 Clear",
+     "10 Organized",
+     0.888,
+     0.676
+    ]
+   ]
+  ],
+  [
+   "PMC11892810",
+   "T5",
+   15,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Attitude",
+     "6 Education level",
+     0.121,
+     0.119
+    ],
+    [
+     "2 Attitude",
+     "3 Obstacles",
+     -0.031,
+     0.171
+    ]
+   ]
+  ],
+  [
+   "PMC12066102",
+   "T2",
+   21,
+   14,
+   6,
+   "auch V3 benannt",
+   [
+    [
+     "SCAS-PAS",
+     "SCAS-GAS",
+     0.682,
+     0.878
+    ],
+    [
+     "SCAS-SAS",
+     "SCAS-SPS",
+     0.665,
+     0.593
+    ]
+   ]
+  ],
+  [
+   "PMC12279122",
+   "T2",
+   19,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Financial factor",
+     "5 Behavioral factor",
+     0.235,
+     0.321
+    ],
+    [
+     "2 Financial factor",
+     "6 Legal factor",
+     0.19,
+     0.213
+    ]
+   ]
+  ],
+  [
+   "PMC12312974",
+   "T3",
+   19,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Perceived ease of use",
+     "5 Facilitating conditions",
+     0.564,
+     0.834
+    ],
+    [
+     "2 Perceived ease of use",
+     "6 Intention to the adoption of BYOD",
+     0.508,
+     0.802
+    ]
+   ]
+  ],
+  [
+   "PMC12338783",
+   "T4",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Frequency of recycling at home [per person]",
+     "4. Number of bags with recyclable material [per person]",
+     0.35,
+     -0.04
+    ],
+    [
+     "2. Frequency of recycling at home [per person]",
+     "3. Frequency of recycling at home [per sqm]",
+     0.63,
+     0.05
+    ]
+   ]
+  ],
+  [
+   "PMC12338783",
+   "T5",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Perceived Difficulty",
+     "4. General PCE",
+     -0.29,
+     0.11
+    ],
+    [
+     "2. Perceived Difficulty",
+     "3. Self-efficacy",
+     -0.53,
+     -0.02
+    ]
+   ]
+  ],
+  [
+   "PMC12338783",
+   "T6",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Perceived Difficulty",
+     "4. General PCE",
+     -0.12,
+     0.05
+    ],
+    [
+     "2. Perceived Difficulty",
+     "3. Self-efficacy",
+     -0.73,
+     0.02
+    ]
+   ]
+  ],
+  [
+   "PMC12396646",
+   "T3",
+   15,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "Exercise Intensity",
+     "Exercise Duration",
+     0.518,
+     0.75
+    ],
+    [
+     "Exercise Intensity",
+     "Sleep Quality",
+     -0.053,
+     -0.056
+    ]
+   ]
+  ],
+  [
+   "PMC13094997",
+   "T3",
+   23,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Number of children",
+     "8 Extrinsic work values during the survey",
+     -0.068,
+     0.068
+    ],
+    [
+     "2 Number of children",
+     "7 Intrinsic work values during the survey",
+     -0.047,
+     0.094
+    ]
+   ]
+  ],
+  [
+   "PMC13592575",
+   "T4",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Alter embeddedness",
+     "6. Duration of the relation",
+     0.18,
+     0.05
+    ],
+    [
+     "2. Alter embeddedness",
+     "3. Alter heterogeneity",
+     -0.19,
+     0.12
+    ]
+   ]
+  ],
+  [
+   "PMC4398537",
+   "T2",
+   22,
+   10,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "(2) Average number of forward citations",
+     "(3) Ratio of patents with cited by over 20",
+     0.96,
+     0.17
+    ],
+    [
+     "(2) Average number of forward citations",
+     "(6) Average Age of backward Citation",
+     -0.37,
+     -0.18
+    ]
+   ]
+  ],
+  [
+   "PMC4469691",
+   "T5",
+   15,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Living near microscopist",
+     "6 Knowledge on malaria symptoms",
+     0.12,
+     0.17
+    ],
+    [
+     "2 Living near microscopist",
+     "3 Living near drug seller",
+     -0.04,
+     -0.14
+    ]
+   ]
+  ],
+  [
+   "PMC4549333",
+   "T2",
+   1,
+   1,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Emotional exhaustion at T2",
+     "5. STS at T1",
+     0.57,
+     0.62
+    ]
+   ]
+  ],
+  [
+   "PMC4671605",
+   "T2",
+   19,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Cadence",
+     "5 Double support time",
+     -0.477,
+     -0.666
+    ],
+    [
+     "2 Cadence",
+     "6 Normalized velocity",
+     0.412,
+     0.932
+    ]
+   ]
+  ],
+  [
+   "PMC4795643",
+   "T3",
+   10,
+   1,
+   1,
+   "auch V3 benannt",
+   [
+    [
+     "Plaque index",
+     "TAS",
+     -0.12,
+     0.18
+    ]
+   ]
+  ],
+  [
+   "PMC4871532",
+   "T2",
+   22,
+   6,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 ADHD",
+     "3 OCD-Washing",
+     0.23,
+     0.16
+    ],
+    [
+     "2 ADHD",
+     "6 OCD-Ordering",
+     0.24,
+     0.2
+    ]
+   ]
+  ],
+  [
+   "PMC4892685",
+   "T2",
+   20,
+   6,
+   6,
+   "auch V3 benannt",
+   [
+    [
+     "Average speed",
+     "Accidents",
+     -0.001,
+     0.686
+    ],
+    [
+     "Veh",
+     "Accidents",
+     0.295,
+     0.28
+    ]
+   ]
+  ],
+  [
+   "PMC4975505",
+   "T2",
+   21,
+   2,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. safe compensatory beliefs",
+     "8. change lanes less frequently while making/answering calls",
+     -0.03,
+     -0.06
+    ],
+    [
+     "2. safe compensatory beliefs",
+     "10. remind the caller that he/she is driving",
+     -0.22,
+     -0.24
+    ]
+   ]
+  ],
+  [
+   "PMC4976966",
+   "T2",
+   6,
+   6,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "5 External Eating",
+     "6 Body Mass Index",
+     -0.03,
+     0.12
+    ],
+    [
+     "3 Restrained Eating",
+     "5 External Eating",
+     -0.3,
+     0.27
+    ]
+   ]
+  ],
+  [
+   "PMC4995030",
+   "T4",
+   21,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 ∆EQ-VAS",
+     "4 ∆MMSE",
+     0.07,
+     0.22
+    ],
+    [
+     "2 ∆EQ-VAS",
+     "3 ∆GDS-15",
+     0.36,
+     0.18
+    ]
+   ]
+  ],
+  [
+   "PMC5082911",
+   "T2",
+   14,
+   10,
+   10,
+   "auch V3 benannt",
+   [
+    [
+     "BF NEUroticism",
+     "BF SHOrt (10 questions)",
+     0.396,
+     0.49
+    ],
+    [
+     "BF AGReeableness",
+     "BF EXTraversion",
+     0.15,
+     0.12
+    ]
+   ]
+  ],
+  [
+   "PMC5405953",
+   "T3",
+   13,
+   8,
+   8,
+   "auch V3 benannt",
+   [
+    [
+     "Interpersonal-change (IC)",
+     "BDI Total score",
+     0.007,
+     -0.06
+    ],
+    [
+     "OAS-M 1",
+     "OAS-M 2",
+     0.792,
+     -0.08
+    ]
+   ]
+  ],
+  [
+   "PMC5415062",
+   "T5",
+   15,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Death anxiety/fear",
+     "6 Interest in death",
+     0.25,
+     0.22
+    ],
+    [
+     "2 Death anxiety/fear",
+     "3 Death as a release",
+     0.0,
+     0.14
+    ]
+   ]
+  ],
+  [
+   "PMC5678732",
+   "T2",
+   13,
+   2,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "3 Discrimination Attribution",
+     "8 Subjective Health",
+     0.19,
+     0.99
+    ],
+    [
+     "5 Group Identification",
+     "8 Subjective Health",
+     -0.13,
+     0.75
+    ]
+   ]
+  ],
+  [
+   "PMC5678732",
+   "T3",
+   13,
+   2,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "3 Discrimination Attribution",
+     "8 Subjective Health",
+     0.06,
+     0.86
+    ],
+    [
+     "5 Group Identification",
+     "8 Subjective Health",
+     -0.08,
+     0.64
+    ]
+   ]
+  ],
+  [
+   "PMC5678732",
+   "T4",
+   13,
+   2,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "3 Discrimination Attribution",
+     "8 Subjective Health",
+     0.07,
+     0.66
+    ],
+    [
+     "5 Group Identification",
+     "8 Subjective Health",
+     0.1,
+     0.67
+    ]
+   ]
+  ],
+  [
+   "PMC5730176",
+   "T4",
+   22,
+   6,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Work/studies (0–20)",
+     "3. Family (0–20)",
+     0.37,
+     0.65
+    ],
+    [
+     "2. Work/studies (0–20)",
+     "6. Loneliness (20–80)",
+     -0.48,
+     -0.71
+    ]
+   ]
+  ],
+  [
+   "PMC5860704",
+   "T3",
+   10,
+   5,
+   5,
+   "auch V3 benannt",
+   [
+    [
+     "Perceived benefits",
+     "Perceived Threats",
+     0.3,
+     0.14
+    ],
+    [
+     "Perceived barriers",
+     "Knowledge",
+     -0.15,
+     0.23
+    ]
+   ]
+  ],
+  [
+   "PMC6040750",
+   "T7",
+   25,
+   6,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "SOD",
+     "SP",
+     0.969,
+     0.943
+    ],
+    [
+     "SOD",
+     "PC",
+     -0.851,
+     -0.959
+    ]
+   ]
+  ],
+  [
+   "PMC6040764",
+   "T1",
+   19,
+   3,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Perceived competence support at T2",
+     "5. Intrinsic motivation at T1",
+     0.29,
+     0.66
+    ],
+    [
+     "2. Perceived competence support at T2",
+     "6. Intrinsic motivation at T2",
+     0.56,
+     0.68
+    ]
+   ]
+  ],
+  [
+   "PMC6303021",
+   "T4",
+   23,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Effort",
+     "8 BSI-S",
+     -0.12,
+     -0.196
+    ],
+    [
+     "2 Effort",
+     "7 C-MBI-T",
+     -0.412,
+     -0.453
+    ]
+   ]
+  ],
+  [
+   "PMC6310265",
+   "T1",
+   21,
+   21,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "5 Social Anxiety",
+     "7 Expressing an Opinion;",
+     0.902,
+     0.661
+    ],
+    [
+     "2 Attachment avoidance",
+     "5 Social Anxiety",
+     0.248,
+     0.123
+    ]
+   ]
+  ],
+  [
+   "PMC6355006",
+   "T4",
+   15,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "Malicious humour",
+     "Negative Affectivity",
+     0.05,
+     -0.15
+    ],
+    [
+     "Malicious humour",
+     "Disinhibition",
+     0.1,
+     -0.12
+    ]
+   ]
+  ],
+  [
+   "PMC6380575",
+   "T2",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Working Memory",
+     "4. Critical Notes",
+     -0.04,
+     0.26
+    ],
+    [
+     "2. Working Memory",
+     "3. Info Processing",
+     -0.06,
+     0.15
+    ]
+   ]
+  ],
+  [
+   "PMC6417695",
+   "T3",
+   18,
+   18,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "5 …affected your mood, energy or relationships?",
+     "7 …troubled you in general?",
+     0.83,
+     0.72
+    ],
+    [
+     "6 …affected your concentration, productivity or ability to stay awake?",
+     "8 finally… how long have you had a problem with your sleep?",
+     0.63,
+     0.77
+    ]
+   ]
+  ],
+  [
+   "PMC6502349",
+   "T1",
+   21,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Work experience (years)",
+     "4 Concern (T2)",
+     -0.14,
+     0.19
+    ],
+    [
+     "2 Work experience (years)",
+     "3 Concern (T1)",
+     -0.05,
+     0.33
+    ]
+   ]
+  ],
+  [
+   "PMC6690537",
+   "T6",
+   25,
+   9,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "Openness",
+     "State Empathy",
+     0.183,
+     0.139
+    ],
+    [
+     "Openness",
+     "Gender",
+     0.136,
+     0.034
+    ]
+   ]
+  ],
+  [
+   "PMC6690537",
+   "T11",
+   21,
+   10,
+   6,
+   "auch V3 benannt",
+   [
+    [
+     "LHW",
+     "Gender",
+     -0.084,
+     0.112
+    ],
+    [
+     "LHW",
+     "SOO",
+     -0.136,
+     0.22
+    ]
+   ]
+  ],
+  [
+   "PMC6844468",
+   "T2",
+   25,
+   3,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "1. Under weight stimulus (0/1)",
+     "4. Obese stimulus (0/1)",
+     -0.33,
+     0.43
+    ],
+    [
+     "1. Under weight stimulus (0/1)",
+     "3. Over weight stimulus (0/1)",
+     -0.33,
+     0.43
+    ]
+   ]
+  ],
+  [
+   "PMC6844468",
+   "T4",
+   25,
+   3,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "1. Under weight stimulus (0/1)",
+     "3. Over weight stimulus (0/1)",
+     -0.33,
+     0.43
+    ],
+    [
+     "1. Under weight stimulus (0/1)",
+     "2. Normal weight stimulus (0/1)",
+     -0.33,
+     0.43
+    ]
+   ]
+  ],
+  [
+   "PMC6844468",
+   "T6",
+   25,
+   3,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "1. Under weight stimulus (0/1)",
+     "3. Over weight stimulus (0/1)",
+     -0.33,
+     0.43
+    ],
+    [
+     "1. Under weight stimulus (0/1)",
+     "2. Normal weight stimulus (0/1)",
+     -0.33,
+     0.43
+    ]
+   ]
+  ],
+  [
+   "PMC6949112",
+   "T3",
+   23,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Plant diameter at 77 days",
+     "22 Total biomass",
+     0.5,
+     0.25
+    ],
+    [
+     "2 Plant diameter at 77 days",
+     "10 Leaf size at flowering",
+     0.53,
+     0.17
+    ]
+   ]
+  ],
+  [
+   "PMC7065814",
+   "T3",
+   25,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "Rblue",
+     "OSAVI",
+     -0.67,
+     0.65
+    ],
+    [
+     "Rblue",
+     "NRI",
+     -0.68,
+     -0.59
+    ]
+   ]
+  ],
+  [
+   "PMC7153854",
+   "T1",
+   22,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Stage",
+     "3. Type",
+     -0.08,
+     0.77
+    ],
+    [
+     "3. Type",
+     "10. IP",
+     0.133,
+     0.497
+    ]
+   ]
+  ],
+  [
+   "PMC7454992",
+   "T1",
+   19,
+   9,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2.Sales",
+     "7. Strategic Flexibility",
+     0.019,
+     0.037
+    ],
+    [
+     "2.Sales",
+     "6.Bricolage",
+     0.138,
+     -0.036
+    ]
+   ]
+  ],
+  [
+   "PMC7598484",
+   "T2",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. PSQI scores",
+     "4. Depression subscale of DASS-21",
+     0.173,
+     -0.124
+    ],
+    [
+     "2. PSQI scores",
+     "3. Age",
+     0.004,
+     0.219
+    ]
+   ]
+  ],
+  [
+   "PMC7845962",
+   "T1",
+   8,
+   8,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "3. Perceived behavioral avoidance",
+     "5. Perceived interracial mistrust",
+     0.26,
+     0.71
+    ],
+    [
+     "4. Perceived intergroup anxiety",
+     "5. Perceived interracial mistrust",
+     0.35,
+     0.75
+    ]
+   ]
+  ],
+  [
+   "PMC7845962",
+   "T3",
+   11,
+   11,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "5. Perceived intergroup anxiety",
+     "6. Perceived interracial mistrust",
+     0.38,
+     0.68
+    ],
+    [
+     "3. Perceived discrimination",
+     "5. Perceived intergroup anxiety",
+     0.68,
+     0.53
+    ]
+   ]
+  ],
+  [
+   "PMC7875391",
+   "T3",
+   10,
+   5,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Number of online courses",
+     "4. Fears of contagion",
+     -0.064,
+     -0.04
+    ],
+    [
+     "2. Number of online courses",
+     "3. Academic workload",
+     0.047,
+     0.013
+    ]
+   ]
+  ],
+  [
+   "PMC8078756",
+   "T4",
+   21,
+   21,
+   21,
+   "auch V3 benannt",
+   [
+    [
+     "B-3. D-Mood",
+     "B-4. D-Intui",
+     0.166,
+     0.303
+    ],
+    [
+     "B-1. D-Percep",
+     "B-4. D-Intui",
+     -0.07,
+     0.226
+    ]
+   ]
+  ],
+  [
+   "PMC8376062",
+   "T2",
+   19,
+   8,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2. Temperature",
+     "7. Sunshine",
+     0.49,
+     0.33
+    ],
+    [
+     "2. Temperature",
+     "6. Precipitation",
+     0.06,
+     0.18
+    ]
+   ]
+  ],
+  [
+   "PMC8437303",
+   "T4",
+   22,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 ATPS",
+     "12 PES",
+     0.205,
+     0.216
+    ],
+    [
+     "2 ATPS",
+     "9 PBHR",
+     0.225,
+     0.173
+    ]
+   ]
+  ],
+  [
+   "PMC8570482",
+   "T3",
+   10,
+   4,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 Subjective norms",
+     "4 Professional identity",
+     0.395,
+     -0.008
+    ],
+    [
+     "2 Subjective norms",
+     "3 Perceived behavioral control",
+     0.362,
+     -0.029
+    ]
+   ]
+  ],
+  [
+   "PMC8717971",
+   "T3",
+   6,
+   3,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "1. Perceived Risks",
+     "4. Normative Factors",
+     0.31,
+     0.918
+    ],
+    [
+     "1. Perceived Risks",
+     "2. Perceived Usefulness",
+     -0.284,
+     0.954
+    ]
+   ]
+  ],
+  [
+   "PMC9518913",
+   "T2",
+   19,
+   6,
+   0,
+   "auch V3 benannt",
+   [
+    [
+     "2 S-A Creativity test (flexibility)",
+     "7 Creative production (fine arts)",
+     0.323,
+     0.258
+    ],
+    [
+     "2 S-A Creativity test (flexibility)",
+     "6 CAQ total(log)",
+     0.231,
+     0.306
+    ]
+   ]
+  ]
+ ]
+}

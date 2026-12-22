@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+import dataclasses
 import hashlib
 import json
 from dataclasses import dataclass
@@ -12,7 +13,7 @@ from ..dokument import Dokument
 from ..v2 import pruefung as v2
 from ..v3 import ablesen, auswertung
 from ..v3 import lader as v3
-from . import zuordnung
+from . import aufbau, zuordnung
 
 SKILL = Path(__file__).with_name("finden.md")
 
@@ -64,9 +65,29 @@ SCHLUSS = ("Search once more following the steps above. \"not_reported\" and \"u
            "Answer with the complete JSON object again.")
 
 
+# Nur bei diesen Gruenden darf der Aufbau der Matrix die Spalten benennen. Was Version 3 schon liest, bleibt unberuehrt.
+UEBER_AUFBAU = ("so nicht in der Tabelle gedruckt", "die Beschriftungen kreuzen sich in keiner Zelle", "die Zelle ist leer")
+
+
+def _ueber_aufbau(d: Dokument, t, x: Dict, variable_a: str, variable_b: str):
+    """(Dokument mit benannten Spalten, Ergebnis), wenn der Aufbau der Matrix genau eine gefuellte Zelle beweist, sonst None."""
+    zu = aufbau.zuordnung(t)
+    if not zu:
+        return None
+    x = copy.deepcopy(x)
+    ort = x["correlation"]["location"]
+    for n in ("label_a", "label_b"):
+        ort[n] = aufbau.als_zeile(t, zu, ort.get(n))
+    if isinstance(ort.get("other_labels"), list):
+        ort["other_labels"] = [aufbau.als_zeile(t, zu, y) for y in ort["other_labels"]]
+    neu = dataclasses.replace(d, tabellen={**d.tabellen, t.kennung: aufbau.benenne(t, zu)})
+    e = auswertung.lies(neu, json.dumps(x, ensure_ascii=False), variable_a, variable_b)
+    return (neu, e) if e["zustand"] == "gelesen" else None
+
+
 def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
-    """Wie `auswertung.lies` der Version 3, dazu zwei Schritte: gekuerzte Beschriftungen eindeutig ergaenzen und pruefen,
-    ob die gelesene Zelle zur Frage passt. Ist eine andere Beschriftung naeher an der Frage, wird aus `gelesen` `offen`.
+    """Wie `auswertung.lies` der Version 3, dazu drei Schritte: gekuerzte Beschriftungen eindeutig ergaenzen, Spalten einer
+    Matrix ueber ihren Aufbau benennen, wenn Version 3 keine gefuellte Zelle findet, und pruefen, ob die gelesene Zelle zur Frage passt. Ist eine andere Beschriftung naeher an der Frage, wird aus `gelesen` `offen`.
     `zuordnung`: "belegt", "unbelegt" (kein gemeinsames Wort, auch nicht ueber ein erklaertes Kuerzel) oder None."""
     x = v2.lies(antwort)
     k = x.get("correlation") if x else None
@@ -80,6 +101,9 @@ def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
                 ort[n] = zuordnung.ergaenze(t, ort[n])
         antwort = json.dumps(x, ensure_ascii=False)
     e = {**auswertung.lies(d, antwort, variable_a, variable_b), "zuordnung": None}
+    if t and e["zustand"] == "offen" and str(e["grund"]).startswith(UEBER_AUFBAU) and (r := _ueber_aufbau(d, t, x, variable_a, variable_b)):
+        d, neu = r
+        e.update(neu, grund=f"{neu['grund']}; Spalte über den Aufbau der Matrix benannt")
     stelle = e.get("stelle") or {}
     if e["zustand"] == "gelesen" and stelle.get("tabelle"):
         lesung = ablesen.Lesung(ablesen.GELESEN, "", stelle["tabelle"], e["wert"], [tuple(z) for z in stelle["zellen"]])

@@ -8,14 +8,16 @@
 from __future__ import annotations
 
 import re
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Sequence, Tuple
 
 from .. import pruefung as v1
 from ..dokument import Dokument, Tabelle, normal
 from ..v2 import pruefung as v2
 from ..v3 import ablesen
+from . import aufbau
 
 LEER = {"scale", "score", "scores", "total", "index", "short", "version", "global", "with", "variable", "the", "and", "for", "from", "item", "single", "level", "levels", "questionnaire"}
+MINDESTANTEIL = 0.5                                                 # Hinweis gegen eine unerklaerte Abkuerzung erst ab diesem Anteil der Woerter
 KUERZEL = re.compile(r"(?<![A-Za-z])[A-Z][A-Za-z]*[A-Z][A-Za-z]*(?:-[A-Z]+)*(?![A-Za-z])")
 
 
@@ -33,14 +35,39 @@ def _staemme(text: str) -> set:
     return {w[:6] for w in normal(text).split() if len(w) >= 3 and not w.isdigit() and w not in LEER}
 
 
-def _mit_langform(text: str, d: Dokument) -> List[str]:
-    return [text] + [lang for k in KUERZEL.findall(re.sub(r"(?<=[A-Z])[TPW]\d\b", "", text)) for lang in v1.langformen(d, k)]
+def _kuerzel(text: str) -> List[str]:
+    return KUERZEL.findall(re.sub(r"(?<=[A-Z])[TPW]\d\b", "", text))
+
+
+def _langformen(d: Dokument, k: str) -> List[str]:
+    """Wie in Version 1, dazu `KURZ: the lang`. Hoechstens zwei Woerter mehr als Buchstaben, damit kein Fliesstext mitkommt.
+    Keine Langform ist eine Aufzaehlung mit dem Kuerzel selbst (`CRT and IGT performance`) oder nur ein anderes Kuerzel ist (Aufzaehlung `PCEB, PBEB`)."""
+    alle = v1.langformen(d, k) + [m.group(1) for m in re.finditer(rf"(?<![\w-]){re.escape(k)}\s*[:=]\s*[Tt]he\s+([A-Z][A-Za-z\s–-]{{3,60}})", d.text) if m.group(1)[0] == k[0]]
+    return [" ".join(x.split()[:len(k) + 2]) for x in alle if not re.match(rf"{re.escape(k)}\s+(?:and|or)\b", x) and not KUERZEL.fullmatch(x.strip())]
+
+
+def _getragen(beschriftung: str, d: Dokument, der_frage: Sequence[str] = ()) -> set:
+    """Woerter der Beschriftung und ihrer erklaerten Kuerzel. In einer Langform wird nur ein Kuerzel weiter aufgeloest, das auch
+    in der Frage steht (`AIL` = `AI leadership` bei einer Frage nach `AI leadership`)."""
+    texte = [ablesen._ohne_nummer(re.sub(r"^\s*\d{1,2}(?=[A-Za-z])", "", beschriftung))]
+    texte += [lang for k in _kuerzel(texte[0]) for lang in _langformen(d, k)]
+    texte += [lang for x in texte[1:] for k in _kuerzel(x) if k in der_frage for lang in _langformen(d, k)]
+    return set().union(*(_staemme(x) for x in texte))
+
+
+def _fassungen(variable: str, d: Dokument) -> List[set]:
+    """Die Woerter der Variable, dazu je Kuerzel eine Fassung, in der es durch seine Langform ersetzt ist. Die uebrigen Woerter bleiben."""
+    return [_staemme(variable)] + [_staemme(re.sub(rf"(?<![A-Za-z]){re.escape(k)}(?![A-Za-z])", lambda _: lang, variable)) for k in _kuerzel(variable) for lang in _langformen(d, k)]
+
+
+def _treffer(variable: str, namen_: List[str], d: Dokument) -> Tuple[float, set]:
+    """Anteil und Menge der tragenden Woerter der Variable, die die Namen (auch ueber erklaerte Kuerzel) zusammen tragen."""
+    traegt = set().union(*(_getragen(n, d, _kuerzel(variable)) for n in namen_))
+    return max(((len(w & traegt) / len(w), w & traegt) for w in _fassungen(variable, d) if w), key=lambda x: x[0], default=(0.0, set()))
 
 
 def naehe(variable: str, beschriftung: str, d: Dokument) -> float:
-    """Anteil der tragenden Woerter der Variable, den die Beschriftung (auch ueber erklaerte Kuerzel) traegt."""
-    traegt = set().union(*(_staemme(x) for x in _mit_langform(beschriftung, d)))
-    return max((len(w & traegt) / len(w) for x in _mit_langform(variable, d) if (w := _staemme(x))), default=0.0)
+    return _treffer(variable, [beschriftung], d)[0]
 
 
 def _fussbuchstabe(t: Tabelle, buchstabe: str) -> bool:
@@ -74,13 +101,24 @@ def besser(d: Dokument, e: ablesen.Lesung, variable_a: str, variable_b: str) -> 
     if ablesen.R_NAME.match(spalte.strip()) or not spalte:
         spalte = t.titel
     x, y = max(((zeile, spalte), (spalte, zeile)), key=lambda p: naehe(variable_a, p[0], d) + naehe(variable_b, p[1], d))
-    gewaehlt = {normal(zeile), normal(spalte)}
+    gleich = {zeile: [zeile], spalte: [spalte]}                     # Zeile und Spalte derselben Variable zaehlen zusammen
+    for s2, z2 in aufbau.zuordnung(t).items():
+        paar = [" ".join(v2.zeilenname(t, z2)), " ".join(ablesen.spalten(t)[0][s2])]
+        if z2 == z:
+            gleich[zeile] = gleich[zeile] + paar
+        if s2 == s:
+            gleich[spalte] = gleich[spalte] + paar
+    gewaehlt = {normal(n) for g in gleich.values() for n in g}
+    andere = [n for k in namen(t) if normal(n := " ".join(k)) not in gewaehlt]
     belegt = True
     for variable, name in ((variable_a, x), (variable_b, y)):
-        eigen = naehe(variable, name, d)
+        eigen, traegt = _treffer(variable, gleich[name], d)
         belegt &= eigen > 0
-        andere = [n for k in namen(t) if normal(n := " ".join(k)) not in gewaehlt]
-        beste = max(andere, key=lambda n: naehe(variable, n, d), default="")
-        if beste and naehe(variable, beste, d) > eigen:
-            return beste, belegt
+        # Eine nirgends erklaerte Abkuerzung sagt nichts; dann braucht der Hinweis mehr als ein einzelnes gemeinsames Wort.
+        unerklaert = not eigen and all(KUERZEL.fullmatch(w) and not _langformen(d, w) for n in gleich[name] for w in re.findall(r"[A-Za-z][A-Za-z-]*", n))
+        # Besser ist, was mehr Woerter der Variable traegt. Traegt die gewaehlte schon die Haelfte, muss die andere alle diese auch tragen.
+        besser_ = [(n, anteil) for n in andere for anteil, w in [_treffer(variable, [n], d)] 
+                   if anteil > eigen and (anteil >= MINDESTANTEIL or not unerklaert) and (eigen < MINDESTANTEIL or traegt <= w)]
+        if besser_:
+            return max(besser_, key=lambda b: b[1])[0], belegt
     return "", belegt

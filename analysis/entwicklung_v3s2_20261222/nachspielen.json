@@ -1,0 +1,368 @@
+{
+ "zahl": {
+  "Entwicklung / v3": {
+   "alt": {
+    "richtig": 36,
+    "nicht richtig": 7
+   },
+   "neu": {
+    "richtig": 36,
+    "nicht richtig": 7
+   }
+  },
+  "Entwicklung / v3s": {
+   "alt": {
+    "richtig": 39,
+    "nicht richtig": 4
+   },
+   "neu": {
+    "richtig": 39,
+    "nicht richtig": 4
+   }
+  },
+  "Entwicklung / probelauf": {
+   "alt": {
+    "richtig": 17,
+    "nicht richtig": 5
+   },
+   "neu": {
+    "richtig": 17,
+    "nicht richtig": 5
+   }
+  },
+  "Entwicklung / v3s_rueck": {
+   "alt": {
+    "nicht richtig": 4
+   },
+   "neu": {
+    "nicht richtig": 4
+   }
+  },
+  "Entwicklung / offene_meta_v2": {
+   "alt": {
+    "richtig": 18,
+    "nicht richtig": 3
+   },
+   "neu": {
+    "richtig": 18,
+    "nicht richtig": 3
+   }
+  },
+  "Entwicklung / offene_meta_neutral": {
+   "alt": {
+    "richtig": 12,
+    "nicht richtig": 9
+   },
+   "neu": {
+    "richtig": 12,
+    "nicht richtig": 9
+   }
+  },
+  "Testlauf / v3": {
+   "alt": {
+    "nicht richtig": 25,
+    "richtig": 68,
+    "falsch": 7
+   },
+   "neu": {
+    "nicht richtig": 18,
+    "richtig": 75,
+    "falsch": 7
+   }
+  },
+  "Testlauf / v3s": {
+   "alt": {
+    "richtig": 84,
+    "nicht richtig": 16
+   },
+   "neu": {
+    "richtig": 95,
+    "nicht richtig": 5
+   }
+  },
+  "Testlauf / v3s_rueck": {
+   "alt": {
+    "nicht richtig": 13,
+    "richtig": 1
+   },
+   "neu": {
+    "nicht richtig": 4,
+    "richtig": 10
+   }
+  }
+ },
+ "neu_falsch": [],
+ "verloren": [],
+ "geaendert": [
+  [
+   "Testlauf",
+   "v3",
+   "PMC13674726",
+   "K1",
+   "0.005",
+   "offen None nicht richtig",
+   "gelesen 0.005 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Frequency of AI Use (6)"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC13674726",
+   "K1",
+   "0.005",
+   "offen None nicht richtig",
+   "gelesen 0.005 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Frequency of AI Use (6)"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC13674726",
+   "K1",
+   "0.005",
+   "offen None nicht richtig",
+   "gelesen 0.005 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Frequency of AI Use (6)"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC10038312",
+   "K1",
+   "0.254",
+   "offen None nicht richtig",
+   "gelesen 0.254 richtig",
+   "die Zelle ist leer"
+  ],
+  [
+   "Testlauf",
+   "v3",
+   "PMC11198856",
+   "K1",
+   ".909",
+   "offen None nicht richtig",
+   "gelesen .909 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC11198856",
+   "K1",
+   ".909",
+   "offen None nicht richtig",
+   "gelesen .909 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC11198856",
+   "K1",
+   ".909",
+   "offen None nicht richtig",
+   "gelesen .909 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3",
+   "PMC6336322",
+   "K1",
+   "0.2302",
+   "offen None nicht richtig",
+   "gelesen 0.2302 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC6336322",
+   "K1",
+   "0.2302",
+   "offen None nicht richtig",
+   "gelesen 0.2302 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC6336322",
+   "K1",
+   "0.2302",
+   "offen None nicht richtig",
+   "gelesen 0.2302 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Letter cancellation (LC)1"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC13160334",
+   "K1",
+   ".42",
+   "offen None nicht richtig",
+   "gelesen .42 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC13160334",
+   "K1",
+   ".42",
+   "offen None nicht richtig",
+   "gelesen .42 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "Testlauf",
+   "v3",
+   "PMC7098388",
+   "K1",
+   "-0.97",
+   "offen None nicht richtig",
+   "gelesen -0.97 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: CAMSA Time score"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC7098388",
+   "K1",
+   "-0.97",
+   "offen None nicht richtig",
+   "gelesen -0.97 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: CAMSA Time score"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC7098388",
+   "K1",
+   "-0.97",
+   "offen None nicht richtig",
+   "gelesen -0.97 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: CAMSA Time score"
+  ],
+  [
+   "Testlauf",
+   "v3",
+   "PMC9621443",
+   "K1",
+   "0.634",
+   "offen None nicht richtig",
+   "gelesen 0.634 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable gemeint ist"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC9621443",
+   "K1",
+   "0.634",
+   "offen None nicht richtig",
+   "gelesen 0.634 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable gemeint ist"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC9621443",
+   "K1",
+   "0.634",
+   "offen None nicht richtig",
+   "gelesen 0.634 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable gemeint ist"
+  ],
+  [
+   "Testlauf",
+   "v3",
+   "PMC12129150",
+   "K1",
+   "0.815",
+   "offen None nicht richtig",
+   "gelesen 0.815 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Subjective support"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC12129150",
+   "K1",
+   "0.815",
+   "offen None nicht richtig",
+   "gelesen 0.815 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Subjective support"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC12129150",
+   "K1",
+   "0.815",
+   "offen None nicht richtig",
+   "gelesen 0.815 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: Subjective support"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC11864526",
+   "K1",
+   ".695",
+   "offen None nicht richtig",
+   "gelesen .695 richtig",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: DS"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC9013477",
+   "K1",
+   "0.61",
+   "offen None nicht richtig",
+   "gelesen 0.61 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern gehören nicht eindeutig zu nummerierten Zeilen)"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC9013477",
+   "K1",
+   "0.61",
+   "offen None nicht richtig",
+   "gelesen 0.61 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern gehören nicht eindeutig zu nummerierten Zeilen)"
+  ],
+  [
+   "Testlauf",
+   "v3",
+   "PMC9477296",
+   "K1",
+   ".09",
+   "offen None nicht richtig",
+   "gelesen .09 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ],
+  [
+   "Testlauf",
+   "v3s",
+   "PMC9477296",
+   "K1",
+   ".09",
+   "offen None nicht richtig",
+   "gelesen .09 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ],
+  [
+   "Testlauf",
+   "v3s_rueck",
+   "PMC9477296",
+   "K1",
+   ".09",
+   "offen None nicht richtig",
+   "gelesen .09 richtig",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ]
+ ]
+}

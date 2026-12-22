@@ -1,0 +1,50 @@
+{
+ "zahl": {
+  "alte Fassung liest / neue liest": 51,
+  "alte Fassung liest / neue stoppt": 5,
+  "alte Fassung stoppt / neue liest": 5,
+  "alte Fassung stoppt / neue stoppt": 881
+ },
+ "neu_durchgelassen": [
+  [
+   "PMC10038312",
+   "relative humidity outside the smokehouse",
+   "Rel. Hum Outside",
+   "VOC Outside",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "PMC10038312",
+   "relative humidity outside the smokehouse",
+   "Rel. Hum Outside",
+   "Temperature Outside",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "PMC11198856",
+   "behavior after the training",
+   "Behavior (BH)",
+   "Effectiveness of Training on APA (ETAPA)",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "PMC9477296",
+   "behavioral engagement",
+   "Behavioral Engagement",
+   "5 Behavioral Engagement",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ],
+  [
+   "PMC9477296",
+   "introjected regulation",
+   "Introjected Regulation",
+   "2 Introjected Regulation",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ]
+ ]
+}
