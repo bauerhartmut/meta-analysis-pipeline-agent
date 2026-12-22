@@ -57,3 +57,11 @@ Dieselben vier Verschiebungen wie im Pilot über alle Hauptarbeiten. Bestätigt 
 ## Schutz
 
 Rohdaten sind Angaben über Teilnehmende: nur lokal, nie im Repo. Nach dem Einfrieren ändern sich Auswahl, Fragen und Zählweise nicht mehr. Wird v3s nach Einsicht in Ergebnisse geändert, ist der Satz verbraucht.
+
+## Berichtigung vom 2026-12-22, vor Auswahl und Fragen
+
+Bekannt war zu diesem Zeitpunkt nur eine Zwischenzählung: 13 bestätigte Arbeiten unter den ersten 179, 0 von 1.968 Gegenproben. Kein gedruckter Wert war angesehen, kein Paar gewählt, kein Modell gefragt.
+
+- **Grenze „höchstens 60 % aus derselben Zeitschrift“ entfällt.** Sie war festgelegt, ohne die Verteilung zu kennen: 8.042 der 9.592 Arbeiten stammen aus PLOS ONE, die Grenze hätte den Satz fast sicher verhindert.
+  PLOS ONE veröffentlicht aus allen Fächern; der Anteil wird im Ergebnis genannt und bleibt eine Einschränkung.
+- **Abruf direkt beim Verlag** für PLOS-Zeitschriften, weil Europe PMC etwa ein Drittel der Zusatzdateien wegen Zeitüberschreitung nicht lieferte. Es sind dieselben Dateien. Schon Geladenes bleibt.

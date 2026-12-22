@@ -109,8 +109,29 @@ def suche():
     print("verschiedene:", len(alle), "schon bekannt:", len(set(alle) & alt), "neu:", len(neu))
 
 
+PLOS = {"pone": "plosone", "pcbi": "ploscompbiol", "pntd": "plosntds", "pgen": "plosgenetics", "pbio": "plosbiology", "ppat": "plospathogens", "pmed": "plosmedicine"}
+
+
+def vom_verlag(xml):
+    """Archiv mit den verlinkten Datendateien einer PLOS-Arbeit, direkt vom Verlag. None, wenn das nicht geht."""
+    namen = sorted(set(re.findall(r'(?i)href="((?:%s)\.\d+\.s\d+\.(?:sav|zsav|dta|csv|tsv|xlsx|zip))"' % "|".join(PLOS), xml)))[:20]
+    if not namen:
+        return None
+    aus = io.BytesIO()
+    with zipfile.ZipFile(aus, "w") as z:
+        for n in namen:
+            b, g = hole(f"https://journals.plos.org/{PLOS[n[:4].lower()]}/article/file?type=supplementary&id=10.1371/journal.{n.rsplit('.', 1)[0]}")
+            if b is None and g != "zu gross":
+                return None
+            if b is not None:
+                z.writestr(n, b)
+    return aus.getvalue()
+
+
 def eine_arbeit(p, muss_matrix):
     d = HIER / "volltexte" / f"{p}.xml"
+    if not d.exists() and (ZW / "ncbi" / f"{p}.xml").exists():
+        d = ZW / "ncbi" / f"{p}.xml"
     if not d.exists():
         b, g = hole(EPMC + f"{p}/fullTextXML")
         if b is None:
@@ -121,7 +142,9 @@ def eine_arbeit(p, muss_matrix):
         return {"stufe": "keine Matrix erkannt"}
     o = HIER / "zusatz" / p
     if not (o / "liste.json").exists():
-        b, g = hole(EPMC + f"{p}/supplementaryFiles?includeInlineImage=no", 80_000_000)
+        b = vom_verlag(b.decode("utf-8", "replace"))
+        if b is None:
+            b, g = hole(EPMC + f"{p}/supplementaryFiles?includeInlineImage=no", 80_000_000)
         if b is None:
             return {"stufe": "Zusatzmaterial nicht abrufbar", "fehler": g}
         o.mkdir(parents=True, exist_ok=True)
@@ -203,7 +226,7 @@ def haupt(anfang, anzahl, name):
             return eine_arbeit(p, None)
         except Exception as e:
             return {"stufe": "Fehler", "fehler": repr(e)[:150]}
-    with ThreadPoolExecutor(8) as e:
+    with ThreadPoolExecutor(5) as e:
         for i, (p, x) in enumerate(zip(weiter, e.map(eins, weiter)), 1):
             aus[p] = x
             if i % 40 == 0:

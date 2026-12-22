@@ -73,7 +73,7 @@ def lies(p: Path):
 def eine(pmcid):
     aus = {"pmcid": pmcid, "stufe": "Daten nicht lesbar", "gegenproben": 0, "gegentreffer": 0}
     try:
-        mm = matrix.matrizen((HIER / "volltexte" / f"{pmcid}.xml").read_text(encoding="utf-8", errors="replace"))
+        mm = matrix.matrizen(next(d for d in (HIER / "volltexte" / f"{pmcid}.xml", HIER / "zwischenspeicher" / "ncbi" / f"{pmcid}.xml") if d.exists()).read_text(encoding="utf-8", errors="replace"))
         liste = json.loads((HIER / "zusatz" / pmcid / "liste.json").read_text(encoding="utf-8"))
     except Exception as e:
         return {**aus, "stufe": "Fehler", "fehler": repr(e)[:150]}
