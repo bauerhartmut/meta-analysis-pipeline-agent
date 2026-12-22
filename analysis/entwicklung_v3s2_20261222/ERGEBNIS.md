@@ -22,6 +22,13 @@ Alle 11 Fälle sind gelöst. PMC8516302 wird weiter gestoppt. Offen bleiben im T
   eine Spalte. Von den übrigen Abweichungen, bei denen Version 3 denselben Wert liest, wurden fünf Tabellen angesehen, mit demselben Befund.
 - Folge für den Testsatz: Eine verrutschte Matrix kann die Rohdaten nicht bestätigen, die Referenzen bleiben gültig. Sie kostet nur Fälle.
 
+## Matrizen, die Rohdaten bestätigt haben (`bestaetigte_pruefung.py`, alle Paare)
+
+167 Tabellen, 112 mit Beweis. Der neue Weg liest 2.647 Paare und lässt 158 offen. 2.644 stimmen mit dem nachgerechneten Wert überein. Die drei übrigen stehen in einer Tabelle (PMC12721532) und sind am Original richtig gelesen:
+Der unabhängige Leser hatte dort die erste Zeile übergangen und Griffkraft links und rechts vertauscht. **Kein falsch gelesener Wert.** Version 3 allein liest 3.371 Paare und lässt 955 offen.
+
+Für den nächsten Satz folgt daraus: Bestätigte Zahlen belegen nicht automatisch die richtigen Namen. Der unabhängige Leser wird berichtigt, und die Namen aller Datenspalten werden vor dem Einfrieren verglichen.
+
 ## Schärfe der Zuordnungsprüfung (`falsche_griffe.py`)
 
 942 absichtlich falsche Griffe: Beide Fassungen stoppen 886, davon 881 gemeinsam. Fünf stoppt nur die neue. Fünf liest nur die neue, weil ihre Tabelle vorher gar nicht lesbar war; zwei davon sind dieselbe Beschriftung mit

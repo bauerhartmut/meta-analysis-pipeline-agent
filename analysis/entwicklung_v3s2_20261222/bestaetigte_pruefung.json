@@ -1,0 +1,105 @@
+{
+ "arbeiten": 167,
+ "zahl": {
+  "Aufbau: FALSCH": 3,
+  "Aufbau: offen": 158,
+  "Aufbau: richtig": 2644,
+  "Tabellen": 167,
+  "Tabellen mit Beweis": 112,
+  "Version 3: FALSCH": 3,
+  "Version 3: offen": 955,
+  "Version 3: richtig": 3368
+ },
+ "falsch": [
+  [
+   "PMC12721532",
+   "T2",
+   "Version 3",
+   "2. Hand grip LH",
+   "3. Age",
+   -0.423,
+   "-0.444",
+   [
+    [
+     6,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Aufbau",
+   "2. Hand grip LH",
+   "3. Age",
+   -0.423,
+   "-0.444",
+   [
+    [
+     6,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Version 3",
+   "2. Hand grip LH",
+   "4. IADL",
+   0.211,
+   "0.212",
+   [
+    [
+     8,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Aufbau",
+   "2. Hand grip LH",
+   "4. IADL",
+   0.211,
+   "0.212",
+   [
+    [
+     8,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Version 3",
+   "2. Hand grip LH",
+   "5. MMSE",
+   0.168,
+   "0.225",
+   [
+    [
+     10,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Aufbau",
+   "2. Hand grip LH",
+   "5. MMSE",
+   0.168,
+   "0.225",
+   [
+    [
+     10,
+     4
+    ]
+   ]
+  ]
+ ]
+}

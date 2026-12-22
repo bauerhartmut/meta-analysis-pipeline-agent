@@ -62,3 +62,5 @@ ersten Antwort 1 von 64 Werten falsch gewesen und das Fehlerziel verfehlt. Sie g
 - Die Fragen hat eine KI formuliert, ohne die Werte zu sehen. Werte nur im Fließtext kommen kaum vor.
 - Zwölf der 25 Fälle ohne Wert sind leicht.
 - **Der Satz ist verbraucht.** Ändert sich v3s jetzt, braucht die neue Fassung neue Studien. 3.472 Arbeiten der Suche sind noch nicht durchgesehen.
+
+**Codestand dieses Laufs: Commit `dbce001`.** Danach wurde die Fassung mit Skill geändert. `auswerten.py` hier nicht erneut starten; es würde mit dem neuen Code rechnen.
