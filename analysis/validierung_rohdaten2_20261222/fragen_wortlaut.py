@@ -74,6 +74,13 @@ K1 = {
     "PMC12324111": ("openness", "extraversion"),
     "PMC9844902": ("vote for the populist right-wing coalition", "right-wing authoritarianism"),
     "PMC5268460": ("self-efficacy", "task-related anxiety"),
+    # dritte Suche, erster Block
+    "PMC7289431": ("equity ratio (LER)", "social contribution value per share"),
+    "PMC10936827": ("M&A experience", "firm size"),
+    "PMC6677557": ("intrusive rumination", "number of traumatic events"),
+    "PMC10263355": ("perceived behavioral control", "attitude towards field activities"),
+    "PMC9499266": ("growth", "Tobin Q"),
+    "PMC11025744": ("human capital", "slack resources"),
     # andere Zeitschriften
     "PMC12798192": ("marital status", "sharing of facts about COVID-19 on social media"),
     "PMC11316460": ("main stem diameter", "main stem length"),
@@ -99,7 +106,7 @@ VERWORFEN = {
 }
 
 # Die Frage gilt einem Teilmass eines Messinstruments, nicht dessen Gesamtwert.
-TEILMASS = {"PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
+TEILMASS = {"PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
             "PMC4524595", "PMC6372146", "PMC5302826", "PMC10986941", "PMC12510578", "PMC4580478", "PMC11166278", "PMC12503328", "PMC12463242", "PMC9199960", "PMC12324111", "PMC5955507"}
 
 O, F = {}, {}
