@@ -13,10 +13,10 @@ Version 2 und die Anweisung ohne Regeln scheitern an denselben 4 von 11 Studien 
 | PMC8008141 | nummerierte Matrix, Spalten nur „1“ bis „5“ | Zeile der gefragten Variable mit der Spalte einer dritten Variable | Zählfehler in nummerierter Matrix | Code liest den richtigen Wert |
 | PMC8961269 | nummerierte Matrix, obere Hälfte gefüllt | Zelle der leeren Hälfte, Wert dort nicht gedruckt | Zählfehler, Hälfte verwechselt | Code liest den richtigen Wert |
 | PMC9243527 | nummerierte Matrix | Spalte der Nachbarvariable statt der gefragten | falsche Partnervariable (Name der Frage weicht vom Druck ab) | Code liest den richtigen Wert |
-| PMC7455172 | nummerierte Matrix | Zelle in der Begründung genannt, aber enthalten | gefragter Name genauer als der gedruckte, deshalb unnötig enthalten | Code liest, wenn die Beschriftung samt Zusatz übernommen wird |
+| PMC7455172 | nummerierte Matrix | Zelle in der Begründung genannt, aber enthalten | gefragter Name genauer als der gedruckte, deshalb unnötig enthalten | Code liest den richtigen Wert mit „Loneliness (UCLA)“ und „Self-rated healthd“; ohne den Fußnotenbuchstaben „d“ bleibt es `offen` |
 
 „Version 3 mit richtigen Beschriftungen“ heißt: Die Beschriftungen wurden hier von Hand eingesetzt, um die Obergrenze des Codes zu prüfen. Kein Modell war beteiligt.
-Folge: Zählfehler löst Version 3 durch ihren Aufbau. Was bleibt, ist das **Zuordnen der Variablen** zu ihrem gedruckten Namen.
+Folge: Zählfehler löst Version 3 durch ihren Aufbau. Der Code verlangt den Fußnotenbuchstaben mit; Skill und Rückfrage sagen das, der Code bleibt unverändert. Was bleibt, ist das **Zuordnen der Variablen** zu ihrem gedruckten Namen.
 
 ## Entwicklungsstudien Smartphone und Schlaf
 

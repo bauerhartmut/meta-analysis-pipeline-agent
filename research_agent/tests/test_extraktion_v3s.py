@@ -30,6 +30,20 @@ def test_rueckfrage_nur_bei_offen():
     assert e["zustand"] == "offen" and "Tea drinking" in f and "table T1" in f and '"not_reported"' in f
 
 
+def test_rueckfrage_nennt_beschriftungen_vollstaendig_auch_mit_klammern():
+    a = antwort(a="Tea (cups/day)", b="Speed (wpm)ab")
+    e = lader.auswertung.lies(DOK, a, *PAAR)
+    f = lader.rueckfrage(e, a)
+    assert e["zustand"] == "offen" and '"Tea (cups/day)"' in f and '"Speed (wpm)ab"' in f
+    b = antwort(a="Tea consumption", b="Speed (wpm)")
+    f = lader.rueckfrage(lader.auswertung.lies(DOK, b, *PAAR), b)
+    assert '"Speed (wpm)"' in f and '"Tea consumption"' not in f          # nur die fehlende Beschriftung
+
+
+def test_skill_folgt_v3_bei_wellen():
+    assert "If the task names no wave, the first measurement (baseline) is the one" in lader.SKILL.read_text(encoding="utf-8")
+
+
 def test_rueckfrage_verraet_keinen_wert_und_keine_zelle():
     for a in (antwort(a="Tea drinking"), antwort(b="Mood"), antwort(weitere=["Group A"]), antwort(tab="T9"), frei("found", {"paragraph": "P1", "quote": "nichts", "coefficient": "0.9"})):
         e = lader.auswertung.lies(DOK, a, *PAAR)

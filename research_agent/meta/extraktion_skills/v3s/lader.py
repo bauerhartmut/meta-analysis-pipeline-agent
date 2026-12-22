@@ -69,9 +69,18 @@ def rueckfrage(ergebnis: Dict, antwort: str) -> Optional[str]:
     tabelle = str(ort.get("table") or "") if isinstance(ort, dict) else ""
     for anfang, satz in RUECKFRAGE:
         if grund.startswith(anfang):
-            x = grund.split(":", 1)[1].split(" (", 1)[0].strip() if anfang == RUECKFRAGE[0][0] and ":" in grund else ""
-            return satz.format(t=tabelle or "you named", x=x) + "\n\n" + SCHLUSS
+            return satz.format(t=tabelle or "you named", x=_genannt(ort, grund)) + "\n\n" + SCHLUSS
     return None
+
+
+def _genannt(ort, grund: str) -> str:
+    """Die Beschriftungen aus der Antwort selbst, die der Grund nennt, vollstaendig und in Anfuehrungszeichen. Nie aus dem Grund herausgeschnitten."""
+    if not isinstance(ort, dict):
+        return ""
+    weitere = ort.get("other_labels") if isinstance(ort.get("other_labels"), list) else []
+    namen = [x for x in (ort.get("label_a"), ort.get("label_b"), *weitere) if isinstance(x, str) and x.strip()]
+    rest = grund.split(":", 1)[1] if ":" in grund else ""
+    return ", ".join(f'"{x.strip()}"' for x in dict.fromkeys(namen) if x.strip() in rest)
 
 
 def zweite(erste: Sequence[Dict], antwort: str, frage: str) -> list:

@@ -7,7 +7,7 @@ Work in this order. Write the work into the field "search", which comes before "
 3. Check each candidate:
    - Does the value belong to both variables themselves? A value of either variable with a third variable is not the answer.
    - Is it a correlation, not a regression weight, path coefficient or group difference?
-   - Total scores, not a subscale or part; the whole sample or the group the task names; the wave the task names.
+   - Total scores, not a subscale or part; the whole sample or the group the task names; the wave the task names. If the task names no wave, the first measurement (baseline) is the one; other waves are not further candidates.
    - In a numbered matrix the rows carry the names and the columns often only numbers. The column number refers to the row with that number. Name both variables by the names printed in their rows; the program finds the cell.
 4. Choose. Exactly one fitting candidate: "found". Several fitting candidates with different values: "unclear". None: "not_reported".
 
