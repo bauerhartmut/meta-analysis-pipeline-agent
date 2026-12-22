@@ -1,0 +1,2147 @@
+{
+ "PMC12367113": {
+  "gruppe": "K1",
+  "r": "0.454",
+  "tabelle": "pone.0330163.t005",
+  "zeile_spalte": [
+   "Overall satisfaction",
+   "Aided listening"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 97.1,
+  "daten_sha256": "3e5510abf39b2fa16bedeb9e90b651b432d46fcd534cef3e4d76a45ea075f061",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "27e9af4aaa790516a53edfc8391ea5d4fcc3d61ebf2ec182f0fd755921ec4e2d",
+  "zugang": "name"
+ },
+ "PMC12798192": {
+  "gruppe": "K1",
+  "r": ".055",
+  "tabelle": "pmen.0000014.t004",
+  "zeile_spalte": [
+   "Marital status",
+   "Facts"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 1070.6,
+  "daten_sha256": "74884d38bde84f4477d0332bed1f4a774de4c6997f44cd3a2e76f6245ba41508",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "21a065983ab920a4bbc88ac3a9000382a1fbbee0598807d04ead29d4ee161c94",
+  "zugang": "nummer"
+ },
+ "PMC12510578": {
+  "gruppe": "K1",
+  "r": ".29",
+  "tabelle": "pone.0332087.t003",
+  "zeile_spalte": [
+   "General Health",
+   "RF-Emotional"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 27.6,
+  "daten_sha256": "bbd4e36df84deb2d821b0a462280ec8c7fa31a73e7ee6f91ed9615ee67353ed2",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "1e8c035877f86afc2ea701d6955b6239ec4ace3f0658dda24f193f99d3cb4bdd",
+  "zugang": "nummer"
+ },
+ "PMC10984457": {
+  "gruppe": "K1",
+  "r": "0.192",
+  "tabelle": "pone.0300262.t003",
+  "zeile_spalte": [
+   "MarketDev",
+   "CSR_Score"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 848.5,
+  "daten_sha256": "f2109ddd7908d36d78889e17f0cae49402525e18d8e499d138c37e3b82f5959e",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "91c296a651bf9f8973d6b77cb488817700e19cbcf5e45ac702a3b744ae349a80",
+  "zugang": "nummer"
+ },
+ "PMC12948122": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "ANG2",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "191fa62c0f7bdd7924c89d4a0f0f2d6218a98f1b03a580a42ffe758303c994d5"
+ },
+ "PMC11581406": {
+  "gruppe": "K1",
+  "r": "0.728",
+  "tabelle": "pone.0310989.t003",
+  "zeile_spalte": [
+   "Cereal yield kg/hectare",
+   "Land productivity"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 22.9,
+  "daten_sha256": "3262cc1f677cbd49f29217dc5172a1e5ba1ab43258f0f6df344e8120267d679a",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "dbfeb156cff5db2cb83d608afcf0985ffafb9b370894d981b7f635f3a6da6eae",
+  "zugang": "nummer"
+ },
+ "PMC7161572": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Chao",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "b169fe59a933a26d415de9b34b4afdf4b6f0855e5033d9c9942a8e218fc902fd"
+ },
+ "PMC11078428": {
+  "gruppe": "K1",
+  "r": "0.79",
+  "tabelle": "pone.0298872.t004",
+  "zeile_spalte": [
+   "Dedication",
+   "Sport Engagement"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 675.9,
+  "daten_sha256": "26a1ab6578a4f8a025eb04005cfdfe31b6eeb6e0dae55d9365f7eae098e45ab3",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "0e90e92a65ee5e0639cb3672d9f5b65b2b466bbf59a83dbd05a41149bdf5862f",
+  "zugang": "nummer"
+ },
+ "PMC11493294": {
+  "gruppe": "K1",
+  "r": "0.162",
+  "tabelle": "pone.0312000.t004",
+  "zeile_spalte": [
+   "TDS",
+   "HCO3"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 122.2,
+  "daten_sha256": "d5fb5b52b5070e5e92529f1378d9681299b6a6ccbf34d9a3d07098662b54bf51",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "f3defe6e09d9d49718f70f3493958334aa7ccb051c68635f8cfb6306bff9edc4",
+  "zugang": "name"
+ },
+ "PMC6405105": {
+  "gruppe": "K1",
+  "r": "-.15",
+  "tabelle": "pone.0213453.t002",
+  "zeile_spalte": [
+   "Regret",
+   "Gender (F = 0)"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 179.3,
+  "daten_sha256": "7ae0ed4a87cf26db322a713774a48d08353b1a536565def0e5e08b4c265b7c16",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "84d9155743e75887c407e65d693534d6b64845dc508b837e8ca3aef280fc9ca5",
+  "zugang": "nummer"
+ },
+ "PMC13127970": {
+  "gruppe": "K1",
+  "r": ".38",
+  "tabelle": "pone.0348075.t003",
+  "zeile_spalte": [
+   "WHO-5",
+   "IRPS Total"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 151.8,
+  "daten_sha256": "61d2acc5dc89cd3e7e640c562c3e42d1a74f13c5da04235984ad860342054b4e",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "4c2a1463031b0132f0239d11226a9304c068715029ce20b8445b1584c9e487f5",
+  "zugang": "name"
+ },
+ "PMC6372146": {
+  "gruppe": "K1",
+  "r": ".431",
+  "tabelle": "pone.0211447.t001",
+  "zeile_spalte": [
+   "Psychological Disturbance (GHQ)",
+   "Emotional Exhaustion"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 272.0,
+  "daten_sha256": "6201be021a390121c75921524d18faf671727acd645e5cdfb8154fe7b89ccc00",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "897f0aec430470ff0f6b4ec1e0983f94772697d76a4bee4f2f6881a0ef100aa1",
+  "zugang": "stellung"
+ },
+ "PMC11185484": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "HCo3",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "df147e298fc947897662c3896794b64ba04de23109cb43da27414a9e30f5809d"
+ },
+ "PMC4860298": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Persistence",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "420760a9cae2c9c38a596a15af108a3854cf0da0d19bd668df2a78c8b20c446f"
+ },
+ "PMC8016322": {
+  "gruppe": "K1",
+  "r": "-.06",
+  "tabelle": "pone.0249457.t001",
+  "zeile_spalte": [
+   "CMPERME",
+   "CPROM"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 319.8,
+  "daten_sha256": "0c3208aceec217199d08421b7b4c9d6430e57c8424de454c8f76eeed1dbf5832",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "cc584441537059a411ad02545e7fc295cab70e6723244bdf1e319c37d9c1ca3d",
+  "zugang": "nummer"
+ },
+ "PMC6497236": {
+  "gruppe": "K1",
+  "r": "-0.06",
+  "tabelle": "pone.0215308.t001",
+  "zeile_spalte": [
+   "Age",
+   "MC—Total"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 101.9,
+  "daten_sha256": "bed2f51e98e064618aa67c0487880d4686e4976ee795c1e697785314f691edb5",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "ccdce3626ec3112d10b580d7b11a1806ce449298b36f9a24cc07bf46a545d26b",
+  "zugang": "nummer"
+ },
+ "PMC9477355": {
+  "gruppe": "K1",
+  "r": "0.341",
+  "tabelle": "pone.0274447.t003",
+  "zeile_spalte": [
+   "lnURB",
+   "lnBSAN"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 378.6,
+  "daten_sha256": "2c4723a3f03cb102fe73eb7987498c2c1b0e074c727d0f3bec2d801a7fc49179",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "1b4cdd35b1591d379633fde572f033fe99917b3430ce05e1ae7201242059ade8",
+  "zugang": "nummer"
+ },
+ "PMC5085051": {
+  "gruppe": "K1",
+  "r": "-.21",
+  "tabelle": "pone.0165566.t003",
+  "zeile_spalte": [
+   "BMI",
+   "MBSRQ-AS appearance orientation"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 103.9,
+  "daten_sha256": "efaba52a005d07de6ee68fcc8cddfd9b091111bf32858c191221139997dbb257",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "19577d5f74413a484e7f904e52975b915d97ecd13d0c9864a6009d6c804cdbb5",
+  "zugang": "nummer"
+ },
+ "PMC7241767": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "Seeking entertainment",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "37bb85925bd746f13ee5e935042230733dda0322d1566d500ded4813b629b7df"
+ },
+ "PMC11585290": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Cephalic vein diameter",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "95480bf115aa3645aad80122a49673e7c0e678fda6fd2f7aaf72076b580e0619"
+ },
+ "PMC10642791": {
+  "gruppe": "K1",
+  "r": "-0.033",
+  "tabelle": "pone.0287669.t002",
+  "zeile_spalte": [
+   "Industry",
+   "Age"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 178.7,
+  "daten_sha256": "2e74d13ae727990a86164ea59491f95436f66169b584d31f078240609cf422eb",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "45cb1a8e8be35a54dc25b3256c9984aea4dc4d398683c01cd4eeef5ae2a10c02",
+  "zugang": "stellung"
+ },
+ "PMC5953479": {
+  "gruppe": "K1",
+  "r": "0.056",
+  "tabelle": "pone.0197335.t001",
+  "zeile_spalte": [
+   "K-L grade",
+   "Preoperative HKA axis"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 192.1,
+  "daten_sha256": "ef25aed69a00446a168e408ccdc313c4b0a85a91edf0487ed108f2ffa9f732b7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "ea4d5158b41f5a1ade5684dc979e5ebdebb2432a859bf8ea72066ea0c49bd5c6",
+  "zugang": "name"
+ },
+ "PMC11627075": {
+  "gruppe": "K1",
+  "r": "0.299",
+  "tabelle": "table-2",
+  "zeile_spalte": [
+   "Perceived social support score",
+   "Coping score for stressful situations"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 36.8,
+  "daten_sha256": "b8e7fd16c5b6e741c8318ffa5bed7c7d5c5393f6da2d7c8323f843dba09dc754",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "458c344b321ce1615b17e21253f216b2f9db3e473c20df1f33f61ce819773a04",
+  "zugang": "nummer"
+ },
+ "PMC13759061": {
+  "gruppe": "K1",
+  "r": "0.84",
+  "tabelle": "pone.0362745.t003",
+  "zeile_spalte": [
+   "Salience",
+   "Intention"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 153.6,
+  "daten_sha256": "8d135bc8678c662fa8f38c99f420f42dd267eb0377efa0006de20d9f973a5c79",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "c9ef98ca7a2de3ca4655eba92cb97921f53f3ea849e41112ef23f474e3bd7209",
+  "zugang": "name"
+ },
+ "PMC13704850": {
+  "gruppe": "K1",
+  "r": "0.04",
+  "tabelle": "pone.0338657.t002",
+  "zeile_spalte": [
+   "Board",
+   "Top1"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 235.3,
+  "daten_sha256": "2fc326c4c717096ce99e611761693433178264b2441e4f045ff53b96f04f96af",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "13ac928b453eb6a1605ac1a50e1c5d5e7f5e08f2a5e8916253b51c2ae37e2724",
+  "zugang": "stellung"
+ },
+ "PMC12118836": {
+  "gruppe": "K1",
+  "r": "-0.163",
+  "tabelle": "pone.0324505.t001",
+  "zeile_spalte": [
+   "TMT size",
+   "International speed"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 220.6,
+  "daten_sha256": "1ea31be71b52430225bb9d43fe79bd12888db1de29f51dea055f32ec96082cc8",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "46412b5d5425e18389049313afb7bc0eada807ee974d8a97e39f02ca2948e94a",
+  "zugang": "nummer"
+ },
+ "PMC10302255": {
+  "gruppe": "K1",
+  "r": "0.83",
+  "tabelle": "plants-12-02344-t002",
+  "zeile_spalte": [
+   "Length",
+   "Width (mm)"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 112.7,
+  "daten_sha256": "04cc162d710b22cd8bbc6fe161ea4c4ea3b47b8be38aae474e7296ccb539f803",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "22691fea75c67707c863a25d72c07c475fcf9f77f0b470e75e2314051515c620",
+  "zugang": "name"
+ },
+ "PMC10953014": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Planning of working places (PWP)",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "8302635b3c06927863ba3f33ec184cad8f48dfd0b0f69855acb0771c55d21f43"
+ },
+ "PMC5985772": {
+  "gruppe": "K1",
+  "r": "0.37",
+  "tabelle": "table-3",
+  "zeile_spalte": [
+   "QOL environment",
+   "QOL social"
+  ],
+  "teilmass": true,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 309.2,
+  "daten_sha256": "44fad67f16570eea4d78e83dc77dbac15d656ac93ab3aee3841f3af8906efaca",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "74ce41f9449b99dd73c5b2e885a5a6895e19abd4cca9012e8bd670e4c611d5f9",
+  "zugang": "nummer"
+ },
+ "PMC8007006": {
+  "gruppe": "K1",
+  "r": "0.48",
+  "tabelle": "pone.0248148.t001",
+  "zeile_spalte": [
+   "Work pace",
+   "Cognitive demands"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 55.4,
+  "daten_sha256": "67d72e3f152a1c38cb23b8bdbf2ed4fb67e077cee53c8e20e9578e12562ebe52",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "f902c848837deb42ec7eaf5d340ffe87778bdaa34e2fd1fb42df0f92475c663f",
+  "zugang": "nummer"
+ },
+ "PMC6938346": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "Context driven permissiveness for screen media",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "06ac56a11e8b3f970a614ca5042598693423c369b23216d098cfc56f01ffafcf"
+ },
+ "PMC4912092": {
+  "gruppe": "K1",
+  "r": "0.476",
+  "tabelle": "pone.0157885.t002",
+  "zeile_spalte": [
+   "Hand grip strength",
+   "Quadriceps strength"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 44.2,
+  "daten_sha256": "d3a574602ef5fcce347bc8c59c41dc78c9951a4b4d455d1038ba60e923663f22",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "bab548bf156fccde3ada88210db73fa39d407e15cc9448cbe6771e441bd2b881",
+  "zugang": "name"
+ },
+ "PMC11034505": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "eGFR",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "14f990b9e6b23b223d8a09d82c5e1ecda8491c0bd05aadc0f28f16a1474a5569"
+ },
+ "PMC10622992": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "PSRC1",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "a4e642cdc56595788f498051df7133310072e8d59f93c977e16010b6902a26ca"
+ },
+ "PMC10752506": {
+  "gruppe": "K1",
+  "r": "0.64",
+  "tabelle": "pone.0289666.t002",
+  "zeile_spalte": [
+   "Aesthetic behaviour",
+   "Aesthetic cognition"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 23.6,
+  "daten_sha256": "1d81e32ee1db9296fff55ec1b8986b295f2cecef6f2b039d0441f9ee438806a2",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "e6dcb7f13e380dbca31d94e86c6a7085c2705fc07ed1464638c83e7f458baf84",
+  "zugang": "stellung"
+ },
+ "PMC8130914": {
+  "gruppe": "K1",
+  "r": "0.06",
+  "tabelle": "pone.0249489.t001",
+  "zeile_spalte": [
+   "Re-Appraisal",
+   "Non-Judgement"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 87.3,
+  "daten_sha256": "27007dd30bbd9dfdf58b5e0100ed1bf069e11bdba9306066c4b1cb10e8aae85c",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "f78c2560d4d22a937256badffa617e99fdcc1564c2fb132a9b5d6b660544d604",
+  "zugang": "nummer"
+ },
+ "PMC8297779": {
+  "gruppe": "K1",
+  "r": "0.202",
+  "tabelle": "pone.0254576.t006",
+  "zeile_spalte": [
+   "Self-Development",
+   "Self-Directed Decision Making"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 74.3,
+  "daten_sha256": "453555df89bf856eb7bcebc0f55542c4dd883db31b62245979f181e9056601b8",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "2ced08f13ddb2dc63ffd3bf3b2eeb4696350d27dd17efd54ba9d8e92e83315da",
+  "zugang": "nummer"
+ },
+ "PMC6347437": {
+  "gruppe": "K1",
+  "r": "0.50",
+  "tabelle": "pone.0210078.t001",
+  "zeile_spalte": [
+   "Habituation slope",
+   "DASS-Total"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 44.6,
+  "daten_sha256": "fb5a6173abc6542f4d2a4f80cc688e92c0785b5ad0b27ed8fd64afe9fdd96071",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "3fede036ab869e1eae805ac2f708c715a377bc0ec2d734c467bb77c425a9f27a",
+  "zugang": "name"
+ },
+ "PMC11192389": {
+  "gruppe": "K1",
+  "r": "0.1535",
+  "tabelle": "pone.0303523.t002",
+  "zeile_spalte": [
+   "Adult’s positive response",
+   "Shopping for food with family"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 560.4,
+  "daten_sha256": "16ed48dba3526c01709e8ebe6bdc6177fab6f9e2df605348aad4bdb85e065f3f",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "0b999a5d97c06092b35e8616ea5e6d91315fb3a9dc492bcb9aaeb046f7790f3c",
+  "zugang": "nummer"
+ },
+ "PMC13870875": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Psychological resources",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "b6621e6864bfd1fb9353685ce12cb932aa29ab39c753793d691e274f8b56b336"
+ },
+ "PMC13716940": {
+  "gruppe": "K1",
+  "r": "0.063",
+  "tabelle": "pei370227-tbl-0008",
+  "zeile_spalte": [
+   "Organizational membership",
+   "Educated family member"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 867.6,
+  "daten_sha256": "43c7ea756320a83a0a9be867b3f9cfe019986158890a3fc6056dcc9d769a8430",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "da5d801fe6ffaae64476c9b877bf5c59b428af44da3280ffddace7b91f0dbce6",
+  "zugang": "nummer"
+ },
+ "PMC6192572": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "Support Prop A",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "a60d3beb7ddea6d3dc382123107b70f3efda28a4c9ba94607784de9421c43229"
+ },
+ "PMC12373182": {
+  "gruppe": "K1",
+  "r": "-0.013",
+  "tabelle": "pone.0331004.t003",
+  "zeile_spalte": [
+   "Employee",
+   "Compliance Attention"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 293.1,
+  "daten_sha256": "f02d0f190a97f2adbfc8b8bfe477cda92e90a591de3a60c06098facb3f16ea4f",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "4f80e8e78885ab3bbc2dd06f535ddfd4505f6a99b1abc17cca2ede7b7186248a",
+  "zugang": "nummer"
+ },
+ "PMC9803286": {
+  "gruppe": "K1",
+  "r": "0.111",
+  "tabelle": "pone.0279937.t002",
+  "zeile_spalte": [
+   "NET",
+   "MOB"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 229.4,
+  "daten_sha256": "b703876d429a71949a6caf8ff62e55beb4d6ff67453f981a0793d6ae68b8ee0f",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "1f959138f7620d691779f6ace9aa607387700f10b6bd656de65cc46dd5f3c864",
+  "zugang": "name"
+ },
+ "PMC13629567": {
+  "gruppe": "K1",
+  "r": "0.492",
+  "tabelle": "table-1",
+  "zeile_spalte": [
+   "BMD (g/cm)",
+   "HGS (kg)"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 39.8,
+  "daten_sha256": "f09e8fd30ffe469fa79f9178a4f07c0c7af3cd5031b62dd14a58ecd14a0dab1e",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "2d7ff0bf6c930718aa7d0844cacab01a89d50699d622c658e6458fcc627f40e2",
+  "zugang": "stellung"
+ },
+ "PMC12262860": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "Entertainment and Video Streaming",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "47ab57944ab5ee55ca2a76aefcd8444de44947c58feda43a3d39255f4cff3caa"
+ },
+ "PMC12829936": {
+  "gruppe": "K1",
+  "r": ".376",
+  "tabelle": "pone.0341457.t007",
+  "zeile_spalte": [
+   "Opinion Leadership (OLI)",
+   "Mean confidence (all statements)"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 33.1,
+  "daten_sha256": "34824650a652465123ef7576052ec12bef5590c249d563cd2d71b4679273bb15",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "4c2ef7e6070664fd5e2ef98aef3cdc1644a08483393f33ed2c335ed5ffce15d3",
+  "zugang": "name"
+ },
+ "PMC5681258": {
+  "gruppe": "K1",
+  "r": ".31",
+  "tabelle": "pone.0187954.t003",
+  "zeile_spalte": [
+   "Structured Style (4)",
+   "Family Cohesion (6)"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 446.9,
+  "daten_sha256": "e8f81fcd761ffc471b807a28d8cbc2702ed50054005beefdab6c0470eea82506",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "0f8169cfd449a5e8cda5d0d1e67f2e63480b4ab10d41e0f5e17b6f1fe7a48de4",
+  "zugang": "stellung"
+ },
+ "PMC13641342": {
+  "gruppe": "K1",
+  "r": "-.097",
+  "tabelle": "pone.0353100.t002",
+  "zeile_spalte": [
+   "Intolerance of Uncertainty (IU)",
+   "Exercise Identity (EI)"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 66.6,
+  "daten_sha256": "f8be6327d0636a34ae129037a3f3e64795dce369cfe0569686e40e823139b003",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "7bb595f07c197ae7ceac553fe5f204307f4e154ede308c28fae64a50776995f4",
+  "zugang": "nummer"
+ },
+ "PMC6797200": {
+  "gruppe": "K1",
+  "r": "-0.33",
+  "tabelle": "pone.0222434.t003",
+  "zeile_spalte": [
+   "Gender",
+   "Informal Leadership"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 61.6,
+  "daten_sha256": "e75dc1fa5c173a28d52c7e676e0dfe071f0d4da3ae10b559a022d5bbaddf908d",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "72a75aa70f48c9ce2118491b7c817765e7a671d9602e76252e97fa91e2b63fd0",
+  "zugang": "stellung"
+ },
+ "PMC12053031": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Depression",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "5151124f14e31b3b21187aa2cda47ca6b7135b577b75008b129a92bf14ece54c"
+ },
+ "PMC9286236": {
+  "gruppe": "K1",
+  "r": ".39",
+  "tabelle": "pone.0271609.t002",
+  "zeile_spalte": [
+   "Social Satisfaction",
+   "Stress"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 133.8,
+  "daten_sha256": "52030d59881040994e3b86c1732050c65bd9c256f63bdd7e445de31eb866b4b6",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "9a45ccd4882c99f6a0eb69530e4627cafbf7dc731ce88ee99aab31a065893fef",
+  "zugang": "name"
+ },
+ "PMC11521272": {
+  "gruppe": "K1",
+  "r": ".04",
+  "tabelle": "pone.0310866.t002",
+  "zeile_spalte": [
+   "Career exploration",
+   "Gender"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 71.6,
+  "daten_sha256": "bc31b9fd58cbaa302b46473c3c919890c0d66e7a7b5380bc1d773973c93eea54",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "06f655757a497d003eb346fe371ed889994e642233142ad360b5f135da99341e",
+  "zugang": "nummer"
+ },
+ "PMC10032508": {
+  "gruppe": "K1",
+  "r": "0.215",
+  "tabelle": "pone.0283138.t004",
+  "zeile_spalte": [
+   "[] Firm size",
+   "[] Dividend payments"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 259.2,
+  "daten_sha256": "df205cb470a5621d902c8c638ce624224b12646fce83f86cad90714719e56bde",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "662417c729700479a645c06601ae163e8e5c58bf8651a98ec122a6ffdc824fb8",
+  "zugang": "von Hand"
+ },
+ "PMC9499266": {
+  "gruppe": "K1",
+  "r": "0.013",
+  "tabelle": "pone.0274787.t004",
+  "zeile_spalte": [
+   "Growth",
+   "Tobin Q"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 174.3,
+  "daten_sha256": "225b940fab2f1cb3f1d1394c93ad9361f81ce1a64ef9c86373d346ff67cad4d9",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "b5eb199aecd5ab1263e45310db3fe7cf1dd8f29d70d0ce0222c417ad9fc1d49e",
+  "zugang": "name"
+ },
+ "PMC5010181": {
+  "gruppe": "K1",
+  "r": "-.07",
+  "tabelle": "pone.0161840.t002",
+  "zeile_spalte": [
+   "Physical activity",
+   "Depression"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 172.2,
+  "daten_sha256": "3a21e04d17cb14e80902ff6c9b3061253c038204559b2d9edaa6de717c1525ea",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "1da754d5ed03986d5d62853273c19b86bfb5a9f935d7f20f30a782798128f0c3",
+  "zugang": "stellung"
+ },
+ "PMC5302826": {
+  "gruppe": "K1",
+  "r": ".088",
+  "tabelle": "pone.0171665.t002",
+  "zeile_spalte": [
+   "Empathic concern",
+   "Openness"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 227.7,
+  "daten_sha256": "4a798a55870b45552fc2df84d29ef6d9951a0ec9a6a84b5e1452897f41103850",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "88c51489d2d950a32a80728716e25ee241b4a4b5d7fc3f51760f7b671bcc0c3d",
+  "zugang": "nummer"
+ },
+ "PMC11759370": {
+  "gruppe": "K1",
+  "r": "0.542",
+  "tabelle": "pone.0317761.t005",
+  "zeile_spalte": [
+   "IL2S",
+   "OL2S"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 23.7,
+  "daten_sha256": "85b95f924e5412e6224b5699c6bdf33c2c61840cbbb7fe715428adcf6489e51b",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "914af3876fc67876c226a673aba26b941799dd9d68ef722f05bcb82958481240",
+  "zugang": "stellung"
+ },
+ "PMC10681263": {
+  "gruppe": "K1",
+  "r": "0.303",
+  "tabelle": "pone.0292105.t003",
+  "zeile_spalte": [
+   "open",
+   "pdp"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 182.3,
+  "daten_sha256": "faa10e0dde0336aec24dba39471a3096c8a1ceaa8b3182a61014aedf762f67d4",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "ea89afddc69344b5313a03df974e80738f9b5716ffe1da2180cc1961284c4162",
+  "zugang": "stellung"
+ },
+ "PMC10118086": {
+  "gruppe": "K1",
+  "r": "-0.055",
+  "tabelle": "pone.0284204.t004",
+  "zeile_spalte": [
+   "Type",
+   "Relevance"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 26.8,
+  "daten_sha256": "7608238fd35ea820e212d281f9b0d19f68e22ccfde6105e611c5e19cf8f5b03d",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a6697a9eb26c9b10fdd309d7fb106cfd69d558c45aafc3432f58fb7cbc968857",
+  "zugang": "name"
+ },
+ "PMC9258864": {
+  "gruppe": "K1",
+  "r": "0.417",
+  "tabelle": "pone.0269452.t002",
+  "zeile_spalte": [
+   "Job responsibilities",
+   "Role overload"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 33.2,
+  "daten_sha256": "5eb5a9ea532a6ccf9e1293e79a4273e2ab9be1bab7d8c04f4e311813615e5235",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "55dc3de73b5d150021e73eba8f41d38e081c0dc05233867d220d307ed37c3426",
+  "zugang": "nummer"
+ },
+ "PMC10499223": {
+  "gruppe": "K1",
+  "r": ".62",
+  "tabelle": "pone.0290335.t004",
+  "zeile_spalte": [
+   "Conditional prejudice",
+   "Classical prejudice"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 70.8,
+  "daten_sha256": "91f6284a4482956e32c948a020234e6a3b29358189bfafec684d1d5798ee087d",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "7f3e82be0e192b57f17c883a14781dc057002d05665c011e4e6ee8216b620a6a",
+  "zugang": "name"
+ },
+ "PMC11142518": {
+  "gruppe": "K1",
+  "r": ".80",
+  "tabelle": "pone.0304565.t005",
+  "zeile_spalte": [
+   "Word repetition",
+   "Responsive naming"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 134.6,
+  "daten_sha256": "9bca2cc8cf45df32ddbe4d9c3854b116c9c1bd04d118b5fa57f645b2692dbfb0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "78498dcd6603e75de01baebb8ea4c50808249381edfbaf40a61f8df1848e17e9",
+  "zugang": "nummer"
+ },
+ "PMC10723717": {
+  "gruppe": "K1",
+  "r": "-0.036",
+  "tabelle": "pone.0296007.t003",
+  "zeile_spalte": [
+   "GDP",
+   "LEV"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 97.5,
+  "daten_sha256": "2fec4f234f87fa2a2359478efddcac83ea2bdfdc36601ef7b9eb3b6578d95219",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "33149318fe6d15d967094a201192c78d880e9083b668f03934f4e1209a54ec43",
+  "zugang": "name"
+ },
+ "PMC12880682": {
+  "gruppe": "K1",
+  "r": "0.01",
+  "tabelle": "pone.0336446.t002",
+  "zeile_spalte": [
+   "Marital Status",
+   "COVID-19 Stress"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 73.0,
+  "daten_sha256": "de574c7ed6d4160fb02655d924b59f5d2239cd715768e0705476d25ba532419b",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "84075d347e56f2eb7905ebfb048630ec4f291059e3517a88828c8b431ed6d420",
+  "zugang": "name"
+ },
+ "PMC11974514": {
+  "gruppe": "K1",
+  "r": "-0.28",
+  "tabelle": "table-2",
+  "zeile_spalte": [
+   "Classmate relations",
+   "Depression"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 36.8,
+  "daten_sha256": "b4946ec139fb8f990284682153b9725e91332f82819c1fea5522fef0c039a144",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "5367f6c323eaee3d90ad8b92a6fbe1c02d05eb40c14f8b9889ffaa857b364b5a",
+  "zugang": "nummer"
+ },
+ "PMC7005053": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Academic interest",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "f93267e4f2e4fcea6c02ab1cbcae9efb92805a07f84c4e46d9abdba99369cce1"
+ },
+ "PMC13456283": {
+  "gruppe": "K1",
+  "r": "0.513",
+  "tabelle": "pone.0352141.t002",
+  "zeile_spalte": [
+   "Innovative Behavior",
+   "Perceived Organizational Support"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 38.8,
+  "daten_sha256": "9e10f450ab5975bb751ef2c493bd65910f42b5a2bd0ab03b12d386ede5817087",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "154221991d4ca7f3e0d8d31d3cc3759f9b5779826fcb9a56aec7f077e688747e",
+  "zugang": "name"
+ },
+ "PMC11093304": {
+  "gruppe": "K1",
+  "r": "0.19",
+  "tabelle": "pone.0303554.t002",
+  "zeile_spalte": [
+   "RP-TM",
+   "FatR"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 187.4,
+  "daten_sha256": "b516049bf79cd47f0c5bd0efb52e7c94a89af8632ff42d52da33a4beef7f6df7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "12d8994c65af1c6c4823b23d353d4cc70dd40a76747828bf7a4502b93cfba9cc",
+  "zugang": "name"
+ },
+ "PMC12404385": {
+  "gruppe": "K1",
+  "r": "-0.03",
+  "tabelle": "pone.0330870.t002",
+  "zeile_spalte": [
+   "Rejection rate of unfair offers",
+   "Depression"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 56.1,
+  "daten_sha256": "e14d3af43df33821069f98c1b3ea22774742548413c345fa631ca8cc760e4e46",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "0c267a46d1d6e62ed9904b96bd8f6a6a79269e18e81e00c2fe18ee8e1260fd26",
+  "zugang": "nummer"
+ },
+ "PMC12950182": {
+  "gruppe": "K1",
+  "r": "0.41",
+  "tabelle": "table-4",
+  "zeile_spalte": [
+   "Involuntary recall",
+   "Reliving"
+  ],
+  "teilmass": true,
+  "plos_one": false,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 99.5,
+  "daten_sha256": "f7775b70ed493cf4233b89a11098a0ad57faba9bdf38a531c6938e1e8ef97b9d",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a901d8a6908a4b0cb23ecb4357e7711b82b2739810aa0bfb586d0634843e05db",
+  "zugang": "nummer"
+ },
+ "PMC6561589": {
+  "gruppe": "K1",
+  "r": "-.44",
+  "tabelle": "pone.0218350.t002",
+  "zeile_spalte": [
+   "Moral Obligation",
+   "Ideology"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 28.8,
+  "daten_sha256": "2e75b982ba09496f237e41bd9b472b47ebacd0a989c10bc8a38036b6758e782a",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "21c68a99577b809df4e9da1021655b6c0ecca09a6f12c7a6266a50e1a922dc92",
+  "zugang": "nummer"
+ },
+ "PMC7162485": {
+  "gruppe": "K1",
+  "r": "-0.779",
+  "tabelle": "pone.0231843.t002",
+  "zeile_spalte": [
+   "MR-IGHD",
+   "MR-AHI"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 22.8,
+  "daten_sha256": "8bd75df1de0d95ea42fb9335fae41001fe40cc5b73acdc2c26bf9dac22ae21a0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "c5d58249541fc0a1a3d9a2e639e5dd5792499ff5fec5e5c5465eabcd946eef7c",
+  "zugang": "name"
+ },
+ "PMC9360028": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Nightmare Frequency",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "892edad41687277568c5fdedf4e0aa8ffc9fd43000992c8cf55e378ababd4164"
+ },
+ "PMC11741596": {
+  "gruppe": "K1",
+  "r": "0.518",
+  "tabelle": "pone.0314589.t003",
+  "zeile_spalte": [
+   "Size",
+   "Lev"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 54.1,
+  "daten_sha256": "9c64d260e575d9a263a910f0951d9eef6ea45c9131fd727cb92db6cdb66c2738",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "0acc35c701c32b08964dff5a6420cc28361dc945654361e1fa599ff4a24c16d7",
+  "zugang": "name"
+ },
+ "PMC4786112": {
+  "gruppe": "K1",
+  "r": "0.14",
+  "tabelle": "pone.0151369.t002",
+  "zeile_spalte": [
+   "Duration",
+   "Chirp"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 46.3,
+  "daten_sha256": "26801ebcba74ab877e3a652777ee19b0bfde7d5976f06e53b2cbcb054ac9acce",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "6063703d37509bc4ff431ec7c591cb4da5ca9e74a811ea58e1375084ff47c0d1",
+  "zugang": "name"
+ },
+ "PMC9266581": {
+  "gruppe": "K1",
+  "r": "0.312",
+  "tabelle": "table-2",
+  "zeile_spalte": [
+   "VI. Trait resilience",
+   "V. BAS fun seeking"
+  ],
+  "teilmass": true,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 96.2,
+  "daten_sha256": "b3cf3c62ef89b0672acadd8b5f795f7e99b04ed54f94af2da1d7c969eb414f0e",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "c31426f1c697218d2e36d5cb6215b55758c747182a702a234cba2785937d20eb",
+  "zugang": "stellung"
+ },
+ "PMC10263355": {
+  "gruppe": "K1",
+  "r": "0.587",
+  "tabelle": "pone.0286967.t004",
+  "zeile_spalte": [
+   "PBC",
+   "ATT"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 51.9,
+  "daten_sha256": "6592b0446e31fe3d2b0d2565d4d81c0d7c6bb507aadf8b1fcfa84b059128e8e2",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a71c677bfe2aada8c31c323812b98084f45fcde7710884bd88eedfef1e9f375b",
+  "zugang": "name"
+ },
+ "PMC13869184": {
+  "gruppe": "K1",
+  "r": ".351",
+  "tabelle": "pone.0364520.t007",
+  "zeile_spalte": [
+   "Self-reported Job Performance",
+   "Teacher-perceived Organisational Digital Transformation"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 66.8,
+  "daten_sha256": "92c8191784f9de18ad5d1cc8f28554671288ce5176d30c5376bb025a8bfcf530",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "06ba5434bc4380c27199379e2039dd07b9c4b84ae83acbd24ce35a0e3e59a789",
+  "zugang": "nummer"
+ },
+ "PMC6677557": {
+  "gruppe": "K1",
+  "r": ".30",
+  "tabelle": "pone.0220454.t003",
+  "zeile_spalte": [
+   "Intrusive rumination",
+   "Trauma"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 52.4,
+  "daten_sha256": "1ab157ad988ecfccc1e84a23947d1c6abf6120973b965602016ddf94b3449263",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "d8dc4c6df3136935fd719f7202d6fe6853e24c191c1cb9699db600aabee001f7",
+  "zugang": "nummer"
+ },
+ "PMC6258542": {
+  "gruppe": "K1",
+  "r": "-.12",
+  "tabelle": "pone.0207807.t005",
+  "zeile_spalte": [
+   "Num siblings",
+   "Family wealth"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 185.5,
+  "daten_sha256": "28af76a07746ca04e51289849969e2d235aa85959aee608b907060b374522ad2",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "9e80c0250c99886cb02cdfb7f16c273e86726fc46bc916e6c521e444e2116e57",
+  "zugang": "nummer"
+ },
+ "PMC11025744": {
+  "gruppe": "K1",
+  "r": ".18",
+  "tabelle": "pone.0302180.t001",
+  "zeile_spalte": [
+   "Human Capital",
+   "Slack Resources"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 231.3,
+  "daten_sha256": "d1d6dee6bfd9f57b7ae7f253989e2a1ff4601b46eb3f76220d1751a904af2f32",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "9f8b2350ad41af1832e45f68335907e851835ec0b48471e4843fb099b226be87",
+  "zugang": "nummer"
+ },
+ "PMC11111060": {
+  "gruppe": "K1",
+  "r": "0.522",
+  "tabelle": "pone.0303683.t005",
+  "zeile_spalte": [
+   "Increased craving",
+   "Replacement of real to virtual social relationships"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 285.5,
+  "daten_sha256": "247af021005821b38efab773588d7e8842bd72a78800f08668caae15fee15404",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "b1d08a9ea38b38aa4068718def84400a7a25c6d40bd79113efcaa90576d46910",
+  "zugang": "name"
+ },
+ "PMC7307781": {
+  "gruppe": "K1",
+  "r": "0.26",
+  "tabelle": "pone.0229053.t002",
+  "zeile_spalte": [
+   "Tumor EUD",
+   "Peak Dose"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 186.2,
+  "daten_sha256": "88a04a5593957e4c4504199939e3d02d231e21587c0c0fd03ce2d5073b67a6ad",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "402baef41207df59943dc7fcbc752a5fa5b263a3ef3dd5e28e14127e3be76a2b",
+  "zugang": "name"
+ },
+ "PMC5744949": {
+  "gruppe": "K1",
+  "r": ".19",
+  "tabelle": "pone.0189666.t002",
+  "zeile_spalte": [
+   "Gastro-Questionnaire",
+   "PRDS-R"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 92.2,
+  "daten_sha256": "1920c41bef73dc6ac1ab6b189938205a820ce57102b563463f4f6a8d842ea61c",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "75fa1a529dfc1b97e7f1bf54386c10b0fb5392217fe4643e35c876de78d2dd63",
+  "zugang": "nummer"
+ },
+ "PMC10171683": {
+  "gruppe": "K1",
+  "r": "0.21",
+  "tabelle": "pone.0283723.t001",
+  "zeile_spalte": [
+   "Extrinsic goal",
+   "The number of SNS’s friends"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 36.9,
+  "daten_sha256": "ae1d0141e1306d026175577278f08f4942bd32f2e1b9c12319e0e6a57bf7bb59",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "bfd16b9b0884e9b2770b722cebb9324b8ac2695f0caaba21adaeca5c9d7337e1",
+  "zugang": "stellung"
+ },
+ "PMC7313956": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "Number-Letter",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "692ee15f2b5e9604deda4ca476da9c137afdd1a216ebf1b17dac1af9789639be"
+ },
+ "PMC8887742": {
+  "gruppe": "K1",
+  "r": ".31",
+  "tabelle": "pone.0264722.t005",
+  "zeile_spalte": [
+   "Scientific literacy",
+   "Trust in healthcare"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 88.7,
+  "daten_sha256": "2a8bfe5031b34bfc70b66e7bfd0aa129671a823b2a1246e0db842912d7958ed0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "d910c75ac921350179ad6a44201ba92acaf465fde93eee8420b4e740fc36f567",
+  "zugang": "name"
+ },
+ "PMC11316460": {
+  "gruppe": "K1",
+  "r": "-0.1506",
+  "tabelle": "table-3",
+  "zeile_spalte": [
+   "MSD",
+   "MSL"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 378.1,
+  "daten_sha256": "166629ee4013084fa54931347ab54d4ccf91e2ced0b1aed10bbd426b68bbba22",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "c90fd0e895492fa65159e209a1beebf9a763a0e87d7a9dda437f8e5abee442e4",
+  "zugang": "name"
+ },
+ "PMC12637903": {
+  "gruppe": "K1",
+  "r": "0.042",
+  "tabelle": "pone.0336470.t002",
+  "zeile_spalte": [
+   "Mathematics",
+   "Locomotor"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 37.5,
+  "daten_sha256": "76de8ffde0b537148b07769b8590027f6fc7d4842f29ac9ca9384cdd9e060450",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "23db2c37f8c61af2c43aebe1e7af53d4c4a03fb6415469ed15e91305c0c188f2",
+  "zugang": "name"
+ },
+ "PMC6830742": {
+  "gruppe": "K1",
+  "r": "-0.17",
+  "tabelle": "pone.0224360.t003",
+  "zeile_spalte": [
+   "Temperature variation",
+   "Percent hard coral cover"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 147.0,
+  "daten_sha256": "fef1e3dc5ac326101e67dd2fa2fc77e884c007a0552d449e04580d6dfb33b8f0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "bc1fd62d6cee4fe3a80572a9cee48ec36b472002c0ed49d4d471d3aaaa1033f9",
+  "zugang": "stellung"
+ },
+ "PMC10986941": {
+  "gruppe": "K1",
+  "r": "-.056",
+  "tabelle": "pone.0300365.t002",
+  "zeile_spalte": [
+   "Psychological distress",
+   "Approach Coping"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 35.4,
+  "daten_sha256": "fba225ca0432f7f53c144898af2e6d66d72f868549b8ab85712b478ad48122ca",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "5067a4d6bc26f83887eafdee03e2985544005eea48529c202e07f7f2ea79a611",
+  "zugang": "name"
+ },
+ "PMC11567554": {
+  "gruppe": "K1",
+  "r": "0.025",
+  "tabelle": "pone.0313861.t003",
+  "zeile_spalte": [
+   "Grow",
+   "Top"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 330.5,
+  "daten_sha256": "8a1781d3760a8047ab3286b9aacfba2467e4d03b32633cbfd79f737aa393b148",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "c58505626aa36d23518ebbb1ac61b9974f4164e4d08761afe2de2e74fe981dec",
+  "zugang": "nummer"
+ },
+ "PMC8970398": {
+  "gruppe": "K1",
+  "r": "-.23",
+  "tabelle": "pone.0266261.t004",
+  "zeile_spalte": [
+   "Change to daily life",
+   "Social satisfaction"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 20.3,
+  "daten_sha256": "0961d0cb712e62636b4c9a337db90df298d0e8772a9495a58f6191289af22fe7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "2e3b10d7458b6579525f3cac878ddd1e6d11e6cc8c4ce664bb42d7d24fd9f84d",
+  "zugang": "name"
+ },
+ "PMC10936827": {
+  "gruppe": "K1",
+  "r": "0.419",
+  "tabelle": "pone.0297044.t003",
+  "zeile_spalte": [
+   "M&A experience",
+   "Firm size"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 157.2,
+  "daten_sha256": "f9146110dadbd83c2375a75a5dcd12b426cddba25eb47d96e75fd9aeecde5bd0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "dc6abbd6ad7ba52d0955fd865378a17faa70f1905eded99f2e58a3f6abb7a396",
+  "zugang": "name"
+ },
+ "PMC7574440": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "ADOS-2",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "f62648e1443533498f7164d6e32d75db67db70b2808b7d4c3dd5bfc8e51a3405"
+ },
+ "PMC10183160": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Reward Dependence (RD)",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "d45b94d5df392b878a13da9d308eaf16927381c79841e8b7a7e3d860d76c1f90"
+ },
+ "PMC5549932": {
+  "gruppe": "K1",
+  "r": "0.398",
+  "tabelle": "pone.0182859.t002",
+  "zeile_spalte": [
+   "BMI",
+   "STAI-T"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 222.0,
+  "daten_sha256": "9bf2cfd67f9f8a3946ae6da78477bc661c8f2a0873339777628442389adea096",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "ad14d6e59c7ede465c1bd9a62c26d46d9fcfa32a49f5ba1dde870a009dfca024",
+  "zugang": "name"
+ },
+ "PMC13312968": {
+  "gruppe": "K1",
+  "r": "0.374",
+  "tabelle": "table-3",
+  "zeile_spalte": [
+   "MSS",
+   "DISCERN"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 33.6,
+  "daten_sha256": "5ab8a6f1f23127421428c216833e1941d366a41ad635b839bfce2d38a6e092e4",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a7846cb986995956a24da855f04765d0a607a2ffb3954d2c56db4684577170de",
+  "zugang": "name"
+ },
+ "PMC12121734": {
+  "gruppe": "K1",
+  "r": "0.663",
+  "tabelle": "pone.0324487.t001",
+  "zeile_spalte": [
+   "CJS",
+   "TSC"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 156.4,
+  "daten_sha256": "8b2cdd5551620122e82f4b4d3a0e5fa0581829459fb36892f0e9de2a603608b6",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "5fdf8d1d371da08c9c24befe5702997aa0062fdbc97d7da40ddff428762467f7",
+  "zugang": "stellung"
+ },
+ "PMC11135725": {
+  "gruppe": "K1",
+  "r": "0.1564",
+  "tabelle": "pone.0304384.t003",
+  "zeile_spalte": [
+   "Cash Flow",
+   "ESG Score"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 270.6,
+  "daten_sha256": "ba5854b7fd4aac6b2119eaab9295c4730282983f810533b568e991106ef25fe7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "e72ac30db156ee83bea96dc039870b7f381f753d18b98285630eea12a3db03b8",
+  "zugang": "name"
+ },
+ "PMC10769097": {
+  "gruppe": "K1",
+  "r": ".24",
+  "tabelle": "pone.0296096.t004",
+  "zeile_spalte": [
+   "Teacher’s rating of handwriting achievement",
+   "Working Memory"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 34.8,
+  "daten_sha256": "b5c42619e527172969e65eec7bc0bad20f58297d8bb2a6e2033c24dd3a65b885",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "79023fac8c281a3eeb3c223537015a3be06947baaf5ab8f9268cb83ed4ad6a3f",
+  "zugang": "nummer"
+ },
+ "PMC11932489": {
+  "gruppe": "K1",
+  "r": ".10",
+  "tabelle": "pone.0320059.t004",
+  "zeile_spalte": [
+   "Age",
+   "APRFG"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 181.3,
+  "daten_sha256": "942bb53d0bf0475c63badc1d83ae2b1c2a8940c4d34112f8895479d51826c4b7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "b8ff3cf62878619ffdcb22b71a8bd985c1d238ce5979fb50763ce2756e51bb35",
+  "zugang": "nummer"
+ },
+ "PMC8916625": {
+  "gruppe": "K1",
+  "r": ".253",
+  "tabelle": "pone.0264889.t004",
+  "zeile_spalte": [
+   "Future Work Self",
+   "Self-Composure"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 228.0,
+  "daten_sha256": "0ac4e7c71d56e41a932e52cf7d9bbbf2932473dbcc3a8eed0e7e77cea2c0ca1a",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "7a0db7893b4f31da03dbc5fc33392d92c15017827bc97f39fc1139c058d292e6",
+  "zugang": "nummer"
+ },
+ "PMC4773131": {
+  "gruppe": "K1",
+  "r": "0.60",
+  "tabelle": "pone.0149913.t003",
+  "zeile_spalte": [
+   "Sadness",
+   "Helplessness"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 85.5,
+  "daten_sha256": "f3e288d630caf1c65d1895233d9b2e94330c52f4cc639f73021eb871fe0369b7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "e9f6b13bc7a6a5d18415ba6366ea20fad1e7705d9f0e02b22fd79efecb5c81d4",
+  "zugang": "name"
+ },
+ "PMC8315536": {
+  "gruppe": "K1",
+  "r": "-.01",
+  "tabelle": "pone.0255191.t002",
+  "zeile_spalte": [
+   "Tobacco: less",
+   "Social support"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 1969.2,
+  "daten_sha256": "15fcfaca6b4a19af82a21357b63389b8e3ecdc6aa6eb3191407570270ba05935",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "5acb02f4b7144cc0870a27f89c5c4307c979c5270caff517c5dd5218d231eece",
+  "zugang": "nummer"
+ },
+ "PMC8180189": {
+  "gruppe": "K1",
+  "r": "-0.037",
+  "tabelle": "table-2",
+  "zeile_spalte": [
+   "Repetition",
+   "Behaviorintention"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 568.0,
+  "daten_sha256": "bff6973d9133c7be93d7a6e039a1c7964b78069ff04c0ca643ad4a6c03473845",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "20477d7be8403b3acf6a9ca0659e8b72e3960bddbd15be7d8a9d24e92edc87f4",
+  "zugang": "nummer"
+ },
+ "PMC6743768": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "4n-6 (AA)",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "dd010da3442f4d2c46b3db1ca6d8bdcc27f4d3118693ce7246d85a340687ef9b"
+ },
+ "PMC8062030": {
+  "gruppe": "K1",
+  "r": ".16",
+  "tabelle": "pone.0250406.t002",
+  "zeile_spalte": [
+   "Elaborations",
+   "Perceived mental effort"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 28.7,
+  "daten_sha256": "c23c061967d304f55b46b2ec62e78b3e435f890a9edd6633d31093826ffde165",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "e17e6148dc2dec9f6a72a6bdfe2c673a9d9b4945d7376bc3252e76f11f4d8229",
+  "zugang": "stellung"
+ },
+ "PMC11687749": {
+  "gruppe": "K1",
+  "r": "-0.35",
+  "tabelle": "pgph.0003904.t003",
+  "zeile_spalte": [
+   "Total Difficulties",
+   "Academic Self Efficacy"
+  ],
+  "teilmass": true,
+  "plos_one": false,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 35.0,
+  "daten_sha256": "34940d8f62d40b5a619ac134acd6d8d4b20c09a95a8ec152ffe1114c006a66b2",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "f6e4f89d942bd7466419aa1150ba5c1e27d8c0055196fcac1a97f9daeafc4dfa",
+  "zugang": "nummer"
+ },
+ "PMC10584134": {
+  "gruppe": "K1",
+  "r": "-.06",
+  "tabelle": "pone.0291312.t001",
+  "zeile_spalte": [
+   "PAS",
+   "Gender"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 94.8,
+  "daten_sha256": "801e5327fec37b07e69bd5d6ee7e960197d36d8d36bf3a97381d49100310b5db",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "8b1e75e77f64ed4d0861adf23b539a5105708902c6adc0883676d656e102c30d",
+  "zugang": "nummer"
+ },
+ "PMC10171682": {
+  "gruppe": "K1",
+  "r": "-0.060",
+  "tabelle": "pone.0285308.t003",
+  "zeile_spalte": [
+   "Growth",
+   "Fix"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 51.3,
+  "daten_sha256": "7db5d85ac5d4c7bbc61fb29f86340ecb4f7c860264e1fbd4f4e0725d4ed611e2",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "f0b56cb310868cf7e250b33b44ba99a8677b81f92be6993fb02fed509efe4e7e",
+  "zugang": "name"
+ },
+ "PMC5955507": {
+  "gruppe": "K1",
+  "r": "-.19",
+  "tabelle": "pone.0197554.t003",
+  "zeile_spalte": [
+   "arousal",
+   "PNA"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 130.6,
+  "daten_sha256": "43c55f1988b995516ef1368262e8ef15c30b13f1a9b57f8c1674141ad4800ef4",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "35e437c3ec53d85f25c5060a89d14d4a2de8ea3994f877e337c81eb668a14896",
+  "zugang": "name"
+ },
+ "PMC11006190": {
+  "gruppe": "K1",
+  "r": "0.72",
+  "tabelle": "pone.0299879.t003",
+  "zeile_spalte": [
+   "WOMAC physical function",
+   "WOMAC pain"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 35.0,
+  "daten_sha256": "48807e1737c2f4cf6845bc657ed3d57db3b4cd3cb6e06f4e02b8da8624b81ded",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "f3b0bc9c7713cebb631545cd072233fec8cd2e1b2484e77232cb5f5d5544ded5",
+  "zugang": "nummer"
+ },
+ "PMC7289431": {
+  "gruppe": "K1",
+  "r": "0.141",
+  "tabelle": "pone.0234506.t003",
+  "zeile_spalte": [
+   "LER",
+   "SCPS"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 506.8,
+  "daten_sha256": "abc39dd2724644d023682a51ab3b6eeb2c05e46c0065903f8ede4316a1cc2cfc",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a9d257296731185d0a753d98332dab531949713af94880f642251dd73b7fe855",
+  "zugang": "name"
+ },
+ "PMC4564203": {
+  "gruppe": "K1",
+  "r": "-.44",
+  "tabelle": "pone.0135477.t002",
+  "zeile_spalte": [
+   "Quixotic hope",
+   "Previous grades"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 69.0,
+  "daten_sha256": "49481d0c61ce97ee9f1a9770adecbe4171f9b1d83e86ee76829670f2a68b90a5",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "9c8934166c2c80bf053b50fde8867b7d763c7f0efe47a52056cde4e9d40f9e86",
+  "zugang": "nummer"
+ },
+ "PMC10574102": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "sq702. Veillonella rogosae",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "7d24e4e5b47734e3481ac6588bd156bca048759542223da834f52715e02a568a"
+ },
+ "PMC9770377": {
+  "gruppe": "K1",
+  "r": "-.45",
+  "tabelle": "pone.0267175.t002",
+  "zeile_spalte": [
+   "Personal accomplishment",
+   "Depersonalization"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 47.0,
+  "daten_sha256": "729540e06d23954a47d59d2a2f5f0ce372382b8c81dd2e8ee39166a8c7ba5363",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "8a1c4292ea917d7da7292b127bb36d255fe4fc7f0b61ae637d2d28b2c2e951a8",
+  "zugang": "name"
+ },
+ "PMC5927437": {
+  "gruppe": "K1",
+  "r": ".25",
+  "tabelle": "pone.0196450.t003",
+  "zeile_spalte": [
+   "Work ability score",
+   "Role Clarity"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 2154.8,
+  "daten_sha256": "fda8b8d2b5bf97053876ebcdc7e146b2eb55587f9ec0b04316477a49a0893077",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "196d2a24eeb32f810631830e70db3d30935949d1d30b155ebe9b006b856ba23d",
+  "zugang": "nummer"
+ },
+ "PMC13733446": {
+  "gruppe": "K1",
+  "r": "0.876",
+  "tabelle": "T6",
+  "zeile_spalte": [
+   "Safety",
+   "Relevance"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "spearman",
+  "beweis_bit": 52.4,
+  "daten_sha256": "792c829978120e0fa45969d14d336eb8874f37bd4a6b8e4fdcd5ef887f842ce9",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a10d6a7f77110eb3d7327464e2529d16256ed3d9441c9bbe4123fb96406d435c",
+  "zugang": "name"
+ },
+ "PMC8034340": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "Biomass (g/m)",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "e22bc8bd18d928ad558297131e56079c1331c8f3b689fa8285d3a7eb39e488d1"
+ },
+ "PMC5413037": {
+  "gruppe": "K1",
+  "r": "-0.37",
+  "tabelle": "pone.0176946.t002",
+  "zeile_spalte": [
+   "MMSE",
+   "Fall in previous year"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 53.1,
+  "daten_sha256": "e7946787c95905fc9fda58f4ebad01e75564f16e158fe79a4cf0f4b592e3a996",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "780176f96bdbf8c61172f1ce13221f0a6857bfaa3310f52e6b37b691a6b2b5ec",
+  "zugang": "name"
+ },
+ "PMC8409613": {
+  "gruppe": "K1",
+  "r": ".319",
+  "tabelle": "pone.0256854.t001",
+  "zeile_spalte": [
+   "Over-identification",
+   "Compassion Fatigue"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 250.0,
+  "daten_sha256": "cfd01c1a8fa56973dbd6b311bf51413813c1a878e36ce252aa6c3be563e7d11d",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "9d0b4b1c25059386755554233fd31ab6b150bf21292d9b505f6292a9049119e8",
+  "zugang": "nummer"
+ },
+ "PMC9436114": {
+  "gruppe": "K1",
+  "r": "-0.48",
+  "tabelle": "pone.0273950.t002",
+  "zeile_spalte": [
+   "Anxiety",
+   "Trait EI"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 27.1,
+  "daten_sha256": "baf0c51d0d9cdbca5c29cbc18023114d87a3941678b36032c04e11e1fe31edd1",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "a066ba0792d34c09fde9b6aafa529e98ea7e65b7cb15d3185ee2e5ef7747f223",
+  "zugang": "nummer"
+ },
+ "PMC7891730": {
+  "gruppe": "K1",
+  "r": "0.08",
+  "tabelle": "pone.0247202.t002",
+  "zeile_spalte": [
+   "Drink Choice",
+   "Context Import"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 277.6,
+  "daten_sha256": "b7e114d289e6e979e40d81a3da82baf1bb2bc6f6daca73861a9991c749e35de0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "9b049d144b6415818fc8bb95353856f68308c0d9fc0db854c000565306fe2a5f",
+  "zugang": "nummer"
+ },
+ "PMC4968815": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "Learning to learn",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "a329aa26956e67c8699481348b76bddc3b9d22b98df498c362312c10c2690246"
+ },
+ "PMC12404549": {
+  "gruppe": "K1",
+  "r": "0.22",
+  "tabelle": "pone.0329483.t005",
+  "zeile_spalte": [
+   "Academic vigor",
+   "Cognitive skills"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 35.7,
+  "daten_sha256": "e7d8bbce3fffc24339e1abbb1d83063081b546e0e4ebee04df8c7087a4d82661",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "03b6c4396b854943dc0a87889958a1bcee5f7d58918db482ad8ff3aa570223c0",
+  "zugang": "nummer"
+ },
+ "PMC4524595": {
+  "gruppe": "K1",
+  "r": "0.145",
+  "tabelle": "pone.0134038.t002",
+  "zeile_spalte": [
+   "Need for Cognition",
+   "REI: Experiential"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 210.1,
+  "daten_sha256": "47cce12ebcfb585c6635be312f6bb5b9e1ff22101841ac986f74ce86af37e5f0",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "6a9a86fb549f905673a432308fb2a226ceda8f546ae11472ac257dd37d99a134",
+  "zugang": "nummer"
+ },
+ "PMC13089721": {
+  "gruppe": "K1",
+  "r": "-0.09",
+  "tabelle": "pone.0347530.t004",
+  "zeile_spalte": [
+   "Position",
+   "Education"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 28.1,
+  "daten_sha256": "3f5c93d42c5993f1f84c9f7effde2714d3ac2dd7165a08097e58687ffcb8c094",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "ec8426dbc1c2f99b9304c0fb9e61c5c6cfbab02adb9179f504efaf5d0964db1a",
+  "zugang": "nummer"
+ },
+ "PMC5215940": {
+  "gruppe": "O",
+  "r": null,
+  "plos_one": true,
+  "zeile_spalte": [
+   "IPAQ walking (min/d)",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "f0bb47225b75ff5ddb74960d52f59a9a78afa1f4213f2677f0d015d7671e8803"
+ },
+ "PMC5560636": {
+  "gruppe": "K1",
+  "r": "0.70",
+  "tabelle": "pone.0181988.t002",
+  "zeile_spalte": [
+   "EffSize",
+   "InDegree"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 111.1,
+  "daten_sha256": "5cc66b43d699658be3e1a63962325d950f63a3956c147a5d59b97a8155778c53",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "328951427e9fa34c1285eedef624acabb4f77666c553cf560d2b6f597c8d4cc4",
+  "zugang": "nummer"
+ },
+ "PMC4580478": {
+  "gruppe": "K1",
+  "r": ".227",
+  "tabelle": "pone.0136386.t001",
+  "zeile_spalte": [
+   "Verbal working memory task",
+   "Stroop Colour–Word task"
+  ],
+  "teilmass": true,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 89.9,
+  "daten_sha256": "37c9ee64f703924fdd45f4833b6d5dc3d3aad364d81f1a3973431d571e7347d8",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "001fa21738d77fe7d7a4f826529353815e812bcaa31936ae1d7279f496ba5e57",
+  "zugang": "nummer"
+ },
+ "PMC11173846": {
+  "gruppe": "F",
+  "r": null,
+  "plos_one": false,
+  "zeile_spalte": [
+   "log kw—IAM",
+   null
+  ],
+  "quelle": "Regel: Paar im ganzen Text nicht berichtet",
+  "volltext_sha256": "ff92682f4ec30ab8655f7472bccef045a62e428630f9de2cb9f9d493745af47c"
+ },
+ "PMC4994104": {
+  "gruppe": "K1",
+  "r": "-0.37",
+  "tabelle": "table-2",
+  "zeile_spalte": [
+   "DOP",
+   "DON"
+  ],
+  "teilmass": false,
+  "plos_one": false,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 272.3,
+  "daten_sha256": "eef85bbcd401e97792dca88465d971979a3ff57f2c615ce201d47e50a99a61d7",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "d05dd03bf12ba832cab1b7994a7a41edfddeae0e53eab1efa3b4015464e3305c",
+  "zugang": "name"
+ },
+ "PMC5648236": {
+  "gruppe": "K1",
+  "r": "-.22",
+  "tabelle": "pone.0186612.t006",
+  "zeile_spalte": [
+   "Perceived Status",
+   "Outgroup density"
+  ],
+  "teilmass": false,
+  "plos_one": true,
+  "art_nachgerechnet": "pearson",
+  "beweis_bit": 101.1,
+  "daten_sha256": "28a66395c4ee1fdc9844235835e251aea376ba2444268bda7707f3091cf77c6d",
+  "quelle": "aus Rohdaten nachgerechnet und gedruckt gefunden",
+  "volltext_sha256": "aa1d7666055887addd62321a347b2b33d818bd5b9ddc27889988e3744c8bbb59",
+  "zugang": "nummer"
+ }
+}

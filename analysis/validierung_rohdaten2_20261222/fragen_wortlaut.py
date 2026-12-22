@@ -93,6 +93,25 @@ K1 = {
     "PMC12880682": ("marital status", "COVID-19 stress"),
     "PMC4912092": ("hand grip strength", "quadriceps strength"),
     "PMC11627075": ("perceived social support", "coping with stressful situations"),
+    # dritte Suche, letzter Block; nur Faelle, die nach Hash in die 110 fallen
+    "PMC10171682": ("growth rate of operating income", "enterprise substantiation (Fix)"),
+    "PMC9803286": ("individuals using the Internet", "mobile phone subscriptions"),
+    "PMC8007006": ("work pace", "cognitive demands"),
+    "PMC9286236": ("social satisfaction", "stress"),
+    "PMC13089721": ("position", "education"),
+    "PMC7162485": ("inferior glenohumeral distance on MRI", "acromiohumeral interval on MRI"),
+    "PMC8062030": ("number of elaborations", "perceived mental effort"),
+    "PMC11521272": ("career exploration", "gender"),
+    "PMC12404385": ("rejection rate of unfair offers", "depression"),
+    "PMC12121734": ("career and job security", "talent selection and cultivation"),
+    "PMC8297779": ("self-development", "self-directed decision making"),
+    "PMC11567554": ("revenue growth rate", "percentage of shares held by the top shareholder"),
+    "PMC10752506": ("aesthetic behaviour", "aesthetic cognition"),
+    "PMC9258864": ("job responsibilities", "role overload"),
+    "PMC5413037": ("MMSE score", "fall in the previous year"),
+    "PMC11111060": ("increased craving", "replacement of real to virtual social relationships"),
+    "PMC10769097": ("teacher's rating of handwriting achievement", "working memory"),
+    "PMC6405105": ("regret", "gender"),
     # andere Zeitschriften
     "PMC12798192": ("marital status", "sharing of facts about COVID-19 on social media"),
     "PMC11316460": ("main stem diameter", "main stem length"),
@@ -111,6 +130,7 @@ K1 = {
 }
 
 VERWORFEN = {
+    "PMC6424427": "gedruckt Offline participation, Datenspalte OnlineEngagement: Zuordnung widerspricht sich",
     "PMC11142619": "Validitaetstabellen drucken fuer dasselbe Paar weitere Koeffizienten",
     "PMC12677773": "Validitaetstabelle druckt fuer dasselbe Paar einen weiteren Koeffizienten",
     "PMC4605675": "Namen und Datenspalten widersprechen sich (affektive und kognitive Empathie vertauscht)",
@@ -121,7 +141,18 @@ VERWORFEN = {
 }
 
 # Die Frage gilt einem Teilmass eines Messinstruments, nicht dessen Gesamtwert.
-TEILMASS = {"PMC11093304", "PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
+TEILMASS = {"PMC8007006", "PMC12121734", "PMC8297779", "PMC11111060", "PMC11093304", "PMC6677557", "PMC12950182", "PMC9266581", "PMC11687749", "PMC5985772", "PMC8130914", "PMC5085051", "PMC12367113", "PMC11006190", "PMC11142518", "PMC11078428", "PMC9770377", "PMC5549932", "PMC8916625", "PMC10499223", "PMC12404549", "PMC8409613", "PMC4773131", "PMC12637903", "PMC5681258",
             "PMC4524595", "PMC6372146", "PMC5302826", "PMC10986941", "PMC12510578", "PMC4580478", "PMC11166278", "PMC12503328", "PMC12463242", "PMC9199960", "PMC12324111", "PMC5955507"}
 
-O, F = {}, {}
+# Ohne Wert, nach Hash; F zuerst aus anderen Zeitschriften (Obergrenze 60 % je Zeitschrift). B steht in den Kandidaten.
+O = {  # B ist immer das Alter
+    "PMC7241767": "seeking entertainment as a motivation for using social networking sites", "PMC4968815": "learning to learn score of the Wisconsin Card Sorting Test",
+    "PMC11185484": "bicarbonate", "PMC7005053": "academic interest", "PMC7313956": "switch costs in the Number-Letter task",
+    "PMC6938346": "context driven permissiveness for screen media", "PMC12262860": "problematic internet use: entertainment and video streaming",
+    "PMC5215940": "walking time from the IPAQ", "PMC6192572": "support for Proposition A"}
+F = {
+    "PMC11173846": "log kw on the IAM column", "PMC11034505": "estimated glomerular filtration rate", "PMC10953014": "planning of working places",
+    "PMC11585290": "cephalic vein diameter", "PMC12053031": "depression", "PMC6743768": "plasma phospholipid arachidonic acid", "PMC4860298": "persistence",
+    "PMC7574440": "ADOS-2 total score", "PMC10622992": "PSRC1 expression", "PMC13870875": "psychological resources", "PMC12948122": "ANG2 level",
+    "PMC9360028": "nightmare frequency", "PMC10183160": "reward dependence", "PMC10574102": "abundance of Veillonella rogosae", "PMC8034340": "biomass", "PMC7161572": "Chao index"}
+OF_VERWORFEN = "Einzelitem, Zeitpunkt, Gruppe, Veraenderungswert, Alter steht doch in einer Koeffiziententabelle (PMC4981349) oder unklare Beschriftung"
