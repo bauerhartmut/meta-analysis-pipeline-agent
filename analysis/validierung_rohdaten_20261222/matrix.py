@@ -1,11 +1,12 @@
 """Eigener Leser fuer Korrelationsmatrizen in JATS und ihr Abgleich mit Rohdaten. Kein Code der Version 1, 2, 3 oder v3s."""
+import math
 import re
 import warnings
 import xml.etree.ElementTree as ET
 
 import numpy as np
 
-ZAHL = re.compile(r"^\(?([-\u2212\u2013\u2010\u2011\u2012]?)\s*(0?[.,\u00b7]\d{1,4}|1[.,]0{1,4}|0[.,]\d{1,4})\)?\s*(?:[*\u2217\u2020\u2021\u00a7#^+]|\b(?:ns|n\.s\.|[a-d])\b|[a-d]$|\s)*$")
+ZAHL = re.compile(r"^\(?([-\u2212\u2013\u2010\u2011\u2012]?)\s*(0?[.,\u00b7]\d{1,4}|1[.,]0{1,4}|0[.,]\d{1,4})\)?\s*(?:[*\u2217\u2020\u2021\u00a7#^+]|\b(?:ns|n\.s\.|[a-d])\b|[a-d]$|\s)*(?:[(\[][^()\[\]]*[)\]]\s*[*\u2217]*)?$")
 NEBEN = re.compile(r"(?i)^\W*(?:m|sd|s\.d\.?|mean|means|m \(sd\)|mean.*sd.*|std.*|standard dev.*|alpha|cronbach.*|\u03b1|n|range|min.*|max.*|skew.*|kurt.*|ave|cr|vif|tolerance|p|p[- ]?values?|t|f|omega|\u03c9|icc.*)\W*$")
 VERSATZ = (0.07, 0.11, 0.13, -0.07)
 
@@ -121,14 +122,16 @@ def eine(g: list):
             zuord[s] = n - 1
         else:
             zuord[s] = k if k < len(namen) else None
-    zellen = {}
+    zellen, zweierlei = {}, set()
     for i, z in enumerate(zeilen):
         for s in spalten:
             j, k = zuord[s], koeffizient(z[s])
             if k and j is not None and i != j and abs(k[0]) < 1:
-                zellen.setdefault((max(i, j), min(i, j)), k)
+                p = (max(i, j), min(i, j))
+                if zellen.setdefault(p, k)[0] != k[0]:
+                    zweierlei.add(p)
     beteiligt = {x for p in zellen for x in p}
-    return {"namen": namen, "zellen": zellen} if len(beteiligt) >= 4 and len(zellen) >= 6 else None
+    return {"namen": namen, "zellen": zellen, "zweierlei": zweierlei} if len(beteiligt) >= 4 and len(zellen) >= 6 else None
 
 
 def korrelationen(m: np.ndarray) -> dict:
@@ -193,8 +196,25 @@ def abgleich(zellen: dict, R: np.ndarray, versatz=0.0) -> dict:
                 bestes = {"zuordnung": {int(q): int(s) for q, s in zu.items()}, "gleich": g, "verglichen": len(vergl)}
         if bestes["gleich"] and len(bestes["zuordnung"]) >= 0.8 * len(variablen):
             break
+    bestes["bit"] = beweis(zellen, R, bestes, versatz)
     return bestes
 
 
+def beweis(zellen: dict, R: np.ndarray, e: dict, versatz=0.0) -> float:
+    """Beweiskraft in Bit: Seltenheit der getroffenen Zellen minus Suchaufwand fuer Spalten und Auswahl der Variablen."""
+    n, zu = len(R), e["zuordnung"]
+    if len(zu) < 4:
+        return -99.0
+    R = R.copy()
+    np.fill_diagonal(R, np.nan)
+    s = 0.0
+    for p, k in zellen.items():
+        if p[0] in zu and p[1] in zu:
+            t = passt(R, k, versatz)
+            s += -math.log2(max(t.sum(), 1) / n ** 2) if t[zu[p[0]], zu[p[1]]] else -math.log2(20)
+    return round(s - len(zu) * math.log2(n) - math.log2(math.comb(len({x for p in zellen for x in p}), len(zu))), 1)
+
+
 def bestaetigt(e: dict) -> bool:
-    return len(e["zuordnung"]) >= 4 and e["gleich"] >= 6 and e["gleich"] >= 0.9 * e["verglichen"]
+    """Mindestens 4 Variablen, 6 gleiche Werte, 90 % Gleichheit und 20 Bit Beweiskraft."""
+    return len(e["zuordnung"]) >= 4 and e["gleich"] >= 6 and e["gleich"] >= 0.9 * e["verglichen"] and e.get("bit", -99) >= 20

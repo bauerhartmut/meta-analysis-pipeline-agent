@@ -1,4 +1,4 @@
-"""Suche und Abruf nach PILOT.md. `python -I quelle.py bekannt|suche|hole ANFANG ANZAHL [pilot|haupt]`
+"""Suche und Abruf nach PILOT.md. `python -I quelle.py bekannt|suche|hole|haupt ANFANG ANZAHL NAME`
 Downloads sind ungepruefte Daten: Sie werden nur gelesen, nie ausgefuehrt. Volltexte und Rohdaten bleiben lokal."""
 import hashlib
 import io
@@ -11,7 +11,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zipfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -25,7 +25,7 @@ FELD = '(questionnaire OR scale OR inventory)'
 GRUND = f"OPEN_ACCESS:y AND IN_EPMC:y AND HAS_SUPPL:y AND {DATEN} AND {KORR} AND {FELD}"
 JAHRE = [(2006, 2015), (2016, 2017), (2018, 2019), (2020, 2020), (2021, 2021), (2022, 2022), (2023, 2023), (2024, 2024), (2025, 2026)]
 ABFRAGEN = [f"{GRUND} AND FIRST_PDATE:[{a}-01-01 TO {b}-12-31]" for a, b in JAHRE]
-ENDUNG = re.compile(r"(?i)\.(sav|zsav|csv|tsv|xlsx)$")
+ENDUNG = re.compile(r"(?i)\.(sav|zsav|dta|csv|tsv|xlsx)$")
 MAX = 15_000_000
 
 
@@ -46,34 +46,40 @@ def hole(url, grenze=60_000_000):
     return None, grund
 
 
-def bekannt():
-    """Jede PMCID, die ausserhalb dieses Ordners in einem Dateinamen oder Dateiinhalt des Repos steht."""
-    muster, aus, dateien = re.compile(rb"PMC\d{5,9}"), set(), []
-    for o, ordner, namen in os.walk(REPO):
-        ordner[:] = [x for x in ordner if x not in (".git", ".venv", "node_modules", "__pycache__") and Path(o, x) != HIER]
-        for n in namen:
-            aus.update(re.findall(rb"PMC\d{5,9}", (o + "/" + n).encode("utf-8", "replace")))
-            if not re.search(r"(?i)\.(pdf|png|jpe?g|gif|exe|dll|pyc|zip|gz|whl|mp4|woff2?)$", n):
-                dateien.append(Path(o, n))
+MUSTER = re.compile(rb"PMC\d{5,9}")
+PROGRAMME = re.compile(r"^(\.git|\.venv.*|\.r-env.*|\.R-cran|node_modules|__pycache__)$")
 
-    def eins(p):
-        x, rest = set(), b""
+
+def kennungen(pfade):
+    """(PMCIDs, Zahl nicht lesbarer Dateien) eines Pakets von Dateien."""
+    x, fehler = set(), 0
+    for p in pfade:
         try:
             with open(p, "rb") as f:
+                rest = b""
                 while b := f.read(1 << 24):
-                    x.update(muster.findall(rest + b))
+                    x.update(MUSTER.findall(rest + b))
                     rest = b[-12:]
         except OSError:
-            return x, str(p)
-        return x, ""
-    with ThreadPoolExecutor(6) as e:
-        fehler = []
-        for x, g in e.map(eins, dateien):
+            fehler += 1
+    return x, fehler
+
+
+def bekannt():
+    """Jede PMCID, die ausserhalb dieses Ordners in einem Dateinamen oder Dateiinhalt des Repos steht. Programmordner zaehlen nicht."""
+    aus, dateien = set(), []
+    for o, ordner, namen in os.walk(REPO):
+        ordner[:] = [x for x in ordner if not PROGRAMME.match(x) and Path(o, x) != HIER]
+        aus.update(MUSTER.findall("|".join([o, *namen]).encode("utf-8", "replace")))
+        dateien += [os.path.join(o, n) for n in namen if not re.search(r"(?i)\.(pdf|png|jpe?g|gif|exe|dll|pyc|zip|gz|whl|mp4|woff2?)$", n)]
+    fehler = 0
+    with ProcessPoolExecutor(8) as e:
+        for x, f in e.map(kennungen, [dateien[i:i + 500] for i in range(0, len(dateien), 500)]):
             aus |= x
-            fehler += [g] if g else []
+            fehler += f
     ZW.mkdir(exist_ok=True)
     (ZW / "bekannt.json").write_text(json.dumps(sorted(x.decode() for x in aus)))
-    print("Dateien:", len(dateien), "nicht lesbar:", len(fehler), "| bekannte PMCIDs:", len(aus))
+    print("Dateien:", len(dateien), "nicht lesbar:", fehler, "| bekannte PMCIDs:", len(aus))
 
 
 def suche():
@@ -146,6 +152,66 @@ def eine_arbeit(p, muss_matrix):
     return {"stufe": "Datendatei" if n else "keine Datendatei", "dateien": n}
 
 
+def buendel(ids):
+    """Volltexte zu je 50 Arbeiten vom NCBI, nur zur Vorauswahl. Je Arbeit eine Datei in zwischenspeicher/ncbi."""
+    import xml.etree.ElementTree as ET
+    ziel = ZW / "ncbi"
+    ziel.mkdir(parents=True, exist_ok=True)
+    offen = [p for p in ids if not (ziel / f"{p}.xml").exists()]
+    for i in range(0, len(offen), 50):
+        b, g = hole("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&retmode=xml&id=" + ",".join(p[3:] for p in offen[i:i + 50]), 300_000_000)
+        if b is None:
+            print("Buendel", i, g, flush=True)
+            continue
+        for a in ET.fromstring(b).findall("article"):
+            k = next((x.text or "" for x in a.iter("article-id") if x.get("pub-id-type") in ("pmc", "pmcid", "pmcaid")), "")
+            if k:
+                (ziel / f"PMC{k.replace('PMC', '')}.xml").write_text(ET.tostring(a, encoding="unicode"), encoding="utf-8")
+        time.sleep(0.4)
+
+
+DATEIVERWEIS = re.compile(r'(?i)href="[^"]+\.(?:sav|zsav|dta|csv|tsv|xlsx|zip)"')
+
+
+def vorauswahl(p):
+    import matrix
+    d = ZW / "ncbi" / f"{p}.xml"
+    if not d.exists():
+        return {"stufe": "kein Volltext"}
+    t = d.read_text(encoding="utf-8")
+    try:
+        if not matrix.matrizen(t):
+            return {"stufe": "keine Matrix erkannt"}
+    except Exception as e:
+        return {"stufe": "Fehler", "fehler": repr(e)[:150]}
+    return {"stufe": "weiter"} if DATEIVERWEIS.search(t) else {"stufe": "keine Datendatei verlinkt"}
+
+
+def haupt(anfang, anzahl, name):
+    from collections import Counter
+    sys.path.insert(0, str(HIER))
+    ids = json.loads((HIER / "suche.json").read_text())["reihenfolge"][anfang:anfang + anzahl]
+    buendel(ids)
+    with ProcessPoolExecutor(6) as e:
+        aus = dict(zip(ids, e.map(vorauswahl, ids, chunksize=50)))
+    print(Counter(x["stufe"] for x in aus.values()), flush=True)
+    (HIER / "volltexte").mkdir(exist_ok=True)
+    weiter = [p for p in ids if aus[p]["stufe"] == "weiter"]
+
+    def eins(p):
+        try:
+            return eine_arbeit(p, None)
+        except Exception as e:
+            return {"stufe": "Fehler", "fehler": repr(e)[:150]}
+    with ThreadPoolExecutor(8) as e:
+        for i, (p, x) in enumerate(zip(weiter, e.map(eins, weiter)), 1):
+            aus[p] = x
+            if i % 40 == 0:
+                print(i, "von", len(weiter), flush=True)
+    (HIER / f"abruf_{name}.json").write_text(json.dumps(aus, indent=0), encoding="utf-8", newline="\n")
+    print(Counter(x["stufe"] for x in aus.values()))
+
+
 def hole_viele(anfang, anzahl, name):
     sys.path.insert(0, str(HIER))
     import matrix
@@ -170,4 +236,4 @@ def hole_viele(anfang, anzahl, name):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    {"bekannt": bekannt, "suche": suche}[a[0]]() if a[0] != "hole" else hole_viele(int(a[1]), int(a[2]), a[3])
+    {"bekannt": bekannt, "suche": suche}[a[0]]() if len(a) == 1 else {"hole": hole_viele, "haupt": haupt}[a[0]](int(a[1]), int(a[2]), a[3])
