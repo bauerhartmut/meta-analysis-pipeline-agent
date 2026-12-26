@@ -44,6 +44,7 @@ def nachrichten(bisher: Sequence[Dict], dokument: Dokument, variable_a: str, var
 # Ohne Satz und damit ohne Rueckfrage bleiben: leere Zelle, unlesbare Zelle, verschiedene Haelften, Fussnotenziffer,
 # ungefragt anderer Wert. Dort hat das Modell die Stelle getroffen; eine Rueckfrage wuerde nur zum Raten draengen.
 VERDACHT = "eine andere gedruckte Beschriftung passt besser zur Frage"
+FEHLT = "die gefragte Variable kommt in der Arbeit nicht vor"      # ohne Rueckfrage
 RUECKFRAGE = [
     ("so nicht in der Tabelle gedruckt", "At least one of your labels is not printed in table {t} in this form: {x}. Copy each label character by character from the row or column, including abbreviations and footnote letters."),
     ("die Beschriftungen kreuzen sich in keiner Zelle", "No cell of table {t} belongs to both of your labels. Check whether the two variables are correlated with each other in this table, or only with other variables."),
@@ -65,29 +66,41 @@ SCHLUSS = ("Search once more following the steps above. \"not_reported\" and \"u
            "Answer with the complete JSON object again.")
 
 
-# Nur bei diesen Gruenden darf der Aufbau der Matrix die Spalten benennen. Was Version 3 schon liest, bleibt unberuehrt.
-UEBER_AUFBAU = ("so nicht in der Tabelle gedruckt", "die Beschriftungen kreuzen sich in keiner Zelle", "die Zelle ist leer")
+# Nur bei diesen Gruenden wird noch einmal gelesen. Was Version 3 schon liest, bleibt unberuehrt.
+UEBER_AUFBAU = ("so nicht in der Tabelle gedruckt", "die Beschriftungen kreuzen sich in keiner Zelle", "die Zelle ist leer",
+                "in der Zelle steht kein eindeutiger Koeffizient", "ungewöhnlich viele Nachkommastellen")
 
 
 def _ueber_aufbau(d: Dokument, t, x: Dict, variable_a: str, variable_b: str):
-    """(Dokument mit benannten Spalten, Ergebnis), wenn der Aufbau der Matrix genau eine gefuellte Zelle beweist, sonst None."""
-    zu = aufbau.zuordnung(t)
+    """(Dokument, Ergebnis, Weg), wenn genau eine gefuellte Zelle passt, sonst None. Zwei Wege: dieselbe Tabelle ohne Intervalle und ohne blosse
+    Nummern als weitere Beschriftung; dann mit Spalten, die der Aufbau der Matrix benennt. Jede Nummer muss zur gefundenen Zelle passen."""
+    x = copy.deepcopy(x)
+    ort, nummern = x["correlation"]["location"], []
+    if isinstance(ort.get("other_labels"), list) and all(isinstance(y, str) for y in ort["other_labels"]):
+        ort["other_labels"], nummern = aufbau.nummern_trennen(ort["other_labels"])
+    kurz = aufbau.ohne_intervalle(t)
+    zu = aufbau.zuordnung(kurz)
+
+    def versuch(tabelle, weg):
+        neu = dataclasses.replace(d, tabellen={**d.tabellen, t.kennung: tabelle})
+        e = auswertung.lies(neu, json.dumps(x, ensure_ascii=False), variable_a, variable_b)
+        passt = e["zustand"] == "gelesen" and (e.get("stelle") or {}).get("tabelle") and all(aufbau.nummern_passen(t, zu, z, nummern) for z in e["stelle"]["zellen"][:1])
+        return (neu, e, weg) if passt else None
+    if (nummern or kurz.gitter != t.gitter) and (r := versuch(kurz, "ohne Intervall oder bloße Nummer gelesen")):
+        return r
     if not zu:
         return None
-    x = copy.deepcopy(x)
-    ort = x["correlation"]["location"]
     for n in ("label_a", "label_b"):
-        ort[n] = aufbau.als_zeile(t, zu, ort.get(n))
+        ort[n] = aufbau.als_zeile(kurz, zu, ort.get(n))
     if isinstance(ort.get("other_labels"), list):
-        ort["other_labels"] = [aufbau.als_zeile(t, zu, y) for y in ort["other_labels"]]
-    neu = dataclasses.replace(d, tabellen={**d.tabellen, t.kennung: aufbau.benenne(t, zu)})
-    e = auswertung.lies(neu, json.dumps(x, ensure_ascii=False), variable_a, variable_b)
-    return (neu, e) if e["zustand"] == "gelesen" else None
+        ort["other_labels"] = [aufbau.als_zeile(kurz, zu, y) for y in ort["other_labels"]]
+    return versuch(aufbau.benenne(kurz, zu), "Spalte über den Aufbau der Matrix benannt")
 
 
 def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
     """Wie `auswertung.lies` der Version 3, dazu drei Schritte: gekuerzte Beschriftungen eindeutig ergaenzen, Spalten einer
-    Matrix ueber ihren Aufbau benennen, wenn Version 3 keine gefuellte Zelle findet, und pruefen, ob die gelesene Zelle zur Frage passt. Ist eine andere Beschriftung naeher an der Frage, wird aus `gelesen` `offen`.
+    Matrix ueber ihren Aufbau benennen, wenn Version 3 keine gefuellte Zelle findet, und pruefen, ob die gelesene Zelle zur Frage passt. Ist eine andere Beschriftung naeher an der Frage
+    oder kommt eine gefragte Variable bei unbelegter Zuordnung in der Arbeit gar nicht vor, wird aus `gelesen` `offen`.
     `zuordnung`: "belegt", "unbelegt" (kein gemeinsames Wort, auch nicht ueber ein erklaertes Kuerzel) oder None."""
     x = v2.lies(antwort)
     k = x.get("correlation") if x else None
@@ -102,17 +115,18 @@ def lies(d: Dokument, antwort: str, variable_a: str, variable_b: str) -> Dict:
         antwort = json.dumps(x, ensure_ascii=False)
     e = {**auswertung.lies(d, antwort, variable_a, variable_b), "zuordnung": None}
     if t and e["zustand"] == "offen" and str(e["grund"]).startswith(UEBER_AUFBAU) and (r := _ueber_aufbau(d, t, x, variable_a, variable_b)):
-        d, neu = r
-        e.update(neu, grund=f"{neu['grund']}; Spalte über den Aufbau der Matrix benannt")
+        d, neu, weg = r
+        e.update(neu, grund=f"{neu['grund']}; {weg}")
     stelle = e.get("stelle") or {}
     if e["zustand"] == "gelesen" and stelle.get("tabelle"):
         lesung = ablesen.Lesung(ablesen.GELESEN, "", stelle["tabelle"], e["wert"], [tuple(z) for z in stelle["zellen"]])
         naeher, belegt = zuordnung.besser(d, lesung, variable_a, variable_b)
         e["zuordnung"] = "belegt" if belegt else "unbelegt"
-        if naeher:
+        fehlt = [v for v in (variable_a, variable_b) if zuordnung.fehlt_ganz(v, d)] if not naeher and not belegt else []
+        if naeher or fehlt:
             form = copy.deepcopy(e["form_v2"])
             form["correlation"].update(status="unclear", coefficient=None, location=None)
-            e.update(zustand="offen", wert=None, stelle=None, grund=f"{VERDACHT}: {naeher}", form_v2=form)
+            e.update(zustand="offen", wert=None, stelle=None, grund=f"{VERDACHT}: {naeher}" if naeher else f"{FEHLT}: {'; '.join(fehlt)}", form_v2=form)
     return e
 
 

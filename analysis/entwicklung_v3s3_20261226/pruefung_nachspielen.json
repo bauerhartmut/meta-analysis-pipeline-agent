@@ -1,0 +1,734 @@
+{
+ "zahl": {
+  "entwicklung_v3s_20261222 / v3": {
+   "alt": {
+    "richtig": 36,
+    "nicht richtig": 7
+   },
+   "neu": {
+    "richtig": 36,
+    "nicht richtig": 7
+   }
+  },
+  "entwicklung_v3s_20261222 / v3s": {
+   "alt": {
+    "richtig": 39,
+    "nicht richtig": 4
+   },
+   "neu": {
+    "richtig": 40,
+    "nicht richtig": 3
+   }
+  },
+  "entwicklung_v3s_20261222 / probelauf": {
+   "alt": {
+    "richtig": 17,
+    "nicht richtig": 5
+   },
+   "neu": {
+    "richtig": 17,
+    "nicht richtig": 5
+   }
+  },
+  "entwicklung_v3s_20261222 / v3s_rueck": {
+   "alt": {
+    "nicht richtig": 4
+   },
+   "neu": {
+    "nicht richtig": 3,
+    "richtig": 1
+   }
+  },
+  "entwicklung_v3s_20261222 / offene_meta_v2": {
+   "alt": {
+    "richtig": 18,
+    "nicht richtig": 3
+   },
+   "neu": {
+    "richtig": 18,
+    "nicht richtig": 3
+   }
+  },
+  "entwicklung_v3s_20261222 / offene_meta_neutral": {
+   "alt": {
+    "richtig": 12,
+    "nicht richtig": 9
+   },
+   "neu": {
+    "richtig": 12,
+    "nicht richtig": 9
+   }
+  },
+  "validierung_rohdaten_20261222 / v3": {
+   "alt": {
+    "nicht richtig": 18,
+    "richtig": 75,
+    "falsch": 7
+   },
+   "neu": {
+    "nicht richtig": 20,
+    "richtig": 75,
+    "falsch": 5
+   }
+  },
+  "validierung_rohdaten_20261222 / v3s": {
+   "alt": {
+    "richtig": 95,
+    "nicht richtig": 5
+   },
+   "neu": {
+    "richtig": 95,
+    "nicht richtig": 5
+   }
+  },
+  "validierung_rohdaten_20261222 / v3s_rueck": {
+   "alt": {
+    "nicht richtig": 4,
+    "richtig": 10
+   },
+   "neu": {
+    "nicht richtig": 4,
+    "richtig": 10
+   }
+  },
+  "validierung_rohdaten2_20261222 / v3s": {
+   "alt": {
+    "nicht richtig": 25,
+    "richtig": 109,
+    "falsch": 1
+   },
+   "neu": {
+    "nicht richtig": 6,
+    "richtig": 129
+   }
+  },
+  "validierung_rohdaten2_20261222 / v3s_rueck": {
+   "alt": {
+    "nicht richtig": 19
+   },
+   "neu": {
+    "nicht richtig": 3,
+    "richtig": 16
+   }
+  }
+ },
+ "neu_falsch": [],
+ "verloren": [],
+ "geaendert": [
+  [
+   "entwicklung_v3s_2026122",
+   "v3s",
+   "PMC12835080",
+   "K1",
+   "-0.14",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-0.14",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "entwicklung_v3s_2026122",
+   "v3s_rueck",
+   "PMC12835080",
+   "K1",
+   "-0.14",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-0.14",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten_20",
+   "v3",
+   "PMC5207503",
+   "F",
+   null,
+   "gelesen",
+   "0.8933",
+   "falsch",
+   "->",
+   "offen",
+   null,
+   "nicht richtig",
+   "die gefragte Variable kommt in der Arbeit nicht vor: empathy"
+  ],
+  [
+   "validierung_rohdaten_20",
+   "v3",
+   "PMC9140297",
+   "F",
+   null,
+   "gelesen",
+   "0.03",
+   "falsch",
+   "->",
+   "offen",
+   null,
+   "nicht richtig",
+   "die gefragte Variable kommt in der Arbeit nicht vor: humor"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC12510578",
+   "K1",
+   ".29",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".29",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC6405105",
+   "K1",
+   "-.15",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.15",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC6405105",
+   "K1",
+   "-.15",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.15",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC13127970",
+   "K1",
+   ".38",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".38",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC6372146",
+   "K1",
+   ".431",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".431",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC6372146",
+   "K1",
+   ".431",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".431",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC4860298",
+   "F",
+   null,
+   "gelesen",
+   "-0.95",
+   "falsch",
+   "->",
+   "offen",
+   null,
+   "nicht richtig",
+   "die gefragte Variable kommt in der Arbeit nicht vor: religiosity"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC10642791",
+   "K1",
+   "-0.033",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-0.033",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC10642791",
+   "K1",
+   "-0.033",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-0.033",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC10302255",
+   "K1",
+   "0.83",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.83",
+   "richtig",
+   "beide Hälften drucken denselben Wert; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC10302255",
+   "K1",
+   "0.83",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.83",
+   "richtig",
+   "beide Hälften drucken denselben Wert; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC5985772",
+   "K1",
+   "0.37",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.37",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC5985772",
+   "K1",
+   "0.37",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.37",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC8130914",
+   "K1",
+   "0.06",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.06",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC8130914",
+   "K1",
+   "0.06",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.06",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC6797200",
+   "K1",
+   "-0.33",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-0.33",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC6797200",
+   "K1",
+   "-0.33",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-0.33",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC10032508",
+   "K1",
+   "0.215",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.215",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC10032508",
+   "K1",
+   "0.215",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.215",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC5010181",
+   "K1",
+   "-.07",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.07",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC5010181",
+   "K1",
+   "-.07",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.07",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC11759370",
+   "K1",
+   "0.542",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.542",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC11759370",
+   "K1",
+   "0.542",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.542",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC11142518",
+   "K1",
+   ".80",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".80",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC11142518",
+   "K1",
+   ".80",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".80",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC12950182",
+   "K1",
+   "0.41",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.41",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC12950182",
+   "K1",
+   "0.41",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.41",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC6561589",
+   "K1",
+   "-.44",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.44",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC6561589",
+   "K1",
+   "-.44",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.44",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC13869184",
+   "K1",
+   ".351",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".351",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC5549932",
+   "K1",
+   "0.398",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.398",
+   "richtig",
+   "genau eine Zelle passt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC5549932",
+   "K1",
+   "0.398",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.398",
+   "richtig",
+   "genau eine Zelle passt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC12121734",
+   "K1",
+   "0.663",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.663",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC12121734",
+   "K1",
+   "0.663",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "0.663",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC8062030",
+   "K1",
+   ".16",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   ".16",
+   "richtig",
+   "genau eine Zelle passt; ohne Intervall oder bloße Nummer gelesen"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s",
+   "PMC4564203",
+   "K1",
+   "-.44",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.44",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ],
+  [
+   "validierung_rohdaten2_2",
+   "v3s_rueck",
+   "PMC4564203",
+   "K1",
+   "-.44",
+   "offen",
+   null,
+   "nicht richtig",
+   "->",
+   "gelesen",
+   "-.44",
+   "richtig",
+   "genau eine Zelle passt; Spalte über den Aufbau der Matrix benannt"
+  ]
+ ]
+}

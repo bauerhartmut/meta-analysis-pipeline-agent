@@ -1,0 +1,275 @@
+{
+ "zahl": {
+  "validierung_rohdaten2_2 / erst jetzt lesbar / alt liest / neu liest": 3,
+  "validierung_rohdaten2_2 / erst jetzt lesbar / alt liest / neu stoppt": 1,
+  "validierung_rohdaten2_2 / erst jetzt lesbar / alt stoppt / neu liest": 29,
+  "validierung_rohdaten2_2 / erst jetzt lesbar / alt stoppt / neu stoppt": 328,
+  "validierung_rohdaten2_2 / vorher lesbar / alt liest / neu liest": 297,
+  "validierung_rohdaten2_2 / vorher lesbar / alt stoppt / neu stoppt": 1026,
+  "validierung_rohdaten_20 / vorher lesbar / alt liest / neu liest": 168,
+  "validierung_rohdaten_20 / vorher lesbar / alt stoppt / neu stoppt": 886
+ },
+ "neu_durchgelassen": [
+  [
+   "erst jetzt lesbar",
+   "PMC8062030",
+   "perceived mental effort",
+   "Perceived mental effort",
+   "5 Perceived mental effort",
+   "belegt",
+   "in der Zelle steht kein eindeutiger Koeffizient"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC8062030",
+   "number of elaborations",
+   "Elaborations",
+   "12 Elaborations",
+   "belegt",
+   "in der Zelle steht kein eindeutiger Koeffizient"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6797200",
+   "informal leadership",
+   "Gender",
+   "2 Gender",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: 1; 2"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6797200",
+   "gender",
+   "Informal Leadership",
+   "1 Informal Leadership",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: 1; 2"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6561589",
+   "moral obligation",
+   "4. Moral Obligation",
+   "Proximal antecedents 4. Moral Obligation",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern gehören nicht eindeutig zu nummerierten Zeilen"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6405105",
+   "regret",
+   "9. Regret",
+   "9. Regret",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6405105",
+   "gender",
+   "2. Gender (F = 0)",
+   "2. Gender (F = 0)",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern kommen mehrfach vor)"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6372146",
+   "psychological disturbance",
+   "Psychological Disturbance (GHQ)",
+   "Health Indicators 7 Psychological Disturbance (GHQ)",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: 4 (Spalten sind nur nummeriert, ohne Nachweis, welche Variable gemeint ist)"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC6372146",
+   "emotional exhaustion",
+   "Emotional Exhaustion",
+   "MBI Factors 4 Emotional Exhaustion",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: 4 (Spalten sind nur nummeriert, ohne Nachweis, welche Variable gemeint ist)"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC5549932",
+   "trait anxiety",
+   "STAI-T",
+   "STAI-T",
+   "belegt",
+   "eine andere gedruckte Beschriftung passt besser zur Frage: STAI-S"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC5010181",
+   "physical activity",
+   "11. Physical activity",
+   "Lifestyle 11. Physical activity",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: Lifestyle 11. Physical activity; 5. Depression (Spalten sind nur nummeriert,"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC5010181",
+   "depression",
+   "5. Depression",
+   "Psycho-emotional distress 5. Depression",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: 11. Physical activity; Psycho-emotional distress 5. Depression (Spalten sind"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC13869184",
+   "teacher-perceived organisational digital transformation",
+   "4. Teacher-perceived Organisational Digital Transformation",
+   "4. Teacher-perceived Organisational Digital Transformation",
+   "belegt",
+   "ungewöhnlich viele Nachkommastellen, vielleicht eine Fußnotenziffer"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC13869184",
+   "self-reported job performance",
+   "5. Self-reported Job Performance",
+   "5. Self-reported Job Performance",
+   "belegt",
+   "ungewöhnlich viele Nachkommastellen, vielleicht eine Fußnotenziffer"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC13127970",
+   "total score of the Internal Resource Perception Scale",
+   "IRPS Total",
+   "IRPS Total",
+   "belegt",
+   "in der Zelle steht kein eindeutiger Koeffizient"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC13127970",
+   "WHO-5 well-being",
+   "WHO-5",
+   "WHO-5",
+   "belegt",
+   "in der Zelle steht kein eindeutiger Koeffizient"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC12950182",
+   "reliving of the birth memory",
+   "2. Reliving",
+   "1. Emotional memory",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spaltennummern gehören nicht eindeutig zu nummerierten Zeilen"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC12510578",
+   "role functioning, emotional",
+   "7. RF-Emotional",
+   "Outcomes (SF-36) 7. RF-Emotional",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable g"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC12510578",
+   "general health",
+   "12. General Health",
+   "Outcomes (SF-36) 12. General Health",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable g"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC11759370",
+   "ideal L2 self",
+   "IL2S",
+   "Enjoyment",
+   "unbelegt",
+   "so nicht in der Tabelle gedruckt: 1"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC11759370",
+   "ideal L2 self",
+   "IL2S",
+   "Emotion",
+   "unbelegt",
+   "so nicht in der Tabelle gedruckt: 1"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC11759370",
+   "ideal L2 self",
+   "IL2S",
+   "Cognition",
+   "unbelegt",
+   "so nicht in der Tabelle gedruckt: 1"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC11759370",
+   "ideal L2 self",
+   "IL2S",
+   "Behavior",
+   "unbelegt",
+   "so nicht in der Tabelle gedruckt: 1"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC10642791",
+   "industry",
+   "Industry",
+   "Industry",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable g"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC10642791",
+   "age",
+   "Age",
+   "Age",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle (Spalten sind nur nummeriert, ohne Nachweis, welche Variable g"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC10302255",
+   "seed width",
+   "Width (mm)",
+   "Width (mm)",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC10302255",
+   "seed length",
+   "Length (mm)",
+   "Length (mm)",
+   "belegt",
+   "die Beschriftungen kreuzen sich in keiner Zelle"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC10032508",
+   "firm size",
+   "Firm size",
+   "[8] Firm size",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: [8]; [1]"
+  ],
+  [
+   "erst jetzt lesbar",
+   "PMC10032508",
+   "dividend payments",
+   "Dividend payments",
+   "[1] Dividend payments",
+   "belegt",
+   "so nicht in der Tabelle gedruckt: [8]; [1]"
+  ]
+ ]
+}

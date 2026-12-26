@@ -1,0 +1,156 @@
+{
+ "zahl": {
+  "Arbeiten": 364,
+  "Tabelle nicht zugeordnet": 2,
+  "Tabellen": 362,
+  "Tabellen mit Beweis alt": 226,
+  "Tabellen mit Beweis neu": 247,
+  "Version 3: FALSCH": 3,
+  "Version 3: offen": 2956,
+  "Version 3: richtig": 8099,
+  "alt: FALSCH": 3,
+  "alt: offen": 791,
+  "alt: richtig": 6462,
+  "neu offen, alt ohne Beweis": 279,
+  "neu: FALSCH": 3,
+  "neu: offen": 1052,
+  "neu: richtig": 6921
+ },
+ "falsch": [
+  [
+   "PMC12721532",
+   "T2",
+   "Version 3",
+   "2. Hand grip LH",
+   "3. Age",
+   -0.423,
+   "-0.444",
+   [
+    [
+     6,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "alt",
+   "2. Hand grip LH",
+   "3. Age",
+   -0.423,
+   "-0.444",
+   [
+    [
+     6,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "neu",
+   "2. Hand grip LH",
+   "3. Age",
+   -0.423,
+   "-0.444",
+   [
+    [
+     6,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Version 3",
+   "2. Hand grip LH",
+   "4. IADL",
+   0.211,
+   "0.212",
+   [
+    [
+     8,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "alt",
+   "2. Hand grip LH",
+   "4. IADL",
+   0.211,
+   "0.212",
+   [
+    [
+     8,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "neu",
+   "2. Hand grip LH",
+   "4. IADL",
+   0.211,
+   "0.212",
+   [
+    [
+     8,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "Version 3",
+   "2. Hand grip LH",
+   "5. MMSE",
+   0.168,
+   "0.225",
+   [
+    [
+     10,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "alt",
+   "2. Hand grip LH",
+   "5. MMSE",
+   0.168,
+   "0.225",
+   [
+    [
+     10,
+     4
+    ]
+   ]
+  ],
+  [
+   "PMC12721532",
+   "T2",
+   "neu",
+   "2. Hand grip LH",
+   "5. MMSE",
+   0.168,
+   "0.225",
+   [
+    [
+     10,
+     4
+    ]
+   ]
+  ]
+ ]
+}

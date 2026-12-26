@@ -120,7 +120,8 @@ def test_gekuerzte_beschriftung_wird_nur_eindeutig_ergaenzt():
 
 
 def test_fremder_name_ohne_bessere_wahl_bleibt_gelesen_aber_unbelegt():
-    e = lader.lies(DM, antwort(a="1. Boredom (BPS)", b="4. Grip strength"), "boredom", "muscular power")
+    d = dokument.Dokument("t", {"P1": ("Methods", "Muscular power was tested once.")}, {"T1": MATRIX})      # kaeme das Wort nirgends vor, bliebe der Wert offen
+    e = lader.lies(d, antwort(a="1. Boredom (BPS)", b="4. Grip strength"), "boredom", "muscular power")
     assert (e["zustand"], e["zuordnung"]) == ("gelesen", "unbelegt")
 
 

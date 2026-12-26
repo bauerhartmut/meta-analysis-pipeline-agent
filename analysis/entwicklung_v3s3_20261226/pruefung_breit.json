@@ -1,0 +1,41 @@
+{
+ "zahl": {
+  "Arbeiten": 27685,
+  "Beweis alt": 877,
+  "Beweis neu": 929,
+  "Korrelationstabellen": 12339,
+  "Paare gelesen": 1550,
+  "Paare offen": 75,
+  "Tabellen mit neuem Beweis": 57,
+  "Tabellen ohne unabhaengige Lesung": 4,
+  "Tabellen verglichen": 53,
+  "Version 3 gleich": 78,
+  "Version 3 ohne Wert": 1472,
+  "Zellen gleich": 1426,
+  "Zellen verschieden": 13,
+  "ausgeschlossen": 55
+ },
+ "abweichend": [
+  [
+   "ZELLEN",
+   "PMC9012377",
+   "T1",
+   28,
+   13,
+   [
+    [
+     "ICSR Dimensions 2. Working environment",
+     "ICSR Dimensions 7. Empowerment",
+     0.42,
+     0.365
+    ],
+    [
+     "ICSR Dimensions 2. Working environment",
+     "ICSR Dimensions 6. Tangible employee involvement",
+     0.52,
+     0.547
+    ]
+   ]
+  ]
+ ]
+}

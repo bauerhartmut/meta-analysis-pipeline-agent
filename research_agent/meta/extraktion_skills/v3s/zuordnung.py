@@ -39,10 +39,16 @@ def _kuerzel(text: str) -> List[str]:
     return KUERZEL.findall(re.sub(r"(?<=[A-Z])[TPW]\d\b", "", text))
 
 
+def _nach_endung(d: Dokument, k: str) -> List[str]:
+    """`a Trait anxiety subscale (STAI-T, ...)`: Bei `X-Y` beginnt die Langform mit dem Buchstaben der Endung. Hoechstens vier Woerter direkt vor der Klammer."""
+    m = re.fullmatch(r"[A-Z][A-Za-z]+-([A-Z])", k)
+    return [x.group(1) for x in re.finditer(rf"(?<![\w-])({m.group(1)}[a-z]+(?:\s[a-z][a-z-]*){{0,3}})\s?\({re.escape(k)}(?![\w-])", d.text)] if m else []
+
+
 def _langformen(d: Dokument, k: str) -> List[str]:
     """Wie in Version 1, dazu `KURZ: the lang`. Hoechstens zwei Woerter mehr als Buchstaben, damit kein Fliesstext mitkommt.
     Keine Langform ist eine Aufzaehlung mit dem Kuerzel selbst (`CRT and IGT performance`) oder nur ein anderes Kuerzel ist (Aufzaehlung `PCEB, PBEB`)."""
-    alle = v1.langformen(d, k) + [m.group(1) for m in re.finditer(rf"(?<![\w-]){re.escape(k)}\s*[:=]\s*[Tt]he\s+([A-Z][A-Za-z\s–-]{{3,60}})", d.text) if m.group(1)[0] == k[0]]
+    alle = v1.langformen(d, k) + _nach_endung(d, k) + [m.group(1) for m in re.finditer(rf"(?<![\w-]){re.escape(k)}\s*[:=]\s*[Tt]he\s+([A-Z][A-Za-z\s–-]{{3,60}})", d.text) if m.group(1)[0] == k[0]]
     return [" ".join(x.split()[:len(k) + 2]) for x in alle if not re.match(rf"{re.escape(k)}\s+(?:and|or)\b", x) and not KUERZEL.fullmatch(x.strip())]
 
 
@@ -52,7 +58,7 @@ def _getragen(beschriftung: str, d: Dokument, der_frage: Sequence[str] = ()) -> 
     texte = [ablesen._ohne_nummer(re.sub(r"^\s*\d{1,2}(?=[A-Za-z])", "", beschriftung))]
     texte += [lang for k in _kuerzel(texte[0]) for lang in _langformen(d, k)]
     texte += [lang for x in texte[1:] for k in _kuerzel(x) if k in der_frage for lang in _langformen(d, k)]
-    return set().union(*(_staemme(x) for x in texte))
+    return set().union(*(_staemme(x) | _staemme(re.sub(r"(?<=[A-Za-z])-(?=[A-Za-z])", "", x)) for x in texte))      # `Re-Appraisal` ist auch `Reappraisal`
 
 
 def _fassungen(variable: str, d: Dokument) -> List[set]:
@@ -68,6 +74,14 @@ def _treffer(variable: str, namen_: List[str], d: Dokument) -> Tuple[float, set]
 
 def naehe(variable: str, beschriftung: str, d: Dokument) -> float:
     return _treffer(variable, [beschriftung], d)[0]
+
+
+def fehlt_ganz(variable: str, d: Dokument) -> bool:
+    """Von der Variable steht kein einziges tragendes Wort irgendwo in der Arbeit, auch nicht ueber ein erklaertes Kuerzel."""
+    fassungen = [w for w in _fassungen(variable, d) if w]
+    zellen = " ".join(c for t in d.tabellen.values() for z in t.gitter for c in z)
+    da = {w[:6] for w in normal(" ".join([d.titel, d.text, zellen, *(ort for ort, _ in d.absaetze.values())])).split()}
+    return bool(fassungen) and not any(w & da for w in fassungen)
 
 
 def _fussbuchstabe(t: Tabelle, buchstabe: str) -> bool:
