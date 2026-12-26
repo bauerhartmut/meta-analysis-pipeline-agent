@@ -27,11 +27,13 @@ Im zweiten Testsatz werden damit 105 statt 85 von 110 gedruckten Werten gelesen,
 - **Absichtlich falsche Griffe:** In Tabellen, die vorher schon lesbar waren, kommt keiner zusätzlich durch. In den 20 neu lesbaren Tabellen werden 29 weitere Griffe gelesen. 24 davon sind dieselbe Beschriftung in anderer Schreibweise, 5 sind echte falsche Griffe (PMC12950182 einer, PMC11759370 vier).
 - **Fremde Fragen:** In 175 richtig gelesenen Antworten wurde eine Variable durch eine aus einer anderen Arbeit ersetzt (4.174 Proben). Richtig wäre immer „kein Wert“.
 
-| | trotzdem gelesen | echte Werte verloren |
+| | trotzdem gelesen | verloren, von 16 betroffenen echten Werten |
 |---|---|---|
 | alte Fassung | 3.551 (85 %) | |
 | neue Fassung | 2.536 (61 %) | 0 |
 | schärfere Form, **nicht aktiv** | 1.810 (43 %) | 0 |
+
+Die Regel wirkt nur bei `unbelegt`; das waren 16 der 175 echten Werte. 0 von 16 schließt einen Verlust von bis zu 17 % solcher Werte nicht aus (einseitige 95-%-Grenze). Auch deshalb bleibt die schärfere Form aus.
 
 **Das ist die wichtigste Schwäche:** Greift das Modell nach einer Variable, die nicht gefragt war, fängt der Code das oft nicht ab. Die Probe ist künstlich, denn das Modell nennt bei fremden Fragen meist gar keine Stelle (24 von 25 Kontrollfragen richtig). Sie misst nur, was der Code allein auffängt.
 
@@ -39,8 +41,10 @@ Im zweiten Testsatz werden damit 105 statt 85 von 110 gedruckten Werten gelesen,
 
 - Die Regel gegen fehlende Variablen wurde nach einem einzigen Fehler gebaut.
 - Die Fragen stammen im Wortlaut meist aus den Arbeiten selbst. Fragt jemand mit einem Synonym, das in der Arbeit nicht vorkommt, bleibt ein richtiger Wert offen. Das kann hier niemand sehen, weil solche Fragen fehlen.
+- **Sprache:** Die Regel vergleicht Wörter der Frage mit dem Text der Arbeit. Eine deutsch gestellte Frage zu einer englischen Arbeit trifft meist kein Wort, ein richtiger Wert kann dann offen bleiben. Bedingung vor jedem Einschalten: Die Variablen kommen in der Sprache der Arbeit an, oder es gibt einen Übersetzungsschritt.
 - Intervalle und Nummern als weitere Beschriftung sind nur an Tests und an den Fällen beider Sätze geprüft, nicht breit.
-- Die 18 ungesehenen Fälle waren in keiner Prüfung.
+- Die 18 ungesehenen Fälle waren in keiner Prüfung, ebenso keine der 550 Kennungen aus `validierung_v3_20261221` (Kennungen verglichen, keine Inhalte gelesen).
+- Auf neuen Arbeiten ist weniger zu erwarten: Die vorige Fassung hatte 95 von 100 auf ihrem Entwicklungssatz und danach 109 von 135 (81 %) auf dem ungesehenen Satz.
 
 ## Nachrechnen
 
